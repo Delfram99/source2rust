@@ -2,6 +2,30 @@
 use super::super::classes::CCredits as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCredits`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPointEntity`](crate::schema::wrappers::CPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCredits)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_OnCreditsDone` | `CEntityIOOutput` | [`on_credits_done()`](Self::on_credits_done) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_bRolledOutroCredits` | `bool` | [`rolled_outro_credits()`](Self::rolled_outro_credits) → `bool` | [`set_rolled_outro_credits()`](Self::set_rolled_outro_credits) |
+/// | `m_flLogoLength` | `float32` | [`logo_length()`](Self::logo_length) → `f32` | [`set_logo_length()`](Self::set_logo_length) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCredits(pub(crate) super::CPointEntity);
 
@@ -15,71 +39,90 @@ impl CCredits {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCredits")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CCredits::m_OnCreditsDone`.
+    /// Accesses engine field `CCredits::m_OnCreditsDone` (`CEntityIOOutput`).
     pub fn on_credits_done(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_CREDITS_DONE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCredits::m_bRolledOutroCredits`.
+    /// Accesses engine field `CCredits::m_bRolledOutroCredits` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_rolled_outro_credits` to handle errors.
     #[track_caller]
     pub fn rolled_outro_credits(&self) -> bool {
         crate::schema::expect_access(self.try_rolled_outro_credits(), "CCredits::m_bRolledOutroCredits")
     }
 
+    /// Reads `rolled_outro_credits`, returning an error for an invalid object or incompatible schema.
     pub fn try_rolled_outro_credits(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ROLLED_OUTRO_CREDITS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `rolled_outro_credits` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_rolled_outro_credits` to handle errors.
     #[track_caller]
     pub fn set_rolled_outro_credits(&self, value: bool) {
         crate::schema::expect_access(self.try_set_rolled_outro_credits(value), "CCredits::m_bRolledOutroCredits");
     }
 
+    /// Writes `rolled_outro_credits` with network notification, returning access errors to the caller.
     pub fn try_set_rolled_outro_credits(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ROLLED_OUTRO_CREDITS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCredits::m_flLogoLength`.
+    /// Accesses engine field `CCredits::m_flLogoLength` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_logo_length` to handle errors.
     #[track_caller]
     pub fn logo_length(&self) -> f32 {
         crate::schema::expect_access(self.try_logo_length(), "CCredits::m_flLogoLength")
     }
 
+    /// Reads `logo_length`, returning an error for an invalid object or incompatible schema.
     pub fn try_logo_length(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LOGO_LENGTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `logo_length` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_logo_length` to handle errors.
     #[track_caller]
     pub fn set_logo_length(&self, value: f32) {
         crate::schema::expect_access(self.try_set_logo_length(value), "CCredits::m_flLogoLength");
     }
 
+    /// Writes `logo_length` with network notification, returning access errors to the caller.
     pub fn try_set_logo_length(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LOGO_LENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CPointEntity` base class.
     pub fn parent(&self) -> super::CPointEntity {
         self.0.clone()
     }

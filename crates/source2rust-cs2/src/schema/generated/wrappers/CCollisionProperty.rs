@@ -2,6 +2,40 @@
 use super::super::classes::CCollisionProperty as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCollisionProperty`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCollisionProperty)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_collisionAttribute` | `VPhysicsCollisionAttribute_t` | [`collision_attribute()`](Self::collision_attribute) → `wrappers::VPhysicsCollisionAttribute_t` | Through the returned object |
+/// | `m_vecMins` | `Vector` | [`mins()`](Self::mins) → `Vector` | [`set_mins()`](Self::set_mins) |
+/// | `m_vecMaxs` | `Vector` | [`maxs()`](Self::maxs) → `Vector` | [`set_maxs()`](Self::set_maxs) |
+/// | `m_usSolidFlags` | `uint8` | [`solid_flags()`](Self::solid_flags) → `u8` | [`set_solid_flags()`](Self::set_solid_flags) |
+/// | `m_nSolidType` | `SolidType_t` | [`solid_type()`](Self::solid_type) → `enums::SolidType_t` | [`set_solid_type()`](Self::set_solid_type) |
+/// | `m_triggerBloat` | `uint8` | [`trigger_bloat()`](Self::trigger_bloat) → `u8` | [`set_trigger_bloat()`](Self::set_trigger_bloat) |
+/// | `m_nSurroundType` | `SurroundingBoundsType_t` | [`surround_type()`](Self::surround_type) → `enums::SurroundingBoundsType_t` | [`set_surround_type()`](Self::set_surround_type) |
+/// | `m_CollisionGroup` | `uint8` | [`collision_group()`](Self::collision_group) → `u8` | [`set_collision_group()`](Self::set_collision_group) |
+/// | `m_nEnablePhysics` | `uint8` | [`enable_physics()`](Self::enable_physics) → `u8` | [`set_enable_physics()`](Self::set_enable_physics) |
+/// | `m_flBoundingRadius` | `float32` | [`bounding_radius()`](Self::bounding_radius) → `f32` | [`set_bounding_radius()`](Self::set_bounding_radius) |
+/// | `m_vecSpecifiedSurroundingMins` | `Vector` | [`specified_surrounding_mins()`](Self::specified_surrounding_mins) → `Vector` | [`set_specified_surrounding_mins()`](Self::set_specified_surrounding_mins) |
+/// | `m_vecSpecifiedSurroundingMaxs` | `Vector` | [`specified_surrounding_maxs()`](Self::specified_surrounding_maxs) → `Vector` | [`set_specified_surrounding_maxs()`](Self::set_specified_surrounding_maxs) |
+/// | `m_vecSurroundingMaxs` | `Vector` | [`surrounding_maxs()`](Self::surrounding_maxs) → `Vector` | [`set_surrounding_maxs()`](Self::set_surrounding_maxs) |
+/// | `m_vecSurroundingMins` | `Vector` | [`surrounding_mins()`](Self::surrounding_mins) → `Vector` | [`set_surrounding_mins()`](Self::set_surrounding_mins) |
+/// | `m_vCapsuleCenter1` | `Vector` | [`capsule_center1()`](Self::capsule_center1) → `Vector` | [`set_capsule_center1()`](Self::set_capsule_center1) |
+/// | `m_vCapsuleCenter2` | `Vector` | [`capsule_center2()`](Self::capsule_center2) → `Vector` | [`set_capsule_center2()`](Self::set_capsule_center2) |
+/// | `m_flCapsuleRadius` | `float32` | [`capsule_radius()`](Self::capsule_radius) → `f32` | [`set_capsule_radius()`](Self::set_capsule_radius) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCollisionProperty(pub(crate) SchemaObject);
 
@@ -15,355 +49,470 @@ impl CCollisionProperty {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCollisionProperty")
     }
 
-    /// `CCollisionProperty::m_collisionAttribute`.
+    /// Accesses engine field `CCollisionProperty::m_collisionAttribute` (`VPhysicsCollisionAttribute_t`).
     pub fn collision_attribute(&self) -> super::VPhysicsCollisionAttribute_t {
         let field = &fields::COLLISION_ATTRIBUTE;
         super::VPhysicsCollisionAttribute_t::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCollisionProperty::m_vecMins`.
+    /// Accesses engine field `CCollisionProperty::m_vecMins` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_mins` to handle errors.
     #[track_caller]
     pub fn mins(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_mins(), "CCollisionProperty::m_vecMins")
     }
 
+    /// Reads `mins`, returning an error for an invalid object or incompatible schema.
     pub fn try_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `mins` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_mins` to handle errors.
     #[track_caller]
     pub fn set_mins(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_mins(value), "CCollisionProperty::m_vecMins");
     }
 
+    /// Writes `mins` with network notification, returning access errors to the caller.
     pub fn try_set_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCollisionProperty::m_vecMaxs`.
+    /// Accesses engine field `CCollisionProperty::m_vecMaxs` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_maxs` to handle errors.
     #[track_caller]
     pub fn maxs(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_maxs(), "CCollisionProperty::m_vecMaxs")
     }
 
+    /// Reads `maxs`, returning an error for an invalid object or incompatible schema.
     pub fn try_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `maxs` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_maxs` to handle errors.
     #[track_caller]
     pub fn set_maxs(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_maxs(value), "CCollisionProperty::m_vecMaxs");
     }
 
+    /// Writes `maxs` with network notification, returning access errors to the caller.
     pub fn try_set_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCollisionProperty::m_usSolidFlags`.
+    /// Accesses engine field `CCollisionProperty::m_usSolidFlags` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_solid_flags` to handle errors.
     #[track_caller]
     pub fn solid_flags(&self) -> u8 {
         crate::schema::expect_access(self.try_solid_flags(), "CCollisionProperty::m_usSolidFlags")
     }
 
+    /// Reads `solid_flags`, returning an error for an invalid object or incompatible schema.
     pub fn try_solid_flags(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::US_SOLID_FLAGS;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `solid_flags` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_solid_flags` to handle errors.
     #[track_caller]
     pub fn set_solid_flags(&self, value: u8) {
         crate::schema::expect_access(self.try_set_solid_flags(value), "CCollisionProperty::m_usSolidFlags");
     }
 
+    /// Writes `solid_flags` with network notification, returning access errors to the caller.
     pub fn try_set_solid_flags(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::US_SOLID_FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCollisionProperty::m_nSolidType`.
+    /// Accesses engine field `CCollisionProperty::m_nSolidType` (`SolidType_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_solid_type` to handle errors.
     #[track_caller]
     pub fn solid_type(&self) -> crate::schema::enums::SolidType_t {
         crate::schema::expect_access(self.try_solid_type(), "CCollisionProperty::m_nSolidType")
     }
 
+    /// Reads `solid_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_solid_type(&self) -> Result<crate::schema::enums::SolidType_t, crate::ApiError> {
         let field = &fields::N_SOLID_TYPE;
         <crate::schema::enums::SolidType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `solid_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_solid_type` to handle errors.
     #[track_caller]
     pub fn set_solid_type(&self, value: crate::schema::enums::SolidType_t) {
         crate::schema::expect_access(self.try_set_solid_type(value), "CCollisionProperty::m_nSolidType");
     }
 
+    /// Writes `solid_type` with network notification, returning access errors to the caller.
     pub fn try_set_solid_type(&self, value: crate::schema::enums::SolidType_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_SOLID_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCollisionProperty::m_triggerBloat`.
+    /// Accesses engine field `CCollisionProperty::m_triggerBloat` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_trigger_bloat` to handle errors.
     #[track_caller]
     pub fn trigger_bloat(&self) -> u8 {
         crate::schema::expect_access(self.try_trigger_bloat(), "CCollisionProperty::m_triggerBloat")
     }
 
+    /// Reads `trigger_bloat`, returning an error for an invalid object or incompatible schema.
     pub fn try_trigger_bloat(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::TRIGGER_BLOAT;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `trigger_bloat` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_trigger_bloat` to handle errors.
     #[track_caller]
     pub fn set_trigger_bloat(&self, value: u8) {
         crate::schema::expect_access(self.try_set_trigger_bloat(value), "CCollisionProperty::m_triggerBloat");
     }
 
+    /// Writes `trigger_bloat` with network notification, returning access errors to the caller.
     pub fn try_set_trigger_bloat(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::TRIGGER_BLOAT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCollisionProperty::m_nSurroundType`.
+    /// Accesses engine field `CCollisionProperty::m_nSurroundType` (`SurroundingBoundsType_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_surround_type` to handle errors.
     #[track_caller]
     pub fn surround_type(&self) -> crate::schema::enums::SurroundingBoundsType_t {
         crate::schema::expect_access(self.try_surround_type(), "CCollisionProperty::m_nSurroundType")
     }
 
+    /// Reads `surround_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_surround_type(&self) -> Result<crate::schema::enums::SurroundingBoundsType_t, crate::ApiError> {
         let field = &fields::N_SURROUND_TYPE;
         <crate::schema::enums::SurroundingBoundsType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `surround_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_surround_type` to handle errors.
     #[track_caller]
     pub fn set_surround_type(&self, value: crate::schema::enums::SurroundingBoundsType_t) {
         crate::schema::expect_access(self.try_set_surround_type(value), "CCollisionProperty::m_nSurroundType");
     }
 
+    /// Writes `surround_type` with network notification, returning access errors to the caller.
     pub fn try_set_surround_type(&self, value: crate::schema::enums::SurroundingBoundsType_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_SURROUND_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCollisionProperty::m_CollisionGroup`.
+    /// Accesses engine field `CCollisionProperty::m_CollisionGroup` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_collision_group` to handle errors.
     #[track_caller]
     pub fn collision_group(&self) -> u8 {
         crate::schema::expect_access(self.try_collision_group(), "CCollisionProperty::m_CollisionGroup")
     }
 
+    /// Reads `collision_group`, returning an error for an invalid object or incompatible schema.
     pub fn try_collision_group(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::COLLISION_GROUP;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `collision_group` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_collision_group` to handle errors.
     #[track_caller]
     pub fn set_collision_group(&self, value: u8) {
         crate::schema::expect_access(self.try_set_collision_group(value), "CCollisionProperty::m_CollisionGroup");
     }
 
+    /// Writes `collision_group` with network notification, returning access errors to the caller.
     pub fn try_set_collision_group(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::COLLISION_GROUP;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCollisionProperty::m_nEnablePhysics`.
+    /// Accesses engine field `CCollisionProperty::m_nEnablePhysics` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enable_physics` to handle errors.
     #[track_caller]
     pub fn enable_physics(&self) -> u8 {
         crate::schema::expect_access(self.try_enable_physics(), "CCollisionProperty::m_nEnablePhysics")
     }
 
+    /// Reads `enable_physics`, returning an error for an invalid object or incompatible schema.
     pub fn try_enable_physics(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_ENABLE_PHYSICS;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `enable_physics` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enable_physics` to handle errors.
     #[track_caller]
     pub fn set_enable_physics(&self, value: u8) {
         crate::schema::expect_access(self.try_set_enable_physics(value), "CCollisionProperty::m_nEnablePhysics");
     }
 
+    /// Writes `enable_physics` with network notification, returning access errors to the caller.
     pub fn try_set_enable_physics(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_ENABLE_PHYSICS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCollisionProperty::m_flBoundingRadius`.
+    /// Accesses engine field `CCollisionProperty::m_flBoundingRadius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bounding_radius` to handle errors.
     #[track_caller]
     pub fn bounding_radius(&self) -> f32 {
         crate::schema::expect_access(self.try_bounding_radius(), "CCollisionProperty::m_flBoundingRadius")
     }
 
+    /// Reads `bounding_radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_bounding_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BOUNDING_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `bounding_radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bounding_radius` to handle errors.
     #[track_caller]
     pub fn set_bounding_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_bounding_radius(value), "CCollisionProperty::m_flBoundingRadius");
     }
 
+    /// Writes `bounding_radius` with network notification, returning access errors to the caller.
     pub fn try_set_bounding_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BOUNDING_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCollisionProperty::m_vecSpecifiedSurroundingMins`.
+    /// Accesses engine field `CCollisionProperty::m_vecSpecifiedSurroundingMins` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_specified_surrounding_mins` to handle errors.
     #[track_caller]
     pub fn specified_surrounding_mins(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_specified_surrounding_mins(), "CCollisionProperty::m_vecSpecifiedSurroundingMins")
     }
 
+    /// Reads `specified_surrounding_mins`, returning an error for an invalid object or incompatible schema.
     pub fn try_specified_surrounding_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_SPECIFIED_SURROUNDING_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `specified_surrounding_mins` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_specified_surrounding_mins` to handle errors.
     #[track_caller]
     pub fn set_specified_surrounding_mins(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_specified_surrounding_mins(value), "CCollisionProperty::m_vecSpecifiedSurroundingMins");
     }
 
+    /// Writes `specified_surrounding_mins` with network notification, returning access errors to the caller.
     pub fn try_set_specified_surrounding_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_SPECIFIED_SURROUNDING_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCollisionProperty::m_vecSpecifiedSurroundingMaxs`.
+    /// Accesses engine field `CCollisionProperty::m_vecSpecifiedSurroundingMaxs` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_specified_surrounding_maxs` to handle errors.
     #[track_caller]
     pub fn specified_surrounding_maxs(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_specified_surrounding_maxs(), "CCollisionProperty::m_vecSpecifiedSurroundingMaxs")
     }
 
+    /// Reads `specified_surrounding_maxs`, returning an error for an invalid object or incompatible schema.
     pub fn try_specified_surrounding_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_SPECIFIED_SURROUNDING_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `specified_surrounding_maxs` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_specified_surrounding_maxs` to handle errors.
     #[track_caller]
     pub fn set_specified_surrounding_maxs(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_specified_surrounding_maxs(value), "CCollisionProperty::m_vecSpecifiedSurroundingMaxs");
     }
 
+    /// Writes `specified_surrounding_maxs` with network notification, returning access errors to the caller.
     pub fn try_set_specified_surrounding_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_SPECIFIED_SURROUNDING_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCollisionProperty::m_vecSurroundingMaxs`.
+    /// Accesses engine field `CCollisionProperty::m_vecSurroundingMaxs` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_surrounding_maxs` to handle errors.
     #[track_caller]
     pub fn surrounding_maxs(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_surrounding_maxs(), "CCollisionProperty::m_vecSurroundingMaxs")
     }
 
+    /// Reads `surrounding_maxs`, returning an error for an invalid object or incompatible schema.
     pub fn try_surrounding_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_SURROUNDING_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `surrounding_maxs` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_surrounding_maxs` to handle errors.
     #[track_caller]
     pub fn set_surrounding_maxs(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_surrounding_maxs(value), "CCollisionProperty::m_vecSurroundingMaxs");
     }
 
+    /// Writes `surrounding_maxs` with network notification, returning access errors to the caller.
     pub fn try_set_surrounding_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_SURROUNDING_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCollisionProperty::m_vecSurroundingMins`.
+    /// Accesses engine field `CCollisionProperty::m_vecSurroundingMins` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_surrounding_mins` to handle errors.
     #[track_caller]
     pub fn surrounding_mins(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_surrounding_mins(), "CCollisionProperty::m_vecSurroundingMins")
     }
 
+    /// Reads `surrounding_mins`, returning an error for an invalid object or incompatible schema.
     pub fn try_surrounding_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_SURROUNDING_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `surrounding_mins` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_surrounding_mins` to handle errors.
     #[track_caller]
     pub fn set_surrounding_mins(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_surrounding_mins(value), "CCollisionProperty::m_vecSurroundingMins");
     }
 
+    /// Writes `surrounding_mins` with network notification, returning access errors to the caller.
     pub fn try_set_surrounding_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_SURROUNDING_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCollisionProperty::m_vCapsuleCenter1`.
+    /// Accesses engine field `CCollisionProperty::m_vCapsuleCenter1` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_capsule_center1` to handle errors.
     #[track_caller]
     pub fn capsule_center1(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_capsule_center1(), "CCollisionProperty::m_vCapsuleCenter1")
     }
 
+    /// Reads `capsule_center1`, returning an error for an invalid object or incompatible schema.
     pub fn try_capsule_center1(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_CAPSULE_CENTER1;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `capsule_center1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_capsule_center1` to handle errors.
     #[track_caller]
     pub fn set_capsule_center1(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_capsule_center1(value), "CCollisionProperty::m_vCapsuleCenter1");
     }
 
+    /// Writes `capsule_center1` with network notification, returning access errors to the caller.
     pub fn try_set_capsule_center1(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_CAPSULE_CENTER1;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCollisionProperty::m_vCapsuleCenter2`.
+    /// Accesses engine field `CCollisionProperty::m_vCapsuleCenter2` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_capsule_center2` to handle errors.
     #[track_caller]
     pub fn capsule_center2(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_capsule_center2(), "CCollisionProperty::m_vCapsuleCenter2")
     }
 
+    /// Reads `capsule_center2`, returning an error for an invalid object or incompatible schema.
     pub fn try_capsule_center2(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_CAPSULE_CENTER2;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `capsule_center2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_capsule_center2` to handle errors.
     #[track_caller]
     pub fn set_capsule_center2(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_capsule_center2(value), "CCollisionProperty::m_vCapsuleCenter2");
     }
 
+    /// Writes `capsule_center2` with network notification, returning access errors to the caller.
     pub fn try_set_capsule_center2(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_CAPSULE_CENTER2;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCollisionProperty::m_flCapsuleRadius`.
+    /// Accesses engine field `CCollisionProperty::m_flCapsuleRadius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_capsule_radius` to handle errors.
     #[track_caller]
     pub fn capsule_radius(&self) -> f32 {
         crate::schema::expect_access(self.try_capsule_radius(), "CCollisionProperty::m_flCapsuleRadius")
     }
 
+    /// Reads `capsule_radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_capsule_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CAPSULE_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `capsule_radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_capsule_radius` to handle errors.
     #[track_caller]
     pub fn set_capsule_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_capsule_radius(value), "CCollisionProperty::m_flCapsuleRadius");
     }
 
+    /// Writes `capsule_radius` with network notification, returning access errors to the caller.
     pub fn try_set_capsule_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CAPSULE_RADIUS;
         self.object().set_float(field.class, field.field, value, true)

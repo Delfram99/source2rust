@@ -2,6 +2,34 @@
 use super::super::classes::CTankTrainAI as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CTankTrainAI`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPointEntity`](crate::schema::wrappers::CPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CTankTrainAI)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hTrain` | `CHandle< CFuncTrackTrain >` | [`train()`](Self::train) → `wrappers::CFuncTrackTrain` | [`set_train(i32)`](Self::set_train) (full handle) |
+/// | `m_hTargetEntity` | `CHandle< CBaseEntity >` | [`target_entity()`](Self::target_entity) → `wrappers::CBaseEntity` | [`set_target_entity(i32)`](Self::set_target_entity) (full handle) |
+/// | `m_soundPlaying` | `int32` | [`sound_playing()`](Self::sound_playing) → `i32` | [`set_sound_playing()`](Self::set_sound_playing) |
+/// | `m_startSoundName` | `CUtlSymbolLarge` | [`start_sound_name()`](Self::start_sound_name) → `String` | [`set_start_sound_name()`](Self::set_start_sound_name) |
+/// | `m_engineSoundName` | `CUtlSymbolLarge` | [`engine_sound_name()`](Self::engine_sound_name) → `String` | [`set_engine_sound_name()`](Self::set_engine_sound_name) |
+/// | `m_movementSoundName` | `CUtlSymbolLarge` | [`movement_sound_name()`](Self::movement_sound_name) → `String` | [`set_movement_sound_name()`](Self::set_movement_sound_name) |
+/// | `m_targetEntityName` | `CUtlSymbolLarge` | [`target_entity_name()`](Self::target_entity_name) → `String` | [`set_target_entity_name()`](Self::set_target_entity_name) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CTankTrainAI(pub(crate) super::CPointEntity);
 
@@ -15,160 +43,208 @@ impl CTankTrainAI {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CTankTrainAI")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CTankTrainAI::m_hTrain`.
+    /// Accesses engine field `CTankTrainAI::m_hTrain` (`CHandle< CFuncTrackTrain >`).
     pub fn train(&self) -> super::CFuncTrackTrain {
         let field = &fields::H_TRAIN;
         super::CFuncTrackTrain::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `train` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_train` to handle errors.
     #[track_caller]
     pub fn set_train(&self, value: i32) {
         crate::schema::expect_access(self.try_set_train(value), "CTankTrainAI::m_hTrain");
     }
 
+    /// Writes `train` with network notification, returning access errors to the caller.
     pub fn try_set_train(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TRAIN;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CTankTrainAI::m_hTargetEntity`.
+    /// Accesses engine field `CTankTrainAI::m_hTargetEntity` (`CHandle< CBaseEntity >`).
     pub fn target_entity(&self) -> super::CBaseEntity {
         let field = &fields::H_TARGET_ENTITY;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `target_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target_entity` to handle errors.
     #[track_caller]
     pub fn set_target_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_target_entity(value), "CTankTrainAI::m_hTargetEntity");
     }
 
+    /// Writes `target_entity` with network notification, returning access errors to the caller.
     pub fn try_set_target_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TARGET_ENTITY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CTankTrainAI::m_soundPlaying`.
+    /// Accesses engine field `CTankTrainAI::m_soundPlaying` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sound_playing` to handle errors.
     #[track_caller]
     pub fn sound_playing(&self) -> i32 {
         crate::schema::expect_access(self.try_sound_playing(), "CTankTrainAI::m_soundPlaying")
     }
 
+    /// Reads `sound_playing`, returning an error for an invalid object or incompatible schema.
     pub fn try_sound_playing(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SOUND_PLAYING;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `sound_playing` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sound_playing` to handle errors.
     #[track_caller]
     pub fn set_sound_playing(&self, value: i32) {
         crate::schema::expect_access(self.try_set_sound_playing(value), "CTankTrainAI::m_soundPlaying");
     }
 
+    /// Writes `sound_playing` with network notification, returning access errors to the caller.
     pub fn try_set_sound_playing(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SOUND_PLAYING;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CTankTrainAI::m_startSoundName`.
+    /// Accesses engine field `CTankTrainAI::m_startSoundName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_sound_name` to handle errors.
     #[track_caller]
     pub fn start_sound_name(&self) -> String {
         crate::schema::expect_access(self.try_start_sound_name(), "CTankTrainAI::m_startSoundName")
     }
 
+    /// Reads `start_sound_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_sound_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::START_SOUND_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `start_sound_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_sound_name` to handle errors.
     #[track_caller]
     pub fn set_start_sound_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_start_sound_name(value), "CTankTrainAI::m_startSoundName");
     }
 
+    /// Writes `start_sound_name` with network notification, returning access errors to the caller.
     pub fn try_set_start_sound_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::START_SOUND_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CTankTrainAI::m_engineSoundName`.
+    /// Accesses engine field `CTankTrainAI::m_engineSoundName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_engine_sound_name` to handle errors.
     #[track_caller]
     pub fn engine_sound_name(&self) -> String {
         crate::schema::expect_access(self.try_engine_sound_name(), "CTankTrainAI::m_engineSoundName")
     }
 
+    /// Reads `engine_sound_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_engine_sound_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ENGINE_SOUND_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `engine_sound_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_engine_sound_name` to handle errors.
     #[track_caller]
     pub fn set_engine_sound_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_engine_sound_name(value), "CTankTrainAI::m_engineSoundName");
     }
 
+    /// Writes `engine_sound_name` with network notification, returning access errors to the caller.
     pub fn try_set_engine_sound_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ENGINE_SOUND_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CTankTrainAI::m_movementSoundName`.
+    /// Accesses engine field `CTankTrainAI::m_movementSoundName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_movement_sound_name` to handle errors.
     #[track_caller]
     pub fn movement_sound_name(&self) -> String {
         crate::schema::expect_access(self.try_movement_sound_name(), "CTankTrainAI::m_movementSoundName")
     }
 
+    /// Reads `movement_sound_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_movement_sound_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::MOVEMENT_SOUND_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `movement_sound_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_movement_sound_name` to handle errors.
     #[track_caller]
     pub fn set_movement_sound_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_movement_sound_name(value), "CTankTrainAI::m_movementSoundName");
     }
 
+    /// Writes `movement_sound_name` with network notification, returning access errors to the caller.
     pub fn try_set_movement_sound_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::MOVEMENT_SOUND_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CTankTrainAI::m_targetEntityName`.
+    /// Accesses engine field `CTankTrainAI::m_targetEntityName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_target_entity_name` to handle errors.
     #[track_caller]
     pub fn target_entity_name(&self) -> String {
         crate::schema::expect_access(self.try_target_entity_name(), "CTankTrainAI::m_targetEntityName")
     }
 
+    /// Reads `target_entity_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_target_entity_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::TARGET_ENTITY_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `target_entity_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target_entity_name` to handle errors.
     #[track_caller]
     pub fn set_target_entity_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_target_entity_name(value), "CTankTrainAI::m_targetEntityName");
     }
 
+    /// Writes `target_entity_name` with network notification, returning access errors to the caller.
     pub fn try_set_target_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::TARGET_ENTITY_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
+    /// Views the same checked path as its `CPointEntity` base class.
     pub fn parent(&self) -> super::CPointEntity {
         self.0.clone()
     }

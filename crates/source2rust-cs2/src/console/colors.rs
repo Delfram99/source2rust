@@ -4,26 +4,47 @@ use std::borrow::Cow;
 pub struct ChatColor;
 
 impl ChatColor {
+    /// Chat control code for default.
     pub const DEFAULT: &str = "\x01";
+    /// Chat control code for white. Alias of `DEFAULT`.
     pub const WHITE: &str = Self::DEFAULT;
+    /// Chat control code for dark red.
     pub const DARK_RED: &str = "\x02";
+    /// Chat control code for light purple.
     pub const LIGHT_PURPLE: &str = "\x03";
+    /// Chat control code for green.
     pub const GREEN: &str = "\x04";
+    /// Chat control code for olive.
     pub const OLIVE: &str = "\x05";
+    /// Chat control code for lime.
     pub const LIME: &str = "\x06";
+    /// Chat control code for red.
     pub const RED: &str = "\x07";
+    /// Chat control code for grey.
     pub const GREY: &str = "\x08";
+    /// Chat control code for yellow.
     pub const YELLOW: &str = "\x09";
+    /// Chat control code for light yellow. Alias of `YELLOW`.
     pub const LIGHT_YELLOW: &str = Self::YELLOW;
+    /// Chat control code for silver.
     pub const SILVER: &str = "\x0A";
+    /// Chat control code for blue grey. Alias of `SILVER`.
     pub const BLUE_GREY: &str = Self::SILVER;
+    /// Chat control code for light blue.
     pub const LIGHT_BLUE: &str = "\x0B";
+    /// Chat control code for blue. Alias of `LIGHT_BLUE`.
     pub const BLUE: &str = Self::LIGHT_BLUE;
+    /// Chat control code for dark blue.
     pub const DARK_BLUE: &str = "\x0C";
+    /// Chat control code for purple.
     pub const PURPLE: &str = "\x0E";
+    /// Chat control code for magenta. Alias of `PURPLE`.
     pub const MAGENTA: &str = Self::PURPLE;
+    /// Chat control code for light red.
     pub const LIGHT_RED: &str = "\x0F";
+    /// Chat control code for gold.
     pub const GOLD: &str = "\x10";
+    /// Chat control code for orange. Alias of `GOLD`.
     pub const ORANGE: &str = Self::GOLD;
 
     /// Spectator: light purple; T: orange; CT: light blue; other: white.

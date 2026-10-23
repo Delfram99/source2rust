@@ -1,0 +1,69 @@
+---
+title: What is Source2Rust
+description: How the native module and Rust SDK fit together.
+icon: CircleHelp
+---
+
+Source2Rust is an experimental Metamod:Source plugin that connects Source 2 engine
+code in C++ to a Rust SDK through a thin C ABI. Rust plugins compile into native
+DLL or SO libraries.
+
+## Built for Rust developers
+
+It is a tool for Rust developers, not an attempt to replace existing plugin
+frameworks. The goal is to make native plugin development convenient while
+keeping Rust's type system, tooling and ecosystem available.
+
+- **Mostly safe Rust:** write most plugin code in safe Rust, with low-level
+  unsafe engine integration handled inside the framework.
+- **Panic handling:** generated callback boundaries catch and log unwinding Rust
+  panics before they cross the FFI boundary. Keep `panic = "unwind"` enabled;
+  this does not recover from native crashes or undo side effects. See the
+  [execution model](./first-plugin.mdx#execution-model) for details.
+- **Typed APIs:** use typed schema and event bindings through the Rust SDK.
+- **Less boilerplate:** register commands and listeners with macros, use SDK
+  wrappers for common tasks, and build with Cargo and Rust crates.
+
+Plugin development is focused exclusively on Rust. There are no plans to add
+other plugin languages, embedded virtual machines or scripting runtimes.
+
+## Project structure
+
+| Component | Responsibility |
+| --- | --- |
+| Native module and Rust core | Engine integration, plugin loading and shared services, built into one server module. |
+| Common SDK | Game-independent lifecycle, commands, configuration, translations and scheduling. |
+| CS2 SDK | Typed schema, events, players and gameplay APIs for Counter-Strike 2. |
+
+Plugins for CS2 use `source2rust_cs2::prelude::*`, which also exports the common
+SDK. Building a Rust plugin does not require the C++ SDK submodules.
+To build the server module itself, see [Build Source2Rust](./build.mdx).
+
+## Development and credits
+
+Counter-Strike 2 is currently supported. Use the native module, SDK and gamedata
+from the same revision while the project is under development.
+
+AI tools were used during development, and the code has undergone review, though
+those reviews have not been exhaustive.
+
+The C++ engine integration is based almost entirely on
+[CS2Fixes](https://github.com/Source2ZE/CS2Fixes). Many thanks to the CS2Fixes team
+and contributors for their work and for providing the foundation for this part
+of the project.
+
+The ideas behind command and listener macros, along with much of the SDK's focus
+on developer convenience, were inspired by
+[CounterStrikeSharp](https://github.com/roflmuffin/CounterStrikeSharp). Thanks to
+its team and contributors for those ideas and their work on the framework.
+
+## Choose your next step
+
+<Cards>
+  <Card title="Quick Start" href="/docs">
+    Install Source2Rust on your server and configure it.
+  </Card>
+  <Card title="Create a plugin" href="/docs/first-plugin">
+    Write a minimal plugin with a console command.
+  </Card>
+</Cards>

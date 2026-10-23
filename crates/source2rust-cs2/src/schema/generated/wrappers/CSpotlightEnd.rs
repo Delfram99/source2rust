@@ -2,6 +2,31 @@
 use super::super::classes::CSpotlightEnd as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CSpotlightEnd`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseModelEntity`](crate::schema::wrappers::CBaseModelEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CSpotlightEnd)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flLightScale` | `float32` | [`light_scale()`](Self::light_scale) → `f32` | [`set_light_scale()`](Self::set_light_scale) |
+/// | `m_Radius` | `float32` | [`radius()`](Self::radius) → `f32` | [`set_radius()`](Self::set_radius) |
+/// | `m_vSpotlightDir` | `Vector` | [`spotlight_dir()`](Self::spotlight_dir) → `Vector` | [`set_spotlight_dir()`](Self::set_spotlight_dir) |
+/// | `m_vSpotlightOrg` | `Vector` | [`spotlight_org()`](Self::spotlight_org) → `Vector` | [`set_spotlight_org()`](Self::set_spotlight_org) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CSpotlightEnd(pub(crate) super::CBaseModelEntity);
 
@@ -15,107 +40,140 @@ impl CSpotlightEnd {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CSpotlightEnd")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CSpotlightEnd::m_flLightScale`.
+    /// Accesses engine field `CSpotlightEnd::m_flLightScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_light_scale` to handle errors.
     #[track_caller]
     pub fn light_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_light_scale(), "CSpotlightEnd::m_flLightScale")
     }
 
+    /// Reads `light_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_light_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LIGHT_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `light_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_light_scale` to handle errors.
     #[track_caller]
     pub fn set_light_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_light_scale(value), "CSpotlightEnd::m_flLightScale");
     }
 
+    /// Writes `light_scale` with network notification, returning access errors to the caller.
     pub fn try_set_light_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LIGHT_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSpotlightEnd::m_Radius`.
+    /// Accesses engine field `CSpotlightEnd::m_Radius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_radius` to handle errors.
     #[track_caller]
     pub fn radius(&self) -> f32 {
         crate::schema::expect_access(self.try_radius(), "CSpotlightEnd::m_Radius")
     }
 
+    /// Reads `radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_radius` to handle errors.
     #[track_caller]
     pub fn set_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_radius(value), "CSpotlightEnd::m_Radius");
     }
 
+    /// Writes `radius` with network notification, returning access errors to the caller.
     pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSpotlightEnd::m_vSpotlightDir`.
+    /// Accesses engine field `CSpotlightEnd::m_vSpotlightDir` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spotlight_dir` to handle errors.
     #[track_caller]
     pub fn spotlight_dir(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_spotlight_dir(), "CSpotlightEnd::m_vSpotlightDir")
     }
 
+    /// Reads `spotlight_dir`, returning an error for an invalid object or incompatible schema.
     pub fn try_spotlight_dir(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_SPOTLIGHT_DIR;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `spotlight_dir` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spotlight_dir` to handle errors.
     #[track_caller]
     pub fn set_spotlight_dir(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_spotlight_dir(value), "CSpotlightEnd::m_vSpotlightDir");
     }
 
+    /// Writes `spotlight_dir` with network notification, returning access errors to the caller.
     pub fn try_set_spotlight_dir(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_SPOTLIGHT_DIR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSpotlightEnd::m_vSpotlightOrg`.
+    /// Accesses engine field `CSpotlightEnd::m_vSpotlightOrg` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spotlight_org` to handle errors.
     #[track_caller]
     pub fn spotlight_org(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_spotlight_org(), "CSpotlightEnd::m_vSpotlightOrg")
     }
 
+    /// Reads `spotlight_org`, returning an error for an invalid object or incompatible schema.
     pub fn try_spotlight_org(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_SPOTLIGHT_ORG;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `spotlight_org` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spotlight_org` to handle errors.
     #[track_caller]
     pub fn set_spotlight_org(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_spotlight_org(value), "CSpotlightEnd::m_vSpotlightOrg");
     }
 
+    /// Writes `spotlight_org` with network notification, returning access errors to the caller.
     pub fn try_set_spotlight_org(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_SPOTLIGHT_ORG;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseModelEntity` base class.
     pub fn parent(&self) -> super::CBaseModelEntity {
         self.0.clone()
     }

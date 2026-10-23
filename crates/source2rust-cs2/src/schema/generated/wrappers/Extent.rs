@@ -2,6 +2,25 @@
 use super::super::classes::Extent as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `Extent`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::Extent)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `lo` | `Vector` | [`lo()`](Self::lo) → `Vector` | [`set_lo()`](Self::set_lo) |
+/// | `hi` | `Vector` | [`hi()`](Self::hi) → `Vector` | [`set_hi()`](Self::set_hi) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Extent(pub(crate) SchemaObject);
 
@@ -15,55 +34,72 @@ impl Extent {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"Extent")
     }
 
-    /// `Extent::lo`.
+    /// Accesses engine field `Extent::lo` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_lo` to handle errors.
     #[track_caller]
     pub fn lo(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_lo(), "Extent::lo")
     }
 
+    /// Reads `lo`, returning an error for an invalid object or incompatible schema.
     pub fn try_lo(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::LO;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `lo` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_lo` to handle errors.
     #[track_caller]
     pub fn set_lo(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_lo(value), "Extent::lo");
     }
 
+    /// Writes `lo` with network notification, returning access errors to the caller.
     pub fn try_set_lo(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::LO;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `Extent::hi`.
+    /// Accesses engine field `Extent::hi` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hi` to handle errors.
     #[track_caller]
     pub fn hi(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_hi(), "Extent::hi")
     }
 
+    /// Reads `hi`, returning an error for an invalid object or incompatible schema.
     pub fn try_hi(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::HI;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `hi` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hi` to handle errors.
     #[track_caller]
     pub fn set_hi(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_hi(value), "Extent::hi");
     }
 
+    /// Writes `hi` with network notification, returning access errors to the caller.
     pub fn try_set_hi(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::HI;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))

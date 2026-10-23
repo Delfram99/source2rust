@@ -2,6 +2,34 @@
 use super::super::classes::CLogicRelay as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CLogicRelay`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CLogicRelay)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_OnSpawn` | `CEntityIOOutput` | [`on_spawn()`](Self::on_spawn) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnTrigger` | `CEntityIOOutput` | [`on_trigger()`](Self::on_trigger) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_bDisabled` | `bool` | [`disabled()`](Self::disabled) → `bool` | [`set_disabled()`](Self::set_disabled) |
+/// | `m_bWaitForRefire` | `bool` | [`wait_for_refire()`](Self::wait_for_refire) → `bool` | [`set_wait_for_refire()`](Self::set_wait_for_refire) |
+/// | `m_bTriggerOnce` | `bool` | [`trigger_once()`](Self::trigger_once) → `bool` | [`set_trigger_once()`](Self::set_trigger_once) |
+/// | `m_bFastRetrigger` | `bool` | [`fast_retrigger()`](Self::fast_retrigger) → `bool` | [`set_fast_retrigger()`](Self::set_fast_retrigger) |
+/// | `m_bPassthoughCaller` | `bool` | [`passthough_caller()`](Self::passthough_caller) → `bool` | [`set_passthough_caller()`](Self::set_passthough_caller) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CLogicRelay(pub(crate) super::CLogicalEntity);
 
@@ -15,140 +43,180 @@ impl CLogicRelay {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CLogicRelay")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CLogicRelay::m_OnSpawn`.
+    /// Accesses engine field `CLogicRelay::m_OnSpawn` (`CEntityIOOutput`).
     pub fn on_spawn(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_SPAWN;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicRelay::m_OnTrigger`.
+    /// Accesses engine field `CLogicRelay::m_OnTrigger` (`CEntityIOOutput`).
     pub fn on_trigger(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_TRIGGER;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicRelay::m_bDisabled`.
+    /// Accesses engine field `CLogicRelay::m_bDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disabled` to handle errors.
     #[track_caller]
     pub fn disabled(&self) -> bool {
         crate::schema::expect_access(self.try_disabled(), "CLogicRelay::m_bDisabled")
     }
 
+    /// Reads `disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disabled` to handle errors.
     #[track_caller]
     pub fn set_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_disabled(value), "CLogicRelay::m_bDisabled");
     }
 
+    /// Writes `disabled` with network notification, returning access errors to the caller.
     pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CLogicRelay::m_bWaitForRefire`.
+    /// Accesses engine field `CLogicRelay::m_bWaitForRefire` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_wait_for_refire` to handle errors.
     #[track_caller]
     pub fn wait_for_refire(&self) -> bool {
         crate::schema::expect_access(self.try_wait_for_refire(), "CLogicRelay::m_bWaitForRefire")
     }
 
+    /// Reads `wait_for_refire`, returning an error for an invalid object or incompatible schema.
     pub fn try_wait_for_refire(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_WAIT_FOR_REFIRE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `wait_for_refire` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_wait_for_refire` to handle errors.
     #[track_caller]
     pub fn set_wait_for_refire(&self, value: bool) {
         crate::schema::expect_access(self.try_set_wait_for_refire(value), "CLogicRelay::m_bWaitForRefire");
     }
 
+    /// Writes `wait_for_refire` with network notification, returning access errors to the caller.
     pub fn try_set_wait_for_refire(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_WAIT_FOR_REFIRE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CLogicRelay::m_bTriggerOnce`.
+    /// Accesses engine field `CLogicRelay::m_bTriggerOnce` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_trigger_once` to handle errors.
     #[track_caller]
     pub fn trigger_once(&self) -> bool {
         crate::schema::expect_access(self.try_trigger_once(), "CLogicRelay::m_bTriggerOnce")
     }
 
+    /// Reads `trigger_once`, returning an error for an invalid object or incompatible schema.
     pub fn try_trigger_once(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TRIGGER_ONCE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `trigger_once` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_trigger_once` to handle errors.
     #[track_caller]
     pub fn set_trigger_once(&self, value: bool) {
         crate::schema::expect_access(self.try_set_trigger_once(value), "CLogicRelay::m_bTriggerOnce");
     }
 
+    /// Writes `trigger_once` with network notification, returning access errors to the caller.
     pub fn try_set_trigger_once(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TRIGGER_ONCE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CLogicRelay::m_bFastRetrigger`.
+    /// Accesses engine field `CLogicRelay::m_bFastRetrigger` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fast_retrigger` to handle errors.
     #[track_caller]
     pub fn fast_retrigger(&self) -> bool {
         crate::schema::expect_access(self.try_fast_retrigger(), "CLogicRelay::m_bFastRetrigger")
     }
 
+    /// Reads `fast_retrigger`, returning an error for an invalid object or incompatible schema.
     pub fn try_fast_retrigger(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FAST_RETRIGGER;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `fast_retrigger` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fast_retrigger` to handle errors.
     #[track_caller]
     pub fn set_fast_retrigger(&self, value: bool) {
         crate::schema::expect_access(self.try_set_fast_retrigger(value), "CLogicRelay::m_bFastRetrigger");
     }
 
+    /// Writes `fast_retrigger` with network notification, returning access errors to the caller.
     pub fn try_set_fast_retrigger(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FAST_RETRIGGER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CLogicRelay::m_bPassthoughCaller`.
+    /// Accesses engine field `CLogicRelay::m_bPassthoughCaller` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_passthough_caller` to handle errors.
     #[track_caller]
     pub fn passthough_caller(&self) -> bool {
         crate::schema::expect_access(self.try_passthough_caller(), "CLogicRelay::m_bPassthoughCaller")
     }
 
+    /// Reads `passthough_caller`, returning an error for an invalid object or incompatible schema.
     pub fn try_passthough_caller(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PASSTHOUGH_CALLER;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `passthough_caller` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_passthough_caller` to handle errors.
     #[track_caller]
     pub fn set_passthough_caller(&self, value: bool) {
         crate::schema::expect_access(self.try_set_passthough_caller(value), "CLogicRelay::m_bPassthoughCaller");
     }
 
+    /// Writes `passthough_caller` with network notification, returning access errors to the caller.
     pub fn try_set_passthough_caller(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PASSTHOUGH_CALLER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

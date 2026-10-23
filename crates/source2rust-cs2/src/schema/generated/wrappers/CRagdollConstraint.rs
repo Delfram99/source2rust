@@ -2,6 +2,36 @@
 use super::super::classes::CRagdollConstraint as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CRagdollConstraint`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPhysConstraint`](crate::schema::wrappers::CPhysConstraint). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CRagdollConstraint)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_xmin` | `float32` | [`xmin()`](Self::xmin) → `f32` | [`set_xmin()`](Self::set_xmin) |
+/// | `m_xmax` | `float32` | [`xmax()`](Self::xmax) → `f32` | [`set_xmax()`](Self::set_xmax) |
+/// | `m_ymin` | `float32` | [`ymin()`](Self::ymin) → `f32` | [`set_ymin()`](Self::set_ymin) |
+/// | `m_ymax` | `float32` | [`ymax()`](Self::ymax) → `f32` | [`set_ymax()`](Self::set_ymax) |
+/// | `m_zmin` | `float32` | [`zmin()`](Self::zmin) → `f32` | [`set_zmin()`](Self::set_zmin) |
+/// | `m_zmax` | `float32` | [`zmax()`](Self::zmax) → `f32` | [`set_zmax()`](Self::set_zmax) |
+/// | `m_xfriction` | `float32` | [`xfriction()`](Self::xfriction) → `f32` | [`set_xfriction()`](Self::set_xfriction) |
+/// | `m_yfriction` | `float32` | [`yfriction()`](Self::yfriction) → `f32` | [`set_yfriction()`](Self::set_yfriction) |
+/// | `m_zfriction` | `float32` | [`zfriction()`](Self::zfriction) → `f32` | [`set_zfriction()`](Self::set_zfriction) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CRagdollConstraint(pub(crate) super::CPhysConstraint);
 
@@ -15,212 +45,280 @@ impl CRagdollConstraint {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CRagdollConstraint")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CRagdollConstraint::m_xmin`.
+    /// Accesses engine field `CRagdollConstraint::m_xmin` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_xmin` to handle errors.
     #[track_caller]
     pub fn xmin(&self) -> f32 {
         crate::schema::expect_access(self.try_xmin(), "CRagdollConstraint::m_xmin")
     }
 
+    /// Reads `xmin`, returning an error for an invalid object or incompatible schema.
     pub fn try_xmin(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::XMIN;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `xmin` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_xmin` to handle errors.
     #[track_caller]
     pub fn set_xmin(&self, value: f32) {
         crate::schema::expect_access(self.try_set_xmin(value), "CRagdollConstraint::m_xmin");
     }
 
+    /// Writes `xmin` with network notification, returning access errors to the caller.
     pub fn try_set_xmin(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::XMIN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CRagdollConstraint::m_xmax`.
+    /// Accesses engine field `CRagdollConstraint::m_xmax` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_xmax` to handle errors.
     #[track_caller]
     pub fn xmax(&self) -> f32 {
         crate::schema::expect_access(self.try_xmax(), "CRagdollConstraint::m_xmax")
     }
 
+    /// Reads `xmax`, returning an error for an invalid object or incompatible schema.
     pub fn try_xmax(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::XMAX;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `xmax` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_xmax` to handle errors.
     #[track_caller]
     pub fn set_xmax(&self, value: f32) {
         crate::schema::expect_access(self.try_set_xmax(value), "CRagdollConstraint::m_xmax");
     }
 
+    /// Writes `xmax` with network notification, returning access errors to the caller.
     pub fn try_set_xmax(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::XMAX;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CRagdollConstraint::m_ymin`.
+    /// Accesses engine field `CRagdollConstraint::m_ymin` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ymin` to handle errors.
     #[track_caller]
     pub fn ymin(&self) -> f32 {
         crate::schema::expect_access(self.try_ymin(), "CRagdollConstraint::m_ymin")
     }
 
+    /// Reads `ymin`, returning an error for an invalid object or incompatible schema.
     pub fn try_ymin(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::YMIN;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `ymin` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ymin` to handle errors.
     #[track_caller]
     pub fn set_ymin(&self, value: f32) {
         crate::schema::expect_access(self.try_set_ymin(value), "CRagdollConstraint::m_ymin");
     }
 
+    /// Writes `ymin` with network notification, returning access errors to the caller.
     pub fn try_set_ymin(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::YMIN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CRagdollConstraint::m_ymax`.
+    /// Accesses engine field `CRagdollConstraint::m_ymax` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ymax` to handle errors.
     #[track_caller]
     pub fn ymax(&self) -> f32 {
         crate::schema::expect_access(self.try_ymax(), "CRagdollConstraint::m_ymax")
     }
 
+    /// Reads `ymax`, returning an error for an invalid object or incompatible schema.
     pub fn try_ymax(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::YMAX;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `ymax` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ymax` to handle errors.
     #[track_caller]
     pub fn set_ymax(&self, value: f32) {
         crate::schema::expect_access(self.try_set_ymax(value), "CRagdollConstraint::m_ymax");
     }
 
+    /// Writes `ymax` with network notification, returning access errors to the caller.
     pub fn try_set_ymax(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::YMAX;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CRagdollConstraint::m_zmin`.
+    /// Accesses engine field `CRagdollConstraint::m_zmin` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_zmin` to handle errors.
     #[track_caller]
     pub fn zmin(&self) -> f32 {
         crate::schema::expect_access(self.try_zmin(), "CRagdollConstraint::m_zmin")
     }
 
+    /// Reads `zmin`, returning an error for an invalid object or incompatible schema.
     pub fn try_zmin(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ZMIN;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `zmin` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_zmin` to handle errors.
     #[track_caller]
     pub fn set_zmin(&self, value: f32) {
         crate::schema::expect_access(self.try_set_zmin(value), "CRagdollConstraint::m_zmin");
     }
 
+    /// Writes `zmin` with network notification, returning access errors to the caller.
     pub fn try_set_zmin(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ZMIN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CRagdollConstraint::m_zmax`.
+    /// Accesses engine field `CRagdollConstraint::m_zmax` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_zmax` to handle errors.
     #[track_caller]
     pub fn zmax(&self) -> f32 {
         crate::schema::expect_access(self.try_zmax(), "CRagdollConstraint::m_zmax")
     }
 
+    /// Reads `zmax`, returning an error for an invalid object or incompatible schema.
     pub fn try_zmax(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ZMAX;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `zmax` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_zmax` to handle errors.
     #[track_caller]
     pub fn set_zmax(&self, value: f32) {
         crate::schema::expect_access(self.try_set_zmax(value), "CRagdollConstraint::m_zmax");
     }
 
+    /// Writes `zmax` with network notification, returning access errors to the caller.
     pub fn try_set_zmax(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ZMAX;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CRagdollConstraint::m_xfriction`.
+    /// Accesses engine field `CRagdollConstraint::m_xfriction` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_xfriction` to handle errors.
     #[track_caller]
     pub fn xfriction(&self) -> f32 {
         crate::schema::expect_access(self.try_xfriction(), "CRagdollConstraint::m_xfriction")
     }
 
+    /// Reads `xfriction`, returning an error for an invalid object or incompatible schema.
     pub fn try_xfriction(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::XFRICTION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `xfriction` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_xfriction` to handle errors.
     #[track_caller]
     pub fn set_xfriction(&self, value: f32) {
         crate::schema::expect_access(self.try_set_xfriction(value), "CRagdollConstraint::m_xfriction");
     }
 
+    /// Writes `xfriction` with network notification, returning access errors to the caller.
     pub fn try_set_xfriction(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::XFRICTION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CRagdollConstraint::m_yfriction`.
+    /// Accesses engine field `CRagdollConstraint::m_yfriction` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_yfriction` to handle errors.
     #[track_caller]
     pub fn yfriction(&self) -> f32 {
         crate::schema::expect_access(self.try_yfriction(), "CRagdollConstraint::m_yfriction")
     }
 
+    /// Reads `yfriction`, returning an error for an invalid object or incompatible schema.
     pub fn try_yfriction(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::YFRICTION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `yfriction` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_yfriction` to handle errors.
     #[track_caller]
     pub fn set_yfriction(&self, value: f32) {
         crate::schema::expect_access(self.try_set_yfriction(value), "CRagdollConstraint::m_yfriction");
     }
 
+    /// Writes `yfriction` with network notification, returning access errors to the caller.
     pub fn try_set_yfriction(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::YFRICTION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CRagdollConstraint::m_zfriction`.
+    /// Accesses engine field `CRagdollConstraint::m_zfriction` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_zfriction` to handle errors.
     #[track_caller]
     pub fn zfriction(&self) -> f32 {
         crate::schema::expect_access(self.try_zfriction(), "CRagdollConstraint::m_zfriction")
     }
 
+    /// Reads `zfriction`, returning an error for an invalid object or incompatible schema.
     pub fn try_zfriction(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ZFRICTION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `zfriction` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_zfriction` to handle errors.
     #[track_caller]
     pub fn set_zfriction(&self, value: f32) {
         crate::schema::expect_access(self.try_set_zfriction(value), "CRagdollConstraint::m_zfriction");
     }
 
+    /// Writes `zfriction` with network notification, returning access errors to the caller.
     pub fn try_set_zfriction(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ZFRICTION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CPhysConstraint` base class.
     pub fn parent(&self) -> super::CPhysConstraint {
         self.0.clone()
     }

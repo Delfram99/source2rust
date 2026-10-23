@@ -63,13 +63,20 @@ Building a Rust plugin does not require the C++ SDK submodules.
 
 ## API guide
 
-- `schema::wrappers` and `players`: typed entities and player controllers.
-- `events`, `listeners`, `commands`: callback registration and target selection.
-- `entities`, `trace`, `nav_mesh`: engine operations and spatial queries.
-- `console`, `translations`, `menu`, `custom_hud`: presentation and localization.
-- `configs`, `gamedata`, `convars`: configuration and engine metadata.
-- `timers`, `tasks`, `engine`: scheduling and game-thread callbacks.
-- `admin`, `interfaces`: access checks and contracts between plugins.
+| Task | Modules |
+| --- | --- |
+| Browse classes and read or write typed entity fields | [`schema::wrappers`], [`schema`], [`players`] |
+| Browse engine enums and their named values | [`schema::enums`] |
+| Handle game events and engine lifecycle callbacks | `events`, `listeners` |
+| Register commands, parse targets and check permissions | `commands`, `commands::targeting`, `admin` |
+| Create entities and apply engine operations | `entities`, `builders`, `entity_keyvalues` |
+| Handle entity outputs or protobuf messages | `entity_outputs`, `user_messages` |
+| Work with geometry, collision and navigation | `math`, `trace`, `nav_mesh` |
+| Send text and build player interfaces | `console`, `translations`, `menu`, `custom_hud` |
+| Load settings and engine metadata | `configs`, `gamedata`, `convars`, `keyvalues` |
+| Schedule work or return from a background task | `timers`, `tasks`, `engine` |
+| Share a service between plugins | `interfaces` |
+| Import the usual plugin types and macros | `prelude` |
 
 Each module contains further API documentation and examples. Generated schema is
 included in the package; users do not run the schema generator to build plugins.
@@ -84,8 +91,9 @@ Supported targets are `x86_64-pc-windows-msvc` and `x86_64-unknown-linux-gnu`.
 The current minimum supported Rust version is 1.99.1.
 
 Host operations belong on the game thread, in plugin callbacks. Use `tasks::run`
-for background I/O and `engine::next_frame` or `engine::next_world_update` to return
-to the game thread before calling the engine. Do not keep raw engine pointers
+for background I/O. Inside those tasks, await `engine::next_frame_async` or
+`engine::next_world_update_async` to run a closure on the game thread. The task
+then resumes on its background executor. Do not keep raw engine pointers
 across frames or map changes.
 
 SDK operations generally return values directly. An API failure can panic;

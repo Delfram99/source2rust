@@ -2,6 +2,28 @@
 use super::super::classes::CSoundEventPathCornerEntity as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CSoundEventPathCornerEntity`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CSoundEventMultiPointEntity`](crate::schema::wrappers::CSoundEventMultiPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CSoundEventPathCornerEntity)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iszPathCorner` | `CUtlSymbolLarge` | [`path_corner()`](Self::path_corner) → `String` | [`set_path_corner()`](Self::set_path_corner) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CSoundEventPathCornerEntity(pub(crate) super::CSoundEventMultiPointEntity);
 
@@ -15,44 +37,56 @@ impl CSoundEventPathCornerEntity {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CSoundEventPathCornerEntity")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CSoundEventPathCornerEntity::m_iszPathCorner`.
+    /// Accesses engine field `CSoundEventPathCornerEntity::m_iszPathCorner` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_path_corner` to handle errors.
     #[track_caller]
     pub fn path_corner(&self) -> String {
         crate::schema::expect_access(self.try_path_corner(), "CSoundEventPathCornerEntity::m_iszPathCorner")
     }
 
+    /// Reads `path_corner`, returning an error for an invalid object or incompatible schema.
     pub fn try_path_corner(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_PATH_CORNER;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `path_corner` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_path_corner` to handle errors.
     #[track_caller]
     pub fn set_path_corner(&self, value: &str) {
         crate::schema::expect_access(self.try_set_path_corner(value), "CSoundEventPathCornerEntity::m_iszPathCorner");
     }
 
+    /// Writes `path_corner` with network notification, returning access errors to the caller.
     pub fn try_set_path_corner(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_PATH_CORNER;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
+    /// Views the same checked path as its `CSoundEventMultiPointEntity` base class.
     pub fn parent(&self) -> super::CSoundEventMultiPointEntity {
         self.0.clone()
     }

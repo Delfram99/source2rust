@@ -2,6 +2,32 @@
 use super::super::classes::CRenderComponent as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CRenderComponent`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CEntityComponent`](crate::schema::wrappers::CEntityComponent). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CRenderComponent)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `__m_pChainEntity` | `CNetworkVarChainer` | [`__m_p_chain_entity()`](Self::__m_p_chain_entity) → `wrappers::CNetworkVarChainer` | Through the returned object |
+/// | `m_bIsRenderingWithViewModels` | `bool` | [`is_rendering_with_view_models()`](Self::is_rendering_with_view_models) → `bool` | [`set_is_rendering_with_view_models()`](Self::set_is_rendering_with_view_models) |
+/// | `m_nSplitscreenFlags` | `uint32` | [`splitscreen_flags()`](Self::splitscreen_flags) → `u32` | [`set_splitscreen_flags()`](Self::set_splitscreen_flags) |
+/// | `m_bEnableRendering` | `bool` | [`enable_rendering()`](Self::enable_rendering) → `bool` | [`set_enable_rendering()`](Self::set_enable_rendering) |
+/// | `m_bInterpolationReadyToDraw` | `bool` | [`interpolation_ready_to_draw()`](Self::interpolation_ready_to_draw) → `bool` | [`set_interpolation_ready_to_draw()`](Self::set_interpolation_ready_to_draw) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CRenderComponent(pub(crate) super::CEntityComponent);
 
@@ -15,108 +41,140 @@ impl CRenderComponent {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CRenderComponent")
     }
 
-    /// `CRenderComponent::__m_pChainEntity`.
+    /// Accesses engine field `CRenderComponent::__m_pChainEntity` (`CNetworkVarChainer`).
     pub fn __m_p_chain_entity(&self) -> super::CNetworkVarChainer {
         let field = &fields::__M_P_CHAIN_ENTITY;
         super::CNetworkVarChainer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CRenderComponent::m_bIsRenderingWithViewModels`.
+    /// Accesses engine field `CRenderComponent::m_bIsRenderingWithViewModels` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_rendering_with_view_models` to handle errors.
     #[track_caller]
     pub fn is_rendering_with_view_models(&self) -> bool {
         crate::schema::expect_access(self.try_is_rendering_with_view_models(), "CRenderComponent::m_bIsRenderingWithViewModels")
     }
 
+    /// Reads `is_rendering_with_view_models`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_rendering_with_view_models(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_RENDERING_WITH_VIEW_MODELS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_rendering_with_view_models` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_rendering_with_view_models` to handle errors.
     #[track_caller]
     pub fn set_is_rendering_with_view_models(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_rendering_with_view_models(value), "CRenderComponent::m_bIsRenderingWithViewModels");
     }
 
+    /// Writes `is_rendering_with_view_models` with network notification, returning access errors to the caller.
     pub fn try_set_is_rendering_with_view_models(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_RENDERING_WITH_VIEW_MODELS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CRenderComponent::m_nSplitscreenFlags`.
+    /// Accesses engine field `CRenderComponent::m_nSplitscreenFlags` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_splitscreen_flags` to handle errors.
     #[track_caller]
     pub fn splitscreen_flags(&self) -> u32 {
         crate::schema::expect_access(self.try_splitscreen_flags(), "CRenderComponent::m_nSplitscreenFlags")
     }
 
+    /// Reads `splitscreen_flags`, returning an error for an invalid object or incompatible schema.
     pub fn try_splitscreen_flags(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_SPLITSCREEN_FLAGS;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `splitscreen_flags` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_splitscreen_flags` to handle errors.
     #[track_caller]
     pub fn set_splitscreen_flags(&self, value: u32) {
         crate::schema::expect_access(self.try_set_splitscreen_flags(value), "CRenderComponent::m_nSplitscreenFlags");
     }
 
+    /// Writes `splitscreen_flags` with network notification, returning access errors to the caller.
     pub fn try_set_splitscreen_flags(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SPLITSCREEN_FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CRenderComponent::m_bEnableRendering`.
+    /// Accesses engine field `CRenderComponent::m_bEnableRendering` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enable_rendering` to handle errors.
     #[track_caller]
     pub fn enable_rendering(&self) -> bool {
         crate::schema::expect_access(self.try_enable_rendering(), "CRenderComponent::m_bEnableRendering")
     }
 
+    /// Reads `enable_rendering`, returning an error for an invalid object or incompatible schema.
     pub fn try_enable_rendering(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLE_RENDERING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enable_rendering` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enable_rendering` to handle errors.
     #[track_caller]
     pub fn set_enable_rendering(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enable_rendering(value), "CRenderComponent::m_bEnableRendering");
     }
 
+    /// Writes `enable_rendering` with network notification, returning access errors to the caller.
     pub fn try_set_enable_rendering(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLE_RENDERING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CRenderComponent::m_bInterpolationReadyToDraw`.
+    /// Accesses engine field `CRenderComponent::m_bInterpolationReadyToDraw` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_interpolation_ready_to_draw` to handle errors.
     #[track_caller]
     pub fn interpolation_ready_to_draw(&self) -> bool {
         crate::schema::expect_access(self.try_interpolation_ready_to_draw(), "CRenderComponent::m_bInterpolationReadyToDraw")
     }
 
+    /// Reads `interpolation_ready_to_draw`, returning an error for an invalid object or incompatible schema.
     pub fn try_interpolation_ready_to_draw(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_INTERPOLATION_READY_TO_DRAW;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `interpolation_ready_to_draw` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_interpolation_ready_to_draw` to handle errors.
     #[track_caller]
     pub fn set_interpolation_ready_to_draw(&self, value: bool) {
         crate::schema::expect_access(self.try_set_interpolation_ready_to_draw(value), "CRenderComponent::m_bInterpolationReadyToDraw");
     }
 
+    /// Writes `interpolation_ready_to_draw` with network notification, returning access errors to the caller.
     pub fn try_set_interpolation_ready_to_draw(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_INTERPOLATION_READY_TO_DRAW;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CEntityComponent` base class.
     pub fn parent(&self) -> super::CEntityComponent {
         self.0.clone()
     }

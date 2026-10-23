@@ -1,9 +1,18 @@
-//! Protobuf user messages. New messages are reliable and start with no recipients.
-//! `send()` consumes the message; dropping it without sending frees it.
-//! Pre hooks may edit or block messages. Post hooks observe messages after engine dispatch;
-//! this is not an acknowledgement from the client. Post mutations fail.
-//! Nested field paths use `origin.x` or `items[0].name`.
-//! Hooks use numeric message IDs and can be registered during plugin load.
+//! CS2 protobuf user messages: sending, interception and field reflection.
+//!
+//! # Choose a message and its fields
+//!
+//! [`EBaseUserMessages`] lists base message IDs; [`ECstrike15UserMessages`] lists
+//! CS2-specific IDs. Open either type to browse its associated constants.
+//! These IDs select protobuf messages, not the typed game events in [`crate::events`].
+//! Payloads are accessed by field name, with types defined by the game's protobufs.
+//! See the [shared field-access reference](source2rust_sdk::user_messages#field-access)
+//! for the supported types, nested paths and repeated-field rules.
+//!
+//! # Send a message
+//!
+//! New messages are reliable and start with no recipients. Add recipients explicitly.
+//! [`OwnedUserMessage::send`] consumes the message; dropping it unsent frees it.
 //!
 //! ```no_run
 //! use source2rust_cs2::prelude::*;
@@ -14,15 +23,29 @@
 //! message.send();
 //! ```
 //!
+//! # Intercept a message
+//!
+//! Hooks register on plugin load; `Post` is the default. `Pre` hooks may edit or
+//! block dispatch. `Handled` blocks sending but continues later Pre handlers;
+//! `Stop` also stops those handlers. Setters apply immediately; `Changed` signals
+//! an edit. Post hooks observe after dispatch, cannot mutate the message, and
+//! cannot confirm that a client received it. Borrowed data is callback-scoped.
+//!
 //! ```no_run
 //! use source2rust_cs2::prelude::*;
 //!
 //! #[user_message_handler(EBaseUserMessages::UM_TextMsg, pre)]
 //! fn on_text(message: UserMessage<'_>) -> Action {
-//!     message.set_repeated_string("param", 0, "Modified text");
-//!     Action::Changed
+//!     if message.repeated_count("param") > 0 {
+//!         message.set_repeated_string("param", 0, "Modified text");
+//!         Action::Changed
+//!     } else {
+//!         Action::Continue
+//!     }
 //! }
 //! ```
+//!
+//! # Names and manual registration
 //!
 //! Use `EBaseUserMessages` for base messages or `ECstrike15UserMessages` for CS-specific messages.
 //! Both are available in the prelude. Hooks also accept string literals (`"TextMsg"`), integer IDs and constants.
@@ -37,6 +60,25 @@
 //! #[user_message_handler(124, pre)]
 //! fn on_text_pre(_message: UserMessage<'_>) {}
 //! ```
+//!
+//! For a conditional hook, use [`crate::register_user_message`] and keep its handle:
+//!
+//! ```no_run
+//! use source2rust_cs2::prelude::*;
+//!
+//! fn observe(message: UserMessage<'_>) {
+//!     info!("Message {}: recipients {:#x}", message.name(), message.recipients());
+//! }
+//!
+//! fn register_temporarily() {
+//!     let hook = register_user_message!("TextMsg", post, observe);
+//!     // Retain the handle in plugin state if it should remain registered.
+//!     hook.unregister();
+//! }
+//! ```
+//!
+//! Dropping the handle leaves the hook registered. Plugin unload removes it.
+//! Do not also annotate the same handler for automatic registration.
 
 pub use crate::schema::enums::{EBaseUserMessages, ECstrike15UserMessages};
 pub use source2rust_sdk::user_messages::*;

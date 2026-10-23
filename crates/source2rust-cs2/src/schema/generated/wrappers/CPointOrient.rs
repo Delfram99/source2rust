@@ -2,6 +2,34 @@
 use super::super::classes::CPointOrient as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPointOrient`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPointOrient)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iszSpawnTargetName` | `CUtlSymbolLarge` | [`spawn_target_name()`](Self::spawn_target_name) → `String` | [`set_spawn_target_name()`](Self::set_spawn_target_name) |
+/// | `m_hTarget` | `CHandle< CBaseEntity >` | [`target()`](Self::target) → `wrappers::CBaseEntity` | [`set_target(i32)`](Self::set_target) (full handle) |
+/// | `m_bActive` | `bool` | [`active()`](Self::active) → `bool` | [`set_active()`](Self::set_active) |
+/// | `m_nGoalDirection` | `PointOrientGoalDirectionType_t` | [`goal_direction()`](Self::goal_direction) → `enums::PointOrientGoalDirectionType_t` | [`set_goal_direction()`](Self::set_goal_direction) |
+/// | `m_nConstraint` | `PointOrientConstraint_t` | [`constraint()`](Self::constraint) → `enums::PointOrientConstraint_t` | [`set_constraint()`](Self::set_constraint) |
+/// | `m_flMaxTurnRate` | `float32` | [`max_turn_rate()`](Self::max_turn_rate) → `f32` | [`set_max_turn_rate()`](Self::set_max_turn_rate) |
+/// | `m_flLastGameTime` | `float32` | [`last_game_time()`](Self::last_game_time) → `f32` | [`set_last_game_time()`](Self::set_last_game_time) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPointOrient(pub(crate) super::CBaseEntity);
 
@@ -15,165 +43,216 @@ impl CPointOrient {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPointOrient")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPointOrient::m_iszSpawnTargetName`.
+    /// Accesses engine field `CPointOrient::m_iszSpawnTargetName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spawn_target_name` to handle errors.
     #[track_caller]
     pub fn spawn_target_name(&self) -> String {
         crate::schema::expect_access(self.try_spawn_target_name(), "CPointOrient::m_iszSpawnTargetName")
     }
 
+    /// Reads `spawn_target_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_spawn_target_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SPAWN_TARGET_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `spawn_target_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spawn_target_name` to handle errors.
     #[track_caller]
     pub fn set_spawn_target_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_spawn_target_name(value), "CPointOrient::m_iszSpawnTargetName");
     }
 
+    /// Writes `spawn_target_name` with network notification, returning access errors to the caller.
     pub fn try_set_spawn_target_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SPAWN_TARGET_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointOrient::m_hTarget`.
+    /// Accesses engine field `CPointOrient::m_hTarget` (`CHandle< CBaseEntity >`).
     pub fn target(&self) -> super::CBaseEntity {
         let field = &fields::H_TARGET;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `target` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target` to handle errors.
     #[track_caller]
     pub fn set_target(&self, value: i32) {
         crate::schema::expect_access(self.try_set_target(value), "CPointOrient::m_hTarget");
     }
 
+    /// Writes `target` with network notification, returning access errors to the caller.
     pub fn try_set_target(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TARGET;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPointOrient::m_bActive`.
+    /// Accesses engine field `CPointOrient::m_bActive` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_active` to handle errors.
     #[track_caller]
     pub fn active(&self) -> bool {
         crate::schema::expect_access(self.try_active(), "CPointOrient::m_bActive")
     }
 
+    /// Reads `active`, returning an error for an invalid object or incompatible schema.
     pub fn try_active(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `active` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_active` to handle errors.
     #[track_caller]
     pub fn set_active(&self, value: bool) {
         crate::schema::expect_access(self.try_set_active(value), "CPointOrient::m_bActive");
     }
 
+    /// Writes `active` with network notification, returning access errors to the caller.
     pub fn try_set_active(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointOrient::m_nGoalDirection`.
+    /// Accesses engine field `CPointOrient::m_nGoalDirection` (`PointOrientGoalDirectionType_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_goal_direction` to handle errors.
     #[track_caller]
     pub fn goal_direction(&self) -> crate::schema::enums::PointOrientGoalDirectionType_t {
         crate::schema::expect_access(self.try_goal_direction(), "CPointOrient::m_nGoalDirection")
     }
 
+    /// Reads `goal_direction`, returning an error for an invalid object or incompatible schema.
     pub fn try_goal_direction(&self) -> Result<crate::schema::enums::PointOrientGoalDirectionType_t, crate::ApiError> {
         let field = &fields::N_GOAL_DIRECTION;
         <crate::schema::enums::PointOrientGoalDirectionType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `goal_direction` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_goal_direction` to handle errors.
     #[track_caller]
     pub fn set_goal_direction(&self, value: crate::schema::enums::PointOrientGoalDirectionType_t) {
         crate::schema::expect_access(self.try_set_goal_direction(value), "CPointOrient::m_nGoalDirection");
     }
 
+    /// Writes `goal_direction` with network notification, returning access errors to the caller.
     pub fn try_set_goal_direction(&self, value: crate::schema::enums::PointOrientGoalDirectionType_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_GOAL_DIRECTION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPointOrient::m_nConstraint`.
+    /// Accesses engine field `CPointOrient::m_nConstraint` (`PointOrientConstraint_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_constraint` to handle errors.
     #[track_caller]
     pub fn constraint(&self) -> crate::schema::enums::PointOrientConstraint_t {
         crate::schema::expect_access(self.try_constraint(), "CPointOrient::m_nConstraint")
     }
 
+    /// Reads `constraint`, returning an error for an invalid object or incompatible schema.
     pub fn try_constraint(&self) -> Result<crate::schema::enums::PointOrientConstraint_t, crate::ApiError> {
         let field = &fields::N_CONSTRAINT;
         <crate::schema::enums::PointOrientConstraint_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `constraint` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_constraint` to handle errors.
     #[track_caller]
     pub fn set_constraint(&self, value: crate::schema::enums::PointOrientConstraint_t) {
         crate::schema::expect_access(self.try_set_constraint(value), "CPointOrient::m_nConstraint");
     }
 
+    /// Writes `constraint` with network notification, returning access errors to the caller.
     pub fn try_set_constraint(&self, value: crate::schema::enums::PointOrientConstraint_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_CONSTRAINT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPointOrient::m_flMaxTurnRate`.
+    /// Accesses engine field `CPointOrient::m_flMaxTurnRate` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_turn_rate` to handle errors.
     #[track_caller]
     pub fn max_turn_rate(&self) -> f32 {
         crate::schema::expect_access(self.try_max_turn_rate(), "CPointOrient::m_flMaxTurnRate")
     }
 
+    /// Reads `max_turn_rate`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_turn_rate(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_TURN_RATE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `max_turn_rate` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_turn_rate` to handle errors.
     #[track_caller]
     pub fn set_max_turn_rate(&self, value: f32) {
         crate::schema::expect_access(self.try_set_max_turn_rate(value), "CPointOrient::m_flMaxTurnRate");
     }
 
+    /// Writes `max_turn_rate` with network notification, returning access errors to the caller.
     pub fn try_set_max_turn_rate(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_TURN_RATE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointOrient::m_flLastGameTime`.
+    /// Accesses engine field `CPointOrient::m_flLastGameTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_game_time` to handle errors.
     #[track_caller]
     pub fn last_game_time(&self) -> f32 {
         crate::schema::expect_access(self.try_last_game_time(), "CPointOrient::m_flLastGameTime")
     }
 
+    /// Reads `last_game_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_game_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_GAME_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_game_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_game_time` to handle errors.
     #[track_caller]
     pub fn set_last_game_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_game_time(value), "CPointOrient::m_flLastGameTime");
     }
 
+    /// Writes `last_game_time` with network notification, returning access errors to the caller.
     pub fn try_set_last_game_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_GAME_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

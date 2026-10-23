@@ -2,6 +2,43 @@
 use super::super::classes::CGradientFog as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CGradientFog`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CGradientFog)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hGradientFogTexture` | `CStrongHandle< InfoForResourceTypeCTextureBase >` | [`gradient_fog_texture()`](Self::gradient_fog_texture) → `ResourceHandle` | Read only |
+/// | `m_flFogStartDistance` | `float32` | [`fog_start_distance()`](Self::fog_start_distance) → `f32` | [`set_fog_start_distance()`](Self::set_fog_start_distance) |
+/// | `m_flFogEndDistance` | `float32` | [`fog_end_distance()`](Self::fog_end_distance) → `f32` | [`set_fog_end_distance()`](Self::set_fog_end_distance) |
+/// | `m_bHeightFogEnabled` | `bool` | [`height_fog_enabled()`](Self::height_fog_enabled) → `bool` | [`set_height_fog_enabled()`](Self::set_height_fog_enabled) |
+/// | `m_flFogStartHeight` | `float32` | [`fog_start_height()`](Self::fog_start_height) → `f32` | [`set_fog_start_height()`](Self::set_fog_start_height) |
+/// | `m_flFogEndHeight` | `float32` | [`fog_end_height()`](Self::fog_end_height) → `f32` | [`set_fog_end_height()`](Self::set_fog_end_height) |
+/// | `m_flFarZ` | `float32` | [`far_z()`](Self::far_z) → `f32` | [`set_far_z()`](Self::set_far_z) |
+/// | `m_flFogMaxOpacity` | `float32` | [`fog_max_opacity()`](Self::fog_max_opacity) → `f32` | [`set_fog_max_opacity()`](Self::set_fog_max_opacity) |
+/// | `m_flFogFalloffExponent` | `float32` | [`fog_falloff_exponent()`](Self::fog_falloff_exponent) → `f32` | [`set_fog_falloff_exponent()`](Self::set_fog_falloff_exponent) |
+/// | `m_flFogVerticalExponent` | `float32` | [`fog_vertical_exponent()`](Self::fog_vertical_exponent) → `f32` | [`set_fog_vertical_exponent()`](Self::set_fog_vertical_exponent) |
+/// | `m_fogColor` | `Color` | [`fog_color()`](Self::fog_color) → `Color` | [`set_fog_color()`](Self::set_fog_color) |
+/// | `m_flFogStrength` | `float32` | [`fog_strength()`](Self::fog_strength) → `f32` | [`set_fog_strength()`](Self::set_fog_strength) |
+/// | `m_flFadeTime` | `float32` | [`fade_time()`](Self::fade_time) → `f32` | [`set_fade_time()`](Self::set_fade_time) |
+/// | `m_bStartDisabled` | `bool` | [`start_disabled()`](Self::start_disabled) → `bool` | [`set_start_disabled()`](Self::set_start_disabled) |
+/// | `m_bIsEnabled` | `bool` | [`is_enabled()`](Self::is_enabled) → `bool` | [`set_is_enabled()`](Self::set_is_enabled) |
+/// | `m_bGradientFogNeedsTextures` | `bool` | [`gradient_fog_needs_textures()`](Self::gradient_fog_needs_textures) → `bool` | [`set_gradient_fog_needs_textures()`](Self::set_gradient_fog_needs_textures) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CGradientFog(pub(crate) super::CBaseEntity);
 
@@ -15,349 +52,462 @@ impl CGradientFog {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CGradientFog")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CGradientFog::m_hGradientFogTexture`.
+    /// Accesses engine field `CGradientFog::m_hGradientFogTexture` (`CStrongHandle< InfoForResourceTypeCTextureBase >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_gradient_fog_texture` to handle errors.
     #[track_caller]
     pub fn gradient_fog_texture(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_gradient_fog_texture(), "CGradientFog::m_hGradientFogTexture")
     }
 
+    /// Reads `gradient_fog_texture`, returning an error for an invalid object or incompatible schema.
     pub fn try_gradient_fog_texture(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_GRADIENT_FOG_TEXTURE;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CGradientFog::m_flFogStartDistance`.
+    /// Accesses engine field `CGradientFog::m_flFogStartDistance` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_start_distance` to handle errors.
     #[track_caller]
     pub fn fog_start_distance(&self) -> f32 {
         crate::schema::expect_access(self.try_fog_start_distance(), "CGradientFog::m_flFogStartDistance")
     }
 
+    /// Reads `fog_start_distance`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_start_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_START_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fog_start_distance` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_start_distance` to handle errors.
     #[track_caller]
     pub fn set_fog_start_distance(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fog_start_distance(value), "CGradientFog::m_flFogStartDistance");
     }
 
+    /// Writes `fog_start_distance` with network notification, returning access errors to the caller.
     pub fn try_set_fog_start_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_START_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGradientFog::m_flFogEndDistance`.
+    /// Accesses engine field `CGradientFog::m_flFogEndDistance` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_end_distance` to handle errors.
     #[track_caller]
     pub fn fog_end_distance(&self) -> f32 {
         crate::schema::expect_access(self.try_fog_end_distance(), "CGradientFog::m_flFogEndDistance")
     }
 
+    /// Reads `fog_end_distance`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_end_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_END_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fog_end_distance` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_end_distance` to handle errors.
     #[track_caller]
     pub fn set_fog_end_distance(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fog_end_distance(value), "CGradientFog::m_flFogEndDistance");
     }
 
+    /// Writes `fog_end_distance` with network notification, returning access errors to the caller.
     pub fn try_set_fog_end_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_END_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGradientFog::m_bHeightFogEnabled`.
+    /// Accesses engine field `CGradientFog::m_bHeightFogEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_height_fog_enabled` to handle errors.
     #[track_caller]
     pub fn height_fog_enabled(&self) -> bool {
         crate::schema::expect_access(self.try_height_fog_enabled(), "CGradientFog::m_bHeightFogEnabled")
     }
 
+    /// Reads `height_fog_enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_height_fog_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HEIGHT_FOG_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `height_fog_enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_height_fog_enabled` to handle errors.
     #[track_caller]
     pub fn set_height_fog_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_height_fog_enabled(value), "CGradientFog::m_bHeightFogEnabled");
     }
 
+    /// Writes `height_fog_enabled` with network notification, returning access errors to the caller.
     pub fn try_set_height_fog_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HEIGHT_FOG_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CGradientFog::m_flFogStartHeight`.
+    /// Accesses engine field `CGradientFog::m_flFogStartHeight` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_start_height` to handle errors.
     #[track_caller]
     pub fn fog_start_height(&self) -> f32 {
         crate::schema::expect_access(self.try_fog_start_height(), "CGradientFog::m_flFogStartHeight")
     }
 
+    /// Reads `fog_start_height`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_start_height(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_START_HEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fog_start_height` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_start_height` to handle errors.
     #[track_caller]
     pub fn set_fog_start_height(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fog_start_height(value), "CGradientFog::m_flFogStartHeight");
     }
 
+    /// Writes `fog_start_height` with network notification, returning access errors to the caller.
     pub fn try_set_fog_start_height(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_START_HEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGradientFog::m_flFogEndHeight`.
+    /// Accesses engine field `CGradientFog::m_flFogEndHeight` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_end_height` to handle errors.
     #[track_caller]
     pub fn fog_end_height(&self) -> f32 {
         crate::schema::expect_access(self.try_fog_end_height(), "CGradientFog::m_flFogEndHeight")
     }
 
+    /// Reads `fog_end_height`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_end_height(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_END_HEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fog_end_height` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_end_height` to handle errors.
     #[track_caller]
     pub fn set_fog_end_height(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fog_end_height(value), "CGradientFog::m_flFogEndHeight");
     }
 
+    /// Writes `fog_end_height` with network notification, returning access errors to the caller.
     pub fn try_set_fog_end_height(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_END_HEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGradientFog::m_flFarZ`.
+    /// Accesses engine field `CGradientFog::m_flFarZ` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_far_z` to handle errors.
     #[track_caller]
     pub fn far_z(&self) -> f32 {
         crate::schema::expect_access(self.try_far_z(), "CGradientFog::m_flFarZ")
     }
 
+    /// Reads `far_z`, returning an error for an invalid object or incompatible schema.
     pub fn try_far_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FAR_Z;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `far_z` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_far_z` to handle errors.
     #[track_caller]
     pub fn set_far_z(&self, value: f32) {
         crate::schema::expect_access(self.try_set_far_z(value), "CGradientFog::m_flFarZ");
     }
 
+    /// Writes `far_z` with network notification, returning access errors to the caller.
     pub fn try_set_far_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FAR_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGradientFog::m_flFogMaxOpacity`.
+    /// Accesses engine field `CGradientFog::m_flFogMaxOpacity` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_max_opacity` to handle errors.
     #[track_caller]
     pub fn fog_max_opacity(&self) -> f32 {
         crate::schema::expect_access(self.try_fog_max_opacity(), "CGradientFog::m_flFogMaxOpacity")
     }
 
+    /// Reads `fog_max_opacity`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_max_opacity(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_MAX_OPACITY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fog_max_opacity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_max_opacity` to handle errors.
     #[track_caller]
     pub fn set_fog_max_opacity(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fog_max_opacity(value), "CGradientFog::m_flFogMaxOpacity");
     }
 
+    /// Writes `fog_max_opacity` with network notification, returning access errors to the caller.
     pub fn try_set_fog_max_opacity(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_MAX_OPACITY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGradientFog::m_flFogFalloffExponent`.
+    /// Accesses engine field `CGradientFog::m_flFogFalloffExponent` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_falloff_exponent` to handle errors.
     #[track_caller]
     pub fn fog_falloff_exponent(&self) -> f32 {
         crate::schema::expect_access(self.try_fog_falloff_exponent(), "CGradientFog::m_flFogFalloffExponent")
     }
 
+    /// Reads `fog_falloff_exponent`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_falloff_exponent(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_FALLOFF_EXPONENT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fog_falloff_exponent` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_falloff_exponent` to handle errors.
     #[track_caller]
     pub fn set_fog_falloff_exponent(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fog_falloff_exponent(value), "CGradientFog::m_flFogFalloffExponent");
     }
 
+    /// Writes `fog_falloff_exponent` with network notification, returning access errors to the caller.
     pub fn try_set_fog_falloff_exponent(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_FALLOFF_EXPONENT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGradientFog::m_flFogVerticalExponent`.
+    /// Accesses engine field `CGradientFog::m_flFogVerticalExponent` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_vertical_exponent` to handle errors.
     #[track_caller]
     pub fn fog_vertical_exponent(&self) -> f32 {
         crate::schema::expect_access(self.try_fog_vertical_exponent(), "CGradientFog::m_flFogVerticalExponent")
     }
 
+    /// Reads `fog_vertical_exponent`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_vertical_exponent(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_VERTICAL_EXPONENT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fog_vertical_exponent` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_vertical_exponent` to handle errors.
     #[track_caller]
     pub fn set_fog_vertical_exponent(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fog_vertical_exponent(value), "CGradientFog::m_flFogVerticalExponent");
     }
 
+    /// Writes `fog_vertical_exponent` with network notification, returning access errors to the caller.
     pub fn try_set_fog_vertical_exponent(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_VERTICAL_EXPONENT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGradientFog::m_fogColor`.
+    /// Accesses engine field `CGradientFog::m_fogColor` (`Color`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_color` to handle errors.
     #[track_caller]
     pub fn fog_color(&self) -> crate::schema::Color {
         crate::schema::expect_access(self.try_fog_color(), "CGradientFog::m_fogColor")
     }
 
+    /// Reads `fog_color`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::FOG_COLOR;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `fog_color` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_color` to handle errors.
     #[track_caller]
     pub fn set_fog_color(&self, value: crate::schema::Color) {
         crate::schema::expect_access(self.try_set_fog_color(value), "CGradientFog::m_fogColor");
     }
 
+    /// Writes `fog_color` with network notification, returning access errors to the caller.
     pub fn try_set_fog_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::FOG_COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CGradientFog::m_flFogStrength`.
+    /// Accesses engine field `CGradientFog::m_flFogStrength` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_strength` to handle errors.
     #[track_caller]
     pub fn fog_strength(&self) -> f32 {
         crate::schema::expect_access(self.try_fog_strength(), "CGradientFog::m_flFogStrength")
     }
 
+    /// Reads `fog_strength`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_strength(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_STRENGTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fog_strength` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_strength` to handle errors.
     #[track_caller]
     pub fn set_fog_strength(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fog_strength(value), "CGradientFog::m_flFogStrength");
     }
 
+    /// Writes `fog_strength` with network notification, returning access errors to the caller.
     pub fn try_set_fog_strength(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_STRENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGradientFog::m_flFadeTime`.
+    /// Accesses engine field `CGradientFog::m_flFadeTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fade_time` to handle errors.
     #[track_caller]
     pub fn fade_time(&self) -> f32 {
         crate::schema::expect_access(self.try_fade_time(), "CGradientFog::m_flFadeTime")
     }
 
+    /// Reads `fade_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_fade_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fade_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fade_time` to handle errors.
     #[track_caller]
     pub fn set_fade_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fade_time(value), "CGradientFog::m_flFadeTime");
     }
 
+    /// Writes `fade_time` with network notification, returning access errors to the caller.
     pub fn try_set_fade_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGradientFog::m_bStartDisabled`.
+    /// Accesses engine field `CGradientFog::m_bStartDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_disabled` to handle errors.
     #[track_caller]
     pub fn start_disabled(&self) -> bool {
         crate::schema::expect_access(self.try_start_disabled(), "CGradientFog::m_bStartDisabled")
     }
 
+    /// Reads `start_disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `start_disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_disabled` to handle errors.
     #[track_caller]
     pub fn set_start_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_start_disabled(value), "CGradientFog::m_bStartDisabled");
     }
 
+    /// Writes `start_disabled` with network notification, returning access errors to the caller.
     pub fn try_set_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CGradientFog::m_bIsEnabled`.
+    /// Accesses engine field `CGradientFog::m_bIsEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_enabled` to handle errors.
     #[track_caller]
     pub fn is_enabled(&self) -> bool {
         crate::schema::expect_access(self.try_is_enabled(), "CGradientFog::m_bIsEnabled")
     }
 
+    /// Reads `is_enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_enabled` to handle errors.
     #[track_caller]
     pub fn set_is_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_enabled(value), "CGradientFog::m_bIsEnabled");
     }
 
+    /// Writes `is_enabled` with network notification, returning access errors to the caller.
     pub fn try_set_is_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CGradientFog::m_bGradientFogNeedsTextures`.
+    /// Accesses engine field `CGradientFog::m_bGradientFogNeedsTextures` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_gradient_fog_needs_textures` to handle errors.
     #[track_caller]
     pub fn gradient_fog_needs_textures(&self) -> bool {
         crate::schema::expect_access(self.try_gradient_fog_needs_textures(), "CGradientFog::m_bGradientFogNeedsTextures")
     }
 
+    /// Reads `gradient_fog_needs_textures`, returning an error for an invalid object or incompatible schema.
     pub fn try_gradient_fog_needs_textures(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_GRADIENT_FOG_NEEDS_TEXTURES;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `gradient_fog_needs_textures` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_gradient_fog_needs_textures` to handle errors.
     #[track_caller]
     pub fn set_gradient_fog_needs_textures(&self, value: bool) {
         crate::schema::expect_access(self.try_set_gradient_fog_needs_textures(value), "CGradientFog::m_bGradientFogNeedsTextures");
     }
 
+    /// Writes `gradient_fog_needs_textures` with network notification, returning access errors to the caller.
     pub fn try_set_gradient_fog_needs_textures(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_GRADIENT_FOG_NEEDS_TEXTURES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

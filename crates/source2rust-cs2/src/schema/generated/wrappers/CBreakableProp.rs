@@ -2,6 +2,59 @@
 use super::super::classes::CBreakableProp as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CBreakableProp`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseProp`](crate::schema::wrappers::CBaseProp). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CBreakableProp)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_CPropDataComponent` | `CPropDataComponent` | [`c_prop_data_component()`](Self::c_prop_data_component) → `wrappers::CPropDataComponent` | Through the returned object |
+/// | `m_OnStartDeath` | `CEntityIOOutput` | [`on_start_death()`](Self::on_start_death) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnBreak` | `CEntityIOOutput` | [`on_break()`](Self::on_break) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnTakeDamage` | `CEntityIOOutput` | [`on_take_damage()`](Self::on_take_damage) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_impactEnergyScale` | `float32` | [`impact_energy_scale()`](Self::impact_energy_scale) → `f32` | [`set_impact_energy_scale()`](Self::set_impact_energy_scale) |
+/// | `m_iMinHealthDmg` | `int32` | [`min_health_dmg()`](Self::min_health_dmg) → `i32` | [`set_min_health_dmg()`](Self::set_min_health_dmg) |
+/// | `m_preferredCarryAngles` | `QAngle` | [`preferred_carry_angles()`](Self::preferred_carry_angles) → `QAngle` | [`set_preferred_carry_angles()`](Self::set_preferred_carry_angles) |
+/// | `m_flPressureDelay` | `float32` | [`pressure_delay()`](Self::pressure_delay) → `f32` | [`set_pressure_delay()`](Self::set_pressure_delay) |
+/// | `m_flDefBurstScale` | `float32` | [`def_burst_scale()`](Self::def_burst_scale) → `f32` | [`set_def_burst_scale()`](Self::set_def_burst_scale) |
+/// | `m_vDefBurstOffset` | `Vector` | [`def_burst_offset()`](Self::def_burst_offset) → `Vector` | [`set_def_burst_offset()`](Self::set_def_burst_offset) |
+/// | `m_hBreaker` | `CHandle< CBaseEntity >` | [`breaker()`](Self::breaker) → `wrappers::CBaseEntity` | [`set_breaker(i32)`](Self::set_breaker) (full handle) |
+/// | `m_PerformanceMode` | `PerformanceMode_t` | [`performance_mode()`](Self::performance_mode) → `enums::PerformanceMode_t` | [`set_performance_mode()`](Self::set_performance_mode) |
+/// | `m_flPreventDamageBeforeTime` | `float32` | [`prevent_damage_before_time()`](Self::prevent_damage_before_time) → `f32` | [`set_prevent_damage_before_time()`](Self::set_prevent_damage_before_time) |
+/// | `m_BreakableContentsType` | `BreakableContentsType_t` | [`breakable_contents_type()`](Self::breakable_contents_type) → `enums::BreakableContentsType_t` | [`set_breakable_contents_type()`](Self::set_breakable_contents_type) |
+/// | `m_strBreakableContentsPropGroupOverride` | `CUtlString` | [`breakable_contents_prop_group_override()`](Self::breakable_contents_prop_group_override) → `String` | [`set_breakable_contents_prop_group_override()`](Self::set_breakable_contents_prop_group_override) |
+/// | `m_strBreakableContentsParticleOverride` | `CUtlString` | [`breakable_contents_particle_override()`](Self::breakable_contents_particle_override) → `String` | [`set_breakable_contents_particle_override()`](Self::set_breakable_contents_particle_override) |
+/// | `m_bHasBreakPiecesOrCommands` | `bool` | [`has_break_pieces_or_commands()`](Self::has_break_pieces_or_commands) → `bool` | [`set_has_break_pieces_or_commands()`](Self::set_has_break_pieces_or_commands) |
+/// | `m_explodeDamage` | `float32` | [`explode_damage()`](Self::explode_damage) → `f32` | [`set_explode_damage()`](Self::set_explode_damage) |
+/// | `m_explodeRadius` | `float32` | [`explode_radius()`](Self::explode_radius) → `f32` | [`set_explode_radius()`](Self::set_explode_radius) |
+/// | `m_sExplosionType` | `CGlobalSymbol` | [`s_explosion_type()`](Self::s_explosion_type) → `String` | [`set_s_explosion_type()`](Self::set_s_explosion_type) |
+/// | `m_explosionDelay` | `float32` | [`explosion_delay()`](Self::explosion_delay) → `f32` | [`set_explosion_delay()`](Self::set_explosion_delay) |
+/// | `m_explosionBuildupSound` | `CUtlSymbolLarge` | [`explosion_buildup_sound()`](Self::explosion_buildup_sound) → `String` | [`set_explosion_buildup_sound()`](Self::set_explosion_buildup_sound) |
+/// | `m_explosionCustomEffect` | `CUtlSymbolLarge` | [`explosion_custom_effect()`](Self::explosion_custom_effect) → `String` | [`set_explosion_custom_effect()`](Self::set_explosion_custom_effect) |
+/// | `m_explosionCustomSound` | `CUtlSymbolLarge` | [`explosion_custom_sound()`](Self::explosion_custom_sound) → `String` | [`set_explosion_custom_sound()`](Self::set_explosion_custom_sound) |
+/// | `m_explosionModifier` | `CUtlSymbolLarge` | [`explosion_modifier()`](Self::explosion_modifier) → `String` | [`set_explosion_modifier()`](Self::set_explosion_modifier) |
+/// | `m_hPhysicsAttacker` | `CHandle< CBasePlayerPawn >` | [`physics_attacker()`](Self::physics_attacker) → `wrappers::CBasePlayerPawn` | [`set_physics_attacker(i32)`](Self::set_physics_attacker) (full handle) |
+/// | `m_flLastPhysicsInfluenceTime` | `float32` | [`last_physics_influence_time()`](Self::last_physics_influence_time) → `f32` | [`set_last_physics_influence_time()`](Self::set_last_physics_influence_time) |
+/// | `m_flDefaultFadeScale` | `float32` | [`default_fade_scale()`](Self::default_fade_scale) → `f32` | [`set_default_fade_scale()`](Self::set_default_fade_scale) |
+/// | `m_hLastAttacker` | `CHandle< CBaseEntity >` | [`last_attacker()`](Self::last_attacker) → `wrappers::CBaseEntity` | [`set_last_attacker(i32)`](Self::set_last_attacker) (full handle) |
+/// | `m_iszPuntSound` | `CUtlSymbolLarge` | [`punt_sound()`](Self::punt_sound) → `String` | [`set_punt_sound()`](Self::set_punt_sound) |
+/// | `m_bUsePuntSound` | `bool` | [`use_punt_sound()`](Self::use_punt_sound) → `bool` | [`set_use_punt_sound()`](Self::set_use_punt_sound) |
+/// | `m_bOriginalBlockLOS` | `bool` | [`original_block_los()`](Self::original_block_los) → `bool` | [`set_original_block_los()`](Self::set_original_block_los) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CBreakableProp(pub(crate) super::CBaseProp);
 
@@ -15,620 +68,812 @@ impl CBreakableProp {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CBreakableProp")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CBreakableProp::m_CPropDataComponent`.
+    /// Accesses engine field `CBreakableProp::m_CPropDataComponent` (`CPropDataComponent`).
     pub fn c_prop_data_component(&self) -> super::CPropDataComponent {
         let field = &fields::C_PROP_DATA_COMPONENT;
         super::CPropDataComponent::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBreakableProp::m_OnStartDeath`.
+    /// Accesses engine field `CBreakableProp::m_OnStartDeath` (`CEntityIOOutput`).
     pub fn on_start_death(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_START_DEATH;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBreakableProp::m_OnBreak`.
+    /// Accesses engine field `CBreakableProp::m_OnBreak` (`CEntityIOOutput`).
     pub fn on_break(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_BREAK;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBreakableProp::m_OnTakeDamage`.
+    /// Accesses engine field `CBreakableProp::m_OnTakeDamage` (`CEntityIOOutput`).
     pub fn on_take_damage(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_TAKE_DAMAGE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBreakableProp::m_impactEnergyScale`.
+    /// Accesses engine field `CBreakableProp::m_impactEnergyScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_impact_energy_scale` to handle errors.
     #[track_caller]
     pub fn impact_energy_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_impact_energy_scale(), "CBreakableProp::m_impactEnergyScale")
     }
 
+    /// Reads `impact_energy_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_impact_energy_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::IMPACT_ENERGY_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `impact_energy_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_impact_energy_scale` to handle errors.
     #[track_caller]
     pub fn set_impact_energy_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_impact_energy_scale(value), "CBreakableProp::m_impactEnergyScale");
     }
 
+    /// Writes `impact_energy_scale` with network notification, returning access errors to the caller.
     pub fn try_set_impact_energy_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::IMPACT_ENERGY_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBreakableProp::m_iMinHealthDmg`.
+    /// Accesses engine field `CBreakableProp::m_iMinHealthDmg` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_min_health_dmg` to handle errors.
     #[track_caller]
     pub fn min_health_dmg(&self) -> i32 {
         crate::schema::expect_access(self.try_min_health_dmg(), "CBreakableProp::m_iMinHealthDmg")
     }
 
+    /// Reads `min_health_dmg`, returning an error for an invalid object or incompatible schema.
     pub fn try_min_health_dmg(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_MIN_HEALTH_DMG;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `min_health_dmg` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_min_health_dmg` to handle errors.
     #[track_caller]
     pub fn set_min_health_dmg(&self, value: i32) {
         crate::schema::expect_access(self.try_set_min_health_dmg(value), "CBreakableProp::m_iMinHealthDmg");
     }
 
+    /// Writes `min_health_dmg` with network notification, returning access errors to the caller.
     pub fn try_set_min_health_dmg(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_MIN_HEALTH_DMG;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBreakableProp::m_preferredCarryAngles`.
+    /// Accesses engine field `CBreakableProp::m_preferredCarryAngles` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_preferred_carry_angles` to handle errors.
     #[track_caller]
     pub fn preferred_carry_angles(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_preferred_carry_angles(), "CBreakableProp::m_preferredCarryAngles")
     }
 
+    /// Reads `preferred_carry_angles`, returning an error for an invalid object or incompatible schema.
     pub fn try_preferred_carry_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::PREFERRED_CARRY_ANGLES;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `preferred_carry_angles` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_preferred_carry_angles` to handle errors.
     #[track_caller]
     pub fn set_preferred_carry_angles(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_preferred_carry_angles(value), "CBreakableProp::m_preferredCarryAngles");
     }
 
+    /// Writes `preferred_carry_angles` with network notification, returning access errors to the caller.
     pub fn try_set_preferred_carry_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::PREFERRED_CARRY_ANGLES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBreakableProp::m_flPressureDelay`.
+    /// Accesses engine field `CBreakableProp::m_flPressureDelay` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pressure_delay` to handle errors.
     #[track_caller]
     pub fn pressure_delay(&self) -> f32 {
         crate::schema::expect_access(self.try_pressure_delay(), "CBreakableProp::m_flPressureDelay")
     }
 
+    /// Reads `pressure_delay`, returning an error for an invalid object or incompatible schema.
     pub fn try_pressure_delay(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PRESSURE_DELAY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `pressure_delay` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pressure_delay` to handle errors.
     #[track_caller]
     pub fn set_pressure_delay(&self, value: f32) {
         crate::schema::expect_access(self.try_set_pressure_delay(value), "CBreakableProp::m_flPressureDelay");
     }
 
+    /// Writes `pressure_delay` with network notification, returning access errors to the caller.
     pub fn try_set_pressure_delay(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PRESSURE_DELAY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBreakableProp::m_flDefBurstScale`.
+    /// Accesses engine field `CBreakableProp::m_flDefBurstScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_def_burst_scale` to handle errors.
     #[track_caller]
     pub fn def_burst_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_def_burst_scale(), "CBreakableProp::m_flDefBurstScale")
     }
 
+    /// Reads `def_burst_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_def_burst_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DEF_BURST_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `def_burst_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_def_burst_scale` to handle errors.
     #[track_caller]
     pub fn set_def_burst_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_def_burst_scale(value), "CBreakableProp::m_flDefBurstScale");
     }
 
+    /// Writes `def_burst_scale` with network notification, returning access errors to the caller.
     pub fn try_set_def_burst_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DEF_BURST_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBreakableProp::m_vDefBurstOffset`.
+    /// Accesses engine field `CBreakableProp::m_vDefBurstOffset` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_def_burst_offset` to handle errors.
     #[track_caller]
     pub fn def_burst_offset(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_def_burst_offset(), "CBreakableProp::m_vDefBurstOffset")
     }
 
+    /// Reads `def_burst_offset`, returning an error for an invalid object or incompatible schema.
     pub fn try_def_burst_offset(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_DEF_BURST_OFFSET;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `def_burst_offset` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_def_burst_offset` to handle errors.
     #[track_caller]
     pub fn set_def_burst_offset(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_def_burst_offset(value), "CBreakableProp::m_vDefBurstOffset");
     }
 
+    /// Writes `def_burst_offset` with network notification, returning access errors to the caller.
     pub fn try_set_def_burst_offset(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_DEF_BURST_OFFSET;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBreakableProp::m_hBreaker`.
+    /// Accesses engine field `CBreakableProp::m_hBreaker` (`CHandle< CBaseEntity >`).
     pub fn breaker(&self) -> super::CBaseEntity {
         let field = &fields::H_BREAKER;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `breaker` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_breaker` to handle errors.
     #[track_caller]
     pub fn set_breaker(&self, value: i32) {
         crate::schema::expect_access(self.try_set_breaker(value), "CBreakableProp::m_hBreaker");
     }
 
+    /// Writes `breaker` with network notification, returning access errors to the caller.
     pub fn try_set_breaker(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_BREAKER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CBreakableProp::m_PerformanceMode`.
+    /// Accesses engine field `CBreakableProp::m_PerformanceMode` (`PerformanceMode_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_performance_mode` to handle errors.
     #[track_caller]
     pub fn performance_mode(&self) -> crate::schema::enums::PerformanceMode_t {
         crate::schema::expect_access(self.try_performance_mode(), "CBreakableProp::m_PerformanceMode")
     }
 
+    /// Reads `performance_mode`, returning an error for an invalid object or incompatible schema.
     pub fn try_performance_mode(&self) -> Result<crate::schema::enums::PerformanceMode_t, crate::ApiError> {
         let field = &fields::PERFORMANCE_MODE;
         <crate::schema::enums::PerformanceMode_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `performance_mode` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_performance_mode` to handle errors.
     #[track_caller]
     pub fn set_performance_mode(&self, value: crate::schema::enums::PerformanceMode_t) {
         crate::schema::expect_access(self.try_set_performance_mode(value), "CBreakableProp::m_PerformanceMode");
     }
 
+    /// Writes `performance_mode` with network notification, returning access errors to the caller.
     pub fn try_set_performance_mode(&self, value: crate::schema::enums::PerformanceMode_t) -> Result<(), crate::ApiError> {
         let field = &fields::PERFORMANCE_MODE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBreakableProp::m_flPreventDamageBeforeTime`.
+    /// Accesses engine field `CBreakableProp::m_flPreventDamageBeforeTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_prevent_damage_before_time` to handle errors.
     #[track_caller]
     pub fn prevent_damage_before_time(&self) -> f32 {
         crate::schema::expect_access(self.try_prevent_damage_before_time(), "CBreakableProp::m_flPreventDamageBeforeTime")
     }
 
+    /// Reads `prevent_damage_before_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_prevent_damage_before_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PREVENT_DAMAGE_BEFORE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `prevent_damage_before_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_prevent_damage_before_time` to handle errors.
     #[track_caller]
     pub fn set_prevent_damage_before_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_prevent_damage_before_time(value), "CBreakableProp::m_flPreventDamageBeforeTime");
     }
 
+    /// Writes `prevent_damage_before_time` with network notification, returning access errors to the caller.
     pub fn try_set_prevent_damage_before_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PREVENT_DAMAGE_BEFORE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBreakableProp::m_BreakableContentsType`.
+    /// Accesses engine field `CBreakableProp::m_BreakableContentsType` (`BreakableContentsType_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_breakable_contents_type` to handle errors.
     #[track_caller]
     pub fn breakable_contents_type(&self) -> crate::schema::enums::BreakableContentsType_t {
         crate::schema::expect_access(self.try_breakable_contents_type(), "CBreakableProp::m_BreakableContentsType")
     }
 
+    /// Reads `breakable_contents_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_breakable_contents_type(&self) -> Result<crate::schema::enums::BreakableContentsType_t, crate::ApiError> {
         let field = &fields::BREAKABLE_CONTENTS_TYPE;
         <crate::schema::enums::BreakableContentsType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `breakable_contents_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_breakable_contents_type` to handle errors.
     #[track_caller]
     pub fn set_breakable_contents_type(&self, value: crate::schema::enums::BreakableContentsType_t) {
         crate::schema::expect_access(self.try_set_breakable_contents_type(value), "CBreakableProp::m_BreakableContentsType");
     }
 
+    /// Writes `breakable_contents_type` with network notification, returning access errors to the caller.
     pub fn try_set_breakable_contents_type(&self, value: crate::schema::enums::BreakableContentsType_t) -> Result<(), crate::ApiError> {
         let field = &fields::BREAKABLE_CONTENTS_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBreakableProp::m_strBreakableContentsPropGroupOverride`.
+    /// Accesses engine field `CBreakableProp::m_strBreakableContentsPropGroupOverride` (`CUtlString`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_breakable_contents_prop_group_override` to handle errors.
     #[track_caller]
     pub fn breakable_contents_prop_group_override(&self) -> String {
         crate::schema::expect_access(self.try_breakable_contents_prop_group_override(), "CBreakableProp::m_strBreakableContentsPropGroupOverride")
     }
 
+    /// Reads `breakable_contents_prop_group_override`, returning an error for an invalid object or incompatible schema.
     pub fn try_breakable_contents_prop_group_override(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_BREAKABLE_CONTENTS_PROP_GROUP_OVERRIDE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `breakable_contents_prop_group_override` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_breakable_contents_prop_group_override` to handle errors.
     #[track_caller]
     pub fn set_breakable_contents_prop_group_override(&self, value: &str) {
         crate::schema::expect_access(self.try_set_breakable_contents_prop_group_override(value), "CBreakableProp::m_strBreakableContentsPropGroupOverride");
     }
 
+    /// Writes `breakable_contents_prop_group_override` with network notification, returning access errors to the caller.
     pub fn try_set_breakable_contents_prop_group_override(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_BREAKABLE_CONTENTS_PROP_GROUP_OVERRIDE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBreakableProp::m_strBreakableContentsParticleOverride`.
+    /// Accesses engine field `CBreakableProp::m_strBreakableContentsParticleOverride` (`CUtlString`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_breakable_contents_particle_override` to handle errors.
     #[track_caller]
     pub fn breakable_contents_particle_override(&self) -> String {
         crate::schema::expect_access(self.try_breakable_contents_particle_override(), "CBreakableProp::m_strBreakableContentsParticleOverride")
     }
 
+    /// Reads `breakable_contents_particle_override`, returning an error for an invalid object or incompatible schema.
     pub fn try_breakable_contents_particle_override(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_BREAKABLE_CONTENTS_PARTICLE_OVERRIDE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `breakable_contents_particle_override` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_breakable_contents_particle_override` to handle errors.
     #[track_caller]
     pub fn set_breakable_contents_particle_override(&self, value: &str) {
         crate::schema::expect_access(self.try_set_breakable_contents_particle_override(value), "CBreakableProp::m_strBreakableContentsParticleOverride");
     }
 
+    /// Writes `breakable_contents_particle_override` with network notification, returning access errors to the caller.
     pub fn try_set_breakable_contents_particle_override(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_BREAKABLE_CONTENTS_PARTICLE_OVERRIDE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBreakableProp::m_bHasBreakPiecesOrCommands`.
+    /// Accesses engine field `CBreakableProp::m_bHasBreakPiecesOrCommands` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_has_break_pieces_or_commands` to handle errors.
     #[track_caller]
     pub fn has_break_pieces_or_commands(&self) -> bool {
         crate::schema::expect_access(self.try_has_break_pieces_or_commands(), "CBreakableProp::m_bHasBreakPiecesOrCommands")
     }
 
+    /// Reads `has_break_pieces_or_commands`, returning an error for an invalid object or incompatible schema.
     pub fn try_has_break_pieces_or_commands(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_BREAK_PIECES_OR_COMMANDS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `has_break_pieces_or_commands` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_has_break_pieces_or_commands` to handle errors.
     #[track_caller]
     pub fn set_has_break_pieces_or_commands(&self, value: bool) {
         crate::schema::expect_access(self.try_set_has_break_pieces_or_commands(value), "CBreakableProp::m_bHasBreakPiecesOrCommands");
     }
 
+    /// Writes `has_break_pieces_or_commands` with network notification, returning access errors to the caller.
     pub fn try_set_has_break_pieces_or_commands(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_BREAK_PIECES_OR_COMMANDS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBreakableProp::m_explodeDamage`.
+    /// Accesses engine field `CBreakableProp::m_explodeDamage` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_explode_damage` to handle errors.
     #[track_caller]
     pub fn explode_damage(&self) -> f32 {
         crate::schema::expect_access(self.try_explode_damage(), "CBreakableProp::m_explodeDamage")
     }
 
+    /// Reads `explode_damage`, returning an error for an invalid object or incompatible schema.
     pub fn try_explode_damage(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::EXPLODE_DAMAGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `explode_damage` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_explode_damage` to handle errors.
     #[track_caller]
     pub fn set_explode_damage(&self, value: f32) {
         crate::schema::expect_access(self.try_set_explode_damage(value), "CBreakableProp::m_explodeDamage");
     }
 
+    /// Writes `explode_damage` with network notification, returning access errors to the caller.
     pub fn try_set_explode_damage(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::EXPLODE_DAMAGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBreakableProp::m_explodeRadius`.
+    /// Accesses engine field `CBreakableProp::m_explodeRadius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_explode_radius` to handle errors.
     #[track_caller]
     pub fn explode_radius(&self) -> f32 {
         crate::schema::expect_access(self.try_explode_radius(), "CBreakableProp::m_explodeRadius")
     }
 
+    /// Reads `explode_radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_explode_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::EXPLODE_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `explode_radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_explode_radius` to handle errors.
     #[track_caller]
     pub fn set_explode_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_explode_radius(value), "CBreakableProp::m_explodeRadius");
     }
 
+    /// Writes `explode_radius` with network notification, returning access errors to the caller.
     pub fn try_set_explode_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::EXPLODE_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBreakableProp::m_sExplosionType`.
+    /// Accesses engine field `CBreakableProp::m_sExplosionType` (`CGlobalSymbol`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_explosion_type` to handle errors.
     #[track_caller]
     pub fn s_explosion_type(&self) -> String {
         crate::schema::expect_access(self.try_s_explosion_type(), "CBreakableProp::m_sExplosionType")
     }
 
+    /// Reads `s_explosion_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_explosion_type(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_EXPLOSION_TYPE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_explosion_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_explosion_type` to handle errors.
     #[track_caller]
     pub fn set_s_explosion_type(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_explosion_type(value), "CBreakableProp::m_sExplosionType");
     }
 
+    /// Writes `s_explosion_type` with network notification, returning access errors to the caller.
     pub fn try_set_s_explosion_type(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_EXPLOSION_TYPE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBreakableProp::m_explosionDelay`.
+    /// Accesses engine field `CBreakableProp::m_explosionDelay` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_explosion_delay` to handle errors.
     #[track_caller]
     pub fn explosion_delay(&self) -> f32 {
         crate::schema::expect_access(self.try_explosion_delay(), "CBreakableProp::m_explosionDelay")
     }
 
+    /// Reads `explosion_delay`, returning an error for an invalid object or incompatible schema.
     pub fn try_explosion_delay(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::EXPLOSION_DELAY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `explosion_delay` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_explosion_delay` to handle errors.
     #[track_caller]
     pub fn set_explosion_delay(&self, value: f32) {
         crate::schema::expect_access(self.try_set_explosion_delay(value), "CBreakableProp::m_explosionDelay");
     }
 
+    /// Writes `explosion_delay` with network notification, returning access errors to the caller.
     pub fn try_set_explosion_delay(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::EXPLOSION_DELAY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBreakableProp::m_explosionBuildupSound`.
+    /// Accesses engine field `CBreakableProp::m_explosionBuildupSound` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_explosion_buildup_sound` to handle errors.
     #[track_caller]
     pub fn explosion_buildup_sound(&self) -> String {
         crate::schema::expect_access(self.try_explosion_buildup_sound(), "CBreakableProp::m_explosionBuildupSound")
     }
 
+    /// Reads `explosion_buildup_sound`, returning an error for an invalid object or incompatible schema.
     pub fn try_explosion_buildup_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::EXPLOSION_BUILDUP_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `explosion_buildup_sound` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_explosion_buildup_sound` to handle errors.
     #[track_caller]
     pub fn set_explosion_buildup_sound(&self, value: &str) {
         crate::schema::expect_access(self.try_set_explosion_buildup_sound(value), "CBreakableProp::m_explosionBuildupSound");
     }
 
+    /// Writes `explosion_buildup_sound` with network notification, returning access errors to the caller.
     pub fn try_set_explosion_buildup_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::EXPLOSION_BUILDUP_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBreakableProp::m_explosionCustomEffect`.
+    /// Accesses engine field `CBreakableProp::m_explosionCustomEffect` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_explosion_custom_effect` to handle errors.
     #[track_caller]
     pub fn explosion_custom_effect(&self) -> String {
         crate::schema::expect_access(self.try_explosion_custom_effect(), "CBreakableProp::m_explosionCustomEffect")
     }
 
+    /// Reads `explosion_custom_effect`, returning an error for an invalid object or incompatible schema.
     pub fn try_explosion_custom_effect(&self) -> Result<String, crate::ApiError> {
         let field = &fields::EXPLOSION_CUSTOM_EFFECT;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `explosion_custom_effect` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_explosion_custom_effect` to handle errors.
     #[track_caller]
     pub fn set_explosion_custom_effect(&self, value: &str) {
         crate::schema::expect_access(self.try_set_explosion_custom_effect(value), "CBreakableProp::m_explosionCustomEffect");
     }
 
+    /// Writes `explosion_custom_effect` with network notification, returning access errors to the caller.
     pub fn try_set_explosion_custom_effect(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::EXPLOSION_CUSTOM_EFFECT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBreakableProp::m_explosionCustomSound`.
+    /// Accesses engine field `CBreakableProp::m_explosionCustomSound` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_explosion_custom_sound` to handle errors.
     #[track_caller]
     pub fn explosion_custom_sound(&self) -> String {
         crate::schema::expect_access(self.try_explosion_custom_sound(), "CBreakableProp::m_explosionCustomSound")
     }
 
+    /// Reads `explosion_custom_sound`, returning an error for an invalid object or incompatible schema.
     pub fn try_explosion_custom_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::EXPLOSION_CUSTOM_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `explosion_custom_sound` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_explosion_custom_sound` to handle errors.
     #[track_caller]
     pub fn set_explosion_custom_sound(&self, value: &str) {
         crate::schema::expect_access(self.try_set_explosion_custom_sound(value), "CBreakableProp::m_explosionCustomSound");
     }
 
+    /// Writes `explosion_custom_sound` with network notification, returning access errors to the caller.
     pub fn try_set_explosion_custom_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::EXPLOSION_CUSTOM_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBreakableProp::m_explosionModifier`.
+    /// Accesses engine field `CBreakableProp::m_explosionModifier` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_explosion_modifier` to handle errors.
     #[track_caller]
     pub fn explosion_modifier(&self) -> String {
         crate::schema::expect_access(self.try_explosion_modifier(), "CBreakableProp::m_explosionModifier")
     }
 
+    /// Reads `explosion_modifier`, returning an error for an invalid object or incompatible schema.
     pub fn try_explosion_modifier(&self) -> Result<String, crate::ApiError> {
         let field = &fields::EXPLOSION_MODIFIER;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `explosion_modifier` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_explosion_modifier` to handle errors.
     #[track_caller]
     pub fn set_explosion_modifier(&self, value: &str) {
         crate::schema::expect_access(self.try_set_explosion_modifier(value), "CBreakableProp::m_explosionModifier");
     }
 
+    /// Writes `explosion_modifier` with network notification, returning access errors to the caller.
     pub fn try_set_explosion_modifier(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::EXPLOSION_MODIFIER;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBreakableProp::m_hPhysicsAttacker`.
+    /// Accesses engine field `CBreakableProp::m_hPhysicsAttacker` (`CHandle< CBasePlayerPawn >`).
     pub fn physics_attacker(&self) -> super::CBasePlayerPawn {
         let field = &fields::H_PHYSICS_ATTACKER;
         super::CBasePlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `physics_attacker` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_physics_attacker` to handle errors.
     #[track_caller]
     pub fn set_physics_attacker(&self, value: i32) {
         crate::schema::expect_access(self.try_set_physics_attacker(value), "CBreakableProp::m_hPhysicsAttacker");
     }
 
+    /// Writes `physics_attacker` with network notification, returning access errors to the caller.
     pub fn try_set_physics_attacker(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PHYSICS_ATTACKER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CBreakableProp::m_flLastPhysicsInfluenceTime`.
+    /// Accesses engine field `CBreakableProp::m_flLastPhysicsInfluenceTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_physics_influence_time` to handle errors.
     #[track_caller]
     pub fn last_physics_influence_time(&self) -> f32 {
         crate::schema::expect_access(self.try_last_physics_influence_time(), "CBreakableProp::m_flLastPhysicsInfluenceTime")
     }
 
+    /// Reads `last_physics_influence_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_physics_influence_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_PHYSICS_INFLUENCE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_physics_influence_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_physics_influence_time` to handle errors.
     #[track_caller]
     pub fn set_last_physics_influence_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_physics_influence_time(value), "CBreakableProp::m_flLastPhysicsInfluenceTime");
     }
 
+    /// Writes `last_physics_influence_time` with network notification, returning access errors to the caller.
     pub fn try_set_last_physics_influence_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_PHYSICS_INFLUENCE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBreakableProp::m_flDefaultFadeScale`.
+    /// Accesses engine field `CBreakableProp::m_flDefaultFadeScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_default_fade_scale` to handle errors.
     #[track_caller]
     pub fn default_fade_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_default_fade_scale(), "CBreakableProp::m_flDefaultFadeScale")
     }
 
+    /// Reads `default_fade_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_default_fade_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DEFAULT_FADE_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `default_fade_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_default_fade_scale` to handle errors.
     #[track_caller]
     pub fn set_default_fade_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_default_fade_scale(value), "CBreakableProp::m_flDefaultFadeScale");
     }
 
+    /// Writes `default_fade_scale` with network notification, returning access errors to the caller.
     pub fn try_set_default_fade_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DEFAULT_FADE_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBreakableProp::m_hLastAttacker`.
+    /// Accesses engine field `CBreakableProp::m_hLastAttacker` (`CHandle< CBaseEntity >`).
     pub fn last_attacker(&self) -> super::CBaseEntity {
         let field = &fields::H_LAST_ATTACKER;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `last_attacker` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_attacker` to handle errors.
     #[track_caller]
     pub fn set_last_attacker(&self, value: i32) {
         crate::schema::expect_access(self.try_set_last_attacker(value), "CBreakableProp::m_hLastAttacker");
     }
 
+    /// Writes `last_attacker` with network notification, returning access errors to the caller.
     pub fn try_set_last_attacker(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_LAST_ATTACKER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CBreakableProp::m_iszPuntSound`.
+    /// Accesses engine field `CBreakableProp::m_iszPuntSound` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_punt_sound` to handle errors.
     #[track_caller]
     pub fn punt_sound(&self) -> String {
         crate::schema::expect_access(self.try_punt_sound(), "CBreakableProp::m_iszPuntSound")
     }
 
+    /// Reads `punt_sound`, returning an error for an invalid object or incompatible schema.
     pub fn try_punt_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_PUNT_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `punt_sound` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_punt_sound` to handle errors.
     #[track_caller]
     pub fn set_punt_sound(&self, value: &str) {
         crate::schema::expect_access(self.try_set_punt_sound(value), "CBreakableProp::m_iszPuntSound");
     }
 
+    /// Writes `punt_sound` with network notification, returning access errors to the caller.
     pub fn try_set_punt_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_PUNT_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBreakableProp::m_bUsePuntSound`.
+    /// Accesses engine field `CBreakableProp::m_bUsePuntSound` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_use_punt_sound` to handle errors.
     #[track_caller]
     pub fn use_punt_sound(&self) -> bool {
         crate::schema::expect_access(self.try_use_punt_sound(), "CBreakableProp::m_bUsePuntSound")
     }
 
+    /// Reads `use_punt_sound`, returning an error for an invalid object or incompatible schema.
     pub fn try_use_punt_sound(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_PUNT_SOUND;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `use_punt_sound` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_use_punt_sound` to handle errors.
     #[track_caller]
     pub fn set_use_punt_sound(&self, value: bool) {
         crate::schema::expect_access(self.try_set_use_punt_sound(value), "CBreakableProp::m_bUsePuntSound");
     }
 
+    /// Writes `use_punt_sound` with network notification, returning access errors to the caller.
     pub fn try_set_use_punt_sound(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_PUNT_SOUND;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBreakableProp::m_bOriginalBlockLOS`.
+    /// Accesses engine field `CBreakableProp::m_bOriginalBlockLOS` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_original_block_los` to handle errors.
     #[track_caller]
     pub fn original_block_los(&self) -> bool {
         crate::schema::expect_access(self.try_original_block_los(), "CBreakableProp::m_bOriginalBlockLOS")
     }
 
+    /// Reads `original_block_los`, returning an error for an invalid object or incompatible schema.
     pub fn try_original_block_los(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ORIGINAL_BLOCK_LOS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `original_block_los` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_original_block_los` to handle errors.
     #[track_caller]
     pub fn set_original_block_los(&self, value: bool) {
         crate::schema::expect_access(self.try_set_original_block_los(value), "CBreakableProp::m_bOriginalBlockLOS");
     }
 
+    /// Writes `original_block_los` with network notification, returning access errors to the caller.
     pub fn try_set_original_block_los(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ORIGINAL_BLOCK_LOS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseProp` base class.
     pub fn parent(&self) -> super::CBaseProp {
         self.0.clone()
     }

@@ -2,6 +2,57 @@
 use super::super::classes::CPointCommentaryNode as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPointCommentaryNode`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseAnimGraph`](crate::schema::wrappers::CBaseAnimGraph). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPointCommentaryNode)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iszPreCommands` | `CUtlSymbolLarge` | [`pre_commands()`](Self::pre_commands) → `String` | [`set_pre_commands()`](Self::set_pre_commands) |
+/// | `m_iszPostCommands` | `CUtlSymbolLarge` | [`post_commands()`](Self::post_commands) → `String` | [`set_post_commands()`](Self::set_post_commands) |
+/// | `m_iszCommentaryFile` | `CUtlSymbolLarge` | [`commentary_file()`](Self::commentary_file) → `String` | [`set_commentary_file()`](Self::set_commentary_file) |
+/// | `m_iszViewTarget` | `CUtlSymbolLarge` | [`view_target()`](Self::view_target) → `String` | [`set_view_target()`](Self::set_view_target) |
+/// | `m_hViewTarget` | `CHandle< CBaseEntity >` | [`view_target_2()`](Self::view_target_2) → `wrappers::CBaseEntity` | [`set_view_target_2(i32)`](Self::set_view_target_2) (full handle) |
+/// | `m_hViewTargetAngles` | `CHandle< CBaseEntity >` | [`view_target_angles()`](Self::view_target_angles) → `wrappers::CBaseEntity` | [`set_view_target_angles(i32)`](Self::set_view_target_angles) (full handle) |
+/// | `m_iszViewPosition` | `CUtlSymbolLarge` | [`view_position()`](Self::view_position) → `String` | [`set_view_position()`](Self::set_view_position) |
+/// | `m_hViewPosition` | `CHandle< CBaseEntity >` | [`view_position_2()`](Self::view_position_2) → `wrappers::CBaseEntity` | [`set_view_position_2(i32)`](Self::set_view_position_2) (full handle) |
+/// | `m_hViewPositionMover` | `CHandle< CBaseEntity >` | [`view_position_mover()`](Self::view_position_mover) → `wrappers::CBaseEntity` | [`set_view_position_mover(i32)`](Self::set_view_position_mover) (full handle) |
+/// | `m_bPreventMovement` | `bool` | [`prevent_movement()`](Self::prevent_movement) → `bool` | [`set_prevent_movement()`](Self::set_prevent_movement) |
+/// | `m_bUnderCrosshair` | `bool` | [`under_crosshair()`](Self::under_crosshair) → `bool` | [`set_under_crosshair()`](Self::set_under_crosshair) |
+/// | `m_bUnstoppable` | `bool` | [`unstoppable()`](Self::unstoppable) → `bool` | [`set_unstoppable()`](Self::set_unstoppable) |
+/// | `m_flFinishedTime` | `float32` | [`finished_time()`](Self::finished_time) → `f32` | [`set_finished_time()`](Self::set_finished_time) |
+/// | `m_vecFinishOrigin` | `Vector` | [`finish_origin()`](Self::finish_origin) → `Vector` | [`set_finish_origin()`](Self::set_finish_origin) |
+/// | `m_vecOriginalAngles` | `QAngle` | [`original_angles()`](Self::original_angles) → `QAngle` | [`set_original_angles()`](Self::set_original_angles) |
+/// | `m_vecFinishAngles` | `QAngle` | [`finish_angles()`](Self::finish_angles) → `QAngle` | [`set_finish_angles()`](Self::set_finish_angles) |
+/// | `m_bPreventChangesWhileMoving` | `bool` | [`prevent_changes_while_moving()`](Self::prevent_changes_while_moving) → `bool` | [`set_prevent_changes_while_moving()`](Self::set_prevent_changes_while_moving) |
+/// | `m_bDisabled` | `bool` | [`disabled()`](Self::disabled) → `bool` | [`set_disabled()`](Self::set_disabled) |
+/// | `m_vecTeleportOrigin` | `Vector` | [`teleport_origin()`](Self::teleport_origin) → `Vector` | [`set_teleport_origin()`](Self::set_teleport_origin) |
+/// | `m_flAbortedPlaybackAt` | `float32` | [`aborted_playback_at()`](Self::aborted_playback_at) → `f32` | [`set_aborted_playback_at()`](Self::set_aborted_playback_at) |
+/// | `m_pOnCommentaryStarted` | `CEntityIOOutput` | [`on_commentary_started()`](Self::on_commentary_started) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_pOnCommentaryStopped` | `CEntityIOOutput` | [`on_commentary_stopped()`](Self::on_commentary_stopped) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_bActive` | `bool` | [`active()`](Self::active) → `bool` | [`set_active()`](Self::set_active) |
+/// | `m_flStartTime` | `float32` | [`start_time()`](Self::start_time) → `f32` | [`set_start_time()`](Self::set_start_time) |
+/// | `m_flStartTimeInCommentary` | `float32` | [`start_time_in_commentary()`](Self::start_time_in_commentary) → `f32` | [`set_start_time_in_commentary()`](Self::set_start_time_in_commentary) |
+/// | `m_iszTitle` | `CUtlSymbolLarge` | [`title()`](Self::title) → `String` | [`set_title()`](Self::set_title) |
+/// | `m_iszSpeakers` | `CUtlSymbolLarge` | [`speakers()`](Self::speakers) → `String` | [`set_speakers()`](Self::set_speakers) |
+/// | `m_iNodeNumber` | `int32` | [`node_number()`](Self::node_number) → `i32` | [`set_node_number()`](Self::set_node_number) |
+/// | `m_iNodeNumberMax` | `int32` | [`node_number_max()`](Self::node_number_max) → `i32` | [`set_node_number_max()`](Self::set_node_number_max) |
+/// | `m_bListenedTo` | `bool` | [`listened_to()`](Self::listened_to) → `bool` | [`set_listened_to()`](Self::set_listened_to) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPointCommentaryNode(pub(crate) super::CBaseAnimGraph);
 
@@ -15,603 +66,792 @@ impl CPointCommentaryNode {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPointCommentaryNode")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPointCommentaryNode::m_iszPreCommands`.
+    /// Accesses engine field `CPointCommentaryNode::m_iszPreCommands` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pre_commands` to handle errors.
     #[track_caller]
     pub fn pre_commands(&self) -> String {
         crate::schema::expect_access(self.try_pre_commands(), "CPointCommentaryNode::m_iszPreCommands")
     }
 
+    /// Reads `pre_commands`, returning an error for an invalid object or incompatible schema.
     pub fn try_pre_commands(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_PRE_COMMANDS;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `pre_commands` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pre_commands` to handle errors.
     #[track_caller]
     pub fn set_pre_commands(&self, value: &str) {
         crate::schema::expect_access(self.try_set_pre_commands(value), "CPointCommentaryNode::m_iszPreCommands");
     }
 
+    /// Writes `pre_commands` with network notification, returning access errors to the caller.
     pub fn try_set_pre_commands(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_PRE_COMMANDS;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointCommentaryNode::m_iszPostCommands`.
+    /// Accesses engine field `CPointCommentaryNode::m_iszPostCommands` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_post_commands` to handle errors.
     #[track_caller]
     pub fn post_commands(&self) -> String {
         crate::schema::expect_access(self.try_post_commands(), "CPointCommentaryNode::m_iszPostCommands")
     }
 
+    /// Reads `post_commands`, returning an error for an invalid object or incompatible schema.
     pub fn try_post_commands(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_POST_COMMANDS;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `post_commands` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_post_commands` to handle errors.
     #[track_caller]
     pub fn set_post_commands(&self, value: &str) {
         crate::schema::expect_access(self.try_set_post_commands(value), "CPointCommentaryNode::m_iszPostCommands");
     }
 
+    /// Writes `post_commands` with network notification, returning access errors to the caller.
     pub fn try_set_post_commands(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_POST_COMMANDS;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointCommentaryNode::m_iszCommentaryFile`.
+    /// Accesses engine field `CPointCommentaryNode::m_iszCommentaryFile` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_commentary_file` to handle errors.
     #[track_caller]
     pub fn commentary_file(&self) -> String {
         crate::schema::expect_access(self.try_commentary_file(), "CPointCommentaryNode::m_iszCommentaryFile")
     }
 
+    /// Reads `commentary_file`, returning an error for an invalid object or incompatible schema.
     pub fn try_commentary_file(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_COMMENTARY_FILE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `commentary_file` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_commentary_file` to handle errors.
     #[track_caller]
     pub fn set_commentary_file(&self, value: &str) {
         crate::schema::expect_access(self.try_set_commentary_file(value), "CPointCommentaryNode::m_iszCommentaryFile");
     }
 
+    /// Writes `commentary_file` with network notification, returning access errors to the caller.
     pub fn try_set_commentary_file(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_COMMENTARY_FILE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointCommentaryNode::m_iszViewTarget`.
+    /// Accesses engine field `CPointCommentaryNode::m_iszViewTarget` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_view_target` to handle errors.
     #[track_caller]
     pub fn view_target(&self) -> String {
         crate::schema::expect_access(self.try_view_target(), "CPointCommentaryNode::m_iszViewTarget")
     }
 
+    /// Reads `view_target`, returning an error for an invalid object or incompatible schema.
     pub fn try_view_target(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_VIEW_TARGET;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `view_target` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_view_target` to handle errors.
     #[track_caller]
     pub fn set_view_target(&self, value: &str) {
         crate::schema::expect_access(self.try_set_view_target(value), "CPointCommentaryNode::m_iszViewTarget");
     }
 
+    /// Writes `view_target` with network notification, returning access errors to the caller.
     pub fn try_set_view_target(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_VIEW_TARGET;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointCommentaryNode::m_hViewTarget`.
+    /// Accesses engine field `CPointCommentaryNode::m_hViewTarget` (`CHandle< CBaseEntity >`).
     pub fn view_target_2(&self) -> super::CBaseEntity {
         let field = &fields::H_VIEW_TARGET;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `view_target_2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_view_target_2` to handle errors.
     #[track_caller]
     pub fn set_view_target_2(&self, value: i32) {
         crate::schema::expect_access(self.try_set_view_target_2(value), "CPointCommentaryNode::m_hViewTarget");
     }
 
+    /// Writes `view_target_2` with network notification, returning access errors to the caller.
     pub fn try_set_view_target_2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_VIEW_TARGET;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPointCommentaryNode::m_hViewTargetAngles`.
+    /// Accesses engine field `CPointCommentaryNode::m_hViewTargetAngles` (`CHandle< CBaseEntity >`).
     pub fn view_target_angles(&self) -> super::CBaseEntity {
         let field = &fields::H_VIEW_TARGET_ANGLES;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `view_target_angles` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_view_target_angles` to handle errors.
     #[track_caller]
     pub fn set_view_target_angles(&self, value: i32) {
         crate::schema::expect_access(self.try_set_view_target_angles(value), "CPointCommentaryNode::m_hViewTargetAngles");
     }
 
+    /// Writes `view_target_angles` with network notification, returning access errors to the caller.
     pub fn try_set_view_target_angles(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_VIEW_TARGET_ANGLES;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPointCommentaryNode::m_iszViewPosition`.
+    /// Accesses engine field `CPointCommentaryNode::m_iszViewPosition` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_view_position` to handle errors.
     #[track_caller]
     pub fn view_position(&self) -> String {
         crate::schema::expect_access(self.try_view_position(), "CPointCommentaryNode::m_iszViewPosition")
     }
 
+    /// Reads `view_position`, returning an error for an invalid object or incompatible schema.
     pub fn try_view_position(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_VIEW_POSITION;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `view_position` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_view_position` to handle errors.
     #[track_caller]
     pub fn set_view_position(&self, value: &str) {
         crate::schema::expect_access(self.try_set_view_position(value), "CPointCommentaryNode::m_iszViewPosition");
     }
 
+    /// Writes `view_position` with network notification, returning access errors to the caller.
     pub fn try_set_view_position(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_VIEW_POSITION;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointCommentaryNode::m_hViewPosition`.
+    /// Accesses engine field `CPointCommentaryNode::m_hViewPosition` (`CHandle< CBaseEntity >`).
     pub fn view_position_2(&self) -> super::CBaseEntity {
         let field = &fields::H_VIEW_POSITION;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `view_position_2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_view_position_2` to handle errors.
     #[track_caller]
     pub fn set_view_position_2(&self, value: i32) {
         crate::schema::expect_access(self.try_set_view_position_2(value), "CPointCommentaryNode::m_hViewPosition");
     }
 
+    /// Writes `view_position_2` with network notification, returning access errors to the caller.
     pub fn try_set_view_position_2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_VIEW_POSITION;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPointCommentaryNode::m_hViewPositionMover`.
+    /// Accesses engine field `CPointCommentaryNode::m_hViewPositionMover` (`CHandle< CBaseEntity >`).
     pub fn view_position_mover(&self) -> super::CBaseEntity {
         let field = &fields::H_VIEW_POSITION_MOVER;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `view_position_mover` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_view_position_mover` to handle errors.
     #[track_caller]
     pub fn set_view_position_mover(&self, value: i32) {
         crate::schema::expect_access(self.try_set_view_position_mover(value), "CPointCommentaryNode::m_hViewPositionMover");
     }
 
+    /// Writes `view_position_mover` with network notification, returning access errors to the caller.
     pub fn try_set_view_position_mover(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_VIEW_POSITION_MOVER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPointCommentaryNode::m_bPreventMovement`.
+    /// Accesses engine field `CPointCommentaryNode::m_bPreventMovement` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_prevent_movement` to handle errors.
     #[track_caller]
     pub fn prevent_movement(&self) -> bool {
         crate::schema::expect_access(self.try_prevent_movement(), "CPointCommentaryNode::m_bPreventMovement")
     }
 
+    /// Reads `prevent_movement`, returning an error for an invalid object or incompatible schema.
     pub fn try_prevent_movement(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PREVENT_MOVEMENT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `prevent_movement` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_prevent_movement` to handle errors.
     #[track_caller]
     pub fn set_prevent_movement(&self, value: bool) {
         crate::schema::expect_access(self.try_set_prevent_movement(value), "CPointCommentaryNode::m_bPreventMovement");
     }
 
+    /// Writes `prevent_movement` with network notification, returning access errors to the caller.
     pub fn try_set_prevent_movement(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PREVENT_MOVEMENT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointCommentaryNode::m_bUnderCrosshair`.
+    /// Accesses engine field `CPointCommentaryNode::m_bUnderCrosshair` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_under_crosshair` to handle errors.
     #[track_caller]
     pub fn under_crosshair(&self) -> bool {
         crate::schema::expect_access(self.try_under_crosshair(), "CPointCommentaryNode::m_bUnderCrosshair")
     }
 
+    /// Reads `under_crosshair`, returning an error for an invalid object or incompatible schema.
     pub fn try_under_crosshair(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_UNDER_CROSSHAIR;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `under_crosshair` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_under_crosshair` to handle errors.
     #[track_caller]
     pub fn set_under_crosshair(&self, value: bool) {
         crate::schema::expect_access(self.try_set_under_crosshair(value), "CPointCommentaryNode::m_bUnderCrosshair");
     }
 
+    /// Writes `under_crosshair` with network notification, returning access errors to the caller.
     pub fn try_set_under_crosshair(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_UNDER_CROSSHAIR;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointCommentaryNode::m_bUnstoppable`.
+    /// Accesses engine field `CPointCommentaryNode::m_bUnstoppable` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_unstoppable` to handle errors.
     #[track_caller]
     pub fn unstoppable(&self) -> bool {
         crate::schema::expect_access(self.try_unstoppable(), "CPointCommentaryNode::m_bUnstoppable")
     }
 
+    /// Reads `unstoppable`, returning an error for an invalid object or incompatible schema.
     pub fn try_unstoppable(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_UNSTOPPABLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `unstoppable` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_unstoppable` to handle errors.
     #[track_caller]
     pub fn set_unstoppable(&self, value: bool) {
         crate::schema::expect_access(self.try_set_unstoppable(value), "CPointCommentaryNode::m_bUnstoppable");
     }
 
+    /// Writes `unstoppable` with network notification, returning access errors to the caller.
     pub fn try_set_unstoppable(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_UNSTOPPABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointCommentaryNode::m_flFinishedTime`.
+    /// Accesses engine field `CPointCommentaryNode::m_flFinishedTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_finished_time` to handle errors.
     #[track_caller]
     pub fn finished_time(&self) -> f32 {
         crate::schema::expect_access(self.try_finished_time(), "CPointCommentaryNode::m_flFinishedTime")
     }
 
+    /// Reads `finished_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_finished_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FINISHED_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `finished_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_finished_time` to handle errors.
     #[track_caller]
     pub fn set_finished_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_finished_time(value), "CPointCommentaryNode::m_flFinishedTime");
     }
 
+    /// Writes `finished_time` with network notification, returning access errors to the caller.
     pub fn try_set_finished_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FINISHED_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointCommentaryNode::m_vecFinishOrigin`.
+    /// Accesses engine field `CPointCommentaryNode::m_vecFinishOrigin` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_finish_origin` to handle errors.
     #[track_caller]
     pub fn finish_origin(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_finish_origin(), "CPointCommentaryNode::m_vecFinishOrigin")
     }
 
+    /// Reads `finish_origin`, returning an error for an invalid object or incompatible schema.
     pub fn try_finish_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_FINISH_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `finish_origin` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_finish_origin` to handle errors.
     #[track_caller]
     pub fn set_finish_origin(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_finish_origin(value), "CPointCommentaryNode::m_vecFinishOrigin");
     }
 
+    /// Writes `finish_origin` with network notification, returning access errors to the caller.
     pub fn try_set_finish_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_FINISH_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPointCommentaryNode::m_vecOriginalAngles`.
+    /// Accesses engine field `CPointCommentaryNode::m_vecOriginalAngles` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_original_angles` to handle errors.
     #[track_caller]
     pub fn original_angles(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_original_angles(), "CPointCommentaryNode::m_vecOriginalAngles")
     }
 
+    /// Reads `original_angles`, returning an error for an invalid object or incompatible schema.
     pub fn try_original_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::VEC_ORIGINAL_ANGLES;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `original_angles` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_original_angles` to handle errors.
     #[track_caller]
     pub fn set_original_angles(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_original_angles(value), "CPointCommentaryNode::m_vecOriginalAngles");
     }
 
+    /// Writes `original_angles` with network notification, returning access errors to the caller.
     pub fn try_set_original_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_ORIGINAL_ANGLES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPointCommentaryNode::m_vecFinishAngles`.
+    /// Accesses engine field `CPointCommentaryNode::m_vecFinishAngles` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_finish_angles` to handle errors.
     #[track_caller]
     pub fn finish_angles(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_finish_angles(), "CPointCommentaryNode::m_vecFinishAngles")
     }
 
+    /// Reads `finish_angles`, returning an error for an invalid object or incompatible schema.
     pub fn try_finish_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::VEC_FINISH_ANGLES;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `finish_angles` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_finish_angles` to handle errors.
     #[track_caller]
     pub fn set_finish_angles(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_finish_angles(value), "CPointCommentaryNode::m_vecFinishAngles");
     }
 
+    /// Writes `finish_angles` with network notification, returning access errors to the caller.
     pub fn try_set_finish_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_FINISH_ANGLES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPointCommentaryNode::m_bPreventChangesWhileMoving`.
+    /// Accesses engine field `CPointCommentaryNode::m_bPreventChangesWhileMoving` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_prevent_changes_while_moving` to handle errors.
     #[track_caller]
     pub fn prevent_changes_while_moving(&self) -> bool {
         crate::schema::expect_access(self.try_prevent_changes_while_moving(), "CPointCommentaryNode::m_bPreventChangesWhileMoving")
     }
 
+    /// Reads `prevent_changes_while_moving`, returning an error for an invalid object or incompatible schema.
     pub fn try_prevent_changes_while_moving(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PREVENT_CHANGES_WHILE_MOVING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `prevent_changes_while_moving` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_prevent_changes_while_moving` to handle errors.
     #[track_caller]
     pub fn set_prevent_changes_while_moving(&self, value: bool) {
         crate::schema::expect_access(self.try_set_prevent_changes_while_moving(value), "CPointCommentaryNode::m_bPreventChangesWhileMoving");
     }
 
+    /// Writes `prevent_changes_while_moving` with network notification, returning access errors to the caller.
     pub fn try_set_prevent_changes_while_moving(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PREVENT_CHANGES_WHILE_MOVING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointCommentaryNode::m_bDisabled`.
+    /// Accesses engine field `CPointCommentaryNode::m_bDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disabled` to handle errors.
     #[track_caller]
     pub fn disabled(&self) -> bool {
         crate::schema::expect_access(self.try_disabled(), "CPointCommentaryNode::m_bDisabled")
     }
 
+    /// Reads `disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disabled` to handle errors.
     #[track_caller]
     pub fn set_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_disabled(value), "CPointCommentaryNode::m_bDisabled");
     }
 
+    /// Writes `disabled` with network notification, returning access errors to the caller.
     pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointCommentaryNode::m_vecTeleportOrigin`.
+    /// Accesses engine field `CPointCommentaryNode::m_vecTeleportOrigin` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_teleport_origin` to handle errors.
     #[track_caller]
     pub fn teleport_origin(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_teleport_origin(), "CPointCommentaryNode::m_vecTeleportOrigin")
     }
 
+    /// Reads `teleport_origin`, returning an error for an invalid object or incompatible schema.
     pub fn try_teleport_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_TELEPORT_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `teleport_origin` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_teleport_origin` to handle errors.
     #[track_caller]
     pub fn set_teleport_origin(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_teleport_origin(value), "CPointCommentaryNode::m_vecTeleportOrigin");
     }
 
+    /// Writes `teleport_origin` with network notification, returning access errors to the caller.
     pub fn try_set_teleport_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_TELEPORT_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPointCommentaryNode::m_flAbortedPlaybackAt`.
+    /// Accesses engine field `CPointCommentaryNode::m_flAbortedPlaybackAt` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_aborted_playback_at` to handle errors.
     #[track_caller]
     pub fn aborted_playback_at(&self) -> f32 {
         crate::schema::expect_access(self.try_aborted_playback_at(), "CPointCommentaryNode::m_flAbortedPlaybackAt")
     }
 
+    /// Reads `aborted_playback_at`, returning an error for an invalid object or incompatible schema.
     pub fn try_aborted_playback_at(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ABORTED_PLAYBACK_AT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `aborted_playback_at` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_aborted_playback_at` to handle errors.
     #[track_caller]
     pub fn set_aborted_playback_at(&self, value: f32) {
         crate::schema::expect_access(self.try_set_aborted_playback_at(value), "CPointCommentaryNode::m_flAbortedPlaybackAt");
     }
 
+    /// Writes `aborted_playback_at` with network notification, returning access errors to the caller.
     pub fn try_set_aborted_playback_at(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ABORTED_PLAYBACK_AT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointCommentaryNode::m_pOnCommentaryStarted`.
+    /// Accesses engine field `CPointCommentaryNode::m_pOnCommentaryStarted` (`CEntityIOOutput`).
     pub fn on_commentary_started(&self) -> super::CEntityIOOutput {
         let field = &fields::P_ON_COMMENTARY_STARTED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPointCommentaryNode::m_pOnCommentaryStopped`.
+    /// Accesses engine field `CPointCommentaryNode::m_pOnCommentaryStopped` (`CEntityIOOutput`).
     pub fn on_commentary_stopped(&self) -> super::CEntityIOOutput {
         let field = &fields::P_ON_COMMENTARY_STOPPED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPointCommentaryNode::m_bActive`.
+    /// Accesses engine field `CPointCommentaryNode::m_bActive` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_active` to handle errors.
     #[track_caller]
     pub fn active(&self) -> bool {
         crate::schema::expect_access(self.try_active(), "CPointCommentaryNode::m_bActive")
     }
 
+    /// Reads `active`, returning an error for an invalid object or incompatible schema.
     pub fn try_active(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `active` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_active` to handle errors.
     #[track_caller]
     pub fn set_active(&self, value: bool) {
         crate::schema::expect_access(self.try_set_active(value), "CPointCommentaryNode::m_bActive");
     }
 
+    /// Writes `active` with network notification, returning access errors to the caller.
     pub fn try_set_active(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointCommentaryNode::m_flStartTime`.
+    /// Accesses engine field `CPointCommentaryNode::m_flStartTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_time` to handle errors.
     #[track_caller]
     pub fn start_time(&self) -> f32 {
         crate::schema::expect_access(self.try_start_time(), "CPointCommentaryNode::m_flStartTime")
     }
 
+    /// Reads `start_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `start_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_time` to handle errors.
     #[track_caller]
     pub fn set_start_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_start_time(value), "CPointCommentaryNode::m_flStartTime");
     }
 
+    /// Writes `start_time` with network notification, returning access errors to the caller.
     pub fn try_set_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointCommentaryNode::m_flStartTimeInCommentary`.
+    /// Accesses engine field `CPointCommentaryNode::m_flStartTimeInCommentary` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_time_in_commentary` to handle errors.
     #[track_caller]
     pub fn start_time_in_commentary(&self) -> f32 {
         crate::schema::expect_access(self.try_start_time_in_commentary(), "CPointCommentaryNode::m_flStartTimeInCommentary")
     }
 
+    /// Reads `start_time_in_commentary`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_time_in_commentary(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_TIME_IN_COMMENTARY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `start_time_in_commentary` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_time_in_commentary` to handle errors.
     #[track_caller]
     pub fn set_start_time_in_commentary(&self, value: f32) {
         crate::schema::expect_access(self.try_set_start_time_in_commentary(value), "CPointCommentaryNode::m_flStartTimeInCommentary");
     }
 
+    /// Writes `start_time_in_commentary` with network notification, returning access errors to the caller.
     pub fn try_set_start_time_in_commentary(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_TIME_IN_COMMENTARY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointCommentaryNode::m_iszTitle`.
+    /// Accesses engine field `CPointCommentaryNode::m_iszTitle` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_title` to handle errors.
     #[track_caller]
     pub fn title(&self) -> String {
         crate::schema::expect_access(self.try_title(), "CPointCommentaryNode::m_iszTitle")
     }
 
+    /// Reads `title`, returning an error for an invalid object or incompatible schema.
     pub fn try_title(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_TITLE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `title` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_title` to handle errors.
     #[track_caller]
     pub fn set_title(&self, value: &str) {
         crate::schema::expect_access(self.try_set_title(value), "CPointCommentaryNode::m_iszTitle");
     }
 
+    /// Writes `title` with network notification, returning access errors to the caller.
     pub fn try_set_title(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_TITLE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointCommentaryNode::m_iszSpeakers`.
+    /// Accesses engine field `CPointCommentaryNode::m_iszSpeakers` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_speakers` to handle errors.
     #[track_caller]
     pub fn speakers(&self) -> String {
         crate::schema::expect_access(self.try_speakers(), "CPointCommentaryNode::m_iszSpeakers")
     }
 
+    /// Reads `speakers`, returning an error for an invalid object or incompatible schema.
     pub fn try_speakers(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SPEAKERS;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `speakers` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_speakers` to handle errors.
     #[track_caller]
     pub fn set_speakers(&self, value: &str) {
         crate::schema::expect_access(self.try_set_speakers(value), "CPointCommentaryNode::m_iszSpeakers");
     }
 
+    /// Writes `speakers` with network notification, returning access errors to the caller.
     pub fn try_set_speakers(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SPEAKERS;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointCommentaryNode::m_iNodeNumber`.
+    /// Accesses engine field `CPointCommentaryNode::m_iNodeNumber` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_node_number` to handle errors.
     #[track_caller]
     pub fn node_number(&self) -> i32 {
         crate::schema::expect_access(self.try_node_number(), "CPointCommentaryNode::m_iNodeNumber")
     }
 
+    /// Reads `node_number`, returning an error for an invalid object or incompatible schema.
     pub fn try_node_number(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_NODE_NUMBER;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `node_number` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_node_number` to handle errors.
     #[track_caller]
     pub fn set_node_number(&self, value: i32) {
         crate::schema::expect_access(self.try_set_node_number(value), "CPointCommentaryNode::m_iNodeNumber");
     }
 
+    /// Writes `node_number` with network notification, returning access errors to the caller.
     pub fn try_set_node_number(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_NODE_NUMBER;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPointCommentaryNode::m_iNodeNumberMax`.
+    /// Accesses engine field `CPointCommentaryNode::m_iNodeNumberMax` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_node_number_max` to handle errors.
     #[track_caller]
     pub fn node_number_max(&self) -> i32 {
         crate::schema::expect_access(self.try_node_number_max(), "CPointCommentaryNode::m_iNodeNumberMax")
     }
 
+    /// Reads `node_number_max`, returning an error for an invalid object or incompatible schema.
     pub fn try_node_number_max(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_NODE_NUMBER_MAX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `node_number_max` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_node_number_max` to handle errors.
     #[track_caller]
     pub fn set_node_number_max(&self, value: i32) {
         crate::schema::expect_access(self.try_set_node_number_max(value), "CPointCommentaryNode::m_iNodeNumberMax");
     }
 
+    /// Writes `node_number_max` with network notification, returning access errors to the caller.
     pub fn try_set_node_number_max(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_NODE_NUMBER_MAX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPointCommentaryNode::m_bListenedTo`.
+    /// Accesses engine field `CPointCommentaryNode::m_bListenedTo` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_listened_to` to handle errors.
     #[track_caller]
     pub fn listened_to(&self) -> bool {
         crate::schema::expect_access(self.try_listened_to(), "CPointCommentaryNode::m_bListenedTo")
     }
 
+    /// Reads `listened_to`, returning an error for an invalid object or incompatible schema.
     pub fn try_listened_to(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LISTENED_TO;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `listened_to` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_listened_to` to handle errors.
     #[track_caller]
     pub fn set_listened_to(&self, value: bool) {
         crate::schema::expect_access(self.try_set_listened_to(value), "CPointCommentaryNode::m_bListenedTo");
     }
 
+    /// Writes `listened_to` with network notification, returning access errors to the caller.
     pub fn try_set_listened_to(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LISTENED_TO;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseAnimGraph` base class.
     pub fn parent(&self) -> super::CBaseAnimGraph {
         self.0.clone()
     }

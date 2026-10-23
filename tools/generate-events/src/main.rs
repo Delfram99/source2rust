@@ -1,6 +1,11 @@
+mod docs;
 mod emit;
 mod kv1;
 mod source;
+
+#[cfg(test)]
+#[path = "../tests/unit/mod.rs"]
+mod tests;
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -44,8 +49,8 @@ fn run() -> Result<()> {
     };
     let mut events = kv1::Events::new();
     for path in paths {
-        for (name, fields) in kv1::parse(&fs::read_to_string(&path)?)? {
-            events.entry(name).or_default().extend(fields);
+        for (name, event) in kv1::parse(&fs::read_to_string(&path)?)? {
+            events.entry(name).or_default().merge(event);
         }
     }
     let output = workspace.join("crates/source2rust-cs2/src/events/generated.rs");
@@ -61,7 +66,7 @@ fn run() -> Result<()> {
     println!(
         "Generated {} events, {} fields.",
         events.len(),
-        events.values().map(|fields| fields.len()).sum::<usize>()
+        events.values().map(|event| event.fields.len()).sum::<usize>()
     );
     Ok(())
 }

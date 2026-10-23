@@ -2,6 +2,30 @@
 use super::super::classes::CTriggerSoundscape as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CTriggerSoundscape`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseTrigger`](crate::schema::wrappers::CBaseTrigger). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CTriggerSoundscape)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hSoundscape` | `CHandle< CEnvSoundscapeTriggerable >` | [`soundscape()`](Self::soundscape) → `wrappers::CEnvSoundscapeTriggerable` | [`set_soundscape(i32)`](Self::set_soundscape) (full handle) |
+/// | `m_SoundscapeName` | `CUtlSymbolLarge` | [`soundscape_name()`](Self::soundscape_name) → `String` | [`set_soundscape_name()`](Self::set_soundscape_name) |
+/// | `m_spectators` | `CUtlVector< CHandle< CBasePlayerPawn > >` | [`spectators()`](Self::spectators) → `SchemaVector<EntityHandle<wrappers::CBasePlayerPawn>>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CTriggerSoundscape(pub(crate) super::CBaseTrigger);
 
@@ -15,66 +39,82 @@ impl CTriggerSoundscape {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CTriggerSoundscape")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CTriggerSoundscape::m_hSoundscape`.
+    /// Accesses engine field `CTriggerSoundscape::m_hSoundscape` (`CHandle< CEnvSoundscapeTriggerable >`).
     pub fn soundscape(&self) -> super::CEnvSoundscapeTriggerable {
         let field = &fields::H_SOUNDSCAPE;
         super::CEnvSoundscapeTriggerable::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `soundscape` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_soundscape` to handle errors.
     #[track_caller]
     pub fn set_soundscape(&self, value: i32) {
         crate::schema::expect_access(self.try_set_soundscape(value), "CTriggerSoundscape::m_hSoundscape");
     }
 
+    /// Writes `soundscape` with network notification, returning access errors to the caller.
     pub fn try_set_soundscape(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_SOUNDSCAPE;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CTriggerSoundscape::m_SoundscapeName`.
+    /// Accesses engine field `CTriggerSoundscape::m_SoundscapeName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_soundscape_name` to handle errors.
     #[track_caller]
     pub fn soundscape_name(&self) -> String {
         crate::schema::expect_access(self.try_soundscape_name(), "CTriggerSoundscape::m_SoundscapeName")
     }
 
+    /// Reads `soundscape_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_soundscape_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SOUNDSCAPE_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `soundscape_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_soundscape_name` to handle errors.
     #[track_caller]
     pub fn set_soundscape_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_soundscape_name(value), "CTriggerSoundscape::m_SoundscapeName");
     }
 
+    /// Writes `soundscape_name` with network notification, returning access errors to the caller.
     pub fn try_set_soundscape_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SOUNDSCAPE_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CTriggerSoundscape::m_spectators`.
+    /// Accesses engine field `CTriggerSoundscape::m_spectators` (`CUtlVector< CHandle< CBasePlayerPawn > >`).
     pub fn spectators(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBasePlayerPawn>> {
         let field = &fields::SPECTATORS;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBasePlayerPawn>>>::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseTrigger` base class.
     pub fn parent(&self) -> super::CBaseTrigger {
         self.0.clone()
     }

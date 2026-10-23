@@ -2,6 +2,28 @@
 use super::super::classes::CHitboxComponent as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CHitboxComponent`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CEntityComponent`](crate::schema::wrappers::CEntityComponent). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CHitboxComponent)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flBoundsExpandRadius` | `float32` | [`bounds_expand_radius()`](Self::bounds_expand_radius) → `f32` | [`set_bounds_expand_radius()`](Self::set_bounds_expand_radius) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CHitboxComponent(pub(crate) super::CEntityComponent);
 
@@ -15,39 +37,50 @@ impl CHitboxComponent {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CHitboxComponent")
     }
 
-    /// `CHitboxComponent::m_flBoundsExpandRadius`.
+    /// Accesses engine field `CHitboxComponent::m_flBoundsExpandRadius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bounds_expand_radius` to handle errors.
     #[track_caller]
     pub fn bounds_expand_radius(&self) -> f32 {
         crate::schema::expect_access(self.try_bounds_expand_radius(), "CHitboxComponent::m_flBoundsExpandRadius")
     }
 
+    /// Reads `bounds_expand_radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_bounds_expand_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BOUNDS_EXPAND_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `bounds_expand_radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bounds_expand_radius` to handle errors.
     #[track_caller]
     pub fn set_bounds_expand_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_bounds_expand_radius(value), "CHitboxComponent::m_flBoundsExpandRadius");
     }
 
+    /// Writes `bounds_expand_radius` with network notification, returning access errors to the caller.
     pub fn try_set_bounds_expand_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BOUNDS_EXPAND_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CEntityComponent` base class.
     pub fn parent(&self) -> super::CEntityComponent {
         self.0.clone()
     }

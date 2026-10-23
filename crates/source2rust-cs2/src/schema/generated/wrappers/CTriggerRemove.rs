@@ -2,6 +2,28 @@
 use super::super::classes::CTriggerRemove as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CTriggerRemove`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseTrigger`](crate::schema::wrappers::CBaseTrigger). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CTriggerRemove)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_OnRemove` | `CEntityIOOutput` | [`on_remove()`](Self::on_remove) → `wrappers::CEntityIOOutput` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CTriggerRemove(pub(crate) super::CBaseTrigger);
 
@@ -15,29 +37,34 @@ impl CTriggerRemove {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CTriggerRemove")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CTriggerRemove::m_OnRemove`.
+    /// Accesses engine field `CTriggerRemove::m_OnRemove` (`CEntityIOOutput`).
     pub fn on_remove(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_REMOVE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseTrigger` base class.
     pub fn parent(&self) -> super::CBaseTrigger {
         self.0.clone()
     }

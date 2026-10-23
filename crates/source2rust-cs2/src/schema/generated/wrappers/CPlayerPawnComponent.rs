@@ -2,6 +2,25 @@
 use super::super::classes::CPlayerPawnComponent as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPlayerPawnComponent`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPlayerPawnComponent)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `__m_pChainEntity` | `CNetworkVarChainer` | [`__m_p_chain_entity()`](Self::__m_p_chain_entity) → `wrappers::CNetworkVarChainer` | Through the returned object |
+/// | `m_pComponentGraphController` | `CAnimGraphControllerPtr` | [`component_graph_controller()`](Self::component_graph_controller) → `wrappers::CAnimGraphControllerPtr` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPlayerPawnComponent(pub(crate) SchemaObject);
 
@@ -15,25 +34,28 @@ impl CPlayerPawnComponent {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPlayerPawnComponent")
     }
 
-    /// `CPlayerPawnComponent::__m_pChainEntity`.
+    /// Accesses engine field `CPlayerPawnComponent::__m_pChainEntity` (`CNetworkVarChainer`).
     pub fn __m_p_chain_entity(&self) -> super::CNetworkVarChainer {
         let field = &fields::__M_P_CHAIN_ENTITY;
         super::CNetworkVarChainer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPlayerPawnComponent::m_pComponentGraphController`.
+    /// Accesses engine field `CPlayerPawnComponent::m_pComponentGraphController` (`CAnimGraphControllerPtr`).
     pub fn component_graph_controller(&self) -> super::CAnimGraphControllerPtr {
         let field = &fields::P_COMPONENT_GRAPH_CONTROLLER;
         super::CAnimGraphControllerPtr::new(self.object().follow(field.class, field.field))

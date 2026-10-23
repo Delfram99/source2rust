@@ -2,6 +2,36 @@
 use super::super::classes::CDynamicLight as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CDynamicLight`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseModelEntity`](crate::schema::wrappers::CBaseModelEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CDynamicLight)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_ActualFlags` | `uint8` | [`actual_flags()`](Self::actual_flags) → `u8` | [`set_actual_flags()`](Self::set_actual_flags) |
+/// | `m_Flags` | `uint8` | [`flags()`](Self::flags) → `u8` | [`set_flags()`](Self::set_flags) |
+/// | `m_LightStyle` | `uint8` | [`light_style()`](Self::light_style) → `u8` | [`set_light_style()`](Self::set_light_style) |
+/// | `m_On` | `bool` | [`on()`](Self::on) → `bool` | [`set_on()`](Self::set_on) |
+/// | `m_Radius` | `float32` | [`radius()`](Self::radius) → `f32` | [`set_radius()`](Self::set_radius) |
+/// | `m_Exponent` | `int32` | [`exponent()`](Self::exponent) → `i32` | [`set_exponent()`](Self::set_exponent) |
+/// | `m_InnerAngle` | `float32` | [`inner_angle()`](Self::inner_angle) → `f32` | [`set_inner_angle()`](Self::set_inner_angle) |
+/// | `m_OuterAngle` | `float32` | [`outer_angle()`](Self::outer_angle) → `f32` | [`set_outer_angle()`](Self::set_outer_angle) |
+/// | `m_SpotRadius` | `float32` | [`spot_radius()`](Self::spot_radius) → `f32` | [`set_spot_radius()`](Self::set_spot_radius) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CDynamicLight(pub(crate) super::CBaseModelEntity);
 
@@ -15,212 +45,280 @@ impl CDynamicLight {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CDynamicLight")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CDynamicLight::m_ActualFlags`.
+    /// Accesses engine field `CDynamicLight::m_ActualFlags` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_actual_flags` to handle errors.
     #[track_caller]
     pub fn actual_flags(&self) -> u8 {
         crate::schema::expect_access(self.try_actual_flags(), "CDynamicLight::m_ActualFlags")
     }
 
+    /// Reads `actual_flags`, returning an error for an invalid object or incompatible schema.
     pub fn try_actual_flags(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::ACTUAL_FLAGS;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `actual_flags` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_actual_flags` to handle errors.
     #[track_caller]
     pub fn set_actual_flags(&self, value: u8) {
         crate::schema::expect_access(self.try_set_actual_flags(value), "CDynamicLight::m_ActualFlags");
     }
 
+    /// Writes `actual_flags` with network notification, returning access errors to the caller.
     pub fn try_set_actual_flags(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::ACTUAL_FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CDynamicLight::m_Flags`.
+    /// Accesses engine field `CDynamicLight::m_Flags` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_flags` to handle errors.
     #[track_caller]
     pub fn flags(&self) -> u8 {
         crate::schema::expect_access(self.try_flags(), "CDynamicLight::m_Flags")
     }
 
+    /// Reads `flags`, returning an error for an invalid object or incompatible schema.
     pub fn try_flags(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::FLAGS;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `flags` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_flags` to handle errors.
     #[track_caller]
     pub fn set_flags(&self, value: u8) {
         crate::schema::expect_access(self.try_set_flags(value), "CDynamicLight::m_Flags");
     }
 
+    /// Writes `flags` with network notification, returning access errors to the caller.
     pub fn try_set_flags(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CDynamicLight::m_LightStyle`.
+    /// Accesses engine field `CDynamicLight::m_LightStyle` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_light_style` to handle errors.
     #[track_caller]
     pub fn light_style(&self) -> u8 {
         crate::schema::expect_access(self.try_light_style(), "CDynamicLight::m_LightStyle")
     }
 
+    /// Reads `light_style`, returning an error for an invalid object or incompatible schema.
     pub fn try_light_style(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::LIGHT_STYLE;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `light_style` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_light_style` to handle errors.
     #[track_caller]
     pub fn set_light_style(&self, value: u8) {
         crate::schema::expect_access(self.try_set_light_style(value), "CDynamicLight::m_LightStyle");
     }
 
+    /// Writes `light_style` with network notification, returning access errors to the caller.
     pub fn try_set_light_style(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::LIGHT_STYLE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CDynamicLight::m_On`.
+    /// Accesses engine field `CDynamicLight::m_On` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_on` to handle errors.
     #[track_caller]
     pub fn on(&self) -> bool {
         crate::schema::expect_access(self.try_on(), "CDynamicLight::m_On")
     }
 
+    /// Reads `on`, returning an error for an invalid object or incompatible schema.
     pub fn try_on(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ON;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `on` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_on` to handle errors.
     #[track_caller]
     pub fn set_on(&self, value: bool) {
         crate::schema::expect_access(self.try_set_on(value), "CDynamicLight::m_On");
     }
 
+    /// Writes `on` with network notification, returning access errors to the caller.
     pub fn try_set_on(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ON;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CDynamicLight::m_Radius`.
+    /// Accesses engine field `CDynamicLight::m_Radius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_radius` to handle errors.
     #[track_caller]
     pub fn radius(&self) -> f32 {
         crate::schema::expect_access(self.try_radius(), "CDynamicLight::m_Radius")
     }
 
+    /// Reads `radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_radius` to handle errors.
     #[track_caller]
     pub fn set_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_radius(value), "CDynamicLight::m_Radius");
     }
 
+    /// Writes `radius` with network notification, returning access errors to the caller.
     pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CDynamicLight::m_Exponent`.
+    /// Accesses engine field `CDynamicLight::m_Exponent` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_exponent` to handle errors.
     #[track_caller]
     pub fn exponent(&self) -> i32 {
         crate::schema::expect_access(self.try_exponent(), "CDynamicLight::m_Exponent")
     }
 
+    /// Reads `exponent`, returning an error for an invalid object or incompatible schema.
     pub fn try_exponent(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::EXPONENT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `exponent` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_exponent` to handle errors.
     #[track_caller]
     pub fn set_exponent(&self, value: i32) {
         crate::schema::expect_access(self.try_set_exponent(value), "CDynamicLight::m_Exponent");
     }
 
+    /// Writes `exponent` with network notification, returning access errors to the caller.
     pub fn try_set_exponent(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::EXPONENT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CDynamicLight::m_InnerAngle`.
+    /// Accesses engine field `CDynamicLight::m_InnerAngle` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_inner_angle` to handle errors.
     #[track_caller]
     pub fn inner_angle(&self) -> f32 {
         crate::schema::expect_access(self.try_inner_angle(), "CDynamicLight::m_InnerAngle")
     }
 
+    /// Reads `inner_angle`, returning an error for an invalid object or incompatible schema.
     pub fn try_inner_angle(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::INNER_ANGLE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `inner_angle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_inner_angle` to handle errors.
     #[track_caller]
     pub fn set_inner_angle(&self, value: f32) {
         crate::schema::expect_access(self.try_set_inner_angle(value), "CDynamicLight::m_InnerAngle");
     }
 
+    /// Writes `inner_angle` with network notification, returning access errors to the caller.
     pub fn try_set_inner_angle(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::INNER_ANGLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CDynamicLight::m_OuterAngle`.
+    /// Accesses engine field `CDynamicLight::m_OuterAngle` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_outer_angle` to handle errors.
     #[track_caller]
     pub fn outer_angle(&self) -> f32 {
         crate::schema::expect_access(self.try_outer_angle(), "CDynamicLight::m_OuterAngle")
     }
 
+    /// Reads `outer_angle`, returning an error for an invalid object or incompatible schema.
     pub fn try_outer_angle(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::OUTER_ANGLE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `outer_angle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_outer_angle` to handle errors.
     #[track_caller]
     pub fn set_outer_angle(&self, value: f32) {
         crate::schema::expect_access(self.try_set_outer_angle(value), "CDynamicLight::m_OuterAngle");
     }
 
+    /// Writes `outer_angle` with network notification, returning access errors to the caller.
     pub fn try_set_outer_angle(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::OUTER_ANGLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CDynamicLight::m_SpotRadius`.
+    /// Accesses engine field `CDynamicLight::m_SpotRadius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spot_radius` to handle errors.
     #[track_caller]
     pub fn spot_radius(&self) -> f32 {
         crate::schema::expect_access(self.try_spot_radius(), "CDynamicLight::m_SpotRadius")
     }
 
+    /// Reads `spot_radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_spot_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::SPOT_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `spot_radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spot_radius` to handle errors.
     #[track_caller]
     pub fn set_spot_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_spot_radius(value), "CDynamicLight::m_SpotRadius");
     }
 
+    /// Writes `spot_radius` with network notification, returning access errors to the caller.
     pub fn try_set_spot_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::SPOT_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseModelEntity` base class.
     pub fn parent(&self) -> super::CBaseModelEntity {
         self.0.clone()
     }

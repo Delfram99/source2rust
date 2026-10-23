@@ -2,6 +2,37 @@
 use super::super::classes::CEntityDissolve as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CEntityDissolve`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseModelEntity`](crate::schema::wrappers::CBaseModelEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CEntityDissolve)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flFadeInStart` | `float32` | [`fade_in_start()`](Self::fade_in_start) → `f32` | [`set_fade_in_start()`](Self::set_fade_in_start) |
+/// | `m_flFadeInLength` | `float32` | [`fade_in_length()`](Self::fade_in_length) → `f32` | [`set_fade_in_length()`](Self::set_fade_in_length) |
+/// | `m_flFadeOutModelStart` | `float32` | [`fade_out_model_start()`](Self::fade_out_model_start) → `f32` | [`set_fade_out_model_start()`](Self::set_fade_out_model_start) |
+/// | `m_flFadeOutModelLength` | `float32` | [`fade_out_model_length()`](Self::fade_out_model_length) → `f32` | [`set_fade_out_model_length()`](Self::set_fade_out_model_length) |
+/// | `m_flFadeOutStart` | `float32` | [`fade_out_start()`](Self::fade_out_start) → `f32` | [`set_fade_out_start()`](Self::set_fade_out_start) |
+/// | `m_flFadeOutLength` | `float32` | [`fade_out_length()`](Self::fade_out_length) → `f32` | [`set_fade_out_length()`](Self::set_fade_out_length) |
+/// | `m_flStartTime` | `float32` | [`start_time()`](Self::start_time) → `f32` | [`set_start_time()`](Self::set_start_time) |
+/// | `m_nDissolveType` | `EntityDissolveType_t` | [`dissolve_type()`](Self::dissolve_type) → `enums::EntityDissolveType_t` | [`set_dissolve_type()`](Self::set_dissolve_type) |
+/// | `m_vDissolverOrigin` | `Vector` | [`dissolver_origin()`](Self::dissolver_origin) → `Vector` | [`set_dissolver_origin()`](Self::set_dissolver_origin) |
+/// | `m_nMagnitude` | `uint32` | [`magnitude()`](Self::magnitude) → `u32` | [`set_magnitude()`](Self::set_magnitude) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CEntityDissolve(pub(crate) super::CBaseModelEntity);
 
@@ -15,233 +46,308 @@ impl CEntityDissolve {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CEntityDissolve")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CEntityDissolve::m_flFadeInStart`.
+    /// Accesses engine field `CEntityDissolve::m_flFadeInStart` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fade_in_start` to handle errors.
     #[track_caller]
     pub fn fade_in_start(&self) -> f32 {
         crate::schema::expect_access(self.try_fade_in_start(), "CEntityDissolve::m_flFadeInStart")
     }
 
+    /// Reads `fade_in_start`, returning an error for an invalid object or incompatible schema.
     pub fn try_fade_in_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_IN_START;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fade_in_start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fade_in_start` to handle errors.
     #[track_caller]
     pub fn set_fade_in_start(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fade_in_start(value), "CEntityDissolve::m_flFadeInStart");
     }
 
+    /// Writes `fade_in_start` with network notification, returning access errors to the caller.
     pub fn try_set_fade_in_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_IN_START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEntityDissolve::m_flFadeInLength`.
+    /// Accesses engine field `CEntityDissolve::m_flFadeInLength` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fade_in_length` to handle errors.
     #[track_caller]
     pub fn fade_in_length(&self) -> f32 {
         crate::schema::expect_access(self.try_fade_in_length(), "CEntityDissolve::m_flFadeInLength")
     }
 
+    /// Reads `fade_in_length`, returning an error for an invalid object or incompatible schema.
     pub fn try_fade_in_length(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_IN_LENGTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fade_in_length` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fade_in_length` to handle errors.
     #[track_caller]
     pub fn set_fade_in_length(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fade_in_length(value), "CEntityDissolve::m_flFadeInLength");
     }
 
+    /// Writes `fade_in_length` with network notification, returning access errors to the caller.
     pub fn try_set_fade_in_length(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_IN_LENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEntityDissolve::m_flFadeOutModelStart`.
+    /// Accesses engine field `CEntityDissolve::m_flFadeOutModelStart` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fade_out_model_start` to handle errors.
     #[track_caller]
     pub fn fade_out_model_start(&self) -> f32 {
         crate::schema::expect_access(self.try_fade_out_model_start(), "CEntityDissolve::m_flFadeOutModelStart")
     }
 
+    /// Reads `fade_out_model_start`, returning an error for an invalid object or incompatible schema.
     pub fn try_fade_out_model_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_OUT_MODEL_START;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fade_out_model_start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fade_out_model_start` to handle errors.
     #[track_caller]
     pub fn set_fade_out_model_start(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fade_out_model_start(value), "CEntityDissolve::m_flFadeOutModelStart");
     }
 
+    /// Writes `fade_out_model_start` with network notification, returning access errors to the caller.
     pub fn try_set_fade_out_model_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_OUT_MODEL_START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEntityDissolve::m_flFadeOutModelLength`.
+    /// Accesses engine field `CEntityDissolve::m_flFadeOutModelLength` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fade_out_model_length` to handle errors.
     #[track_caller]
     pub fn fade_out_model_length(&self) -> f32 {
         crate::schema::expect_access(self.try_fade_out_model_length(), "CEntityDissolve::m_flFadeOutModelLength")
     }
 
+    /// Reads `fade_out_model_length`, returning an error for an invalid object or incompatible schema.
     pub fn try_fade_out_model_length(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_OUT_MODEL_LENGTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fade_out_model_length` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fade_out_model_length` to handle errors.
     #[track_caller]
     pub fn set_fade_out_model_length(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fade_out_model_length(value), "CEntityDissolve::m_flFadeOutModelLength");
     }
 
+    /// Writes `fade_out_model_length` with network notification, returning access errors to the caller.
     pub fn try_set_fade_out_model_length(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_OUT_MODEL_LENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEntityDissolve::m_flFadeOutStart`.
+    /// Accesses engine field `CEntityDissolve::m_flFadeOutStart` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fade_out_start` to handle errors.
     #[track_caller]
     pub fn fade_out_start(&self) -> f32 {
         crate::schema::expect_access(self.try_fade_out_start(), "CEntityDissolve::m_flFadeOutStart")
     }
 
+    /// Reads `fade_out_start`, returning an error for an invalid object or incompatible schema.
     pub fn try_fade_out_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_OUT_START;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fade_out_start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fade_out_start` to handle errors.
     #[track_caller]
     pub fn set_fade_out_start(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fade_out_start(value), "CEntityDissolve::m_flFadeOutStart");
     }
 
+    /// Writes `fade_out_start` with network notification, returning access errors to the caller.
     pub fn try_set_fade_out_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_OUT_START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEntityDissolve::m_flFadeOutLength`.
+    /// Accesses engine field `CEntityDissolve::m_flFadeOutLength` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fade_out_length` to handle errors.
     #[track_caller]
     pub fn fade_out_length(&self) -> f32 {
         crate::schema::expect_access(self.try_fade_out_length(), "CEntityDissolve::m_flFadeOutLength")
     }
 
+    /// Reads `fade_out_length`, returning an error for an invalid object or incompatible schema.
     pub fn try_fade_out_length(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_OUT_LENGTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fade_out_length` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fade_out_length` to handle errors.
     #[track_caller]
     pub fn set_fade_out_length(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fade_out_length(value), "CEntityDissolve::m_flFadeOutLength");
     }
 
+    /// Writes `fade_out_length` with network notification, returning access errors to the caller.
     pub fn try_set_fade_out_length(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_OUT_LENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEntityDissolve::m_flStartTime`.
+    /// Accesses engine field `CEntityDissolve::m_flStartTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_time` to handle errors.
     #[track_caller]
     pub fn start_time(&self) -> f32 {
         crate::schema::expect_access(self.try_start_time(), "CEntityDissolve::m_flStartTime")
     }
 
+    /// Reads `start_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `start_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_time` to handle errors.
     #[track_caller]
     pub fn set_start_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_start_time(value), "CEntityDissolve::m_flStartTime");
     }
 
+    /// Writes `start_time` with network notification, returning access errors to the caller.
     pub fn try_set_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEntityDissolve::m_nDissolveType`.
+    /// Accesses engine field `CEntityDissolve::m_nDissolveType` (`EntityDissolveType_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dissolve_type` to handle errors.
     #[track_caller]
     pub fn dissolve_type(&self) -> crate::schema::enums::EntityDissolveType_t {
         crate::schema::expect_access(self.try_dissolve_type(), "CEntityDissolve::m_nDissolveType")
     }
 
+    /// Reads `dissolve_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_dissolve_type(&self) -> Result<crate::schema::enums::EntityDissolveType_t, crate::ApiError> {
         let field = &fields::N_DISSOLVE_TYPE;
         <crate::schema::enums::EntityDissolveType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `dissolve_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dissolve_type` to handle errors.
     #[track_caller]
     pub fn set_dissolve_type(&self, value: crate::schema::enums::EntityDissolveType_t) {
         crate::schema::expect_access(self.try_set_dissolve_type(value), "CEntityDissolve::m_nDissolveType");
     }
 
+    /// Writes `dissolve_type` with network notification, returning access errors to the caller.
     pub fn try_set_dissolve_type(&self, value: crate::schema::enums::EntityDissolveType_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_DISSOLVE_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEntityDissolve::m_vDissolverOrigin`.
+    /// Accesses engine field `CEntityDissolve::m_vDissolverOrigin` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dissolver_origin` to handle errors.
     #[track_caller]
     pub fn dissolver_origin(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_dissolver_origin(), "CEntityDissolve::m_vDissolverOrigin")
     }
 
+    /// Reads `dissolver_origin`, returning an error for an invalid object or incompatible schema.
     pub fn try_dissolver_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_DISSOLVER_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `dissolver_origin` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dissolver_origin` to handle errors.
     #[track_caller]
     pub fn set_dissolver_origin(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_dissolver_origin(value), "CEntityDissolve::m_vDissolverOrigin");
     }
 
+    /// Writes `dissolver_origin` with network notification, returning access errors to the caller.
     pub fn try_set_dissolver_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_DISSOLVER_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEntityDissolve::m_nMagnitude`.
+    /// Accesses engine field `CEntityDissolve::m_nMagnitude` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_magnitude` to handle errors.
     #[track_caller]
     pub fn magnitude(&self) -> u32 {
         crate::schema::expect_access(self.try_magnitude(), "CEntityDissolve::m_nMagnitude")
     }
 
+    /// Reads `magnitude`, returning an error for an invalid object or incompatible schema.
     pub fn try_magnitude(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_MAGNITUDE;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `magnitude` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_magnitude` to handle errors.
     #[track_caller]
     pub fn set_magnitude(&self, value: u32) {
         crate::schema::expect_access(self.try_set_magnitude(value), "CEntityDissolve::m_nMagnitude");
     }
 
+    /// Writes `magnitude` with network notification, returning access errors to the caller.
     pub fn try_set_magnitude(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MAGNITUDE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseModelEntity` base class.
     pub fn parent(&self) -> super::CBaseModelEntity {
         self.0.clone()
     }

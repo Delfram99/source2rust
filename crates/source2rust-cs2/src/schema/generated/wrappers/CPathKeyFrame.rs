@@ -2,6 +2,35 @@
 use super::super::classes::CPathKeyFrame as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPathKeyFrame`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPathKeyFrame)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_Origin` | `Vector` | [`origin()`](Self::origin) → `Vector` | [`set_origin()`](Self::set_origin) |
+/// | `m_Angles` | `QAngle` | [`angles()`](Self::angles) → `QAngle` | [`set_angles()`](Self::set_angles) |
+/// | `m_qAngle` | `Quaternion` | [`q_angle()`](Self::q_angle) → `Quaternion` | [`set_q_angle()`](Self::set_q_angle) |
+/// | `m_iNextKey` | `CUtlSymbolLarge` | [`next_key()`](Self::next_key) → `String` | [`set_next_key()`](Self::set_next_key) |
+/// | `m_flNextTime` | `float32` | [`next_time()`](Self::next_time) → `f32` | [`set_next_time()`](Self::set_next_time) |
+/// | `m_pNextKey` | `CHandle< CPathKeyFrame >` | [`next_key_2()`](Self::next_key_2) → `wrappers::CPathKeyFrame` | [`set_next_key_2(i32)`](Self::set_next_key_2) (full handle) |
+/// | `m_pPrevKey` | `CHandle< CPathKeyFrame >` | [`prev_key()`](Self::prev_key) → `wrappers::CPathKeyFrame` | [`set_prev_key(i32)`](Self::set_prev_key) (full handle) |
+/// | `m_flMoveSpeed` | `float32` | [`move_speed()`](Self::move_speed) → `f32` | [`set_move_speed()`](Self::set_move_speed) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPathKeyFrame(pub(crate) super::CLogicalEntity);
 
@@ -15,181 +44,236 @@ impl CPathKeyFrame {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPathKeyFrame")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPathKeyFrame::m_Origin`.
+    /// Accesses engine field `CPathKeyFrame::m_Origin` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_origin` to handle errors.
     #[track_caller]
     pub fn origin(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_origin(), "CPathKeyFrame::m_Origin")
     }
 
+    /// Reads `origin`, returning an error for an invalid object or incompatible schema.
     pub fn try_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `origin` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_origin` to handle errors.
     #[track_caller]
     pub fn set_origin(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_origin(value), "CPathKeyFrame::m_Origin");
     }
 
+    /// Writes `origin` with network notification, returning access errors to the caller.
     pub fn try_set_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPathKeyFrame::m_Angles`.
+    /// Accesses engine field `CPathKeyFrame::m_Angles` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_angles` to handle errors.
     #[track_caller]
     pub fn angles(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_angles(), "CPathKeyFrame::m_Angles")
     }
 
+    /// Reads `angles`, returning an error for an invalid object or incompatible schema.
     pub fn try_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANGLES;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `angles` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_angles` to handle errors.
     #[track_caller]
     pub fn set_angles(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_angles(value), "CPathKeyFrame::m_Angles");
     }
 
+    /// Writes `angles` with network notification, returning access errors to the caller.
     pub fn try_set_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANGLES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPathKeyFrame::m_qAngle`.
+    /// Accesses engine field `CPathKeyFrame::m_qAngle` (`Quaternion`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_q_angle` to handle errors.
     #[track_caller]
     pub fn q_angle(&self) -> crate::schema::Quaternion {
         crate::schema::expect_access(self.try_q_angle(), "CPathKeyFrame::m_qAngle")
     }
 
+    /// Reads `q_angle`, returning an error for an invalid object or incompatible schema.
     pub fn try_q_angle(&self) -> Result<crate::schema::Quaternion, crate::ApiError> {
         let field = &fields::Q_ANGLE;
         <crate::schema::Quaternion as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `q_angle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_q_angle` to handle errors.
     #[track_caller]
     pub fn set_q_angle(&self, value: crate::schema::Quaternion) {
         crate::schema::expect_access(self.try_set_q_angle(value), "CPathKeyFrame::m_qAngle");
     }
 
+    /// Writes `q_angle` with network notification, returning access errors to the caller.
     pub fn try_set_q_angle(&self, value: crate::schema::Quaternion) -> Result<(), crate::ApiError> {
         let field = &fields::Q_ANGLE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPathKeyFrame::m_iNextKey`.
+    /// Accesses engine field `CPathKeyFrame::m_iNextKey` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_next_key` to handle errors.
     #[track_caller]
     pub fn next_key(&self) -> String {
         crate::schema::expect_access(self.try_next_key(), "CPathKeyFrame::m_iNextKey")
     }
 
+    /// Reads `next_key`, returning an error for an invalid object or incompatible schema.
     pub fn try_next_key(&self) -> Result<String, crate::ApiError> {
         let field = &fields::I_NEXT_KEY;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `next_key` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_next_key` to handle errors.
     #[track_caller]
     pub fn set_next_key(&self, value: &str) {
         crate::schema::expect_access(self.try_set_next_key(value), "CPathKeyFrame::m_iNextKey");
     }
 
+    /// Writes `next_key` with network notification, returning access errors to the caller.
     pub fn try_set_next_key(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::I_NEXT_KEY;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPathKeyFrame::m_flNextTime`.
+    /// Accesses engine field `CPathKeyFrame::m_flNextTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_next_time` to handle errors.
     #[track_caller]
     pub fn next_time(&self) -> f32 {
         crate::schema::expect_access(self.try_next_time(), "CPathKeyFrame::m_flNextTime")
     }
 
+    /// Reads `next_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_next_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEXT_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `next_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_next_time` to handle errors.
     #[track_caller]
     pub fn set_next_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_next_time(value), "CPathKeyFrame::m_flNextTime");
     }
 
+    /// Writes `next_time` with network notification, returning access errors to the caller.
     pub fn try_set_next_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEXT_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPathKeyFrame::m_pNextKey`.
+    /// Accesses engine field `CPathKeyFrame::m_pNextKey` (`CHandle< CPathKeyFrame >`).
     pub fn next_key_2(&self) -> super::CPathKeyFrame {
         let field = &fields::P_NEXT_KEY;
         super::CPathKeyFrame::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `next_key_2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_next_key_2` to handle errors.
     #[track_caller]
     pub fn set_next_key_2(&self, value: i32) {
         crate::schema::expect_access(self.try_set_next_key_2(value), "CPathKeyFrame::m_pNextKey");
     }
 
+    /// Writes `next_key_2` with network notification, returning access errors to the caller.
     pub fn try_set_next_key_2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::P_NEXT_KEY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPathKeyFrame::m_pPrevKey`.
+    /// Accesses engine field `CPathKeyFrame::m_pPrevKey` (`CHandle< CPathKeyFrame >`).
     pub fn prev_key(&self) -> super::CPathKeyFrame {
         let field = &fields::P_PREV_KEY;
         super::CPathKeyFrame::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `prev_key` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_prev_key` to handle errors.
     #[track_caller]
     pub fn set_prev_key(&self, value: i32) {
         crate::schema::expect_access(self.try_set_prev_key(value), "CPathKeyFrame::m_pPrevKey");
     }
 
+    /// Writes `prev_key` with network notification, returning access errors to the caller.
     pub fn try_set_prev_key(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::P_PREV_KEY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPathKeyFrame::m_flMoveSpeed`.
+    /// Accesses engine field `CPathKeyFrame::m_flMoveSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_move_speed` to handle errors.
     #[track_caller]
     pub fn move_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_move_speed(), "CPathKeyFrame::m_flMoveSpeed")
     }
 
+    /// Reads `move_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_move_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MOVE_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `move_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_move_speed` to handle errors.
     #[track_caller]
     pub fn set_move_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_move_speed(value), "CPathKeyFrame::m_flMoveSpeed");
     }
 
+    /// Writes `move_speed` with network notification, returning access errors to the caller.
     pub fn try_set_move_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MOVE_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

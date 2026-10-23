@@ -2,6 +2,53 @@
 use super::super::classes::CPointClientUIWorldPanel as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPointClientUIWorldPanel`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseClientUIEntity`](crate::schema::wrappers::CBaseClientUIEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPointClientUIWorldPanel)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bIgnoreInput` | `bool` | [`ignore_input()`](Self::ignore_input) → `bool` | [`set_ignore_input()`](Self::set_ignore_input) |
+/// | `m_bLit` | `bool` | [`lit()`](Self::lit) → `bool` | [`set_lit()`](Self::set_lit) |
+/// | `m_bFollowPlayerAcrossTeleport` | `bool` | [`follow_player_across_teleport()`](Self::follow_player_across_teleport) → `bool` | [`set_follow_player_across_teleport()`](Self::set_follow_player_across_teleport) |
+/// | `m_flWidth` | `float32` | [`width()`](Self::width) → `f32` | [`set_width()`](Self::set_width) |
+/// | `m_flHeight` | `float32` | [`height()`](Self::height) → `f32` | [`set_height()`](Self::set_height) |
+/// | `m_flDPI` | `float32` | [`dpi()`](Self::dpi) → `f32` | [`set_dpi()`](Self::set_dpi) |
+/// | `m_flWindowUIScale` | `float32` | [`window_ui_scale()`](Self::window_ui_scale) → `f32` | [`set_window_ui_scale()`](Self::set_window_ui_scale) |
+/// | `m_flInteractDistance` | `float32` | [`interact_distance()`](Self::interact_distance) → `f32` | [`set_interact_distance()`](Self::set_interact_distance) |
+/// | `m_flDepthOffset` | `float32` | [`depth_offset()`](Self::depth_offset) → `f32` | [`set_depth_offset()`](Self::set_depth_offset) |
+/// | `m_unOwnerContext` | `uint32` | [`owner_context()`](Self::owner_context) → `u32` | [`set_owner_context()`](Self::set_owner_context) |
+/// | `m_unHorizontalAlign` | `uint32` | [`horizontal_align()`](Self::horizontal_align) → `u32` | [`set_horizontal_align()`](Self::set_horizontal_align) |
+/// | `m_unVerticalAlign` | `uint32` | [`vertical_align()`](Self::vertical_align) → `u32` | [`set_vertical_align()`](Self::set_vertical_align) |
+/// | `m_unOrientation` | `uint32` | [`orientation()`](Self::orientation) → `u32` | [`set_orientation()`](Self::set_orientation) |
+/// | `m_bAllowInteractionFromAllSceneWorlds` | `bool` | [`allow_interaction_from_all_scene_worlds()`](Self::allow_interaction_from_all_scene_worlds) → `bool` | [`set_allow_interaction_from_all_scene_worlds()`](Self::set_allow_interaction_from_all_scene_worlds) |
+/// | `m_vecCSSClasses` | `CNetworkUtlVectorBase< CUtlSymbolLarge >` | [`css_classes()`](Self::css_classes) → `SchemaVector<String>` | Through supported collection operations |
+/// | `m_bOpaque` | `bool` | [`opaque()`](Self::opaque) → `bool` | [`set_opaque()`](Self::set_opaque) |
+/// | `m_bNoDepth` | `bool` | [`no_depth()`](Self::no_depth) → `bool` | [`set_no_depth()`](Self::set_no_depth) |
+/// | `m_bVisibleWhenParentNoDraw` | `bool` | [`visible_when_parent_no_draw()`](Self::visible_when_parent_no_draw) → `bool` | [`set_visible_when_parent_no_draw()`](Self::set_visible_when_parent_no_draw) |
+/// | `m_bRenderBackface` | `bool` | [`render_backface()`](Self::render_backface) → `bool` | [`set_render_backface()`](Self::set_render_backface) |
+/// | `m_bUseOffScreenIndicator` | `bool` | [`use_off_screen_indicator()`](Self::use_off_screen_indicator) → `bool` | [`set_use_off_screen_indicator()`](Self::set_use_off_screen_indicator) |
+/// | `m_bExcludeFromSaveGames` | `bool` | [`exclude_from_save_games()`](Self::exclude_from_save_games) → `bool` | [`set_exclude_from_save_games()`](Self::set_exclude_from_save_games) |
+/// | `m_bGrabbable` | `bool` | [`grabbable()`](Self::grabbable) → `bool` | [`set_grabbable()`](Self::set_grabbable) |
+/// | `m_bOnlyRenderToTexture` | `bool` | [`only_render_to_texture()`](Self::only_render_to_texture) → `bool` | [`set_only_render_to_texture()`](Self::set_only_render_to_texture) |
+/// | `m_bDisableMipGen` | `bool` | [`disable_mip_gen()`](Self::disable_mip_gen) → `bool` | [`set_disable_mip_gen()`](Self::set_disable_mip_gen) |
+/// | `m_nExplicitImageLayout` | `int32` | [`explicit_image_layout()`](Self::explicit_image_layout) → `i32` | [`set_explicit_image_layout()`](Self::set_explicit_image_layout) |
+/// | `m_bIgnoreParentOrientation` | `bool` | [`ignore_parent_orientation()`](Self::ignore_parent_orientation) → `bool` | [`set_ignore_parent_orientation()`](Self::set_ignore_parent_orientation) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPointClientUIWorldPanel(pub(crate) super::CBaseClientUIEntity);
 
@@ -15,554 +62,734 @@ impl CPointClientUIWorldPanel {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPointClientUIWorldPanel")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPointClientUIWorldPanel::m_bIgnoreInput`.
+    /// Accesses engine field `CPointClientUIWorldPanel::m_bIgnoreInput` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ignore_input` to handle errors.
     #[track_caller]
     pub fn ignore_input(&self) -> bool {
         crate::schema::expect_access(self.try_ignore_input(), "CPointClientUIWorldPanel::m_bIgnoreInput")
     }
 
+    /// Reads `ignore_input`, returning an error for an invalid object or incompatible schema.
     pub fn try_ignore_input(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IGNORE_INPUT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `ignore_input` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ignore_input` to handle errors.
     #[track_caller]
     pub fn set_ignore_input(&self, value: bool) {
         crate::schema::expect_access(self.try_set_ignore_input(value), "CPointClientUIWorldPanel::m_bIgnoreInput");
     }
 
+    /// Writes `ignore_input` with network notification, returning access errors to the caller.
     pub fn try_set_ignore_input(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IGNORE_INPUT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointClientUIWorldPanel::m_bLit`.
+    /// Accesses engine field `CPointClientUIWorldPanel::m_bLit` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_lit` to handle errors.
     #[track_caller]
     pub fn lit(&self) -> bool {
         crate::schema::expect_access(self.try_lit(), "CPointClientUIWorldPanel::m_bLit")
     }
 
+    /// Reads `lit`, returning an error for an invalid object or incompatible schema.
     pub fn try_lit(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LIT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `lit` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_lit` to handle errors.
     #[track_caller]
     pub fn set_lit(&self, value: bool) {
         crate::schema::expect_access(self.try_set_lit(value), "CPointClientUIWorldPanel::m_bLit");
     }
 
+    /// Writes `lit` with network notification, returning access errors to the caller.
     pub fn try_set_lit(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LIT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointClientUIWorldPanel::m_bFollowPlayerAcrossTeleport`.
+    /// Accesses engine field `CPointClientUIWorldPanel::m_bFollowPlayerAcrossTeleport` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_follow_player_across_teleport` to handle errors.
     #[track_caller]
     pub fn follow_player_across_teleport(&self) -> bool {
         crate::schema::expect_access(self.try_follow_player_across_teleport(), "CPointClientUIWorldPanel::m_bFollowPlayerAcrossTeleport")
     }
 
+    /// Reads `follow_player_across_teleport`, returning an error for an invalid object or incompatible schema.
     pub fn try_follow_player_across_teleport(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FOLLOW_PLAYER_ACROSS_TELEPORT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `follow_player_across_teleport` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_follow_player_across_teleport` to handle errors.
     #[track_caller]
     pub fn set_follow_player_across_teleport(&self, value: bool) {
         crate::schema::expect_access(self.try_set_follow_player_across_teleport(value), "CPointClientUIWorldPanel::m_bFollowPlayerAcrossTeleport");
     }
 
+    /// Writes `follow_player_across_teleport` with network notification, returning access errors to the caller.
     pub fn try_set_follow_player_across_teleport(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FOLLOW_PLAYER_ACROSS_TELEPORT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointClientUIWorldPanel::m_flWidth`.
+    /// Accesses engine field `CPointClientUIWorldPanel::m_flWidth` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_width` to handle errors.
     #[track_caller]
     pub fn width(&self) -> f32 {
         crate::schema::expect_access(self.try_width(), "CPointClientUIWorldPanel::m_flWidth")
     }
 
+    /// Reads `width`, returning an error for an invalid object or incompatible schema.
     pub fn try_width(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_WIDTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `width` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_width` to handle errors.
     #[track_caller]
     pub fn set_width(&self, value: f32) {
         crate::schema::expect_access(self.try_set_width(value), "CPointClientUIWorldPanel::m_flWidth");
     }
 
+    /// Writes `width` with network notification, returning access errors to the caller.
     pub fn try_set_width(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_WIDTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointClientUIWorldPanel::m_flHeight`.
+    /// Accesses engine field `CPointClientUIWorldPanel::m_flHeight` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_height` to handle errors.
     #[track_caller]
     pub fn height(&self) -> f32 {
         crate::schema::expect_access(self.try_height(), "CPointClientUIWorldPanel::m_flHeight")
     }
 
+    /// Reads `height`, returning an error for an invalid object or incompatible schema.
     pub fn try_height(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_HEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `height` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_height` to handle errors.
     #[track_caller]
     pub fn set_height(&self, value: f32) {
         crate::schema::expect_access(self.try_set_height(value), "CPointClientUIWorldPanel::m_flHeight");
     }
 
+    /// Writes `height` with network notification, returning access errors to the caller.
     pub fn try_set_height(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_HEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointClientUIWorldPanel::m_flDPI`.
+    /// Accesses engine field `CPointClientUIWorldPanel::m_flDPI` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dpi` to handle errors.
     #[track_caller]
     pub fn dpi(&self) -> f32 {
         crate::schema::expect_access(self.try_dpi(), "CPointClientUIWorldPanel::m_flDPI")
     }
 
+    /// Reads `dpi`, returning an error for an invalid object or incompatible schema.
     pub fn try_dpi(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DPI;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `dpi` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dpi` to handle errors.
     #[track_caller]
     pub fn set_dpi(&self, value: f32) {
         crate::schema::expect_access(self.try_set_dpi(value), "CPointClientUIWorldPanel::m_flDPI");
     }
 
+    /// Writes `dpi` with network notification, returning access errors to the caller.
     pub fn try_set_dpi(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DPI;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointClientUIWorldPanel::m_flWindowUIScale`.
+    /// Accesses engine field `CPointClientUIWorldPanel::m_flWindowUIScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_window_ui_scale` to handle errors.
     #[track_caller]
     pub fn window_ui_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_window_ui_scale(), "CPointClientUIWorldPanel::m_flWindowUIScale")
     }
 
+    /// Reads `window_ui_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_window_ui_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_WINDOW_UI_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `window_ui_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_window_ui_scale` to handle errors.
     #[track_caller]
     pub fn set_window_ui_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_window_ui_scale(value), "CPointClientUIWorldPanel::m_flWindowUIScale");
     }
 
+    /// Writes `window_ui_scale` with network notification, returning access errors to the caller.
     pub fn try_set_window_ui_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_WINDOW_UI_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointClientUIWorldPanel::m_flInteractDistance`.
+    /// Accesses engine field `CPointClientUIWorldPanel::m_flInteractDistance` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_interact_distance` to handle errors.
     #[track_caller]
     pub fn interact_distance(&self) -> f32 {
         crate::schema::expect_access(self.try_interact_distance(), "CPointClientUIWorldPanel::m_flInteractDistance")
     }
 
+    /// Reads `interact_distance`, returning an error for an invalid object or incompatible schema.
     pub fn try_interact_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_INTERACT_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `interact_distance` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_interact_distance` to handle errors.
     #[track_caller]
     pub fn set_interact_distance(&self, value: f32) {
         crate::schema::expect_access(self.try_set_interact_distance(value), "CPointClientUIWorldPanel::m_flInteractDistance");
     }
 
+    /// Writes `interact_distance` with network notification, returning access errors to the caller.
     pub fn try_set_interact_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_INTERACT_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointClientUIWorldPanel::m_flDepthOffset`.
+    /// Accesses engine field `CPointClientUIWorldPanel::m_flDepthOffset` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_depth_offset` to handle errors.
     #[track_caller]
     pub fn depth_offset(&self) -> f32 {
         crate::schema::expect_access(self.try_depth_offset(), "CPointClientUIWorldPanel::m_flDepthOffset")
     }
 
+    /// Reads `depth_offset`, returning an error for an invalid object or incompatible schema.
     pub fn try_depth_offset(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DEPTH_OFFSET;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `depth_offset` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_depth_offset` to handle errors.
     #[track_caller]
     pub fn set_depth_offset(&self, value: f32) {
         crate::schema::expect_access(self.try_set_depth_offset(value), "CPointClientUIWorldPanel::m_flDepthOffset");
     }
 
+    /// Writes `depth_offset` with network notification, returning access errors to the caller.
     pub fn try_set_depth_offset(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DEPTH_OFFSET;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointClientUIWorldPanel::m_unOwnerContext`.
+    /// Accesses engine field `CPointClientUIWorldPanel::m_unOwnerContext` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_owner_context` to handle errors.
     #[track_caller]
     pub fn owner_context(&self) -> u32 {
         crate::schema::expect_access(self.try_owner_context(), "CPointClientUIWorldPanel::m_unOwnerContext")
     }
 
+    /// Reads `owner_context`, returning an error for an invalid object or incompatible schema.
     pub fn try_owner_context(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::UN_OWNER_CONTEXT;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `owner_context` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_owner_context` to handle errors.
     #[track_caller]
     pub fn set_owner_context(&self, value: u32) {
         crate::schema::expect_access(self.try_set_owner_context(value), "CPointClientUIWorldPanel::m_unOwnerContext");
     }
 
+    /// Writes `owner_context` with network notification, returning access errors to the caller.
     pub fn try_set_owner_context(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::UN_OWNER_CONTEXT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPointClientUIWorldPanel::m_unHorizontalAlign`.
+    /// Accesses engine field `CPointClientUIWorldPanel::m_unHorizontalAlign` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_horizontal_align` to handle errors.
     #[track_caller]
     pub fn horizontal_align(&self) -> u32 {
         crate::schema::expect_access(self.try_horizontal_align(), "CPointClientUIWorldPanel::m_unHorizontalAlign")
     }
 
+    /// Reads `horizontal_align`, returning an error for an invalid object or incompatible schema.
     pub fn try_horizontal_align(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::UN_HORIZONTAL_ALIGN;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `horizontal_align` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_horizontal_align` to handle errors.
     #[track_caller]
     pub fn set_horizontal_align(&self, value: u32) {
         crate::schema::expect_access(self.try_set_horizontal_align(value), "CPointClientUIWorldPanel::m_unHorizontalAlign");
     }
 
+    /// Writes `horizontal_align` with network notification, returning access errors to the caller.
     pub fn try_set_horizontal_align(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::UN_HORIZONTAL_ALIGN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPointClientUIWorldPanel::m_unVerticalAlign`.
+    /// Accesses engine field `CPointClientUIWorldPanel::m_unVerticalAlign` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_vertical_align` to handle errors.
     #[track_caller]
     pub fn vertical_align(&self) -> u32 {
         crate::schema::expect_access(self.try_vertical_align(), "CPointClientUIWorldPanel::m_unVerticalAlign")
     }
 
+    /// Reads `vertical_align`, returning an error for an invalid object or incompatible schema.
     pub fn try_vertical_align(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::UN_VERTICAL_ALIGN;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `vertical_align` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_vertical_align` to handle errors.
     #[track_caller]
     pub fn set_vertical_align(&self, value: u32) {
         crate::schema::expect_access(self.try_set_vertical_align(value), "CPointClientUIWorldPanel::m_unVerticalAlign");
     }
 
+    /// Writes `vertical_align` with network notification, returning access errors to the caller.
     pub fn try_set_vertical_align(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::UN_VERTICAL_ALIGN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPointClientUIWorldPanel::m_unOrientation`.
+    /// Accesses engine field `CPointClientUIWorldPanel::m_unOrientation` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_orientation` to handle errors.
     #[track_caller]
     pub fn orientation(&self) -> u32 {
         crate::schema::expect_access(self.try_orientation(), "CPointClientUIWorldPanel::m_unOrientation")
     }
 
+    /// Reads `orientation`, returning an error for an invalid object or incompatible schema.
     pub fn try_orientation(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::UN_ORIENTATION;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `orientation` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_orientation` to handle errors.
     #[track_caller]
     pub fn set_orientation(&self, value: u32) {
         crate::schema::expect_access(self.try_set_orientation(value), "CPointClientUIWorldPanel::m_unOrientation");
     }
 
+    /// Writes `orientation` with network notification, returning access errors to the caller.
     pub fn try_set_orientation(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::UN_ORIENTATION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPointClientUIWorldPanel::m_bAllowInteractionFromAllSceneWorlds`.
+    /// Accesses engine field `CPointClientUIWorldPanel::m_bAllowInteractionFromAllSceneWorlds` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_allow_interaction_from_all_scene_worlds` to handle errors.
     #[track_caller]
     pub fn allow_interaction_from_all_scene_worlds(&self) -> bool {
         crate::schema::expect_access(self.try_allow_interaction_from_all_scene_worlds(), "CPointClientUIWorldPanel::m_bAllowInteractionFromAllSceneWorlds")
     }
 
+    /// Reads `allow_interaction_from_all_scene_worlds`, returning an error for an invalid object or incompatible schema.
     pub fn try_allow_interaction_from_all_scene_worlds(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALLOW_INTERACTION_FROM_ALL_SCENE_WORLDS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `allow_interaction_from_all_scene_worlds` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_allow_interaction_from_all_scene_worlds` to handle errors.
     #[track_caller]
     pub fn set_allow_interaction_from_all_scene_worlds(&self, value: bool) {
         crate::schema::expect_access(self.try_set_allow_interaction_from_all_scene_worlds(value), "CPointClientUIWorldPanel::m_bAllowInteractionFromAllSceneWorlds");
     }
 
+    /// Writes `allow_interaction_from_all_scene_worlds` with network notification, returning access errors to the caller.
     pub fn try_set_allow_interaction_from_all_scene_worlds(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALLOW_INTERACTION_FROM_ALL_SCENE_WORLDS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointClientUIWorldPanel::m_vecCSSClasses`.
+    /// Accesses engine field `CPointClientUIWorldPanel::m_vecCSSClasses` (`CNetworkUtlVectorBase< CUtlSymbolLarge >`).
     pub fn css_classes(&self) -> crate::schema::SchemaVector<String> {
         let field = &fields::VEC_CSS_CLASSES;
         <crate::schema::SchemaVector<String>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPointClientUIWorldPanel::m_bOpaque`.
+    /// Accesses engine field `CPointClientUIWorldPanel::m_bOpaque` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_opaque` to handle errors.
     #[track_caller]
     pub fn opaque(&self) -> bool {
         crate::schema::expect_access(self.try_opaque(), "CPointClientUIWorldPanel::m_bOpaque")
     }
 
+    /// Reads `opaque`, returning an error for an invalid object or incompatible schema.
     pub fn try_opaque(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_OPAQUE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `opaque` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_opaque` to handle errors.
     #[track_caller]
     pub fn set_opaque(&self, value: bool) {
         crate::schema::expect_access(self.try_set_opaque(value), "CPointClientUIWorldPanel::m_bOpaque");
     }
 
+    /// Writes `opaque` with network notification, returning access errors to the caller.
     pub fn try_set_opaque(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_OPAQUE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointClientUIWorldPanel::m_bNoDepth`.
+    /// Accesses engine field `CPointClientUIWorldPanel::m_bNoDepth` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_no_depth` to handle errors.
     #[track_caller]
     pub fn no_depth(&self) -> bool {
         crate::schema::expect_access(self.try_no_depth(), "CPointClientUIWorldPanel::m_bNoDepth")
     }
 
+    /// Reads `no_depth`, returning an error for an invalid object or incompatible schema.
     pub fn try_no_depth(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NO_DEPTH;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `no_depth` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_no_depth` to handle errors.
     #[track_caller]
     pub fn set_no_depth(&self, value: bool) {
         crate::schema::expect_access(self.try_set_no_depth(value), "CPointClientUIWorldPanel::m_bNoDepth");
     }
 
+    /// Writes `no_depth` with network notification, returning access errors to the caller.
     pub fn try_set_no_depth(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NO_DEPTH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointClientUIWorldPanel::m_bVisibleWhenParentNoDraw`.
+    /// Accesses engine field `CPointClientUIWorldPanel::m_bVisibleWhenParentNoDraw` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_visible_when_parent_no_draw` to handle errors.
     #[track_caller]
     pub fn visible_when_parent_no_draw(&self) -> bool {
         crate::schema::expect_access(self.try_visible_when_parent_no_draw(), "CPointClientUIWorldPanel::m_bVisibleWhenParentNoDraw")
     }
 
+    /// Reads `visible_when_parent_no_draw`, returning an error for an invalid object or incompatible schema.
     pub fn try_visible_when_parent_no_draw(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_VISIBLE_WHEN_PARENT_NO_DRAW;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `visible_when_parent_no_draw` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_visible_when_parent_no_draw` to handle errors.
     #[track_caller]
     pub fn set_visible_when_parent_no_draw(&self, value: bool) {
         crate::schema::expect_access(self.try_set_visible_when_parent_no_draw(value), "CPointClientUIWorldPanel::m_bVisibleWhenParentNoDraw");
     }
 
+    /// Writes `visible_when_parent_no_draw` with network notification, returning access errors to the caller.
     pub fn try_set_visible_when_parent_no_draw(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_VISIBLE_WHEN_PARENT_NO_DRAW;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointClientUIWorldPanel::m_bRenderBackface`.
+    /// Accesses engine field `CPointClientUIWorldPanel::m_bRenderBackface` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_render_backface` to handle errors.
     #[track_caller]
     pub fn render_backface(&self) -> bool {
         crate::schema::expect_access(self.try_render_backface(), "CPointClientUIWorldPanel::m_bRenderBackface")
     }
 
+    /// Reads `render_backface`, returning an error for an invalid object or incompatible schema.
     pub fn try_render_backface(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RENDER_BACKFACE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `render_backface` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_render_backface` to handle errors.
     #[track_caller]
     pub fn set_render_backface(&self, value: bool) {
         crate::schema::expect_access(self.try_set_render_backface(value), "CPointClientUIWorldPanel::m_bRenderBackface");
     }
 
+    /// Writes `render_backface` with network notification, returning access errors to the caller.
     pub fn try_set_render_backface(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RENDER_BACKFACE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointClientUIWorldPanel::m_bUseOffScreenIndicator`.
+    /// Accesses engine field `CPointClientUIWorldPanel::m_bUseOffScreenIndicator` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_use_off_screen_indicator` to handle errors.
     #[track_caller]
     pub fn use_off_screen_indicator(&self) -> bool {
         crate::schema::expect_access(self.try_use_off_screen_indicator(), "CPointClientUIWorldPanel::m_bUseOffScreenIndicator")
     }
 
+    /// Reads `use_off_screen_indicator`, returning an error for an invalid object or incompatible schema.
     pub fn try_use_off_screen_indicator(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_OFF_SCREEN_INDICATOR;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `use_off_screen_indicator` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_use_off_screen_indicator` to handle errors.
     #[track_caller]
     pub fn set_use_off_screen_indicator(&self, value: bool) {
         crate::schema::expect_access(self.try_set_use_off_screen_indicator(value), "CPointClientUIWorldPanel::m_bUseOffScreenIndicator");
     }
 
+    /// Writes `use_off_screen_indicator` with network notification, returning access errors to the caller.
     pub fn try_set_use_off_screen_indicator(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_OFF_SCREEN_INDICATOR;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointClientUIWorldPanel::m_bExcludeFromSaveGames`.
+    /// Accesses engine field `CPointClientUIWorldPanel::m_bExcludeFromSaveGames` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_exclude_from_save_games` to handle errors.
     #[track_caller]
     pub fn exclude_from_save_games(&self) -> bool {
         crate::schema::expect_access(self.try_exclude_from_save_games(), "CPointClientUIWorldPanel::m_bExcludeFromSaveGames")
     }
 
+    /// Reads `exclude_from_save_games`, returning an error for an invalid object or incompatible schema.
     pub fn try_exclude_from_save_games(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_EXCLUDE_FROM_SAVE_GAMES;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `exclude_from_save_games` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_exclude_from_save_games` to handle errors.
     #[track_caller]
     pub fn set_exclude_from_save_games(&self, value: bool) {
         crate::schema::expect_access(self.try_set_exclude_from_save_games(value), "CPointClientUIWorldPanel::m_bExcludeFromSaveGames");
     }
 
+    /// Writes `exclude_from_save_games` with network notification, returning access errors to the caller.
     pub fn try_set_exclude_from_save_games(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_EXCLUDE_FROM_SAVE_GAMES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointClientUIWorldPanel::m_bGrabbable`.
+    /// Accesses engine field `CPointClientUIWorldPanel::m_bGrabbable` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_grabbable` to handle errors.
     #[track_caller]
     pub fn grabbable(&self) -> bool {
         crate::schema::expect_access(self.try_grabbable(), "CPointClientUIWorldPanel::m_bGrabbable")
     }
 
+    /// Reads `grabbable`, returning an error for an invalid object or incompatible schema.
     pub fn try_grabbable(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_GRABBABLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `grabbable` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_grabbable` to handle errors.
     #[track_caller]
     pub fn set_grabbable(&self, value: bool) {
         crate::schema::expect_access(self.try_set_grabbable(value), "CPointClientUIWorldPanel::m_bGrabbable");
     }
 
+    /// Writes `grabbable` with network notification, returning access errors to the caller.
     pub fn try_set_grabbable(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_GRABBABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointClientUIWorldPanel::m_bOnlyRenderToTexture`.
+    /// Accesses engine field `CPointClientUIWorldPanel::m_bOnlyRenderToTexture` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_only_render_to_texture` to handle errors.
     #[track_caller]
     pub fn only_render_to_texture(&self) -> bool {
         crate::schema::expect_access(self.try_only_render_to_texture(), "CPointClientUIWorldPanel::m_bOnlyRenderToTexture")
     }
 
+    /// Reads `only_render_to_texture`, returning an error for an invalid object or incompatible schema.
     pub fn try_only_render_to_texture(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ONLY_RENDER_TO_TEXTURE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `only_render_to_texture` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_only_render_to_texture` to handle errors.
     #[track_caller]
     pub fn set_only_render_to_texture(&self, value: bool) {
         crate::schema::expect_access(self.try_set_only_render_to_texture(value), "CPointClientUIWorldPanel::m_bOnlyRenderToTexture");
     }
 
+    /// Writes `only_render_to_texture` with network notification, returning access errors to the caller.
     pub fn try_set_only_render_to_texture(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ONLY_RENDER_TO_TEXTURE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointClientUIWorldPanel::m_bDisableMipGen`.
+    /// Accesses engine field `CPointClientUIWorldPanel::m_bDisableMipGen` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disable_mip_gen` to handle errors.
     #[track_caller]
     pub fn disable_mip_gen(&self) -> bool {
         crate::schema::expect_access(self.try_disable_mip_gen(), "CPointClientUIWorldPanel::m_bDisableMipGen")
     }
 
+    /// Reads `disable_mip_gen`, returning an error for an invalid object or incompatible schema.
     pub fn try_disable_mip_gen(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLE_MIP_GEN;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `disable_mip_gen` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disable_mip_gen` to handle errors.
     #[track_caller]
     pub fn set_disable_mip_gen(&self, value: bool) {
         crate::schema::expect_access(self.try_set_disable_mip_gen(value), "CPointClientUIWorldPanel::m_bDisableMipGen");
     }
 
+    /// Writes `disable_mip_gen` with network notification, returning access errors to the caller.
     pub fn try_set_disable_mip_gen(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLE_MIP_GEN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointClientUIWorldPanel::m_nExplicitImageLayout`.
+    /// Accesses engine field `CPointClientUIWorldPanel::m_nExplicitImageLayout` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_explicit_image_layout` to handle errors.
     #[track_caller]
     pub fn explicit_image_layout(&self) -> i32 {
         crate::schema::expect_access(self.try_explicit_image_layout(), "CPointClientUIWorldPanel::m_nExplicitImageLayout")
     }
 
+    /// Reads `explicit_image_layout`, returning an error for an invalid object or incompatible schema.
     pub fn try_explicit_image_layout(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_EXPLICIT_IMAGE_LAYOUT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `explicit_image_layout` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_explicit_image_layout` to handle errors.
     #[track_caller]
     pub fn set_explicit_image_layout(&self, value: i32) {
         crate::schema::expect_access(self.try_set_explicit_image_layout(value), "CPointClientUIWorldPanel::m_nExplicitImageLayout");
     }
 
+    /// Writes `explicit_image_layout` with network notification, returning access errors to the caller.
     pub fn try_set_explicit_image_layout(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_EXPLICIT_IMAGE_LAYOUT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPointClientUIWorldPanel::m_bIgnoreParentOrientation`.
+    /// Accesses engine field `CPointClientUIWorldPanel::m_bIgnoreParentOrientation` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ignore_parent_orientation` to handle errors.
     #[track_caller]
     pub fn ignore_parent_orientation(&self) -> bool {
         crate::schema::expect_access(self.try_ignore_parent_orientation(), "CPointClientUIWorldPanel::m_bIgnoreParentOrientation")
     }
 
+    /// Reads `ignore_parent_orientation`, returning an error for an invalid object or incompatible schema.
     pub fn try_ignore_parent_orientation(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IGNORE_PARENT_ORIENTATION;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `ignore_parent_orientation` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ignore_parent_orientation` to handle errors.
     #[track_caller]
     pub fn set_ignore_parent_orientation(&self, value: bool) {
         crate::schema::expect_access(self.try_set_ignore_parent_orientation(value), "CPointClientUIWorldPanel::m_bIgnoreParentOrientation");
     }
 
+    /// Writes `ignore_parent_orientation` with network notification, returning access errors to the caller.
     pub fn try_set_ignore_parent_orientation(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IGNORE_PARENT_ORIENTATION;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseClientUIEntity` base class.
     pub fn parent(&self) -> super::CBaseClientUIEntity {
         self.0.clone()
     }

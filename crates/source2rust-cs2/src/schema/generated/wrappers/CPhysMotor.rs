@@ -2,6 +2,42 @@
 use super::super::classes::CPhysMotor as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPhysMotor`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPhysMotor)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nameAttach` | `CUtlSymbolLarge` | [`name_attach()`](Self::name_attach) → `String` | [`set_name_attach()`](Self::set_name_attach) |
+/// | `m_nameAnchor` | `CUtlSymbolLarge` | [`name_anchor()`](Self::name_anchor) → `String` | [`set_name_anchor()`](Self::set_name_anchor) |
+/// | `m_hAttachedObject` | `CHandle< CBaseEntity >` | [`attached_object()`](Self::attached_object) → `wrappers::CBaseEntity` | [`set_attached_object(i32)`](Self::set_attached_object) (full handle) |
+/// | `m_hAnchorObject` | `CHandle< CBaseEntity >` | [`anchor_object()`](Self::anchor_object) → `wrappers::CBaseEntity` | [`set_anchor_object(i32)`](Self::set_anchor_object) (full handle) |
+/// | `m_spinUp` | `float32` | [`spin_up()`](Self::spin_up) → `f32` | [`set_spin_up()`](Self::set_spin_up) |
+/// | `m_spinDown` | `float32` | [`spin_down()`](Self::spin_down) → `f32` | [`set_spin_down()`](Self::set_spin_down) |
+/// | `m_flMotorFriction` | `float32` | [`motor_friction()`](Self::motor_friction) → `f32` | [`set_motor_friction()`](Self::set_motor_friction) |
+/// | `m_additionalAcceleration` | `float32` | [`additional_acceleration()`](Self::additional_acceleration) → `f32` | [`set_additional_acceleration()`](Self::set_additional_acceleration) |
+/// | `m_angularAcceleration` | `float32` | [`angular_acceleration()`](Self::angular_acceleration) → `f32` | [`set_angular_acceleration()`](Self::set_angular_acceleration) |
+/// | `m_flTorqueScale` | `float32` | [`torque_scale()`](Self::torque_scale) → `f32` | [`set_torque_scale()`](Self::set_torque_scale) |
+/// | `m_flTargetSpeed` | `float32` | [`target_speed()`](Self::target_speed) → `f32` | [`set_target_speed()`](Self::set_target_speed) |
+/// | `m_flSpeedWhenSpinUpOrSpinDownStarted` | `float32` | [`speed_when_spin_up_or_spin_down_started()`](Self::speed_when_spin_up_or_spin_down_started) → `f32` | [`set_speed_when_spin_up_or_spin_down_started()`](Self::set_speed_when_spin_up_or_spin_down_started) |
+/// | `m_pFixedWorldBody` | `IPhysicsBody*` | [`fixed_world_body()`](Self::fixed_world_body) → `wrappers::IPhysicsBody` | Through the returned object |
+/// | `m_pMotorJoint` | `IPhysicsJoint*` | [`motor_joint()`](Self::motor_joint) → `wrappers::IPhysicsJoint` | Through the returned object |
+/// | `m_motor` | `CMotorController` | [`motor()`](Self::motor) → `wrappers::CMotorController` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPhysMotor(pub(crate) super::CLogicalEntity);
 
@@ -15,283 +51,366 @@ impl CPhysMotor {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPhysMotor")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPhysMotor::m_nameAttach`.
+    /// Accesses engine field `CPhysMotor::m_nameAttach` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_name_attach` to handle errors.
     #[track_caller]
     pub fn name_attach(&self) -> String {
         crate::schema::expect_access(self.try_name_attach(), "CPhysMotor::m_nameAttach")
     }
 
+    /// Reads `name_attach`, returning an error for an invalid object or incompatible schema.
     pub fn try_name_attach(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NAME_ATTACH;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `name_attach` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_name_attach` to handle errors.
     #[track_caller]
     pub fn set_name_attach(&self, value: &str) {
         crate::schema::expect_access(self.try_set_name_attach(value), "CPhysMotor::m_nameAttach");
     }
 
+    /// Writes `name_attach` with network notification, returning access errors to the caller.
     pub fn try_set_name_attach(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NAME_ATTACH;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPhysMotor::m_nameAnchor`.
+    /// Accesses engine field `CPhysMotor::m_nameAnchor` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_name_anchor` to handle errors.
     #[track_caller]
     pub fn name_anchor(&self) -> String {
         crate::schema::expect_access(self.try_name_anchor(), "CPhysMotor::m_nameAnchor")
     }
 
+    /// Reads `name_anchor`, returning an error for an invalid object or incompatible schema.
     pub fn try_name_anchor(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NAME_ANCHOR;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `name_anchor` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_name_anchor` to handle errors.
     #[track_caller]
     pub fn set_name_anchor(&self, value: &str) {
         crate::schema::expect_access(self.try_set_name_anchor(value), "CPhysMotor::m_nameAnchor");
     }
 
+    /// Writes `name_anchor` with network notification, returning access errors to the caller.
     pub fn try_set_name_anchor(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NAME_ANCHOR;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPhysMotor::m_hAttachedObject`.
+    /// Accesses engine field `CPhysMotor::m_hAttachedObject` (`CHandle< CBaseEntity >`).
     pub fn attached_object(&self) -> super::CBaseEntity {
         let field = &fields::H_ATTACHED_OBJECT;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `attached_object` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_attached_object` to handle errors.
     #[track_caller]
     pub fn set_attached_object(&self, value: i32) {
         crate::schema::expect_access(self.try_set_attached_object(value), "CPhysMotor::m_hAttachedObject");
     }
 
+    /// Writes `attached_object` with network notification, returning access errors to the caller.
     pub fn try_set_attached_object(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ATTACHED_OBJECT;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPhysMotor::m_hAnchorObject`.
+    /// Accesses engine field `CPhysMotor::m_hAnchorObject` (`CHandle< CBaseEntity >`).
     pub fn anchor_object(&self) -> super::CBaseEntity {
         let field = &fields::H_ANCHOR_OBJECT;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `anchor_object` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_anchor_object` to handle errors.
     #[track_caller]
     pub fn set_anchor_object(&self, value: i32) {
         crate::schema::expect_access(self.try_set_anchor_object(value), "CPhysMotor::m_hAnchorObject");
     }
 
+    /// Writes `anchor_object` with network notification, returning access errors to the caller.
     pub fn try_set_anchor_object(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ANCHOR_OBJECT;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPhysMotor::m_spinUp`.
+    /// Accesses engine field `CPhysMotor::m_spinUp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spin_up` to handle errors.
     #[track_caller]
     pub fn spin_up(&self) -> f32 {
         crate::schema::expect_access(self.try_spin_up(), "CPhysMotor::m_spinUp")
     }
 
+    /// Reads `spin_up`, returning an error for an invalid object or incompatible schema.
     pub fn try_spin_up(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::SPIN_UP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `spin_up` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spin_up` to handle errors.
     #[track_caller]
     pub fn set_spin_up(&self, value: f32) {
         crate::schema::expect_access(self.try_set_spin_up(value), "CPhysMotor::m_spinUp");
     }
 
+    /// Writes `spin_up` with network notification, returning access errors to the caller.
     pub fn try_set_spin_up(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::SPIN_UP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysMotor::m_spinDown`.
+    /// Accesses engine field `CPhysMotor::m_spinDown` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spin_down` to handle errors.
     #[track_caller]
     pub fn spin_down(&self) -> f32 {
         crate::schema::expect_access(self.try_spin_down(), "CPhysMotor::m_spinDown")
     }
 
+    /// Reads `spin_down`, returning an error for an invalid object or incompatible schema.
     pub fn try_spin_down(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::SPIN_DOWN;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `spin_down` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spin_down` to handle errors.
     #[track_caller]
     pub fn set_spin_down(&self, value: f32) {
         crate::schema::expect_access(self.try_set_spin_down(value), "CPhysMotor::m_spinDown");
     }
 
+    /// Writes `spin_down` with network notification, returning access errors to the caller.
     pub fn try_set_spin_down(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::SPIN_DOWN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysMotor::m_flMotorFriction`.
+    /// Accesses engine field `CPhysMotor::m_flMotorFriction` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_motor_friction` to handle errors.
     #[track_caller]
     pub fn motor_friction(&self) -> f32 {
         crate::schema::expect_access(self.try_motor_friction(), "CPhysMotor::m_flMotorFriction")
     }
 
+    /// Reads `motor_friction`, returning an error for an invalid object or incompatible schema.
     pub fn try_motor_friction(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MOTOR_FRICTION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `motor_friction` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_motor_friction` to handle errors.
     #[track_caller]
     pub fn set_motor_friction(&self, value: f32) {
         crate::schema::expect_access(self.try_set_motor_friction(value), "CPhysMotor::m_flMotorFriction");
     }
 
+    /// Writes `motor_friction` with network notification, returning access errors to the caller.
     pub fn try_set_motor_friction(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MOTOR_FRICTION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysMotor::m_additionalAcceleration`.
+    /// Accesses engine field `CPhysMotor::m_additionalAcceleration` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_additional_acceleration` to handle errors.
     #[track_caller]
     pub fn additional_acceleration(&self) -> f32 {
         crate::schema::expect_access(self.try_additional_acceleration(), "CPhysMotor::m_additionalAcceleration")
     }
 
+    /// Reads `additional_acceleration`, returning an error for an invalid object or incompatible schema.
     pub fn try_additional_acceleration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ADDITIONAL_ACCELERATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `additional_acceleration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_additional_acceleration` to handle errors.
     #[track_caller]
     pub fn set_additional_acceleration(&self, value: f32) {
         crate::schema::expect_access(self.try_set_additional_acceleration(value), "CPhysMotor::m_additionalAcceleration");
     }
 
+    /// Writes `additional_acceleration` with network notification, returning access errors to the caller.
     pub fn try_set_additional_acceleration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ADDITIONAL_ACCELERATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysMotor::m_angularAcceleration`.
+    /// Accesses engine field `CPhysMotor::m_angularAcceleration` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_angular_acceleration` to handle errors.
     #[track_caller]
     pub fn angular_acceleration(&self) -> f32 {
         crate::schema::expect_access(self.try_angular_acceleration(), "CPhysMotor::m_angularAcceleration")
     }
 
+    /// Reads `angular_acceleration`, returning an error for an invalid object or incompatible schema.
     pub fn try_angular_acceleration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ANGULAR_ACCELERATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `angular_acceleration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_angular_acceleration` to handle errors.
     #[track_caller]
     pub fn set_angular_acceleration(&self, value: f32) {
         crate::schema::expect_access(self.try_set_angular_acceleration(value), "CPhysMotor::m_angularAcceleration");
     }
 
+    /// Writes `angular_acceleration` with network notification, returning access errors to the caller.
     pub fn try_set_angular_acceleration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ANGULAR_ACCELERATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysMotor::m_flTorqueScale`.
+    /// Accesses engine field `CPhysMotor::m_flTorqueScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_torque_scale` to handle errors.
     #[track_caller]
     pub fn torque_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_torque_scale(), "CPhysMotor::m_flTorqueScale")
     }
 
+    /// Reads `torque_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_torque_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TORQUE_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `torque_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_torque_scale` to handle errors.
     #[track_caller]
     pub fn set_torque_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_torque_scale(value), "CPhysMotor::m_flTorqueScale");
     }
 
+    /// Writes `torque_scale` with network notification, returning access errors to the caller.
     pub fn try_set_torque_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TORQUE_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysMotor::m_flTargetSpeed`.
+    /// Accesses engine field `CPhysMotor::m_flTargetSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_target_speed` to handle errors.
     #[track_caller]
     pub fn target_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_target_speed(), "CPhysMotor::m_flTargetSpeed")
     }
 
+    /// Reads `target_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_target_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TARGET_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `target_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target_speed` to handle errors.
     #[track_caller]
     pub fn set_target_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_target_speed(value), "CPhysMotor::m_flTargetSpeed");
     }
 
+    /// Writes `target_speed` with network notification, returning access errors to the caller.
     pub fn try_set_target_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TARGET_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysMotor::m_flSpeedWhenSpinUpOrSpinDownStarted`.
+    /// Accesses engine field `CPhysMotor::m_flSpeedWhenSpinUpOrSpinDownStarted` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_speed_when_spin_up_or_spin_down_started` to handle errors.
     #[track_caller]
     pub fn speed_when_spin_up_or_spin_down_started(&self) -> f32 {
         crate::schema::expect_access(self.try_speed_when_spin_up_or_spin_down_started(), "CPhysMotor::m_flSpeedWhenSpinUpOrSpinDownStarted")
     }
 
+    /// Reads `speed_when_spin_up_or_spin_down_started`, returning an error for an invalid object or incompatible schema.
     pub fn try_speed_when_spin_up_or_spin_down_started(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPEED_WHEN_SPIN_UP_OR_SPIN_DOWN_STARTED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `speed_when_spin_up_or_spin_down_started` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_speed_when_spin_up_or_spin_down_started` to handle errors.
     #[track_caller]
     pub fn set_speed_when_spin_up_or_spin_down_started(&self, value: f32) {
         crate::schema::expect_access(self.try_set_speed_when_spin_up_or_spin_down_started(value), "CPhysMotor::m_flSpeedWhenSpinUpOrSpinDownStarted");
     }
 
+    /// Writes `speed_when_spin_up_or_spin_down_started` with network notification, returning access errors to the caller.
     pub fn try_set_speed_when_spin_up_or_spin_down_started(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPEED_WHEN_SPIN_UP_OR_SPIN_DOWN_STARTED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysMotor::m_pFixedWorldBody`.
+    /// Accesses engine field `CPhysMotor::m_pFixedWorldBody` (`IPhysicsBody*`).
     pub fn fixed_world_body(&self) -> super::IPhysicsBody {
         let field = &fields::P_FIXED_WORLD_BODY;
         super::IPhysicsBody::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysMotor::m_pMotorJoint`.
+    /// Accesses engine field `CPhysMotor::m_pMotorJoint` (`IPhysicsJoint*`).
     pub fn motor_joint(&self) -> super::IPhysicsJoint {
         let field = &fields::P_MOTOR_JOINT;
         super::IPhysicsJoint::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysMotor::m_motor`.
+    /// Accesses engine field `CPhysMotor::m_motor` (`CMotorController`).
     pub fn motor(&self) -> super::CMotorController {
         let field = &fields::MOTOR;
         super::CMotorController::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

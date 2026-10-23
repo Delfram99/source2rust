@@ -2,6 +2,24 @@
 use super::super::classes::CFiringModeFloat as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CFiringModeFloat`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CFiringModeFloat)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flValues` | `float32[2]` | [`values()`](Self::values) → `SchemaArray<f32>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CFiringModeFloat(pub(crate) SchemaObject);
 
@@ -15,19 +33,22 @@ impl CFiringModeFloat {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CFiringModeFloat")
     }
 
-    /// `CFiringModeFloat::m_flValues`.
+    /// Accesses engine field `CFiringModeFloat::m_flValues` (`float32[2]`).
     pub fn values(&self) -> crate::schema::SchemaArray<f32> {
         let field = &fields::FL_VALUES;
         <crate::schema::SchemaArray<f32>>::new(self.object().follow(field.class, field.field))

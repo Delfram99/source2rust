@@ -2,6 +2,37 @@
 use super::super::classes::CModelState as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CModelState`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CModelState)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hModel` | `CStrongHandle< InfoForResourceTypeCModel >` | [`model()`](Self::model) → `ResourceHandle` | Read only |
+/// | `m_ModelName` | `CUtlSymbolLarge` | [`model_name()`](Self::model_name) → `String` | [`set_model_name()`](Self::set_model_name) |
+/// | `m_pVPhysicsAggregate` | `IPhysAggregateInstance*` | [`v_physics_aggregate()`](Self::v_physics_aggregate) → `wrappers::IPhysAggregateInstance` | Through the returned object |
+/// | `m_flRootBoneOffset_x` | `float32` | [`root_bone_offset_x()`](Self::root_bone_offset_x) → `f32` | [`set_root_bone_offset_x()`](Self::set_root_bone_offset_x) |
+/// | `m_flRootBoneOffset_y` | `float32` | [`root_bone_offset_y()`](Self::root_bone_offset_y) → `f32` | [`set_root_bone_offset_y()`](Self::set_root_bone_offset_y) |
+/// | `m_flRootBoneOffset_z` | `float32` | [`root_bone_offset_z()`](Self::root_bone_offset_z) → `f32` | [`set_root_bone_offset_z()`](Self::set_root_bone_offset_z) |
+/// | `m_nRootBoneOffsetResetSerialNumber` | `uint8` | [`root_bone_offset_reset_serial_number()`](Self::root_bone_offset_reset_serial_number) → `u8` | [`set_root_bone_offset_reset_serial_number()`](Self::set_root_bone_offset_reset_serial_number) |
+/// | `m_bClientClothCreationSuppressed` | `bool` | [`client_cloth_creation_suppressed()`](Self::client_cloth_creation_suppressed) → `bool` | [`set_client_cloth_creation_suppressed()`](Self::set_client_cloth_creation_suppressed) |
+/// | `m_nAnimStateNoInterpSerialNumber` | `uint8` | [`anim_state_no_interp_serial_number()`](Self::anim_state_no_interp_serial_number) → `u8` | [`set_anim_state_no_interp_serial_number()`](Self::set_anim_state_no_interp_serial_number) |
+/// | `m_MeshGroupMask` | `uint64` | [`mesh_group_mask()`](Self::mesh_group_mask) → `u64` | [`set_mesh_group_mask()`](Self::set_mesh_group_mask) |
+/// | `m_nBodyGroupChoices` | `CNetworkUtlVectorBase< int32 >` | [`body_group_choices()`](Self::body_group_choices) → `SchemaVector<i32>` | Through supported collection operations |
+/// | `m_nIdealMotionType` | `int8` | [`ideal_motion_type()`](Self::ideal_motion_type) → `i8` | [`set_ideal_motion_type()`](Self::set_ideal_motion_type) |
+/// | `m_nForceLOD` | `int8` | [`force_lod()`](Self::force_lod) → `i8` | [`set_force_lod()`](Self::set_force_lod) |
+/// | `m_nClothUpdateFlags` | `int8` | [`cloth_update_flags()`](Self::cloth_update_flags) → `i8` | [`set_cloth_update_flags()`](Self::set_cloth_update_flags) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CModelState(pub(crate) SchemaObject);
 
@@ -15,267 +46,350 @@ impl CModelState {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CModelState")
     }
 
-    /// `CModelState::m_hModel`.
+    /// Accesses engine field `CModelState::m_hModel` (`CStrongHandle< InfoForResourceTypeCModel >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_model` to handle errors.
     #[track_caller]
     pub fn model(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_model(), "CModelState::m_hModel")
     }
 
+    /// Reads `model`, returning an error for an invalid object or incompatible schema.
     pub fn try_model(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_MODEL;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CModelState::m_ModelName`.
+    /// Accesses engine field `CModelState::m_ModelName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_model_name` to handle errors.
     #[track_caller]
     pub fn model_name(&self) -> String {
         crate::schema::expect_access(self.try_model_name(), "CModelState::m_ModelName")
     }
 
+    /// Reads `model_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_model_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::MODEL_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `model_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_model_name` to handle errors.
     #[track_caller]
     pub fn set_model_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_model_name(value), "CModelState::m_ModelName");
     }
 
+    /// Writes `model_name` with network notification, returning access errors to the caller.
     pub fn try_set_model_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::MODEL_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CModelState::m_pVPhysicsAggregate`.
+    /// Accesses engine field `CModelState::m_pVPhysicsAggregate` (`IPhysAggregateInstance*`).
     pub fn v_physics_aggregate(&self) -> super::IPhysAggregateInstance {
         let field = &fields::P_V_PHYSICS_AGGREGATE;
         super::IPhysAggregateInstance::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CModelState::m_flRootBoneOffset_x`.
+    /// Accesses engine field `CModelState::m_flRootBoneOffset_x` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_root_bone_offset_x` to handle errors.
     #[track_caller]
     pub fn root_bone_offset_x(&self) -> f32 {
         crate::schema::expect_access(self.try_root_bone_offset_x(), "CModelState::m_flRootBoneOffset_x")
     }
 
+    /// Reads `root_bone_offset_x`, returning an error for an invalid object or incompatible schema.
     pub fn try_root_bone_offset_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ROOT_BONE_OFFSET_X;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `root_bone_offset_x` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_root_bone_offset_x` to handle errors.
     #[track_caller]
     pub fn set_root_bone_offset_x(&self, value: f32) {
         crate::schema::expect_access(self.try_set_root_bone_offset_x(value), "CModelState::m_flRootBoneOffset_x");
     }
 
+    /// Writes `root_bone_offset_x` with network notification, returning access errors to the caller.
     pub fn try_set_root_bone_offset_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ROOT_BONE_OFFSET_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CModelState::m_flRootBoneOffset_y`.
+    /// Accesses engine field `CModelState::m_flRootBoneOffset_y` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_root_bone_offset_y` to handle errors.
     #[track_caller]
     pub fn root_bone_offset_y(&self) -> f32 {
         crate::schema::expect_access(self.try_root_bone_offset_y(), "CModelState::m_flRootBoneOffset_y")
     }
 
+    /// Reads `root_bone_offset_y`, returning an error for an invalid object or incompatible schema.
     pub fn try_root_bone_offset_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ROOT_BONE_OFFSET_Y;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `root_bone_offset_y` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_root_bone_offset_y` to handle errors.
     #[track_caller]
     pub fn set_root_bone_offset_y(&self, value: f32) {
         crate::schema::expect_access(self.try_set_root_bone_offset_y(value), "CModelState::m_flRootBoneOffset_y");
     }
 
+    /// Writes `root_bone_offset_y` with network notification, returning access errors to the caller.
     pub fn try_set_root_bone_offset_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ROOT_BONE_OFFSET_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CModelState::m_flRootBoneOffset_z`.
+    /// Accesses engine field `CModelState::m_flRootBoneOffset_z` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_root_bone_offset_z` to handle errors.
     #[track_caller]
     pub fn root_bone_offset_z(&self) -> f32 {
         crate::schema::expect_access(self.try_root_bone_offset_z(), "CModelState::m_flRootBoneOffset_z")
     }
 
+    /// Reads `root_bone_offset_z`, returning an error for an invalid object or incompatible schema.
     pub fn try_root_bone_offset_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ROOT_BONE_OFFSET_Z;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `root_bone_offset_z` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_root_bone_offset_z` to handle errors.
     #[track_caller]
     pub fn set_root_bone_offset_z(&self, value: f32) {
         crate::schema::expect_access(self.try_set_root_bone_offset_z(value), "CModelState::m_flRootBoneOffset_z");
     }
 
+    /// Writes `root_bone_offset_z` with network notification, returning access errors to the caller.
     pub fn try_set_root_bone_offset_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ROOT_BONE_OFFSET_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CModelState::m_nRootBoneOffsetResetSerialNumber`.
+    /// Accesses engine field `CModelState::m_nRootBoneOffsetResetSerialNumber` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_root_bone_offset_reset_serial_number` to handle errors.
     #[track_caller]
     pub fn root_bone_offset_reset_serial_number(&self) -> u8 {
         crate::schema::expect_access(self.try_root_bone_offset_reset_serial_number(), "CModelState::m_nRootBoneOffsetResetSerialNumber")
     }
 
+    /// Reads `root_bone_offset_reset_serial_number`, returning an error for an invalid object or incompatible schema.
     pub fn try_root_bone_offset_reset_serial_number(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_ROOT_BONE_OFFSET_RESET_SERIAL_NUMBER;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `root_bone_offset_reset_serial_number` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_root_bone_offset_reset_serial_number` to handle errors.
     #[track_caller]
     pub fn set_root_bone_offset_reset_serial_number(&self, value: u8) {
         crate::schema::expect_access(self.try_set_root_bone_offset_reset_serial_number(value), "CModelState::m_nRootBoneOffsetResetSerialNumber");
     }
 
+    /// Writes `root_bone_offset_reset_serial_number` with network notification, returning access errors to the caller.
     pub fn try_set_root_bone_offset_reset_serial_number(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_ROOT_BONE_OFFSET_RESET_SERIAL_NUMBER;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CModelState::m_bClientClothCreationSuppressed`.
+    /// Accesses engine field `CModelState::m_bClientClothCreationSuppressed` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_client_cloth_creation_suppressed` to handle errors.
     #[track_caller]
     pub fn client_cloth_creation_suppressed(&self) -> bool {
         crate::schema::expect_access(self.try_client_cloth_creation_suppressed(), "CModelState::m_bClientClothCreationSuppressed")
     }
 
+    /// Reads `client_cloth_creation_suppressed`, returning an error for an invalid object or incompatible schema.
     pub fn try_client_cloth_creation_suppressed(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CLIENT_CLOTH_CREATION_SUPPRESSED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `client_cloth_creation_suppressed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_client_cloth_creation_suppressed` to handle errors.
     #[track_caller]
     pub fn set_client_cloth_creation_suppressed(&self, value: bool) {
         crate::schema::expect_access(self.try_set_client_cloth_creation_suppressed(value), "CModelState::m_bClientClothCreationSuppressed");
     }
 
+    /// Writes `client_cloth_creation_suppressed` with network notification, returning access errors to the caller.
     pub fn try_set_client_cloth_creation_suppressed(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CLIENT_CLOTH_CREATION_SUPPRESSED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CModelState::m_nAnimStateNoInterpSerialNumber`.
+    /// Accesses engine field `CModelState::m_nAnimStateNoInterpSerialNumber` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_anim_state_no_interp_serial_number` to handle errors.
     #[track_caller]
     pub fn anim_state_no_interp_serial_number(&self) -> u8 {
         crate::schema::expect_access(self.try_anim_state_no_interp_serial_number(), "CModelState::m_nAnimStateNoInterpSerialNumber")
     }
 
+    /// Reads `anim_state_no_interp_serial_number`, returning an error for an invalid object or incompatible schema.
     pub fn try_anim_state_no_interp_serial_number(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_ANIM_STATE_NO_INTERP_SERIAL_NUMBER;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `anim_state_no_interp_serial_number` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_anim_state_no_interp_serial_number` to handle errors.
     #[track_caller]
     pub fn set_anim_state_no_interp_serial_number(&self, value: u8) {
         crate::schema::expect_access(self.try_set_anim_state_no_interp_serial_number(value), "CModelState::m_nAnimStateNoInterpSerialNumber");
     }
 
+    /// Writes `anim_state_no_interp_serial_number` with network notification, returning access errors to the caller.
     pub fn try_set_anim_state_no_interp_serial_number(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_ANIM_STATE_NO_INTERP_SERIAL_NUMBER;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CModelState::m_MeshGroupMask`.
+    /// Accesses engine field `CModelState::m_MeshGroupMask` (`uint64`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_mesh_group_mask` to handle errors.
     #[track_caller]
     pub fn mesh_group_mask(&self) -> u64 {
         crate::schema::expect_access(self.try_mesh_group_mask(), "CModelState::m_MeshGroupMask")
     }
 
+    /// Reads `mesh_group_mask`, returning an error for an invalid object or incompatible schema.
     pub fn try_mesh_group_mask(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::MESH_GROUP_MASK;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `mesh_group_mask` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_mesh_group_mask` to handle errors.
     #[track_caller]
     pub fn set_mesh_group_mask(&self, value: u64) {
         crate::schema::expect_access(self.try_set_mesh_group_mask(value), "CModelState::m_MeshGroupMask");
     }
 
+    /// Writes `mesh_group_mask` with network notification, returning access errors to the caller.
     pub fn try_set_mesh_group_mask(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::MESH_GROUP_MASK;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CModelState::m_nBodyGroupChoices`.
+    /// Accesses engine field `CModelState::m_nBodyGroupChoices` (`CNetworkUtlVectorBase< int32 >`).
     pub fn body_group_choices(&self) -> crate::schema::SchemaVector<i32> {
         let field = &fields::N_BODY_GROUP_CHOICES;
         <crate::schema::SchemaVector<i32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CModelState::m_nIdealMotionType`.
+    /// Accesses engine field `CModelState::m_nIdealMotionType` (`int8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ideal_motion_type` to handle errors.
     #[track_caller]
     pub fn ideal_motion_type(&self) -> i8 {
         crate::schema::expect_access(self.try_ideal_motion_type(), "CModelState::m_nIdealMotionType")
     }
 
+    /// Reads `ideal_motion_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_ideal_motion_type(&self) -> Result<i8, crate::ApiError> {
         let field = &fields::N_IDEAL_MOTION_TYPE;
         <i8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `ideal_motion_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ideal_motion_type` to handle errors.
     #[track_caller]
     pub fn set_ideal_motion_type(&self, value: i8) {
         crate::schema::expect_access(self.try_set_ideal_motion_type(value), "CModelState::m_nIdealMotionType");
     }
 
+    /// Writes `ideal_motion_type` with network notification, returning access errors to the caller.
     pub fn try_set_ideal_motion_type(&self, value: i8) -> Result<(), crate::ApiError> {
         let field = &fields::N_IDEAL_MOTION_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CModelState::m_nForceLOD`.
+    /// Accesses engine field `CModelState::m_nForceLOD` (`int8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force_lod` to handle errors.
     #[track_caller]
     pub fn force_lod(&self) -> i8 {
         crate::schema::expect_access(self.try_force_lod(), "CModelState::m_nForceLOD")
     }
 
+    /// Reads `force_lod`, returning an error for an invalid object or incompatible schema.
     pub fn try_force_lod(&self) -> Result<i8, crate::ApiError> {
         let field = &fields::N_FORCE_LOD;
         <i8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `force_lod` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force_lod` to handle errors.
     #[track_caller]
     pub fn set_force_lod(&self, value: i8) {
         crate::schema::expect_access(self.try_set_force_lod(value), "CModelState::m_nForceLOD");
     }
 
+    /// Writes `force_lod` with network notification, returning access errors to the caller.
     pub fn try_set_force_lod(&self, value: i8) -> Result<(), crate::ApiError> {
         let field = &fields::N_FORCE_LOD;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CModelState::m_nClothUpdateFlags`.
+    /// Accesses engine field `CModelState::m_nClothUpdateFlags` (`int8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cloth_update_flags` to handle errors.
     #[track_caller]
     pub fn cloth_update_flags(&self) -> i8 {
         crate::schema::expect_access(self.try_cloth_update_flags(), "CModelState::m_nClothUpdateFlags")
     }
 
+    /// Reads `cloth_update_flags`, returning an error for an invalid object or incompatible schema.
     pub fn try_cloth_update_flags(&self) -> Result<i8, crate::ApiError> {
         let field = &fields::N_CLOTH_UPDATE_FLAGS;
         <i8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `cloth_update_flags` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cloth_update_flags` to handle errors.
     #[track_caller]
     pub fn set_cloth_update_flags(&self, value: i8) {
         crate::schema::expect_access(self.try_set_cloth_update_flags(value), "CModelState::m_nClothUpdateFlags");
     }
 
+    /// Writes `cloth_update_flags` with network notification, returning access errors to the caller.
     pub fn try_set_cloth_update_flags(&self, value: i8) -> Result<(), crate::ApiError> {
         let field = &fields::N_CLOTH_UPDATE_FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))

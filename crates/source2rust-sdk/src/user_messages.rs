@@ -1,5 +1,62 @@
-//! Shared protobuf reflection and message ownership. Generated message IDs live in each game SDK.
-//! Hook macros accept numeric IDs here; named and enum IDs are provided by the game SDK.
+//! Protobuf user-message reflection and ownership.
+//!
+//! Game events announce gameplay information; user messages carry protocol-specific
+//! data to clients. Use the game SDK for named message IDs and worked examples with
+//! that game's protobuf definitions.
+//!
+//! # Inspect an existing message
+//!
+//! ```no_run
+//! use source2rust_sdk::user_messages::UserMessage;
+//!
+//! fn inspect(message: &UserMessage<'_>) {
+//!     source2rust_sdk::info!("{}: recipients {:#x}", message.name(), message.recipients());
+//!     // Useful for diagnostics, but allocates a full protobuf text dump.
+//!     source2rust_sdk::info!("{}", message.debug_string());
+//! }
+//! ```
+//!
+//! # Field access
+//!
+//! Choose a getter/setter matching the protobuf type, not only the Rust value you
+//! want. Scalar access, indexed repeated access and append operations are separate.
+//! Indices are zero-based. Nested paths can address fields such as `items[0].name`;
+//! [`OwnedUserMessage::add_message`] appends a nested repeated message and returns
+//! its index. Unknown names, wrong types and invalid indices are errors, not defaults.
+//!
+//! | Protobuf field | Rust value / method suffix | Example getter |
+//! | --- | --- | --- |
+//! | `int32`, `sint32`, `sfixed32`, enum | `i32` | [`UserMessage::get_i32`] |
+//! | `int64`, `sint64`, `sfixed64` | `i64` | [`UserMessage::get_i64`] |
+//! | `uint32`, `fixed32` | `u32` | [`UserMessage::get_u32`] |
+//! | `uint64`, `fixed64` | `u64` | [`UserMessage::get_u64`] |
+//! | `float`, `double`, `bool` | `f32`, `f64`, `bool` | [`UserMessage::get_f32`] |
+//! | `string`, `bytes` | owned `String`, `Vec<u8>` | [`UserMessage::get_string`], [`UserMessage::get_bytes`] |
+//! | Message with float `x`, `y` / `x`, `y`, `z` fields | `Vector2D`, `Vector`, `QAngle` | [`UserMessage::get_vec2`], [`UserMessage::get_vec3`], [`UserMessage::get_qangle`] |
+//! | Message with int32 `r`, `g`, `b`, `a` fields | `Color` | [`UserMessage::get_color`] |
+//!
+//! Each typed family provides `get_*`, `set_*`, `get_repeated_*`,
+//! `set_repeated_*` and `add_*`. Enum values use the `i32` family; accepted values
+//! depend on the message's protobuf definition. Vector/color helpers require the
+//! component layout above, not just any nested message of the same size.
+//!
+//! In `items[0].name`, `[0]` selects a repeated **parent message**. For a repeated
+//! leaf field such as `param`, pass the index to `get_repeated_string("param", 0)`;
+//! `get_string("param[0]")` is not supported. Check [`UserMessage::repeated_count`]
+//! before indexing. [`UserMessage::has_field`] tests value presence, not whether
+//! a field name exists in the schema; an unknown name still raises an error.
+//!
+//! # Sending and hooks
+//!
+//! [`OwnedUserMessage::new`] creates a native message. Set fields and recipients,
+//! then [`send`](OwnedUserMessage::send) consumes it. An unsent owner frees its
+//! message on drop. Recipient mask bit zero is player slot zero; masks select slots,
+//! not persistent player identities, so resolve recipients when sending.
+//!
+//! A borrowed [`UserMessage`] is valid only during its callback. Pre hooks can edit
+//! or block dispatch; Post hooks cannot undo delivery. Hook macros accept numeric
+//! IDs in the common SDK; game SDKs additionally resolve names and generated IDs.
+//! All engine operations require the game thread. SDK wrappers panic on host errors.
 
 use crate::players::Player;
 use crate::schema::{Color, QAngle, Vector, Vector2D};
@@ -7,6 +64,7 @@ pub use host::UserMessageHook;
 use source2rust_host::expect_api;
 use source2rust_host::user_messages::{self as host, ValueType};
 
+/// A message borrowed for the duration of a hook callback.
 pub struct UserMessage<'a>(host::UserMessage<'a>);
 
 impl<'a> From<host::UserMessage<'a>> for UserMessage<'a> {
@@ -15,10 +73,12 @@ impl<'a> From<host::UserMessage<'a>> for UserMessage<'a> {
     }
 }
 
+/// An owning native protobuf message, freed on drop unless consumed by `send`.
 pub struct OwnedUserMessage(host::OwnedUserMessage);
 
 macro_rules! value_methods {
     ($get:ident, $set:ident, $get_repeated:ident, $set_repeated:ident, $add:ident, $ty:ty, $kind:ident, $size:literal, $decode:expr, $encode:expr) => {
+        /// Reads a scalar field of the matching protobuf type; panics on reflection errors.
         #[track_caller]
         pub fn $get(&self, field: &str) -> $ty {
             ($decode)(expect_api(
@@ -26,6 +86,7 @@ macro_rules! value_methods {
                 concat!("user_message.", stringify!($get)),
             ))
         }
+        /// Writes a scalar field of the matching protobuf type; panics on reflection errors.
         #[track_caller]
         pub fn $set(&self, field: &str, value: $ty) {
             expect_api(
@@ -33,6 +94,7 @@ macro_rules! value_methods {
                 concat!("user_message.", stringify!($set)),
             );
         }
+        /// Reads an existing repeated element by zero-based index; panics on type or bounds errors.
         #[track_caller]
         pub fn $get_repeated(&self, field: &str, index: i32) -> $ty {
             assert!(index >= 0, "repeated index must be nonnegative");
@@ -41,6 +103,7 @@ macro_rules! value_methods {
                 concat!("user_message.", stringify!($get_repeated)),
             ))
         }
+        /// Replaces an existing repeated element; does not append or resize.
         #[track_caller]
         pub fn $set_repeated(&self, field: &str, index: i32, value: $ty) {
             assert!(index >= 0, "repeated index must be nonnegative");
@@ -49,6 +112,7 @@ macro_rules! value_methods {
                 concat!("user_message.", stringify!($set_repeated)),
             );
         }
+        /// Appends one value to a repeated field of the matching protobuf type.
         #[track_caller]
         pub fn $add(&self, field: &str, value: $ty) {
             expect_api(
@@ -194,10 +258,12 @@ macro_rules! message_methods {
             encode_color
         );
 
+        /// Copies the registered message name.
         #[track_caller]
         pub fn name(&self) -> String {
             expect_api(self.native().name(), "user_message.name")
         }
+        /// Returns the engine protocol message ID.
         #[track_caller]
         pub fn id(&self) -> i32 {
             expect_api(self.native().id(), "user_message.id")
@@ -207,30 +273,36 @@ macro_rules! message_methods {
         pub fn recipients(&self) -> u64 {
             expect_api(self.native().recipients(), "user_message.recipients")
         }
+        /// Replaces the recipient slot mask; bit zero selects slot zero.
         #[track_caller]
         pub fn set_recipients(&self, mask: u64) {
             expect_api(self.native().set_recipients(mask), "user_message.set_recipients");
         }
+        /// Adds the wrapper's current slot to the mask; ensure its identity is still valid before sending.
         #[track_caller]
         pub fn add_recipient(&self, player: &impl Player) {
             let slot = player.slot();
             assert!((0..64).contains(&slot), "invalid recipient slot");
             self.set_recipients(self.recipients() | (1u64 << slot));
         }
+        /// Clears the wrapper's slot from the recipient mask.
         #[track_caller]
         pub fn remove_recipient(&self, player: &impl Player) {
             let slot = player.slot();
             assert!((0..64).contains(&slot), "invalid recipient slot");
             self.set_recipients(self.recipients() & !(1u64 << slot));
         }
+        /// Selects all 64 recipient bits; the engine resolves connected recipients at dispatch.
         #[track_caller]
         pub fn add_all_recipients(&self) {
             self.set_recipients(u64::MAX);
         }
+        /// Returns whether reliable delivery is requested.
         #[track_caller]
         pub fn reliable(&self) -> bool {
             expect_api(self.native().reliable(), "user_message.reliable")
         }
+        /// Selects reliable or unreliable delivery for dispatch.
         #[track_caller]
         pub fn set_reliable(&self, value: bool) {
             expect_api(self.native().set_reliable(value), "user_message.set_reliable");
@@ -240,6 +312,7 @@ macro_rules! message_methods {
         pub fn has_field(&self, field: &str) -> bool {
             expect_api(self.native().has_field(field), "user_message.has_field")
         }
+        /// Returns the number of elements in a repeated field.
         #[track_caller]
         pub fn repeated_count(&self, field: &str) -> i32 {
             expect_api(self.native().repeated_count(field), "user_message.repeated_count")
@@ -254,29 +327,35 @@ macro_rules! message_methods {
         pub fn add_message(&self, field: &str) -> i32 {
             expect_api(self.native().add_message(field), "user_message.add_message")
         }
+        /// Clears a scalar or repeated field through protobuf reflection.
         #[track_caller]
         pub fn clear_field(&self, field: &str) {
             expect_api(self.native().clear_field(field), "user_message.clear_field");
         }
+        /// Allocates a protobuf text dump for diagnostics; avoid in per-frame hot paths.
         #[track_caller]
         pub fn debug_string(&self) -> String {
             expect_api(self.native().debug_string(), "user_message.debug_string")
         }
+        /// Copies a scalar bytes field into an owned Rust value.
         #[track_caller]
         pub fn get_bytes(&self, field: &str) -> Vec<u8> {
             let bytes = expect_api(self.native().read_bytes(field, -1), "user_message.get_bytes");
             bytes
         }
+        /// Copies one repeated bytes element by zero-based index.
         #[track_caller]
         pub fn get_repeated_bytes(&self, field: &str, index: i32) -> Vec<u8> {
             assert!(index >= 0, "repeated index must be nonnegative");
             let bytes = expect_api(self.native().read_bytes(field, index), "user_message.get_repeated_bytes");
             bytes
         }
+        /// Copies a value into a scalar bytes field.
         #[track_caller]
         pub fn set_bytes(&self, field: &str, value: &[u8]) {
             expect_api(self.native().write_bytes(field, -1, value), "user_message.set_bytes");
         }
+        /// Replaces one existing repeated bytes element; does not append.
         #[track_caller]
         pub fn set_repeated_bytes(&self, field: &str, index: i32, value: &[u8]) {
             assert!(index >= 0, "repeated index must be nonnegative");
@@ -285,19 +364,23 @@ macro_rules! message_methods {
                 "user_message.set_repeated_bytes",
             );
         }
+        /// Appends one copied value to a repeated bytes field.
         #[track_caller]
         pub fn add_bytes(&self, field: &str, value: &[u8]) {
             expect_api(self.native().write_bytes(field, -2, value), "user_message.add_bytes");
         }
+        /// Copies a scalar string field into an owned Rust value.
         #[track_caller]
         pub fn get_string(&self, field: &str) -> String {
             expect_api(self.native().read_string(field, -1), "user_message.get_string")
         }
+        /// Copies one repeated string element by zero-based index.
         #[track_caller]
         pub fn get_repeated_string(&self, field: &str, index: i32) -> String {
             assert!(index >= 0, "repeated index must be nonnegative");
             expect_api(self.native().read_string(field, index), "user_message.get_repeated_string")
         }
+        /// Copies a value into a scalar string field.
         #[track_caller]
         pub fn set_string(&self, field: &str, value: &str) {
             expect_api(
@@ -305,6 +388,7 @@ macro_rules! message_methods {
                 "user_message.set_string",
             );
         }
+        /// Replaces one existing repeated string element; does not append.
         #[track_caller]
         pub fn set_repeated_string(&self, field: &str, index: i32, value: &str) {
             assert!(index >= 0, "repeated index must be nonnegative");
@@ -313,6 +397,7 @@ macro_rules! message_methods {
                 "user_message.set_repeated_string",
             );
         }
+        /// Appends one copied value to a repeated string field.
         #[track_caller]
         pub fn add_string(&self, field: &str, value: &str) {
             expect_api(
@@ -331,6 +416,7 @@ impl UserMessage<'_> {
 }
 
 impl OwnedUserMessage {
+    /// Creates a native message by registered name; panics for unknown names or allocation failure.
     #[track_caller]
     pub fn new(name: &str) -> Self {
         Self(expect_api(host::OwnedUserMessage::create(name), "user_message.create"))

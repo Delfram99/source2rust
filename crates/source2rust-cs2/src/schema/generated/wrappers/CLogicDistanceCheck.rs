@@ -2,6 +2,34 @@
 use super::super::classes::CLogicDistanceCheck as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CLogicDistanceCheck`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CLogicDistanceCheck)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iszEntityA` | `CUtlSymbolLarge` | [`entity_a()`](Self::entity_a) → `String` | [`set_entity_a()`](Self::set_entity_a) |
+/// | `m_iszEntityB` | `CUtlSymbolLarge` | [`entity_b()`](Self::entity_b) → `String` | [`set_entity_b()`](Self::set_entity_b) |
+/// | `m_flZone1Distance` | `float32` | [`zone1_distance()`](Self::zone1_distance) → `f32` | [`set_zone1_distance()`](Self::set_zone1_distance) |
+/// | `m_flZone2Distance` | `float32` | [`zone2_distance()`](Self::zone2_distance) → `f32` | [`set_zone2_distance()`](Self::set_zone2_distance) |
+/// | `m_InZone1` | `CEntityIOOutput` | [`in_zone1()`](Self::in_zone1) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_InZone2` | `CEntityIOOutput` | [`in_zone2()`](Self::in_zone2) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_InZone3` | `CEntityIOOutput` | [`in_zone3()`](Self::in_zone3) → `wrappers::CEntityIOOutput` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CLogicDistanceCheck(pub(crate) super::CLogicalEntity);
 
@@ -15,125 +43,158 @@ impl CLogicDistanceCheck {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CLogicDistanceCheck")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CLogicDistanceCheck::m_iszEntityA`.
+    /// Accesses engine field `CLogicDistanceCheck::m_iszEntityA` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_a` to handle errors.
     #[track_caller]
     pub fn entity_a(&self) -> String {
         crate::schema::expect_access(self.try_entity_a(), "CLogicDistanceCheck::m_iszEntityA")
     }
 
+    /// Reads `entity_a`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_a(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_ENTITY_A;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `entity_a` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_a` to handle errors.
     #[track_caller]
     pub fn set_entity_a(&self, value: &str) {
         crate::schema::expect_access(self.try_set_entity_a(value), "CLogicDistanceCheck::m_iszEntityA");
     }
 
+    /// Writes `entity_a` with network notification, returning access errors to the caller.
     pub fn try_set_entity_a(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_ENTITY_A;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CLogicDistanceCheck::m_iszEntityB`.
+    /// Accesses engine field `CLogicDistanceCheck::m_iszEntityB` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_b` to handle errors.
     #[track_caller]
     pub fn entity_b(&self) -> String {
         crate::schema::expect_access(self.try_entity_b(), "CLogicDistanceCheck::m_iszEntityB")
     }
 
+    /// Reads `entity_b`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_b(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_ENTITY_B;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `entity_b` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_b` to handle errors.
     #[track_caller]
     pub fn set_entity_b(&self, value: &str) {
         crate::schema::expect_access(self.try_set_entity_b(value), "CLogicDistanceCheck::m_iszEntityB");
     }
 
+    /// Writes `entity_b` with network notification, returning access errors to the caller.
     pub fn try_set_entity_b(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_ENTITY_B;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CLogicDistanceCheck::m_flZone1Distance`.
+    /// Accesses engine field `CLogicDistanceCheck::m_flZone1Distance` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_zone1_distance` to handle errors.
     #[track_caller]
     pub fn zone1_distance(&self) -> f32 {
         crate::schema::expect_access(self.try_zone1_distance(), "CLogicDistanceCheck::m_flZone1Distance")
     }
 
+    /// Reads `zone1_distance`, returning an error for an invalid object or incompatible schema.
     pub fn try_zone1_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ZONE1_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `zone1_distance` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_zone1_distance` to handle errors.
     #[track_caller]
     pub fn set_zone1_distance(&self, value: f32) {
         crate::schema::expect_access(self.try_set_zone1_distance(value), "CLogicDistanceCheck::m_flZone1Distance");
     }
 
+    /// Writes `zone1_distance` with network notification, returning access errors to the caller.
     pub fn try_set_zone1_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ZONE1_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLogicDistanceCheck::m_flZone2Distance`.
+    /// Accesses engine field `CLogicDistanceCheck::m_flZone2Distance` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_zone2_distance` to handle errors.
     #[track_caller]
     pub fn zone2_distance(&self) -> f32 {
         crate::schema::expect_access(self.try_zone2_distance(), "CLogicDistanceCheck::m_flZone2Distance")
     }
 
+    /// Reads `zone2_distance`, returning an error for an invalid object or incompatible schema.
     pub fn try_zone2_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ZONE2_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `zone2_distance` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_zone2_distance` to handle errors.
     #[track_caller]
     pub fn set_zone2_distance(&self, value: f32) {
         crate::schema::expect_access(self.try_set_zone2_distance(value), "CLogicDistanceCheck::m_flZone2Distance");
     }
 
+    /// Writes `zone2_distance` with network notification, returning access errors to the caller.
     pub fn try_set_zone2_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ZONE2_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLogicDistanceCheck::m_InZone1`.
+    /// Accesses engine field `CLogicDistanceCheck::m_InZone1` (`CEntityIOOutput`).
     pub fn in_zone1(&self) -> super::CEntityIOOutput {
         let field = &fields::IN_ZONE1;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicDistanceCheck::m_InZone2`.
+    /// Accesses engine field `CLogicDistanceCheck::m_InZone2` (`CEntityIOOutput`).
     pub fn in_zone2(&self) -> super::CEntityIOOutput {
         let field = &fields::IN_ZONE2;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicDistanceCheck::m_InZone3`.
+    /// Accesses engine field `CLogicDistanceCheck::m_InZone3` (`CEntityIOOutput`).
     pub fn in_zone3(&self) -> super::CEntityIOOutput {
         let field = &fields::IN_ZONE3;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

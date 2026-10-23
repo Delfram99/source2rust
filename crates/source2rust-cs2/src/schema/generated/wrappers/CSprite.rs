@@ -2,6 +2,51 @@
 use super::super::classes::CSprite as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CSprite`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseModelEntity`](crate::schema::wrappers::CBaseModelEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CSprite)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hSpriteMaterial` | `CStrongHandle< InfoForResourceTypeIMaterial2 >` | [`sprite_material()`](Self::sprite_material) → `ResourceHandle` | Read only |
+/// | `m_hAttachedToEntity` | `CHandle< CBaseEntity >` | [`attached_to_entity()`](Self::attached_to_entity) → `wrappers::CBaseEntity` | [`set_attached_to_entity(i32)`](Self::set_attached_to_entity) (full handle) |
+/// | `m_nAttachment` | `int8` | [`attachment()`](Self::attachment) → `i8` | [`set_attachment()`](Self::set_attachment) |
+/// | `m_flSpriteFramerate` | `float32` | [`sprite_framerate()`](Self::sprite_framerate) → `f32` | [`set_sprite_framerate()`](Self::set_sprite_framerate) |
+/// | `m_flFrame` | `float32` | [`frame()`](Self::frame) → `f32` | [`set_frame()`](Self::set_frame) |
+/// | `m_flDieTime` | `float32` | [`die_time()`](Self::die_time) → `f32` | [`set_die_time()`](Self::set_die_time) |
+/// | `m_nBrightness` | `uint32` | [`brightness()`](Self::brightness) → `u32` | [`set_brightness()`](Self::set_brightness) |
+/// | `m_flBrightnessDuration` | `float32` | [`brightness_duration()`](Self::brightness_duration) → `f32` | [`set_brightness_duration()`](Self::set_brightness_duration) |
+/// | `m_flSpriteScale` | `float32` | [`sprite_scale()`](Self::sprite_scale) → `f32` | [`set_sprite_scale()`](Self::set_sprite_scale) |
+/// | `m_flScaleDuration` | `float32` | [`scale_duration()`](Self::scale_duration) → `f32` | [`set_scale_duration()`](Self::set_scale_duration) |
+/// | `m_bWorldSpaceScale` | `bool` | [`world_space_scale()`](Self::world_space_scale) → `bool` | [`set_world_space_scale()`](Self::set_world_space_scale) |
+/// | `m_flGlowProxySize` | `float32` | [`glow_proxy_size()`](Self::glow_proxy_size) → `f32` | [`set_glow_proxy_size()`](Self::set_glow_proxy_size) |
+/// | `m_flHDRColorScale` | `float32` | [`hdr_color_scale()`](Self::hdr_color_scale) → `f32` | [`set_hdr_color_scale()`](Self::set_hdr_color_scale) |
+/// | `m_flLastTime` | `float32` | [`last_time()`](Self::last_time) → `f32` | [`set_last_time()`](Self::set_last_time) |
+/// | `m_flMaxFrame` | `float32` | [`max_frame()`](Self::max_frame) → `f32` | [`set_max_frame()`](Self::set_max_frame) |
+/// | `m_flStartScale` | `float32` | [`start_scale()`](Self::start_scale) → `f32` | [`set_start_scale()`](Self::set_start_scale) |
+/// | `m_flDestScale` | `float32` | [`dest_scale()`](Self::dest_scale) → `f32` | [`set_dest_scale()`](Self::set_dest_scale) |
+/// | `m_flScaleTimeStart` | `float32` | [`scale_time_start()`](Self::scale_time_start) → `f32` | [`set_scale_time_start()`](Self::set_scale_time_start) |
+/// | `m_nStartBrightness` | `int32` | [`start_brightness()`](Self::start_brightness) → `i32` | [`set_start_brightness()`](Self::set_start_brightness) |
+/// | `m_nDestBrightness` | `int32` | [`dest_brightness()`](Self::dest_brightness) → `i32` | [`set_dest_brightness()`](Self::set_dest_brightness) |
+/// | `m_flBrightnessTimeStart` | `float32` | [`brightness_time_start()`](Self::brightness_time_start) → `f32` | [`set_brightness_time_start()`](Self::set_brightness_time_start) |
+/// | `m_nSpriteWidth` | `int32` | [`sprite_width()`](Self::sprite_width) → `i32` | [`set_sprite_width()`](Self::set_sprite_width) |
+/// | `m_nSpriteHeight` | `int32` | [`sprite_height()`](Self::sprite_height) → `i32` | [`set_sprite_height()`](Self::set_sprite_height) |
+/// | `m_flSpeed` | `float32` | [`speed()`](Self::speed) → `f32` | [`set_speed()`](Self::set_speed) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CSprite(pub(crate) super::CBaseModelEntity);
 
@@ -15,512 +60,678 @@ impl CSprite {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CSprite")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CSprite::m_hSpriteMaterial`.
+    /// Accesses engine field `CSprite::m_hSpriteMaterial` (`CStrongHandle< InfoForResourceTypeIMaterial2 >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sprite_material` to handle errors.
     #[track_caller]
     pub fn sprite_material(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_sprite_material(), "CSprite::m_hSpriteMaterial")
     }
 
+    /// Reads `sprite_material`, returning an error for an invalid object or incompatible schema.
     pub fn try_sprite_material(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_SPRITE_MATERIAL;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CSprite::m_hAttachedToEntity`.
+    /// Accesses engine field `CSprite::m_hAttachedToEntity` (`CHandle< CBaseEntity >`).
     pub fn attached_to_entity(&self) -> super::CBaseEntity {
         let field = &fields::H_ATTACHED_TO_ENTITY;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `attached_to_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_attached_to_entity` to handle errors.
     #[track_caller]
     pub fn set_attached_to_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_attached_to_entity(value), "CSprite::m_hAttachedToEntity");
     }
 
+    /// Writes `attached_to_entity` with network notification, returning access errors to the caller.
     pub fn try_set_attached_to_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ATTACHED_TO_ENTITY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CSprite::m_nAttachment`.
+    /// Accesses engine field `CSprite::m_nAttachment` (`int8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_attachment` to handle errors.
     #[track_caller]
     pub fn attachment(&self) -> i8 {
         crate::schema::expect_access(self.try_attachment(), "CSprite::m_nAttachment")
     }
 
+    /// Reads `attachment`, returning an error for an invalid object or incompatible schema.
     pub fn try_attachment(&self) -> Result<i8, crate::ApiError> {
         let field = &fields::N_ATTACHMENT;
         <i8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `attachment` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_attachment` to handle errors.
     #[track_caller]
     pub fn set_attachment(&self, value: i8) {
         crate::schema::expect_access(self.try_set_attachment(value), "CSprite::m_nAttachment");
     }
 
+    /// Writes `attachment` with network notification, returning access errors to the caller.
     pub fn try_set_attachment(&self, value: i8) -> Result<(), crate::ApiError> {
         let field = &fields::N_ATTACHMENT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSprite::m_flSpriteFramerate`.
+    /// Accesses engine field `CSprite::m_flSpriteFramerate` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sprite_framerate` to handle errors.
     #[track_caller]
     pub fn sprite_framerate(&self) -> f32 {
         crate::schema::expect_access(self.try_sprite_framerate(), "CSprite::m_flSpriteFramerate")
     }
 
+    /// Reads `sprite_framerate`, returning an error for an invalid object or incompatible schema.
     pub fn try_sprite_framerate(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPRITE_FRAMERATE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `sprite_framerate` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sprite_framerate` to handle errors.
     #[track_caller]
     pub fn set_sprite_framerate(&self, value: f32) {
         crate::schema::expect_access(self.try_set_sprite_framerate(value), "CSprite::m_flSpriteFramerate");
     }
 
+    /// Writes `sprite_framerate` with network notification, returning access errors to the caller.
     pub fn try_set_sprite_framerate(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPRITE_FRAMERATE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSprite::m_flFrame`.
+    /// Accesses engine field `CSprite::m_flFrame` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_frame` to handle errors.
     #[track_caller]
     pub fn frame(&self) -> f32 {
         crate::schema::expect_access(self.try_frame(), "CSprite::m_flFrame")
     }
 
+    /// Reads `frame`, returning an error for an invalid object or incompatible schema.
     pub fn try_frame(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FRAME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `frame` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_frame` to handle errors.
     #[track_caller]
     pub fn set_frame(&self, value: f32) {
         crate::schema::expect_access(self.try_set_frame(value), "CSprite::m_flFrame");
     }
 
+    /// Writes `frame` with network notification, returning access errors to the caller.
     pub fn try_set_frame(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FRAME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSprite::m_flDieTime`.
+    /// Accesses engine field `CSprite::m_flDieTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_die_time` to handle errors.
     #[track_caller]
     pub fn die_time(&self) -> f32 {
         crate::schema::expect_access(self.try_die_time(), "CSprite::m_flDieTime")
     }
 
+    /// Reads `die_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_die_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DIE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `die_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_die_time` to handle errors.
     #[track_caller]
     pub fn set_die_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_die_time(value), "CSprite::m_flDieTime");
     }
 
+    /// Writes `die_time` with network notification, returning access errors to the caller.
     pub fn try_set_die_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DIE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSprite::m_nBrightness`.
+    /// Accesses engine field `CSprite::m_nBrightness` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_brightness` to handle errors.
     #[track_caller]
     pub fn brightness(&self) -> u32 {
         crate::schema::expect_access(self.try_brightness(), "CSprite::m_nBrightness")
     }
 
+    /// Reads `brightness`, returning an error for an invalid object or incompatible schema.
     pub fn try_brightness(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_BRIGHTNESS;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `brightness` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_brightness` to handle errors.
     #[track_caller]
     pub fn set_brightness(&self, value: u32) {
         crate::schema::expect_access(self.try_set_brightness(value), "CSprite::m_nBrightness");
     }
 
+    /// Writes `brightness` with network notification, returning access errors to the caller.
     pub fn try_set_brightness(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_BRIGHTNESS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSprite::m_flBrightnessDuration`.
+    /// Accesses engine field `CSprite::m_flBrightnessDuration` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_brightness_duration` to handle errors.
     #[track_caller]
     pub fn brightness_duration(&self) -> f32 {
         crate::schema::expect_access(self.try_brightness_duration(), "CSprite::m_flBrightnessDuration")
     }
 
+    /// Reads `brightness_duration`, returning an error for an invalid object or incompatible schema.
     pub fn try_brightness_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `brightness_duration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_brightness_duration` to handle errors.
     #[track_caller]
     pub fn set_brightness_duration(&self, value: f32) {
         crate::schema::expect_access(self.try_set_brightness_duration(value), "CSprite::m_flBrightnessDuration");
     }
 
+    /// Writes `brightness_duration` with network notification, returning access errors to the caller.
     pub fn try_set_brightness_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSprite::m_flSpriteScale`.
+    /// Accesses engine field `CSprite::m_flSpriteScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sprite_scale` to handle errors.
     #[track_caller]
     pub fn sprite_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_sprite_scale(), "CSprite::m_flSpriteScale")
     }
 
+    /// Reads `sprite_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_sprite_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPRITE_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `sprite_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sprite_scale` to handle errors.
     #[track_caller]
     pub fn set_sprite_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_sprite_scale(value), "CSprite::m_flSpriteScale");
     }
 
+    /// Writes `sprite_scale` with network notification, returning access errors to the caller.
     pub fn try_set_sprite_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPRITE_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSprite::m_flScaleDuration`.
+    /// Accesses engine field `CSprite::m_flScaleDuration` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_scale_duration` to handle errors.
     #[track_caller]
     pub fn scale_duration(&self) -> f32 {
         crate::schema::expect_access(self.try_scale_duration(), "CSprite::m_flScaleDuration")
     }
 
+    /// Reads `scale_duration`, returning an error for an invalid object or incompatible schema.
     pub fn try_scale_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SCALE_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `scale_duration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_scale_duration` to handle errors.
     #[track_caller]
     pub fn set_scale_duration(&self, value: f32) {
         crate::schema::expect_access(self.try_set_scale_duration(value), "CSprite::m_flScaleDuration");
     }
 
+    /// Writes `scale_duration` with network notification, returning access errors to the caller.
     pub fn try_set_scale_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SCALE_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSprite::m_bWorldSpaceScale`.
+    /// Accesses engine field `CSprite::m_bWorldSpaceScale` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_world_space_scale` to handle errors.
     #[track_caller]
     pub fn world_space_scale(&self) -> bool {
         crate::schema::expect_access(self.try_world_space_scale(), "CSprite::m_bWorldSpaceScale")
     }
 
+    /// Reads `world_space_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_world_space_scale(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_WORLD_SPACE_SCALE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `world_space_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_world_space_scale` to handle errors.
     #[track_caller]
     pub fn set_world_space_scale(&self, value: bool) {
         crate::schema::expect_access(self.try_set_world_space_scale(value), "CSprite::m_bWorldSpaceScale");
     }
 
+    /// Writes `world_space_scale` with network notification, returning access errors to the caller.
     pub fn try_set_world_space_scale(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_WORLD_SPACE_SCALE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CSprite::m_flGlowProxySize`.
+    /// Accesses engine field `CSprite::m_flGlowProxySize` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_glow_proxy_size` to handle errors.
     #[track_caller]
     pub fn glow_proxy_size(&self) -> f32 {
         crate::schema::expect_access(self.try_glow_proxy_size(), "CSprite::m_flGlowProxySize")
     }
 
+    /// Reads `glow_proxy_size`, returning an error for an invalid object or incompatible schema.
     pub fn try_glow_proxy_size(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_GLOW_PROXY_SIZE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `glow_proxy_size` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_glow_proxy_size` to handle errors.
     #[track_caller]
     pub fn set_glow_proxy_size(&self, value: f32) {
         crate::schema::expect_access(self.try_set_glow_proxy_size(value), "CSprite::m_flGlowProxySize");
     }
 
+    /// Writes `glow_proxy_size` with network notification, returning access errors to the caller.
     pub fn try_set_glow_proxy_size(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_GLOW_PROXY_SIZE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSprite::m_flHDRColorScale`.
+    /// Accesses engine field `CSprite::m_flHDRColorScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hdr_color_scale` to handle errors.
     #[track_caller]
     pub fn hdr_color_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_hdr_color_scale(), "CSprite::m_flHDRColorScale")
     }
 
+    /// Reads `hdr_color_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_hdr_color_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_HDR_COLOR_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `hdr_color_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hdr_color_scale` to handle errors.
     #[track_caller]
     pub fn set_hdr_color_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_hdr_color_scale(value), "CSprite::m_flHDRColorScale");
     }
 
+    /// Writes `hdr_color_scale` with network notification, returning access errors to the caller.
     pub fn try_set_hdr_color_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_HDR_COLOR_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSprite::m_flLastTime`.
+    /// Accesses engine field `CSprite::m_flLastTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_time` to handle errors.
     #[track_caller]
     pub fn last_time(&self) -> f32 {
         crate::schema::expect_access(self.try_last_time(), "CSprite::m_flLastTime")
     }
 
+    /// Reads `last_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_time` to handle errors.
     #[track_caller]
     pub fn set_last_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_time(value), "CSprite::m_flLastTime");
     }
 
+    /// Writes `last_time` with network notification, returning access errors to the caller.
     pub fn try_set_last_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSprite::m_flMaxFrame`.
+    /// Accesses engine field `CSprite::m_flMaxFrame` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_frame` to handle errors.
     #[track_caller]
     pub fn max_frame(&self) -> f32 {
         crate::schema::expect_access(self.try_max_frame(), "CSprite::m_flMaxFrame")
     }
 
+    /// Reads `max_frame`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_frame(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_FRAME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `max_frame` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_frame` to handle errors.
     #[track_caller]
     pub fn set_max_frame(&self, value: f32) {
         crate::schema::expect_access(self.try_set_max_frame(value), "CSprite::m_flMaxFrame");
     }
 
+    /// Writes `max_frame` with network notification, returning access errors to the caller.
     pub fn try_set_max_frame(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_FRAME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSprite::m_flStartScale`.
+    /// Accesses engine field `CSprite::m_flStartScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_scale` to handle errors.
     #[track_caller]
     pub fn start_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_start_scale(), "CSprite::m_flStartScale")
     }
 
+    /// Reads `start_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `start_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_scale` to handle errors.
     #[track_caller]
     pub fn set_start_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_start_scale(value), "CSprite::m_flStartScale");
     }
 
+    /// Writes `start_scale` with network notification, returning access errors to the caller.
     pub fn try_set_start_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSprite::m_flDestScale`.
+    /// Accesses engine field `CSprite::m_flDestScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dest_scale` to handle errors.
     #[track_caller]
     pub fn dest_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_dest_scale(), "CSprite::m_flDestScale")
     }
 
+    /// Reads `dest_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_dest_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DEST_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `dest_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dest_scale` to handle errors.
     #[track_caller]
     pub fn set_dest_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_dest_scale(value), "CSprite::m_flDestScale");
     }
 
+    /// Writes `dest_scale` with network notification, returning access errors to the caller.
     pub fn try_set_dest_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DEST_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSprite::m_flScaleTimeStart`.
+    /// Accesses engine field `CSprite::m_flScaleTimeStart` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_scale_time_start` to handle errors.
     #[track_caller]
     pub fn scale_time_start(&self) -> f32 {
         crate::schema::expect_access(self.try_scale_time_start(), "CSprite::m_flScaleTimeStart")
     }
 
+    /// Reads `scale_time_start`, returning an error for an invalid object or incompatible schema.
     pub fn try_scale_time_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SCALE_TIME_START;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `scale_time_start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_scale_time_start` to handle errors.
     #[track_caller]
     pub fn set_scale_time_start(&self, value: f32) {
         crate::schema::expect_access(self.try_set_scale_time_start(value), "CSprite::m_flScaleTimeStart");
     }
 
+    /// Writes `scale_time_start` with network notification, returning access errors to the caller.
     pub fn try_set_scale_time_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SCALE_TIME_START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSprite::m_nStartBrightness`.
+    /// Accesses engine field `CSprite::m_nStartBrightness` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_brightness` to handle errors.
     #[track_caller]
     pub fn start_brightness(&self) -> i32 {
         crate::schema::expect_access(self.try_start_brightness(), "CSprite::m_nStartBrightness")
     }
 
+    /// Reads `start_brightness`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_brightness(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_START_BRIGHTNESS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `start_brightness` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_brightness` to handle errors.
     #[track_caller]
     pub fn set_start_brightness(&self, value: i32) {
         crate::schema::expect_access(self.try_set_start_brightness(value), "CSprite::m_nStartBrightness");
     }
 
+    /// Writes `start_brightness` with network notification, returning access errors to the caller.
     pub fn try_set_start_brightness(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_START_BRIGHTNESS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSprite::m_nDestBrightness`.
+    /// Accesses engine field `CSprite::m_nDestBrightness` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dest_brightness` to handle errors.
     #[track_caller]
     pub fn dest_brightness(&self) -> i32 {
         crate::schema::expect_access(self.try_dest_brightness(), "CSprite::m_nDestBrightness")
     }
 
+    /// Reads `dest_brightness`, returning an error for an invalid object or incompatible schema.
     pub fn try_dest_brightness(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DEST_BRIGHTNESS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `dest_brightness` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dest_brightness` to handle errors.
     #[track_caller]
     pub fn set_dest_brightness(&self, value: i32) {
         crate::schema::expect_access(self.try_set_dest_brightness(value), "CSprite::m_nDestBrightness");
     }
 
+    /// Writes `dest_brightness` with network notification, returning access errors to the caller.
     pub fn try_set_dest_brightness(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DEST_BRIGHTNESS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSprite::m_flBrightnessTimeStart`.
+    /// Accesses engine field `CSprite::m_flBrightnessTimeStart` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_brightness_time_start` to handle errors.
     #[track_caller]
     pub fn brightness_time_start(&self) -> f32 {
         crate::schema::expect_access(self.try_brightness_time_start(), "CSprite::m_flBrightnessTimeStart")
     }
 
+    /// Reads `brightness_time_start`, returning an error for an invalid object or incompatible schema.
     pub fn try_brightness_time_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS_TIME_START;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `brightness_time_start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_brightness_time_start` to handle errors.
     #[track_caller]
     pub fn set_brightness_time_start(&self, value: f32) {
         crate::schema::expect_access(self.try_set_brightness_time_start(value), "CSprite::m_flBrightnessTimeStart");
     }
 
+    /// Writes `brightness_time_start` with network notification, returning access errors to the caller.
     pub fn try_set_brightness_time_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS_TIME_START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSprite::m_nSpriteWidth`.
+    /// Accesses engine field `CSprite::m_nSpriteWidth` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sprite_width` to handle errors.
     #[track_caller]
     pub fn sprite_width(&self) -> i32 {
         crate::schema::expect_access(self.try_sprite_width(), "CSprite::m_nSpriteWidth")
     }
 
+    /// Reads `sprite_width`, returning an error for an invalid object or incompatible schema.
     pub fn try_sprite_width(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SPRITE_WIDTH;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `sprite_width` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sprite_width` to handle errors.
     #[track_caller]
     pub fn set_sprite_width(&self, value: i32) {
         crate::schema::expect_access(self.try_set_sprite_width(value), "CSprite::m_nSpriteWidth");
     }
 
+    /// Writes `sprite_width` with network notification, returning access errors to the caller.
     pub fn try_set_sprite_width(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SPRITE_WIDTH;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSprite::m_nSpriteHeight`.
+    /// Accesses engine field `CSprite::m_nSpriteHeight` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sprite_height` to handle errors.
     #[track_caller]
     pub fn sprite_height(&self) -> i32 {
         crate::schema::expect_access(self.try_sprite_height(), "CSprite::m_nSpriteHeight")
     }
 
+    /// Reads `sprite_height`, returning an error for an invalid object or incompatible schema.
     pub fn try_sprite_height(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SPRITE_HEIGHT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `sprite_height` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sprite_height` to handle errors.
     #[track_caller]
     pub fn set_sprite_height(&self, value: i32) {
         crate::schema::expect_access(self.try_set_sprite_height(value), "CSprite::m_nSpriteHeight");
     }
 
+    /// Writes `sprite_height` with network notification, returning access errors to the caller.
     pub fn try_set_sprite_height(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SPRITE_HEIGHT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSprite::m_flSpeed`.
+    /// Accesses engine field `CSprite::m_flSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_speed` to handle errors.
     #[track_caller]
     pub fn speed(&self) -> f32 {
         crate::schema::expect_access(self.try_speed(), "CSprite::m_flSpeed")
     }
 
+    /// Reads `speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_speed` to handle errors.
     #[track_caller]
     pub fn set_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_speed(value), "CSprite::m_flSpeed");
     }
 
+    /// Writes `speed` with network notification, returning access errors to the caller.
     pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseModelEntity` base class.
     pub fn parent(&self) -> super::CBaseModelEntity {
         self.0.clone()
     }

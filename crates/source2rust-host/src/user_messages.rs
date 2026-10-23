@@ -209,6 +209,7 @@ impl Drop for OwnedUserMessage {
     }
 }
 
+/// Explicit removal handle for a user-message hook; dropping it does not unregister.
 pub struct UserMessageHook {
     message_id: i32,
     mode: i32,
@@ -217,6 +218,7 @@ pub struct UserMessageHook {
 }
 
 impl UserMessageHook {
+    /// Removes this user-message hook before plugin unload.
     #[track_caller]
     pub fn unregister(self) {
         let result = user_message_api().and_then(|api| {

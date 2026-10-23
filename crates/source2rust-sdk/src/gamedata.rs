@@ -1,5 +1,7 @@
 //! Plugin gamedata in `source2rust/gamedata/`.
 //!
+//! # Supported files and sections
+//!
 //! Load a `.gamedata.jsonc` or `.gamedata.kv` file once during `on_load`.
 //! `Offsets`, `Signatures` and `Keys` are supported. Platform keys are `windows`
 //! and `linux`; `windows64`/`linux64` take precedence when present. KV files have
@@ -13,11 +15,15 @@
 //! This is not a complete SourceMod gameconfig parser: `Addresses`, custom
 //! sections, engine selectors and file includes are not supported.
 //!
+//! # Signature lookup and cost
+//!
 //! Signatures accept space-separated hex bytes with `?`/`??` wildcards,
 //! SourceMod-style `\xHH` patterns (`\x2A` is a wildcard), or `@exported_symbol`.
 //! A successful resolution is cached for this loaded file; no module scan is
 //! repeated. Load and resolve on the game thread, outside per-frame callbacks.
 //! Missing metadata returns `None`; file and resolution errors include diagnostics.
+//!
+//! # Example
 //!
 //! ```no_run
 //! use source2rust_sdk::gamedata::GameData;
@@ -36,12 +42,16 @@ use source2rust_host::expect_api;
 pub struct GameData(source2rust_host::gamedata::GameData);
 
 impl GameData {
+    /// Loads a plugin gamedata file from the framework gamedata directory.
+    ///
+    /// Panics on invalid paths, unsupported formats or load errors.
     #[track_caller]
     pub fn load(file: &str) -> Self {
         crate::paths::relative(file);
         Self(source2rust_host::gamedata::GameData::load(file).unwrap_or_else(|error| panic!("GameData::load: {error}")))
     }
 
+    /// Returns a named platform-selected offset, or `None` when absent.
     #[track_caller]
     pub fn offset(&self, name: &str) -> Option<i32> {
         expect_api(self.0.offset(name), "gamedata.offset")
@@ -53,11 +63,13 @@ impl GameData {
         expect_api(self.0.signature(name), "gamedata.signature")
     }
 
+    /// Copies a named platform-selected library value, or returns `None`.
     #[track_caller]
     pub fn library(&self, name: &str) -> Option<String> {
         expect_api(self.0.library(name), "gamedata.library")
     }
 
+    /// Copies a named platform-selected custom value, or returns `None`.
     #[track_caller]
     pub fn key_value(&self, name: &str) -> Option<String> {
         expect_api(self.0.key_value(name), "gamedata.key_value")

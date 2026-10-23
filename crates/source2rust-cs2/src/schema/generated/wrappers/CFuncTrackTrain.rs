@@ -2,6 +2,65 @@
 use super::super::classes::CFuncTrackTrain as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CFuncTrackTrain`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseModelEntity`](crate::schema::wrappers::CBaseModelEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CFuncTrackTrain)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_ppath` | `CHandle< CPathTrack >` | [`ppath()`](Self::ppath) → `wrappers::CPathTrack` | [`set_ppath(i32)`](Self::set_ppath) (full handle) |
+/// | `m_length` | `float32` | [`length()`](Self::length) → `f32` | [`set_length()`](Self::set_length) |
+/// | `m_vPosPrev` | `Vector` | [`pos_prev()`](Self::pos_prev) → `Vector` | [`set_pos_prev()`](Self::set_pos_prev) |
+/// | `m_angPrev` | `QAngle` | [`prev()`](Self::prev) → `QAngle` | [`set_prev()`](Self::set_prev) |
+/// | `m_flSpeed` | `float32` | [`speed()`](Self::speed) → `f32` | [`set_speed()`](Self::set_speed) |
+/// | `m_controlMins` | `Vector` | [`control_mins()`](Self::control_mins) → `Vector` | [`set_control_mins()`](Self::set_control_mins) |
+/// | `m_controlMaxs` | `Vector` | [`control_maxs()`](Self::control_maxs) → `Vector` | [`set_control_maxs()`](Self::set_control_maxs) |
+/// | `m_lastBlockPos` | `Vector` | [`last_block_pos()`](Self::last_block_pos) → `Vector` | [`set_last_block_pos()`](Self::set_last_block_pos) |
+/// | `m_lastBlockTick` | `int32` | [`last_block_tick()`](Self::last_block_tick) → `i32` | [`set_last_block_tick()`](Self::set_last_block_tick) |
+/// | `m_flVolume` | `float32` | [`volume()`](Self::volume) → `f32` | [`set_volume()`](Self::set_volume) |
+/// | `m_flBank` | `float32` | [`bank()`](Self::bank) → `f32` | [`set_bank()`](Self::set_bank) |
+/// | `m_oldSpeed` | `float32` | [`old_speed()`](Self::old_speed) → `f32` | [`set_old_speed()`](Self::set_old_speed) |
+/// | `m_flBlockDamage` | `float32` | [`block_damage()`](Self::block_damage) → `f32` | [`set_block_damage()`](Self::set_block_damage) |
+/// | `m_height` | `float32` | [`height()`](Self::height) → `f32` | [`set_height()`](Self::set_height) |
+/// | `m_maxSpeed` | `float32` | [`max_speed()`](Self::max_speed) → `f32` | [`set_max_speed()`](Self::set_max_speed) |
+/// | `m_dir` | `float32` | [`dir()`](Self::dir) → `f32` | [`set_dir()`](Self::set_dir) |
+/// | `m_iszSoundMove` | `CGameSoundEventName` | [`sound_move()`](Self::sound_move) → `String` | [`set_sound_move()`](Self::set_sound_move) |
+/// | `m_iszSoundMovePing` | `CGameSoundEventName` | [`sound_move_ping()`](Self::sound_move_ping) → `String` | [`set_sound_move_ping()`](Self::set_sound_move_ping) |
+/// | `m_iszSoundStart` | `CGameSoundEventName` | [`sound_start()`](Self::sound_start) → `String` | [`set_sound_start()`](Self::set_sound_start) |
+/// | `m_iszSoundStop` | `CGameSoundEventName` | [`sound_stop()`](Self::sound_stop) → `String` | [`set_sound_stop()`](Self::set_sound_stop) |
+/// | `m_strPathTarget` | `CGameSoundEventName` | [`path_target()`](Self::path_target) → `String` | [`set_path_target()`](Self::set_path_target) |
+/// | `m_flMoveSoundMinDuration` | `float32` | [`move_sound_min_duration()`](Self::move_sound_min_duration) → `f32` | [`set_move_sound_min_duration()`](Self::set_move_sound_min_duration) |
+/// | `m_flMoveSoundMaxDuration` | `float32` | [`move_sound_max_duration()`](Self::move_sound_max_duration) → `f32` | [`set_move_sound_max_duration()`](Self::set_move_sound_max_duration) |
+/// | `m_flNextMoveSoundTime` | `float32` | [`next_move_sound_time()`](Self::next_move_sound_time) → `f32` | [`set_next_move_sound_time()`](Self::set_next_move_sound_time) |
+/// | `m_flMoveSoundMinPitch` | `float32` | [`move_sound_min_pitch()`](Self::move_sound_min_pitch) → `f32` | [`set_move_sound_min_pitch()`](Self::set_move_sound_min_pitch) |
+/// | `m_flMoveSoundMaxPitch` | `float32` | [`move_sound_max_pitch()`](Self::move_sound_max_pitch) → `f32` | [`set_move_sound_max_pitch()`](Self::set_move_sound_max_pitch) |
+/// | `m_eOrientationType` | `TrainOrientationType_t` | [`orientation_type()`](Self::orientation_type) → `enums::TrainOrientationType_t` | [`set_orientation_type()`](Self::set_orientation_type) |
+/// | `m_eVelocityType` | `TrainVelocityType_t` | [`velocity_type()`](Self::velocity_type) → `enums::TrainVelocityType_t` | [`set_velocity_type()`](Self::set_velocity_type) |
+/// | `m_OnStart` | `CEntityIOOutput` | [`on_start()`](Self::on_start) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnNext` | `CEntityIOOutput` | [`on_next()`](Self::on_next) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnArrivedAtDestinationNode` | `CEntityIOOutput` | [`on_arrived_at_destination_node()`](Self::on_arrived_at_destination_node) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_bManualSpeedChanges` | `bool` | [`manual_speed_changes()`](Self::manual_speed_changes) → `bool` | [`set_manual_speed_changes()`](Self::set_manual_speed_changes) |
+/// | `m_flDesiredSpeed` | `float32` | [`desired_speed()`](Self::desired_speed) → `f32` | [`set_desired_speed()`](Self::set_desired_speed) |
+/// | `m_flSpeedChangeTime` | `float32` | [`speed_change_time()`](Self::speed_change_time) → `f32` | [`set_speed_change_time()`](Self::set_speed_change_time) |
+/// | `m_flAccelSpeed` | `float32` | [`accel_speed()`](Self::accel_speed) → `f32` | [`set_accel_speed()`](Self::set_accel_speed) |
+/// | `m_flDecelSpeed` | `float32` | [`decel_speed()`](Self::decel_speed) → `f32` | [`set_decel_speed()`](Self::set_decel_speed) |
+/// | `m_bAccelToSpeed` | `bool` | [`accel_to_speed()`](Self::accel_to_speed) → `bool` | [`set_accel_to_speed()`](Self::set_accel_to_speed) |
+/// | `m_flNextMPSoundTime` | `float32` | [`next_mp_sound_time()`](Self::next_mp_sound_time) → `f32` | [`set_next_mp_sound_time()`](Self::set_next_mp_sound_time) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CFuncTrackTrain(pub(crate) super::CBaseModelEntity);
 
@@ -15,771 +74,1018 @@ impl CFuncTrackTrain {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CFuncTrackTrain")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CFuncTrackTrain::m_ppath`.
+    /// Accesses engine field `CFuncTrackTrain::m_ppath` (`CHandle< CPathTrack >`).
     pub fn ppath(&self) -> super::CPathTrack {
         let field = &fields::PPATH;
         super::CPathTrack::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `ppath` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ppath` to handle errors.
     #[track_caller]
     pub fn set_ppath(&self, value: i32) {
         crate::schema::expect_access(self.try_set_ppath(value), "CFuncTrackTrain::m_ppath");
     }
 
+    /// Writes `ppath` with network notification, returning access errors to the caller.
     pub fn try_set_ppath(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PPATH;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CFuncTrackTrain::m_length`.
+    /// Accesses engine field `CFuncTrackTrain::m_length` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_length` to handle errors.
     #[track_caller]
     pub fn length(&self) -> f32 {
         crate::schema::expect_access(self.try_length(), "CFuncTrackTrain::m_length")
     }
 
+    /// Reads `length`, returning an error for an invalid object or incompatible schema.
     pub fn try_length(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LENGTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `length` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_length` to handle errors.
     #[track_caller]
     pub fn set_length(&self, value: f32) {
         crate::schema::expect_access(self.try_set_length(value), "CFuncTrackTrain::m_length");
     }
 
+    /// Writes `length` with network notification, returning access errors to the caller.
     pub fn try_set_length(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncTrackTrain::m_vPosPrev`.
+    /// Accesses engine field `CFuncTrackTrain::m_vPosPrev` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pos_prev` to handle errors.
     #[track_caller]
     pub fn pos_prev(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_pos_prev(), "CFuncTrackTrain::m_vPosPrev")
     }
 
+    /// Reads `pos_prev`, returning an error for an invalid object or incompatible schema.
     pub fn try_pos_prev(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_POS_PREV;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `pos_prev` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pos_prev` to handle errors.
     #[track_caller]
     pub fn set_pos_prev(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_pos_prev(value), "CFuncTrackTrain::m_vPosPrev");
     }
 
+    /// Writes `pos_prev` with network notification, returning access errors to the caller.
     pub fn try_set_pos_prev(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_POS_PREV;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncTrackTrain::m_angPrev`.
+    /// Accesses engine field `CFuncTrackTrain::m_angPrev` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_prev` to handle errors.
     #[track_caller]
     pub fn prev(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_prev(), "CFuncTrackTrain::m_angPrev")
     }
 
+    /// Reads `prev`, returning an error for an invalid object or incompatible schema.
     pub fn try_prev(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANG_PREV;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `prev` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_prev` to handle errors.
     #[track_caller]
     pub fn set_prev(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_prev(value), "CFuncTrackTrain::m_angPrev");
     }
 
+    /// Writes `prev` with network notification, returning access errors to the caller.
     pub fn try_set_prev(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANG_PREV;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncTrackTrain::m_flSpeed`.
+    /// Accesses engine field `CFuncTrackTrain::m_flSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_speed` to handle errors.
     #[track_caller]
     pub fn speed(&self) -> f32 {
         crate::schema::expect_access(self.try_speed(), "CFuncTrackTrain::m_flSpeed")
     }
 
+    /// Reads `speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_speed` to handle errors.
     #[track_caller]
     pub fn set_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_speed(value), "CFuncTrackTrain::m_flSpeed");
     }
 
+    /// Writes `speed` with network notification, returning access errors to the caller.
     pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncTrackTrain::m_controlMins`.
+    /// Accesses engine field `CFuncTrackTrain::m_controlMins` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_control_mins` to handle errors.
     #[track_caller]
     pub fn control_mins(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_control_mins(), "CFuncTrackTrain::m_controlMins")
     }
 
+    /// Reads `control_mins`, returning an error for an invalid object or incompatible schema.
     pub fn try_control_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::CONTROL_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `control_mins` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_control_mins` to handle errors.
     #[track_caller]
     pub fn set_control_mins(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_control_mins(value), "CFuncTrackTrain::m_controlMins");
     }
 
+    /// Writes `control_mins` with network notification, returning access errors to the caller.
     pub fn try_set_control_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::CONTROL_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncTrackTrain::m_controlMaxs`.
+    /// Accesses engine field `CFuncTrackTrain::m_controlMaxs` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_control_maxs` to handle errors.
     #[track_caller]
     pub fn control_maxs(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_control_maxs(), "CFuncTrackTrain::m_controlMaxs")
     }
 
+    /// Reads `control_maxs`, returning an error for an invalid object or incompatible schema.
     pub fn try_control_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::CONTROL_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `control_maxs` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_control_maxs` to handle errors.
     #[track_caller]
     pub fn set_control_maxs(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_control_maxs(value), "CFuncTrackTrain::m_controlMaxs");
     }
 
+    /// Writes `control_maxs` with network notification, returning access errors to the caller.
     pub fn try_set_control_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::CONTROL_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncTrackTrain::m_lastBlockPos`.
+    /// Accesses engine field `CFuncTrackTrain::m_lastBlockPos` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_block_pos` to handle errors.
     #[track_caller]
     pub fn last_block_pos(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_last_block_pos(), "CFuncTrackTrain::m_lastBlockPos")
     }
 
+    /// Reads `last_block_pos`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_block_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::LAST_BLOCK_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `last_block_pos` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_block_pos` to handle errors.
     #[track_caller]
     pub fn set_last_block_pos(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_last_block_pos(value), "CFuncTrackTrain::m_lastBlockPos");
     }
 
+    /// Writes `last_block_pos` with network notification, returning access errors to the caller.
     pub fn try_set_last_block_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::LAST_BLOCK_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncTrackTrain::m_lastBlockTick`.
+    /// Accesses engine field `CFuncTrackTrain::m_lastBlockTick` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_block_tick` to handle errors.
     #[track_caller]
     pub fn last_block_tick(&self) -> i32 {
         crate::schema::expect_access(self.try_last_block_tick(), "CFuncTrackTrain::m_lastBlockTick")
     }
 
+    /// Reads `last_block_tick`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_block_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::LAST_BLOCK_TICK;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `last_block_tick` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_block_tick` to handle errors.
     #[track_caller]
     pub fn set_last_block_tick(&self, value: i32) {
         crate::schema::expect_access(self.try_set_last_block_tick(value), "CFuncTrackTrain::m_lastBlockTick");
     }
 
+    /// Writes `last_block_tick` with network notification, returning access errors to the caller.
     pub fn try_set_last_block_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::LAST_BLOCK_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CFuncTrackTrain::m_flVolume`.
+    /// Accesses engine field `CFuncTrackTrain::m_flVolume` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_volume` to handle errors.
     #[track_caller]
     pub fn volume(&self) -> f32 {
         crate::schema::expect_access(self.try_volume(), "CFuncTrackTrain::m_flVolume")
     }
 
+    /// Reads `volume`, returning an error for an invalid object or incompatible schema.
     pub fn try_volume(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_VOLUME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `volume` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_volume` to handle errors.
     #[track_caller]
     pub fn set_volume(&self, value: f32) {
         crate::schema::expect_access(self.try_set_volume(value), "CFuncTrackTrain::m_flVolume");
     }
 
+    /// Writes `volume` with network notification, returning access errors to the caller.
     pub fn try_set_volume(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_VOLUME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncTrackTrain::m_flBank`.
+    /// Accesses engine field `CFuncTrackTrain::m_flBank` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bank` to handle errors.
     #[track_caller]
     pub fn bank(&self) -> f32 {
         crate::schema::expect_access(self.try_bank(), "CFuncTrackTrain::m_flBank")
     }
 
+    /// Reads `bank`, returning an error for an invalid object or incompatible schema.
     pub fn try_bank(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BANK;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `bank` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bank` to handle errors.
     #[track_caller]
     pub fn set_bank(&self, value: f32) {
         crate::schema::expect_access(self.try_set_bank(value), "CFuncTrackTrain::m_flBank");
     }
 
+    /// Writes `bank` with network notification, returning access errors to the caller.
     pub fn try_set_bank(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BANK;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncTrackTrain::m_oldSpeed`.
+    /// Accesses engine field `CFuncTrackTrain::m_oldSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_old_speed` to handle errors.
     #[track_caller]
     pub fn old_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_old_speed(), "CFuncTrackTrain::m_oldSpeed")
     }
 
+    /// Reads `old_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_old_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::OLD_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `old_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_old_speed` to handle errors.
     #[track_caller]
     pub fn set_old_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_old_speed(value), "CFuncTrackTrain::m_oldSpeed");
     }
 
+    /// Writes `old_speed` with network notification, returning access errors to the caller.
     pub fn try_set_old_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::OLD_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncTrackTrain::m_flBlockDamage`.
+    /// Accesses engine field `CFuncTrackTrain::m_flBlockDamage` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_block_damage` to handle errors.
     #[track_caller]
     pub fn block_damage(&self) -> f32 {
         crate::schema::expect_access(self.try_block_damage(), "CFuncTrackTrain::m_flBlockDamage")
     }
 
+    /// Reads `block_damage`, returning an error for an invalid object or incompatible schema.
     pub fn try_block_damage(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BLOCK_DAMAGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `block_damage` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_block_damage` to handle errors.
     #[track_caller]
     pub fn set_block_damage(&self, value: f32) {
         crate::schema::expect_access(self.try_set_block_damage(value), "CFuncTrackTrain::m_flBlockDamage");
     }
 
+    /// Writes `block_damage` with network notification, returning access errors to the caller.
     pub fn try_set_block_damage(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BLOCK_DAMAGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncTrackTrain::m_height`.
+    /// Accesses engine field `CFuncTrackTrain::m_height` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_height` to handle errors.
     #[track_caller]
     pub fn height(&self) -> f32 {
         crate::schema::expect_access(self.try_height(), "CFuncTrackTrain::m_height")
     }
 
+    /// Reads `height`, returning an error for an invalid object or incompatible schema.
     pub fn try_height(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::HEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `height` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_height` to handle errors.
     #[track_caller]
     pub fn set_height(&self, value: f32) {
         crate::schema::expect_access(self.try_set_height(value), "CFuncTrackTrain::m_height");
     }
 
+    /// Writes `height` with network notification, returning access errors to the caller.
     pub fn try_set_height(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::HEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncTrackTrain::m_maxSpeed`.
+    /// Accesses engine field `CFuncTrackTrain::m_maxSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_speed` to handle errors.
     #[track_caller]
     pub fn max_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_max_speed(), "CFuncTrackTrain::m_maxSpeed")
     }
 
+    /// Reads `max_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::MAX_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `max_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_speed` to handle errors.
     #[track_caller]
     pub fn set_max_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_max_speed(value), "CFuncTrackTrain::m_maxSpeed");
     }
 
+    /// Writes `max_speed` with network notification, returning access errors to the caller.
     pub fn try_set_max_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::MAX_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncTrackTrain::m_dir`.
+    /// Accesses engine field `CFuncTrackTrain::m_dir` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dir` to handle errors.
     #[track_caller]
     pub fn dir(&self) -> f32 {
         crate::schema::expect_access(self.try_dir(), "CFuncTrackTrain::m_dir")
     }
 
+    /// Reads `dir`, returning an error for an invalid object or incompatible schema.
     pub fn try_dir(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::DIR;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `dir` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dir` to handle errors.
     #[track_caller]
     pub fn set_dir(&self, value: f32) {
         crate::schema::expect_access(self.try_set_dir(value), "CFuncTrackTrain::m_dir");
     }
 
+    /// Writes `dir` with network notification, returning access errors to the caller.
     pub fn try_set_dir(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::DIR;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncTrackTrain::m_iszSoundMove`.
+    /// Accesses engine field `CFuncTrackTrain::m_iszSoundMove` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sound_move` to handle errors.
     #[track_caller]
     pub fn sound_move(&self) -> String {
         crate::schema::expect_access(self.try_sound_move(), "CFuncTrackTrain::m_iszSoundMove")
     }
 
+    /// Reads `sound_move`, returning an error for an invalid object or incompatible schema.
     pub fn try_sound_move(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SOUND_MOVE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `sound_move` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sound_move` to handle errors.
     #[track_caller]
     pub fn set_sound_move(&self, value: &str) {
         crate::schema::expect_access(self.try_set_sound_move(value), "CFuncTrackTrain::m_iszSoundMove");
     }
 
+    /// Writes `sound_move` with network notification, returning access errors to the caller.
     pub fn try_set_sound_move(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SOUND_MOVE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncTrackTrain::m_iszSoundMovePing`.
+    /// Accesses engine field `CFuncTrackTrain::m_iszSoundMovePing` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sound_move_ping` to handle errors.
     #[track_caller]
     pub fn sound_move_ping(&self) -> String {
         crate::schema::expect_access(self.try_sound_move_ping(), "CFuncTrackTrain::m_iszSoundMovePing")
     }
 
+    /// Reads `sound_move_ping`, returning an error for an invalid object or incompatible schema.
     pub fn try_sound_move_ping(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SOUND_MOVE_PING;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `sound_move_ping` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sound_move_ping` to handle errors.
     #[track_caller]
     pub fn set_sound_move_ping(&self, value: &str) {
         crate::schema::expect_access(self.try_set_sound_move_ping(value), "CFuncTrackTrain::m_iszSoundMovePing");
     }
 
+    /// Writes `sound_move_ping` with network notification, returning access errors to the caller.
     pub fn try_set_sound_move_ping(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SOUND_MOVE_PING;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncTrackTrain::m_iszSoundStart`.
+    /// Accesses engine field `CFuncTrackTrain::m_iszSoundStart` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sound_start` to handle errors.
     #[track_caller]
     pub fn sound_start(&self) -> String {
         crate::schema::expect_access(self.try_sound_start(), "CFuncTrackTrain::m_iszSoundStart")
     }
 
+    /// Reads `sound_start`, returning an error for an invalid object or incompatible schema.
     pub fn try_sound_start(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SOUND_START;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `sound_start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sound_start` to handle errors.
     #[track_caller]
     pub fn set_sound_start(&self, value: &str) {
         crate::schema::expect_access(self.try_set_sound_start(value), "CFuncTrackTrain::m_iszSoundStart");
     }
 
+    /// Writes `sound_start` with network notification, returning access errors to the caller.
     pub fn try_set_sound_start(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SOUND_START;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncTrackTrain::m_iszSoundStop`.
+    /// Accesses engine field `CFuncTrackTrain::m_iszSoundStop` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sound_stop` to handle errors.
     #[track_caller]
     pub fn sound_stop(&self) -> String {
         crate::schema::expect_access(self.try_sound_stop(), "CFuncTrackTrain::m_iszSoundStop")
     }
 
+    /// Reads `sound_stop`, returning an error for an invalid object or incompatible schema.
     pub fn try_sound_stop(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SOUND_STOP;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `sound_stop` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sound_stop` to handle errors.
     #[track_caller]
     pub fn set_sound_stop(&self, value: &str) {
         crate::schema::expect_access(self.try_set_sound_stop(value), "CFuncTrackTrain::m_iszSoundStop");
     }
 
+    /// Writes `sound_stop` with network notification, returning access errors to the caller.
     pub fn try_set_sound_stop(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SOUND_STOP;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncTrackTrain::m_strPathTarget`.
+    /// Accesses engine field `CFuncTrackTrain::m_strPathTarget` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_path_target` to handle errors.
     #[track_caller]
     pub fn path_target(&self) -> String {
         crate::schema::expect_access(self.try_path_target(), "CFuncTrackTrain::m_strPathTarget")
     }
 
+    /// Reads `path_target`, returning an error for an invalid object or incompatible schema.
     pub fn try_path_target(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_PATH_TARGET;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `path_target` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_path_target` to handle errors.
     #[track_caller]
     pub fn set_path_target(&self, value: &str) {
         crate::schema::expect_access(self.try_set_path_target(value), "CFuncTrackTrain::m_strPathTarget");
     }
 
+    /// Writes `path_target` with network notification, returning access errors to the caller.
     pub fn try_set_path_target(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_PATH_TARGET;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncTrackTrain::m_flMoveSoundMinDuration`.
+    /// Accesses engine field `CFuncTrackTrain::m_flMoveSoundMinDuration` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_move_sound_min_duration` to handle errors.
     #[track_caller]
     pub fn move_sound_min_duration(&self) -> f32 {
         crate::schema::expect_access(self.try_move_sound_min_duration(), "CFuncTrackTrain::m_flMoveSoundMinDuration")
     }
 
+    /// Reads `move_sound_min_duration`, returning an error for an invalid object or incompatible schema.
     pub fn try_move_sound_min_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MOVE_SOUND_MIN_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `move_sound_min_duration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_move_sound_min_duration` to handle errors.
     #[track_caller]
     pub fn set_move_sound_min_duration(&self, value: f32) {
         crate::schema::expect_access(self.try_set_move_sound_min_duration(value), "CFuncTrackTrain::m_flMoveSoundMinDuration");
     }
 
+    /// Writes `move_sound_min_duration` with network notification, returning access errors to the caller.
     pub fn try_set_move_sound_min_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MOVE_SOUND_MIN_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncTrackTrain::m_flMoveSoundMaxDuration`.
+    /// Accesses engine field `CFuncTrackTrain::m_flMoveSoundMaxDuration` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_move_sound_max_duration` to handle errors.
     #[track_caller]
     pub fn move_sound_max_duration(&self) -> f32 {
         crate::schema::expect_access(self.try_move_sound_max_duration(), "CFuncTrackTrain::m_flMoveSoundMaxDuration")
     }
 
+    /// Reads `move_sound_max_duration`, returning an error for an invalid object or incompatible schema.
     pub fn try_move_sound_max_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MOVE_SOUND_MAX_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `move_sound_max_duration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_move_sound_max_duration` to handle errors.
     #[track_caller]
     pub fn set_move_sound_max_duration(&self, value: f32) {
         crate::schema::expect_access(self.try_set_move_sound_max_duration(value), "CFuncTrackTrain::m_flMoveSoundMaxDuration");
     }
 
+    /// Writes `move_sound_max_duration` with network notification, returning access errors to the caller.
     pub fn try_set_move_sound_max_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MOVE_SOUND_MAX_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncTrackTrain::m_flNextMoveSoundTime`.
+    /// Accesses engine field `CFuncTrackTrain::m_flNextMoveSoundTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_next_move_sound_time` to handle errors.
     #[track_caller]
     pub fn next_move_sound_time(&self) -> f32 {
         crate::schema::expect_access(self.try_next_move_sound_time(), "CFuncTrackTrain::m_flNextMoveSoundTime")
     }
 
+    /// Reads `next_move_sound_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_next_move_sound_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEXT_MOVE_SOUND_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `next_move_sound_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_next_move_sound_time` to handle errors.
     #[track_caller]
     pub fn set_next_move_sound_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_next_move_sound_time(value), "CFuncTrackTrain::m_flNextMoveSoundTime");
     }
 
+    /// Writes `next_move_sound_time` with network notification, returning access errors to the caller.
     pub fn try_set_next_move_sound_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEXT_MOVE_SOUND_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncTrackTrain::m_flMoveSoundMinPitch`.
+    /// Accesses engine field `CFuncTrackTrain::m_flMoveSoundMinPitch` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_move_sound_min_pitch` to handle errors.
     #[track_caller]
     pub fn move_sound_min_pitch(&self) -> f32 {
         crate::schema::expect_access(self.try_move_sound_min_pitch(), "CFuncTrackTrain::m_flMoveSoundMinPitch")
     }
 
+    /// Reads `move_sound_min_pitch`, returning an error for an invalid object or incompatible schema.
     pub fn try_move_sound_min_pitch(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MOVE_SOUND_MIN_PITCH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `move_sound_min_pitch` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_move_sound_min_pitch` to handle errors.
     #[track_caller]
     pub fn set_move_sound_min_pitch(&self, value: f32) {
         crate::schema::expect_access(self.try_set_move_sound_min_pitch(value), "CFuncTrackTrain::m_flMoveSoundMinPitch");
     }
 
+    /// Writes `move_sound_min_pitch` with network notification, returning access errors to the caller.
     pub fn try_set_move_sound_min_pitch(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MOVE_SOUND_MIN_PITCH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncTrackTrain::m_flMoveSoundMaxPitch`.
+    /// Accesses engine field `CFuncTrackTrain::m_flMoveSoundMaxPitch` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_move_sound_max_pitch` to handle errors.
     #[track_caller]
     pub fn move_sound_max_pitch(&self) -> f32 {
         crate::schema::expect_access(self.try_move_sound_max_pitch(), "CFuncTrackTrain::m_flMoveSoundMaxPitch")
     }
 
+    /// Reads `move_sound_max_pitch`, returning an error for an invalid object or incompatible schema.
     pub fn try_move_sound_max_pitch(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MOVE_SOUND_MAX_PITCH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `move_sound_max_pitch` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_move_sound_max_pitch` to handle errors.
     #[track_caller]
     pub fn set_move_sound_max_pitch(&self, value: f32) {
         crate::schema::expect_access(self.try_set_move_sound_max_pitch(value), "CFuncTrackTrain::m_flMoveSoundMaxPitch");
     }
 
+    /// Writes `move_sound_max_pitch` with network notification, returning access errors to the caller.
     pub fn try_set_move_sound_max_pitch(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MOVE_SOUND_MAX_PITCH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncTrackTrain::m_eOrientationType`.
+    /// Accesses engine field `CFuncTrackTrain::m_eOrientationType` (`TrainOrientationType_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_orientation_type` to handle errors.
     #[track_caller]
     pub fn orientation_type(&self) -> crate::schema::enums::TrainOrientationType_t {
         crate::schema::expect_access(self.try_orientation_type(), "CFuncTrackTrain::m_eOrientationType")
     }
 
+    /// Reads `orientation_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_orientation_type(&self) -> Result<crate::schema::enums::TrainOrientationType_t, crate::ApiError> {
         let field = &fields::E_ORIENTATION_TYPE;
         <crate::schema::enums::TrainOrientationType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `orientation_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_orientation_type` to handle errors.
     #[track_caller]
     pub fn set_orientation_type(&self, value: crate::schema::enums::TrainOrientationType_t) {
         crate::schema::expect_access(self.try_set_orientation_type(value), "CFuncTrackTrain::m_eOrientationType");
     }
 
+    /// Writes `orientation_type` with network notification, returning access errors to the caller.
     pub fn try_set_orientation_type(&self, value: crate::schema::enums::TrainOrientationType_t) -> Result<(), crate::ApiError> {
         let field = &fields::E_ORIENTATION_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncTrackTrain::m_eVelocityType`.
+    /// Accesses engine field `CFuncTrackTrain::m_eVelocityType` (`TrainVelocityType_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_velocity_type` to handle errors.
     #[track_caller]
     pub fn velocity_type(&self) -> crate::schema::enums::TrainVelocityType_t {
         crate::schema::expect_access(self.try_velocity_type(), "CFuncTrackTrain::m_eVelocityType")
     }
 
+    /// Reads `velocity_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_velocity_type(&self) -> Result<crate::schema::enums::TrainVelocityType_t, crate::ApiError> {
         let field = &fields::E_VELOCITY_TYPE;
         <crate::schema::enums::TrainVelocityType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `velocity_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_velocity_type` to handle errors.
     #[track_caller]
     pub fn set_velocity_type(&self, value: crate::schema::enums::TrainVelocityType_t) {
         crate::schema::expect_access(self.try_set_velocity_type(value), "CFuncTrackTrain::m_eVelocityType");
     }
 
+    /// Writes `velocity_type` with network notification, returning access errors to the caller.
     pub fn try_set_velocity_type(&self, value: crate::schema::enums::TrainVelocityType_t) -> Result<(), crate::ApiError> {
         let field = &fields::E_VELOCITY_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncTrackTrain::m_OnStart`.
+    /// Accesses engine field `CFuncTrackTrain::m_OnStart` (`CEntityIOOutput`).
     pub fn on_start(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_START;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncTrackTrain::m_OnNext`.
+    /// Accesses engine field `CFuncTrackTrain::m_OnNext` (`CEntityIOOutput`).
     pub fn on_next(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_NEXT;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncTrackTrain::m_OnArrivedAtDestinationNode`.
+    /// Accesses engine field `CFuncTrackTrain::m_OnArrivedAtDestinationNode` (`CEntityIOOutput`).
     pub fn on_arrived_at_destination_node(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_ARRIVED_AT_DESTINATION_NODE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncTrackTrain::m_bManualSpeedChanges`.
+    /// Accesses engine field `CFuncTrackTrain::m_bManualSpeedChanges` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_manual_speed_changes` to handle errors.
     #[track_caller]
     pub fn manual_speed_changes(&self) -> bool {
         crate::schema::expect_access(self.try_manual_speed_changes(), "CFuncTrackTrain::m_bManualSpeedChanges")
     }
 
+    /// Reads `manual_speed_changes`, returning an error for an invalid object or incompatible schema.
     pub fn try_manual_speed_changes(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_MANUAL_SPEED_CHANGES;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `manual_speed_changes` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_manual_speed_changes` to handle errors.
     #[track_caller]
     pub fn set_manual_speed_changes(&self, value: bool) {
         crate::schema::expect_access(self.try_set_manual_speed_changes(value), "CFuncTrackTrain::m_bManualSpeedChanges");
     }
 
+    /// Writes `manual_speed_changes` with network notification, returning access errors to the caller.
     pub fn try_set_manual_speed_changes(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_MANUAL_SPEED_CHANGES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncTrackTrain::m_flDesiredSpeed`.
+    /// Accesses engine field `CFuncTrackTrain::m_flDesiredSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_desired_speed` to handle errors.
     #[track_caller]
     pub fn desired_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_desired_speed(), "CFuncTrackTrain::m_flDesiredSpeed")
     }
 
+    /// Reads `desired_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_desired_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DESIRED_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `desired_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_desired_speed` to handle errors.
     #[track_caller]
     pub fn set_desired_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_desired_speed(value), "CFuncTrackTrain::m_flDesiredSpeed");
     }
 
+    /// Writes `desired_speed` with network notification, returning access errors to the caller.
     pub fn try_set_desired_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DESIRED_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncTrackTrain::m_flSpeedChangeTime`.
+    /// Accesses engine field `CFuncTrackTrain::m_flSpeedChangeTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_speed_change_time` to handle errors.
     #[track_caller]
     pub fn speed_change_time(&self) -> f32 {
         crate::schema::expect_access(self.try_speed_change_time(), "CFuncTrackTrain::m_flSpeedChangeTime")
     }
 
+    /// Reads `speed_change_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_speed_change_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPEED_CHANGE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `speed_change_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_speed_change_time` to handle errors.
     #[track_caller]
     pub fn set_speed_change_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_speed_change_time(value), "CFuncTrackTrain::m_flSpeedChangeTime");
     }
 
+    /// Writes `speed_change_time` with network notification, returning access errors to the caller.
     pub fn try_set_speed_change_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPEED_CHANGE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncTrackTrain::m_flAccelSpeed`.
+    /// Accesses engine field `CFuncTrackTrain::m_flAccelSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_accel_speed` to handle errors.
     #[track_caller]
     pub fn accel_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_accel_speed(), "CFuncTrackTrain::m_flAccelSpeed")
     }
 
+    /// Reads `accel_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_accel_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ACCEL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `accel_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_accel_speed` to handle errors.
     #[track_caller]
     pub fn set_accel_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_accel_speed(value), "CFuncTrackTrain::m_flAccelSpeed");
     }
 
+    /// Writes `accel_speed` with network notification, returning access errors to the caller.
     pub fn try_set_accel_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ACCEL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncTrackTrain::m_flDecelSpeed`.
+    /// Accesses engine field `CFuncTrackTrain::m_flDecelSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_decel_speed` to handle errors.
     #[track_caller]
     pub fn decel_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_decel_speed(), "CFuncTrackTrain::m_flDecelSpeed")
     }
 
+    /// Reads `decel_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_decel_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DECEL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `decel_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_decel_speed` to handle errors.
     #[track_caller]
     pub fn set_decel_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_decel_speed(value), "CFuncTrackTrain::m_flDecelSpeed");
     }
 
+    /// Writes `decel_speed` with network notification, returning access errors to the caller.
     pub fn try_set_decel_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DECEL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncTrackTrain::m_bAccelToSpeed`.
+    /// Accesses engine field `CFuncTrackTrain::m_bAccelToSpeed` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_accel_to_speed` to handle errors.
     #[track_caller]
     pub fn accel_to_speed(&self) -> bool {
         crate::schema::expect_access(self.try_accel_to_speed(), "CFuncTrackTrain::m_bAccelToSpeed")
     }
 
+    /// Reads `accel_to_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_accel_to_speed(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ACCEL_TO_SPEED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `accel_to_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_accel_to_speed` to handle errors.
     #[track_caller]
     pub fn set_accel_to_speed(&self, value: bool) {
         crate::schema::expect_access(self.try_set_accel_to_speed(value), "CFuncTrackTrain::m_bAccelToSpeed");
     }
 
+    /// Writes `accel_to_speed` with network notification, returning access errors to the caller.
     pub fn try_set_accel_to_speed(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ACCEL_TO_SPEED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncTrackTrain::m_flNextMPSoundTime`.
+    /// Accesses engine field `CFuncTrackTrain::m_flNextMPSoundTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_next_mp_sound_time` to handle errors.
     #[track_caller]
     pub fn next_mp_sound_time(&self) -> f32 {
         crate::schema::expect_access(self.try_next_mp_sound_time(), "CFuncTrackTrain::m_flNextMPSoundTime")
     }
 
+    /// Reads `next_mp_sound_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_next_mp_sound_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEXT_MP_SOUND_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `next_mp_sound_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_next_mp_sound_time` to handle errors.
     #[track_caller]
     pub fn set_next_mp_sound_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_next_mp_sound_time(value), "CFuncTrackTrain::m_flNextMPSoundTime");
     }
 
+    /// Writes `next_mp_sound_time` with network notification, returning access errors to the caller.
     pub fn try_set_next_mp_sound_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEXT_MP_SOUND_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseModelEntity` base class.
     pub fn parent(&self) -> super::CBaseModelEntity {
         self.0.clone()
     }

@@ -2,6 +2,33 @@
 use super::super::classes::DestructiblePartDamageRequest_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `DestructiblePartDamageRequest_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::DestructiblePartDamageRequest_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nHitGroup` | `HitGroup_t` | [`hit_group()`](Self::hit_group) → `enums::HitGroup_t` | [`set_hit_group()`](Self::set_hit_group) |
+/// | `m_nDamageLevel` | `int32` | [`damage_level()`](Self::damage_level) → `i32` | [`set_damage_level()`](Self::set_damage_level) |
+/// | `m_nDesiredHealth` | `uint16` | [`desired_health()`](Self::desired_health) → `u16` | [`set_desired_health()`](Self::set_desired_health) |
+/// | `m_nDestroyFlags` | `EDestructibleParts_DestroyParameterFlags` | [`destroy_flags()`](Self::destroy_flags) → `enums::EDestructibleParts_DestroyParameterFlags` | [`set_destroy_flags()`](Self::set_destroy_flags) |
+/// | `m_nDamageType` | `DamageTypes_t` | [`damage_type()`](Self::damage_type) → `enums::DamageTypes_t` | [`set_damage_type()`](Self::set_damage_type) |
+/// | `m_flBreakDamage` | `float32` | [`break_damage()`](Self::break_damage) → `f32` | [`set_break_damage()`](Self::set_break_damage) |
+/// | `m_flBreakDamageRadius` | `float32` | [`break_damage_radius()`](Self::break_damage_radius) → `f32` | [`set_break_damage_radius()`](Self::set_break_damage_radius) |
+/// | `m_hAttacker` | `CHandle< CBaseEntity >` | [`attacker()`](Self::attacker) → `wrappers::CBaseEntity` | [`set_attacker(i32)`](Self::set_attacker) (full handle) |
+/// | `m_vWsBreakDamageOrigin` | `Vector` | [`ws_break_damage_origin()`](Self::ws_break_damage_origin) → `Vector` | [`set_ws_break_damage_origin()`](Self::set_ws_break_damage_origin) |
+/// | `m_vWsBreakDamageForce` | `Vector` | [`ws_break_damage_force()`](Self::ws_break_damage_force) → `Vector` | [`set_ws_break_damage_force()`](Self::set_ws_break_damage_force) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct DestructiblePartDamageRequest_t(pub(crate) SchemaObject);
 
@@ -15,218 +42,288 @@ impl DestructiblePartDamageRequest_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"DestructiblePartDamageRequest_t")
     }
 
-    /// `DestructiblePartDamageRequest_t::m_nHitGroup`.
+    /// Accesses engine field `DestructiblePartDamageRequest_t::m_nHitGroup` (`HitGroup_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hit_group` to handle errors.
     #[track_caller]
     pub fn hit_group(&self) -> crate::schema::enums::HitGroup_t {
         crate::schema::expect_access(self.try_hit_group(), "DestructiblePartDamageRequest_t::m_nHitGroup")
     }
 
+    /// Reads `hit_group`, returning an error for an invalid object or incompatible schema.
     pub fn try_hit_group(&self) -> Result<crate::schema::enums::HitGroup_t, crate::ApiError> {
         let field = &fields::N_HIT_GROUP;
         <crate::schema::enums::HitGroup_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `hit_group` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hit_group` to handle errors.
     #[track_caller]
     pub fn set_hit_group(&self, value: crate::schema::enums::HitGroup_t) {
         crate::schema::expect_access(self.try_set_hit_group(value), "DestructiblePartDamageRequest_t::m_nHitGroup");
     }
 
+    /// Writes `hit_group` with network notification, returning access errors to the caller.
     pub fn try_set_hit_group(&self, value: crate::schema::enums::HitGroup_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_HIT_GROUP;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `DestructiblePartDamageRequest_t::m_nDamageLevel`.
+    /// Accesses engine field `DestructiblePartDamageRequest_t::m_nDamageLevel` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damage_level` to handle errors.
     #[track_caller]
     pub fn damage_level(&self) -> i32 {
         crate::schema::expect_access(self.try_damage_level(), "DestructiblePartDamageRequest_t::m_nDamageLevel")
     }
 
+    /// Reads `damage_level`, returning an error for an invalid object or incompatible schema.
     pub fn try_damage_level(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DAMAGE_LEVEL;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `damage_level` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damage_level` to handle errors.
     #[track_caller]
     pub fn set_damage_level(&self, value: i32) {
         crate::schema::expect_access(self.try_set_damage_level(value), "DestructiblePartDamageRequest_t::m_nDamageLevel");
     }
 
+    /// Writes `damage_level` with network notification, returning access errors to the caller.
     pub fn try_set_damage_level(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DAMAGE_LEVEL;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `DestructiblePartDamageRequest_t::m_nDesiredHealth`.
+    /// Accesses engine field `DestructiblePartDamageRequest_t::m_nDesiredHealth` (`uint16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_desired_health` to handle errors.
     #[track_caller]
     pub fn desired_health(&self) -> u16 {
         crate::schema::expect_access(self.try_desired_health(), "DestructiblePartDamageRequest_t::m_nDesiredHealth")
     }
 
+    /// Reads `desired_health`, returning an error for an invalid object or incompatible schema.
     pub fn try_desired_health(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::N_DESIRED_HEALTH;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `desired_health` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_desired_health` to handle errors.
     #[track_caller]
     pub fn set_desired_health(&self, value: u16) {
         crate::schema::expect_access(self.try_set_desired_health(value), "DestructiblePartDamageRequest_t::m_nDesiredHealth");
     }
 
+    /// Writes `desired_health` with network notification, returning access errors to the caller.
     pub fn try_set_desired_health(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::N_DESIRED_HEALTH;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `DestructiblePartDamageRequest_t::m_nDestroyFlags`.
+    /// Accesses engine field `DestructiblePartDamageRequest_t::m_nDestroyFlags` (`EDestructibleParts_DestroyParameterFlags`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_destroy_flags` to handle errors.
     #[track_caller]
     pub fn destroy_flags(&self) -> crate::schema::enums::EDestructibleParts_DestroyParameterFlags {
         crate::schema::expect_access(self.try_destroy_flags(), "DestructiblePartDamageRequest_t::m_nDestroyFlags")
     }
 
+    /// Reads `destroy_flags`, returning an error for an invalid object or incompatible schema.
     pub fn try_destroy_flags(&self) -> Result<crate::schema::enums::EDestructibleParts_DestroyParameterFlags, crate::ApiError> {
         let field = &fields::N_DESTROY_FLAGS;
         <crate::schema::enums::EDestructibleParts_DestroyParameterFlags as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `destroy_flags` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_destroy_flags` to handle errors.
     #[track_caller]
     pub fn set_destroy_flags(&self, value: crate::schema::enums::EDestructibleParts_DestroyParameterFlags) {
         crate::schema::expect_access(self.try_set_destroy_flags(value), "DestructiblePartDamageRequest_t::m_nDestroyFlags");
     }
 
+    /// Writes `destroy_flags` with network notification, returning access errors to the caller.
     pub fn try_set_destroy_flags(&self, value: crate::schema::enums::EDestructibleParts_DestroyParameterFlags) -> Result<(), crate::ApiError> {
         let field = &fields::N_DESTROY_FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `DestructiblePartDamageRequest_t::m_nDamageType`.
+    /// Accesses engine field `DestructiblePartDamageRequest_t::m_nDamageType` (`DamageTypes_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damage_type` to handle errors.
     #[track_caller]
     pub fn damage_type(&self) -> crate::schema::enums::DamageTypes_t {
         crate::schema::expect_access(self.try_damage_type(), "DestructiblePartDamageRequest_t::m_nDamageType")
     }
 
+    /// Reads `damage_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_damage_type(&self) -> Result<crate::schema::enums::DamageTypes_t, crate::ApiError> {
         let field = &fields::N_DAMAGE_TYPE;
         <crate::schema::enums::DamageTypes_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `damage_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damage_type` to handle errors.
     #[track_caller]
     pub fn set_damage_type(&self, value: crate::schema::enums::DamageTypes_t) {
         crate::schema::expect_access(self.try_set_damage_type(value), "DestructiblePartDamageRequest_t::m_nDamageType");
     }
 
+    /// Writes `damage_type` with network notification, returning access errors to the caller.
     pub fn try_set_damage_type(&self, value: crate::schema::enums::DamageTypes_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_DAMAGE_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `DestructiblePartDamageRequest_t::m_flBreakDamage`.
+    /// Accesses engine field `DestructiblePartDamageRequest_t::m_flBreakDamage` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_break_damage` to handle errors.
     #[track_caller]
     pub fn break_damage(&self) -> f32 {
         crate::schema::expect_access(self.try_break_damage(), "DestructiblePartDamageRequest_t::m_flBreakDamage")
     }
 
+    /// Reads `break_damage`, returning an error for an invalid object or incompatible schema.
     pub fn try_break_damage(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BREAK_DAMAGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `break_damage` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_break_damage` to handle errors.
     #[track_caller]
     pub fn set_break_damage(&self, value: f32) {
         crate::schema::expect_access(self.try_set_break_damage(value), "DestructiblePartDamageRequest_t::m_flBreakDamage");
     }
 
+    /// Writes `break_damage` with network notification, returning access errors to the caller.
     pub fn try_set_break_damage(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BREAK_DAMAGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `DestructiblePartDamageRequest_t::m_flBreakDamageRadius`.
+    /// Accesses engine field `DestructiblePartDamageRequest_t::m_flBreakDamageRadius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_break_damage_radius` to handle errors.
     #[track_caller]
     pub fn break_damage_radius(&self) -> f32 {
         crate::schema::expect_access(self.try_break_damage_radius(), "DestructiblePartDamageRequest_t::m_flBreakDamageRadius")
     }
 
+    /// Reads `break_damage_radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_break_damage_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BREAK_DAMAGE_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `break_damage_radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_break_damage_radius` to handle errors.
     #[track_caller]
     pub fn set_break_damage_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_break_damage_radius(value), "DestructiblePartDamageRequest_t::m_flBreakDamageRadius");
     }
 
+    /// Writes `break_damage_radius` with network notification, returning access errors to the caller.
     pub fn try_set_break_damage_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BREAK_DAMAGE_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `DestructiblePartDamageRequest_t::m_hAttacker`.
+    /// Accesses engine field `DestructiblePartDamageRequest_t::m_hAttacker` (`CHandle< CBaseEntity >`).
     pub fn attacker(&self) -> super::CBaseEntity {
         let field = &fields::H_ATTACKER;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `attacker` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_attacker` to handle errors.
     #[track_caller]
     pub fn set_attacker(&self, value: i32) {
         crate::schema::expect_access(self.try_set_attacker(value), "DestructiblePartDamageRequest_t::m_hAttacker");
     }
 
+    /// Writes `attacker` with network notification, returning access errors to the caller.
     pub fn try_set_attacker(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ATTACKER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `DestructiblePartDamageRequest_t::m_vWsBreakDamageOrigin`.
+    /// Accesses engine field `DestructiblePartDamageRequest_t::m_vWsBreakDamageOrigin` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ws_break_damage_origin` to handle errors.
     #[track_caller]
     pub fn ws_break_damage_origin(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_ws_break_damage_origin(), "DestructiblePartDamageRequest_t::m_vWsBreakDamageOrigin")
     }
 
+    /// Reads `ws_break_damage_origin`, returning an error for an invalid object or incompatible schema.
     pub fn try_ws_break_damage_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_WS_BREAK_DAMAGE_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `ws_break_damage_origin` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ws_break_damage_origin` to handle errors.
     #[track_caller]
     pub fn set_ws_break_damage_origin(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_ws_break_damage_origin(value), "DestructiblePartDamageRequest_t::m_vWsBreakDamageOrigin");
     }
 
+    /// Writes `ws_break_damage_origin` with network notification, returning access errors to the caller.
     pub fn try_set_ws_break_damage_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_WS_BREAK_DAMAGE_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `DestructiblePartDamageRequest_t::m_vWsBreakDamageForce`.
+    /// Accesses engine field `DestructiblePartDamageRequest_t::m_vWsBreakDamageForce` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ws_break_damage_force` to handle errors.
     #[track_caller]
     pub fn ws_break_damage_force(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_ws_break_damage_force(), "DestructiblePartDamageRequest_t::m_vWsBreakDamageForce")
     }
 
+    /// Reads `ws_break_damage_force`, returning an error for an invalid object or incompatible schema.
     pub fn try_ws_break_damage_force(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_WS_BREAK_DAMAGE_FORCE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `ws_break_damage_force` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ws_break_damage_force` to handle errors.
     #[track_caller]
     pub fn set_ws_break_damage_force(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_ws_break_damage_force(value), "DestructiblePartDamageRequest_t::m_vWsBreakDamageForce");
     }
 
+    /// Writes `ws_break_damage_force` with network notification, returning access errors to the caller.
     pub fn try_set_ws_break_damage_force(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_WS_BREAK_DAMAGE_FORCE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))

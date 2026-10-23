@@ -2,6 +2,34 @@
 use super::super::classes::CPointEntityFinder as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPointEntityFinder`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPointEntityFinder)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hEntity` | `CHandle< CBaseEntity >` | [`entity()`](Self::entity) → `wrappers::CBaseEntity` | [`set_entity(i32)`](Self::set_entity) (full handle) |
+/// | `m_iFilterName` | `CUtlSymbolLarge` | [`filter_name()`](Self::filter_name) → `String` | [`set_filter_name()`](Self::set_filter_name) |
+/// | `m_hFilter` | `CHandle< CBaseFilter >` | [`filter()`](Self::filter) → `wrappers::CBaseFilter` | [`set_filter(i32)`](Self::set_filter) (full handle) |
+/// | `m_iRefName` | `CUtlSymbolLarge` | [`ref_name()`](Self::ref_name) → `String` | [`set_ref_name()`](Self::set_ref_name) |
+/// | `m_hReference` | `CHandle< CBaseEntity >` | [`reference()`](Self::reference) → `wrappers::CBaseEntity` | [`set_reference(i32)`](Self::set_reference) (full handle) |
+/// | `m_FindMethod` | `EntFinderMethod_t` | [`find_method()`](Self::find_method) → `enums::EntFinderMethod_t` | [`set_find_method()`](Self::set_find_method) |
+/// | `m_OnFoundEntity` | `CEntityIOOutput` | [`on_found_entity()`](Self::on_found_entity) → `wrappers::CEntityIOOutput` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPointEntityFinder(pub(crate) super::CBaseEntity);
 
@@ -15,140 +43,178 @@ impl CPointEntityFinder {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPointEntityFinder")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPointEntityFinder::m_hEntity`.
+    /// Accesses engine field `CPointEntityFinder::m_hEntity` (`CHandle< CBaseEntity >`).
     pub fn entity(&self) -> super::CBaseEntity {
         let field = &fields::H_ENTITY;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity` to handle errors.
     #[track_caller]
     pub fn set_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_entity(value), "CPointEntityFinder::m_hEntity");
     }
 
+    /// Writes `entity` with network notification, returning access errors to the caller.
     pub fn try_set_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ENTITY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPointEntityFinder::m_iFilterName`.
+    /// Accesses engine field `CPointEntityFinder::m_iFilterName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_filter_name` to handle errors.
     #[track_caller]
     pub fn filter_name(&self) -> String {
         crate::schema::expect_access(self.try_filter_name(), "CPointEntityFinder::m_iFilterName")
     }
 
+    /// Reads `filter_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_filter_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::I_FILTER_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `filter_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_filter_name` to handle errors.
     #[track_caller]
     pub fn set_filter_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_filter_name(value), "CPointEntityFinder::m_iFilterName");
     }
 
+    /// Writes `filter_name` with network notification, returning access errors to the caller.
     pub fn try_set_filter_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::I_FILTER_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointEntityFinder::m_hFilter`.
+    /// Accesses engine field `CPointEntityFinder::m_hFilter` (`CHandle< CBaseFilter >`).
     pub fn filter(&self) -> super::CBaseFilter {
         let field = &fields::H_FILTER;
         super::CBaseFilter::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `filter` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_filter` to handle errors.
     #[track_caller]
     pub fn set_filter(&self, value: i32) {
         crate::schema::expect_access(self.try_set_filter(value), "CPointEntityFinder::m_hFilter");
     }
 
+    /// Writes `filter` with network notification, returning access errors to the caller.
     pub fn try_set_filter(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_FILTER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPointEntityFinder::m_iRefName`.
+    /// Accesses engine field `CPointEntityFinder::m_iRefName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ref_name` to handle errors.
     #[track_caller]
     pub fn ref_name(&self) -> String {
         crate::schema::expect_access(self.try_ref_name(), "CPointEntityFinder::m_iRefName")
     }
 
+    /// Reads `ref_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_ref_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::I_REF_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `ref_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ref_name` to handle errors.
     #[track_caller]
     pub fn set_ref_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_ref_name(value), "CPointEntityFinder::m_iRefName");
     }
 
+    /// Writes `ref_name` with network notification, returning access errors to the caller.
     pub fn try_set_ref_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::I_REF_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointEntityFinder::m_hReference`.
+    /// Accesses engine field `CPointEntityFinder::m_hReference` (`CHandle< CBaseEntity >`).
     pub fn reference(&self) -> super::CBaseEntity {
         let field = &fields::H_REFERENCE;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `reference` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_reference` to handle errors.
     #[track_caller]
     pub fn set_reference(&self, value: i32) {
         crate::schema::expect_access(self.try_set_reference(value), "CPointEntityFinder::m_hReference");
     }
 
+    /// Writes `reference` with network notification, returning access errors to the caller.
     pub fn try_set_reference(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_REFERENCE;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPointEntityFinder::m_FindMethod`.
+    /// Accesses engine field `CPointEntityFinder::m_FindMethod` (`EntFinderMethod_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_find_method` to handle errors.
     #[track_caller]
     pub fn find_method(&self) -> crate::schema::enums::EntFinderMethod_t {
         crate::schema::expect_access(self.try_find_method(), "CPointEntityFinder::m_FindMethod")
     }
 
+    /// Reads `find_method`, returning an error for an invalid object or incompatible schema.
     pub fn try_find_method(&self) -> Result<crate::schema::enums::EntFinderMethod_t, crate::ApiError> {
         let field = &fields::FIND_METHOD;
         <crate::schema::enums::EntFinderMethod_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `find_method` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_find_method` to handle errors.
     #[track_caller]
     pub fn set_find_method(&self, value: crate::schema::enums::EntFinderMethod_t) {
         crate::schema::expect_access(self.try_set_find_method(value), "CPointEntityFinder::m_FindMethod");
     }
 
+    /// Writes `find_method` with network notification, returning access errors to the caller.
     pub fn try_set_find_method(&self, value: crate::schema::enums::EntFinderMethod_t) -> Result<(), crate::ApiError> {
         let field = &fields::FIND_METHOD;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPointEntityFinder::m_OnFoundEntity`.
+    /// Accesses engine field `CPointEntityFinder::m_OnFoundEntity` (`CEntityIOOutput`).
     pub fn on_found_entity(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_FOUND_ENTITY;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

@@ -2,6 +2,37 @@
 use super::super::classes::CAmbientGeneric as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CAmbientGeneric`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPointEntity`](crate::schema::wrappers::CPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CAmbientGeneric)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_radius` | `float32` | [`radius()`](Self::radius) → `f32` | [`set_radius()`](Self::set_radius) |
+/// | `m_flMaxRadius` | `float32` | [`max_radius()`](Self::max_radius) → `f32` | [`set_max_radius()`](Self::set_max_radius) |
+/// | `m_iSoundLevel` | `soundlevel_t` | [`sound_level()`](Self::sound_level) → `enums::soundlevel_t` | [`set_sound_level()`](Self::set_sound_level) |
+/// | `m_dpv` | `dynpitchvol_t` | [`dpv()`](Self::dpv) → `wrappers::dynpitchvol_t` | Through the returned object |
+/// | `m_fActive` | `bool` | [`active()`](Self::active) → `bool` | [`set_active()`](Self::set_active) |
+/// | `m_fLooping` | `bool` | [`looping()`](Self::looping) → `bool` | [`set_looping()`](Self::set_looping) |
+/// | `m_iszSound` | `CGameSoundEventName` | [`sound()`](Self::sound) → `String` | [`set_sound()`](Self::set_sound) |
+/// | `m_sSourceEntName` | `CUtlSymbolLarge` | [`s_source_ent_name()`](Self::s_source_ent_name) → `String` | [`set_s_source_ent_name()`](Self::set_s_source_ent_name) |
+/// | `m_hSoundSource` | `CHandle< CBaseEntity >` | [`sound_source()`](Self::sound_source) → `wrappers::CBaseEntity` | [`set_sound_source(i32)`](Self::set_sound_source) (full handle) |
+/// | `m_nSoundSourceEntIndex` | `CEntityIndex` | [`sound_source_ent_index()`](Self::sound_source_ent_index) → `EntityIndex` | [`set_sound_source_ent_index()`](Self::set_sound_source_ent_index) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CAmbientGeneric(pub(crate) super::CPointEntity);
 
@@ -15,213 +46,278 @@ impl CAmbientGeneric {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CAmbientGeneric")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CAmbientGeneric::m_radius`.
+    /// Accesses engine field `CAmbientGeneric::m_radius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_radius` to handle errors.
     #[track_caller]
     pub fn radius(&self) -> f32 {
         crate::schema::expect_access(self.try_radius(), "CAmbientGeneric::m_radius")
     }
 
+    /// Reads `radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_radius` to handle errors.
     #[track_caller]
     pub fn set_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_radius(value), "CAmbientGeneric::m_radius");
     }
 
+    /// Writes `radius` with network notification, returning access errors to the caller.
     pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CAmbientGeneric::m_flMaxRadius`.
+    /// Accesses engine field `CAmbientGeneric::m_flMaxRadius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_radius` to handle errors.
     #[track_caller]
     pub fn max_radius(&self) -> f32 {
         crate::schema::expect_access(self.try_max_radius(), "CAmbientGeneric::m_flMaxRadius")
     }
 
+    /// Reads `max_radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `max_radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_radius` to handle errors.
     #[track_caller]
     pub fn set_max_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_max_radius(value), "CAmbientGeneric::m_flMaxRadius");
     }
 
+    /// Writes `max_radius` with network notification, returning access errors to the caller.
     pub fn try_set_max_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CAmbientGeneric::m_iSoundLevel`.
+    /// Accesses engine field `CAmbientGeneric::m_iSoundLevel` (`soundlevel_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sound_level` to handle errors.
     #[track_caller]
     pub fn sound_level(&self) -> crate::schema::enums::soundlevel_t {
         crate::schema::expect_access(self.try_sound_level(), "CAmbientGeneric::m_iSoundLevel")
     }
 
+    /// Reads `sound_level`, returning an error for an invalid object or incompatible schema.
     pub fn try_sound_level(&self) -> Result<crate::schema::enums::soundlevel_t, crate::ApiError> {
         let field = &fields::I_SOUND_LEVEL;
         <crate::schema::enums::soundlevel_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `sound_level` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sound_level` to handle errors.
     #[track_caller]
     pub fn set_sound_level(&self, value: crate::schema::enums::soundlevel_t) {
         crate::schema::expect_access(self.try_set_sound_level(value), "CAmbientGeneric::m_iSoundLevel");
     }
 
+    /// Writes `sound_level` with network notification, returning access errors to the caller.
     pub fn try_set_sound_level(&self, value: crate::schema::enums::soundlevel_t) -> Result<(), crate::ApiError> {
         let field = &fields::I_SOUND_LEVEL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CAmbientGeneric::m_dpv`.
+    /// Accesses engine field `CAmbientGeneric::m_dpv` (`dynpitchvol_t`).
     pub fn dpv(&self) -> super::dynpitchvol_t {
         let field = &fields::DPV;
         super::dynpitchvol_t::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CAmbientGeneric::m_fActive`.
+    /// Accesses engine field `CAmbientGeneric::m_fActive` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_active` to handle errors.
     #[track_caller]
     pub fn active(&self) -> bool {
         crate::schema::expect_access(self.try_active(), "CAmbientGeneric::m_fActive")
     }
 
+    /// Reads `active`, returning an error for an invalid object or incompatible schema.
     pub fn try_active(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::F_ACTIVE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `active` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_active` to handle errors.
     #[track_caller]
     pub fn set_active(&self, value: bool) {
         crate::schema::expect_access(self.try_set_active(value), "CAmbientGeneric::m_fActive");
     }
 
+    /// Writes `active` with network notification, returning access errors to the caller.
     pub fn try_set_active(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::F_ACTIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CAmbientGeneric::m_fLooping`.
+    /// Accesses engine field `CAmbientGeneric::m_fLooping` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_looping` to handle errors.
     #[track_caller]
     pub fn looping(&self) -> bool {
         crate::schema::expect_access(self.try_looping(), "CAmbientGeneric::m_fLooping")
     }
 
+    /// Reads `looping`, returning an error for an invalid object or incompatible schema.
     pub fn try_looping(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::F_LOOPING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `looping` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_looping` to handle errors.
     #[track_caller]
     pub fn set_looping(&self, value: bool) {
         crate::schema::expect_access(self.try_set_looping(value), "CAmbientGeneric::m_fLooping");
     }
 
+    /// Writes `looping` with network notification, returning access errors to the caller.
     pub fn try_set_looping(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::F_LOOPING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CAmbientGeneric::m_iszSound`.
+    /// Accesses engine field `CAmbientGeneric::m_iszSound` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sound` to handle errors.
     #[track_caller]
     pub fn sound(&self) -> String {
         crate::schema::expect_access(self.try_sound(), "CAmbientGeneric::m_iszSound")
     }
 
+    /// Reads `sound`, returning an error for an invalid object or incompatible schema.
     pub fn try_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `sound` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sound` to handle errors.
     #[track_caller]
     pub fn set_sound(&self, value: &str) {
         crate::schema::expect_access(self.try_set_sound(value), "CAmbientGeneric::m_iszSound");
     }
 
+    /// Writes `sound` with network notification, returning access errors to the caller.
     pub fn try_set_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CAmbientGeneric::m_sSourceEntName`.
+    /// Accesses engine field `CAmbientGeneric::m_sSourceEntName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_source_ent_name` to handle errors.
     #[track_caller]
     pub fn s_source_ent_name(&self) -> String {
         crate::schema::expect_access(self.try_s_source_ent_name(), "CAmbientGeneric::m_sSourceEntName")
     }
 
+    /// Reads `s_source_ent_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_source_ent_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_SOURCE_ENT_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_source_ent_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_source_ent_name` to handle errors.
     #[track_caller]
     pub fn set_s_source_ent_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_source_ent_name(value), "CAmbientGeneric::m_sSourceEntName");
     }
 
+    /// Writes `s_source_ent_name` with network notification, returning access errors to the caller.
     pub fn try_set_s_source_ent_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_SOURCE_ENT_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CAmbientGeneric::m_hSoundSource`.
+    /// Accesses engine field `CAmbientGeneric::m_hSoundSource` (`CHandle< CBaseEntity >`).
     pub fn sound_source(&self) -> super::CBaseEntity {
         let field = &fields::H_SOUND_SOURCE;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `sound_source` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sound_source` to handle errors.
     #[track_caller]
     pub fn set_sound_source(&self, value: i32) {
         crate::schema::expect_access(self.try_set_sound_source(value), "CAmbientGeneric::m_hSoundSource");
     }
 
+    /// Writes `sound_source` with network notification, returning access errors to the caller.
     pub fn try_set_sound_source(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_SOUND_SOURCE;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CAmbientGeneric::m_nSoundSourceEntIndex`.
+    /// Accesses engine field `CAmbientGeneric::m_nSoundSourceEntIndex` (`CEntityIndex`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sound_source_ent_index` to handle errors.
     #[track_caller]
     pub fn sound_source_ent_index(&self) -> crate::schema::EntityIndex {
         crate::schema::expect_access(self.try_sound_source_ent_index(), "CAmbientGeneric::m_nSoundSourceEntIndex")
     }
 
+    /// Reads `sound_source_ent_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_sound_source_ent_index(&self) -> Result<crate::schema::EntityIndex, crate::ApiError> {
         let field = &fields::N_SOUND_SOURCE_ENT_INDEX;
         <crate::schema::EntityIndex as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `sound_source_ent_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sound_source_ent_index` to handle errors.
     #[track_caller]
     pub fn set_sound_source_ent_index(&self, value: crate::schema::EntityIndex) {
         crate::schema::expect_access(self.try_set_sound_source_ent_index(value), "CAmbientGeneric::m_nSoundSourceEntIndex");
     }
 
+    /// Writes `sound_source_ent_index` with network notification, returning access errors to the caller.
     pub fn try_set_sound_source_ent_index(&self, value: crate::schema::EntityIndex) -> Result<(), crate::ApiError> {
         let field = &fields::N_SOUND_SOURCE_ENT_INDEX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CPointEntity` base class.
     pub fn parent(&self) -> super::CPointEntity {
         self.0.clone()
     }

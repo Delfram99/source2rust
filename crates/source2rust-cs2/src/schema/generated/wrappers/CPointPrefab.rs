@@ -2,6 +2,34 @@
 use super::super::classes::CPointPrefab as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPointPrefab`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CServerOnlyPointEntity`](crate::schema::wrappers::CServerOnlyPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPointPrefab)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_targetMapName` | `CUtlSymbolLarge` | [`target_map_name()`](Self::target_map_name) → `String` | [`set_target_map_name()`](Self::set_target_map_name) |
+/// | `m_forceWorldGroupID` | `CUtlSymbolLarge` | [`force_world_group_id()`](Self::force_world_group_id) → `String` | [`set_force_world_group_id()`](Self::set_force_world_group_id) |
+/// | `m_associatedRelayTargetName` | `CUtlSymbolLarge` | [`associated_relay_target_name()`](Self::associated_relay_target_name) → `String` | [`set_associated_relay_target_name()`](Self::set_associated_relay_target_name) |
+/// | `m_fixupNames` | `bool` | [`fixup_names()`](Self::fixup_names) → `bool` | [`set_fixup_names()`](Self::set_fixup_names) |
+/// | `m_bLoadDynamic` | `bool` | [`load_dynamic()`](Self::load_dynamic) → `bool` | [`set_load_dynamic()`](Self::set_load_dynamic) |
+/// | `m_associatedRelayEntity` | `CHandle< CPointPrefab >` | [`associated_relay_entity()`](Self::associated_relay_entity) → `wrappers::CPointPrefab` | [`set_associated_relay_entity(i32)`](Self::set_associated_relay_entity) (full handle) |
+/// | `m_ProceduralRelaySources` | `CUtlVector< CHandle< CBaseEntity > >` | [`procedural_relay_sources()`](Self::procedural_relay_sources) → `SchemaVector<EntityHandle<wrappers::CBaseEntity>>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPointPrefab(pub(crate) super::CServerOnlyPointEntity);
 
@@ -15,150 +43,194 @@ impl CPointPrefab {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPointPrefab")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPointPrefab::m_targetMapName`.
+    /// Accesses engine field `CPointPrefab::m_targetMapName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_target_map_name` to handle errors.
     #[track_caller]
     pub fn target_map_name(&self) -> String {
         crate::schema::expect_access(self.try_target_map_name(), "CPointPrefab::m_targetMapName")
     }
 
+    /// Reads `target_map_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_target_map_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::TARGET_MAP_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `target_map_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target_map_name` to handle errors.
     #[track_caller]
     pub fn set_target_map_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_target_map_name(value), "CPointPrefab::m_targetMapName");
     }
 
+    /// Writes `target_map_name` with network notification, returning access errors to the caller.
     pub fn try_set_target_map_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::TARGET_MAP_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointPrefab::m_forceWorldGroupID`.
+    /// Accesses engine field `CPointPrefab::m_forceWorldGroupID` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force_world_group_id` to handle errors.
     #[track_caller]
     pub fn force_world_group_id(&self) -> String {
         crate::schema::expect_access(self.try_force_world_group_id(), "CPointPrefab::m_forceWorldGroupID")
     }
 
+    /// Reads `force_world_group_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_force_world_group_id(&self) -> Result<String, crate::ApiError> {
         let field = &fields::FORCE_WORLD_GROUP_ID;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `force_world_group_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force_world_group_id` to handle errors.
     #[track_caller]
     pub fn set_force_world_group_id(&self, value: &str) {
         crate::schema::expect_access(self.try_set_force_world_group_id(value), "CPointPrefab::m_forceWorldGroupID");
     }
 
+    /// Writes `force_world_group_id` with network notification, returning access errors to the caller.
     pub fn try_set_force_world_group_id(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::FORCE_WORLD_GROUP_ID;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointPrefab::m_associatedRelayTargetName`.
+    /// Accesses engine field `CPointPrefab::m_associatedRelayTargetName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_associated_relay_target_name` to handle errors.
     #[track_caller]
     pub fn associated_relay_target_name(&self) -> String {
         crate::schema::expect_access(self.try_associated_relay_target_name(), "CPointPrefab::m_associatedRelayTargetName")
     }
 
+    /// Reads `associated_relay_target_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_associated_relay_target_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ASSOCIATED_RELAY_TARGET_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `associated_relay_target_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_associated_relay_target_name` to handle errors.
     #[track_caller]
     pub fn set_associated_relay_target_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_associated_relay_target_name(value), "CPointPrefab::m_associatedRelayTargetName");
     }
 
+    /// Writes `associated_relay_target_name` with network notification, returning access errors to the caller.
     pub fn try_set_associated_relay_target_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ASSOCIATED_RELAY_TARGET_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointPrefab::m_fixupNames`.
+    /// Accesses engine field `CPointPrefab::m_fixupNames` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fixup_names` to handle errors.
     #[track_caller]
     pub fn fixup_names(&self) -> bool {
         crate::schema::expect_access(self.try_fixup_names(), "CPointPrefab::m_fixupNames")
     }
 
+    /// Reads `fixup_names`, returning an error for an invalid object or incompatible schema.
     pub fn try_fixup_names(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::FIXUP_NAMES;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `fixup_names` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fixup_names` to handle errors.
     #[track_caller]
     pub fn set_fixup_names(&self, value: bool) {
         crate::schema::expect_access(self.try_set_fixup_names(value), "CPointPrefab::m_fixupNames");
     }
 
+    /// Writes `fixup_names` with network notification, returning access errors to the caller.
     pub fn try_set_fixup_names(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::FIXUP_NAMES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointPrefab::m_bLoadDynamic`.
+    /// Accesses engine field `CPointPrefab::m_bLoadDynamic` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_load_dynamic` to handle errors.
     #[track_caller]
     pub fn load_dynamic(&self) -> bool {
         crate::schema::expect_access(self.try_load_dynamic(), "CPointPrefab::m_bLoadDynamic")
     }
 
+    /// Reads `load_dynamic`, returning an error for an invalid object or incompatible schema.
     pub fn try_load_dynamic(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LOAD_DYNAMIC;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `load_dynamic` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_load_dynamic` to handle errors.
     #[track_caller]
     pub fn set_load_dynamic(&self, value: bool) {
         crate::schema::expect_access(self.try_set_load_dynamic(value), "CPointPrefab::m_bLoadDynamic");
     }
 
+    /// Writes `load_dynamic` with network notification, returning access errors to the caller.
     pub fn try_set_load_dynamic(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LOAD_DYNAMIC;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointPrefab::m_associatedRelayEntity`.
+    /// Accesses engine field `CPointPrefab::m_associatedRelayEntity` (`CHandle< CPointPrefab >`).
     pub fn associated_relay_entity(&self) -> super::CPointPrefab {
         let field = &fields::ASSOCIATED_RELAY_ENTITY;
         super::CPointPrefab::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `associated_relay_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_associated_relay_entity` to handle errors.
     #[track_caller]
     pub fn set_associated_relay_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_associated_relay_entity(value), "CPointPrefab::m_associatedRelayEntity");
     }
 
+    /// Writes `associated_relay_entity` with network notification, returning access errors to the caller.
     pub fn try_set_associated_relay_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ASSOCIATED_RELAY_ENTITY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPointPrefab::m_ProceduralRelaySources`.
+    /// Accesses engine field `CPointPrefab::m_ProceduralRelaySources` (`CUtlVector< CHandle< CBaseEntity > >`).
     pub fn procedural_relay_sources(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>> {
         let field = &fields::PROCEDURAL_RELAY_SOURCES;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>>>::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CServerOnlyPointEntity` base class.
     pub fn parent(&self) -> super::CServerOnlyPointEntity {
         self.0.clone()
     }

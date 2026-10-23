@@ -2,6 +2,26 @@
 use super::super::classes::CNetworkVelocityVector as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CNetworkVelocityVector`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CNetworkVelocityVector)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_vecX` | `float32` | [`x()`](Self::x) → `f32` | [`set_x()`](Self::set_x) |
+/// | `m_vecY` | `float32` | [`y()`](Self::y) → `f32` | [`set_y()`](Self::set_y) |
+/// | `m_vecZ` | `float32` | [`z()`](Self::z) → `f32` | [`set_z()`](Self::set_z) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CNetworkVelocityVector(pub(crate) SchemaObject);
 
@@ -15,76 +35,100 @@ impl CNetworkVelocityVector {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CNetworkVelocityVector")
     }
 
-    /// `CNetworkVelocityVector::m_vecX`.
+    /// Accesses engine field `CNetworkVelocityVector::m_vecX` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_x` to handle errors.
     #[track_caller]
     pub fn x(&self) -> f32 {
         crate::schema::expect_access(self.try_x(), "CNetworkVelocityVector::m_vecX")
     }
 
+    /// Reads `x`, returning an error for an invalid object or incompatible schema.
     pub fn try_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::VEC_X;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `x` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_x` to handle errors.
     #[track_caller]
     pub fn set_x(&self, value: f32) {
         crate::schema::expect_access(self.try_set_x(value), "CNetworkVelocityVector::m_vecX");
     }
 
+    /// Writes `x` with network notification, returning access errors to the caller.
     pub fn try_set_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CNetworkVelocityVector::m_vecY`.
+    /// Accesses engine field `CNetworkVelocityVector::m_vecY` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_y` to handle errors.
     #[track_caller]
     pub fn y(&self) -> f32 {
         crate::schema::expect_access(self.try_y(), "CNetworkVelocityVector::m_vecY")
     }
 
+    /// Reads `y`, returning an error for an invalid object or incompatible schema.
     pub fn try_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::VEC_Y;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `y` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_y` to handle errors.
     #[track_caller]
     pub fn set_y(&self, value: f32) {
         crate::schema::expect_access(self.try_set_y(value), "CNetworkVelocityVector::m_vecY");
     }
 
+    /// Writes `y` with network notification, returning access errors to the caller.
     pub fn try_set_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CNetworkVelocityVector::m_vecZ`.
+    /// Accesses engine field `CNetworkVelocityVector::m_vecZ` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_z` to handle errors.
     #[track_caller]
     pub fn z(&self) -> f32 {
         crate::schema::expect_access(self.try_z(), "CNetworkVelocityVector::m_vecZ")
     }
 
+    /// Reads `z`, returning an error for an invalid object or incompatible schema.
     pub fn try_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::VEC_Z;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `z` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_z` to handle errors.
     #[track_caller]
     pub fn set_z(&self, value: f32) {
         crate::schema::expect_access(self.try_set_z(value), "CNetworkVelocityVector::m_vecZ");
     }
 
+    /// Writes `z` with network notification, returning access errors to the caller.
     pub fn try_set_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_Z;
         self.object().set_float(field.class, field.field, value, true)

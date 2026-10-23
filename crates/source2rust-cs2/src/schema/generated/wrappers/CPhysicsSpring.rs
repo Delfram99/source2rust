@@ -2,6 +2,36 @@
 use super::super::classes::CPhysicsSpring as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPhysicsSpring`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPhysicsSpring)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_pSpringJoint` | `IPhysicsJoint*` | [`spring_joint()`](Self::spring_joint) → `wrappers::IPhysicsJoint` | Through the returned object |
+/// | `m_flFrequency` | `float32` | [`frequency()`](Self::frequency) → `f32` | [`set_frequency()`](Self::set_frequency) |
+/// | `m_flDampingRatio` | `float32` | [`damping_ratio()`](Self::damping_ratio) → `f32` | [`set_damping_ratio()`](Self::set_damping_ratio) |
+/// | `m_flRestLength` | `float32` | [`rest_length()`](Self::rest_length) → `f32` | [`set_rest_length()`](Self::set_rest_length) |
+/// | `m_nameAttachStart` | `CUtlSymbolLarge` | [`name_attach_start()`](Self::name_attach_start) → `String` | [`set_name_attach_start()`](Self::set_name_attach_start) |
+/// | `m_nameAttachEnd` | `CUtlSymbolLarge` | [`name_attach_end()`](Self::name_attach_end) → `String` | [`set_name_attach_end()`](Self::set_name_attach_end) |
+/// | `m_start` | `Vector` | [`start()`](Self::start) → `Vector` | [`set_start()`](Self::set_start) |
+/// | `m_end` | `Vector` | [`end()`](Self::end) → `Vector` | [`set_end()`](Self::set_end) |
+/// | `m_teleportTick` | `uint32` | [`teleport_tick()`](Self::teleport_tick) → `u32` | [`set_teleport_tick()`](Self::set_teleport_tick) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPhysicsSpring(pub(crate) super::CBaseEntity);
 
@@ -15,197 +45,258 @@ impl CPhysicsSpring {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPhysicsSpring")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPhysicsSpring::m_pSpringJoint`.
+    /// Accesses engine field `CPhysicsSpring::m_pSpringJoint` (`IPhysicsJoint*`).
     pub fn spring_joint(&self) -> super::IPhysicsJoint {
         let field = &fields::P_SPRING_JOINT;
         super::IPhysicsJoint::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysicsSpring::m_flFrequency`.
+    /// Accesses engine field `CPhysicsSpring::m_flFrequency` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_frequency` to handle errors.
     #[track_caller]
     pub fn frequency(&self) -> f32 {
         crate::schema::expect_access(self.try_frequency(), "CPhysicsSpring::m_flFrequency")
     }
 
+    /// Reads `frequency`, returning an error for an invalid object or incompatible schema.
     pub fn try_frequency(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FREQUENCY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `frequency` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_frequency` to handle errors.
     #[track_caller]
     pub fn set_frequency(&self, value: f32) {
         crate::schema::expect_access(self.try_set_frequency(value), "CPhysicsSpring::m_flFrequency");
     }
 
+    /// Writes `frequency` with network notification, returning access errors to the caller.
     pub fn try_set_frequency(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FREQUENCY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsSpring::m_flDampingRatio`.
+    /// Accesses engine field `CPhysicsSpring::m_flDampingRatio` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damping_ratio` to handle errors.
     #[track_caller]
     pub fn damping_ratio(&self) -> f32 {
         crate::schema::expect_access(self.try_damping_ratio(), "CPhysicsSpring::m_flDampingRatio")
     }
 
+    /// Reads `damping_ratio`, returning an error for an invalid object or incompatible schema.
     pub fn try_damping_ratio(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DAMPING_RATIO;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `damping_ratio` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damping_ratio` to handle errors.
     #[track_caller]
     pub fn set_damping_ratio(&self, value: f32) {
         crate::schema::expect_access(self.try_set_damping_ratio(value), "CPhysicsSpring::m_flDampingRatio");
     }
 
+    /// Writes `damping_ratio` with network notification, returning access errors to the caller.
     pub fn try_set_damping_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DAMPING_RATIO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsSpring::m_flRestLength`.
+    /// Accesses engine field `CPhysicsSpring::m_flRestLength` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_rest_length` to handle errors.
     #[track_caller]
     pub fn rest_length(&self) -> f32 {
         crate::schema::expect_access(self.try_rest_length(), "CPhysicsSpring::m_flRestLength")
     }
 
+    /// Reads `rest_length`, returning an error for an invalid object or incompatible schema.
     pub fn try_rest_length(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_REST_LENGTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `rest_length` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_rest_length` to handle errors.
     #[track_caller]
     pub fn set_rest_length(&self, value: f32) {
         crate::schema::expect_access(self.try_set_rest_length(value), "CPhysicsSpring::m_flRestLength");
     }
 
+    /// Writes `rest_length` with network notification, returning access errors to the caller.
     pub fn try_set_rest_length(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_REST_LENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsSpring::m_nameAttachStart`.
+    /// Accesses engine field `CPhysicsSpring::m_nameAttachStart` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_name_attach_start` to handle errors.
     #[track_caller]
     pub fn name_attach_start(&self) -> String {
         crate::schema::expect_access(self.try_name_attach_start(), "CPhysicsSpring::m_nameAttachStart")
     }
 
+    /// Reads `name_attach_start`, returning an error for an invalid object or incompatible schema.
     pub fn try_name_attach_start(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NAME_ATTACH_START;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `name_attach_start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_name_attach_start` to handle errors.
     #[track_caller]
     pub fn set_name_attach_start(&self, value: &str) {
         crate::schema::expect_access(self.try_set_name_attach_start(value), "CPhysicsSpring::m_nameAttachStart");
     }
 
+    /// Writes `name_attach_start` with network notification, returning access errors to the caller.
     pub fn try_set_name_attach_start(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NAME_ATTACH_START;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPhysicsSpring::m_nameAttachEnd`.
+    /// Accesses engine field `CPhysicsSpring::m_nameAttachEnd` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_name_attach_end` to handle errors.
     #[track_caller]
     pub fn name_attach_end(&self) -> String {
         crate::schema::expect_access(self.try_name_attach_end(), "CPhysicsSpring::m_nameAttachEnd")
     }
 
+    /// Reads `name_attach_end`, returning an error for an invalid object or incompatible schema.
     pub fn try_name_attach_end(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NAME_ATTACH_END;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `name_attach_end` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_name_attach_end` to handle errors.
     #[track_caller]
     pub fn set_name_attach_end(&self, value: &str) {
         crate::schema::expect_access(self.try_set_name_attach_end(value), "CPhysicsSpring::m_nameAttachEnd");
     }
 
+    /// Writes `name_attach_end` with network notification, returning access errors to the caller.
     pub fn try_set_name_attach_end(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NAME_ATTACH_END;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPhysicsSpring::m_start`.
+    /// Accesses engine field `CPhysicsSpring::m_start` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start` to handle errors.
     #[track_caller]
     pub fn start(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_start(), "CPhysicsSpring::m_start")
     }
 
+    /// Reads `start`, returning an error for an invalid object or incompatible schema.
     pub fn try_start(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::START;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start` to handle errors.
     #[track_caller]
     pub fn set_start(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_start(value), "CPhysicsSpring::m_start");
     }
 
+    /// Writes `start` with network notification, returning access errors to the caller.
     pub fn try_set_start(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::START;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysicsSpring::m_end`.
+    /// Accesses engine field `CPhysicsSpring::m_end` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_end` to handle errors.
     #[track_caller]
     pub fn end(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_end(), "CPhysicsSpring::m_end")
     }
 
+    /// Reads `end`, returning an error for an invalid object or incompatible schema.
     pub fn try_end(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::END;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `end` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_end` to handle errors.
     #[track_caller]
     pub fn set_end(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_end(value), "CPhysicsSpring::m_end");
     }
 
+    /// Writes `end` with network notification, returning access errors to the caller.
     pub fn try_set_end(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::END;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysicsSpring::m_teleportTick`.
+    /// Accesses engine field `CPhysicsSpring::m_teleportTick` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_teleport_tick` to handle errors.
     #[track_caller]
     pub fn teleport_tick(&self) -> u32 {
         crate::schema::expect_access(self.try_teleport_tick(), "CPhysicsSpring::m_teleportTick")
     }
 
+    /// Reads `teleport_tick`, returning an error for an invalid object or incompatible schema.
     pub fn try_teleport_tick(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::TELEPORT_TICK;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `teleport_tick` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_teleport_tick` to handle errors.
     #[track_caller]
     pub fn set_teleport_tick(&self, value: u32) {
         crate::schema::expect_access(self.try_set_teleport_tick(value), "CPhysicsSpring::m_teleportTick");
     }
 
+    /// Writes `teleport_tick` with network notification, returning access errors to the caller.
     pub fn try_set_teleport_tick(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::TELEPORT_TICK;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

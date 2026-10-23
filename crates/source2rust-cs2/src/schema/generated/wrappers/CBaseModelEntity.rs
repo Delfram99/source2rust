@@ -2,6 +2,68 @@
 use super::super::classes::CBaseModelEntity as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CBaseModelEntity`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CBaseModelEntity)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_CRenderComponent` | `CRenderComponent*` | [`c_render_component()`](Self::c_render_component) → `wrappers::CRenderComponent` | Through the returned object |
+/// | `m_CHitboxComponent` | `CHitboxComponent` | [`c_hitbox_component()`](Self::c_hitbox_component) → `wrappers::CHitboxComponent` | Through the returned object |
+/// | `m_pChoreoComponent` | `CChoreoComponent*` | [`choreo_component()`](Self::choreo_component) → `wrappers::CChoreoComponent` | Through the returned object |
+/// | `m_nDestructiblePartInitialStateDestructed0` | `HitGroup_t` | [`destructible_part_initial_state_destructed0()`](Self::destructible_part_initial_state_destructed0) → `enums::HitGroup_t` | [`set_destructible_part_initial_state_destructed0()`](Self::set_destructible_part_initial_state_destructed0) |
+/// | `m_nDestructiblePartInitialStateDestructed1` | `HitGroup_t` | [`destructible_part_initial_state_destructed1()`](Self::destructible_part_initial_state_destructed1) → `enums::HitGroup_t` | [`set_destructible_part_initial_state_destructed1()`](Self::set_destructible_part_initial_state_destructed1) |
+/// | `m_nDestructiblePartInitialStateDestructed2` | `HitGroup_t` | [`destructible_part_initial_state_destructed2()`](Self::destructible_part_initial_state_destructed2) → `enums::HitGroup_t` | [`set_destructible_part_initial_state_destructed2()`](Self::set_destructible_part_initial_state_destructed2) |
+/// | `m_nDestructiblePartInitialStateDestructed3` | `HitGroup_t` | [`destructible_part_initial_state_destructed3()`](Self::destructible_part_initial_state_destructed3) → `enums::HitGroup_t` | [`set_destructible_part_initial_state_destructed3()`](Self::set_destructible_part_initial_state_destructed3) |
+/// | `m_nDestructiblePartInitialStateDestructed4` | `HitGroup_t` | [`destructible_part_initial_state_destructed4()`](Self::destructible_part_initial_state_destructed4) → `enums::HitGroup_t` | [`set_destructible_part_initial_state_destructed4()`](Self::set_destructible_part_initial_state_destructed4) |
+/// | `m_nDestructiblePartInitialStateDestructed0_PartIndex` | `int32` | [`destructible_part_initial_state_destructed0_part_index()`](Self::destructible_part_initial_state_destructed0_part_index) → `i32` | [`set_destructible_part_initial_state_destructed0_part_index()`](Self::set_destructible_part_initial_state_destructed0_part_index) |
+/// | `m_nDestructiblePartInitialStateDestructed1_PartIndex` | `int32` | [`destructible_part_initial_state_destructed1_part_index()`](Self::destructible_part_initial_state_destructed1_part_index) → `i32` | [`set_destructible_part_initial_state_destructed1_part_index()`](Self::set_destructible_part_initial_state_destructed1_part_index) |
+/// | `m_nDestructiblePartInitialStateDestructed2_PartIndex` | `int32` | [`destructible_part_initial_state_destructed2_part_index()`](Self::destructible_part_initial_state_destructed2_part_index) → `i32` | [`set_destructible_part_initial_state_destructed2_part_index()`](Self::set_destructible_part_initial_state_destructed2_part_index) |
+/// | `m_nDestructiblePartInitialStateDestructed3_PartIndex` | `int32` | [`destructible_part_initial_state_destructed3_part_index()`](Self::destructible_part_initial_state_destructed3_part_index) → `i32` | [`set_destructible_part_initial_state_destructed3_part_index()`](Self::set_destructible_part_initial_state_destructed3_part_index) |
+/// | `m_nDestructiblePartInitialStateDestructed4_PartIndex` | `int32` | [`destructible_part_initial_state_destructed4_part_index()`](Self::destructible_part_initial_state_destructed4_part_index) → `i32` | [`set_destructible_part_initial_state_destructed4_part_index()`](Self::set_destructible_part_initial_state_destructed4_part_index) |
+/// | `m_bDestructiblePartInitialStateDestructed0_GenerateBreakpieces` | `bool` | [`destructible_part_initial_state_destructed0_generate_breakpieces()`](Self::destructible_part_initial_state_destructed0_generate_breakpieces) → `bool` | [`set_destructible_part_initial_state_destructed0_generate_breakpieces()`](Self::set_destructible_part_initial_state_destructed0_generate_breakpieces) |
+/// | `m_bDestructiblePartInitialStateDestructed1_GenerateBreakpieces` | `bool` | [`destructible_part_initial_state_destructed1_generate_breakpieces()`](Self::destructible_part_initial_state_destructed1_generate_breakpieces) → `bool` | [`set_destructible_part_initial_state_destructed1_generate_breakpieces()`](Self::set_destructible_part_initial_state_destructed1_generate_breakpieces) |
+/// | `m_bDestructiblePartInitialStateDestructed2_GenerateBreakpieces` | `bool` | [`destructible_part_initial_state_destructed2_generate_breakpieces()`](Self::destructible_part_initial_state_destructed2_generate_breakpieces) → `bool` | [`set_destructible_part_initial_state_destructed2_generate_breakpieces()`](Self::set_destructible_part_initial_state_destructed2_generate_breakpieces) |
+/// | `m_bDestructiblePartInitialStateDestructed3_GenerateBreakpieces` | `bool` | [`destructible_part_initial_state_destructed3_generate_breakpieces()`](Self::destructible_part_initial_state_destructed3_generate_breakpieces) → `bool` | [`set_destructible_part_initial_state_destructed3_generate_breakpieces()`](Self::set_destructible_part_initial_state_destructed3_generate_breakpieces) |
+/// | `m_bDestructiblePartInitialStateDestructed4_GenerateBreakpieces` | `bool` | [`destructible_part_initial_state_destructed4_generate_breakpieces()`](Self::destructible_part_initial_state_destructed4_generate_breakpieces) → `bool` | [`set_destructible_part_initial_state_destructed4_generate_breakpieces()`](Self::set_destructible_part_initial_state_destructed4_generate_breakpieces) |
+/// | `m_pDestructiblePartsSystemComponent` | `CDestructiblePartsComponent*` | [`destructible_parts_system_component()`](Self::destructible_parts_system_component) → `wrappers::CDestructiblePartsComponent` | Through the returned object |
+/// | `m_flDissolveStartTime` | `float32` | [`dissolve_start_time()`](Self::dissolve_start_time) → `f32` | [`set_dissolve_start_time()`](Self::set_dissolve_start_time) |
+/// | `m_OnIgnite` | `CEntityIOOutput` | [`on_ignite()`](Self::on_ignite) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_nRenderMode` | `RenderMode_t` | [`render_mode()`](Self::render_mode) → `enums::RenderMode_t` | [`set_render_mode()`](Self::set_render_mode) |
+/// | `m_nRenderFX` | `RenderFx_t` | [`render_fx()`](Self::render_fx) → `enums::RenderFx_t` | [`set_render_fx()`](Self::set_render_fx) |
+/// | `m_bAllowFadeInView` | `bool` | [`allow_fade_in_view()`](Self::allow_fade_in_view) → `bool` | [`set_allow_fade_in_view()`](Self::set_allow_fade_in_view) |
+/// | `m_clrRender` | `Color` | [`clr_render()`](Self::clr_render) → `Color` | [`set_clr_render()`](Self::set_clr_render) |
+/// | `m_vecRenderAttributes` | `CUtlVectorEmbeddedNetworkVar< EntityRenderAttribute_t >` | [`render_attributes()`](Self::render_attributes) → `SchemaVector<wrappers::EntityRenderAttribute_t>` | Through supported collection operations |
+/// | `m_bRenderToCubemaps` | `bool` | [`render_to_cubemaps()`](Self::render_to_cubemaps) → `bool` | [`set_render_to_cubemaps()`](Self::set_render_to_cubemaps) |
+/// | `m_bExpandRenderBoundsToIncludeCloth` | `bool` | [`expand_render_bounds_to_include_cloth()`](Self::expand_render_bounds_to_include_cloth) → `bool` | [`set_expand_render_bounds_to_include_cloth()`](Self::set_expand_render_bounds_to_include_cloth) |
+/// | `m_bNoInterpolate` | `bool` | [`no_interpolate()`](Self::no_interpolate) → `bool` | [`set_no_interpolate()`](Self::set_no_interpolate) |
+/// | `m_Collision` | `CCollisionProperty` | [`collision()`](Self::collision) → `wrappers::CCollisionProperty` | Through the returned object |
+/// | `m_Glow` | `CGlowProperty` | [`glow()`](Self::glow) → `wrappers::CGlowProperty` | Through the returned object |
+/// | `m_flGlowBackfaceMult` | `float32` | [`glow_backface_mult()`](Self::glow_backface_mult) → `f32` | [`set_glow_backface_mult()`](Self::set_glow_backface_mult) |
+/// | `m_fadeMinDist` | `float32` | [`fade_min_dist()`](Self::fade_min_dist) → `f32` | [`set_fade_min_dist()`](Self::set_fade_min_dist) |
+/// | `m_fadeMaxDist` | `float32` | [`fade_max_dist()`](Self::fade_max_dist) → `f32` | [`set_fade_max_dist()`](Self::set_fade_max_dist) |
+/// | `m_flFadeScale` | `float32` | [`fade_scale()`](Self::fade_scale) → `f32` | [`set_fade_scale()`](Self::set_fade_scale) |
+/// | `m_flShadowStrength` | `float32` | [`shadow_strength()`](Self::shadow_strength) → `f32` | [`set_shadow_strength()`](Self::set_shadow_strength) |
+/// | `m_nObjectCulling` | `uint8` | [`object_culling()`](Self::object_culling) → `u8` | [`set_object_culling()`](Self::set_object_culling) |
+/// | `m_bodyGroupTotalRequestCount` | `uint32` | [`body_group_total_request_count()`](Self::body_group_total_request_count) → `u32` | [`set_body_group_total_request_count()`](Self::set_body_group_total_request_count) |
+/// | `m_bodyGroupRequests` | `CUtlVectorFixedGrowable< CBaseModelEntity::BodyGroupRequest_t, 8 >` | [`body_group_requests()`](Self::body_group_requests) → `SchemaVector<wrappers::CBaseModelEntityBodyGroupRequest_t>` | Through supported collection operations |
+/// | `m_vecViewOffset` | `CNetworkViewOffsetVector` | [`view_offset()`](Self::view_offset) → `wrappers::CNetworkViewOffsetVector` | Through the returned object |
+/// | `m_bvDisabledHitGroups` | `uint32[1]` | [`bv_disabled_hit_groups()`](Self::bv_disabled_hit_groups) → `SchemaArray<u32>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CBaseModelEntity(pub(crate) super::CBaseEntity);
 
@@ -15,719 +77,934 @@ impl CBaseModelEntity {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CBaseModelEntity")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CBaseModelEntity::m_CRenderComponent`.
+    /// Accesses engine field `CBaseModelEntity::m_CRenderComponent` (`CRenderComponent*`).
     pub fn c_render_component(&self) -> super::CRenderComponent {
         let field = &fields::C_RENDER_COMPONENT;
         super::CRenderComponent::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseModelEntity::m_CHitboxComponent`.
+    /// Accesses engine field `CBaseModelEntity::m_CHitboxComponent` (`CHitboxComponent`).
     pub fn c_hitbox_component(&self) -> super::CHitboxComponent {
         let field = &fields::C_HITBOX_COMPONENT;
         super::CHitboxComponent::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseModelEntity::m_pChoreoComponent`.
+    /// Accesses engine field `CBaseModelEntity::m_pChoreoComponent` (`CChoreoComponent*`).
     pub fn choreo_component(&self) -> super::CChoreoComponent {
         let field = &fields::P_CHOREO_COMPONENT;
         super::CChoreoComponent::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseModelEntity::m_nDestructiblePartInitialStateDestructed0`.
+    /// Accesses engine field `CBaseModelEntity::m_nDestructiblePartInitialStateDestructed0` (`HitGroup_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_destructible_part_initial_state_destructed0` to handle errors.
     #[track_caller]
     pub fn destructible_part_initial_state_destructed0(&self) -> crate::schema::enums::HitGroup_t {
         crate::schema::expect_access(self.try_destructible_part_initial_state_destructed0(), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed0")
     }
 
+    /// Reads `destructible_part_initial_state_destructed0`, returning an error for an invalid object or incompatible schema.
     pub fn try_destructible_part_initial_state_destructed0(&self) -> Result<crate::schema::enums::HitGroup_t, crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED0;
         <crate::schema::enums::HitGroup_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `destructible_part_initial_state_destructed0` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_destructible_part_initial_state_destructed0` to handle errors.
     #[track_caller]
     pub fn set_destructible_part_initial_state_destructed0(&self, value: crate::schema::enums::HitGroup_t) {
         crate::schema::expect_access(self.try_set_destructible_part_initial_state_destructed0(value), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed0");
     }
 
+    /// Writes `destructible_part_initial_state_destructed0` with network notification, returning access errors to the caller.
     pub fn try_set_destructible_part_initial_state_destructed0(&self, value: crate::schema::enums::HitGroup_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED0;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseModelEntity::m_nDestructiblePartInitialStateDestructed1`.
+    /// Accesses engine field `CBaseModelEntity::m_nDestructiblePartInitialStateDestructed1` (`HitGroup_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_destructible_part_initial_state_destructed1` to handle errors.
     #[track_caller]
     pub fn destructible_part_initial_state_destructed1(&self) -> crate::schema::enums::HitGroup_t {
         crate::schema::expect_access(self.try_destructible_part_initial_state_destructed1(), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed1")
     }
 
+    /// Reads `destructible_part_initial_state_destructed1`, returning an error for an invalid object or incompatible schema.
     pub fn try_destructible_part_initial_state_destructed1(&self) -> Result<crate::schema::enums::HitGroup_t, crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED1;
         <crate::schema::enums::HitGroup_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `destructible_part_initial_state_destructed1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_destructible_part_initial_state_destructed1` to handle errors.
     #[track_caller]
     pub fn set_destructible_part_initial_state_destructed1(&self, value: crate::schema::enums::HitGroup_t) {
         crate::schema::expect_access(self.try_set_destructible_part_initial_state_destructed1(value), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed1");
     }
 
+    /// Writes `destructible_part_initial_state_destructed1` with network notification, returning access errors to the caller.
     pub fn try_set_destructible_part_initial_state_destructed1(&self, value: crate::schema::enums::HitGroup_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED1;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseModelEntity::m_nDestructiblePartInitialStateDestructed2`.
+    /// Accesses engine field `CBaseModelEntity::m_nDestructiblePartInitialStateDestructed2` (`HitGroup_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_destructible_part_initial_state_destructed2` to handle errors.
     #[track_caller]
     pub fn destructible_part_initial_state_destructed2(&self) -> crate::schema::enums::HitGroup_t {
         crate::schema::expect_access(self.try_destructible_part_initial_state_destructed2(), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed2")
     }
 
+    /// Reads `destructible_part_initial_state_destructed2`, returning an error for an invalid object or incompatible schema.
     pub fn try_destructible_part_initial_state_destructed2(&self) -> Result<crate::schema::enums::HitGroup_t, crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED2;
         <crate::schema::enums::HitGroup_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `destructible_part_initial_state_destructed2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_destructible_part_initial_state_destructed2` to handle errors.
     #[track_caller]
     pub fn set_destructible_part_initial_state_destructed2(&self, value: crate::schema::enums::HitGroup_t) {
         crate::schema::expect_access(self.try_set_destructible_part_initial_state_destructed2(value), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed2");
     }
 
+    /// Writes `destructible_part_initial_state_destructed2` with network notification, returning access errors to the caller.
     pub fn try_set_destructible_part_initial_state_destructed2(&self, value: crate::schema::enums::HitGroup_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED2;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseModelEntity::m_nDestructiblePartInitialStateDestructed3`.
+    /// Accesses engine field `CBaseModelEntity::m_nDestructiblePartInitialStateDestructed3` (`HitGroup_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_destructible_part_initial_state_destructed3` to handle errors.
     #[track_caller]
     pub fn destructible_part_initial_state_destructed3(&self) -> crate::schema::enums::HitGroup_t {
         crate::schema::expect_access(self.try_destructible_part_initial_state_destructed3(), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed3")
     }
 
+    /// Reads `destructible_part_initial_state_destructed3`, returning an error for an invalid object or incompatible schema.
     pub fn try_destructible_part_initial_state_destructed3(&self) -> Result<crate::schema::enums::HitGroup_t, crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED3;
         <crate::schema::enums::HitGroup_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `destructible_part_initial_state_destructed3` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_destructible_part_initial_state_destructed3` to handle errors.
     #[track_caller]
     pub fn set_destructible_part_initial_state_destructed3(&self, value: crate::schema::enums::HitGroup_t) {
         crate::schema::expect_access(self.try_set_destructible_part_initial_state_destructed3(value), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed3");
     }
 
+    /// Writes `destructible_part_initial_state_destructed3` with network notification, returning access errors to the caller.
     pub fn try_set_destructible_part_initial_state_destructed3(&self, value: crate::schema::enums::HitGroup_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED3;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseModelEntity::m_nDestructiblePartInitialStateDestructed4`.
+    /// Accesses engine field `CBaseModelEntity::m_nDestructiblePartInitialStateDestructed4` (`HitGroup_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_destructible_part_initial_state_destructed4` to handle errors.
     #[track_caller]
     pub fn destructible_part_initial_state_destructed4(&self) -> crate::schema::enums::HitGroup_t {
         crate::schema::expect_access(self.try_destructible_part_initial_state_destructed4(), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed4")
     }
 
+    /// Reads `destructible_part_initial_state_destructed4`, returning an error for an invalid object or incompatible schema.
     pub fn try_destructible_part_initial_state_destructed4(&self) -> Result<crate::schema::enums::HitGroup_t, crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED4;
         <crate::schema::enums::HitGroup_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `destructible_part_initial_state_destructed4` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_destructible_part_initial_state_destructed4` to handle errors.
     #[track_caller]
     pub fn set_destructible_part_initial_state_destructed4(&self, value: crate::schema::enums::HitGroup_t) {
         crate::schema::expect_access(self.try_set_destructible_part_initial_state_destructed4(value), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed4");
     }
 
+    /// Writes `destructible_part_initial_state_destructed4` with network notification, returning access errors to the caller.
     pub fn try_set_destructible_part_initial_state_destructed4(&self, value: crate::schema::enums::HitGroup_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED4;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseModelEntity::m_nDestructiblePartInitialStateDestructed0_PartIndex`.
+    /// Accesses engine field `CBaseModelEntity::m_nDestructiblePartInitialStateDestructed0_PartIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_destructible_part_initial_state_destructed0_part_index` to handle errors.
     #[track_caller]
     pub fn destructible_part_initial_state_destructed0_part_index(&self) -> i32 {
         crate::schema::expect_access(self.try_destructible_part_initial_state_destructed0_part_index(), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed0_PartIndex")
     }
 
+    /// Reads `destructible_part_initial_state_destructed0_part_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_destructible_part_initial_state_destructed0_part_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED0_PART_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `destructible_part_initial_state_destructed0_part_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_destructible_part_initial_state_destructed0_part_index` to handle errors.
     #[track_caller]
     pub fn set_destructible_part_initial_state_destructed0_part_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_destructible_part_initial_state_destructed0_part_index(value), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed0_PartIndex");
     }
 
+    /// Writes `destructible_part_initial_state_destructed0_part_index` with network notification, returning access errors to the caller.
     pub fn try_set_destructible_part_initial_state_destructed0_part_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED0_PART_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseModelEntity::m_nDestructiblePartInitialStateDestructed1_PartIndex`.
+    /// Accesses engine field `CBaseModelEntity::m_nDestructiblePartInitialStateDestructed1_PartIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_destructible_part_initial_state_destructed1_part_index` to handle errors.
     #[track_caller]
     pub fn destructible_part_initial_state_destructed1_part_index(&self) -> i32 {
         crate::schema::expect_access(self.try_destructible_part_initial_state_destructed1_part_index(), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed1_PartIndex")
     }
 
+    /// Reads `destructible_part_initial_state_destructed1_part_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_destructible_part_initial_state_destructed1_part_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED1_PART_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `destructible_part_initial_state_destructed1_part_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_destructible_part_initial_state_destructed1_part_index` to handle errors.
     #[track_caller]
     pub fn set_destructible_part_initial_state_destructed1_part_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_destructible_part_initial_state_destructed1_part_index(value), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed1_PartIndex");
     }
 
+    /// Writes `destructible_part_initial_state_destructed1_part_index` with network notification, returning access errors to the caller.
     pub fn try_set_destructible_part_initial_state_destructed1_part_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED1_PART_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseModelEntity::m_nDestructiblePartInitialStateDestructed2_PartIndex`.
+    /// Accesses engine field `CBaseModelEntity::m_nDestructiblePartInitialStateDestructed2_PartIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_destructible_part_initial_state_destructed2_part_index` to handle errors.
     #[track_caller]
     pub fn destructible_part_initial_state_destructed2_part_index(&self) -> i32 {
         crate::schema::expect_access(self.try_destructible_part_initial_state_destructed2_part_index(), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed2_PartIndex")
     }
 
+    /// Reads `destructible_part_initial_state_destructed2_part_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_destructible_part_initial_state_destructed2_part_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED2_PART_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `destructible_part_initial_state_destructed2_part_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_destructible_part_initial_state_destructed2_part_index` to handle errors.
     #[track_caller]
     pub fn set_destructible_part_initial_state_destructed2_part_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_destructible_part_initial_state_destructed2_part_index(value), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed2_PartIndex");
     }
 
+    /// Writes `destructible_part_initial_state_destructed2_part_index` with network notification, returning access errors to the caller.
     pub fn try_set_destructible_part_initial_state_destructed2_part_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED2_PART_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseModelEntity::m_nDestructiblePartInitialStateDestructed3_PartIndex`.
+    /// Accesses engine field `CBaseModelEntity::m_nDestructiblePartInitialStateDestructed3_PartIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_destructible_part_initial_state_destructed3_part_index` to handle errors.
     #[track_caller]
     pub fn destructible_part_initial_state_destructed3_part_index(&self) -> i32 {
         crate::schema::expect_access(self.try_destructible_part_initial_state_destructed3_part_index(), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed3_PartIndex")
     }
 
+    /// Reads `destructible_part_initial_state_destructed3_part_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_destructible_part_initial_state_destructed3_part_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED3_PART_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `destructible_part_initial_state_destructed3_part_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_destructible_part_initial_state_destructed3_part_index` to handle errors.
     #[track_caller]
     pub fn set_destructible_part_initial_state_destructed3_part_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_destructible_part_initial_state_destructed3_part_index(value), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed3_PartIndex");
     }
 
+    /// Writes `destructible_part_initial_state_destructed3_part_index` with network notification, returning access errors to the caller.
     pub fn try_set_destructible_part_initial_state_destructed3_part_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED3_PART_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseModelEntity::m_nDestructiblePartInitialStateDestructed4_PartIndex`.
+    /// Accesses engine field `CBaseModelEntity::m_nDestructiblePartInitialStateDestructed4_PartIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_destructible_part_initial_state_destructed4_part_index` to handle errors.
     #[track_caller]
     pub fn destructible_part_initial_state_destructed4_part_index(&self) -> i32 {
         crate::schema::expect_access(self.try_destructible_part_initial_state_destructed4_part_index(), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed4_PartIndex")
     }
 
+    /// Reads `destructible_part_initial_state_destructed4_part_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_destructible_part_initial_state_destructed4_part_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED4_PART_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `destructible_part_initial_state_destructed4_part_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_destructible_part_initial_state_destructed4_part_index` to handle errors.
     #[track_caller]
     pub fn set_destructible_part_initial_state_destructed4_part_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_destructible_part_initial_state_destructed4_part_index(value), "CBaseModelEntity::m_nDestructiblePartInitialStateDestructed4_PartIndex");
     }
 
+    /// Writes `destructible_part_initial_state_destructed4_part_index` with network notification, returning access errors to the caller.
     pub fn try_set_destructible_part_initial_state_destructed4_part_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED4_PART_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseModelEntity::m_bDestructiblePartInitialStateDestructed0_GenerateBreakpieces`.
+    /// Accesses engine field `CBaseModelEntity::m_bDestructiblePartInitialStateDestructed0_GenerateBreakpieces` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_destructible_part_initial_state_destructed0_generate_breakpieces` to handle errors.
     #[track_caller]
     pub fn destructible_part_initial_state_destructed0_generate_breakpieces(&self) -> bool {
         crate::schema::expect_access(self.try_destructible_part_initial_state_destructed0_generate_breakpieces(), "CBaseModelEntity::m_bDestructiblePartInitialStateDestructed0_GenerateBreakpieces")
     }
 
+    /// Reads `destructible_part_initial_state_destructed0_generate_breakpieces`, returning an error for an invalid object or incompatible schema.
     pub fn try_destructible_part_initial_state_destructed0_generate_breakpieces(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED0_GENERATE_BREAKPIECES;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `destructible_part_initial_state_destructed0_generate_breakpieces` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_destructible_part_initial_state_destructed0_generate_breakpieces` to handle errors.
     #[track_caller]
     pub fn set_destructible_part_initial_state_destructed0_generate_breakpieces(&self, value: bool) {
         crate::schema::expect_access(self.try_set_destructible_part_initial_state_destructed0_generate_breakpieces(value), "CBaseModelEntity::m_bDestructiblePartInitialStateDestructed0_GenerateBreakpieces");
     }
 
+    /// Writes `destructible_part_initial_state_destructed0_generate_breakpieces` with network notification, returning access errors to the caller.
     pub fn try_set_destructible_part_initial_state_destructed0_generate_breakpieces(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED0_GENERATE_BREAKPIECES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseModelEntity::m_bDestructiblePartInitialStateDestructed1_GenerateBreakpieces`.
+    /// Accesses engine field `CBaseModelEntity::m_bDestructiblePartInitialStateDestructed1_GenerateBreakpieces` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_destructible_part_initial_state_destructed1_generate_breakpieces` to handle errors.
     #[track_caller]
     pub fn destructible_part_initial_state_destructed1_generate_breakpieces(&self) -> bool {
         crate::schema::expect_access(self.try_destructible_part_initial_state_destructed1_generate_breakpieces(), "CBaseModelEntity::m_bDestructiblePartInitialStateDestructed1_GenerateBreakpieces")
     }
 
+    /// Reads `destructible_part_initial_state_destructed1_generate_breakpieces`, returning an error for an invalid object or incompatible schema.
     pub fn try_destructible_part_initial_state_destructed1_generate_breakpieces(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED1_GENERATE_BREAKPIECES;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `destructible_part_initial_state_destructed1_generate_breakpieces` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_destructible_part_initial_state_destructed1_generate_breakpieces` to handle errors.
     #[track_caller]
     pub fn set_destructible_part_initial_state_destructed1_generate_breakpieces(&self, value: bool) {
         crate::schema::expect_access(self.try_set_destructible_part_initial_state_destructed1_generate_breakpieces(value), "CBaseModelEntity::m_bDestructiblePartInitialStateDestructed1_GenerateBreakpieces");
     }
 
+    /// Writes `destructible_part_initial_state_destructed1_generate_breakpieces` with network notification, returning access errors to the caller.
     pub fn try_set_destructible_part_initial_state_destructed1_generate_breakpieces(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED1_GENERATE_BREAKPIECES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseModelEntity::m_bDestructiblePartInitialStateDestructed2_GenerateBreakpieces`.
+    /// Accesses engine field `CBaseModelEntity::m_bDestructiblePartInitialStateDestructed2_GenerateBreakpieces` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_destructible_part_initial_state_destructed2_generate_breakpieces` to handle errors.
     #[track_caller]
     pub fn destructible_part_initial_state_destructed2_generate_breakpieces(&self) -> bool {
         crate::schema::expect_access(self.try_destructible_part_initial_state_destructed2_generate_breakpieces(), "CBaseModelEntity::m_bDestructiblePartInitialStateDestructed2_GenerateBreakpieces")
     }
 
+    /// Reads `destructible_part_initial_state_destructed2_generate_breakpieces`, returning an error for an invalid object or incompatible schema.
     pub fn try_destructible_part_initial_state_destructed2_generate_breakpieces(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED2_GENERATE_BREAKPIECES;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `destructible_part_initial_state_destructed2_generate_breakpieces` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_destructible_part_initial_state_destructed2_generate_breakpieces` to handle errors.
     #[track_caller]
     pub fn set_destructible_part_initial_state_destructed2_generate_breakpieces(&self, value: bool) {
         crate::schema::expect_access(self.try_set_destructible_part_initial_state_destructed2_generate_breakpieces(value), "CBaseModelEntity::m_bDestructiblePartInitialStateDestructed2_GenerateBreakpieces");
     }
 
+    /// Writes `destructible_part_initial_state_destructed2_generate_breakpieces` with network notification, returning access errors to the caller.
     pub fn try_set_destructible_part_initial_state_destructed2_generate_breakpieces(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED2_GENERATE_BREAKPIECES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseModelEntity::m_bDestructiblePartInitialStateDestructed3_GenerateBreakpieces`.
+    /// Accesses engine field `CBaseModelEntity::m_bDestructiblePartInitialStateDestructed3_GenerateBreakpieces` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_destructible_part_initial_state_destructed3_generate_breakpieces` to handle errors.
     #[track_caller]
     pub fn destructible_part_initial_state_destructed3_generate_breakpieces(&self) -> bool {
         crate::schema::expect_access(self.try_destructible_part_initial_state_destructed3_generate_breakpieces(), "CBaseModelEntity::m_bDestructiblePartInitialStateDestructed3_GenerateBreakpieces")
     }
 
+    /// Reads `destructible_part_initial_state_destructed3_generate_breakpieces`, returning an error for an invalid object or incompatible schema.
     pub fn try_destructible_part_initial_state_destructed3_generate_breakpieces(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED3_GENERATE_BREAKPIECES;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `destructible_part_initial_state_destructed3_generate_breakpieces` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_destructible_part_initial_state_destructed3_generate_breakpieces` to handle errors.
     #[track_caller]
     pub fn set_destructible_part_initial_state_destructed3_generate_breakpieces(&self, value: bool) {
         crate::schema::expect_access(self.try_set_destructible_part_initial_state_destructed3_generate_breakpieces(value), "CBaseModelEntity::m_bDestructiblePartInitialStateDestructed3_GenerateBreakpieces");
     }
 
+    /// Writes `destructible_part_initial_state_destructed3_generate_breakpieces` with network notification, returning access errors to the caller.
     pub fn try_set_destructible_part_initial_state_destructed3_generate_breakpieces(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED3_GENERATE_BREAKPIECES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseModelEntity::m_bDestructiblePartInitialStateDestructed4_GenerateBreakpieces`.
+    /// Accesses engine field `CBaseModelEntity::m_bDestructiblePartInitialStateDestructed4_GenerateBreakpieces` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_destructible_part_initial_state_destructed4_generate_breakpieces` to handle errors.
     #[track_caller]
     pub fn destructible_part_initial_state_destructed4_generate_breakpieces(&self) -> bool {
         crate::schema::expect_access(self.try_destructible_part_initial_state_destructed4_generate_breakpieces(), "CBaseModelEntity::m_bDestructiblePartInitialStateDestructed4_GenerateBreakpieces")
     }
 
+    /// Reads `destructible_part_initial_state_destructed4_generate_breakpieces`, returning an error for an invalid object or incompatible schema.
     pub fn try_destructible_part_initial_state_destructed4_generate_breakpieces(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED4_GENERATE_BREAKPIECES;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `destructible_part_initial_state_destructed4_generate_breakpieces` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_destructible_part_initial_state_destructed4_generate_breakpieces` to handle errors.
     #[track_caller]
     pub fn set_destructible_part_initial_state_destructed4_generate_breakpieces(&self, value: bool) {
         crate::schema::expect_access(self.try_set_destructible_part_initial_state_destructed4_generate_breakpieces(value), "CBaseModelEntity::m_bDestructiblePartInitialStateDestructed4_GenerateBreakpieces");
     }
 
+    /// Writes `destructible_part_initial_state_destructed4_generate_breakpieces` with network notification, returning access errors to the caller.
     pub fn try_set_destructible_part_initial_state_destructed4_generate_breakpieces(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DESTRUCTIBLE_PART_INITIAL_STATE_DESTRUCTED4_GENERATE_BREAKPIECES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseModelEntity::m_pDestructiblePartsSystemComponent`.
+    /// Accesses engine field `CBaseModelEntity::m_pDestructiblePartsSystemComponent` (`CDestructiblePartsComponent*`).
     pub fn destructible_parts_system_component(&self) -> super::CDestructiblePartsComponent {
         let field = &fields::P_DESTRUCTIBLE_PARTS_SYSTEM_COMPONENT;
         super::CDestructiblePartsComponent::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseModelEntity::m_flDissolveStartTime`.
+    /// Accesses engine field `CBaseModelEntity::m_flDissolveStartTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dissolve_start_time` to handle errors.
     #[track_caller]
     pub fn dissolve_start_time(&self) -> f32 {
         crate::schema::expect_access(self.try_dissolve_start_time(), "CBaseModelEntity::m_flDissolveStartTime")
     }
 
+    /// Reads `dissolve_start_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_dissolve_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DISSOLVE_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `dissolve_start_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dissolve_start_time` to handle errors.
     #[track_caller]
     pub fn set_dissolve_start_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_dissolve_start_time(value), "CBaseModelEntity::m_flDissolveStartTime");
     }
 
+    /// Writes `dissolve_start_time` with network notification, returning access errors to the caller.
     pub fn try_set_dissolve_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DISSOLVE_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseModelEntity::m_OnIgnite`.
+    /// Accesses engine field `CBaseModelEntity::m_OnIgnite` (`CEntityIOOutput`).
     pub fn on_ignite(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_IGNITE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseModelEntity::m_nRenderMode`.
+    /// Accesses engine field `CBaseModelEntity::m_nRenderMode` (`RenderMode_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_render_mode` to handle errors.
     #[track_caller]
     pub fn render_mode(&self) -> crate::schema::enums::RenderMode_t {
         crate::schema::expect_access(self.try_render_mode(), "CBaseModelEntity::m_nRenderMode")
     }
 
+    /// Reads `render_mode`, returning an error for an invalid object or incompatible schema.
     pub fn try_render_mode(&self) -> Result<crate::schema::enums::RenderMode_t, crate::ApiError> {
         let field = &fields::N_RENDER_MODE;
         <crate::schema::enums::RenderMode_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `render_mode` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_render_mode` to handle errors.
     #[track_caller]
     pub fn set_render_mode(&self, value: crate::schema::enums::RenderMode_t) {
         crate::schema::expect_access(self.try_set_render_mode(value), "CBaseModelEntity::m_nRenderMode");
     }
 
+    /// Writes `render_mode` with network notification, returning access errors to the caller.
     pub fn try_set_render_mode(&self, value: crate::schema::enums::RenderMode_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_RENDER_MODE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseModelEntity::m_nRenderFX`.
+    /// Accesses engine field `CBaseModelEntity::m_nRenderFX` (`RenderFx_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_render_fx` to handle errors.
     #[track_caller]
     pub fn render_fx(&self) -> crate::schema::enums::RenderFx_t {
         crate::schema::expect_access(self.try_render_fx(), "CBaseModelEntity::m_nRenderFX")
     }
 
+    /// Reads `render_fx`, returning an error for an invalid object or incompatible schema.
     pub fn try_render_fx(&self) -> Result<crate::schema::enums::RenderFx_t, crate::ApiError> {
         let field = &fields::N_RENDER_FX;
         <crate::schema::enums::RenderFx_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `render_fx` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_render_fx` to handle errors.
     #[track_caller]
     pub fn set_render_fx(&self, value: crate::schema::enums::RenderFx_t) {
         crate::schema::expect_access(self.try_set_render_fx(value), "CBaseModelEntity::m_nRenderFX");
     }
 
+    /// Writes `render_fx` with network notification, returning access errors to the caller.
     pub fn try_set_render_fx(&self, value: crate::schema::enums::RenderFx_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_RENDER_FX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseModelEntity::m_bAllowFadeInView`.
+    /// Accesses engine field `CBaseModelEntity::m_bAllowFadeInView` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_allow_fade_in_view` to handle errors.
     #[track_caller]
     pub fn allow_fade_in_view(&self) -> bool {
         crate::schema::expect_access(self.try_allow_fade_in_view(), "CBaseModelEntity::m_bAllowFadeInView")
     }
 
+    /// Reads `allow_fade_in_view`, returning an error for an invalid object or incompatible schema.
     pub fn try_allow_fade_in_view(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALLOW_FADE_IN_VIEW;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `allow_fade_in_view` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_allow_fade_in_view` to handle errors.
     #[track_caller]
     pub fn set_allow_fade_in_view(&self, value: bool) {
         crate::schema::expect_access(self.try_set_allow_fade_in_view(value), "CBaseModelEntity::m_bAllowFadeInView");
     }
 
+    /// Writes `allow_fade_in_view` with network notification, returning access errors to the caller.
     pub fn try_set_allow_fade_in_view(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALLOW_FADE_IN_VIEW;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseModelEntity::m_clrRender`.
+    /// Accesses engine field `CBaseModelEntity::m_clrRender` (`Color`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_clr_render` to handle errors.
     #[track_caller]
     pub fn clr_render(&self) -> crate::schema::Color {
         crate::schema::expect_access(self.try_clr_render(), "CBaseModelEntity::m_clrRender")
     }
 
+    /// Reads `clr_render`, returning an error for an invalid object or incompatible schema.
     pub fn try_clr_render(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::CLR_RENDER;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `clr_render` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_clr_render` to handle errors.
     #[track_caller]
     pub fn set_clr_render(&self, value: crate::schema::Color) {
         crate::schema::expect_access(self.try_set_clr_render(value), "CBaseModelEntity::m_clrRender");
     }
 
+    /// Writes `clr_render` with network notification, returning access errors to the caller.
     pub fn try_set_clr_render(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::CLR_RENDER;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseModelEntity::m_vecRenderAttributes`.
+    /// Accesses engine field `CBaseModelEntity::m_vecRenderAttributes` (`CUtlVectorEmbeddedNetworkVar< EntityRenderAttribute_t >`).
     pub fn render_attributes(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::EntityRenderAttribute_t> {
         let field = &fields::VEC_RENDER_ATTRIBUTES;
         <crate::schema::SchemaVector<crate::schema::wrappers::EntityRenderAttribute_t>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseModelEntity::m_bRenderToCubemaps`.
+    /// Accesses engine field `CBaseModelEntity::m_bRenderToCubemaps` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_render_to_cubemaps` to handle errors.
     #[track_caller]
     pub fn render_to_cubemaps(&self) -> bool {
         crate::schema::expect_access(self.try_render_to_cubemaps(), "CBaseModelEntity::m_bRenderToCubemaps")
     }
 
+    /// Reads `render_to_cubemaps`, returning an error for an invalid object or incompatible schema.
     pub fn try_render_to_cubemaps(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RENDER_TO_CUBEMAPS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `render_to_cubemaps` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_render_to_cubemaps` to handle errors.
     #[track_caller]
     pub fn set_render_to_cubemaps(&self, value: bool) {
         crate::schema::expect_access(self.try_set_render_to_cubemaps(value), "CBaseModelEntity::m_bRenderToCubemaps");
     }
 
+    /// Writes `render_to_cubemaps` with network notification, returning access errors to the caller.
     pub fn try_set_render_to_cubemaps(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RENDER_TO_CUBEMAPS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseModelEntity::m_bExpandRenderBoundsToIncludeCloth`.
+    /// Accesses engine field `CBaseModelEntity::m_bExpandRenderBoundsToIncludeCloth` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_expand_render_bounds_to_include_cloth` to handle errors.
     #[track_caller]
     pub fn expand_render_bounds_to_include_cloth(&self) -> bool {
         crate::schema::expect_access(self.try_expand_render_bounds_to_include_cloth(), "CBaseModelEntity::m_bExpandRenderBoundsToIncludeCloth")
     }
 
+    /// Reads `expand_render_bounds_to_include_cloth`, returning an error for an invalid object or incompatible schema.
     pub fn try_expand_render_bounds_to_include_cloth(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_EXPAND_RENDER_BOUNDS_TO_INCLUDE_CLOTH;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `expand_render_bounds_to_include_cloth` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_expand_render_bounds_to_include_cloth` to handle errors.
     #[track_caller]
     pub fn set_expand_render_bounds_to_include_cloth(&self, value: bool) {
         crate::schema::expect_access(self.try_set_expand_render_bounds_to_include_cloth(value), "CBaseModelEntity::m_bExpandRenderBoundsToIncludeCloth");
     }
 
+    /// Writes `expand_render_bounds_to_include_cloth` with network notification, returning access errors to the caller.
     pub fn try_set_expand_render_bounds_to_include_cloth(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_EXPAND_RENDER_BOUNDS_TO_INCLUDE_CLOTH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseModelEntity::m_bNoInterpolate`.
+    /// Accesses engine field `CBaseModelEntity::m_bNoInterpolate` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_no_interpolate` to handle errors.
     #[track_caller]
     pub fn no_interpolate(&self) -> bool {
         crate::schema::expect_access(self.try_no_interpolate(), "CBaseModelEntity::m_bNoInterpolate")
     }
 
+    /// Reads `no_interpolate`, returning an error for an invalid object or incompatible schema.
     pub fn try_no_interpolate(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NO_INTERPOLATE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `no_interpolate` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_no_interpolate` to handle errors.
     #[track_caller]
     pub fn set_no_interpolate(&self, value: bool) {
         crate::schema::expect_access(self.try_set_no_interpolate(value), "CBaseModelEntity::m_bNoInterpolate");
     }
 
+    /// Writes `no_interpolate` with network notification, returning access errors to the caller.
     pub fn try_set_no_interpolate(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NO_INTERPOLATE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseModelEntity::m_Collision`.
+    /// Accesses engine field `CBaseModelEntity::m_Collision` (`CCollisionProperty`).
     pub fn collision(&self) -> super::CCollisionProperty {
         let field = &fields::COLLISION;
         super::CCollisionProperty::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseModelEntity::m_Glow`.
+    /// Accesses engine field `CBaseModelEntity::m_Glow` (`CGlowProperty`).
     pub fn glow(&self) -> super::CGlowProperty {
         let field = &fields::GLOW;
         super::CGlowProperty::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseModelEntity::m_flGlowBackfaceMult`.
+    /// Accesses engine field `CBaseModelEntity::m_flGlowBackfaceMult` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_glow_backface_mult` to handle errors.
     #[track_caller]
     pub fn glow_backface_mult(&self) -> f32 {
         crate::schema::expect_access(self.try_glow_backface_mult(), "CBaseModelEntity::m_flGlowBackfaceMult")
     }
 
+    /// Reads `glow_backface_mult`, returning an error for an invalid object or incompatible schema.
     pub fn try_glow_backface_mult(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_GLOW_BACKFACE_MULT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `glow_backface_mult` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_glow_backface_mult` to handle errors.
     #[track_caller]
     pub fn set_glow_backface_mult(&self, value: f32) {
         crate::schema::expect_access(self.try_set_glow_backface_mult(value), "CBaseModelEntity::m_flGlowBackfaceMult");
     }
 
+    /// Writes `glow_backface_mult` with network notification, returning access errors to the caller.
     pub fn try_set_glow_backface_mult(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_GLOW_BACKFACE_MULT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseModelEntity::m_fadeMinDist`.
+    /// Accesses engine field `CBaseModelEntity::m_fadeMinDist` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fade_min_dist` to handle errors.
     #[track_caller]
     pub fn fade_min_dist(&self) -> f32 {
         crate::schema::expect_access(self.try_fade_min_dist(), "CBaseModelEntity::m_fadeMinDist")
     }
 
+    /// Reads `fade_min_dist`, returning an error for an invalid object or incompatible schema.
     pub fn try_fade_min_dist(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FADE_MIN_DIST;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fade_min_dist` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fade_min_dist` to handle errors.
     #[track_caller]
     pub fn set_fade_min_dist(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fade_min_dist(value), "CBaseModelEntity::m_fadeMinDist");
     }
 
+    /// Writes `fade_min_dist` with network notification, returning access errors to the caller.
     pub fn try_set_fade_min_dist(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FADE_MIN_DIST;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseModelEntity::m_fadeMaxDist`.
+    /// Accesses engine field `CBaseModelEntity::m_fadeMaxDist` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fade_max_dist` to handle errors.
     #[track_caller]
     pub fn fade_max_dist(&self) -> f32 {
         crate::schema::expect_access(self.try_fade_max_dist(), "CBaseModelEntity::m_fadeMaxDist")
     }
 
+    /// Reads `fade_max_dist`, returning an error for an invalid object or incompatible schema.
     pub fn try_fade_max_dist(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FADE_MAX_DIST;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fade_max_dist` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fade_max_dist` to handle errors.
     #[track_caller]
     pub fn set_fade_max_dist(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fade_max_dist(value), "CBaseModelEntity::m_fadeMaxDist");
     }
 
+    /// Writes `fade_max_dist` with network notification, returning access errors to the caller.
     pub fn try_set_fade_max_dist(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FADE_MAX_DIST;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseModelEntity::m_flFadeScale`.
+    /// Accesses engine field `CBaseModelEntity::m_flFadeScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fade_scale` to handle errors.
     #[track_caller]
     pub fn fade_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_fade_scale(), "CBaseModelEntity::m_flFadeScale")
     }
 
+    /// Reads `fade_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_fade_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fade_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fade_scale` to handle errors.
     #[track_caller]
     pub fn set_fade_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fade_scale(value), "CBaseModelEntity::m_flFadeScale");
     }
 
+    /// Writes `fade_scale` with network notification, returning access errors to the caller.
     pub fn try_set_fade_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseModelEntity::m_flShadowStrength`.
+    /// Accesses engine field `CBaseModelEntity::m_flShadowStrength` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_shadow_strength` to handle errors.
     #[track_caller]
     pub fn shadow_strength(&self) -> f32 {
         crate::schema::expect_access(self.try_shadow_strength(), "CBaseModelEntity::m_flShadowStrength")
     }
 
+    /// Reads `shadow_strength`, returning an error for an invalid object or incompatible schema.
     pub fn try_shadow_strength(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SHADOW_STRENGTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `shadow_strength` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_shadow_strength` to handle errors.
     #[track_caller]
     pub fn set_shadow_strength(&self, value: f32) {
         crate::schema::expect_access(self.try_set_shadow_strength(value), "CBaseModelEntity::m_flShadowStrength");
     }
 
+    /// Writes `shadow_strength` with network notification, returning access errors to the caller.
     pub fn try_set_shadow_strength(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SHADOW_STRENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseModelEntity::m_nObjectCulling`.
+    /// Accesses engine field `CBaseModelEntity::m_nObjectCulling` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_object_culling` to handle errors.
     #[track_caller]
     pub fn object_culling(&self) -> u8 {
         crate::schema::expect_access(self.try_object_culling(), "CBaseModelEntity::m_nObjectCulling")
     }
 
+    /// Reads `object_culling`, returning an error for an invalid object or incompatible schema.
     pub fn try_object_culling(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_OBJECT_CULLING;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `object_culling` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_object_culling` to handle errors.
     #[track_caller]
     pub fn set_object_culling(&self, value: u8) {
         crate::schema::expect_access(self.try_set_object_culling(value), "CBaseModelEntity::m_nObjectCulling");
     }
 
+    /// Writes `object_culling` with network notification, returning access errors to the caller.
     pub fn try_set_object_culling(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_OBJECT_CULLING;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseModelEntity::m_bodyGroupTotalRequestCount`.
+    /// Accesses engine field `CBaseModelEntity::m_bodyGroupTotalRequestCount` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_body_group_total_request_count` to handle errors.
     #[track_caller]
     pub fn body_group_total_request_count(&self) -> u32 {
         crate::schema::expect_access(self.try_body_group_total_request_count(), "CBaseModelEntity::m_bodyGroupTotalRequestCount")
     }
 
+    /// Reads `body_group_total_request_count`, returning an error for an invalid object or incompatible schema.
     pub fn try_body_group_total_request_count(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::BODY_GROUP_TOTAL_REQUEST_COUNT;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `body_group_total_request_count` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_body_group_total_request_count` to handle errors.
     #[track_caller]
     pub fn set_body_group_total_request_count(&self, value: u32) {
         crate::schema::expect_access(self.try_set_body_group_total_request_count(value), "CBaseModelEntity::m_bodyGroupTotalRequestCount");
     }
 
+    /// Writes `body_group_total_request_count` with network notification, returning access errors to the caller.
     pub fn try_set_body_group_total_request_count(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::BODY_GROUP_TOTAL_REQUEST_COUNT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseModelEntity::m_bodyGroupRequests`.
+    /// Accesses engine field `CBaseModelEntity::m_bodyGroupRequests` (`CUtlVectorFixedGrowable< CBaseModelEntity::BodyGroupRequest_t, 8 >`).
     pub fn body_group_requests(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::CBaseModelEntityBodyGroupRequest_t> {
         let field = &fields::BODY_GROUP_REQUESTS;
         <crate::schema::SchemaVector<crate::schema::wrappers::CBaseModelEntityBodyGroupRequest_t>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseModelEntity::m_vecViewOffset`.
+    /// Accesses engine field `CBaseModelEntity::m_vecViewOffset` (`CNetworkViewOffsetVector`).
     pub fn view_offset(&self) -> super::CNetworkViewOffsetVector {
         let field = &fields::VEC_VIEW_OFFSET;
         super::CNetworkViewOffsetVector::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseModelEntity::m_bvDisabledHitGroups`.
+    /// Accesses engine field `CBaseModelEntity::m_bvDisabledHitGroups` (`uint32[1]`).
     pub fn bv_disabled_hit_groups(&self) -> crate::schema::SchemaArray<u32> {
         let field = &fields::BV_DISABLED_HIT_GROUPS;
         <crate::schema::SchemaArray<u32>>::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

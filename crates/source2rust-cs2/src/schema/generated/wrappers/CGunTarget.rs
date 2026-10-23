@@ -2,6 +2,31 @@
 use super::super::classes::CGunTarget as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CGunTarget`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseToggle`](crate::schema::wrappers::CBaseToggle). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CGunTarget)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flSpeed` | `float32` | [`speed()`](Self::speed) → `f32` | [`set_speed()`](Self::set_speed) |
+/// | `m_on` | `bool` | [`on()`](Self::on) → `bool` | [`set_on()`](Self::set_on) |
+/// | `m_hTargetEnt` | `CHandle< CBaseEntity >` | [`target_ent()`](Self::target_ent) → `wrappers::CBaseEntity` | [`set_target_ent(i32)`](Self::set_target_ent) (full handle) |
+/// | `m_OnDeath` | `CEntityIOOutput` | [`on_death()`](Self::on_death) → `wrappers::CEntityIOOutput` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CGunTarget(pub(crate) super::CBaseToggle);
 
@@ -15,87 +40,110 @@ impl CGunTarget {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CGunTarget")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CGunTarget::m_flSpeed`.
+    /// Accesses engine field `CGunTarget::m_flSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_speed` to handle errors.
     #[track_caller]
     pub fn speed(&self) -> f32 {
         crate::schema::expect_access(self.try_speed(), "CGunTarget::m_flSpeed")
     }
 
+    /// Reads `speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_speed` to handle errors.
     #[track_caller]
     pub fn set_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_speed(value), "CGunTarget::m_flSpeed");
     }
 
+    /// Writes `speed` with network notification, returning access errors to the caller.
     pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGunTarget::m_on`.
+    /// Accesses engine field `CGunTarget::m_on` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_on` to handle errors.
     #[track_caller]
     pub fn on(&self) -> bool {
         crate::schema::expect_access(self.try_on(), "CGunTarget::m_on")
     }
 
+    /// Reads `on`, returning an error for an invalid object or incompatible schema.
     pub fn try_on(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ON;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `on` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_on` to handle errors.
     #[track_caller]
     pub fn set_on(&self, value: bool) {
         crate::schema::expect_access(self.try_set_on(value), "CGunTarget::m_on");
     }
 
+    /// Writes `on` with network notification, returning access errors to the caller.
     pub fn try_set_on(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ON;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CGunTarget::m_hTargetEnt`.
+    /// Accesses engine field `CGunTarget::m_hTargetEnt` (`CHandle< CBaseEntity >`).
     pub fn target_ent(&self) -> super::CBaseEntity {
         let field = &fields::H_TARGET_ENT;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `target_ent` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target_ent` to handle errors.
     #[track_caller]
     pub fn set_target_ent(&self, value: i32) {
         crate::schema::expect_access(self.try_set_target_ent(value), "CGunTarget::m_hTargetEnt");
     }
 
+    /// Writes `target_ent` with network notification, returning access errors to the caller.
     pub fn try_set_target_ent(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TARGET_ENT;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CGunTarget::m_OnDeath`.
+    /// Accesses engine field `CGunTarget::m_OnDeath` (`CEntityIOOutput`).
     pub fn on_death(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_DEATH;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseToggle` base class.
     pub fn parent(&self) -> super::CBaseToggle {
         self.0.clone()
     }

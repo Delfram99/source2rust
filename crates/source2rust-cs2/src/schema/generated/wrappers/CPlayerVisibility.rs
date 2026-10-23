@@ -2,6 +2,33 @@
 use super::super::classes::CPlayerVisibility as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPlayerVisibility`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPlayerVisibility)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flVisibilityStrength` | `float32` | [`visibility_strength()`](Self::visibility_strength) → `f32` | [`set_visibility_strength()`](Self::set_visibility_strength) |
+/// | `m_flFogDistanceMultiplier` | `float32` | [`fog_distance_multiplier()`](Self::fog_distance_multiplier) → `f32` | [`set_fog_distance_multiplier()`](Self::set_fog_distance_multiplier) |
+/// | `m_flFogMaxDensityMultiplier` | `float32` | [`fog_max_density_multiplier()`](Self::fog_max_density_multiplier) → `f32` | [`set_fog_max_density_multiplier()`](Self::set_fog_max_density_multiplier) |
+/// | `m_flFadeTime` | `float32` | [`fade_time()`](Self::fade_time) → `f32` | [`set_fade_time()`](Self::set_fade_time) |
+/// | `m_bStartDisabled` | `bool` | [`start_disabled()`](Self::start_disabled) → `bool` | [`set_start_disabled()`](Self::set_start_disabled) |
+/// | `m_bIsEnabled` | `bool` | [`is_enabled()`](Self::is_enabled) → `bool` | [`set_is_enabled()`](Self::set_is_enabled) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPlayerVisibility(pub(crate) super::CBaseEntity);
 
@@ -15,149 +42,196 @@ impl CPlayerVisibility {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPlayerVisibility")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPlayerVisibility::m_flVisibilityStrength`.
+    /// Accesses engine field `CPlayerVisibility::m_flVisibilityStrength` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_visibility_strength` to handle errors.
     #[track_caller]
     pub fn visibility_strength(&self) -> f32 {
         crate::schema::expect_access(self.try_visibility_strength(), "CPlayerVisibility::m_flVisibilityStrength")
     }
 
+    /// Reads `visibility_strength`, returning an error for an invalid object or incompatible schema.
     pub fn try_visibility_strength(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_VISIBILITY_STRENGTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `visibility_strength` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_visibility_strength` to handle errors.
     #[track_caller]
     pub fn set_visibility_strength(&self, value: f32) {
         crate::schema::expect_access(self.try_set_visibility_strength(value), "CPlayerVisibility::m_flVisibilityStrength");
     }
 
+    /// Writes `visibility_strength` with network notification, returning access errors to the caller.
     pub fn try_set_visibility_strength(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_VISIBILITY_STRENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPlayerVisibility::m_flFogDistanceMultiplier`.
+    /// Accesses engine field `CPlayerVisibility::m_flFogDistanceMultiplier` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_distance_multiplier` to handle errors.
     #[track_caller]
     pub fn fog_distance_multiplier(&self) -> f32 {
         crate::schema::expect_access(self.try_fog_distance_multiplier(), "CPlayerVisibility::m_flFogDistanceMultiplier")
     }
 
+    /// Reads `fog_distance_multiplier`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_distance_multiplier(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_DISTANCE_MULTIPLIER;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fog_distance_multiplier` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_distance_multiplier` to handle errors.
     #[track_caller]
     pub fn set_fog_distance_multiplier(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fog_distance_multiplier(value), "CPlayerVisibility::m_flFogDistanceMultiplier");
     }
 
+    /// Writes `fog_distance_multiplier` with network notification, returning access errors to the caller.
     pub fn try_set_fog_distance_multiplier(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_DISTANCE_MULTIPLIER;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPlayerVisibility::m_flFogMaxDensityMultiplier`.
+    /// Accesses engine field `CPlayerVisibility::m_flFogMaxDensityMultiplier` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_max_density_multiplier` to handle errors.
     #[track_caller]
     pub fn fog_max_density_multiplier(&self) -> f32 {
         crate::schema::expect_access(self.try_fog_max_density_multiplier(), "CPlayerVisibility::m_flFogMaxDensityMultiplier")
     }
 
+    /// Reads `fog_max_density_multiplier`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_max_density_multiplier(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_MAX_DENSITY_MULTIPLIER;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fog_max_density_multiplier` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_max_density_multiplier` to handle errors.
     #[track_caller]
     pub fn set_fog_max_density_multiplier(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fog_max_density_multiplier(value), "CPlayerVisibility::m_flFogMaxDensityMultiplier");
     }
 
+    /// Writes `fog_max_density_multiplier` with network notification, returning access errors to the caller.
     pub fn try_set_fog_max_density_multiplier(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_MAX_DENSITY_MULTIPLIER;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPlayerVisibility::m_flFadeTime`.
+    /// Accesses engine field `CPlayerVisibility::m_flFadeTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fade_time` to handle errors.
     #[track_caller]
     pub fn fade_time(&self) -> f32 {
         crate::schema::expect_access(self.try_fade_time(), "CPlayerVisibility::m_flFadeTime")
     }
 
+    /// Reads `fade_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_fade_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fade_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fade_time` to handle errors.
     #[track_caller]
     pub fn set_fade_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fade_time(value), "CPlayerVisibility::m_flFadeTime");
     }
 
+    /// Writes `fade_time` with network notification, returning access errors to the caller.
     pub fn try_set_fade_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPlayerVisibility::m_bStartDisabled`.
+    /// Accesses engine field `CPlayerVisibility::m_bStartDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_disabled` to handle errors.
     #[track_caller]
     pub fn start_disabled(&self) -> bool {
         crate::schema::expect_access(self.try_start_disabled(), "CPlayerVisibility::m_bStartDisabled")
     }
 
+    /// Reads `start_disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `start_disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_disabled` to handle errors.
     #[track_caller]
     pub fn set_start_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_start_disabled(value), "CPlayerVisibility::m_bStartDisabled");
     }
 
+    /// Writes `start_disabled` with network notification, returning access errors to the caller.
     pub fn try_set_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPlayerVisibility::m_bIsEnabled`.
+    /// Accesses engine field `CPlayerVisibility::m_bIsEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_enabled` to handle errors.
     #[track_caller]
     pub fn is_enabled(&self) -> bool {
         crate::schema::expect_access(self.try_is_enabled(), "CPlayerVisibility::m_bIsEnabled")
     }
 
+    /// Reads `is_enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_enabled` to handle errors.
     #[track_caller]
     pub fn set_is_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_enabled(value), "CPlayerVisibility::m_bIsEnabled");
     }
 
+    /// Writes `is_enabled` with network notification, returning access errors to the caller.
     pub fn try_set_is_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

@@ -2,6 +2,32 @@
 use super::super::classes::CSoundOpvarSetAutoRoomEntity as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CSoundOpvarSetAutoRoomEntity`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CSoundOpvarSetPointEntity`](crate::schema::wrappers::CSoundOpvarSetPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CSoundOpvarSetAutoRoomEntity)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_traceResults` | `CUtlVector< SoundOpvarTraceResult_t >` | [`trace_results()`](Self::trace_results) → `SchemaVector<wrappers::SoundOpvarTraceResult_t>` | Through supported collection operations |
+/// | `m_doorwayPairs` | `CUtlVector< AutoRoomDoorwayPairs_t >` | [`doorway_pairs()`](Self::doorway_pairs) → `SchemaVector<wrappers::AutoRoomDoorwayPairs_t>` | Through supported collection operations |
+/// | `m_flSize` | `float32` | [`size()`](Self::size) → `f32` | [`set_size()`](Self::set_size) |
+/// | `m_flHeightTolerance` | `float32` | [`height_tolerance()`](Self::height_tolerance) → `f32` | [`set_height_tolerance()`](Self::set_height_tolerance) |
+/// | `m_flSizeSqr` | `float32` | [`size_sqr()`](Self::size_sqr) → `f32` | [`set_size_sqr()`](Self::set_size_sqr) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CSoundOpvarSetAutoRoomEntity(pub(crate) super::CSoundOpvarSetPointEntity);
 
@@ -15,98 +41,124 @@ impl CSoundOpvarSetAutoRoomEntity {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CSoundOpvarSetAutoRoomEntity")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CSoundOpvarSetAutoRoomEntity::m_traceResults`.
+    /// Accesses engine field `CSoundOpvarSetAutoRoomEntity::m_traceResults` (`CUtlVector< SoundOpvarTraceResult_t >`).
     pub fn trace_results(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::SoundOpvarTraceResult_t> {
         let field = &fields::TRACE_RESULTS;
         <crate::schema::SchemaVector<crate::schema::wrappers::SoundOpvarTraceResult_t>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetAutoRoomEntity::m_doorwayPairs`.
+    /// Accesses engine field `CSoundOpvarSetAutoRoomEntity::m_doorwayPairs` (`CUtlVector< AutoRoomDoorwayPairs_t >`).
     pub fn doorway_pairs(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::AutoRoomDoorwayPairs_t> {
         let field = &fields::DOORWAY_PAIRS;
         <crate::schema::SchemaVector<crate::schema::wrappers::AutoRoomDoorwayPairs_t>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetAutoRoomEntity::m_flSize`.
+    /// Accesses engine field `CSoundOpvarSetAutoRoomEntity::m_flSize` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_size` to handle errors.
     #[track_caller]
     pub fn size(&self) -> f32 {
         crate::schema::expect_access(self.try_size(), "CSoundOpvarSetAutoRoomEntity::m_flSize")
     }
 
+    /// Reads `size`, returning an error for an invalid object or incompatible schema.
     pub fn try_size(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SIZE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `size` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_size` to handle errors.
     #[track_caller]
     pub fn set_size(&self, value: f32) {
         crate::schema::expect_access(self.try_set_size(value), "CSoundOpvarSetAutoRoomEntity::m_flSize");
     }
 
+    /// Writes `size` with network notification, returning access errors to the caller.
     pub fn try_set_size(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SIZE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetAutoRoomEntity::m_flHeightTolerance`.
+    /// Accesses engine field `CSoundOpvarSetAutoRoomEntity::m_flHeightTolerance` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_height_tolerance` to handle errors.
     #[track_caller]
     pub fn height_tolerance(&self) -> f32 {
         crate::schema::expect_access(self.try_height_tolerance(), "CSoundOpvarSetAutoRoomEntity::m_flHeightTolerance")
     }
 
+    /// Reads `height_tolerance`, returning an error for an invalid object or incompatible schema.
     pub fn try_height_tolerance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_HEIGHT_TOLERANCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `height_tolerance` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_height_tolerance` to handle errors.
     #[track_caller]
     pub fn set_height_tolerance(&self, value: f32) {
         crate::schema::expect_access(self.try_set_height_tolerance(value), "CSoundOpvarSetAutoRoomEntity::m_flHeightTolerance");
     }
 
+    /// Writes `height_tolerance` with network notification, returning access errors to the caller.
     pub fn try_set_height_tolerance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_HEIGHT_TOLERANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetAutoRoomEntity::m_flSizeSqr`.
+    /// Accesses engine field `CSoundOpvarSetAutoRoomEntity::m_flSizeSqr` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_size_sqr` to handle errors.
     #[track_caller]
     pub fn size_sqr(&self) -> f32 {
         crate::schema::expect_access(self.try_size_sqr(), "CSoundOpvarSetAutoRoomEntity::m_flSizeSqr")
     }
 
+    /// Reads `size_sqr`, returning an error for an invalid object or incompatible schema.
     pub fn try_size_sqr(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SIZE_SQR;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `size_sqr` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_size_sqr` to handle errors.
     #[track_caller]
     pub fn set_size_sqr(&self, value: f32) {
         crate::schema::expect_access(self.try_set_size_sqr(value), "CSoundOpvarSetAutoRoomEntity::m_flSizeSqr");
     }
 
+    /// Writes `size_sqr` with network notification, returning access errors to the caller.
     pub fn try_set_size_sqr(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SIZE_SQR;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CSoundOpvarSetPointEntity` base class.
     pub fn parent(&self) -> super::CSoundOpvarSetPointEntity {
         self.0.clone()
     }

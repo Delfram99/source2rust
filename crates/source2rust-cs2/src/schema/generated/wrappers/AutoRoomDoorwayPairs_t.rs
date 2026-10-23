@@ -2,6 +2,25 @@
 use super::super::classes::AutoRoomDoorwayPairs_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `AutoRoomDoorwayPairs_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::AutoRoomDoorwayPairs_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `vP1` | `Vector` | [`p1()`](Self::p1) → `Vector` | [`set_p1()`](Self::set_p1) |
+/// | `vP2` | `Vector` | [`p2()`](Self::p2) → `Vector` | [`set_p2()`](Self::set_p2) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct AutoRoomDoorwayPairs_t(pub(crate) SchemaObject);
 
@@ -15,55 +34,72 @@ impl AutoRoomDoorwayPairs_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"AutoRoomDoorwayPairs_t")
     }
 
-    /// `AutoRoomDoorwayPairs_t::vP1`.
+    /// Accesses engine field `AutoRoomDoorwayPairs_t::vP1` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_p1` to handle errors.
     #[track_caller]
     pub fn p1(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_p1(), "AutoRoomDoorwayPairs_t::vP1")
     }
 
+    /// Reads `p1`, returning an error for an invalid object or incompatible schema.
     pub fn try_p1(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_P1;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `p1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_p1` to handle errors.
     #[track_caller]
     pub fn set_p1(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_p1(value), "AutoRoomDoorwayPairs_t::vP1");
     }
 
+    /// Writes `p1` with network notification, returning access errors to the caller.
     pub fn try_set_p1(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_P1;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `AutoRoomDoorwayPairs_t::vP2`.
+    /// Accesses engine field `AutoRoomDoorwayPairs_t::vP2` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_p2` to handle errors.
     #[track_caller]
     pub fn p2(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_p2(), "AutoRoomDoorwayPairs_t::vP2")
     }
 
+    /// Reads `p2`, returning an error for an invalid object or incompatible schema.
     pub fn try_p2(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_P2;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `p2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_p2` to handle errors.
     #[track_caller]
     pub fn set_p2(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_p2(value), "AutoRoomDoorwayPairs_t::vP2");
     }
 
+    /// Writes `p2` with network notification, returning access errors to the caller.
     pub fn try_set_p2(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_P2;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))

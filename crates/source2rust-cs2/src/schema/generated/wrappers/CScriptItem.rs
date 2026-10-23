@@ -2,6 +2,28 @@
 use super::super::classes::CScriptItem as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CScriptItem`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CItem`](crate::schema::wrappers::CItem). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CScriptItem)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_MoveTypeOverride` | `MoveType_t` | [`move_type_override()`](Self::move_type_override) → `enums::MoveType_t` | [`set_move_type_override()`](Self::set_move_type_override) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CScriptItem(pub(crate) super::CItem);
 
@@ -15,44 +37,56 @@ impl CScriptItem {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CScriptItem")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CScriptItem::m_MoveTypeOverride`.
+    /// Accesses engine field `CScriptItem::m_MoveTypeOverride` (`MoveType_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_move_type_override` to handle errors.
     #[track_caller]
     pub fn move_type_override(&self) -> crate::schema::enums::MoveType_t {
         crate::schema::expect_access(self.try_move_type_override(), "CScriptItem::m_MoveTypeOverride")
     }
 
+    /// Reads `move_type_override`, returning an error for an invalid object or incompatible schema.
     pub fn try_move_type_override(&self) -> Result<crate::schema::enums::MoveType_t, crate::ApiError> {
         let field = &fields::MOVE_TYPE_OVERRIDE;
         <crate::schema::enums::MoveType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `move_type_override` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_move_type_override` to handle errors.
     #[track_caller]
     pub fn set_move_type_override(&self, value: crate::schema::enums::MoveType_t) {
         crate::schema::expect_access(self.try_set_move_type_override(value), "CScriptItem::m_MoveTypeOverride");
     }
 
+    /// Writes `move_type_override` with network notification, returning access errors to the caller.
     pub fn try_set_move_type_override(&self, value: crate::schema::enums::MoveType_t) -> Result<(), crate::ApiError> {
         let field = &fields::MOVE_TYPE_OVERRIDE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CItem` base class.
     pub fn parent(&self) -> super::CItem {
         self.0.clone()
     }

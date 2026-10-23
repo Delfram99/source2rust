@@ -2,6 +2,28 @@
 use super::super::classes::CLogicGameEvent as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CLogicGameEvent`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CLogicGameEvent)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iszEventName` | `CUtlSymbolLarge` | [`event_name()`](Self::event_name) → `String` | [`set_event_name()`](Self::set_event_name) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CLogicGameEvent(pub(crate) super::CLogicalEntity);
 
@@ -15,44 +37,56 @@ impl CLogicGameEvent {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CLogicGameEvent")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CLogicGameEvent::m_iszEventName`.
+    /// Accesses engine field `CLogicGameEvent::m_iszEventName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_event_name` to handle errors.
     #[track_caller]
     pub fn event_name(&self) -> String {
         crate::schema::expect_access(self.try_event_name(), "CLogicGameEvent::m_iszEventName")
     }
 
+    /// Reads `event_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_event_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_EVENT_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `event_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_event_name` to handle errors.
     #[track_caller]
     pub fn set_event_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_event_name(value), "CLogicGameEvent::m_iszEventName");
     }
 
+    /// Writes `event_name` with network notification, returning access errors to the caller.
     pub fn try_set_event_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_EVENT_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

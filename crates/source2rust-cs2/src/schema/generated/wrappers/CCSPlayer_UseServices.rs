@@ -2,6 +2,30 @@
 use super::super::classes::CCSPlayer_UseServices as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSPlayer_UseServices`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPlayer_UseServices`](crate::schema::wrappers::CPlayer_UseServices). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSPlayer_UseServices)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hLastKnownUseEntity` | `CHandle< CBaseEntity >` | [`last_known_use_entity()`](Self::last_known_use_entity) → `wrappers::CBaseEntity` | [`set_last_known_use_entity(i32)`](Self::set_last_known_use_entity) (full handle) |
+/// | `m_flLastUseTimeStamp` | `float32` | [`last_use_time_stamp()`](Self::last_use_time_stamp) → `f32` | [`set_last_use_time_stamp()`](Self::set_last_use_time_stamp) |
+/// | `m_flTimeLastUsedWindow` | `float32` | [`time_last_used_window()`](Self::time_last_used_window) → `f32` | [`set_time_last_used_window()`](Self::set_time_last_used_window) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSPlayer_UseServices(pub(crate) super::CPlayer_UseServices);
 
@@ -15,76 +39,98 @@ impl CCSPlayer_UseServices {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSPlayer_UseServices")
     }
 
-    /// `CCSPlayer_UseServices::m_hLastKnownUseEntity`.
+    /// Accesses engine field `CCSPlayer_UseServices::m_hLastKnownUseEntity` (`CHandle< CBaseEntity >`).
     pub fn last_known_use_entity(&self) -> super::CBaseEntity {
         let field = &fields::H_LAST_KNOWN_USE_ENTITY;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `last_known_use_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_known_use_entity` to handle errors.
     #[track_caller]
     pub fn set_last_known_use_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_last_known_use_entity(value), "CCSPlayer_UseServices::m_hLastKnownUseEntity");
     }
 
+    /// Writes `last_known_use_entity` with network notification, returning access errors to the caller.
     pub fn try_set_last_known_use_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_LAST_KNOWN_USE_ENTITY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayer_UseServices::m_flLastUseTimeStamp`.
+    /// Accesses engine field `CCSPlayer_UseServices::m_flLastUseTimeStamp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_use_time_stamp` to handle errors.
     #[track_caller]
     pub fn last_use_time_stamp(&self) -> f32 {
         crate::schema::expect_access(self.try_last_use_time_stamp(), "CCSPlayer_UseServices::m_flLastUseTimeStamp")
     }
 
+    /// Reads `last_use_time_stamp`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_use_time_stamp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_USE_TIME_STAMP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_use_time_stamp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_use_time_stamp` to handle errors.
     #[track_caller]
     pub fn set_last_use_time_stamp(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_use_time_stamp(value), "CCSPlayer_UseServices::m_flLastUseTimeStamp");
     }
 
+    /// Writes `last_use_time_stamp` with network notification, returning access errors to the caller.
     pub fn try_set_last_use_time_stamp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_USE_TIME_STAMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayer_UseServices::m_flTimeLastUsedWindow`.
+    /// Accesses engine field `CCSPlayer_UseServices::m_flTimeLastUsedWindow` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_time_last_used_window` to handle errors.
     #[track_caller]
     pub fn time_last_used_window(&self) -> f32 {
         crate::schema::expect_access(self.try_time_last_used_window(), "CCSPlayer_UseServices::m_flTimeLastUsedWindow")
     }
 
+    /// Reads `time_last_used_window`, returning an error for an invalid object or incompatible schema.
     pub fn try_time_last_used_window(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TIME_LAST_USED_WINDOW;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `time_last_used_window` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_time_last_used_window` to handle errors.
     #[track_caller]
     pub fn set_time_last_used_window(&self, value: f32) {
         crate::schema::expect_access(self.try_set_time_last_used_window(value), "CCSPlayer_UseServices::m_flTimeLastUsedWindow");
     }
 
+    /// Writes `time_last_used_window` with network notification, returning access errors to the caller.
     pub fn try_set_time_last_used_window(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TIME_LAST_USED_WINDOW;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CPlayer_UseServices` base class.
     pub fn parent(&self) -> super::CPlayer_UseServices {
         self.0.clone()
     }

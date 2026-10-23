@@ -2,6 +2,33 @@
 use super::super::classes::CCSPlayer_AimPunchServices as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSPlayer_AimPunchServices`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPlayerPawnComponent`](crate::schema::wrappers::CPlayerPawnComponent). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSPlayer_AimPunchServices)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_predictableBaseTick` | `int32` | [`predictable_base_tick()`](Self::predictable_base_tick) → `i32` | [`set_predictable_base_tick()`](Self::set_predictable_base_tick) |
+/// | `m_predictableBaseTickInterpAmount` | `float32` | [`predictable_base_tick_interp_amount()`](Self::predictable_base_tick_interp_amount) → `f32` | [`set_predictable_base_tick_interp_amount()`](Self::set_predictable_base_tick_interp_amount) |
+/// | `m_predictableBaseAngle` | `QAngle` | [`predictable_base_angle()`](Self::predictable_base_angle) → `QAngle` | [`set_predictable_base_angle()`](Self::set_predictable_base_angle) |
+/// | `m_predictableBaseAngleVel` | `QAngle` | [`predictable_base_angle_vel()`](Self::predictable_base_angle_vel) → `QAngle` | [`set_predictable_base_angle_vel()`](Self::set_predictable_base_angle_vel) |
+/// | `m_unpredictableBaseTick` | `int32` | [`unpredictable_base_tick()`](Self::unpredictable_base_tick) → `i32` | [`set_unpredictable_base_tick()`](Self::set_unpredictable_base_tick) |
+/// | `m_unpredictableBaseAngle` | `QAngle` | [`unpredictable_base_angle()`](Self::unpredictable_base_angle) → `QAngle` | [`set_unpredictable_base_angle()`](Self::set_unpredictable_base_angle) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSPlayer_AimPunchServices(pub(crate) super::CPlayerPawnComponent);
 
@@ -15,144 +42,190 @@ impl CCSPlayer_AimPunchServices {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSPlayer_AimPunchServices")
     }
 
-    /// `CCSPlayer_AimPunchServices::m_predictableBaseTick`.
+    /// Accesses engine field `CCSPlayer_AimPunchServices::m_predictableBaseTick` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_predictable_base_tick` to handle errors.
     #[track_caller]
     pub fn predictable_base_tick(&self) -> i32 {
         crate::schema::expect_access(self.try_predictable_base_tick(), "CCSPlayer_AimPunchServices::m_predictableBaseTick")
     }
 
+    /// Reads `predictable_base_tick`, returning an error for an invalid object or incompatible schema.
     pub fn try_predictable_base_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::PREDICTABLE_BASE_TICK;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `predictable_base_tick` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_predictable_base_tick` to handle errors.
     #[track_caller]
     pub fn set_predictable_base_tick(&self, value: i32) {
         crate::schema::expect_access(self.try_set_predictable_base_tick(value), "CCSPlayer_AimPunchServices::m_predictableBaseTick");
     }
 
+    /// Writes `predictable_base_tick` with network notification, returning access errors to the caller.
     pub fn try_set_predictable_base_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PREDICTABLE_BASE_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayer_AimPunchServices::m_predictableBaseTickInterpAmount`.
+    /// Accesses engine field `CCSPlayer_AimPunchServices::m_predictableBaseTickInterpAmount` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_predictable_base_tick_interp_amount` to handle errors.
     #[track_caller]
     pub fn predictable_base_tick_interp_amount(&self) -> f32 {
         crate::schema::expect_access(self.try_predictable_base_tick_interp_amount(), "CCSPlayer_AimPunchServices::m_predictableBaseTickInterpAmount")
     }
 
+    /// Reads `predictable_base_tick_interp_amount`, returning an error for an invalid object or incompatible schema.
     pub fn try_predictable_base_tick_interp_amount(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::PREDICTABLE_BASE_TICK_INTERP_AMOUNT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `predictable_base_tick_interp_amount` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_predictable_base_tick_interp_amount` to handle errors.
     #[track_caller]
     pub fn set_predictable_base_tick_interp_amount(&self, value: f32) {
         crate::schema::expect_access(self.try_set_predictable_base_tick_interp_amount(value), "CCSPlayer_AimPunchServices::m_predictableBaseTickInterpAmount");
     }
 
+    /// Writes `predictable_base_tick_interp_amount` with network notification, returning access errors to the caller.
     pub fn try_set_predictable_base_tick_interp_amount(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::PREDICTABLE_BASE_TICK_INTERP_AMOUNT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayer_AimPunchServices::m_predictableBaseAngle`.
+    /// Accesses engine field `CCSPlayer_AimPunchServices::m_predictableBaseAngle` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_predictable_base_angle` to handle errors.
     #[track_caller]
     pub fn predictable_base_angle(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_predictable_base_angle(), "CCSPlayer_AimPunchServices::m_predictableBaseAngle")
     }
 
+    /// Reads `predictable_base_angle`, returning an error for an invalid object or incompatible schema.
     pub fn try_predictable_base_angle(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::PREDICTABLE_BASE_ANGLE;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `predictable_base_angle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_predictable_base_angle` to handle errors.
     #[track_caller]
     pub fn set_predictable_base_angle(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_predictable_base_angle(value), "CCSPlayer_AimPunchServices::m_predictableBaseAngle");
     }
 
+    /// Writes `predictable_base_angle` with network notification, returning access errors to the caller.
     pub fn try_set_predictable_base_angle(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::PREDICTABLE_BASE_ANGLE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayer_AimPunchServices::m_predictableBaseAngleVel`.
+    /// Accesses engine field `CCSPlayer_AimPunchServices::m_predictableBaseAngleVel` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_predictable_base_angle_vel` to handle errors.
     #[track_caller]
     pub fn predictable_base_angle_vel(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_predictable_base_angle_vel(), "CCSPlayer_AimPunchServices::m_predictableBaseAngleVel")
     }
 
+    /// Reads `predictable_base_angle_vel`, returning an error for an invalid object or incompatible schema.
     pub fn try_predictable_base_angle_vel(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::PREDICTABLE_BASE_ANGLE_VEL;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `predictable_base_angle_vel` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_predictable_base_angle_vel` to handle errors.
     #[track_caller]
     pub fn set_predictable_base_angle_vel(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_predictable_base_angle_vel(value), "CCSPlayer_AimPunchServices::m_predictableBaseAngleVel");
     }
 
+    /// Writes `predictable_base_angle_vel` with network notification, returning access errors to the caller.
     pub fn try_set_predictable_base_angle_vel(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::PREDICTABLE_BASE_ANGLE_VEL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayer_AimPunchServices::m_unpredictableBaseTick`.
+    /// Accesses engine field `CCSPlayer_AimPunchServices::m_unpredictableBaseTick` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_unpredictable_base_tick` to handle errors.
     #[track_caller]
     pub fn unpredictable_base_tick(&self) -> i32 {
         crate::schema::expect_access(self.try_unpredictable_base_tick(), "CCSPlayer_AimPunchServices::m_unpredictableBaseTick")
     }
 
+    /// Reads `unpredictable_base_tick`, returning an error for an invalid object or incompatible schema.
     pub fn try_unpredictable_base_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::UNPREDICTABLE_BASE_TICK;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `unpredictable_base_tick` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_unpredictable_base_tick` to handle errors.
     #[track_caller]
     pub fn set_unpredictable_base_tick(&self, value: i32) {
         crate::schema::expect_access(self.try_set_unpredictable_base_tick(value), "CCSPlayer_AimPunchServices::m_unpredictableBaseTick");
     }
 
+    /// Writes `unpredictable_base_tick` with network notification, returning access errors to the caller.
     pub fn try_set_unpredictable_base_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::UNPREDICTABLE_BASE_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayer_AimPunchServices::m_unpredictableBaseAngle`.
+    /// Accesses engine field `CCSPlayer_AimPunchServices::m_unpredictableBaseAngle` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_unpredictable_base_angle` to handle errors.
     #[track_caller]
     pub fn unpredictable_base_angle(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_unpredictable_base_angle(), "CCSPlayer_AimPunchServices::m_unpredictableBaseAngle")
     }
 
+    /// Reads `unpredictable_base_angle`, returning an error for an invalid object or incompatible schema.
     pub fn try_unpredictable_base_angle(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::UNPREDICTABLE_BASE_ANGLE;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `unpredictable_base_angle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_unpredictable_base_angle` to handle errors.
     #[track_caller]
     pub fn set_unpredictable_base_angle(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_unpredictable_base_angle(value), "CCSPlayer_AimPunchServices::m_unpredictableBaseAngle");
     }
 
+    /// Writes `unpredictable_base_angle` with network notification, returning access errors to the caller.
     pub fn try_set_unpredictable_base_angle(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::UNPREDICTABLE_BASE_ANGLE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CPlayerPawnComponent` base class.
     pub fn parent(&self) -> super::CPlayerPawnComponent {
         self.0.clone()
     }

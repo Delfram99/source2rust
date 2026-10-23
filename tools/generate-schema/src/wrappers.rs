@@ -105,6 +105,16 @@ fn access(field: &Field, schema: &Schema) -> Result<Option<Access>> {
     type_access(&field.ty, schema)
 }
 
+// Pointer metadata uses an internal "unknown" name; render the actual pointee
+// in documentation without changing the runtime schema representation.
+fn documented_type(ty: &FieldType) -> String {
+    match (ty.category, &ty.inner) {
+        (Category::Pointer, Some(inner)) => format!("{}*", documented_type(inner)),
+        (Category::FixedArray, Some(inner)) => format!("{}[{}]", documented_type(inner), ty.array_size.unwrap_or_default()),
+        _ => ty.name.clone(),
+    }
+}
+
 pub fn method_name(field: &str) -> String {
     let mut name = field.strip_prefix("m_").unwrap_or(field);
     for prefix in [
@@ -154,11 +164,11 @@ fn unique(base: String, names: &mut BTreeSet<String>, prefixes: &[&str]) -> Stri
 fn getter(out: &mut String, method: &str, ty: &str, body: &str, context: &str) -> Result<()> {
     writeln!(
         out,
-        "    #[track_caller]\n    pub fn {method}(&self) -> {ty} {{\n        crate::schema::expect_access(self.try_{method}(), {context})\n    }}"
+        "    ///\n    /// Panics on invalid object or incompatible schema; use `try_{method}` to handle errors.\n    #[track_caller]\n    pub fn {method}(&self) -> {ty} {{\n        crate::schema::expect_access(self.try_{method}(), {context})\n    }}"
     )?;
     writeln!(
         out,
-        "\n    pub fn try_{method}(&self) -> Result<{ty}, crate::ApiError> {{\n        {body}\n    }}"
+        "\n    /// Reads `{method}`, returning an error for an invalid object or incompatible schema.\n    pub fn try_{method}(&self) -> Result<{ty}, crate::ApiError> {{\n        {body}\n    }}"
     )?;
     Ok(())
 }
@@ -166,11 +176,11 @@ fn getter(out: &mut String, method: &str, ty: &str, body: &str, context: &str) -
 fn setter(out: &mut String, method: &str, ty: &str, body: &str, context: &str) -> Result<()> {
     writeln!(
         out,
-        "\n    #[track_caller]\n    pub fn set_{method}(&self, value: {ty}) {{\n        crate::schema::expect_access(self.try_set_{method}(value), {context});\n    }}"
+        "\n    /// Writes `{method}` and notifies networking when applicable.\n    ///\n    /// Panics on failure; use `try_set_{method}` to handle errors.\n    #[track_caller]\n    pub fn set_{method}(&self, value: {ty}) {{\n        crate::schema::expect_access(self.try_set_{method}(value), {context});\n    }}"
     )?;
     writeln!(
         out,
-        "\n    pub fn try_set_{method}(&self, value: {ty}) -> Result<(), crate::ApiError> {{\n        {body}\n    }}"
+        "\n    /// Writes `{method}` with network notification, returning access errors to the caller.\n    pub fn try_set_{method}(&self, value: {ty}) -> Result<(), crate::ApiError> {{\n        {body}\n    }}"
     )?;
     Ok(())
 }
@@ -188,6 +198,11 @@ fn is_entity(name: &str, schema: &Schema) -> bool {
 
 pub fn generate(schema: &Schema, files: &mut BTreeMap<String, String>) -> Result<()> {
     let mut module = String::from(HEADER);
+    writeln!(
+        module,
+        "//! All {} generated CS2 schema classes.\n//!\n//! Browse the alphabetical [class list](#structs) below, or use rustdoc search\n//! with an engine class name such as `CBaseEntity` or `CCSPlayerPawn`.\n//! Each class page lists its declared fields, engine types and typed accessors.\n//! Inherited fields are available through the linked base class and rustdoc's\n//! **Methods from Deref** sections.\n//!\n//! These are checked paths into engine objects, not owned copies of C++ structs.\n//! Read the [schema guide](crate::schema) for examples and access errors.\n//! The catalog covers the classes and fields selected by this SDK's generator,\n//! not every internal engine type. Field offsets are resolved at runtime.\n//!\n//! See also [enum types](crate::schema::enums) and\n//! [field descriptors](crate::schema::generated::classes).\n",
+        schema.classes.len()
+    )?;
     module.push_str("#![allow(non_snake_case, non_camel_case_types)]\n\n");
 
     for (name, class) in &schema.classes {
@@ -204,8 +219,29 @@ pub fn generate(schema: &Schema, files: &mut BTreeMap<String, String>) -> Result
             .map(|p| identifier(p))
             .transpose()?;
         let storage = parent.as_ref().map_or("SchemaObject".to_owned(), |p| format!("super::{p}"));
+        let mut docs = format!(
+            "/// Checked schema path to an engine `{name}`.\n///\n/// Cloning keeps a path, not the engine object alive. Access resolves the path again.\n/// See the [schema guide](crate::schema) for lifetimes, networking and examples.\n///\n/// # Fields and inheritance\n///\n"
+        );
+        if let Some(parent) = &parent {
+            writeln!(
+                docs,
+                "/// Inherits from [`{parent}`](crate::schema::wrappers::{parent}). Base-class\n/// fields and methods are available through `Deref`; follow the base class\n/// link for its field table.\n///"
+            )?;
+        }
+        writeln!(
+            docs,
+            "/// [Field descriptors and metadata](crate::schema::generated::classes::{ident})\n/// are also available for manual schema access.\n///"
+        )?;
+        if class.fields.is_empty() {
+            docs.push_str("/// No declared fields are exposed by this SDK for this class.\n");
+        } else {
+            docs.push_str(
+                "/// The table lists fields declared by this class and selected by the generator.\n/// Read methods returning values and write methods also have fallible `try_*`\n/// variants. Object, handle and collection navigation returns a lazy path;\n/// validation happens when that path is accessed.\n///\n/// | Engine field | Schema type | Read / navigate | Write |\n/// | --- | --- | --- | --- |\n",
+            );
+        }
         let mut out = String::from(HEADER);
         out.push_str("use source2rust_host::schema::SchemaObject;\n\n");
+        let docs_position = out.len();
         writeln!(
             out,
             "#[derive(Debug, Clone, PartialEq, Eq, Hash)]\npub struct {ident}(pub(crate) {storage});\n\nimpl {ident} {{"
@@ -225,17 +261,17 @@ pub fn generate(schema: &Schema, files: &mut BTreeMap<String, String>) -> Result
             "        &self.0\n"
         });
         out.push_str("    }\n\n");
-        out.push_str("    pub fn schema(&self) -> &crate::schema::SchemaObject {\n        self.object()\n    }\n\n");
-        out.push_str("    pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {\n        T::read_schema(self.object().clone()).ok()\n    }\n\n");
+        out.push_str("    /// Borrows the underlying checked schema path.\n    pub fn schema(&self) -> &crate::schema::SchemaObject {\n        self.object()\n    }\n\n");
+        out.push_str("    /// Resolves this path as `T`, returning `None` if validation fails.\n    pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {\n        T::read_schema(self.object().clone()).ok()\n    }\n\n");
         writeln!(
             out,
-            "    pub fn is_valid(&self) -> bool {{\n        self.object().is_valid(c{})\n    }}",
+            "    /// Checks whether this path currently resolves to the expected engine class.\n    pub fn is_valid(&self) -> bool {{\n        self.object().is_valid(c{})\n    }}",
             literal(name)
         )?;
         if is_entity(name, schema) {
             writeln!(
                 out,
-                "\n    pub fn from_handle(handle: i32) -> Option<Self> {{\n        let value = Self::new(SchemaObject::from_entity(handle));\n        value.is_valid().then_some(value)\n    }}"
+                "\n    /// Resolves a full entity handle (index and serial), validating the expected class.\n    pub fn from_handle(handle: i32) -> Option<Self> {{\n        let value = Self::new(SchemaObject::from_entity(handle));\n        value.is_valid().then_some(value)\n    }}"
             )?;
         }
 
@@ -260,19 +296,54 @@ pub fn generate(schema: &Schema, files: &mut BTreeMap<String, String>) -> Result
                 &[""],
             );
             let Some(access) = access else {
+                writeln!(
+                    docs,
+                    "/// | `{}` | `{}` | Metadata only; no typed accessor | None |",
+                    field.name,
+                    documented_type(&field.ty)
+                )?;
                 eprintln!("Warning: no accessor for {}::{} ({})", name, field.name, field.ty.name);
                 continue;
             };
             let marker = access.rust_type();
+            let read_type = match &access {
+                Access::Handle(target) => format!("crate::schema::wrappers::{target}"),
+                Access::String(_) => "String".into(),
+                _ => marker.clone(),
+            };
+            let write = match &access {
+                Access::Scalar(_, _) | Access::Value(_, true) | Access::String(true) => {
+                    format!("[`set_{method}()`](Self::set_{method})")
+                }
+                Access::Handle(_) => format!("[`set_{method}(i32)`](Self::set_{method}) (full handle)"),
+                Access::Object(_) => "Through the returned object".into(),
+                Access::Collection(_, _) => "Through supported collection operations".into(),
+                Access::Value(_, false) | Access::String(false) => "Read only".into(),
+            };
+            writeln!(
+                docs,
+                "/// | `{}` | `{}` | [`{method}()`](Self::{method}) → `{}` | {write} |",
+                field.name,
+                documented_type(&field.ty),
+                read_type.replace("crate::schema::", "")
+            )?;
             writeln!(
                 descriptors,
-                "\npub const {constant}: crate::schema::SchemaField<{marker}> = crate::schema::SchemaField::new(c{}, c{});",
+                "\n/// Typed descriptor for `{}::{}`; offsets are resolved at runtime.\npub const {constant}: crate::schema::SchemaField<{marker}> = crate::schema::SchemaField::new(c{}, c{});",
+                name,
+                field.name,
                 literal(name),
                 literal(&field.name)
             )?;
             let member = format!("let field = &fields::{constant};");
             let context = literal(&format!("{name}::{}", field.name));
-            writeln!(out, "\n    /// `{}::{}`.", name, field.name)?;
+            writeln!(
+                out,
+                "\n    /// Accesses engine field `{}::{}` (`{}`).",
+                name,
+                field.name,
+                documented_type(&field.ty)
+            )?;
             match access {
                 Access::Scalar(ty, api) => {
                     getter(
@@ -360,7 +431,7 @@ pub fn generate(schema: &Schema, files: &mut BTreeMap<String, String>) -> Result
         if let Some(parent) = &parent {
             writeln!(
                 out,
-                "\n    pub fn parent(&self) -> super::{parent} {{\n        self.0.clone()\n    }}"
+                "\n    /// Views the same checked path as its `{parent}` base class.\n    pub fn parent(&self) -> super::{parent} {{\n        self.0.clone()\n    }}"
             )?;
         }
         out.push_str("}\n");
@@ -375,6 +446,7 @@ pub fn generate(schema: &Schema, files: &mut BTreeMap<String, String>) -> Result
                 "\nimpl core::ops::Deref for {ident} {{\n    type Target = super::{parent};\n\n    fn deref(&self) -> &Self::Target {{\n        &self.0\n    }}\n}}"
             )?;
         }
+        out.insert_str(docs_position, &docs);
         if !descriptors.is_empty() {
             out.insert_str(HEADER.len(), &format!("use super::super::classes::{ident} as fields;\n"));
         }
@@ -388,6 +460,6 @@ pub fn generate(schema: &Schema, files: &mut BTreeMap<String, String>) -> Result
     files
         .get_mut("mod.rs")
         .ok_or("schema module missing")?
-        .push_str("\npub mod wrappers;\n");
+        .push_str("\n/// Typed, checked accessors for engine schema classes.\npub mod wrappers;\n");
     Ok(())
 }

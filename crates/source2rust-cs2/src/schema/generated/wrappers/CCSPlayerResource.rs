@@ -2,6 +2,37 @@
 use super::super::classes::CCSPlayerResource as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSPlayerResource`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSPlayerResource)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bHostageAlive` | `bool[12]` | [`hostage_alive()`](Self::hostage_alive) → `SchemaArray<bool>` | Through supported collection operations |
+/// | `m_isHostageFollowingSomeone` | `bool[12]` | [`is_hostage_following_someone()`](Self::is_hostage_following_someone) → `SchemaArray<bool>` | Through supported collection operations |
+/// | `m_iHostageEntityIDs` | `CEntityIndex[12]` | [`hostage_entity_i_ds()`](Self::hostage_entity_i_ds) → `SchemaArray<EntityIndex>` | Through supported collection operations |
+/// | `m_bombsiteCenterA` | `Vector` | [`bombsite_center_a()`](Self::bombsite_center_a) → `Vector` | [`set_bombsite_center_a()`](Self::set_bombsite_center_a) |
+/// | `m_bombsiteCenterB` | `Vector` | [`bombsite_center_b()`](Self::bombsite_center_b) → `Vector` | [`set_bombsite_center_b()`](Self::set_bombsite_center_b) |
+/// | `m_hostageRescueX` | `int32[4]` | [`hostage_rescue_x()`](Self::hostage_rescue_x) → `SchemaArray<i32>` | Through supported collection operations |
+/// | `m_hostageRescueY` | `int32[4]` | [`hostage_rescue_y()`](Self::hostage_rescue_y) → `SchemaArray<i32>` | Through supported collection operations |
+/// | `m_hostageRescueZ` | `int32[4]` | [`hostage_rescue_z()`](Self::hostage_rescue_z) → `SchemaArray<i32>` | Through supported collection operations |
+/// | `m_bEndMatchNextMapAllVoted` | `bool` | [`end_match_next_map_all_voted()`](Self::end_match_next_map_all_voted) → `bool` | [`set_end_match_next_map_all_voted()`](Self::set_end_match_next_map_all_voted) |
+/// | `m_foundGoalPositions` | `bool` | [`found_goal_positions()`](Self::found_goal_positions) → `bool` | [`set_found_goal_positions()`](Self::set_found_goal_positions) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSPlayerResource(pub(crate) super::CBaseEntity);
 
@@ -15,143 +46,176 @@ impl CCSPlayerResource {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSPlayerResource")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CCSPlayerResource::m_bHostageAlive`.
+    /// Accesses engine field `CCSPlayerResource::m_bHostageAlive` (`bool[12]`).
     pub fn hostage_alive(&self) -> crate::schema::SchemaArray<bool> {
         let field = &fields::B_HOSTAGE_ALIVE;
         <crate::schema::SchemaArray<bool>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayerResource::m_isHostageFollowingSomeone`.
+    /// Accesses engine field `CCSPlayerResource::m_isHostageFollowingSomeone` (`bool[12]`).
     pub fn is_hostage_following_someone(&self) -> crate::schema::SchemaArray<bool> {
         let field = &fields::IS_HOSTAGE_FOLLOWING_SOMEONE;
         <crate::schema::SchemaArray<bool>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayerResource::m_iHostageEntityIDs`.
+    /// Accesses engine field `CCSPlayerResource::m_iHostageEntityIDs` (`CEntityIndex[12]`).
     pub fn hostage_entity_i_ds(&self) -> crate::schema::SchemaArray<crate::schema::EntityIndex> {
         let field = &fields::I_HOSTAGE_ENTITY_I_DS;
         <crate::schema::SchemaArray<crate::schema::EntityIndex>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayerResource::m_bombsiteCenterA`.
+    /// Accesses engine field `CCSPlayerResource::m_bombsiteCenterA` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bombsite_center_a` to handle errors.
     #[track_caller]
     pub fn bombsite_center_a(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_bombsite_center_a(), "CCSPlayerResource::m_bombsiteCenterA")
     }
 
+    /// Reads `bombsite_center_a`, returning an error for an invalid object or incompatible schema.
     pub fn try_bombsite_center_a(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::BOMBSITE_CENTER_A;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `bombsite_center_a` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bombsite_center_a` to handle errors.
     #[track_caller]
     pub fn set_bombsite_center_a(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_bombsite_center_a(value), "CCSPlayerResource::m_bombsiteCenterA");
     }
 
+    /// Writes `bombsite_center_a` with network notification, returning access errors to the caller.
     pub fn try_set_bombsite_center_a(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::BOMBSITE_CENTER_A;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayerResource::m_bombsiteCenterB`.
+    /// Accesses engine field `CCSPlayerResource::m_bombsiteCenterB` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bombsite_center_b` to handle errors.
     #[track_caller]
     pub fn bombsite_center_b(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_bombsite_center_b(), "CCSPlayerResource::m_bombsiteCenterB")
     }
 
+    /// Reads `bombsite_center_b`, returning an error for an invalid object or incompatible schema.
     pub fn try_bombsite_center_b(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::BOMBSITE_CENTER_B;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `bombsite_center_b` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bombsite_center_b` to handle errors.
     #[track_caller]
     pub fn set_bombsite_center_b(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_bombsite_center_b(value), "CCSPlayerResource::m_bombsiteCenterB");
     }
 
+    /// Writes `bombsite_center_b` with network notification, returning access errors to the caller.
     pub fn try_set_bombsite_center_b(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::BOMBSITE_CENTER_B;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayerResource::m_hostageRescueX`.
+    /// Accesses engine field `CCSPlayerResource::m_hostageRescueX` (`int32[4]`).
     pub fn hostage_rescue_x(&self) -> crate::schema::SchemaArray<i32> {
         let field = &fields::HOSTAGE_RESCUE_X;
         <crate::schema::SchemaArray<i32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayerResource::m_hostageRescueY`.
+    /// Accesses engine field `CCSPlayerResource::m_hostageRescueY` (`int32[4]`).
     pub fn hostage_rescue_y(&self) -> crate::schema::SchemaArray<i32> {
         let field = &fields::HOSTAGE_RESCUE_Y;
         <crate::schema::SchemaArray<i32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayerResource::m_hostageRescueZ`.
+    /// Accesses engine field `CCSPlayerResource::m_hostageRescueZ` (`int32[4]`).
     pub fn hostage_rescue_z(&self) -> crate::schema::SchemaArray<i32> {
         let field = &fields::HOSTAGE_RESCUE_Z;
         <crate::schema::SchemaArray<i32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayerResource::m_bEndMatchNextMapAllVoted`.
+    /// Accesses engine field `CCSPlayerResource::m_bEndMatchNextMapAllVoted` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_end_match_next_map_all_voted` to handle errors.
     #[track_caller]
     pub fn end_match_next_map_all_voted(&self) -> bool {
         crate::schema::expect_access(self.try_end_match_next_map_all_voted(), "CCSPlayerResource::m_bEndMatchNextMapAllVoted")
     }
 
+    /// Reads `end_match_next_map_all_voted`, returning an error for an invalid object or incompatible schema.
     pub fn try_end_match_next_map_all_voted(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_END_MATCH_NEXT_MAP_ALL_VOTED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `end_match_next_map_all_voted` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_end_match_next_map_all_voted` to handle errors.
     #[track_caller]
     pub fn set_end_match_next_map_all_voted(&self, value: bool) {
         crate::schema::expect_access(self.try_set_end_match_next_map_all_voted(value), "CCSPlayerResource::m_bEndMatchNextMapAllVoted");
     }
 
+    /// Writes `end_match_next_map_all_voted` with network notification, returning access errors to the caller.
     pub fn try_set_end_match_next_map_all_voted(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_END_MATCH_NEXT_MAP_ALL_VOTED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerResource::m_foundGoalPositions`.
+    /// Accesses engine field `CCSPlayerResource::m_foundGoalPositions` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_found_goal_positions` to handle errors.
     #[track_caller]
     pub fn found_goal_positions(&self) -> bool {
         crate::schema::expect_access(self.try_found_goal_positions(), "CCSPlayerResource::m_foundGoalPositions")
     }
 
+    /// Reads `found_goal_positions`, returning an error for an invalid object or incompatible schema.
     pub fn try_found_goal_positions(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::FOUND_GOAL_POSITIONS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `found_goal_positions` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_found_goal_positions` to handle errors.
     #[track_caller]
     pub fn set_found_goal_positions(&self, value: bool) {
         crate::schema::expect_access(self.try_set_found_goal_positions(value), "CCSPlayerResource::m_foundGoalPositions");
     }
 
+    /// Writes `found_goal_positions` with network notification, returning access errors to the caller.
     pub fn try_set_found_goal_positions(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::FOUND_GOAL_POSITIONS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

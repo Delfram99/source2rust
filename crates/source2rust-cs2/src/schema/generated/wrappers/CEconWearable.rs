@@ -2,6 +2,29 @@
 use super::super::classes::CEconWearable as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CEconWearable`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CEconEntity`](crate::schema::wrappers::CEconEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CEconWearable)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nForceSkin` | `int32` | [`force_skin()`](Self::force_skin) → `i32` | [`set_force_skin()`](Self::set_force_skin) |
+/// | `m_bAlwaysAllow` | `bool` | [`always_allow()`](Self::always_allow) → `bool` | [`set_always_allow()`](Self::set_always_allow) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CEconWearable(pub(crate) super::CEconEntity);
 
@@ -15,65 +38,84 @@ impl CEconWearable {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CEconWearable")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CEconWearable::m_nForceSkin`.
+    /// Accesses engine field `CEconWearable::m_nForceSkin` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force_skin` to handle errors.
     #[track_caller]
     pub fn force_skin(&self) -> i32 {
         crate::schema::expect_access(self.try_force_skin(), "CEconWearable::m_nForceSkin")
     }
 
+    /// Reads `force_skin`, returning an error for an invalid object or incompatible schema.
     pub fn try_force_skin(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_FORCE_SKIN;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `force_skin` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force_skin` to handle errors.
     #[track_caller]
     pub fn set_force_skin(&self, value: i32) {
         crate::schema::expect_access(self.try_set_force_skin(value), "CEconWearable::m_nForceSkin");
     }
 
+    /// Writes `force_skin` with network notification, returning access errors to the caller.
     pub fn try_set_force_skin(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_FORCE_SKIN;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEconWearable::m_bAlwaysAllow`.
+    /// Accesses engine field `CEconWearable::m_bAlwaysAllow` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_always_allow` to handle errors.
     #[track_caller]
     pub fn always_allow(&self) -> bool {
         crate::schema::expect_access(self.try_always_allow(), "CEconWearable::m_bAlwaysAllow")
     }
 
+    /// Reads `always_allow`, returning an error for an invalid object or incompatible schema.
     pub fn try_always_allow(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALWAYS_ALLOW;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `always_allow` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_always_allow` to handle errors.
     #[track_caller]
     pub fn set_always_allow(&self, value: bool) {
         crate::schema::expect_access(self.try_set_always_allow(value), "CEconWearable::m_bAlwaysAllow");
     }
 
+    /// Writes `always_allow` with network notification, returning access errors to the caller.
     pub fn try_set_always_allow(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALWAYS_ALLOW;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CEconEntity` base class.
     pub fn parent(&self) -> super::CEconEntity {
         self.0.clone()
     }

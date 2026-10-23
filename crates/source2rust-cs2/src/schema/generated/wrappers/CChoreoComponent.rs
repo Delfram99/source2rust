@@ -2,6 +2,29 @@
 use super::super::classes::CChoreoComponent as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CChoreoComponent`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CChoreoComponent)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `__m_pChainEntity` | `CNetworkVarChainer` | [`__m_p_chain_entity()`](Self::__m_p_chain_entity) → `wrappers::CNetworkVarChainer` | Through the returned object |
+/// | `m_hOwner` | `CHandle< CBaseModelEntity >` | [`owner()`](Self::owner) → `wrappers::CBaseModelEntity` | [`set_owner(i32)`](Self::set_owner) (full handle) |
+/// | `m_nExernalChoreoGraphCount` | `int32` | [`exernal_choreo_graph_count()`](Self::exernal_choreo_graph_count) → `i32` | [`set_exernal_choreo_graph_count()`](Self::set_exernal_choreo_graph_count) |
+/// | `m_sActiveExternalChoreoGraphSlotID` | `CGlobalSymbol` | [`s_active_external_choreo_graph_slot_id()`](Self::s_active_external_choreo_graph_slot_id) → `String` | [`set_s_active_external_choreo_graph_slot_id()`](Self::set_s_active_external_choreo_graph_slot_id) |
+/// | `m_nNextSceneEventId` | `SceneEventId_t` | [`next_scene_event_id()`](Self::next_scene_event_id) → `wrappers::SceneEventId_t` | Through the returned object |
+/// | `m_flAllowResponsesEndTime` | `float32` | [`allow_responses_end_time()`](Self::allow_responses_end_time) → `f32` | [`set_allow_responses_end_time()`](Self::set_allow_responses_end_time) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CChoreoComponent(pub(crate) SchemaObject);
 
@@ -15,104 +38,132 @@ impl CChoreoComponent {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CChoreoComponent")
     }
 
-    /// `CChoreoComponent::__m_pChainEntity`.
+    /// Accesses engine field `CChoreoComponent::__m_pChainEntity` (`CNetworkVarChainer`).
     pub fn __m_p_chain_entity(&self) -> super::CNetworkVarChainer {
         let field = &fields::__M_P_CHAIN_ENTITY;
         super::CNetworkVarChainer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CChoreoComponent::m_hOwner`.
+    /// Accesses engine field `CChoreoComponent::m_hOwner` (`CHandle< CBaseModelEntity >`).
     pub fn owner(&self) -> super::CBaseModelEntity {
         let field = &fields::H_OWNER;
         super::CBaseModelEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `owner` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_owner` to handle errors.
     #[track_caller]
     pub fn set_owner(&self, value: i32) {
         crate::schema::expect_access(self.try_set_owner(value), "CChoreoComponent::m_hOwner");
     }
 
+    /// Writes `owner` with network notification, returning access errors to the caller.
     pub fn try_set_owner(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_OWNER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CChoreoComponent::m_nExernalChoreoGraphCount`.
+    /// Accesses engine field `CChoreoComponent::m_nExernalChoreoGraphCount` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_exernal_choreo_graph_count` to handle errors.
     #[track_caller]
     pub fn exernal_choreo_graph_count(&self) -> i32 {
         crate::schema::expect_access(self.try_exernal_choreo_graph_count(), "CChoreoComponent::m_nExernalChoreoGraphCount")
     }
 
+    /// Reads `exernal_choreo_graph_count`, returning an error for an invalid object or incompatible schema.
     pub fn try_exernal_choreo_graph_count(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_EXERNAL_CHOREO_GRAPH_COUNT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `exernal_choreo_graph_count` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_exernal_choreo_graph_count` to handle errors.
     #[track_caller]
     pub fn set_exernal_choreo_graph_count(&self, value: i32) {
         crate::schema::expect_access(self.try_set_exernal_choreo_graph_count(value), "CChoreoComponent::m_nExernalChoreoGraphCount");
     }
 
+    /// Writes `exernal_choreo_graph_count` with network notification, returning access errors to the caller.
     pub fn try_set_exernal_choreo_graph_count(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_EXERNAL_CHOREO_GRAPH_COUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CChoreoComponent::m_sActiveExternalChoreoGraphSlotID`.
+    /// Accesses engine field `CChoreoComponent::m_sActiveExternalChoreoGraphSlotID` (`CGlobalSymbol`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_active_external_choreo_graph_slot_id` to handle errors.
     #[track_caller]
     pub fn s_active_external_choreo_graph_slot_id(&self) -> String {
         crate::schema::expect_access(self.try_s_active_external_choreo_graph_slot_id(), "CChoreoComponent::m_sActiveExternalChoreoGraphSlotID")
     }
 
+    /// Reads `s_active_external_choreo_graph_slot_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_active_external_choreo_graph_slot_id(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_ACTIVE_EXTERNAL_CHOREO_GRAPH_SLOT_ID;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_active_external_choreo_graph_slot_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_active_external_choreo_graph_slot_id` to handle errors.
     #[track_caller]
     pub fn set_s_active_external_choreo_graph_slot_id(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_active_external_choreo_graph_slot_id(value), "CChoreoComponent::m_sActiveExternalChoreoGraphSlotID");
     }
 
+    /// Writes `s_active_external_choreo_graph_slot_id` with network notification, returning access errors to the caller.
     pub fn try_set_s_active_external_choreo_graph_slot_id(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_ACTIVE_EXTERNAL_CHOREO_GRAPH_SLOT_ID;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CChoreoComponent::m_nNextSceneEventId`.
+    /// Accesses engine field `CChoreoComponent::m_nNextSceneEventId` (`SceneEventId_t`).
     pub fn next_scene_event_id(&self) -> super::SceneEventId_t {
         let field = &fields::N_NEXT_SCENE_EVENT_ID;
         super::SceneEventId_t::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CChoreoComponent::m_flAllowResponsesEndTime`.
+    /// Accesses engine field `CChoreoComponent::m_flAllowResponsesEndTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_allow_responses_end_time` to handle errors.
     #[track_caller]
     pub fn allow_responses_end_time(&self) -> f32 {
         crate::schema::expect_access(self.try_allow_responses_end_time(), "CChoreoComponent::m_flAllowResponsesEndTime")
     }
 
+    /// Reads `allow_responses_end_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_allow_responses_end_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ALLOW_RESPONSES_END_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `allow_responses_end_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_allow_responses_end_time` to handle errors.
     #[track_caller]
     pub fn set_allow_responses_end_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_allow_responses_end_time(value), "CChoreoComponent::m_flAllowResponsesEndTime");
     }
 
+    /// Writes `allow_responses_end_time` with network notification, returning access errors to the caller.
     pub fn try_set_allow_responses_end_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ALLOW_RESPONSES_END_TIME;
         self.object().set_float(field.class, field.field, value, true)

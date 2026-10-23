@@ -2,6 +2,28 @@
 use super::super::classes::IPhysAggregateInstance as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `IPhysAggregateInstance`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`IPhysicsBodyList`](crate::schema::wrappers::IPhysicsBodyList). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::IPhysAggregateInstance)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bIsAxisAligned` | `bool` | [`is_axis_aligned()`](Self::is_axis_aligned) → `bool` | [`set_is_axis_aligned()`](Self::set_is_axis_aligned) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct IPhysAggregateInstance(pub(crate) super::IPhysicsBodyList);
 
@@ -15,39 +37,50 @@ impl IPhysAggregateInstance {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"IPhysAggregateInstance")
     }
 
-    /// `IPhysAggregateInstance::m_bIsAxisAligned`.
+    /// Accesses engine field `IPhysAggregateInstance::m_bIsAxisAligned` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_axis_aligned` to handle errors.
     #[track_caller]
     pub fn is_axis_aligned(&self) -> bool {
         crate::schema::expect_access(self.try_is_axis_aligned(), "IPhysAggregateInstance::m_bIsAxisAligned")
     }
 
+    /// Reads `is_axis_aligned`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_axis_aligned(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_AXIS_ALIGNED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_axis_aligned` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_axis_aligned` to handle errors.
     #[track_caller]
     pub fn set_is_axis_aligned(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_axis_aligned(value), "IPhysAggregateInstance::m_bIsAxisAligned");
     }
 
+    /// Writes `is_axis_aligned` with network notification, returning access errors to the caller.
     pub fn try_set_is_axis_aligned(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_AXIS_ALIGNED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `IPhysicsBodyList` base class.
     pub fn parent(&self) -> super::IPhysicsBodyList {
         self.0.clone()
     }

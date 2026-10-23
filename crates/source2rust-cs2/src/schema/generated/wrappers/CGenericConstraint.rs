@@ -2,6 +2,76 @@
 use super::super::classes::CGenericConstraint as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CGenericConstraint`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPhysConstraint`](crate::schema::wrappers::CPhysConstraint). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CGenericConstraint)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bPlaceAnchorsAtConstraintTransform` | `bool` | [`place_anchors_at_constraint_transform()`](Self::place_anchors_at_constraint_transform) → `bool` | [`set_place_anchors_at_constraint_transform()`](Self::set_place_anchors_at_constraint_transform) |
+/// | `m_nLinearMotionX` | `JointMotion_t` | [`linear_motion_x()`](Self::linear_motion_x) → `enums::JointMotion_t` | [`set_linear_motion_x()`](Self::set_linear_motion_x) |
+/// | `m_nLinearMotionY` | `JointMotion_t` | [`linear_motion_y()`](Self::linear_motion_y) → `enums::JointMotion_t` | [`set_linear_motion_y()`](Self::set_linear_motion_y) |
+/// | `m_nLinearMotionZ` | `JointMotion_t` | [`linear_motion_z()`](Self::linear_motion_z) → `enums::JointMotion_t` | [`set_linear_motion_z()`](Self::set_linear_motion_z) |
+/// | `m_flLinearFrequencyX` | `float32` | [`linear_frequency_x()`](Self::linear_frequency_x) → `f32` | [`set_linear_frequency_x()`](Self::set_linear_frequency_x) |
+/// | `m_flLinearFrequencyY` | `float32` | [`linear_frequency_y()`](Self::linear_frequency_y) → `f32` | [`set_linear_frequency_y()`](Self::set_linear_frequency_y) |
+/// | `m_flLinearFrequencyZ` | `float32` | [`linear_frequency_z()`](Self::linear_frequency_z) → `f32` | [`set_linear_frequency_z()`](Self::set_linear_frequency_z) |
+/// | `m_flLinearDampingRatioX` | `float32` | [`linear_damping_ratio_x()`](Self::linear_damping_ratio_x) → `f32` | [`set_linear_damping_ratio_x()`](Self::set_linear_damping_ratio_x) |
+/// | `m_flLinearDampingRatioY` | `float32` | [`linear_damping_ratio_y()`](Self::linear_damping_ratio_y) → `f32` | [`set_linear_damping_ratio_y()`](Self::set_linear_damping_ratio_y) |
+/// | `m_flLinearDampingRatioZ` | `float32` | [`linear_damping_ratio_z()`](Self::linear_damping_ratio_z) → `f32` | [`set_linear_damping_ratio_z()`](Self::set_linear_damping_ratio_z) |
+/// | `m_flMaxLinearImpulseX` | `float32` | [`max_linear_impulse_x()`](Self::max_linear_impulse_x) → `f32` | [`set_max_linear_impulse_x()`](Self::set_max_linear_impulse_x) |
+/// | `m_flMaxLinearImpulseY` | `float32` | [`max_linear_impulse_y()`](Self::max_linear_impulse_y) → `f32` | [`set_max_linear_impulse_y()`](Self::set_max_linear_impulse_y) |
+/// | `m_flMaxLinearImpulseZ` | `float32` | [`max_linear_impulse_z()`](Self::max_linear_impulse_z) → `f32` | [`set_max_linear_impulse_z()`](Self::set_max_linear_impulse_z) |
+/// | `m_flBreakAfterTimeX` | `float32` | [`break_after_time_x()`](Self::break_after_time_x) → `f32` | [`set_break_after_time_x()`](Self::set_break_after_time_x) |
+/// | `m_flBreakAfterTimeY` | `float32` | [`break_after_time_y()`](Self::break_after_time_y) → `f32` | [`set_break_after_time_y()`](Self::set_break_after_time_y) |
+/// | `m_flBreakAfterTimeZ` | `float32` | [`break_after_time_z()`](Self::break_after_time_z) → `f32` | [`set_break_after_time_z()`](Self::set_break_after_time_z) |
+/// | `m_flBreakAfterTimeStartTimeX` | `float32` | [`break_after_time_start_time_x()`](Self::break_after_time_start_time_x) → `f32` | [`set_break_after_time_start_time_x()`](Self::set_break_after_time_start_time_x) |
+/// | `m_flBreakAfterTimeStartTimeY` | `float32` | [`break_after_time_start_time_y()`](Self::break_after_time_start_time_y) → `f32` | [`set_break_after_time_start_time_y()`](Self::set_break_after_time_start_time_y) |
+/// | `m_flBreakAfterTimeStartTimeZ` | `float32` | [`break_after_time_start_time_z()`](Self::break_after_time_start_time_z) → `f32` | [`set_break_after_time_start_time_z()`](Self::set_break_after_time_start_time_z) |
+/// | `m_flBreakAfterTimeThresholdX` | `float32` | [`break_after_time_threshold_x()`](Self::break_after_time_threshold_x) → `f32` | [`set_break_after_time_threshold_x()`](Self::set_break_after_time_threshold_x) |
+/// | `m_flBreakAfterTimeThresholdY` | `float32` | [`break_after_time_threshold_y()`](Self::break_after_time_threshold_y) → `f32` | [`set_break_after_time_threshold_y()`](Self::set_break_after_time_threshold_y) |
+/// | `m_flBreakAfterTimeThresholdZ` | `float32` | [`break_after_time_threshold_z()`](Self::break_after_time_threshold_z) → `f32` | [`set_break_after_time_threshold_z()`](Self::set_break_after_time_threshold_z) |
+/// | `m_flNotifyForceX` | `float32` | [`notify_force_x()`](Self::notify_force_x) → `f32` | [`set_notify_force_x()`](Self::set_notify_force_x) |
+/// | `m_flNotifyForceY` | `float32` | [`notify_force_y()`](Self::notify_force_y) → `f32` | [`set_notify_force_y()`](Self::set_notify_force_y) |
+/// | `m_flNotifyForceZ` | `float32` | [`notify_force_z()`](Self::notify_force_z) → `f32` | [`set_notify_force_z()`](Self::set_notify_force_z) |
+/// | `m_flNotifyForceMinTimeX` | `float32` | [`notify_force_min_time_x()`](Self::notify_force_min_time_x) → `f32` | [`set_notify_force_min_time_x()`](Self::set_notify_force_min_time_x) |
+/// | `m_flNotifyForceMinTimeY` | `float32` | [`notify_force_min_time_y()`](Self::notify_force_min_time_y) → `f32` | [`set_notify_force_min_time_y()`](Self::set_notify_force_min_time_y) |
+/// | `m_flNotifyForceMinTimeZ` | `float32` | [`notify_force_min_time_z()`](Self::notify_force_min_time_z) → `f32` | [`set_notify_force_min_time_z()`](Self::set_notify_force_min_time_z) |
+/// | `m_flNotifyForceLastTimeX` | `float32` | [`notify_force_last_time_x()`](Self::notify_force_last_time_x) → `f32` | [`set_notify_force_last_time_x()`](Self::set_notify_force_last_time_x) |
+/// | `m_flNotifyForceLastTimeY` | `float32` | [`notify_force_last_time_y()`](Self::notify_force_last_time_y) → `f32` | [`set_notify_force_last_time_y()`](Self::set_notify_force_last_time_y) |
+/// | `m_flNotifyForceLastTimeZ` | `float32` | [`notify_force_last_time_z()`](Self::notify_force_last_time_z) → `f32` | [`set_notify_force_last_time_z()`](Self::set_notify_force_last_time_z) |
+/// | `m_bAxisNotifiedX` | `bool` | [`axis_notified_x()`](Self::axis_notified_x) → `bool` | [`set_axis_notified_x()`](Self::set_axis_notified_x) |
+/// | `m_bAxisNotifiedY` | `bool` | [`axis_notified_y()`](Self::axis_notified_y) → `bool` | [`set_axis_notified_y()`](Self::set_axis_notified_y) |
+/// | `m_bAxisNotifiedZ` | `bool` | [`axis_notified_z()`](Self::axis_notified_z) → `bool` | [`set_axis_notified_z()`](Self::set_axis_notified_z) |
+/// | `m_nAngularMotionX` | `JointMotion_t` | [`angular_motion_x()`](Self::angular_motion_x) → `enums::JointMotion_t` | [`set_angular_motion_x()`](Self::set_angular_motion_x) |
+/// | `m_nAngularMotionY` | `JointMotion_t` | [`angular_motion_y()`](Self::angular_motion_y) → `enums::JointMotion_t` | [`set_angular_motion_y()`](Self::set_angular_motion_y) |
+/// | `m_nAngularMotionZ` | `JointMotion_t` | [`angular_motion_z()`](Self::angular_motion_z) → `enums::JointMotion_t` | [`set_angular_motion_z()`](Self::set_angular_motion_z) |
+/// | `m_flAngularFrequencyX` | `float32` | [`angular_frequency_x()`](Self::angular_frequency_x) → `f32` | [`set_angular_frequency_x()`](Self::set_angular_frequency_x) |
+/// | `m_flAngularFrequencyY` | `float32` | [`angular_frequency_y()`](Self::angular_frequency_y) → `f32` | [`set_angular_frequency_y()`](Self::set_angular_frequency_y) |
+/// | `m_flAngularFrequencyZ` | `float32` | [`angular_frequency_z()`](Self::angular_frequency_z) → `f32` | [`set_angular_frequency_z()`](Self::set_angular_frequency_z) |
+/// | `m_flAngularDampingRatioX` | `float32` | [`angular_damping_ratio_x()`](Self::angular_damping_ratio_x) → `f32` | [`set_angular_damping_ratio_x()`](Self::set_angular_damping_ratio_x) |
+/// | `m_flAngularDampingRatioY` | `float32` | [`angular_damping_ratio_y()`](Self::angular_damping_ratio_y) → `f32` | [`set_angular_damping_ratio_y()`](Self::set_angular_damping_ratio_y) |
+/// | `m_flAngularDampingRatioZ` | `float32` | [`angular_damping_ratio_z()`](Self::angular_damping_ratio_z) → `f32` | [`set_angular_damping_ratio_z()`](Self::set_angular_damping_ratio_z) |
+/// | `m_flMaxAngularImpulseX` | `float32` | [`max_angular_impulse_x()`](Self::max_angular_impulse_x) → `f32` | [`set_max_angular_impulse_x()`](Self::set_max_angular_impulse_x) |
+/// | `m_flMaxAngularImpulseY` | `float32` | [`max_angular_impulse_y()`](Self::max_angular_impulse_y) → `f32` | [`set_max_angular_impulse_y()`](Self::set_max_angular_impulse_y) |
+/// | `m_flMaxAngularImpulseZ` | `float32` | [`max_angular_impulse_z()`](Self::max_angular_impulse_z) → `f32` | [`set_max_angular_impulse_z()`](Self::set_max_angular_impulse_z) |
+/// | `m_NotifyForceReachedX` | `CEntityIOOutput` | [`notify_force_reached_x()`](Self::notify_force_reached_x) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_NotifyForceReachedY` | `CEntityIOOutput` | [`notify_force_reached_y()`](Self::notify_force_reached_y) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_NotifyForceReachedZ` | `CEntityIOOutput` | [`notify_force_reached_z()`](Self::notify_force_reached_z) → `wrappers::CEntityIOOutput` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CGenericConstraint(pub(crate) super::CPhysConstraint);
 
@@ -15,1007 +85,1334 @@ impl CGenericConstraint {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CGenericConstraint")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CGenericConstraint::m_bPlaceAnchorsAtConstraintTransform`.
+    /// Accesses engine field `CGenericConstraint::m_bPlaceAnchorsAtConstraintTransform` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_place_anchors_at_constraint_transform` to handle errors.
     #[track_caller]
     pub fn place_anchors_at_constraint_transform(&self) -> bool {
         crate::schema::expect_access(self.try_place_anchors_at_constraint_transform(), "CGenericConstraint::m_bPlaceAnchorsAtConstraintTransform")
     }
 
+    /// Reads `place_anchors_at_constraint_transform`, returning an error for an invalid object or incompatible schema.
     pub fn try_place_anchors_at_constraint_transform(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PLACE_ANCHORS_AT_CONSTRAINT_TRANSFORM;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `place_anchors_at_constraint_transform` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_place_anchors_at_constraint_transform` to handle errors.
     #[track_caller]
     pub fn set_place_anchors_at_constraint_transform(&self, value: bool) {
         crate::schema::expect_access(self.try_set_place_anchors_at_constraint_transform(value), "CGenericConstraint::m_bPlaceAnchorsAtConstraintTransform");
     }
 
+    /// Writes `place_anchors_at_constraint_transform` with network notification, returning access errors to the caller.
     pub fn try_set_place_anchors_at_constraint_transform(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PLACE_ANCHORS_AT_CONSTRAINT_TRANSFORM;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_nLinearMotionX`.
+    /// Accesses engine field `CGenericConstraint::m_nLinearMotionX` (`JointMotion_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_linear_motion_x` to handle errors.
     #[track_caller]
     pub fn linear_motion_x(&self) -> crate::schema::enums::JointMotion_t {
         crate::schema::expect_access(self.try_linear_motion_x(), "CGenericConstraint::m_nLinearMotionX")
     }
 
+    /// Reads `linear_motion_x`, returning an error for an invalid object or incompatible schema.
     pub fn try_linear_motion_x(&self) -> Result<crate::schema::enums::JointMotion_t, crate::ApiError> {
         let field = &fields::N_LINEAR_MOTION_X;
         <crate::schema::enums::JointMotion_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `linear_motion_x` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_linear_motion_x` to handle errors.
     #[track_caller]
     pub fn set_linear_motion_x(&self, value: crate::schema::enums::JointMotion_t) {
         crate::schema::expect_access(self.try_set_linear_motion_x(value), "CGenericConstraint::m_nLinearMotionX");
     }
 
+    /// Writes `linear_motion_x` with network notification, returning access errors to the caller.
     pub fn try_set_linear_motion_x(&self, value: crate::schema::enums::JointMotion_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_LINEAR_MOTION_X;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CGenericConstraint::m_nLinearMotionY`.
+    /// Accesses engine field `CGenericConstraint::m_nLinearMotionY` (`JointMotion_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_linear_motion_y` to handle errors.
     #[track_caller]
     pub fn linear_motion_y(&self) -> crate::schema::enums::JointMotion_t {
         crate::schema::expect_access(self.try_linear_motion_y(), "CGenericConstraint::m_nLinearMotionY")
     }
 
+    /// Reads `linear_motion_y`, returning an error for an invalid object or incompatible schema.
     pub fn try_linear_motion_y(&self) -> Result<crate::schema::enums::JointMotion_t, crate::ApiError> {
         let field = &fields::N_LINEAR_MOTION_Y;
         <crate::schema::enums::JointMotion_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `linear_motion_y` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_linear_motion_y` to handle errors.
     #[track_caller]
     pub fn set_linear_motion_y(&self, value: crate::schema::enums::JointMotion_t) {
         crate::schema::expect_access(self.try_set_linear_motion_y(value), "CGenericConstraint::m_nLinearMotionY");
     }
 
+    /// Writes `linear_motion_y` with network notification, returning access errors to the caller.
     pub fn try_set_linear_motion_y(&self, value: crate::schema::enums::JointMotion_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_LINEAR_MOTION_Y;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CGenericConstraint::m_nLinearMotionZ`.
+    /// Accesses engine field `CGenericConstraint::m_nLinearMotionZ` (`JointMotion_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_linear_motion_z` to handle errors.
     #[track_caller]
     pub fn linear_motion_z(&self) -> crate::schema::enums::JointMotion_t {
         crate::schema::expect_access(self.try_linear_motion_z(), "CGenericConstraint::m_nLinearMotionZ")
     }
 
+    /// Reads `linear_motion_z`, returning an error for an invalid object or incompatible schema.
     pub fn try_linear_motion_z(&self) -> Result<crate::schema::enums::JointMotion_t, crate::ApiError> {
         let field = &fields::N_LINEAR_MOTION_Z;
         <crate::schema::enums::JointMotion_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `linear_motion_z` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_linear_motion_z` to handle errors.
     #[track_caller]
     pub fn set_linear_motion_z(&self, value: crate::schema::enums::JointMotion_t) {
         crate::schema::expect_access(self.try_set_linear_motion_z(value), "CGenericConstraint::m_nLinearMotionZ");
     }
 
+    /// Writes `linear_motion_z` with network notification, returning access errors to the caller.
     pub fn try_set_linear_motion_z(&self, value: crate::schema::enums::JointMotion_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_LINEAR_MOTION_Z;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CGenericConstraint::m_flLinearFrequencyX`.
+    /// Accesses engine field `CGenericConstraint::m_flLinearFrequencyX` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_linear_frequency_x` to handle errors.
     #[track_caller]
     pub fn linear_frequency_x(&self) -> f32 {
         crate::schema::expect_access(self.try_linear_frequency_x(), "CGenericConstraint::m_flLinearFrequencyX")
     }
 
+    /// Reads `linear_frequency_x`, returning an error for an invalid object or incompatible schema.
     pub fn try_linear_frequency_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LINEAR_FREQUENCY_X;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `linear_frequency_x` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_linear_frequency_x` to handle errors.
     #[track_caller]
     pub fn set_linear_frequency_x(&self, value: f32) {
         crate::schema::expect_access(self.try_set_linear_frequency_x(value), "CGenericConstraint::m_flLinearFrequencyX");
     }
 
+    /// Writes `linear_frequency_x` with network notification, returning access errors to the caller.
     pub fn try_set_linear_frequency_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LINEAR_FREQUENCY_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flLinearFrequencyY`.
+    /// Accesses engine field `CGenericConstraint::m_flLinearFrequencyY` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_linear_frequency_y` to handle errors.
     #[track_caller]
     pub fn linear_frequency_y(&self) -> f32 {
         crate::schema::expect_access(self.try_linear_frequency_y(), "CGenericConstraint::m_flLinearFrequencyY")
     }
 
+    /// Reads `linear_frequency_y`, returning an error for an invalid object or incompatible schema.
     pub fn try_linear_frequency_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LINEAR_FREQUENCY_Y;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `linear_frequency_y` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_linear_frequency_y` to handle errors.
     #[track_caller]
     pub fn set_linear_frequency_y(&self, value: f32) {
         crate::schema::expect_access(self.try_set_linear_frequency_y(value), "CGenericConstraint::m_flLinearFrequencyY");
     }
 
+    /// Writes `linear_frequency_y` with network notification, returning access errors to the caller.
     pub fn try_set_linear_frequency_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LINEAR_FREQUENCY_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flLinearFrequencyZ`.
+    /// Accesses engine field `CGenericConstraint::m_flLinearFrequencyZ` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_linear_frequency_z` to handle errors.
     #[track_caller]
     pub fn linear_frequency_z(&self) -> f32 {
         crate::schema::expect_access(self.try_linear_frequency_z(), "CGenericConstraint::m_flLinearFrequencyZ")
     }
 
+    /// Reads `linear_frequency_z`, returning an error for an invalid object or incompatible schema.
     pub fn try_linear_frequency_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LINEAR_FREQUENCY_Z;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `linear_frequency_z` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_linear_frequency_z` to handle errors.
     #[track_caller]
     pub fn set_linear_frequency_z(&self, value: f32) {
         crate::schema::expect_access(self.try_set_linear_frequency_z(value), "CGenericConstraint::m_flLinearFrequencyZ");
     }
 
+    /// Writes `linear_frequency_z` with network notification, returning access errors to the caller.
     pub fn try_set_linear_frequency_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LINEAR_FREQUENCY_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flLinearDampingRatioX`.
+    /// Accesses engine field `CGenericConstraint::m_flLinearDampingRatioX` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_linear_damping_ratio_x` to handle errors.
     #[track_caller]
     pub fn linear_damping_ratio_x(&self) -> f32 {
         crate::schema::expect_access(self.try_linear_damping_ratio_x(), "CGenericConstraint::m_flLinearDampingRatioX")
     }
 
+    /// Reads `linear_damping_ratio_x`, returning an error for an invalid object or incompatible schema.
     pub fn try_linear_damping_ratio_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LINEAR_DAMPING_RATIO_X;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `linear_damping_ratio_x` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_linear_damping_ratio_x` to handle errors.
     #[track_caller]
     pub fn set_linear_damping_ratio_x(&self, value: f32) {
         crate::schema::expect_access(self.try_set_linear_damping_ratio_x(value), "CGenericConstraint::m_flLinearDampingRatioX");
     }
 
+    /// Writes `linear_damping_ratio_x` with network notification, returning access errors to the caller.
     pub fn try_set_linear_damping_ratio_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LINEAR_DAMPING_RATIO_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flLinearDampingRatioY`.
+    /// Accesses engine field `CGenericConstraint::m_flLinearDampingRatioY` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_linear_damping_ratio_y` to handle errors.
     #[track_caller]
     pub fn linear_damping_ratio_y(&self) -> f32 {
         crate::schema::expect_access(self.try_linear_damping_ratio_y(), "CGenericConstraint::m_flLinearDampingRatioY")
     }
 
+    /// Reads `linear_damping_ratio_y`, returning an error for an invalid object or incompatible schema.
     pub fn try_linear_damping_ratio_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LINEAR_DAMPING_RATIO_Y;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `linear_damping_ratio_y` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_linear_damping_ratio_y` to handle errors.
     #[track_caller]
     pub fn set_linear_damping_ratio_y(&self, value: f32) {
         crate::schema::expect_access(self.try_set_linear_damping_ratio_y(value), "CGenericConstraint::m_flLinearDampingRatioY");
     }
 
+    /// Writes `linear_damping_ratio_y` with network notification, returning access errors to the caller.
     pub fn try_set_linear_damping_ratio_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LINEAR_DAMPING_RATIO_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flLinearDampingRatioZ`.
+    /// Accesses engine field `CGenericConstraint::m_flLinearDampingRatioZ` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_linear_damping_ratio_z` to handle errors.
     #[track_caller]
     pub fn linear_damping_ratio_z(&self) -> f32 {
         crate::schema::expect_access(self.try_linear_damping_ratio_z(), "CGenericConstraint::m_flLinearDampingRatioZ")
     }
 
+    /// Reads `linear_damping_ratio_z`, returning an error for an invalid object or incompatible schema.
     pub fn try_linear_damping_ratio_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LINEAR_DAMPING_RATIO_Z;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `linear_damping_ratio_z` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_linear_damping_ratio_z` to handle errors.
     #[track_caller]
     pub fn set_linear_damping_ratio_z(&self, value: f32) {
         crate::schema::expect_access(self.try_set_linear_damping_ratio_z(value), "CGenericConstraint::m_flLinearDampingRatioZ");
     }
 
+    /// Writes `linear_damping_ratio_z` with network notification, returning access errors to the caller.
     pub fn try_set_linear_damping_ratio_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LINEAR_DAMPING_RATIO_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flMaxLinearImpulseX`.
+    /// Accesses engine field `CGenericConstraint::m_flMaxLinearImpulseX` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_linear_impulse_x` to handle errors.
     #[track_caller]
     pub fn max_linear_impulse_x(&self) -> f32 {
         crate::schema::expect_access(self.try_max_linear_impulse_x(), "CGenericConstraint::m_flMaxLinearImpulseX")
     }
 
+    /// Reads `max_linear_impulse_x`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_linear_impulse_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_LINEAR_IMPULSE_X;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `max_linear_impulse_x` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_linear_impulse_x` to handle errors.
     #[track_caller]
     pub fn set_max_linear_impulse_x(&self, value: f32) {
         crate::schema::expect_access(self.try_set_max_linear_impulse_x(value), "CGenericConstraint::m_flMaxLinearImpulseX");
     }
 
+    /// Writes `max_linear_impulse_x` with network notification, returning access errors to the caller.
     pub fn try_set_max_linear_impulse_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_LINEAR_IMPULSE_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flMaxLinearImpulseY`.
+    /// Accesses engine field `CGenericConstraint::m_flMaxLinearImpulseY` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_linear_impulse_y` to handle errors.
     #[track_caller]
     pub fn max_linear_impulse_y(&self) -> f32 {
         crate::schema::expect_access(self.try_max_linear_impulse_y(), "CGenericConstraint::m_flMaxLinearImpulseY")
     }
 
+    /// Reads `max_linear_impulse_y`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_linear_impulse_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_LINEAR_IMPULSE_Y;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `max_linear_impulse_y` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_linear_impulse_y` to handle errors.
     #[track_caller]
     pub fn set_max_linear_impulse_y(&self, value: f32) {
         crate::schema::expect_access(self.try_set_max_linear_impulse_y(value), "CGenericConstraint::m_flMaxLinearImpulseY");
     }
 
+    /// Writes `max_linear_impulse_y` with network notification, returning access errors to the caller.
     pub fn try_set_max_linear_impulse_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_LINEAR_IMPULSE_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flMaxLinearImpulseZ`.
+    /// Accesses engine field `CGenericConstraint::m_flMaxLinearImpulseZ` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_linear_impulse_z` to handle errors.
     #[track_caller]
     pub fn max_linear_impulse_z(&self) -> f32 {
         crate::schema::expect_access(self.try_max_linear_impulse_z(), "CGenericConstraint::m_flMaxLinearImpulseZ")
     }
 
+    /// Reads `max_linear_impulse_z`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_linear_impulse_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_LINEAR_IMPULSE_Z;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `max_linear_impulse_z` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_linear_impulse_z` to handle errors.
     #[track_caller]
     pub fn set_max_linear_impulse_z(&self, value: f32) {
         crate::schema::expect_access(self.try_set_max_linear_impulse_z(value), "CGenericConstraint::m_flMaxLinearImpulseZ");
     }
 
+    /// Writes `max_linear_impulse_z` with network notification, returning access errors to the caller.
     pub fn try_set_max_linear_impulse_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_LINEAR_IMPULSE_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flBreakAfterTimeX`.
+    /// Accesses engine field `CGenericConstraint::m_flBreakAfterTimeX` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_break_after_time_x` to handle errors.
     #[track_caller]
     pub fn break_after_time_x(&self) -> f32 {
         crate::schema::expect_access(self.try_break_after_time_x(), "CGenericConstraint::m_flBreakAfterTimeX")
     }
 
+    /// Reads `break_after_time_x`, returning an error for an invalid object or incompatible schema.
     pub fn try_break_after_time_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_X;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `break_after_time_x` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_break_after_time_x` to handle errors.
     #[track_caller]
     pub fn set_break_after_time_x(&self, value: f32) {
         crate::schema::expect_access(self.try_set_break_after_time_x(value), "CGenericConstraint::m_flBreakAfterTimeX");
     }
 
+    /// Writes `break_after_time_x` with network notification, returning access errors to the caller.
     pub fn try_set_break_after_time_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flBreakAfterTimeY`.
+    /// Accesses engine field `CGenericConstraint::m_flBreakAfterTimeY` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_break_after_time_y` to handle errors.
     #[track_caller]
     pub fn break_after_time_y(&self) -> f32 {
         crate::schema::expect_access(self.try_break_after_time_y(), "CGenericConstraint::m_flBreakAfterTimeY")
     }
 
+    /// Reads `break_after_time_y`, returning an error for an invalid object or incompatible schema.
     pub fn try_break_after_time_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_Y;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `break_after_time_y` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_break_after_time_y` to handle errors.
     #[track_caller]
     pub fn set_break_after_time_y(&self, value: f32) {
         crate::schema::expect_access(self.try_set_break_after_time_y(value), "CGenericConstraint::m_flBreakAfterTimeY");
     }
 
+    /// Writes `break_after_time_y` with network notification, returning access errors to the caller.
     pub fn try_set_break_after_time_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flBreakAfterTimeZ`.
+    /// Accesses engine field `CGenericConstraint::m_flBreakAfterTimeZ` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_break_after_time_z` to handle errors.
     #[track_caller]
     pub fn break_after_time_z(&self) -> f32 {
         crate::schema::expect_access(self.try_break_after_time_z(), "CGenericConstraint::m_flBreakAfterTimeZ")
     }
 
+    /// Reads `break_after_time_z`, returning an error for an invalid object or incompatible schema.
     pub fn try_break_after_time_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_Z;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `break_after_time_z` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_break_after_time_z` to handle errors.
     #[track_caller]
     pub fn set_break_after_time_z(&self, value: f32) {
         crate::schema::expect_access(self.try_set_break_after_time_z(value), "CGenericConstraint::m_flBreakAfterTimeZ");
     }
 
+    /// Writes `break_after_time_z` with network notification, returning access errors to the caller.
     pub fn try_set_break_after_time_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flBreakAfterTimeStartTimeX`.
+    /// Accesses engine field `CGenericConstraint::m_flBreakAfterTimeStartTimeX` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_break_after_time_start_time_x` to handle errors.
     #[track_caller]
     pub fn break_after_time_start_time_x(&self) -> f32 {
         crate::schema::expect_access(self.try_break_after_time_start_time_x(), "CGenericConstraint::m_flBreakAfterTimeStartTimeX")
     }
 
+    /// Reads `break_after_time_start_time_x`, returning an error for an invalid object or incompatible schema.
     pub fn try_break_after_time_start_time_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_START_TIME_X;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `break_after_time_start_time_x` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_break_after_time_start_time_x` to handle errors.
     #[track_caller]
     pub fn set_break_after_time_start_time_x(&self, value: f32) {
         crate::schema::expect_access(self.try_set_break_after_time_start_time_x(value), "CGenericConstraint::m_flBreakAfterTimeStartTimeX");
     }
 
+    /// Writes `break_after_time_start_time_x` with network notification, returning access errors to the caller.
     pub fn try_set_break_after_time_start_time_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_START_TIME_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flBreakAfterTimeStartTimeY`.
+    /// Accesses engine field `CGenericConstraint::m_flBreakAfterTimeStartTimeY` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_break_after_time_start_time_y` to handle errors.
     #[track_caller]
     pub fn break_after_time_start_time_y(&self) -> f32 {
         crate::schema::expect_access(self.try_break_after_time_start_time_y(), "CGenericConstraint::m_flBreakAfterTimeStartTimeY")
     }
 
+    /// Reads `break_after_time_start_time_y`, returning an error for an invalid object or incompatible schema.
     pub fn try_break_after_time_start_time_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_START_TIME_Y;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `break_after_time_start_time_y` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_break_after_time_start_time_y` to handle errors.
     #[track_caller]
     pub fn set_break_after_time_start_time_y(&self, value: f32) {
         crate::schema::expect_access(self.try_set_break_after_time_start_time_y(value), "CGenericConstraint::m_flBreakAfterTimeStartTimeY");
     }
 
+    /// Writes `break_after_time_start_time_y` with network notification, returning access errors to the caller.
     pub fn try_set_break_after_time_start_time_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_START_TIME_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flBreakAfterTimeStartTimeZ`.
+    /// Accesses engine field `CGenericConstraint::m_flBreakAfterTimeStartTimeZ` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_break_after_time_start_time_z` to handle errors.
     #[track_caller]
     pub fn break_after_time_start_time_z(&self) -> f32 {
         crate::schema::expect_access(self.try_break_after_time_start_time_z(), "CGenericConstraint::m_flBreakAfterTimeStartTimeZ")
     }
 
+    /// Reads `break_after_time_start_time_z`, returning an error for an invalid object or incompatible schema.
     pub fn try_break_after_time_start_time_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_START_TIME_Z;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `break_after_time_start_time_z` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_break_after_time_start_time_z` to handle errors.
     #[track_caller]
     pub fn set_break_after_time_start_time_z(&self, value: f32) {
         crate::schema::expect_access(self.try_set_break_after_time_start_time_z(value), "CGenericConstraint::m_flBreakAfterTimeStartTimeZ");
     }
 
+    /// Writes `break_after_time_start_time_z` with network notification, returning access errors to the caller.
     pub fn try_set_break_after_time_start_time_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_START_TIME_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flBreakAfterTimeThresholdX`.
+    /// Accesses engine field `CGenericConstraint::m_flBreakAfterTimeThresholdX` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_break_after_time_threshold_x` to handle errors.
     #[track_caller]
     pub fn break_after_time_threshold_x(&self) -> f32 {
         crate::schema::expect_access(self.try_break_after_time_threshold_x(), "CGenericConstraint::m_flBreakAfterTimeThresholdX")
     }
 
+    /// Reads `break_after_time_threshold_x`, returning an error for an invalid object or incompatible schema.
     pub fn try_break_after_time_threshold_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_THRESHOLD_X;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `break_after_time_threshold_x` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_break_after_time_threshold_x` to handle errors.
     #[track_caller]
     pub fn set_break_after_time_threshold_x(&self, value: f32) {
         crate::schema::expect_access(self.try_set_break_after_time_threshold_x(value), "CGenericConstraint::m_flBreakAfterTimeThresholdX");
     }
 
+    /// Writes `break_after_time_threshold_x` with network notification, returning access errors to the caller.
     pub fn try_set_break_after_time_threshold_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_THRESHOLD_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flBreakAfterTimeThresholdY`.
+    /// Accesses engine field `CGenericConstraint::m_flBreakAfterTimeThresholdY` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_break_after_time_threshold_y` to handle errors.
     #[track_caller]
     pub fn break_after_time_threshold_y(&self) -> f32 {
         crate::schema::expect_access(self.try_break_after_time_threshold_y(), "CGenericConstraint::m_flBreakAfterTimeThresholdY")
     }
 
+    /// Reads `break_after_time_threshold_y`, returning an error for an invalid object or incompatible schema.
     pub fn try_break_after_time_threshold_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_THRESHOLD_Y;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `break_after_time_threshold_y` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_break_after_time_threshold_y` to handle errors.
     #[track_caller]
     pub fn set_break_after_time_threshold_y(&self, value: f32) {
         crate::schema::expect_access(self.try_set_break_after_time_threshold_y(value), "CGenericConstraint::m_flBreakAfterTimeThresholdY");
     }
 
+    /// Writes `break_after_time_threshold_y` with network notification, returning access errors to the caller.
     pub fn try_set_break_after_time_threshold_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_THRESHOLD_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flBreakAfterTimeThresholdZ`.
+    /// Accesses engine field `CGenericConstraint::m_flBreakAfterTimeThresholdZ` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_break_after_time_threshold_z` to handle errors.
     #[track_caller]
     pub fn break_after_time_threshold_z(&self) -> f32 {
         crate::schema::expect_access(self.try_break_after_time_threshold_z(), "CGenericConstraint::m_flBreakAfterTimeThresholdZ")
     }
 
+    /// Reads `break_after_time_threshold_z`, returning an error for an invalid object or incompatible schema.
     pub fn try_break_after_time_threshold_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_THRESHOLD_Z;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `break_after_time_threshold_z` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_break_after_time_threshold_z` to handle errors.
     #[track_caller]
     pub fn set_break_after_time_threshold_z(&self, value: f32) {
         crate::schema::expect_access(self.try_set_break_after_time_threshold_z(value), "CGenericConstraint::m_flBreakAfterTimeThresholdZ");
     }
 
+    /// Writes `break_after_time_threshold_z` with network notification, returning access errors to the caller.
     pub fn try_set_break_after_time_threshold_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BREAK_AFTER_TIME_THRESHOLD_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flNotifyForceX`.
+    /// Accesses engine field `CGenericConstraint::m_flNotifyForceX` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_notify_force_x` to handle errors.
     #[track_caller]
     pub fn notify_force_x(&self) -> f32 {
         crate::schema::expect_access(self.try_notify_force_x(), "CGenericConstraint::m_flNotifyForceX")
     }
 
+    /// Reads `notify_force_x`, returning an error for an invalid object or incompatible schema.
     pub fn try_notify_force_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_X;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `notify_force_x` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_notify_force_x` to handle errors.
     #[track_caller]
     pub fn set_notify_force_x(&self, value: f32) {
         crate::schema::expect_access(self.try_set_notify_force_x(value), "CGenericConstraint::m_flNotifyForceX");
     }
 
+    /// Writes `notify_force_x` with network notification, returning access errors to the caller.
     pub fn try_set_notify_force_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flNotifyForceY`.
+    /// Accesses engine field `CGenericConstraint::m_flNotifyForceY` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_notify_force_y` to handle errors.
     #[track_caller]
     pub fn notify_force_y(&self) -> f32 {
         crate::schema::expect_access(self.try_notify_force_y(), "CGenericConstraint::m_flNotifyForceY")
     }
 
+    /// Reads `notify_force_y`, returning an error for an invalid object or incompatible schema.
     pub fn try_notify_force_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_Y;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `notify_force_y` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_notify_force_y` to handle errors.
     #[track_caller]
     pub fn set_notify_force_y(&self, value: f32) {
         crate::schema::expect_access(self.try_set_notify_force_y(value), "CGenericConstraint::m_flNotifyForceY");
     }
 
+    /// Writes `notify_force_y` with network notification, returning access errors to the caller.
     pub fn try_set_notify_force_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flNotifyForceZ`.
+    /// Accesses engine field `CGenericConstraint::m_flNotifyForceZ` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_notify_force_z` to handle errors.
     #[track_caller]
     pub fn notify_force_z(&self) -> f32 {
         crate::schema::expect_access(self.try_notify_force_z(), "CGenericConstraint::m_flNotifyForceZ")
     }
 
+    /// Reads `notify_force_z`, returning an error for an invalid object or incompatible schema.
     pub fn try_notify_force_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_Z;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `notify_force_z` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_notify_force_z` to handle errors.
     #[track_caller]
     pub fn set_notify_force_z(&self, value: f32) {
         crate::schema::expect_access(self.try_set_notify_force_z(value), "CGenericConstraint::m_flNotifyForceZ");
     }
 
+    /// Writes `notify_force_z` with network notification, returning access errors to the caller.
     pub fn try_set_notify_force_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flNotifyForceMinTimeX`.
+    /// Accesses engine field `CGenericConstraint::m_flNotifyForceMinTimeX` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_notify_force_min_time_x` to handle errors.
     #[track_caller]
     pub fn notify_force_min_time_x(&self) -> f32 {
         crate::schema::expect_access(self.try_notify_force_min_time_x(), "CGenericConstraint::m_flNotifyForceMinTimeX")
     }
 
+    /// Reads `notify_force_min_time_x`, returning an error for an invalid object or incompatible schema.
     pub fn try_notify_force_min_time_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_MIN_TIME_X;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `notify_force_min_time_x` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_notify_force_min_time_x` to handle errors.
     #[track_caller]
     pub fn set_notify_force_min_time_x(&self, value: f32) {
         crate::schema::expect_access(self.try_set_notify_force_min_time_x(value), "CGenericConstraint::m_flNotifyForceMinTimeX");
     }
 
+    /// Writes `notify_force_min_time_x` with network notification, returning access errors to the caller.
     pub fn try_set_notify_force_min_time_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_MIN_TIME_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flNotifyForceMinTimeY`.
+    /// Accesses engine field `CGenericConstraint::m_flNotifyForceMinTimeY` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_notify_force_min_time_y` to handle errors.
     #[track_caller]
     pub fn notify_force_min_time_y(&self) -> f32 {
         crate::schema::expect_access(self.try_notify_force_min_time_y(), "CGenericConstraint::m_flNotifyForceMinTimeY")
     }
 
+    /// Reads `notify_force_min_time_y`, returning an error for an invalid object or incompatible schema.
     pub fn try_notify_force_min_time_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_MIN_TIME_Y;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `notify_force_min_time_y` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_notify_force_min_time_y` to handle errors.
     #[track_caller]
     pub fn set_notify_force_min_time_y(&self, value: f32) {
         crate::schema::expect_access(self.try_set_notify_force_min_time_y(value), "CGenericConstraint::m_flNotifyForceMinTimeY");
     }
 
+    /// Writes `notify_force_min_time_y` with network notification, returning access errors to the caller.
     pub fn try_set_notify_force_min_time_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_MIN_TIME_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flNotifyForceMinTimeZ`.
+    /// Accesses engine field `CGenericConstraint::m_flNotifyForceMinTimeZ` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_notify_force_min_time_z` to handle errors.
     #[track_caller]
     pub fn notify_force_min_time_z(&self) -> f32 {
         crate::schema::expect_access(self.try_notify_force_min_time_z(), "CGenericConstraint::m_flNotifyForceMinTimeZ")
     }
 
+    /// Reads `notify_force_min_time_z`, returning an error for an invalid object or incompatible schema.
     pub fn try_notify_force_min_time_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_MIN_TIME_Z;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `notify_force_min_time_z` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_notify_force_min_time_z` to handle errors.
     #[track_caller]
     pub fn set_notify_force_min_time_z(&self, value: f32) {
         crate::schema::expect_access(self.try_set_notify_force_min_time_z(value), "CGenericConstraint::m_flNotifyForceMinTimeZ");
     }
 
+    /// Writes `notify_force_min_time_z` with network notification, returning access errors to the caller.
     pub fn try_set_notify_force_min_time_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_MIN_TIME_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flNotifyForceLastTimeX`.
+    /// Accesses engine field `CGenericConstraint::m_flNotifyForceLastTimeX` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_notify_force_last_time_x` to handle errors.
     #[track_caller]
     pub fn notify_force_last_time_x(&self) -> f32 {
         crate::schema::expect_access(self.try_notify_force_last_time_x(), "CGenericConstraint::m_flNotifyForceLastTimeX")
     }
 
+    /// Reads `notify_force_last_time_x`, returning an error for an invalid object or incompatible schema.
     pub fn try_notify_force_last_time_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_LAST_TIME_X;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `notify_force_last_time_x` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_notify_force_last_time_x` to handle errors.
     #[track_caller]
     pub fn set_notify_force_last_time_x(&self, value: f32) {
         crate::schema::expect_access(self.try_set_notify_force_last_time_x(value), "CGenericConstraint::m_flNotifyForceLastTimeX");
     }
 
+    /// Writes `notify_force_last_time_x` with network notification, returning access errors to the caller.
     pub fn try_set_notify_force_last_time_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_LAST_TIME_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flNotifyForceLastTimeY`.
+    /// Accesses engine field `CGenericConstraint::m_flNotifyForceLastTimeY` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_notify_force_last_time_y` to handle errors.
     #[track_caller]
     pub fn notify_force_last_time_y(&self) -> f32 {
         crate::schema::expect_access(self.try_notify_force_last_time_y(), "CGenericConstraint::m_flNotifyForceLastTimeY")
     }
 
+    /// Reads `notify_force_last_time_y`, returning an error for an invalid object or incompatible schema.
     pub fn try_notify_force_last_time_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_LAST_TIME_Y;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `notify_force_last_time_y` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_notify_force_last_time_y` to handle errors.
     #[track_caller]
     pub fn set_notify_force_last_time_y(&self, value: f32) {
         crate::schema::expect_access(self.try_set_notify_force_last_time_y(value), "CGenericConstraint::m_flNotifyForceLastTimeY");
     }
 
+    /// Writes `notify_force_last_time_y` with network notification, returning access errors to the caller.
     pub fn try_set_notify_force_last_time_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_LAST_TIME_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flNotifyForceLastTimeZ`.
+    /// Accesses engine field `CGenericConstraint::m_flNotifyForceLastTimeZ` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_notify_force_last_time_z` to handle errors.
     #[track_caller]
     pub fn notify_force_last_time_z(&self) -> f32 {
         crate::schema::expect_access(self.try_notify_force_last_time_z(), "CGenericConstraint::m_flNotifyForceLastTimeZ")
     }
 
+    /// Reads `notify_force_last_time_z`, returning an error for an invalid object or incompatible schema.
     pub fn try_notify_force_last_time_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_LAST_TIME_Z;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `notify_force_last_time_z` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_notify_force_last_time_z` to handle errors.
     #[track_caller]
     pub fn set_notify_force_last_time_z(&self, value: f32) {
         crate::schema::expect_access(self.try_set_notify_force_last_time_z(value), "CGenericConstraint::m_flNotifyForceLastTimeZ");
     }
 
+    /// Writes `notify_force_last_time_z` with network notification, returning access errors to the caller.
     pub fn try_set_notify_force_last_time_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NOTIFY_FORCE_LAST_TIME_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_bAxisNotifiedX`.
+    /// Accesses engine field `CGenericConstraint::m_bAxisNotifiedX` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_axis_notified_x` to handle errors.
     #[track_caller]
     pub fn axis_notified_x(&self) -> bool {
         crate::schema::expect_access(self.try_axis_notified_x(), "CGenericConstraint::m_bAxisNotifiedX")
     }
 
+    /// Reads `axis_notified_x`, returning an error for an invalid object or incompatible schema.
     pub fn try_axis_notified_x(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_AXIS_NOTIFIED_X;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `axis_notified_x` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_axis_notified_x` to handle errors.
     #[track_caller]
     pub fn set_axis_notified_x(&self, value: bool) {
         crate::schema::expect_access(self.try_set_axis_notified_x(value), "CGenericConstraint::m_bAxisNotifiedX");
     }
 
+    /// Writes `axis_notified_x` with network notification, returning access errors to the caller.
     pub fn try_set_axis_notified_x(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_AXIS_NOTIFIED_X;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_bAxisNotifiedY`.
+    /// Accesses engine field `CGenericConstraint::m_bAxisNotifiedY` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_axis_notified_y` to handle errors.
     #[track_caller]
     pub fn axis_notified_y(&self) -> bool {
         crate::schema::expect_access(self.try_axis_notified_y(), "CGenericConstraint::m_bAxisNotifiedY")
     }
 
+    /// Reads `axis_notified_y`, returning an error for an invalid object or incompatible schema.
     pub fn try_axis_notified_y(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_AXIS_NOTIFIED_Y;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `axis_notified_y` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_axis_notified_y` to handle errors.
     #[track_caller]
     pub fn set_axis_notified_y(&self, value: bool) {
         crate::schema::expect_access(self.try_set_axis_notified_y(value), "CGenericConstraint::m_bAxisNotifiedY");
     }
 
+    /// Writes `axis_notified_y` with network notification, returning access errors to the caller.
     pub fn try_set_axis_notified_y(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_AXIS_NOTIFIED_Y;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_bAxisNotifiedZ`.
+    /// Accesses engine field `CGenericConstraint::m_bAxisNotifiedZ` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_axis_notified_z` to handle errors.
     #[track_caller]
     pub fn axis_notified_z(&self) -> bool {
         crate::schema::expect_access(self.try_axis_notified_z(), "CGenericConstraint::m_bAxisNotifiedZ")
     }
 
+    /// Reads `axis_notified_z`, returning an error for an invalid object or incompatible schema.
     pub fn try_axis_notified_z(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_AXIS_NOTIFIED_Z;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `axis_notified_z` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_axis_notified_z` to handle errors.
     #[track_caller]
     pub fn set_axis_notified_z(&self, value: bool) {
         crate::schema::expect_access(self.try_set_axis_notified_z(value), "CGenericConstraint::m_bAxisNotifiedZ");
     }
 
+    /// Writes `axis_notified_z` with network notification, returning access errors to the caller.
     pub fn try_set_axis_notified_z(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_AXIS_NOTIFIED_Z;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_nAngularMotionX`.
+    /// Accesses engine field `CGenericConstraint::m_nAngularMotionX` (`JointMotion_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_angular_motion_x` to handle errors.
     #[track_caller]
     pub fn angular_motion_x(&self) -> crate::schema::enums::JointMotion_t {
         crate::schema::expect_access(self.try_angular_motion_x(), "CGenericConstraint::m_nAngularMotionX")
     }
 
+    /// Reads `angular_motion_x`, returning an error for an invalid object or incompatible schema.
     pub fn try_angular_motion_x(&self) -> Result<crate::schema::enums::JointMotion_t, crate::ApiError> {
         let field = &fields::N_ANGULAR_MOTION_X;
         <crate::schema::enums::JointMotion_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `angular_motion_x` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_angular_motion_x` to handle errors.
     #[track_caller]
     pub fn set_angular_motion_x(&self, value: crate::schema::enums::JointMotion_t) {
         crate::schema::expect_access(self.try_set_angular_motion_x(value), "CGenericConstraint::m_nAngularMotionX");
     }
 
+    /// Writes `angular_motion_x` with network notification, returning access errors to the caller.
     pub fn try_set_angular_motion_x(&self, value: crate::schema::enums::JointMotion_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_ANGULAR_MOTION_X;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CGenericConstraint::m_nAngularMotionY`.
+    /// Accesses engine field `CGenericConstraint::m_nAngularMotionY` (`JointMotion_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_angular_motion_y` to handle errors.
     #[track_caller]
     pub fn angular_motion_y(&self) -> crate::schema::enums::JointMotion_t {
         crate::schema::expect_access(self.try_angular_motion_y(), "CGenericConstraint::m_nAngularMotionY")
     }
 
+    /// Reads `angular_motion_y`, returning an error for an invalid object or incompatible schema.
     pub fn try_angular_motion_y(&self) -> Result<crate::schema::enums::JointMotion_t, crate::ApiError> {
         let field = &fields::N_ANGULAR_MOTION_Y;
         <crate::schema::enums::JointMotion_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `angular_motion_y` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_angular_motion_y` to handle errors.
     #[track_caller]
     pub fn set_angular_motion_y(&self, value: crate::schema::enums::JointMotion_t) {
         crate::schema::expect_access(self.try_set_angular_motion_y(value), "CGenericConstraint::m_nAngularMotionY");
     }
 
+    /// Writes `angular_motion_y` with network notification, returning access errors to the caller.
     pub fn try_set_angular_motion_y(&self, value: crate::schema::enums::JointMotion_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_ANGULAR_MOTION_Y;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CGenericConstraint::m_nAngularMotionZ`.
+    /// Accesses engine field `CGenericConstraint::m_nAngularMotionZ` (`JointMotion_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_angular_motion_z` to handle errors.
     #[track_caller]
     pub fn angular_motion_z(&self) -> crate::schema::enums::JointMotion_t {
         crate::schema::expect_access(self.try_angular_motion_z(), "CGenericConstraint::m_nAngularMotionZ")
     }
 
+    /// Reads `angular_motion_z`, returning an error for an invalid object or incompatible schema.
     pub fn try_angular_motion_z(&self) -> Result<crate::schema::enums::JointMotion_t, crate::ApiError> {
         let field = &fields::N_ANGULAR_MOTION_Z;
         <crate::schema::enums::JointMotion_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `angular_motion_z` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_angular_motion_z` to handle errors.
     #[track_caller]
     pub fn set_angular_motion_z(&self, value: crate::schema::enums::JointMotion_t) {
         crate::schema::expect_access(self.try_set_angular_motion_z(value), "CGenericConstraint::m_nAngularMotionZ");
     }
 
+    /// Writes `angular_motion_z` with network notification, returning access errors to the caller.
     pub fn try_set_angular_motion_z(&self, value: crate::schema::enums::JointMotion_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_ANGULAR_MOTION_Z;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CGenericConstraint::m_flAngularFrequencyX`.
+    /// Accesses engine field `CGenericConstraint::m_flAngularFrequencyX` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_angular_frequency_x` to handle errors.
     #[track_caller]
     pub fn angular_frequency_x(&self) -> f32 {
         crate::schema::expect_access(self.try_angular_frequency_x(), "CGenericConstraint::m_flAngularFrequencyX")
     }
 
+    /// Reads `angular_frequency_x`, returning an error for an invalid object or incompatible schema.
     pub fn try_angular_frequency_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ANGULAR_FREQUENCY_X;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `angular_frequency_x` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_angular_frequency_x` to handle errors.
     #[track_caller]
     pub fn set_angular_frequency_x(&self, value: f32) {
         crate::schema::expect_access(self.try_set_angular_frequency_x(value), "CGenericConstraint::m_flAngularFrequencyX");
     }
 
+    /// Writes `angular_frequency_x` with network notification, returning access errors to the caller.
     pub fn try_set_angular_frequency_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ANGULAR_FREQUENCY_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flAngularFrequencyY`.
+    /// Accesses engine field `CGenericConstraint::m_flAngularFrequencyY` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_angular_frequency_y` to handle errors.
     #[track_caller]
     pub fn angular_frequency_y(&self) -> f32 {
         crate::schema::expect_access(self.try_angular_frequency_y(), "CGenericConstraint::m_flAngularFrequencyY")
     }
 
+    /// Reads `angular_frequency_y`, returning an error for an invalid object or incompatible schema.
     pub fn try_angular_frequency_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ANGULAR_FREQUENCY_Y;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `angular_frequency_y` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_angular_frequency_y` to handle errors.
     #[track_caller]
     pub fn set_angular_frequency_y(&self, value: f32) {
         crate::schema::expect_access(self.try_set_angular_frequency_y(value), "CGenericConstraint::m_flAngularFrequencyY");
     }
 
+    /// Writes `angular_frequency_y` with network notification, returning access errors to the caller.
     pub fn try_set_angular_frequency_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ANGULAR_FREQUENCY_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flAngularFrequencyZ`.
+    /// Accesses engine field `CGenericConstraint::m_flAngularFrequencyZ` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_angular_frequency_z` to handle errors.
     #[track_caller]
     pub fn angular_frequency_z(&self) -> f32 {
         crate::schema::expect_access(self.try_angular_frequency_z(), "CGenericConstraint::m_flAngularFrequencyZ")
     }
 
+    /// Reads `angular_frequency_z`, returning an error for an invalid object or incompatible schema.
     pub fn try_angular_frequency_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ANGULAR_FREQUENCY_Z;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `angular_frequency_z` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_angular_frequency_z` to handle errors.
     #[track_caller]
     pub fn set_angular_frequency_z(&self, value: f32) {
         crate::schema::expect_access(self.try_set_angular_frequency_z(value), "CGenericConstraint::m_flAngularFrequencyZ");
     }
 
+    /// Writes `angular_frequency_z` with network notification, returning access errors to the caller.
     pub fn try_set_angular_frequency_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ANGULAR_FREQUENCY_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flAngularDampingRatioX`.
+    /// Accesses engine field `CGenericConstraint::m_flAngularDampingRatioX` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_angular_damping_ratio_x` to handle errors.
     #[track_caller]
     pub fn angular_damping_ratio_x(&self) -> f32 {
         crate::schema::expect_access(self.try_angular_damping_ratio_x(), "CGenericConstraint::m_flAngularDampingRatioX")
     }
 
+    /// Reads `angular_damping_ratio_x`, returning an error for an invalid object or incompatible schema.
     pub fn try_angular_damping_ratio_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ANGULAR_DAMPING_RATIO_X;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `angular_damping_ratio_x` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_angular_damping_ratio_x` to handle errors.
     #[track_caller]
     pub fn set_angular_damping_ratio_x(&self, value: f32) {
         crate::schema::expect_access(self.try_set_angular_damping_ratio_x(value), "CGenericConstraint::m_flAngularDampingRatioX");
     }
 
+    /// Writes `angular_damping_ratio_x` with network notification, returning access errors to the caller.
     pub fn try_set_angular_damping_ratio_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ANGULAR_DAMPING_RATIO_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flAngularDampingRatioY`.
+    /// Accesses engine field `CGenericConstraint::m_flAngularDampingRatioY` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_angular_damping_ratio_y` to handle errors.
     #[track_caller]
     pub fn angular_damping_ratio_y(&self) -> f32 {
         crate::schema::expect_access(self.try_angular_damping_ratio_y(), "CGenericConstraint::m_flAngularDampingRatioY")
     }
 
+    /// Reads `angular_damping_ratio_y`, returning an error for an invalid object or incompatible schema.
     pub fn try_angular_damping_ratio_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ANGULAR_DAMPING_RATIO_Y;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `angular_damping_ratio_y` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_angular_damping_ratio_y` to handle errors.
     #[track_caller]
     pub fn set_angular_damping_ratio_y(&self, value: f32) {
         crate::schema::expect_access(self.try_set_angular_damping_ratio_y(value), "CGenericConstraint::m_flAngularDampingRatioY");
     }
 
+    /// Writes `angular_damping_ratio_y` with network notification, returning access errors to the caller.
     pub fn try_set_angular_damping_ratio_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ANGULAR_DAMPING_RATIO_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flAngularDampingRatioZ`.
+    /// Accesses engine field `CGenericConstraint::m_flAngularDampingRatioZ` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_angular_damping_ratio_z` to handle errors.
     #[track_caller]
     pub fn angular_damping_ratio_z(&self) -> f32 {
         crate::schema::expect_access(self.try_angular_damping_ratio_z(), "CGenericConstraint::m_flAngularDampingRatioZ")
     }
 
+    /// Reads `angular_damping_ratio_z`, returning an error for an invalid object or incompatible schema.
     pub fn try_angular_damping_ratio_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ANGULAR_DAMPING_RATIO_Z;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `angular_damping_ratio_z` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_angular_damping_ratio_z` to handle errors.
     #[track_caller]
     pub fn set_angular_damping_ratio_z(&self, value: f32) {
         crate::schema::expect_access(self.try_set_angular_damping_ratio_z(value), "CGenericConstraint::m_flAngularDampingRatioZ");
     }
 
+    /// Writes `angular_damping_ratio_z` with network notification, returning access errors to the caller.
     pub fn try_set_angular_damping_ratio_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ANGULAR_DAMPING_RATIO_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flMaxAngularImpulseX`.
+    /// Accesses engine field `CGenericConstraint::m_flMaxAngularImpulseX` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_angular_impulse_x` to handle errors.
     #[track_caller]
     pub fn max_angular_impulse_x(&self) -> f32 {
         crate::schema::expect_access(self.try_max_angular_impulse_x(), "CGenericConstraint::m_flMaxAngularImpulseX")
     }
 
+    /// Reads `max_angular_impulse_x`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_angular_impulse_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_ANGULAR_IMPULSE_X;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `max_angular_impulse_x` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_angular_impulse_x` to handle errors.
     #[track_caller]
     pub fn set_max_angular_impulse_x(&self, value: f32) {
         crate::schema::expect_access(self.try_set_max_angular_impulse_x(value), "CGenericConstraint::m_flMaxAngularImpulseX");
     }
 
+    /// Writes `max_angular_impulse_x` with network notification, returning access errors to the caller.
     pub fn try_set_max_angular_impulse_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_ANGULAR_IMPULSE_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flMaxAngularImpulseY`.
+    /// Accesses engine field `CGenericConstraint::m_flMaxAngularImpulseY` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_angular_impulse_y` to handle errors.
     #[track_caller]
     pub fn max_angular_impulse_y(&self) -> f32 {
         crate::schema::expect_access(self.try_max_angular_impulse_y(), "CGenericConstraint::m_flMaxAngularImpulseY")
     }
 
+    /// Reads `max_angular_impulse_y`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_angular_impulse_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_ANGULAR_IMPULSE_Y;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `max_angular_impulse_y` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_angular_impulse_y` to handle errors.
     #[track_caller]
     pub fn set_max_angular_impulse_y(&self, value: f32) {
         crate::schema::expect_access(self.try_set_max_angular_impulse_y(value), "CGenericConstraint::m_flMaxAngularImpulseY");
     }
 
+    /// Writes `max_angular_impulse_y` with network notification, returning access errors to the caller.
     pub fn try_set_max_angular_impulse_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_ANGULAR_IMPULSE_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_flMaxAngularImpulseZ`.
+    /// Accesses engine field `CGenericConstraint::m_flMaxAngularImpulseZ` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_angular_impulse_z` to handle errors.
     #[track_caller]
     pub fn max_angular_impulse_z(&self) -> f32 {
         crate::schema::expect_access(self.try_max_angular_impulse_z(), "CGenericConstraint::m_flMaxAngularImpulseZ")
     }
 
+    /// Reads `max_angular_impulse_z`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_angular_impulse_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_ANGULAR_IMPULSE_Z;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `max_angular_impulse_z` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_angular_impulse_z` to handle errors.
     #[track_caller]
     pub fn set_max_angular_impulse_z(&self, value: f32) {
         crate::schema::expect_access(self.try_set_max_angular_impulse_z(value), "CGenericConstraint::m_flMaxAngularImpulseZ");
     }
 
+    /// Writes `max_angular_impulse_z` with network notification, returning access errors to the caller.
     pub fn try_set_max_angular_impulse_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_ANGULAR_IMPULSE_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGenericConstraint::m_NotifyForceReachedX`.
+    /// Accesses engine field `CGenericConstraint::m_NotifyForceReachedX` (`CEntityIOOutput`).
     pub fn notify_force_reached_x(&self) -> super::CEntityIOOutput {
         let field = &fields::NOTIFY_FORCE_REACHED_X;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CGenericConstraint::m_NotifyForceReachedY`.
+    /// Accesses engine field `CGenericConstraint::m_NotifyForceReachedY` (`CEntityIOOutput`).
     pub fn notify_force_reached_y(&self) -> super::CEntityIOOutput {
         let field = &fields::NOTIFY_FORCE_REACHED_Y;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CGenericConstraint::m_NotifyForceReachedZ`.
+    /// Accesses engine field `CGenericConstraint::m_NotifyForceReachedZ` (`CEntityIOOutput`).
     pub fn notify_force_reached_z(&self) -> super::CEntityIOOutput {
         let field = &fields::NOTIFY_FORCE_REACHED_Z;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CPhysConstraint` base class.
     pub fn parent(&self) -> super::CPhysConstraint {
         self.0.clone()
     }

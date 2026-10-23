@@ -2,6 +2,32 @@
 use super::super::classes::CPointVelocitySensor as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPointVelocitySensor`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPointEntity`](crate::schema::wrappers::CPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPointVelocitySensor)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hTargetEntity` | `CHandle< CBaseEntity >` | [`target_entity()`](Self::target_entity) → `wrappers::CBaseEntity` | [`set_target_entity(i32)`](Self::set_target_entity) (full handle) |
+/// | `m_vecAxis` | `Vector` | [`axis()`](Self::axis) → `Vector` | [`set_axis()`](Self::set_axis) |
+/// | `m_bEnabled` | `bool` | [`enabled()`](Self::enabled) → `bool` | [`set_enabled()`](Self::set_enabled) |
+/// | `m_fPrevVelocity` | `float32` | [`prev_velocity()`](Self::prev_velocity) → `f32` | [`set_prev_velocity()`](Self::set_prev_velocity) |
+/// | `m_flAvgInterval` | `float32` | [`avg_interval()`](Self::avg_interval) → `f32` | [`set_avg_interval()`](Self::set_avg_interval) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPointVelocitySensor(pub(crate) super::CPointEntity);
 
@@ -15,123 +41,160 @@ impl CPointVelocitySensor {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPointVelocitySensor")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPointVelocitySensor::m_hTargetEntity`.
+    /// Accesses engine field `CPointVelocitySensor::m_hTargetEntity` (`CHandle< CBaseEntity >`).
     pub fn target_entity(&self) -> super::CBaseEntity {
         let field = &fields::H_TARGET_ENTITY;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `target_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target_entity` to handle errors.
     #[track_caller]
     pub fn set_target_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_target_entity(value), "CPointVelocitySensor::m_hTargetEntity");
     }
 
+    /// Writes `target_entity` with network notification, returning access errors to the caller.
     pub fn try_set_target_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TARGET_ENTITY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPointVelocitySensor::m_vecAxis`.
+    /// Accesses engine field `CPointVelocitySensor::m_vecAxis` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_axis` to handle errors.
     #[track_caller]
     pub fn axis(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_axis(), "CPointVelocitySensor::m_vecAxis")
     }
 
+    /// Reads `axis`, returning an error for an invalid object or incompatible schema.
     pub fn try_axis(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_AXIS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `axis` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_axis` to handle errors.
     #[track_caller]
     pub fn set_axis(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_axis(value), "CPointVelocitySensor::m_vecAxis");
     }
 
+    /// Writes `axis` with network notification, returning access errors to the caller.
     pub fn try_set_axis(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_AXIS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPointVelocitySensor::m_bEnabled`.
+    /// Accesses engine field `CPointVelocitySensor::m_bEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enabled` to handle errors.
     #[track_caller]
     pub fn enabled(&self) -> bool {
         crate::schema::expect_access(self.try_enabled(), "CPointVelocitySensor::m_bEnabled")
     }
 
+    /// Reads `enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enabled` to handle errors.
     #[track_caller]
     pub fn set_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enabled(value), "CPointVelocitySensor::m_bEnabled");
     }
 
+    /// Writes `enabled` with network notification, returning access errors to the caller.
     pub fn try_set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointVelocitySensor::m_fPrevVelocity`.
+    /// Accesses engine field `CPointVelocitySensor::m_fPrevVelocity` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_prev_velocity` to handle errors.
     #[track_caller]
     pub fn prev_velocity(&self) -> f32 {
         crate::schema::expect_access(self.try_prev_velocity(), "CPointVelocitySensor::m_fPrevVelocity")
     }
 
+    /// Reads `prev_velocity`, returning an error for an invalid object or incompatible schema.
     pub fn try_prev_velocity(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_PREV_VELOCITY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `prev_velocity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_prev_velocity` to handle errors.
     #[track_caller]
     pub fn set_prev_velocity(&self, value: f32) {
         crate::schema::expect_access(self.try_set_prev_velocity(value), "CPointVelocitySensor::m_fPrevVelocity");
     }
 
+    /// Writes `prev_velocity` with network notification, returning access errors to the caller.
     pub fn try_set_prev_velocity(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_PREV_VELOCITY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointVelocitySensor::m_flAvgInterval`.
+    /// Accesses engine field `CPointVelocitySensor::m_flAvgInterval` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_avg_interval` to handle errors.
     #[track_caller]
     pub fn avg_interval(&self) -> f32 {
         crate::schema::expect_access(self.try_avg_interval(), "CPointVelocitySensor::m_flAvgInterval")
     }
 
+    /// Reads `avg_interval`, returning an error for an invalid object or incompatible schema.
     pub fn try_avg_interval(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_AVG_INTERVAL;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `avg_interval` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_avg_interval` to handle errors.
     #[track_caller]
     pub fn set_avg_interval(&self, value: f32) {
         crate::schema::expect_access(self.try_set_avg_interval(value), "CPointVelocitySensor::m_flAvgInterval");
     }
 
+    /// Writes `avg_interval` with network notification, returning access errors to the caller.
     pub fn try_set_avg_interval(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_AVG_INTERVAL;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CPointEntity` base class.
     pub fn parent(&self) -> super::CPointEntity {
         self.0.clone()
     }

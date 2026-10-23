@@ -2,6 +2,30 @@
 use super::super::classes::CCommentaryAuto as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCommentaryAuto`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCommentaryAuto)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_OnCommentaryNewGame` | `CEntityIOOutput` | [`on_commentary_new_game()`](Self::on_commentary_new_game) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnCommentaryMidGame` | `CEntityIOOutput` | [`on_commentary_mid_game()`](Self::on_commentary_mid_game) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnCommentaryMultiplayerSpawn` | `CEntityIOOutput` | [`on_commentary_multiplayer_spawn()`](Self::on_commentary_multiplayer_spawn) → `wrappers::CEntityIOOutput` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCommentaryAuto(pub(crate) super::CBaseEntity);
 
@@ -15,41 +39,46 @@ impl CCommentaryAuto {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCommentaryAuto")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CCommentaryAuto::m_OnCommentaryNewGame`.
+    /// Accesses engine field `CCommentaryAuto::m_OnCommentaryNewGame` (`CEntityIOOutput`).
     pub fn on_commentary_new_game(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_COMMENTARY_NEW_GAME;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCommentaryAuto::m_OnCommentaryMidGame`.
+    /// Accesses engine field `CCommentaryAuto::m_OnCommentaryMidGame` (`CEntityIOOutput`).
     pub fn on_commentary_mid_game(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_COMMENTARY_MID_GAME;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCommentaryAuto::m_OnCommentaryMultiplayerSpawn`.
+    /// Accesses engine field `CCommentaryAuto::m_OnCommentaryMultiplayerSpawn` (`CEntityIOOutput`).
     pub fn on_commentary_multiplayer_spawn(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_COMMENTARY_MULTIPLAYER_SPAWN;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

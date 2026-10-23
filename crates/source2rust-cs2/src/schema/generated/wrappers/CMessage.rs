@@ -2,6 +2,33 @@
 use super::super::classes::CMessage as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CMessage`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPointEntity`](crate::schema::wrappers::CPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CMessage)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iszMessage` | `CUtlSymbolLarge` | [`message()`](Self::message) → `String` | [`set_message()`](Self::set_message) |
+/// | `m_MessageVolume` | `float32` | [`message_volume()`](Self::message_volume) → `f32` | [`set_message_volume()`](Self::set_message_volume) |
+/// | `m_MessageAttenuation` | `int32` | [`message_attenuation()`](Self::message_attenuation) → `i32` | [`set_message_attenuation()`](Self::set_message_attenuation) |
+/// | `m_Radius` | `float32` | [`radius()`](Self::radius) → `f32` | [`set_radius()`](Self::set_radius) |
+/// | `m_sNoise` | `CGameSoundEventName` | [`s_noise()`](Self::s_noise) → `String` | [`set_s_noise()`](Self::set_s_noise) |
+/// | `m_OnShowMessage` | `CEntityIOOutput` | [`on_show_message()`](Self::on_show_message) → `wrappers::CEntityIOOutput` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CMessage(pub(crate) super::CPointEntity);
 
@@ -15,134 +42,174 @@ impl CMessage {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CMessage")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CMessage::m_iszMessage`.
+    /// Accesses engine field `CMessage::m_iszMessage` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_message` to handle errors.
     #[track_caller]
     pub fn message(&self) -> String {
         crate::schema::expect_access(self.try_message(), "CMessage::m_iszMessage")
     }
 
+    /// Reads `message`, returning an error for an invalid object or incompatible schema.
     pub fn try_message(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_MESSAGE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `message` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_message` to handle errors.
     #[track_caller]
     pub fn set_message(&self, value: &str) {
         crate::schema::expect_access(self.try_set_message(value), "CMessage::m_iszMessage");
     }
 
+    /// Writes `message` with network notification, returning access errors to the caller.
     pub fn try_set_message(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_MESSAGE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CMessage::m_MessageVolume`.
+    /// Accesses engine field `CMessage::m_MessageVolume` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_message_volume` to handle errors.
     #[track_caller]
     pub fn message_volume(&self) -> f32 {
         crate::schema::expect_access(self.try_message_volume(), "CMessage::m_MessageVolume")
     }
 
+    /// Reads `message_volume`, returning an error for an invalid object or incompatible schema.
     pub fn try_message_volume(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::MESSAGE_VOLUME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `message_volume` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_message_volume` to handle errors.
     #[track_caller]
     pub fn set_message_volume(&self, value: f32) {
         crate::schema::expect_access(self.try_set_message_volume(value), "CMessage::m_MessageVolume");
     }
 
+    /// Writes `message_volume` with network notification, returning access errors to the caller.
     pub fn try_set_message_volume(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::MESSAGE_VOLUME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CMessage::m_MessageAttenuation`.
+    /// Accesses engine field `CMessage::m_MessageAttenuation` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_message_attenuation` to handle errors.
     #[track_caller]
     pub fn message_attenuation(&self) -> i32 {
         crate::schema::expect_access(self.try_message_attenuation(), "CMessage::m_MessageAttenuation")
     }
 
+    /// Reads `message_attenuation`, returning an error for an invalid object or incompatible schema.
     pub fn try_message_attenuation(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::MESSAGE_ATTENUATION;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `message_attenuation` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_message_attenuation` to handle errors.
     #[track_caller]
     pub fn set_message_attenuation(&self, value: i32) {
         crate::schema::expect_access(self.try_set_message_attenuation(value), "CMessage::m_MessageAttenuation");
     }
 
+    /// Writes `message_attenuation` with network notification, returning access errors to the caller.
     pub fn try_set_message_attenuation(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::MESSAGE_ATTENUATION;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CMessage::m_Radius`.
+    /// Accesses engine field `CMessage::m_Radius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_radius` to handle errors.
     #[track_caller]
     pub fn radius(&self) -> f32 {
         crate::schema::expect_access(self.try_radius(), "CMessage::m_Radius")
     }
 
+    /// Reads `radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_radius` to handle errors.
     #[track_caller]
     pub fn set_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_radius(value), "CMessage::m_Radius");
     }
 
+    /// Writes `radius` with network notification, returning access errors to the caller.
     pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CMessage::m_sNoise`.
+    /// Accesses engine field `CMessage::m_sNoise` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_noise` to handle errors.
     #[track_caller]
     pub fn s_noise(&self) -> String {
         crate::schema::expect_access(self.try_s_noise(), "CMessage::m_sNoise")
     }
 
+    /// Reads `s_noise`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_noise(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_NOISE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_noise` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_noise` to handle errors.
     #[track_caller]
     pub fn set_s_noise(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_noise(value), "CMessage::m_sNoise");
     }
 
+    /// Writes `s_noise` with network notification, returning access errors to the caller.
     pub fn try_set_s_noise(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_NOISE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CMessage::m_OnShowMessage`.
+    /// Accesses engine field `CMessage::m_OnShowMessage` (`CEntityIOOutput`).
     pub fn on_show_message(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_SHOW_MESSAGE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CPointEntity` base class.
     pub fn parent(&self) -> super::CPointEntity {
         self.0.clone()
     }

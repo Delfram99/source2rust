@@ -2,6 +2,8 @@
 //! The compiled layout and its assets must exist on clients: in a mounted map/addon,
 //! or as local Panorama files while testing. The API does not send layout files.
 //!
+//! # Example
+//!
 //! ```no_run
 //! use source2rust_cs2::prelude::*;
 //!
@@ -38,6 +40,7 @@ pub fn create(layout: &str, target_name: Option<&str>) -> Option<CCSCustomHudLay
 }
 
 impl CCSCustomHudLayout {
+    /// Toggles a CSS class on the named panel for the layout's recipients.
     #[track_caller]
     pub fn set_has_class(&self, panel: &str, class: &str, enabled: bool) {
         expect_api(
@@ -46,6 +49,7 @@ impl CCSCustomHudLayout {
         );
     }
 
+    /// Toggles a panel CSS class only for the selected player.
     #[track_caller]
     pub fn set_has_class_for_player(&self, player: &CCSPlayerController, panel: &str, class: &str, enabled: bool) {
         expect_api(
@@ -54,6 +58,7 @@ impl CCSCustomHudLayout {
         );
     }
 
+    /// Sets a Panorama dialog variable for the layout's recipients.
     #[track_caller]
     pub fn set_dialog_variable_string(&self, panel: &str, variable: &str, value: &str) {
         expect_api(
@@ -62,6 +67,7 @@ impl CCSCustomHudLayout {
         );
     }
 
+    /// Sets a Panorama dialog variable only for the selected player.
     #[track_caller]
     pub fn set_dialog_variable_string_for_player(&self, player: &CCSPlayerController, panel: &str, variable: &str, value: &str) {
         expect_api(
@@ -70,6 +76,7 @@ impl CCSCustomHudLayout {
         );
     }
 
+    /// Enables or releases input capture for the layout's recipients. Release it when hiding the UI.
     #[track_caller]
     pub fn set_input_capture_enabled(&self, enabled: bool) {
         expect_api(
@@ -78,6 +85,7 @@ impl CCSCustomHudLayout {
         );
     }
 
+    /// Enables or releases this layout's input capture for one player.
     #[track_caller]
     pub fn set_input_capture_enabled_for_player(&self, player: &CCSPlayerController, enabled: bool) {
         expect_api(
@@ -86,6 +94,7 @@ impl CCSCustomHudLayout {
         );
     }
 
+    /// Reads the layout's shared input-capture state.
     #[track_caller]
     pub fn is_input_capture_enabled(&self) -> bool {
         expect_api(
@@ -94,6 +103,7 @@ impl CCSCustomHudLayout {
         )
     }
 
+    /// Reads the layout's input-capture state for one player.
     #[track_caller]
     pub fn is_input_capture_enabled_for_player(&self, player: &CCSPlayerController) -> bool {
         expect_api(

@@ -2,6 +2,29 @@
 use super::super::classes::CLogicCompare as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CLogicCompare`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CLogicCompare)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flInValue` | `float32` | [`in_value()`](Self::in_value) → `f32` | [`set_in_value()`](Self::set_in_value) |
+/// | `m_flCompareValue` | `float32` | [`compare_value()`](Self::compare_value) → `f32` | [`set_compare_value()`](Self::set_compare_value) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CLogicCompare(pub(crate) super::CLogicalEntity);
 
@@ -15,65 +38,84 @@ impl CLogicCompare {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CLogicCompare")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CLogicCompare::m_flInValue`.
+    /// Accesses engine field `CLogicCompare::m_flInValue` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_in_value` to handle errors.
     #[track_caller]
     pub fn in_value(&self) -> f32 {
         crate::schema::expect_access(self.try_in_value(), "CLogicCompare::m_flInValue")
     }
 
+    /// Reads `in_value`, returning an error for an invalid object or incompatible schema.
     pub fn try_in_value(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_IN_VALUE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `in_value` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_in_value` to handle errors.
     #[track_caller]
     pub fn set_in_value(&self, value: f32) {
         crate::schema::expect_access(self.try_set_in_value(value), "CLogicCompare::m_flInValue");
     }
 
+    /// Writes `in_value` with network notification, returning access errors to the caller.
     pub fn try_set_in_value(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_IN_VALUE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLogicCompare::m_flCompareValue`.
+    /// Accesses engine field `CLogicCompare::m_flCompareValue` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_compare_value` to handle errors.
     #[track_caller]
     pub fn compare_value(&self) -> f32 {
         crate::schema::expect_access(self.try_compare_value(), "CLogicCompare::m_flCompareValue")
     }
 
+    /// Reads `compare_value`, returning an error for an invalid object or incompatible schema.
     pub fn try_compare_value(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_COMPARE_VALUE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `compare_value` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_compare_value` to handle errors.
     #[track_caller]
     pub fn set_compare_value(&self, value: f32) {
         crate::schema::expect_access(self.try_set_compare_value(value), "CLogicCompare::m_flCompareValue");
     }
 
+    /// Writes `compare_value` with network notification, returning access errors to the caller.
     pub fn try_set_compare_value(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_COMPARE_VALUE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

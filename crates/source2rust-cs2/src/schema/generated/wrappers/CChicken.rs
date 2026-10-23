@@ -2,6 +2,52 @@
 use super::super::classes::CChicken as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CChicken`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CDynamicProp`](crate::schema::wrappers::CDynamicProp). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CChicken)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_AttributeManager` | `CAttributeContainer` | [`attribute_manager()`](Self::attribute_manager) → `wrappers::CAttributeContainer` | Through the returned object |
+/// | `m_updateTimer` | `CountdownTimer` | [`update_timer()`](Self::update_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_stuckAnchor` | `Vector` | [`stuck_anchor()`](Self::stuck_anchor) → `Vector` | [`set_stuck_anchor()`](Self::set_stuck_anchor) |
+/// | `m_collisionStuckTimer` | `CountdownTimer` | [`collision_stuck_timer()`](Self::collision_stuck_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_isOnGround` | `bool` | [`is_on_ground()`](Self::is_on_ground) → `bool` | [`set_is_on_ground()`](Self::set_is_on_ground) |
+/// | `m_vFallVelocity` | `Vector` | [`fall_velocity()`](Self::fall_velocity) → `Vector` | [`set_fall_velocity()`](Self::set_fall_velocity) |
+/// | `m_desiredActivity` | `EChickenActivity` | [`desired_activity()`](Self::desired_activity) → `enums::EChickenActivity` | [`set_desired_activity()`](Self::set_desired_activity) |
+/// | `m_currentActivity` | `EChickenActivity` | [`current_activity()`](Self::current_activity) → `enums::EChickenActivity` | [`set_current_activity()`](Self::set_current_activity) |
+/// | `m_activityTimer` | `CountdownTimer` | [`activity_timer()`](Self::activity_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_turnRate` | `float32` | [`turn_rate()`](Self::turn_rate) → `f32` | [`set_turn_rate()`](Self::set_turn_rate) |
+/// | `m_fleeFrom` | `CHandle< CBaseEntity >` | [`flee_from()`](Self::flee_from) → `wrappers::CBaseEntity` | [`set_flee_from(i32)`](Self::set_flee_from) (full handle) |
+/// | `m_moveRateThrottleTimer` | `CountdownTimer` | [`move_rate_throttle_timer()`](Self::move_rate_throttle_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_startleTimer` | `CountdownTimer` | [`startle_timer()`](Self::startle_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_vocalizeTimer` | `CountdownTimer` | [`vocalize_timer()`](Self::vocalize_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_leader` | `CHandle< CCSPlayerPawn >` | [`leader()`](Self::leader) → `wrappers::CCSPlayerPawn` | [`set_leader(i32)`](Self::set_leader) (full handle) |
+/// | `m_owner` | `CHandle< CCSPlayerController >` | [`owner()`](Self::owner) → `wrappers::CCSPlayerController` | [`set_owner(i32)`](Self::set_owner) (full handle) |
+/// | `m_reuseTimer` | `CountdownTimer` | [`reuse_timer()`](Self::reuse_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_jumpTimer` | `CountdownTimer` | [`jump_timer()`](Self::jump_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_flLastJumpTime` | `float32` | [`last_jump_time()`](Self::last_jump_time) → `f32` | [`set_last_jump_time()`](Self::set_last_jump_time) |
+/// | `m_repathTimer` | `CountdownTimer` | [`repath_timer()`](Self::repath_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_vecPathGoal` | `Vector` | [`path_goal()`](Self::path_goal) → `Vector` | [`set_path_goal()`](Self::set_path_goal) |
+/// | `m_flActiveFollowStartTime` | `float32` | [`active_follow_start_time()`](Self::active_follow_start_time) → `f32` | [`set_active_follow_start_time()`](Self::set_active_follow_start_time) |
+/// | `m_followMinuteTimer` | `CountdownTimer` | [`follow_minute_timer()`](Self::follow_minute_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_BlockDirectionTimer` | `CountdownTimer` | [`block_direction_timer()`](Self::block_direction_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_bSpawnDyingParticles` | `bool` | [`spawn_dying_particles()`](Self::spawn_dying_particles) → `bool` | [`set_spawn_dying_particles()`](Self::set_spawn_dying_particles) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CChicken(pub(crate) super::CDynamicProp);
 
@@ -15,353 +61,440 @@ impl CChicken {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CChicken")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CChicken::m_AttributeManager`.
+    /// Accesses engine field `CChicken::m_AttributeManager` (`CAttributeContainer`).
     pub fn attribute_manager(&self) -> super::CAttributeContainer {
         let field = &fields::ATTRIBUTE_MANAGER;
         super::CAttributeContainer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CChicken::m_updateTimer`.
+    /// Accesses engine field `CChicken::m_updateTimer` (`CountdownTimer`).
     pub fn update_timer(&self) -> super::CountdownTimer {
         let field = &fields::UPDATE_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CChicken::m_stuckAnchor`.
+    /// Accesses engine field `CChicken::m_stuckAnchor` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_stuck_anchor` to handle errors.
     #[track_caller]
     pub fn stuck_anchor(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_stuck_anchor(), "CChicken::m_stuckAnchor")
     }
 
+    /// Reads `stuck_anchor`, returning an error for an invalid object or incompatible schema.
     pub fn try_stuck_anchor(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::STUCK_ANCHOR;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `stuck_anchor` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_stuck_anchor` to handle errors.
     #[track_caller]
     pub fn set_stuck_anchor(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_stuck_anchor(value), "CChicken::m_stuckAnchor");
     }
 
+    /// Writes `stuck_anchor` with network notification, returning access errors to the caller.
     pub fn try_set_stuck_anchor(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::STUCK_ANCHOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CChicken::m_collisionStuckTimer`.
+    /// Accesses engine field `CChicken::m_collisionStuckTimer` (`CountdownTimer`).
     pub fn collision_stuck_timer(&self) -> super::CountdownTimer {
         let field = &fields::COLLISION_STUCK_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CChicken::m_isOnGround`.
+    /// Accesses engine field `CChicken::m_isOnGround` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_on_ground` to handle errors.
     #[track_caller]
     pub fn is_on_ground(&self) -> bool {
         crate::schema::expect_access(self.try_is_on_ground(), "CChicken::m_isOnGround")
     }
 
+    /// Reads `is_on_ground`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_on_ground(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_ON_GROUND;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_on_ground` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_on_ground` to handle errors.
     #[track_caller]
     pub fn set_is_on_ground(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_on_ground(value), "CChicken::m_isOnGround");
     }
 
+    /// Writes `is_on_ground` with network notification, returning access errors to the caller.
     pub fn try_set_is_on_ground(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_ON_GROUND;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CChicken::m_vFallVelocity`.
+    /// Accesses engine field `CChicken::m_vFallVelocity` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fall_velocity` to handle errors.
     #[track_caller]
     pub fn fall_velocity(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_fall_velocity(), "CChicken::m_vFallVelocity")
     }
 
+    /// Reads `fall_velocity`, returning an error for an invalid object or incompatible schema.
     pub fn try_fall_velocity(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_FALL_VELOCITY;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `fall_velocity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fall_velocity` to handle errors.
     #[track_caller]
     pub fn set_fall_velocity(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_fall_velocity(value), "CChicken::m_vFallVelocity");
     }
 
+    /// Writes `fall_velocity` with network notification, returning access errors to the caller.
     pub fn try_set_fall_velocity(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_FALL_VELOCITY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CChicken::m_desiredActivity`.
+    /// Accesses engine field `CChicken::m_desiredActivity` (`EChickenActivity`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_desired_activity` to handle errors.
     #[track_caller]
     pub fn desired_activity(&self) -> crate::schema::enums::EChickenActivity {
         crate::schema::expect_access(self.try_desired_activity(), "CChicken::m_desiredActivity")
     }
 
+    /// Reads `desired_activity`, returning an error for an invalid object or incompatible schema.
     pub fn try_desired_activity(&self) -> Result<crate::schema::enums::EChickenActivity, crate::ApiError> {
         let field = &fields::DESIRED_ACTIVITY;
         <crate::schema::enums::EChickenActivity as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `desired_activity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_desired_activity` to handle errors.
     #[track_caller]
     pub fn set_desired_activity(&self, value: crate::schema::enums::EChickenActivity) {
         crate::schema::expect_access(self.try_set_desired_activity(value), "CChicken::m_desiredActivity");
     }
 
+    /// Writes `desired_activity` with network notification, returning access errors to the caller.
     pub fn try_set_desired_activity(&self, value: crate::schema::enums::EChickenActivity) -> Result<(), crate::ApiError> {
         let field = &fields::DESIRED_ACTIVITY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CChicken::m_currentActivity`.
+    /// Accesses engine field `CChicken::m_currentActivity` (`EChickenActivity`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_current_activity` to handle errors.
     #[track_caller]
     pub fn current_activity(&self) -> crate::schema::enums::EChickenActivity {
         crate::schema::expect_access(self.try_current_activity(), "CChicken::m_currentActivity")
     }
 
+    /// Reads `current_activity`, returning an error for an invalid object or incompatible schema.
     pub fn try_current_activity(&self) -> Result<crate::schema::enums::EChickenActivity, crate::ApiError> {
         let field = &fields::CURRENT_ACTIVITY;
         <crate::schema::enums::EChickenActivity as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `current_activity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_current_activity` to handle errors.
     #[track_caller]
     pub fn set_current_activity(&self, value: crate::schema::enums::EChickenActivity) {
         crate::schema::expect_access(self.try_set_current_activity(value), "CChicken::m_currentActivity");
     }
 
+    /// Writes `current_activity` with network notification, returning access errors to the caller.
     pub fn try_set_current_activity(&self, value: crate::schema::enums::EChickenActivity) -> Result<(), crate::ApiError> {
         let field = &fields::CURRENT_ACTIVITY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CChicken::m_activityTimer`.
+    /// Accesses engine field `CChicken::m_activityTimer` (`CountdownTimer`).
     pub fn activity_timer(&self) -> super::CountdownTimer {
         let field = &fields::ACTIVITY_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CChicken::m_turnRate`.
+    /// Accesses engine field `CChicken::m_turnRate` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_turn_rate` to handle errors.
     #[track_caller]
     pub fn turn_rate(&self) -> f32 {
         crate::schema::expect_access(self.try_turn_rate(), "CChicken::m_turnRate")
     }
 
+    /// Reads `turn_rate`, returning an error for an invalid object or incompatible schema.
     pub fn try_turn_rate(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::TURN_RATE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `turn_rate` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_turn_rate` to handle errors.
     #[track_caller]
     pub fn set_turn_rate(&self, value: f32) {
         crate::schema::expect_access(self.try_set_turn_rate(value), "CChicken::m_turnRate");
     }
 
+    /// Writes `turn_rate` with network notification, returning access errors to the caller.
     pub fn try_set_turn_rate(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::TURN_RATE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CChicken::m_fleeFrom`.
+    /// Accesses engine field `CChicken::m_fleeFrom` (`CHandle< CBaseEntity >`).
     pub fn flee_from(&self) -> super::CBaseEntity {
         let field = &fields::FLEE_FROM;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `flee_from` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_flee_from` to handle errors.
     #[track_caller]
     pub fn set_flee_from(&self, value: i32) {
         crate::schema::expect_access(self.try_set_flee_from(value), "CChicken::m_fleeFrom");
     }
 
+    /// Writes `flee_from` with network notification, returning access errors to the caller.
     pub fn try_set_flee_from(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::FLEE_FROM;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CChicken::m_moveRateThrottleTimer`.
+    /// Accesses engine field `CChicken::m_moveRateThrottleTimer` (`CountdownTimer`).
     pub fn move_rate_throttle_timer(&self) -> super::CountdownTimer {
         let field = &fields::MOVE_RATE_THROTTLE_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CChicken::m_startleTimer`.
+    /// Accesses engine field `CChicken::m_startleTimer` (`CountdownTimer`).
     pub fn startle_timer(&self) -> super::CountdownTimer {
         let field = &fields::STARTLE_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CChicken::m_vocalizeTimer`.
+    /// Accesses engine field `CChicken::m_vocalizeTimer` (`CountdownTimer`).
     pub fn vocalize_timer(&self) -> super::CountdownTimer {
         let field = &fields::VOCALIZE_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CChicken::m_leader`.
+    /// Accesses engine field `CChicken::m_leader` (`CHandle< CCSPlayerPawn >`).
     pub fn leader(&self) -> super::CCSPlayerPawn {
         let field = &fields::LEADER;
         super::CCSPlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `leader` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_leader` to handle errors.
     #[track_caller]
     pub fn set_leader(&self, value: i32) {
         crate::schema::expect_access(self.try_set_leader(value), "CChicken::m_leader");
     }
 
+    /// Writes `leader` with network notification, returning access errors to the caller.
     pub fn try_set_leader(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::LEADER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CChicken::m_owner`.
+    /// Accesses engine field `CChicken::m_owner` (`CHandle< CCSPlayerController >`).
     pub fn owner(&self) -> super::CCSPlayerController {
         let field = &fields::OWNER;
         super::CCSPlayerController::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `owner` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_owner` to handle errors.
     #[track_caller]
     pub fn set_owner(&self, value: i32) {
         crate::schema::expect_access(self.try_set_owner(value), "CChicken::m_owner");
     }
 
+    /// Writes `owner` with network notification, returning access errors to the caller.
     pub fn try_set_owner(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::OWNER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CChicken::m_reuseTimer`.
+    /// Accesses engine field `CChicken::m_reuseTimer` (`CountdownTimer`).
     pub fn reuse_timer(&self) -> super::CountdownTimer {
         let field = &fields::REUSE_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CChicken::m_jumpTimer`.
+    /// Accesses engine field `CChicken::m_jumpTimer` (`CountdownTimer`).
     pub fn jump_timer(&self) -> super::CountdownTimer {
         let field = &fields::JUMP_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CChicken::m_flLastJumpTime`.
+    /// Accesses engine field `CChicken::m_flLastJumpTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_jump_time` to handle errors.
     #[track_caller]
     pub fn last_jump_time(&self) -> f32 {
         crate::schema::expect_access(self.try_last_jump_time(), "CChicken::m_flLastJumpTime")
     }
 
+    /// Reads `last_jump_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_jump_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_JUMP_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_jump_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_jump_time` to handle errors.
     #[track_caller]
     pub fn set_last_jump_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_jump_time(value), "CChicken::m_flLastJumpTime");
     }
 
+    /// Writes `last_jump_time` with network notification, returning access errors to the caller.
     pub fn try_set_last_jump_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_JUMP_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CChicken::m_repathTimer`.
+    /// Accesses engine field `CChicken::m_repathTimer` (`CountdownTimer`).
     pub fn repath_timer(&self) -> super::CountdownTimer {
         let field = &fields::REPATH_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CChicken::m_vecPathGoal`.
+    /// Accesses engine field `CChicken::m_vecPathGoal` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_path_goal` to handle errors.
     #[track_caller]
     pub fn path_goal(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_path_goal(), "CChicken::m_vecPathGoal")
     }
 
+    /// Reads `path_goal`, returning an error for an invalid object or incompatible schema.
     pub fn try_path_goal(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_PATH_GOAL;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `path_goal` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_path_goal` to handle errors.
     #[track_caller]
     pub fn set_path_goal(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_path_goal(value), "CChicken::m_vecPathGoal");
     }
 
+    /// Writes `path_goal` with network notification, returning access errors to the caller.
     pub fn try_set_path_goal(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_PATH_GOAL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CChicken::m_flActiveFollowStartTime`.
+    /// Accesses engine field `CChicken::m_flActiveFollowStartTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_active_follow_start_time` to handle errors.
     #[track_caller]
     pub fn active_follow_start_time(&self) -> f32 {
         crate::schema::expect_access(self.try_active_follow_start_time(), "CChicken::m_flActiveFollowStartTime")
     }
 
+    /// Reads `active_follow_start_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_active_follow_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ACTIVE_FOLLOW_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `active_follow_start_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_active_follow_start_time` to handle errors.
     #[track_caller]
     pub fn set_active_follow_start_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_active_follow_start_time(value), "CChicken::m_flActiveFollowStartTime");
     }
 
+    /// Writes `active_follow_start_time` with network notification, returning access errors to the caller.
     pub fn try_set_active_follow_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ACTIVE_FOLLOW_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CChicken::m_followMinuteTimer`.
+    /// Accesses engine field `CChicken::m_followMinuteTimer` (`CountdownTimer`).
     pub fn follow_minute_timer(&self) -> super::CountdownTimer {
         let field = &fields::FOLLOW_MINUTE_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CChicken::m_BlockDirectionTimer`.
+    /// Accesses engine field `CChicken::m_BlockDirectionTimer` (`CountdownTimer`).
     pub fn block_direction_timer(&self) -> super::CountdownTimer {
         let field = &fields::BLOCK_DIRECTION_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CChicken::m_bSpawnDyingParticles`.
+    /// Accesses engine field `CChicken::m_bSpawnDyingParticles` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spawn_dying_particles` to handle errors.
     #[track_caller]
     pub fn spawn_dying_particles(&self) -> bool {
         crate::schema::expect_access(self.try_spawn_dying_particles(), "CChicken::m_bSpawnDyingParticles")
     }
 
+    /// Reads `spawn_dying_particles`, returning an error for an invalid object or incompatible schema.
     pub fn try_spawn_dying_particles(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SPAWN_DYING_PARTICLES;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `spawn_dying_particles` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spawn_dying_particles` to handle errors.
     #[track_caller]
     pub fn set_spawn_dying_particles(&self, value: bool) {
         crate::schema::expect_access(self.try_set_spawn_dying_particles(value), "CChicken::m_bSpawnDyingParticles");
     }
 
+    /// Writes `spawn_dying_particles` with network notification, returning access errors to the caller.
     pub fn try_set_spawn_dying_particles(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SPAWN_DYING_PARTICLES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CDynamicProp` base class.
     pub fn parent(&self) -> super::CDynamicProp {
         self.0.clone()
     }

@@ -2,6 +2,52 @@
 use super::super::classes::CBasePlayerController as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CBasePlayerController`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CBasePlayerController)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nInButtonsWhichAreToggles` | `uint64` | [`in_buttons_which_are_toggles()`](Self::in_buttons_which_are_toggles) → `u64` | [`set_in_buttons_which_are_toggles()`](Self::set_in_buttons_which_are_toggles) |
+/// | `m_nTickBase` | `uint32` | [`tick_base()`](Self::tick_base) → `u32` | [`set_tick_base()`](Self::set_tick_base) |
+/// | `m_hPawn` | `CHandle< CBasePlayerPawn >` | [`pawn()`](Self::pawn) → `wrappers::CBasePlayerPawn` | [`set_pawn(i32)`](Self::set_pawn) (full handle) |
+/// | `m_bKnownTeamMismatch` | `bool` | [`known_team_mismatch()`](Self::known_team_mismatch) → `bool` | [`set_known_team_mismatch()`](Self::set_known_team_mismatch) |
+/// | `m_nSplitScreenSlot` | `int32` | [`split_screen_slot()`](Self::split_screen_slot) → `i32` | [`set_split_screen_slot()`](Self::set_split_screen_slot) |
+/// | `m_hSplitOwner` | `CHandle< CBasePlayerController >` | [`split_owner()`](Self::split_owner) → `wrappers::CBasePlayerController` | [`set_split_owner(i32)`](Self::set_split_owner) (full handle) |
+/// | `m_hSplitScreenPlayers` | `CUtlVector< CHandle< CBasePlayerController > >` | [`split_screen_players()`](Self::split_screen_players) → `SchemaVector<EntityHandle<wrappers::CBasePlayerController>>` | Through supported collection operations |
+/// | `m_bIsHLTV` | `bool` | [`is_hltv()`](Self::is_hltv) → `bool` | [`set_is_hltv()`](Self::set_is_hltv) |
+/// | `m_iConnected` | `PlayerConnectedState` | [`connected()`](Self::connected) → `enums::PlayerConnectedState` | [`set_connected()`](Self::set_connected) |
+/// | `m_iMostConnected` | `PlayerConnectedState` | [`most_connected()`](Self::most_connected) → `enums::PlayerConnectedState` | [`set_most_connected()`](Self::set_most_connected) |
+/// | `m_iszPlayerName` | `char[128]` | [`player_name()`](Self::player_name) → `String` | [`set_player_name()`](Self::set_player_name) |
+/// | `m_szNetworkIDString` | `CUtlString` | [`network_id_string()`](Self::network_id_string) → `String` | [`set_network_id_string()`](Self::set_network_id_string) |
+/// | `m_fLerpTime` | `float32` | [`lerp_time()`](Self::lerp_time) → `f32` | [`set_lerp_time()`](Self::set_lerp_time) |
+/// | `m_bLagCompensation` | `bool` | [`lag_compensation()`](Self::lag_compensation) → `bool` | [`set_lag_compensation()`](Self::set_lag_compensation) |
+/// | `m_bPredict` | `bool` | [`predict()`](Self::predict) → `bool` | [`set_predict()`](Self::set_predict) |
+/// | `m_bIsLowViolence` | `bool` | [`is_low_violence()`](Self::is_low_violence) → `bool` | [`set_is_low_violence()`](Self::set_is_low_violence) |
+/// | `m_bGamePaused` | `bool` | [`game_paused()`](Self::game_paused) → `bool` | [`set_game_paused()`](Self::set_game_paused) |
+/// | `m_iIgnoreGlobalChat` | `ChatIgnoreType_t` | [`ignore_global_chat()`](Self::ignore_global_chat) → `enums::ChatIgnoreType_t` | [`set_ignore_global_chat()`](Self::set_ignore_global_chat) |
+/// | `m_flLastPlayerTalkTime` | `float32` | [`last_player_talk_time()`](Self::last_player_talk_time) → `f32` | [`set_last_player_talk_time()`](Self::set_last_player_talk_time) |
+/// | `m_flLastEntitySteadyState` | `float32` | [`last_entity_steady_state()`](Self::last_entity_steady_state) → `f32` | [`set_last_entity_steady_state()`](Self::set_last_entity_steady_state) |
+/// | `m_nAvailableEntitySteadyState` | `int32` | [`available_entity_steady_state()`](Self::available_entity_steady_state) → `i32` | [`set_available_entity_steady_state()`](Self::set_available_entity_steady_state) |
+/// | `m_bHasAnySteadyStateEnts` | `bool` | [`has_any_steady_state_ents()`](Self::has_any_steady_state_ents) → `bool` | [`set_has_any_steady_state_ents()`](Self::set_has_any_steady_state_ents) |
+/// | `m_steamID` | `uint64` | [`steam_id()`](Self::steam_id) → `u64` | [`set_steam_id()`](Self::set_steam_id) |
+/// | `m_bNoClipEnabled` | `bool` | [`no_clip_enabled()`](Self::no_clip_enabled) → `bool` | [`set_no_clip_enabled()`](Self::set_no_clip_enabled) |
+/// | `m_iDesiredFOV` | `uint32` | [`desired_fov()`](Self::desired_fov) → `u32` | [`set_desired_fov()`](Self::set_desired_fov) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CBasePlayerController(pub(crate) super::CBaseEntity);
 
@@ -15,523 +61,690 @@ impl CBasePlayerController {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CBasePlayerController")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CBasePlayerController::m_nInButtonsWhichAreToggles`.
+    /// Accesses engine field `CBasePlayerController::m_nInButtonsWhichAreToggles` (`uint64`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_in_buttons_which_are_toggles` to handle errors.
     #[track_caller]
     pub fn in_buttons_which_are_toggles(&self) -> u64 {
         crate::schema::expect_access(self.try_in_buttons_which_are_toggles(), "CBasePlayerController::m_nInButtonsWhichAreToggles")
     }
 
+    /// Reads `in_buttons_which_are_toggles`, returning an error for an invalid object or incompatible schema.
     pub fn try_in_buttons_which_are_toggles(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::N_IN_BUTTONS_WHICH_ARE_TOGGLES;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `in_buttons_which_are_toggles` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_in_buttons_which_are_toggles` to handle errors.
     #[track_caller]
     pub fn set_in_buttons_which_are_toggles(&self, value: u64) {
         crate::schema::expect_access(self.try_set_in_buttons_which_are_toggles(value), "CBasePlayerController::m_nInButtonsWhichAreToggles");
     }
 
+    /// Writes `in_buttons_which_are_toggles` with network notification, returning access errors to the caller.
     pub fn try_set_in_buttons_which_are_toggles(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::N_IN_BUTTONS_WHICH_ARE_TOGGLES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerController::m_nTickBase`.
+    /// Accesses engine field `CBasePlayerController::m_nTickBase` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_tick_base` to handle errors.
     #[track_caller]
     pub fn tick_base(&self) -> u32 {
         crate::schema::expect_access(self.try_tick_base(), "CBasePlayerController::m_nTickBase")
     }
 
+    /// Reads `tick_base`, returning an error for an invalid object or incompatible schema.
     pub fn try_tick_base(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_TICK_BASE;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `tick_base` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_tick_base` to handle errors.
     #[track_caller]
     pub fn set_tick_base(&self, value: u32) {
         crate::schema::expect_access(self.try_set_tick_base(value), "CBasePlayerController::m_nTickBase");
     }
 
+    /// Writes `tick_base` with network notification, returning access errors to the caller.
     pub fn try_set_tick_base(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TICK_BASE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerController::m_hPawn`.
+    /// Accesses engine field `CBasePlayerController::m_hPawn` (`CHandle< CBasePlayerPawn >`).
     pub fn pawn(&self) -> super::CBasePlayerPawn {
         let field = &fields::H_PAWN;
         super::CBasePlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `pawn` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pawn` to handle errors.
     #[track_caller]
     pub fn set_pawn(&self, value: i32) {
         crate::schema::expect_access(self.try_set_pawn(value), "CBasePlayerController::m_hPawn");
     }
 
+    /// Writes `pawn` with network notification, returning access errors to the caller.
     pub fn try_set_pawn(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PAWN;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerController::m_bKnownTeamMismatch`.
+    /// Accesses engine field `CBasePlayerController::m_bKnownTeamMismatch` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_known_team_mismatch` to handle errors.
     #[track_caller]
     pub fn known_team_mismatch(&self) -> bool {
         crate::schema::expect_access(self.try_known_team_mismatch(), "CBasePlayerController::m_bKnownTeamMismatch")
     }
 
+    /// Reads `known_team_mismatch`, returning an error for an invalid object or incompatible schema.
     pub fn try_known_team_mismatch(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_KNOWN_TEAM_MISMATCH;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `known_team_mismatch` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_known_team_mismatch` to handle errors.
     #[track_caller]
     pub fn set_known_team_mismatch(&self, value: bool) {
         crate::schema::expect_access(self.try_set_known_team_mismatch(value), "CBasePlayerController::m_bKnownTeamMismatch");
     }
 
+    /// Writes `known_team_mismatch` with network notification, returning access errors to the caller.
     pub fn try_set_known_team_mismatch(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_KNOWN_TEAM_MISMATCH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerController::m_nSplitScreenSlot`.
+    /// Accesses engine field `CBasePlayerController::m_nSplitScreenSlot` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_split_screen_slot` to handle errors.
     #[track_caller]
     pub fn split_screen_slot(&self) -> i32 {
         crate::schema::expect_access(self.try_split_screen_slot(), "CBasePlayerController::m_nSplitScreenSlot")
     }
 
+    /// Reads `split_screen_slot`, returning an error for an invalid object or incompatible schema.
     pub fn try_split_screen_slot(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SPLIT_SCREEN_SLOT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `split_screen_slot` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_split_screen_slot` to handle errors.
     #[track_caller]
     pub fn set_split_screen_slot(&self, value: i32) {
         crate::schema::expect_access(self.try_set_split_screen_slot(value), "CBasePlayerController::m_nSplitScreenSlot");
     }
 
+    /// Writes `split_screen_slot` with network notification, returning access errors to the caller.
     pub fn try_set_split_screen_slot(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SPLIT_SCREEN_SLOT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerController::m_hSplitOwner`.
+    /// Accesses engine field `CBasePlayerController::m_hSplitOwner` (`CHandle< CBasePlayerController >`).
     pub fn split_owner(&self) -> super::CBasePlayerController {
         let field = &fields::H_SPLIT_OWNER;
         super::CBasePlayerController::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `split_owner` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_split_owner` to handle errors.
     #[track_caller]
     pub fn set_split_owner(&self, value: i32) {
         crate::schema::expect_access(self.try_set_split_owner(value), "CBasePlayerController::m_hSplitOwner");
     }
 
+    /// Writes `split_owner` with network notification, returning access errors to the caller.
     pub fn try_set_split_owner(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_SPLIT_OWNER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerController::m_hSplitScreenPlayers`.
+    /// Accesses engine field `CBasePlayerController::m_hSplitScreenPlayers` (`CUtlVector< CHandle< CBasePlayerController > >`).
     pub fn split_screen_players(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBasePlayerController>> {
         let field = &fields::H_SPLIT_SCREEN_PLAYERS;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBasePlayerController>>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerController::m_bIsHLTV`.
+    /// Accesses engine field `CBasePlayerController::m_bIsHLTV` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_hltv` to handle errors.
     #[track_caller]
     pub fn is_hltv(&self) -> bool {
         crate::schema::expect_access(self.try_is_hltv(), "CBasePlayerController::m_bIsHLTV")
     }
 
+    /// Reads `is_hltv`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_hltv(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_HLTV;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_hltv` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_hltv` to handle errors.
     #[track_caller]
     pub fn set_is_hltv(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_hltv(value), "CBasePlayerController::m_bIsHLTV");
     }
 
+    /// Writes `is_hltv` with network notification, returning access errors to the caller.
     pub fn try_set_is_hltv(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_HLTV;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerController::m_iConnected`.
+    /// Accesses engine field `CBasePlayerController::m_iConnected` (`PlayerConnectedState`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_connected` to handle errors.
     #[track_caller]
     pub fn connected(&self) -> crate::schema::enums::PlayerConnectedState {
         crate::schema::expect_access(self.try_connected(), "CBasePlayerController::m_iConnected")
     }
 
+    /// Reads `connected`, returning an error for an invalid object or incompatible schema.
     pub fn try_connected(&self) -> Result<crate::schema::enums::PlayerConnectedState, crate::ApiError> {
         let field = &fields::I_CONNECTED;
         <crate::schema::enums::PlayerConnectedState as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `connected` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_connected` to handle errors.
     #[track_caller]
     pub fn set_connected(&self, value: crate::schema::enums::PlayerConnectedState) {
         crate::schema::expect_access(self.try_set_connected(value), "CBasePlayerController::m_iConnected");
     }
 
+    /// Writes `connected` with network notification, returning access errors to the caller.
     pub fn try_set_connected(&self, value: crate::schema::enums::PlayerConnectedState) -> Result<(), crate::ApiError> {
         let field = &fields::I_CONNECTED;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerController::m_iMostConnected`.
+    /// Accesses engine field `CBasePlayerController::m_iMostConnected` (`PlayerConnectedState`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_most_connected` to handle errors.
     #[track_caller]
     pub fn most_connected(&self) -> crate::schema::enums::PlayerConnectedState {
         crate::schema::expect_access(self.try_most_connected(), "CBasePlayerController::m_iMostConnected")
     }
 
+    /// Reads `most_connected`, returning an error for an invalid object or incompatible schema.
     pub fn try_most_connected(&self) -> Result<crate::schema::enums::PlayerConnectedState, crate::ApiError> {
         let field = &fields::I_MOST_CONNECTED;
         <crate::schema::enums::PlayerConnectedState as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `most_connected` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_most_connected` to handle errors.
     #[track_caller]
     pub fn set_most_connected(&self, value: crate::schema::enums::PlayerConnectedState) {
         crate::schema::expect_access(self.try_set_most_connected(value), "CBasePlayerController::m_iMostConnected");
     }
 
+    /// Writes `most_connected` with network notification, returning access errors to the caller.
     pub fn try_set_most_connected(&self, value: crate::schema::enums::PlayerConnectedState) -> Result<(), crate::ApiError> {
         let field = &fields::I_MOST_CONNECTED;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerController::m_iszPlayerName`.
+    /// Accesses engine field `CBasePlayerController::m_iszPlayerName` (`char[128]`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_player_name` to handle errors.
     #[track_caller]
     pub fn player_name(&self) -> String {
         crate::schema::expect_access(self.try_player_name(), "CBasePlayerController::m_iszPlayerName")
     }
 
+    /// Reads `player_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_player_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_PLAYER_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `player_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_player_name` to handle errors.
     #[track_caller]
     pub fn set_player_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_player_name(value), "CBasePlayerController::m_iszPlayerName");
     }
 
+    /// Writes `player_name` with network notification, returning access errors to the caller.
     pub fn try_set_player_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_PLAYER_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBasePlayerController::m_szNetworkIDString`.
+    /// Accesses engine field `CBasePlayerController::m_szNetworkIDString` (`CUtlString`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_network_id_string` to handle errors.
     #[track_caller]
     pub fn network_id_string(&self) -> String {
         crate::schema::expect_access(self.try_network_id_string(), "CBasePlayerController::m_szNetworkIDString")
     }
 
+    /// Reads `network_id_string`, returning an error for an invalid object or incompatible schema.
     pub fn try_network_id_string(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_NETWORK_ID_STRING;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `network_id_string` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_network_id_string` to handle errors.
     #[track_caller]
     pub fn set_network_id_string(&self, value: &str) {
         crate::schema::expect_access(self.try_set_network_id_string(value), "CBasePlayerController::m_szNetworkIDString");
     }
 
+    /// Writes `network_id_string` with network notification, returning access errors to the caller.
     pub fn try_set_network_id_string(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_NETWORK_ID_STRING;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBasePlayerController::m_fLerpTime`.
+    /// Accesses engine field `CBasePlayerController::m_fLerpTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_lerp_time` to handle errors.
     #[track_caller]
     pub fn lerp_time(&self) -> f32 {
         crate::schema::expect_access(self.try_lerp_time(), "CBasePlayerController::m_fLerpTime")
     }
 
+    /// Reads `lerp_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_lerp_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_LERP_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `lerp_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_lerp_time` to handle errors.
     #[track_caller]
     pub fn set_lerp_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_lerp_time(value), "CBasePlayerController::m_fLerpTime");
     }
 
+    /// Writes `lerp_time` with network notification, returning access errors to the caller.
     pub fn try_set_lerp_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_LERP_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerController::m_bLagCompensation`.
+    /// Accesses engine field `CBasePlayerController::m_bLagCompensation` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_lag_compensation` to handle errors.
     #[track_caller]
     pub fn lag_compensation(&self) -> bool {
         crate::schema::expect_access(self.try_lag_compensation(), "CBasePlayerController::m_bLagCompensation")
     }
 
+    /// Reads `lag_compensation`, returning an error for an invalid object or incompatible schema.
     pub fn try_lag_compensation(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LAG_COMPENSATION;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `lag_compensation` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_lag_compensation` to handle errors.
     #[track_caller]
     pub fn set_lag_compensation(&self, value: bool) {
         crate::schema::expect_access(self.try_set_lag_compensation(value), "CBasePlayerController::m_bLagCompensation");
     }
 
+    /// Writes `lag_compensation` with network notification, returning access errors to the caller.
     pub fn try_set_lag_compensation(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LAG_COMPENSATION;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerController::m_bPredict`.
+    /// Accesses engine field `CBasePlayerController::m_bPredict` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_predict` to handle errors.
     #[track_caller]
     pub fn predict(&self) -> bool {
         crate::schema::expect_access(self.try_predict(), "CBasePlayerController::m_bPredict")
     }
 
+    /// Reads `predict`, returning an error for an invalid object or incompatible schema.
     pub fn try_predict(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PREDICT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `predict` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_predict` to handle errors.
     #[track_caller]
     pub fn set_predict(&self, value: bool) {
         crate::schema::expect_access(self.try_set_predict(value), "CBasePlayerController::m_bPredict");
     }
 
+    /// Writes `predict` with network notification, returning access errors to the caller.
     pub fn try_set_predict(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PREDICT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerController::m_bIsLowViolence`.
+    /// Accesses engine field `CBasePlayerController::m_bIsLowViolence` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_low_violence` to handle errors.
     #[track_caller]
     pub fn is_low_violence(&self) -> bool {
         crate::schema::expect_access(self.try_is_low_violence(), "CBasePlayerController::m_bIsLowViolence")
     }
 
+    /// Reads `is_low_violence`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_low_violence(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_LOW_VIOLENCE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_low_violence` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_low_violence` to handle errors.
     #[track_caller]
     pub fn set_is_low_violence(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_low_violence(value), "CBasePlayerController::m_bIsLowViolence");
     }
 
+    /// Writes `is_low_violence` with network notification, returning access errors to the caller.
     pub fn try_set_is_low_violence(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_LOW_VIOLENCE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerController::m_bGamePaused`.
+    /// Accesses engine field `CBasePlayerController::m_bGamePaused` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_game_paused` to handle errors.
     #[track_caller]
     pub fn game_paused(&self) -> bool {
         crate::schema::expect_access(self.try_game_paused(), "CBasePlayerController::m_bGamePaused")
     }
 
+    /// Reads `game_paused`, returning an error for an invalid object or incompatible schema.
     pub fn try_game_paused(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_GAME_PAUSED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `game_paused` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_game_paused` to handle errors.
     #[track_caller]
     pub fn set_game_paused(&self, value: bool) {
         crate::schema::expect_access(self.try_set_game_paused(value), "CBasePlayerController::m_bGamePaused");
     }
 
+    /// Writes `game_paused` with network notification, returning access errors to the caller.
     pub fn try_set_game_paused(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_GAME_PAUSED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerController::m_iIgnoreGlobalChat`.
+    /// Accesses engine field `CBasePlayerController::m_iIgnoreGlobalChat` (`ChatIgnoreType_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ignore_global_chat` to handle errors.
     #[track_caller]
     pub fn ignore_global_chat(&self) -> crate::schema::enums::ChatIgnoreType_t {
         crate::schema::expect_access(self.try_ignore_global_chat(), "CBasePlayerController::m_iIgnoreGlobalChat")
     }
 
+    /// Reads `ignore_global_chat`, returning an error for an invalid object or incompatible schema.
     pub fn try_ignore_global_chat(&self) -> Result<crate::schema::enums::ChatIgnoreType_t, crate::ApiError> {
         let field = &fields::I_IGNORE_GLOBAL_CHAT;
         <crate::schema::enums::ChatIgnoreType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `ignore_global_chat` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ignore_global_chat` to handle errors.
     #[track_caller]
     pub fn set_ignore_global_chat(&self, value: crate::schema::enums::ChatIgnoreType_t) {
         crate::schema::expect_access(self.try_set_ignore_global_chat(value), "CBasePlayerController::m_iIgnoreGlobalChat");
     }
 
+    /// Writes `ignore_global_chat` with network notification, returning access errors to the caller.
     pub fn try_set_ignore_global_chat(&self, value: crate::schema::enums::ChatIgnoreType_t) -> Result<(), crate::ApiError> {
         let field = &fields::I_IGNORE_GLOBAL_CHAT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerController::m_flLastPlayerTalkTime`.
+    /// Accesses engine field `CBasePlayerController::m_flLastPlayerTalkTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_player_talk_time` to handle errors.
     #[track_caller]
     pub fn last_player_talk_time(&self) -> f32 {
         crate::schema::expect_access(self.try_last_player_talk_time(), "CBasePlayerController::m_flLastPlayerTalkTime")
     }
 
+    /// Reads `last_player_talk_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_player_talk_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_PLAYER_TALK_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_player_talk_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_player_talk_time` to handle errors.
     #[track_caller]
     pub fn set_last_player_talk_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_player_talk_time(value), "CBasePlayerController::m_flLastPlayerTalkTime");
     }
 
+    /// Writes `last_player_talk_time` with network notification, returning access errors to the caller.
     pub fn try_set_last_player_talk_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_PLAYER_TALK_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerController::m_flLastEntitySteadyState`.
+    /// Accesses engine field `CBasePlayerController::m_flLastEntitySteadyState` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_entity_steady_state` to handle errors.
     #[track_caller]
     pub fn last_entity_steady_state(&self) -> f32 {
         crate::schema::expect_access(self.try_last_entity_steady_state(), "CBasePlayerController::m_flLastEntitySteadyState")
     }
 
+    /// Reads `last_entity_steady_state`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_entity_steady_state(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_ENTITY_STEADY_STATE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_entity_steady_state` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_entity_steady_state` to handle errors.
     #[track_caller]
     pub fn set_last_entity_steady_state(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_entity_steady_state(value), "CBasePlayerController::m_flLastEntitySteadyState");
     }
 
+    /// Writes `last_entity_steady_state` with network notification, returning access errors to the caller.
     pub fn try_set_last_entity_steady_state(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_ENTITY_STEADY_STATE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerController::m_nAvailableEntitySteadyState`.
+    /// Accesses engine field `CBasePlayerController::m_nAvailableEntitySteadyState` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_available_entity_steady_state` to handle errors.
     #[track_caller]
     pub fn available_entity_steady_state(&self) -> i32 {
         crate::schema::expect_access(self.try_available_entity_steady_state(), "CBasePlayerController::m_nAvailableEntitySteadyState")
     }
 
+    /// Reads `available_entity_steady_state`, returning an error for an invalid object or incompatible schema.
     pub fn try_available_entity_steady_state(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_AVAILABLE_ENTITY_STEADY_STATE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `available_entity_steady_state` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_available_entity_steady_state` to handle errors.
     #[track_caller]
     pub fn set_available_entity_steady_state(&self, value: i32) {
         crate::schema::expect_access(self.try_set_available_entity_steady_state(value), "CBasePlayerController::m_nAvailableEntitySteadyState");
     }
 
+    /// Writes `available_entity_steady_state` with network notification, returning access errors to the caller.
     pub fn try_set_available_entity_steady_state(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_AVAILABLE_ENTITY_STEADY_STATE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerController::m_bHasAnySteadyStateEnts`.
+    /// Accesses engine field `CBasePlayerController::m_bHasAnySteadyStateEnts` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_has_any_steady_state_ents` to handle errors.
     #[track_caller]
     pub fn has_any_steady_state_ents(&self) -> bool {
         crate::schema::expect_access(self.try_has_any_steady_state_ents(), "CBasePlayerController::m_bHasAnySteadyStateEnts")
     }
 
+    /// Reads `has_any_steady_state_ents`, returning an error for an invalid object or incompatible schema.
     pub fn try_has_any_steady_state_ents(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_ANY_STEADY_STATE_ENTS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `has_any_steady_state_ents` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_has_any_steady_state_ents` to handle errors.
     #[track_caller]
     pub fn set_has_any_steady_state_ents(&self, value: bool) {
         crate::schema::expect_access(self.try_set_has_any_steady_state_ents(value), "CBasePlayerController::m_bHasAnySteadyStateEnts");
     }
 
+    /// Writes `has_any_steady_state_ents` with network notification, returning access errors to the caller.
     pub fn try_set_has_any_steady_state_ents(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_ANY_STEADY_STATE_ENTS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerController::m_steamID`.
+    /// Accesses engine field `CBasePlayerController::m_steamID` (`uint64`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_steam_id` to handle errors.
     #[track_caller]
     pub fn steam_id(&self) -> u64 {
         crate::schema::expect_access(self.try_steam_id(), "CBasePlayerController::m_steamID")
     }
 
+    /// Reads `steam_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_steam_id(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::STEAM_ID;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `steam_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_steam_id` to handle errors.
     #[track_caller]
     pub fn set_steam_id(&self, value: u64) {
         crate::schema::expect_access(self.try_set_steam_id(value), "CBasePlayerController::m_steamID");
     }
 
+    /// Writes `steam_id` with network notification, returning access errors to the caller.
     pub fn try_set_steam_id(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::STEAM_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerController::m_bNoClipEnabled`.
+    /// Accesses engine field `CBasePlayerController::m_bNoClipEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_no_clip_enabled` to handle errors.
     #[track_caller]
     pub fn no_clip_enabled(&self) -> bool {
         crate::schema::expect_access(self.try_no_clip_enabled(), "CBasePlayerController::m_bNoClipEnabled")
     }
 
+    /// Reads `no_clip_enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_no_clip_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NO_CLIP_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `no_clip_enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_no_clip_enabled` to handle errors.
     #[track_caller]
     pub fn set_no_clip_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_no_clip_enabled(value), "CBasePlayerController::m_bNoClipEnabled");
     }
 
+    /// Writes `no_clip_enabled` with network notification, returning access errors to the caller.
     pub fn try_set_no_clip_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NO_CLIP_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerController::m_iDesiredFOV`.
+    /// Accesses engine field `CBasePlayerController::m_iDesiredFOV` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_desired_fov` to handle errors.
     #[track_caller]
     pub fn desired_fov(&self) -> u32 {
         crate::schema::expect_access(self.try_desired_fov(), "CBasePlayerController::m_iDesiredFOV")
     }
 
+    /// Reads `desired_fov`, returning an error for an invalid object or incompatible schema.
     pub fn try_desired_fov(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::I_DESIRED_FOV;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `desired_fov` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_desired_fov` to handle errors.
     #[track_caller]
     pub fn set_desired_fov(&self, value: u32) {
         crate::schema::expect_access(self.try_set_desired_fov(value), "CBasePlayerController::m_iDesiredFOV");
     }
 
+    /// Writes `desired_fov` with network notification, returning access errors to the caller.
     pub fn try_set_desired_fov(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::I_DESIRED_FOV;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

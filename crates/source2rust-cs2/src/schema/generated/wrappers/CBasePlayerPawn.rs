@@ -2,6 +2,52 @@
 use super::super::classes::CBasePlayerPawn as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CBasePlayerPawn`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseCombatCharacter`](crate::schema::wrappers::CBaseCombatCharacter). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CBasePlayerPawn)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_pWeaponServices` | `CPlayer_WeaponServices*` | [`weapon_services()`](Self::weapon_services) → `wrappers::CPlayer_WeaponServices` | Through the returned object |
+/// | `m_pItemServices` | `CPlayer_ItemServices*` | [`item_services()`](Self::item_services) → `wrappers::CPlayer_ItemServices` | Through the returned object |
+/// | `m_pAutoaimServices` | `CPlayer_AutoaimServices*` | [`autoaim_services()`](Self::autoaim_services) → `wrappers::CPlayer_AutoaimServices` | Through the returned object |
+/// | `m_pObserverServices` | `CPlayer_ObserverServices*` | [`observer_services()`](Self::observer_services) → `wrappers::CPlayer_ObserverServices` | Through the returned object |
+/// | `m_pWaterServices` | `CPlayer_WaterServices*` | [`water_services()`](Self::water_services) → `wrappers::CPlayer_WaterServices` | Through the returned object |
+/// | `m_pUseServices` | `CPlayer_UseServices*` | [`use_services()`](Self::use_services) → `wrappers::CPlayer_UseServices` | Through the returned object |
+/// | `m_pFlashlightServices` | `CPlayer_FlashlightServices*` | [`flashlight_services()`](Self::flashlight_services) → `wrappers::CPlayer_FlashlightServices` | Through the returned object |
+/// | `m_pCameraServices` | `CPlayer_CameraServices*` | [`camera_services()`](Self::camera_services) → `wrappers::CPlayer_CameraServices` | Through the returned object |
+/// | `m_pMovementServices` | `CPlayer_MovementServices*` | [`movement_services()`](Self::movement_services) → `wrappers::CPlayer_MovementServices` | Through the returned object |
+/// | `m_ServerViewAngleChanges` | `CUtlVectorEmbeddedNetworkVar< ViewAngleServerChange_t >` | [`server_view_angle_changes()`](Self::server_view_angle_changes) → `SchemaVector<wrappers::ViewAngleServerChange_t>` | Through supported collection operations |
+/// | `v_angle` | `QAngle` | [`v_angle()`](Self::v_angle) → `QAngle` | [`set_v_angle()`](Self::set_v_angle) |
+/// | `v_anglePrevious` | `QAngle` | [`v_angle_previous()`](Self::v_angle_previous) → `QAngle` | [`set_v_angle_previous()`](Self::set_v_angle_previous) |
+/// | `m_iHideHUD` | `uint32` | [`hide_hud()`](Self::hide_hud) → `u32` | [`set_hide_hud()`](Self::set_hide_hud) |
+/// | `m_skybox3d` | `sky3dparams_t` | [`skybox3d()`](Self::skybox3d) → `wrappers::sky3dparams_t` | Through the returned object |
+/// | `m_fTimeLastHurt` | `float32` | [`time_last_hurt()`](Self::time_last_hurt) → `f32` | [`set_time_last_hurt()`](Self::set_time_last_hurt) |
+/// | `m_flDeathTime` | `float32` | [`death_time()`](Self::death_time) → `f32` | [`set_death_time()`](Self::set_death_time) |
+/// | `m_fNextSuicideTime` | `float32` | [`next_suicide_time()`](Self::next_suicide_time) → `f32` | [`set_next_suicide_time()`](Self::set_next_suicide_time) |
+/// | `m_fInitHUD` | `bool` | [`init_hud()`](Self::init_hud) → `bool` | [`set_init_hud()`](Self::set_init_hud) |
+/// | `m_pExpresser` | `CAI_Expresser*` | [`expresser()`](Self::expresser) → `wrappers::CAI_Expresser` | Through the returned object |
+/// | `m_hController` | `CHandle< CBasePlayerController >` | [`controller()`](Self::controller) → `wrappers::CBasePlayerController` | [`set_controller(i32)`](Self::set_controller) (full handle) |
+/// | `m_hDefaultController` | `CHandle< CBasePlayerController >` | [`default_controller()`](Self::default_controller) → `wrappers::CBasePlayerController` | [`set_default_controller(i32)`](Self::set_default_controller) (full handle) |
+/// | `m_fHltvReplayDelay` | `float32` | [`hltv_replay_delay()`](Self::hltv_replay_delay) → `f32` | [`set_hltv_replay_delay()`](Self::set_hltv_replay_delay) |
+/// | `m_fHltvReplayEnd` | `float32` | [`hltv_replay_end()`](Self::hltv_replay_end) → `f32` | [`set_hltv_replay_end()`](Self::set_hltv_replay_end) |
+/// | `m_iHltvReplayEntity` | `CEntityIndex` | [`hltv_replay_entity()`](Self::hltv_replay_entity) → `EntityIndex` | [`set_hltv_replay_entity()`](Self::set_hltv_replay_entity) |
+/// | `m_sndOpvarLatchData` | `CUtlVector< sndopvarlatchdata_t >` | [`snd_opvar_latch_data()`](Self::snd_opvar_latch_data) → `SchemaVector<wrappers::sndopvarlatchdata_t>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CBasePlayerPawn(pub(crate) super::CBaseCombatCharacter);
 
@@ -15,343 +61,426 @@ impl CBasePlayerPawn {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CBasePlayerPawn")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CBasePlayerPawn::m_pWeaponServices`.
+    /// Accesses engine field `CBasePlayerPawn::m_pWeaponServices` (`CPlayer_WeaponServices*`).
     pub fn weapon_services(&self) -> super::CPlayer_WeaponServices {
         let field = &fields::P_WEAPON_SERVICES;
         super::CPlayer_WeaponServices::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerPawn::m_pItemServices`.
+    /// Accesses engine field `CBasePlayerPawn::m_pItemServices` (`CPlayer_ItemServices*`).
     pub fn item_services(&self) -> super::CPlayer_ItemServices {
         let field = &fields::P_ITEM_SERVICES;
         super::CPlayer_ItemServices::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerPawn::m_pAutoaimServices`.
+    /// Accesses engine field `CBasePlayerPawn::m_pAutoaimServices` (`CPlayer_AutoaimServices*`).
     pub fn autoaim_services(&self) -> super::CPlayer_AutoaimServices {
         let field = &fields::P_AUTOAIM_SERVICES;
         super::CPlayer_AutoaimServices::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerPawn::m_pObserverServices`.
+    /// Accesses engine field `CBasePlayerPawn::m_pObserverServices` (`CPlayer_ObserverServices*`).
     pub fn observer_services(&self) -> super::CPlayer_ObserverServices {
         let field = &fields::P_OBSERVER_SERVICES;
         super::CPlayer_ObserverServices::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerPawn::m_pWaterServices`.
+    /// Accesses engine field `CBasePlayerPawn::m_pWaterServices` (`CPlayer_WaterServices*`).
     pub fn water_services(&self) -> super::CPlayer_WaterServices {
         let field = &fields::P_WATER_SERVICES;
         super::CPlayer_WaterServices::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerPawn::m_pUseServices`.
+    /// Accesses engine field `CBasePlayerPawn::m_pUseServices` (`CPlayer_UseServices*`).
     pub fn use_services(&self) -> super::CPlayer_UseServices {
         let field = &fields::P_USE_SERVICES;
         super::CPlayer_UseServices::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerPawn::m_pFlashlightServices`.
+    /// Accesses engine field `CBasePlayerPawn::m_pFlashlightServices` (`CPlayer_FlashlightServices*`).
     pub fn flashlight_services(&self) -> super::CPlayer_FlashlightServices {
         let field = &fields::P_FLASHLIGHT_SERVICES;
         super::CPlayer_FlashlightServices::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerPawn::m_pCameraServices`.
+    /// Accesses engine field `CBasePlayerPawn::m_pCameraServices` (`CPlayer_CameraServices*`).
     pub fn camera_services(&self) -> super::CPlayer_CameraServices {
         let field = &fields::P_CAMERA_SERVICES;
         super::CPlayer_CameraServices::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerPawn::m_pMovementServices`.
+    /// Accesses engine field `CBasePlayerPawn::m_pMovementServices` (`CPlayer_MovementServices*`).
     pub fn movement_services(&self) -> super::CPlayer_MovementServices {
         let field = &fields::P_MOVEMENT_SERVICES;
         super::CPlayer_MovementServices::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerPawn::m_ServerViewAngleChanges`.
+    /// Accesses engine field `CBasePlayerPawn::m_ServerViewAngleChanges` (`CUtlVectorEmbeddedNetworkVar< ViewAngleServerChange_t >`).
     pub fn server_view_angle_changes(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::ViewAngleServerChange_t> {
         let field = &fields::SERVER_VIEW_ANGLE_CHANGES;
         <crate::schema::SchemaVector<crate::schema::wrappers::ViewAngleServerChange_t>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerPawn::v_angle`.
+    /// Accesses engine field `CBasePlayerPawn::v_angle` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_v_angle` to handle errors.
     #[track_caller]
     pub fn v_angle(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_v_angle(), "CBasePlayerPawn::v_angle")
     }
 
+    /// Reads `v_angle`, returning an error for an invalid object or incompatible schema.
     pub fn try_v_angle(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::V_ANGLE;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `v_angle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_v_angle` to handle errors.
     #[track_caller]
     pub fn set_v_angle(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_v_angle(value), "CBasePlayerPawn::v_angle");
     }
 
+    /// Writes `v_angle` with network notification, returning access errors to the caller.
     pub fn try_set_v_angle(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::V_ANGLE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerPawn::v_anglePrevious`.
+    /// Accesses engine field `CBasePlayerPawn::v_anglePrevious` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_v_angle_previous` to handle errors.
     #[track_caller]
     pub fn v_angle_previous(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_v_angle_previous(), "CBasePlayerPawn::v_anglePrevious")
     }
 
+    /// Reads `v_angle_previous`, returning an error for an invalid object or incompatible schema.
     pub fn try_v_angle_previous(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::V_ANGLE_PREVIOUS;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `v_angle_previous` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_v_angle_previous` to handle errors.
     #[track_caller]
     pub fn set_v_angle_previous(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_v_angle_previous(value), "CBasePlayerPawn::v_anglePrevious");
     }
 
+    /// Writes `v_angle_previous` with network notification, returning access errors to the caller.
     pub fn try_set_v_angle_previous(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::V_ANGLE_PREVIOUS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerPawn::m_iHideHUD`.
+    /// Accesses engine field `CBasePlayerPawn::m_iHideHUD` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hide_hud` to handle errors.
     #[track_caller]
     pub fn hide_hud(&self) -> u32 {
         crate::schema::expect_access(self.try_hide_hud(), "CBasePlayerPawn::m_iHideHUD")
     }
 
+    /// Reads `hide_hud`, returning an error for an invalid object or incompatible schema.
     pub fn try_hide_hud(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::I_HIDE_HUD;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `hide_hud` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hide_hud` to handle errors.
     #[track_caller]
     pub fn set_hide_hud(&self, value: u32) {
         crate::schema::expect_access(self.try_set_hide_hud(value), "CBasePlayerPawn::m_iHideHUD");
     }
 
+    /// Writes `hide_hud` with network notification, returning access errors to the caller.
     pub fn try_set_hide_hud(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::I_HIDE_HUD;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerPawn::m_skybox3d`.
+    /// Accesses engine field `CBasePlayerPawn::m_skybox3d` (`sky3dparams_t`).
     pub fn skybox3d(&self) -> super::sky3dparams_t {
         let field = &fields::SKYBOX3D;
         super::sky3dparams_t::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerPawn::m_fTimeLastHurt`.
+    /// Accesses engine field `CBasePlayerPawn::m_fTimeLastHurt` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_time_last_hurt` to handle errors.
     #[track_caller]
     pub fn time_last_hurt(&self) -> f32 {
         crate::schema::expect_access(self.try_time_last_hurt(), "CBasePlayerPawn::m_fTimeLastHurt")
     }
 
+    /// Reads `time_last_hurt`, returning an error for an invalid object or incompatible schema.
     pub fn try_time_last_hurt(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_TIME_LAST_HURT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `time_last_hurt` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_time_last_hurt` to handle errors.
     #[track_caller]
     pub fn set_time_last_hurt(&self, value: f32) {
         crate::schema::expect_access(self.try_set_time_last_hurt(value), "CBasePlayerPawn::m_fTimeLastHurt");
     }
 
+    /// Writes `time_last_hurt` with network notification, returning access errors to the caller.
     pub fn try_set_time_last_hurt(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_TIME_LAST_HURT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerPawn::m_flDeathTime`.
+    /// Accesses engine field `CBasePlayerPawn::m_flDeathTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_death_time` to handle errors.
     #[track_caller]
     pub fn death_time(&self) -> f32 {
         crate::schema::expect_access(self.try_death_time(), "CBasePlayerPawn::m_flDeathTime")
     }
 
+    /// Reads `death_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_death_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DEATH_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `death_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_death_time` to handle errors.
     #[track_caller]
     pub fn set_death_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_death_time(value), "CBasePlayerPawn::m_flDeathTime");
     }
 
+    /// Writes `death_time` with network notification, returning access errors to the caller.
     pub fn try_set_death_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DEATH_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerPawn::m_fNextSuicideTime`.
+    /// Accesses engine field `CBasePlayerPawn::m_fNextSuicideTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_next_suicide_time` to handle errors.
     #[track_caller]
     pub fn next_suicide_time(&self) -> f32 {
         crate::schema::expect_access(self.try_next_suicide_time(), "CBasePlayerPawn::m_fNextSuicideTime")
     }
 
+    /// Reads `next_suicide_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_next_suicide_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_NEXT_SUICIDE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `next_suicide_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_next_suicide_time` to handle errors.
     #[track_caller]
     pub fn set_next_suicide_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_next_suicide_time(value), "CBasePlayerPawn::m_fNextSuicideTime");
     }
 
+    /// Writes `next_suicide_time` with network notification, returning access errors to the caller.
     pub fn try_set_next_suicide_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_NEXT_SUICIDE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerPawn::m_fInitHUD`.
+    /// Accesses engine field `CBasePlayerPawn::m_fInitHUD` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_init_hud` to handle errors.
     #[track_caller]
     pub fn init_hud(&self) -> bool {
         crate::schema::expect_access(self.try_init_hud(), "CBasePlayerPawn::m_fInitHUD")
     }
 
+    /// Reads `init_hud`, returning an error for an invalid object or incompatible schema.
     pub fn try_init_hud(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::F_INIT_HUD;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `init_hud` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_init_hud` to handle errors.
     #[track_caller]
     pub fn set_init_hud(&self, value: bool) {
         crate::schema::expect_access(self.try_set_init_hud(value), "CBasePlayerPawn::m_fInitHUD");
     }
 
+    /// Writes `init_hud` with network notification, returning access errors to the caller.
     pub fn try_set_init_hud(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::F_INIT_HUD;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerPawn::m_pExpresser`.
+    /// Accesses engine field `CBasePlayerPawn::m_pExpresser` (`CAI_Expresser*`).
     pub fn expresser(&self) -> super::CAI_Expresser {
         let field = &fields::P_EXPRESSER;
         super::CAI_Expresser::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerPawn::m_hController`.
+    /// Accesses engine field `CBasePlayerPawn::m_hController` (`CHandle< CBasePlayerController >`).
     pub fn controller(&self) -> super::CBasePlayerController {
         let field = &fields::H_CONTROLLER;
         super::CBasePlayerController::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `controller` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_controller` to handle errors.
     #[track_caller]
     pub fn set_controller(&self, value: i32) {
         crate::schema::expect_access(self.try_set_controller(value), "CBasePlayerPawn::m_hController");
     }
 
+    /// Writes `controller` with network notification, returning access errors to the caller.
     pub fn try_set_controller(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_CONTROLLER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerPawn::m_hDefaultController`.
+    /// Accesses engine field `CBasePlayerPawn::m_hDefaultController` (`CHandle< CBasePlayerController >`).
     pub fn default_controller(&self) -> super::CBasePlayerController {
         let field = &fields::H_DEFAULT_CONTROLLER;
         super::CBasePlayerController::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `default_controller` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_default_controller` to handle errors.
     #[track_caller]
     pub fn set_default_controller(&self, value: i32) {
         crate::schema::expect_access(self.try_set_default_controller(value), "CBasePlayerPawn::m_hDefaultController");
     }
 
+    /// Writes `default_controller` with network notification, returning access errors to the caller.
     pub fn try_set_default_controller(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_DEFAULT_CONTROLLER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerPawn::m_fHltvReplayDelay`.
+    /// Accesses engine field `CBasePlayerPawn::m_fHltvReplayDelay` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hltv_replay_delay` to handle errors.
     #[track_caller]
     pub fn hltv_replay_delay(&self) -> f32 {
         crate::schema::expect_access(self.try_hltv_replay_delay(), "CBasePlayerPawn::m_fHltvReplayDelay")
     }
 
+    /// Reads `hltv_replay_delay`, returning an error for an invalid object or incompatible schema.
     pub fn try_hltv_replay_delay(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_HLTV_REPLAY_DELAY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `hltv_replay_delay` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hltv_replay_delay` to handle errors.
     #[track_caller]
     pub fn set_hltv_replay_delay(&self, value: f32) {
         crate::schema::expect_access(self.try_set_hltv_replay_delay(value), "CBasePlayerPawn::m_fHltvReplayDelay");
     }
 
+    /// Writes `hltv_replay_delay` with network notification, returning access errors to the caller.
     pub fn try_set_hltv_replay_delay(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_HLTV_REPLAY_DELAY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerPawn::m_fHltvReplayEnd`.
+    /// Accesses engine field `CBasePlayerPawn::m_fHltvReplayEnd` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hltv_replay_end` to handle errors.
     #[track_caller]
     pub fn hltv_replay_end(&self) -> f32 {
         crate::schema::expect_access(self.try_hltv_replay_end(), "CBasePlayerPawn::m_fHltvReplayEnd")
     }
 
+    /// Reads `hltv_replay_end`, returning an error for an invalid object or incompatible schema.
     pub fn try_hltv_replay_end(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_HLTV_REPLAY_END;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `hltv_replay_end` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hltv_replay_end` to handle errors.
     #[track_caller]
     pub fn set_hltv_replay_end(&self, value: f32) {
         crate::schema::expect_access(self.try_set_hltv_replay_end(value), "CBasePlayerPawn::m_fHltvReplayEnd");
     }
 
+    /// Writes `hltv_replay_end` with network notification, returning access errors to the caller.
     pub fn try_set_hltv_replay_end(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_HLTV_REPLAY_END;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerPawn::m_iHltvReplayEntity`.
+    /// Accesses engine field `CBasePlayerPawn::m_iHltvReplayEntity` (`CEntityIndex`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hltv_replay_entity` to handle errors.
     #[track_caller]
     pub fn hltv_replay_entity(&self) -> crate::schema::EntityIndex {
         crate::schema::expect_access(self.try_hltv_replay_entity(), "CBasePlayerPawn::m_iHltvReplayEntity")
     }
 
+    /// Reads `hltv_replay_entity`, returning an error for an invalid object or incompatible schema.
     pub fn try_hltv_replay_entity(&self) -> Result<crate::schema::EntityIndex, crate::ApiError> {
         let field = &fields::I_HLTV_REPLAY_ENTITY;
         <crate::schema::EntityIndex as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `hltv_replay_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hltv_replay_entity` to handle errors.
     #[track_caller]
     pub fn set_hltv_replay_entity(&self, value: crate::schema::EntityIndex) {
         crate::schema::expect_access(self.try_set_hltv_replay_entity(value), "CBasePlayerPawn::m_iHltvReplayEntity");
     }
 
+    /// Writes `hltv_replay_entity` with network notification, returning access errors to the caller.
     pub fn try_set_hltv_replay_entity(&self, value: crate::schema::EntityIndex) -> Result<(), crate::ApiError> {
         let field = &fields::I_HLTV_REPLAY_ENTITY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerPawn::m_sndOpvarLatchData`.
+    /// Accesses engine field `CBasePlayerPawn::m_sndOpvarLatchData` (`CUtlVector< sndopvarlatchdata_t >`).
     pub fn snd_opvar_latch_data(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::sndopvarlatchdata_t> {
         let field = &fields::SND_OPVAR_LATCH_DATA;
         <crate::schema::SchemaVector<crate::schema::wrappers::sndopvarlatchdata_t>>::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseCombatCharacter` base class.
     pub fn parent(&self) -> super::CBaseCombatCharacter {
         self.0.clone()
     }

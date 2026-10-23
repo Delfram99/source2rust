@@ -2,6 +2,39 @@
 use super::super::classes::CEnvEntityMaker as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CEnvEntityMaker`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPointEntity`](crate::schema::wrappers::CPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CEnvEntityMaker)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_vecEntityMins` | `Vector` | [`entity_mins()`](Self::entity_mins) → `Vector` | [`set_entity_mins()`](Self::set_entity_mins) |
+/// | `m_vecEntityMaxs` | `Vector` | [`entity_maxs()`](Self::entity_maxs) → `Vector` | [`set_entity_maxs()`](Self::set_entity_maxs) |
+/// | `m_hCurrentInstance` | `CHandle< CBaseEntity >` | [`current_instance()`](Self::current_instance) → `wrappers::CBaseEntity` | [`set_current_instance(i32)`](Self::set_current_instance) (full handle) |
+/// | `m_hCurrentBlocker` | `CHandle< CBaseEntity >` | [`current_blocker()`](Self::current_blocker) → `wrappers::CBaseEntity` | [`set_current_blocker(i32)`](Self::set_current_blocker) (full handle) |
+/// | `m_vecBlockerOrigin` | `Vector` | [`blocker_origin()`](Self::blocker_origin) → `Vector` | [`set_blocker_origin()`](Self::set_blocker_origin) |
+/// | `m_angPostSpawnDirection` | `QAngle` | [`post_spawn_direction()`](Self::post_spawn_direction) → `QAngle` | [`set_post_spawn_direction()`](Self::set_post_spawn_direction) |
+/// | `m_flPostSpawnDirectionVariance` | `float32` | [`post_spawn_direction_variance()`](Self::post_spawn_direction_variance) → `f32` | [`set_post_spawn_direction_variance()`](Self::set_post_spawn_direction_variance) |
+/// | `m_flPostSpawnSpeed` | `float32` | [`post_spawn_speed()`](Self::post_spawn_speed) → `f32` | [`set_post_spawn_speed()`](Self::set_post_spawn_speed) |
+/// | `m_bPostSpawnUseAngles` | `bool` | [`post_spawn_use_angles()`](Self::post_spawn_use_angles) → `bool` | [`set_post_spawn_use_angles()`](Self::set_post_spawn_use_angles) |
+/// | `m_iszTemplate` | `CUtlSymbolLarge` | [`template()`](Self::template) → `String` | [`set_template()`](Self::set_template) |
+/// | `m_pOutputOnSpawned` | `CEntityIOOutput` | [`output_on_spawned()`](Self::output_on_spawned) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_pOutputOnFailedSpawn` | `CEntityIOOutput` | [`output_on_failed_spawn()`](Self::output_on_failed_spawn) → `wrappers::CEntityIOOutput` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CEnvEntityMaker(pub(crate) super::CPointEntity);
 
@@ -15,235 +48,304 @@ impl CEnvEntityMaker {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CEnvEntityMaker")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CEnvEntityMaker::m_vecEntityMins`.
+    /// Accesses engine field `CEnvEntityMaker::m_vecEntityMins` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_mins` to handle errors.
     #[track_caller]
     pub fn entity_mins(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_entity_mins(), "CEnvEntityMaker::m_vecEntityMins")
     }
 
+    /// Reads `entity_mins`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_ENTITY_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `entity_mins` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_mins` to handle errors.
     #[track_caller]
     pub fn set_entity_mins(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_entity_mins(value), "CEnvEntityMaker::m_vecEntityMins");
     }
 
+    /// Writes `entity_mins` with network notification, returning access errors to the caller.
     pub fn try_set_entity_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_ENTITY_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvEntityMaker::m_vecEntityMaxs`.
+    /// Accesses engine field `CEnvEntityMaker::m_vecEntityMaxs` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_maxs` to handle errors.
     #[track_caller]
     pub fn entity_maxs(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_entity_maxs(), "CEnvEntityMaker::m_vecEntityMaxs")
     }
 
+    /// Reads `entity_maxs`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_ENTITY_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `entity_maxs` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_maxs` to handle errors.
     #[track_caller]
     pub fn set_entity_maxs(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_entity_maxs(value), "CEnvEntityMaker::m_vecEntityMaxs");
     }
 
+    /// Writes `entity_maxs` with network notification, returning access errors to the caller.
     pub fn try_set_entity_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_ENTITY_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvEntityMaker::m_hCurrentInstance`.
+    /// Accesses engine field `CEnvEntityMaker::m_hCurrentInstance` (`CHandle< CBaseEntity >`).
     pub fn current_instance(&self) -> super::CBaseEntity {
         let field = &fields::H_CURRENT_INSTANCE;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `current_instance` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_current_instance` to handle errors.
     #[track_caller]
     pub fn set_current_instance(&self, value: i32) {
         crate::schema::expect_access(self.try_set_current_instance(value), "CEnvEntityMaker::m_hCurrentInstance");
     }
 
+    /// Writes `current_instance` with network notification, returning access errors to the caller.
     pub fn try_set_current_instance(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_CURRENT_INSTANCE;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CEnvEntityMaker::m_hCurrentBlocker`.
+    /// Accesses engine field `CEnvEntityMaker::m_hCurrentBlocker` (`CHandle< CBaseEntity >`).
     pub fn current_blocker(&self) -> super::CBaseEntity {
         let field = &fields::H_CURRENT_BLOCKER;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `current_blocker` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_current_blocker` to handle errors.
     #[track_caller]
     pub fn set_current_blocker(&self, value: i32) {
         crate::schema::expect_access(self.try_set_current_blocker(value), "CEnvEntityMaker::m_hCurrentBlocker");
     }
 
+    /// Writes `current_blocker` with network notification, returning access errors to the caller.
     pub fn try_set_current_blocker(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_CURRENT_BLOCKER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CEnvEntityMaker::m_vecBlockerOrigin`.
+    /// Accesses engine field `CEnvEntityMaker::m_vecBlockerOrigin` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_blocker_origin` to handle errors.
     #[track_caller]
     pub fn blocker_origin(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_blocker_origin(), "CEnvEntityMaker::m_vecBlockerOrigin")
     }
 
+    /// Reads `blocker_origin`, returning an error for an invalid object or incompatible schema.
     pub fn try_blocker_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_BLOCKER_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `blocker_origin` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_blocker_origin` to handle errors.
     #[track_caller]
     pub fn set_blocker_origin(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_blocker_origin(value), "CEnvEntityMaker::m_vecBlockerOrigin");
     }
 
+    /// Writes `blocker_origin` with network notification, returning access errors to the caller.
     pub fn try_set_blocker_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_BLOCKER_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvEntityMaker::m_angPostSpawnDirection`.
+    /// Accesses engine field `CEnvEntityMaker::m_angPostSpawnDirection` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_post_spawn_direction` to handle errors.
     #[track_caller]
     pub fn post_spawn_direction(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_post_spawn_direction(), "CEnvEntityMaker::m_angPostSpawnDirection")
     }
 
+    /// Reads `post_spawn_direction`, returning an error for an invalid object or incompatible schema.
     pub fn try_post_spawn_direction(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANG_POST_SPAWN_DIRECTION;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `post_spawn_direction` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_post_spawn_direction` to handle errors.
     #[track_caller]
     pub fn set_post_spawn_direction(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_post_spawn_direction(value), "CEnvEntityMaker::m_angPostSpawnDirection");
     }
 
+    /// Writes `post_spawn_direction` with network notification, returning access errors to the caller.
     pub fn try_set_post_spawn_direction(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANG_POST_SPAWN_DIRECTION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvEntityMaker::m_flPostSpawnDirectionVariance`.
+    /// Accesses engine field `CEnvEntityMaker::m_flPostSpawnDirectionVariance` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_post_spawn_direction_variance` to handle errors.
     #[track_caller]
     pub fn post_spawn_direction_variance(&self) -> f32 {
         crate::schema::expect_access(self.try_post_spawn_direction_variance(), "CEnvEntityMaker::m_flPostSpawnDirectionVariance")
     }
 
+    /// Reads `post_spawn_direction_variance`, returning an error for an invalid object or incompatible schema.
     pub fn try_post_spawn_direction_variance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_POST_SPAWN_DIRECTION_VARIANCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `post_spawn_direction_variance` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_post_spawn_direction_variance` to handle errors.
     #[track_caller]
     pub fn set_post_spawn_direction_variance(&self, value: f32) {
         crate::schema::expect_access(self.try_set_post_spawn_direction_variance(value), "CEnvEntityMaker::m_flPostSpawnDirectionVariance");
     }
 
+    /// Writes `post_spawn_direction_variance` with network notification, returning access errors to the caller.
     pub fn try_set_post_spawn_direction_variance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_POST_SPAWN_DIRECTION_VARIANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvEntityMaker::m_flPostSpawnSpeed`.
+    /// Accesses engine field `CEnvEntityMaker::m_flPostSpawnSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_post_spawn_speed` to handle errors.
     #[track_caller]
     pub fn post_spawn_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_post_spawn_speed(), "CEnvEntityMaker::m_flPostSpawnSpeed")
     }
 
+    /// Reads `post_spawn_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_post_spawn_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_POST_SPAWN_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `post_spawn_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_post_spawn_speed` to handle errors.
     #[track_caller]
     pub fn set_post_spawn_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_post_spawn_speed(value), "CEnvEntityMaker::m_flPostSpawnSpeed");
     }
 
+    /// Writes `post_spawn_speed` with network notification, returning access errors to the caller.
     pub fn try_set_post_spawn_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_POST_SPAWN_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvEntityMaker::m_bPostSpawnUseAngles`.
+    /// Accesses engine field `CEnvEntityMaker::m_bPostSpawnUseAngles` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_post_spawn_use_angles` to handle errors.
     #[track_caller]
     pub fn post_spawn_use_angles(&self) -> bool {
         crate::schema::expect_access(self.try_post_spawn_use_angles(), "CEnvEntityMaker::m_bPostSpawnUseAngles")
     }
 
+    /// Reads `post_spawn_use_angles`, returning an error for an invalid object or incompatible schema.
     pub fn try_post_spawn_use_angles(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_POST_SPAWN_USE_ANGLES;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `post_spawn_use_angles` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_post_spawn_use_angles` to handle errors.
     #[track_caller]
     pub fn set_post_spawn_use_angles(&self, value: bool) {
         crate::schema::expect_access(self.try_set_post_spawn_use_angles(value), "CEnvEntityMaker::m_bPostSpawnUseAngles");
     }
 
+    /// Writes `post_spawn_use_angles` with network notification, returning access errors to the caller.
     pub fn try_set_post_spawn_use_angles(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_POST_SPAWN_USE_ANGLES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvEntityMaker::m_iszTemplate`.
+    /// Accesses engine field `CEnvEntityMaker::m_iszTemplate` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_template` to handle errors.
     #[track_caller]
     pub fn template(&self) -> String {
         crate::schema::expect_access(self.try_template(), "CEnvEntityMaker::m_iszTemplate")
     }
 
+    /// Reads `template`, returning an error for an invalid object or incompatible schema.
     pub fn try_template(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_TEMPLATE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `template` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_template` to handle errors.
     #[track_caller]
     pub fn set_template(&self, value: &str) {
         crate::schema::expect_access(self.try_set_template(value), "CEnvEntityMaker::m_iszTemplate");
     }
 
+    /// Writes `template` with network notification, returning access errors to the caller.
     pub fn try_set_template(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_TEMPLATE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEnvEntityMaker::m_pOutputOnSpawned`.
+    /// Accesses engine field `CEnvEntityMaker::m_pOutputOnSpawned` (`CEntityIOOutput`).
     pub fn output_on_spawned(&self) -> super::CEntityIOOutput {
         let field = &fields::P_OUTPUT_ON_SPAWNED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvEntityMaker::m_pOutputOnFailedSpawn`.
+    /// Accesses engine field `CEnvEntityMaker::m_pOutputOnFailedSpawn` (`CEntityIOOutput`).
     pub fn output_on_failed_spawn(&self) -> super::CEntityIOOutput {
         let field = &fields::P_OUTPUT_ON_FAILED_SPAWN;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CPointEntity` base class.
     pub fn parent(&self) -> super::CPointEntity {
         self.0.clone()
     }

@@ -2,6 +2,41 @@
 use super::super::classes::CCSTeam as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSTeam`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CTeam`](crate::schema::wrappers::CTeam). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSTeam)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nLastRecievedShorthandedRoundBonus` | `int32` | [`last_recieved_shorthanded_round_bonus()`](Self::last_recieved_shorthanded_round_bonus) → `i32` | [`set_last_recieved_shorthanded_round_bonus()`](Self::set_last_recieved_shorthanded_round_bonus) |
+/// | `m_nShorthandedRoundBonusStartRound` | `int32` | [`shorthanded_round_bonus_start_round()`](Self::shorthanded_round_bonus_start_round) → `i32` | [`set_shorthanded_round_bonus_start_round()`](Self::set_shorthanded_round_bonus_start_round) |
+/// | `m_bSurrendered` | `bool` | [`surrendered()`](Self::surrendered) → `bool` | [`set_surrendered()`](Self::set_surrendered) |
+/// | `m_szTeamMatchStat` | `char[512]` | [`team_match_stat()`](Self::team_match_stat) → `String` | [`set_team_match_stat()`](Self::set_team_match_stat) |
+/// | `m_numMapVictories` | `int32` | [`num_map_victories()`](Self::num_map_victories) → `i32` | [`set_num_map_victories()`](Self::set_num_map_victories) |
+/// | `m_scoreFirstHalf` | `int32` | [`score_first_half()`](Self::score_first_half) → `i32` | [`set_score_first_half()`](Self::set_score_first_half) |
+/// | `m_scoreSecondHalf` | `int32` | [`score_second_half()`](Self::score_second_half) → `i32` | [`set_score_second_half()`](Self::set_score_second_half) |
+/// | `m_scoreOvertime` | `int32` | [`score_overtime()`](Self::score_overtime) → `i32` | [`set_score_overtime()`](Self::set_score_overtime) |
+/// | `m_szClanTeamname` | `char[129]` | [`clan_teamname()`](Self::clan_teamname) → `String` | [`set_clan_teamname()`](Self::set_clan_teamname) |
+/// | `m_iClanID` | `uint32` | [`clan_id()`](Self::clan_id) → `u32` | [`set_clan_id()`](Self::set_clan_id) |
+/// | `m_szTeamFlagImage` | `char[8]` | [`team_flag_image()`](Self::team_flag_image) → `String` | [`set_team_flag_image()`](Self::set_team_flag_image) |
+/// | `m_szTeamLogoImage` | `char[8]` | [`team_logo_image()`](Self::team_logo_image) → `String` | [`set_team_logo_image()`](Self::set_team_logo_image) |
+/// | `m_flNextResourceTime` | `float32` | [`next_resource_time()`](Self::next_resource_time) → `f32` | [`set_next_resource_time()`](Self::set_next_resource_time) |
+/// | `m_iLastUpdateSentAt` | `int32` | [`last_update_sent_at()`](Self::last_update_sent_at) → `i32` | [`set_last_update_sent_at()`](Self::set_last_update_sent_at) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSTeam(pub(crate) super::CTeam);
 
@@ -15,317 +50,420 @@ impl CCSTeam {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSTeam")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CCSTeam::m_nLastRecievedShorthandedRoundBonus`.
+    /// Accesses engine field `CCSTeam::m_nLastRecievedShorthandedRoundBonus` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_recieved_shorthanded_round_bonus` to handle errors.
     #[track_caller]
     pub fn last_recieved_shorthanded_round_bonus(&self) -> i32 {
         crate::schema::expect_access(self.try_last_recieved_shorthanded_round_bonus(), "CCSTeam::m_nLastRecievedShorthandedRoundBonus")
     }
 
+    /// Reads `last_recieved_shorthanded_round_bonus`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_recieved_shorthanded_round_bonus(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_LAST_RECIEVED_SHORTHANDED_ROUND_BONUS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `last_recieved_shorthanded_round_bonus` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_recieved_shorthanded_round_bonus` to handle errors.
     #[track_caller]
     pub fn set_last_recieved_shorthanded_round_bonus(&self, value: i32) {
         crate::schema::expect_access(self.try_set_last_recieved_shorthanded_round_bonus(value), "CCSTeam::m_nLastRecievedShorthandedRoundBonus");
     }
 
+    /// Writes `last_recieved_shorthanded_round_bonus` with network notification, returning access errors to the caller.
     pub fn try_set_last_recieved_shorthanded_round_bonus(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LAST_RECIEVED_SHORTHANDED_ROUND_BONUS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSTeam::m_nShorthandedRoundBonusStartRound`.
+    /// Accesses engine field `CCSTeam::m_nShorthandedRoundBonusStartRound` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_shorthanded_round_bonus_start_round` to handle errors.
     #[track_caller]
     pub fn shorthanded_round_bonus_start_round(&self) -> i32 {
         crate::schema::expect_access(self.try_shorthanded_round_bonus_start_round(), "CCSTeam::m_nShorthandedRoundBonusStartRound")
     }
 
+    /// Reads `shorthanded_round_bonus_start_round`, returning an error for an invalid object or incompatible schema.
     pub fn try_shorthanded_round_bonus_start_round(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SHORTHANDED_ROUND_BONUS_START_ROUND;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `shorthanded_round_bonus_start_round` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_shorthanded_round_bonus_start_round` to handle errors.
     #[track_caller]
     pub fn set_shorthanded_round_bonus_start_round(&self, value: i32) {
         crate::schema::expect_access(self.try_set_shorthanded_round_bonus_start_round(value), "CCSTeam::m_nShorthandedRoundBonusStartRound");
     }
 
+    /// Writes `shorthanded_round_bonus_start_round` with network notification, returning access errors to the caller.
     pub fn try_set_shorthanded_round_bonus_start_round(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SHORTHANDED_ROUND_BONUS_START_ROUND;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSTeam::m_bSurrendered`.
+    /// Accesses engine field `CCSTeam::m_bSurrendered` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_surrendered` to handle errors.
     #[track_caller]
     pub fn surrendered(&self) -> bool {
         crate::schema::expect_access(self.try_surrendered(), "CCSTeam::m_bSurrendered")
     }
 
+    /// Reads `surrendered`, returning an error for an invalid object or incompatible schema.
     pub fn try_surrendered(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SURRENDERED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `surrendered` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_surrendered` to handle errors.
     #[track_caller]
     pub fn set_surrendered(&self, value: bool) {
         crate::schema::expect_access(self.try_set_surrendered(value), "CCSTeam::m_bSurrendered");
     }
 
+    /// Writes `surrendered` with network notification, returning access errors to the caller.
     pub fn try_set_surrendered(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SURRENDERED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSTeam::m_szTeamMatchStat`.
+    /// Accesses engine field `CCSTeam::m_szTeamMatchStat` (`char[512]`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_team_match_stat` to handle errors.
     #[track_caller]
     pub fn team_match_stat(&self) -> String {
         crate::schema::expect_access(self.try_team_match_stat(), "CCSTeam::m_szTeamMatchStat")
     }
 
+    /// Reads `team_match_stat`, returning an error for an invalid object or incompatible schema.
     pub fn try_team_match_stat(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_TEAM_MATCH_STAT;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `team_match_stat` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_team_match_stat` to handle errors.
     #[track_caller]
     pub fn set_team_match_stat(&self, value: &str) {
         crate::schema::expect_access(self.try_set_team_match_stat(value), "CCSTeam::m_szTeamMatchStat");
     }
 
+    /// Writes `team_match_stat` with network notification, returning access errors to the caller.
     pub fn try_set_team_match_stat(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_TEAM_MATCH_STAT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CCSTeam::m_numMapVictories`.
+    /// Accesses engine field `CCSTeam::m_numMapVictories` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_num_map_victories` to handle errors.
     #[track_caller]
     pub fn num_map_victories(&self) -> i32 {
         crate::schema::expect_access(self.try_num_map_victories(), "CCSTeam::m_numMapVictories")
     }
 
+    /// Reads `num_map_victories`, returning an error for an invalid object or incompatible schema.
     pub fn try_num_map_victories(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::NUM_MAP_VICTORIES;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `num_map_victories` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_num_map_victories` to handle errors.
     #[track_caller]
     pub fn set_num_map_victories(&self, value: i32) {
         crate::schema::expect_access(self.try_set_num_map_victories(value), "CCSTeam::m_numMapVictories");
     }
 
+    /// Writes `num_map_victories` with network notification, returning access errors to the caller.
     pub fn try_set_num_map_victories(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::NUM_MAP_VICTORIES;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSTeam::m_scoreFirstHalf`.
+    /// Accesses engine field `CCSTeam::m_scoreFirstHalf` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_score_first_half` to handle errors.
     #[track_caller]
     pub fn score_first_half(&self) -> i32 {
         crate::schema::expect_access(self.try_score_first_half(), "CCSTeam::m_scoreFirstHalf")
     }
 
+    /// Reads `score_first_half`, returning an error for an invalid object or incompatible schema.
     pub fn try_score_first_half(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SCORE_FIRST_HALF;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `score_first_half` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_score_first_half` to handle errors.
     #[track_caller]
     pub fn set_score_first_half(&self, value: i32) {
         crate::schema::expect_access(self.try_set_score_first_half(value), "CCSTeam::m_scoreFirstHalf");
     }
 
+    /// Writes `score_first_half` with network notification, returning access errors to the caller.
     pub fn try_set_score_first_half(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SCORE_FIRST_HALF;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSTeam::m_scoreSecondHalf`.
+    /// Accesses engine field `CCSTeam::m_scoreSecondHalf` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_score_second_half` to handle errors.
     #[track_caller]
     pub fn score_second_half(&self) -> i32 {
         crate::schema::expect_access(self.try_score_second_half(), "CCSTeam::m_scoreSecondHalf")
     }
 
+    /// Reads `score_second_half`, returning an error for an invalid object or incompatible schema.
     pub fn try_score_second_half(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SCORE_SECOND_HALF;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `score_second_half` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_score_second_half` to handle errors.
     #[track_caller]
     pub fn set_score_second_half(&self, value: i32) {
         crate::schema::expect_access(self.try_set_score_second_half(value), "CCSTeam::m_scoreSecondHalf");
     }
 
+    /// Writes `score_second_half` with network notification, returning access errors to the caller.
     pub fn try_set_score_second_half(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SCORE_SECOND_HALF;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSTeam::m_scoreOvertime`.
+    /// Accesses engine field `CCSTeam::m_scoreOvertime` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_score_overtime` to handle errors.
     #[track_caller]
     pub fn score_overtime(&self) -> i32 {
         crate::schema::expect_access(self.try_score_overtime(), "CCSTeam::m_scoreOvertime")
     }
 
+    /// Reads `score_overtime`, returning an error for an invalid object or incompatible schema.
     pub fn try_score_overtime(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SCORE_OVERTIME;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `score_overtime` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_score_overtime` to handle errors.
     #[track_caller]
     pub fn set_score_overtime(&self, value: i32) {
         crate::schema::expect_access(self.try_set_score_overtime(value), "CCSTeam::m_scoreOvertime");
     }
 
+    /// Writes `score_overtime` with network notification, returning access errors to the caller.
     pub fn try_set_score_overtime(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SCORE_OVERTIME;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSTeam::m_szClanTeamname`.
+    /// Accesses engine field `CCSTeam::m_szClanTeamname` (`char[129]`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_clan_teamname` to handle errors.
     #[track_caller]
     pub fn clan_teamname(&self) -> String {
         crate::schema::expect_access(self.try_clan_teamname(), "CCSTeam::m_szClanTeamname")
     }
 
+    /// Reads `clan_teamname`, returning an error for an invalid object or incompatible schema.
     pub fn try_clan_teamname(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_CLAN_TEAMNAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `clan_teamname` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_clan_teamname` to handle errors.
     #[track_caller]
     pub fn set_clan_teamname(&self, value: &str) {
         crate::schema::expect_access(self.try_set_clan_teamname(value), "CCSTeam::m_szClanTeamname");
     }
 
+    /// Writes `clan_teamname` with network notification, returning access errors to the caller.
     pub fn try_set_clan_teamname(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_CLAN_TEAMNAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CCSTeam::m_iClanID`.
+    /// Accesses engine field `CCSTeam::m_iClanID` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_clan_id` to handle errors.
     #[track_caller]
     pub fn clan_id(&self) -> u32 {
         crate::schema::expect_access(self.try_clan_id(), "CCSTeam::m_iClanID")
     }
 
+    /// Reads `clan_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_clan_id(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::I_CLAN_ID;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `clan_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_clan_id` to handle errors.
     #[track_caller]
     pub fn set_clan_id(&self, value: u32) {
         crate::schema::expect_access(self.try_set_clan_id(value), "CCSTeam::m_iClanID");
     }
 
+    /// Writes `clan_id` with network notification, returning access errors to the caller.
     pub fn try_set_clan_id(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::I_CLAN_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSTeam::m_szTeamFlagImage`.
+    /// Accesses engine field `CCSTeam::m_szTeamFlagImage` (`char[8]`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_team_flag_image` to handle errors.
     #[track_caller]
     pub fn team_flag_image(&self) -> String {
         crate::schema::expect_access(self.try_team_flag_image(), "CCSTeam::m_szTeamFlagImage")
     }
 
+    /// Reads `team_flag_image`, returning an error for an invalid object or incompatible schema.
     pub fn try_team_flag_image(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_TEAM_FLAG_IMAGE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `team_flag_image` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_team_flag_image` to handle errors.
     #[track_caller]
     pub fn set_team_flag_image(&self, value: &str) {
         crate::schema::expect_access(self.try_set_team_flag_image(value), "CCSTeam::m_szTeamFlagImage");
     }
 
+    /// Writes `team_flag_image` with network notification, returning access errors to the caller.
     pub fn try_set_team_flag_image(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_TEAM_FLAG_IMAGE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CCSTeam::m_szTeamLogoImage`.
+    /// Accesses engine field `CCSTeam::m_szTeamLogoImage` (`char[8]`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_team_logo_image` to handle errors.
     #[track_caller]
     pub fn team_logo_image(&self) -> String {
         crate::schema::expect_access(self.try_team_logo_image(), "CCSTeam::m_szTeamLogoImage")
     }
 
+    /// Reads `team_logo_image`, returning an error for an invalid object or incompatible schema.
     pub fn try_team_logo_image(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_TEAM_LOGO_IMAGE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `team_logo_image` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_team_logo_image` to handle errors.
     #[track_caller]
     pub fn set_team_logo_image(&self, value: &str) {
         crate::schema::expect_access(self.try_set_team_logo_image(value), "CCSTeam::m_szTeamLogoImage");
     }
 
+    /// Writes `team_logo_image` with network notification, returning access errors to the caller.
     pub fn try_set_team_logo_image(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_TEAM_LOGO_IMAGE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CCSTeam::m_flNextResourceTime`.
+    /// Accesses engine field `CCSTeam::m_flNextResourceTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_next_resource_time` to handle errors.
     #[track_caller]
     pub fn next_resource_time(&self) -> f32 {
         crate::schema::expect_access(self.try_next_resource_time(), "CCSTeam::m_flNextResourceTime")
     }
 
+    /// Reads `next_resource_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_next_resource_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEXT_RESOURCE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `next_resource_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_next_resource_time` to handle errors.
     #[track_caller]
     pub fn set_next_resource_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_next_resource_time(value), "CCSTeam::m_flNextResourceTime");
     }
 
+    /// Writes `next_resource_time` with network notification, returning access errors to the caller.
     pub fn try_set_next_resource_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEXT_RESOURCE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSTeam::m_iLastUpdateSentAt`.
+    /// Accesses engine field `CCSTeam::m_iLastUpdateSentAt` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_update_sent_at` to handle errors.
     #[track_caller]
     pub fn last_update_sent_at(&self) -> i32 {
         crate::schema::expect_access(self.try_last_update_sent_at(), "CCSTeam::m_iLastUpdateSentAt")
     }
 
+    /// Reads `last_update_sent_at`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_update_sent_at(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_LAST_UPDATE_SENT_AT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `last_update_sent_at` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_update_sent_at` to handle errors.
     #[track_caller]
     pub fn set_last_update_sent_at(&self, value: i32) {
         crate::schema::expect_access(self.try_set_last_update_sent_at(value), "CCSTeam::m_iLastUpdateSentAt");
     }
 
+    /// Writes `last_update_sent_at` with network notification, returning access errors to the caller.
     pub fn try_set_last_update_sent_at(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_LAST_UPDATE_SENT_AT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CTeam` base class.
     pub fn parent(&self) -> super::CTeam {
         self.0.clone()
     }

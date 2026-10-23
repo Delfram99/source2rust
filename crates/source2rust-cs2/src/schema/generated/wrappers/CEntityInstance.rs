@@ -2,6 +2,26 @@
 use super::super::classes::CEntityInstance as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CEntityInstance`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CEntityInstance)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iszPrivateVScripts` | `CUtlSymbolLarge` | [`private_v_scripts()`](Self::private_v_scripts) → `String` | [`set_private_v_scripts()`](Self::set_private_v_scripts) |
+/// | `m_pEntity` | `CEntityIdentity*` | [`entity()`](Self::entity) → `wrappers::CEntityIdentity` | Through the returned object |
+/// | `m_CScriptComponent` | `CScriptComponent*` | [`c_script_component()`](Self::c_script_component) → `wrappers::CScriptComponent` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CEntityInstance(pub(crate) SchemaObject);
 
@@ -15,51 +35,62 @@ impl CEntityInstance {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CEntityInstance")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CEntityInstance::m_iszPrivateVScripts`.
+    /// Accesses engine field `CEntityInstance::m_iszPrivateVScripts` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_private_v_scripts` to handle errors.
     #[track_caller]
     pub fn private_v_scripts(&self) -> String {
         crate::schema::expect_access(self.try_private_v_scripts(), "CEntityInstance::m_iszPrivateVScripts")
     }
 
+    /// Reads `private_v_scripts`, returning an error for an invalid object or incompatible schema.
     pub fn try_private_v_scripts(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_PRIVATE_V_SCRIPTS;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `private_v_scripts` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_private_v_scripts` to handle errors.
     #[track_caller]
     pub fn set_private_v_scripts(&self, value: &str) {
         crate::schema::expect_access(self.try_set_private_v_scripts(value), "CEntityInstance::m_iszPrivateVScripts");
     }
 
+    /// Writes `private_v_scripts` with network notification, returning access errors to the caller.
     pub fn try_set_private_v_scripts(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_PRIVATE_V_SCRIPTS;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEntityInstance::m_pEntity`.
+    /// Accesses engine field `CEntityInstance::m_pEntity` (`CEntityIdentity*`).
     pub fn entity(&self) -> super::CEntityIdentity {
         let field = &fields::P_ENTITY;
         super::CEntityIdentity::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CEntityInstance::m_CScriptComponent`.
+    /// Accesses engine field `CEntityInstance::m_CScriptComponent` (`CScriptComponent*`).
     pub fn c_script_component(&self) -> super::CScriptComponent {
         let field = &fields::C_SCRIPT_COMPONENT;
         super::CScriptComponent::new(self.object().follow(field.class, field.field))

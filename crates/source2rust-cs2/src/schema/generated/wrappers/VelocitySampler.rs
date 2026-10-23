@@ -2,6 +2,26 @@
 use super::super::classes::VelocitySampler as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `VelocitySampler`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::VelocitySampler)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_prevSample` | `Vector` | [`prev_sample()`](Self::prev_sample) → `Vector` | [`set_prev_sample()`](Self::set_prev_sample) |
+/// | `m_fPrevSampleTime` | `float32` | [`prev_sample_time()`](Self::prev_sample_time) → `f32` | [`set_prev_sample_time()`](Self::set_prev_sample_time) |
+/// | `m_fIdealSampleRate` | `float32` | [`ideal_sample_rate()`](Self::ideal_sample_rate) → `f32` | [`set_ideal_sample_rate()`](Self::set_ideal_sample_rate) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct VelocitySampler(pub(crate) SchemaObject);
 
@@ -15,76 +35,100 @@ impl VelocitySampler {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"VelocitySampler")
     }
 
-    /// `VelocitySampler::m_prevSample`.
+    /// Accesses engine field `VelocitySampler::m_prevSample` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_prev_sample` to handle errors.
     #[track_caller]
     pub fn prev_sample(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_prev_sample(), "VelocitySampler::m_prevSample")
     }
 
+    /// Reads `prev_sample`, returning an error for an invalid object or incompatible schema.
     pub fn try_prev_sample(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::PREV_SAMPLE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `prev_sample` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_prev_sample` to handle errors.
     #[track_caller]
     pub fn set_prev_sample(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_prev_sample(value), "VelocitySampler::m_prevSample");
     }
 
+    /// Writes `prev_sample` with network notification, returning access errors to the caller.
     pub fn try_set_prev_sample(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::PREV_SAMPLE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `VelocitySampler::m_fPrevSampleTime`.
+    /// Accesses engine field `VelocitySampler::m_fPrevSampleTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_prev_sample_time` to handle errors.
     #[track_caller]
     pub fn prev_sample_time(&self) -> f32 {
         crate::schema::expect_access(self.try_prev_sample_time(), "VelocitySampler::m_fPrevSampleTime")
     }
 
+    /// Reads `prev_sample_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_prev_sample_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_PREV_SAMPLE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `prev_sample_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_prev_sample_time` to handle errors.
     #[track_caller]
     pub fn set_prev_sample_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_prev_sample_time(value), "VelocitySampler::m_fPrevSampleTime");
     }
 
+    /// Writes `prev_sample_time` with network notification, returning access errors to the caller.
     pub fn try_set_prev_sample_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_PREV_SAMPLE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `VelocitySampler::m_fIdealSampleRate`.
+    /// Accesses engine field `VelocitySampler::m_fIdealSampleRate` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ideal_sample_rate` to handle errors.
     #[track_caller]
     pub fn ideal_sample_rate(&self) -> f32 {
         crate::schema::expect_access(self.try_ideal_sample_rate(), "VelocitySampler::m_fIdealSampleRate")
     }
 
+    /// Reads `ideal_sample_rate`, returning an error for an invalid object or incompatible schema.
     pub fn try_ideal_sample_rate(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_IDEAL_SAMPLE_RATE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `ideal_sample_rate` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ideal_sample_rate` to handle errors.
     #[track_caller]
     pub fn set_ideal_sample_rate(&self, value: f32) {
         crate::schema::expect_access(self.try_set_ideal_sample_rate(value), "VelocitySampler::m_fIdealSampleRate");
     }
 
+    /// Writes `ideal_sample_rate` with network notification, returning access errors to the caller.
     pub fn try_set_ideal_sample_rate(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_IDEAL_SAMPLE_RATE;
         self.object().set_float(field.class, field.field, value, true)

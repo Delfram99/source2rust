@@ -2,6 +2,34 @@
 use super::super::classes::CAI_Expresser as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CAI_Expresser`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CAI_Expresser)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flStopTalkTime` | `float32` | [`stop_talk_time()`](Self::stop_talk_time) → `f32` | [`set_stop_talk_time()`](Self::set_stop_talk_time) |
+/// | `m_flStopTalkTimeWithoutDelay` | `float32` | [`stop_talk_time_without_delay()`](Self::stop_talk_time_without_delay) → `f32` | [`set_stop_talk_time_without_delay()`](Self::set_stop_talk_time_without_delay) |
+/// | `m_flQueuedSpeechTime` | `float32` | [`queued_speech_time()`](Self::queued_speech_time) → `f32` | [`set_queued_speech_time()`](Self::set_queued_speech_time) |
+/// | `m_flBlockedTalkTime` | `float32` | [`blocked_talk_time()`](Self::blocked_talk_time) → `f32` | [`set_blocked_talk_time()`](Self::set_blocked_talk_time) |
+/// | `m_voicePitch` | `int32` | [`voice_pitch()`](Self::voice_pitch) → `i32` | [`set_voice_pitch()`](Self::set_voice_pitch) |
+/// | `m_flLastTimeAcceptedSpeak` | `float32` | [`last_time_accepted_speak()`](Self::last_time_accepted_speak) → `f32` | [`set_last_time_accepted_speak()`](Self::set_last_time_accepted_speak) |
+/// | `m_bAllowSpeakingInterrupts` | `bool` | [`allow_speaking_interrupts()`](Self::allow_speaking_interrupts) → `bool` | [`set_allow_speaking_interrupts()`](Self::set_allow_speaking_interrupts) |
+/// | `m_bConsiderSceneInvolvementAsSpeech` | `bool` | [`consider_scene_involvement_as_speech()`](Self::consider_scene_involvement_as_speech) → `bool` | [`set_consider_scene_involvement_as_speech()`](Self::set_consider_scene_involvement_as_speech) |
+/// | `m_bSceneEntityDisabled` | `bool` | [`scene_entity_disabled()`](Self::scene_entity_disabled) → `bool` | [`set_scene_entity_disabled()`](Self::set_scene_entity_disabled) |
+/// | `m_nLastSpokenPriority` | `int32` | [`last_spoken_priority()`](Self::last_spoken_priority) → `i32` | [`set_last_spoken_priority()`](Self::set_last_spoken_priority) |
+/// | `m_pOuter` | `CBaseModelEntity*` | [`outer()`](Self::outer) → `wrappers::CBaseModelEntity` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CAI_Expresser(pub(crate) SchemaObject);
 
@@ -15,229 +43,302 @@ impl CAI_Expresser {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CAI_Expresser")
     }
 
-    /// `CAI_Expresser::m_flStopTalkTime`.
+    /// Accesses engine field `CAI_Expresser::m_flStopTalkTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_stop_talk_time` to handle errors.
     #[track_caller]
     pub fn stop_talk_time(&self) -> f32 {
         crate::schema::expect_access(self.try_stop_talk_time(), "CAI_Expresser::m_flStopTalkTime")
     }
 
+    /// Reads `stop_talk_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_stop_talk_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_STOP_TALK_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `stop_talk_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_stop_talk_time` to handle errors.
     #[track_caller]
     pub fn set_stop_talk_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_stop_talk_time(value), "CAI_Expresser::m_flStopTalkTime");
     }
 
+    /// Writes `stop_talk_time` with network notification, returning access errors to the caller.
     pub fn try_set_stop_talk_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_STOP_TALK_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CAI_Expresser::m_flStopTalkTimeWithoutDelay`.
+    /// Accesses engine field `CAI_Expresser::m_flStopTalkTimeWithoutDelay` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_stop_talk_time_without_delay` to handle errors.
     #[track_caller]
     pub fn stop_talk_time_without_delay(&self) -> f32 {
         crate::schema::expect_access(self.try_stop_talk_time_without_delay(), "CAI_Expresser::m_flStopTalkTimeWithoutDelay")
     }
 
+    /// Reads `stop_talk_time_without_delay`, returning an error for an invalid object or incompatible schema.
     pub fn try_stop_talk_time_without_delay(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_STOP_TALK_TIME_WITHOUT_DELAY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `stop_talk_time_without_delay` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_stop_talk_time_without_delay` to handle errors.
     #[track_caller]
     pub fn set_stop_talk_time_without_delay(&self, value: f32) {
         crate::schema::expect_access(self.try_set_stop_talk_time_without_delay(value), "CAI_Expresser::m_flStopTalkTimeWithoutDelay");
     }
 
+    /// Writes `stop_talk_time_without_delay` with network notification, returning access errors to the caller.
     pub fn try_set_stop_talk_time_without_delay(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_STOP_TALK_TIME_WITHOUT_DELAY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CAI_Expresser::m_flQueuedSpeechTime`.
+    /// Accesses engine field `CAI_Expresser::m_flQueuedSpeechTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_queued_speech_time` to handle errors.
     #[track_caller]
     pub fn queued_speech_time(&self) -> f32 {
         crate::schema::expect_access(self.try_queued_speech_time(), "CAI_Expresser::m_flQueuedSpeechTime")
     }
 
+    /// Reads `queued_speech_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_queued_speech_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_QUEUED_SPEECH_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `queued_speech_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_queued_speech_time` to handle errors.
     #[track_caller]
     pub fn set_queued_speech_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_queued_speech_time(value), "CAI_Expresser::m_flQueuedSpeechTime");
     }
 
+    /// Writes `queued_speech_time` with network notification, returning access errors to the caller.
     pub fn try_set_queued_speech_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_QUEUED_SPEECH_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CAI_Expresser::m_flBlockedTalkTime`.
+    /// Accesses engine field `CAI_Expresser::m_flBlockedTalkTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_blocked_talk_time` to handle errors.
     #[track_caller]
     pub fn blocked_talk_time(&self) -> f32 {
         crate::schema::expect_access(self.try_blocked_talk_time(), "CAI_Expresser::m_flBlockedTalkTime")
     }
 
+    /// Reads `blocked_talk_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_blocked_talk_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BLOCKED_TALK_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `blocked_talk_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_blocked_talk_time` to handle errors.
     #[track_caller]
     pub fn set_blocked_talk_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_blocked_talk_time(value), "CAI_Expresser::m_flBlockedTalkTime");
     }
 
+    /// Writes `blocked_talk_time` with network notification, returning access errors to the caller.
     pub fn try_set_blocked_talk_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BLOCKED_TALK_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CAI_Expresser::m_voicePitch`.
+    /// Accesses engine field `CAI_Expresser::m_voicePitch` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_voice_pitch` to handle errors.
     #[track_caller]
     pub fn voice_pitch(&self) -> i32 {
         crate::schema::expect_access(self.try_voice_pitch(), "CAI_Expresser::m_voicePitch")
     }
 
+    /// Reads `voice_pitch`, returning an error for an invalid object or incompatible schema.
     pub fn try_voice_pitch(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::VOICE_PITCH;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `voice_pitch` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_voice_pitch` to handle errors.
     #[track_caller]
     pub fn set_voice_pitch(&self, value: i32) {
         crate::schema::expect_access(self.try_set_voice_pitch(value), "CAI_Expresser::m_voicePitch");
     }
 
+    /// Writes `voice_pitch` with network notification, returning access errors to the caller.
     pub fn try_set_voice_pitch(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::VOICE_PITCH;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CAI_Expresser::m_flLastTimeAcceptedSpeak`.
+    /// Accesses engine field `CAI_Expresser::m_flLastTimeAcceptedSpeak` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_time_accepted_speak` to handle errors.
     #[track_caller]
     pub fn last_time_accepted_speak(&self) -> f32 {
         crate::schema::expect_access(self.try_last_time_accepted_speak(), "CAI_Expresser::m_flLastTimeAcceptedSpeak")
     }
 
+    /// Reads `last_time_accepted_speak`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_time_accepted_speak(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_TIME_ACCEPTED_SPEAK;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_time_accepted_speak` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_time_accepted_speak` to handle errors.
     #[track_caller]
     pub fn set_last_time_accepted_speak(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_time_accepted_speak(value), "CAI_Expresser::m_flLastTimeAcceptedSpeak");
     }
 
+    /// Writes `last_time_accepted_speak` with network notification, returning access errors to the caller.
     pub fn try_set_last_time_accepted_speak(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_TIME_ACCEPTED_SPEAK;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CAI_Expresser::m_bAllowSpeakingInterrupts`.
+    /// Accesses engine field `CAI_Expresser::m_bAllowSpeakingInterrupts` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_allow_speaking_interrupts` to handle errors.
     #[track_caller]
     pub fn allow_speaking_interrupts(&self) -> bool {
         crate::schema::expect_access(self.try_allow_speaking_interrupts(), "CAI_Expresser::m_bAllowSpeakingInterrupts")
     }
 
+    /// Reads `allow_speaking_interrupts`, returning an error for an invalid object or incompatible schema.
     pub fn try_allow_speaking_interrupts(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALLOW_SPEAKING_INTERRUPTS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `allow_speaking_interrupts` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_allow_speaking_interrupts` to handle errors.
     #[track_caller]
     pub fn set_allow_speaking_interrupts(&self, value: bool) {
         crate::schema::expect_access(self.try_set_allow_speaking_interrupts(value), "CAI_Expresser::m_bAllowSpeakingInterrupts");
     }
 
+    /// Writes `allow_speaking_interrupts` with network notification, returning access errors to the caller.
     pub fn try_set_allow_speaking_interrupts(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALLOW_SPEAKING_INTERRUPTS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CAI_Expresser::m_bConsiderSceneInvolvementAsSpeech`.
+    /// Accesses engine field `CAI_Expresser::m_bConsiderSceneInvolvementAsSpeech` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_consider_scene_involvement_as_speech` to handle errors.
     #[track_caller]
     pub fn consider_scene_involvement_as_speech(&self) -> bool {
         crate::schema::expect_access(self.try_consider_scene_involvement_as_speech(), "CAI_Expresser::m_bConsiderSceneInvolvementAsSpeech")
     }
 
+    /// Reads `consider_scene_involvement_as_speech`, returning an error for an invalid object or incompatible schema.
     pub fn try_consider_scene_involvement_as_speech(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CONSIDER_SCENE_INVOLVEMENT_AS_SPEECH;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `consider_scene_involvement_as_speech` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_consider_scene_involvement_as_speech` to handle errors.
     #[track_caller]
     pub fn set_consider_scene_involvement_as_speech(&self, value: bool) {
         crate::schema::expect_access(self.try_set_consider_scene_involvement_as_speech(value), "CAI_Expresser::m_bConsiderSceneInvolvementAsSpeech");
     }
 
+    /// Writes `consider_scene_involvement_as_speech` with network notification, returning access errors to the caller.
     pub fn try_set_consider_scene_involvement_as_speech(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CONSIDER_SCENE_INVOLVEMENT_AS_SPEECH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CAI_Expresser::m_bSceneEntityDisabled`.
+    /// Accesses engine field `CAI_Expresser::m_bSceneEntityDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_scene_entity_disabled` to handle errors.
     #[track_caller]
     pub fn scene_entity_disabled(&self) -> bool {
         crate::schema::expect_access(self.try_scene_entity_disabled(), "CAI_Expresser::m_bSceneEntityDisabled")
     }
 
+    /// Reads `scene_entity_disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_scene_entity_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SCENE_ENTITY_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `scene_entity_disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_scene_entity_disabled` to handle errors.
     #[track_caller]
     pub fn set_scene_entity_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_scene_entity_disabled(value), "CAI_Expresser::m_bSceneEntityDisabled");
     }
 
+    /// Writes `scene_entity_disabled` with network notification, returning access errors to the caller.
     pub fn try_set_scene_entity_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SCENE_ENTITY_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CAI_Expresser::m_nLastSpokenPriority`.
+    /// Accesses engine field `CAI_Expresser::m_nLastSpokenPriority` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_spoken_priority` to handle errors.
     #[track_caller]
     pub fn last_spoken_priority(&self) -> i32 {
         crate::schema::expect_access(self.try_last_spoken_priority(), "CAI_Expresser::m_nLastSpokenPriority")
     }
 
+    /// Reads `last_spoken_priority`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_spoken_priority(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_LAST_SPOKEN_PRIORITY;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `last_spoken_priority` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_spoken_priority` to handle errors.
     #[track_caller]
     pub fn set_last_spoken_priority(&self, value: i32) {
         crate::schema::expect_access(self.try_set_last_spoken_priority(value), "CAI_Expresser::m_nLastSpokenPriority");
     }
 
+    /// Writes `last_spoken_priority` with network notification, returning access errors to the caller.
     pub fn try_set_last_spoken_priority(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LAST_SPOKEN_PRIORITY;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CAI_Expresser::m_pOuter`.
+    /// Accesses engine field `CAI_Expresser::m_pOuter` (`CBaseModelEntity*`).
     pub fn outer(&self) -> super::CBaseModelEntity {
         let field = &fields::P_OUTER;
         super::CBaseModelEntity::new(self.object().follow(field.class, field.field))

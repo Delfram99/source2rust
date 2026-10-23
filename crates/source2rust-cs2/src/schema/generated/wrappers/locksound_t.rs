@@ -2,6 +2,26 @@
 use super::super::classes::locksound_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `locksound_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::locksound_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `sLockedSound` | `CGameSoundEventName` | [`s_locked_sound()`](Self::s_locked_sound) → `String` | [`set_s_locked_sound()`](Self::set_s_locked_sound) |
+/// | `sUnlockedSound` | `CGameSoundEventName` | [`s_unlocked_sound()`](Self::s_unlocked_sound) → `String` | [`set_s_unlocked_sound()`](Self::set_s_unlocked_sound) |
+/// | `flwaitSound` | `float32` | [`flwait_sound()`](Self::flwait_sound) → `f32` | [`set_flwait_sound()`](Self::set_flwait_sound) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct locksound_t(pub(crate) SchemaObject);
 
@@ -15,76 +35,100 @@ impl locksound_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"locksound_t")
     }
 
-    /// `locksound_t::sLockedSound`.
+    /// Accesses engine field `locksound_t::sLockedSound` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_locked_sound` to handle errors.
     #[track_caller]
     pub fn s_locked_sound(&self) -> String {
         crate::schema::expect_access(self.try_s_locked_sound(), "locksound_t::sLockedSound")
     }
 
+    /// Reads `s_locked_sound`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_locked_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_LOCKED_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_locked_sound` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_locked_sound` to handle errors.
     #[track_caller]
     pub fn set_s_locked_sound(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_locked_sound(value), "locksound_t::sLockedSound");
     }
 
+    /// Writes `s_locked_sound` with network notification, returning access errors to the caller.
     pub fn try_set_s_locked_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_LOCKED_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `locksound_t::sUnlockedSound`.
+    /// Accesses engine field `locksound_t::sUnlockedSound` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_unlocked_sound` to handle errors.
     #[track_caller]
     pub fn s_unlocked_sound(&self) -> String {
         crate::schema::expect_access(self.try_s_unlocked_sound(), "locksound_t::sUnlockedSound")
     }
 
+    /// Reads `s_unlocked_sound`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_unlocked_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_UNLOCKED_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_unlocked_sound` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_unlocked_sound` to handle errors.
     #[track_caller]
     pub fn set_s_unlocked_sound(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_unlocked_sound(value), "locksound_t::sUnlockedSound");
     }
 
+    /// Writes `s_unlocked_sound` with network notification, returning access errors to the caller.
     pub fn try_set_s_unlocked_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_UNLOCKED_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `locksound_t::flwaitSound`.
+    /// Accesses engine field `locksound_t::flwaitSound` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_flwait_sound` to handle errors.
     #[track_caller]
     pub fn flwait_sound(&self) -> f32 {
         crate::schema::expect_access(self.try_flwait_sound(), "locksound_t::flwaitSound")
     }
 
+    /// Reads `flwait_sound`, returning an error for an invalid object or incompatible schema.
     pub fn try_flwait_sound(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FLWAIT_SOUND;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `flwait_sound` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_flwait_sound` to handle errors.
     #[track_caller]
     pub fn set_flwait_sound(&self, value: f32) {
         crate::schema::expect_access(self.try_set_flwait_sound(value), "locksound_t::flwaitSound");
     }
 
+    /// Writes `flwait_sound` with network notification, returning access errors to the caller.
     pub fn try_set_flwait_sound(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FLWAIT_SOUND;
         self.object().set_float(field.class, field.field, value, true)

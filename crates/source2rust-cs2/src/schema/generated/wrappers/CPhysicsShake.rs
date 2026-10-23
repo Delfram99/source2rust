@@ -2,6 +2,24 @@
 use super::super::classes::CPhysicsShake as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPhysicsShake`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPhysicsShake)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_force` | `Vector` | [`force()`](Self::force) → `Vector` | [`set_force()`](Self::set_force) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPhysicsShake(pub(crate) SchemaObject);
 
@@ -15,34 +33,44 @@ impl CPhysicsShake {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPhysicsShake")
     }
 
-    /// `CPhysicsShake::m_force`.
+    /// Accesses engine field `CPhysicsShake::m_force` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force` to handle errors.
     #[track_caller]
     pub fn force(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_force(), "CPhysicsShake::m_force")
     }
 
+    /// Reads `force`, returning an error for an invalid object or incompatible schema.
     pub fn try_force(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::FORCE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `force` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force` to handle errors.
     #[track_caller]
     pub fn set_force(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_force(value), "CPhysicsShake::m_force");
     }
 
+    /// Writes `force` with network notification, returning access errors to the caller.
     pub fn try_set_force(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::FORCE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))

@@ -2,6 +2,39 @@
 use super::super::classes::CEnvSky as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CEnvSky`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseModelEntity`](crate::schema::wrappers::CBaseModelEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CEnvSky)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hSkyMaterial` | `CStrongHandle< InfoForResourceTypeIMaterial2 >` | [`sky_material()`](Self::sky_material) → `ResourceHandle` | Read only |
+/// | `m_hSkyMaterialLightingOnly` | `CStrongHandle< InfoForResourceTypeIMaterial2 >` | [`sky_material_lighting_only()`](Self::sky_material_lighting_only) → `ResourceHandle` | Read only |
+/// | `m_bStartDisabled` | `bool` | [`start_disabled()`](Self::start_disabled) → `bool` | [`set_start_disabled()`](Self::set_start_disabled) |
+/// | `m_vTintColor` | `Color` | [`tint_color()`](Self::tint_color) → `Color` | [`set_tint_color()`](Self::set_tint_color) |
+/// | `m_vTintColorLightingOnly` | `Color` | [`tint_color_lighting_only()`](Self::tint_color_lighting_only) → `Color` | [`set_tint_color_lighting_only()`](Self::set_tint_color_lighting_only) |
+/// | `m_flBrightnessScale` | `float32` | [`brightness_scale()`](Self::brightness_scale) → `f32` | [`set_brightness_scale()`](Self::set_brightness_scale) |
+/// | `m_nFogType` | `int32` | [`fog_type()`](Self::fog_type) → `i32` | [`set_fog_type()`](Self::set_fog_type) |
+/// | `m_flFogMinStart` | `float32` | [`fog_min_start()`](Self::fog_min_start) → `f32` | [`set_fog_min_start()`](Self::set_fog_min_start) |
+/// | `m_flFogMinEnd` | `float32` | [`fog_min_end()`](Self::fog_min_end) → `f32` | [`set_fog_min_end()`](Self::set_fog_min_end) |
+/// | `m_flFogMaxStart` | `float32` | [`fog_max_start()`](Self::fog_max_start) → `f32` | [`set_fog_max_start()`](Self::set_fog_max_start) |
+/// | `m_flFogMaxEnd` | `float32` | [`fog_max_end()`](Self::fog_max_end) → `f32` | [`set_fog_max_end()`](Self::set_fog_max_end) |
+/// | `m_bEnabled` | `bool` | [`enabled()`](Self::enabled) → `bool` | [`set_enabled()`](Self::set_enabled) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CEnvSky(pub(crate) super::CBaseModelEntity);
 
@@ -15,255 +48,336 @@ impl CEnvSky {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CEnvSky")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CEnvSky::m_hSkyMaterial`.
+    /// Accesses engine field `CEnvSky::m_hSkyMaterial` (`CStrongHandle< InfoForResourceTypeIMaterial2 >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sky_material` to handle errors.
     #[track_caller]
     pub fn sky_material(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_sky_material(), "CEnvSky::m_hSkyMaterial")
     }
 
+    /// Reads `sky_material`, returning an error for an invalid object or incompatible schema.
     pub fn try_sky_material(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_SKY_MATERIAL;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvSky::m_hSkyMaterialLightingOnly`.
+    /// Accesses engine field `CEnvSky::m_hSkyMaterialLightingOnly` (`CStrongHandle< InfoForResourceTypeIMaterial2 >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sky_material_lighting_only` to handle errors.
     #[track_caller]
     pub fn sky_material_lighting_only(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_sky_material_lighting_only(), "CEnvSky::m_hSkyMaterialLightingOnly")
     }
 
+    /// Reads `sky_material_lighting_only`, returning an error for an invalid object or incompatible schema.
     pub fn try_sky_material_lighting_only(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_SKY_MATERIAL_LIGHTING_ONLY;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvSky::m_bStartDisabled`.
+    /// Accesses engine field `CEnvSky::m_bStartDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_disabled` to handle errors.
     #[track_caller]
     pub fn start_disabled(&self) -> bool {
         crate::schema::expect_access(self.try_start_disabled(), "CEnvSky::m_bStartDisabled")
     }
 
+    /// Reads `start_disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `start_disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_disabled` to handle errors.
     #[track_caller]
     pub fn set_start_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_start_disabled(value), "CEnvSky::m_bStartDisabled");
     }
 
+    /// Writes `start_disabled` with network notification, returning access errors to the caller.
     pub fn try_set_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvSky::m_vTintColor`.
+    /// Accesses engine field `CEnvSky::m_vTintColor` (`Color`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_tint_color` to handle errors.
     #[track_caller]
     pub fn tint_color(&self) -> crate::schema::Color {
         crate::schema::expect_access(self.try_tint_color(), "CEnvSky::m_vTintColor")
     }
 
+    /// Reads `tint_color`, returning an error for an invalid object or incompatible schema.
     pub fn try_tint_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::V_TINT_COLOR;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `tint_color` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_tint_color` to handle errors.
     #[track_caller]
     pub fn set_tint_color(&self, value: crate::schema::Color) {
         crate::schema::expect_access(self.try_set_tint_color(value), "CEnvSky::m_vTintColor");
     }
 
+    /// Writes `tint_color` with network notification, returning access errors to the caller.
     pub fn try_set_tint_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::V_TINT_COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvSky::m_vTintColorLightingOnly`.
+    /// Accesses engine field `CEnvSky::m_vTintColorLightingOnly` (`Color`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_tint_color_lighting_only` to handle errors.
     #[track_caller]
     pub fn tint_color_lighting_only(&self) -> crate::schema::Color {
         crate::schema::expect_access(self.try_tint_color_lighting_only(), "CEnvSky::m_vTintColorLightingOnly")
     }
 
+    /// Reads `tint_color_lighting_only`, returning an error for an invalid object or incompatible schema.
     pub fn try_tint_color_lighting_only(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::V_TINT_COLOR_LIGHTING_ONLY;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `tint_color_lighting_only` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_tint_color_lighting_only` to handle errors.
     #[track_caller]
     pub fn set_tint_color_lighting_only(&self, value: crate::schema::Color) {
         crate::schema::expect_access(self.try_set_tint_color_lighting_only(value), "CEnvSky::m_vTintColorLightingOnly");
     }
 
+    /// Writes `tint_color_lighting_only` with network notification, returning access errors to the caller.
     pub fn try_set_tint_color_lighting_only(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::V_TINT_COLOR_LIGHTING_ONLY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvSky::m_flBrightnessScale`.
+    /// Accesses engine field `CEnvSky::m_flBrightnessScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_brightness_scale` to handle errors.
     #[track_caller]
     pub fn brightness_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_brightness_scale(), "CEnvSky::m_flBrightnessScale")
     }
 
+    /// Reads `brightness_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_brightness_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `brightness_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_brightness_scale` to handle errors.
     #[track_caller]
     pub fn set_brightness_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_brightness_scale(value), "CEnvSky::m_flBrightnessScale");
     }
 
+    /// Writes `brightness_scale` with network notification, returning access errors to the caller.
     pub fn try_set_brightness_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvSky::m_nFogType`.
+    /// Accesses engine field `CEnvSky::m_nFogType` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_type` to handle errors.
     #[track_caller]
     pub fn fog_type(&self) -> i32 {
         crate::schema::expect_access(self.try_fog_type(), "CEnvSky::m_nFogType")
     }
 
+    /// Reads `fog_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_FOG_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `fog_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_type` to handle errors.
     #[track_caller]
     pub fn set_fog_type(&self, value: i32) {
         crate::schema::expect_access(self.try_set_fog_type(value), "CEnvSky::m_nFogType");
     }
 
+    /// Writes `fog_type` with network notification, returning access errors to the caller.
     pub fn try_set_fog_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_FOG_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvSky::m_flFogMinStart`.
+    /// Accesses engine field `CEnvSky::m_flFogMinStart` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_min_start` to handle errors.
     #[track_caller]
     pub fn fog_min_start(&self) -> f32 {
         crate::schema::expect_access(self.try_fog_min_start(), "CEnvSky::m_flFogMinStart")
     }
 
+    /// Reads `fog_min_start`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_min_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_MIN_START;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fog_min_start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_min_start` to handle errors.
     #[track_caller]
     pub fn set_fog_min_start(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fog_min_start(value), "CEnvSky::m_flFogMinStart");
     }
 
+    /// Writes `fog_min_start` with network notification, returning access errors to the caller.
     pub fn try_set_fog_min_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_MIN_START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvSky::m_flFogMinEnd`.
+    /// Accesses engine field `CEnvSky::m_flFogMinEnd` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_min_end` to handle errors.
     #[track_caller]
     pub fn fog_min_end(&self) -> f32 {
         crate::schema::expect_access(self.try_fog_min_end(), "CEnvSky::m_flFogMinEnd")
     }
 
+    /// Reads `fog_min_end`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_min_end(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_MIN_END;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fog_min_end` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_min_end` to handle errors.
     #[track_caller]
     pub fn set_fog_min_end(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fog_min_end(value), "CEnvSky::m_flFogMinEnd");
     }
 
+    /// Writes `fog_min_end` with network notification, returning access errors to the caller.
     pub fn try_set_fog_min_end(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_MIN_END;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvSky::m_flFogMaxStart`.
+    /// Accesses engine field `CEnvSky::m_flFogMaxStart` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_max_start` to handle errors.
     #[track_caller]
     pub fn fog_max_start(&self) -> f32 {
         crate::schema::expect_access(self.try_fog_max_start(), "CEnvSky::m_flFogMaxStart")
     }
 
+    /// Reads `fog_max_start`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_max_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_MAX_START;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fog_max_start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_max_start` to handle errors.
     #[track_caller]
     pub fn set_fog_max_start(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fog_max_start(value), "CEnvSky::m_flFogMaxStart");
     }
 
+    /// Writes `fog_max_start` with network notification, returning access errors to the caller.
     pub fn try_set_fog_max_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_MAX_START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvSky::m_flFogMaxEnd`.
+    /// Accesses engine field `CEnvSky::m_flFogMaxEnd` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_max_end` to handle errors.
     #[track_caller]
     pub fn fog_max_end(&self) -> f32 {
         crate::schema::expect_access(self.try_fog_max_end(), "CEnvSky::m_flFogMaxEnd")
     }
 
+    /// Reads `fog_max_end`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_max_end(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_MAX_END;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fog_max_end` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_max_end` to handle errors.
     #[track_caller]
     pub fn set_fog_max_end(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fog_max_end(value), "CEnvSky::m_flFogMaxEnd");
     }
 
+    /// Writes `fog_max_end` with network notification, returning access errors to the caller.
     pub fn try_set_fog_max_end(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_MAX_END;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvSky::m_bEnabled`.
+    /// Accesses engine field `CEnvSky::m_bEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enabled` to handle errors.
     #[track_caller]
     pub fn enabled(&self) -> bool {
         crate::schema::expect_access(self.try_enabled(), "CEnvSky::m_bEnabled")
     }
 
+    /// Reads `enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enabled` to handle errors.
     #[track_caller]
     pub fn set_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enabled(value), "CEnvSky::m_bEnabled");
     }
 
+    /// Writes `enabled` with network notification, returning access errors to the caller.
     pub fn try_set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseModelEntity` base class.
     pub fn parent(&self) -> super::CBaseModelEntity {
         self.0.clone()
     }

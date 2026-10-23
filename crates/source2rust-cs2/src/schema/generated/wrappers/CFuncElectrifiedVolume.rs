@@ -2,6 +2,31 @@
 use super::super::classes::CFuncElectrifiedVolume as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CFuncElectrifiedVolume`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CFuncBrush`](crate::schema::wrappers::CFuncBrush). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CFuncElectrifiedVolume)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_EffectName` | `CUtlSymbolLarge` | [`effect_name()`](Self::effect_name) → `String` | [`set_effect_name()`](Self::set_effect_name) |
+/// | `m_EffectInterpenetrateName` | `CUtlSymbolLarge` | [`effect_interpenetrate_name()`](Self::effect_interpenetrate_name) → `String` | [`set_effect_interpenetrate_name()`](Self::set_effect_interpenetrate_name) |
+/// | `m_EffectZapName` | `CUtlSymbolLarge` | [`effect_zap_name()`](Self::effect_zap_name) → `String` | [`set_effect_zap_name()`](Self::set_effect_zap_name) |
+/// | `m_iszEffectSource` | `CUtlSymbolLarge` | [`effect_source()`](Self::effect_source) → `String` | [`set_effect_source()`](Self::set_effect_source) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CFuncElectrifiedVolume(pub(crate) super::CFuncBrush);
 
@@ -15,107 +40,140 @@ impl CFuncElectrifiedVolume {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CFuncElectrifiedVolume")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CFuncElectrifiedVolume::m_EffectName`.
+    /// Accesses engine field `CFuncElectrifiedVolume::m_EffectName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_effect_name` to handle errors.
     #[track_caller]
     pub fn effect_name(&self) -> String {
         crate::schema::expect_access(self.try_effect_name(), "CFuncElectrifiedVolume::m_EffectName")
     }
 
+    /// Reads `effect_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_effect_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::EFFECT_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `effect_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_effect_name` to handle errors.
     #[track_caller]
     pub fn set_effect_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_effect_name(value), "CFuncElectrifiedVolume::m_EffectName");
     }
 
+    /// Writes `effect_name` with network notification, returning access errors to the caller.
     pub fn try_set_effect_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::EFFECT_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncElectrifiedVolume::m_EffectInterpenetrateName`.
+    /// Accesses engine field `CFuncElectrifiedVolume::m_EffectInterpenetrateName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_effect_interpenetrate_name` to handle errors.
     #[track_caller]
     pub fn effect_interpenetrate_name(&self) -> String {
         crate::schema::expect_access(self.try_effect_interpenetrate_name(), "CFuncElectrifiedVolume::m_EffectInterpenetrateName")
     }
 
+    /// Reads `effect_interpenetrate_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_effect_interpenetrate_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::EFFECT_INTERPENETRATE_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `effect_interpenetrate_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_effect_interpenetrate_name` to handle errors.
     #[track_caller]
     pub fn set_effect_interpenetrate_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_effect_interpenetrate_name(value), "CFuncElectrifiedVolume::m_EffectInterpenetrateName");
     }
 
+    /// Writes `effect_interpenetrate_name` with network notification, returning access errors to the caller.
     pub fn try_set_effect_interpenetrate_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::EFFECT_INTERPENETRATE_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncElectrifiedVolume::m_EffectZapName`.
+    /// Accesses engine field `CFuncElectrifiedVolume::m_EffectZapName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_effect_zap_name` to handle errors.
     #[track_caller]
     pub fn effect_zap_name(&self) -> String {
         crate::schema::expect_access(self.try_effect_zap_name(), "CFuncElectrifiedVolume::m_EffectZapName")
     }
 
+    /// Reads `effect_zap_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_effect_zap_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::EFFECT_ZAP_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `effect_zap_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_effect_zap_name` to handle errors.
     #[track_caller]
     pub fn set_effect_zap_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_effect_zap_name(value), "CFuncElectrifiedVolume::m_EffectZapName");
     }
 
+    /// Writes `effect_zap_name` with network notification, returning access errors to the caller.
     pub fn try_set_effect_zap_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::EFFECT_ZAP_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncElectrifiedVolume::m_iszEffectSource`.
+    /// Accesses engine field `CFuncElectrifiedVolume::m_iszEffectSource` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_effect_source` to handle errors.
     #[track_caller]
     pub fn effect_source(&self) -> String {
         crate::schema::expect_access(self.try_effect_source(), "CFuncElectrifiedVolume::m_iszEffectSource")
     }
 
+    /// Reads `effect_source`, returning an error for an invalid object or incompatible schema.
     pub fn try_effect_source(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_EFFECT_SOURCE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `effect_source` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_effect_source` to handle errors.
     #[track_caller]
     pub fn set_effect_source(&self, value: &str) {
         crate::schema::expect_access(self.try_set_effect_source(value), "CFuncElectrifiedVolume::m_iszEffectSource");
     }
 
+    /// Writes `effect_source` with network notification, returning access errors to the caller.
     pub fn try_set_effect_source(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_EFFECT_SOURCE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
+    /// Views the same checked path as its `CFuncBrush` base class.
     pub fn parent(&self) -> super::CFuncBrush {
         self.0.clone()
     }

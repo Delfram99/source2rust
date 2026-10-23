@@ -2,6 +2,43 @@
 use super::super::classes::CTriggerLerpObject as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CTriggerLerpObject`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseTrigger`](crate::schema::wrappers::CBaseTrigger). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CTriggerLerpObject)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iszLerpTarget` | `CUtlSymbolLarge` | [`lerp_target()`](Self::lerp_target) → `String` | [`set_lerp_target()`](Self::set_lerp_target) |
+/// | `m_hLerpTarget` | `CHandle< CBaseEntity >` | [`lerp_target_2()`](Self::lerp_target_2) → `wrappers::CBaseEntity` | [`set_lerp_target_2(i32)`](Self::set_lerp_target_2) (full handle) |
+/// | `m_iszLerpTargetAttachment` | `CUtlSymbolLarge` | [`lerp_target_attachment()`](Self::lerp_target_attachment) → `String` | [`set_lerp_target_attachment()`](Self::set_lerp_target_attachment) |
+/// | `m_hLerpTargetAttachment` | `int8` | [`lerp_target_attachment_2()`](Self::lerp_target_attachment_2) → `i8` | [`set_lerp_target_attachment_2()`](Self::set_lerp_target_attachment_2) |
+/// | `m_flLerpDuration` | `float32` | [`lerp_duration()`](Self::lerp_duration) → `f32` | [`set_lerp_duration()`](Self::set_lerp_duration) |
+/// | `m_bAttachedEntityWasParented` | `bool` | [`attached_entity_was_parented()`](Self::attached_entity_was_parented) → `bool` | [`set_attached_entity_was_parented()`](Self::set_attached_entity_was_parented) |
+/// | `m_bLerpRestoreMoveType` | `bool` | [`lerp_restore_move_type()`](Self::lerp_restore_move_type) → `bool` | [`set_lerp_restore_move_type()`](Self::set_lerp_restore_move_type) |
+/// | `m_bSingleLerpObject` | `bool` | [`single_lerp_object()`](Self::single_lerp_object) → `bool` | [`set_single_lerp_object()`](Self::set_single_lerp_object) |
+/// | `m_vecLerpingObjects` | `CUtlVector< lerpdata_t >` | [`lerping_objects()`](Self::lerping_objects) → `SchemaVector<wrappers::lerpdata_t>` | Through supported collection operations |
+/// | `m_iszLerpEffect` | `CUtlSymbolLarge` | [`lerp_effect()`](Self::lerp_effect) → `String` | [`set_lerp_effect()`](Self::set_lerp_effect) |
+/// | `m_iszLerpSound` | `CUtlSymbolLarge` | [`lerp_sound()`](Self::lerp_sound) → `String` | [`set_lerp_sound()`](Self::set_lerp_sound) |
+/// | `m_bAttachTouchingObject` | `bool` | [`attach_touching_object()`](Self::attach_touching_object) → `bool` | [`set_attach_touching_object()`](Self::set_attach_touching_object) |
+/// | `m_hEntityToWaitForDisconnect` | `CHandle< CBaseEntity >` | [`entity_to_wait_for_disconnect()`](Self::entity_to_wait_for_disconnect) → `wrappers::CBaseEntity` | [`set_entity_to_wait_for_disconnect(i32)`](Self::set_entity_to_wait_for_disconnect) (full handle) |
+/// | `m_OnLerpStarted` | `CEntityIOOutput` | [`on_lerp_started()`](Self::on_lerp_started) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnLerpFinished` | `CEntityIOOutput` | [`on_lerp_finished()`](Self::on_lerp_finished) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnDetached` | `CEntityIOOutput` | [`on_detached()`](Self::on_detached) → `wrappers::CEntityIOOutput` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CTriggerLerpObject(pub(crate) super::CBaseTrigger);
 
@@ -15,289 +52,372 @@ impl CTriggerLerpObject {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CTriggerLerpObject")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CTriggerLerpObject::m_iszLerpTarget`.
+    /// Accesses engine field `CTriggerLerpObject::m_iszLerpTarget` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_lerp_target` to handle errors.
     #[track_caller]
     pub fn lerp_target(&self) -> String {
         crate::schema::expect_access(self.try_lerp_target(), "CTriggerLerpObject::m_iszLerpTarget")
     }
 
+    /// Reads `lerp_target`, returning an error for an invalid object or incompatible schema.
     pub fn try_lerp_target(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_LERP_TARGET;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `lerp_target` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_lerp_target` to handle errors.
     #[track_caller]
     pub fn set_lerp_target(&self, value: &str) {
         crate::schema::expect_access(self.try_set_lerp_target(value), "CTriggerLerpObject::m_iszLerpTarget");
     }
 
+    /// Writes `lerp_target` with network notification, returning access errors to the caller.
     pub fn try_set_lerp_target(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_LERP_TARGET;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CTriggerLerpObject::m_hLerpTarget`.
+    /// Accesses engine field `CTriggerLerpObject::m_hLerpTarget` (`CHandle< CBaseEntity >`).
     pub fn lerp_target_2(&self) -> super::CBaseEntity {
         let field = &fields::H_LERP_TARGET;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `lerp_target_2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_lerp_target_2` to handle errors.
     #[track_caller]
     pub fn set_lerp_target_2(&self, value: i32) {
         crate::schema::expect_access(self.try_set_lerp_target_2(value), "CTriggerLerpObject::m_hLerpTarget");
     }
 
+    /// Writes `lerp_target_2` with network notification, returning access errors to the caller.
     pub fn try_set_lerp_target_2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_LERP_TARGET;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CTriggerLerpObject::m_iszLerpTargetAttachment`.
+    /// Accesses engine field `CTriggerLerpObject::m_iszLerpTargetAttachment` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_lerp_target_attachment` to handle errors.
     #[track_caller]
     pub fn lerp_target_attachment(&self) -> String {
         crate::schema::expect_access(self.try_lerp_target_attachment(), "CTriggerLerpObject::m_iszLerpTargetAttachment")
     }
 
+    /// Reads `lerp_target_attachment`, returning an error for an invalid object or incompatible schema.
     pub fn try_lerp_target_attachment(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_LERP_TARGET_ATTACHMENT;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `lerp_target_attachment` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_lerp_target_attachment` to handle errors.
     #[track_caller]
     pub fn set_lerp_target_attachment(&self, value: &str) {
         crate::schema::expect_access(self.try_set_lerp_target_attachment(value), "CTriggerLerpObject::m_iszLerpTargetAttachment");
     }
 
+    /// Writes `lerp_target_attachment` with network notification, returning access errors to the caller.
     pub fn try_set_lerp_target_attachment(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_LERP_TARGET_ATTACHMENT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CTriggerLerpObject::m_hLerpTargetAttachment`.
+    /// Accesses engine field `CTriggerLerpObject::m_hLerpTargetAttachment` (`int8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_lerp_target_attachment_2` to handle errors.
     #[track_caller]
     pub fn lerp_target_attachment_2(&self) -> i8 {
         crate::schema::expect_access(self.try_lerp_target_attachment_2(), "CTriggerLerpObject::m_hLerpTargetAttachment")
     }
 
+    /// Reads `lerp_target_attachment_2`, returning an error for an invalid object or incompatible schema.
     pub fn try_lerp_target_attachment_2(&self) -> Result<i8, crate::ApiError> {
         let field = &fields::H_LERP_TARGET_ATTACHMENT;
         <i8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `lerp_target_attachment_2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_lerp_target_attachment_2` to handle errors.
     #[track_caller]
     pub fn set_lerp_target_attachment_2(&self, value: i8) {
         crate::schema::expect_access(self.try_set_lerp_target_attachment_2(value), "CTriggerLerpObject::m_hLerpTargetAttachment");
     }
 
+    /// Writes `lerp_target_attachment_2` with network notification, returning access errors to the caller.
     pub fn try_set_lerp_target_attachment_2(&self, value: i8) -> Result<(), crate::ApiError> {
         let field = &fields::H_LERP_TARGET_ATTACHMENT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerLerpObject::m_flLerpDuration`.
+    /// Accesses engine field `CTriggerLerpObject::m_flLerpDuration` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_lerp_duration` to handle errors.
     #[track_caller]
     pub fn lerp_duration(&self) -> f32 {
         crate::schema::expect_access(self.try_lerp_duration(), "CTriggerLerpObject::m_flLerpDuration")
     }
 
+    /// Reads `lerp_duration`, returning an error for an invalid object or incompatible schema.
     pub fn try_lerp_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LERP_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `lerp_duration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_lerp_duration` to handle errors.
     #[track_caller]
     pub fn set_lerp_duration(&self, value: f32) {
         crate::schema::expect_access(self.try_set_lerp_duration(value), "CTriggerLerpObject::m_flLerpDuration");
     }
 
+    /// Writes `lerp_duration` with network notification, returning access errors to the caller.
     pub fn try_set_lerp_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LERP_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerLerpObject::m_bAttachedEntityWasParented`.
+    /// Accesses engine field `CTriggerLerpObject::m_bAttachedEntityWasParented` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_attached_entity_was_parented` to handle errors.
     #[track_caller]
     pub fn attached_entity_was_parented(&self) -> bool {
         crate::schema::expect_access(self.try_attached_entity_was_parented(), "CTriggerLerpObject::m_bAttachedEntityWasParented")
     }
 
+    /// Reads `attached_entity_was_parented`, returning an error for an invalid object or incompatible schema.
     pub fn try_attached_entity_was_parented(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ATTACHED_ENTITY_WAS_PARENTED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `attached_entity_was_parented` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_attached_entity_was_parented` to handle errors.
     #[track_caller]
     pub fn set_attached_entity_was_parented(&self, value: bool) {
         crate::schema::expect_access(self.try_set_attached_entity_was_parented(value), "CTriggerLerpObject::m_bAttachedEntityWasParented");
     }
 
+    /// Writes `attached_entity_was_parented` with network notification, returning access errors to the caller.
     pub fn try_set_attached_entity_was_parented(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ATTACHED_ENTITY_WAS_PARENTED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTriggerLerpObject::m_bLerpRestoreMoveType`.
+    /// Accesses engine field `CTriggerLerpObject::m_bLerpRestoreMoveType` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_lerp_restore_move_type` to handle errors.
     #[track_caller]
     pub fn lerp_restore_move_type(&self) -> bool {
         crate::schema::expect_access(self.try_lerp_restore_move_type(), "CTriggerLerpObject::m_bLerpRestoreMoveType")
     }
 
+    /// Reads `lerp_restore_move_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_lerp_restore_move_type(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LERP_RESTORE_MOVE_TYPE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `lerp_restore_move_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_lerp_restore_move_type` to handle errors.
     #[track_caller]
     pub fn set_lerp_restore_move_type(&self, value: bool) {
         crate::schema::expect_access(self.try_set_lerp_restore_move_type(value), "CTriggerLerpObject::m_bLerpRestoreMoveType");
     }
 
+    /// Writes `lerp_restore_move_type` with network notification, returning access errors to the caller.
     pub fn try_set_lerp_restore_move_type(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LERP_RESTORE_MOVE_TYPE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTriggerLerpObject::m_bSingleLerpObject`.
+    /// Accesses engine field `CTriggerLerpObject::m_bSingleLerpObject` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_single_lerp_object` to handle errors.
     #[track_caller]
     pub fn single_lerp_object(&self) -> bool {
         crate::schema::expect_access(self.try_single_lerp_object(), "CTriggerLerpObject::m_bSingleLerpObject")
     }
 
+    /// Reads `single_lerp_object`, returning an error for an invalid object or incompatible schema.
     pub fn try_single_lerp_object(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SINGLE_LERP_OBJECT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `single_lerp_object` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_single_lerp_object` to handle errors.
     #[track_caller]
     pub fn set_single_lerp_object(&self, value: bool) {
         crate::schema::expect_access(self.try_set_single_lerp_object(value), "CTriggerLerpObject::m_bSingleLerpObject");
     }
 
+    /// Writes `single_lerp_object` with network notification, returning access errors to the caller.
     pub fn try_set_single_lerp_object(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SINGLE_LERP_OBJECT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTriggerLerpObject::m_vecLerpingObjects`.
+    /// Accesses engine field `CTriggerLerpObject::m_vecLerpingObjects` (`CUtlVector< lerpdata_t >`).
     pub fn lerping_objects(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::lerpdata_t> {
         let field = &fields::VEC_LERPING_OBJECTS;
         <crate::schema::SchemaVector<crate::schema::wrappers::lerpdata_t>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerLerpObject::m_iszLerpEffect`.
+    /// Accesses engine field `CTriggerLerpObject::m_iszLerpEffect` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_lerp_effect` to handle errors.
     #[track_caller]
     pub fn lerp_effect(&self) -> String {
         crate::schema::expect_access(self.try_lerp_effect(), "CTriggerLerpObject::m_iszLerpEffect")
     }
 
+    /// Reads `lerp_effect`, returning an error for an invalid object or incompatible schema.
     pub fn try_lerp_effect(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_LERP_EFFECT;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `lerp_effect` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_lerp_effect` to handle errors.
     #[track_caller]
     pub fn set_lerp_effect(&self, value: &str) {
         crate::schema::expect_access(self.try_set_lerp_effect(value), "CTriggerLerpObject::m_iszLerpEffect");
     }
 
+    /// Writes `lerp_effect` with network notification, returning access errors to the caller.
     pub fn try_set_lerp_effect(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_LERP_EFFECT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CTriggerLerpObject::m_iszLerpSound`.
+    /// Accesses engine field `CTriggerLerpObject::m_iszLerpSound` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_lerp_sound` to handle errors.
     #[track_caller]
     pub fn lerp_sound(&self) -> String {
         crate::schema::expect_access(self.try_lerp_sound(), "CTriggerLerpObject::m_iszLerpSound")
     }
 
+    /// Reads `lerp_sound`, returning an error for an invalid object or incompatible schema.
     pub fn try_lerp_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_LERP_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `lerp_sound` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_lerp_sound` to handle errors.
     #[track_caller]
     pub fn set_lerp_sound(&self, value: &str) {
         crate::schema::expect_access(self.try_set_lerp_sound(value), "CTriggerLerpObject::m_iszLerpSound");
     }
 
+    /// Writes `lerp_sound` with network notification, returning access errors to the caller.
     pub fn try_set_lerp_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_LERP_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CTriggerLerpObject::m_bAttachTouchingObject`.
+    /// Accesses engine field `CTriggerLerpObject::m_bAttachTouchingObject` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_attach_touching_object` to handle errors.
     #[track_caller]
     pub fn attach_touching_object(&self) -> bool {
         crate::schema::expect_access(self.try_attach_touching_object(), "CTriggerLerpObject::m_bAttachTouchingObject")
     }
 
+    /// Reads `attach_touching_object`, returning an error for an invalid object or incompatible schema.
     pub fn try_attach_touching_object(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ATTACH_TOUCHING_OBJECT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `attach_touching_object` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_attach_touching_object` to handle errors.
     #[track_caller]
     pub fn set_attach_touching_object(&self, value: bool) {
         crate::schema::expect_access(self.try_set_attach_touching_object(value), "CTriggerLerpObject::m_bAttachTouchingObject");
     }
 
+    /// Writes `attach_touching_object` with network notification, returning access errors to the caller.
     pub fn try_set_attach_touching_object(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ATTACH_TOUCHING_OBJECT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTriggerLerpObject::m_hEntityToWaitForDisconnect`.
+    /// Accesses engine field `CTriggerLerpObject::m_hEntityToWaitForDisconnect` (`CHandle< CBaseEntity >`).
     pub fn entity_to_wait_for_disconnect(&self) -> super::CBaseEntity {
         let field = &fields::H_ENTITY_TO_WAIT_FOR_DISCONNECT;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `entity_to_wait_for_disconnect` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_to_wait_for_disconnect` to handle errors.
     #[track_caller]
     pub fn set_entity_to_wait_for_disconnect(&self, value: i32) {
         crate::schema::expect_access(self.try_set_entity_to_wait_for_disconnect(value), "CTriggerLerpObject::m_hEntityToWaitForDisconnect");
     }
 
+    /// Writes `entity_to_wait_for_disconnect` with network notification, returning access errors to the caller.
     pub fn try_set_entity_to_wait_for_disconnect(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ENTITY_TO_WAIT_FOR_DISCONNECT;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CTriggerLerpObject::m_OnLerpStarted`.
+    /// Accesses engine field `CTriggerLerpObject::m_OnLerpStarted` (`CEntityIOOutput`).
     pub fn on_lerp_started(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_LERP_STARTED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerLerpObject::m_OnLerpFinished`.
+    /// Accesses engine field `CTriggerLerpObject::m_OnLerpFinished` (`CEntityIOOutput`).
     pub fn on_lerp_finished(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_LERP_FINISHED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerLerpObject::m_OnDetached`.
+    /// Accesses engine field `CTriggerLerpObject::m_OnDetached` (`CEntityIOOutput`).
     pub fn on_detached(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_DETACHED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseTrigger` base class.
     pub fn parent(&self) -> super::CBaseTrigger {
         self.0.clone()
     }

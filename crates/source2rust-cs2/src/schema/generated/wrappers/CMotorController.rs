@@ -2,6 +2,27 @@
 use super::super::classes::CMotorController as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CMotorController`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CMotorController)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_speed` | `float32` | [`speed()`](Self::speed) → `f32` | [`set_speed()`](Self::set_speed) |
+/// | `m_maxTorque` | `float32` | [`max_torque()`](Self::max_torque) → `f32` | [`set_max_torque()`](Self::set_max_torque) |
+/// | `m_axis` | `Vector` | [`axis()`](Self::axis) → `Vector` | [`set_axis()`](Self::set_axis) |
+/// | `m_inertiaFactor` | `float32` | [`inertia_factor()`](Self::inertia_factor) → `f32` | [`set_inertia_factor()`](Self::set_inertia_factor) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CMotorController(pub(crate) SchemaObject);
 
@@ -15,97 +36,128 @@ impl CMotorController {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CMotorController")
     }
 
-    /// `CMotorController::m_speed`.
+    /// Accesses engine field `CMotorController::m_speed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_speed` to handle errors.
     #[track_caller]
     pub fn speed(&self) -> f32 {
         crate::schema::expect_access(self.try_speed(), "CMotorController::m_speed")
     }
 
+    /// Reads `speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_speed` to handle errors.
     #[track_caller]
     pub fn set_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_speed(value), "CMotorController::m_speed");
     }
 
+    /// Writes `speed` with network notification, returning access errors to the caller.
     pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CMotorController::m_maxTorque`.
+    /// Accesses engine field `CMotorController::m_maxTorque` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_torque` to handle errors.
     #[track_caller]
     pub fn max_torque(&self) -> f32 {
         crate::schema::expect_access(self.try_max_torque(), "CMotorController::m_maxTorque")
     }
 
+    /// Reads `max_torque`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_torque(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::MAX_TORQUE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `max_torque` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_torque` to handle errors.
     #[track_caller]
     pub fn set_max_torque(&self, value: f32) {
         crate::schema::expect_access(self.try_set_max_torque(value), "CMotorController::m_maxTorque");
     }
 
+    /// Writes `max_torque` with network notification, returning access errors to the caller.
     pub fn try_set_max_torque(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::MAX_TORQUE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CMotorController::m_axis`.
+    /// Accesses engine field `CMotorController::m_axis` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_axis` to handle errors.
     #[track_caller]
     pub fn axis(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_axis(), "CMotorController::m_axis")
     }
 
+    /// Reads `axis`, returning an error for an invalid object or incompatible schema.
     pub fn try_axis(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::AXIS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `axis` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_axis` to handle errors.
     #[track_caller]
     pub fn set_axis(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_axis(value), "CMotorController::m_axis");
     }
 
+    /// Writes `axis` with network notification, returning access errors to the caller.
     pub fn try_set_axis(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::AXIS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CMotorController::m_inertiaFactor`.
+    /// Accesses engine field `CMotorController::m_inertiaFactor` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_inertia_factor` to handle errors.
     #[track_caller]
     pub fn inertia_factor(&self) -> f32 {
         crate::schema::expect_access(self.try_inertia_factor(), "CMotorController::m_inertiaFactor")
     }
 
+    /// Reads `inertia_factor`, returning an error for an invalid object or incompatible schema.
     pub fn try_inertia_factor(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::INERTIA_FACTOR;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `inertia_factor` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_inertia_factor` to handle errors.
     #[track_caller]
     pub fn set_inertia_factor(&self, value: f32) {
         crate::schema::expect_access(self.try_set_inertia_factor(value), "CMotorController::m_inertiaFactor");
     }
 
+    /// Writes `inertia_factor` with network notification, returning access errors to the caller.
     pub fn try_set_inertia_factor(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::INERTIA_FACTOR;
         self.object().set_float(field.class, field.field, value, true)

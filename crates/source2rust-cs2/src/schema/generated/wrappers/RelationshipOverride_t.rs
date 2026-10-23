@@ -2,6 +2,29 @@
 use super::super::classes::RelationshipOverride_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `RelationshipOverride_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`Relationship_t`](crate::schema::wrappers::Relationship_t). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::RelationshipOverride_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `entity` | `CHandle< CBaseEntity >` | [`entity()`](Self::entity) → `wrappers::CBaseEntity` | [`set_entity(i32)`](Self::set_entity) (full handle) |
+/// | `classType` | `Class_T` | [`class_type()`](Self::class_type) → `enums::Class_T` | [`set_class_type()`](Self::set_class_type) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct RelationshipOverride_t(pub(crate) super::Relationship_t);
 
@@ -15,55 +38,70 @@ impl RelationshipOverride_t {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"RelationshipOverride_t")
     }
 
-    /// `RelationshipOverride_t::entity`.
+    /// Accesses engine field `RelationshipOverride_t::entity` (`CHandle< CBaseEntity >`).
     pub fn entity(&self) -> super::CBaseEntity {
         let field = &fields::ENTITY;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity` to handle errors.
     #[track_caller]
     pub fn set_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_entity(value), "RelationshipOverride_t::entity");
     }
 
+    /// Writes `entity` with network notification, returning access errors to the caller.
     pub fn try_set_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `RelationshipOverride_t::classType`.
+    /// Accesses engine field `RelationshipOverride_t::classType` (`Class_T`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_class_type` to handle errors.
     #[track_caller]
     pub fn class_type(&self) -> crate::schema::enums::Class_T {
         crate::schema::expect_access(self.try_class_type(), "RelationshipOverride_t::classType")
     }
 
+    /// Reads `class_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_class_type(&self) -> Result<crate::schema::enums::Class_T, crate::ApiError> {
         let field = &fields::CLASS_TYPE;
         <crate::schema::enums::Class_T as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `class_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_class_type` to handle errors.
     #[track_caller]
     pub fn set_class_type(&self, value: crate::schema::enums::Class_T) {
         crate::schema::expect_access(self.try_set_class_type(value), "RelationshipOverride_t::classType");
     }
 
+    /// Writes `class_type` with network notification, returning access errors to the caller.
     pub fn try_set_class_type(&self, value: crate::schema::enums::Class_T) -> Result<(), crate::ApiError> {
         let field = &fields::CLASS_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `Relationship_t` base class.
     pub fn parent(&self) -> super::Relationship_t {
         self.0.clone()
     }

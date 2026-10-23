@@ -2,6 +2,25 @@
 use super::super::classes::CExampleSchemaVData_Monomorphic as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CExampleSchemaVData_Monomorphic`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CExampleSchemaVData_Monomorphic)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nExample1` | `int32` | [`example1()`](Self::example1) → `i32` | [`set_example1()`](Self::set_example1) |
+/// | `m_nExample2` | `int32` | [`example2()`](Self::example2) → `i32` | [`set_example2()`](Self::set_example2) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CExampleSchemaVData_Monomorphic(pub(crate) SchemaObject);
 
@@ -15,55 +34,72 @@ impl CExampleSchemaVData_Monomorphic {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CExampleSchemaVData_Monomorphic")
     }
 
-    /// `CExampleSchemaVData_Monomorphic::m_nExample1`.
+    /// Accesses engine field `CExampleSchemaVData_Monomorphic::m_nExample1` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_example1` to handle errors.
     #[track_caller]
     pub fn example1(&self) -> i32 {
         crate::schema::expect_access(self.try_example1(), "CExampleSchemaVData_Monomorphic::m_nExample1")
     }
 
+    /// Reads `example1`, returning an error for an invalid object or incompatible schema.
     pub fn try_example1(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_EXAMPLE1;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `example1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_example1` to handle errors.
     #[track_caller]
     pub fn set_example1(&self, value: i32) {
         crate::schema::expect_access(self.try_set_example1(value), "CExampleSchemaVData_Monomorphic::m_nExample1");
     }
 
+    /// Writes `example1` with network notification, returning access errors to the caller.
     pub fn try_set_example1(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_EXAMPLE1;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CExampleSchemaVData_Monomorphic::m_nExample2`.
+    /// Accesses engine field `CExampleSchemaVData_Monomorphic::m_nExample2` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_example2` to handle errors.
     #[track_caller]
     pub fn example2(&self) -> i32 {
         crate::schema::expect_access(self.try_example2(), "CExampleSchemaVData_Monomorphic::m_nExample2")
     }
 
+    /// Reads `example2`, returning an error for an invalid object or incompatible schema.
     pub fn try_example2(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_EXAMPLE2;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `example2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_example2` to handle errors.
     #[track_caller]
     pub fn set_example2(&self, value: i32) {
         crate::schema::expect_access(self.try_set_example2(value), "CExampleSchemaVData_Monomorphic::m_nExample2");
     }
 
+    /// Writes `example2` with network notification, returning access errors to the caller.
     pub fn try_set_example2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_EXAMPLE2;
         self.object().set_int(field.class, field.field, value, true)

@@ -2,6 +2,29 @@
 use super::super::classes::CBodyComponent as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CBodyComponent`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CEntityComponent`](crate::schema::wrappers::CEntityComponent). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CBodyComponent)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_pSceneNode` | `CGameSceneNode*` | [`scene_node()`](Self::scene_node) → `wrappers::CGameSceneNode` | Through the returned object |
+/// | `__m_pChainEntity` | `CNetworkVarChainer` | [`__m_p_chain_entity()`](Self::__m_p_chain_entity) → `wrappers::CNetworkVarChainer` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CBodyComponent(pub(crate) super::CEntityComponent);
 
@@ -15,30 +38,34 @@ impl CBodyComponent {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CBodyComponent")
     }
 
-    /// `CBodyComponent::m_pSceneNode`.
+    /// Accesses engine field `CBodyComponent::m_pSceneNode` (`CGameSceneNode*`).
     pub fn scene_node(&self) -> super::CGameSceneNode {
         let field = &fields::P_SCENE_NODE;
         super::CGameSceneNode::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBodyComponent::__m_pChainEntity`.
+    /// Accesses engine field `CBodyComponent::__m_pChainEntity` (`CNetworkVarChainer`).
     pub fn __m_p_chain_entity(&self) -> super::CNetworkVarChainer {
         let field = &fields::__M_P_CHAIN_ENTITY;
         super::CNetworkVarChainer::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CEntityComponent` base class.
     pub fn parent(&self) -> super::CEntityComponent {
         self.0.clone()
     }

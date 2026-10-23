@@ -2,6 +2,28 @@
 use super::super::classes::CCashStack as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCashStack`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseModelEntity`](crate::schema::wrappers::CBaseModelEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCashStack)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nCashStackValue` | `int32` | [`cash_stack_value()`](Self::cash_stack_value) → `i32` | [`set_cash_stack_value()`](Self::set_cash_stack_value) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCashStack(pub(crate) super::CBaseModelEntity);
 
@@ -15,44 +37,56 @@ impl CCashStack {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCashStack")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CCashStack::m_nCashStackValue`.
+    /// Accesses engine field `CCashStack::m_nCashStackValue` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cash_stack_value` to handle errors.
     #[track_caller]
     pub fn cash_stack_value(&self) -> i32 {
         crate::schema::expect_access(self.try_cash_stack_value(), "CCashStack::m_nCashStackValue")
     }
 
+    /// Reads `cash_stack_value`, returning an error for an invalid object or incompatible schema.
     pub fn try_cash_stack_value(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_CASH_STACK_VALUE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `cash_stack_value` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cash_stack_value` to handle errors.
     #[track_caller]
     pub fn set_cash_stack_value(&self, value: i32) {
         crate::schema::expect_access(self.try_set_cash_stack_value(value), "CCashStack::m_nCashStackValue");
     }
 
+    /// Writes `cash_stack_value` with network notification, returning access errors to the caller.
     pub fn try_set_cash_stack_value(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_CASH_STACK_VALUE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseModelEntity` base class.
     pub fn parent(&self) -> super::CBaseModelEntity {
         self.0.clone()
     }

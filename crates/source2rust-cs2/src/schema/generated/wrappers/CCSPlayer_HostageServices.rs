@@ -2,6 +2,29 @@
 use super::super::classes::CCSPlayer_HostageServices as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSPlayer_HostageServices`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPlayerPawnComponent`](crate::schema::wrappers::CPlayerPawnComponent). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSPlayer_HostageServices)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hCarriedHostage` | `CHandle< CBaseEntity >` | [`carried_hostage()`](Self::carried_hostage) → `wrappers::CBaseEntity` | [`set_carried_hostage(i32)`](Self::set_carried_hostage) (full handle) |
+/// | `m_hCarriedHostageProp` | `CHandle< CBaseEntity >` | [`carried_hostage_prop()`](Self::carried_hostage_prop) → `wrappers::CBaseEntity` | [`set_carried_hostage_prop(i32)`](Self::set_carried_hostage_prop) (full handle) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSPlayer_HostageServices(pub(crate) super::CPlayerPawnComponent);
 
@@ -15,50 +38,62 @@ impl CCSPlayer_HostageServices {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSPlayer_HostageServices")
     }
 
-    /// `CCSPlayer_HostageServices::m_hCarriedHostage`.
+    /// Accesses engine field `CCSPlayer_HostageServices::m_hCarriedHostage` (`CHandle< CBaseEntity >`).
     pub fn carried_hostage(&self) -> super::CBaseEntity {
         let field = &fields::H_CARRIED_HOSTAGE;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `carried_hostage` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_carried_hostage` to handle errors.
     #[track_caller]
     pub fn set_carried_hostage(&self, value: i32) {
         crate::schema::expect_access(self.try_set_carried_hostage(value), "CCSPlayer_HostageServices::m_hCarriedHostage");
     }
 
+    /// Writes `carried_hostage` with network notification, returning access errors to the caller.
     pub fn try_set_carried_hostage(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_CARRIED_HOSTAGE;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayer_HostageServices::m_hCarriedHostageProp`.
+    /// Accesses engine field `CCSPlayer_HostageServices::m_hCarriedHostageProp` (`CHandle< CBaseEntity >`).
     pub fn carried_hostage_prop(&self) -> super::CBaseEntity {
         let field = &fields::H_CARRIED_HOSTAGE_PROP;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `carried_hostage_prop` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_carried_hostage_prop` to handle errors.
     #[track_caller]
     pub fn set_carried_hostage_prop(&self, value: i32) {
         crate::schema::expect_access(self.try_set_carried_hostage_prop(value), "CCSPlayer_HostageServices::m_hCarriedHostageProp");
     }
 
+    /// Writes `carried_hostage_prop` with network notification, returning access errors to the caller.
     pub fn try_set_carried_hostage_prop(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_CARRIED_HOSTAGE_PROP;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CPlayerPawnComponent` base class.
     pub fn parent(&self) -> super::CPlayerPawnComponent {
         self.0.clone()
     }

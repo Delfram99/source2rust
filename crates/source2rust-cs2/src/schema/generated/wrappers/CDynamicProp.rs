@@ -2,6 +2,51 @@
 use super::super::classes::CDynamicProp as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CDynamicProp`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBreakableProp`](crate::schema::wrappers::CBreakableProp). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CDynamicProp)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bGraphControllerEnabled` | `bool` | [`graph_controller_enabled()`](Self::graph_controller_enabled) → `bool` | [`set_graph_controller_enabled()`](Self::set_graph_controller_enabled) |
+/// | `m_bCreateNavObstacle` | `bool` | [`create_nav_obstacle()`](Self::create_nav_obstacle) → `bool` | [`set_create_nav_obstacle()`](Self::set_create_nav_obstacle) |
+/// | `m_bNavObstacleUpdatesOverridden` | `bool` | [`nav_obstacle_updates_overridden()`](Self::nav_obstacle_updates_overridden) → `bool` | [`set_nav_obstacle_updates_overridden()`](Self::set_nav_obstacle_updates_overridden) |
+/// | `m_bUseHitboxesForRenderBox` | `bool` | [`use_hitboxes_for_render_box()`](Self::use_hitboxes_for_render_box) → `bool` | [`set_use_hitboxes_for_render_box()`](Self::set_use_hitboxes_for_render_box) |
+/// | `m_bUseAnimGraph` | `bool` | [`use_anim_graph()`](Self::use_anim_graph) → `bool` | [`set_use_anim_graph()`](Self::set_use_anim_graph) |
+/// | `m_pOutputAnimBegun` | `CEntityIOOutput` | [`output_anim_begun()`](Self::output_anim_begun) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_pOutputAnimOver` | `CEntityIOOutput` | [`output_anim_over()`](Self::output_anim_over) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_pOutputAnimLoopCycleOver` | `CEntityIOOutput` | [`output_anim_loop_cycle_over()`](Self::output_anim_loop_cycle_over) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnAnimReachedStart` | `CEntityIOOutput` | [`on_anim_reached_start()`](Self::on_anim_reached_start) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnAnimReachedEnd` | `CEntityIOOutput` | [`on_anim_reached_end()`](Self::on_anim_reached_end) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_iszIdleAnim` | `CUtlSymbolLarge` | [`idle_anim()`](Self::idle_anim) → `String` | [`set_idle_anim()`](Self::set_idle_anim) |
+/// | `m_nIdleAnimLoopMode` | `AnimLoopMode_t` | [`idle_anim_loop_mode()`](Self::idle_anim_loop_mode) → `enums::AnimLoopMode_t` | [`set_idle_anim_loop_mode()`](Self::set_idle_anim_loop_mode) |
+/// | `m_bRandomizeCycle` | `bool` | [`randomize_cycle()`](Self::randomize_cycle) → `bool` | [`set_randomize_cycle()`](Self::set_randomize_cycle) |
+/// | `m_bStartDisabled` | `bool` | [`start_disabled()`](Self::start_disabled) → `bool` | [`set_start_disabled()`](Self::set_start_disabled) |
+/// | `m_bFiredStartEndOutput` | `bool` | [`fired_start_end_output()`](Self::fired_start_end_output) → `bool` | [`set_fired_start_end_output()`](Self::set_fired_start_end_output) |
+/// | `m_bForceNpcExclude` | `bool` | [`force_npc_exclude()`](Self::force_npc_exclude) → `bool` | [`set_force_npc_exclude()`](Self::set_force_npc_exclude) |
+/// | `m_bCreateMovableSurfaceGraph` | `bool` | [`create_movable_surface_graph()`](Self::create_movable_surface_graph) → `bool` | [`set_create_movable_surface_graph()`](Self::set_create_movable_surface_graph) |
+/// | `m_bCreateNonSolid` | `bool` | [`create_non_solid()`](Self::create_non_solid) → `bool` | [`set_create_non_solid()`](Self::set_create_non_solid) |
+/// | `m_bIsOverrideProp` | `bool` | [`is_override_prop()`](Self::is_override_prop) → `bool` | [`set_is_override_prop()`](Self::set_is_override_prop) |
+/// | `m_iInitialGlowState` | `int32` | [`initial_glow_state()`](Self::initial_glow_state) → `i32` | [`set_initial_glow_state()`](Self::set_initial_glow_state) |
+/// | `m_nGlowRange` | `int32` | [`glow_range()`](Self::glow_range) → `i32` | [`set_glow_range()`](Self::set_glow_range) |
+/// | `m_nGlowRangeMin` | `int32` | [`glow_range_min()`](Self::glow_range_min) → `i32` | [`set_glow_range_min()`](Self::set_glow_range_min) |
+/// | `m_glowColor` | `Color` | [`glow_color()`](Self::glow_color) → `Color` | [`set_glow_color()`](Self::set_glow_color) |
+/// | `m_nGlowTeam` | `int32` | [`glow_team()`](Self::glow_team) → `i32` | [`set_glow_team()`](Self::set_glow_team) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CDynamicProp(pub(crate) super::CBreakableProp);
 
@@ -15,452 +60,590 @@ impl CDynamicProp {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CDynamicProp")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CDynamicProp::m_bGraphControllerEnabled`.
+    /// Accesses engine field `CDynamicProp::m_bGraphControllerEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_graph_controller_enabled` to handle errors.
     #[track_caller]
     pub fn graph_controller_enabled(&self) -> bool {
         crate::schema::expect_access(self.try_graph_controller_enabled(), "CDynamicProp::m_bGraphControllerEnabled")
     }
 
+    /// Reads `graph_controller_enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_graph_controller_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_GRAPH_CONTROLLER_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `graph_controller_enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_graph_controller_enabled` to handle errors.
     #[track_caller]
     pub fn set_graph_controller_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_graph_controller_enabled(value), "CDynamicProp::m_bGraphControllerEnabled");
     }
 
+    /// Writes `graph_controller_enabled` with network notification, returning access errors to the caller.
     pub fn try_set_graph_controller_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_GRAPH_CONTROLLER_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CDynamicProp::m_bCreateNavObstacle`.
+    /// Accesses engine field `CDynamicProp::m_bCreateNavObstacle` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_create_nav_obstacle` to handle errors.
     #[track_caller]
     pub fn create_nav_obstacle(&self) -> bool {
         crate::schema::expect_access(self.try_create_nav_obstacle(), "CDynamicProp::m_bCreateNavObstacle")
     }
 
+    /// Reads `create_nav_obstacle`, returning an error for an invalid object or incompatible schema.
     pub fn try_create_nav_obstacle(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CREATE_NAV_OBSTACLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `create_nav_obstacle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_create_nav_obstacle` to handle errors.
     #[track_caller]
     pub fn set_create_nav_obstacle(&self, value: bool) {
         crate::schema::expect_access(self.try_set_create_nav_obstacle(value), "CDynamicProp::m_bCreateNavObstacle");
     }
 
+    /// Writes `create_nav_obstacle` with network notification, returning access errors to the caller.
     pub fn try_set_create_nav_obstacle(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CREATE_NAV_OBSTACLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CDynamicProp::m_bNavObstacleUpdatesOverridden`.
+    /// Accesses engine field `CDynamicProp::m_bNavObstacleUpdatesOverridden` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_nav_obstacle_updates_overridden` to handle errors.
     #[track_caller]
     pub fn nav_obstacle_updates_overridden(&self) -> bool {
         crate::schema::expect_access(self.try_nav_obstacle_updates_overridden(), "CDynamicProp::m_bNavObstacleUpdatesOverridden")
     }
 
+    /// Reads `nav_obstacle_updates_overridden`, returning an error for an invalid object or incompatible schema.
     pub fn try_nav_obstacle_updates_overridden(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NAV_OBSTACLE_UPDATES_OVERRIDDEN;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `nav_obstacle_updates_overridden` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_nav_obstacle_updates_overridden` to handle errors.
     #[track_caller]
     pub fn set_nav_obstacle_updates_overridden(&self, value: bool) {
         crate::schema::expect_access(self.try_set_nav_obstacle_updates_overridden(value), "CDynamicProp::m_bNavObstacleUpdatesOverridden");
     }
 
+    /// Writes `nav_obstacle_updates_overridden` with network notification, returning access errors to the caller.
     pub fn try_set_nav_obstacle_updates_overridden(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NAV_OBSTACLE_UPDATES_OVERRIDDEN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CDynamicProp::m_bUseHitboxesForRenderBox`.
+    /// Accesses engine field `CDynamicProp::m_bUseHitboxesForRenderBox` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_use_hitboxes_for_render_box` to handle errors.
     #[track_caller]
     pub fn use_hitboxes_for_render_box(&self) -> bool {
         crate::schema::expect_access(self.try_use_hitboxes_for_render_box(), "CDynamicProp::m_bUseHitboxesForRenderBox")
     }
 
+    /// Reads `use_hitboxes_for_render_box`, returning an error for an invalid object or incompatible schema.
     pub fn try_use_hitboxes_for_render_box(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_HITBOXES_FOR_RENDER_BOX;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `use_hitboxes_for_render_box` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_use_hitboxes_for_render_box` to handle errors.
     #[track_caller]
     pub fn set_use_hitboxes_for_render_box(&self, value: bool) {
         crate::schema::expect_access(self.try_set_use_hitboxes_for_render_box(value), "CDynamicProp::m_bUseHitboxesForRenderBox");
     }
 
+    /// Writes `use_hitboxes_for_render_box` with network notification, returning access errors to the caller.
     pub fn try_set_use_hitboxes_for_render_box(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_HITBOXES_FOR_RENDER_BOX;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CDynamicProp::m_bUseAnimGraph`.
+    /// Accesses engine field `CDynamicProp::m_bUseAnimGraph` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_use_anim_graph` to handle errors.
     #[track_caller]
     pub fn use_anim_graph(&self) -> bool {
         crate::schema::expect_access(self.try_use_anim_graph(), "CDynamicProp::m_bUseAnimGraph")
     }
 
+    /// Reads `use_anim_graph`, returning an error for an invalid object or incompatible schema.
     pub fn try_use_anim_graph(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_ANIM_GRAPH;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `use_anim_graph` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_use_anim_graph` to handle errors.
     #[track_caller]
     pub fn set_use_anim_graph(&self, value: bool) {
         crate::schema::expect_access(self.try_set_use_anim_graph(value), "CDynamicProp::m_bUseAnimGraph");
     }
 
+    /// Writes `use_anim_graph` with network notification, returning access errors to the caller.
     pub fn try_set_use_anim_graph(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_ANIM_GRAPH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CDynamicProp::m_pOutputAnimBegun`.
+    /// Accesses engine field `CDynamicProp::m_pOutputAnimBegun` (`CEntityIOOutput`).
     pub fn output_anim_begun(&self) -> super::CEntityIOOutput {
         let field = &fields::P_OUTPUT_ANIM_BEGUN;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CDynamicProp::m_pOutputAnimOver`.
+    /// Accesses engine field `CDynamicProp::m_pOutputAnimOver` (`CEntityIOOutput`).
     pub fn output_anim_over(&self) -> super::CEntityIOOutput {
         let field = &fields::P_OUTPUT_ANIM_OVER;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CDynamicProp::m_pOutputAnimLoopCycleOver`.
+    /// Accesses engine field `CDynamicProp::m_pOutputAnimLoopCycleOver` (`CEntityIOOutput`).
     pub fn output_anim_loop_cycle_over(&self) -> super::CEntityIOOutput {
         let field = &fields::P_OUTPUT_ANIM_LOOP_CYCLE_OVER;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CDynamicProp::m_OnAnimReachedStart`.
+    /// Accesses engine field `CDynamicProp::m_OnAnimReachedStart` (`CEntityIOOutput`).
     pub fn on_anim_reached_start(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_ANIM_REACHED_START;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CDynamicProp::m_OnAnimReachedEnd`.
+    /// Accesses engine field `CDynamicProp::m_OnAnimReachedEnd` (`CEntityIOOutput`).
     pub fn on_anim_reached_end(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_ANIM_REACHED_END;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CDynamicProp::m_iszIdleAnim`.
+    /// Accesses engine field `CDynamicProp::m_iszIdleAnim` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_idle_anim` to handle errors.
     #[track_caller]
     pub fn idle_anim(&self) -> String {
         crate::schema::expect_access(self.try_idle_anim(), "CDynamicProp::m_iszIdleAnim")
     }
 
+    /// Reads `idle_anim`, returning an error for an invalid object or incompatible schema.
     pub fn try_idle_anim(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_IDLE_ANIM;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `idle_anim` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_idle_anim` to handle errors.
     #[track_caller]
     pub fn set_idle_anim(&self, value: &str) {
         crate::schema::expect_access(self.try_set_idle_anim(value), "CDynamicProp::m_iszIdleAnim");
     }
 
+    /// Writes `idle_anim` with network notification, returning access errors to the caller.
     pub fn try_set_idle_anim(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_IDLE_ANIM;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CDynamicProp::m_nIdleAnimLoopMode`.
+    /// Accesses engine field `CDynamicProp::m_nIdleAnimLoopMode` (`AnimLoopMode_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_idle_anim_loop_mode` to handle errors.
     #[track_caller]
     pub fn idle_anim_loop_mode(&self) -> crate::schema::enums::AnimLoopMode_t {
         crate::schema::expect_access(self.try_idle_anim_loop_mode(), "CDynamicProp::m_nIdleAnimLoopMode")
     }
 
+    /// Reads `idle_anim_loop_mode`, returning an error for an invalid object or incompatible schema.
     pub fn try_idle_anim_loop_mode(&self) -> Result<crate::schema::enums::AnimLoopMode_t, crate::ApiError> {
         let field = &fields::N_IDLE_ANIM_LOOP_MODE;
         <crate::schema::enums::AnimLoopMode_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `idle_anim_loop_mode` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_idle_anim_loop_mode` to handle errors.
     #[track_caller]
     pub fn set_idle_anim_loop_mode(&self, value: crate::schema::enums::AnimLoopMode_t) {
         crate::schema::expect_access(self.try_set_idle_anim_loop_mode(value), "CDynamicProp::m_nIdleAnimLoopMode");
     }
 
+    /// Writes `idle_anim_loop_mode` with network notification, returning access errors to the caller.
     pub fn try_set_idle_anim_loop_mode(&self, value: crate::schema::enums::AnimLoopMode_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_IDLE_ANIM_LOOP_MODE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CDynamicProp::m_bRandomizeCycle`.
+    /// Accesses engine field `CDynamicProp::m_bRandomizeCycle` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_randomize_cycle` to handle errors.
     #[track_caller]
     pub fn randomize_cycle(&self) -> bool {
         crate::schema::expect_access(self.try_randomize_cycle(), "CDynamicProp::m_bRandomizeCycle")
     }
 
+    /// Reads `randomize_cycle`, returning an error for an invalid object or incompatible schema.
     pub fn try_randomize_cycle(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RANDOMIZE_CYCLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `randomize_cycle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_randomize_cycle` to handle errors.
     #[track_caller]
     pub fn set_randomize_cycle(&self, value: bool) {
         crate::schema::expect_access(self.try_set_randomize_cycle(value), "CDynamicProp::m_bRandomizeCycle");
     }
 
+    /// Writes `randomize_cycle` with network notification, returning access errors to the caller.
     pub fn try_set_randomize_cycle(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RANDOMIZE_CYCLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CDynamicProp::m_bStartDisabled`.
+    /// Accesses engine field `CDynamicProp::m_bStartDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_disabled` to handle errors.
     #[track_caller]
     pub fn start_disabled(&self) -> bool {
         crate::schema::expect_access(self.try_start_disabled(), "CDynamicProp::m_bStartDisabled")
     }
 
+    /// Reads `start_disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `start_disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_disabled` to handle errors.
     #[track_caller]
     pub fn set_start_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_start_disabled(value), "CDynamicProp::m_bStartDisabled");
     }
 
+    /// Writes `start_disabled` with network notification, returning access errors to the caller.
     pub fn try_set_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CDynamicProp::m_bFiredStartEndOutput`.
+    /// Accesses engine field `CDynamicProp::m_bFiredStartEndOutput` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fired_start_end_output` to handle errors.
     #[track_caller]
     pub fn fired_start_end_output(&self) -> bool {
         crate::schema::expect_access(self.try_fired_start_end_output(), "CDynamicProp::m_bFiredStartEndOutput")
     }
 
+    /// Reads `fired_start_end_output`, returning an error for an invalid object or incompatible schema.
     pub fn try_fired_start_end_output(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FIRED_START_END_OUTPUT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `fired_start_end_output` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fired_start_end_output` to handle errors.
     #[track_caller]
     pub fn set_fired_start_end_output(&self, value: bool) {
         crate::schema::expect_access(self.try_set_fired_start_end_output(value), "CDynamicProp::m_bFiredStartEndOutput");
     }
 
+    /// Writes `fired_start_end_output` with network notification, returning access errors to the caller.
     pub fn try_set_fired_start_end_output(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FIRED_START_END_OUTPUT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CDynamicProp::m_bForceNpcExclude`.
+    /// Accesses engine field `CDynamicProp::m_bForceNpcExclude` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force_npc_exclude` to handle errors.
     #[track_caller]
     pub fn force_npc_exclude(&self) -> bool {
         crate::schema::expect_access(self.try_force_npc_exclude(), "CDynamicProp::m_bForceNpcExclude")
     }
 
+    /// Reads `force_npc_exclude`, returning an error for an invalid object or incompatible schema.
     pub fn try_force_npc_exclude(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FORCE_NPC_EXCLUDE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `force_npc_exclude` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force_npc_exclude` to handle errors.
     #[track_caller]
     pub fn set_force_npc_exclude(&self, value: bool) {
         crate::schema::expect_access(self.try_set_force_npc_exclude(value), "CDynamicProp::m_bForceNpcExclude");
     }
 
+    /// Writes `force_npc_exclude` with network notification, returning access errors to the caller.
     pub fn try_set_force_npc_exclude(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FORCE_NPC_EXCLUDE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CDynamicProp::m_bCreateMovableSurfaceGraph`.
+    /// Accesses engine field `CDynamicProp::m_bCreateMovableSurfaceGraph` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_create_movable_surface_graph` to handle errors.
     #[track_caller]
     pub fn create_movable_surface_graph(&self) -> bool {
         crate::schema::expect_access(self.try_create_movable_surface_graph(), "CDynamicProp::m_bCreateMovableSurfaceGraph")
     }
 
+    /// Reads `create_movable_surface_graph`, returning an error for an invalid object or incompatible schema.
     pub fn try_create_movable_surface_graph(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CREATE_MOVABLE_SURFACE_GRAPH;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `create_movable_surface_graph` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_create_movable_surface_graph` to handle errors.
     #[track_caller]
     pub fn set_create_movable_surface_graph(&self, value: bool) {
         crate::schema::expect_access(self.try_set_create_movable_surface_graph(value), "CDynamicProp::m_bCreateMovableSurfaceGraph");
     }
 
+    /// Writes `create_movable_surface_graph` with network notification, returning access errors to the caller.
     pub fn try_set_create_movable_surface_graph(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CREATE_MOVABLE_SURFACE_GRAPH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CDynamicProp::m_bCreateNonSolid`.
+    /// Accesses engine field `CDynamicProp::m_bCreateNonSolid` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_create_non_solid` to handle errors.
     #[track_caller]
     pub fn create_non_solid(&self) -> bool {
         crate::schema::expect_access(self.try_create_non_solid(), "CDynamicProp::m_bCreateNonSolid")
     }
 
+    /// Reads `create_non_solid`, returning an error for an invalid object or incompatible schema.
     pub fn try_create_non_solid(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CREATE_NON_SOLID;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `create_non_solid` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_create_non_solid` to handle errors.
     #[track_caller]
     pub fn set_create_non_solid(&self, value: bool) {
         crate::schema::expect_access(self.try_set_create_non_solid(value), "CDynamicProp::m_bCreateNonSolid");
     }
 
+    /// Writes `create_non_solid` with network notification, returning access errors to the caller.
     pub fn try_set_create_non_solid(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CREATE_NON_SOLID;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CDynamicProp::m_bIsOverrideProp`.
+    /// Accesses engine field `CDynamicProp::m_bIsOverrideProp` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_override_prop` to handle errors.
     #[track_caller]
     pub fn is_override_prop(&self) -> bool {
         crate::schema::expect_access(self.try_is_override_prop(), "CDynamicProp::m_bIsOverrideProp")
     }
 
+    /// Reads `is_override_prop`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_override_prop(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_OVERRIDE_PROP;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_override_prop` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_override_prop` to handle errors.
     #[track_caller]
     pub fn set_is_override_prop(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_override_prop(value), "CDynamicProp::m_bIsOverrideProp");
     }
 
+    /// Writes `is_override_prop` with network notification, returning access errors to the caller.
     pub fn try_set_is_override_prop(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_OVERRIDE_PROP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CDynamicProp::m_iInitialGlowState`.
+    /// Accesses engine field `CDynamicProp::m_iInitialGlowState` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_initial_glow_state` to handle errors.
     #[track_caller]
     pub fn initial_glow_state(&self) -> i32 {
         crate::schema::expect_access(self.try_initial_glow_state(), "CDynamicProp::m_iInitialGlowState")
     }
 
+    /// Reads `initial_glow_state`, returning an error for an invalid object or incompatible schema.
     pub fn try_initial_glow_state(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_INITIAL_GLOW_STATE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `initial_glow_state` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_initial_glow_state` to handle errors.
     #[track_caller]
     pub fn set_initial_glow_state(&self, value: i32) {
         crate::schema::expect_access(self.try_set_initial_glow_state(value), "CDynamicProp::m_iInitialGlowState");
     }
 
+    /// Writes `initial_glow_state` with network notification, returning access errors to the caller.
     pub fn try_set_initial_glow_state(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_INITIAL_GLOW_STATE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CDynamicProp::m_nGlowRange`.
+    /// Accesses engine field `CDynamicProp::m_nGlowRange` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_glow_range` to handle errors.
     #[track_caller]
     pub fn glow_range(&self) -> i32 {
         crate::schema::expect_access(self.try_glow_range(), "CDynamicProp::m_nGlowRange")
     }
 
+    /// Reads `glow_range`, returning an error for an invalid object or incompatible schema.
     pub fn try_glow_range(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_GLOW_RANGE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `glow_range` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_glow_range` to handle errors.
     #[track_caller]
     pub fn set_glow_range(&self, value: i32) {
         crate::schema::expect_access(self.try_set_glow_range(value), "CDynamicProp::m_nGlowRange");
     }
 
+    /// Writes `glow_range` with network notification, returning access errors to the caller.
     pub fn try_set_glow_range(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_GLOW_RANGE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CDynamicProp::m_nGlowRangeMin`.
+    /// Accesses engine field `CDynamicProp::m_nGlowRangeMin` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_glow_range_min` to handle errors.
     #[track_caller]
     pub fn glow_range_min(&self) -> i32 {
         crate::schema::expect_access(self.try_glow_range_min(), "CDynamicProp::m_nGlowRangeMin")
     }
 
+    /// Reads `glow_range_min`, returning an error for an invalid object or incompatible schema.
     pub fn try_glow_range_min(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_GLOW_RANGE_MIN;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `glow_range_min` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_glow_range_min` to handle errors.
     #[track_caller]
     pub fn set_glow_range_min(&self, value: i32) {
         crate::schema::expect_access(self.try_set_glow_range_min(value), "CDynamicProp::m_nGlowRangeMin");
     }
 
+    /// Writes `glow_range_min` with network notification, returning access errors to the caller.
     pub fn try_set_glow_range_min(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_GLOW_RANGE_MIN;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CDynamicProp::m_glowColor`.
+    /// Accesses engine field `CDynamicProp::m_glowColor` (`Color`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_glow_color` to handle errors.
     #[track_caller]
     pub fn glow_color(&self) -> crate::schema::Color {
         crate::schema::expect_access(self.try_glow_color(), "CDynamicProp::m_glowColor")
     }
 
+    /// Reads `glow_color`, returning an error for an invalid object or incompatible schema.
     pub fn try_glow_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::GLOW_COLOR;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `glow_color` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_glow_color` to handle errors.
     #[track_caller]
     pub fn set_glow_color(&self, value: crate::schema::Color) {
         crate::schema::expect_access(self.try_set_glow_color(value), "CDynamicProp::m_glowColor");
     }
 
+    /// Writes `glow_color` with network notification, returning access errors to the caller.
     pub fn try_set_glow_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::GLOW_COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CDynamicProp::m_nGlowTeam`.
+    /// Accesses engine field `CDynamicProp::m_nGlowTeam` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_glow_team` to handle errors.
     #[track_caller]
     pub fn glow_team(&self) -> i32 {
         crate::schema::expect_access(self.try_glow_team(), "CDynamicProp::m_nGlowTeam")
     }
 
+    /// Reads `glow_team`, returning an error for an invalid object or incompatible schema.
     pub fn try_glow_team(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_GLOW_TEAM;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `glow_team` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_glow_team` to handle errors.
     #[track_caller]
     pub fn set_glow_team(&self, value: i32) {
         crate::schema::expect_access(self.try_set_glow_team(value), "CDynamicProp::m_nGlowTeam");
     }
 
+    /// Writes `glow_team` with network notification, returning access errors to the caller.
     pub fn try_set_glow_team(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_GLOW_TEAM;
         self.object().set_int(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBreakableProp` base class.
     pub fn parent(&self) -> super::CBreakableProp {
         self.0.clone()
     }

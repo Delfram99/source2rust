@@ -2,6 +2,39 @@
 use super::super::classes::CCSPlayerAnimationState as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSPlayerAnimationState`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSPlayerAnimationState)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_currentMoveType` | `CCSPlayerAnimationState::MoveType_t` | [`current_move_type()`](Self::current_move_type) → `enums::CCSPlayerAnimationStateMoveType_t` | [`set_current_move_type()`](Self::set_current_move_type) |
+/// | `m_groundMoveState` | `CCSPlayerAnimationState::GroundMoveState_t` | [`ground_move_state()`](Self::ground_move_state) → `enums::CCSPlayerAnimationStateGroundMoveState_t` | [`set_ground_move_state()`](Self::set_ground_move_state) |
+/// | `m_groundActionDirection` | `CCSPlayerAnimationState::Direction_t` | [`ground_action_direction()`](Self::ground_action_direction) → `enums::CCSPlayerAnimationStateDirection_t` | [`set_ground_action_direction()`](Self::set_ground_action_direction) |
+/// | `m_airAction` | `CCSPlayerAnimationState::AirAction_t` | [`air_action()`](Self::air_action) → `enums::CCSPlayerAnimationStateAirAction_t` | [`set_air_action()`](Self::set_air_action) |
+/// | `m_bWasOnGroundLastUpdate` | `bool` | [`was_on_ground_last_update()`](Self::was_on_ground_last_update) → `bool` | [`set_was_on_ground_last_update()`](Self::set_was_on_ground_last_update) |
+/// | `m_bWasStationaryLastUpdate` | `bool` | [`was_stationary_last_update()`](Self::was_stationary_last_update) → `bool` | [`set_was_stationary_last_update()`](Self::set_was_stationary_last_update) |
+/// | `m_actionStartTick` | `int32` | [`action_start_tick()`](Self::action_start_tick) → `i32` | [`set_action_start_tick()`](Self::set_action_start_tick) |
+/// | `m_staticAimTimerStartTick` | `int32` | [`static_aim_timer_start_tick()`](Self::static_aim_timer_start_tick) → `i32` | [`set_static_aim_timer_start_tick()`](Self::set_static_aim_timer_start_tick) |
+/// | `m_plantAndTurnStartTick` | `int32` | [`plant_and_turn_start_tick()`](Self::plant_and_turn_start_tick) → `i32` | [`set_plant_and_turn_start_tick()`](Self::set_plant_and_turn_start_tick) |
+/// | `m_flTurnOnSpotAngle` | `float32` | [`turn_on_spot_angle()`](Self::turn_on_spot_angle) → `f32` | [`set_turn_on_spot_angle()`](Self::set_turn_on_spot_angle) |
+/// | `m_flPreviousAimYaw` | `float32` | [`previous_aim_yaw()`](Self::previous_aim_yaw) → `f32` | [`set_previous_aim_yaw()`](Self::set_previous_aim_yaw) |
+/// | `m_flPreviousHorizontalSpeed` | `float32` | [`previous_horizontal_speed()`](Self::previous_horizontal_speed) → `f32` | [`set_previous_horizontal_speed()`](Self::set_previous_horizontal_speed) |
+/// | `m_flFootIKOffsetLeft` | `float32` | [`foot_ik_offset_left()`](Self::foot_ik_offset_left) → `f32` | [`set_foot_ik_offset_left()`](Self::set_foot_ik_offset_left) |
+/// | `m_flFootIKOffsetRight` | `float32` | [`foot_ik_offset_right()`](Self::foot_ik_offset_right) → `f32` | [`set_foot_ik_offset_right()`](Self::set_foot_ik_offset_right) |
+/// | `m_flWeaponDropPercentageDueToMovement` | `float32` | [`weapon_drop_percentage_due_to_movement()`](Self::weapon_drop_percentage_due_to_movement) → `f32` | [`set_weapon_drop_percentage_due_to_movement()`](Self::set_weapon_drop_percentage_due_to_movement) |
+/// | `m_flWeaponDropSmoothDampVelocity` | `float32` | [`weapon_drop_smooth_damp_velocity()`](Self::weapon_drop_smooth_damp_velocity) → `f32` | [`set_weapon_drop_smooth_damp_velocity()`](Self::set_weapon_drop_smooth_damp_velocity) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSPlayerAnimationState(pub(crate) SchemaObject);
 
@@ -15,349 +48,464 @@ impl CCSPlayerAnimationState {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSPlayerAnimationState")
     }
 
-    /// `CCSPlayerAnimationState::m_currentMoveType`.
+    /// Accesses engine field `CCSPlayerAnimationState::m_currentMoveType` (`CCSPlayerAnimationState::MoveType_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_current_move_type` to handle errors.
     #[track_caller]
     pub fn current_move_type(&self) -> crate::schema::enums::CCSPlayerAnimationStateMoveType_t {
         crate::schema::expect_access(self.try_current_move_type(), "CCSPlayerAnimationState::m_currentMoveType")
     }
 
+    /// Reads `current_move_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_current_move_type(&self) -> Result<crate::schema::enums::CCSPlayerAnimationStateMoveType_t, crate::ApiError> {
         let field = &fields::CURRENT_MOVE_TYPE;
         <crate::schema::enums::CCSPlayerAnimationStateMoveType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `current_move_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_current_move_type` to handle errors.
     #[track_caller]
     pub fn set_current_move_type(&self, value: crate::schema::enums::CCSPlayerAnimationStateMoveType_t) {
         crate::schema::expect_access(self.try_set_current_move_type(value), "CCSPlayerAnimationState::m_currentMoveType");
     }
 
+    /// Writes `current_move_type` with network notification, returning access errors to the caller.
     pub fn try_set_current_move_type(&self, value: crate::schema::enums::CCSPlayerAnimationStateMoveType_t) -> Result<(), crate::ApiError> {
         let field = &fields::CURRENT_MOVE_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayerAnimationState::m_groundMoveState`.
+    /// Accesses engine field `CCSPlayerAnimationState::m_groundMoveState` (`CCSPlayerAnimationState::GroundMoveState_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ground_move_state` to handle errors.
     #[track_caller]
     pub fn ground_move_state(&self) -> crate::schema::enums::CCSPlayerAnimationStateGroundMoveState_t {
         crate::schema::expect_access(self.try_ground_move_state(), "CCSPlayerAnimationState::m_groundMoveState")
     }
 
+    /// Reads `ground_move_state`, returning an error for an invalid object or incompatible schema.
     pub fn try_ground_move_state(&self) -> Result<crate::schema::enums::CCSPlayerAnimationStateGroundMoveState_t, crate::ApiError> {
         let field = &fields::GROUND_MOVE_STATE;
         <crate::schema::enums::CCSPlayerAnimationStateGroundMoveState_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `ground_move_state` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ground_move_state` to handle errors.
     #[track_caller]
     pub fn set_ground_move_state(&self, value: crate::schema::enums::CCSPlayerAnimationStateGroundMoveState_t) {
         crate::schema::expect_access(self.try_set_ground_move_state(value), "CCSPlayerAnimationState::m_groundMoveState");
     }
 
+    /// Writes `ground_move_state` with network notification, returning access errors to the caller.
     pub fn try_set_ground_move_state(&self, value: crate::schema::enums::CCSPlayerAnimationStateGroundMoveState_t) -> Result<(), crate::ApiError> {
         let field = &fields::GROUND_MOVE_STATE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayerAnimationState::m_groundActionDirection`.
+    /// Accesses engine field `CCSPlayerAnimationState::m_groundActionDirection` (`CCSPlayerAnimationState::Direction_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ground_action_direction` to handle errors.
     #[track_caller]
     pub fn ground_action_direction(&self) -> crate::schema::enums::CCSPlayerAnimationStateDirection_t {
         crate::schema::expect_access(self.try_ground_action_direction(), "CCSPlayerAnimationState::m_groundActionDirection")
     }
 
+    /// Reads `ground_action_direction`, returning an error for an invalid object or incompatible schema.
     pub fn try_ground_action_direction(&self) -> Result<crate::schema::enums::CCSPlayerAnimationStateDirection_t, crate::ApiError> {
         let field = &fields::GROUND_ACTION_DIRECTION;
         <crate::schema::enums::CCSPlayerAnimationStateDirection_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `ground_action_direction` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ground_action_direction` to handle errors.
     #[track_caller]
     pub fn set_ground_action_direction(&self, value: crate::schema::enums::CCSPlayerAnimationStateDirection_t) {
         crate::schema::expect_access(self.try_set_ground_action_direction(value), "CCSPlayerAnimationState::m_groundActionDirection");
     }
 
+    /// Writes `ground_action_direction` with network notification, returning access errors to the caller.
     pub fn try_set_ground_action_direction(&self, value: crate::schema::enums::CCSPlayerAnimationStateDirection_t) -> Result<(), crate::ApiError> {
         let field = &fields::GROUND_ACTION_DIRECTION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayerAnimationState::m_airAction`.
+    /// Accesses engine field `CCSPlayerAnimationState::m_airAction` (`CCSPlayerAnimationState::AirAction_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_air_action` to handle errors.
     #[track_caller]
     pub fn air_action(&self) -> crate::schema::enums::CCSPlayerAnimationStateAirAction_t {
         crate::schema::expect_access(self.try_air_action(), "CCSPlayerAnimationState::m_airAction")
     }
 
+    /// Reads `air_action`, returning an error for an invalid object or incompatible schema.
     pub fn try_air_action(&self) -> Result<crate::schema::enums::CCSPlayerAnimationStateAirAction_t, crate::ApiError> {
         let field = &fields::AIR_ACTION;
         <crate::schema::enums::CCSPlayerAnimationStateAirAction_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `air_action` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_air_action` to handle errors.
     #[track_caller]
     pub fn set_air_action(&self, value: crate::schema::enums::CCSPlayerAnimationStateAirAction_t) {
         crate::schema::expect_access(self.try_set_air_action(value), "CCSPlayerAnimationState::m_airAction");
     }
 
+    /// Writes `air_action` with network notification, returning access errors to the caller.
     pub fn try_set_air_action(&self, value: crate::schema::enums::CCSPlayerAnimationStateAirAction_t) -> Result<(), crate::ApiError> {
         let field = &fields::AIR_ACTION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayerAnimationState::m_bWasOnGroundLastUpdate`.
+    /// Accesses engine field `CCSPlayerAnimationState::m_bWasOnGroundLastUpdate` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_was_on_ground_last_update` to handle errors.
     #[track_caller]
     pub fn was_on_ground_last_update(&self) -> bool {
         crate::schema::expect_access(self.try_was_on_ground_last_update(), "CCSPlayerAnimationState::m_bWasOnGroundLastUpdate")
     }
 
+    /// Reads `was_on_ground_last_update`, returning an error for an invalid object or incompatible schema.
     pub fn try_was_on_ground_last_update(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_WAS_ON_GROUND_LAST_UPDATE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `was_on_ground_last_update` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_was_on_ground_last_update` to handle errors.
     #[track_caller]
     pub fn set_was_on_ground_last_update(&self, value: bool) {
         crate::schema::expect_access(self.try_set_was_on_ground_last_update(value), "CCSPlayerAnimationState::m_bWasOnGroundLastUpdate");
     }
 
+    /// Writes `was_on_ground_last_update` with network notification, returning access errors to the caller.
     pub fn try_set_was_on_ground_last_update(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_WAS_ON_GROUND_LAST_UPDATE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerAnimationState::m_bWasStationaryLastUpdate`.
+    /// Accesses engine field `CCSPlayerAnimationState::m_bWasStationaryLastUpdate` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_was_stationary_last_update` to handle errors.
     #[track_caller]
     pub fn was_stationary_last_update(&self) -> bool {
         crate::schema::expect_access(self.try_was_stationary_last_update(), "CCSPlayerAnimationState::m_bWasStationaryLastUpdate")
     }
 
+    /// Reads `was_stationary_last_update`, returning an error for an invalid object or incompatible schema.
     pub fn try_was_stationary_last_update(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_WAS_STATIONARY_LAST_UPDATE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `was_stationary_last_update` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_was_stationary_last_update` to handle errors.
     #[track_caller]
     pub fn set_was_stationary_last_update(&self, value: bool) {
         crate::schema::expect_access(self.try_set_was_stationary_last_update(value), "CCSPlayerAnimationState::m_bWasStationaryLastUpdate");
     }
 
+    /// Writes `was_stationary_last_update` with network notification, returning access errors to the caller.
     pub fn try_set_was_stationary_last_update(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_WAS_STATIONARY_LAST_UPDATE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerAnimationState::m_actionStartTick`.
+    /// Accesses engine field `CCSPlayerAnimationState::m_actionStartTick` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_action_start_tick` to handle errors.
     #[track_caller]
     pub fn action_start_tick(&self) -> i32 {
         crate::schema::expect_access(self.try_action_start_tick(), "CCSPlayerAnimationState::m_actionStartTick")
     }
 
+    /// Reads `action_start_tick`, returning an error for an invalid object or incompatible schema.
     pub fn try_action_start_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::ACTION_START_TICK;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `action_start_tick` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_action_start_tick` to handle errors.
     #[track_caller]
     pub fn set_action_start_tick(&self, value: i32) {
         crate::schema::expect_access(self.try_set_action_start_tick(value), "CCSPlayerAnimationState::m_actionStartTick");
     }
 
+    /// Writes `action_start_tick` with network notification, returning access errors to the caller.
     pub fn try_set_action_start_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ACTION_START_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerAnimationState::m_staticAimTimerStartTick`.
+    /// Accesses engine field `CCSPlayerAnimationState::m_staticAimTimerStartTick` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_static_aim_timer_start_tick` to handle errors.
     #[track_caller]
     pub fn static_aim_timer_start_tick(&self) -> i32 {
         crate::schema::expect_access(self.try_static_aim_timer_start_tick(), "CCSPlayerAnimationState::m_staticAimTimerStartTick")
     }
 
+    /// Reads `static_aim_timer_start_tick`, returning an error for an invalid object or incompatible schema.
     pub fn try_static_aim_timer_start_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::STATIC_AIM_TIMER_START_TICK;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `static_aim_timer_start_tick` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_static_aim_timer_start_tick` to handle errors.
     #[track_caller]
     pub fn set_static_aim_timer_start_tick(&self, value: i32) {
         crate::schema::expect_access(self.try_set_static_aim_timer_start_tick(value), "CCSPlayerAnimationState::m_staticAimTimerStartTick");
     }
 
+    /// Writes `static_aim_timer_start_tick` with network notification, returning access errors to the caller.
     pub fn try_set_static_aim_timer_start_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::STATIC_AIM_TIMER_START_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerAnimationState::m_plantAndTurnStartTick`.
+    /// Accesses engine field `CCSPlayerAnimationState::m_plantAndTurnStartTick` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_plant_and_turn_start_tick` to handle errors.
     #[track_caller]
     pub fn plant_and_turn_start_tick(&self) -> i32 {
         crate::schema::expect_access(self.try_plant_and_turn_start_tick(), "CCSPlayerAnimationState::m_plantAndTurnStartTick")
     }
 
+    /// Reads `plant_and_turn_start_tick`, returning an error for an invalid object or incompatible schema.
     pub fn try_plant_and_turn_start_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::PLANT_AND_TURN_START_TICK;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `plant_and_turn_start_tick` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_plant_and_turn_start_tick` to handle errors.
     #[track_caller]
     pub fn set_plant_and_turn_start_tick(&self, value: i32) {
         crate::schema::expect_access(self.try_set_plant_and_turn_start_tick(value), "CCSPlayerAnimationState::m_plantAndTurnStartTick");
     }
 
+    /// Writes `plant_and_turn_start_tick` with network notification, returning access errors to the caller.
     pub fn try_set_plant_and_turn_start_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PLANT_AND_TURN_START_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerAnimationState::m_flTurnOnSpotAngle`.
+    /// Accesses engine field `CCSPlayerAnimationState::m_flTurnOnSpotAngle` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_turn_on_spot_angle` to handle errors.
     #[track_caller]
     pub fn turn_on_spot_angle(&self) -> f32 {
         crate::schema::expect_access(self.try_turn_on_spot_angle(), "CCSPlayerAnimationState::m_flTurnOnSpotAngle")
     }
 
+    /// Reads `turn_on_spot_angle`, returning an error for an invalid object or incompatible schema.
     pub fn try_turn_on_spot_angle(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TURN_ON_SPOT_ANGLE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `turn_on_spot_angle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_turn_on_spot_angle` to handle errors.
     #[track_caller]
     pub fn set_turn_on_spot_angle(&self, value: f32) {
         crate::schema::expect_access(self.try_set_turn_on_spot_angle(value), "CCSPlayerAnimationState::m_flTurnOnSpotAngle");
     }
 
+    /// Writes `turn_on_spot_angle` with network notification, returning access errors to the caller.
     pub fn try_set_turn_on_spot_angle(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TURN_ON_SPOT_ANGLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerAnimationState::m_flPreviousAimYaw`.
+    /// Accesses engine field `CCSPlayerAnimationState::m_flPreviousAimYaw` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_previous_aim_yaw` to handle errors.
     #[track_caller]
     pub fn previous_aim_yaw(&self) -> f32 {
         crate::schema::expect_access(self.try_previous_aim_yaw(), "CCSPlayerAnimationState::m_flPreviousAimYaw")
     }
 
+    /// Reads `previous_aim_yaw`, returning an error for an invalid object or incompatible schema.
     pub fn try_previous_aim_yaw(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PREVIOUS_AIM_YAW;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `previous_aim_yaw` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_previous_aim_yaw` to handle errors.
     #[track_caller]
     pub fn set_previous_aim_yaw(&self, value: f32) {
         crate::schema::expect_access(self.try_set_previous_aim_yaw(value), "CCSPlayerAnimationState::m_flPreviousAimYaw");
     }
 
+    /// Writes `previous_aim_yaw` with network notification, returning access errors to the caller.
     pub fn try_set_previous_aim_yaw(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PREVIOUS_AIM_YAW;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerAnimationState::m_flPreviousHorizontalSpeed`.
+    /// Accesses engine field `CCSPlayerAnimationState::m_flPreviousHorizontalSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_previous_horizontal_speed` to handle errors.
     #[track_caller]
     pub fn previous_horizontal_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_previous_horizontal_speed(), "CCSPlayerAnimationState::m_flPreviousHorizontalSpeed")
     }
 
+    /// Reads `previous_horizontal_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_previous_horizontal_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PREVIOUS_HORIZONTAL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `previous_horizontal_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_previous_horizontal_speed` to handle errors.
     #[track_caller]
     pub fn set_previous_horizontal_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_previous_horizontal_speed(value), "CCSPlayerAnimationState::m_flPreviousHorizontalSpeed");
     }
 
+    /// Writes `previous_horizontal_speed` with network notification, returning access errors to the caller.
     pub fn try_set_previous_horizontal_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PREVIOUS_HORIZONTAL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerAnimationState::m_flFootIKOffsetLeft`.
+    /// Accesses engine field `CCSPlayerAnimationState::m_flFootIKOffsetLeft` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_foot_ik_offset_left` to handle errors.
     #[track_caller]
     pub fn foot_ik_offset_left(&self) -> f32 {
         crate::schema::expect_access(self.try_foot_ik_offset_left(), "CCSPlayerAnimationState::m_flFootIKOffsetLeft")
     }
 
+    /// Reads `foot_ik_offset_left`, returning an error for an invalid object or incompatible schema.
     pub fn try_foot_ik_offset_left(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOOT_IK_OFFSET_LEFT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `foot_ik_offset_left` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_foot_ik_offset_left` to handle errors.
     #[track_caller]
     pub fn set_foot_ik_offset_left(&self, value: f32) {
         crate::schema::expect_access(self.try_set_foot_ik_offset_left(value), "CCSPlayerAnimationState::m_flFootIKOffsetLeft");
     }
 
+    /// Writes `foot_ik_offset_left` with network notification, returning access errors to the caller.
     pub fn try_set_foot_ik_offset_left(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOOT_IK_OFFSET_LEFT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerAnimationState::m_flFootIKOffsetRight`.
+    /// Accesses engine field `CCSPlayerAnimationState::m_flFootIKOffsetRight` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_foot_ik_offset_right` to handle errors.
     #[track_caller]
     pub fn foot_ik_offset_right(&self) -> f32 {
         crate::schema::expect_access(self.try_foot_ik_offset_right(), "CCSPlayerAnimationState::m_flFootIKOffsetRight")
     }
 
+    /// Reads `foot_ik_offset_right`, returning an error for an invalid object or incompatible schema.
     pub fn try_foot_ik_offset_right(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOOT_IK_OFFSET_RIGHT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `foot_ik_offset_right` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_foot_ik_offset_right` to handle errors.
     #[track_caller]
     pub fn set_foot_ik_offset_right(&self, value: f32) {
         crate::schema::expect_access(self.try_set_foot_ik_offset_right(value), "CCSPlayerAnimationState::m_flFootIKOffsetRight");
     }
 
+    /// Writes `foot_ik_offset_right` with network notification, returning access errors to the caller.
     pub fn try_set_foot_ik_offset_right(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOOT_IK_OFFSET_RIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerAnimationState::m_flWeaponDropPercentageDueToMovement`.
+    /// Accesses engine field `CCSPlayerAnimationState::m_flWeaponDropPercentageDueToMovement` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_weapon_drop_percentage_due_to_movement` to handle errors.
     #[track_caller]
     pub fn weapon_drop_percentage_due_to_movement(&self) -> f32 {
         crate::schema::expect_access(self.try_weapon_drop_percentage_due_to_movement(), "CCSPlayerAnimationState::m_flWeaponDropPercentageDueToMovement")
     }
 
+    /// Reads `weapon_drop_percentage_due_to_movement`, returning an error for an invalid object or incompatible schema.
     pub fn try_weapon_drop_percentage_due_to_movement(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_WEAPON_DROP_PERCENTAGE_DUE_TO_MOVEMENT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `weapon_drop_percentage_due_to_movement` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_weapon_drop_percentage_due_to_movement` to handle errors.
     #[track_caller]
     pub fn set_weapon_drop_percentage_due_to_movement(&self, value: f32) {
         crate::schema::expect_access(self.try_set_weapon_drop_percentage_due_to_movement(value), "CCSPlayerAnimationState::m_flWeaponDropPercentageDueToMovement");
     }
 
+    /// Writes `weapon_drop_percentage_due_to_movement` with network notification, returning access errors to the caller.
     pub fn try_set_weapon_drop_percentage_due_to_movement(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_WEAPON_DROP_PERCENTAGE_DUE_TO_MOVEMENT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerAnimationState::m_flWeaponDropSmoothDampVelocity`.
+    /// Accesses engine field `CCSPlayerAnimationState::m_flWeaponDropSmoothDampVelocity` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_weapon_drop_smooth_damp_velocity` to handle errors.
     #[track_caller]
     pub fn weapon_drop_smooth_damp_velocity(&self) -> f32 {
         crate::schema::expect_access(self.try_weapon_drop_smooth_damp_velocity(), "CCSPlayerAnimationState::m_flWeaponDropSmoothDampVelocity")
     }
 
+    /// Reads `weapon_drop_smooth_damp_velocity`, returning an error for an invalid object or incompatible schema.
     pub fn try_weapon_drop_smooth_damp_velocity(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_WEAPON_DROP_SMOOTH_DAMP_VELOCITY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `weapon_drop_smooth_damp_velocity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_weapon_drop_smooth_damp_velocity` to handle errors.
     #[track_caller]
     pub fn set_weapon_drop_smooth_damp_velocity(&self, value: f32) {
         crate::schema::expect_access(self.try_set_weapon_drop_smooth_damp_velocity(value), "CCSPlayerAnimationState::m_flWeaponDropSmoothDampVelocity");
     }
 
+    /// Writes `weapon_drop_smooth_damp_velocity` with network notification, returning access errors to the caller.
     pub fn try_set_weapon_drop_smooth_damp_velocity(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_WEAPON_DROP_SMOOTH_DAMP_VELOCITY;
         self.object().set_float(field.class, field.field, value, true)

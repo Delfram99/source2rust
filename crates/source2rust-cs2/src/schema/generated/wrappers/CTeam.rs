@@ -2,6 +2,31 @@
 use super::super::classes::CTeam as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CTeam`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CTeam)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_aPlayerControllers` | `CNetworkUtlVectorBase< CHandle< CBasePlayerController > >` | [`a_player_controllers()`](Self::a_player_controllers) → `SchemaVector<EntityHandle<wrappers::CBasePlayerController>>` | Through supported collection operations |
+/// | `m_aPlayers` | `CNetworkUtlVectorBase< CHandle< CBasePlayerPawn > >` | [`a_players()`](Self::a_players) → `SchemaVector<EntityHandle<wrappers::CBasePlayerPawn>>` | Through supported collection operations |
+/// | `m_iScore` | `int32` | [`score()`](Self::score) → `i32` | [`set_score()`](Self::set_score) |
+/// | `m_szTeamname` | `char[129]` | [`teamname()`](Self::teamname) → `String` | [`set_teamname()`](Self::set_teamname) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CTeam(pub(crate) super::CBaseEntity);
 
@@ -15,77 +40,96 @@ impl CTeam {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CTeam")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CTeam::m_aPlayerControllers`.
+    /// Accesses engine field `CTeam::m_aPlayerControllers` (`CNetworkUtlVectorBase< CHandle< CBasePlayerController > >`).
     pub fn a_player_controllers(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBasePlayerController>> {
         let field = &fields::A_PLAYER_CONTROLLERS;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBasePlayerController>>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CTeam::m_aPlayers`.
+    /// Accesses engine field `CTeam::m_aPlayers` (`CNetworkUtlVectorBase< CHandle< CBasePlayerPawn > >`).
     pub fn a_players(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBasePlayerPawn>> {
         let field = &fields::A_PLAYERS;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBasePlayerPawn>>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CTeam::m_iScore`.
+    /// Accesses engine field `CTeam::m_iScore` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_score` to handle errors.
     #[track_caller]
     pub fn score(&self) -> i32 {
         crate::schema::expect_access(self.try_score(), "CTeam::m_iScore")
     }
 
+    /// Reads `score`, returning an error for an invalid object or incompatible schema.
     pub fn try_score(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_SCORE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `score` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_score` to handle errors.
     #[track_caller]
     pub fn set_score(&self, value: i32) {
         crate::schema::expect_access(self.try_set_score(value), "CTeam::m_iScore");
     }
 
+    /// Writes `score` with network notification, returning access errors to the caller.
     pub fn try_set_score(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_SCORE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CTeam::m_szTeamname`.
+    /// Accesses engine field `CTeam::m_szTeamname` (`char[129]`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_teamname` to handle errors.
     #[track_caller]
     pub fn teamname(&self) -> String {
         crate::schema::expect_access(self.try_teamname(), "CTeam::m_szTeamname")
     }
 
+    /// Reads `teamname`, returning an error for an invalid object or incompatible schema.
     pub fn try_teamname(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_TEAMNAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `teamname` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_teamname` to handle errors.
     #[track_caller]
     pub fn set_teamname(&self, value: &str) {
         crate::schema::expect_access(self.try_set_teamname(value), "CTeam::m_szTeamname");
     }
 
+    /// Writes `teamname` with network notification, returning access errors to the caller.
     pub fn try_set_teamname(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_TEAMNAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

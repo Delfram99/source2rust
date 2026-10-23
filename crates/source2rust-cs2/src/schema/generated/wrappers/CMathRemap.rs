@@ -2,6 +2,37 @@
 use super::super::classes::CMathRemap as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CMathRemap`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CMathRemap)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flInMin` | `float32` | [`in_min()`](Self::in_min) → `f32` | [`set_in_min()`](Self::set_in_min) |
+/// | `m_flInMax` | `float32` | [`in_max()`](Self::in_max) → `f32` | [`set_in_max()`](Self::set_in_max) |
+/// | `m_flOut1` | `float32` | [`out1()`](Self::out1) → `f32` | [`set_out1()`](Self::set_out1) |
+/// | `m_flOut2` | `float32` | [`out2()`](Self::out2) → `f32` | [`set_out2()`](Self::set_out2) |
+/// | `m_flOldInValue` | `float32` | [`old_in_value()`](Self::old_in_value) → `f32` | [`set_old_in_value()`](Self::set_old_in_value) |
+/// | `m_bEnabled` | `bool` | [`enabled()`](Self::enabled) → `bool` | [`set_enabled()`](Self::set_enabled) |
+/// | `m_OnRoseAboveMin` | `CEntityIOOutput` | [`on_rose_above_min()`](Self::on_rose_above_min) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnRoseAboveMax` | `CEntityIOOutput` | [`on_rose_above_max()`](Self::on_rose_above_max) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnFellBelowMin` | `CEntityIOOutput` | [`on_fell_below_min()`](Self::on_fell_below_min) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnFellBelowMax` | `CEntityIOOutput` | [`on_fell_below_max()`](Self::on_fell_below_max) → `wrappers::CEntityIOOutput` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CMathRemap(pub(crate) super::CLogicalEntity);
 
@@ -15,173 +46,220 @@ impl CMathRemap {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CMathRemap")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CMathRemap::m_flInMin`.
+    /// Accesses engine field `CMathRemap::m_flInMin` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_in_min` to handle errors.
     #[track_caller]
     pub fn in_min(&self) -> f32 {
         crate::schema::expect_access(self.try_in_min(), "CMathRemap::m_flInMin")
     }
 
+    /// Reads `in_min`, returning an error for an invalid object or incompatible schema.
     pub fn try_in_min(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_IN_MIN;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `in_min` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_in_min` to handle errors.
     #[track_caller]
     pub fn set_in_min(&self, value: f32) {
         crate::schema::expect_access(self.try_set_in_min(value), "CMathRemap::m_flInMin");
     }
 
+    /// Writes `in_min` with network notification, returning access errors to the caller.
     pub fn try_set_in_min(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_IN_MIN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CMathRemap::m_flInMax`.
+    /// Accesses engine field `CMathRemap::m_flInMax` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_in_max` to handle errors.
     #[track_caller]
     pub fn in_max(&self) -> f32 {
         crate::schema::expect_access(self.try_in_max(), "CMathRemap::m_flInMax")
     }
 
+    /// Reads `in_max`, returning an error for an invalid object or incompatible schema.
     pub fn try_in_max(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_IN_MAX;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `in_max` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_in_max` to handle errors.
     #[track_caller]
     pub fn set_in_max(&self, value: f32) {
         crate::schema::expect_access(self.try_set_in_max(value), "CMathRemap::m_flInMax");
     }
 
+    /// Writes `in_max` with network notification, returning access errors to the caller.
     pub fn try_set_in_max(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_IN_MAX;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CMathRemap::m_flOut1`.
+    /// Accesses engine field `CMathRemap::m_flOut1` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_out1` to handle errors.
     #[track_caller]
     pub fn out1(&self) -> f32 {
         crate::schema::expect_access(self.try_out1(), "CMathRemap::m_flOut1")
     }
 
+    /// Reads `out1`, returning an error for an invalid object or incompatible schema.
     pub fn try_out1(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OUT1;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `out1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_out1` to handle errors.
     #[track_caller]
     pub fn set_out1(&self, value: f32) {
         crate::schema::expect_access(self.try_set_out1(value), "CMathRemap::m_flOut1");
     }
 
+    /// Writes `out1` with network notification, returning access errors to the caller.
     pub fn try_set_out1(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OUT1;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CMathRemap::m_flOut2`.
+    /// Accesses engine field `CMathRemap::m_flOut2` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_out2` to handle errors.
     #[track_caller]
     pub fn out2(&self) -> f32 {
         crate::schema::expect_access(self.try_out2(), "CMathRemap::m_flOut2")
     }
 
+    /// Reads `out2`, returning an error for an invalid object or incompatible schema.
     pub fn try_out2(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OUT2;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `out2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_out2` to handle errors.
     #[track_caller]
     pub fn set_out2(&self, value: f32) {
         crate::schema::expect_access(self.try_set_out2(value), "CMathRemap::m_flOut2");
     }
 
+    /// Writes `out2` with network notification, returning access errors to the caller.
     pub fn try_set_out2(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OUT2;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CMathRemap::m_flOldInValue`.
+    /// Accesses engine field `CMathRemap::m_flOldInValue` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_old_in_value` to handle errors.
     #[track_caller]
     pub fn old_in_value(&self) -> f32 {
         crate::schema::expect_access(self.try_old_in_value(), "CMathRemap::m_flOldInValue")
     }
 
+    /// Reads `old_in_value`, returning an error for an invalid object or incompatible schema.
     pub fn try_old_in_value(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OLD_IN_VALUE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `old_in_value` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_old_in_value` to handle errors.
     #[track_caller]
     pub fn set_old_in_value(&self, value: f32) {
         crate::schema::expect_access(self.try_set_old_in_value(value), "CMathRemap::m_flOldInValue");
     }
 
+    /// Writes `old_in_value` with network notification, returning access errors to the caller.
     pub fn try_set_old_in_value(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OLD_IN_VALUE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CMathRemap::m_bEnabled`.
+    /// Accesses engine field `CMathRemap::m_bEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enabled` to handle errors.
     #[track_caller]
     pub fn enabled(&self) -> bool {
         crate::schema::expect_access(self.try_enabled(), "CMathRemap::m_bEnabled")
     }
 
+    /// Reads `enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enabled` to handle errors.
     #[track_caller]
     pub fn set_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enabled(value), "CMathRemap::m_bEnabled");
     }
 
+    /// Writes `enabled` with network notification, returning access errors to the caller.
     pub fn try_set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CMathRemap::m_OnRoseAboveMin`.
+    /// Accesses engine field `CMathRemap::m_OnRoseAboveMin` (`CEntityIOOutput`).
     pub fn on_rose_above_min(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_ROSE_ABOVE_MIN;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CMathRemap::m_OnRoseAboveMax`.
+    /// Accesses engine field `CMathRemap::m_OnRoseAboveMax` (`CEntityIOOutput`).
     pub fn on_rose_above_max(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_ROSE_ABOVE_MAX;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CMathRemap::m_OnFellBelowMin`.
+    /// Accesses engine field `CMathRemap::m_OnFellBelowMin` (`CEntityIOOutput`).
     pub fn on_fell_below_min(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_FELL_BELOW_MIN;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CMathRemap::m_OnFellBelowMax`.
+    /// Accesses engine field `CMathRemap::m_OnFellBelowMax` (`CEntityIOOutput`).
     pub fn on_fell_below_max(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_FELL_BELOW_MAX;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

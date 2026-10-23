@@ -1,9 +1,13 @@
 //! HTML center menus with six-item pages and WASD navigation.
 //!
+//! # Controls
+//!
 //! W/S move through enabled items, including across pages; A/D change page.
 //! A on the first page calls `on_back`, if present. Space selects and Ctrl closes.
 //! Spectators also use E to select and R to close. Keys refer to their default binds.
 //! Selecting an item leaves the menu open until its callback closes or replaces it.
+//!
+//! # Lifetime and ownership
 //!
 //! Opening freezes the current pawn; closing restores its previous movement type.
 //! Disconnect, map end, and plugin unload clean up automatically. Replacing a menu
@@ -11,6 +15,8 @@
 //! Opening the first menu enables the console API's server-wide HTML HUD fix.
 //! Call from the game thread. Titles and items accept HTML;
 //! escape untrusted text before embedding it. Navigation hints use the player's language.
+//!
+//! # Show a menu
 //!
 //! ```no_run
 //! use source2rust_cs2::prelude::*;
@@ -152,12 +158,14 @@ pub fn open(player: &CCSPlayerController, menu: Menu) {
     }
 }
 
+/// Closes the active menu for this player and releases its menu state.
 pub fn close(player: &CCSPlayerController) {
     if is_open(player) {
         finish(player.slot(), None, true);
     }
 }
 
+/// Whether this player currently has an active framework menu.
 pub fn is_open(player: &CCSPlayerController) -> bool {
     MENUS.with_borrow(|menus| {
         menus

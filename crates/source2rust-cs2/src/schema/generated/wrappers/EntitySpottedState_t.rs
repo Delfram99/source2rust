@@ -2,6 +2,25 @@
 use super::super::classes::EntitySpottedState_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `EntitySpottedState_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::EntitySpottedState_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bSpotted` | `bool` | [`spotted()`](Self::spotted) → `bool` | [`set_spotted()`](Self::set_spotted) |
+/// | `m_bSpottedByMask` | `uint32[2]` | [`spotted_by_mask()`](Self::spotted_by_mask) → `SchemaArray<u32>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct EntitySpottedState_t(pub(crate) SchemaObject);
 
@@ -15,40 +34,50 @@ impl EntitySpottedState_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"EntitySpottedState_t")
     }
 
-    /// `EntitySpottedState_t::m_bSpotted`.
+    /// Accesses engine field `EntitySpottedState_t::m_bSpotted` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spotted` to handle errors.
     #[track_caller]
     pub fn spotted(&self) -> bool {
         crate::schema::expect_access(self.try_spotted(), "EntitySpottedState_t::m_bSpotted")
     }
 
+    /// Reads `spotted`, returning an error for an invalid object or incompatible schema.
     pub fn try_spotted(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SPOTTED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `spotted` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spotted` to handle errors.
     #[track_caller]
     pub fn set_spotted(&self, value: bool) {
         crate::schema::expect_access(self.try_set_spotted(value), "EntitySpottedState_t::m_bSpotted");
     }
 
+    /// Writes `spotted` with network notification, returning access errors to the caller.
     pub fn try_set_spotted(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SPOTTED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `EntitySpottedState_t::m_bSpottedByMask`.
+    /// Accesses engine field `EntitySpottedState_t::m_bSpottedByMask` (`uint32[2]`).
     pub fn spotted_by_mask(&self) -> crate::schema::SchemaArray<u32> {
         let field = &fields::B_SPOTTED_BY_MASK;
         <crate::schema::SchemaArray<u32>>::new(self.object().follow(field.class, field.field))

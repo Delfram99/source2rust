@@ -2,6 +2,26 @@
 use super::super::classes::AutoTagVDataCondition_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `AutoTagVDataCondition_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::AutoTagVDataCondition_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_AssetKey` | `CKV3MemberNameWithStorage` | Metadata only; no typed accessor | None |
+/// | `m_AlternateAssetKey` | `CKV3MemberNameWithStorage` | Metadata only; no typed accessor | None |
+/// | `m_Expression` | `CUtlString` | [`expression()`](Self::expression) → `String` | [`set_expression()`](Self::set_expression) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct AutoTagVDataCondition_t(pub(crate) SchemaObject);
 
@@ -15,34 +35,44 @@ impl AutoTagVDataCondition_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"AutoTagVDataCondition_t")
     }
 
-    /// `AutoTagVDataCondition_t::m_Expression`.
+    /// Accesses engine field `AutoTagVDataCondition_t::m_Expression` (`CUtlString`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_expression` to handle errors.
     #[track_caller]
     pub fn expression(&self) -> String {
         crate::schema::expect_access(self.try_expression(), "AutoTagVDataCondition_t::m_Expression")
     }
 
+    /// Reads `expression`, returning an error for an invalid object or incompatible schema.
     pub fn try_expression(&self) -> Result<String, crate::ApiError> {
         let field = &fields::EXPRESSION;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `expression` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_expression` to handle errors.
     #[track_caller]
     pub fn set_expression(&self, value: &str) {
         crate::schema::expect_access(self.try_set_expression(value), "AutoTagVDataCondition_t::m_Expression");
     }
 
+    /// Writes `expression` with network notification, returning access errors to the caller.
     pub fn try_set_expression(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::EXPRESSION;
         self.object().follow(field.class, field.field).write_string(value, true)

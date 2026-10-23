@@ -2,6 +2,27 @@
 use super::super::classes::ragdollelement_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `ragdollelement_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::ragdollelement_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `originParentSpace` | `Vector` | [`origin_parent_space()`](Self::origin_parent_space) → `Vector` | [`set_origin_parent_space()`](Self::set_origin_parent_space) |
+/// | `parentIndex` | `int32` | [`parent_index()`](Self::parent_index) → `i32` | [`set_parent_index()`](Self::set_parent_index) |
+/// | `m_flRadius` | `float32` | [`radius()`](Self::radius) → `f32` | [`set_radius()`](Self::set_radius) |
+/// | `m_nHeight` | `int32` | [`height()`](Self::height) → `i32` | [`set_height()`](Self::set_height) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ragdollelement_t(pub(crate) SchemaObject);
 
@@ -15,97 +36,128 @@ impl ragdollelement_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"ragdollelement_t")
     }
 
-    /// `ragdollelement_t::originParentSpace`.
+    /// Accesses engine field `ragdollelement_t::originParentSpace` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_origin_parent_space` to handle errors.
     #[track_caller]
     pub fn origin_parent_space(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_origin_parent_space(), "ragdollelement_t::originParentSpace")
     }
 
+    /// Reads `origin_parent_space`, returning an error for an invalid object or incompatible schema.
     pub fn try_origin_parent_space(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::ORIGIN_PARENT_SPACE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `origin_parent_space` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_origin_parent_space` to handle errors.
     #[track_caller]
     pub fn set_origin_parent_space(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_origin_parent_space(value), "ragdollelement_t::originParentSpace");
     }
 
+    /// Writes `origin_parent_space` with network notification, returning access errors to the caller.
     pub fn try_set_origin_parent_space(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::ORIGIN_PARENT_SPACE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `ragdollelement_t::parentIndex`.
+    /// Accesses engine field `ragdollelement_t::parentIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_parent_index` to handle errors.
     #[track_caller]
     pub fn parent_index(&self) -> i32 {
         crate::schema::expect_access(self.try_parent_index(), "ragdollelement_t::parentIndex")
     }
 
+    /// Reads `parent_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_parent_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::PARENT_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `parent_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_parent_index` to handle errors.
     #[track_caller]
     pub fn set_parent_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_parent_index(value), "ragdollelement_t::parentIndex");
     }
 
+    /// Writes `parent_index` with network notification, returning access errors to the caller.
     pub fn try_set_parent_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PARENT_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `ragdollelement_t::m_flRadius`.
+    /// Accesses engine field `ragdollelement_t::m_flRadius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_radius` to handle errors.
     #[track_caller]
     pub fn radius(&self) -> f32 {
         crate::schema::expect_access(self.try_radius(), "ragdollelement_t::m_flRadius")
     }
 
+    /// Reads `radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_radius` to handle errors.
     #[track_caller]
     pub fn set_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_radius(value), "ragdollelement_t::m_flRadius");
     }
 
+    /// Writes `radius` with network notification, returning access errors to the caller.
     pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `ragdollelement_t::m_nHeight`.
+    /// Accesses engine field `ragdollelement_t::m_nHeight` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_height` to handle errors.
     #[track_caller]
     pub fn height(&self) -> i32 {
         crate::schema::expect_access(self.try_height(), "ragdollelement_t::m_nHeight")
     }
 
+    /// Reads `height`, returning an error for an invalid object or incompatible schema.
     pub fn try_height(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_HEIGHT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `height` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_height` to handle errors.
     #[track_caller]
     pub fn set_height(&self, value: i32) {
         crate::schema::expect_access(self.try_set_height(value), "ragdollelement_t::m_nHeight");
     }
 
+    /// Writes `height` with network notification, returning access errors to the caller.
     pub fn try_set_height(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_HEIGHT;
         self.object().set_int(field.class, field.field, value, true)

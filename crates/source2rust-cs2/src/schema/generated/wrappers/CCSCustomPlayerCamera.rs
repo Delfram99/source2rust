@@ -2,6 +2,35 @@
 use super::super::classes::CCSCustomPlayerCamera as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSCustomPlayerCamera`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSCustomPlayerCamera)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hPawn` | `CHandle< CCSPlayerPawnBase >` | [`pawn()`](Self::pawn) → `wrappers::CCSPlayerPawnBase` | [`set_pawn(i32)`](Self::set_pawn) (full handle) |
+/// | `m_nCameraMode` | `CustomCameraMode_t` | [`camera_mode()`](Self::camera_mode) → `enums::CustomCameraMode_t` | [`set_camera_mode()`](Self::set_camera_mode) |
+/// | `m_hFollowEntity` | `CHandle< CBaseEntity >` | [`follow_entity()`](Self::follow_entity) → `wrappers::CBaseEntity` | [`set_follow_entity(i32)`](Self::set_follow_entity) (full handle) |
+/// | `m_bFollowEyes` | `bool` | [`follow_eyes()`](Self::follow_eyes) → `bool` | [`set_follow_eyes()`](Self::set_follow_eyes) |
+/// | `m_vecFollowOffset` | `Vector` | [`follow_offset()`](Self::follow_offset) → `Vector` | [`set_follow_offset()`](Self::set_follow_offset) |
+/// | `m_vecCameraOffset` | `Vector` | [`camera_offset()`](Self::camera_offset) → `Vector` | [`set_camera_offset()`](Self::set_camera_offset) |
+/// | `m_bClipCameraOffset` | `bool` | [`clip_camera_offset()`](Self::clip_camera_offset) → `bool` | [`set_clip_camera_offset()`](Self::set_clip_camera_offset) |
+/// | `m_flCameraOffsetReturnStrength` | `float32` | [`camera_offset_return_strength()`](Self::camera_offset_return_strength) → `f32` | [`set_camera_offset_return_strength()`](Self::set_camera_offset_return_strength) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSCustomPlayerCamera(pub(crate) super::CBaseEntity);
 
@@ -15,181 +44,236 @@ impl CCSCustomPlayerCamera {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSCustomPlayerCamera")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CCSCustomPlayerCamera::m_hPawn`.
+    /// Accesses engine field `CCSCustomPlayerCamera::m_hPawn` (`CHandle< CCSPlayerPawnBase >`).
     pub fn pawn(&self) -> super::CCSPlayerPawnBase {
         let field = &fields::H_PAWN;
         super::CCSPlayerPawnBase::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `pawn` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pawn` to handle errors.
     #[track_caller]
     pub fn set_pawn(&self, value: i32) {
         crate::schema::expect_access(self.try_set_pawn(value), "CCSCustomPlayerCamera::m_hPawn");
     }
 
+    /// Writes `pawn` with network notification, returning access errors to the caller.
     pub fn try_set_pawn(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PAWN;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CCSCustomPlayerCamera::m_nCameraMode`.
+    /// Accesses engine field `CCSCustomPlayerCamera::m_nCameraMode` (`CustomCameraMode_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_camera_mode` to handle errors.
     #[track_caller]
     pub fn camera_mode(&self) -> crate::schema::enums::CustomCameraMode_t {
         crate::schema::expect_access(self.try_camera_mode(), "CCSCustomPlayerCamera::m_nCameraMode")
     }
 
+    /// Reads `camera_mode`, returning an error for an invalid object or incompatible schema.
     pub fn try_camera_mode(&self) -> Result<crate::schema::enums::CustomCameraMode_t, crate::ApiError> {
         let field = &fields::N_CAMERA_MODE;
         <crate::schema::enums::CustomCameraMode_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `camera_mode` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_camera_mode` to handle errors.
     #[track_caller]
     pub fn set_camera_mode(&self, value: crate::schema::enums::CustomCameraMode_t) {
         crate::schema::expect_access(self.try_set_camera_mode(value), "CCSCustomPlayerCamera::m_nCameraMode");
     }
 
+    /// Writes `camera_mode` with network notification, returning access errors to the caller.
     pub fn try_set_camera_mode(&self, value: crate::schema::enums::CustomCameraMode_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_CAMERA_MODE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSCustomPlayerCamera::m_hFollowEntity`.
+    /// Accesses engine field `CCSCustomPlayerCamera::m_hFollowEntity` (`CHandle< CBaseEntity >`).
     pub fn follow_entity(&self) -> super::CBaseEntity {
         let field = &fields::H_FOLLOW_ENTITY;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `follow_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_follow_entity` to handle errors.
     #[track_caller]
     pub fn set_follow_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_follow_entity(value), "CCSCustomPlayerCamera::m_hFollowEntity");
     }
 
+    /// Writes `follow_entity` with network notification, returning access errors to the caller.
     pub fn try_set_follow_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_FOLLOW_ENTITY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CCSCustomPlayerCamera::m_bFollowEyes`.
+    /// Accesses engine field `CCSCustomPlayerCamera::m_bFollowEyes` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_follow_eyes` to handle errors.
     #[track_caller]
     pub fn follow_eyes(&self) -> bool {
         crate::schema::expect_access(self.try_follow_eyes(), "CCSCustomPlayerCamera::m_bFollowEyes")
     }
 
+    /// Reads `follow_eyes`, returning an error for an invalid object or incompatible schema.
     pub fn try_follow_eyes(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FOLLOW_EYES;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `follow_eyes` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_follow_eyes` to handle errors.
     #[track_caller]
     pub fn set_follow_eyes(&self, value: bool) {
         crate::schema::expect_access(self.try_set_follow_eyes(value), "CCSCustomPlayerCamera::m_bFollowEyes");
     }
 
+    /// Writes `follow_eyes` with network notification, returning access errors to the caller.
     pub fn try_set_follow_eyes(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FOLLOW_EYES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSCustomPlayerCamera::m_vecFollowOffset`.
+    /// Accesses engine field `CCSCustomPlayerCamera::m_vecFollowOffset` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_follow_offset` to handle errors.
     #[track_caller]
     pub fn follow_offset(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_follow_offset(), "CCSCustomPlayerCamera::m_vecFollowOffset")
     }
 
+    /// Reads `follow_offset`, returning an error for an invalid object or incompatible schema.
     pub fn try_follow_offset(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_FOLLOW_OFFSET;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `follow_offset` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_follow_offset` to handle errors.
     #[track_caller]
     pub fn set_follow_offset(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_follow_offset(value), "CCSCustomPlayerCamera::m_vecFollowOffset");
     }
 
+    /// Writes `follow_offset` with network notification, returning access errors to the caller.
     pub fn try_set_follow_offset(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_FOLLOW_OFFSET;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSCustomPlayerCamera::m_vecCameraOffset`.
+    /// Accesses engine field `CCSCustomPlayerCamera::m_vecCameraOffset` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_camera_offset` to handle errors.
     #[track_caller]
     pub fn camera_offset(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_camera_offset(), "CCSCustomPlayerCamera::m_vecCameraOffset")
     }
 
+    /// Reads `camera_offset`, returning an error for an invalid object or incompatible schema.
     pub fn try_camera_offset(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_CAMERA_OFFSET;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `camera_offset` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_camera_offset` to handle errors.
     #[track_caller]
     pub fn set_camera_offset(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_camera_offset(value), "CCSCustomPlayerCamera::m_vecCameraOffset");
     }
 
+    /// Writes `camera_offset` with network notification, returning access errors to the caller.
     pub fn try_set_camera_offset(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_CAMERA_OFFSET;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSCustomPlayerCamera::m_bClipCameraOffset`.
+    /// Accesses engine field `CCSCustomPlayerCamera::m_bClipCameraOffset` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_clip_camera_offset` to handle errors.
     #[track_caller]
     pub fn clip_camera_offset(&self) -> bool {
         crate::schema::expect_access(self.try_clip_camera_offset(), "CCSCustomPlayerCamera::m_bClipCameraOffset")
     }
 
+    /// Reads `clip_camera_offset`, returning an error for an invalid object or incompatible schema.
     pub fn try_clip_camera_offset(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CLIP_CAMERA_OFFSET;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `clip_camera_offset` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_clip_camera_offset` to handle errors.
     #[track_caller]
     pub fn set_clip_camera_offset(&self, value: bool) {
         crate::schema::expect_access(self.try_set_clip_camera_offset(value), "CCSCustomPlayerCamera::m_bClipCameraOffset");
     }
 
+    /// Writes `clip_camera_offset` with network notification, returning access errors to the caller.
     pub fn try_set_clip_camera_offset(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CLIP_CAMERA_OFFSET;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSCustomPlayerCamera::m_flCameraOffsetReturnStrength`.
+    /// Accesses engine field `CCSCustomPlayerCamera::m_flCameraOffsetReturnStrength` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_camera_offset_return_strength` to handle errors.
     #[track_caller]
     pub fn camera_offset_return_strength(&self) -> f32 {
         crate::schema::expect_access(self.try_camera_offset_return_strength(), "CCSCustomPlayerCamera::m_flCameraOffsetReturnStrength")
     }
 
+    /// Reads `camera_offset_return_strength`, returning an error for an invalid object or incompatible schema.
     pub fn try_camera_offset_return_strength(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CAMERA_OFFSET_RETURN_STRENGTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `camera_offset_return_strength` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_camera_offset_return_strength` to handle errors.
     #[track_caller]
     pub fn set_camera_offset_return_strength(&self, value: f32) {
         crate::schema::expect_access(self.try_set_camera_offset_return_strength(value), "CCSCustomPlayerCamera::m_flCameraOffsetReturnStrength");
     }
 
+    /// Writes `camera_offset_return_strength` with network notification, returning access errors to the caller.
     pub fn try_set_camera_offset_return_strength(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CAMERA_OFFSET_RETURN_STRENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

@@ -2,6 +2,29 @@
 use super::super::classes::CGamePlayerZone as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CGamePlayerZone`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CRuleBrushEntity`](crate::schema::wrappers::CRuleBrushEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CGamePlayerZone)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_OnPlayerInZone` | `CEntityIOOutput` | [`on_player_in_zone()`](Self::on_player_in_zone) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnPlayerOutZone` | `CEntityIOOutput` | [`on_player_out_zone()`](Self::on_player_out_zone) → `wrappers::CEntityIOOutput` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CGamePlayerZone(pub(crate) super::CRuleBrushEntity);
 
@@ -15,35 +38,40 @@ impl CGamePlayerZone {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CGamePlayerZone")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CGamePlayerZone::m_OnPlayerInZone`.
+    /// Accesses engine field `CGamePlayerZone::m_OnPlayerInZone` (`CEntityIOOutput`).
     pub fn on_player_in_zone(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_PLAYER_IN_ZONE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CGamePlayerZone::m_OnPlayerOutZone`.
+    /// Accesses engine field `CGamePlayerZone::m_OnPlayerOutZone` (`CEntityIOOutput`).
     pub fn on_player_out_zone(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_PLAYER_OUT_ZONE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CRuleBrushEntity` base class.
     pub fn parent(&self) -> super::CRuleBrushEntity {
         self.0.clone()
     }

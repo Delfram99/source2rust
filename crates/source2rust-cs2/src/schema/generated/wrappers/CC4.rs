@@ -2,6 +2,38 @@
 use super::super::classes::CC4 as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CC4`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CCSWeaponBase`](crate::schema::wrappers::CCSWeaponBase). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CC4)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_vecLastValidPlayerHeldPosition` | `Vector` | [`last_valid_player_held_position()`](Self::last_valid_player_held_position) → `Vector` | [`set_last_valid_player_held_position()`](Self::set_last_valid_player_held_position) |
+/// | `m_vecLastValidDroppedPosition` | `Vector` | [`last_valid_dropped_position()`](Self::last_valid_dropped_position) → `Vector` | [`set_last_valid_dropped_position()`](Self::set_last_valid_dropped_position) |
+/// | `m_bDoValidDroppedPositionCheck` | `bool` | [`do_valid_dropped_position_check()`](Self::do_valid_dropped_position_check) → `bool` | [`set_do_valid_dropped_position_check()`](Self::set_do_valid_dropped_position_check) |
+/// | `m_bStartedArming` | `bool` | [`started_arming()`](Self::started_arming) → `bool` | [`set_started_arming()`](Self::set_started_arming) |
+/// | `m_fArmedTime` | `float32` | [`armed_time()`](Self::armed_time) → `f32` | [`set_armed_time()`](Self::set_armed_time) |
+/// | `m_bBombPlacedAnimation` | `bool` | [`bomb_placed_animation()`](Self::bomb_placed_animation) → `bool` | [`set_bomb_placed_animation()`](Self::set_bomb_placed_animation) |
+/// | `m_bIsPlantingViaUse` | `bool` | [`is_planting_via_use()`](Self::is_planting_via_use) → `bool` | [`set_is_planting_via_use()`](Self::set_is_planting_via_use) |
+/// | `m_entitySpottedState` | `EntitySpottedState_t` | [`entity_spotted_state()`](Self::entity_spotted_state) → `wrappers::EntitySpottedState_t` | Through the returned object |
+/// | `m_nSpotRules` | `int32` | [`spot_rules()`](Self::spot_rules) → `i32` | [`set_spot_rules()`](Self::set_spot_rules) |
+/// | `m_bPlayedArmingBeeps` | `bool[7]` | [`played_arming_beeps()`](Self::played_arming_beeps) → `SchemaArray<bool>` | Through supported collection operations |
+/// | `m_bBombPlanted` | `bool` | [`bomb_planted()`](Self::bomb_planted) → `bool` | [`set_bomb_planted()`](Self::set_bomb_planted) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CC4(pub(crate) super::CCSWeaponBase);
 
@@ -15,224 +47,292 @@ impl CC4 {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CC4")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CC4::m_vecLastValidPlayerHeldPosition`.
+    /// Accesses engine field `CC4::m_vecLastValidPlayerHeldPosition` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_valid_player_held_position` to handle errors.
     #[track_caller]
     pub fn last_valid_player_held_position(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_last_valid_player_held_position(), "CC4::m_vecLastValidPlayerHeldPosition")
     }
 
+    /// Reads `last_valid_player_held_position`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_valid_player_held_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_LAST_VALID_PLAYER_HELD_POSITION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `last_valid_player_held_position` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_valid_player_held_position` to handle errors.
     #[track_caller]
     pub fn set_last_valid_player_held_position(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_last_valid_player_held_position(value), "CC4::m_vecLastValidPlayerHeldPosition");
     }
 
+    /// Writes `last_valid_player_held_position` with network notification, returning access errors to the caller.
     pub fn try_set_last_valid_player_held_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_LAST_VALID_PLAYER_HELD_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CC4::m_vecLastValidDroppedPosition`.
+    /// Accesses engine field `CC4::m_vecLastValidDroppedPosition` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_valid_dropped_position` to handle errors.
     #[track_caller]
     pub fn last_valid_dropped_position(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_last_valid_dropped_position(), "CC4::m_vecLastValidDroppedPosition")
     }
 
+    /// Reads `last_valid_dropped_position`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_valid_dropped_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_LAST_VALID_DROPPED_POSITION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `last_valid_dropped_position` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_valid_dropped_position` to handle errors.
     #[track_caller]
     pub fn set_last_valid_dropped_position(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_last_valid_dropped_position(value), "CC4::m_vecLastValidDroppedPosition");
     }
 
+    /// Writes `last_valid_dropped_position` with network notification, returning access errors to the caller.
     pub fn try_set_last_valid_dropped_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_LAST_VALID_DROPPED_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CC4::m_bDoValidDroppedPositionCheck`.
+    /// Accesses engine field `CC4::m_bDoValidDroppedPositionCheck` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_do_valid_dropped_position_check` to handle errors.
     #[track_caller]
     pub fn do_valid_dropped_position_check(&self) -> bool {
         crate::schema::expect_access(self.try_do_valid_dropped_position_check(), "CC4::m_bDoValidDroppedPositionCheck")
     }
 
+    /// Reads `do_valid_dropped_position_check`, returning an error for an invalid object or incompatible schema.
     pub fn try_do_valid_dropped_position_check(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DO_VALID_DROPPED_POSITION_CHECK;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `do_valid_dropped_position_check` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_do_valid_dropped_position_check` to handle errors.
     #[track_caller]
     pub fn set_do_valid_dropped_position_check(&self, value: bool) {
         crate::schema::expect_access(self.try_set_do_valid_dropped_position_check(value), "CC4::m_bDoValidDroppedPositionCheck");
     }
 
+    /// Writes `do_valid_dropped_position_check` with network notification, returning access errors to the caller.
     pub fn try_set_do_valid_dropped_position_check(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DO_VALID_DROPPED_POSITION_CHECK;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CC4::m_bStartedArming`.
+    /// Accesses engine field `CC4::m_bStartedArming` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_started_arming` to handle errors.
     #[track_caller]
     pub fn started_arming(&self) -> bool {
         crate::schema::expect_access(self.try_started_arming(), "CC4::m_bStartedArming")
     }
 
+    /// Reads `started_arming`, returning an error for an invalid object or incompatible schema.
     pub fn try_started_arming(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_STARTED_ARMING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `started_arming` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_started_arming` to handle errors.
     #[track_caller]
     pub fn set_started_arming(&self, value: bool) {
         crate::schema::expect_access(self.try_set_started_arming(value), "CC4::m_bStartedArming");
     }
 
+    /// Writes `started_arming` with network notification, returning access errors to the caller.
     pub fn try_set_started_arming(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_STARTED_ARMING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CC4::m_fArmedTime`.
+    /// Accesses engine field `CC4::m_fArmedTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_armed_time` to handle errors.
     #[track_caller]
     pub fn armed_time(&self) -> f32 {
         crate::schema::expect_access(self.try_armed_time(), "CC4::m_fArmedTime")
     }
 
+    /// Reads `armed_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_armed_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_ARMED_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `armed_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_armed_time` to handle errors.
     #[track_caller]
     pub fn set_armed_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_armed_time(value), "CC4::m_fArmedTime");
     }
 
+    /// Writes `armed_time` with network notification, returning access errors to the caller.
     pub fn try_set_armed_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_ARMED_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CC4::m_bBombPlacedAnimation`.
+    /// Accesses engine field `CC4::m_bBombPlacedAnimation` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bomb_placed_animation` to handle errors.
     #[track_caller]
     pub fn bomb_placed_animation(&self) -> bool {
         crate::schema::expect_access(self.try_bomb_placed_animation(), "CC4::m_bBombPlacedAnimation")
     }
 
+    /// Reads `bomb_placed_animation`, returning an error for an invalid object or incompatible schema.
     pub fn try_bomb_placed_animation(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_BOMB_PLACED_ANIMATION;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `bomb_placed_animation` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bomb_placed_animation` to handle errors.
     #[track_caller]
     pub fn set_bomb_placed_animation(&self, value: bool) {
         crate::schema::expect_access(self.try_set_bomb_placed_animation(value), "CC4::m_bBombPlacedAnimation");
     }
 
+    /// Writes `bomb_placed_animation` with network notification, returning access errors to the caller.
     pub fn try_set_bomb_placed_animation(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_BOMB_PLACED_ANIMATION;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CC4::m_bIsPlantingViaUse`.
+    /// Accesses engine field `CC4::m_bIsPlantingViaUse` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_planting_via_use` to handle errors.
     #[track_caller]
     pub fn is_planting_via_use(&self) -> bool {
         crate::schema::expect_access(self.try_is_planting_via_use(), "CC4::m_bIsPlantingViaUse")
     }
 
+    /// Reads `is_planting_via_use`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_planting_via_use(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_PLANTING_VIA_USE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_planting_via_use` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_planting_via_use` to handle errors.
     #[track_caller]
     pub fn set_is_planting_via_use(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_planting_via_use(value), "CC4::m_bIsPlantingViaUse");
     }
 
+    /// Writes `is_planting_via_use` with network notification, returning access errors to the caller.
     pub fn try_set_is_planting_via_use(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_PLANTING_VIA_USE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CC4::m_entitySpottedState`.
+    /// Accesses engine field `CC4::m_entitySpottedState` (`EntitySpottedState_t`).
     pub fn entity_spotted_state(&self) -> super::EntitySpottedState_t {
         let field = &fields::ENTITY_SPOTTED_STATE;
         super::EntitySpottedState_t::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CC4::m_nSpotRules`.
+    /// Accesses engine field `CC4::m_nSpotRules` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spot_rules` to handle errors.
     #[track_caller]
     pub fn spot_rules(&self) -> i32 {
         crate::schema::expect_access(self.try_spot_rules(), "CC4::m_nSpotRules")
     }
 
+    /// Reads `spot_rules`, returning an error for an invalid object or incompatible schema.
     pub fn try_spot_rules(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SPOT_RULES;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `spot_rules` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spot_rules` to handle errors.
     #[track_caller]
     pub fn set_spot_rules(&self, value: i32) {
         crate::schema::expect_access(self.try_set_spot_rules(value), "CC4::m_nSpotRules");
     }
 
+    /// Writes `spot_rules` with network notification, returning access errors to the caller.
     pub fn try_set_spot_rules(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SPOT_RULES;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CC4::m_bPlayedArmingBeeps`.
+    /// Accesses engine field `CC4::m_bPlayedArmingBeeps` (`bool[7]`).
     pub fn played_arming_beeps(&self) -> crate::schema::SchemaArray<bool> {
         let field = &fields::B_PLAYED_ARMING_BEEPS;
         <crate::schema::SchemaArray<bool>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CC4::m_bBombPlanted`.
+    /// Accesses engine field `CC4::m_bBombPlanted` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bomb_planted` to handle errors.
     #[track_caller]
     pub fn bomb_planted(&self) -> bool {
         crate::schema::expect_access(self.try_bomb_planted(), "CC4::m_bBombPlanted")
     }
 
+    /// Reads `bomb_planted`, returning an error for an invalid object or incompatible schema.
     pub fn try_bomb_planted(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_BOMB_PLANTED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `bomb_planted` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bomb_planted` to handle errors.
     #[track_caller]
     pub fn set_bomb_planted(&self, value: bool) {
         crate::schema::expect_access(self.try_set_bomb_planted(value), "CC4::m_bBombPlanted");
     }
 
+    /// Writes `bomb_planted` with network notification, returning access errors to the caller.
     pub fn try_set_bomb_planted(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_BOMB_PLANTED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CCSWeaponBase` base class.
     pub fn parent(&self) -> super::CCSWeaponBase {
         self.0.clone()
     }

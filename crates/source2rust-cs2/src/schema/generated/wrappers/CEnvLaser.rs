@@ -2,6 +2,32 @@
 use super::super::classes::CEnvLaser as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CEnvLaser`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBeam`](crate::schema::wrappers::CBeam). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CEnvLaser)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iszLaserTarget` | `CUtlSymbolLarge` | [`laser_target()`](Self::laser_target) → `String` | [`set_laser_target()`](Self::set_laser_target) |
+/// | `m_pSprite` | `CHandle< CSprite >` | [`sprite()`](Self::sprite) → `wrappers::CSprite` | [`set_sprite(i32)`](Self::set_sprite) (full handle) |
+/// | `m_iszSpriteName` | `CUtlSymbolLarge` | [`sprite_name()`](Self::sprite_name) → `String` | [`set_sprite_name()`](Self::set_sprite_name) |
+/// | `m_firePosition` | `Vector` | [`fire_position()`](Self::fire_position) → `Vector` | [`set_fire_position()`](Self::set_fire_position) |
+/// | `m_flStartFrame` | `float32` | [`start_frame()`](Self::start_frame) → `f32` | [`set_start_frame()`](Self::set_start_frame) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CEnvLaser(pub(crate) super::CBeam);
 
@@ -15,123 +41,160 @@ impl CEnvLaser {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CEnvLaser")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CEnvLaser::m_iszLaserTarget`.
+    /// Accesses engine field `CEnvLaser::m_iszLaserTarget` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_laser_target` to handle errors.
     #[track_caller]
     pub fn laser_target(&self) -> String {
         crate::schema::expect_access(self.try_laser_target(), "CEnvLaser::m_iszLaserTarget")
     }
 
+    /// Reads `laser_target`, returning an error for an invalid object or incompatible schema.
     pub fn try_laser_target(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_LASER_TARGET;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `laser_target` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_laser_target` to handle errors.
     #[track_caller]
     pub fn set_laser_target(&self, value: &str) {
         crate::schema::expect_access(self.try_set_laser_target(value), "CEnvLaser::m_iszLaserTarget");
     }
 
+    /// Writes `laser_target` with network notification, returning access errors to the caller.
     pub fn try_set_laser_target(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_LASER_TARGET;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEnvLaser::m_pSprite`.
+    /// Accesses engine field `CEnvLaser::m_pSprite` (`CHandle< CSprite >`).
     pub fn sprite(&self) -> super::CSprite {
         let field = &fields::P_SPRITE;
         super::CSprite::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `sprite` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sprite` to handle errors.
     #[track_caller]
     pub fn set_sprite(&self, value: i32) {
         crate::schema::expect_access(self.try_set_sprite(value), "CEnvLaser::m_pSprite");
     }
 
+    /// Writes `sprite` with network notification, returning access errors to the caller.
     pub fn try_set_sprite(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::P_SPRITE;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CEnvLaser::m_iszSpriteName`.
+    /// Accesses engine field `CEnvLaser::m_iszSpriteName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sprite_name` to handle errors.
     #[track_caller]
     pub fn sprite_name(&self) -> String {
         crate::schema::expect_access(self.try_sprite_name(), "CEnvLaser::m_iszSpriteName")
     }
 
+    /// Reads `sprite_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_sprite_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SPRITE_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `sprite_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sprite_name` to handle errors.
     #[track_caller]
     pub fn set_sprite_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_sprite_name(value), "CEnvLaser::m_iszSpriteName");
     }
 
+    /// Writes `sprite_name` with network notification, returning access errors to the caller.
     pub fn try_set_sprite_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SPRITE_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEnvLaser::m_firePosition`.
+    /// Accesses engine field `CEnvLaser::m_firePosition` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fire_position` to handle errors.
     #[track_caller]
     pub fn fire_position(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_fire_position(), "CEnvLaser::m_firePosition")
     }
 
+    /// Reads `fire_position`, returning an error for an invalid object or incompatible schema.
     pub fn try_fire_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::FIRE_POSITION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `fire_position` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fire_position` to handle errors.
     #[track_caller]
     pub fn set_fire_position(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_fire_position(value), "CEnvLaser::m_firePosition");
     }
 
+    /// Writes `fire_position` with network notification, returning access errors to the caller.
     pub fn try_set_fire_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::FIRE_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvLaser::m_flStartFrame`.
+    /// Accesses engine field `CEnvLaser::m_flStartFrame` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_frame` to handle errors.
     #[track_caller]
     pub fn start_frame(&self) -> f32 {
         crate::schema::expect_access(self.try_start_frame(), "CEnvLaser::m_flStartFrame")
     }
 
+    /// Reads `start_frame`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_frame(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_FRAME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `start_frame` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_frame` to handle errors.
     #[track_caller]
     pub fn set_start_frame(&self, value: f32) {
         crate::schema::expect_access(self.try_set_start_frame(value), "CEnvLaser::m_flStartFrame");
     }
 
+    /// Writes `start_frame` with network notification, returning access errors to the caller.
     pub fn try_set_start_frame(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_FRAME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBeam` base class.
     pub fn parent(&self) -> super::CBeam {
         self.0.clone()
     }

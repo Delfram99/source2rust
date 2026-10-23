@@ -2,6 +2,32 @@
 use super::super::classes::CPhysicsPropRespawnable as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPhysicsPropRespawnable`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPhysicsProp`](crate::schema::wrappers::CPhysicsProp). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPhysicsPropRespawnable)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_vOriginalSpawnOrigin` | `Vector` | [`original_spawn_origin()`](Self::original_spawn_origin) → `Vector` | [`set_original_spawn_origin()`](Self::set_original_spawn_origin) |
+/// | `m_vOriginalSpawnAngles` | `QAngle` | [`original_spawn_angles()`](Self::original_spawn_angles) → `QAngle` | [`set_original_spawn_angles()`](Self::set_original_spawn_angles) |
+/// | `m_vOriginalMins` | `Vector` | [`original_mins()`](Self::original_mins) → `Vector` | [`set_original_mins()`](Self::set_original_mins) |
+/// | `m_vOriginalMaxs` | `Vector` | [`original_maxs()`](Self::original_maxs) → `Vector` | [`set_original_maxs()`](Self::set_original_maxs) |
+/// | `m_flRespawnDuration` | `float32` | [`respawn_duration()`](Self::respawn_duration) → `f32` | [`set_respawn_duration()`](Self::set_respawn_duration) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPhysicsPropRespawnable(pub(crate) super::CPhysicsProp);
 
@@ -15,128 +41,168 @@ impl CPhysicsPropRespawnable {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPhysicsPropRespawnable")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPhysicsPropRespawnable::m_vOriginalSpawnOrigin`.
+    /// Accesses engine field `CPhysicsPropRespawnable::m_vOriginalSpawnOrigin` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_original_spawn_origin` to handle errors.
     #[track_caller]
     pub fn original_spawn_origin(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_original_spawn_origin(), "CPhysicsPropRespawnable::m_vOriginalSpawnOrigin")
     }
 
+    /// Reads `original_spawn_origin`, returning an error for an invalid object or incompatible schema.
     pub fn try_original_spawn_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_ORIGINAL_SPAWN_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `original_spawn_origin` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_original_spawn_origin` to handle errors.
     #[track_caller]
     pub fn set_original_spawn_origin(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_original_spawn_origin(value), "CPhysicsPropRespawnable::m_vOriginalSpawnOrigin");
     }
 
+    /// Writes `original_spawn_origin` with network notification, returning access errors to the caller.
     pub fn try_set_original_spawn_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_ORIGINAL_SPAWN_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysicsPropRespawnable::m_vOriginalSpawnAngles`.
+    /// Accesses engine field `CPhysicsPropRespawnable::m_vOriginalSpawnAngles` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_original_spawn_angles` to handle errors.
     #[track_caller]
     pub fn original_spawn_angles(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_original_spawn_angles(), "CPhysicsPropRespawnable::m_vOriginalSpawnAngles")
     }
 
+    /// Reads `original_spawn_angles`, returning an error for an invalid object or incompatible schema.
     pub fn try_original_spawn_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::V_ORIGINAL_SPAWN_ANGLES;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `original_spawn_angles` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_original_spawn_angles` to handle errors.
     #[track_caller]
     pub fn set_original_spawn_angles(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_original_spawn_angles(value), "CPhysicsPropRespawnable::m_vOriginalSpawnAngles");
     }
 
+    /// Writes `original_spawn_angles` with network notification, returning access errors to the caller.
     pub fn try_set_original_spawn_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::V_ORIGINAL_SPAWN_ANGLES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysicsPropRespawnable::m_vOriginalMins`.
+    /// Accesses engine field `CPhysicsPropRespawnable::m_vOriginalMins` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_original_mins` to handle errors.
     #[track_caller]
     pub fn original_mins(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_original_mins(), "CPhysicsPropRespawnable::m_vOriginalMins")
     }
 
+    /// Reads `original_mins`, returning an error for an invalid object or incompatible schema.
     pub fn try_original_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_ORIGINAL_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `original_mins` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_original_mins` to handle errors.
     #[track_caller]
     pub fn set_original_mins(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_original_mins(value), "CPhysicsPropRespawnable::m_vOriginalMins");
     }
 
+    /// Writes `original_mins` with network notification, returning access errors to the caller.
     pub fn try_set_original_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_ORIGINAL_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysicsPropRespawnable::m_vOriginalMaxs`.
+    /// Accesses engine field `CPhysicsPropRespawnable::m_vOriginalMaxs` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_original_maxs` to handle errors.
     #[track_caller]
     pub fn original_maxs(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_original_maxs(), "CPhysicsPropRespawnable::m_vOriginalMaxs")
     }
 
+    /// Reads `original_maxs`, returning an error for an invalid object or incompatible schema.
     pub fn try_original_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_ORIGINAL_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `original_maxs` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_original_maxs` to handle errors.
     #[track_caller]
     pub fn set_original_maxs(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_original_maxs(value), "CPhysicsPropRespawnable::m_vOriginalMaxs");
     }
 
+    /// Writes `original_maxs` with network notification, returning access errors to the caller.
     pub fn try_set_original_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_ORIGINAL_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysicsPropRespawnable::m_flRespawnDuration`.
+    /// Accesses engine field `CPhysicsPropRespawnable::m_flRespawnDuration` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_respawn_duration` to handle errors.
     #[track_caller]
     pub fn respawn_duration(&self) -> f32 {
         crate::schema::expect_access(self.try_respawn_duration(), "CPhysicsPropRespawnable::m_flRespawnDuration")
     }
 
+    /// Reads `respawn_duration`, returning an error for an invalid object or incompatible schema.
     pub fn try_respawn_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RESPAWN_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `respawn_duration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_respawn_duration` to handle errors.
     #[track_caller]
     pub fn set_respawn_duration(&self, value: f32) {
         crate::schema::expect_access(self.try_set_respawn_duration(value), "CPhysicsPropRespawnable::m_flRespawnDuration");
     }
 
+    /// Writes `respawn_duration` with network notification, returning access errors to the caller.
     pub fn try_set_respawn_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RESPAWN_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CPhysicsProp` base class.
     pub fn parent(&self) -> super::CPhysicsProp {
         self.0.clone()
     }

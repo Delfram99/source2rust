@@ -2,6 +2,26 @@
 use super::super::classes::PhysicsRagdollPose_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `PhysicsRagdollPose_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::PhysicsRagdollPose_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_RelativeTransforms` | `CNetworkUtlVectorBase< CTransform >` | [`relative_transforms()`](Self::relative_transforms) → `SchemaVector<Transform>` | Through supported collection operations |
+/// | `m_hOwner` | `CHandle< CBaseEntity >` | [`owner()`](Self::owner) → `wrappers::CBaseEntity` | [`set_owner(i32)`](Self::set_owner) (full handle) |
+/// | `m_bSetFromDebugHistory` | `bool` | [`set_from_debug_history()`](Self::set_from_debug_history) → `bool` | [`set_set_from_debug_history()`](Self::set_set_from_debug_history) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct PhysicsRagdollPose_t(pub(crate) SchemaObject);
 
@@ -15,56 +35,70 @@ impl PhysicsRagdollPose_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"PhysicsRagdollPose_t")
     }
 
-    /// `PhysicsRagdollPose_t::m_RelativeTransforms`.
+    /// Accesses engine field `PhysicsRagdollPose_t::m_RelativeTransforms` (`CNetworkUtlVectorBase< CTransform >`).
     pub fn relative_transforms(&self) -> crate::schema::SchemaVector<crate::schema::Transform> {
         let field = &fields::RELATIVE_TRANSFORMS;
         <crate::schema::SchemaVector<crate::schema::Transform>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `PhysicsRagdollPose_t::m_hOwner`.
+    /// Accesses engine field `PhysicsRagdollPose_t::m_hOwner` (`CHandle< CBaseEntity >`).
     pub fn owner(&self) -> super::CBaseEntity {
         let field = &fields::H_OWNER;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `owner` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_owner` to handle errors.
     #[track_caller]
     pub fn set_owner(&self, value: i32) {
         crate::schema::expect_access(self.try_set_owner(value), "PhysicsRagdollPose_t::m_hOwner");
     }
 
+    /// Writes `owner` with network notification, returning access errors to the caller.
     pub fn try_set_owner(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_OWNER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `PhysicsRagdollPose_t::m_bSetFromDebugHistory`.
+    /// Accesses engine field `PhysicsRagdollPose_t::m_bSetFromDebugHistory` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_set_from_debug_history` to handle errors.
     #[track_caller]
     pub fn set_from_debug_history(&self) -> bool {
         crate::schema::expect_access(self.try_set_from_debug_history(), "PhysicsRagdollPose_t::m_bSetFromDebugHistory")
     }
 
+    /// Reads `set_from_debug_history`, returning an error for an invalid object or incompatible schema.
     pub fn try_set_from_debug_history(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SET_FROM_DEBUG_HISTORY;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `set_from_debug_history` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_set_from_debug_history` to handle errors.
     #[track_caller]
     pub fn set_set_from_debug_history(&self, value: bool) {
         crate::schema::expect_access(self.try_set_set_from_debug_history(value), "PhysicsRagdollPose_t::m_bSetFromDebugHistory");
     }
 
+    /// Writes `set_from_debug_history` with network notification, returning access errors to the caller.
     pub fn try_set_set_from_debug_history(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SET_FROM_DEBUG_HISTORY;
         self.object().set_bool(field.class, field.field, value, true)

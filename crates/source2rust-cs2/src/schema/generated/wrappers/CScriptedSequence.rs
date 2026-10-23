@@ -2,6 +2,104 @@
 use super::super::classes::CScriptedSequence as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CScriptedSequence`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CScriptedSequence)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iszEntry` | `CUtlSymbolLarge` | [`entry()`](Self::entry) → `String` | [`set_entry()`](Self::set_entry) |
+/// | `m_iszPreIdle` | `CUtlSymbolLarge` | [`pre_idle()`](Self::pre_idle) → `String` | [`set_pre_idle()`](Self::set_pre_idle) |
+/// | `m_iszPlay` | `CUtlSymbolLarge` | [`play()`](Self::play) → `String` | [`set_play()`](Self::set_play) |
+/// | `m_iszPostIdle` | `CUtlSymbolLarge` | [`post_idle()`](Self::post_idle) → `String` | [`set_post_idle()`](Self::set_post_idle) |
+/// | `m_iszModifierToAddOnPlay` | `CUtlSymbolLarge` | [`modifier_to_add_on_play()`](Self::modifier_to_add_on_play) → `String` | [`set_modifier_to_add_on_play()`](Self::set_modifier_to_add_on_play) |
+/// | `m_iszNextScript` | `CUtlSymbolLarge` | [`next_script()`](Self::next_script) → `String` | [`set_next_script()`](Self::set_next_script) |
+/// | `m_iszEntity` | `CUtlSymbolLarge` | [`entity()`](Self::entity) → `String` | [`set_entity()`](Self::set_entity) |
+/// | `m_iszSyncGroup` | `CUtlSymbolLarge` | [`sync_group()`](Self::sync_group) → `String` | [`set_sync_group()`](Self::set_sync_group) |
+/// | `m_nMoveTo` | `ScriptedMoveTo_t` | [`move_to()`](Self::move_to) → `enums::ScriptedMoveTo_t` | [`set_move_to()`](Self::set_move_to) |
+/// | `m_nMoveToGait` | `SharedMovementGait_t` | [`move_to_gait()`](Self::move_to_gait) → `enums::SharedMovementGait_t` | [`set_move_to_gait()`](Self::set_move_to_gait) |
+/// | `m_nHeldWeaponBehavior` | `ScriptedHeldWeaponBehavior_t` | [`held_weapon_behavior()`](Self::held_weapon_behavior) → `enums::ScriptedHeldWeaponBehavior_t` | [`set_held_weapon_behavior()`](Self::set_held_weapon_behavior) |
+/// | `m_nForcedCrouchState` | `ForcedCrouchState_t` | [`forced_crouch_state()`](Self::forced_crouch_state) → `enums::ForcedCrouchState_t` | [`set_forced_crouch_state()`](Self::set_forced_crouch_state) |
+/// | `m_bIsPlayingPreIdle` | `bool` | [`is_playing_pre_idle()`](Self::is_playing_pre_idle) → `bool` | [`set_is_playing_pre_idle()`](Self::set_is_playing_pre_idle) |
+/// | `m_bIsPlayingEntry` | `bool` | [`is_playing_entry()`](Self::is_playing_entry) → `bool` | [`set_is_playing_entry()`](Self::set_is_playing_entry) |
+/// | `m_bIsPlayingAction` | `bool` | [`is_playing_action()`](Self::is_playing_action) → `bool` | [`set_is_playing_action()`](Self::set_is_playing_action) |
+/// | `m_bIsPlayingPostIdle` | `bool` | [`is_playing_post_idle()`](Self::is_playing_post_idle) → `bool` | [`set_is_playing_post_idle()`](Self::set_is_playing_post_idle) |
+/// | `m_bDontRotateOther` | `bool` | [`dont_rotate_other()`](Self::dont_rotate_other) → `bool` | [`set_dont_rotate_other()`](Self::set_dont_rotate_other) |
+/// | `m_bIsRepeatable` | `bool` | [`is_repeatable()`](Self::is_repeatable) → `bool` | [`set_is_repeatable()`](Self::set_is_repeatable) |
+/// | `m_bShouldLeaveCorpse` | `bool` | [`should_leave_corpse()`](Self::should_leave_corpse) → `bool` | [`set_should_leave_corpse()`](Self::set_should_leave_corpse) |
+/// | `m_bStartOnSpawn` | `bool` | [`start_on_spawn()`](Self::start_on_spawn) → `bool` | [`set_start_on_spawn()`](Self::set_start_on_spawn) |
+/// | `m_bDisallowInterrupts` | `bool` | [`disallow_interrupts()`](Self::disallow_interrupts) → `bool` | [`set_disallow_interrupts()`](Self::set_disallow_interrupts) |
+/// | `m_bCanOverrideNPCState` | `bool` | [`can_override_npc_state()`](Self::can_override_npc_state) → `bool` | [`set_can_override_npc_state()`](Self::set_can_override_npc_state) |
+/// | `m_bDontTeleportAtEnd` | `bool` | [`dont_teleport_at_end()`](Self::dont_teleport_at_end) → `bool` | [`set_dont_teleport_at_end()`](Self::set_dont_teleport_at_end) |
+/// | `m_bHighPriority` | `bool` | [`high_priority()`](Self::high_priority) → `bool` | [`set_high_priority()`](Self::set_high_priority) |
+/// | `m_bHideDebugComplaints` | `bool` | [`hide_debug_complaints()`](Self::hide_debug_complaints) → `bool` | [`set_hide_debug_complaints()`](Self::set_hide_debug_complaints) |
+/// | `m_bContinueOnDeath` | `bool` | [`continue_on_death()`](Self::continue_on_death) → `bool` | [`set_continue_on_death()`](Self::set_continue_on_death) |
+/// | `m_bLoopPreIdleSequence` | `bool` | [`loop_pre_idle_sequence()`](Self::loop_pre_idle_sequence) → `bool` | [`set_loop_pre_idle_sequence()`](Self::set_loop_pre_idle_sequence) |
+/// | `m_bLoopActionSequence` | `bool` | [`loop_action_sequence()`](Self::loop_action_sequence) → `bool` | [`set_loop_action_sequence()`](Self::set_loop_action_sequence) |
+/// | `m_bLoopPostIdleSequence` | `bool` | [`loop_post_idle_sequence()`](Self::loop_post_idle_sequence) → `bool` | [`set_loop_post_idle_sequence()`](Self::set_loop_post_idle_sequence) |
+/// | `m_bSynchPostIdles` | `bool` | [`synch_post_idles()`](Self::synch_post_idles) → `bool` | [`set_synch_post_idles()`](Self::set_synch_post_idles) |
+/// | `m_bIgnoreLookAt` | `bool` | [`ignore_look_at()`](Self::ignore_look_at) → `bool` | [`set_ignore_look_at()`](Self::set_ignore_look_at) |
+/// | `m_bIgnoreGravity` | `bool` | [`ignore_gravity()`](Self::ignore_gravity) → `bool` | [`set_ignore_gravity()`](Self::set_ignore_gravity) |
+/// | `m_bDisableNPCCollisions` | `bool` | [`disable_npc_collisions()`](Self::disable_npc_collisions) → `bool` | [`set_disable_npc_collisions()`](Self::set_disable_npc_collisions) |
+/// | `m_bKeepAnimgraphLockedPost` | `bool` | [`keep_animgraph_locked_post()`](Self::keep_animgraph_locked_post) → `bool` | [`set_keep_animgraph_locked_post()`](Self::set_keep_animgraph_locked_post) |
+/// | `m_bDontAddModifiers` | `bool` | [`dont_add_modifiers()`](Self::dont_add_modifiers) → `bool` | [`set_dont_add_modifiers()`](Self::set_dont_add_modifiers) |
+/// | `m_bDisableAimingWhileMoving` | `bool` | [`disable_aiming_while_moving()`](Self::disable_aiming_while_moving) → `bool` | [`set_disable_aiming_while_moving()`](Self::set_disable_aiming_while_moving) |
+/// | `m_bIgnoreRotation` | `bool` | [`ignore_rotation()`](Self::ignore_rotation) → `bool` | [`set_ignore_rotation()`](Self::set_ignore_rotation) |
+/// | `m_flRadius` | `float32` | [`radius()`](Self::radius) → `f32` | [`set_radius()`](Self::set_radius) |
+/// | `m_flRepeat` | `float32` | [`repeat()`](Self::repeat) → `f32` | [`set_repeat()`](Self::set_repeat) |
+/// | `m_flPlayAnimFadeInTime` | `float32` | [`play_anim_fade_in_time()`](Self::play_anim_fade_in_time) → `f32` | [`set_play_anim_fade_in_time()`](Self::set_play_anim_fade_in_time) |
+/// | `m_flMoveInterpTime` | `float32` | [`move_interp_time()`](Self::move_interp_time) → `f32` | [`set_move_interp_time()`](Self::set_move_interp_time) |
+/// | `m_flAngRate` | `float32` | [`ang_rate()`](Self::ang_rate) → `f32` | [`set_ang_rate()`](Self::set_ang_rate) |
+/// | `m_flMoveSpeed` | `float32` | [`move_speed()`](Self::move_speed) → `f32` | [`set_move_speed()`](Self::set_move_speed) |
+/// | `m_bWaitUntilMoveCompletesToStartAnimation` | `bool` | [`wait_until_move_completes_to_start_animation()`](Self::wait_until_move_completes_to_start_animation) → `bool` | [`set_wait_until_move_completes_to_start_animation()`](Self::set_wait_until_move_completes_to_start_animation) |
+/// | `m_nNotReadySequenceCount` | `int32` | [`not_ready_sequence_count()`](Self::not_ready_sequence_count) → `i32` | [`set_not_ready_sequence_count()`](Self::set_not_ready_sequence_count) |
+/// | `m_startTime` | `float32` | [`start_time()`](Self::start_time) → `f32` | [`set_start_time()`](Self::set_start_time) |
+/// | `m_bWaitForBeginSequence` | `bool` | [`wait_for_begin_sequence()`](Self::wait_for_begin_sequence) → `bool` | [`set_wait_for_begin_sequence()`](Self::set_wait_for_begin_sequence) |
+/// | `m_saved_effects` | `int32` | [`saved_effects()`](Self::saved_effects) → `i32` | [`set_saved_effects()`](Self::set_saved_effects) |
+/// | `m_savedFlags` | `int32` | [`saved_flags()`](Self::saved_flags) → `i32` | [`set_saved_flags()`](Self::set_saved_flags) |
+/// | `m_savedCollisionGroup` | `int32` | [`saved_collision_group()`](Self::saved_collision_group) → `i32` | [`set_saved_collision_group()`](Self::set_saved_collision_group) |
+/// | `m_bInterruptable` | `bool` | [`interruptable()`](Self::interruptable) → `bool` | [`set_interruptable()`](Self::set_interruptable) |
+/// | `m_sequenceStarted` | `bool` | [`sequence_started()`](Self::sequence_started) → `bool` | [`set_sequence_started()`](Self::set_sequence_started) |
+/// | `m_bPositionRelativeToOtherEntity` | `bool` | [`position_relative_to_other_entity()`](Self::position_relative_to_other_entity) → `bool` | [`set_position_relative_to_other_entity()`](Self::set_position_relative_to_other_entity) |
+/// | `m_hTargetEnt` | `CHandle< CBaseEntity >` | [`target_ent()`](Self::target_ent) → `wrappers::CBaseEntity` | [`set_target_ent(i32)`](Self::set_target_ent) (full handle) |
+/// | `m_hNextCine` | `CHandle< CScriptedSequence >` | [`next_cine()`](Self::next_cine) → `wrappers::CScriptedSequence` | [`set_next_cine(i32)`](Self::set_next_cine) (full handle) |
+/// | `m_bThinking` | `bool` | [`thinking()`](Self::thinking) → `bool` | [`set_thinking()`](Self::set_thinking) |
+/// | `m_bInitiatedSelfDelete` | `bool` | [`initiated_self_delete()`](Self::initiated_self_delete) → `bool` | [`set_initiated_self_delete()`](Self::set_initiated_self_delete) |
+/// | `m_bIsTeleportingDueToMoveTo` | `bool` | [`is_teleporting_due_to_move_to()`](Self::is_teleporting_due_to_move_to) → `bool` | [`set_is_teleporting_due_to_move_to()`](Self::set_is_teleporting_due_to_move_to) |
+/// | `m_bAllowCustomInterruptConditions` | `bool` | [`allow_custom_interrupt_conditions()`](Self::allow_custom_interrupt_conditions) → `bool` | [`set_allow_custom_interrupt_conditions()`](Self::set_allow_custom_interrupt_conditions) |
+/// | `m_hForcedTarget` | `CHandle< CBaseAnimGraph >` | [`forced_target()`](Self::forced_target) → `wrappers::CBaseAnimGraph` | [`set_forced_target(i32)`](Self::set_forced_target) (full handle) |
+/// | `m_bDontCancelOtherSequences` | `bool` | [`dont_cancel_other_sequences()`](Self::dont_cancel_other_sequences) → `bool` | [`set_dont_cancel_other_sequences()`](Self::set_dont_cancel_other_sequences) |
+/// | `m_bForceSynch` | `bool` | [`force_synch()`](Self::force_synch) → `bool` | [`set_force_synch()`](Self::set_force_synch) |
+/// | `m_bPreventUpdateYawOnFinish` | `bool` | [`prevent_update_yaw_on_finish()`](Self::prevent_update_yaw_on_finish) → `bool` | [`set_prevent_update_yaw_on_finish()`](Self::set_prevent_update_yaw_on_finish) |
+/// | `m_bEnsureOnNavmeshOnFinish` | `bool` | [`ensure_on_navmesh_on_finish()`](Self::ensure_on_navmesh_on_finish) → `bool` | [`set_ensure_on_navmesh_on_finish()`](Self::set_ensure_on_navmesh_on_finish) |
+/// | `m_onDeathBehavior` | `ScriptedOnDeath_t` | [`on_death_behavior()`](Self::on_death_behavior) → `enums::ScriptedOnDeath_t` | [`set_on_death_behavior()`](Self::set_on_death_behavior) |
+/// | `m_ConflictResponse` | `ScriptedConflictResponse_t` | [`conflict_response()`](Self::conflict_response) → `enums::ScriptedConflictResponse_t` | [`set_conflict_response()`](Self::set_conflict_response) |
+/// | `m_OnBeginSequence` | `CEntityIOOutput` | [`on_begin_sequence()`](Self::on_begin_sequence) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnActionStartOrLoop` | `CEntityIOOutput` | [`on_action_start_or_loop()`](Self::on_action_start_or_loop) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnEndSequence` | `CEntityIOOutput` | [`on_end_sequence()`](Self::on_end_sequence) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnPostIdleEndSequence` | `CEntityIOOutput` | [`on_post_idle_end_sequence()`](Self::on_post_idle_end_sequence) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnCancelSequence` | `CEntityIOOutput` | [`on_cancel_sequence()`](Self::on_cancel_sequence) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnCancelFailedSequence` | `CEntityIOOutput` | [`on_cancel_failed_sequence()`](Self::on_cancel_failed_sequence) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnScriptEvent` | `CEntityIOOutput[8]` | [`on_script_event()`](Self::on_script_event) → `SchemaArray<wrappers::CEntityIOOutput>` | Through supported collection operations |
+/// | `m_matOtherToMain` | `CTransform` | [`mat_other_to_main()`](Self::mat_other_to_main) → `Transform` | [`set_mat_other_to_main()`](Self::set_mat_other_to_main) |
+/// | `m_hInteractionMainEntity` | `CHandle< CBaseEntity >` | [`interaction_main_entity()`](Self::interaction_main_entity) → `wrappers::CBaseEntity` | [`set_interaction_main_entity(i32)`](Self::set_interaction_main_entity) (full handle) |
+/// | `m_iPlayerDeathBehavior` | `int32` | [`player_death_behavior()`](Self::player_death_behavior) → `i32` | [`set_player_death_behavior()`](Self::set_player_death_behavior) |
+/// | `m_bSkipFadeIn` | `bool` | [`skip_fade_in()`](Self::skip_fade_in) → `bool` | [`set_skip_fade_in()`](Self::set_skip_fade_in) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CScriptedSequence(pub(crate) super::CBaseEntity);
 
@@ -15,1515 +113,1998 @@ impl CScriptedSequence {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CScriptedSequence")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CScriptedSequence::m_iszEntry`.
+    /// Accesses engine field `CScriptedSequence::m_iszEntry` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entry` to handle errors.
     #[track_caller]
     pub fn entry(&self) -> String {
         crate::schema::expect_access(self.try_entry(), "CScriptedSequence::m_iszEntry")
     }
 
+    /// Reads `entry`, returning an error for an invalid object or incompatible schema.
     pub fn try_entry(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_ENTRY;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `entry` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entry` to handle errors.
     #[track_caller]
     pub fn set_entry(&self, value: &str) {
         crate::schema::expect_access(self.try_set_entry(value), "CScriptedSequence::m_iszEntry");
     }
 
+    /// Writes `entry` with network notification, returning access errors to the caller.
     pub fn try_set_entry(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_ENTRY;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CScriptedSequence::m_iszPreIdle`.
+    /// Accesses engine field `CScriptedSequence::m_iszPreIdle` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pre_idle` to handle errors.
     #[track_caller]
     pub fn pre_idle(&self) -> String {
         crate::schema::expect_access(self.try_pre_idle(), "CScriptedSequence::m_iszPreIdle")
     }
 
+    /// Reads `pre_idle`, returning an error for an invalid object or incompatible schema.
     pub fn try_pre_idle(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_PRE_IDLE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `pre_idle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pre_idle` to handle errors.
     #[track_caller]
     pub fn set_pre_idle(&self, value: &str) {
         crate::schema::expect_access(self.try_set_pre_idle(value), "CScriptedSequence::m_iszPreIdle");
     }
 
+    /// Writes `pre_idle` with network notification, returning access errors to the caller.
     pub fn try_set_pre_idle(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_PRE_IDLE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CScriptedSequence::m_iszPlay`.
+    /// Accesses engine field `CScriptedSequence::m_iszPlay` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_play` to handle errors.
     #[track_caller]
     pub fn play(&self) -> String {
         crate::schema::expect_access(self.try_play(), "CScriptedSequence::m_iszPlay")
     }
 
+    /// Reads `play`, returning an error for an invalid object or incompatible schema.
     pub fn try_play(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_PLAY;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `play` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_play` to handle errors.
     #[track_caller]
     pub fn set_play(&self, value: &str) {
         crate::schema::expect_access(self.try_set_play(value), "CScriptedSequence::m_iszPlay");
     }
 
+    /// Writes `play` with network notification, returning access errors to the caller.
     pub fn try_set_play(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_PLAY;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CScriptedSequence::m_iszPostIdle`.
+    /// Accesses engine field `CScriptedSequence::m_iszPostIdle` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_post_idle` to handle errors.
     #[track_caller]
     pub fn post_idle(&self) -> String {
         crate::schema::expect_access(self.try_post_idle(), "CScriptedSequence::m_iszPostIdle")
     }
 
+    /// Reads `post_idle`, returning an error for an invalid object or incompatible schema.
     pub fn try_post_idle(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_POST_IDLE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `post_idle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_post_idle` to handle errors.
     #[track_caller]
     pub fn set_post_idle(&self, value: &str) {
         crate::schema::expect_access(self.try_set_post_idle(value), "CScriptedSequence::m_iszPostIdle");
     }
 
+    /// Writes `post_idle` with network notification, returning access errors to the caller.
     pub fn try_set_post_idle(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_POST_IDLE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CScriptedSequence::m_iszModifierToAddOnPlay`.
+    /// Accesses engine field `CScriptedSequence::m_iszModifierToAddOnPlay` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_modifier_to_add_on_play` to handle errors.
     #[track_caller]
     pub fn modifier_to_add_on_play(&self) -> String {
         crate::schema::expect_access(self.try_modifier_to_add_on_play(), "CScriptedSequence::m_iszModifierToAddOnPlay")
     }
 
+    /// Reads `modifier_to_add_on_play`, returning an error for an invalid object or incompatible schema.
     pub fn try_modifier_to_add_on_play(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_MODIFIER_TO_ADD_ON_PLAY;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `modifier_to_add_on_play` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_modifier_to_add_on_play` to handle errors.
     #[track_caller]
     pub fn set_modifier_to_add_on_play(&self, value: &str) {
         crate::schema::expect_access(self.try_set_modifier_to_add_on_play(value), "CScriptedSequence::m_iszModifierToAddOnPlay");
     }
 
+    /// Writes `modifier_to_add_on_play` with network notification, returning access errors to the caller.
     pub fn try_set_modifier_to_add_on_play(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_MODIFIER_TO_ADD_ON_PLAY;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CScriptedSequence::m_iszNextScript`.
+    /// Accesses engine field `CScriptedSequence::m_iszNextScript` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_next_script` to handle errors.
     #[track_caller]
     pub fn next_script(&self) -> String {
         crate::schema::expect_access(self.try_next_script(), "CScriptedSequence::m_iszNextScript")
     }
 
+    /// Reads `next_script`, returning an error for an invalid object or incompatible schema.
     pub fn try_next_script(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_NEXT_SCRIPT;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `next_script` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_next_script` to handle errors.
     #[track_caller]
     pub fn set_next_script(&self, value: &str) {
         crate::schema::expect_access(self.try_set_next_script(value), "CScriptedSequence::m_iszNextScript");
     }
 
+    /// Writes `next_script` with network notification, returning access errors to the caller.
     pub fn try_set_next_script(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_NEXT_SCRIPT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CScriptedSequence::m_iszEntity`.
+    /// Accesses engine field `CScriptedSequence::m_iszEntity` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity` to handle errors.
     #[track_caller]
     pub fn entity(&self) -> String {
         crate::schema::expect_access(self.try_entity(), "CScriptedSequence::m_iszEntity")
     }
 
+    /// Reads `entity`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_ENTITY;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity` to handle errors.
     #[track_caller]
     pub fn set_entity(&self, value: &str) {
         crate::schema::expect_access(self.try_set_entity(value), "CScriptedSequence::m_iszEntity");
     }
 
+    /// Writes `entity` with network notification, returning access errors to the caller.
     pub fn try_set_entity(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_ENTITY;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CScriptedSequence::m_iszSyncGroup`.
+    /// Accesses engine field `CScriptedSequence::m_iszSyncGroup` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sync_group` to handle errors.
     #[track_caller]
     pub fn sync_group(&self) -> String {
         crate::schema::expect_access(self.try_sync_group(), "CScriptedSequence::m_iszSyncGroup")
     }
 
+    /// Reads `sync_group`, returning an error for an invalid object or incompatible schema.
     pub fn try_sync_group(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SYNC_GROUP;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `sync_group` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sync_group` to handle errors.
     #[track_caller]
     pub fn set_sync_group(&self, value: &str) {
         crate::schema::expect_access(self.try_set_sync_group(value), "CScriptedSequence::m_iszSyncGroup");
     }
 
+    /// Writes `sync_group` with network notification, returning access errors to the caller.
     pub fn try_set_sync_group(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SYNC_GROUP;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CScriptedSequence::m_nMoveTo`.
+    /// Accesses engine field `CScriptedSequence::m_nMoveTo` (`ScriptedMoveTo_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_move_to` to handle errors.
     #[track_caller]
     pub fn move_to(&self) -> crate::schema::enums::ScriptedMoveTo_t {
         crate::schema::expect_access(self.try_move_to(), "CScriptedSequence::m_nMoveTo")
     }
 
+    /// Reads `move_to`, returning an error for an invalid object or incompatible schema.
     pub fn try_move_to(&self) -> Result<crate::schema::enums::ScriptedMoveTo_t, crate::ApiError> {
         let field = &fields::N_MOVE_TO;
         <crate::schema::enums::ScriptedMoveTo_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `move_to` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_move_to` to handle errors.
     #[track_caller]
     pub fn set_move_to(&self, value: crate::schema::enums::ScriptedMoveTo_t) {
         crate::schema::expect_access(self.try_set_move_to(value), "CScriptedSequence::m_nMoveTo");
     }
 
+    /// Writes `move_to` with network notification, returning access errors to the caller.
     pub fn try_set_move_to(&self, value: crate::schema::enums::ScriptedMoveTo_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_MOVE_TO;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CScriptedSequence::m_nMoveToGait`.
+    /// Accesses engine field `CScriptedSequence::m_nMoveToGait` (`SharedMovementGait_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_move_to_gait` to handle errors.
     #[track_caller]
     pub fn move_to_gait(&self) -> crate::schema::enums::SharedMovementGait_t {
         crate::schema::expect_access(self.try_move_to_gait(), "CScriptedSequence::m_nMoveToGait")
     }
 
+    /// Reads `move_to_gait`, returning an error for an invalid object or incompatible schema.
     pub fn try_move_to_gait(&self) -> Result<crate::schema::enums::SharedMovementGait_t, crate::ApiError> {
         let field = &fields::N_MOVE_TO_GAIT;
         <crate::schema::enums::SharedMovementGait_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `move_to_gait` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_move_to_gait` to handle errors.
     #[track_caller]
     pub fn set_move_to_gait(&self, value: crate::schema::enums::SharedMovementGait_t) {
         crate::schema::expect_access(self.try_set_move_to_gait(value), "CScriptedSequence::m_nMoveToGait");
     }
 
+    /// Writes `move_to_gait` with network notification, returning access errors to the caller.
     pub fn try_set_move_to_gait(&self, value: crate::schema::enums::SharedMovementGait_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_MOVE_TO_GAIT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CScriptedSequence::m_nHeldWeaponBehavior`.
+    /// Accesses engine field `CScriptedSequence::m_nHeldWeaponBehavior` (`ScriptedHeldWeaponBehavior_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_held_weapon_behavior` to handle errors.
     #[track_caller]
     pub fn held_weapon_behavior(&self) -> crate::schema::enums::ScriptedHeldWeaponBehavior_t {
         crate::schema::expect_access(self.try_held_weapon_behavior(), "CScriptedSequence::m_nHeldWeaponBehavior")
     }
 
+    /// Reads `held_weapon_behavior`, returning an error for an invalid object or incompatible schema.
     pub fn try_held_weapon_behavior(&self) -> Result<crate::schema::enums::ScriptedHeldWeaponBehavior_t, crate::ApiError> {
         let field = &fields::N_HELD_WEAPON_BEHAVIOR;
         <crate::schema::enums::ScriptedHeldWeaponBehavior_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `held_weapon_behavior` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_held_weapon_behavior` to handle errors.
     #[track_caller]
     pub fn set_held_weapon_behavior(&self, value: crate::schema::enums::ScriptedHeldWeaponBehavior_t) {
         crate::schema::expect_access(self.try_set_held_weapon_behavior(value), "CScriptedSequence::m_nHeldWeaponBehavior");
     }
 
+    /// Writes `held_weapon_behavior` with network notification, returning access errors to the caller.
     pub fn try_set_held_weapon_behavior(&self, value: crate::schema::enums::ScriptedHeldWeaponBehavior_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_HELD_WEAPON_BEHAVIOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CScriptedSequence::m_nForcedCrouchState`.
+    /// Accesses engine field `CScriptedSequence::m_nForcedCrouchState` (`ForcedCrouchState_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_forced_crouch_state` to handle errors.
     #[track_caller]
     pub fn forced_crouch_state(&self) -> crate::schema::enums::ForcedCrouchState_t {
         crate::schema::expect_access(self.try_forced_crouch_state(), "CScriptedSequence::m_nForcedCrouchState")
     }
 
+    /// Reads `forced_crouch_state`, returning an error for an invalid object or incompatible schema.
     pub fn try_forced_crouch_state(&self) -> Result<crate::schema::enums::ForcedCrouchState_t, crate::ApiError> {
         let field = &fields::N_FORCED_CROUCH_STATE;
         <crate::schema::enums::ForcedCrouchState_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `forced_crouch_state` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_forced_crouch_state` to handle errors.
     #[track_caller]
     pub fn set_forced_crouch_state(&self, value: crate::schema::enums::ForcedCrouchState_t) {
         crate::schema::expect_access(self.try_set_forced_crouch_state(value), "CScriptedSequence::m_nForcedCrouchState");
     }
 
+    /// Writes `forced_crouch_state` with network notification, returning access errors to the caller.
     pub fn try_set_forced_crouch_state(&self, value: crate::schema::enums::ForcedCrouchState_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_FORCED_CROUCH_STATE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CScriptedSequence::m_bIsPlayingPreIdle`.
+    /// Accesses engine field `CScriptedSequence::m_bIsPlayingPreIdle` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_playing_pre_idle` to handle errors.
     #[track_caller]
     pub fn is_playing_pre_idle(&self) -> bool {
         crate::schema::expect_access(self.try_is_playing_pre_idle(), "CScriptedSequence::m_bIsPlayingPreIdle")
     }
 
+    /// Reads `is_playing_pre_idle`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_playing_pre_idle(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_PLAYING_PRE_IDLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_playing_pre_idle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_playing_pre_idle` to handle errors.
     #[track_caller]
     pub fn set_is_playing_pre_idle(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_playing_pre_idle(value), "CScriptedSequence::m_bIsPlayingPreIdle");
     }
 
+    /// Writes `is_playing_pre_idle` with network notification, returning access errors to the caller.
     pub fn try_set_is_playing_pre_idle(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_PLAYING_PRE_IDLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bIsPlayingEntry`.
+    /// Accesses engine field `CScriptedSequence::m_bIsPlayingEntry` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_playing_entry` to handle errors.
     #[track_caller]
     pub fn is_playing_entry(&self) -> bool {
         crate::schema::expect_access(self.try_is_playing_entry(), "CScriptedSequence::m_bIsPlayingEntry")
     }
 
+    /// Reads `is_playing_entry`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_playing_entry(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_PLAYING_ENTRY;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_playing_entry` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_playing_entry` to handle errors.
     #[track_caller]
     pub fn set_is_playing_entry(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_playing_entry(value), "CScriptedSequence::m_bIsPlayingEntry");
     }
 
+    /// Writes `is_playing_entry` with network notification, returning access errors to the caller.
     pub fn try_set_is_playing_entry(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_PLAYING_ENTRY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bIsPlayingAction`.
+    /// Accesses engine field `CScriptedSequence::m_bIsPlayingAction` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_playing_action` to handle errors.
     #[track_caller]
     pub fn is_playing_action(&self) -> bool {
         crate::schema::expect_access(self.try_is_playing_action(), "CScriptedSequence::m_bIsPlayingAction")
     }
 
+    /// Reads `is_playing_action`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_playing_action(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_PLAYING_ACTION;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_playing_action` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_playing_action` to handle errors.
     #[track_caller]
     pub fn set_is_playing_action(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_playing_action(value), "CScriptedSequence::m_bIsPlayingAction");
     }
 
+    /// Writes `is_playing_action` with network notification, returning access errors to the caller.
     pub fn try_set_is_playing_action(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_PLAYING_ACTION;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bIsPlayingPostIdle`.
+    /// Accesses engine field `CScriptedSequence::m_bIsPlayingPostIdle` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_playing_post_idle` to handle errors.
     #[track_caller]
     pub fn is_playing_post_idle(&self) -> bool {
         crate::schema::expect_access(self.try_is_playing_post_idle(), "CScriptedSequence::m_bIsPlayingPostIdle")
     }
 
+    /// Reads `is_playing_post_idle`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_playing_post_idle(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_PLAYING_POST_IDLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_playing_post_idle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_playing_post_idle` to handle errors.
     #[track_caller]
     pub fn set_is_playing_post_idle(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_playing_post_idle(value), "CScriptedSequence::m_bIsPlayingPostIdle");
     }
 
+    /// Writes `is_playing_post_idle` with network notification, returning access errors to the caller.
     pub fn try_set_is_playing_post_idle(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_PLAYING_POST_IDLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bDontRotateOther`.
+    /// Accesses engine field `CScriptedSequence::m_bDontRotateOther` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dont_rotate_other` to handle errors.
     #[track_caller]
     pub fn dont_rotate_other(&self) -> bool {
         crate::schema::expect_access(self.try_dont_rotate_other(), "CScriptedSequence::m_bDontRotateOther")
     }
 
+    /// Reads `dont_rotate_other`, returning an error for an invalid object or incompatible schema.
     pub fn try_dont_rotate_other(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DONT_ROTATE_OTHER;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `dont_rotate_other` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dont_rotate_other` to handle errors.
     #[track_caller]
     pub fn set_dont_rotate_other(&self, value: bool) {
         crate::schema::expect_access(self.try_set_dont_rotate_other(value), "CScriptedSequence::m_bDontRotateOther");
     }
 
+    /// Writes `dont_rotate_other` with network notification, returning access errors to the caller.
     pub fn try_set_dont_rotate_other(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DONT_ROTATE_OTHER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bIsRepeatable`.
+    /// Accesses engine field `CScriptedSequence::m_bIsRepeatable` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_repeatable` to handle errors.
     #[track_caller]
     pub fn is_repeatable(&self) -> bool {
         crate::schema::expect_access(self.try_is_repeatable(), "CScriptedSequence::m_bIsRepeatable")
     }
 
+    /// Reads `is_repeatable`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_repeatable(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_REPEATABLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_repeatable` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_repeatable` to handle errors.
     #[track_caller]
     pub fn set_is_repeatable(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_repeatable(value), "CScriptedSequence::m_bIsRepeatable");
     }
 
+    /// Writes `is_repeatable` with network notification, returning access errors to the caller.
     pub fn try_set_is_repeatable(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_REPEATABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bShouldLeaveCorpse`.
+    /// Accesses engine field `CScriptedSequence::m_bShouldLeaveCorpse` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_should_leave_corpse` to handle errors.
     #[track_caller]
     pub fn should_leave_corpse(&self) -> bool {
         crate::schema::expect_access(self.try_should_leave_corpse(), "CScriptedSequence::m_bShouldLeaveCorpse")
     }
 
+    /// Reads `should_leave_corpse`, returning an error for an invalid object or incompatible schema.
     pub fn try_should_leave_corpse(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SHOULD_LEAVE_CORPSE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `should_leave_corpse` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_should_leave_corpse` to handle errors.
     #[track_caller]
     pub fn set_should_leave_corpse(&self, value: bool) {
         crate::schema::expect_access(self.try_set_should_leave_corpse(value), "CScriptedSequence::m_bShouldLeaveCorpse");
     }
 
+    /// Writes `should_leave_corpse` with network notification, returning access errors to the caller.
     pub fn try_set_should_leave_corpse(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SHOULD_LEAVE_CORPSE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bStartOnSpawn`.
+    /// Accesses engine field `CScriptedSequence::m_bStartOnSpawn` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_on_spawn` to handle errors.
     #[track_caller]
     pub fn start_on_spawn(&self) -> bool {
         crate::schema::expect_access(self.try_start_on_spawn(), "CScriptedSequence::m_bStartOnSpawn")
     }
 
+    /// Reads `start_on_spawn`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_on_spawn(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_ON_SPAWN;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `start_on_spawn` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_on_spawn` to handle errors.
     #[track_caller]
     pub fn set_start_on_spawn(&self, value: bool) {
         crate::schema::expect_access(self.try_set_start_on_spawn(value), "CScriptedSequence::m_bStartOnSpawn");
     }
 
+    /// Writes `start_on_spawn` with network notification, returning access errors to the caller.
     pub fn try_set_start_on_spawn(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_ON_SPAWN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bDisallowInterrupts`.
+    /// Accesses engine field `CScriptedSequence::m_bDisallowInterrupts` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disallow_interrupts` to handle errors.
     #[track_caller]
     pub fn disallow_interrupts(&self) -> bool {
         crate::schema::expect_access(self.try_disallow_interrupts(), "CScriptedSequence::m_bDisallowInterrupts")
     }
 
+    /// Reads `disallow_interrupts`, returning an error for an invalid object or incompatible schema.
     pub fn try_disallow_interrupts(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISALLOW_INTERRUPTS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `disallow_interrupts` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disallow_interrupts` to handle errors.
     #[track_caller]
     pub fn set_disallow_interrupts(&self, value: bool) {
         crate::schema::expect_access(self.try_set_disallow_interrupts(value), "CScriptedSequence::m_bDisallowInterrupts");
     }
 
+    /// Writes `disallow_interrupts` with network notification, returning access errors to the caller.
     pub fn try_set_disallow_interrupts(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISALLOW_INTERRUPTS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bCanOverrideNPCState`.
+    /// Accesses engine field `CScriptedSequence::m_bCanOverrideNPCState` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_can_override_npc_state` to handle errors.
     #[track_caller]
     pub fn can_override_npc_state(&self) -> bool {
         crate::schema::expect_access(self.try_can_override_npc_state(), "CScriptedSequence::m_bCanOverrideNPCState")
     }
 
+    /// Reads `can_override_npc_state`, returning an error for an invalid object or incompatible schema.
     pub fn try_can_override_npc_state(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CAN_OVERRIDE_NPC_STATE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `can_override_npc_state` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_can_override_npc_state` to handle errors.
     #[track_caller]
     pub fn set_can_override_npc_state(&self, value: bool) {
         crate::schema::expect_access(self.try_set_can_override_npc_state(value), "CScriptedSequence::m_bCanOverrideNPCState");
     }
 
+    /// Writes `can_override_npc_state` with network notification, returning access errors to the caller.
     pub fn try_set_can_override_npc_state(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CAN_OVERRIDE_NPC_STATE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bDontTeleportAtEnd`.
+    /// Accesses engine field `CScriptedSequence::m_bDontTeleportAtEnd` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dont_teleport_at_end` to handle errors.
     #[track_caller]
     pub fn dont_teleport_at_end(&self) -> bool {
         crate::schema::expect_access(self.try_dont_teleport_at_end(), "CScriptedSequence::m_bDontTeleportAtEnd")
     }
 
+    /// Reads `dont_teleport_at_end`, returning an error for an invalid object or incompatible schema.
     pub fn try_dont_teleport_at_end(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DONT_TELEPORT_AT_END;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `dont_teleport_at_end` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dont_teleport_at_end` to handle errors.
     #[track_caller]
     pub fn set_dont_teleport_at_end(&self, value: bool) {
         crate::schema::expect_access(self.try_set_dont_teleport_at_end(value), "CScriptedSequence::m_bDontTeleportAtEnd");
     }
 
+    /// Writes `dont_teleport_at_end` with network notification, returning access errors to the caller.
     pub fn try_set_dont_teleport_at_end(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DONT_TELEPORT_AT_END;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bHighPriority`.
+    /// Accesses engine field `CScriptedSequence::m_bHighPriority` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_high_priority` to handle errors.
     #[track_caller]
     pub fn high_priority(&self) -> bool {
         crate::schema::expect_access(self.try_high_priority(), "CScriptedSequence::m_bHighPriority")
     }
 
+    /// Reads `high_priority`, returning an error for an invalid object or incompatible schema.
     pub fn try_high_priority(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HIGH_PRIORITY;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `high_priority` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_high_priority` to handle errors.
     #[track_caller]
     pub fn set_high_priority(&self, value: bool) {
         crate::schema::expect_access(self.try_set_high_priority(value), "CScriptedSequence::m_bHighPriority");
     }
 
+    /// Writes `high_priority` with network notification, returning access errors to the caller.
     pub fn try_set_high_priority(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HIGH_PRIORITY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bHideDebugComplaints`.
+    /// Accesses engine field `CScriptedSequence::m_bHideDebugComplaints` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hide_debug_complaints` to handle errors.
     #[track_caller]
     pub fn hide_debug_complaints(&self) -> bool {
         crate::schema::expect_access(self.try_hide_debug_complaints(), "CScriptedSequence::m_bHideDebugComplaints")
     }
 
+    /// Reads `hide_debug_complaints`, returning an error for an invalid object or incompatible schema.
     pub fn try_hide_debug_complaints(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HIDE_DEBUG_COMPLAINTS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `hide_debug_complaints` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hide_debug_complaints` to handle errors.
     #[track_caller]
     pub fn set_hide_debug_complaints(&self, value: bool) {
         crate::schema::expect_access(self.try_set_hide_debug_complaints(value), "CScriptedSequence::m_bHideDebugComplaints");
     }
 
+    /// Writes `hide_debug_complaints` with network notification, returning access errors to the caller.
     pub fn try_set_hide_debug_complaints(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HIDE_DEBUG_COMPLAINTS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bContinueOnDeath`.
+    /// Accesses engine field `CScriptedSequence::m_bContinueOnDeath` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_continue_on_death` to handle errors.
     #[track_caller]
     pub fn continue_on_death(&self) -> bool {
         crate::schema::expect_access(self.try_continue_on_death(), "CScriptedSequence::m_bContinueOnDeath")
     }
 
+    /// Reads `continue_on_death`, returning an error for an invalid object or incompatible schema.
     pub fn try_continue_on_death(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CONTINUE_ON_DEATH;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `continue_on_death` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_continue_on_death` to handle errors.
     #[track_caller]
     pub fn set_continue_on_death(&self, value: bool) {
         crate::schema::expect_access(self.try_set_continue_on_death(value), "CScriptedSequence::m_bContinueOnDeath");
     }
 
+    /// Writes `continue_on_death` with network notification, returning access errors to the caller.
     pub fn try_set_continue_on_death(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CONTINUE_ON_DEATH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bLoopPreIdleSequence`.
+    /// Accesses engine field `CScriptedSequence::m_bLoopPreIdleSequence` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_loop_pre_idle_sequence` to handle errors.
     #[track_caller]
     pub fn loop_pre_idle_sequence(&self) -> bool {
         crate::schema::expect_access(self.try_loop_pre_idle_sequence(), "CScriptedSequence::m_bLoopPreIdleSequence")
     }
 
+    /// Reads `loop_pre_idle_sequence`, returning an error for an invalid object or incompatible schema.
     pub fn try_loop_pre_idle_sequence(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LOOP_PRE_IDLE_SEQUENCE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `loop_pre_idle_sequence` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_loop_pre_idle_sequence` to handle errors.
     #[track_caller]
     pub fn set_loop_pre_idle_sequence(&self, value: bool) {
         crate::schema::expect_access(self.try_set_loop_pre_idle_sequence(value), "CScriptedSequence::m_bLoopPreIdleSequence");
     }
 
+    /// Writes `loop_pre_idle_sequence` with network notification, returning access errors to the caller.
     pub fn try_set_loop_pre_idle_sequence(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LOOP_PRE_IDLE_SEQUENCE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bLoopActionSequence`.
+    /// Accesses engine field `CScriptedSequence::m_bLoopActionSequence` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_loop_action_sequence` to handle errors.
     #[track_caller]
     pub fn loop_action_sequence(&self) -> bool {
         crate::schema::expect_access(self.try_loop_action_sequence(), "CScriptedSequence::m_bLoopActionSequence")
     }
 
+    /// Reads `loop_action_sequence`, returning an error for an invalid object or incompatible schema.
     pub fn try_loop_action_sequence(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LOOP_ACTION_SEQUENCE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `loop_action_sequence` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_loop_action_sequence` to handle errors.
     #[track_caller]
     pub fn set_loop_action_sequence(&self, value: bool) {
         crate::schema::expect_access(self.try_set_loop_action_sequence(value), "CScriptedSequence::m_bLoopActionSequence");
     }
 
+    /// Writes `loop_action_sequence` with network notification, returning access errors to the caller.
     pub fn try_set_loop_action_sequence(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LOOP_ACTION_SEQUENCE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bLoopPostIdleSequence`.
+    /// Accesses engine field `CScriptedSequence::m_bLoopPostIdleSequence` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_loop_post_idle_sequence` to handle errors.
     #[track_caller]
     pub fn loop_post_idle_sequence(&self) -> bool {
         crate::schema::expect_access(self.try_loop_post_idle_sequence(), "CScriptedSequence::m_bLoopPostIdleSequence")
     }
 
+    /// Reads `loop_post_idle_sequence`, returning an error for an invalid object or incompatible schema.
     pub fn try_loop_post_idle_sequence(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LOOP_POST_IDLE_SEQUENCE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `loop_post_idle_sequence` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_loop_post_idle_sequence` to handle errors.
     #[track_caller]
     pub fn set_loop_post_idle_sequence(&self, value: bool) {
         crate::schema::expect_access(self.try_set_loop_post_idle_sequence(value), "CScriptedSequence::m_bLoopPostIdleSequence");
     }
 
+    /// Writes `loop_post_idle_sequence` with network notification, returning access errors to the caller.
     pub fn try_set_loop_post_idle_sequence(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LOOP_POST_IDLE_SEQUENCE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bSynchPostIdles`.
+    /// Accesses engine field `CScriptedSequence::m_bSynchPostIdles` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_synch_post_idles` to handle errors.
     #[track_caller]
     pub fn synch_post_idles(&self) -> bool {
         crate::schema::expect_access(self.try_synch_post_idles(), "CScriptedSequence::m_bSynchPostIdles")
     }
 
+    /// Reads `synch_post_idles`, returning an error for an invalid object or incompatible schema.
     pub fn try_synch_post_idles(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SYNCH_POST_IDLES;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `synch_post_idles` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_synch_post_idles` to handle errors.
     #[track_caller]
     pub fn set_synch_post_idles(&self, value: bool) {
         crate::schema::expect_access(self.try_set_synch_post_idles(value), "CScriptedSequence::m_bSynchPostIdles");
     }
 
+    /// Writes `synch_post_idles` with network notification, returning access errors to the caller.
     pub fn try_set_synch_post_idles(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SYNCH_POST_IDLES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bIgnoreLookAt`.
+    /// Accesses engine field `CScriptedSequence::m_bIgnoreLookAt` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ignore_look_at` to handle errors.
     #[track_caller]
     pub fn ignore_look_at(&self) -> bool {
         crate::schema::expect_access(self.try_ignore_look_at(), "CScriptedSequence::m_bIgnoreLookAt")
     }
 
+    /// Reads `ignore_look_at`, returning an error for an invalid object or incompatible schema.
     pub fn try_ignore_look_at(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IGNORE_LOOK_AT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `ignore_look_at` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ignore_look_at` to handle errors.
     #[track_caller]
     pub fn set_ignore_look_at(&self, value: bool) {
         crate::schema::expect_access(self.try_set_ignore_look_at(value), "CScriptedSequence::m_bIgnoreLookAt");
     }
 
+    /// Writes `ignore_look_at` with network notification, returning access errors to the caller.
     pub fn try_set_ignore_look_at(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IGNORE_LOOK_AT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bIgnoreGravity`.
+    /// Accesses engine field `CScriptedSequence::m_bIgnoreGravity` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ignore_gravity` to handle errors.
     #[track_caller]
     pub fn ignore_gravity(&self) -> bool {
         crate::schema::expect_access(self.try_ignore_gravity(), "CScriptedSequence::m_bIgnoreGravity")
     }
 
+    /// Reads `ignore_gravity`, returning an error for an invalid object or incompatible schema.
     pub fn try_ignore_gravity(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IGNORE_GRAVITY;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `ignore_gravity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ignore_gravity` to handle errors.
     #[track_caller]
     pub fn set_ignore_gravity(&self, value: bool) {
         crate::schema::expect_access(self.try_set_ignore_gravity(value), "CScriptedSequence::m_bIgnoreGravity");
     }
 
+    /// Writes `ignore_gravity` with network notification, returning access errors to the caller.
     pub fn try_set_ignore_gravity(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IGNORE_GRAVITY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bDisableNPCCollisions`.
+    /// Accesses engine field `CScriptedSequence::m_bDisableNPCCollisions` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disable_npc_collisions` to handle errors.
     #[track_caller]
     pub fn disable_npc_collisions(&self) -> bool {
         crate::schema::expect_access(self.try_disable_npc_collisions(), "CScriptedSequence::m_bDisableNPCCollisions")
     }
 
+    /// Reads `disable_npc_collisions`, returning an error for an invalid object or incompatible schema.
     pub fn try_disable_npc_collisions(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLE_NPC_COLLISIONS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `disable_npc_collisions` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disable_npc_collisions` to handle errors.
     #[track_caller]
     pub fn set_disable_npc_collisions(&self, value: bool) {
         crate::schema::expect_access(self.try_set_disable_npc_collisions(value), "CScriptedSequence::m_bDisableNPCCollisions");
     }
 
+    /// Writes `disable_npc_collisions` with network notification, returning access errors to the caller.
     pub fn try_set_disable_npc_collisions(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLE_NPC_COLLISIONS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bKeepAnimgraphLockedPost`.
+    /// Accesses engine field `CScriptedSequence::m_bKeepAnimgraphLockedPost` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_keep_animgraph_locked_post` to handle errors.
     #[track_caller]
     pub fn keep_animgraph_locked_post(&self) -> bool {
         crate::schema::expect_access(self.try_keep_animgraph_locked_post(), "CScriptedSequence::m_bKeepAnimgraphLockedPost")
     }
 
+    /// Reads `keep_animgraph_locked_post`, returning an error for an invalid object or incompatible schema.
     pub fn try_keep_animgraph_locked_post(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_KEEP_ANIMGRAPH_LOCKED_POST;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `keep_animgraph_locked_post` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_keep_animgraph_locked_post` to handle errors.
     #[track_caller]
     pub fn set_keep_animgraph_locked_post(&self, value: bool) {
         crate::schema::expect_access(self.try_set_keep_animgraph_locked_post(value), "CScriptedSequence::m_bKeepAnimgraphLockedPost");
     }
 
+    /// Writes `keep_animgraph_locked_post` with network notification, returning access errors to the caller.
     pub fn try_set_keep_animgraph_locked_post(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_KEEP_ANIMGRAPH_LOCKED_POST;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bDontAddModifiers`.
+    /// Accesses engine field `CScriptedSequence::m_bDontAddModifiers` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dont_add_modifiers` to handle errors.
     #[track_caller]
     pub fn dont_add_modifiers(&self) -> bool {
         crate::schema::expect_access(self.try_dont_add_modifiers(), "CScriptedSequence::m_bDontAddModifiers")
     }
 
+    /// Reads `dont_add_modifiers`, returning an error for an invalid object or incompatible schema.
     pub fn try_dont_add_modifiers(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DONT_ADD_MODIFIERS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `dont_add_modifiers` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dont_add_modifiers` to handle errors.
     #[track_caller]
     pub fn set_dont_add_modifiers(&self, value: bool) {
         crate::schema::expect_access(self.try_set_dont_add_modifiers(value), "CScriptedSequence::m_bDontAddModifiers");
     }
 
+    /// Writes `dont_add_modifiers` with network notification, returning access errors to the caller.
     pub fn try_set_dont_add_modifiers(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DONT_ADD_MODIFIERS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bDisableAimingWhileMoving`.
+    /// Accesses engine field `CScriptedSequence::m_bDisableAimingWhileMoving` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disable_aiming_while_moving` to handle errors.
     #[track_caller]
     pub fn disable_aiming_while_moving(&self) -> bool {
         crate::schema::expect_access(self.try_disable_aiming_while_moving(), "CScriptedSequence::m_bDisableAimingWhileMoving")
     }
 
+    /// Reads `disable_aiming_while_moving`, returning an error for an invalid object or incompatible schema.
     pub fn try_disable_aiming_while_moving(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLE_AIMING_WHILE_MOVING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `disable_aiming_while_moving` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disable_aiming_while_moving` to handle errors.
     #[track_caller]
     pub fn set_disable_aiming_while_moving(&self, value: bool) {
         crate::schema::expect_access(self.try_set_disable_aiming_while_moving(value), "CScriptedSequence::m_bDisableAimingWhileMoving");
     }
 
+    /// Writes `disable_aiming_while_moving` with network notification, returning access errors to the caller.
     pub fn try_set_disable_aiming_while_moving(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLE_AIMING_WHILE_MOVING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bIgnoreRotation`.
+    /// Accesses engine field `CScriptedSequence::m_bIgnoreRotation` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ignore_rotation` to handle errors.
     #[track_caller]
     pub fn ignore_rotation(&self) -> bool {
         crate::schema::expect_access(self.try_ignore_rotation(), "CScriptedSequence::m_bIgnoreRotation")
     }
 
+    /// Reads `ignore_rotation`, returning an error for an invalid object or incompatible schema.
     pub fn try_ignore_rotation(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IGNORE_ROTATION;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `ignore_rotation` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ignore_rotation` to handle errors.
     #[track_caller]
     pub fn set_ignore_rotation(&self, value: bool) {
         crate::schema::expect_access(self.try_set_ignore_rotation(value), "CScriptedSequence::m_bIgnoreRotation");
     }
 
+    /// Writes `ignore_rotation` with network notification, returning access errors to the caller.
     pub fn try_set_ignore_rotation(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IGNORE_ROTATION;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_flRadius`.
+    /// Accesses engine field `CScriptedSequence::m_flRadius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_radius` to handle errors.
     #[track_caller]
     pub fn radius(&self) -> f32 {
         crate::schema::expect_access(self.try_radius(), "CScriptedSequence::m_flRadius")
     }
 
+    /// Reads `radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_radius` to handle errors.
     #[track_caller]
     pub fn set_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_radius(value), "CScriptedSequence::m_flRadius");
     }
 
+    /// Writes `radius` with network notification, returning access errors to the caller.
     pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_flRepeat`.
+    /// Accesses engine field `CScriptedSequence::m_flRepeat` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_repeat` to handle errors.
     #[track_caller]
     pub fn repeat(&self) -> f32 {
         crate::schema::expect_access(self.try_repeat(), "CScriptedSequence::m_flRepeat")
     }
 
+    /// Reads `repeat`, returning an error for an invalid object or incompatible schema.
     pub fn try_repeat(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_REPEAT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `repeat` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_repeat` to handle errors.
     #[track_caller]
     pub fn set_repeat(&self, value: f32) {
         crate::schema::expect_access(self.try_set_repeat(value), "CScriptedSequence::m_flRepeat");
     }
 
+    /// Writes `repeat` with network notification, returning access errors to the caller.
     pub fn try_set_repeat(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_REPEAT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_flPlayAnimFadeInTime`.
+    /// Accesses engine field `CScriptedSequence::m_flPlayAnimFadeInTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_play_anim_fade_in_time` to handle errors.
     #[track_caller]
     pub fn play_anim_fade_in_time(&self) -> f32 {
         crate::schema::expect_access(self.try_play_anim_fade_in_time(), "CScriptedSequence::m_flPlayAnimFadeInTime")
     }
 
+    /// Reads `play_anim_fade_in_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_play_anim_fade_in_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PLAY_ANIM_FADE_IN_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `play_anim_fade_in_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_play_anim_fade_in_time` to handle errors.
     #[track_caller]
     pub fn set_play_anim_fade_in_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_play_anim_fade_in_time(value), "CScriptedSequence::m_flPlayAnimFadeInTime");
     }
 
+    /// Writes `play_anim_fade_in_time` with network notification, returning access errors to the caller.
     pub fn try_set_play_anim_fade_in_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PLAY_ANIM_FADE_IN_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_flMoveInterpTime`.
+    /// Accesses engine field `CScriptedSequence::m_flMoveInterpTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_move_interp_time` to handle errors.
     #[track_caller]
     pub fn move_interp_time(&self) -> f32 {
         crate::schema::expect_access(self.try_move_interp_time(), "CScriptedSequence::m_flMoveInterpTime")
     }
 
+    /// Reads `move_interp_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_move_interp_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MOVE_INTERP_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `move_interp_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_move_interp_time` to handle errors.
     #[track_caller]
     pub fn set_move_interp_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_move_interp_time(value), "CScriptedSequence::m_flMoveInterpTime");
     }
 
+    /// Writes `move_interp_time` with network notification, returning access errors to the caller.
     pub fn try_set_move_interp_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MOVE_INTERP_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_flAngRate`.
+    /// Accesses engine field `CScriptedSequence::m_flAngRate` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ang_rate` to handle errors.
     #[track_caller]
     pub fn ang_rate(&self) -> f32 {
         crate::schema::expect_access(self.try_ang_rate(), "CScriptedSequence::m_flAngRate")
     }
 
+    /// Reads `ang_rate`, returning an error for an invalid object or incompatible schema.
     pub fn try_ang_rate(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ANG_RATE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `ang_rate` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ang_rate` to handle errors.
     #[track_caller]
     pub fn set_ang_rate(&self, value: f32) {
         crate::schema::expect_access(self.try_set_ang_rate(value), "CScriptedSequence::m_flAngRate");
     }
 
+    /// Writes `ang_rate` with network notification, returning access errors to the caller.
     pub fn try_set_ang_rate(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ANG_RATE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_flMoveSpeed`.
+    /// Accesses engine field `CScriptedSequence::m_flMoveSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_move_speed` to handle errors.
     #[track_caller]
     pub fn move_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_move_speed(), "CScriptedSequence::m_flMoveSpeed")
     }
 
+    /// Reads `move_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_move_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MOVE_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `move_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_move_speed` to handle errors.
     #[track_caller]
     pub fn set_move_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_move_speed(value), "CScriptedSequence::m_flMoveSpeed");
     }
 
+    /// Writes `move_speed` with network notification, returning access errors to the caller.
     pub fn try_set_move_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MOVE_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bWaitUntilMoveCompletesToStartAnimation`.
+    /// Accesses engine field `CScriptedSequence::m_bWaitUntilMoveCompletesToStartAnimation` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_wait_until_move_completes_to_start_animation` to handle errors.
     #[track_caller]
     pub fn wait_until_move_completes_to_start_animation(&self) -> bool {
         crate::schema::expect_access(self.try_wait_until_move_completes_to_start_animation(), "CScriptedSequence::m_bWaitUntilMoveCompletesToStartAnimation")
     }
 
+    /// Reads `wait_until_move_completes_to_start_animation`, returning an error for an invalid object or incompatible schema.
     pub fn try_wait_until_move_completes_to_start_animation(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_WAIT_UNTIL_MOVE_COMPLETES_TO_START_ANIMATION;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `wait_until_move_completes_to_start_animation` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_wait_until_move_completes_to_start_animation` to handle errors.
     #[track_caller]
     pub fn set_wait_until_move_completes_to_start_animation(&self, value: bool) {
         crate::schema::expect_access(self.try_set_wait_until_move_completes_to_start_animation(value), "CScriptedSequence::m_bWaitUntilMoveCompletesToStartAnimation");
     }
 
+    /// Writes `wait_until_move_completes_to_start_animation` with network notification, returning access errors to the caller.
     pub fn try_set_wait_until_move_completes_to_start_animation(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_WAIT_UNTIL_MOVE_COMPLETES_TO_START_ANIMATION;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_nNotReadySequenceCount`.
+    /// Accesses engine field `CScriptedSequence::m_nNotReadySequenceCount` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_not_ready_sequence_count` to handle errors.
     #[track_caller]
     pub fn not_ready_sequence_count(&self) -> i32 {
         crate::schema::expect_access(self.try_not_ready_sequence_count(), "CScriptedSequence::m_nNotReadySequenceCount")
     }
 
+    /// Reads `not_ready_sequence_count`, returning an error for an invalid object or incompatible schema.
     pub fn try_not_ready_sequence_count(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_NOT_READY_SEQUENCE_COUNT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `not_ready_sequence_count` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_not_ready_sequence_count` to handle errors.
     #[track_caller]
     pub fn set_not_ready_sequence_count(&self, value: i32) {
         crate::schema::expect_access(self.try_set_not_ready_sequence_count(value), "CScriptedSequence::m_nNotReadySequenceCount");
     }
 
+    /// Writes `not_ready_sequence_count` with network notification, returning access errors to the caller.
     pub fn try_set_not_ready_sequence_count(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_NOT_READY_SEQUENCE_COUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_startTime`.
+    /// Accesses engine field `CScriptedSequence::m_startTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_time` to handle errors.
     #[track_caller]
     pub fn start_time(&self) -> f32 {
         crate::schema::expect_access(self.try_start_time(), "CScriptedSequence::m_startTime")
     }
 
+    /// Reads `start_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `start_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_time` to handle errors.
     #[track_caller]
     pub fn set_start_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_start_time(value), "CScriptedSequence::m_startTime");
     }
 
+    /// Writes `start_time` with network notification, returning access errors to the caller.
     pub fn try_set_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bWaitForBeginSequence`.
+    /// Accesses engine field `CScriptedSequence::m_bWaitForBeginSequence` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_wait_for_begin_sequence` to handle errors.
     #[track_caller]
     pub fn wait_for_begin_sequence(&self) -> bool {
         crate::schema::expect_access(self.try_wait_for_begin_sequence(), "CScriptedSequence::m_bWaitForBeginSequence")
     }
 
+    /// Reads `wait_for_begin_sequence`, returning an error for an invalid object or incompatible schema.
     pub fn try_wait_for_begin_sequence(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_WAIT_FOR_BEGIN_SEQUENCE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `wait_for_begin_sequence` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_wait_for_begin_sequence` to handle errors.
     #[track_caller]
     pub fn set_wait_for_begin_sequence(&self, value: bool) {
         crate::schema::expect_access(self.try_set_wait_for_begin_sequence(value), "CScriptedSequence::m_bWaitForBeginSequence");
     }
 
+    /// Writes `wait_for_begin_sequence` with network notification, returning access errors to the caller.
     pub fn try_set_wait_for_begin_sequence(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_WAIT_FOR_BEGIN_SEQUENCE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_saved_effects`.
+    /// Accesses engine field `CScriptedSequence::m_saved_effects` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_saved_effects` to handle errors.
     #[track_caller]
     pub fn saved_effects(&self) -> i32 {
         crate::schema::expect_access(self.try_saved_effects(), "CScriptedSequence::m_saved_effects")
     }
 
+    /// Reads `saved_effects`, returning an error for an invalid object or incompatible schema.
     pub fn try_saved_effects(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SAVED_EFFECTS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `saved_effects` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_saved_effects` to handle errors.
     #[track_caller]
     pub fn set_saved_effects(&self, value: i32) {
         crate::schema::expect_access(self.try_set_saved_effects(value), "CScriptedSequence::m_saved_effects");
     }
 
+    /// Writes `saved_effects` with network notification, returning access errors to the caller.
     pub fn try_set_saved_effects(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SAVED_EFFECTS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_savedFlags`.
+    /// Accesses engine field `CScriptedSequence::m_savedFlags` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_saved_flags` to handle errors.
     #[track_caller]
     pub fn saved_flags(&self) -> i32 {
         crate::schema::expect_access(self.try_saved_flags(), "CScriptedSequence::m_savedFlags")
     }
 
+    /// Reads `saved_flags`, returning an error for an invalid object or incompatible schema.
     pub fn try_saved_flags(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SAVED_FLAGS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `saved_flags` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_saved_flags` to handle errors.
     #[track_caller]
     pub fn set_saved_flags(&self, value: i32) {
         crate::schema::expect_access(self.try_set_saved_flags(value), "CScriptedSequence::m_savedFlags");
     }
 
+    /// Writes `saved_flags` with network notification, returning access errors to the caller.
     pub fn try_set_saved_flags(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SAVED_FLAGS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_savedCollisionGroup`.
+    /// Accesses engine field `CScriptedSequence::m_savedCollisionGroup` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_saved_collision_group` to handle errors.
     #[track_caller]
     pub fn saved_collision_group(&self) -> i32 {
         crate::schema::expect_access(self.try_saved_collision_group(), "CScriptedSequence::m_savedCollisionGroup")
     }
 
+    /// Reads `saved_collision_group`, returning an error for an invalid object or incompatible schema.
     pub fn try_saved_collision_group(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SAVED_COLLISION_GROUP;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `saved_collision_group` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_saved_collision_group` to handle errors.
     #[track_caller]
     pub fn set_saved_collision_group(&self, value: i32) {
         crate::schema::expect_access(self.try_set_saved_collision_group(value), "CScriptedSequence::m_savedCollisionGroup");
     }
 
+    /// Writes `saved_collision_group` with network notification, returning access errors to the caller.
     pub fn try_set_saved_collision_group(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SAVED_COLLISION_GROUP;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bInterruptable`.
+    /// Accesses engine field `CScriptedSequence::m_bInterruptable` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_interruptable` to handle errors.
     #[track_caller]
     pub fn interruptable(&self) -> bool {
         crate::schema::expect_access(self.try_interruptable(), "CScriptedSequence::m_bInterruptable")
     }
 
+    /// Reads `interruptable`, returning an error for an invalid object or incompatible schema.
     pub fn try_interruptable(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_INTERRUPTABLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `interruptable` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_interruptable` to handle errors.
     #[track_caller]
     pub fn set_interruptable(&self, value: bool) {
         crate::schema::expect_access(self.try_set_interruptable(value), "CScriptedSequence::m_bInterruptable");
     }
 
+    /// Writes `interruptable` with network notification, returning access errors to the caller.
     pub fn try_set_interruptable(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_INTERRUPTABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_sequenceStarted`.
+    /// Accesses engine field `CScriptedSequence::m_sequenceStarted` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sequence_started` to handle errors.
     #[track_caller]
     pub fn sequence_started(&self) -> bool {
         crate::schema::expect_access(self.try_sequence_started(), "CScriptedSequence::m_sequenceStarted")
     }
 
+    /// Reads `sequence_started`, returning an error for an invalid object or incompatible schema.
     pub fn try_sequence_started(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::SEQUENCE_STARTED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `sequence_started` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sequence_started` to handle errors.
     #[track_caller]
     pub fn set_sequence_started(&self, value: bool) {
         crate::schema::expect_access(self.try_set_sequence_started(value), "CScriptedSequence::m_sequenceStarted");
     }
 
+    /// Writes `sequence_started` with network notification, returning access errors to the caller.
     pub fn try_set_sequence_started(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::SEQUENCE_STARTED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bPositionRelativeToOtherEntity`.
+    /// Accesses engine field `CScriptedSequence::m_bPositionRelativeToOtherEntity` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_position_relative_to_other_entity` to handle errors.
     #[track_caller]
     pub fn position_relative_to_other_entity(&self) -> bool {
         crate::schema::expect_access(self.try_position_relative_to_other_entity(), "CScriptedSequence::m_bPositionRelativeToOtherEntity")
     }
 
+    /// Reads `position_relative_to_other_entity`, returning an error for an invalid object or incompatible schema.
     pub fn try_position_relative_to_other_entity(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_POSITION_RELATIVE_TO_OTHER_ENTITY;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `position_relative_to_other_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_position_relative_to_other_entity` to handle errors.
     #[track_caller]
     pub fn set_position_relative_to_other_entity(&self, value: bool) {
         crate::schema::expect_access(self.try_set_position_relative_to_other_entity(value), "CScriptedSequence::m_bPositionRelativeToOtherEntity");
     }
 
+    /// Writes `position_relative_to_other_entity` with network notification, returning access errors to the caller.
     pub fn try_set_position_relative_to_other_entity(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_POSITION_RELATIVE_TO_OTHER_ENTITY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_hTargetEnt`.
+    /// Accesses engine field `CScriptedSequence::m_hTargetEnt` (`CHandle< CBaseEntity >`).
     pub fn target_ent(&self) -> super::CBaseEntity {
         let field = &fields::H_TARGET_ENT;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `target_ent` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target_ent` to handle errors.
     #[track_caller]
     pub fn set_target_ent(&self, value: i32) {
         crate::schema::expect_access(self.try_set_target_ent(value), "CScriptedSequence::m_hTargetEnt");
     }
 
+    /// Writes `target_ent` with network notification, returning access errors to the caller.
     pub fn try_set_target_ent(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TARGET_ENT;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_hNextCine`.
+    /// Accesses engine field `CScriptedSequence::m_hNextCine` (`CHandle< CScriptedSequence >`).
     pub fn next_cine(&self) -> super::CScriptedSequence {
         let field = &fields::H_NEXT_CINE;
         super::CScriptedSequence::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `next_cine` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_next_cine` to handle errors.
     #[track_caller]
     pub fn set_next_cine(&self, value: i32) {
         crate::schema::expect_access(self.try_set_next_cine(value), "CScriptedSequence::m_hNextCine");
     }
 
+    /// Writes `next_cine` with network notification, returning access errors to the caller.
     pub fn try_set_next_cine(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_NEXT_CINE;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bThinking`.
+    /// Accesses engine field `CScriptedSequence::m_bThinking` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_thinking` to handle errors.
     #[track_caller]
     pub fn thinking(&self) -> bool {
         crate::schema::expect_access(self.try_thinking(), "CScriptedSequence::m_bThinking")
     }
 
+    /// Reads `thinking`, returning an error for an invalid object or incompatible schema.
     pub fn try_thinking(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_THINKING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `thinking` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_thinking` to handle errors.
     #[track_caller]
     pub fn set_thinking(&self, value: bool) {
         crate::schema::expect_access(self.try_set_thinking(value), "CScriptedSequence::m_bThinking");
     }
 
+    /// Writes `thinking` with network notification, returning access errors to the caller.
     pub fn try_set_thinking(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_THINKING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bInitiatedSelfDelete`.
+    /// Accesses engine field `CScriptedSequence::m_bInitiatedSelfDelete` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_initiated_self_delete` to handle errors.
     #[track_caller]
     pub fn initiated_self_delete(&self) -> bool {
         crate::schema::expect_access(self.try_initiated_self_delete(), "CScriptedSequence::m_bInitiatedSelfDelete")
     }
 
+    /// Reads `initiated_self_delete`, returning an error for an invalid object or incompatible schema.
     pub fn try_initiated_self_delete(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_INITIATED_SELF_DELETE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `initiated_self_delete` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_initiated_self_delete` to handle errors.
     #[track_caller]
     pub fn set_initiated_self_delete(&self, value: bool) {
         crate::schema::expect_access(self.try_set_initiated_self_delete(value), "CScriptedSequence::m_bInitiatedSelfDelete");
     }
 
+    /// Writes `initiated_self_delete` with network notification, returning access errors to the caller.
     pub fn try_set_initiated_self_delete(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_INITIATED_SELF_DELETE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bIsTeleportingDueToMoveTo`.
+    /// Accesses engine field `CScriptedSequence::m_bIsTeleportingDueToMoveTo` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_teleporting_due_to_move_to` to handle errors.
     #[track_caller]
     pub fn is_teleporting_due_to_move_to(&self) -> bool {
         crate::schema::expect_access(self.try_is_teleporting_due_to_move_to(), "CScriptedSequence::m_bIsTeleportingDueToMoveTo")
     }
 
+    /// Reads `is_teleporting_due_to_move_to`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_teleporting_due_to_move_to(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_TELEPORTING_DUE_TO_MOVE_TO;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_teleporting_due_to_move_to` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_teleporting_due_to_move_to` to handle errors.
     #[track_caller]
     pub fn set_is_teleporting_due_to_move_to(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_teleporting_due_to_move_to(value), "CScriptedSequence::m_bIsTeleportingDueToMoveTo");
     }
 
+    /// Writes `is_teleporting_due_to_move_to` with network notification, returning access errors to the caller.
     pub fn try_set_is_teleporting_due_to_move_to(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_TELEPORTING_DUE_TO_MOVE_TO;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bAllowCustomInterruptConditions`.
+    /// Accesses engine field `CScriptedSequence::m_bAllowCustomInterruptConditions` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_allow_custom_interrupt_conditions` to handle errors.
     #[track_caller]
     pub fn allow_custom_interrupt_conditions(&self) -> bool {
         crate::schema::expect_access(self.try_allow_custom_interrupt_conditions(), "CScriptedSequence::m_bAllowCustomInterruptConditions")
     }
 
+    /// Reads `allow_custom_interrupt_conditions`, returning an error for an invalid object or incompatible schema.
     pub fn try_allow_custom_interrupt_conditions(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALLOW_CUSTOM_INTERRUPT_CONDITIONS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `allow_custom_interrupt_conditions` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_allow_custom_interrupt_conditions` to handle errors.
     #[track_caller]
     pub fn set_allow_custom_interrupt_conditions(&self, value: bool) {
         crate::schema::expect_access(self.try_set_allow_custom_interrupt_conditions(value), "CScriptedSequence::m_bAllowCustomInterruptConditions");
     }
 
+    /// Writes `allow_custom_interrupt_conditions` with network notification, returning access errors to the caller.
     pub fn try_set_allow_custom_interrupt_conditions(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALLOW_CUSTOM_INTERRUPT_CONDITIONS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_hForcedTarget`.
+    /// Accesses engine field `CScriptedSequence::m_hForcedTarget` (`CHandle< CBaseAnimGraph >`).
     pub fn forced_target(&self) -> super::CBaseAnimGraph {
         let field = &fields::H_FORCED_TARGET;
         super::CBaseAnimGraph::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `forced_target` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_forced_target` to handle errors.
     #[track_caller]
     pub fn set_forced_target(&self, value: i32) {
         crate::schema::expect_access(self.try_set_forced_target(value), "CScriptedSequence::m_hForcedTarget");
     }
 
+    /// Writes `forced_target` with network notification, returning access errors to the caller.
     pub fn try_set_forced_target(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_FORCED_TARGET;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bDontCancelOtherSequences`.
+    /// Accesses engine field `CScriptedSequence::m_bDontCancelOtherSequences` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dont_cancel_other_sequences` to handle errors.
     #[track_caller]
     pub fn dont_cancel_other_sequences(&self) -> bool {
         crate::schema::expect_access(self.try_dont_cancel_other_sequences(), "CScriptedSequence::m_bDontCancelOtherSequences")
     }
 
+    /// Reads `dont_cancel_other_sequences`, returning an error for an invalid object or incompatible schema.
     pub fn try_dont_cancel_other_sequences(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DONT_CANCEL_OTHER_SEQUENCES;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `dont_cancel_other_sequences` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dont_cancel_other_sequences` to handle errors.
     #[track_caller]
     pub fn set_dont_cancel_other_sequences(&self, value: bool) {
         crate::schema::expect_access(self.try_set_dont_cancel_other_sequences(value), "CScriptedSequence::m_bDontCancelOtherSequences");
     }
 
+    /// Writes `dont_cancel_other_sequences` with network notification, returning access errors to the caller.
     pub fn try_set_dont_cancel_other_sequences(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DONT_CANCEL_OTHER_SEQUENCES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bForceSynch`.
+    /// Accesses engine field `CScriptedSequence::m_bForceSynch` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force_synch` to handle errors.
     #[track_caller]
     pub fn force_synch(&self) -> bool {
         crate::schema::expect_access(self.try_force_synch(), "CScriptedSequence::m_bForceSynch")
     }
 
+    /// Reads `force_synch`, returning an error for an invalid object or incompatible schema.
     pub fn try_force_synch(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FORCE_SYNCH;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `force_synch` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force_synch` to handle errors.
     #[track_caller]
     pub fn set_force_synch(&self, value: bool) {
         crate::schema::expect_access(self.try_set_force_synch(value), "CScriptedSequence::m_bForceSynch");
     }
 
+    /// Writes `force_synch` with network notification, returning access errors to the caller.
     pub fn try_set_force_synch(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FORCE_SYNCH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bPreventUpdateYawOnFinish`.
+    /// Accesses engine field `CScriptedSequence::m_bPreventUpdateYawOnFinish` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_prevent_update_yaw_on_finish` to handle errors.
     #[track_caller]
     pub fn prevent_update_yaw_on_finish(&self) -> bool {
         crate::schema::expect_access(self.try_prevent_update_yaw_on_finish(), "CScriptedSequence::m_bPreventUpdateYawOnFinish")
     }
 
+    /// Reads `prevent_update_yaw_on_finish`, returning an error for an invalid object or incompatible schema.
     pub fn try_prevent_update_yaw_on_finish(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PREVENT_UPDATE_YAW_ON_FINISH;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `prevent_update_yaw_on_finish` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_prevent_update_yaw_on_finish` to handle errors.
     #[track_caller]
     pub fn set_prevent_update_yaw_on_finish(&self, value: bool) {
         crate::schema::expect_access(self.try_set_prevent_update_yaw_on_finish(value), "CScriptedSequence::m_bPreventUpdateYawOnFinish");
     }
 
+    /// Writes `prevent_update_yaw_on_finish` with network notification, returning access errors to the caller.
     pub fn try_set_prevent_update_yaw_on_finish(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PREVENT_UPDATE_YAW_ON_FINISH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bEnsureOnNavmeshOnFinish`.
+    /// Accesses engine field `CScriptedSequence::m_bEnsureOnNavmeshOnFinish` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ensure_on_navmesh_on_finish` to handle errors.
     #[track_caller]
     pub fn ensure_on_navmesh_on_finish(&self) -> bool {
         crate::schema::expect_access(self.try_ensure_on_navmesh_on_finish(), "CScriptedSequence::m_bEnsureOnNavmeshOnFinish")
     }
 
+    /// Reads `ensure_on_navmesh_on_finish`, returning an error for an invalid object or incompatible schema.
     pub fn try_ensure_on_navmesh_on_finish(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENSURE_ON_NAVMESH_ON_FINISH;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `ensure_on_navmesh_on_finish` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ensure_on_navmesh_on_finish` to handle errors.
     #[track_caller]
     pub fn set_ensure_on_navmesh_on_finish(&self, value: bool) {
         crate::schema::expect_access(self.try_set_ensure_on_navmesh_on_finish(value), "CScriptedSequence::m_bEnsureOnNavmeshOnFinish");
     }
 
+    /// Writes `ensure_on_navmesh_on_finish` with network notification, returning access errors to the caller.
     pub fn try_set_ensure_on_navmesh_on_finish(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENSURE_ON_NAVMESH_ON_FINISH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_onDeathBehavior`.
+    /// Accesses engine field `CScriptedSequence::m_onDeathBehavior` (`ScriptedOnDeath_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_on_death_behavior` to handle errors.
     #[track_caller]
     pub fn on_death_behavior(&self) -> crate::schema::enums::ScriptedOnDeath_t {
         crate::schema::expect_access(self.try_on_death_behavior(), "CScriptedSequence::m_onDeathBehavior")
     }
 
+    /// Reads `on_death_behavior`, returning an error for an invalid object or incompatible schema.
     pub fn try_on_death_behavior(&self) -> Result<crate::schema::enums::ScriptedOnDeath_t, crate::ApiError> {
         let field = &fields::ON_DEATH_BEHAVIOR;
         <crate::schema::enums::ScriptedOnDeath_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `on_death_behavior` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_on_death_behavior` to handle errors.
     #[track_caller]
     pub fn set_on_death_behavior(&self, value: crate::schema::enums::ScriptedOnDeath_t) {
         crate::schema::expect_access(self.try_set_on_death_behavior(value), "CScriptedSequence::m_onDeathBehavior");
     }
 
+    /// Writes `on_death_behavior` with network notification, returning access errors to the caller.
     pub fn try_set_on_death_behavior(&self, value: crate::schema::enums::ScriptedOnDeath_t) -> Result<(), crate::ApiError> {
         let field = &fields::ON_DEATH_BEHAVIOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CScriptedSequence::m_ConflictResponse`.
+    /// Accesses engine field `CScriptedSequence::m_ConflictResponse` (`ScriptedConflictResponse_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_conflict_response` to handle errors.
     #[track_caller]
     pub fn conflict_response(&self) -> crate::schema::enums::ScriptedConflictResponse_t {
         crate::schema::expect_access(self.try_conflict_response(), "CScriptedSequence::m_ConflictResponse")
     }
 
+    /// Reads `conflict_response`, returning an error for an invalid object or incompatible schema.
     pub fn try_conflict_response(&self) -> Result<crate::schema::enums::ScriptedConflictResponse_t, crate::ApiError> {
         let field = &fields::CONFLICT_RESPONSE;
         <crate::schema::enums::ScriptedConflictResponse_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `conflict_response` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_conflict_response` to handle errors.
     #[track_caller]
     pub fn set_conflict_response(&self, value: crate::schema::enums::ScriptedConflictResponse_t) {
         crate::schema::expect_access(self.try_set_conflict_response(value), "CScriptedSequence::m_ConflictResponse");
     }
 
+    /// Writes `conflict_response` with network notification, returning access errors to the caller.
     pub fn try_set_conflict_response(&self, value: crate::schema::enums::ScriptedConflictResponse_t) -> Result<(), crate::ApiError> {
         let field = &fields::CONFLICT_RESPONSE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CScriptedSequence::m_OnBeginSequence`.
+    /// Accesses engine field `CScriptedSequence::m_OnBeginSequence` (`CEntityIOOutput`).
     pub fn on_begin_sequence(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_BEGIN_SEQUENCE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CScriptedSequence::m_OnActionStartOrLoop`.
+    /// Accesses engine field `CScriptedSequence::m_OnActionStartOrLoop` (`CEntityIOOutput`).
     pub fn on_action_start_or_loop(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_ACTION_START_OR_LOOP;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CScriptedSequence::m_OnEndSequence`.
+    /// Accesses engine field `CScriptedSequence::m_OnEndSequence` (`CEntityIOOutput`).
     pub fn on_end_sequence(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_END_SEQUENCE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CScriptedSequence::m_OnPostIdleEndSequence`.
+    /// Accesses engine field `CScriptedSequence::m_OnPostIdleEndSequence` (`CEntityIOOutput`).
     pub fn on_post_idle_end_sequence(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_POST_IDLE_END_SEQUENCE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CScriptedSequence::m_OnCancelSequence`.
+    /// Accesses engine field `CScriptedSequence::m_OnCancelSequence` (`CEntityIOOutput`).
     pub fn on_cancel_sequence(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_CANCEL_SEQUENCE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CScriptedSequence::m_OnCancelFailedSequence`.
+    /// Accesses engine field `CScriptedSequence::m_OnCancelFailedSequence` (`CEntityIOOutput`).
     pub fn on_cancel_failed_sequence(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_CANCEL_FAILED_SEQUENCE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CScriptedSequence::m_OnScriptEvent`.
+    /// Accesses engine field `CScriptedSequence::m_OnScriptEvent` (`CEntityIOOutput[8]`).
     pub fn on_script_event(&self) -> crate::schema::SchemaArray<crate::schema::wrappers::CEntityIOOutput> {
         let field = &fields::ON_SCRIPT_EVENT;
         <crate::schema::SchemaArray<crate::schema::wrappers::CEntityIOOutput>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CScriptedSequence::m_matOtherToMain`.
+    /// Accesses engine field `CScriptedSequence::m_matOtherToMain` (`CTransform`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_mat_other_to_main` to handle errors.
     #[track_caller]
     pub fn mat_other_to_main(&self) -> crate::schema::Transform {
         crate::schema::expect_access(self.try_mat_other_to_main(), "CScriptedSequence::m_matOtherToMain")
     }
 
+    /// Reads `mat_other_to_main`, returning an error for an invalid object or incompatible schema.
     pub fn try_mat_other_to_main(&self) -> Result<crate::schema::Transform, crate::ApiError> {
         let field = &fields::MAT_OTHER_TO_MAIN;
         <crate::schema::Transform as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `mat_other_to_main` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_mat_other_to_main` to handle errors.
     #[track_caller]
     pub fn set_mat_other_to_main(&self, value: crate::schema::Transform) {
         crate::schema::expect_access(self.try_set_mat_other_to_main(value), "CScriptedSequence::m_matOtherToMain");
     }
 
+    /// Writes `mat_other_to_main` with network notification, returning access errors to the caller.
     pub fn try_set_mat_other_to_main(&self, value: crate::schema::Transform) -> Result<(), crate::ApiError> {
         let field = &fields::MAT_OTHER_TO_MAIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CScriptedSequence::m_hInteractionMainEntity`.
+    /// Accesses engine field `CScriptedSequence::m_hInteractionMainEntity` (`CHandle< CBaseEntity >`).
     pub fn interaction_main_entity(&self) -> super::CBaseEntity {
         let field = &fields::H_INTERACTION_MAIN_ENTITY;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `interaction_main_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_interaction_main_entity` to handle errors.
     #[track_caller]
     pub fn set_interaction_main_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_interaction_main_entity(value), "CScriptedSequence::m_hInteractionMainEntity");
     }
 
+    /// Writes `interaction_main_entity` with network notification, returning access errors to the caller.
     pub fn try_set_interaction_main_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_INTERACTION_MAIN_ENTITY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_iPlayerDeathBehavior`.
+    /// Accesses engine field `CScriptedSequence::m_iPlayerDeathBehavior` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_player_death_behavior` to handle errors.
     #[track_caller]
     pub fn player_death_behavior(&self) -> i32 {
         crate::schema::expect_access(self.try_player_death_behavior(), "CScriptedSequence::m_iPlayerDeathBehavior")
     }
 
+    /// Reads `player_death_behavior`, returning an error for an invalid object or incompatible schema.
     pub fn try_player_death_behavior(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_PLAYER_DEATH_BEHAVIOR;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `player_death_behavior` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_player_death_behavior` to handle errors.
     #[track_caller]
     pub fn set_player_death_behavior(&self, value: i32) {
         crate::schema::expect_access(self.try_set_player_death_behavior(value), "CScriptedSequence::m_iPlayerDeathBehavior");
     }
 
+    /// Writes `player_death_behavior` with network notification, returning access errors to the caller.
     pub fn try_set_player_death_behavior(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_PLAYER_DEATH_BEHAVIOR;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CScriptedSequence::m_bSkipFadeIn`.
+    /// Accesses engine field `CScriptedSequence::m_bSkipFadeIn` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_skip_fade_in` to handle errors.
     #[track_caller]
     pub fn skip_fade_in(&self) -> bool {
         crate::schema::expect_access(self.try_skip_fade_in(), "CScriptedSequence::m_bSkipFadeIn")
     }
 
+    /// Reads `skip_fade_in`, returning an error for an invalid object or incompatible schema.
     pub fn try_skip_fade_in(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SKIP_FADE_IN;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `skip_fade_in` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_skip_fade_in` to handle errors.
     #[track_caller]
     pub fn set_skip_fade_in(&self, value: bool) {
         crate::schema::expect_access(self.try_set_skip_fade_in(value), "CScriptedSequence::m_bSkipFadeIn");
     }
 
+    /// Writes `skip_fade_in` with network notification, returning access errors to the caller.
     pub fn try_set_skip_fade_in(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SKIP_FADE_IN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

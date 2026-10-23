@@ -2,6 +2,29 @@
 use super::super::classes::CItemDogtags as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CItemDogtags`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CItem`](crate::schema::wrappers::CItem). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CItemDogtags)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_OwningPlayer` | `CHandle< CCSPlayerPawn >` | [`owning_player()`](Self::owning_player) → `wrappers::CCSPlayerPawn` | [`set_owning_player(i32)`](Self::set_owning_player) (full handle) |
+/// | `m_KillingPlayer` | `CHandle< CCSPlayerPawn >` | [`killing_player()`](Self::killing_player) → `wrappers::CCSPlayerPawn` | [`set_killing_player(i32)`](Self::set_killing_player) (full handle) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CItemDogtags(pub(crate) super::CItem);
 
@@ -15,55 +38,68 @@ impl CItemDogtags {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CItemDogtags")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CItemDogtags::m_OwningPlayer`.
+    /// Accesses engine field `CItemDogtags::m_OwningPlayer` (`CHandle< CCSPlayerPawn >`).
     pub fn owning_player(&self) -> super::CCSPlayerPawn {
         let field = &fields::OWNING_PLAYER;
         super::CCSPlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `owning_player` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_owning_player` to handle errors.
     #[track_caller]
     pub fn set_owning_player(&self, value: i32) {
         crate::schema::expect_access(self.try_set_owning_player(value), "CItemDogtags::m_OwningPlayer");
     }
 
+    /// Writes `owning_player` with network notification, returning access errors to the caller.
     pub fn try_set_owning_player(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::OWNING_PLAYER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CItemDogtags::m_KillingPlayer`.
+    /// Accesses engine field `CItemDogtags::m_KillingPlayer` (`CHandle< CCSPlayerPawn >`).
     pub fn killing_player(&self) -> super::CCSPlayerPawn {
         let field = &fields::KILLING_PLAYER;
         super::CCSPlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `killing_player` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_killing_player` to handle errors.
     #[track_caller]
     pub fn set_killing_player(&self, value: i32) {
         crate::schema::expect_access(self.try_set_killing_player(value), "CItemDogtags::m_KillingPlayer");
     }
 
+    /// Writes `killing_player` with network notification, returning access errors to the caller.
     pub fn try_set_killing_player(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::KILLING_PLAYER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CItem` base class.
     pub fn parent(&self) -> super::CItem {
         self.0.clone()
     }

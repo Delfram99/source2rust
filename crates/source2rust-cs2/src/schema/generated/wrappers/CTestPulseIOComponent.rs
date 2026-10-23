@@ -2,6 +2,24 @@
 use super::super::classes::CTestPulseIOComponent as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CTestPulseIOComponent`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CTestPulseIOComponent)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_ComponentData` | `CUtlString` | [`component_data()`](Self::component_data) → `String` | [`set_component_data()`](Self::set_component_data) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CTestPulseIOComponent(pub(crate) SchemaObject);
 
@@ -15,34 +33,44 @@ impl CTestPulseIOComponent {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CTestPulseIOComponent")
     }
 
-    /// `CTestPulseIOComponent::m_ComponentData`.
+    /// Accesses engine field `CTestPulseIOComponent::m_ComponentData` (`CUtlString`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_component_data` to handle errors.
     #[track_caller]
     pub fn component_data(&self) -> String {
         crate::schema::expect_access(self.try_component_data(), "CTestPulseIOComponent::m_ComponentData")
     }
 
+    /// Reads `component_data`, returning an error for an invalid object or incompatible schema.
     pub fn try_component_data(&self) -> Result<String, crate::ApiError> {
         let field = &fields::COMPONENT_DATA;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `component_data` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_component_data` to handle errors.
     #[track_caller]
     pub fn set_component_data(&self, value: &str) {
         crate::schema::expect_access(self.try_set_component_data(value), "CTestPulseIOComponent::m_ComponentData");
     }
 
+    /// Writes `component_data` with network notification, returning access errors to the caller.
     pub fn try_set_component_data(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::COMPONENT_DATA;
         self.object().follow(field.class, field.field).write_string(value, true)

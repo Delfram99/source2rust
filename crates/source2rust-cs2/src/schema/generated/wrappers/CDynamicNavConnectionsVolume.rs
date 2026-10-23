@@ -2,6 +2,34 @@
 use super::super::classes::CDynamicNavConnectionsVolume as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CDynamicNavConnectionsVolume`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CTriggerMultiple`](crate::schema::wrappers::CTriggerMultiple). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CDynamicNavConnectionsVolume)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iszConnectionTarget` | `CUtlSymbolLarge` | [`connection_target()`](Self::connection_target) → `String` | [`set_connection_target()`](Self::set_connection_target) |
+/// | `m_vecConnections` | `CUtlVector< DynamicVolumeDef_t >` | [`connections()`](Self::connections) → `SchemaVector<wrappers::DynamicVolumeDef_t>` | Through supported collection operations |
+/// | `m_sTransitionType` | `CGlobalSymbol` | [`s_transition_type()`](Self::s_transition_type) → `String` | [`set_s_transition_type()`](Self::set_s_transition_type) |
+/// | `m_bConnectionsEnabled` | `bool` | [`connections_enabled()`](Self::connections_enabled) → `bool` | [`set_connections_enabled()`](Self::set_connections_enabled) |
+/// | `m_flTargetAreaSearchRadius` | `float32` | [`target_area_search_radius()`](Self::target_area_search_radius) → `f32` | [`set_target_area_search_radius()`](Self::set_target_area_search_radius) |
+/// | `m_flUpdateDistance` | `float32` | [`update_distance()`](Self::update_distance) → `f32` | [`set_update_distance()`](Self::set_update_distance) |
+/// | `m_flMaxConnectionDistance` | `float32` | [`max_connection_distance()`](Self::max_connection_distance) → `f32` | [`set_max_connection_distance()`](Self::set_max_connection_distance) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CDynamicNavConnectionsVolume(pub(crate) super::CTriggerMultiple);
 
@@ -15,155 +43,202 @@ impl CDynamicNavConnectionsVolume {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CDynamicNavConnectionsVolume")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CDynamicNavConnectionsVolume::m_iszConnectionTarget`.
+    /// Accesses engine field `CDynamicNavConnectionsVolume::m_iszConnectionTarget` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_connection_target` to handle errors.
     #[track_caller]
     pub fn connection_target(&self) -> String {
         crate::schema::expect_access(self.try_connection_target(), "CDynamicNavConnectionsVolume::m_iszConnectionTarget")
     }
 
+    /// Reads `connection_target`, returning an error for an invalid object or incompatible schema.
     pub fn try_connection_target(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_CONNECTION_TARGET;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `connection_target` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_connection_target` to handle errors.
     #[track_caller]
     pub fn set_connection_target(&self, value: &str) {
         crate::schema::expect_access(self.try_set_connection_target(value), "CDynamicNavConnectionsVolume::m_iszConnectionTarget");
     }
 
+    /// Writes `connection_target` with network notification, returning access errors to the caller.
     pub fn try_set_connection_target(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_CONNECTION_TARGET;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CDynamicNavConnectionsVolume::m_vecConnections`.
+    /// Accesses engine field `CDynamicNavConnectionsVolume::m_vecConnections` (`CUtlVector< DynamicVolumeDef_t >`).
     pub fn connections(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::DynamicVolumeDef_t> {
         let field = &fields::VEC_CONNECTIONS;
         <crate::schema::SchemaVector<crate::schema::wrappers::DynamicVolumeDef_t>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CDynamicNavConnectionsVolume::m_sTransitionType`.
+    /// Accesses engine field `CDynamicNavConnectionsVolume::m_sTransitionType` (`CGlobalSymbol`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_transition_type` to handle errors.
     #[track_caller]
     pub fn s_transition_type(&self) -> String {
         crate::schema::expect_access(self.try_s_transition_type(), "CDynamicNavConnectionsVolume::m_sTransitionType")
     }
 
+    /// Reads `s_transition_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_transition_type(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_TRANSITION_TYPE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_transition_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_transition_type` to handle errors.
     #[track_caller]
     pub fn set_s_transition_type(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_transition_type(value), "CDynamicNavConnectionsVolume::m_sTransitionType");
     }
 
+    /// Writes `s_transition_type` with network notification, returning access errors to the caller.
     pub fn try_set_s_transition_type(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_TRANSITION_TYPE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CDynamicNavConnectionsVolume::m_bConnectionsEnabled`.
+    /// Accesses engine field `CDynamicNavConnectionsVolume::m_bConnectionsEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_connections_enabled` to handle errors.
     #[track_caller]
     pub fn connections_enabled(&self) -> bool {
         crate::schema::expect_access(self.try_connections_enabled(), "CDynamicNavConnectionsVolume::m_bConnectionsEnabled")
     }
 
+    /// Reads `connections_enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_connections_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CONNECTIONS_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `connections_enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_connections_enabled` to handle errors.
     #[track_caller]
     pub fn set_connections_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_connections_enabled(value), "CDynamicNavConnectionsVolume::m_bConnectionsEnabled");
     }
 
+    /// Writes `connections_enabled` with network notification, returning access errors to the caller.
     pub fn try_set_connections_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CONNECTIONS_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CDynamicNavConnectionsVolume::m_flTargetAreaSearchRadius`.
+    /// Accesses engine field `CDynamicNavConnectionsVolume::m_flTargetAreaSearchRadius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_target_area_search_radius` to handle errors.
     #[track_caller]
     pub fn target_area_search_radius(&self) -> f32 {
         crate::schema::expect_access(self.try_target_area_search_radius(), "CDynamicNavConnectionsVolume::m_flTargetAreaSearchRadius")
     }
 
+    /// Reads `target_area_search_radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_target_area_search_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TARGET_AREA_SEARCH_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `target_area_search_radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target_area_search_radius` to handle errors.
     #[track_caller]
     pub fn set_target_area_search_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_target_area_search_radius(value), "CDynamicNavConnectionsVolume::m_flTargetAreaSearchRadius");
     }
 
+    /// Writes `target_area_search_radius` with network notification, returning access errors to the caller.
     pub fn try_set_target_area_search_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TARGET_AREA_SEARCH_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CDynamicNavConnectionsVolume::m_flUpdateDistance`.
+    /// Accesses engine field `CDynamicNavConnectionsVolume::m_flUpdateDistance` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_update_distance` to handle errors.
     #[track_caller]
     pub fn update_distance(&self) -> f32 {
         crate::schema::expect_access(self.try_update_distance(), "CDynamicNavConnectionsVolume::m_flUpdateDistance")
     }
 
+    /// Reads `update_distance`, returning an error for an invalid object or incompatible schema.
     pub fn try_update_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_UPDATE_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `update_distance` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_update_distance` to handle errors.
     #[track_caller]
     pub fn set_update_distance(&self, value: f32) {
         crate::schema::expect_access(self.try_set_update_distance(value), "CDynamicNavConnectionsVolume::m_flUpdateDistance");
     }
 
+    /// Writes `update_distance` with network notification, returning access errors to the caller.
     pub fn try_set_update_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_UPDATE_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CDynamicNavConnectionsVolume::m_flMaxConnectionDistance`.
+    /// Accesses engine field `CDynamicNavConnectionsVolume::m_flMaxConnectionDistance` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_connection_distance` to handle errors.
     #[track_caller]
     pub fn max_connection_distance(&self) -> f32 {
         crate::schema::expect_access(self.try_max_connection_distance(), "CDynamicNavConnectionsVolume::m_flMaxConnectionDistance")
     }
 
+    /// Reads `max_connection_distance`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_connection_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_CONNECTION_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `max_connection_distance` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_connection_distance` to handle errors.
     #[track_caller]
     pub fn set_max_connection_distance(&self, value: f32) {
         crate::schema::expect_access(self.try_set_max_connection_distance(value), "CDynamicNavConnectionsVolume::m_flMaxConnectionDistance");
     }
 
+    /// Writes `max_connection_distance` with network notification, returning access errors to the caller.
     pub fn try_set_max_connection_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_CONNECTION_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CTriggerMultiple` base class.
     pub fn parent(&self) -> super::CTriggerMultiple {
         self.0.clone()
     }

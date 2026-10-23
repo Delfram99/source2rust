@@ -2,6 +2,39 @@
 use super::super::classes::CInfoOffscreenPanoramaTexture as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CInfoOffscreenPanoramaTexture`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPointEntity`](crate::schema::wrappers::CPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CInfoOffscreenPanoramaTexture)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bDisabled` | `bool` | [`disabled()`](Self::disabled) → `bool` | [`set_disabled()`](Self::set_disabled) |
+/// | `m_bEnableMipGen` | `bool` | [`enable_mip_gen()`](Self::enable_mip_gen) → `bool` | [`set_enable_mip_gen()`](Self::set_enable_mip_gen) |
+/// | `m_nResolutionX` | `int32` | [`resolution_x()`](Self::resolution_x) → `i32` | [`set_resolution_x()`](Self::set_resolution_x) |
+/// | `m_nResolutionY` | `int32` | [`resolution_y()`](Self::resolution_y) → `i32` | [`set_resolution_y()`](Self::set_resolution_y) |
+/// | `m_szPanelType` | `CUtlSymbolLarge` | [`panel_type()`](Self::panel_type) → `String` | [`set_panel_type()`](Self::set_panel_type) |
+/// | `m_szLayoutFileName` | `CUtlSymbolLarge` | [`layout_file_name()`](Self::layout_file_name) → `String` | [`set_layout_file_name()`](Self::set_layout_file_name) |
+/// | `m_RenderAttrName` | `CUtlSymbolLarge` | [`render_attr_name()`](Self::render_attr_name) → `String` | [`set_render_attr_name()`](Self::set_render_attr_name) |
+/// | `m_TargetEntities` | `CNetworkUtlVectorBase< CHandle< CBaseModelEntity > >` | [`target_entities()`](Self::target_entities) → `SchemaVector<EntityHandle<wrappers::CBaseModelEntity>>` | Through supported collection operations |
+/// | `m_nTargetChangeCount` | `int32` | [`target_change_count()`](Self::target_change_count) → `i32` | [`set_target_change_count()`](Self::set_target_change_count) |
+/// | `m_vecCSSClasses` | `CNetworkUtlVectorBase< CUtlSymbolLarge >` | [`css_classes()`](Self::css_classes) → `SchemaVector<String>` | Through supported collection operations |
+/// | `m_szTargetsName` | `CUtlSymbolLarge` | [`targets_name()`](Self::targets_name) → `String` | [`set_targets_name()`](Self::set_targets_name) |
+/// | `m_AdditionalTargetEntities` | `CUtlVector< CHandle< CBaseModelEntity > >` | [`additional_target_entities()`](Self::additional_target_entities) → `SchemaVector<EntityHandle<wrappers::CBaseModelEntity>>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CInfoOffscreenPanoramaTexture(pub(crate) super::CPointEntity);
 
@@ -15,230 +48,298 @@ impl CInfoOffscreenPanoramaTexture {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CInfoOffscreenPanoramaTexture")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CInfoOffscreenPanoramaTexture::m_bDisabled`.
+    /// Accesses engine field `CInfoOffscreenPanoramaTexture::m_bDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disabled` to handle errors.
     #[track_caller]
     pub fn disabled(&self) -> bool {
         crate::schema::expect_access(self.try_disabled(), "CInfoOffscreenPanoramaTexture::m_bDisabled")
     }
 
+    /// Reads `disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disabled` to handle errors.
     #[track_caller]
     pub fn set_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_disabled(value), "CInfoOffscreenPanoramaTexture::m_bDisabled");
     }
 
+    /// Writes `disabled` with network notification, returning access errors to the caller.
     pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CInfoOffscreenPanoramaTexture::m_bEnableMipGen`.
+    /// Accesses engine field `CInfoOffscreenPanoramaTexture::m_bEnableMipGen` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enable_mip_gen` to handle errors.
     #[track_caller]
     pub fn enable_mip_gen(&self) -> bool {
         crate::schema::expect_access(self.try_enable_mip_gen(), "CInfoOffscreenPanoramaTexture::m_bEnableMipGen")
     }
 
+    /// Reads `enable_mip_gen`, returning an error for an invalid object or incompatible schema.
     pub fn try_enable_mip_gen(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLE_MIP_GEN;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enable_mip_gen` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enable_mip_gen` to handle errors.
     #[track_caller]
     pub fn set_enable_mip_gen(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enable_mip_gen(value), "CInfoOffscreenPanoramaTexture::m_bEnableMipGen");
     }
 
+    /// Writes `enable_mip_gen` with network notification, returning access errors to the caller.
     pub fn try_set_enable_mip_gen(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLE_MIP_GEN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CInfoOffscreenPanoramaTexture::m_nResolutionX`.
+    /// Accesses engine field `CInfoOffscreenPanoramaTexture::m_nResolutionX` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_resolution_x` to handle errors.
     #[track_caller]
     pub fn resolution_x(&self) -> i32 {
         crate::schema::expect_access(self.try_resolution_x(), "CInfoOffscreenPanoramaTexture::m_nResolutionX")
     }
 
+    /// Reads `resolution_x`, returning an error for an invalid object or incompatible schema.
     pub fn try_resolution_x(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_RESOLUTION_X;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `resolution_x` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_resolution_x` to handle errors.
     #[track_caller]
     pub fn set_resolution_x(&self, value: i32) {
         crate::schema::expect_access(self.try_set_resolution_x(value), "CInfoOffscreenPanoramaTexture::m_nResolutionX");
     }
 
+    /// Writes `resolution_x` with network notification, returning access errors to the caller.
     pub fn try_set_resolution_x(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_RESOLUTION_X;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CInfoOffscreenPanoramaTexture::m_nResolutionY`.
+    /// Accesses engine field `CInfoOffscreenPanoramaTexture::m_nResolutionY` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_resolution_y` to handle errors.
     #[track_caller]
     pub fn resolution_y(&self) -> i32 {
         crate::schema::expect_access(self.try_resolution_y(), "CInfoOffscreenPanoramaTexture::m_nResolutionY")
     }
 
+    /// Reads `resolution_y`, returning an error for an invalid object or incompatible schema.
     pub fn try_resolution_y(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_RESOLUTION_Y;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `resolution_y` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_resolution_y` to handle errors.
     #[track_caller]
     pub fn set_resolution_y(&self, value: i32) {
         crate::schema::expect_access(self.try_set_resolution_y(value), "CInfoOffscreenPanoramaTexture::m_nResolutionY");
     }
 
+    /// Writes `resolution_y` with network notification, returning access errors to the caller.
     pub fn try_set_resolution_y(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_RESOLUTION_Y;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CInfoOffscreenPanoramaTexture::m_szPanelType`.
+    /// Accesses engine field `CInfoOffscreenPanoramaTexture::m_szPanelType` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_panel_type` to handle errors.
     #[track_caller]
     pub fn panel_type(&self) -> String {
         crate::schema::expect_access(self.try_panel_type(), "CInfoOffscreenPanoramaTexture::m_szPanelType")
     }
 
+    /// Reads `panel_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_panel_type(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_PANEL_TYPE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `panel_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_panel_type` to handle errors.
     #[track_caller]
     pub fn set_panel_type(&self, value: &str) {
         crate::schema::expect_access(self.try_set_panel_type(value), "CInfoOffscreenPanoramaTexture::m_szPanelType");
     }
 
+    /// Writes `panel_type` with network notification, returning access errors to the caller.
     pub fn try_set_panel_type(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_PANEL_TYPE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CInfoOffscreenPanoramaTexture::m_szLayoutFileName`.
+    /// Accesses engine field `CInfoOffscreenPanoramaTexture::m_szLayoutFileName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_layout_file_name` to handle errors.
     #[track_caller]
     pub fn layout_file_name(&self) -> String {
         crate::schema::expect_access(self.try_layout_file_name(), "CInfoOffscreenPanoramaTexture::m_szLayoutFileName")
     }
 
+    /// Reads `layout_file_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_layout_file_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_LAYOUT_FILE_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `layout_file_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_layout_file_name` to handle errors.
     #[track_caller]
     pub fn set_layout_file_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_layout_file_name(value), "CInfoOffscreenPanoramaTexture::m_szLayoutFileName");
     }
 
+    /// Writes `layout_file_name` with network notification, returning access errors to the caller.
     pub fn try_set_layout_file_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_LAYOUT_FILE_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CInfoOffscreenPanoramaTexture::m_RenderAttrName`.
+    /// Accesses engine field `CInfoOffscreenPanoramaTexture::m_RenderAttrName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_render_attr_name` to handle errors.
     #[track_caller]
     pub fn render_attr_name(&self) -> String {
         crate::schema::expect_access(self.try_render_attr_name(), "CInfoOffscreenPanoramaTexture::m_RenderAttrName")
     }
 
+    /// Reads `render_attr_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_render_attr_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::RENDER_ATTR_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `render_attr_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_render_attr_name` to handle errors.
     #[track_caller]
     pub fn set_render_attr_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_render_attr_name(value), "CInfoOffscreenPanoramaTexture::m_RenderAttrName");
     }
 
+    /// Writes `render_attr_name` with network notification, returning access errors to the caller.
     pub fn try_set_render_attr_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::RENDER_ATTR_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CInfoOffscreenPanoramaTexture::m_TargetEntities`.
+    /// Accesses engine field `CInfoOffscreenPanoramaTexture::m_TargetEntities` (`CNetworkUtlVectorBase< CHandle< CBaseModelEntity > >`).
     pub fn target_entities(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBaseModelEntity>> {
         let field = &fields::TARGET_ENTITIES;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBaseModelEntity>>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CInfoOffscreenPanoramaTexture::m_nTargetChangeCount`.
+    /// Accesses engine field `CInfoOffscreenPanoramaTexture::m_nTargetChangeCount` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_target_change_count` to handle errors.
     #[track_caller]
     pub fn target_change_count(&self) -> i32 {
         crate::schema::expect_access(self.try_target_change_count(), "CInfoOffscreenPanoramaTexture::m_nTargetChangeCount")
     }
 
+    /// Reads `target_change_count`, returning an error for an invalid object or incompatible schema.
     pub fn try_target_change_count(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TARGET_CHANGE_COUNT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `target_change_count` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target_change_count` to handle errors.
     #[track_caller]
     pub fn set_target_change_count(&self, value: i32) {
         crate::schema::expect_access(self.try_set_target_change_count(value), "CInfoOffscreenPanoramaTexture::m_nTargetChangeCount");
     }
 
+    /// Writes `target_change_count` with network notification, returning access errors to the caller.
     pub fn try_set_target_change_count(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TARGET_CHANGE_COUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CInfoOffscreenPanoramaTexture::m_vecCSSClasses`.
+    /// Accesses engine field `CInfoOffscreenPanoramaTexture::m_vecCSSClasses` (`CNetworkUtlVectorBase< CUtlSymbolLarge >`).
     pub fn css_classes(&self) -> crate::schema::SchemaVector<String> {
         let field = &fields::VEC_CSS_CLASSES;
         <crate::schema::SchemaVector<String>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CInfoOffscreenPanoramaTexture::m_szTargetsName`.
+    /// Accesses engine field `CInfoOffscreenPanoramaTexture::m_szTargetsName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_targets_name` to handle errors.
     #[track_caller]
     pub fn targets_name(&self) -> String {
         crate::schema::expect_access(self.try_targets_name(), "CInfoOffscreenPanoramaTexture::m_szTargetsName")
     }
 
+    /// Reads `targets_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_targets_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_TARGETS_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `targets_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_targets_name` to handle errors.
     #[track_caller]
     pub fn set_targets_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_targets_name(value), "CInfoOffscreenPanoramaTexture::m_szTargetsName");
     }
 
+    /// Writes `targets_name` with network notification, returning access errors to the caller.
     pub fn try_set_targets_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_TARGETS_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CInfoOffscreenPanoramaTexture::m_AdditionalTargetEntities`.
+    /// Accesses engine field `CInfoOffscreenPanoramaTexture::m_AdditionalTargetEntities` (`CUtlVector< CHandle< CBaseModelEntity > >`).
     pub fn additional_target_entities(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBaseModelEntity>> {
         let field = &fields::ADDITIONAL_TARGET_ENTITIES;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBaseModelEntity>>>::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CPointEntity` base class.
     pub fn parent(&self) -> super::CPointEntity {
         self.0.clone()
     }

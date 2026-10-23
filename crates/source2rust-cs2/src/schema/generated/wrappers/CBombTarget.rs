@@ -2,6 +2,36 @@
 use super::super::classes::CBombTarget as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CBombTarget`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseTrigger`](crate::schema::wrappers::CBaseTrigger). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CBombTarget)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_OnBombExplode` | `CEntityIOOutput` | [`on_bomb_explode()`](Self::on_bomb_explode) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnBombPlanted` | `CEntityIOOutput` | [`on_bomb_planted()`](Self::on_bomb_planted) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnBombDefused` | `CEntityIOOutput` | [`on_bomb_defused()`](Self::on_bomb_defused) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_bIsBombSiteB` | `bool` | [`is_bomb_site_b()`](Self::is_bomb_site_b) → `bool` | [`set_is_bomb_site_b()`](Self::set_is_bomb_site_b) |
+/// | `m_bIsHeistBombTarget` | `bool` | [`is_heist_bomb_target()`](Self::is_heist_bomb_target) → `bool` | [`set_is_heist_bomb_target()`](Self::set_is_heist_bomb_target) |
+/// | `m_bBombPlantedHere` | `bool` | [`bomb_planted_here()`](Self::bomb_planted_here) → `bool` | [`set_bomb_planted_here()`](Self::set_bomb_planted_here) |
+/// | `m_szMountTarget` | `CUtlSymbolLarge` | [`mount_target()`](Self::mount_target) → `String` | [`set_mount_target()`](Self::set_mount_target) |
+/// | `m_hInstructorHint` | `CHandle< CBaseEntity >` | [`instructor_hint()`](Self::instructor_hint) → `wrappers::CBaseEntity` | [`set_instructor_hint(i32)`](Self::set_instructor_hint) (full handle) |
+/// | `m_nBombSiteDesignation` | `int32` | [`bomb_site_designation()`](Self::bomb_site_designation) → `i32` | [`set_bomb_site_designation()`](Self::set_bomb_site_designation) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CBombTarget(pub(crate) super::CBaseTrigger);
 
@@ -15,162 +45,206 @@ impl CBombTarget {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CBombTarget")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CBombTarget::m_OnBombExplode`.
+    /// Accesses engine field `CBombTarget::m_OnBombExplode` (`CEntityIOOutput`).
     pub fn on_bomb_explode(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_BOMB_EXPLODE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBombTarget::m_OnBombPlanted`.
+    /// Accesses engine field `CBombTarget::m_OnBombPlanted` (`CEntityIOOutput`).
     pub fn on_bomb_planted(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_BOMB_PLANTED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBombTarget::m_OnBombDefused`.
+    /// Accesses engine field `CBombTarget::m_OnBombDefused` (`CEntityIOOutput`).
     pub fn on_bomb_defused(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_BOMB_DEFUSED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBombTarget::m_bIsBombSiteB`.
+    /// Accesses engine field `CBombTarget::m_bIsBombSiteB` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_bomb_site_b` to handle errors.
     #[track_caller]
     pub fn is_bomb_site_b(&self) -> bool {
         crate::schema::expect_access(self.try_is_bomb_site_b(), "CBombTarget::m_bIsBombSiteB")
     }
 
+    /// Reads `is_bomb_site_b`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_bomb_site_b(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_BOMB_SITE_B;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_bomb_site_b` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_bomb_site_b` to handle errors.
     #[track_caller]
     pub fn set_is_bomb_site_b(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_bomb_site_b(value), "CBombTarget::m_bIsBombSiteB");
     }
 
+    /// Writes `is_bomb_site_b` with network notification, returning access errors to the caller.
     pub fn try_set_is_bomb_site_b(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_BOMB_SITE_B;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBombTarget::m_bIsHeistBombTarget`.
+    /// Accesses engine field `CBombTarget::m_bIsHeistBombTarget` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_heist_bomb_target` to handle errors.
     #[track_caller]
     pub fn is_heist_bomb_target(&self) -> bool {
         crate::schema::expect_access(self.try_is_heist_bomb_target(), "CBombTarget::m_bIsHeistBombTarget")
     }
 
+    /// Reads `is_heist_bomb_target`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_heist_bomb_target(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_HEIST_BOMB_TARGET;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_heist_bomb_target` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_heist_bomb_target` to handle errors.
     #[track_caller]
     pub fn set_is_heist_bomb_target(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_heist_bomb_target(value), "CBombTarget::m_bIsHeistBombTarget");
     }
 
+    /// Writes `is_heist_bomb_target` with network notification, returning access errors to the caller.
     pub fn try_set_is_heist_bomb_target(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_HEIST_BOMB_TARGET;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBombTarget::m_bBombPlantedHere`.
+    /// Accesses engine field `CBombTarget::m_bBombPlantedHere` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bomb_planted_here` to handle errors.
     #[track_caller]
     pub fn bomb_planted_here(&self) -> bool {
         crate::schema::expect_access(self.try_bomb_planted_here(), "CBombTarget::m_bBombPlantedHere")
     }
 
+    /// Reads `bomb_planted_here`, returning an error for an invalid object or incompatible schema.
     pub fn try_bomb_planted_here(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_BOMB_PLANTED_HERE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `bomb_planted_here` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bomb_planted_here` to handle errors.
     #[track_caller]
     pub fn set_bomb_planted_here(&self, value: bool) {
         crate::schema::expect_access(self.try_set_bomb_planted_here(value), "CBombTarget::m_bBombPlantedHere");
     }
 
+    /// Writes `bomb_planted_here` with network notification, returning access errors to the caller.
     pub fn try_set_bomb_planted_here(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_BOMB_PLANTED_HERE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBombTarget::m_szMountTarget`.
+    /// Accesses engine field `CBombTarget::m_szMountTarget` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_mount_target` to handle errors.
     #[track_caller]
     pub fn mount_target(&self) -> String {
         crate::schema::expect_access(self.try_mount_target(), "CBombTarget::m_szMountTarget")
     }
 
+    /// Reads `mount_target`, returning an error for an invalid object or incompatible schema.
     pub fn try_mount_target(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_MOUNT_TARGET;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `mount_target` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_mount_target` to handle errors.
     #[track_caller]
     pub fn set_mount_target(&self, value: &str) {
         crate::schema::expect_access(self.try_set_mount_target(value), "CBombTarget::m_szMountTarget");
     }
 
+    /// Writes `mount_target` with network notification, returning access errors to the caller.
     pub fn try_set_mount_target(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_MOUNT_TARGET;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBombTarget::m_hInstructorHint`.
+    /// Accesses engine field `CBombTarget::m_hInstructorHint` (`CHandle< CBaseEntity >`).
     pub fn instructor_hint(&self) -> super::CBaseEntity {
         let field = &fields::H_INSTRUCTOR_HINT;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `instructor_hint` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_instructor_hint` to handle errors.
     #[track_caller]
     pub fn set_instructor_hint(&self, value: i32) {
         crate::schema::expect_access(self.try_set_instructor_hint(value), "CBombTarget::m_hInstructorHint");
     }
 
+    /// Writes `instructor_hint` with network notification, returning access errors to the caller.
     pub fn try_set_instructor_hint(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_INSTRUCTOR_HINT;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CBombTarget::m_nBombSiteDesignation`.
+    /// Accesses engine field `CBombTarget::m_nBombSiteDesignation` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bomb_site_designation` to handle errors.
     #[track_caller]
     pub fn bomb_site_designation(&self) -> i32 {
         crate::schema::expect_access(self.try_bomb_site_designation(), "CBombTarget::m_nBombSiteDesignation")
     }
 
+    /// Reads `bomb_site_designation`, returning an error for an invalid object or incompatible schema.
     pub fn try_bomb_site_designation(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_BOMB_SITE_DESIGNATION;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `bomb_site_designation` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bomb_site_designation` to handle errors.
     #[track_caller]
     pub fn set_bomb_site_designation(&self, value: i32) {
         crate::schema::expect_access(self.try_set_bomb_site_designation(value), "CBombTarget::m_nBombSiteDesignation");
     }
 
+    /// Writes `bomb_site_designation` with network notification, returning access errors to the caller.
     pub fn try_set_bomb_site_designation(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_BOMB_SITE_DESIGNATION;
         self.object().set_int(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseTrigger` base class.
     pub fn parent(&self) -> super::CBaseTrigger {
         self.0.clone()
     }

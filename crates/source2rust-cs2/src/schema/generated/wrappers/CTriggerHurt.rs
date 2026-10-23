@@ -2,6 +2,41 @@
 use super::super::classes::CTriggerHurt as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CTriggerHurt`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseTrigger`](crate::schema::wrappers::CBaseTrigger). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CTriggerHurt)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flOriginalDamage` | `float32` | [`original_damage()`](Self::original_damage) → `f32` | [`set_original_damage()`](Self::set_original_damage) |
+/// | `m_flDamage` | `float32` | [`damage()`](Self::damage) → `f32` | [`set_damage()`](Self::set_damage) |
+/// | `m_flDamageCap` | `float32` | [`damage_cap()`](Self::damage_cap) → `f32` | [`set_damage_cap()`](Self::set_damage_cap) |
+/// | `m_flLastDmgTime` | `float32` | [`last_dmg_time()`](Self::last_dmg_time) → `f32` | [`set_last_dmg_time()`](Self::set_last_dmg_time) |
+/// | `m_flForgivenessDelay` | `float32` | [`forgiveness_delay()`](Self::forgiveness_delay) → `f32` | [`set_forgiveness_delay()`](Self::set_forgiveness_delay) |
+/// | `m_bitsDamageInflict` | `DamageTypes_t` | [`bits_damage_inflict()`](Self::bits_damage_inflict) → `enums::DamageTypes_t` | [`set_bits_damage_inflict()`](Self::set_bits_damage_inflict) |
+/// | `m_damageModel` | `int32` | [`damage_model()`](Self::damage_model) → `i32` | [`set_damage_model()`](Self::set_damage_model) |
+/// | `m_bNoDmgForce` | `bool` | [`no_dmg_force()`](Self::no_dmg_force) → `bool` | [`set_no_dmg_force()`](Self::set_no_dmg_force) |
+/// | `m_vDamageForce` | `Vector` | [`damage_force()`](Self::damage_force) → `Vector` | [`set_damage_force()`](Self::set_damage_force) |
+/// | `m_thinkAlways` | `bool` | [`think_always()`](Self::think_always) → `bool` | [`set_think_always()`](Self::set_think_always) |
+/// | `m_hurtThinkPeriod` | `float32` | [`hurt_think_period()`](Self::hurt_think_period) → `f32` | [`set_hurt_think_period()`](Self::set_hurt_think_period) |
+/// | `m_OnHurt` | `CEntityIOOutput` | [`on_hurt()`](Self::on_hurt) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnHurtPlayer` | `CEntityIOOutput` | [`on_hurt_player()`](Self::on_hurt_player) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_hurtEntities` | `CUtlVector< CHandle< CBaseEntity > >` | [`hurt_entities()`](Self::hurt_entities) → `SchemaVector<EntityHandle<wrappers::CBaseEntity>>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CTriggerHurt(pub(crate) super::CBaseTrigger);
 
@@ -15,272 +50,354 @@ impl CTriggerHurt {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CTriggerHurt")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CTriggerHurt::m_flOriginalDamage`.
+    /// Accesses engine field `CTriggerHurt::m_flOriginalDamage` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_original_damage` to handle errors.
     #[track_caller]
     pub fn original_damage(&self) -> f32 {
         crate::schema::expect_access(self.try_original_damage(), "CTriggerHurt::m_flOriginalDamage")
     }
 
+    /// Reads `original_damage`, returning an error for an invalid object or incompatible schema.
     pub fn try_original_damage(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ORIGINAL_DAMAGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `original_damage` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_original_damage` to handle errors.
     #[track_caller]
     pub fn set_original_damage(&self, value: f32) {
         crate::schema::expect_access(self.try_set_original_damage(value), "CTriggerHurt::m_flOriginalDamage");
     }
 
+    /// Writes `original_damage` with network notification, returning access errors to the caller.
     pub fn try_set_original_damage(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ORIGINAL_DAMAGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerHurt::m_flDamage`.
+    /// Accesses engine field `CTriggerHurt::m_flDamage` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damage` to handle errors.
     #[track_caller]
     pub fn damage(&self) -> f32 {
         crate::schema::expect_access(self.try_damage(), "CTriggerHurt::m_flDamage")
     }
 
+    /// Reads `damage`, returning an error for an invalid object or incompatible schema.
     pub fn try_damage(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DAMAGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `damage` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damage` to handle errors.
     #[track_caller]
     pub fn set_damage(&self, value: f32) {
         crate::schema::expect_access(self.try_set_damage(value), "CTriggerHurt::m_flDamage");
     }
 
+    /// Writes `damage` with network notification, returning access errors to the caller.
     pub fn try_set_damage(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DAMAGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerHurt::m_flDamageCap`.
+    /// Accesses engine field `CTriggerHurt::m_flDamageCap` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damage_cap` to handle errors.
     #[track_caller]
     pub fn damage_cap(&self) -> f32 {
         crate::schema::expect_access(self.try_damage_cap(), "CTriggerHurt::m_flDamageCap")
     }
 
+    /// Reads `damage_cap`, returning an error for an invalid object or incompatible schema.
     pub fn try_damage_cap(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DAMAGE_CAP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `damage_cap` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damage_cap` to handle errors.
     #[track_caller]
     pub fn set_damage_cap(&self, value: f32) {
         crate::schema::expect_access(self.try_set_damage_cap(value), "CTriggerHurt::m_flDamageCap");
     }
 
+    /// Writes `damage_cap` with network notification, returning access errors to the caller.
     pub fn try_set_damage_cap(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DAMAGE_CAP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerHurt::m_flLastDmgTime`.
+    /// Accesses engine field `CTriggerHurt::m_flLastDmgTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_dmg_time` to handle errors.
     #[track_caller]
     pub fn last_dmg_time(&self) -> f32 {
         crate::schema::expect_access(self.try_last_dmg_time(), "CTriggerHurt::m_flLastDmgTime")
     }
 
+    /// Reads `last_dmg_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_dmg_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_DMG_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_dmg_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_dmg_time` to handle errors.
     #[track_caller]
     pub fn set_last_dmg_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_dmg_time(value), "CTriggerHurt::m_flLastDmgTime");
     }
 
+    /// Writes `last_dmg_time` with network notification, returning access errors to the caller.
     pub fn try_set_last_dmg_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_DMG_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerHurt::m_flForgivenessDelay`.
+    /// Accesses engine field `CTriggerHurt::m_flForgivenessDelay` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_forgiveness_delay` to handle errors.
     #[track_caller]
     pub fn forgiveness_delay(&self) -> f32 {
         crate::schema::expect_access(self.try_forgiveness_delay(), "CTriggerHurt::m_flForgivenessDelay")
     }
 
+    /// Reads `forgiveness_delay`, returning an error for an invalid object or incompatible schema.
     pub fn try_forgiveness_delay(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FORGIVENESS_DELAY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `forgiveness_delay` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_forgiveness_delay` to handle errors.
     #[track_caller]
     pub fn set_forgiveness_delay(&self, value: f32) {
         crate::schema::expect_access(self.try_set_forgiveness_delay(value), "CTriggerHurt::m_flForgivenessDelay");
     }
 
+    /// Writes `forgiveness_delay` with network notification, returning access errors to the caller.
     pub fn try_set_forgiveness_delay(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FORGIVENESS_DELAY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerHurt::m_bitsDamageInflict`.
+    /// Accesses engine field `CTriggerHurt::m_bitsDamageInflict` (`DamageTypes_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bits_damage_inflict` to handle errors.
     #[track_caller]
     pub fn bits_damage_inflict(&self) -> crate::schema::enums::DamageTypes_t {
         crate::schema::expect_access(self.try_bits_damage_inflict(), "CTriggerHurt::m_bitsDamageInflict")
     }
 
+    /// Reads `bits_damage_inflict`, returning an error for an invalid object or incompatible schema.
     pub fn try_bits_damage_inflict(&self) -> Result<crate::schema::enums::DamageTypes_t, crate::ApiError> {
         let field = &fields::BITS_DAMAGE_INFLICT;
         <crate::schema::enums::DamageTypes_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `bits_damage_inflict` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bits_damage_inflict` to handle errors.
     #[track_caller]
     pub fn set_bits_damage_inflict(&self, value: crate::schema::enums::DamageTypes_t) {
         crate::schema::expect_access(self.try_set_bits_damage_inflict(value), "CTriggerHurt::m_bitsDamageInflict");
     }
 
+    /// Writes `bits_damage_inflict` with network notification, returning access errors to the caller.
     pub fn try_set_bits_damage_inflict(&self, value: crate::schema::enums::DamageTypes_t) -> Result<(), crate::ApiError> {
         let field = &fields::BITS_DAMAGE_INFLICT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerHurt::m_damageModel`.
+    /// Accesses engine field `CTriggerHurt::m_damageModel` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damage_model` to handle errors.
     #[track_caller]
     pub fn damage_model(&self) -> i32 {
         crate::schema::expect_access(self.try_damage_model(), "CTriggerHurt::m_damageModel")
     }
 
+    /// Reads `damage_model`, returning an error for an invalid object or incompatible schema.
     pub fn try_damage_model(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::DAMAGE_MODEL;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `damage_model` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damage_model` to handle errors.
     #[track_caller]
     pub fn set_damage_model(&self, value: i32) {
         crate::schema::expect_access(self.try_set_damage_model(value), "CTriggerHurt::m_damageModel");
     }
 
+    /// Writes `damage_model` with network notification, returning access errors to the caller.
     pub fn try_set_damage_model(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::DAMAGE_MODEL;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CTriggerHurt::m_bNoDmgForce`.
+    /// Accesses engine field `CTriggerHurt::m_bNoDmgForce` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_no_dmg_force` to handle errors.
     #[track_caller]
     pub fn no_dmg_force(&self) -> bool {
         crate::schema::expect_access(self.try_no_dmg_force(), "CTriggerHurt::m_bNoDmgForce")
     }
 
+    /// Reads `no_dmg_force`, returning an error for an invalid object or incompatible schema.
     pub fn try_no_dmg_force(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NO_DMG_FORCE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `no_dmg_force` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_no_dmg_force` to handle errors.
     #[track_caller]
     pub fn set_no_dmg_force(&self, value: bool) {
         crate::schema::expect_access(self.try_set_no_dmg_force(value), "CTriggerHurt::m_bNoDmgForce");
     }
 
+    /// Writes `no_dmg_force` with network notification, returning access errors to the caller.
     pub fn try_set_no_dmg_force(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NO_DMG_FORCE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTriggerHurt::m_vDamageForce`.
+    /// Accesses engine field `CTriggerHurt::m_vDamageForce` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damage_force` to handle errors.
     #[track_caller]
     pub fn damage_force(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_damage_force(), "CTriggerHurt::m_vDamageForce")
     }
 
+    /// Reads `damage_force`, returning an error for an invalid object or incompatible schema.
     pub fn try_damage_force(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_DAMAGE_FORCE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `damage_force` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damage_force` to handle errors.
     #[track_caller]
     pub fn set_damage_force(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_damage_force(value), "CTriggerHurt::m_vDamageForce");
     }
 
+    /// Writes `damage_force` with network notification, returning access errors to the caller.
     pub fn try_set_damage_force(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_DAMAGE_FORCE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerHurt::m_thinkAlways`.
+    /// Accesses engine field `CTriggerHurt::m_thinkAlways` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_think_always` to handle errors.
     #[track_caller]
     pub fn think_always(&self) -> bool {
         crate::schema::expect_access(self.try_think_always(), "CTriggerHurt::m_thinkAlways")
     }
 
+    /// Reads `think_always`, returning an error for an invalid object or incompatible schema.
     pub fn try_think_always(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::THINK_ALWAYS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `think_always` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_think_always` to handle errors.
     #[track_caller]
     pub fn set_think_always(&self, value: bool) {
         crate::schema::expect_access(self.try_set_think_always(value), "CTriggerHurt::m_thinkAlways");
     }
 
+    /// Writes `think_always` with network notification, returning access errors to the caller.
     pub fn try_set_think_always(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::THINK_ALWAYS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTriggerHurt::m_hurtThinkPeriod`.
+    /// Accesses engine field `CTriggerHurt::m_hurtThinkPeriod` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hurt_think_period` to handle errors.
     #[track_caller]
     pub fn hurt_think_period(&self) -> f32 {
         crate::schema::expect_access(self.try_hurt_think_period(), "CTriggerHurt::m_hurtThinkPeriod")
     }
 
+    /// Reads `hurt_think_period`, returning an error for an invalid object or incompatible schema.
     pub fn try_hurt_think_period(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::HURT_THINK_PERIOD;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `hurt_think_period` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hurt_think_period` to handle errors.
     #[track_caller]
     pub fn set_hurt_think_period(&self, value: f32) {
         crate::schema::expect_access(self.try_set_hurt_think_period(value), "CTriggerHurt::m_hurtThinkPeriod");
     }
 
+    /// Writes `hurt_think_period` with network notification, returning access errors to the caller.
     pub fn try_set_hurt_think_period(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::HURT_THINK_PERIOD;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerHurt::m_OnHurt`.
+    /// Accesses engine field `CTriggerHurt::m_OnHurt` (`CEntityIOOutput`).
     pub fn on_hurt(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_HURT;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerHurt::m_OnHurtPlayer`.
+    /// Accesses engine field `CTriggerHurt::m_OnHurtPlayer` (`CEntityIOOutput`).
     pub fn on_hurt_player(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_HURT_PLAYER;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerHurt::m_hurtEntities`.
+    /// Accesses engine field `CTriggerHurt::m_hurtEntities` (`CUtlVector< CHandle< CBaseEntity > >`).
     pub fn hurt_entities(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>> {
         let field = &fields::HURT_ENTITIES;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>>>::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseTrigger` base class.
     pub fn parent(&self) -> super::CBaseTrigger {
         self.0.clone()
     }

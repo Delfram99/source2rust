@@ -2,6 +2,51 @@
 use super::super::classes::CSoundOpvarSetPointEntity as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CSoundOpvarSetPointEntity`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CSoundOpvarSetPointBase`](crate::schema::wrappers::CSoundOpvarSetPointBase). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CSoundOpvarSetPointEntity)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_OnEnter` | `CEntityIOOutput` | [`on_enter()`](Self::on_enter) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnExit` | `CEntityIOOutput` | [`on_exit()`](Self::on_exit) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_bAutoDisable` | `bool` | [`auto_disable()`](Self::auto_disable) → `bool` | [`set_auto_disable()`](Self::set_auto_disable) |
+/// | `m_flDistanceMin` | `float32` | [`distance_min()`](Self::distance_min) → `f32` | [`set_distance_min()`](Self::set_distance_min) |
+/// | `m_flDistanceMax` | `float32` | [`distance_max()`](Self::distance_max) → `f32` | [`set_distance_max()`](Self::set_distance_max) |
+/// | `m_flDistanceMapMin` | `float32` | [`distance_map_min()`](Self::distance_map_min) → `f32` | [`set_distance_map_min()`](Self::set_distance_map_min) |
+/// | `m_flDistanceMapMax` | `float32` | [`distance_map_max()`](Self::distance_map_max) → `f32` | [`set_distance_map_max()`](Self::set_distance_map_max) |
+/// | `m_flOcclusionRadius` | `float32` | [`occlusion_radius()`](Self::occlusion_radius) → `f32` | [`set_occlusion_radius()`](Self::set_occlusion_radius) |
+/// | `m_flOcclusionMin` | `float32` | [`occlusion_min()`](Self::occlusion_min) → `f32` | [`set_occlusion_min()`](Self::set_occlusion_min) |
+/// | `m_flOcclusionMax` | `float32` | [`occlusion_max()`](Self::occlusion_max) → `f32` | [`set_occlusion_max()`](Self::set_occlusion_max) |
+/// | `m_flValSetOnDisable` | `float32` | [`val_set_on_disable()`](Self::val_set_on_disable) → `f32` | [`set_val_set_on_disable()`](Self::set_val_set_on_disable) |
+/// | `m_bSetValueOnDisable` | `bool` | [`set_value_on_disable()`](Self::set_value_on_disable) → `bool` | [`set_set_value_on_disable()`](Self::set_set_value_on_disable) |
+/// | `m_bReloading` | `bool` | [`reloading()`](Self::reloading) → `bool` | [`set_reloading()`](Self::set_reloading) |
+/// | `m_nSimulationMode` | `int32` | [`simulation_mode()`](Self::simulation_mode) → `i32` | [`set_simulation_mode()`](Self::set_simulation_mode) |
+/// | `m_nVisibilitySamples` | `int32` | [`visibility_samples()`](Self::visibility_samples) → `i32` | [`set_visibility_samples()`](Self::set_visibility_samples) |
+/// | `m_vDynamicProxyPoint` | `Vector` | [`dynamic_proxy_point()`](Self::dynamic_proxy_point) → `Vector` | [`set_dynamic_proxy_point()`](Self::set_dynamic_proxy_point) |
+/// | `m_flDynamicMaximumOcclusion` | `float32` | [`dynamic_maximum_occlusion()`](Self::dynamic_maximum_occlusion) → `f32` | [`set_dynamic_maximum_occlusion()`](Self::set_dynamic_maximum_occlusion) |
+/// | `m_hDynamicEntity` | `CEntityHandle` | [`dynamic_entity()`](Self::dynamic_entity) → `EntityHandle<wrappers::CEntityInstance>` | [`set_dynamic_entity()`](Self::set_dynamic_entity) |
+/// | `m_iszDynamicEntityName` | `CUtlSymbolLarge` | [`dynamic_entity_name()`](Self::dynamic_entity_name) → `String` | [`set_dynamic_entity_name()`](Self::set_dynamic_entity_name) |
+/// | `m_flPathingDistanceNormFactor` | `float32` | [`pathing_distance_norm_factor()`](Self::pathing_distance_norm_factor) → `f32` | [`set_pathing_distance_norm_factor()`](Self::set_pathing_distance_norm_factor) |
+/// | `m_vPathingSourcePos` | `Vector` | [`pathing_source_pos()`](Self::pathing_source_pos) → `Vector` | [`set_pathing_source_pos()`](Self::set_pathing_source_pos) |
+/// | `m_vPathingListenerPos` | `Vector` | [`pathing_listener_pos()`](Self::pathing_listener_pos) → `Vector` | [`set_pathing_listener_pos()`](Self::set_pathing_listener_pos) |
+/// | `m_vPathingDirection` | `Vector` | [`pathing_direction()`](Self::pathing_direction) → `Vector` | [`set_pathing_direction()`](Self::set_pathing_direction) |
+/// | `m_nPathingSourceIndex` | `int32` | [`pathing_source_index()`](Self::pathing_source_index) → `i32` | [`set_pathing_source_index()`](Self::set_pathing_source_index) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CSoundOpvarSetPointEntity(pub(crate) super::CSoundOpvarSetPointBase);
 
@@ -15,497 +60,656 @@ impl CSoundOpvarSetPointEntity {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CSoundOpvarSetPointEntity")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CSoundOpvarSetPointEntity::m_OnEnter`.
+    /// Accesses engine field `CSoundOpvarSetPointEntity::m_OnEnter` (`CEntityIOOutput`).
     pub fn on_enter(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_ENTER;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetPointEntity::m_OnExit`.
+    /// Accesses engine field `CSoundOpvarSetPointEntity::m_OnExit` (`CEntityIOOutput`).
     pub fn on_exit(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_EXIT;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetPointEntity::m_bAutoDisable`.
+    /// Accesses engine field `CSoundOpvarSetPointEntity::m_bAutoDisable` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_auto_disable` to handle errors.
     #[track_caller]
     pub fn auto_disable(&self) -> bool {
         crate::schema::expect_access(self.try_auto_disable(), "CSoundOpvarSetPointEntity::m_bAutoDisable")
     }
 
+    /// Reads `auto_disable`, returning an error for an invalid object or incompatible schema.
     pub fn try_auto_disable(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_AUTO_DISABLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `auto_disable` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_auto_disable` to handle errors.
     #[track_caller]
     pub fn set_auto_disable(&self, value: bool) {
         crate::schema::expect_access(self.try_set_auto_disable(value), "CSoundOpvarSetPointEntity::m_bAutoDisable");
     }
 
+    /// Writes `auto_disable` with network notification, returning access errors to the caller.
     pub fn try_set_auto_disable(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_AUTO_DISABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetPointEntity::m_flDistanceMin`.
+    /// Accesses engine field `CSoundOpvarSetPointEntity::m_flDistanceMin` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_distance_min` to handle errors.
     #[track_caller]
     pub fn distance_min(&self) -> f32 {
         crate::schema::expect_access(self.try_distance_min(), "CSoundOpvarSetPointEntity::m_flDistanceMin")
     }
 
+    /// Reads `distance_min`, returning an error for an invalid object or incompatible schema.
     pub fn try_distance_min(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DISTANCE_MIN;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `distance_min` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_distance_min` to handle errors.
     #[track_caller]
     pub fn set_distance_min(&self, value: f32) {
         crate::schema::expect_access(self.try_set_distance_min(value), "CSoundOpvarSetPointEntity::m_flDistanceMin");
     }
 
+    /// Writes `distance_min` with network notification, returning access errors to the caller.
     pub fn try_set_distance_min(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DISTANCE_MIN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetPointEntity::m_flDistanceMax`.
+    /// Accesses engine field `CSoundOpvarSetPointEntity::m_flDistanceMax` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_distance_max` to handle errors.
     #[track_caller]
     pub fn distance_max(&self) -> f32 {
         crate::schema::expect_access(self.try_distance_max(), "CSoundOpvarSetPointEntity::m_flDistanceMax")
     }
 
+    /// Reads `distance_max`, returning an error for an invalid object or incompatible schema.
     pub fn try_distance_max(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DISTANCE_MAX;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `distance_max` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_distance_max` to handle errors.
     #[track_caller]
     pub fn set_distance_max(&self, value: f32) {
         crate::schema::expect_access(self.try_set_distance_max(value), "CSoundOpvarSetPointEntity::m_flDistanceMax");
     }
 
+    /// Writes `distance_max` with network notification, returning access errors to the caller.
     pub fn try_set_distance_max(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DISTANCE_MAX;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetPointEntity::m_flDistanceMapMin`.
+    /// Accesses engine field `CSoundOpvarSetPointEntity::m_flDistanceMapMin` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_distance_map_min` to handle errors.
     #[track_caller]
     pub fn distance_map_min(&self) -> f32 {
         crate::schema::expect_access(self.try_distance_map_min(), "CSoundOpvarSetPointEntity::m_flDistanceMapMin")
     }
 
+    /// Reads `distance_map_min`, returning an error for an invalid object or incompatible schema.
     pub fn try_distance_map_min(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DISTANCE_MAP_MIN;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `distance_map_min` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_distance_map_min` to handle errors.
     #[track_caller]
     pub fn set_distance_map_min(&self, value: f32) {
         crate::schema::expect_access(self.try_set_distance_map_min(value), "CSoundOpvarSetPointEntity::m_flDistanceMapMin");
     }
 
+    /// Writes `distance_map_min` with network notification, returning access errors to the caller.
     pub fn try_set_distance_map_min(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DISTANCE_MAP_MIN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetPointEntity::m_flDistanceMapMax`.
+    /// Accesses engine field `CSoundOpvarSetPointEntity::m_flDistanceMapMax` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_distance_map_max` to handle errors.
     #[track_caller]
     pub fn distance_map_max(&self) -> f32 {
         crate::schema::expect_access(self.try_distance_map_max(), "CSoundOpvarSetPointEntity::m_flDistanceMapMax")
     }
 
+    /// Reads `distance_map_max`, returning an error for an invalid object or incompatible schema.
     pub fn try_distance_map_max(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DISTANCE_MAP_MAX;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `distance_map_max` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_distance_map_max` to handle errors.
     #[track_caller]
     pub fn set_distance_map_max(&self, value: f32) {
         crate::schema::expect_access(self.try_set_distance_map_max(value), "CSoundOpvarSetPointEntity::m_flDistanceMapMax");
     }
 
+    /// Writes `distance_map_max` with network notification, returning access errors to the caller.
     pub fn try_set_distance_map_max(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DISTANCE_MAP_MAX;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetPointEntity::m_flOcclusionRadius`.
+    /// Accesses engine field `CSoundOpvarSetPointEntity::m_flOcclusionRadius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_occlusion_radius` to handle errors.
     #[track_caller]
     pub fn occlusion_radius(&self) -> f32 {
         crate::schema::expect_access(self.try_occlusion_radius(), "CSoundOpvarSetPointEntity::m_flOcclusionRadius")
     }
 
+    /// Reads `occlusion_radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_occlusion_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OCCLUSION_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `occlusion_radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_occlusion_radius` to handle errors.
     #[track_caller]
     pub fn set_occlusion_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_occlusion_radius(value), "CSoundOpvarSetPointEntity::m_flOcclusionRadius");
     }
 
+    /// Writes `occlusion_radius` with network notification, returning access errors to the caller.
     pub fn try_set_occlusion_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OCCLUSION_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetPointEntity::m_flOcclusionMin`.
+    /// Accesses engine field `CSoundOpvarSetPointEntity::m_flOcclusionMin` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_occlusion_min` to handle errors.
     #[track_caller]
     pub fn occlusion_min(&self) -> f32 {
         crate::schema::expect_access(self.try_occlusion_min(), "CSoundOpvarSetPointEntity::m_flOcclusionMin")
     }
 
+    /// Reads `occlusion_min`, returning an error for an invalid object or incompatible schema.
     pub fn try_occlusion_min(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OCCLUSION_MIN;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `occlusion_min` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_occlusion_min` to handle errors.
     #[track_caller]
     pub fn set_occlusion_min(&self, value: f32) {
         crate::schema::expect_access(self.try_set_occlusion_min(value), "CSoundOpvarSetPointEntity::m_flOcclusionMin");
     }
 
+    /// Writes `occlusion_min` with network notification, returning access errors to the caller.
     pub fn try_set_occlusion_min(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OCCLUSION_MIN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetPointEntity::m_flOcclusionMax`.
+    /// Accesses engine field `CSoundOpvarSetPointEntity::m_flOcclusionMax` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_occlusion_max` to handle errors.
     #[track_caller]
     pub fn occlusion_max(&self) -> f32 {
         crate::schema::expect_access(self.try_occlusion_max(), "CSoundOpvarSetPointEntity::m_flOcclusionMax")
     }
 
+    /// Reads `occlusion_max`, returning an error for an invalid object or incompatible schema.
     pub fn try_occlusion_max(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OCCLUSION_MAX;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `occlusion_max` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_occlusion_max` to handle errors.
     #[track_caller]
     pub fn set_occlusion_max(&self, value: f32) {
         crate::schema::expect_access(self.try_set_occlusion_max(value), "CSoundOpvarSetPointEntity::m_flOcclusionMax");
     }
 
+    /// Writes `occlusion_max` with network notification, returning access errors to the caller.
     pub fn try_set_occlusion_max(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OCCLUSION_MAX;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetPointEntity::m_flValSetOnDisable`.
+    /// Accesses engine field `CSoundOpvarSetPointEntity::m_flValSetOnDisable` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_val_set_on_disable` to handle errors.
     #[track_caller]
     pub fn val_set_on_disable(&self) -> f32 {
         crate::schema::expect_access(self.try_val_set_on_disable(), "CSoundOpvarSetPointEntity::m_flValSetOnDisable")
     }
 
+    /// Reads `val_set_on_disable`, returning an error for an invalid object or incompatible schema.
     pub fn try_val_set_on_disable(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_VAL_SET_ON_DISABLE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `val_set_on_disable` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_val_set_on_disable` to handle errors.
     #[track_caller]
     pub fn set_val_set_on_disable(&self, value: f32) {
         crate::schema::expect_access(self.try_set_val_set_on_disable(value), "CSoundOpvarSetPointEntity::m_flValSetOnDisable");
     }
 
+    /// Writes `val_set_on_disable` with network notification, returning access errors to the caller.
     pub fn try_set_val_set_on_disable(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_VAL_SET_ON_DISABLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetPointEntity::m_bSetValueOnDisable`.
+    /// Accesses engine field `CSoundOpvarSetPointEntity::m_bSetValueOnDisable` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_set_value_on_disable` to handle errors.
     #[track_caller]
     pub fn set_value_on_disable(&self) -> bool {
         crate::schema::expect_access(self.try_set_value_on_disable(), "CSoundOpvarSetPointEntity::m_bSetValueOnDisable")
     }
 
+    /// Reads `set_value_on_disable`, returning an error for an invalid object or incompatible schema.
     pub fn try_set_value_on_disable(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SET_VALUE_ON_DISABLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `set_value_on_disable` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_set_value_on_disable` to handle errors.
     #[track_caller]
     pub fn set_set_value_on_disable(&self, value: bool) {
         crate::schema::expect_access(self.try_set_set_value_on_disable(value), "CSoundOpvarSetPointEntity::m_bSetValueOnDisable");
     }
 
+    /// Writes `set_value_on_disable` with network notification, returning access errors to the caller.
     pub fn try_set_set_value_on_disable(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SET_VALUE_ON_DISABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetPointEntity::m_bReloading`.
+    /// Accesses engine field `CSoundOpvarSetPointEntity::m_bReloading` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_reloading` to handle errors.
     #[track_caller]
     pub fn reloading(&self) -> bool {
         crate::schema::expect_access(self.try_reloading(), "CSoundOpvarSetPointEntity::m_bReloading")
     }
 
+    /// Reads `reloading`, returning an error for an invalid object or incompatible schema.
     pub fn try_reloading(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RELOADING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `reloading` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_reloading` to handle errors.
     #[track_caller]
     pub fn set_reloading(&self, value: bool) {
         crate::schema::expect_access(self.try_set_reloading(value), "CSoundOpvarSetPointEntity::m_bReloading");
     }
 
+    /// Writes `reloading` with network notification, returning access errors to the caller.
     pub fn try_set_reloading(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RELOADING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetPointEntity::m_nSimulationMode`.
+    /// Accesses engine field `CSoundOpvarSetPointEntity::m_nSimulationMode` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_simulation_mode` to handle errors.
     #[track_caller]
     pub fn simulation_mode(&self) -> i32 {
         crate::schema::expect_access(self.try_simulation_mode(), "CSoundOpvarSetPointEntity::m_nSimulationMode")
     }
 
+    /// Reads `simulation_mode`, returning an error for an invalid object or incompatible schema.
     pub fn try_simulation_mode(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SIMULATION_MODE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `simulation_mode` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_simulation_mode` to handle errors.
     #[track_caller]
     pub fn set_simulation_mode(&self, value: i32) {
         crate::schema::expect_access(self.try_set_simulation_mode(value), "CSoundOpvarSetPointEntity::m_nSimulationMode");
     }
 
+    /// Writes `simulation_mode` with network notification, returning access errors to the caller.
     pub fn try_set_simulation_mode(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SIMULATION_MODE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetPointEntity::m_nVisibilitySamples`.
+    /// Accesses engine field `CSoundOpvarSetPointEntity::m_nVisibilitySamples` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_visibility_samples` to handle errors.
     #[track_caller]
     pub fn visibility_samples(&self) -> i32 {
         crate::schema::expect_access(self.try_visibility_samples(), "CSoundOpvarSetPointEntity::m_nVisibilitySamples")
     }
 
+    /// Reads `visibility_samples`, returning an error for an invalid object or incompatible schema.
     pub fn try_visibility_samples(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_VISIBILITY_SAMPLES;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `visibility_samples` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_visibility_samples` to handle errors.
     #[track_caller]
     pub fn set_visibility_samples(&self, value: i32) {
         crate::schema::expect_access(self.try_set_visibility_samples(value), "CSoundOpvarSetPointEntity::m_nVisibilitySamples");
     }
 
+    /// Writes `visibility_samples` with network notification, returning access errors to the caller.
     pub fn try_set_visibility_samples(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_VISIBILITY_SAMPLES;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetPointEntity::m_vDynamicProxyPoint`.
+    /// Accesses engine field `CSoundOpvarSetPointEntity::m_vDynamicProxyPoint` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dynamic_proxy_point` to handle errors.
     #[track_caller]
     pub fn dynamic_proxy_point(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_dynamic_proxy_point(), "CSoundOpvarSetPointEntity::m_vDynamicProxyPoint")
     }
 
+    /// Reads `dynamic_proxy_point`, returning an error for an invalid object or incompatible schema.
     pub fn try_dynamic_proxy_point(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_DYNAMIC_PROXY_POINT;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `dynamic_proxy_point` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dynamic_proxy_point` to handle errors.
     #[track_caller]
     pub fn set_dynamic_proxy_point(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_dynamic_proxy_point(value), "CSoundOpvarSetPointEntity::m_vDynamicProxyPoint");
     }
 
+    /// Writes `dynamic_proxy_point` with network notification, returning access errors to the caller.
     pub fn try_set_dynamic_proxy_point(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_DYNAMIC_PROXY_POINT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetPointEntity::m_flDynamicMaximumOcclusion`.
+    /// Accesses engine field `CSoundOpvarSetPointEntity::m_flDynamicMaximumOcclusion` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dynamic_maximum_occlusion` to handle errors.
     #[track_caller]
     pub fn dynamic_maximum_occlusion(&self) -> f32 {
         crate::schema::expect_access(self.try_dynamic_maximum_occlusion(), "CSoundOpvarSetPointEntity::m_flDynamicMaximumOcclusion")
     }
 
+    /// Reads `dynamic_maximum_occlusion`, returning an error for an invalid object or incompatible schema.
     pub fn try_dynamic_maximum_occlusion(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DYNAMIC_MAXIMUM_OCCLUSION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `dynamic_maximum_occlusion` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dynamic_maximum_occlusion` to handle errors.
     #[track_caller]
     pub fn set_dynamic_maximum_occlusion(&self, value: f32) {
         crate::schema::expect_access(self.try_set_dynamic_maximum_occlusion(value), "CSoundOpvarSetPointEntity::m_flDynamicMaximumOcclusion");
     }
 
+    /// Writes `dynamic_maximum_occlusion` with network notification, returning access errors to the caller.
     pub fn try_set_dynamic_maximum_occlusion(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DYNAMIC_MAXIMUM_OCCLUSION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetPointEntity::m_hDynamicEntity`.
+    /// Accesses engine field `CSoundOpvarSetPointEntity::m_hDynamicEntity` (`CEntityHandle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dynamic_entity` to handle errors.
     #[track_caller]
     pub fn dynamic_entity(&self) -> crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> {
         crate::schema::expect_access(self.try_dynamic_entity(), "CSoundOpvarSetPointEntity::m_hDynamicEntity")
     }
 
+    /// Reads `dynamic_entity`, returning an error for an invalid object or incompatible schema.
     pub fn try_dynamic_entity(&self) -> Result<crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>, crate::ApiError> {
         let field = &fields::H_DYNAMIC_ENTITY;
         <crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `dynamic_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dynamic_entity` to handle errors.
     #[track_caller]
     pub fn set_dynamic_entity(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) {
         crate::schema::expect_access(self.try_set_dynamic_entity(value), "CSoundOpvarSetPointEntity::m_hDynamicEntity");
     }
 
+    /// Writes `dynamic_entity` with network notification, returning access errors to the caller.
     pub fn try_set_dynamic_entity(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) -> Result<(), crate::ApiError> {
         let field = &fields::H_DYNAMIC_ENTITY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetPointEntity::m_iszDynamicEntityName`.
+    /// Accesses engine field `CSoundOpvarSetPointEntity::m_iszDynamicEntityName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dynamic_entity_name` to handle errors.
     #[track_caller]
     pub fn dynamic_entity_name(&self) -> String {
         crate::schema::expect_access(self.try_dynamic_entity_name(), "CSoundOpvarSetPointEntity::m_iszDynamicEntityName")
     }
 
+    /// Reads `dynamic_entity_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_dynamic_entity_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_DYNAMIC_ENTITY_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `dynamic_entity_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dynamic_entity_name` to handle errors.
     #[track_caller]
     pub fn set_dynamic_entity_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_dynamic_entity_name(value), "CSoundOpvarSetPointEntity::m_iszDynamicEntityName");
     }
 
+    /// Writes `dynamic_entity_name` with network notification, returning access errors to the caller.
     pub fn try_set_dynamic_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_DYNAMIC_ENTITY_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CSoundOpvarSetPointEntity::m_flPathingDistanceNormFactor`.
+    /// Accesses engine field `CSoundOpvarSetPointEntity::m_flPathingDistanceNormFactor` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pathing_distance_norm_factor` to handle errors.
     #[track_caller]
     pub fn pathing_distance_norm_factor(&self) -> f32 {
         crate::schema::expect_access(self.try_pathing_distance_norm_factor(), "CSoundOpvarSetPointEntity::m_flPathingDistanceNormFactor")
     }
 
+    /// Reads `pathing_distance_norm_factor`, returning an error for an invalid object or incompatible schema.
     pub fn try_pathing_distance_norm_factor(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PATHING_DISTANCE_NORM_FACTOR;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `pathing_distance_norm_factor` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pathing_distance_norm_factor` to handle errors.
     #[track_caller]
     pub fn set_pathing_distance_norm_factor(&self, value: f32) {
         crate::schema::expect_access(self.try_set_pathing_distance_norm_factor(value), "CSoundOpvarSetPointEntity::m_flPathingDistanceNormFactor");
     }
 
+    /// Writes `pathing_distance_norm_factor` with network notification, returning access errors to the caller.
     pub fn try_set_pathing_distance_norm_factor(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PATHING_DISTANCE_NORM_FACTOR;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetPointEntity::m_vPathingSourcePos`.
+    /// Accesses engine field `CSoundOpvarSetPointEntity::m_vPathingSourcePos` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pathing_source_pos` to handle errors.
     #[track_caller]
     pub fn pathing_source_pos(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_pathing_source_pos(), "CSoundOpvarSetPointEntity::m_vPathingSourcePos")
     }
 
+    /// Reads `pathing_source_pos`, returning an error for an invalid object or incompatible schema.
     pub fn try_pathing_source_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PATHING_SOURCE_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `pathing_source_pos` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pathing_source_pos` to handle errors.
     #[track_caller]
     pub fn set_pathing_source_pos(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_pathing_source_pos(value), "CSoundOpvarSetPointEntity::m_vPathingSourcePos");
     }
 
+    /// Writes `pathing_source_pos` with network notification, returning access errors to the caller.
     pub fn try_set_pathing_source_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PATHING_SOURCE_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetPointEntity::m_vPathingListenerPos`.
+    /// Accesses engine field `CSoundOpvarSetPointEntity::m_vPathingListenerPos` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pathing_listener_pos` to handle errors.
     #[track_caller]
     pub fn pathing_listener_pos(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_pathing_listener_pos(), "CSoundOpvarSetPointEntity::m_vPathingListenerPos")
     }
 
+    /// Reads `pathing_listener_pos`, returning an error for an invalid object or incompatible schema.
     pub fn try_pathing_listener_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PATHING_LISTENER_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `pathing_listener_pos` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pathing_listener_pos` to handle errors.
     #[track_caller]
     pub fn set_pathing_listener_pos(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_pathing_listener_pos(value), "CSoundOpvarSetPointEntity::m_vPathingListenerPos");
     }
 
+    /// Writes `pathing_listener_pos` with network notification, returning access errors to the caller.
     pub fn try_set_pathing_listener_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PATHING_LISTENER_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetPointEntity::m_vPathingDirection`.
+    /// Accesses engine field `CSoundOpvarSetPointEntity::m_vPathingDirection` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pathing_direction` to handle errors.
     #[track_caller]
     pub fn pathing_direction(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_pathing_direction(), "CSoundOpvarSetPointEntity::m_vPathingDirection")
     }
 
+    /// Reads `pathing_direction`, returning an error for an invalid object or incompatible schema.
     pub fn try_pathing_direction(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PATHING_DIRECTION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `pathing_direction` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pathing_direction` to handle errors.
     #[track_caller]
     pub fn set_pathing_direction(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_pathing_direction(value), "CSoundOpvarSetPointEntity::m_vPathingDirection");
     }
 
+    /// Writes `pathing_direction` with network notification, returning access errors to the caller.
     pub fn try_set_pathing_direction(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PATHING_DIRECTION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetPointEntity::m_nPathingSourceIndex`.
+    /// Accesses engine field `CSoundOpvarSetPointEntity::m_nPathingSourceIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pathing_source_index` to handle errors.
     #[track_caller]
     pub fn pathing_source_index(&self) -> i32 {
         crate::schema::expect_access(self.try_pathing_source_index(), "CSoundOpvarSetPointEntity::m_nPathingSourceIndex")
     }
 
+    /// Reads `pathing_source_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_pathing_source_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PATHING_SOURCE_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `pathing_source_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pathing_source_index` to handle errors.
     #[track_caller]
     pub fn set_pathing_source_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_pathing_source_index(value), "CSoundOpvarSetPointEntity::m_nPathingSourceIndex");
     }
 
+    /// Writes `pathing_source_index` with network notification, returning access errors to the caller.
     pub fn try_set_pathing_source_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PATHING_SOURCE_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CSoundOpvarSetPointBase` base class.
     pub fn parent(&self) -> super::CSoundOpvarSetPointBase {
         self.0.clone()
     }

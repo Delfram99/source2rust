@@ -2,6 +2,32 @@
 use super::super::classes::CInfoDynamicShadowHint as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CInfoDynamicShadowHint`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPointEntity`](crate::schema::wrappers::CPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CInfoDynamicShadowHint)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bDisabled` | `bool` | [`disabled()`](Self::disabled) → `bool` | [`set_disabled()`](Self::set_disabled) |
+/// | `m_flRange` | `float32` | [`range()`](Self::range) → `f32` | [`set_range()`](Self::set_range) |
+/// | `m_nImportance` | `int32` | [`importance()`](Self::importance) → `i32` | [`set_importance()`](Self::set_importance) |
+/// | `m_nLightChoice` | `int32` | [`light_choice()`](Self::light_choice) → `i32` | [`set_light_choice()`](Self::set_light_choice) |
+/// | `m_hLight` | `CHandle< CBaseEntity >` | [`light()`](Self::light) → `wrappers::CBaseEntity` | [`set_light(i32)`](Self::set_light) (full handle) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CInfoDynamicShadowHint(pub(crate) super::CPointEntity);
 
@@ -15,123 +41,160 @@ impl CInfoDynamicShadowHint {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CInfoDynamicShadowHint")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CInfoDynamicShadowHint::m_bDisabled`.
+    /// Accesses engine field `CInfoDynamicShadowHint::m_bDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disabled` to handle errors.
     #[track_caller]
     pub fn disabled(&self) -> bool {
         crate::schema::expect_access(self.try_disabled(), "CInfoDynamicShadowHint::m_bDisabled")
     }
 
+    /// Reads `disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disabled` to handle errors.
     #[track_caller]
     pub fn set_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_disabled(value), "CInfoDynamicShadowHint::m_bDisabled");
     }
 
+    /// Writes `disabled` with network notification, returning access errors to the caller.
     pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CInfoDynamicShadowHint::m_flRange`.
+    /// Accesses engine field `CInfoDynamicShadowHint::m_flRange` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_range` to handle errors.
     #[track_caller]
     pub fn range(&self) -> f32 {
         crate::schema::expect_access(self.try_range(), "CInfoDynamicShadowHint::m_flRange")
     }
 
+    /// Reads `range`, returning an error for an invalid object or incompatible schema.
     pub fn try_range(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RANGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `range` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_range` to handle errors.
     #[track_caller]
     pub fn set_range(&self, value: f32) {
         crate::schema::expect_access(self.try_set_range(value), "CInfoDynamicShadowHint::m_flRange");
     }
 
+    /// Writes `range` with network notification, returning access errors to the caller.
     pub fn try_set_range(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RANGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CInfoDynamicShadowHint::m_nImportance`.
+    /// Accesses engine field `CInfoDynamicShadowHint::m_nImportance` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_importance` to handle errors.
     #[track_caller]
     pub fn importance(&self) -> i32 {
         crate::schema::expect_access(self.try_importance(), "CInfoDynamicShadowHint::m_nImportance")
     }
 
+    /// Reads `importance`, returning an error for an invalid object or incompatible schema.
     pub fn try_importance(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_IMPORTANCE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `importance` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_importance` to handle errors.
     #[track_caller]
     pub fn set_importance(&self, value: i32) {
         crate::schema::expect_access(self.try_set_importance(value), "CInfoDynamicShadowHint::m_nImportance");
     }
 
+    /// Writes `importance` with network notification, returning access errors to the caller.
     pub fn try_set_importance(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_IMPORTANCE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CInfoDynamicShadowHint::m_nLightChoice`.
+    /// Accesses engine field `CInfoDynamicShadowHint::m_nLightChoice` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_light_choice` to handle errors.
     #[track_caller]
     pub fn light_choice(&self) -> i32 {
         crate::schema::expect_access(self.try_light_choice(), "CInfoDynamicShadowHint::m_nLightChoice")
     }
 
+    /// Reads `light_choice`, returning an error for an invalid object or incompatible schema.
     pub fn try_light_choice(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_LIGHT_CHOICE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `light_choice` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_light_choice` to handle errors.
     #[track_caller]
     pub fn set_light_choice(&self, value: i32) {
         crate::schema::expect_access(self.try_set_light_choice(value), "CInfoDynamicShadowHint::m_nLightChoice");
     }
 
+    /// Writes `light_choice` with network notification, returning access errors to the caller.
     pub fn try_set_light_choice(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LIGHT_CHOICE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CInfoDynamicShadowHint::m_hLight`.
+    /// Accesses engine field `CInfoDynamicShadowHint::m_hLight` (`CHandle< CBaseEntity >`).
     pub fn light(&self) -> super::CBaseEntity {
         let field = &fields::H_LIGHT;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `light` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_light` to handle errors.
     #[track_caller]
     pub fn set_light(&self, value: i32) {
         crate::schema::expect_access(self.try_set_light(value), "CInfoDynamicShadowHint::m_hLight");
     }
 
+    /// Writes `light` with network notification, returning access errors to the caller.
     pub fn try_set_light(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_LIGHT;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CPointEntity` base class.
     pub fn parent(&self) -> super::CPointEntity {
         self.0.clone()
     }

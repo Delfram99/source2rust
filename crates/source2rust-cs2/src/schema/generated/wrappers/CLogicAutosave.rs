@@ -2,6 +2,30 @@
 use super::super::classes::CLogicAutosave as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CLogicAutosave`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CLogicAutosave)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bForceNewLevelUnit` | `bool` | [`force_new_level_unit()`](Self::force_new_level_unit) → `bool` | [`set_force_new_level_unit()`](Self::set_force_new_level_unit) |
+/// | `m_minHitPoints` | `int32` | [`min_hit_points()`](Self::min_hit_points) → `i32` | [`set_min_hit_points()`](Self::set_min_hit_points) |
+/// | `m_minHitPointsToCommit` | `int32` | [`min_hit_points_to_commit()`](Self::min_hit_points_to_commit) → `i32` | [`set_min_hit_points_to_commit()`](Self::set_min_hit_points_to_commit) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CLogicAutosave(pub(crate) super::CLogicalEntity);
 
@@ -15,86 +39,112 @@ impl CLogicAutosave {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CLogicAutosave")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CLogicAutosave::m_bForceNewLevelUnit`.
+    /// Accesses engine field `CLogicAutosave::m_bForceNewLevelUnit` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force_new_level_unit` to handle errors.
     #[track_caller]
     pub fn force_new_level_unit(&self) -> bool {
         crate::schema::expect_access(self.try_force_new_level_unit(), "CLogicAutosave::m_bForceNewLevelUnit")
     }
 
+    /// Reads `force_new_level_unit`, returning an error for an invalid object or incompatible schema.
     pub fn try_force_new_level_unit(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FORCE_NEW_LEVEL_UNIT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `force_new_level_unit` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force_new_level_unit` to handle errors.
     #[track_caller]
     pub fn set_force_new_level_unit(&self, value: bool) {
         crate::schema::expect_access(self.try_set_force_new_level_unit(value), "CLogicAutosave::m_bForceNewLevelUnit");
     }
 
+    /// Writes `force_new_level_unit` with network notification, returning access errors to the caller.
     pub fn try_set_force_new_level_unit(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FORCE_NEW_LEVEL_UNIT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CLogicAutosave::m_minHitPoints`.
+    /// Accesses engine field `CLogicAutosave::m_minHitPoints` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_min_hit_points` to handle errors.
     #[track_caller]
     pub fn min_hit_points(&self) -> i32 {
         crate::schema::expect_access(self.try_min_hit_points(), "CLogicAutosave::m_minHitPoints")
     }
 
+    /// Reads `min_hit_points`, returning an error for an invalid object or incompatible schema.
     pub fn try_min_hit_points(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::MIN_HIT_POINTS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `min_hit_points` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_min_hit_points` to handle errors.
     #[track_caller]
     pub fn set_min_hit_points(&self, value: i32) {
         crate::schema::expect_access(self.try_set_min_hit_points(value), "CLogicAutosave::m_minHitPoints");
     }
 
+    /// Writes `min_hit_points` with network notification, returning access errors to the caller.
     pub fn try_set_min_hit_points(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::MIN_HIT_POINTS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLogicAutosave::m_minHitPointsToCommit`.
+    /// Accesses engine field `CLogicAutosave::m_minHitPointsToCommit` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_min_hit_points_to_commit` to handle errors.
     #[track_caller]
     pub fn min_hit_points_to_commit(&self) -> i32 {
         crate::schema::expect_access(self.try_min_hit_points_to_commit(), "CLogicAutosave::m_minHitPointsToCommit")
     }
 
+    /// Reads `min_hit_points_to_commit`, returning an error for an invalid object or incompatible schema.
     pub fn try_min_hit_points_to_commit(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::MIN_HIT_POINTS_TO_COMMIT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `min_hit_points_to_commit` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_min_hit_points_to_commit` to handle errors.
     #[track_caller]
     pub fn set_min_hit_points_to_commit(&self, value: i32) {
         crate::schema::expect_access(self.try_set_min_hit_points_to_commit(value), "CLogicAutosave::m_minHitPointsToCommit");
     }
 
+    /// Writes `min_hit_points_to_commit` with network notification, returning access errors to the caller.
     pub fn try_set_min_hit_points_to_commit(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::MIN_HIT_POINTS_TO_COMMIT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

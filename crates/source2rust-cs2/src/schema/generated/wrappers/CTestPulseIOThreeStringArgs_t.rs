@@ -2,6 +2,26 @@
 use super::super::classes::CTestPulseIOThreeStringArgs_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CTestPulseIO::ThreeStringArgs_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CTestPulseIOThreeStringArgs_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `strArg1` | `CUtlString` | [`arg1()`](Self::arg1) → `String` | [`set_arg1()`](Self::set_arg1) |
+/// | `strArg2` | `CUtlString` | [`arg2()`](Self::arg2) → `String` | [`set_arg2()`](Self::set_arg2) |
+/// | `strArg3` | `CUtlString` | [`arg3()`](Self::arg3) → `String` | [`set_arg3()`](Self::set_arg3) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CTestPulseIOThreeStringArgs_t(pub(crate) SchemaObject);
 
@@ -15,76 +35,100 @@ impl CTestPulseIOThreeStringArgs_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CTestPulseIO::ThreeStringArgs_t")
     }
 
-    /// `CTestPulseIO::ThreeStringArgs_t::strArg1`.
+    /// Accesses engine field `CTestPulseIO::ThreeStringArgs_t::strArg1` (`CUtlString`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_arg1` to handle errors.
     #[track_caller]
     pub fn arg1(&self) -> String {
         crate::schema::expect_access(self.try_arg1(), "CTestPulseIO::ThreeStringArgs_t::strArg1")
     }
 
+    /// Reads `arg1`, returning an error for an invalid object or incompatible schema.
     pub fn try_arg1(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_ARG1;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `arg1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_arg1` to handle errors.
     #[track_caller]
     pub fn set_arg1(&self, value: &str) {
         crate::schema::expect_access(self.try_set_arg1(value), "CTestPulseIO::ThreeStringArgs_t::strArg1");
     }
 
+    /// Writes `arg1` with network notification, returning access errors to the caller.
     pub fn try_set_arg1(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_ARG1;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CTestPulseIO::ThreeStringArgs_t::strArg2`.
+    /// Accesses engine field `CTestPulseIO::ThreeStringArgs_t::strArg2` (`CUtlString`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_arg2` to handle errors.
     #[track_caller]
     pub fn arg2(&self) -> String {
         crate::schema::expect_access(self.try_arg2(), "CTestPulseIO::ThreeStringArgs_t::strArg2")
     }
 
+    /// Reads `arg2`, returning an error for an invalid object or incompatible schema.
     pub fn try_arg2(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_ARG2;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `arg2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_arg2` to handle errors.
     #[track_caller]
     pub fn set_arg2(&self, value: &str) {
         crate::schema::expect_access(self.try_set_arg2(value), "CTestPulseIO::ThreeStringArgs_t::strArg2");
     }
 
+    /// Writes `arg2` with network notification, returning access errors to the caller.
     pub fn try_set_arg2(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_ARG2;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CTestPulseIO::ThreeStringArgs_t::strArg3`.
+    /// Accesses engine field `CTestPulseIO::ThreeStringArgs_t::strArg3` (`CUtlString`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_arg3` to handle errors.
     #[track_caller]
     pub fn arg3(&self) -> String {
         crate::schema::expect_access(self.try_arg3(), "CTestPulseIO::ThreeStringArgs_t::strArg3")
     }
 
+    /// Reads `arg3`, returning an error for an invalid object or incompatible schema.
     pub fn try_arg3(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_ARG3;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `arg3` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_arg3` to handle errors.
     #[track_caller]
     pub fn set_arg3(&self, value: &str) {
         crate::schema::expect_access(self.try_set_arg3(value), "CTestPulseIO::ThreeStringArgs_t::strArg3");
     }
 
+    /// Writes `arg3` with network notification, returning access errors to the caller.
     pub fn try_set_arg3(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_ARG3;
         self.object().follow(field.class, field.field).write_string(value, true)

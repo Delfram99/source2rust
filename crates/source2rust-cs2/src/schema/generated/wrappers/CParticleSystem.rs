@@ -2,6 +2,51 @@
 use super::super::classes::CParticleSystem as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CParticleSystem`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseModelEntity`](crate::schema::wrappers::CBaseModelEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CParticleSystem)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_szSnapshotFileName` | `char[512]` | [`snapshot_file_name()`](Self::snapshot_file_name) → `String` | [`set_snapshot_file_name()`](Self::set_snapshot_file_name) |
+/// | `m_bActive` | `bool` | [`active()`](Self::active) → `bool` | [`set_active()`](Self::set_active) |
+/// | `m_bFrozen` | `bool` | [`frozen()`](Self::frozen) → `bool` | [`set_frozen()`](Self::set_frozen) |
+/// | `m_flFreezeTransitionDuration` | `float32` | [`freeze_transition_duration()`](Self::freeze_transition_duration) → `f32` | [`set_freeze_transition_duration()`](Self::set_freeze_transition_duration) |
+/// | `m_nStopType` | `int32` | [`stop_type()`](Self::stop_type) → `i32` | [`set_stop_type()`](Self::set_stop_type) |
+/// | `m_bAnimateDuringGameplayPause` | `bool` | [`animate_during_gameplay_pause()`](Self::animate_during_gameplay_pause) → `bool` | [`set_animate_during_gameplay_pause()`](Self::set_animate_during_gameplay_pause) |
+/// | `m_iEffectIndex` | `CStrongHandle< InfoForResourceTypeIParticleSystemDefinition >` | [`effect_index()`](Self::effect_index) → `ResourceHandle` | Read only |
+/// | `m_flStartTime` | `float32` | [`start_time()`](Self::start_time) → `f32` | [`set_start_time()`](Self::set_start_time) |
+/// | `m_flPreSimTime` | `float32` | [`pre_sim_time()`](Self::pre_sim_time) → `f32` | [`set_pre_sim_time()`](Self::set_pre_sim_time) |
+/// | `m_vServerControlPoints` | `Vector[4]` | [`server_control_points()`](Self::server_control_points) → `SchemaArray<Vector>` | Through supported collection operations |
+/// | `m_iServerControlPointAssignments` | `uint8[4]` | [`server_control_point_assignments()`](Self::server_control_point_assignments) → `SchemaArray<u8>` | Through supported collection operations |
+/// | `m_hControlPointEnts` | `CHandle< CBaseEntity >[64]` | [`control_point_ents()`](Self::control_point_ents) → `SchemaArray<EntityHandle<wrappers::CBaseEntity>>` | Through supported collection operations |
+/// | `m_bDataStringLocalized` | `bool` | [`data_string_localized()`](Self::data_string_localized) → `bool` | [`set_data_string_localized()`](Self::set_data_string_localized) |
+/// | `m_strDataString` | `CUtlString` | [`data_string()`](Self::data_string) → `String` | [`set_data_string()`](Self::set_data_string) |
+/// | `m_bNoSave` | `bool` | [`no_save()`](Self::no_save) → `bool` | [`set_no_save()`](Self::set_no_save) |
+/// | `m_bNoFreeze` | `bool` | [`no_freeze()`](Self::no_freeze) → `bool` | [`set_no_freeze()`](Self::set_no_freeze) |
+/// | `m_bNoRamp` | `bool` | [`no_ramp()`](Self::no_ramp) → `bool` | [`set_no_ramp()`](Self::set_no_ramp) |
+/// | `m_bStartActive` | `bool` | [`start_active()`](Self::start_active) → `bool` | [`set_start_active()`](Self::set_start_active) |
+/// | `m_iszEffectName` | `CUtlSymbolLarge` | [`effect_name()`](Self::effect_name) → `String` | [`set_effect_name()`](Self::set_effect_name) |
+/// | `m_iszControlPointNames` | `CUtlSymbolLarge[64]` | [`control_point_names()`](Self::control_point_names) → `SchemaArray<String>` | Through supported collection operations |
+/// | `m_nDataCP` | `int32` | [`data_cp()`](Self::data_cp) → `i32` | [`set_data_cp()`](Self::set_data_cp) |
+/// | `m_vecDataCPValue` | `Vector` | [`data_cp_value()`](Self::data_cp_value) → `Vector` | [`set_data_cp_value()`](Self::set_data_cp_value) |
+/// | `m_nTintCP` | `int32` | [`tint_cp()`](Self::tint_cp) → `i32` | [`set_tint_cp()`](Self::set_tint_cp) |
+/// | `m_clrTint` | `Color` | [`clr_tint()`](Self::clr_tint) → `Color` | [`set_clr_tint()`](Self::set_clr_tint) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CParticleSystem(pub(crate) super::CBaseModelEntity);
 
@@ -15,457 +60,598 @@ impl CParticleSystem {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CParticleSystem")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CParticleSystem::m_szSnapshotFileName`.
+    /// Accesses engine field `CParticleSystem::m_szSnapshotFileName` (`char[512]`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_snapshot_file_name` to handle errors.
     #[track_caller]
     pub fn snapshot_file_name(&self) -> String {
         crate::schema::expect_access(self.try_snapshot_file_name(), "CParticleSystem::m_szSnapshotFileName")
     }
 
+    /// Reads `snapshot_file_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_snapshot_file_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_SNAPSHOT_FILE_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `snapshot_file_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_snapshot_file_name` to handle errors.
     #[track_caller]
     pub fn set_snapshot_file_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_snapshot_file_name(value), "CParticleSystem::m_szSnapshotFileName");
     }
 
+    /// Writes `snapshot_file_name` with network notification, returning access errors to the caller.
     pub fn try_set_snapshot_file_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_SNAPSHOT_FILE_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CParticleSystem::m_bActive`.
+    /// Accesses engine field `CParticleSystem::m_bActive` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_active` to handle errors.
     #[track_caller]
     pub fn active(&self) -> bool {
         crate::schema::expect_access(self.try_active(), "CParticleSystem::m_bActive")
     }
 
+    /// Reads `active`, returning an error for an invalid object or incompatible schema.
     pub fn try_active(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `active` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_active` to handle errors.
     #[track_caller]
     pub fn set_active(&self, value: bool) {
         crate::schema::expect_access(self.try_set_active(value), "CParticleSystem::m_bActive");
     }
 
+    /// Writes `active` with network notification, returning access errors to the caller.
     pub fn try_set_active(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CParticleSystem::m_bFrozen`.
+    /// Accesses engine field `CParticleSystem::m_bFrozen` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_frozen` to handle errors.
     #[track_caller]
     pub fn frozen(&self) -> bool {
         crate::schema::expect_access(self.try_frozen(), "CParticleSystem::m_bFrozen")
     }
 
+    /// Reads `frozen`, returning an error for an invalid object or incompatible schema.
     pub fn try_frozen(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FROZEN;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `frozen` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_frozen` to handle errors.
     #[track_caller]
     pub fn set_frozen(&self, value: bool) {
         crate::schema::expect_access(self.try_set_frozen(value), "CParticleSystem::m_bFrozen");
     }
 
+    /// Writes `frozen` with network notification, returning access errors to the caller.
     pub fn try_set_frozen(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FROZEN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CParticleSystem::m_flFreezeTransitionDuration`.
+    /// Accesses engine field `CParticleSystem::m_flFreezeTransitionDuration` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_freeze_transition_duration` to handle errors.
     #[track_caller]
     pub fn freeze_transition_duration(&self) -> f32 {
         crate::schema::expect_access(self.try_freeze_transition_duration(), "CParticleSystem::m_flFreezeTransitionDuration")
     }
 
+    /// Reads `freeze_transition_duration`, returning an error for an invalid object or incompatible schema.
     pub fn try_freeze_transition_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FREEZE_TRANSITION_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `freeze_transition_duration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_freeze_transition_duration` to handle errors.
     #[track_caller]
     pub fn set_freeze_transition_duration(&self, value: f32) {
         crate::schema::expect_access(self.try_set_freeze_transition_duration(value), "CParticleSystem::m_flFreezeTransitionDuration");
     }
 
+    /// Writes `freeze_transition_duration` with network notification, returning access errors to the caller.
     pub fn try_set_freeze_transition_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FREEZE_TRANSITION_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CParticleSystem::m_nStopType`.
+    /// Accesses engine field `CParticleSystem::m_nStopType` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_stop_type` to handle errors.
     #[track_caller]
     pub fn stop_type(&self) -> i32 {
         crate::schema::expect_access(self.try_stop_type(), "CParticleSystem::m_nStopType")
     }
 
+    /// Reads `stop_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_stop_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_STOP_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `stop_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_stop_type` to handle errors.
     #[track_caller]
     pub fn set_stop_type(&self, value: i32) {
         crate::schema::expect_access(self.try_set_stop_type(value), "CParticleSystem::m_nStopType");
     }
 
+    /// Writes `stop_type` with network notification, returning access errors to the caller.
     pub fn try_set_stop_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_STOP_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CParticleSystem::m_bAnimateDuringGameplayPause`.
+    /// Accesses engine field `CParticleSystem::m_bAnimateDuringGameplayPause` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_animate_during_gameplay_pause` to handle errors.
     #[track_caller]
     pub fn animate_during_gameplay_pause(&self) -> bool {
         crate::schema::expect_access(self.try_animate_during_gameplay_pause(), "CParticleSystem::m_bAnimateDuringGameplayPause")
     }
 
+    /// Reads `animate_during_gameplay_pause`, returning an error for an invalid object or incompatible schema.
     pub fn try_animate_during_gameplay_pause(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ANIMATE_DURING_GAMEPLAY_PAUSE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `animate_during_gameplay_pause` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_animate_during_gameplay_pause` to handle errors.
     #[track_caller]
     pub fn set_animate_during_gameplay_pause(&self, value: bool) {
         crate::schema::expect_access(self.try_set_animate_during_gameplay_pause(value), "CParticleSystem::m_bAnimateDuringGameplayPause");
     }
 
+    /// Writes `animate_during_gameplay_pause` with network notification, returning access errors to the caller.
     pub fn try_set_animate_during_gameplay_pause(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ANIMATE_DURING_GAMEPLAY_PAUSE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CParticleSystem::m_iEffectIndex`.
+    /// Accesses engine field `CParticleSystem::m_iEffectIndex` (`CStrongHandle< InfoForResourceTypeIParticleSystemDefinition >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_effect_index` to handle errors.
     #[track_caller]
     pub fn effect_index(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_effect_index(), "CParticleSystem::m_iEffectIndex")
     }
 
+    /// Reads `effect_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_effect_index(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::I_EFFECT_INDEX;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CParticleSystem::m_flStartTime`.
+    /// Accesses engine field `CParticleSystem::m_flStartTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_time` to handle errors.
     #[track_caller]
     pub fn start_time(&self) -> f32 {
         crate::schema::expect_access(self.try_start_time(), "CParticleSystem::m_flStartTime")
     }
 
+    /// Reads `start_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `start_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_time` to handle errors.
     #[track_caller]
     pub fn set_start_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_start_time(value), "CParticleSystem::m_flStartTime");
     }
 
+    /// Writes `start_time` with network notification, returning access errors to the caller.
     pub fn try_set_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CParticleSystem::m_flPreSimTime`.
+    /// Accesses engine field `CParticleSystem::m_flPreSimTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pre_sim_time` to handle errors.
     #[track_caller]
     pub fn pre_sim_time(&self) -> f32 {
         crate::schema::expect_access(self.try_pre_sim_time(), "CParticleSystem::m_flPreSimTime")
     }
 
+    /// Reads `pre_sim_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_pre_sim_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PRE_SIM_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `pre_sim_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pre_sim_time` to handle errors.
     #[track_caller]
     pub fn set_pre_sim_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_pre_sim_time(value), "CParticleSystem::m_flPreSimTime");
     }
 
+    /// Writes `pre_sim_time` with network notification, returning access errors to the caller.
     pub fn try_set_pre_sim_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PRE_SIM_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CParticleSystem::m_vServerControlPoints`.
+    /// Accesses engine field `CParticleSystem::m_vServerControlPoints` (`Vector[4]`).
     pub fn server_control_points(&self) -> crate::schema::SchemaArray<crate::schema::Vector> {
         let field = &fields::V_SERVER_CONTROL_POINTS;
         <crate::schema::SchemaArray<crate::schema::Vector>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CParticleSystem::m_iServerControlPointAssignments`.
+    /// Accesses engine field `CParticleSystem::m_iServerControlPointAssignments` (`uint8[4]`).
     pub fn server_control_point_assignments(&self) -> crate::schema::SchemaArray<u8> {
         let field = &fields::I_SERVER_CONTROL_POINT_ASSIGNMENTS;
         <crate::schema::SchemaArray<u8>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CParticleSystem::m_hControlPointEnts`.
+    /// Accesses engine field `CParticleSystem::m_hControlPointEnts` (`CHandle< CBaseEntity >[64]`).
     pub fn control_point_ents(&self) -> crate::schema::SchemaArray<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>> {
         let field = &fields::H_CONTROL_POINT_ENTS;
         <crate::schema::SchemaArray<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CParticleSystem::m_bDataStringLocalized`.
+    /// Accesses engine field `CParticleSystem::m_bDataStringLocalized` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_data_string_localized` to handle errors.
     #[track_caller]
     pub fn data_string_localized(&self) -> bool {
         crate::schema::expect_access(self.try_data_string_localized(), "CParticleSystem::m_bDataStringLocalized")
     }
 
+    /// Reads `data_string_localized`, returning an error for an invalid object or incompatible schema.
     pub fn try_data_string_localized(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DATA_STRING_LOCALIZED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `data_string_localized` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_data_string_localized` to handle errors.
     #[track_caller]
     pub fn set_data_string_localized(&self, value: bool) {
         crate::schema::expect_access(self.try_set_data_string_localized(value), "CParticleSystem::m_bDataStringLocalized");
     }
 
+    /// Writes `data_string_localized` with network notification, returning access errors to the caller.
     pub fn try_set_data_string_localized(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DATA_STRING_LOCALIZED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CParticleSystem::m_strDataString`.
+    /// Accesses engine field `CParticleSystem::m_strDataString` (`CUtlString`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_data_string` to handle errors.
     #[track_caller]
     pub fn data_string(&self) -> String {
         crate::schema::expect_access(self.try_data_string(), "CParticleSystem::m_strDataString")
     }
 
+    /// Reads `data_string`, returning an error for an invalid object or incompatible schema.
     pub fn try_data_string(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_DATA_STRING;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `data_string` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_data_string` to handle errors.
     #[track_caller]
     pub fn set_data_string(&self, value: &str) {
         crate::schema::expect_access(self.try_set_data_string(value), "CParticleSystem::m_strDataString");
     }
 
+    /// Writes `data_string` with network notification, returning access errors to the caller.
     pub fn try_set_data_string(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_DATA_STRING;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CParticleSystem::m_bNoSave`.
+    /// Accesses engine field `CParticleSystem::m_bNoSave` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_no_save` to handle errors.
     #[track_caller]
     pub fn no_save(&self) -> bool {
         crate::schema::expect_access(self.try_no_save(), "CParticleSystem::m_bNoSave")
     }
 
+    /// Reads `no_save`, returning an error for an invalid object or incompatible schema.
     pub fn try_no_save(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NO_SAVE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `no_save` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_no_save` to handle errors.
     #[track_caller]
     pub fn set_no_save(&self, value: bool) {
         crate::schema::expect_access(self.try_set_no_save(value), "CParticleSystem::m_bNoSave");
     }
 
+    /// Writes `no_save` with network notification, returning access errors to the caller.
     pub fn try_set_no_save(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NO_SAVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CParticleSystem::m_bNoFreeze`.
+    /// Accesses engine field `CParticleSystem::m_bNoFreeze` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_no_freeze` to handle errors.
     #[track_caller]
     pub fn no_freeze(&self) -> bool {
         crate::schema::expect_access(self.try_no_freeze(), "CParticleSystem::m_bNoFreeze")
     }
 
+    /// Reads `no_freeze`, returning an error for an invalid object or incompatible schema.
     pub fn try_no_freeze(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NO_FREEZE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `no_freeze` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_no_freeze` to handle errors.
     #[track_caller]
     pub fn set_no_freeze(&self, value: bool) {
         crate::schema::expect_access(self.try_set_no_freeze(value), "CParticleSystem::m_bNoFreeze");
     }
 
+    /// Writes `no_freeze` with network notification, returning access errors to the caller.
     pub fn try_set_no_freeze(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NO_FREEZE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CParticleSystem::m_bNoRamp`.
+    /// Accesses engine field `CParticleSystem::m_bNoRamp` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_no_ramp` to handle errors.
     #[track_caller]
     pub fn no_ramp(&self) -> bool {
         crate::schema::expect_access(self.try_no_ramp(), "CParticleSystem::m_bNoRamp")
     }
 
+    /// Reads `no_ramp`, returning an error for an invalid object or incompatible schema.
     pub fn try_no_ramp(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NO_RAMP;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `no_ramp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_no_ramp` to handle errors.
     #[track_caller]
     pub fn set_no_ramp(&self, value: bool) {
         crate::schema::expect_access(self.try_set_no_ramp(value), "CParticleSystem::m_bNoRamp");
     }
 
+    /// Writes `no_ramp` with network notification, returning access errors to the caller.
     pub fn try_set_no_ramp(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NO_RAMP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CParticleSystem::m_bStartActive`.
+    /// Accesses engine field `CParticleSystem::m_bStartActive` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_active` to handle errors.
     #[track_caller]
     pub fn start_active(&self) -> bool {
         crate::schema::expect_access(self.try_start_active(), "CParticleSystem::m_bStartActive")
     }
 
+    /// Reads `start_active`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_active(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_ACTIVE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `start_active` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_active` to handle errors.
     #[track_caller]
     pub fn set_start_active(&self, value: bool) {
         crate::schema::expect_access(self.try_set_start_active(value), "CParticleSystem::m_bStartActive");
     }
 
+    /// Writes `start_active` with network notification, returning access errors to the caller.
     pub fn try_set_start_active(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_ACTIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CParticleSystem::m_iszEffectName`.
+    /// Accesses engine field `CParticleSystem::m_iszEffectName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_effect_name` to handle errors.
     #[track_caller]
     pub fn effect_name(&self) -> String {
         crate::schema::expect_access(self.try_effect_name(), "CParticleSystem::m_iszEffectName")
     }
 
+    /// Reads `effect_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_effect_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_EFFECT_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `effect_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_effect_name` to handle errors.
     #[track_caller]
     pub fn set_effect_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_effect_name(value), "CParticleSystem::m_iszEffectName");
     }
 
+    /// Writes `effect_name` with network notification, returning access errors to the caller.
     pub fn try_set_effect_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_EFFECT_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CParticleSystem::m_iszControlPointNames`.
+    /// Accesses engine field `CParticleSystem::m_iszControlPointNames` (`CUtlSymbolLarge[64]`).
     pub fn control_point_names(&self) -> crate::schema::SchemaArray<String> {
         let field = &fields::ISZ_CONTROL_POINT_NAMES;
         <crate::schema::SchemaArray<String>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CParticleSystem::m_nDataCP`.
+    /// Accesses engine field `CParticleSystem::m_nDataCP` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_data_cp` to handle errors.
     #[track_caller]
     pub fn data_cp(&self) -> i32 {
         crate::schema::expect_access(self.try_data_cp(), "CParticleSystem::m_nDataCP")
     }
 
+    /// Reads `data_cp`, returning an error for an invalid object or incompatible schema.
     pub fn try_data_cp(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DATA_CP;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `data_cp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_data_cp` to handle errors.
     #[track_caller]
     pub fn set_data_cp(&self, value: i32) {
         crate::schema::expect_access(self.try_set_data_cp(value), "CParticleSystem::m_nDataCP");
     }
 
+    /// Writes `data_cp` with network notification, returning access errors to the caller.
     pub fn try_set_data_cp(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DATA_CP;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CParticleSystem::m_vecDataCPValue`.
+    /// Accesses engine field `CParticleSystem::m_vecDataCPValue` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_data_cp_value` to handle errors.
     #[track_caller]
     pub fn data_cp_value(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_data_cp_value(), "CParticleSystem::m_vecDataCPValue")
     }
 
+    /// Reads `data_cp_value`, returning an error for an invalid object or incompatible schema.
     pub fn try_data_cp_value(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_DATA_CP_VALUE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `data_cp_value` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_data_cp_value` to handle errors.
     #[track_caller]
     pub fn set_data_cp_value(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_data_cp_value(value), "CParticleSystem::m_vecDataCPValue");
     }
 
+    /// Writes `data_cp_value` with network notification, returning access errors to the caller.
     pub fn try_set_data_cp_value(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_DATA_CP_VALUE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CParticleSystem::m_nTintCP`.
+    /// Accesses engine field `CParticleSystem::m_nTintCP` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_tint_cp` to handle errors.
     #[track_caller]
     pub fn tint_cp(&self) -> i32 {
         crate::schema::expect_access(self.try_tint_cp(), "CParticleSystem::m_nTintCP")
     }
 
+    /// Reads `tint_cp`, returning an error for an invalid object or incompatible schema.
     pub fn try_tint_cp(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TINT_CP;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `tint_cp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_tint_cp` to handle errors.
     #[track_caller]
     pub fn set_tint_cp(&self, value: i32) {
         crate::schema::expect_access(self.try_set_tint_cp(value), "CParticleSystem::m_nTintCP");
     }
 
+    /// Writes `tint_cp` with network notification, returning access errors to the caller.
     pub fn try_set_tint_cp(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TINT_CP;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CParticleSystem::m_clrTint`.
+    /// Accesses engine field `CParticleSystem::m_clrTint` (`Color`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_clr_tint` to handle errors.
     #[track_caller]
     pub fn clr_tint(&self) -> crate::schema::Color {
         crate::schema::expect_access(self.try_clr_tint(), "CParticleSystem::m_clrTint")
     }
 
+    /// Reads `clr_tint`, returning an error for an invalid object or incompatible schema.
     pub fn try_clr_tint(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::CLR_TINT;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `clr_tint` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_clr_tint` to handle errors.
     #[track_caller]
     pub fn set_clr_tint(&self, value: crate::schema::Color) {
         crate::schema::expect_access(self.try_set_clr_tint(value), "CParticleSystem::m_clrTint");
     }
 
+    /// Writes `clr_tint` with network notification, returning access errors to the caller.
     pub fn try_set_clr_tint(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::CLR_TINT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseModelEntity` base class.
     pub fn parent(&self) -> super::CBaseModelEntity {
         self.0.clone()
     }

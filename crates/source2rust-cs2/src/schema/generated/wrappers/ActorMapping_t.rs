@@ -2,6 +2,25 @@
 use super::super::classes::ActorMapping_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `ActorMapping_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::ActorMapping_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_sActorName` | `CUtlString` | [`s_actor_name()`](Self::s_actor_name) → `String` | [`set_s_actor_name()`](Self::set_s_actor_name) |
+/// | `m_hEntity` | `CHandle< CBaseEntity >` | [`entity()`](Self::entity) → `wrappers::CBaseEntity` | [`set_entity(i32)`](Self::set_entity) (full handle) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ActorMapping_t(pub(crate) SchemaObject);
 
@@ -15,50 +34,64 @@ impl ActorMapping_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"ActorMapping_t")
     }
 
-    /// `ActorMapping_t::m_sActorName`.
+    /// Accesses engine field `ActorMapping_t::m_sActorName` (`CUtlString`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_actor_name` to handle errors.
     #[track_caller]
     pub fn s_actor_name(&self) -> String {
         crate::schema::expect_access(self.try_s_actor_name(), "ActorMapping_t::m_sActorName")
     }
 
+    /// Reads `s_actor_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_actor_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_ACTOR_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_actor_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_actor_name` to handle errors.
     #[track_caller]
     pub fn set_s_actor_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_actor_name(value), "ActorMapping_t::m_sActorName");
     }
 
+    /// Writes `s_actor_name` with network notification, returning access errors to the caller.
     pub fn try_set_s_actor_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_ACTOR_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `ActorMapping_t::m_hEntity`.
+    /// Accesses engine field `ActorMapping_t::m_hEntity` (`CHandle< CBaseEntity >`).
     pub fn entity(&self) -> super::CBaseEntity {
         let field = &fields::H_ENTITY;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity` to handle errors.
     #[track_caller]
     pub fn set_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_entity(value), "ActorMapping_t::m_hEntity");
     }
 
+    /// Writes `entity` with network notification, returning access errors to the caller.
     pub fn try_set_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ENTITY;
         self.object().set_handle(field.class, field.field, value, true)

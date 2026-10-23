@@ -2,6 +2,34 @@
 use super::super::classes::CChangeLevel as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CChangeLevel`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseTrigger`](crate::schema::wrappers::CBaseTrigger). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CChangeLevel)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_sMapName` | `CUtlString` | [`s_map_name()`](Self::s_map_name) → `String` | [`set_s_map_name()`](Self::set_s_map_name) |
+/// | `m_sLandmarkName` | `CUtlString` | [`s_landmark_name()`](Self::s_landmark_name) → `String` | [`set_s_landmark_name()`](Self::set_s_landmark_name) |
+/// | `m_OnChangeLevel` | `CEntityIOOutput` | [`on_change_level()`](Self::on_change_level) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_bTouched` | `bool` | [`touched()`](Self::touched) → `bool` | [`set_touched()`](Self::set_touched) |
+/// | `m_bNoTouch` | `bool` | [`no_touch()`](Self::no_touch) → `bool` | [`set_no_touch()`](Self::set_no_touch) |
+/// | `m_bNewChapter` | `bool` | [`new_chapter()`](Self::new_chapter) → `bool` | [`set_new_chapter()`](Self::set_new_chapter) |
+/// | `m_bOnChangeLevelFired` | `bool` | [`on_change_level_fired()`](Self::on_change_level_fired) → `bool` | [`set_on_change_level_fired()`](Self::set_on_change_level_fired) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CChangeLevel(pub(crate) super::CBaseTrigger);
 
@@ -15,155 +43,202 @@ impl CChangeLevel {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CChangeLevel")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CChangeLevel::m_sMapName`.
+    /// Accesses engine field `CChangeLevel::m_sMapName` (`CUtlString`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_map_name` to handle errors.
     #[track_caller]
     pub fn s_map_name(&self) -> String {
         crate::schema::expect_access(self.try_s_map_name(), "CChangeLevel::m_sMapName")
     }
 
+    /// Reads `s_map_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_map_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_MAP_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_map_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_map_name` to handle errors.
     #[track_caller]
     pub fn set_s_map_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_map_name(value), "CChangeLevel::m_sMapName");
     }
 
+    /// Writes `s_map_name` with network notification, returning access errors to the caller.
     pub fn try_set_s_map_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_MAP_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CChangeLevel::m_sLandmarkName`.
+    /// Accesses engine field `CChangeLevel::m_sLandmarkName` (`CUtlString`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_landmark_name` to handle errors.
     #[track_caller]
     pub fn s_landmark_name(&self) -> String {
         crate::schema::expect_access(self.try_s_landmark_name(), "CChangeLevel::m_sLandmarkName")
     }
 
+    /// Reads `s_landmark_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_landmark_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_LANDMARK_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_landmark_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_landmark_name` to handle errors.
     #[track_caller]
     pub fn set_s_landmark_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_landmark_name(value), "CChangeLevel::m_sLandmarkName");
     }
 
+    /// Writes `s_landmark_name` with network notification, returning access errors to the caller.
     pub fn try_set_s_landmark_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_LANDMARK_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CChangeLevel::m_OnChangeLevel`.
+    /// Accesses engine field `CChangeLevel::m_OnChangeLevel` (`CEntityIOOutput`).
     pub fn on_change_level(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_CHANGE_LEVEL;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CChangeLevel::m_bTouched`.
+    /// Accesses engine field `CChangeLevel::m_bTouched` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_touched` to handle errors.
     #[track_caller]
     pub fn touched(&self) -> bool {
         crate::schema::expect_access(self.try_touched(), "CChangeLevel::m_bTouched")
     }
 
+    /// Reads `touched`, returning an error for an invalid object or incompatible schema.
     pub fn try_touched(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TOUCHED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `touched` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_touched` to handle errors.
     #[track_caller]
     pub fn set_touched(&self, value: bool) {
         crate::schema::expect_access(self.try_set_touched(value), "CChangeLevel::m_bTouched");
     }
 
+    /// Writes `touched` with network notification, returning access errors to the caller.
     pub fn try_set_touched(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TOUCHED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CChangeLevel::m_bNoTouch`.
+    /// Accesses engine field `CChangeLevel::m_bNoTouch` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_no_touch` to handle errors.
     #[track_caller]
     pub fn no_touch(&self) -> bool {
         crate::schema::expect_access(self.try_no_touch(), "CChangeLevel::m_bNoTouch")
     }
 
+    /// Reads `no_touch`, returning an error for an invalid object or incompatible schema.
     pub fn try_no_touch(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NO_TOUCH;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `no_touch` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_no_touch` to handle errors.
     #[track_caller]
     pub fn set_no_touch(&self, value: bool) {
         crate::schema::expect_access(self.try_set_no_touch(value), "CChangeLevel::m_bNoTouch");
     }
 
+    /// Writes `no_touch` with network notification, returning access errors to the caller.
     pub fn try_set_no_touch(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NO_TOUCH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CChangeLevel::m_bNewChapter`.
+    /// Accesses engine field `CChangeLevel::m_bNewChapter` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_new_chapter` to handle errors.
     #[track_caller]
     pub fn new_chapter(&self) -> bool {
         crate::schema::expect_access(self.try_new_chapter(), "CChangeLevel::m_bNewChapter")
     }
 
+    /// Reads `new_chapter`, returning an error for an invalid object or incompatible schema.
     pub fn try_new_chapter(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NEW_CHAPTER;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `new_chapter` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_new_chapter` to handle errors.
     #[track_caller]
     pub fn set_new_chapter(&self, value: bool) {
         crate::schema::expect_access(self.try_set_new_chapter(value), "CChangeLevel::m_bNewChapter");
     }
 
+    /// Writes `new_chapter` with network notification, returning access errors to the caller.
     pub fn try_set_new_chapter(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NEW_CHAPTER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CChangeLevel::m_bOnChangeLevelFired`.
+    /// Accesses engine field `CChangeLevel::m_bOnChangeLevelFired` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_on_change_level_fired` to handle errors.
     #[track_caller]
     pub fn on_change_level_fired(&self) -> bool {
         crate::schema::expect_access(self.try_on_change_level_fired(), "CChangeLevel::m_bOnChangeLevelFired")
     }
 
+    /// Reads `on_change_level_fired`, returning an error for an invalid object or incompatible schema.
     pub fn try_on_change_level_fired(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ON_CHANGE_LEVEL_FIRED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `on_change_level_fired` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_on_change_level_fired` to handle errors.
     #[track_caller]
     pub fn set_on_change_level_fired(&self, value: bool) {
         crate::schema::expect_access(self.try_set_on_change_level_fired(value), "CChangeLevel::m_bOnChangeLevelFired");
     }
 
+    /// Writes `on_change_level_fired` with network notification, returning access errors to the caller.
     pub fn try_set_on_change_level_fired(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ON_CHANGE_LEVEL_FIRED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseTrigger` base class.
     pub fn parent(&self) -> super::CBaseTrigger {
         self.0.clone()
     }

@@ -2,6 +2,39 @@
 use super::super::classes::CPostProcessingVolume as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPostProcessingVolume`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseTrigger`](crate::schema::wrappers::CBaseTrigger). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPostProcessingVolume)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hPostSettings` | `CStrongHandle< InfoForResourceTypeCPostProcessingResource >` | [`post_settings()`](Self::post_settings) → `ResourceHandle` | Read only |
+/// | `m_flFadeDuration` | `float32` | [`fade_duration()`](Self::fade_duration) → `f32` | [`set_fade_duration()`](Self::set_fade_duration) |
+/// | `m_flMinLogExposure` | `float32` | [`min_log_exposure()`](Self::min_log_exposure) → `f32` | [`set_min_log_exposure()`](Self::set_min_log_exposure) |
+/// | `m_flMaxLogExposure` | `float32` | [`max_log_exposure()`](Self::max_log_exposure) → `f32` | [`set_max_log_exposure()`](Self::set_max_log_exposure) |
+/// | `m_flMinExposure` | `float32` | [`min_exposure()`](Self::min_exposure) → `f32` | [`set_min_exposure()`](Self::set_min_exposure) |
+/// | `m_flMaxExposure` | `float32` | [`max_exposure()`](Self::max_exposure) → `f32` | [`set_max_exposure()`](Self::set_max_exposure) |
+/// | `m_flExposureCompensation` | `float32` | [`exposure_compensation()`](Self::exposure_compensation) → `f32` | [`set_exposure_compensation()`](Self::set_exposure_compensation) |
+/// | `m_flExposureFadeSpeedUp` | `float32` | [`exposure_fade_speed_up()`](Self::exposure_fade_speed_up) → `f32` | [`set_exposure_fade_speed_up()`](Self::set_exposure_fade_speed_up) |
+/// | `m_flExposureFadeSpeedDown` | `float32` | [`exposure_fade_speed_down()`](Self::exposure_fade_speed_down) → `f32` | [`set_exposure_fade_speed_down()`](Self::set_exposure_fade_speed_down) |
+/// | `m_flTonemapEVSmoothingRange` | `float32` | [`tonemap_ev_smoothing_range()`](Self::tonemap_ev_smoothing_range) → `f32` | [`set_tonemap_ev_smoothing_range()`](Self::set_tonemap_ev_smoothing_range) |
+/// | `m_bMaster` | `bool` | [`master()`](Self::master) → `bool` | [`set_master()`](Self::set_master) |
+/// | `m_bExposureControl` | `bool` | [`exposure_control()`](Self::exposure_control) → `bool` | [`set_exposure_control()`](Self::set_exposure_control) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPostProcessingVolume(pub(crate) super::CBaseTrigger);
 
@@ -15,265 +48,350 @@ impl CPostProcessingVolume {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPostProcessingVolume")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPostProcessingVolume::m_hPostSettings`.
+    /// Accesses engine field `CPostProcessingVolume::m_hPostSettings` (`CStrongHandle< InfoForResourceTypeCPostProcessingResource >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_post_settings` to handle errors.
     #[track_caller]
     pub fn post_settings(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_post_settings(), "CPostProcessingVolume::m_hPostSettings")
     }
 
+    /// Reads `post_settings`, returning an error for an invalid object or incompatible schema.
     pub fn try_post_settings(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_POST_SETTINGS;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CPostProcessingVolume::m_flFadeDuration`.
+    /// Accesses engine field `CPostProcessingVolume::m_flFadeDuration` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fade_duration` to handle errors.
     #[track_caller]
     pub fn fade_duration(&self) -> f32 {
         crate::schema::expect_access(self.try_fade_duration(), "CPostProcessingVolume::m_flFadeDuration")
     }
 
+    /// Reads `fade_duration`, returning an error for an invalid object or incompatible schema.
     pub fn try_fade_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fade_duration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fade_duration` to handle errors.
     #[track_caller]
     pub fn set_fade_duration(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fade_duration(value), "CPostProcessingVolume::m_flFadeDuration");
     }
 
+    /// Writes `fade_duration` with network notification, returning access errors to the caller.
     pub fn try_set_fade_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPostProcessingVolume::m_flMinLogExposure`.
+    /// Accesses engine field `CPostProcessingVolume::m_flMinLogExposure` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_min_log_exposure` to handle errors.
     #[track_caller]
     pub fn min_log_exposure(&self) -> f32 {
         crate::schema::expect_access(self.try_min_log_exposure(), "CPostProcessingVolume::m_flMinLogExposure")
     }
 
+    /// Reads `min_log_exposure`, returning an error for an invalid object or incompatible schema.
     pub fn try_min_log_exposure(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MIN_LOG_EXPOSURE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `min_log_exposure` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_min_log_exposure` to handle errors.
     #[track_caller]
     pub fn set_min_log_exposure(&self, value: f32) {
         crate::schema::expect_access(self.try_set_min_log_exposure(value), "CPostProcessingVolume::m_flMinLogExposure");
     }
 
+    /// Writes `min_log_exposure` with network notification, returning access errors to the caller.
     pub fn try_set_min_log_exposure(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MIN_LOG_EXPOSURE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPostProcessingVolume::m_flMaxLogExposure`.
+    /// Accesses engine field `CPostProcessingVolume::m_flMaxLogExposure` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_log_exposure` to handle errors.
     #[track_caller]
     pub fn max_log_exposure(&self) -> f32 {
         crate::schema::expect_access(self.try_max_log_exposure(), "CPostProcessingVolume::m_flMaxLogExposure")
     }
 
+    /// Reads `max_log_exposure`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_log_exposure(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_LOG_EXPOSURE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `max_log_exposure` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_log_exposure` to handle errors.
     #[track_caller]
     pub fn set_max_log_exposure(&self, value: f32) {
         crate::schema::expect_access(self.try_set_max_log_exposure(value), "CPostProcessingVolume::m_flMaxLogExposure");
     }
 
+    /// Writes `max_log_exposure` with network notification, returning access errors to the caller.
     pub fn try_set_max_log_exposure(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_LOG_EXPOSURE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPostProcessingVolume::m_flMinExposure`.
+    /// Accesses engine field `CPostProcessingVolume::m_flMinExposure` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_min_exposure` to handle errors.
     #[track_caller]
     pub fn min_exposure(&self) -> f32 {
         crate::schema::expect_access(self.try_min_exposure(), "CPostProcessingVolume::m_flMinExposure")
     }
 
+    /// Reads `min_exposure`, returning an error for an invalid object or incompatible schema.
     pub fn try_min_exposure(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MIN_EXPOSURE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `min_exposure` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_min_exposure` to handle errors.
     #[track_caller]
     pub fn set_min_exposure(&self, value: f32) {
         crate::schema::expect_access(self.try_set_min_exposure(value), "CPostProcessingVolume::m_flMinExposure");
     }
 
+    /// Writes `min_exposure` with network notification, returning access errors to the caller.
     pub fn try_set_min_exposure(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MIN_EXPOSURE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPostProcessingVolume::m_flMaxExposure`.
+    /// Accesses engine field `CPostProcessingVolume::m_flMaxExposure` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_exposure` to handle errors.
     #[track_caller]
     pub fn max_exposure(&self) -> f32 {
         crate::schema::expect_access(self.try_max_exposure(), "CPostProcessingVolume::m_flMaxExposure")
     }
 
+    /// Reads `max_exposure`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_exposure(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_EXPOSURE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `max_exposure` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_exposure` to handle errors.
     #[track_caller]
     pub fn set_max_exposure(&self, value: f32) {
         crate::schema::expect_access(self.try_set_max_exposure(value), "CPostProcessingVolume::m_flMaxExposure");
     }
 
+    /// Writes `max_exposure` with network notification, returning access errors to the caller.
     pub fn try_set_max_exposure(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_EXPOSURE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPostProcessingVolume::m_flExposureCompensation`.
+    /// Accesses engine field `CPostProcessingVolume::m_flExposureCompensation` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_exposure_compensation` to handle errors.
     #[track_caller]
     pub fn exposure_compensation(&self) -> f32 {
         crate::schema::expect_access(self.try_exposure_compensation(), "CPostProcessingVolume::m_flExposureCompensation")
     }
 
+    /// Reads `exposure_compensation`, returning an error for an invalid object or incompatible schema.
     pub fn try_exposure_compensation(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_EXPOSURE_COMPENSATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `exposure_compensation` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_exposure_compensation` to handle errors.
     #[track_caller]
     pub fn set_exposure_compensation(&self, value: f32) {
         crate::schema::expect_access(self.try_set_exposure_compensation(value), "CPostProcessingVolume::m_flExposureCompensation");
     }
 
+    /// Writes `exposure_compensation` with network notification, returning access errors to the caller.
     pub fn try_set_exposure_compensation(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_EXPOSURE_COMPENSATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPostProcessingVolume::m_flExposureFadeSpeedUp`.
+    /// Accesses engine field `CPostProcessingVolume::m_flExposureFadeSpeedUp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_exposure_fade_speed_up` to handle errors.
     #[track_caller]
     pub fn exposure_fade_speed_up(&self) -> f32 {
         crate::schema::expect_access(self.try_exposure_fade_speed_up(), "CPostProcessingVolume::m_flExposureFadeSpeedUp")
     }
 
+    /// Reads `exposure_fade_speed_up`, returning an error for an invalid object or incompatible schema.
     pub fn try_exposure_fade_speed_up(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_EXPOSURE_FADE_SPEED_UP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `exposure_fade_speed_up` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_exposure_fade_speed_up` to handle errors.
     #[track_caller]
     pub fn set_exposure_fade_speed_up(&self, value: f32) {
         crate::schema::expect_access(self.try_set_exposure_fade_speed_up(value), "CPostProcessingVolume::m_flExposureFadeSpeedUp");
     }
 
+    /// Writes `exposure_fade_speed_up` with network notification, returning access errors to the caller.
     pub fn try_set_exposure_fade_speed_up(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_EXPOSURE_FADE_SPEED_UP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPostProcessingVolume::m_flExposureFadeSpeedDown`.
+    /// Accesses engine field `CPostProcessingVolume::m_flExposureFadeSpeedDown` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_exposure_fade_speed_down` to handle errors.
     #[track_caller]
     pub fn exposure_fade_speed_down(&self) -> f32 {
         crate::schema::expect_access(self.try_exposure_fade_speed_down(), "CPostProcessingVolume::m_flExposureFadeSpeedDown")
     }
 
+    /// Reads `exposure_fade_speed_down`, returning an error for an invalid object or incompatible schema.
     pub fn try_exposure_fade_speed_down(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_EXPOSURE_FADE_SPEED_DOWN;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `exposure_fade_speed_down` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_exposure_fade_speed_down` to handle errors.
     #[track_caller]
     pub fn set_exposure_fade_speed_down(&self, value: f32) {
         crate::schema::expect_access(self.try_set_exposure_fade_speed_down(value), "CPostProcessingVolume::m_flExposureFadeSpeedDown");
     }
 
+    /// Writes `exposure_fade_speed_down` with network notification, returning access errors to the caller.
     pub fn try_set_exposure_fade_speed_down(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_EXPOSURE_FADE_SPEED_DOWN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPostProcessingVolume::m_flTonemapEVSmoothingRange`.
+    /// Accesses engine field `CPostProcessingVolume::m_flTonemapEVSmoothingRange` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_tonemap_ev_smoothing_range` to handle errors.
     #[track_caller]
     pub fn tonemap_ev_smoothing_range(&self) -> f32 {
         crate::schema::expect_access(self.try_tonemap_ev_smoothing_range(), "CPostProcessingVolume::m_flTonemapEVSmoothingRange")
     }
 
+    /// Reads `tonemap_ev_smoothing_range`, returning an error for an invalid object or incompatible schema.
     pub fn try_tonemap_ev_smoothing_range(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TONEMAP_EV_SMOOTHING_RANGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `tonemap_ev_smoothing_range` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_tonemap_ev_smoothing_range` to handle errors.
     #[track_caller]
     pub fn set_tonemap_ev_smoothing_range(&self, value: f32) {
         crate::schema::expect_access(self.try_set_tonemap_ev_smoothing_range(value), "CPostProcessingVolume::m_flTonemapEVSmoothingRange");
     }
 
+    /// Writes `tonemap_ev_smoothing_range` with network notification, returning access errors to the caller.
     pub fn try_set_tonemap_ev_smoothing_range(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TONEMAP_EV_SMOOTHING_RANGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPostProcessingVolume::m_bMaster`.
+    /// Accesses engine field `CPostProcessingVolume::m_bMaster` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_master` to handle errors.
     #[track_caller]
     pub fn master(&self) -> bool {
         crate::schema::expect_access(self.try_master(), "CPostProcessingVolume::m_bMaster")
     }
 
+    /// Reads `master`, returning an error for an invalid object or incompatible schema.
     pub fn try_master(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_MASTER;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `master` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_master` to handle errors.
     #[track_caller]
     pub fn set_master(&self, value: bool) {
         crate::schema::expect_access(self.try_set_master(value), "CPostProcessingVolume::m_bMaster");
     }
 
+    /// Writes `master` with network notification, returning access errors to the caller.
     pub fn try_set_master(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_MASTER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPostProcessingVolume::m_bExposureControl`.
+    /// Accesses engine field `CPostProcessingVolume::m_bExposureControl` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_exposure_control` to handle errors.
     #[track_caller]
     pub fn exposure_control(&self) -> bool {
         crate::schema::expect_access(self.try_exposure_control(), "CPostProcessingVolume::m_bExposureControl")
     }
 
+    /// Reads `exposure_control`, returning an error for an invalid object or incompatible schema.
     pub fn try_exposure_control(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_EXPOSURE_CONTROL;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `exposure_control` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_exposure_control` to handle errors.
     #[track_caller]
     pub fn set_exposure_control(&self, value: bool) {
         crate::schema::expect_access(self.try_set_exposure_control(value), "CPostProcessingVolume::m_bExposureControl");
     }
 
+    /// Writes `exposure_control` with network notification, returning access errors to the caller.
     pub fn try_set_exposure_control(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_EXPOSURE_CONTROL;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseTrigger` base class.
     pub fn parent(&self) -> super::CBaseTrigger {
         self.0.clone()
     }

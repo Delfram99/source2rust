@@ -2,6 +2,107 @@
 use super::super::classes::CBaseEntity as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CBaseEntity`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CEntityInstance`](crate::schema::wrappers::CEntityInstance). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CBaseEntity)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_CBodyComponent` | `CBodyComponent*` | [`c_body_component()`](Self::c_body_component) → `wrappers::CBodyComponent` | Through the returned object |
+/// | `m_NetworkTransmitComponent` | `CNetworkTransmitComponent` | [`network_transmit_component()`](Self::network_transmit_component) → `wrappers::CNetworkTransmitComponent` | Through the returned object |
+/// | `m_aThinkFunctions` | `CUtlVector< thinkfunc_t >` | [`a_think_functions()`](Self::a_think_functions) → `SchemaVector<wrappers::thinkfunc_t>` | Through supported collection operations |
+/// | `m_iCurrentThinkContext` | `int32` | [`current_think_context()`](Self::current_think_context) → `i32` | [`set_current_think_context()`](Self::set_current_think_context) |
+/// | `m_nLastThinkTick` | `int32` | [`last_think_tick()`](Self::last_think_tick) → `i32` | [`set_last_think_tick()`](Self::set_last_think_tick) |
+/// | `m_bDisabledContextThinks` | `bool` | [`disabled_context_thinks()`](Self::disabled_context_thinks) → `bool` | [`set_disabled_context_thinks()`](Self::set_disabled_context_thinks) |
+/// | `m_isSteadyState` | `uint8[8]` | [`is_steady_state()`](Self::is_steady_state) → `SchemaArray<u8>` | Through supported collection operations |
+/// | `m_lastNetworkChange` | `float32` | [`last_network_change()`](Self::last_network_change) → `f32` | [`set_last_network_change()`](Self::set_last_network_change) |
+/// | `m_ResponseContexts` | `CUtlVector< ResponseContext_t >` | [`response_contexts()`](Self::response_contexts) → `SchemaVector<wrappers::ResponseContext_t>` | Through supported collection operations |
+/// | `m_iszResponseContext` | `CUtlSymbolLarge` | [`response_context()`](Self::response_context) → `String` | [`set_response_context()`](Self::set_response_context) |
+/// | `m_iHealth` | `int32` | [`health()`](Self::health) → `i32` | [`set_health()`](Self::set_health) |
+/// | `m_iMaxHealth` | `int32` | [`max_health()`](Self::max_health) → `i32` | [`set_max_health()`](Self::set_max_health) |
+/// | `m_lifeState` | `uint8` | [`life_state()`](Self::life_state) → `u8` | [`set_life_state()`](Self::set_life_state) |
+/// | `m_flDamageAccumulator` | `float32` | [`damage_accumulator()`](Self::damage_accumulator) → `f32` | [`set_damage_accumulator()`](Self::set_damage_accumulator) |
+/// | `m_bTakesDamage` | `bool` | [`takes_damage()`](Self::takes_damage) → `bool` | [`set_takes_damage()`](Self::set_takes_damage) |
+/// | `m_nTakeDamageFlags` | `TakeDamageFlags_t` | [`take_damage_flags()`](Self::take_damage_flags) → `enums::TakeDamageFlags_t` | [`set_take_damage_flags()`](Self::set_take_damage_flags) |
+/// | `m_nPlatformType` | `EntityPlatformTypes_t` | [`platform_type()`](Self::platform_type) → `enums::EntityPlatformTypes_t` | [`set_platform_type()`](Self::set_platform_type) |
+/// | `m_MoveCollide` | `MoveCollide_t` | [`move_collide()`](Self::move_collide) → `enums::MoveCollide_t` | [`set_move_collide()`](Self::set_move_collide) |
+/// | `m_MoveType` | `MoveType_t` | [`move_type()`](Self::move_type) → `enums::MoveType_t` | [`set_move_type()`](Self::set_move_type) |
+/// | `m_nPreviouslySetMoveType` | `MoveType_t` | [`previously_set_move_type()`](Self::previously_set_move_type) → `enums::MoveType_t` | [`set_previously_set_move_type()`](Self::set_previously_set_move_type) |
+/// | `m_nActualMoveType` | `MoveType_t` | [`actual_move_type()`](Self::actual_move_type) → `enums::MoveType_t` | [`set_actual_move_type()`](Self::set_actual_move_type) |
+/// | `m_nWaterTouch` | `uint8` | [`water_touch()`](Self::water_touch) → `u8` | [`set_water_touch()`](Self::set_water_touch) |
+/// | `m_nSlimeTouch` | `uint8` | [`slime_touch()`](Self::slime_touch) → `u8` | [`set_slime_touch()`](Self::set_slime_touch) |
+/// | `m_bRestoreInHierarchy` | `bool` | [`restore_in_hierarchy()`](Self::restore_in_hierarchy) → `bool` | [`set_restore_in_hierarchy()`](Self::set_restore_in_hierarchy) |
+/// | `m_target` | `CUtlSymbolLarge` | [`target()`](Self::target) → `String` | [`set_target()`](Self::set_target) |
+/// | `m_hDamageFilter` | `CHandle< CBaseFilter >` | [`damage_filter()`](Self::damage_filter) → `wrappers::CBaseFilter` | [`set_damage_filter(i32)`](Self::set_damage_filter) (full handle) |
+/// | `m_iszDamageFilterName` | `CUtlSymbolLarge` | [`damage_filter_name()`](Self::damage_filter_name) → `String` | [`set_damage_filter_name()`](Self::set_damage_filter_name) |
+/// | `m_flMoveDoneTime` | `float32` | [`move_done_time()`](Self::move_done_time) → `f32` | [`set_move_done_time()`](Self::set_move_done_time) |
+/// | `m_nSubclassID` | `CUtlStringToken` | [`subclass_id()`](Self::subclass_id) → `StringToken` | [`set_subclass_id()`](Self::set_subclass_id) |
+/// | `m_flAnimTime` | `float32` | [`anim_time()`](Self::anim_time) → `f32` | [`set_anim_time()`](Self::set_anim_time) |
+/// | `m_flSimulationTime` | `float32` | [`simulation_time()`](Self::simulation_time) → `f32` | [`set_simulation_time()`](Self::set_simulation_time) |
+/// | `m_flCreateTime` | `float32` | [`create_time()`](Self::create_time) → `f32` | [`set_create_time()`](Self::set_create_time) |
+/// | `m_bClientSideRagdoll` | `bool` | [`client_side_ragdoll()`](Self::client_side_ragdoll) → `bool` | [`set_client_side_ragdoll()`](Self::set_client_side_ragdoll) |
+/// | `m_ubInterpolationFrame` | `uint8` | [`ub_interpolation_frame()`](Self::ub_interpolation_frame) → `u8` | [`set_ub_interpolation_frame()`](Self::set_ub_interpolation_frame) |
+/// | `m_vPrevVPhysicsUpdatePos` | `Vector` | [`prev_v_physics_update_pos()`](Self::prev_v_physics_update_pos) → `Vector` | [`set_prev_v_physics_update_pos()`](Self::set_prev_v_physics_update_pos) |
+/// | `m_iTeamNum` | `uint8` | [`team_num()`](Self::team_num) → `u8` | [`set_team_num()`](Self::set_team_num) |
+/// | `m_iGlobalname` | `CUtlSymbolLarge` | [`globalname()`](Self::globalname) → `String` | [`set_globalname()`](Self::set_globalname) |
+/// | `m_iSentToClients` | `int32` | [`sent_to_clients()`](Self::sent_to_clients) → `i32` | [`set_sent_to_clients()`](Self::set_sent_to_clients) |
+/// | `m_sUniqueHammerID` | `CUtlString` | [`s_unique_hammer_id()`](Self::s_unique_hammer_id) → `String` | [`set_s_unique_hammer_id()`](Self::set_s_unique_hammer_id) |
+/// | `m_spawnflags` | `uint32` | [`spawnflags()`](Self::spawnflags) → `u32` | [`set_spawnflags()`](Self::set_spawnflags) |
+/// | `m_nNextThinkTick` | `int32` | [`next_think_tick()`](Self::next_think_tick) → `i32` | [`set_next_think_tick()`](Self::set_next_think_tick) |
+/// | `m_nSimulationTick` | `int32` | [`simulation_tick()`](Self::simulation_tick) → `i32` | [`set_simulation_tick()`](Self::set_simulation_tick) |
+/// | `m_OnKilled` | `CEntityIOOutput` | [`on_killed()`](Self::on_killed) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_fFlags` | `uint32` | [`flags()`](Self::flags) → `u32` | [`set_flags()`](Self::set_flags) |
+/// | `m_vecAbsVelocity` | `Vector` | [`abs_velocity()`](Self::abs_velocity) → `Vector` | [`set_abs_velocity()`](Self::set_abs_velocity) |
+/// | `m_vecVelocity` | `CNetworkVelocityVector` | [`velocity()`](Self::velocity) → `wrappers::CNetworkVelocityVector` | Through the returned object |
+/// | `m_vecBaseVelocity` | `Vector` | [`base_velocity()`](Self::base_velocity) → `Vector` | [`set_base_velocity()`](Self::set_base_velocity) |
+/// | `m_nPushEnumCount` | `int32` | [`push_enum_count()`](Self::push_enum_count) → `i32` | [`set_push_enum_count()`](Self::set_push_enum_count) |
+/// | `m_pCollision` | `CCollisionProperty*` | [`collision()`](Self::collision) → `wrappers::CCollisionProperty` | Through the returned object |
+/// | `m_hEffectEntity` | `CHandle< CBaseEntity >` | [`effect_entity()`](Self::effect_entity) → `wrappers::CBaseEntity` | [`set_effect_entity(i32)`](Self::set_effect_entity) (full handle) |
+/// | `m_hOwnerEntity` | `CHandle< CBaseEntity >` | [`owner_entity()`](Self::owner_entity) → `wrappers::CBaseEntity` | [`set_owner_entity(i32)`](Self::set_owner_entity) (full handle) |
+/// | `m_fEffects` | `uint32` | [`effects()`](Self::effects) → `u32` | [`set_effects()`](Self::set_effects) |
+/// | `m_hGroundEntity` | `CHandle< CBaseEntity >` | [`ground_entity()`](Self::ground_entity) → `wrappers::CBaseEntity` | [`set_ground_entity(i32)`](Self::set_ground_entity) (full handle) |
+/// | `m_nGroundBodyIndex` | `int32` | [`ground_body_index()`](Self::ground_body_index) → `i32` | [`set_ground_body_index()`](Self::set_ground_body_index) |
+/// | `m_flFriction` | `float32` | [`friction()`](Self::friction) → `f32` | [`set_friction()`](Self::set_friction) |
+/// | `m_flElasticity` | `float32` | [`elasticity()`](Self::elasticity) → `f32` | [`set_elasticity()`](Self::set_elasticity) |
+/// | `m_flGravityScale` | `float32` | [`gravity_scale()`](Self::gravity_scale) → `f32` | [`set_gravity_scale()`](Self::set_gravity_scale) |
+/// | `m_flTimeScale` | `float32` | [`time_scale()`](Self::time_scale) → `f32` | [`set_time_scale()`](Self::set_time_scale) |
+/// | `m_flWaterLevel` | `float32` | [`water_level()`](Self::water_level) → `f32` | [`set_water_level()`](Self::set_water_level) |
+/// | `m_bGravityDisabled` | `bool` | [`gravity_disabled()`](Self::gravity_disabled) → `bool` | [`set_gravity_disabled()`](Self::set_gravity_disabled) |
+/// | `m_bAnimatedEveryTick` | `bool` | [`animated_every_tick()`](Self::animated_every_tick) → `bool` | [`set_animated_every_tick()`](Self::set_animated_every_tick) |
+/// | `m_flActualGravityScale` | `float32` | [`actual_gravity_scale()`](Self::actual_gravity_scale) → `f32` | [`set_actual_gravity_scale()`](Self::set_actual_gravity_scale) |
+/// | `m_bGravityActuallyDisabled` | `bool` | [`gravity_actually_disabled()`](Self::gravity_actually_disabled) → `bool` | [`set_gravity_actually_disabled()`](Self::set_gravity_actually_disabled) |
+/// | `m_bDisableLowViolence` | `bool` | [`disable_low_violence()`](Self::disable_low_violence) → `bool` | [`set_disable_low_violence()`](Self::set_disable_low_violence) |
+/// | `m_nWaterType` | `uint8` | [`water_type()`](Self::water_type) → `u8` | [`set_water_type()`](Self::set_water_type) |
+/// | `m_iEFlags` | `int32` | [`e_flags()`](Self::e_flags) → `i32` | [`set_e_flags()`](Self::set_e_flags) |
+/// | `m_OnUser1` | `CEntityIOOutput` | [`on_user1()`](Self::on_user1) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnUser2` | `CEntityIOOutput` | [`on_user2()`](Self::on_user2) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnUser3` | `CEntityIOOutput` | [`on_user3()`](Self::on_user3) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnUser4` | `CEntityIOOutput` | [`on_user4()`](Self::on_user4) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_iInitialTeamNum` | `int32` | [`initial_team_num()`](Self::initial_team_num) → `i32` | [`set_initial_team_num()`](Self::set_initial_team_num) |
+/// | `m_flNavIgnoreUntilTime` | `float32` | [`nav_ignore_until_time()`](Self::nav_ignore_until_time) → `f32` | [`set_nav_ignore_until_time()`](Self::set_nav_ignore_until_time) |
+/// | `m_vecAngVelocity` | `QAngle` | [`ang_velocity()`](Self::ang_velocity) → `QAngle` | [`set_ang_velocity()`](Self::set_ang_velocity) |
+/// | `m_bNetworkQuantizeOriginAndAngles` | `bool` | [`network_quantize_origin_and_angles()`](Self::network_quantize_origin_and_angles) → `bool` | [`set_network_quantize_origin_and_angles()`](Self::set_network_quantize_origin_and_angles) |
+/// | `m_bLagCompensate` | `bool` | [`lag_compensate()`](Self::lag_compensate) → `bool` | [`set_lag_compensate()`](Self::set_lag_compensate) |
+/// | `m_pBlocker` | `CHandle< CBaseEntity >` | [`blocker()`](Self::blocker) → `wrappers::CBaseEntity` | [`set_blocker(i32)`](Self::set_blocker) (full handle) |
+/// | `m_flLocalTime` | `float32` | [`local_time()`](Self::local_time) → `f32` | [`set_local_time()`](Self::set_local_time) |
+/// | `m_flVPhysicsUpdateLocalTime` | `float32` | [`v_physics_update_local_time()`](Self::v_physics_update_local_time) → `f32` | [`set_v_physics_update_local_time()`](Self::set_v_physics_update_local_time) |
+/// | `m_nBloodType` | `BloodType` | [`blood_type()`](Self::blood_type) → `enums::BloodType` | [`set_blood_type()`](Self::set_blood_type) |
+/// | `m_pPulseGraphInstance` | `CPulseGraphInstance_ServerEntity*` | [`pulse_graph_instance()`](Self::pulse_graph_instance) → `wrappers::CPulseGraphInstance_ServerEntity` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CBaseEntity(pub(crate) super::CEntityInstance);
 
@@ -15,1483 +116,1942 @@ impl CBaseEntity {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CBaseEntity")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CBaseEntity::m_CBodyComponent`.
+    /// Accesses engine field `CBaseEntity::m_CBodyComponent` (`CBodyComponent*`).
     pub fn c_body_component(&self) -> super::CBodyComponent {
         let field = &fields::C_BODY_COMPONENT;
         super::CBodyComponent::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_NetworkTransmitComponent`.
+    /// Accesses engine field `CBaseEntity::m_NetworkTransmitComponent` (`CNetworkTransmitComponent`).
     pub fn network_transmit_component(&self) -> super::CNetworkTransmitComponent {
         let field = &fields::NETWORK_TRANSMIT_COMPONENT;
         super::CNetworkTransmitComponent::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_aThinkFunctions`.
+    /// Accesses engine field `CBaseEntity::m_aThinkFunctions` (`CUtlVector< thinkfunc_t >`).
     pub fn a_think_functions(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::thinkfunc_t> {
         let field = &fields::A_THINK_FUNCTIONS;
         <crate::schema::SchemaVector<crate::schema::wrappers::thinkfunc_t>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_iCurrentThinkContext`.
+    /// Accesses engine field `CBaseEntity::m_iCurrentThinkContext` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_current_think_context` to handle errors.
     #[track_caller]
     pub fn current_think_context(&self) -> i32 {
         crate::schema::expect_access(self.try_current_think_context(), "CBaseEntity::m_iCurrentThinkContext")
     }
 
+    /// Reads `current_think_context`, returning an error for an invalid object or incompatible schema.
     pub fn try_current_think_context(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_CURRENT_THINK_CONTEXT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `current_think_context` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_current_think_context` to handle errors.
     #[track_caller]
     pub fn set_current_think_context(&self, value: i32) {
         crate::schema::expect_access(self.try_set_current_think_context(value), "CBaseEntity::m_iCurrentThinkContext");
     }
 
+    /// Writes `current_think_context` with network notification, returning access errors to the caller.
     pub fn try_set_current_think_context(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_CURRENT_THINK_CONTEXT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_nLastThinkTick`.
+    /// Accesses engine field `CBaseEntity::m_nLastThinkTick` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_think_tick` to handle errors.
     #[track_caller]
     pub fn last_think_tick(&self) -> i32 {
         crate::schema::expect_access(self.try_last_think_tick(), "CBaseEntity::m_nLastThinkTick")
     }
 
+    /// Reads `last_think_tick`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_think_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_LAST_THINK_TICK;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `last_think_tick` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_think_tick` to handle errors.
     #[track_caller]
     pub fn set_last_think_tick(&self, value: i32) {
         crate::schema::expect_access(self.try_set_last_think_tick(value), "CBaseEntity::m_nLastThinkTick");
     }
 
+    /// Writes `last_think_tick` with network notification, returning access errors to the caller.
     pub fn try_set_last_think_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LAST_THINK_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_bDisabledContextThinks`.
+    /// Accesses engine field `CBaseEntity::m_bDisabledContextThinks` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disabled_context_thinks` to handle errors.
     #[track_caller]
     pub fn disabled_context_thinks(&self) -> bool {
         crate::schema::expect_access(self.try_disabled_context_thinks(), "CBaseEntity::m_bDisabledContextThinks")
     }
 
+    /// Reads `disabled_context_thinks`, returning an error for an invalid object or incompatible schema.
     pub fn try_disabled_context_thinks(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED_CONTEXT_THINKS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `disabled_context_thinks` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disabled_context_thinks` to handle errors.
     #[track_caller]
     pub fn set_disabled_context_thinks(&self, value: bool) {
         crate::schema::expect_access(self.try_set_disabled_context_thinks(value), "CBaseEntity::m_bDisabledContextThinks");
     }
 
+    /// Writes `disabled_context_thinks` with network notification, returning access errors to the caller.
     pub fn try_set_disabled_context_thinks(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED_CONTEXT_THINKS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_isSteadyState`.
+    /// Accesses engine field `CBaseEntity::m_isSteadyState` (`uint8[8]`).
     pub fn is_steady_state(&self) -> crate::schema::SchemaArray<u8> {
         let field = &fields::IS_STEADY_STATE;
         <crate::schema::SchemaArray<u8>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_lastNetworkChange`.
+    /// Accesses engine field `CBaseEntity::m_lastNetworkChange` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_network_change` to handle errors.
     #[track_caller]
     pub fn last_network_change(&self) -> f32 {
         crate::schema::expect_access(self.try_last_network_change(), "CBaseEntity::m_lastNetworkChange")
     }
 
+    /// Reads `last_network_change`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_network_change(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LAST_NETWORK_CHANGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_network_change` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_network_change` to handle errors.
     #[track_caller]
     pub fn set_last_network_change(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_network_change(value), "CBaseEntity::m_lastNetworkChange");
     }
 
+    /// Writes `last_network_change` with network notification, returning access errors to the caller.
     pub fn try_set_last_network_change(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LAST_NETWORK_CHANGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_ResponseContexts`.
+    /// Accesses engine field `CBaseEntity::m_ResponseContexts` (`CUtlVector< ResponseContext_t >`).
     pub fn response_contexts(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::ResponseContext_t> {
         let field = &fields::RESPONSE_CONTEXTS;
         <crate::schema::SchemaVector<crate::schema::wrappers::ResponseContext_t>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_iszResponseContext`.
+    /// Accesses engine field `CBaseEntity::m_iszResponseContext` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_response_context` to handle errors.
     #[track_caller]
     pub fn response_context(&self) -> String {
         crate::schema::expect_access(self.try_response_context(), "CBaseEntity::m_iszResponseContext")
     }
 
+    /// Reads `response_context`, returning an error for an invalid object or incompatible schema.
     pub fn try_response_context(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_RESPONSE_CONTEXT;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `response_context` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_response_context` to handle errors.
     #[track_caller]
     pub fn set_response_context(&self, value: &str) {
         crate::schema::expect_access(self.try_set_response_context(value), "CBaseEntity::m_iszResponseContext");
     }
 
+    /// Writes `response_context` with network notification, returning access errors to the caller.
     pub fn try_set_response_context(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_RESPONSE_CONTEXT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBaseEntity::m_iHealth`.
+    /// Accesses engine field `CBaseEntity::m_iHealth` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_health` to handle errors.
     #[track_caller]
     pub fn health(&self) -> i32 {
         crate::schema::expect_access(self.try_health(), "CBaseEntity::m_iHealth")
     }
 
+    /// Reads `health`, returning an error for an invalid object or incompatible schema.
     pub fn try_health(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_HEALTH;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `health` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_health` to handle errors.
     #[track_caller]
     pub fn set_health(&self, value: i32) {
         crate::schema::expect_access(self.try_set_health(value), "CBaseEntity::m_iHealth");
     }
 
+    /// Writes `health` with network notification, returning access errors to the caller.
     pub fn try_set_health(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_HEALTH;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_iMaxHealth`.
+    /// Accesses engine field `CBaseEntity::m_iMaxHealth` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_health` to handle errors.
     #[track_caller]
     pub fn max_health(&self) -> i32 {
         crate::schema::expect_access(self.try_max_health(), "CBaseEntity::m_iMaxHealth")
     }
 
+    /// Reads `max_health`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_health(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_MAX_HEALTH;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `max_health` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_health` to handle errors.
     #[track_caller]
     pub fn set_max_health(&self, value: i32) {
         crate::schema::expect_access(self.try_set_max_health(value), "CBaseEntity::m_iMaxHealth");
     }
 
+    /// Writes `max_health` with network notification, returning access errors to the caller.
     pub fn try_set_max_health(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_MAX_HEALTH;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_lifeState`.
+    /// Accesses engine field `CBaseEntity::m_lifeState` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_life_state` to handle errors.
     #[track_caller]
     pub fn life_state(&self) -> u8 {
         crate::schema::expect_access(self.try_life_state(), "CBaseEntity::m_lifeState")
     }
 
+    /// Reads `life_state`, returning an error for an invalid object or incompatible schema.
     pub fn try_life_state(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::LIFE_STATE;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `life_state` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_life_state` to handle errors.
     #[track_caller]
     pub fn set_life_state(&self, value: u8) {
         crate::schema::expect_access(self.try_set_life_state(value), "CBaseEntity::m_lifeState");
     }
 
+    /// Writes `life_state` with network notification, returning access errors to the caller.
     pub fn try_set_life_state(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::LIFE_STATE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_flDamageAccumulator`.
+    /// Accesses engine field `CBaseEntity::m_flDamageAccumulator` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damage_accumulator` to handle errors.
     #[track_caller]
     pub fn damage_accumulator(&self) -> f32 {
         crate::schema::expect_access(self.try_damage_accumulator(), "CBaseEntity::m_flDamageAccumulator")
     }
 
+    /// Reads `damage_accumulator`, returning an error for an invalid object or incompatible schema.
     pub fn try_damage_accumulator(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DAMAGE_ACCUMULATOR;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `damage_accumulator` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damage_accumulator` to handle errors.
     #[track_caller]
     pub fn set_damage_accumulator(&self, value: f32) {
         crate::schema::expect_access(self.try_set_damage_accumulator(value), "CBaseEntity::m_flDamageAccumulator");
     }
 
+    /// Writes `damage_accumulator` with network notification, returning access errors to the caller.
     pub fn try_set_damage_accumulator(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DAMAGE_ACCUMULATOR;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_bTakesDamage`.
+    /// Accesses engine field `CBaseEntity::m_bTakesDamage` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_takes_damage` to handle errors.
     #[track_caller]
     pub fn takes_damage(&self) -> bool {
         crate::schema::expect_access(self.try_takes_damage(), "CBaseEntity::m_bTakesDamage")
     }
 
+    /// Reads `takes_damage`, returning an error for an invalid object or incompatible schema.
     pub fn try_takes_damage(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TAKES_DAMAGE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `takes_damage` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_takes_damage` to handle errors.
     #[track_caller]
     pub fn set_takes_damage(&self, value: bool) {
         crate::schema::expect_access(self.try_set_takes_damage(value), "CBaseEntity::m_bTakesDamage");
     }
 
+    /// Writes `takes_damage` with network notification, returning access errors to the caller.
     pub fn try_set_takes_damage(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TAKES_DAMAGE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_nTakeDamageFlags`.
+    /// Accesses engine field `CBaseEntity::m_nTakeDamageFlags` (`TakeDamageFlags_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_take_damage_flags` to handle errors.
     #[track_caller]
     pub fn take_damage_flags(&self) -> crate::schema::enums::TakeDamageFlags_t {
         crate::schema::expect_access(self.try_take_damage_flags(), "CBaseEntity::m_nTakeDamageFlags")
     }
 
+    /// Reads `take_damage_flags`, returning an error for an invalid object or incompatible schema.
     pub fn try_take_damage_flags(&self) -> Result<crate::schema::enums::TakeDamageFlags_t, crate::ApiError> {
         let field = &fields::N_TAKE_DAMAGE_FLAGS;
         <crate::schema::enums::TakeDamageFlags_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `take_damage_flags` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_take_damage_flags` to handle errors.
     #[track_caller]
     pub fn set_take_damage_flags(&self, value: crate::schema::enums::TakeDamageFlags_t) {
         crate::schema::expect_access(self.try_set_take_damage_flags(value), "CBaseEntity::m_nTakeDamageFlags");
     }
 
+    /// Writes `take_damage_flags` with network notification, returning access errors to the caller.
     pub fn try_set_take_damage_flags(&self, value: crate::schema::enums::TakeDamageFlags_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_TAKE_DAMAGE_FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_nPlatformType`.
+    /// Accesses engine field `CBaseEntity::m_nPlatformType` (`EntityPlatformTypes_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_platform_type` to handle errors.
     #[track_caller]
     pub fn platform_type(&self) -> crate::schema::enums::EntityPlatformTypes_t {
         crate::schema::expect_access(self.try_platform_type(), "CBaseEntity::m_nPlatformType")
     }
 
+    /// Reads `platform_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_platform_type(&self) -> Result<crate::schema::enums::EntityPlatformTypes_t, crate::ApiError> {
         let field = &fields::N_PLATFORM_TYPE;
         <crate::schema::enums::EntityPlatformTypes_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `platform_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_platform_type` to handle errors.
     #[track_caller]
     pub fn set_platform_type(&self, value: crate::schema::enums::EntityPlatformTypes_t) {
         crate::schema::expect_access(self.try_set_platform_type(value), "CBaseEntity::m_nPlatformType");
     }
 
+    /// Writes `platform_type` with network notification, returning access errors to the caller.
     pub fn try_set_platform_type(&self, value: crate::schema::enums::EntityPlatformTypes_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_PLATFORM_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_MoveCollide`.
+    /// Accesses engine field `CBaseEntity::m_MoveCollide` (`MoveCollide_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_move_collide` to handle errors.
     #[track_caller]
     pub fn move_collide(&self) -> crate::schema::enums::MoveCollide_t {
         crate::schema::expect_access(self.try_move_collide(), "CBaseEntity::m_MoveCollide")
     }
 
+    /// Reads `move_collide`, returning an error for an invalid object or incompatible schema.
     pub fn try_move_collide(&self) -> Result<crate::schema::enums::MoveCollide_t, crate::ApiError> {
         let field = &fields::MOVE_COLLIDE;
         <crate::schema::enums::MoveCollide_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `move_collide` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_move_collide` to handle errors.
     #[track_caller]
     pub fn set_move_collide(&self, value: crate::schema::enums::MoveCollide_t) {
         crate::schema::expect_access(self.try_set_move_collide(value), "CBaseEntity::m_MoveCollide");
     }
 
+    /// Writes `move_collide` with network notification, returning access errors to the caller.
     pub fn try_set_move_collide(&self, value: crate::schema::enums::MoveCollide_t) -> Result<(), crate::ApiError> {
         let field = &fields::MOVE_COLLIDE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_MoveType`.
+    /// Accesses engine field `CBaseEntity::m_MoveType` (`MoveType_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_move_type` to handle errors.
     #[track_caller]
     pub fn move_type(&self) -> crate::schema::enums::MoveType_t {
         crate::schema::expect_access(self.try_move_type(), "CBaseEntity::m_MoveType")
     }
 
+    /// Reads `move_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_move_type(&self) -> Result<crate::schema::enums::MoveType_t, crate::ApiError> {
         let field = &fields::MOVE_TYPE;
         <crate::schema::enums::MoveType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `move_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_move_type` to handle errors.
     #[track_caller]
     pub fn set_move_type(&self, value: crate::schema::enums::MoveType_t) {
         crate::schema::expect_access(self.try_set_move_type(value), "CBaseEntity::m_MoveType");
     }
 
+    /// Writes `move_type` with network notification, returning access errors to the caller.
     pub fn try_set_move_type(&self, value: crate::schema::enums::MoveType_t) -> Result<(), crate::ApiError> {
         let field = &fields::MOVE_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_nPreviouslySetMoveType`.
+    /// Accesses engine field `CBaseEntity::m_nPreviouslySetMoveType` (`MoveType_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_previously_set_move_type` to handle errors.
     #[track_caller]
     pub fn previously_set_move_type(&self) -> crate::schema::enums::MoveType_t {
         crate::schema::expect_access(self.try_previously_set_move_type(), "CBaseEntity::m_nPreviouslySetMoveType")
     }
 
+    /// Reads `previously_set_move_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_previously_set_move_type(&self) -> Result<crate::schema::enums::MoveType_t, crate::ApiError> {
         let field = &fields::N_PREVIOUSLY_SET_MOVE_TYPE;
         <crate::schema::enums::MoveType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `previously_set_move_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_previously_set_move_type` to handle errors.
     #[track_caller]
     pub fn set_previously_set_move_type(&self, value: crate::schema::enums::MoveType_t) {
         crate::schema::expect_access(self.try_set_previously_set_move_type(value), "CBaseEntity::m_nPreviouslySetMoveType");
     }
 
+    /// Writes `previously_set_move_type` with network notification, returning access errors to the caller.
     pub fn try_set_previously_set_move_type(&self, value: crate::schema::enums::MoveType_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_PREVIOUSLY_SET_MOVE_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_nActualMoveType`.
+    /// Accesses engine field `CBaseEntity::m_nActualMoveType` (`MoveType_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_actual_move_type` to handle errors.
     #[track_caller]
     pub fn actual_move_type(&self) -> crate::schema::enums::MoveType_t {
         crate::schema::expect_access(self.try_actual_move_type(), "CBaseEntity::m_nActualMoveType")
     }
 
+    /// Reads `actual_move_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_actual_move_type(&self) -> Result<crate::schema::enums::MoveType_t, crate::ApiError> {
         let field = &fields::N_ACTUAL_MOVE_TYPE;
         <crate::schema::enums::MoveType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `actual_move_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_actual_move_type` to handle errors.
     #[track_caller]
     pub fn set_actual_move_type(&self, value: crate::schema::enums::MoveType_t) {
         crate::schema::expect_access(self.try_set_actual_move_type(value), "CBaseEntity::m_nActualMoveType");
     }
 
+    /// Writes `actual_move_type` with network notification, returning access errors to the caller.
     pub fn try_set_actual_move_type(&self, value: crate::schema::enums::MoveType_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_ACTUAL_MOVE_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_nWaterTouch`.
+    /// Accesses engine field `CBaseEntity::m_nWaterTouch` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_water_touch` to handle errors.
     #[track_caller]
     pub fn water_touch(&self) -> u8 {
         crate::schema::expect_access(self.try_water_touch(), "CBaseEntity::m_nWaterTouch")
     }
 
+    /// Reads `water_touch`, returning an error for an invalid object or incompatible schema.
     pub fn try_water_touch(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_WATER_TOUCH;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `water_touch` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_water_touch` to handle errors.
     #[track_caller]
     pub fn set_water_touch(&self, value: u8) {
         crate::schema::expect_access(self.try_set_water_touch(value), "CBaseEntity::m_nWaterTouch");
     }
 
+    /// Writes `water_touch` with network notification, returning access errors to the caller.
     pub fn try_set_water_touch(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_WATER_TOUCH;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_nSlimeTouch`.
+    /// Accesses engine field `CBaseEntity::m_nSlimeTouch` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_slime_touch` to handle errors.
     #[track_caller]
     pub fn slime_touch(&self) -> u8 {
         crate::schema::expect_access(self.try_slime_touch(), "CBaseEntity::m_nSlimeTouch")
     }
 
+    /// Reads `slime_touch`, returning an error for an invalid object or incompatible schema.
     pub fn try_slime_touch(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_SLIME_TOUCH;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `slime_touch` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_slime_touch` to handle errors.
     #[track_caller]
     pub fn set_slime_touch(&self, value: u8) {
         crate::schema::expect_access(self.try_set_slime_touch(value), "CBaseEntity::m_nSlimeTouch");
     }
 
+    /// Writes `slime_touch` with network notification, returning access errors to the caller.
     pub fn try_set_slime_touch(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_SLIME_TOUCH;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_bRestoreInHierarchy`.
+    /// Accesses engine field `CBaseEntity::m_bRestoreInHierarchy` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_restore_in_hierarchy` to handle errors.
     #[track_caller]
     pub fn restore_in_hierarchy(&self) -> bool {
         crate::schema::expect_access(self.try_restore_in_hierarchy(), "CBaseEntity::m_bRestoreInHierarchy")
     }
 
+    /// Reads `restore_in_hierarchy`, returning an error for an invalid object or incompatible schema.
     pub fn try_restore_in_hierarchy(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RESTORE_IN_HIERARCHY;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `restore_in_hierarchy` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_restore_in_hierarchy` to handle errors.
     #[track_caller]
     pub fn set_restore_in_hierarchy(&self, value: bool) {
         crate::schema::expect_access(self.try_set_restore_in_hierarchy(value), "CBaseEntity::m_bRestoreInHierarchy");
     }
 
+    /// Writes `restore_in_hierarchy` with network notification, returning access errors to the caller.
     pub fn try_set_restore_in_hierarchy(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RESTORE_IN_HIERARCHY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_target`.
+    /// Accesses engine field `CBaseEntity::m_target` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_target` to handle errors.
     #[track_caller]
     pub fn target(&self) -> String {
         crate::schema::expect_access(self.try_target(), "CBaseEntity::m_target")
     }
 
+    /// Reads `target`, returning an error for an invalid object or incompatible schema.
     pub fn try_target(&self) -> Result<String, crate::ApiError> {
         let field = &fields::TARGET;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `target` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target` to handle errors.
     #[track_caller]
     pub fn set_target(&self, value: &str) {
         crate::schema::expect_access(self.try_set_target(value), "CBaseEntity::m_target");
     }
 
+    /// Writes `target` with network notification, returning access errors to the caller.
     pub fn try_set_target(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::TARGET;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBaseEntity::m_hDamageFilter`.
+    /// Accesses engine field `CBaseEntity::m_hDamageFilter` (`CHandle< CBaseFilter >`).
     pub fn damage_filter(&self) -> super::CBaseFilter {
         let field = &fields::H_DAMAGE_FILTER;
         super::CBaseFilter::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `damage_filter` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damage_filter` to handle errors.
     #[track_caller]
     pub fn set_damage_filter(&self, value: i32) {
         crate::schema::expect_access(self.try_set_damage_filter(value), "CBaseEntity::m_hDamageFilter");
     }
 
+    /// Writes `damage_filter` with network notification, returning access errors to the caller.
     pub fn try_set_damage_filter(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_DAMAGE_FILTER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_iszDamageFilterName`.
+    /// Accesses engine field `CBaseEntity::m_iszDamageFilterName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damage_filter_name` to handle errors.
     #[track_caller]
     pub fn damage_filter_name(&self) -> String {
         crate::schema::expect_access(self.try_damage_filter_name(), "CBaseEntity::m_iszDamageFilterName")
     }
 
+    /// Reads `damage_filter_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_damage_filter_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_DAMAGE_FILTER_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `damage_filter_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damage_filter_name` to handle errors.
     #[track_caller]
     pub fn set_damage_filter_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_damage_filter_name(value), "CBaseEntity::m_iszDamageFilterName");
     }
 
+    /// Writes `damage_filter_name` with network notification, returning access errors to the caller.
     pub fn try_set_damage_filter_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_DAMAGE_FILTER_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBaseEntity::m_flMoveDoneTime`.
+    /// Accesses engine field `CBaseEntity::m_flMoveDoneTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_move_done_time` to handle errors.
     #[track_caller]
     pub fn move_done_time(&self) -> f32 {
         crate::schema::expect_access(self.try_move_done_time(), "CBaseEntity::m_flMoveDoneTime")
     }
 
+    /// Reads `move_done_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_move_done_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MOVE_DONE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `move_done_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_move_done_time` to handle errors.
     #[track_caller]
     pub fn set_move_done_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_move_done_time(value), "CBaseEntity::m_flMoveDoneTime");
     }
 
+    /// Writes `move_done_time` with network notification, returning access errors to the caller.
     pub fn try_set_move_done_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MOVE_DONE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_nSubclassID`.
+    /// Accesses engine field `CBaseEntity::m_nSubclassID` (`CUtlStringToken`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_subclass_id` to handle errors.
     #[track_caller]
     pub fn subclass_id(&self) -> crate::schema::StringToken {
         crate::schema::expect_access(self.try_subclass_id(), "CBaseEntity::m_nSubclassID")
     }
 
+    /// Reads `subclass_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_subclass_id(&self) -> Result<crate::schema::StringToken, crate::ApiError> {
         let field = &fields::N_SUBCLASS_ID;
         <crate::schema::StringToken as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `subclass_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_subclass_id` to handle errors.
     #[track_caller]
     pub fn set_subclass_id(&self, value: crate::schema::StringToken) {
         crate::schema::expect_access(self.try_set_subclass_id(value), "CBaseEntity::m_nSubclassID");
     }
 
+    /// Writes `subclass_id` with network notification, returning access errors to the caller.
     pub fn try_set_subclass_id(&self, value: crate::schema::StringToken) -> Result<(), crate::ApiError> {
         let field = &fields::N_SUBCLASS_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_flAnimTime`.
+    /// Accesses engine field `CBaseEntity::m_flAnimTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_anim_time` to handle errors.
     #[track_caller]
     pub fn anim_time(&self) -> f32 {
         crate::schema::expect_access(self.try_anim_time(), "CBaseEntity::m_flAnimTime")
     }
 
+    /// Reads `anim_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_anim_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ANIM_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `anim_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_anim_time` to handle errors.
     #[track_caller]
     pub fn set_anim_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_anim_time(value), "CBaseEntity::m_flAnimTime");
     }
 
+    /// Writes `anim_time` with network notification, returning access errors to the caller.
     pub fn try_set_anim_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ANIM_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_flSimulationTime`.
+    /// Accesses engine field `CBaseEntity::m_flSimulationTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_simulation_time` to handle errors.
     #[track_caller]
     pub fn simulation_time(&self) -> f32 {
         crate::schema::expect_access(self.try_simulation_time(), "CBaseEntity::m_flSimulationTime")
     }
 
+    /// Reads `simulation_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_simulation_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SIMULATION_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `simulation_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_simulation_time` to handle errors.
     #[track_caller]
     pub fn set_simulation_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_simulation_time(value), "CBaseEntity::m_flSimulationTime");
     }
 
+    /// Writes `simulation_time` with network notification, returning access errors to the caller.
     pub fn try_set_simulation_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SIMULATION_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_flCreateTime`.
+    /// Accesses engine field `CBaseEntity::m_flCreateTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_create_time` to handle errors.
     #[track_caller]
     pub fn create_time(&self) -> f32 {
         crate::schema::expect_access(self.try_create_time(), "CBaseEntity::m_flCreateTime")
     }
 
+    /// Reads `create_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_create_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CREATE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `create_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_create_time` to handle errors.
     #[track_caller]
     pub fn set_create_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_create_time(value), "CBaseEntity::m_flCreateTime");
     }
 
+    /// Writes `create_time` with network notification, returning access errors to the caller.
     pub fn try_set_create_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CREATE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_bClientSideRagdoll`.
+    /// Accesses engine field `CBaseEntity::m_bClientSideRagdoll` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_client_side_ragdoll` to handle errors.
     #[track_caller]
     pub fn client_side_ragdoll(&self) -> bool {
         crate::schema::expect_access(self.try_client_side_ragdoll(), "CBaseEntity::m_bClientSideRagdoll")
     }
 
+    /// Reads `client_side_ragdoll`, returning an error for an invalid object or incompatible schema.
     pub fn try_client_side_ragdoll(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CLIENT_SIDE_RAGDOLL;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `client_side_ragdoll` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_client_side_ragdoll` to handle errors.
     #[track_caller]
     pub fn set_client_side_ragdoll(&self, value: bool) {
         crate::schema::expect_access(self.try_set_client_side_ragdoll(value), "CBaseEntity::m_bClientSideRagdoll");
     }
 
+    /// Writes `client_side_ragdoll` with network notification, returning access errors to the caller.
     pub fn try_set_client_side_ragdoll(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CLIENT_SIDE_RAGDOLL;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_ubInterpolationFrame`.
+    /// Accesses engine field `CBaseEntity::m_ubInterpolationFrame` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ub_interpolation_frame` to handle errors.
     #[track_caller]
     pub fn ub_interpolation_frame(&self) -> u8 {
         crate::schema::expect_access(self.try_ub_interpolation_frame(), "CBaseEntity::m_ubInterpolationFrame")
     }
 
+    /// Reads `ub_interpolation_frame`, returning an error for an invalid object or incompatible schema.
     pub fn try_ub_interpolation_frame(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::UB_INTERPOLATION_FRAME;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `ub_interpolation_frame` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ub_interpolation_frame` to handle errors.
     #[track_caller]
     pub fn set_ub_interpolation_frame(&self, value: u8) {
         crate::schema::expect_access(self.try_set_ub_interpolation_frame(value), "CBaseEntity::m_ubInterpolationFrame");
     }
 
+    /// Writes `ub_interpolation_frame` with network notification, returning access errors to the caller.
     pub fn try_set_ub_interpolation_frame(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::UB_INTERPOLATION_FRAME;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_vPrevVPhysicsUpdatePos`.
+    /// Accesses engine field `CBaseEntity::m_vPrevVPhysicsUpdatePos` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_prev_v_physics_update_pos` to handle errors.
     #[track_caller]
     pub fn prev_v_physics_update_pos(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_prev_v_physics_update_pos(), "CBaseEntity::m_vPrevVPhysicsUpdatePos")
     }
 
+    /// Reads `prev_v_physics_update_pos`, returning an error for an invalid object or incompatible schema.
     pub fn try_prev_v_physics_update_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PREV_V_PHYSICS_UPDATE_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `prev_v_physics_update_pos` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_prev_v_physics_update_pos` to handle errors.
     #[track_caller]
     pub fn set_prev_v_physics_update_pos(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_prev_v_physics_update_pos(value), "CBaseEntity::m_vPrevVPhysicsUpdatePos");
     }
 
+    /// Writes `prev_v_physics_update_pos` with network notification, returning access errors to the caller.
     pub fn try_set_prev_v_physics_update_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PREV_V_PHYSICS_UPDATE_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_iTeamNum`.
+    /// Accesses engine field `CBaseEntity::m_iTeamNum` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_team_num` to handle errors.
     #[track_caller]
     pub fn team_num(&self) -> u8 {
         crate::schema::expect_access(self.try_team_num(), "CBaseEntity::m_iTeamNum")
     }
 
+    /// Reads `team_num`, returning an error for an invalid object or incompatible schema.
     pub fn try_team_num(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::I_TEAM_NUM;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `team_num` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_team_num` to handle errors.
     #[track_caller]
     pub fn set_team_num(&self, value: u8) {
         crate::schema::expect_access(self.try_set_team_num(value), "CBaseEntity::m_iTeamNum");
     }
 
+    /// Writes `team_num` with network notification, returning access errors to the caller.
     pub fn try_set_team_num(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::I_TEAM_NUM;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_iGlobalname`.
+    /// Accesses engine field `CBaseEntity::m_iGlobalname` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_globalname` to handle errors.
     #[track_caller]
     pub fn globalname(&self) -> String {
         crate::schema::expect_access(self.try_globalname(), "CBaseEntity::m_iGlobalname")
     }
 
+    /// Reads `globalname`, returning an error for an invalid object or incompatible schema.
     pub fn try_globalname(&self) -> Result<String, crate::ApiError> {
         let field = &fields::I_GLOBALNAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `globalname` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_globalname` to handle errors.
     #[track_caller]
     pub fn set_globalname(&self, value: &str) {
         crate::schema::expect_access(self.try_set_globalname(value), "CBaseEntity::m_iGlobalname");
     }
 
+    /// Writes `globalname` with network notification, returning access errors to the caller.
     pub fn try_set_globalname(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::I_GLOBALNAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBaseEntity::m_iSentToClients`.
+    /// Accesses engine field `CBaseEntity::m_iSentToClients` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sent_to_clients` to handle errors.
     #[track_caller]
     pub fn sent_to_clients(&self) -> i32 {
         crate::schema::expect_access(self.try_sent_to_clients(), "CBaseEntity::m_iSentToClients")
     }
 
+    /// Reads `sent_to_clients`, returning an error for an invalid object or incompatible schema.
     pub fn try_sent_to_clients(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_SENT_TO_CLIENTS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `sent_to_clients` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sent_to_clients` to handle errors.
     #[track_caller]
     pub fn set_sent_to_clients(&self, value: i32) {
         crate::schema::expect_access(self.try_set_sent_to_clients(value), "CBaseEntity::m_iSentToClients");
     }
 
+    /// Writes `sent_to_clients` with network notification, returning access errors to the caller.
     pub fn try_set_sent_to_clients(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_SENT_TO_CLIENTS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_sUniqueHammerID`.
+    /// Accesses engine field `CBaseEntity::m_sUniqueHammerID` (`CUtlString`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_unique_hammer_id` to handle errors.
     #[track_caller]
     pub fn s_unique_hammer_id(&self) -> String {
         crate::schema::expect_access(self.try_s_unique_hammer_id(), "CBaseEntity::m_sUniqueHammerID")
     }
 
+    /// Reads `s_unique_hammer_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_unique_hammer_id(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_UNIQUE_HAMMER_ID;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_unique_hammer_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_unique_hammer_id` to handle errors.
     #[track_caller]
     pub fn set_s_unique_hammer_id(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_unique_hammer_id(value), "CBaseEntity::m_sUniqueHammerID");
     }
 
+    /// Writes `s_unique_hammer_id` with network notification, returning access errors to the caller.
     pub fn try_set_s_unique_hammer_id(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_UNIQUE_HAMMER_ID;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBaseEntity::m_spawnflags`.
+    /// Accesses engine field `CBaseEntity::m_spawnflags` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spawnflags` to handle errors.
     #[track_caller]
     pub fn spawnflags(&self) -> u32 {
         crate::schema::expect_access(self.try_spawnflags(), "CBaseEntity::m_spawnflags")
     }
 
+    /// Reads `spawnflags`, returning an error for an invalid object or incompatible schema.
     pub fn try_spawnflags(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::SPAWNFLAGS;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `spawnflags` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spawnflags` to handle errors.
     #[track_caller]
     pub fn set_spawnflags(&self, value: u32) {
         crate::schema::expect_access(self.try_set_spawnflags(value), "CBaseEntity::m_spawnflags");
     }
 
+    /// Writes `spawnflags` with network notification, returning access errors to the caller.
     pub fn try_set_spawnflags(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::SPAWNFLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_nNextThinkTick`.
+    /// Accesses engine field `CBaseEntity::m_nNextThinkTick` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_next_think_tick` to handle errors.
     #[track_caller]
     pub fn next_think_tick(&self) -> i32 {
         crate::schema::expect_access(self.try_next_think_tick(), "CBaseEntity::m_nNextThinkTick")
     }
 
+    /// Reads `next_think_tick`, returning an error for an invalid object or incompatible schema.
     pub fn try_next_think_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_NEXT_THINK_TICK;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `next_think_tick` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_next_think_tick` to handle errors.
     #[track_caller]
     pub fn set_next_think_tick(&self, value: i32) {
         crate::schema::expect_access(self.try_set_next_think_tick(value), "CBaseEntity::m_nNextThinkTick");
     }
 
+    /// Writes `next_think_tick` with network notification, returning access errors to the caller.
     pub fn try_set_next_think_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_NEXT_THINK_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_nSimulationTick`.
+    /// Accesses engine field `CBaseEntity::m_nSimulationTick` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_simulation_tick` to handle errors.
     #[track_caller]
     pub fn simulation_tick(&self) -> i32 {
         crate::schema::expect_access(self.try_simulation_tick(), "CBaseEntity::m_nSimulationTick")
     }
 
+    /// Reads `simulation_tick`, returning an error for an invalid object or incompatible schema.
     pub fn try_simulation_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SIMULATION_TICK;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `simulation_tick` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_simulation_tick` to handle errors.
     #[track_caller]
     pub fn set_simulation_tick(&self, value: i32) {
         crate::schema::expect_access(self.try_set_simulation_tick(value), "CBaseEntity::m_nSimulationTick");
     }
 
+    /// Writes `simulation_tick` with network notification, returning access errors to the caller.
     pub fn try_set_simulation_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SIMULATION_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_OnKilled`.
+    /// Accesses engine field `CBaseEntity::m_OnKilled` (`CEntityIOOutput`).
     pub fn on_killed(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_KILLED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_fFlags`.
+    /// Accesses engine field `CBaseEntity::m_fFlags` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_flags` to handle errors.
     #[track_caller]
     pub fn flags(&self) -> u32 {
         crate::schema::expect_access(self.try_flags(), "CBaseEntity::m_fFlags")
     }
 
+    /// Reads `flags`, returning an error for an invalid object or incompatible schema.
     pub fn try_flags(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::F_FLAGS;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `flags` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_flags` to handle errors.
     #[track_caller]
     pub fn set_flags(&self, value: u32) {
         crate::schema::expect_access(self.try_set_flags(value), "CBaseEntity::m_fFlags");
     }
 
+    /// Writes `flags` with network notification, returning access errors to the caller.
     pub fn try_set_flags(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::F_FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_vecAbsVelocity`.
+    /// Accesses engine field `CBaseEntity::m_vecAbsVelocity` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_abs_velocity` to handle errors.
     #[track_caller]
     pub fn abs_velocity(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_abs_velocity(), "CBaseEntity::m_vecAbsVelocity")
     }
 
+    /// Reads `abs_velocity`, returning an error for an invalid object or incompatible schema.
     pub fn try_abs_velocity(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_ABS_VELOCITY;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `abs_velocity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_abs_velocity` to handle errors.
     #[track_caller]
     pub fn set_abs_velocity(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_abs_velocity(value), "CBaseEntity::m_vecAbsVelocity");
     }
 
+    /// Writes `abs_velocity` with network notification, returning access errors to the caller.
     pub fn try_set_abs_velocity(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_ABS_VELOCITY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_vecVelocity`.
+    /// Accesses engine field `CBaseEntity::m_vecVelocity` (`CNetworkVelocityVector`).
     pub fn velocity(&self) -> super::CNetworkVelocityVector {
         let field = &fields::VEC_VELOCITY;
         super::CNetworkVelocityVector::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_vecBaseVelocity`.
+    /// Accesses engine field `CBaseEntity::m_vecBaseVelocity` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_base_velocity` to handle errors.
     #[track_caller]
     pub fn base_velocity(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_base_velocity(), "CBaseEntity::m_vecBaseVelocity")
     }
 
+    /// Reads `base_velocity`, returning an error for an invalid object or incompatible schema.
     pub fn try_base_velocity(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_BASE_VELOCITY;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `base_velocity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_base_velocity` to handle errors.
     #[track_caller]
     pub fn set_base_velocity(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_base_velocity(value), "CBaseEntity::m_vecBaseVelocity");
     }
 
+    /// Writes `base_velocity` with network notification, returning access errors to the caller.
     pub fn try_set_base_velocity(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_BASE_VELOCITY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_nPushEnumCount`.
+    /// Accesses engine field `CBaseEntity::m_nPushEnumCount` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_push_enum_count` to handle errors.
     #[track_caller]
     pub fn push_enum_count(&self) -> i32 {
         crate::schema::expect_access(self.try_push_enum_count(), "CBaseEntity::m_nPushEnumCount")
     }
 
+    /// Reads `push_enum_count`, returning an error for an invalid object or incompatible schema.
     pub fn try_push_enum_count(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PUSH_ENUM_COUNT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `push_enum_count` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_push_enum_count` to handle errors.
     #[track_caller]
     pub fn set_push_enum_count(&self, value: i32) {
         crate::schema::expect_access(self.try_set_push_enum_count(value), "CBaseEntity::m_nPushEnumCount");
     }
 
+    /// Writes `push_enum_count` with network notification, returning access errors to the caller.
     pub fn try_set_push_enum_count(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PUSH_ENUM_COUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_pCollision`.
+    /// Accesses engine field `CBaseEntity::m_pCollision` (`CCollisionProperty*`).
     pub fn collision(&self) -> super::CCollisionProperty {
         let field = &fields::P_COLLISION;
         super::CCollisionProperty::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_hEffectEntity`.
+    /// Accesses engine field `CBaseEntity::m_hEffectEntity` (`CHandle< CBaseEntity >`).
     pub fn effect_entity(&self) -> super::CBaseEntity {
         let field = &fields::H_EFFECT_ENTITY;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `effect_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_effect_entity` to handle errors.
     #[track_caller]
     pub fn set_effect_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_effect_entity(value), "CBaseEntity::m_hEffectEntity");
     }
 
+    /// Writes `effect_entity` with network notification, returning access errors to the caller.
     pub fn try_set_effect_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_EFFECT_ENTITY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_hOwnerEntity`.
+    /// Accesses engine field `CBaseEntity::m_hOwnerEntity` (`CHandle< CBaseEntity >`).
     pub fn owner_entity(&self) -> super::CBaseEntity {
         let field = &fields::H_OWNER_ENTITY;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `owner_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_owner_entity` to handle errors.
     #[track_caller]
     pub fn set_owner_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_owner_entity(value), "CBaseEntity::m_hOwnerEntity");
     }
 
+    /// Writes `owner_entity` with network notification, returning access errors to the caller.
     pub fn try_set_owner_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_OWNER_ENTITY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_fEffects`.
+    /// Accesses engine field `CBaseEntity::m_fEffects` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_effects` to handle errors.
     #[track_caller]
     pub fn effects(&self) -> u32 {
         crate::schema::expect_access(self.try_effects(), "CBaseEntity::m_fEffects")
     }
 
+    /// Reads `effects`, returning an error for an invalid object or incompatible schema.
     pub fn try_effects(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::F_EFFECTS;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `effects` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_effects` to handle errors.
     #[track_caller]
     pub fn set_effects(&self, value: u32) {
         crate::schema::expect_access(self.try_set_effects(value), "CBaseEntity::m_fEffects");
     }
 
+    /// Writes `effects` with network notification, returning access errors to the caller.
     pub fn try_set_effects(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::F_EFFECTS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_hGroundEntity`.
+    /// Accesses engine field `CBaseEntity::m_hGroundEntity` (`CHandle< CBaseEntity >`).
     pub fn ground_entity(&self) -> super::CBaseEntity {
         let field = &fields::H_GROUND_ENTITY;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `ground_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ground_entity` to handle errors.
     #[track_caller]
     pub fn set_ground_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_ground_entity(value), "CBaseEntity::m_hGroundEntity");
     }
 
+    /// Writes `ground_entity` with network notification, returning access errors to the caller.
     pub fn try_set_ground_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_GROUND_ENTITY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_nGroundBodyIndex`.
+    /// Accesses engine field `CBaseEntity::m_nGroundBodyIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ground_body_index` to handle errors.
     #[track_caller]
     pub fn ground_body_index(&self) -> i32 {
         crate::schema::expect_access(self.try_ground_body_index(), "CBaseEntity::m_nGroundBodyIndex")
     }
 
+    /// Reads `ground_body_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_ground_body_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_GROUND_BODY_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `ground_body_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ground_body_index` to handle errors.
     #[track_caller]
     pub fn set_ground_body_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_ground_body_index(value), "CBaseEntity::m_nGroundBodyIndex");
     }
 
+    /// Writes `ground_body_index` with network notification, returning access errors to the caller.
     pub fn try_set_ground_body_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_GROUND_BODY_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_flFriction`.
+    /// Accesses engine field `CBaseEntity::m_flFriction` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_friction` to handle errors.
     #[track_caller]
     pub fn friction(&self) -> f32 {
         crate::schema::expect_access(self.try_friction(), "CBaseEntity::m_flFriction")
     }
 
+    /// Reads `friction`, returning an error for an invalid object or incompatible schema.
     pub fn try_friction(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FRICTION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `friction` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_friction` to handle errors.
     #[track_caller]
     pub fn set_friction(&self, value: f32) {
         crate::schema::expect_access(self.try_set_friction(value), "CBaseEntity::m_flFriction");
     }
 
+    /// Writes `friction` with network notification, returning access errors to the caller.
     pub fn try_set_friction(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FRICTION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_flElasticity`.
+    /// Accesses engine field `CBaseEntity::m_flElasticity` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_elasticity` to handle errors.
     #[track_caller]
     pub fn elasticity(&self) -> f32 {
         crate::schema::expect_access(self.try_elasticity(), "CBaseEntity::m_flElasticity")
     }
 
+    /// Reads `elasticity`, returning an error for an invalid object or incompatible schema.
     pub fn try_elasticity(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ELASTICITY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `elasticity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_elasticity` to handle errors.
     #[track_caller]
     pub fn set_elasticity(&self, value: f32) {
         crate::schema::expect_access(self.try_set_elasticity(value), "CBaseEntity::m_flElasticity");
     }
 
+    /// Writes `elasticity` with network notification, returning access errors to the caller.
     pub fn try_set_elasticity(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ELASTICITY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_flGravityScale`.
+    /// Accesses engine field `CBaseEntity::m_flGravityScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_gravity_scale` to handle errors.
     #[track_caller]
     pub fn gravity_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_gravity_scale(), "CBaseEntity::m_flGravityScale")
     }
 
+    /// Reads `gravity_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_gravity_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_GRAVITY_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `gravity_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_gravity_scale` to handle errors.
     #[track_caller]
     pub fn set_gravity_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_gravity_scale(value), "CBaseEntity::m_flGravityScale");
     }
 
+    /// Writes `gravity_scale` with network notification, returning access errors to the caller.
     pub fn try_set_gravity_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_GRAVITY_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_flTimeScale`.
+    /// Accesses engine field `CBaseEntity::m_flTimeScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_time_scale` to handle errors.
     #[track_caller]
     pub fn time_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_time_scale(), "CBaseEntity::m_flTimeScale")
     }
 
+    /// Reads `time_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_time_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TIME_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `time_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_time_scale` to handle errors.
     #[track_caller]
     pub fn set_time_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_time_scale(value), "CBaseEntity::m_flTimeScale");
     }
 
+    /// Writes `time_scale` with network notification, returning access errors to the caller.
     pub fn try_set_time_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TIME_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_flWaterLevel`.
+    /// Accesses engine field `CBaseEntity::m_flWaterLevel` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_water_level` to handle errors.
     #[track_caller]
     pub fn water_level(&self) -> f32 {
         crate::schema::expect_access(self.try_water_level(), "CBaseEntity::m_flWaterLevel")
     }
 
+    /// Reads `water_level`, returning an error for an invalid object or incompatible schema.
     pub fn try_water_level(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_WATER_LEVEL;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `water_level` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_water_level` to handle errors.
     #[track_caller]
     pub fn set_water_level(&self, value: f32) {
         crate::schema::expect_access(self.try_set_water_level(value), "CBaseEntity::m_flWaterLevel");
     }
 
+    /// Writes `water_level` with network notification, returning access errors to the caller.
     pub fn try_set_water_level(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_WATER_LEVEL;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_bGravityDisabled`.
+    /// Accesses engine field `CBaseEntity::m_bGravityDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_gravity_disabled` to handle errors.
     #[track_caller]
     pub fn gravity_disabled(&self) -> bool {
         crate::schema::expect_access(self.try_gravity_disabled(), "CBaseEntity::m_bGravityDisabled")
     }
 
+    /// Reads `gravity_disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_gravity_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_GRAVITY_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `gravity_disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_gravity_disabled` to handle errors.
     #[track_caller]
     pub fn set_gravity_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_gravity_disabled(value), "CBaseEntity::m_bGravityDisabled");
     }
 
+    /// Writes `gravity_disabled` with network notification, returning access errors to the caller.
     pub fn try_set_gravity_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_GRAVITY_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_bAnimatedEveryTick`.
+    /// Accesses engine field `CBaseEntity::m_bAnimatedEveryTick` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_animated_every_tick` to handle errors.
     #[track_caller]
     pub fn animated_every_tick(&self) -> bool {
         crate::schema::expect_access(self.try_animated_every_tick(), "CBaseEntity::m_bAnimatedEveryTick")
     }
 
+    /// Reads `animated_every_tick`, returning an error for an invalid object or incompatible schema.
     pub fn try_animated_every_tick(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ANIMATED_EVERY_TICK;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `animated_every_tick` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_animated_every_tick` to handle errors.
     #[track_caller]
     pub fn set_animated_every_tick(&self, value: bool) {
         crate::schema::expect_access(self.try_set_animated_every_tick(value), "CBaseEntity::m_bAnimatedEveryTick");
     }
 
+    /// Writes `animated_every_tick` with network notification, returning access errors to the caller.
     pub fn try_set_animated_every_tick(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ANIMATED_EVERY_TICK;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_flActualGravityScale`.
+    /// Accesses engine field `CBaseEntity::m_flActualGravityScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_actual_gravity_scale` to handle errors.
     #[track_caller]
     pub fn actual_gravity_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_actual_gravity_scale(), "CBaseEntity::m_flActualGravityScale")
     }
 
+    /// Reads `actual_gravity_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_actual_gravity_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ACTUAL_GRAVITY_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `actual_gravity_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_actual_gravity_scale` to handle errors.
     #[track_caller]
     pub fn set_actual_gravity_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_actual_gravity_scale(value), "CBaseEntity::m_flActualGravityScale");
     }
 
+    /// Writes `actual_gravity_scale` with network notification, returning access errors to the caller.
     pub fn try_set_actual_gravity_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ACTUAL_GRAVITY_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_bGravityActuallyDisabled`.
+    /// Accesses engine field `CBaseEntity::m_bGravityActuallyDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_gravity_actually_disabled` to handle errors.
     #[track_caller]
     pub fn gravity_actually_disabled(&self) -> bool {
         crate::schema::expect_access(self.try_gravity_actually_disabled(), "CBaseEntity::m_bGravityActuallyDisabled")
     }
 
+    /// Reads `gravity_actually_disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_gravity_actually_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_GRAVITY_ACTUALLY_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `gravity_actually_disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_gravity_actually_disabled` to handle errors.
     #[track_caller]
     pub fn set_gravity_actually_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_gravity_actually_disabled(value), "CBaseEntity::m_bGravityActuallyDisabled");
     }
 
+    /// Writes `gravity_actually_disabled` with network notification, returning access errors to the caller.
     pub fn try_set_gravity_actually_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_GRAVITY_ACTUALLY_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_bDisableLowViolence`.
+    /// Accesses engine field `CBaseEntity::m_bDisableLowViolence` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disable_low_violence` to handle errors.
     #[track_caller]
     pub fn disable_low_violence(&self) -> bool {
         crate::schema::expect_access(self.try_disable_low_violence(), "CBaseEntity::m_bDisableLowViolence")
     }
 
+    /// Reads `disable_low_violence`, returning an error for an invalid object or incompatible schema.
     pub fn try_disable_low_violence(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLE_LOW_VIOLENCE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `disable_low_violence` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disable_low_violence` to handle errors.
     #[track_caller]
     pub fn set_disable_low_violence(&self, value: bool) {
         crate::schema::expect_access(self.try_set_disable_low_violence(value), "CBaseEntity::m_bDisableLowViolence");
     }
 
+    /// Writes `disable_low_violence` with network notification, returning access errors to the caller.
     pub fn try_set_disable_low_violence(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLE_LOW_VIOLENCE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_nWaterType`.
+    /// Accesses engine field `CBaseEntity::m_nWaterType` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_water_type` to handle errors.
     #[track_caller]
     pub fn water_type(&self) -> u8 {
         crate::schema::expect_access(self.try_water_type(), "CBaseEntity::m_nWaterType")
     }
 
+    /// Reads `water_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_water_type(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_WATER_TYPE;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `water_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_water_type` to handle errors.
     #[track_caller]
     pub fn set_water_type(&self, value: u8) {
         crate::schema::expect_access(self.try_set_water_type(value), "CBaseEntity::m_nWaterType");
     }
 
+    /// Writes `water_type` with network notification, returning access errors to the caller.
     pub fn try_set_water_type(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_WATER_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_iEFlags`.
+    /// Accesses engine field `CBaseEntity::m_iEFlags` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_e_flags` to handle errors.
     #[track_caller]
     pub fn e_flags(&self) -> i32 {
         crate::schema::expect_access(self.try_e_flags(), "CBaseEntity::m_iEFlags")
     }
 
+    /// Reads `e_flags`, returning an error for an invalid object or incompatible schema.
     pub fn try_e_flags(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_E_FLAGS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `e_flags` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_e_flags` to handle errors.
     #[track_caller]
     pub fn set_e_flags(&self, value: i32) {
         crate::schema::expect_access(self.try_set_e_flags(value), "CBaseEntity::m_iEFlags");
     }
 
+    /// Writes `e_flags` with network notification, returning access errors to the caller.
     pub fn try_set_e_flags(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_E_FLAGS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_OnUser1`.
+    /// Accesses engine field `CBaseEntity::m_OnUser1` (`CEntityIOOutput`).
     pub fn on_user1(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_USER1;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_OnUser2`.
+    /// Accesses engine field `CBaseEntity::m_OnUser2` (`CEntityIOOutput`).
     pub fn on_user2(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_USER2;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_OnUser3`.
+    /// Accesses engine field `CBaseEntity::m_OnUser3` (`CEntityIOOutput`).
     pub fn on_user3(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_USER3;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_OnUser4`.
+    /// Accesses engine field `CBaseEntity::m_OnUser4` (`CEntityIOOutput`).
     pub fn on_user4(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_USER4;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_iInitialTeamNum`.
+    /// Accesses engine field `CBaseEntity::m_iInitialTeamNum` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_initial_team_num` to handle errors.
     #[track_caller]
     pub fn initial_team_num(&self) -> i32 {
         crate::schema::expect_access(self.try_initial_team_num(), "CBaseEntity::m_iInitialTeamNum")
     }
 
+    /// Reads `initial_team_num`, returning an error for an invalid object or incompatible schema.
     pub fn try_initial_team_num(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_INITIAL_TEAM_NUM;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `initial_team_num` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_initial_team_num` to handle errors.
     #[track_caller]
     pub fn set_initial_team_num(&self, value: i32) {
         crate::schema::expect_access(self.try_set_initial_team_num(value), "CBaseEntity::m_iInitialTeamNum");
     }
 
+    /// Writes `initial_team_num` with network notification, returning access errors to the caller.
     pub fn try_set_initial_team_num(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_INITIAL_TEAM_NUM;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_flNavIgnoreUntilTime`.
+    /// Accesses engine field `CBaseEntity::m_flNavIgnoreUntilTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_nav_ignore_until_time` to handle errors.
     #[track_caller]
     pub fn nav_ignore_until_time(&self) -> f32 {
         crate::schema::expect_access(self.try_nav_ignore_until_time(), "CBaseEntity::m_flNavIgnoreUntilTime")
     }
 
+    /// Reads `nav_ignore_until_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_nav_ignore_until_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NAV_IGNORE_UNTIL_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `nav_ignore_until_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_nav_ignore_until_time` to handle errors.
     #[track_caller]
     pub fn set_nav_ignore_until_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_nav_ignore_until_time(value), "CBaseEntity::m_flNavIgnoreUntilTime");
     }
 
+    /// Writes `nav_ignore_until_time` with network notification, returning access errors to the caller.
     pub fn try_set_nav_ignore_until_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NAV_IGNORE_UNTIL_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_vecAngVelocity`.
+    /// Accesses engine field `CBaseEntity::m_vecAngVelocity` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ang_velocity` to handle errors.
     #[track_caller]
     pub fn ang_velocity(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_ang_velocity(), "CBaseEntity::m_vecAngVelocity")
     }
 
+    /// Reads `ang_velocity`, returning an error for an invalid object or incompatible schema.
     pub fn try_ang_velocity(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::VEC_ANG_VELOCITY;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `ang_velocity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ang_velocity` to handle errors.
     #[track_caller]
     pub fn set_ang_velocity(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_ang_velocity(value), "CBaseEntity::m_vecAngVelocity");
     }
 
+    /// Writes `ang_velocity` with network notification, returning access errors to the caller.
     pub fn try_set_ang_velocity(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_ANG_VELOCITY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_bNetworkQuantizeOriginAndAngles`.
+    /// Accesses engine field `CBaseEntity::m_bNetworkQuantizeOriginAndAngles` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_network_quantize_origin_and_angles` to handle errors.
     #[track_caller]
     pub fn network_quantize_origin_and_angles(&self) -> bool {
         crate::schema::expect_access(self.try_network_quantize_origin_and_angles(), "CBaseEntity::m_bNetworkQuantizeOriginAndAngles")
     }
 
+    /// Reads `network_quantize_origin_and_angles`, returning an error for an invalid object or incompatible schema.
     pub fn try_network_quantize_origin_and_angles(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NETWORK_QUANTIZE_ORIGIN_AND_ANGLES;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `network_quantize_origin_and_angles` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_network_quantize_origin_and_angles` to handle errors.
     #[track_caller]
     pub fn set_network_quantize_origin_and_angles(&self, value: bool) {
         crate::schema::expect_access(self.try_set_network_quantize_origin_and_angles(value), "CBaseEntity::m_bNetworkQuantizeOriginAndAngles");
     }
 
+    /// Writes `network_quantize_origin_and_angles` with network notification, returning access errors to the caller.
     pub fn try_set_network_quantize_origin_and_angles(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NETWORK_QUANTIZE_ORIGIN_AND_ANGLES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_bLagCompensate`.
+    /// Accesses engine field `CBaseEntity::m_bLagCompensate` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_lag_compensate` to handle errors.
     #[track_caller]
     pub fn lag_compensate(&self) -> bool {
         crate::schema::expect_access(self.try_lag_compensate(), "CBaseEntity::m_bLagCompensate")
     }
 
+    /// Reads `lag_compensate`, returning an error for an invalid object or incompatible schema.
     pub fn try_lag_compensate(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LAG_COMPENSATE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `lag_compensate` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_lag_compensate` to handle errors.
     #[track_caller]
     pub fn set_lag_compensate(&self, value: bool) {
         crate::schema::expect_access(self.try_set_lag_compensate(value), "CBaseEntity::m_bLagCompensate");
     }
 
+    /// Writes `lag_compensate` with network notification, returning access errors to the caller.
     pub fn try_set_lag_compensate(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LAG_COMPENSATE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_pBlocker`.
+    /// Accesses engine field `CBaseEntity::m_pBlocker` (`CHandle< CBaseEntity >`).
     pub fn blocker(&self) -> super::CBaseEntity {
         let field = &fields::P_BLOCKER;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `blocker` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_blocker` to handle errors.
     #[track_caller]
     pub fn set_blocker(&self, value: i32) {
         crate::schema::expect_access(self.try_set_blocker(value), "CBaseEntity::m_pBlocker");
     }
 
+    /// Writes `blocker` with network notification, returning access errors to the caller.
     pub fn try_set_blocker(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::P_BLOCKER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_flLocalTime`.
+    /// Accesses engine field `CBaseEntity::m_flLocalTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_local_time` to handle errors.
     #[track_caller]
     pub fn local_time(&self) -> f32 {
         crate::schema::expect_access(self.try_local_time(), "CBaseEntity::m_flLocalTime")
     }
 
+    /// Reads `local_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_local_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LOCAL_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `local_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_local_time` to handle errors.
     #[track_caller]
     pub fn set_local_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_local_time(value), "CBaseEntity::m_flLocalTime");
     }
 
+    /// Writes `local_time` with network notification, returning access errors to the caller.
     pub fn try_set_local_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LOCAL_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_flVPhysicsUpdateLocalTime`.
+    /// Accesses engine field `CBaseEntity::m_flVPhysicsUpdateLocalTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_v_physics_update_local_time` to handle errors.
     #[track_caller]
     pub fn v_physics_update_local_time(&self) -> f32 {
         crate::schema::expect_access(self.try_v_physics_update_local_time(), "CBaseEntity::m_flVPhysicsUpdateLocalTime")
     }
 
+    /// Reads `v_physics_update_local_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_v_physics_update_local_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_V_PHYSICS_UPDATE_LOCAL_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `v_physics_update_local_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_v_physics_update_local_time` to handle errors.
     #[track_caller]
     pub fn set_v_physics_update_local_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_v_physics_update_local_time(value), "CBaseEntity::m_flVPhysicsUpdateLocalTime");
     }
 
+    /// Writes `v_physics_update_local_time` with network notification, returning access errors to the caller.
     pub fn try_set_v_physics_update_local_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_V_PHYSICS_UPDATE_LOCAL_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseEntity::m_nBloodType`.
+    /// Accesses engine field `CBaseEntity::m_nBloodType` (`BloodType`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_blood_type` to handle errors.
     #[track_caller]
     pub fn blood_type(&self) -> crate::schema::enums::BloodType {
         crate::schema::expect_access(self.try_blood_type(), "CBaseEntity::m_nBloodType")
     }
 
+    /// Reads `blood_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_blood_type(&self) -> Result<crate::schema::enums::BloodType, crate::ApiError> {
         let field = &fields::N_BLOOD_TYPE;
         <crate::schema::enums::BloodType as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `blood_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_blood_type` to handle errors.
     #[track_caller]
     pub fn set_blood_type(&self, value: crate::schema::enums::BloodType) {
         crate::schema::expect_access(self.try_set_blood_type(value), "CBaseEntity::m_nBloodType");
     }
 
+    /// Writes `blood_type` with network notification, returning access errors to the caller.
     pub fn try_set_blood_type(&self, value: crate::schema::enums::BloodType) -> Result<(), crate::ApiError> {
         let field = &fields::N_BLOOD_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseEntity::m_pPulseGraphInstance`.
+    /// Accesses engine field `CBaseEntity::m_pPulseGraphInstance` (`CPulseGraphInstance_ServerEntity*`).
     pub fn pulse_graph_instance(&self) -> super::CPulseGraphInstance_ServerEntity {
         let field = &fields::P_PULSE_GRAPH_INSTANCE;
         super::CPulseGraphInstance_ServerEntity::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CEntityInstance` base class.
     pub fn parent(&self) -> super::CEntityInstance {
         self.0.clone()
     }

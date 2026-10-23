@@ -2,6 +2,39 @@
 use super::super::classes::CFuncLadder as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CFuncLadder`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseModelEntity`](crate::schema::wrappers::CBaseModelEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CFuncLadder)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_vecLadderDir` | `Vector` | [`ladder_dir()`](Self::ladder_dir) → `Vector` | [`set_ladder_dir()`](Self::set_ladder_dir) |
+/// | `m_Dismounts` | `CUtlVector< CHandle< CInfoLadderDismount > >` | [`dismounts()`](Self::dismounts) → `SchemaVector<EntityHandle<wrappers::CInfoLadderDismount>>` | Through supported collection operations |
+/// | `m_vecLocalTop` | `Vector` | [`local_top()`](Self::local_top) → `Vector` | [`set_local_top()`](Self::set_local_top) |
+/// | `m_vecPlayerMountPositionTop` | `Vector` | [`player_mount_position_top()`](Self::player_mount_position_top) → `Vector` | [`set_player_mount_position_top()`](Self::set_player_mount_position_top) |
+/// | `m_vecPlayerMountPositionBottom` | `Vector` | [`player_mount_position_bottom()`](Self::player_mount_position_bottom) → `Vector` | [`set_player_mount_position_bottom()`](Self::set_player_mount_position_bottom) |
+/// | `m_flAutoRideSpeed` | `float32` | [`auto_ride_speed()`](Self::auto_ride_speed) → `f32` | [`set_auto_ride_speed()`](Self::set_auto_ride_speed) |
+/// | `m_bDisabled` | `bool` | [`disabled()`](Self::disabled) → `bool` | [`set_disabled()`](Self::set_disabled) |
+/// | `m_bFakeLadder` | `bool` | [`fake_ladder()`](Self::fake_ladder) → `bool` | [`set_fake_ladder()`](Self::set_fake_ladder) |
+/// | `m_bHasSlack` | `bool` | [`has_slack()`](Self::has_slack) → `bool` | [`set_has_slack()`](Self::set_has_slack) |
+/// | `m_surfacePropName` | `CUtlSymbolLarge` | [`surface_prop_name()`](Self::surface_prop_name) → `String` | [`set_surface_prop_name()`](Self::set_surface_prop_name) |
+/// | `m_OnPlayerGotOnLadder` | `CEntityIOOutput` | [`on_player_got_on_ladder()`](Self::on_player_got_on_ladder) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnPlayerGotOffLadder` | `CEntityIOOutput` | [`on_player_got_off_ladder()`](Self::on_player_got_off_ladder) → `wrappers::CEntityIOOutput` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CFuncLadder(pub(crate) super::CBaseModelEntity);
 
@@ -15,230 +48,298 @@ impl CFuncLadder {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CFuncLadder")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CFuncLadder::m_vecLadderDir`.
+    /// Accesses engine field `CFuncLadder::m_vecLadderDir` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ladder_dir` to handle errors.
     #[track_caller]
     pub fn ladder_dir(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_ladder_dir(), "CFuncLadder::m_vecLadderDir")
     }
 
+    /// Reads `ladder_dir`, returning an error for an invalid object or incompatible schema.
     pub fn try_ladder_dir(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_LADDER_DIR;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `ladder_dir` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ladder_dir` to handle errors.
     #[track_caller]
     pub fn set_ladder_dir(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_ladder_dir(value), "CFuncLadder::m_vecLadderDir");
     }
 
+    /// Writes `ladder_dir` with network notification, returning access errors to the caller.
     pub fn try_set_ladder_dir(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_LADDER_DIR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncLadder::m_Dismounts`.
+    /// Accesses engine field `CFuncLadder::m_Dismounts` (`CUtlVector< CHandle< CInfoLadderDismount > >`).
     pub fn dismounts(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CInfoLadderDismount>> {
         let field = &fields::DISMOUNTS;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CInfoLadderDismount>>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncLadder::m_vecLocalTop`.
+    /// Accesses engine field `CFuncLadder::m_vecLocalTop` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_local_top` to handle errors.
     #[track_caller]
     pub fn local_top(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_local_top(), "CFuncLadder::m_vecLocalTop")
     }
 
+    /// Reads `local_top`, returning an error for an invalid object or incompatible schema.
     pub fn try_local_top(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_LOCAL_TOP;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `local_top` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_local_top` to handle errors.
     #[track_caller]
     pub fn set_local_top(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_local_top(value), "CFuncLadder::m_vecLocalTop");
     }
 
+    /// Writes `local_top` with network notification, returning access errors to the caller.
     pub fn try_set_local_top(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_LOCAL_TOP;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncLadder::m_vecPlayerMountPositionTop`.
+    /// Accesses engine field `CFuncLadder::m_vecPlayerMountPositionTop` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_player_mount_position_top` to handle errors.
     #[track_caller]
     pub fn player_mount_position_top(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_player_mount_position_top(), "CFuncLadder::m_vecPlayerMountPositionTop")
     }
 
+    /// Reads `player_mount_position_top`, returning an error for an invalid object or incompatible schema.
     pub fn try_player_mount_position_top(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_PLAYER_MOUNT_POSITION_TOP;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `player_mount_position_top` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_player_mount_position_top` to handle errors.
     #[track_caller]
     pub fn set_player_mount_position_top(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_player_mount_position_top(value), "CFuncLadder::m_vecPlayerMountPositionTop");
     }
 
+    /// Writes `player_mount_position_top` with network notification, returning access errors to the caller.
     pub fn try_set_player_mount_position_top(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_PLAYER_MOUNT_POSITION_TOP;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncLadder::m_vecPlayerMountPositionBottom`.
+    /// Accesses engine field `CFuncLadder::m_vecPlayerMountPositionBottom` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_player_mount_position_bottom` to handle errors.
     #[track_caller]
     pub fn player_mount_position_bottom(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_player_mount_position_bottom(), "CFuncLadder::m_vecPlayerMountPositionBottom")
     }
 
+    /// Reads `player_mount_position_bottom`, returning an error for an invalid object or incompatible schema.
     pub fn try_player_mount_position_bottom(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_PLAYER_MOUNT_POSITION_BOTTOM;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `player_mount_position_bottom` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_player_mount_position_bottom` to handle errors.
     #[track_caller]
     pub fn set_player_mount_position_bottom(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_player_mount_position_bottom(value), "CFuncLadder::m_vecPlayerMountPositionBottom");
     }
 
+    /// Writes `player_mount_position_bottom` with network notification, returning access errors to the caller.
     pub fn try_set_player_mount_position_bottom(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_PLAYER_MOUNT_POSITION_BOTTOM;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncLadder::m_flAutoRideSpeed`.
+    /// Accesses engine field `CFuncLadder::m_flAutoRideSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_auto_ride_speed` to handle errors.
     #[track_caller]
     pub fn auto_ride_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_auto_ride_speed(), "CFuncLadder::m_flAutoRideSpeed")
     }
 
+    /// Reads `auto_ride_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_auto_ride_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_AUTO_RIDE_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `auto_ride_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_auto_ride_speed` to handle errors.
     #[track_caller]
     pub fn set_auto_ride_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_auto_ride_speed(value), "CFuncLadder::m_flAutoRideSpeed");
     }
 
+    /// Writes `auto_ride_speed` with network notification, returning access errors to the caller.
     pub fn try_set_auto_ride_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_AUTO_RIDE_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncLadder::m_bDisabled`.
+    /// Accesses engine field `CFuncLadder::m_bDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disabled` to handle errors.
     #[track_caller]
     pub fn disabled(&self) -> bool {
         crate::schema::expect_access(self.try_disabled(), "CFuncLadder::m_bDisabled")
     }
 
+    /// Reads `disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disabled` to handle errors.
     #[track_caller]
     pub fn set_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_disabled(value), "CFuncLadder::m_bDisabled");
     }
 
+    /// Writes `disabled` with network notification, returning access errors to the caller.
     pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncLadder::m_bFakeLadder`.
+    /// Accesses engine field `CFuncLadder::m_bFakeLadder` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fake_ladder` to handle errors.
     #[track_caller]
     pub fn fake_ladder(&self) -> bool {
         crate::schema::expect_access(self.try_fake_ladder(), "CFuncLadder::m_bFakeLadder")
     }
 
+    /// Reads `fake_ladder`, returning an error for an invalid object or incompatible schema.
     pub fn try_fake_ladder(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FAKE_LADDER;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `fake_ladder` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fake_ladder` to handle errors.
     #[track_caller]
     pub fn set_fake_ladder(&self, value: bool) {
         crate::schema::expect_access(self.try_set_fake_ladder(value), "CFuncLadder::m_bFakeLadder");
     }
 
+    /// Writes `fake_ladder` with network notification, returning access errors to the caller.
     pub fn try_set_fake_ladder(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FAKE_LADDER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncLadder::m_bHasSlack`.
+    /// Accesses engine field `CFuncLadder::m_bHasSlack` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_has_slack` to handle errors.
     #[track_caller]
     pub fn has_slack(&self) -> bool {
         crate::schema::expect_access(self.try_has_slack(), "CFuncLadder::m_bHasSlack")
     }
 
+    /// Reads `has_slack`, returning an error for an invalid object or incompatible schema.
     pub fn try_has_slack(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_SLACK;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `has_slack` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_has_slack` to handle errors.
     #[track_caller]
     pub fn set_has_slack(&self, value: bool) {
         crate::schema::expect_access(self.try_set_has_slack(value), "CFuncLadder::m_bHasSlack");
     }
 
+    /// Writes `has_slack` with network notification, returning access errors to the caller.
     pub fn try_set_has_slack(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_SLACK;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncLadder::m_surfacePropName`.
+    /// Accesses engine field `CFuncLadder::m_surfacePropName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_surface_prop_name` to handle errors.
     #[track_caller]
     pub fn surface_prop_name(&self) -> String {
         crate::schema::expect_access(self.try_surface_prop_name(), "CFuncLadder::m_surfacePropName")
     }
 
+    /// Reads `surface_prop_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_surface_prop_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SURFACE_PROP_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `surface_prop_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_surface_prop_name` to handle errors.
     #[track_caller]
     pub fn set_surface_prop_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_surface_prop_name(value), "CFuncLadder::m_surfacePropName");
     }
 
+    /// Writes `surface_prop_name` with network notification, returning access errors to the caller.
     pub fn try_set_surface_prop_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SURFACE_PROP_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncLadder::m_OnPlayerGotOnLadder`.
+    /// Accesses engine field `CFuncLadder::m_OnPlayerGotOnLadder` (`CEntityIOOutput`).
     pub fn on_player_got_on_ladder(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_PLAYER_GOT_ON_LADDER;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncLadder::m_OnPlayerGotOffLadder`.
+    /// Accesses engine field `CFuncLadder::m_OnPlayerGotOffLadder` (`CEntityIOOutput`).
     pub fn on_player_got_off_ladder(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_PLAYER_GOT_OFF_LADDER;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseModelEntity` base class.
     pub fn parent(&self) -> super::CBaseModelEntity {
         self.0.clone()
     }

@@ -2,6 +2,31 @@
 use super::super::classes::CTestPulseIO as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CTestPulseIO`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CTestPulseIO)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_OnVariantVoid` | `CEntityIOOutput` | [`on_variant_void()`](Self::on_variant_void) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_bAllowEmptyInputs` | `bool` | [`allow_empty_inputs()`](Self::allow_empty_inputs) → `bool` | [`set_allow_empty_inputs()`](Self::set_allow_empty_inputs) |
+/// | `m_TestComponent` | `CTestPulseIOComponent_Derived` | [`test_component()`](Self::test_component) → `wrappers::CTestPulseIOComponent_Derived` | Through the returned object |
+/// | `m_OnInternalTestVoid` | `CEntityIOOutput` | [`on_internal_test_void()`](Self::on_internal_test_void) → `wrappers::CEntityIOOutput` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CTestPulseIO(pub(crate) super::CLogicalEntity);
 
@@ -15,62 +40,74 @@ impl CTestPulseIO {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CTestPulseIO")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CTestPulseIO::m_OnVariantVoid`.
+    /// Accesses engine field `CTestPulseIO::m_OnVariantVoid` (`CEntityIOOutput`).
     pub fn on_variant_void(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_VARIANT_VOID;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CTestPulseIO::m_bAllowEmptyInputs`.
+    /// Accesses engine field `CTestPulseIO::m_bAllowEmptyInputs` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_allow_empty_inputs` to handle errors.
     #[track_caller]
     pub fn allow_empty_inputs(&self) -> bool {
         crate::schema::expect_access(self.try_allow_empty_inputs(), "CTestPulseIO::m_bAllowEmptyInputs")
     }
 
+    /// Reads `allow_empty_inputs`, returning an error for an invalid object or incompatible schema.
     pub fn try_allow_empty_inputs(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALLOW_EMPTY_INPUTS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `allow_empty_inputs` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_allow_empty_inputs` to handle errors.
     #[track_caller]
     pub fn set_allow_empty_inputs(&self, value: bool) {
         crate::schema::expect_access(self.try_set_allow_empty_inputs(value), "CTestPulseIO::m_bAllowEmptyInputs");
     }
 
+    /// Writes `allow_empty_inputs` with network notification, returning access errors to the caller.
     pub fn try_set_allow_empty_inputs(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALLOW_EMPTY_INPUTS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTestPulseIO::m_TestComponent`.
+    /// Accesses engine field `CTestPulseIO::m_TestComponent` (`CTestPulseIOComponent_Derived`).
     pub fn test_component(&self) -> super::CTestPulseIOComponent_Derived {
         let field = &fields::TEST_COMPONENT;
         super::CTestPulseIOComponent_Derived::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CTestPulseIO::m_OnInternalTestVoid`.
+    /// Accesses engine field `CTestPulseIO::m_OnInternalTestVoid` (`CEntityIOOutput`).
     pub fn on_internal_test_void(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_INTERNAL_TEST_VOID;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

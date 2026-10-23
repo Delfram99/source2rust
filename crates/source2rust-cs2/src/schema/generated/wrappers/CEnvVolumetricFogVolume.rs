@@ -2,6 +2,45 @@
 use super::super::classes::CEnvVolumetricFogVolume as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CEnvVolumetricFogVolume`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CEnvVolumetricFogVolume)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bActive` | `bool` | [`active()`](Self::active) → `bool` | [`set_active()`](Self::set_active) |
+/// | `m_vBoxMins` | `Vector` | [`box_mins()`](Self::box_mins) → `Vector` | [`set_box_mins()`](Self::set_box_mins) |
+/// | `m_vBoxMaxs` | `Vector` | [`box_maxs()`](Self::box_maxs) → `Vector` | [`set_box_maxs()`](Self::set_box_maxs) |
+/// | `m_bStartDisabled` | `bool` | [`start_disabled()`](Self::start_disabled) → `bool` | [`set_start_disabled()`](Self::set_start_disabled) |
+/// | `m_bIndirectUseLPVs` | `bool` | [`indirect_use_lp_vs()`](Self::indirect_use_lp_vs) → `bool` | [`set_indirect_use_lp_vs()`](Self::set_indirect_use_lp_vs) |
+/// | `m_flStrength` | `float32` | [`strength()`](Self::strength) → `f32` | [`set_strength()`](Self::set_strength) |
+/// | `m_nFalloffShape` | `int32` | [`falloff_shape()`](Self::falloff_shape) → `i32` | [`set_falloff_shape()`](Self::set_falloff_shape) |
+/// | `m_flFalloffExponent` | `float32` | [`falloff_exponent()`](Self::falloff_exponent) → `f32` | [`set_falloff_exponent()`](Self::set_falloff_exponent) |
+/// | `m_flHeightFogDepth` | `float32` | [`height_fog_depth()`](Self::height_fog_depth) → `f32` | [`set_height_fog_depth()`](Self::set_height_fog_depth) |
+/// | `m_fHeightFogEdgeWidth` | `float32` | [`height_fog_edge_width()`](Self::height_fog_edge_width) → `f32` | [`set_height_fog_edge_width()`](Self::set_height_fog_edge_width) |
+/// | `m_fIndirectLightStrength` | `float32` | [`indirect_light_strength()`](Self::indirect_light_strength) → `f32` | [`set_indirect_light_strength()`](Self::set_indirect_light_strength) |
+/// | `m_fSunLightStrength` | `float32` | [`sun_light_strength()`](Self::sun_light_strength) → `f32` | [`set_sun_light_strength()`](Self::set_sun_light_strength) |
+/// | `m_fNoiseStrength` | `float32` | [`noise_strength()`](Self::noise_strength) → `f32` | [`set_noise_strength()`](Self::set_noise_strength) |
+/// | `m_TintColor` | `Color` | [`tint_color()`](Self::tint_color) → `Color` | [`set_tint_color()`](Self::set_tint_color) |
+/// | `m_bOverrideTintColor` | `bool` | [`override_tint_color()`](Self::override_tint_color) → `bool` | [`set_override_tint_color()`](Self::set_override_tint_color) |
+/// | `m_bOverrideIndirectLightStrength` | `bool` | [`override_indirect_light_strength()`](Self::override_indirect_light_strength) → `bool` | [`set_override_indirect_light_strength()`](Self::set_override_indirect_light_strength) |
+/// | `m_bOverrideSunLightStrength` | `bool` | [`override_sun_light_strength()`](Self::override_sun_light_strength) → `bool` | [`set_override_sun_light_strength()`](Self::set_override_sun_light_strength) |
+/// | `m_bOverrideNoiseStrength` | `bool` | [`override_noise_strength()`](Self::override_noise_strength) → `bool` | [`set_override_noise_strength()`](Self::set_override_noise_strength) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CEnvVolumetricFogVolume(pub(crate) super::CBaseEntity);
 
@@ -15,401 +54,532 @@ impl CEnvVolumetricFogVolume {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CEnvVolumetricFogVolume")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CEnvVolumetricFogVolume::m_bActive`.
+    /// Accesses engine field `CEnvVolumetricFogVolume::m_bActive` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_active` to handle errors.
     #[track_caller]
     pub fn active(&self) -> bool {
         crate::schema::expect_access(self.try_active(), "CEnvVolumetricFogVolume::m_bActive")
     }
 
+    /// Reads `active`, returning an error for an invalid object or incompatible schema.
     pub fn try_active(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `active` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_active` to handle errors.
     #[track_caller]
     pub fn set_active(&self, value: bool) {
         crate::schema::expect_access(self.try_set_active(value), "CEnvVolumetricFogVolume::m_bActive");
     }
 
+    /// Writes `active` with network notification, returning access errors to the caller.
     pub fn try_set_active(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvVolumetricFogVolume::m_vBoxMins`.
+    /// Accesses engine field `CEnvVolumetricFogVolume::m_vBoxMins` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_box_mins` to handle errors.
     #[track_caller]
     pub fn box_mins(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_box_mins(), "CEnvVolumetricFogVolume::m_vBoxMins")
     }
 
+    /// Reads `box_mins`, returning an error for an invalid object or incompatible schema.
     pub fn try_box_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_BOX_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `box_mins` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_box_mins` to handle errors.
     #[track_caller]
     pub fn set_box_mins(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_box_mins(value), "CEnvVolumetricFogVolume::m_vBoxMins");
     }
 
+    /// Writes `box_mins` with network notification, returning access errors to the caller.
     pub fn try_set_box_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_BOX_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvVolumetricFogVolume::m_vBoxMaxs`.
+    /// Accesses engine field `CEnvVolumetricFogVolume::m_vBoxMaxs` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_box_maxs` to handle errors.
     #[track_caller]
     pub fn box_maxs(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_box_maxs(), "CEnvVolumetricFogVolume::m_vBoxMaxs")
     }
 
+    /// Reads `box_maxs`, returning an error for an invalid object or incompatible schema.
     pub fn try_box_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_BOX_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `box_maxs` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_box_maxs` to handle errors.
     #[track_caller]
     pub fn set_box_maxs(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_box_maxs(value), "CEnvVolumetricFogVolume::m_vBoxMaxs");
     }
 
+    /// Writes `box_maxs` with network notification, returning access errors to the caller.
     pub fn try_set_box_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_BOX_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvVolumetricFogVolume::m_bStartDisabled`.
+    /// Accesses engine field `CEnvVolumetricFogVolume::m_bStartDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_disabled` to handle errors.
     #[track_caller]
     pub fn start_disabled(&self) -> bool {
         crate::schema::expect_access(self.try_start_disabled(), "CEnvVolumetricFogVolume::m_bStartDisabled")
     }
 
+    /// Reads `start_disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `start_disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_disabled` to handle errors.
     #[track_caller]
     pub fn set_start_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_start_disabled(value), "CEnvVolumetricFogVolume::m_bStartDisabled");
     }
 
+    /// Writes `start_disabled` with network notification, returning access errors to the caller.
     pub fn try_set_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvVolumetricFogVolume::m_bIndirectUseLPVs`.
+    /// Accesses engine field `CEnvVolumetricFogVolume::m_bIndirectUseLPVs` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_indirect_use_lp_vs` to handle errors.
     #[track_caller]
     pub fn indirect_use_lp_vs(&self) -> bool {
         crate::schema::expect_access(self.try_indirect_use_lp_vs(), "CEnvVolumetricFogVolume::m_bIndirectUseLPVs")
     }
 
+    /// Reads `indirect_use_lp_vs`, returning an error for an invalid object or incompatible schema.
     pub fn try_indirect_use_lp_vs(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_INDIRECT_USE_LP_VS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `indirect_use_lp_vs` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_indirect_use_lp_vs` to handle errors.
     #[track_caller]
     pub fn set_indirect_use_lp_vs(&self, value: bool) {
         crate::schema::expect_access(self.try_set_indirect_use_lp_vs(value), "CEnvVolumetricFogVolume::m_bIndirectUseLPVs");
     }
 
+    /// Writes `indirect_use_lp_vs` with network notification, returning access errors to the caller.
     pub fn try_set_indirect_use_lp_vs(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_INDIRECT_USE_LP_VS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvVolumetricFogVolume::m_flStrength`.
+    /// Accesses engine field `CEnvVolumetricFogVolume::m_flStrength` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_strength` to handle errors.
     #[track_caller]
     pub fn strength(&self) -> f32 {
         crate::schema::expect_access(self.try_strength(), "CEnvVolumetricFogVolume::m_flStrength")
     }
 
+    /// Reads `strength`, returning an error for an invalid object or incompatible schema.
     pub fn try_strength(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_STRENGTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `strength` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_strength` to handle errors.
     #[track_caller]
     pub fn set_strength(&self, value: f32) {
         crate::schema::expect_access(self.try_set_strength(value), "CEnvVolumetricFogVolume::m_flStrength");
     }
 
+    /// Writes `strength` with network notification, returning access errors to the caller.
     pub fn try_set_strength(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_STRENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvVolumetricFogVolume::m_nFalloffShape`.
+    /// Accesses engine field `CEnvVolumetricFogVolume::m_nFalloffShape` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_falloff_shape` to handle errors.
     #[track_caller]
     pub fn falloff_shape(&self) -> i32 {
         crate::schema::expect_access(self.try_falloff_shape(), "CEnvVolumetricFogVolume::m_nFalloffShape")
     }
 
+    /// Reads `falloff_shape`, returning an error for an invalid object or incompatible schema.
     pub fn try_falloff_shape(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_FALLOFF_SHAPE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `falloff_shape` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_falloff_shape` to handle errors.
     #[track_caller]
     pub fn set_falloff_shape(&self, value: i32) {
         crate::schema::expect_access(self.try_set_falloff_shape(value), "CEnvVolumetricFogVolume::m_nFalloffShape");
     }
 
+    /// Writes `falloff_shape` with network notification, returning access errors to the caller.
     pub fn try_set_falloff_shape(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_FALLOFF_SHAPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvVolumetricFogVolume::m_flFalloffExponent`.
+    /// Accesses engine field `CEnvVolumetricFogVolume::m_flFalloffExponent` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_falloff_exponent` to handle errors.
     #[track_caller]
     pub fn falloff_exponent(&self) -> f32 {
         crate::schema::expect_access(self.try_falloff_exponent(), "CEnvVolumetricFogVolume::m_flFalloffExponent")
     }
 
+    /// Reads `falloff_exponent`, returning an error for an invalid object or incompatible schema.
     pub fn try_falloff_exponent(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FALLOFF_EXPONENT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `falloff_exponent` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_falloff_exponent` to handle errors.
     #[track_caller]
     pub fn set_falloff_exponent(&self, value: f32) {
         crate::schema::expect_access(self.try_set_falloff_exponent(value), "CEnvVolumetricFogVolume::m_flFalloffExponent");
     }
 
+    /// Writes `falloff_exponent` with network notification, returning access errors to the caller.
     pub fn try_set_falloff_exponent(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FALLOFF_EXPONENT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvVolumetricFogVolume::m_flHeightFogDepth`.
+    /// Accesses engine field `CEnvVolumetricFogVolume::m_flHeightFogDepth` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_height_fog_depth` to handle errors.
     #[track_caller]
     pub fn height_fog_depth(&self) -> f32 {
         crate::schema::expect_access(self.try_height_fog_depth(), "CEnvVolumetricFogVolume::m_flHeightFogDepth")
     }
 
+    /// Reads `height_fog_depth`, returning an error for an invalid object or incompatible schema.
     pub fn try_height_fog_depth(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_HEIGHT_FOG_DEPTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `height_fog_depth` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_height_fog_depth` to handle errors.
     #[track_caller]
     pub fn set_height_fog_depth(&self, value: f32) {
         crate::schema::expect_access(self.try_set_height_fog_depth(value), "CEnvVolumetricFogVolume::m_flHeightFogDepth");
     }
 
+    /// Writes `height_fog_depth` with network notification, returning access errors to the caller.
     pub fn try_set_height_fog_depth(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_HEIGHT_FOG_DEPTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvVolumetricFogVolume::m_fHeightFogEdgeWidth`.
+    /// Accesses engine field `CEnvVolumetricFogVolume::m_fHeightFogEdgeWidth` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_height_fog_edge_width` to handle errors.
     #[track_caller]
     pub fn height_fog_edge_width(&self) -> f32 {
         crate::schema::expect_access(self.try_height_fog_edge_width(), "CEnvVolumetricFogVolume::m_fHeightFogEdgeWidth")
     }
 
+    /// Reads `height_fog_edge_width`, returning an error for an invalid object or incompatible schema.
     pub fn try_height_fog_edge_width(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_HEIGHT_FOG_EDGE_WIDTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `height_fog_edge_width` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_height_fog_edge_width` to handle errors.
     #[track_caller]
     pub fn set_height_fog_edge_width(&self, value: f32) {
         crate::schema::expect_access(self.try_set_height_fog_edge_width(value), "CEnvVolumetricFogVolume::m_fHeightFogEdgeWidth");
     }
 
+    /// Writes `height_fog_edge_width` with network notification, returning access errors to the caller.
     pub fn try_set_height_fog_edge_width(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_HEIGHT_FOG_EDGE_WIDTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvVolumetricFogVolume::m_fIndirectLightStrength`.
+    /// Accesses engine field `CEnvVolumetricFogVolume::m_fIndirectLightStrength` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_indirect_light_strength` to handle errors.
     #[track_caller]
     pub fn indirect_light_strength(&self) -> f32 {
         crate::schema::expect_access(self.try_indirect_light_strength(), "CEnvVolumetricFogVolume::m_fIndirectLightStrength")
     }
 
+    /// Reads `indirect_light_strength`, returning an error for an invalid object or incompatible schema.
     pub fn try_indirect_light_strength(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_INDIRECT_LIGHT_STRENGTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `indirect_light_strength` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_indirect_light_strength` to handle errors.
     #[track_caller]
     pub fn set_indirect_light_strength(&self, value: f32) {
         crate::schema::expect_access(self.try_set_indirect_light_strength(value), "CEnvVolumetricFogVolume::m_fIndirectLightStrength");
     }
 
+    /// Writes `indirect_light_strength` with network notification, returning access errors to the caller.
     pub fn try_set_indirect_light_strength(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_INDIRECT_LIGHT_STRENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvVolumetricFogVolume::m_fSunLightStrength`.
+    /// Accesses engine field `CEnvVolumetricFogVolume::m_fSunLightStrength` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sun_light_strength` to handle errors.
     #[track_caller]
     pub fn sun_light_strength(&self) -> f32 {
         crate::schema::expect_access(self.try_sun_light_strength(), "CEnvVolumetricFogVolume::m_fSunLightStrength")
     }
 
+    /// Reads `sun_light_strength`, returning an error for an invalid object or incompatible schema.
     pub fn try_sun_light_strength(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_SUN_LIGHT_STRENGTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `sun_light_strength` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sun_light_strength` to handle errors.
     #[track_caller]
     pub fn set_sun_light_strength(&self, value: f32) {
         crate::schema::expect_access(self.try_set_sun_light_strength(value), "CEnvVolumetricFogVolume::m_fSunLightStrength");
     }
 
+    /// Writes `sun_light_strength` with network notification, returning access errors to the caller.
     pub fn try_set_sun_light_strength(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_SUN_LIGHT_STRENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvVolumetricFogVolume::m_fNoiseStrength`.
+    /// Accesses engine field `CEnvVolumetricFogVolume::m_fNoiseStrength` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_noise_strength` to handle errors.
     #[track_caller]
     pub fn noise_strength(&self) -> f32 {
         crate::schema::expect_access(self.try_noise_strength(), "CEnvVolumetricFogVolume::m_fNoiseStrength")
     }
 
+    /// Reads `noise_strength`, returning an error for an invalid object or incompatible schema.
     pub fn try_noise_strength(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_NOISE_STRENGTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `noise_strength` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_noise_strength` to handle errors.
     #[track_caller]
     pub fn set_noise_strength(&self, value: f32) {
         crate::schema::expect_access(self.try_set_noise_strength(value), "CEnvVolumetricFogVolume::m_fNoiseStrength");
     }
 
+    /// Writes `noise_strength` with network notification, returning access errors to the caller.
     pub fn try_set_noise_strength(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_NOISE_STRENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvVolumetricFogVolume::m_TintColor`.
+    /// Accesses engine field `CEnvVolumetricFogVolume::m_TintColor` (`Color`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_tint_color` to handle errors.
     #[track_caller]
     pub fn tint_color(&self) -> crate::schema::Color {
         crate::schema::expect_access(self.try_tint_color(), "CEnvVolumetricFogVolume::m_TintColor")
     }
 
+    /// Reads `tint_color`, returning an error for an invalid object or incompatible schema.
     pub fn try_tint_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::TINT_COLOR;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `tint_color` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_tint_color` to handle errors.
     #[track_caller]
     pub fn set_tint_color(&self, value: crate::schema::Color) {
         crate::schema::expect_access(self.try_set_tint_color(value), "CEnvVolumetricFogVolume::m_TintColor");
     }
 
+    /// Writes `tint_color` with network notification, returning access errors to the caller.
     pub fn try_set_tint_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::TINT_COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvVolumetricFogVolume::m_bOverrideTintColor`.
+    /// Accesses engine field `CEnvVolumetricFogVolume::m_bOverrideTintColor` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_override_tint_color` to handle errors.
     #[track_caller]
     pub fn override_tint_color(&self) -> bool {
         crate::schema::expect_access(self.try_override_tint_color(), "CEnvVolumetricFogVolume::m_bOverrideTintColor")
     }
 
+    /// Reads `override_tint_color`, returning an error for an invalid object or incompatible schema.
     pub fn try_override_tint_color(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_OVERRIDE_TINT_COLOR;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `override_tint_color` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_override_tint_color` to handle errors.
     #[track_caller]
     pub fn set_override_tint_color(&self, value: bool) {
         crate::schema::expect_access(self.try_set_override_tint_color(value), "CEnvVolumetricFogVolume::m_bOverrideTintColor");
     }
 
+    /// Writes `override_tint_color` with network notification, returning access errors to the caller.
     pub fn try_set_override_tint_color(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_OVERRIDE_TINT_COLOR;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvVolumetricFogVolume::m_bOverrideIndirectLightStrength`.
+    /// Accesses engine field `CEnvVolumetricFogVolume::m_bOverrideIndirectLightStrength` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_override_indirect_light_strength` to handle errors.
     #[track_caller]
     pub fn override_indirect_light_strength(&self) -> bool {
         crate::schema::expect_access(self.try_override_indirect_light_strength(), "CEnvVolumetricFogVolume::m_bOverrideIndirectLightStrength")
     }
 
+    /// Reads `override_indirect_light_strength`, returning an error for an invalid object or incompatible schema.
     pub fn try_override_indirect_light_strength(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_OVERRIDE_INDIRECT_LIGHT_STRENGTH;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `override_indirect_light_strength` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_override_indirect_light_strength` to handle errors.
     #[track_caller]
     pub fn set_override_indirect_light_strength(&self, value: bool) {
         crate::schema::expect_access(self.try_set_override_indirect_light_strength(value), "CEnvVolumetricFogVolume::m_bOverrideIndirectLightStrength");
     }
 
+    /// Writes `override_indirect_light_strength` with network notification, returning access errors to the caller.
     pub fn try_set_override_indirect_light_strength(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_OVERRIDE_INDIRECT_LIGHT_STRENGTH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvVolumetricFogVolume::m_bOverrideSunLightStrength`.
+    /// Accesses engine field `CEnvVolumetricFogVolume::m_bOverrideSunLightStrength` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_override_sun_light_strength` to handle errors.
     #[track_caller]
     pub fn override_sun_light_strength(&self) -> bool {
         crate::schema::expect_access(self.try_override_sun_light_strength(), "CEnvVolumetricFogVolume::m_bOverrideSunLightStrength")
     }
 
+    /// Reads `override_sun_light_strength`, returning an error for an invalid object or incompatible schema.
     pub fn try_override_sun_light_strength(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_OVERRIDE_SUN_LIGHT_STRENGTH;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `override_sun_light_strength` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_override_sun_light_strength` to handle errors.
     #[track_caller]
     pub fn set_override_sun_light_strength(&self, value: bool) {
         crate::schema::expect_access(self.try_set_override_sun_light_strength(value), "CEnvVolumetricFogVolume::m_bOverrideSunLightStrength");
     }
 
+    /// Writes `override_sun_light_strength` with network notification, returning access errors to the caller.
     pub fn try_set_override_sun_light_strength(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_OVERRIDE_SUN_LIGHT_STRENGTH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvVolumetricFogVolume::m_bOverrideNoiseStrength`.
+    /// Accesses engine field `CEnvVolumetricFogVolume::m_bOverrideNoiseStrength` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_override_noise_strength` to handle errors.
     #[track_caller]
     pub fn override_noise_strength(&self) -> bool {
         crate::schema::expect_access(self.try_override_noise_strength(), "CEnvVolumetricFogVolume::m_bOverrideNoiseStrength")
     }
 
+    /// Reads `override_noise_strength`, returning an error for an invalid object or incompatible schema.
     pub fn try_override_noise_strength(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_OVERRIDE_NOISE_STRENGTH;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `override_noise_strength` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_override_noise_strength` to handle errors.
     #[track_caller]
     pub fn set_override_noise_strength(&self, value: bool) {
         crate::schema::expect_access(self.try_set_override_noise_strength(value), "CEnvVolumetricFogVolume::m_bOverrideNoiseStrength");
     }
 
+    /// Writes `override_noise_strength` with network notification, returning access errors to the caller.
     pub fn try_set_override_noise_strength(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_OVERRIDE_NOISE_STRENGTH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

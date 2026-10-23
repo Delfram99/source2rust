@@ -2,6 +2,36 @@
 use super::super::classes::shard_model_desc_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `shard_model_desc_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::shard_model_desc_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nModelID` | `int32` | [`model_id()`](Self::model_id) → `i32` | [`set_model_id()`](Self::set_model_id) |
+/// | `m_hMaterialBase` | `CStrongHandle< InfoForResourceTypeIMaterial2 >` | [`material_base()`](Self::material_base) → `ResourceHandle` | Read only |
+/// | `m_hMaterialDamageOverlay` | `CStrongHandle< InfoForResourceTypeIMaterial2 >` | [`material_damage_overlay()`](Self::material_damage_overlay) → `ResourceHandle` | Read only |
+/// | `m_solid` | `ShardSolid_t` | [`solid()`](Self::solid) → `enums::ShardSolid_t` | [`set_solid()`](Self::set_solid) |
+/// | `m_vecPanelSize` | `Vector2D` | [`panel_size()`](Self::panel_size) → `Vector2D` | [`set_panel_size()`](Self::set_panel_size) |
+/// | `m_vecStressPositionA` | `Vector2D` | [`stress_position_a()`](Self::stress_position_a) → `Vector2D` | [`set_stress_position_a()`](Self::set_stress_position_a) |
+/// | `m_vecStressPositionB` | `Vector2D` | [`stress_position_b()`](Self::stress_position_b) → `Vector2D` | [`set_stress_position_b()`](Self::set_stress_position_b) |
+/// | `m_vecPanelVertices` | `CNetworkUtlVectorBase< Vector2D >` | [`panel_vertices()`](Self::panel_vertices) → `SchemaVector<Vector2D>` | Through supported collection operations |
+/// | `m_vInitialPanelVertices` | `CNetworkUtlVectorBase< Vector4D >` | [`initial_panel_vertices()`](Self::initial_panel_vertices) → `SchemaVector<Vector4D>` | Through supported collection operations |
+/// | `m_flGlassHalfThickness` | `float32` | [`glass_half_thickness()`](Self::glass_half_thickness) → `f32` | [`set_glass_half_thickness()`](Self::set_glass_half_thickness) |
+/// | `m_bHasParent` | `bool` | [`has_parent()`](Self::has_parent) → `bool` | [`set_has_parent()`](Self::set_has_parent) |
+/// | `m_bParentFrozen` | `bool` | [`parent_frozen()`](Self::parent_frozen) → `bool` | [`set_parent_frozen()`](Self::set_parent_frozen) |
+/// | `m_SurfacePropStringToken` | `CUtlStringToken` | [`surface_prop_string_token()`](Self::surface_prop_string_token) → `StringToken` | [`set_surface_prop_string_token()`](Self::set_surface_prop_string_token) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct shard_model_desc_t(pub(crate) SchemaObject);
 
@@ -15,236 +45,308 @@ impl shard_model_desc_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"shard_model_desc_t")
     }
 
-    /// `shard_model_desc_t::m_nModelID`.
+    /// Accesses engine field `shard_model_desc_t::m_nModelID` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_model_id` to handle errors.
     #[track_caller]
     pub fn model_id(&self) -> i32 {
         crate::schema::expect_access(self.try_model_id(), "shard_model_desc_t::m_nModelID")
     }
 
+    /// Reads `model_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_model_id(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MODEL_ID;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `model_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_model_id` to handle errors.
     #[track_caller]
     pub fn set_model_id(&self, value: i32) {
         crate::schema::expect_access(self.try_set_model_id(value), "shard_model_desc_t::m_nModelID");
     }
 
+    /// Writes `model_id` with network notification, returning access errors to the caller.
     pub fn try_set_model_id(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MODEL_ID;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `shard_model_desc_t::m_hMaterialBase`.
+    /// Accesses engine field `shard_model_desc_t::m_hMaterialBase` (`CStrongHandle< InfoForResourceTypeIMaterial2 >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_material_base` to handle errors.
     #[track_caller]
     pub fn material_base(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_material_base(), "shard_model_desc_t::m_hMaterialBase")
     }
 
+    /// Reads `material_base`, returning an error for an invalid object or incompatible schema.
     pub fn try_material_base(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_MATERIAL_BASE;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `shard_model_desc_t::m_hMaterialDamageOverlay`.
+    /// Accesses engine field `shard_model_desc_t::m_hMaterialDamageOverlay` (`CStrongHandle< InfoForResourceTypeIMaterial2 >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_material_damage_overlay` to handle errors.
     #[track_caller]
     pub fn material_damage_overlay(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_material_damage_overlay(), "shard_model_desc_t::m_hMaterialDamageOverlay")
     }
 
+    /// Reads `material_damage_overlay`, returning an error for an invalid object or incompatible schema.
     pub fn try_material_damage_overlay(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_MATERIAL_DAMAGE_OVERLAY;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `shard_model_desc_t::m_solid`.
+    /// Accesses engine field `shard_model_desc_t::m_solid` (`ShardSolid_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_solid` to handle errors.
     #[track_caller]
     pub fn solid(&self) -> crate::schema::enums::ShardSolid_t {
         crate::schema::expect_access(self.try_solid(), "shard_model_desc_t::m_solid")
     }
 
+    /// Reads `solid`, returning an error for an invalid object or incompatible schema.
     pub fn try_solid(&self) -> Result<crate::schema::enums::ShardSolid_t, crate::ApiError> {
         let field = &fields::SOLID;
         <crate::schema::enums::ShardSolid_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `solid` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_solid` to handle errors.
     #[track_caller]
     pub fn set_solid(&self, value: crate::schema::enums::ShardSolid_t) {
         crate::schema::expect_access(self.try_set_solid(value), "shard_model_desc_t::m_solid");
     }
 
+    /// Writes `solid` with network notification, returning access errors to the caller.
     pub fn try_set_solid(&self, value: crate::schema::enums::ShardSolid_t) -> Result<(), crate::ApiError> {
         let field = &fields::SOLID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `shard_model_desc_t::m_vecPanelSize`.
+    /// Accesses engine field `shard_model_desc_t::m_vecPanelSize` (`Vector2D`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_panel_size` to handle errors.
     #[track_caller]
     pub fn panel_size(&self) -> crate::schema::Vector2D {
         crate::schema::expect_access(self.try_panel_size(), "shard_model_desc_t::m_vecPanelSize")
     }
 
+    /// Reads `panel_size`, returning an error for an invalid object or incompatible schema.
     pub fn try_panel_size(&self) -> Result<crate::schema::Vector2D, crate::ApiError> {
         let field = &fields::VEC_PANEL_SIZE;
         <crate::schema::Vector2D as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `panel_size` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_panel_size` to handle errors.
     #[track_caller]
     pub fn set_panel_size(&self, value: crate::schema::Vector2D) {
         crate::schema::expect_access(self.try_set_panel_size(value), "shard_model_desc_t::m_vecPanelSize");
     }
 
+    /// Writes `panel_size` with network notification, returning access errors to the caller.
     pub fn try_set_panel_size(&self, value: crate::schema::Vector2D) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_PANEL_SIZE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `shard_model_desc_t::m_vecStressPositionA`.
+    /// Accesses engine field `shard_model_desc_t::m_vecStressPositionA` (`Vector2D`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_stress_position_a` to handle errors.
     #[track_caller]
     pub fn stress_position_a(&self) -> crate::schema::Vector2D {
         crate::schema::expect_access(self.try_stress_position_a(), "shard_model_desc_t::m_vecStressPositionA")
     }
 
+    /// Reads `stress_position_a`, returning an error for an invalid object or incompatible schema.
     pub fn try_stress_position_a(&self) -> Result<crate::schema::Vector2D, crate::ApiError> {
         let field = &fields::VEC_STRESS_POSITION_A;
         <crate::schema::Vector2D as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `stress_position_a` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_stress_position_a` to handle errors.
     #[track_caller]
     pub fn set_stress_position_a(&self, value: crate::schema::Vector2D) {
         crate::schema::expect_access(self.try_set_stress_position_a(value), "shard_model_desc_t::m_vecStressPositionA");
     }
 
+    /// Writes `stress_position_a` with network notification, returning access errors to the caller.
     pub fn try_set_stress_position_a(&self, value: crate::schema::Vector2D) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_STRESS_POSITION_A;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `shard_model_desc_t::m_vecStressPositionB`.
+    /// Accesses engine field `shard_model_desc_t::m_vecStressPositionB` (`Vector2D`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_stress_position_b` to handle errors.
     #[track_caller]
     pub fn stress_position_b(&self) -> crate::schema::Vector2D {
         crate::schema::expect_access(self.try_stress_position_b(), "shard_model_desc_t::m_vecStressPositionB")
     }
 
+    /// Reads `stress_position_b`, returning an error for an invalid object or incompatible schema.
     pub fn try_stress_position_b(&self) -> Result<crate::schema::Vector2D, crate::ApiError> {
         let field = &fields::VEC_STRESS_POSITION_B;
         <crate::schema::Vector2D as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `stress_position_b` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_stress_position_b` to handle errors.
     #[track_caller]
     pub fn set_stress_position_b(&self, value: crate::schema::Vector2D) {
         crate::schema::expect_access(self.try_set_stress_position_b(value), "shard_model_desc_t::m_vecStressPositionB");
     }
 
+    /// Writes `stress_position_b` with network notification, returning access errors to the caller.
     pub fn try_set_stress_position_b(&self, value: crate::schema::Vector2D) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_STRESS_POSITION_B;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `shard_model_desc_t::m_vecPanelVertices`.
+    /// Accesses engine field `shard_model_desc_t::m_vecPanelVertices` (`CNetworkUtlVectorBase< Vector2D >`).
     pub fn panel_vertices(&self) -> crate::schema::SchemaVector<crate::schema::Vector2D> {
         let field = &fields::VEC_PANEL_VERTICES;
         <crate::schema::SchemaVector<crate::schema::Vector2D>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `shard_model_desc_t::m_vInitialPanelVertices`.
+    /// Accesses engine field `shard_model_desc_t::m_vInitialPanelVertices` (`CNetworkUtlVectorBase< Vector4D >`).
     pub fn initial_panel_vertices(&self) -> crate::schema::SchemaVector<crate::schema::Vector4D> {
         let field = &fields::V_INITIAL_PANEL_VERTICES;
         <crate::schema::SchemaVector<crate::schema::Vector4D>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `shard_model_desc_t::m_flGlassHalfThickness`.
+    /// Accesses engine field `shard_model_desc_t::m_flGlassHalfThickness` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_glass_half_thickness` to handle errors.
     #[track_caller]
     pub fn glass_half_thickness(&self) -> f32 {
         crate::schema::expect_access(self.try_glass_half_thickness(), "shard_model_desc_t::m_flGlassHalfThickness")
     }
 
+    /// Reads `glass_half_thickness`, returning an error for an invalid object or incompatible schema.
     pub fn try_glass_half_thickness(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_GLASS_HALF_THICKNESS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `glass_half_thickness` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_glass_half_thickness` to handle errors.
     #[track_caller]
     pub fn set_glass_half_thickness(&self, value: f32) {
         crate::schema::expect_access(self.try_set_glass_half_thickness(value), "shard_model_desc_t::m_flGlassHalfThickness");
     }
 
+    /// Writes `glass_half_thickness` with network notification, returning access errors to the caller.
     pub fn try_set_glass_half_thickness(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_GLASS_HALF_THICKNESS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `shard_model_desc_t::m_bHasParent`.
+    /// Accesses engine field `shard_model_desc_t::m_bHasParent` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_has_parent` to handle errors.
     #[track_caller]
     pub fn has_parent(&self) -> bool {
         crate::schema::expect_access(self.try_has_parent(), "shard_model_desc_t::m_bHasParent")
     }
 
+    /// Reads `has_parent`, returning an error for an invalid object or incompatible schema.
     pub fn try_has_parent(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_PARENT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `has_parent` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_has_parent` to handle errors.
     #[track_caller]
     pub fn set_has_parent(&self, value: bool) {
         crate::schema::expect_access(self.try_set_has_parent(value), "shard_model_desc_t::m_bHasParent");
     }
 
+    /// Writes `has_parent` with network notification, returning access errors to the caller.
     pub fn try_set_has_parent(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_PARENT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `shard_model_desc_t::m_bParentFrozen`.
+    /// Accesses engine field `shard_model_desc_t::m_bParentFrozen` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_parent_frozen` to handle errors.
     #[track_caller]
     pub fn parent_frozen(&self) -> bool {
         crate::schema::expect_access(self.try_parent_frozen(), "shard_model_desc_t::m_bParentFrozen")
     }
 
+    /// Reads `parent_frozen`, returning an error for an invalid object or incompatible schema.
     pub fn try_parent_frozen(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PARENT_FROZEN;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `parent_frozen` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_parent_frozen` to handle errors.
     #[track_caller]
     pub fn set_parent_frozen(&self, value: bool) {
         crate::schema::expect_access(self.try_set_parent_frozen(value), "shard_model_desc_t::m_bParentFrozen");
     }
 
+    /// Writes `parent_frozen` with network notification, returning access errors to the caller.
     pub fn try_set_parent_frozen(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PARENT_FROZEN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `shard_model_desc_t::m_SurfacePropStringToken`.
+    /// Accesses engine field `shard_model_desc_t::m_SurfacePropStringToken` (`CUtlStringToken`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_surface_prop_string_token` to handle errors.
     #[track_caller]
     pub fn surface_prop_string_token(&self) -> crate::schema::StringToken {
         crate::schema::expect_access(self.try_surface_prop_string_token(), "shard_model_desc_t::m_SurfacePropStringToken")
     }
 
+    /// Reads `surface_prop_string_token`, returning an error for an invalid object or incompatible schema.
     pub fn try_surface_prop_string_token(&self) -> Result<crate::schema::StringToken, crate::ApiError> {
         let field = &fields::SURFACE_PROP_STRING_TOKEN;
         <crate::schema::StringToken as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `surface_prop_string_token` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_surface_prop_string_token` to handle errors.
     #[track_caller]
     pub fn set_surface_prop_string_token(&self, value: crate::schema::StringToken) {
         crate::schema::expect_access(self.try_set_surface_prop_string_token(value), "shard_model_desc_t::m_SurfacePropStringToken");
     }
 
+    /// Writes `surface_prop_string_token` with network notification, returning access errors to the caller.
     pub fn try_set_surface_prop_string_token(&self, value: crate::schema::StringToken) -> Result<(), crate::ApiError> {
         let field = &fields::SURFACE_PROP_STRING_TOKEN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))

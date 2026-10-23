@@ -2,6 +2,31 @@
 use super::super::classes::CSkyCamera as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CSkyCamera`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CSkyCamera)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_skyboxData` | `sky3dparams_t` | [`skybox_data()`](Self::skybox_data) → `wrappers::sky3dparams_t` | Through the returned object |
+/// | `m_skyboxSlotToken` | `CUtlStringToken` | [`skybox_slot_token()`](Self::skybox_slot_token) → `StringToken` | [`set_skybox_slot_token()`](Self::set_skybox_slot_token) |
+/// | `m_bUseAngles` | `bool` | [`use_angles()`](Self::use_angles) → `bool` | [`set_use_angles()`](Self::set_use_angles) |
+/// | `m_pNext` | `CSkyCamera*` | [`next()`](Self::next) → `wrappers::CSkyCamera` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CSkyCamera(pub(crate) super::CBaseEntity);
 
@@ -15,77 +40,96 @@ impl CSkyCamera {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CSkyCamera")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CSkyCamera::m_skyboxData`.
+    /// Accesses engine field `CSkyCamera::m_skyboxData` (`sky3dparams_t`).
     pub fn skybox_data(&self) -> super::sky3dparams_t {
         let field = &fields::SKYBOX_DATA;
         super::sky3dparams_t::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CSkyCamera::m_skyboxSlotToken`.
+    /// Accesses engine field `CSkyCamera::m_skyboxSlotToken` (`CUtlStringToken`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_skybox_slot_token` to handle errors.
     #[track_caller]
     pub fn skybox_slot_token(&self) -> crate::schema::StringToken {
         crate::schema::expect_access(self.try_skybox_slot_token(), "CSkyCamera::m_skyboxSlotToken")
     }
 
+    /// Reads `skybox_slot_token`, returning an error for an invalid object or incompatible schema.
     pub fn try_skybox_slot_token(&self) -> Result<crate::schema::StringToken, crate::ApiError> {
         let field = &fields::SKYBOX_SLOT_TOKEN;
         <crate::schema::StringToken as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `skybox_slot_token` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_skybox_slot_token` to handle errors.
     #[track_caller]
     pub fn set_skybox_slot_token(&self, value: crate::schema::StringToken) {
         crate::schema::expect_access(self.try_set_skybox_slot_token(value), "CSkyCamera::m_skyboxSlotToken");
     }
 
+    /// Writes `skybox_slot_token` with network notification, returning access errors to the caller.
     pub fn try_set_skybox_slot_token(&self, value: crate::schema::StringToken) -> Result<(), crate::ApiError> {
         let field = &fields::SKYBOX_SLOT_TOKEN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSkyCamera::m_bUseAngles`.
+    /// Accesses engine field `CSkyCamera::m_bUseAngles` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_use_angles` to handle errors.
     #[track_caller]
     pub fn use_angles(&self) -> bool {
         crate::schema::expect_access(self.try_use_angles(), "CSkyCamera::m_bUseAngles")
     }
 
+    /// Reads `use_angles`, returning an error for an invalid object or incompatible schema.
     pub fn try_use_angles(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_ANGLES;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `use_angles` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_use_angles` to handle errors.
     #[track_caller]
     pub fn set_use_angles(&self, value: bool) {
         crate::schema::expect_access(self.try_set_use_angles(value), "CSkyCamera::m_bUseAngles");
     }
 
+    /// Writes `use_angles` with network notification, returning access errors to the caller.
     pub fn try_set_use_angles(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_ANGLES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CSkyCamera::m_pNext`.
+    /// Accesses engine field `CSkyCamera::m_pNext` (`CSkyCamera*`).
     pub fn next(&self) -> super::CSkyCamera {
         let field = &fields::P_NEXT;
         super::CSkyCamera::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

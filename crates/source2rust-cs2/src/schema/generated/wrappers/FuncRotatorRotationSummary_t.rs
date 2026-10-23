@@ -2,6 +2,25 @@
 use super::super::classes::FuncRotatorRotationSummary_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `FuncRotatorRotationSummary_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::FuncRotatorRotationSummary_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `nTick` | `int32` | [`tick()`](Self::tick) → `i32` | [`set_tick()`](Self::set_tick) |
+/// | `nFlags` | `FuncRotatorRotationSummaryFlags_t` | [`flags()`](Self::flags) → `enums::FuncRotatorRotationSummaryFlags_t` | [`set_flags()`](Self::set_flags) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct FuncRotatorRotationSummary_t(pub(crate) SchemaObject);
 
@@ -15,55 +34,72 @@ impl FuncRotatorRotationSummary_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"FuncRotatorRotationSummary_t")
     }
 
-    /// `FuncRotatorRotationSummary_t::nTick`.
+    /// Accesses engine field `FuncRotatorRotationSummary_t::nTick` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_tick` to handle errors.
     #[track_caller]
     pub fn tick(&self) -> i32 {
         crate::schema::expect_access(self.try_tick(), "FuncRotatorRotationSummary_t::nTick")
     }
 
+    /// Reads `tick`, returning an error for an invalid object or incompatible schema.
     pub fn try_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TICK;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `tick` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_tick` to handle errors.
     #[track_caller]
     pub fn set_tick(&self, value: i32) {
         crate::schema::expect_access(self.try_set_tick(value), "FuncRotatorRotationSummary_t::nTick");
     }
 
+    /// Writes `tick` with network notification, returning access errors to the caller.
     pub fn try_set_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `FuncRotatorRotationSummary_t::nFlags`.
+    /// Accesses engine field `FuncRotatorRotationSummary_t::nFlags` (`FuncRotatorRotationSummaryFlags_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_flags` to handle errors.
     #[track_caller]
     pub fn flags(&self) -> crate::schema::enums::FuncRotatorRotationSummaryFlags_t {
         crate::schema::expect_access(self.try_flags(), "FuncRotatorRotationSummary_t::nFlags")
     }
 
+    /// Reads `flags`, returning an error for an invalid object or incompatible schema.
     pub fn try_flags(&self) -> Result<crate::schema::enums::FuncRotatorRotationSummaryFlags_t, crate::ApiError> {
         let field = &fields::N_FLAGS;
         <crate::schema::enums::FuncRotatorRotationSummaryFlags_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `flags` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_flags` to handle errors.
     #[track_caller]
     pub fn set_flags(&self, value: crate::schema::enums::FuncRotatorRotationSummaryFlags_t) {
         crate::schema::expect_access(self.try_set_flags(value), "FuncRotatorRotationSummary_t::nFlags");
     }
 
+    /// Writes `flags` with network notification, returning access errors to the caller.
     pub fn try_set_flags(&self, value: crate::schema::enums::FuncRotatorRotationSummaryFlags_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))

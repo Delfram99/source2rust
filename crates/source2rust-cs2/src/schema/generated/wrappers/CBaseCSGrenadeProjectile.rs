@@ -2,6 +2,43 @@
 use super::super::classes::CBaseCSGrenadeProjectile as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CBaseCSGrenadeProjectile`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseGrenade`](crate::schema::wrappers::CBaseGrenade). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CBaseCSGrenadeProjectile)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_vInitialPosition` | `Vector` | [`initial_position()`](Self::initial_position) → `Vector` | [`set_initial_position()`](Self::set_initial_position) |
+/// | `m_vInitialVelocity` | `Vector` | [`initial_velocity()`](Self::initial_velocity) → `Vector` | [`set_initial_velocity()`](Self::set_initial_velocity) |
+/// | `m_nBounces` | `int32` | [`bounces()`](Self::bounces) → `i32` | [`set_bounces()`](Self::set_bounces) |
+/// | `m_nExplodeEffectIndex` | `CStrongHandle< InfoForResourceTypeIParticleSystemDefinition >` | [`explode_effect_index()`](Self::explode_effect_index) → `ResourceHandle` | Read only |
+/// | `m_nExplodeEffectTickBegin` | `int32` | [`explode_effect_tick_begin()`](Self::explode_effect_tick_begin) → `i32` | [`set_explode_effect_tick_begin()`](Self::set_explode_effect_tick_begin) |
+/// | `m_vecExplodeEffectOrigin` | `Vector` | [`explode_effect_origin()`](Self::explode_effect_origin) → `Vector` | [`set_explode_effect_origin()`](Self::set_explode_effect_origin) |
+/// | `m_flSpawnTime` | `float32` | [`spawn_time()`](Self::spawn_time) → `f32` | [`set_spawn_time()`](Self::set_spawn_time) |
+/// | `m_unOGSExtraFlags` | `uint8` | [`ogs_extra_flags()`](Self::ogs_extra_flags) → `u8` | [`set_ogs_extra_flags()`](Self::set_ogs_extra_flags) |
+/// | `m_bDetonationRecorded` | `bool` | [`detonation_recorded()`](Self::detonation_recorded) → `bool` | [`set_detonation_recorded()`](Self::set_detonation_recorded) |
+/// | `m_nItemIndex` | `uint16` | [`item_index()`](Self::item_index) → `u16` | [`set_item_index()`](Self::set_item_index) |
+/// | `m_vecOriginalSpawnLocation` | `Vector` | [`original_spawn_location()`](Self::original_spawn_location) → `Vector` | [`set_original_spawn_location()`](Self::set_original_spawn_location) |
+/// | `m_flLastBounceSoundTime` | `float32` | [`last_bounce_sound_time()`](Self::last_bounce_sound_time) → `f32` | [`set_last_bounce_sound_time()`](Self::set_last_bounce_sound_time) |
+/// | `m_vecGrenadeSpin` | `RotationVector` | [`grenade_spin()`](Self::grenade_spin) → `Vector` | [`set_grenade_spin()`](Self::set_grenade_spin) |
+/// | `m_vecLastHitSurfaceNormal` | `Vector` | [`last_hit_surface_normal()`](Self::last_hit_surface_normal) → `Vector` | [`set_last_hit_surface_normal()`](Self::set_last_hit_surface_normal) |
+/// | `m_nTicksAtZeroVelocity` | `int32` | [`ticks_at_zero_velocity()`](Self::ticks_at_zero_velocity) → `i32` | [`set_ticks_at_zero_velocity()`](Self::set_ticks_at_zero_velocity) |
+/// | `m_bHasEverHitEnemy` | `bool` | [`has_ever_hit_enemy()`](Self::has_ever_hit_enemy) → `bool` | [`set_has_ever_hit_enemy()`](Self::set_has_ever_hit_enemy) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CBaseCSGrenadeProjectile(pub(crate) super::CBaseGrenade);
 
@@ -15,349 +52,462 @@ impl CBaseCSGrenadeProjectile {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CBaseCSGrenadeProjectile")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CBaseCSGrenadeProjectile::m_vInitialPosition`.
+    /// Accesses engine field `CBaseCSGrenadeProjectile::m_vInitialPosition` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_initial_position` to handle errors.
     #[track_caller]
     pub fn initial_position(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_initial_position(), "CBaseCSGrenadeProjectile::m_vInitialPosition")
     }
 
+    /// Reads `initial_position`, returning an error for an invalid object or incompatible schema.
     pub fn try_initial_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_INITIAL_POSITION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `initial_position` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_initial_position` to handle errors.
     #[track_caller]
     pub fn set_initial_position(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_initial_position(value), "CBaseCSGrenadeProjectile::m_vInitialPosition");
     }
 
+    /// Writes `initial_position` with network notification, returning access errors to the caller.
     pub fn try_set_initial_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_INITIAL_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseCSGrenadeProjectile::m_vInitialVelocity`.
+    /// Accesses engine field `CBaseCSGrenadeProjectile::m_vInitialVelocity` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_initial_velocity` to handle errors.
     #[track_caller]
     pub fn initial_velocity(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_initial_velocity(), "CBaseCSGrenadeProjectile::m_vInitialVelocity")
     }
 
+    /// Reads `initial_velocity`, returning an error for an invalid object or incompatible schema.
     pub fn try_initial_velocity(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_INITIAL_VELOCITY;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `initial_velocity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_initial_velocity` to handle errors.
     #[track_caller]
     pub fn set_initial_velocity(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_initial_velocity(value), "CBaseCSGrenadeProjectile::m_vInitialVelocity");
     }
 
+    /// Writes `initial_velocity` with network notification, returning access errors to the caller.
     pub fn try_set_initial_velocity(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_INITIAL_VELOCITY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseCSGrenadeProjectile::m_nBounces`.
+    /// Accesses engine field `CBaseCSGrenadeProjectile::m_nBounces` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bounces` to handle errors.
     #[track_caller]
     pub fn bounces(&self) -> i32 {
         crate::schema::expect_access(self.try_bounces(), "CBaseCSGrenadeProjectile::m_nBounces")
     }
 
+    /// Reads `bounces`, returning an error for an invalid object or incompatible schema.
     pub fn try_bounces(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_BOUNCES;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `bounces` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bounces` to handle errors.
     #[track_caller]
     pub fn set_bounces(&self, value: i32) {
         crate::schema::expect_access(self.try_set_bounces(value), "CBaseCSGrenadeProjectile::m_nBounces");
     }
 
+    /// Writes `bounces` with network notification, returning access errors to the caller.
     pub fn try_set_bounces(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_BOUNCES;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseCSGrenadeProjectile::m_nExplodeEffectIndex`.
+    /// Accesses engine field `CBaseCSGrenadeProjectile::m_nExplodeEffectIndex` (`CStrongHandle< InfoForResourceTypeIParticleSystemDefinition >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_explode_effect_index` to handle errors.
     #[track_caller]
     pub fn explode_effect_index(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_explode_effect_index(), "CBaseCSGrenadeProjectile::m_nExplodeEffectIndex")
     }
 
+    /// Reads `explode_effect_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_explode_effect_index(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::N_EXPLODE_EFFECT_INDEX;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseCSGrenadeProjectile::m_nExplodeEffectTickBegin`.
+    /// Accesses engine field `CBaseCSGrenadeProjectile::m_nExplodeEffectTickBegin` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_explode_effect_tick_begin` to handle errors.
     #[track_caller]
     pub fn explode_effect_tick_begin(&self) -> i32 {
         crate::schema::expect_access(self.try_explode_effect_tick_begin(), "CBaseCSGrenadeProjectile::m_nExplodeEffectTickBegin")
     }
 
+    /// Reads `explode_effect_tick_begin`, returning an error for an invalid object or incompatible schema.
     pub fn try_explode_effect_tick_begin(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_EXPLODE_EFFECT_TICK_BEGIN;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `explode_effect_tick_begin` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_explode_effect_tick_begin` to handle errors.
     #[track_caller]
     pub fn set_explode_effect_tick_begin(&self, value: i32) {
         crate::schema::expect_access(self.try_set_explode_effect_tick_begin(value), "CBaseCSGrenadeProjectile::m_nExplodeEffectTickBegin");
     }
 
+    /// Writes `explode_effect_tick_begin` with network notification, returning access errors to the caller.
     pub fn try_set_explode_effect_tick_begin(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_EXPLODE_EFFECT_TICK_BEGIN;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseCSGrenadeProjectile::m_vecExplodeEffectOrigin`.
+    /// Accesses engine field `CBaseCSGrenadeProjectile::m_vecExplodeEffectOrigin` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_explode_effect_origin` to handle errors.
     #[track_caller]
     pub fn explode_effect_origin(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_explode_effect_origin(), "CBaseCSGrenadeProjectile::m_vecExplodeEffectOrigin")
     }
 
+    /// Reads `explode_effect_origin`, returning an error for an invalid object or incompatible schema.
     pub fn try_explode_effect_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_EXPLODE_EFFECT_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `explode_effect_origin` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_explode_effect_origin` to handle errors.
     #[track_caller]
     pub fn set_explode_effect_origin(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_explode_effect_origin(value), "CBaseCSGrenadeProjectile::m_vecExplodeEffectOrigin");
     }
 
+    /// Writes `explode_effect_origin` with network notification, returning access errors to the caller.
     pub fn try_set_explode_effect_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_EXPLODE_EFFECT_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseCSGrenadeProjectile::m_flSpawnTime`.
+    /// Accesses engine field `CBaseCSGrenadeProjectile::m_flSpawnTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spawn_time` to handle errors.
     #[track_caller]
     pub fn spawn_time(&self) -> f32 {
         crate::schema::expect_access(self.try_spawn_time(), "CBaseCSGrenadeProjectile::m_flSpawnTime")
     }
 
+    /// Reads `spawn_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_spawn_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPAWN_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `spawn_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spawn_time` to handle errors.
     #[track_caller]
     pub fn set_spawn_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_spawn_time(value), "CBaseCSGrenadeProjectile::m_flSpawnTime");
     }
 
+    /// Writes `spawn_time` with network notification, returning access errors to the caller.
     pub fn try_set_spawn_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPAWN_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseCSGrenadeProjectile::m_unOGSExtraFlags`.
+    /// Accesses engine field `CBaseCSGrenadeProjectile::m_unOGSExtraFlags` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ogs_extra_flags` to handle errors.
     #[track_caller]
     pub fn ogs_extra_flags(&self) -> u8 {
         crate::schema::expect_access(self.try_ogs_extra_flags(), "CBaseCSGrenadeProjectile::m_unOGSExtraFlags")
     }
 
+    /// Reads `ogs_extra_flags`, returning an error for an invalid object or incompatible schema.
     pub fn try_ogs_extra_flags(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::UN_OGS_EXTRA_FLAGS;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `ogs_extra_flags` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ogs_extra_flags` to handle errors.
     #[track_caller]
     pub fn set_ogs_extra_flags(&self, value: u8) {
         crate::schema::expect_access(self.try_set_ogs_extra_flags(value), "CBaseCSGrenadeProjectile::m_unOGSExtraFlags");
     }
 
+    /// Writes `ogs_extra_flags` with network notification, returning access errors to the caller.
     pub fn try_set_ogs_extra_flags(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::UN_OGS_EXTRA_FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseCSGrenadeProjectile::m_bDetonationRecorded`.
+    /// Accesses engine field `CBaseCSGrenadeProjectile::m_bDetonationRecorded` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_detonation_recorded` to handle errors.
     #[track_caller]
     pub fn detonation_recorded(&self) -> bool {
         crate::schema::expect_access(self.try_detonation_recorded(), "CBaseCSGrenadeProjectile::m_bDetonationRecorded")
     }
 
+    /// Reads `detonation_recorded`, returning an error for an invalid object or incompatible schema.
     pub fn try_detonation_recorded(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DETONATION_RECORDED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `detonation_recorded` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_detonation_recorded` to handle errors.
     #[track_caller]
     pub fn set_detonation_recorded(&self, value: bool) {
         crate::schema::expect_access(self.try_set_detonation_recorded(value), "CBaseCSGrenadeProjectile::m_bDetonationRecorded");
     }
 
+    /// Writes `detonation_recorded` with network notification, returning access errors to the caller.
     pub fn try_set_detonation_recorded(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DETONATION_RECORDED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseCSGrenadeProjectile::m_nItemIndex`.
+    /// Accesses engine field `CBaseCSGrenadeProjectile::m_nItemIndex` (`uint16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_item_index` to handle errors.
     #[track_caller]
     pub fn item_index(&self) -> u16 {
         crate::schema::expect_access(self.try_item_index(), "CBaseCSGrenadeProjectile::m_nItemIndex")
     }
 
+    /// Reads `item_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_item_index(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::N_ITEM_INDEX;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `item_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_item_index` to handle errors.
     #[track_caller]
     pub fn set_item_index(&self, value: u16) {
         crate::schema::expect_access(self.try_set_item_index(value), "CBaseCSGrenadeProjectile::m_nItemIndex");
     }
 
+    /// Writes `item_index` with network notification, returning access errors to the caller.
     pub fn try_set_item_index(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::N_ITEM_INDEX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseCSGrenadeProjectile::m_vecOriginalSpawnLocation`.
+    /// Accesses engine field `CBaseCSGrenadeProjectile::m_vecOriginalSpawnLocation` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_original_spawn_location` to handle errors.
     #[track_caller]
     pub fn original_spawn_location(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_original_spawn_location(), "CBaseCSGrenadeProjectile::m_vecOriginalSpawnLocation")
     }
 
+    /// Reads `original_spawn_location`, returning an error for an invalid object or incompatible schema.
     pub fn try_original_spawn_location(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_ORIGINAL_SPAWN_LOCATION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `original_spawn_location` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_original_spawn_location` to handle errors.
     #[track_caller]
     pub fn set_original_spawn_location(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_original_spawn_location(value), "CBaseCSGrenadeProjectile::m_vecOriginalSpawnLocation");
     }
 
+    /// Writes `original_spawn_location` with network notification, returning access errors to the caller.
     pub fn try_set_original_spawn_location(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_ORIGINAL_SPAWN_LOCATION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseCSGrenadeProjectile::m_flLastBounceSoundTime`.
+    /// Accesses engine field `CBaseCSGrenadeProjectile::m_flLastBounceSoundTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_bounce_sound_time` to handle errors.
     #[track_caller]
     pub fn last_bounce_sound_time(&self) -> f32 {
         crate::schema::expect_access(self.try_last_bounce_sound_time(), "CBaseCSGrenadeProjectile::m_flLastBounceSoundTime")
     }
 
+    /// Reads `last_bounce_sound_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_bounce_sound_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_BOUNCE_SOUND_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_bounce_sound_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_bounce_sound_time` to handle errors.
     #[track_caller]
     pub fn set_last_bounce_sound_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_bounce_sound_time(value), "CBaseCSGrenadeProjectile::m_flLastBounceSoundTime");
     }
 
+    /// Writes `last_bounce_sound_time` with network notification, returning access errors to the caller.
     pub fn try_set_last_bounce_sound_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_BOUNCE_SOUND_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseCSGrenadeProjectile::m_vecGrenadeSpin`.
+    /// Accesses engine field `CBaseCSGrenadeProjectile::m_vecGrenadeSpin` (`RotationVector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_grenade_spin` to handle errors.
     #[track_caller]
     pub fn grenade_spin(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_grenade_spin(), "CBaseCSGrenadeProjectile::m_vecGrenadeSpin")
     }
 
+    /// Reads `grenade_spin`, returning an error for an invalid object or incompatible schema.
     pub fn try_grenade_spin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_GRENADE_SPIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `grenade_spin` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_grenade_spin` to handle errors.
     #[track_caller]
     pub fn set_grenade_spin(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_grenade_spin(value), "CBaseCSGrenadeProjectile::m_vecGrenadeSpin");
     }
 
+    /// Writes `grenade_spin` with network notification, returning access errors to the caller.
     pub fn try_set_grenade_spin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_GRENADE_SPIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseCSGrenadeProjectile::m_vecLastHitSurfaceNormal`.
+    /// Accesses engine field `CBaseCSGrenadeProjectile::m_vecLastHitSurfaceNormal` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_hit_surface_normal` to handle errors.
     #[track_caller]
     pub fn last_hit_surface_normal(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_last_hit_surface_normal(), "CBaseCSGrenadeProjectile::m_vecLastHitSurfaceNormal")
     }
 
+    /// Reads `last_hit_surface_normal`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_hit_surface_normal(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_LAST_HIT_SURFACE_NORMAL;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `last_hit_surface_normal` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_hit_surface_normal` to handle errors.
     #[track_caller]
     pub fn set_last_hit_surface_normal(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_last_hit_surface_normal(value), "CBaseCSGrenadeProjectile::m_vecLastHitSurfaceNormal");
     }
 
+    /// Writes `last_hit_surface_normal` with network notification, returning access errors to the caller.
     pub fn try_set_last_hit_surface_normal(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_LAST_HIT_SURFACE_NORMAL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseCSGrenadeProjectile::m_nTicksAtZeroVelocity`.
+    /// Accesses engine field `CBaseCSGrenadeProjectile::m_nTicksAtZeroVelocity` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ticks_at_zero_velocity` to handle errors.
     #[track_caller]
     pub fn ticks_at_zero_velocity(&self) -> i32 {
         crate::schema::expect_access(self.try_ticks_at_zero_velocity(), "CBaseCSGrenadeProjectile::m_nTicksAtZeroVelocity")
     }
 
+    /// Reads `ticks_at_zero_velocity`, returning an error for an invalid object or incompatible schema.
     pub fn try_ticks_at_zero_velocity(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TICKS_AT_ZERO_VELOCITY;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `ticks_at_zero_velocity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ticks_at_zero_velocity` to handle errors.
     #[track_caller]
     pub fn set_ticks_at_zero_velocity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_ticks_at_zero_velocity(value), "CBaseCSGrenadeProjectile::m_nTicksAtZeroVelocity");
     }
 
+    /// Writes `ticks_at_zero_velocity` with network notification, returning access errors to the caller.
     pub fn try_set_ticks_at_zero_velocity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TICKS_AT_ZERO_VELOCITY;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseCSGrenadeProjectile::m_bHasEverHitEnemy`.
+    /// Accesses engine field `CBaseCSGrenadeProjectile::m_bHasEverHitEnemy` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_has_ever_hit_enemy` to handle errors.
     #[track_caller]
     pub fn has_ever_hit_enemy(&self) -> bool {
         crate::schema::expect_access(self.try_has_ever_hit_enemy(), "CBaseCSGrenadeProjectile::m_bHasEverHitEnemy")
     }
 
+    /// Reads `has_ever_hit_enemy`, returning an error for an invalid object or incompatible schema.
     pub fn try_has_ever_hit_enemy(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_EVER_HIT_ENEMY;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `has_ever_hit_enemy` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_has_ever_hit_enemy` to handle errors.
     #[track_caller]
     pub fn set_has_ever_hit_enemy(&self, value: bool) {
         crate::schema::expect_access(self.try_set_has_ever_hit_enemy(value), "CBaseCSGrenadeProjectile::m_bHasEverHitEnemy");
     }
 
+    /// Writes `has_ever_hit_enemy` with network notification, returning access errors to the caller.
     pub fn try_set_has_ever_hit_enemy(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_EVER_HIT_ENEMY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseGrenade` base class.
     pub fn parent(&self) -> super::CBaseGrenade {
         self.0.clone()
     }

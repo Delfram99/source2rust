@@ -2,6 +2,37 @@
 use super::super::classes::CPropDataComponent as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPropDataComponent`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CEntityComponent`](crate::schema::wrappers::CEntityComponent). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPropDataComponent)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flDmgModBullet` | `float32` | [`dmg_mod_bullet()`](Self::dmg_mod_bullet) → `f32` | [`set_dmg_mod_bullet()`](Self::set_dmg_mod_bullet) |
+/// | `m_flDmgModClub` | `float32` | [`dmg_mod_club()`](Self::dmg_mod_club) → `f32` | [`set_dmg_mod_club()`](Self::set_dmg_mod_club) |
+/// | `m_flDmgModExplosive` | `float32` | [`dmg_mod_explosive()`](Self::dmg_mod_explosive) → `f32` | [`set_dmg_mod_explosive()`](Self::set_dmg_mod_explosive) |
+/// | `m_flDmgModFire` | `float32` | [`dmg_mod_fire()`](Self::dmg_mod_fire) → `f32` | [`set_dmg_mod_fire()`](Self::set_dmg_mod_fire) |
+/// | `m_iszPhysicsDamageTableName` | `CUtlSymbolLarge` | [`physics_damage_table_name()`](Self::physics_damage_table_name) → `String` | [`set_physics_damage_table_name()`](Self::set_physics_damage_table_name) |
+/// | `m_iszBasePropData` | `CUtlSymbolLarge` | [`base_prop_data()`](Self::base_prop_data) → `String` | [`set_base_prop_data()`](Self::set_base_prop_data) |
+/// | `m_nInteractions` | `int32` | [`interactions()`](Self::interactions) → `i32` | [`set_interactions()`](Self::set_interactions) |
+/// | `m_bSpawnMotionDisabled` | `bool` | [`spawn_motion_disabled()`](Self::spawn_motion_disabled) → `bool` | [`set_spawn_motion_disabled()`](Self::set_spawn_motion_disabled) |
+/// | `m_nDisableTakePhysicsDamageSpawnFlag` | `int32` | [`disable_take_physics_damage_spawn_flag()`](Self::disable_take_physics_damage_spawn_flag) → `i32` | [`set_disable_take_physics_damage_spawn_flag()`](Self::set_disable_take_physics_damage_spawn_flag) |
+/// | `m_nMotionDisabledSpawnFlag` | `int32` | [`motion_disabled_spawn_flag()`](Self::motion_disabled_spawn_flag) → `i32` | [`set_motion_disabled_spawn_flag()`](Self::set_motion_disabled_spawn_flag) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPropDataComponent(pub(crate) super::CEntityComponent);
 
@@ -15,228 +46,302 @@ impl CPropDataComponent {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPropDataComponent")
     }
 
-    /// `CPropDataComponent::m_flDmgModBullet`.
+    /// Accesses engine field `CPropDataComponent::m_flDmgModBullet` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dmg_mod_bullet` to handle errors.
     #[track_caller]
     pub fn dmg_mod_bullet(&self) -> f32 {
         crate::schema::expect_access(self.try_dmg_mod_bullet(), "CPropDataComponent::m_flDmgModBullet")
     }
 
+    /// Reads `dmg_mod_bullet`, returning an error for an invalid object or incompatible schema.
     pub fn try_dmg_mod_bullet(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DMG_MOD_BULLET;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `dmg_mod_bullet` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dmg_mod_bullet` to handle errors.
     #[track_caller]
     pub fn set_dmg_mod_bullet(&self, value: f32) {
         crate::schema::expect_access(self.try_set_dmg_mod_bullet(value), "CPropDataComponent::m_flDmgModBullet");
     }
 
+    /// Writes `dmg_mod_bullet` with network notification, returning access errors to the caller.
     pub fn try_set_dmg_mod_bullet(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DMG_MOD_BULLET;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPropDataComponent::m_flDmgModClub`.
+    /// Accesses engine field `CPropDataComponent::m_flDmgModClub` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dmg_mod_club` to handle errors.
     #[track_caller]
     pub fn dmg_mod_club(&self) -> f32 {
         crate::schema::expect_access(self.try_dmg_mod_club(), "CPropDataComponent::m_flDmgModClub")
     }
 
+    /// Reads `dmg_mod_club`, returning an error for an invalid object or incompatible schema.
     pub fn try_dmg_mod_club(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DMG_MOD_CLUB;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `dmg_mod_club` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dmg_mod_club` to handle errors.
     #[track_caller]
     pub fn set_dmg_mod_club(&self, value: f32) {
         crate::schema::expect_access(self.try_set_dmg_mod_club(value), "CPropDataComponent::m_flDmgModClub");
     }
 
+    /// Writes `dmg_mod_club` with network notification, returning access errors to the caller.
     pub fn try_set_dmg_mod_club(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DMG_MOD_CLUB;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPropDataComponent::m_flDmgModExplosive`.
+    /// Accesses engine field `CPropDataComponent::m_flDmgModExplosive` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dmg_mod_explosive` to handle errors.
     #[track_caller]
     pub fn dmg_mod_explosive(&self) -> f32 {
         crate::schema::expect_access(self.try_dmg_mod_explosive(), "CPropDataComponent::m_flDmgModExplosive")
     }
 
+    /// Reads `dmg_mod_explosive`, returning an error for an invalid object or incompatible schema.
     pub fn try_dmg_mod_explosive(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DMG_MOD_EXPLOSIVE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `dmg_mod_explosive` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dmg_mod_explosive` to handle errors.
     #[track_caller]
     pub fn set_dmg_mod_explosive(&self, value: f32) {
         crate::schema::expect_access(self.try_set_dmg_mod_explosive(value), "CPropDataComponent::m_flDmgModExplosive");
     }
 
+    /// Writes `dmg_mod_explosive` with network notification, returning access errors to the caller.
     pub fn try_set_dmg_mod_explosive(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DMG_MOD_EXPLOSIVE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPropDataComponent::m_flDmgModFire`.
+    /// Accesses engine field `CPropDataComponent::m_flDmgModFire` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dmg_mod_fire` to handle errors.
     #[track_caller]
     pub fn dmg_mod_fire(&self) -> f32 {
         crate::schema::expect_access(self.try_dmg_mod_fire(), "CPropDataComponent::m_flDmgModFire")
     }
 
+    /// Reads `dmg_mod_fire`, returning an error for an invalid object or incompatible schema.
     pub fn try_dmg_mod_fire(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DMG_MOD_FIRE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `dmg_mod_fire` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dmg_mod_fire` to handle errors.
     #[track_caller]
     pub fn set_dmg_mod_fire(&self, value: f32) {
         crate::schema::expect_access(self.try_set_dmg_mod_fire(value), "CPropDataComponent::m_flDmgModFire");
     }
 
+    /// Writes `dmg_mod_fire` with network notification, returning access errors to the caller.
     pub fn try_set_dmg_mod_fire(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DMG_MOD_FIRE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPropDataComponent::m_iszPhysicsDamageTableName`.
+    /// Accesses engine field `CPropDataComponent::m_iszPhysicsDamageTableName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_physics_damage_table_name` to handle errors.
     #[track_caller]
     pub fn physics_damage_table_name(&self) -> String {
         crate::schema::expect_access(self.try_physics_damage_table_name(), "CPropDataComponent::m_iszPhysicsDamageTableName")
     }
 
+    /// Reads `physics_damage_table_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_physics_damage_table_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_PHYSICS_DAMAGE_TABLE_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `physics_damage_table_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_physics_damage_table_name` to handle errors.
     #[track_caller]
     pub fn set_physics_damage_table_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_physics_damage_table_name(value), "CPropDataComponent::m_iszPhysicsDamageTableName");
     }
 
+    /// Writes `physics_damage_table_name` with network notification, returning access errors to the caller.
     pub fn try_set_physics_damage_table_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_PHYSICS_DAMAGE_TABLE_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPropDataComponent::m_iszBasePropData`.
+    /// Accesses engine field `CPropDataComponent::m_iszBasePropData` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_base_prop_data` to handle errors.
     #[track_caller]
     pub fn base_prop_data(&self) -> String {
         crate::schema::expect_access(self.try_base_prop_data(), "CPropDataComponent::m_iszBasePropData")
     }
 
+    /// Reads `base_prop_data`, returning an error for an invalid object or incompatible schema.
     pub fn try_base_prop_data(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_BASE_PROP_DATA;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `base_prop_data` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_base_prop_data` to handle errors.
     #[track_caller]
     pub fn set_base_prop_data(&self, value: &str) {
         crate::schema::expect_access(self.try_set_base_prop_data(value), "CPropDataComponent::m_iszBasePropData");
     }
 
+    /// Writes `base_prop_data` with network notification, returning access errors to the caller.
     pub fn try_set_base_prop_data(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_BASE_PROP_DATA;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPropDataComponent::m_nInteractions`.
+    /// Accesses engine field `CPropDataComponent::m_nInteractions` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_interactions` to handle errors.
     #[track_caller]
     pub fn interactions(&self) -> i32 {
         crate::schema::expect_access(self.try_interactions(), "CPropDataComponent::m_nInteractions")
     }
 
+    /// Reads `interactions`, returning an error for an invalid object or incompatible schema.
     pub fn try_interactions(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_INTERACTIONS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `interactions` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_interactions` to handle errors.
     #[track_caller]
     pub fn set_interactions(&self, value: i32) {
         crate::schema::expect_access(self.try_set_interactions(value), "CPropDataComponent::m_nInteractions");
     }
 
+    /// Writes `interactions` with network notification, returning access errors to the caller.
     pub fn try_set_interactions(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_INTERACTIONS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPropDataComponent::m_bSpawnMotionDisabled`.
+    /// Accesses engine field `CPropDataComponent::m_bSpawnMotionDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spawn_motion_disabled` to handle errors.
     #[track_caller]
     pub fn spawn_motion_disabled(&self) -> bool {
         crate::schema::expect_access(self.try_spawn_motion_disabled(), "CPropDataComponent::m_bSpawnMotionDisabled")
     }
 
+    /// Reads `spawn_motion_disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_spawn_motion_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SPAWN_MOTION_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `spawn_motion_disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spawn_motion_disabled` to handle errors.
     #[track_caller]
     pub fn set_spawn_motion_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_spawn_motion_disabled(value), "CPropDataComponent::m_bSpawnMotionDisabled");
     }
 
+    /// Writes `spawn_motion_disabled` with network notification, returning access errors to the caller.
     pub fn try_set_spawn_motion_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SPAWN_MOTION_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPropDataComponent::m_nDisableTakePhysicsDamageSpawnFlag`.
+    /// Accesses engine field `CPropDataComponent::m_nDisableTakePhysicsDamageSpawnFlag` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disable_take_physics_damage_spawn_flag` to handle errors.
     #[track_caller]
     pub fn disable_take_physics_damage_spawn_flag(&self) -> i32 {
         crate::schema::expect_access(self.try_disable_take_physics_damage_spawn_flag(), "CPropDataComponent::m_nDisableTakePhysicsDamageSpawnFlag")
     }
 
+    /// Reads `disable_take_physics_damage_spawn_flag`, returning an error for an invalid object or incompatible schema.
     pub fn try_disable_take_physics_damage_spawn_flag(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DISABLE_TAKE_PHYSICS_DAMAGE_SPAWN_FLAG;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `disable_take_physics_damage_spawn_flag` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disable_take_physics_damage_spawn_flag` to handle errors.
     #[track_caller]
     pub fn set_disable_take_physics_damage_spawn_flag(&self, value: i32) {
         crate::schema::expect_access(self.try_set_disable_take_physics_damage_spawn_flag(value), "CPropDataComponent::m_nDisableTakePhysicsDamageSpawnFlag");
     }
 
+    /// Writes `disable_take_physics_damage_spawn_flag` with network notification, returning access errors to the caller.
     pub fn try_set_disable_take_physics_damage_spawn_flag(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DISABLE_TAKE_PHYSICS_DAMAGE_SPAWN_FLAG;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPropDataComponent::m_nMotionDisabledSpawnFlag`.
+    /// Accesses engine field `CPropDataComponent::m_nMotionDisabledSpawnFlag` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_motion_disabled_spawn_flag` to handle errors.
     #[track_caller]
     pub fn motion_disabled_spawn_flag(&self) -> i32 {
         crate::schema::expect_access(self.try_motion_disabled_spawn_flag(), "CPropDataComponent::m_nMotionDisabledSpawnFlag")
     }
 
+    /// Reads `motion_disabled_spawn_flag`, returning an error for an invalid object or incompatible schema.
     pub fn try_motion_disabled_spawn_flag(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MOTION_DISABLED_SPAWN_FLAG;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `motion_disabled_spawn_flag` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_motion_disabled_spawn_flag` to handle errors.
     #[track_caller]
     pub fn set_motion_disabled_spawn_flag(&self, value: i32) {
         crate::schema::expect_access(self.try_set_motion_disabled_spawn_flag(value), "CPropDataComponent::m_nMotionDisabledSpawnFlag");
     }
 
+    /// Writes `motion_disabled_spawn_flag` with network notification, returning access errors to the caller.
     pub fn try_set_motion_disabled_spawn_flag(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MOTION_DISABLED_SPAWN_FLAG;
         self.object().set_int(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CEntityComponent` base class.
     pub fn parent(&self) -> super::CEntityComponent {
         self.0.clone()
     }

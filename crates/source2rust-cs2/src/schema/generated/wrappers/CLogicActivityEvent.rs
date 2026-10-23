@@ -2,6 +2,31 @@
 use super::super::classes::CLogicActivityEvent as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CLogicActivityEvent`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CLogicActivityEvent)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nEventType` | `int32` | [`event_type()`](Self::event_type) → `i32` | [`set_event_type()`](Self::set_event_type) |
+/// | `m_flDuration` | `float32` | [`duration()`](Self::duration) → `f32` | [`set_duration()`](Self::set_duration) |
+/// | `m_iszSourceEntityName` | `CUtlSymbolLarge` | [`source_entity_name()`](Self::source_entity_name) → `String` | [`set_source_entity_name()`](Self::set_source_entity_name) |
+/// | `m_hSource` | `CEntityHandle` | [`source()`](Self::source) → `EntityHandle<wrappers::CEntityInstance>` | [`set_source()`](Self::set_source) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CLogicActivityEvent(pub(crate) super::CLogicalEntity);
 
@@ -15,107 +40,140 @@ impl CLogicActivityEvent {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CLogicActivityEvent")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CLogicActivityEvent::m_nEventType`.
+    /// Accesses engine field `CLogicActivityEvent::m_nEventType` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_event_type` to handle errors.
     #[track_caller]
     pub fn event_type(&self) -> i32 {
         crate::schema::expect_access(self.try_event_type(), "CLogicActivityEvent::m_nEventType")
     }
 
+    /// Reads `event_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_event_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_EVENT_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `event_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_event_type` to handle errors.
     #[track_caller]
     pub fn set_event_type(&self, value: i32) {
         crate::schema::expect_access(self.try_set_event_type(value), "CLogicActivityEvent::m_nEventType");
     }
 
+    /// Writes `event_type` with network notification, returning access errors to the caller.
     pub fn try_set_event_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_EVENT_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLogicActivityEvent::m_flDuration`.
+    /// Accesses engine field `CLogicActivityEvent::m_flDuration` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_duration` to handle errors.
     #[track_caller]
     pub fn duration(&self) -> f32 {
         crate::schema::expect_access(self.try_duration(), "CLogicActivityEvent::m_flDuration")
     }
 
+    /// Reads `duration`, returning an error for an invalid object or incompatible schema.
     pub fn try_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `duration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_duration` to handle errors.
     #[track_caller]
     pub fn set_duration(&self, value: f32) {
         crate::schema::expect_access(self.try_set_duration(value), "CLogicActivityEvent::m_flDuration");
     }
 
+    /// Writes `duration` with network notification, returning access errors to the caller.
     pub fn try_set_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLogicActivityEvent::m_iszSourceEntityName`.
+    /// Accesses engine field `CLogicActivityEvent::m_iszSourceEntityName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_source_entity_name` to handle errors.
     #[track_caller]
     pub fn source_entity_name(&self) -> String {
         crate::schema::expect_access(self.try_source_entity_name(), "CLogicActivityEvent::m_iszSourceEntityName")
     }
 
+    /// Reads `source_entity_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_source_entity_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SOURCE_ENTITY_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `source_entity_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_source_entity_name` to handle errors.
     #[track_caller]
     pub fn set_source_entity_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_source_entity_name(value), "CLogicActivityEvent::m_iszSourceEntityName");
     }
 
+    /// Writes `source_entity_name` with network notification, returning access errors to the caller.
     pub fn try_set_source_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SOURCE_ENTITY_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CLogicActivityEvent::m_hSource`.
+    /// Accesses engine field `CLogicActivityEvent::m_hSource` (`CEntityHandle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_source` to handle errors.
     #[track_caller]
     pub fn source(&self) -> crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> {
         crate::schema::expect_access(self.try_source(), "CLogicActivityEvent::m_hSource")
     }
 
+    /// Reads `source`, returning an error for an invalid object or incompatible schema.
     pub fn try_source(&self) -> Result<crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>, crate::ApiError> {
         let field = &fields::H_SOURCE;
         <crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `source` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_source` to handle errors.
     #[track_caller]
     pub fn set_source(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) {
         crate::schema::expect_access(self.try_set_source(value), "CLogicActivityEvent::m_hSource");
     }
 
+    /// Writes `source` with network notification, returning access errors to the caller.
     pub fn try_set_source(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) -> Result<(), crate::ApiError> {
         let field = &fields::H_SOURCE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

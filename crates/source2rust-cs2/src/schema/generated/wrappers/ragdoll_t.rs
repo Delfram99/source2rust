@@ -2,6 +2,28 @@
 use super::super::classes::ragdoll_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `ragdoll_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::ragdoll_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `list` | `CUtlVector< ragdollelement_t >` | [`list()`](Self::list) → `SchemaVector<wrappers::ragdollelement_t>` | Through supported collection operations |
+/// | `hierarchyJoints` | `CUtlVector< ragdollhierarchyjoint_t >` | [`hierarchy_joints()`](Self::hierarchy_joints) → `SchemaVector<wrappers::ragdollhierarchyjoint_t>` | Through supported collection operations |
+/// | `boneIndex` | `CUtlVector< int32 >` | [`bone_index()`](Self::bone_index) → `SchemaVector<i32>` | Through supported collection operations |
+/// | `allowStretch` | `bool` | [`allow_stretch()`](Self::allow_stretch) → `bool` | [`set_allow_stretch()`](Self::set_allow_stretch) |
+/// | `unused` | `bool` | [`unused()`](Self::unused) → `bool` | [`set_unused()`](Self::set_unused) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ragdoll_t(pub(crate) SchemaObject);
 
@@ -15,73 +37,90 @@ impl ragdoll_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"ragdoll_t")
     }
 
-    /// `ragdoll_t::list`.
+    /// Accesses engine field `ragdoll_t::list` (`CUtlVector< ragdollelement_t >`).
     pub fn list(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::ragdollelement_t> {
         let field = &fields::LIST;
         <crate::schema::SchemaVector<crate::schema::wrappers::ragdollelement_t>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `ragdoll_t::hierarchyJoints`.
+    /// Accesses engine field `ragdoll_t::hierarchyJoints` (`CUtlVector< ragdollhierarchyjoint_t >`).
     pub fn hierarchy_joints(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::ragdollhierarchyjoint_t> {
         let field = &fields::HIERARCHY_JOINTS;
         <crate::schema::SchemaVector<crate::schema::wrappers::ragdollhierarchyjoint_t>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `ragdoll_t::boneIndex`.
+    /// Accesses engine field `ragdoll_t::boneIndex` (`CUtlVector< int32 >`).
     pub fn bone_index(&self) -> crate::schema::SchemaVector<i32> {
         let field = &fields::BONE_INDEX;
         <crate::schema::SchemaVector<i32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `ragdoll_t::allowStretch`.
+    /// Accesses engine field `ragdoll_t::allowStretch` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_allow_stretch` to handle errors.
     #[track_caller]
     pub fn allow_stretch(&self) -> bool {
         crate::schema::expect_access(self.try_allow_stretch(), "ragdoll_t::allowStretch")
     }
 
+    /// Reads `allow_stretch`, returning an error for an invalid object or incompatible schema.
     pub fn try_allow_stretch(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ALLOW_STRETCH;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `allow_stretch` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_allow_stretch` to handle errors.
     #[track_caller]
     pub fn set_allow_stretch(&self, value: bool) {
         crate::schema::expect_access(self.try_set_allow_stretch(value), "ragdoll_t::allowStretch");
     }
 
+    /// Writes `allow_stretch` with network notification, returning access errors to the caller.
     pub fn try_set_allow_stretch(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ALLOW_STRETCH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `ragdoll_t::unused`.
+    /// Accesses engine field `ragdoll_t::unused` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_unused` to handle errors.
     #[track_caller]
     pub fn unused(&self) -> bool {
         crate::schema::expect_access(self.try_unused(), "ragdoll_t::unused")
     }
 
+    /// Reads `unused`, returning an error for an invalid object or incompatible schema.
     pub fn try_unused(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::UNUSED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `unused` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_unused` to handle errors.
     #[track_caller]
     pub fn set_unused(&self, value: bool) {
         crate::schema::expect_access(self.try_set_unused(value), "ragdoll_t::unused");
     }
 
+    /// Writes `unused` with network notification, returning access errors to the caller.
     pub fn try_set_unused(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::UNUSED;
         self.object().set_bool(field.class, field.field, value, true)

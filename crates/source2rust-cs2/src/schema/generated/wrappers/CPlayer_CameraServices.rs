@@ -2,6 +2,39 @@
 use super::super::classes::CPlayer_CameraServices as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPlayer_CameraServices`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPlayerPawnComponent`](crate::schema::wrappers::CPlayerPawnComponent). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPlayer_CameraServices)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_vecCsViewPunchAngle` | `QAngle` | [`cs_view_punch_angle()`](Self::cs_view_punch_angle) → `QAngle` | [`set_cs_view_punch_angle()`](Self::set_cs_view_punch_angle) |
+/// | `m_nCsViewPunchAngleTick` | `int32` | [`cs_view_punch_angle_tick()`](Self::cs_view_punch_angle_tick) → `i32` | [`set_cs_view_punch_angle_tick()`](Self::set_cs_view_punch_angle_tick) |
+/// | `m_flCsViewPunchAngleTickRatio` | `float32` | [`cs_view_punch_angle_tick_ratio()`](Self::cs_view_punch_angle_tick_ratio) → `f32` | [`set_cs_view_punch_angle_tick_ratio()`](Self::set_cs_view_punch_angle_tick_ratio) |
+/// | `m_PlayerFog` | `fogplayerparams_t` | [`player_fog()`](Self::player_fog) → `wrappers::fogplayerparams_t` | Through the returned object |
+/// | `m_hColorCorrectionCtrl` | `CHandle< CColorCorrection >` | [`color_correction_ctrl()`](Self::color_correction_ctrl) → `wrappers::CColorCorrection` | [`set_color_correction_ctrl(i32)`](Self::set_color_correction_ctrl) (full handle) |
+/// | `m_hViewEntity` | `CHandle< CBaseEntity >` | [`view_entity()`](Self::view_entity) → `wrappers::CBaseEntity` | [`set_view_entity(i32)`](Self::set_view_entity) (full handle) |
+/// | `m_hTonemapController` | `CHandle< CTonemapController2 >` | [`tonemap_controller()`](Self::tonemap_controller) → `wrappers::CTonemapController2` | [`set_tonemap_controller(i32)`](Self::set_tonemap_controller) (full handle) |
+/// | `m_audio` | `audioparams_t` | [`audio()`](Self::audio) → `wrappers::audioparams_t` | Through the returned object |
+/// | `m_PostProcessingVolumes` | `CNetworkUtlVectorBase< CHandle< CPostProcessingVolume > >` | [`post_processing_volumes()`](Self::post_processing_volumes) → `SchemaVector<EntityHandle<wrappers::CPostProcessingVolume>>` | Through supported collection operations |
+/// | `m_flOldPlayerZ` | `float32` | [`old_player_z()`](Self::old_player_z) → `f32` | [`set_old_player_z()`](Self::set_old_player_z) |
+/// | `m_flOldPlayerViewOffsetZ` | `float32` | [`old_player_view_offset_z()`](Self::old_player_view_offset_z) → `f32` | [`set_old_player_view_offset_z()`](Self::set_old_player_view_offset_z) |
+/// | `m_hTriggerSoundscapeList` | `CUtlVector< CHandle< CEnvSoundscapeTriggerable > >` | [`trigger_soundscape_list()`](Self::trigger_soundscape_list) → `SchemaVector<EntityHandle<wrappers::CEnvSoundscapeTriggerable>>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPlayer_CameraServices(pub(crate) super::CPlayerPawnComponent);
 
@@ -15,195 +48,246 @@ impl CPlayer_CameraServices {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPlayer_CameraServices")
     }
 
-    /// `CPlayer_CameraServices::m_vecCsViewPunchAngle`.
+    /// Accesses engine field `CPlayer_CameraServices::m_vecCsViewPunchAngle` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cs_view_punch_angle` to handle errors.
     #[track_caller]
     pub fn cs_view_punch_angle(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_cs_view_punch_angle(), "CPlayer_CameraServices::m_vecCsViewPunchAngle")
     }
 
+    /// Reads `cs_view_punch_angle`, returning an error for an invalid object or incompatible schema.
     pub fn try_cs_view_punch_angle(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::VEC_CS_VIEW_PUNCH_ANGLE;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `cs_view_punch_angle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cs_view_punch_angle` to handle errors.
     #[track_caller]
     pub fn set_cs_view_punch_angle(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_cs_view_punch_angle(value), "CPlayer_CameraServices::m_vecCsViewPunchAngle");
     }
 
+    /// Writes `cs_view_punch_angle` with network notification, returning access errors to the caller.
     pub fn try_set_cs_view_punch_angle(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_CS_VIEW_PUNCH_ANGLE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPlayer_CameraServices::m_nCsViewPunchAngleTick`.
+    /// Accesses engine field `CPlayer_CameraServices::m_nCsViewPunchAngleTick` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cs_view_punch_angle_tick` to handle errors.
     #[track_caller]
     pub fn cs_view_punch_angle_tick(&self) -> i32 {
         crate::schema::expect_access(self.try_cs_view_punch_angle_tick(), "CPlayer_CameraServices::m_nCsViewPunchAngleTick")
     }
 
+    /// Reads `cs_view_punch_angle_tick`, returning an error for an invalid object or incompatible schema.
     pub fn try_cs_view_punch_angle_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_CS_VIEW_PUNCH_ANGLE_TICK;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `cs_view_punch_angle_tick` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cs_view_punch_angle_tick` to handle errors.
     #[track_caller]
     pub fn set_cs_view_punch_angle_tick(&self, value: i32) {
         crate::schema::expect_access(self.try_set_cs_view_punch_angle_tick(value), "CPlayer_CameraServices::m_nCsViewPunchAngleTick");
     }
 
+    /// Writes `cs_view_punch_angle_tick` with network notification, returning access errors to the caller.
     pub fn try_set_cs_view_punch_angle_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_CS_VIEW_PUNCH_ANGLE_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPlayer_CameraServices::m_flCsViewPunchAngleTickRatio`.
+    /// Accesses engine field `CPlayer_CameraServices::m_flCsViewPunchAngleTickRatio` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cs_view_punch_angle_tick_ratio` to handle errors.
     #[track_caller]
     pub fn cs_view_punch_angle_tick_ratio(&self) -> f32 {
         crate::schema::expect_access(self.try_cs_view_punch_angle_tick_ratio(), "CPlayer_CameraServices::m_flCsViewPunchAngleTickRatio")
     }
 
+    /// Reads `cs_view_punch_angle_tick_ratio`, returning an error for an invalid object or incompatible schema.
     pub fn try_cs_view_punch_angle_tick_ratio(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CS_VIEW_PUNCH_ANGLE_TICK_RATIO;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `cs_view_punch_angle_tick_ratio` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cs_view_punch_angle_tick_ratio` to handle errors.
     #[track_caller]
     pub fn set_cs_view_punch_angle_tick_ratio(&self, value: f32) {
         crate::schema::expect_access(self.try_set_cs_view_punch_angle_tick_ratio(value), "CPlayer_CameraServices::m_flCsViewPunchAngleTickRatio");
     }
 
+    /// Writes `cs_view_punch_angle_tick_ratio` with network notification, returning access errors to the caller.
     pub fn try_set_cs_view_punch_angle_tick_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CS_VIEW_PUNCH_ANGLE_TICK_RATIO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPlayer_CameraServices::m_PlayerFog`.
+    /// Accesses engine field `CPlayer_CameraServices::m_PlayerFog` (`fogplayerparams_t`).
     pub fn player_fog(&self) -> super::fogplayerparams_t {
         let field = &fields::PLAYER_FOG;
         super::fogplayerparams_t::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPlayer_CameraServices::m_hColorCorrectionCtrl`.
+    /// Accesses engine field `CPlayer_CameraServices::m_hColorCorrectionCtrl` (`CHandle< CColorCorrection >`).
     pub fn color_correction_ctrl(&self) -> super::CColorCorrection {
         let field = &fields::H_COLOR_CORRECTION_CTRL;
         super::CColorCorrection::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `color_correction_ctrl` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_color_correction_ctrl` to handle errors.
     #[track_caller]
     pub fn set_color_correction_ctrl(&self, value: i32) {
         crate::schema::expect_access(self.try_set_color_correction_ctrl(value), "CPlayer_CameraServices::m_hColorCorrectionCtrl");
     }
 
+    /// Writes `color_correction_ctrl` with network notification, returning access errors to the caller.
     pub fn try_set_color_correction_ctrl(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_COLOR_CORRECTION_CTRL;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPlayer_CameraServices::m_hViewEntity`.
+    /// Accesses engine field `CPlayer_CameraServices::m_hViewEntity` (`CHandle< CBaseEntity >`).
     pub fn view_entity(&self) -> super::CBaseEntity {
         let field = &fields::H_VIEW_ENTITY;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `view_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_view_entity` to handle errors.
     #[track_caller]
     pub fn set_view_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_view_entity(value), "CPlayer_CameraServices::m_hViewEntity");
     }
 
+    /// Writes `view_entity` with network notification, returning access errors to the caller.
     pub fn try_set_view_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_VIEW_ENTITY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPlayer_CameraServices::m_hTonemapController`.
+    /// Accesses engine field `CPlayer_CameraServices::m_hTonemapController` (`CHandle< CTonemapController2 >`).
     pub fn tonemap_controller(&self) -> super::CTonemapController2 {
         let field = &fields::H_TONEMAP_CONTROLLER;
         super::CTonemapController2::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `tonemap_controller` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_tonemap_controller` to handle errors.
     #[track_caller]
     pub fn set_tonemap_controller(&self, value: i32) {
         crate::schema::expect_access(self.try_set_tonemap_controller(value), "CPlayer_CameraServices::m_hTonemapController");
     }
 
+    /// Writes `tonemap_controller` with network notification, returning access errors to the caller.
     pub fn try_set_tonemap_controller(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TONEMAP_CONTROLLER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPlayer_CameraServices::m_audio`.
+    /// Accesses engine field `CPlayer_CameraServices::m_audio` (`audioparams_t`).
     pub fn audio(&self) -> super::audioparams_t {
         let field = &fields::AUDIO;
         super::audioparams_t::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPlayer_CameraServices::m_PostProcessingVolumes`.
+    /// Accesses engine field `CPlayer_CameraServices::m_PostProcessingVolumes` (`CNetworkUtlVectorBase< CHandle< CPostProcessingVolume > >`).
     pub fn post_processing_volumes(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CPostProcessingVolume>> {
         let field = &fields::POST_PROCESSING_VOLUMES;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CPostProcessingVolume>>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPlayer_CameraServices::m_flOldPlayerZ`.
+    /// Accesses engine field `CPlayer_CameraServices::m_flOldPlayerZ` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_old_player_z` to handle errors.
     #[track_caller]
     pub fn old_player_z(&self) -> f32 {
         crate::schema::expect_access(self.try_old_player_z(), "CPlayer_CameraServices::m_flOldPlayerZ")
     }
 
+    /// Reads `old_player_z`, returning an error for an invalid object or incompatible schema.
     pub fn try_old_player_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OLD_PLAYER_Z;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `old_player_z` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_old_player_z` to handle errors.
     #[track_caller]
     pub fn set_old_player_z(&self, value: f32) {
         crate::schema::expect_access(self.try_set_old_player_z(value), "CPlayer_CameraServices::m_flOldPlayerZ");
     }
 
+    /// Writes `old_player_z` with network notification, returning access errors to the caller.
     pub fn try_set_old_player_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OLD_PLAYER_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPlayer_CameraServices::m_flOldPlayerViewOffsetZ`.
+    /// Accesses engine field `CPlayer_CameraServices::m_flOldPlayerViewOffsetZ` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_old_player_view_offset_z` to handle errors.
     #[track_caller]
     pub fn old_player_view_offset_z(&self) -> f32 {
         crate::schema::expect_access(self.try_old_player_view_offset_z(), "CPlayer_CameraServices::m_flOldPlayerViewOffsetZ")
     }
 
+    /// Reads `old_player_view_offset_z`, returning an error for an invalid object or incompatible schema.
     pub fn try_old_player_view_offset_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OLD_PLAYER_VIEW_OFFSET_Z;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `old_player_view_offset_z` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_old_player_view_offset_z` to handle errors.
     #[track_caller]
     pub fn set_old_player_view_offset_z(&self, value: f32) {
         crate::schema::expect_access(self.try_set_old_player_view_offset_z(value), "CPlayer_CameraServices::m_flOldPlayerViewOffsetZ");
     }
 
+    /// Writes `old_player_view_offset_z` with network notification, returning access errors to the caller.
     pub fn try_set_old_player_view_offset_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OLD_PLAYER_VIEW_OFFSET_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPlayer_CameraServices::m_hTriggerSoundscapeList`.
+    /// Accesses engine field `CPlayer_CameraServices::m_hTriggerSoundscapeList` (`CUtlVector< CHandle< CEnvSoundscapeTriggerable > >`).
     pub fn trigger_soundscape_list(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CEnvSoundscapeTriggerable>> {
         let field = &fields::H_TRIGGER_SOUNDSCAPE_LIST;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CEnvSoundscapeTriggerable>>>::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CPlayerPawnComponent` base class.
     pub fn parent(&self) -> super::CPlayerPawnComponent {
         self.0.clone()
     }

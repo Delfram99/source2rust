@@ -2,6 +2,32 @@
 use super::super::classes::CPlayer_WeaponServices as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPlayer_WeaponServices`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPlayerPawnComponent`](crate::schema::wrappers::CPlayerPawnComponent). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPlayer_WeaponServices)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hMyWeapons` | `CNetworkUtlVectorBase< CHandle< CBasePlayerWeapon > >` | [`my_weapons()`](Self::my_weapons) → `SchemaVector<EntityHandle<wrappers::CBasePlayerWeapon>>` | Through supported collection operations |
+/// | `m_hActiveWeapon` | `CHandle< CBasePlayerWeapon >` | [`active_weapon()`](Self::active_weapon) → `wrappers::CBasePlayerWeapon` | [`set_active_weapon(i32)`](Self::set_active_weapon) (full handle) |
+/// | `m_hLastWeapon` | `CHandle< CBasePlayerWeapon >` | [`last_weapon()`](Self::last_weapon) → `wrappers::CBasePlayerWeapon` | [`set_last_weapon(i32)`](Self::set_last_weapon) (full handle) |
+/// | `m_iAmmo` | `uint16[32]` | [`ammo()`](Self::ammo) → `SchemaArray<u16>` | Through supported collection operations |
+/// | `m_bPreventWeaponPickup` | `bool` | [`prevent_weapon_pickup()`](Self::prevent_weapon_pickup) → `bool` | [`set_prevent_weapon_pickup()`](Self::set_prevent_weapon_pickup) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPlayer_WeaponServices(pub(crate) super::CPlayerPawnComponent);
 
@@ -15,83 +41,102 @@ impl CPlayer_WeaponServices {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPlayer_WeaponServices")
     }
 
-    /// `CPlayer_WeaponServices::m_hMyWeapons`.
+    /// Accesses engine field `CPlayer_WeaponServices::m_hMyWeapons` (`CNetworkUtlVectorBase< CHandle< CBasePlayerWeapon > >`).
     pub fn my_weapons(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBasePlayerWeapon>> {
         let field = &fields::H_MY_WEAPONS;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBasePlayerWeapon>>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPlayer_WeaponServices::m_hActiveWeapon`.
+    /// Accesses engine field `CPlayer_WeaponServices::m_hActiveWeapon` (`CHandle< CBasePlayerWeapon >`).
     pub fn active_weapon(&self) -> super::CBasePlayerWeapon {
         let field = &fields::H_ACTIVE_WEAPON;
         super::CBasePlayerWeapon::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `active_weapon` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_active_weapon` to handle errors.
     #[track_caller]
     pub fn set_active_weapon(&self, value: i32) {
         crate::schema::expect_access(self.try_set_active_weapon(value), "CPlayer_WeaponServices::m_hActiveWeapon");
     }
 
+    /// Writes `active_weapon` with network notification, returning access errors to the caller.
     pub fn try_set_active_weapon(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ACTIVE_WEAPON;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPlayer_WeaponServices::m_hLastWeapon`.
+    /// Accesses engine field `CPlayer_WeaponServices::m_hLastWeapon` (`CHandle< CBasePlayerWeapon >`).
     pub fn last_weapon(&self) -> super::CBasePlayerWeapon {
         let field = &fields::H_LAST_WEAPON;
         super::CBasePlayerWeapon::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `last_weapon` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_weapon` to handle errors.
     #[track_caller]
     pub fn set_last_weapon(&self, value: i32) {
         crate::schema::expect_access(self.try_set_last_weapon(value), "CPlayer_WeaponServices::m_hLastWeapon");
     }
 
+    /// Writes `last_weapon` with network notification, returning access errors to the caller.
     pub fn try_set_last_weapon(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_LAST_WEAPON;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPlayer_WeaponServices::m_iAmmo`.
+    /// Accesses engine field `CPlayer_WeaponServices::m_iAmmo` (`uint16[32]`).
     pub fn ammo(&self) -> crate::schema::SchemaArray<u16> {
         let field = &fields::I_AMMO;
         <crate::schema::SchemaArray<u16>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPlayer_WeaponServices::m_bPreventWeaponPickup`.
+    /// Accesses engine field `CPlayer_WeaponServices::m_bPreventWeaponPickup` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_prevent_weapon_pickup` to handle errors.
     #[track_caller]
     pub fn prevent_weapon_pickup(&self) -> bool {
         crate::schema::expect_access(self.try_prevent_weapon_pickup(), "CPlayer_WeaponServices::m_bPreventWeaponPickup")
     }
 
+    /// Reads `prevent_weapon_pickup`, returning an error for an invalid object or incompatible schema.
     pub fn try_prevent_weapon_pickup(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PREVENT_WEAPON_PICKUP;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `prevent_weapon_pickup` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_prevent_weapon_pickup` to handle errors.
     #[track_caller]
     pub fn set_prevent_weapon_pickup(&self, value: bool) {
         crate::schema::expect_access(self.try_set_prevent_weapon_pickup(value), "CPlayer_WeaponServices::m_bPreventWeaponPickup");
     }
 
+    /// Writes `prevent_weapon_pickup` with network notification, returning access errors to the caller.
     pub fn try_set_prevent_weapon_pickup(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PREVENT_WEAPON_PICKUP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CPlayerPawnComponent` base class.
     pub fn parent(&self) -> super::CPlayerPawnComponent {
         self.0.clone()
     }

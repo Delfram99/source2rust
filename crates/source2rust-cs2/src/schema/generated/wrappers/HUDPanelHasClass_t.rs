@@ -2,6 +2,26 @@
 use super::super::classes::HUDPanelHasClass_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `HUDPanelHasClass_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::HUDPanelHasClass_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nPanelIdIndex` | `uint16` | [`panel_id_index()`](Self::panel_id_index) → `u16` | [`set_panel_id_index()`](Self::set_panel_id_index) |
+/// | `m_nClassNameIndex` | `uint16` | [`class_name_index()`](Self::class_name_index) → `u16` | [`set_class_name_index()`](Self::set_class_name_index) |
+/// | `m_eClassStatus` | `EHudPanelClassStatus_t` | [`class_status()`](Self::class_status) → `enums::EHudPanelClassStatus_t` | [`set_class_status()`](Self::set_class_status) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct HUDPanelHasClass_t(pub(crate) SchemaObject);
 
@@ -15,76 +35,100 @@ impl HUDPanelHasClass_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"HUDPanelHasClass_t")
     }
 
-    /// `HUDPanelHasClass_t::m_nPanelIdIndex`.
+    /// Accesses engine field `HUDPanelHasClass_t::m_nPanelIdIndex` (`uint16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_panel_id_index` to handle errors.
     #[track_caller]
     pub fn panel_id_index(&self) -> u16 {
         crate::schema::expect_access(self.try_panel_id_index(), "HUDPanelHasClass_t::m_nPanelIdIndex")
     }
 
+    /// Reads `panel_id_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_panel_id_index(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::N_PANEL_ID_INDEX;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `panel_id_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_panel_id_index` to handle errors.
     #[track_caller]
     pub fn set_panel_id_index(&self, value: u16) {
         crate::schema::expect_access(self.try_set_panel_id_index(value), "HUDPanelHasClass_t::m_nPanelIdIndex");
     }
 
+    /// Writes `panel_id_index` with network notification, returning access errors to the caller.
     pub fn try_set_panel_id_index(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::N_PANEL_ID_INDEX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `HUDPanelHasClass_t::m_nClassNameIndex`.
+    /// Accesses engine field `HUDPanelHasClass_t::m_nClassNameIndex` (`uint16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_class_name_index` to handle errors.
     #[track_caller]
     pub fn class_name_index(&self) -> u16 {
         crate::schema::expect_access(self.try_class_name_index(), "HUDPanelHasClass_t::m_nClassNameIndex")
     }
 
+    /// Reads `class_name_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_class_name_index(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::N_CLASS_NAME_INDEX;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `class_name_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_class_name_index` to handle errors.
     #[track_caller]
     pub fn set_class_name_index(&self, value: u16) {
         crate::schema::expect_access(self.try_set_class_name_index(value), "HUDPanelHasClass_t::m_nClassNameIndex");
     }
 
+    /// Writes `class_name_index` with network notification, returning access errors to the caller.
     pub fn try_set_class_name_index(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::N_CLASS_NAME_INDEX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `HUDPanelHasClass_t::m_eClassStatus`.
+    /// Accesses engine field `HUDPanelHasClass_t::m_eClassStatus` (`EHudPanelClassStatus_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_class_status` to handle errors.
     #[track_caller]
     pub fn class_status(&self) -> crate::schema::enums::EHudPanelClassStatus_t {
         crate::schema::expect_access(self.try_class_status(), "HUDPanelHasClass_t::m_eClassStatus")
     }
 
+    /// Reads `class_status`, returning an error for an invalid object or incompatible schema.
     pub fn try_class_status(&self) -> Result<crate::schema::enums::EHudPanelClassStatus_t, crate::ApiError> {
         let field = &fields::E_CLASS_STATUS;
         <crate::schema::enums::EHudPanelClassStatus_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `class_status` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_class_status` to handle errors.
     #[track_caller]
     pub fn set_class_status(&self, value: crate::schema::enums::EHudPanelClassStatus_t) {
         crate::schema::expect_access(self.try_set_class_status(value), "HUDPanelHasClass_t::m_eClassStatus");
     }
 
+    /// Writes `class_status` with network notification, returning access errors to the caller.
     pub fn try_set_class_status(&self, value: crate::schema::enums::EHudPanelClassStatus_t) -> Result<(), crate::ApiError> {
         let field = &fields::E_CLASS_STATUS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))

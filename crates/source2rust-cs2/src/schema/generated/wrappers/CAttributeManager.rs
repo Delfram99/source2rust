@@ -2,6 +2,28 @@
 use super::super::classes::CAttributeManager as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CAttributeManager`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CAttributeManager)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_Providers` | `CUtlVector< CHandle< CBaseEntity > >` | [`providers()`](Self::providers) → `SchemaVector<EntityHandle<wrappers::CBaseEntity>>` | Through supported collection operations |
+/// | `m_iReapplyProvisionParity` | `int32` | [`reapply_provision_parity()`](Self::reapply_provision_parity) → `i32` | [`set_reapply_provision_parity()`](Self::set_reapply_provision_parity) |
+/// | `m_hOuter` | `CHandle< CBaseEntity >` | [`outer()`](Self::outer) → `wrappers::CBaseEntity` | [`set_outer(i32)`](Self::set_outer) (full handle) |
+/// | `m_bPreventLoopback` | `bool` | [`prevent_loopback()`](Self::prevent_loopback) → `bool` | [`set_prevent_loopback()`](Self::set_prevent_loopback) |
+/// | `m_ProviderType` | `attributeprovidertypes_t` | [`provider_type()`](Self::provider_type) → `enums::attributeprovidertypes_t` | [`set_provider_type()`](Self::set_provider_type) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CAttributeManager(pub(crate) SchemaObject);
 
@@ -15,98 +37,126 @@ impl CAttributeManager {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CAttributeManager")
     }
 
-    /// `CAttributeManager::m_Providers`.
+    /// Accesses engine field `CAttributeManager::m_Providers` (`CUtlVector< CHandle< CBaseEntity > >`).
     pub fn providers(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>> {
         let field = &fields::PROVIDERS;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CAttributeManager::m_iReapplyProvisionParity`.
+    /// Accesses engine field `CAttributeManager::m_iReapplyProvisionParity` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_reapply_provision_parity` to handle errors.
     #[track_caller]
     pub fn reapply_provision_parity(&self) -> i32 {
         crate::schema::expect_access(self.try_reapply_provision_parity(), "CAttributeManager::m_iReapplyProvisionParity")
     }
 
+    /// Reads `reapply_provision_parity`, returning an error for an invalid object or incompatible schema.
     pub fn try_reapply_provision_parity(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_REAPPLY_PROVISION_PARITY;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `reapply_provision_parity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_reapply_provision_parity` to handle errors.
     #[track_caller]
     pub fn set_reapply_provision_parity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_reapply_provision_parity(value), "CAttributeManager::m_iReapplyProvisionParity");
     }
 
+    /// Writes `reapply_provision_parity` with network notification, returning access errors to the caller.
     pub fn try_set_reapply_provision_parity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_REAPPLY_PROVISION_PARITY;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CAttributeManager::m_hOuter`.
+    /// Accesses engine field `CAttributeManager::m_hOuter` (`CHandle< CBaseEntity >`).
     pub fn outer(&self) -> super::CBaseEntity {
         let field = &fields::H_OUTER;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `outer` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_outer` to handle errors.
     #[track_caller]
     pub fn set_outer(&self, value: i32) {
         crate::schema::expect_access(self.try_set_outer(value), "CAttributeManager::m_hOuter");
     }
 
+    /// Writes `outer` with network notification, returning access errors to the caller.
     pub fn try_set_outer(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_OUTER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CAttributeManager::m_bPreventLoopback`.
+    /// Accesses engine field `CAttributeManager::m_bPreventLoopback` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_prevent_loopback` to handle errors.
     #[track_caller]
     pub fn prevent_loopback(&self) -> bool {
         crate::schema::expect_access(self.try_prevent_loopback(), "CAttributeManager::m_bPreventLoopback")
     }
 
+    /// Reads `prevent_loopback`, returning an error for an invalid object or incompatible schema.
     pub fn try_prevent_loopback(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PREVENT_LOOPBACK;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `prevent_loopback` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_prevent_loopback` to handle errors.
     #[track_caller]
     pub fn set_prevent_loopback(&self, value: bool) {
         crate::schema::expect_access(self.try_set_prevent_loopback(value), "CAttributeManager::m_bPreventLoopback");
     }
 
+    /// Writes `prevent_loopback` with network notification, returning access errors to the caller.
     pub fn try_set_prevent_loopback(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PREVENT_LOOPBACK;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CAttributeManager::m_ProviderType`.
+    /// Accesses engine field `CAttributeManager::m_ProviderType` (`attributeprovidertypes_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_provider_type` to handle errors.
     #[track_caller]
     pub fn provider_type(&self) -> crate::schema::enums::attributeprovidertypes_t {
         crate::schema::expect_access(self.try_provider_type(), "CAttributeManager::m_ProviderType")
     }
 
+    /// Reads `provider_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_provider_type(&self) -> Result<crate::schema::enums::attributeprovidertypes_t, crate::ApiError> {
         let field = &fields::PROVIDER_TYPE;
         <crate::schema::enums::attributeprovidertypes_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `provider_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_provider_type` to handle errors.
     #[track_caller]
     pub fn set_provider_type(&self, value: crate::schema::enums::attributeprovidertypes_t) {
         crate::schema::expect_access(self.try_set_provider_type(value), "CAttributeManager::m_ProviderType");
     }
 
+    /// Writes `provider_type` with network notification, returning access errors to the caller.
     pub fn try_set_provider_type(&self, value: crate::schema::enums::attributeprovidertypes_t) -> Result<(), crate::ApiError> {
         let field = &fields::PROVIDER_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))

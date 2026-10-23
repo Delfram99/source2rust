@@ -2,6 +2,29 @@
 use super::super::classes::CSoundEventBoxEntity as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CSoundEventBoxEntity`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CSoundEventMultiPointEntity`](crate::schema::wrappers::CSoundEventMultiPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CSoundEventBoxEntity)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iszBoxEntities` | `CUtlSymbolLarge[16]` | [`box_entities()`](Self::box_entities) → `SchemaArray<String>` | Through supported collection operations |
+/// | `m_vecBoxHelpersNetworked` | `CNetworkUtlVectorBase< SoundeventBoxHelperNetworked_t >` | [`box_helpers_networked()`](Self::box_helpers_networked) → `SchemaVector<wrappers::SoundeventBoxHelperNetworked_t>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CSoundEventBoxEntity(pub(crate) super::CSoundEventMultiPointEntity);
 
@@ -15,35 +38,40 @@ impl CSoundEventBoxEntity {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CSoundEventBoxEntity")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CSoundEventBoxEntity::m_iszBoxEntities`.
+    /// Accesses engine field `CSoundEventBoxEntity::m_iszBoxEntities` (`CUtlSymbolLarge[16]`).
     pub fn box_entities(&self) -> crate::schema::SchemaArray<String> {
         let field = &fields::ISZ_BOX_ENTITIES;
         <crate::schema::SchemaArray<String>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundEventBoxEntity::m_vecBoxHelpersNetworked`.
+    /// Accesses engine field `CSoundEventBoxEntity::m_vecBoxHelpersNetworked` (`CNetworkUtlVectorBase< SoundeventBoxHelperNetworked_t >`).
     pub fn box_helpers_networked(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::SoundeventBoxHelperNetworked_t> {
         let field = &fields::VEC_BOX_HELPERS_NETWORKED;
         <crate::schema::SchemaVector<crate::schema::wrappers::SoundeventBoxHelperNetworked_t>>::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CSoundEventMultiPointEntity` base class.
     pub fn parent(&self) -> super::CSoundEventMultiPointEntity {
         self.0.clone()
     }

@@ -2,10 +2,14 @@ use crate::nav_mesh::NavArea;
 use crate::{ApiError, host, schema::SchemaObject};
 use source2rust_abi::{S2RSchemaObject, S2RTraceOptions, S2RTraceResult};
 
+/// Collision layers used by engine traces. Defaults include all target layers and no exclusions.
 #[derive(Debug, Clone, Copy)]
 pub struct TraceOptions {
+    /// Layers the trace presents itself as; zero by default.
     pub interacts_as: u64,
+    /// Target content layers eligible for intersection; all bits by default.
     pub interacts_with: u64,
+    /// Content layers excluded by the trace filter; zero by default.
     pub interacts_exclude: u64,
 }
 

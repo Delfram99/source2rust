@@ -2,6 +2,36 @@
 use super::super::classes::CFuncMonitor as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CFuncMonitor`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CFuncBrush`](crate::schema::wrappers::CFuncBrush). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CFuncMonitor)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_targetCamera` | `CUtlString` | [`target_camera()`](Self::target_camera) → `String` | [`set_target_camera()`](Self::set_target_camera) |
+/// | `m_nResolutionEnum` | `int32` | [`resolution_enum()`](Self::resolution_enum) → `i32` | [`set_resolution_enum()`](Self::set_resolution_enum) |
+/// | `m_bRenderShadows` | `bool` | [`render_shadows()`](Self::render_shadows) → `bool` | [`set_render_shadows()`](Self::set_render_shadows) |
+/// | `m_bUseUniqueColorTarget` | `bool` | [`use_unique_color_target()`](Self::use_unique_color_target) → `bool` | [`set_use_unique_color_target()`](Self::set_use_unique_color_target) |
+/// | `m_brushModelName` | `CUtlString` | [`brush_model_name()`](Self::brush_model_name) → `String` | [`set_brush_model_name()`](Self::set_brush_model_name) |
+/// | `m_hTargetCamera` | `CHandle< CBaseEntity >` | [`target_camera_2()`](Self::target_camera_2) → `wrappers::CBaseEntity` | [`set_target_camera_2(i32)`](Self::set_target_camera_2) (full handle) |
+/// | `m_bEnabled` | `bool` | [`enabled()`](Self::enabled) → `bool` | [`set_enabled()`](Self::set_enabled) |
+/// | `m_bDraw3DSkybox` | `bool` | [`draw3_d_skybox()`](Self::draw3_d_skybox) → `bool` | [`set_draw3_d_skybox()`](Self::set_draw3_d_skybox) |
+/// | `m_bStartEnabled` | `bool` | [`start_enabled()`](Self::start_enabled) → `bool` | [`set_start_enabled()`](Self::set_start_enabled) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CFuncMonitor(pub(crate) super::CFuncBrush);
 
@@ -15,207 +45,272 @@ impl CFuncMonitor {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CFuncMonitor")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CFuncMonitor::m_targetCamera`.
+    /// Accesses engine field `CFuncMonitor::m_targetCamera` (`CUtlString`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_target_camera` to handle errors.
     #[track_caller]
     pub fn target_camera(&self) -> String {
         crate::schema::expect_access(self.try_target_camera(), "CFuncMonitor::m_targetCamera")
     }
 
+    /// Reads `target_camera`, returning an error for an invalid object or incompatible schema.
     pub fn try_target_camera(&self) -> Result<String, crate::ApiError> {
         let field = &fields::TARGET_CAMERA;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `target_camera` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target_camera` to handle errors.
     #[track_caller]
     pub fn set_target_camera(&self, value: &str) {
         crate::schema::expect_access(self.try_set_target_camera(value), "CFuncMonitor::m_targetCamera");
     }
 
+    /// Writes `target_camera` with network notification, returning access errors to the caller.
     pub fn try_set_target_camera(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::TARGET_CAMERA;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncMonitor::m_nResolutionEnum`.
+    /// Accesses engine field `CFuncMonitor::m_nResolutionEnum` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_resolution_enum` to handle errors.
     #[track_caller]
     pub fn resolution_enum(&self) -> i32 {
         crate::schema::expect_access(self.try_resolution_enum(), "CFuncMonitor::m_nResolutionEnum")
     }
 
+    /// Reads `resolution_enum`, returning an error for an invalid object or incompatible schema.
     pub fn try_resolution_enum(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_RESOLUTION_ENUM;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `resolution_enum` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_resolution_enum` to handle errors.
     #[track_caller]
     pub fn set_resolution_enum(&self, value: i32) {
         crate::schema::expect_access(self.try_set_resolution_enum(value), "CFuncMonitor::m_nResolutionEnum");
     }
 
+    /// Writes `resolution_enum` with network notification, returning access errors to the caller.
     pub fn try_set_resolution_enum(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_RESOLUTION_ENUM;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CFuncMonitor::m_bRenderShadows`.
+    /// Accesses engine field `CFuncMonitor::m_bRenderShadows` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_render_shadows` to handle errors.
     #[track_caller]
     pub fn render_shadows(&self) -> bool {
         crate::schema::expect_access(self.try_render_shadows(), "CFuncMonitor::m_bRenderShadows")
     }
 
+    /// Reads `render_shadows`, returning an error for an invalid object or incompatible schema.
     pub fn try_render_shadows(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RENDER_SHADOWS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `render_shadows` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_render_shadows` to handle errors.
     #[track_caller]
     pub fn set_render_shadows(&self, value: bool) {
         crate::schema::expect_access(self.try_set_render_shadows(value), "CFuncMonitor::m_bRenderShadows");
     }
 
+    /// Writes `render_shadows` with network notification, returning access errors to the caller.
     pub fn try_set_render_shadows(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RENDER_SHADOWS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncMonitor::m_bUseUniqueColorTarget`.
+    /// Accesses engine field `CFuncMonitor::m_bUseUniqueColorTarget` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_use_unique_color_target` to handle errors.
     #[track_caller]
     pub fn use_unique_color_target(&self) -> bool {
         crate::schema::expect_access(self.try_use_unique_color_target(), "CFuncMonitor::m_bUseUniqueColorTarget")
     }
 
+    /// Reads `use_unique_color_target`, returning an error for an invalid object or incompatible schema.
     pub fn try_use_unique_color_target(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_UNIQUE_COLOR_TARGET;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `use_unique_color_target` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_use_unique_color_target` to handle errors.
     #[track_caller]
     pub fn set_use_unique_color_target(&self, value: bool) {
         crate::schema::expect_access(self.try_set_use_unique_color_target(value), "CFuncMonitor::m_bUseUniqueColorTarget");
     }
 
+    /// Writes `use_unique_color_target` with network notification, returning access errors to the caller.
     pub fn try_set_use_unique_color_target(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_UNIQUE_COLOR_TARGET;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncMonitor::m_brushModelName`.
+    /// Accesses engine field `CFuncMonitor::m_brushModelName` (`CUtlString`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_brush_model_name` to handle errors.
     #[track_caller]
     pub fn brush_model_name(&self) -> String {
         crate::schema::expect_access(self.try_brush_model_name(), "CFuncMonitor::m_brushModelName")
     }
 
+    /// Reads `brush_model_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_brush_model_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::BRUSH_MODEL_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `brush_model_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_brush_model_name` to handle errors.
     #[track_caller]
     pub fn set_brush_model_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_brush_model_name(value), "CFuncMonitor::m_brushModelName");
     }
 
+    /// Writes `brush_model_name` with network notification, returning access errors to the caller.
     pub fn try_set_brush_model_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::BRUSH_MODEL_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncMonitor::m_hTargetCamera`.
+    /// Accesses engine field `CFuncMonitor::m_hTargetCamera` (`CHandle< CBaseEntity >`).
     pub fn target_camera_2(&self) -> super::CBaseEntity {
         let field = &fields::H_TARGET_CAMERA;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `target_camera_2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target_camera_2` to handle errors.
     #[track_caller]
     pub fn set_target_camera_2(&self, value: i32) {
         crate::schema::expect_access(self.try_set_target_camera_2(value), "CFuncMonitor::m_hTargetCamera");
     }
 
+    /// Writes `target_camera_2` with network notification, returning access errors to the caller.
     pub fn try_set_target_camera_2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TARGET_CAMERA;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CFuncMonitor::m_bEnabled`.
+    /// Accesses engine field `CFuncMonitor::m_bEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enabled` to handle errors.
     #[track_caller]
     pub fn enabled(&self) -> bool {
         crate::schema::expect_access(self.try_enabled(), "CFuncMonitor::m_bEnabled")
     }
 
+    /// Reads `enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enabled` to handle errors.
     #[track_caller]
     pub fn set_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enabled(value), "CFuncMonitor::m_bEnabled");
     }
 
+    /// Writes `enabled` with network notification, returning access errors to the caller.
     pub fn try_set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncMonitor::m_bDraw3DSkybox`.
+    /// Accesses engine field `CFuncMonitor::m_bDraw3DSkybox` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_draw3_d_skybox` to handle errors.
     #[track_caller]
     pub fn draw3_d_skybox(&self) -> bool {
         crate::schema::expect_access(self.try_draw3_d_skybox(), "CFuncMonitor::m_bDraw3DSkybox")
     }
 
+    /// Reads `draw3_d_skybox`, returning an error for an invalid object or incompatible schema.
     pub fn try_draw3_d_skybox(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DRAW3_D_SKYBOX;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `draw3_d_skybox` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_draw3_d_skybox` to handle errors.
     #[track_caller]
     pub fn set_draw3_d_skybox(&self, value: bool) {
         crate::schema::expect_access(self.try_set_draw3_d_skybox(value), "CFuncMonitor::m_bDraw3DSkybox");
     }
 
+    /// Writes `draw3_d_skybox` with network notification, returning access errors to the caller.
     pub fn try_set_draw3_d_skybox(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DRAW3_D_SKYBOX;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncMonitor::m_bStartEnabled`.
+    /// Accesses engine field `CFuncMonitor::m_bStartEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_enabled` to handle errors.
     #[track_caller]
     pub fn start_enabled(&self) -> bool {
         crate::schema::expect_access(self.try_start_enabled(), "CFuncMonitor::m_bStartEnabled")
     }
 
+    /// Reads `start_enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `start_enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_enabled` to handle errors.
     #[track_caller]
     pub fn set_start_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_start_enabled(value), "CFuncMonitor::m_bStartEnabled");
     }
 
+    /// Writes `start_enabled` with network notification, returning access errors to the caller.
     pub fn try_set_start_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CFuncBrush` base class.
     pub fn parent(&self) -> super::CFuncBrush {
         self.0.clone()
     }

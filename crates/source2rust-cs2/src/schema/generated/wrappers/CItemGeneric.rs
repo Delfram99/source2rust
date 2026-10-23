@@ -2,6 +2,59 @@
 use super::super::classes::CItemGeneric as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CItemGeneric`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CItem`](crate::schema::wrappers::CItem). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CItemGeneric)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bHasTriggerRadius` | `bool` | [`has_trigger_radius()`](Self::has_trigger_radius) → `bool` | [`set_has_trigger_radius()`](Self::set_has_trigger_radius) |
+/// | `m_bHasPickupRadius` | `bool` | [`has_pickup_radius()`](Self::has_pickup_radius) → `bool` | [`set_has_pickup_radius()`](Self::set_has_pickup_radius) |
+/// | `m_flPickupRadiusSqr` | `float32` | [`pickup_radius_sqr()`](Self::pickup_radius_sqr) → `f32` | [`set_pickup_radius_sqr()`](Self::set_pickup_radius_sqr) |
+/// | `m_flTriggerRadiusSqr` | `float32` | [`trigger_radius_sqr()`](Self::trigger_radius_sqr) → `f32` | [`set_trigger_radius_sqr()`](Self::set_trigger_radius_sqr) |
+/// | `m_flLastPickupCheck` | `float32` | [`last_pickup_check()`](Self::last_pickup_check) → `f32` | [`set_last_pickup_check()`](Self::set_last_pickup_check) |
+/// | `m_bPlayerCounterListenerAdded` | `bool` | [`player_counter_listener_added()`](Self::player_counter_listener_added) → `bool` | [`set_player_counter_listener_added()`](Self::set_player_counter_listener_added) |
+/// | `m_bPlayerInTriggerRadius` | `bool` | [`player_in_trigger_radius()`](Self::player_in_trigger_radius) → `bool` | [`set_player_in_trigger_radius()`](Self::set_player_in_trigger_radius) |
+/// | `m_hSpawnParticleEffect` | `CStrongHandle< InfoForResourceTypeIParticleSystemDefinition >` | [`spawn_particle_effect()`](Self::spawn_particle_effect) → `ResourceHandle` | Read only |
+/// | `m_pAmbientSoundEffect` | `CUtlSymbolLarge` | [`ambient_sound_effect()`](Self::ambient_sound_effect) → `String` | [`set_ambient_sound_effect()`](Self::set_ambient_sound_effect) |
+/// | `m_bAutoStartAmbientSound` | `bool` | [`auto_start_ambient_sound()`](Self::auto_start_ambient_sound) → `bool` | [`set_auto_start_ambient_sound()`](Self::set_auto_start_ambient_sound) |
+/// | `m_pSpawnScriptFunction` | `CUtlSymbolLarge` | [`spawn_script_function()`](Self::spawn_script_function) → `String` | [`set_spawn_script_function()`](Self::set_spawn_script_function) |
+/// | `m_hPickupParticleEffect` | `CStrongHandle< InfoForResourceTypeIParticleSystemDefinition >` | [`pickup_particle_effect()`](Self::pickup_particle_effect) → `ResourceHandle` | Read only |
+/// | `m_pPickupSoundEffect` | `CUtlSymbolLarge` | [`pickup_sound_effect()`](Self::pickup_sound_effect) → `String` | [`set_pickup_sound_effect()`](Self::set_pickup_sound_effect) |
+/// | `m_pPickupScriptFunction` | `CUtlSymbolLarge` | [`pickup_script_function()`](Self::pickup_script_function) → `String` | [`set_pickup_script_function()`](Self::set_pickup_script_function) |
+/// | `m_hTimeoutParticleEffect` | `CStrongHandle< InfoForResourceTypeIParticleSystemDefinition >` | [`timeout_particle_effect()`](Self::timeout_particle_effect) → `ResourceHandle` | Read only |
+/// | `m_pTimeoutSoundEffect` | `CUtlSymbolLarge` | [`timeout_sound_effect()`](Self::timeout_sound_effect) → `String` | [`set_timeout_sound_effect()`](Self::set_timeout_sound_effect) |
+/// | `m_pTimeoutScriptFunction` | `CUtlSymbolLarge` | [`timeout_script_function()`](Self::timeout_script_function) → `String` | [`set_timeout_script_function()`](Self::set_timeout_script_function) |
+/// | `m_pPickupFilterName` | `CUtlSymbolLarge` | [`pickup_filter_name()`](Self::pickup_filter_name) → `String` | [`set_pickup_filter_name()`](Self::set_pickup_filter_name) |
+/// | `m_hPickupFilter` | `CHandle< CBaseFilter >` | [`pickup_filter()`](Self::pickup_filter) → `wrappers::CBaseFilter` | [`set_pickup_filter(i32)`](Self::set_pickup_filter) (full handle) |
+/// | `m_OnPickup` | `CEntityIOOutput` | [`on_pickup()`](Self::on_pickup) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnTimeout` | `CEntityIOOutput` | [`on_timeout()`](Self::on_timeout) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnTriggerStartTouch` | `CEntityIOOutput` | [`on_trigger_start_touch()`](Self::on_trigger_start_touch) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnTriggerTouch` | `CEntityIOOutput` | [`on_trigger_touch()`](Self::on_trigger_touch) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnTriggerEndTouch` | `CEntityIOOutput` | [`on_trigger_end_touch()`](Self::on_trigger_end_touch) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_pAllowPickupScriptFunction` | `CUtlSymbolLarge` | [`allow_pickup_script_function()`](Self::allow_pickup_script_function) → `String` | [`set_allow_pickup_script_function()`](Self::set_allow_pickup_script_function) |
+/// | `m_flPickupRadius` | `float32` | [`pickup_radius()`](Self::pickup_radius) → `f32` | [`set_pickup_radius()`](Self::set_pickup_radius) |
+/// | `m_flTriggerRadius` | `float32` | [`trigger_radius()`](Self::trigger_radius) → `f32` | [`set_trigger_radius()`](Self::set_trigger_radius) |
+/// | `m_pTriggerSoundEffect` | `CUtlSymbolLarge` | [`trigger_sound_effect()`](Self::trigger_sound_effect) → `String` | [`set_trigger_sound_effect()`](Self::set_trigger_sound_effect) |
+/// | `m_bGlowWhenInTrigger` | `bool` | [`glow_when_in_trigger()`](Self::glow_when_in_trigger) → `bool` | [`set_glow_when_in_trigger()`](Self::set_glow_when_in_trigger) |
+/// | `m_glowColor` | `Color` | [`glow_color()`](Self::glow_color) → `Color` | [`set_glow_color()`](Self::set_glow_color) |
+/// | `m_bUseable` | `bool` | [`useable()`](Self::useable) → `bool` | [`set_useable()`](Self::set_useable) |
+/// | `m_hTriggerHelper` | `CHandle< CItemGenericTriggerHelper >` | [`trigger_helper()`](Self::trigger_helper) → `wrappers::CItemGenericTriggerHelper` | [`set_trigger_helper(i32)`](Self::set_trigger_helper) (full handle) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CItemGeneric(pub(crate) super::CItem);
 
@@ -15,580 +68,756 @@ impl CItemGeneric {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CItemGeneric")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CItemGeneric::m_bHasTriggerRadius`.
+    /// Accesses engine field `CItemGeneric::m_bHasTriggerRadius` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_has_trigger_radius` to handle errors.
     #[track_caller]
     pub fn has_trigger_radius(&self) -> bool {
         crate::schema::expect_access(self.try_has_trigger_radius(), "CItemGeneric::m_bHasTriggerRadius")
     }
 
+    /// Reads `has_trigger_radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_has_trigger_radius(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_TRIGGER_RADIUS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `has_trigger_radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_has_trigger_radius` to handle errors.
     #[track_caller]
     pub fn set_has_trigger_radius(&self, value: bool) {
         crate::schema::expect_access(self.try_set_has_trigger_radius(value), "CItemGeneric::m_bHasTriggerRadius");
     }
 
+    /// Writes `has_trigger_radius` with network notification, returning access errors to the caller.
     pub fn try_set_has_trigger_radius(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_TRIGGER_RADIUS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CItemGeneric::m_bHasPickupRadius`.
+    /// Accesses engine field `CItemGeneric::m_bHasPickupRadius` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_has_pickup_radius` to handle errors.
     #[track_caller]
     pub fn has_pickup_radius(&self) -> bool {
         crate::schema::expect_access(self.try_has_pickup_radius(), "CItemGeneric::m_bHasPickupRadius")
     }
 
+    /// Reads `has_pickup_radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_has_pickup_radius(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_PICKUP_RADIUS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `has_pickup_radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_has_pickup_radius` to handle errors.
     #[track_caller]
     pub fn set_has_pickup_radius(&self, value: bool) {
         crate::schema::expect_access(self.try_set_has_pickup_radius(value), "CItemGeneric::m_bHasPickupRadius");
     }
 
+    /// Writes `has_pickup_radius` with network notification, returning access errors to the caller.
     pub fn try_set_has_pickup_radius(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_PICKUP_RADIUS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CItemGeneric::m_flPickupRadiusSqr`.
+    /// Accesses engine field `CItemGeneric::m_flPickupRadiusSqr` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pickup_radius_sqr` to handle errors.
     #[track_caller]
     pub fn pickup_radius_sqr(&self) -> f32 {
         crate::schema::expect_access(self.try_pickup_radius_sqr(), "CItemGeneric::m_flPickupRadiusSqr")
     }
 
+    /// Reads `pickup_radius_sqr`, returning an error for an invalid object or incompatible schema.
     pub fn try_pickup_radius_sqr(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PICKUP_RADIUS_SQR;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `pickup_radius_sqr` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pickup_radius_sqr` to handle errors.
     #[track_caller]
     pub fn set_pickup_radius_sqr(&self, value: f32) {
         crate::schema::expect_access(self.try_set_pickup_radius_sqr(value), "CItemGeneric::m_flPickupRadiusSqr");
     }
 
+    /// Writes `pickup_radius_sqr` with network notification, returning access errors to the caller.
     pub fn try_set_pickup_radius_sqr(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PICKUP_RADIUS_SQR;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CItemGeneric::m_flTriggerRadiusSqr`.
+    /// Accesses engine field `CItemGeneric::m_flTriggerRadiusSqr` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_trigger_radius_sqr` to handle errors.
     #[track_caller]
     pub fn trigger_radius_sqr(&self) -> f32 {
         crate::schema::expect_access(self.try_trigger_radius_sqr(), "CItemGeneric::m_flTriggerRadiusSqr")
     }
 
+    /// Reads `trigger_radius_sqr`, returning an error for an invalid object or incompatible schema.
     pub fn try_trigger_radius_sqr(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TRIGGER_RADIUS_SQR;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `trigger_radius_sqr` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_trigger_radius_sqr` to handle errors.
     #[track_caller]
     pub fn set_trigger_radius_sqr(&self, value: f32) {
         crate::schema::expect_access(self.try_set_trigger_radius_sqr(value), "CItemGeneric::m_flTriggerRadiusSqr");
     }
 
+    /// Writes `trigger_radius_sqr` with network notification, returning access errors to the caller.
     pub fn try_set_trigger_radius_sqr(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TRIGGER_RADIUS_SQR;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CItemGeneric::m_flLastPickupCheck`.
+    /// Accesses engine field `CItemGeneric::m_flLastPickupCheck` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_pickup_check` to handle errors.
     #[track_caller]
     pub fn last_pickup_check(&self) -> f32 {
         crate::schema::expect_access(self.try_last_pickup_check(), "CItemGeneric::m_flLastPickupCheck")
     }
 
+    /// Reads `last_pickup_check`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_pickup_check(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_PICKUP_CHECK;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_pickup_check` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_pickup_check` to handle errors.
     #[track_caller]
     pub fn set_last_pickup_check(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_pickup_check(value), "CItemGeneric::m_flLastPickupCheck");
     }
 
+    /// Writes `last_pickup_check` with network notification, returning access errors to the caller.
     pub fn try_set_last_pickup_check(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_PICKUP_CHECK;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CItemGeneric::m_bPlayerCounterListenerAdded`.
+    /// Accesses engine field `CItemGeneric::m_bPlayerCounterListenerAdded` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_player_counter_listener_added` to handle errors.
     #[track_caller]
     pub fn player_counter_listener_added(&self) -> bool {
         crate::schema::expect_access(self.try_player_counter_listener_added(), "CItemGeneric::m_bPlayerCounterListenerAdded")
     }
 
+    /// Reads `player_counter_listener_added`, returning an error for an invalid object or incompatible schema.
     pub fn try_player_counter_listener_added(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PLAYER_COUNTER_LISTENER_ADDED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `player_counter_listener_added` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_player_counter_listener_added` to handle errors.
     #[track_caller]
     pub fn set_player_counter_listener_added(&self, value: bool) {
         crate::schema::expect_access(self.try_set_player_counter_listener_added(value), "CItemGeneric::m_bPlayerCounterListenerAdded");
     }
 
+    /// Writes `player_counter_listener_added` with network notification, returning access errors to the caller.
     pub fn try_set_player_counter_listener_added(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PLAYER_COUNTER_LISTENER_ADDED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CItemGeneric::m_bPlayerInTriggerRadius`.
+    /// Accesses engine field `CItemGeneric::m_bPlayerInTriggerRadius` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_player_in_trigger_radius` to handle errors.
     #[track_caller]
     pub fn player_in_trigger_radius(&self) -> bool {
         crate::schema::expect_access(self.try_player_in_trigger_radius(), "CItemGeneric::m_bPlayerInTriggerRadius")
     }
 
+    /// Reads `player_in_trigger_radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_player_in_trigger_radius(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PLAYER_IN_TRIGGER_RADIUS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `player_in_trigger_radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_player_in_trigger_radius` to handle errors.
     #[track_caller]
     pub fn set_player_in_trigger_radius(&self, value: bool) {
         crate::schema::expect_access(self.try_set_player_in_trigger_radius(value), "CItemGeneric::m_bPlayerInTriggerRadius");
     }
 
+    /// Writes `player_in_trigger_radius` with network notification, returning access errors to the caller.
     pub fn try_set_player_in_trigger_radius(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PLAYER_IN_TRIGGER_RADIUS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CItemGeneric::m_hSpawnParticleEffect`.
+    /// Accesses engine field `CItemGeneric::m_hSpawnParticleEffect` (`CStrongHandle< InfoForResourceTypeIParticleSystemDefinition >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spawn_particle_effect` to handle errors.
     #[track_caller]
     pub fn spawn_particle_effect(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_spawn_particle_effect(), "CItemGeneric::m_hSpawnParticleEffect")
     }
 
+    /// Reads `spawn_particle_effect`, returning an error for an invalid object or incompatible schema.
     pub fn try_spawn_particle_effect(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_SPAWN_PARTICLE_EFFECT;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CItemGeneric::m_pAmbientSoundEffect`.
+    /// Accesses engine field `CItemGeneric::m_pAmbientSoundEffect` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ambient_sound_effect` to handle errors.
     #[track_caller]
     pub fn ambient_sound_effect(&self) -> String {
         crate::schema::expect_access(self.try_ambient_sound_effect(), "CItemGeneric::m_pAmbientSoundEffect")
     }
 
+    /// Reads `ambient_sound_effect`, returning an error for an invalid object or incompatible schema.
     pub fn try_ambient_sound_effect(&self) -> Result<String, crate::ApiError> {
         let field = &fields::P_AMBIENT_SOUND_EFFECT;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `ambient_sound_effect` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ambient_sound_effect` to handle errors.
     #[track_caller]
     pub fn set_ambient_sound_effect(&self, value: &str) {
         crate::schema::expect_access(self.try_set_ambient_sound_effect(value), "CItemGeneric::m_pAmbientSoundEffect");
     }
 
+    /// Writes `ambient_sound_effect` with network notification, returning access errors to the caller.
     pub fn try_set_ambient_sound_effect(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::P_AMBIENT_SOUND_EFFECT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CItemGeneric::m_bAutoStartAmbientSound`.
+    /// Accesses engine field `CItemGeneric::m_bAutoStartAmbientSound` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_auto_start_ambient_sound` to handle errors.
     #[track_caller]
     pub fn auto_start_ambient_sound(&self) -> bool {
         crate::schema::expect_access(self.try_auto_start_ambient_sound(), "CItemGeneric::m_bAutoStartAmbientSound")
     }
 
+    /// Reads `auto_start_ambient_sound`, returning an error for an invalid object or incompatible schema.
     pub fn try_auto_start_ambient_sound(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_AUTO_START_AMBIENT_SOUND;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `auto_start_ambient_sound` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_auto_start_ambient_sound` to handle errors.
     #[track_caller]
     pub fn set_auto_start_ambient_sound(&self, value: bool) {
         crate::schema::expect_access(self.try_set_auto_start_ambient_sound(value), "CItemGeneric::m_bAutoStartAmbientSound");
     }
 
+    /// Writes `auto_start_ambient_sound` with network notification, returning access errors to the caller.
     pub fn try_set_auto_start_ambient_sound(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_AUTO_START_AMBIENT_SOUND;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CItemGeneric::m_pSpawnScriptFunction`.
+    /// Accesses engine field `CItemGeneric::m_pSpawnScriptFunction` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spawn_script_function` to handle errors.
     #[track_caller]
     pub fn spawn_script_function(&self) -> String {
         crate::schema::expect_access(self.try_spawn_script_function(), "CItemGeneric::m_pSpawnScriptFunction")
     }
 
+    /// Reads `spawn_script_function`, returning an error for an invalid object or incompatible schema.
     pub fn try_spawn_script_function(&self) -> Result<String, crate::ApiError> {
         let field = &fields::P_SPAWN_SCRIPT_FUNCTION;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `spawn_script_function` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spawn_script_function` to handle errors.
     #[track_caller]
     pub fn set_spawn_script_function(&self, value: &str) {
         crate::schema::expect_access(self.try_set_spawn_script_function(value), "CItemGeneric::m_pSpawnScriptFunction");
     }
 
+    /// Writes `spawn_script_function` with network notification, returning access errors to the caller.
     pub fn try_set_spawn_script_function(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::P_SPAWN_SCRIPT_FUNCTION;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CItemGeneric::m_hPickupParticleEffect`.
+    /// Accesses engine field `CItemGeneric::m_hPickupParticleEffect` (`CStrongHandle< InfoForResourceTypeIParticleSystemDefinition >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pickup_particle_effect` to handle errors.
     #[track_caller]
     pub fn pickup_particle_effect(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_pickup_particle_effect(), "CItemGeneric::m_hPickupParticleEffect")
     }
 
+    /// Reads `pickup_particle_effect`, returning an error for an invalid object or incompatible schema.
     pub fn try_pickup_particle_effect(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_PICKUP_PARTICLE_EFFECT;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CItemGeneric::m_pPickupSoundEffect`.
+    /// Accesses engine field `CItemGeneric::m_pPickupSoundEffect` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pickup_sound_effect` to handle errors.
     #[track_caller]
     pub fn pickup_sound_effect(&self) -> String {
         crate::schema::expect_access(self.try_pickup_sound_effect(), "CItemGeneric::m_pPickupSoundEffect")
     }
 
+    /// Reads `pickup_sound_effect`, returning an error for an invalid object or incompatible schema.
     pub fn try_pickup_sound_effect(&self) -> Result<String, crate::ApiError> {
         let field = &fields::P_PICKUP_SOUND_EFFECT;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `pickup_sound_effect` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pickup_sound_effect` to handle errors.
     #[track_caller]
     pub fn set_pickup_sound_effect(&self, value: &str) {
         crate::schema::expect_access(self.try_set_pickup_sound_effect(value), "CItemGeneric::m_pPickupSoundEffect");
     }
 
+    /// Writes `pickup_sound_effect` with network notification, returning access errors to the caller.
     pub fn try_set_pickup_sound_effect(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::P_PICKUP_SOUND_EFFECT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CItemGeneric::m_pPickupScriptFunction`.
+    /// Accesses engine field `CItemGeneric::m_pPickupScriptFunction` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pickup_script_function` to handle errors.
     #[track_caller]
     pub fn pickup_script_function(&self) -> String {
         crate::schema::expect_access(self.try_pickup_script_function(), "CItemGeneric::m_pPickupScriptFunction")
     }
 
+    /// Reads `pickup_script_function`, returning an error for an invalid object or incompatible schema.
     pub fn try_pickup_script_function(&self) -> Result<String, crate::ApiError> {
         let field = &fields::P_PICKUP_SCRIPT_FUNCTION;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `pickup_script_function` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pickup_script_function` to handle errors.
     #[track_caller]
     pub fn set_pickup_script_function(&self, value: &str) {
         crate::schema::expect_access(self.try_set_pickup_script_function(value), "CItemGeneric::m_pPickupScriptFunction");
     }
 
+    /// Writes `pickup_script_function` with network notification, returning access errors to the caller.
     pub fn try_set_pickup_script_function(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::P_PICKUP_SCRIPT_FUNCTION;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CItemGeneric::m_hTimeoutParticleEffect`.
+    /// Accesses engine field `CItemGeneric::m_hTimeoutParticleEffect` (`CStrongHandle< InfoForResourceTypeIParticleSystemDefinition >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_timeout_particle_effect` to handle errors.
     #[track_caller]
     pub fn timeout_particle_effect(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_timeout_particle_effect(), "CItemGeneric::m_hTimeoutParticleEffect")
     }
 
+    /// Reads `timeout_particle_effect`, returning an error for an invalid object or incompatible schema.
     pub fn try_timeout_particle_effect(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_TIMEOUT_PARTICLE_EFFECT;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CItemGeneric::m_pTimeoutSoundEffect`.
+    /// Accesses engine field `CItemGeneric::m_pTimeoutSoundEffect` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_timeout_sound_effect` to handle errors.
     #[track_caller]
     pub fn timeout_sound_effect(&self) -> String {
         crate::schema::expect_access(self.try_timeout_sound_effect(), "CItemGeneric::m_pTimeoutSoundEffect")
     }
 
+    /// Reads `timeout_sound_effect`, returning an error for an invalid object or incompatible schema.
     pub fn try_timeout_sound_effect(&self) -> Result<String, crate::ApiError> {
         let field = &fields::P_TIMEOUT_SOUND_EFFECT;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `timeout_sound_effect` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_timeout_sound_effect` to handle errors.
     #[track_caller]
     pub fn set_timeout_sound_effect(&self, value: &str) {
         crate::schema::expect_access(self.try_set_timeout_sound_effect(value), "CItemGeneric::m_pTimeoutSoundEffect");
     }
 
+    /// Writes `timeout_sound_effect` with network notification, returning access errors to the caller.
     pub fn try_set_timeout_sound_effect(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::P_TIMEOUT_SOUND_EFFECT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CItemGeneric::m_pTimeoutScriptFunction`.
+    /// Accesses engine field `CItemGeneric::m_pTimeoutScriptFunction` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_timeout_script_function` to handle errors.
     #[track_caller]
     pub fn timeout_script_function(&self) -> String {
         crate::schema::expect_access(self.try_timeout_script_function(), "CItemGeneric::m_pTimeoutScriptFunction")
     }
 
+    /// Reads `timeout_script_function`, returning an error for an invalid object or incompatible schema.
     pub fn try_timeout_script_function(&self) -> Result<String, crate::ApiError> {
         let field = &fields::P_TIMEOUT_SCRIPT_FUNCTION;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `timeout_script_function` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_timeout_script_function` to handle errors.
     #[track_caller]
     pub fn set_timeout_script_function(&self, value: &str) {
         crate::schema::expect_access(self.try_set_timeout_script_function(value), "CItemGeneric::m_pTimeoutScriptFunction");
     }
 
+    /// Writes `timeout_script_function` with network notification, returning access errors to the caller.
     pub fn try_set_timeout_script_function(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::P_TIMEOUT_SCRIPT_FUNCTION;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CItemGeneric::m_pPickupFilterName`.
+    /// Accesses engine field `CItemGeneric::m_pPickupFilterName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pickup_filter_name` to handle errors.
     #[track_caller]
     pub fn pickup_filter_name(&self) -> String {
         crate::schema::expect_access(self.try_pickup_filter_name(), "CItemGeneric::m_pPickupFilterName")
     }
 
+    /// Reads `pickup_filter_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_pickup_filter_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::P_PICKUP_FILTER_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `pickup_filter_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pickup_filter_name` to handle errors.
     #[track_caller]
     pub fn set_pickup_filter_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_pickup_filter_name(value), "CItemGeneric::m_pPickupFilterName");
     }
 
+    /// Writes `pickup_filter_name` with network notification, returning access errors to the caller.
     pub fn try_set_pickup_filter_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::P_PICKUP_FILTER_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CItemGeneric::m_hPickupFilter`.
+    /// Accesses engine field `CItemGeneric::m_hPickupFilter` (`CHandle< CBaseFilter >`).
     pub fn pickup_filter(&self) -> super::CBaseFilter {
         let field = &fields::H_PICKUP_FILTER;
         super::CBaseFilter::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `pickup_filter` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pickup_filter` to handle errors.
     #[track_caller]
     pub fn set_pickup_filter(&self, value: i32) {
         crate::schema::expect_access(self.try_set_pickup_filter(value), "CItemGeneric::m_hPickupFilter");
     }
 
+    /// Writes `pickup_filter` with network notification, returning access errors to the caller.
     pub fn try_set_pickup_filter(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PICKUP_FILTER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CItemGeneric::m_OnPickup`.
+    /// Accesses engine field `CItemGeneric::m_OnPickup` (`CEntityIOOutput`).
     pub fn on_pickup(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_PICKUP;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CItemGeneric::m_OnTimeout`.
+    /// Accesses engine field `CItemGeneric::m_OnTimeout` (`CEntityIOOutput`).
     pub fn on_timeout(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_TIMEOUT;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CItemGeneric::m_OnTriggerStartTouch`.
+    /// Accesses engine field `CItemGeneric::m_OnTriggerStartTouch` (`CEntityIOOutput`).
     pub fn on_trigger_start_touch(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_TRIGGER_START_TOUCH;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CItemGeneric::m_OnTriggerTouch`.
+    /// Accesses engine field `CItemGeneric::m_OnTriggerTouch` (`CEntityIOOutput`).
     pub fn on_trigger_touch(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_TRIGGER_TOUCH;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CItemGeneric::m_OnTriggerEndTouch`.
+    /// Accesses engine field `CItemGeneric::m_OnTriggerEndTouch` (`CEntityIOOutput`).
     pub fn on_trigger_end_touch(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_TRIGGER_END_TOUCH;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CItemGeneric::m_pAllowPickupScriptFunction`.
+    /// Accesses engine field `CItemGeneric::m_pAllowPickupScriptFunction` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_allow_pickup_script_function` to handle errors.
     #[track_caller]
     pub fn allow_pickup_script_function(&self) -> String {
         crate::schema::expect_access(self.try_allow_pickup_script_function(), "CItemGeneric::m_pAllowPickupScriptFunction")
     }
 
+    /// Reads `allow_pickup_script_function`, returning an error for an invalid object or incompatible schema.
     pub fn try_allow_pickup_script_function(&self) -> Result<String, crate::ApiError> {
         let field = &fields::P_ALLOW_PICKUP_SCRIPT_FUNCTION;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `allow_pickup_script_function` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_allow_pickup_script_function` to handle errors.
     #[track_caller]
     pub fn set_allow_pickup_script_function(&self, value: &str) {
         crate::schema::expect_access(self.try_set_allow_pickup_script_function(value), "CItemGeneric::m_pAllowPickupScriptFunction");
     }
 
+    /// Writes `allow_pickup_script_function` with network notification, returning access errors to the caller.
     pub fn try_set_allow_pickup_script_function(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::P_ALLOW_PICKUP_SCRIPT_FUNCTION;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CItemGeneric::m_flPickupRadius`.
+    /// Accesses engine field `CItemGeneric::m_flPickupRadius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pickup_radius` to handle errors.
     #[track_caller]
     pub fn pickup_radius(&self) -> f32 {
         crate::schema::expect_access(self.try_pickup_radius(), "CItemGeneric::m_flPickupRadius")
     }
 
+    /// Reads `pickup_radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_pickup_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PICKUP_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `pickup_radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pickup_radius` to handle errors.
     #[track_caller]
     pub fn set_pickup_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_pickup_radius(value), "CItemGeneric::m_flPickupRadius");
     }
 
+    /// Writes `pickup_radius` with network notification, returning access errors to the caller.
     pub fn try_set_pickup_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PICKUP_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CItemGeneric::m_flTriggerRadius`.
+    /// Accesses engine field `CItemGeneric::m_flTriggerRadius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_trigger_radius` to handle errors.
     #[track_caller]
     pub fn trigger_radius(&self) -> f32 {
         crate::schema::expect_access(self.try_trigger_radius(), "CItemGeneric::m_flTriggerRadius")
     }
 
+    /// Reads `trigger_radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_trigger_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TRIGGER_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `trigger_radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_trigger_radius` to handle errors.
     #[track_caller]
     pub fn set_trigger_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_trigger_radius(value), "CItemGeneric::m_flTriggerRadius");
     }
 
+    /// Writes `trigger_radius` with network notification, returning access errors to the caller.
     pub fn try_set_trigger_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TRIGGER_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CItemGeneric::m_pTriggerSoundEffect`.
+    /// Accesses engine field `CItemGeneric::m_pTriggerSoundEffect` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_trigger_sound_effect` to handle errors.
     #[track_caller]
     pub fn trigger_sound_effect(&self) -> String {
         crate::schema::expect_access(self.try_trigger_sound_effect(), "CItemGeneric::m_pTriggerSoundEffect")
     }
 
+    /// Reads `trigger_sound_effect`, returning an error for an invalid object or incompatible schema.
     pub fn try_trigger_sound_effect(&self) -> Result<String, crate::ApiError> {
         let field = &fields::P_TRIGGER_SOUND_EFFECT;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `trigger_sound_effect` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_trigger_sound_effect` to handle errors.
     #[track_caller]
     pub fn set_trigger_sound_effect(&self, value: &str) {
         crate::schema::expect_access(self.try_set_trigger_sound_effect(value), "CItemGeneric::m_pTriggerSoundEffect");
     }
 
+    /// Writes `trigger_sound_effect` with network notification, returning access errors to the caller.
     pub fn try_set_trigger_sound_effect(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::P_TRIGGER_SOUND_EFFECT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CItemGeneric::m_bGlowWhenInTrigger`.
+    /// Accesses engine field `CItemGeneric::m_bGlowWhenInTrigger` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_glow_when_in_trigger` to handle errors.
     #[track_caller]
     pub fn glow_when_in_trigger(&self) -> bool {
         crate::schema::expect_access(self.try_glow_when_in_trigger(), "CItemGeneric::m_bGlowWhenInTrigger")
     }
 
+    /// Reads `glow_when_in_trigger`, returning an error for an invalid object or incompatible schema.
     pub fn try_glow_when_in_trigger(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_GLOW_WHEN_IN_TRIGGER;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `glow_when_in_trigger` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_glow_when_in_trigger` to handle errors.
     #[track_caller]
     pub fn set_glow_when_in_trigger(&self, value: bool) {
         crate::schema::expect_access(self.try_set_glow_when_in_trigger(value), "CItemGeneric::m_bGlowWhenInTrigger");
     }
 
+    /// Writes `glow_when_in_trigger` with network notification, returning access errors to the caller.
     pub fn try_set_glow_when_in_trigger(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_GLOW_WHEN_IN_TRIGGER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CItemGeneric::m_glowColor`.
+    /// Accesses engine field `CItemGeneric::m_glowColor` (`Color`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_glow_color` to handle errors.
     #[track_caller]
     pub fn glow_color(&self) -> crate::schema::Color {
         crate::schema::expect_access(self.try_glow_color(), "CItemGeneric::m_glowColor")
     }
 
+    /// Reads `glow_color`, returning an error for an invalid object or incompatible schema.
     pub fn try_glow_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::GLOW_COLOR;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `glow_color` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_glow_color` to handle errors.
     #[track_caller]
     pub fn set_glow_color(&self, value: crate::schema::Color) {
         crate::schema::expect_access(self.try_set_glow_color(value), "CItemGeneric::m_glowColor");
     }
 
+    /// Writes `glow_color` with network notification, returning access errors to the caller.
     pub fn try_set_glow_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::GLOW_COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CItemGeneric::m_bUseable`.
+    /// Accesses engine field `CItemGeneric::m_bUseable` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_useable` to handle errors.
     #[track_caller]
     pub fn useable(&self) -> bool {
         crate::schema::expect_access(self.try_useable(), "CItemGeneric::m_bUseable")
     }
 
+    /// Reads `useable`, returning an error for an invalid object or incompatible schema.
     pub fn try_useable(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USEABLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `useable` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_useable` to handle errors.
     #[track_caller]
     pub fn set_useable(&self, value: bool) {
         crate::schema::expect_access(self.try_set_useable(value), "CItemGeneric::m_bUseable");
     }
 
+    /// Writes `useable` with network notification, returning access errors to the caller.
     pub fn try_set_useable(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USEABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CItemGeneric::m_hTriggerHelper`.
+    /// Accesses engine field `CItemGeneric::m_hTriggerHelper` (`CHandle< CItemGenericTriggerHelper >`).
     pub fn trigger_helper(&self) -> super::CItemGenericTriggerHelper {
         let field = &fields::H_TRIGGER_HELPER;
         super::CItemGenericTriggerHelper::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `trigger_helper` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_trigger_helper` to handle errors.
     #[track_caller]
     pub fn set_trigger_helper(&self, value: i32) {
         crate::schema::expect_access(self.try_set_trigger_helper(value), "CItemGeneric::m_hTriggerHelper");
     }
 
+    /// Writes `trigger_helper` with network notification, returning access errors to the caller.
     pub fn try_set_trigger_helper(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TRIGGER_HELPER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CItem` base class.
     pub fn parent(&self) -> super::CItem {
         self.0.clone()
     }

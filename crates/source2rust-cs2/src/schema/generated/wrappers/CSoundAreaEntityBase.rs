@@ -2,6 +2,30 @@
 use super::super::classes::CSoundAreaEntityBase as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CSoundAreaEntityBase`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CSoundAreaEntityBase)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bDisabled` | `bool` | [`disabled()`](Self::disabled) → `bool` | [`set_disabled()`](Self::set_disabled) |
+/// | `m_iszSoundAreaType` | `CUtlSymbolLarge` | [`sound_area_type()`](Self::sound_area_type) → `String` | [`set_sound_area_type()`](Self::set_sound_area_type) |
+/// | `m_vPos` | `Vector` | [`pos()`](Self::pos) → `Vector` | [`set_pos()`](Self::set_pos) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CSoundAreaEntityBase(pub(crate) super::CBaseEntity);
 
@@ -15,86 +39,112 @@ impl CSoundAreaEntityBase {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CSoundAreaEntityBase")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CSoundAreaEntityBase::m_bDisabled`.
+    /// Accesses engine field `CSoundAreaEntityBase::m_bDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disabled` to handle errors.
     #[track_caller]
     pub fn disabled(&self) -> bool {
         crate::schema::expect_access(self.try_disabled(), "CSoundAreaEntityBase::m_bDisabled")
     }
 
+    /// Reads `disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disabled` to handle errors.
     #[track_caller]
     pub fn set_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_disabled(value), "CSoundAreaEntityBase::m_bDisabled");
     }
 
+    /// Writes `disabled` with network notification, returning access errors to the caller.
     pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CSoundAreaEntityBase::m_iszSoundAreaType`.
+    /// Accesses engine field `CSoundAreaEntityBase::m_iszSoundAreaType` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sound_area_type` to handle errors.
     #[track_caller]
     pub fn sound_area_type(&self) -> String {
         crate::schema::expect_access(self.try_sound_area_type(), "CSoundAreaEntityBase::m_iszSoundAreaType")
     }
 
+    /// Reads `sound_area_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_sound_area_type(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SOUND_AREA_TYPE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `sound_area_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sound_area_type` to handle errors.
     #[track_caller]
     pub fn set_sound_area_type(&self, value: &str) {
         crate::schema::expect_access(self.try_set_sound_area_type(value), "CSoundAreaEntityBase::m_iszSoundAreaType");
     }
 
+    /// Writes `sound_area_type` with network notification, returning access errors to the caller.
     pub fn try_set_sound_area_type(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SOUND_AREA_TYPE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CSoundAreaEntityBase::m_vPos`.
+    /// Accesses engine field `CSoundAreaEntityBase::m_vPos` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pos` to handle errors.
     #[track_caller]
     pub fn pos(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_pos(), "CSoundAreaEntityBase::m_vPos")
     }
 
+    /// Reads `pos`, returning an error for an invalid object or incompatible schema.
     pub fn try_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `pos` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pos` to handle errors.
     #[track_caller]
     pub fn set_pos(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_pos(value), "CSoundAreaEntityBase::m_vPos");
     }
 
+    /// Writes `pos` with network notification, returning access errors to the caller.
     pub fn try_set_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

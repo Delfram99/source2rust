@@ -2,6 +2,31 @@
 use super::super::classes::CBaseProp as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CBaseProp`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseAnimGraph`](crate::schema::wrappers::CBaseAnimGraph). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CBaseProp)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bModelOverrodeBlockLOS` | `bool` | [`model_overrode_block_los()`](Self::model_overrode_block_los) → `bool` | [`set_model_overrode_block_los()`](Self::set_model_overrode_block_los) |
+/// | `m_iShapeType` | `int32` | [`shape_type()`](Self::shape_type) → `i32` | [`set_shape_type()`](Self::set_shape_type) |
+/// | `m_bConformToCollisionBounds` | `bool` | [`conform_to_collision_bounds()`](Self::conform_to_collision_bounds) → `bool` | [`set_conform_to_collision_bounds()`](Self::set_conform_to_collision_bounds) |
+/// | `m_mPreferredCatchTransform` | `CTransform` | [`m_preferred_catch_transform()`](Self::m_preferred_catch_transform) → `Transform` | [`set_m_preferred_catch_transform()`](Self::set_m_preferred_catch_transform) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CBaseProp(pub(crate) super::CBaseAnimGraph);
 
@@ -15,107 +40,140 @@ impl CBaseProp {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CBaseProp")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CBaseProp::m_bModelOverrodeBlockLOS`.
+    /// Accesses engine field `CBaseProp::m_bModelOverrodeBlockLOS` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_model_overrode_block_los` to handle errors.
     #[track_caller]
     pub fn model_overrode_block_los(&self) -> bool {
         crate::schema::expect_access(self.try_model_overrode_block_los(), "CBaseProp::m_bModelOverrodeBlockLOS")
     }
 
+    /// Reads `model_overrode_block_los`, returning an error for an invalid object or incompatible schema.
     pub fn try_model_overrode_block_los(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_MODEL_OVERRODE_BLOCK_LOS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `model_overrode_block_los` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_model_overrode_block_los` to handle errors.
     #[track_caller]
     pub fn set_model_overrode_block_los(&self, value: bool) {
         crate::schema::expect_access(self.try_set_model_overrode_block_los(value), "CBaseProp::m_bModelOverrodeBlockLOS");
     }
 
+    /// Writes `model_overrode_block_los` with network notification, returning access errors to the caller.
     pub fn try_set_model_overrode_block_los(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_MODEL_OVERRODE_BLOCK_LOS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseProp::m_iShapeType`.
+    /// Accesses engine field `CBaseProp::m_iShapeType` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_shape_type` to handle errors.
     #[track_caller]
     pub fn shape_type(&self) -> i32 {
         crate::schema::expect_access(self.try_shape_type(), "CBaseProp::m_iShapeType")
     }
 
+    /// Reads `shape_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_shape_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_SHAPE_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `shape_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_shape_type` to handle errors.
     #[track_caller]
     pub fn set_shape_type(&self, value: i32) {
         crate::schema::expect_access(self.try_set_shape_type(value), "CBaseProp::m_iShapeType");
     }
 
+    /// Writes `shape_type` with network notification, returning access errors to the caller.
     pub fn try_set_shape_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_SHAPE_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseProp::m_bConformToCollisionBounds`.
+    /// Accesses engine field `CBaseProp::m_bConformToCollisionBounds` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_conform_to_collision_bounds` to handle errors.
     #[track_caller]
     pub fn conform_to_collision_bounds(&self) -> bool {
         crate::schema::expect_access(self.try_conform_to_collision_bounds(), "CBaseProp::m_bConformToCollisionBounds")
     }
 
+    /// Reads `conform_to_collision_bounds`, returning an error for an invalid object or incompatible schema.
     pub fn try_conform_to_collision_bounds(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CONFORM_TO_COLLISION_BOUNDS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `conform_to_collision_bounds` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_conform_to_collision_bounds` to handle errors.
     #[track_caller]
     pub fn set_conform_to_collision_bounds(&self, value: bool) {
         crate::schema::expect_access(self.try_set_conform_to_collision_bounds(value), "CBaseProp::m_bConformToCollisionBounds");
     }
 
+    /// Writes `conform_to_collision_bounds` with network notification, returning access errors to the caller.
     pub fn try_set_conform_to_collision_bounds(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CONFORM_TO_COLLISION_BOUNDS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseProp::m_mPreferredCatchTransform`.
+    /// Accesses engine field `CBaseProp::m_mPreferredCatchTransform` (`CTransform`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_m_preferred_catch_transform` to handle errors.
     #[track_caller]
     pub fn m_preferred_catch_transform(&self) -> crate::schema::Transform {
         crate::schema::expect_access(self.try_m_preferred_catch_transform(), "CBaseProp::m_mPreferredCatchTransform")
     }
 
+    /// Reads `m_preferred_catch_transform`, returning an error for an invalid object or incompatible schema.
     pub fn try_m_preferred_catch_transform(&self) -> Result<crate::schema::Transform, crate::ApiError> {
         let field = &fields::M_PREFERRED_CATCH_TRANSFORM;
         <crate::schema::Transform as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `m_preferred_catch_transform` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_m_preferred_catch_transform` to handle errors.
     #[track_caller]
     pub fn set_m_preferred_catch_transform(&self, value: crate::schema::Transform) {
         crate::schema::expect_access(self.try_set_m_preferred_catch_transform(value), "CBaseProp::m_mPreferredCatchTransform");
     }
 
+    /// Writes `m_preferred_catch_transform` with network notification, returning access errors to the caller.
     pub fn try_set_m_preferred_catch_transform(&self, value: crate::schema::Transform) -> Result<(), crate::ApiError> {
         let field = &fields::M_PREFERRED_CATCH_TRANSFORM;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseAnimGraph` base class.
     pub fn parent(&self) -> super::CBaseAnimGraph {
         self.0.clone()
     }

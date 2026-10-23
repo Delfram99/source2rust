@@ -2,6 +2,40 @@
 use super::super::classes::CVoteController as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CVoteController`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CVoteController)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iActiveIssueIndex` | `int32` | [`active_issue_index()`](Self::active_issue_index) → `i32` | [`set_active_issue_index()`](Self::set_active_issue_index) |
+/// | `m_iOnlyTeamToVote` | `int32` | [`only_team_to_vote()`](Self::only_team_to_vote) → `i32` | [`set_only_team_to_vote()`](Self::set_only_team_to_vote) |
+/// | `m_nVoteOptionCount` | `int32[5]` | [`vote_option_count()`](Self::vote_option_count) → `SchemaArray<i32>` | Through supported collection operations |
+/// | `m_nPotentialVotes` | `int32` | [`potential_votes()`](Self::potential_votes) → `i32` | [`set_potential_votes()`](Self::set_potential_votes) |
+/// | `m_bIsYesNoVote` | `bool` | [`is_yes_no_vote()`](Self::is_yes_no_vote) → `bool` | [`set_is_yes_no_vote()`](Self::set_is_yes_no_vote) |
+/// | `m_acceptingVotesTimer` | `CountdownTimer` | [`accepting_votes_timer()`](Self::accepting_votes_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_executeCommandTimer` | `CountdownTimer` | [`execute_command_timer()`](Self::execute_command_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_resetVoteTimer` | `CountdownTimer` | [`reset_vote_timer()`](Self::reset_vote_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_nVotesCast` | `int32[64]` | [`votes_cast()`](Self::votes_cast) → `SchemaArray<i32>` | Through supported collection operations |
+/// | `m_playerHoldingVote` | `int32` | [`player_holding_vote()`](Self::player_holding_vote) → `i32` | [`set_player_holding_vote()`](Self::set_player_holding_vote) |
+/// | `m_playerOverrideForVote` | `int32` | [`player_override_for_vote()`](Self::player_override_for_vote) → `i32` | [`set_player_override_for_vote()`](Self::set_player_override_for_vote) |
+/// | `m_nHighestCountIndex` | `int32` | [`highest_count_index()`](Self::highest_count_index) → `i32` | [`set_highest_count_index()`](Self::set_highest_count_index) |
+/// | `m_potentialIssues` | `CUtlVector< CBaseIssue* >` | [`potential_issues()`](Self::potential_issues) → `SchemaVector<wrappers::CBaseIssue>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CVoteController(pub(crate) super::CBaseEntity);
 
@@ -15,206 +49,260 @@ impl CVoteController {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CVoteController")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CVoteController::m_iActiveIssueIndex`.
+    /// Accesses engine field `CVoteController::m_iActiveIssueIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_active_issue_index` to handle errors.
     #[track_caller]
     pub fn active_issue_index(&self) -> i32 {
         crate::schema::expect_access(self.try_active_issue_index(), "CVoteController::m_iActiveIssueIndex")
     }
 
+    /// Reads `active_issue_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_active_issue_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_ACTIVE_ISSUE_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `active_issue_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_active_issue_index` to handle errors.
     #[track_caller]
     pub fn set_active_issue_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_active_issue_index(value), "CVoteController::m_iActiveIssueIndex");
     }
 
+    /// Writes `active_issue_index` with network notification, returning access errors to the caller.
     pub fn try_set_active_issue_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ACTIVE_ISSUE_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CVoteController::m_iOnlyTeamToVote`.
+    /// Accesses engine field `CVoteController::m_iOnlyTeamToVote` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_only_team_to_vote` to handle errors.
     #[track_caller]
     pub fn only_team_to_vote(&self) -> i32 {
         crate::schema::expect_access(self.try_only_team_to_vote(), "CVoteController::m_iOnlyTeamToVote")
     }
 
+    /// Reads `only_team_to_vote`, returning an error for an invalid object or incompatible schema.
     pub fn try_only_team_to_vote(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_ONLY_TEAM_TO_VOTE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `only_team_to_vote` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_only_team_to_vote` to handle errors.
     #[track_caller]
     pub fn set_only_team_to_vote(&self, value: i32) {
         crate::schema::expect_access(self.try_set_only_team_to_vote(value), "CVoteController::m_iOnlyTeamToVote");
     }
 
+    /// Writes `only_team_to_vote` with network notification, returning access errors to the caller.
     pub fn try_set_only_team_to_vote(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ONLY_TEAM_TO_VOTE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CVoteController::m_nVoteOptionCount`.
+    /// Accesses engine field `CVoteController::m_nVoteOptionCount` (`int32[5]`).
     pub fn vote_option_count(&self) -> crate::schema::SchemaArray<i32> {
         let field = &fields::N_VOTE_OPTION_COUNT;
         <crate::schema::SchemaArray<i32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CVoteController::m_nPotentialVotes`.
+    /// Accesses engine field `CVoteController::m_nPotentialVotes` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_potential_votes` to handle errors.
     #[track_caller]
     pub fn potential_votes(&self) -> i32 {
         crate::schema::expect_access(self.try_potential_votes(), "CVoteController::m_nPotentialVotes")
     }
 
+    /// Reads `potential_votes`, returning an error for an invalid object or incompatible schema.
     pub fn try_potential_votes(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_POTENTIAL_VOTES;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `potential_votes` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_potential_votes` to handle errors.
     #[track_caller]
     pub fn set_potential_votes(&self, value: i32) {
         crate::schema::expect_access(self.try_set_potential_votes(value), "CVoteController::m_nPotentialVotes");
     }
 
+    /// Writes `potential_votes` with network notification, returning access errors to the caller.
     pub fn try_set_potential_votes(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_POTENTIAL_VOTES;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CVoteController::m_bIsYesNoVote`.
+    /// Accesses engine field `CVoteController::m_bIsYesNoVote` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_yes_no_vote` to handle errors.
     #[track_caller]
     pub fn is_yes_no_vote(&self) -> bool {
         crate::schema::expect_access(self.try_is_yes_no_vote(), "CVoteController::m_bIsYesNoVote")
     }
 
+    /// Reads `is_yes_no_vote`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_yes_no_vote(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_YES_NO_VOTE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_yes_no_vote` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_yes_no_vote` to handle errors.
     #[track_caller]
     pub fn set_is_yes_no_vote(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_yes_no_vote(value), "CVoteController::m_bIsYesNoVote");
     }
 
+    /// Writes `is_yes_no_vote` with network notification, returning access errors to the caller.
     pub fn try_set_is_yes_no_vote(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_YES_NO_VOTE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CVoteController::m_acceptingVotesTimer`.
+    /// Accesses engine field `CVoteController::m_acceptingVotesTimer` (`CountdownTimer`).
     pub fn accepting_votes_timer(&self) -> super::CountdownTimer {
         let field = &fields::ACCEPTING_VOTES_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CVoteController::m_executeCommandTimer`.
+    /// Accesses engine field `CVoteController::m_executeCommandTimer` (`CountdownTimer`).
     pub fn execute_command_timer(&self) -> super::CountdownTimer {
         let field = &fields::EXECUTE_COMMAND_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CVoteController::m_resetVoteTimer`.
+    /// Accesses engine field `CVoteController::m_resetVoteTimer` (`CountdownTimer`).
     pub fn reset_vote_timer(&self) -> super::CountdownTimer {
         let field = &fields::RESET_VOTE_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CVoteController::m_nVotesCast`.
+    /// Accesses engine field `CVoteController::m_nVotesCast` (`int32[64]`).
     pub fn votes_cast(&self) -> crate::schema::SchemaArray<i32> {
         let field = &fields::N_VOTES_CAST;
         <crate::schema::SchemaArray<i32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CVoteController::m_playerHoldingVote`.
+    /// Accesses engine field `CVoteController::m_playerHoldingVote` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_player_holding_vote` to handle errors.
     #[track_caller]
     pub fn player_holding_vote(&self) -> i32 {
         crate::schema::expect_access(self.try_player_holding_vote(), "CVoteController::m_playerHoldingVote")
     }
 
+    /// Reads `player_holding_vote`, returning an error for an invalid object or incompatible schema.
     pub fn try_player_holding_vote(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::PLAYER_HOLDING_VOTE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `player_holding_vote` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_player_holding_vote` to handle errors.
     #[track_caller]
     pub fn set_player_holding_vote(&self, value: i32) {
         crate::schema::expect_access(self.try_set_player_holding_vote(value), "CVoteController::m_playerHoldingVote");
     }
 
+    /// Writes `player_holding_vote` with network notification, returning access errors to the caller.
     pub fn try_set_player_holding_vote(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PLAYER_HOLDING_VOTE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CVoteController::m_playerOverrideForVote`.
+    /// Accesses engine field `CVoteController::m_playerOverrideForVote` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_player_override_for_vote` to handle errors.
     #[track_caller]
     pub fn player_override_for_vote(&self) -> i32 {
         crate::schema::expect_access(self.try_player_override_for_vote(), "CVoteController::m_playerOverrideForVote")
     }
 
+    /// Reads `player_override_for_vote`, returning an error for an invalid object or incompatible schema.
     pub fn try_player_override_for_vote(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::PLAYER_OVERRIDE_FOR_VOTE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `player_override_for_vote` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_player_override_for_vote` to handle errors.
     #[track_caller]
     pub fn set_player_override_for_vote(&self, value: i32) {
         crate::schema::expect_access(self.try_set_player_override_for_vote(value), "CVoteController::m_playerOverrideForVote");
     }
 
+    /// Writes `player_override_for_vote` with network notification, returning access errors to the caller.
     pub fn try_set_player_override_for_vote(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PLAYER_OVERRIDE_FOR_VOTE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CVoteController::m_nHighestCountIndex`.
+    /// Accesses engine field `CVoteController::m_nHighestCountIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_highest_count_index` to handle errors.
     #[track_caller]
     pub fn highest_count_index(&self) -> i32 {
         crate::schema::expect_access(self.try_highest_count_index(), "CVoteController::m_nHighestCountIndex")
     }
 
+    /// Reads `highest_count_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_highest_count_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_HIGHEST_COUNT_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `highest_count_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_highest_count_index` to handle errors.
     #[track_caller]
     pub fn set_highest_count_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_highest_count_index(value), "CVoteController::m_nHighestCountIndex");
     }
 
+    /// Writes `highest_count_index` with network notification, returning access errors to the caller.
     pub fn try_set_highest_count_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_HIGHEST_COUNT_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CVoteController::m_potentialIssues`.
+    /// Accesses engine field `CVoteController::m_potentialIssues` (`CUtlVector< CBaseIssue* >`).
     pub fn potential_issues(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::CBaseIssue> {
         let field = &fields::POTENTIAL_ISSUES;
         <crate::schema::SchemaVector<crate::schema::wrappers::CBaseIssue>>::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

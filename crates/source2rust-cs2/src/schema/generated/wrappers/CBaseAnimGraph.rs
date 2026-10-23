@@ -2,6 +2,42 @@
 use super::super::classes::CBaseAnimGraph as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CBaseAnimGraph`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseModelEntity`](crate::schema::wrappers::CBaseModelEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CBaseAnimGraph)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_graphControllerManager` | `CAnimGraphControllerManager` | [`graph_controller_manager()`](Self::graph_controller_manager) → `wrappers::CAnimGraphControllerManager` | Through the returned object |
+/// | `m_pMainGraphController` | `CAnimGraphControllerPtr` | [`main_graph_controller()`](Self::main_graph_controller) → `wrappers::CAnimGraphControllerPtr` | Through the returned object |
+/// | `m_bInitiallyPopulateInterpHistory` | `bool` | [`initially_populate_interp_history()`](Self::initially_populate_interp_history) → `bool` | [`set_initially_populate_interp_history()`](Self::set_initially_populate_interp_history) |
+/// | `m_OnExternalChoreoGraphChanged` | `CEntityIOOutput` | [`on_external_choreo_graph_changed()`](Self::on_external_choreo_graph_changed) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_pChoreoServices` | `IChoreoServices*` | [`choreo_services()`](Self::choreo_services) → `wrappers::IChoreoServices` | Through the returned object |
+/// | `m_bAnimGraphUpdateEnabled` | `bool` | [`anim_graph_update_enabled()`](Self::anim_graph_update_enabled) → `bool` | [`set_anim_graph_update_enabled()`](Self::set_anim_graph_update_enabled) |
+/// | `m_bAnimationUpdateScheduled` | `bool` | [`animation_update_scheduled()`](Self::animation_update_scheduled) → `bool` | [`set_animation_update_scheduled()`](Self::set_animation_update_scheduled) |
+/// | `m_vecForce` | `Vector` | [`force()`](Self::force) → `Vector` | [`set_force()`](Self::set_force) |
+/// | `m_nForceBone` | `int32` | [`force_bone()`](Self::force_bone) → `i32` | [`set_force_bone()`](Self::set_force_bone) |
+/// | `m_pRagdollControl` | `IPhysicsRagdollControl*` | [`ragdoll_control()`](Self::ragdoll_control) → `wrappers::IPhysicsRagdollControl` | Through the returned object |
+/// | `m_RagdollPose` | `PhysicsRagdollPose_t` | [`ragdoll_pose()`](Self::ragdoll_pose) → `wrappers::PhysicsRagdollPose_t` | Through the returned object |
+/// | `m_bRagdollEnabled` | `bool` | [`ragdoll_enabled()`](Self::ragdoll_enabled) → `bool` | [`set_ragdoll_enabled()`](Self::set_ragdoll_enabled) |
+/// | `m_bRagdollClientSide` | `bool` | [`ragdoll_client_side()`](Self::ragdoll_client_side) → `bool` | [`set_ragdoll_client_side()`](Self::set_ragdoll_client_side) |
+/// | `m_bShouldUpdateTransformations` | `bool` | [`should_update_transformations()`](Self::should_update_transformations) → `bool` | [`set_should_update_transformations()`](Self::set_should_update_transformations) |
+/// | `m_xParentedRagdollRootInEntitySpace` | `CTransform` | [`x_parented_ragdoll_root_in_entity_space()`](Self::x_parented_ragdoll_root_in_entity_space) → `Transform` | [`set_x_parented_ragdoll_root_in_entity_space()`](Self::set_x_parented_ragdoll_root_in_entity_space) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CBaseAnimGraph(pub(crate) super::CBaseModelEntity);
 
@@ -15,248 +51,316 @@ impl CBaseAnimGraph {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CBaseAnimGraph")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CBaseAnimGraph::m_graphControllerManager`.
+    /// Accesses engine field `CBaseAnimGraph::m_graphControllerManager` (`CAnimGraphControllerManager`).
     pub fn graph_controller_manager(&self) -> super::CAnimGraphControllerManager {
         let field = &fields::GRAPH_CONTROLLER_MANAGER;
         super::CAnimGraphControllerManager::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseAnimGraph::m_pMainGraphController`.
+    /// Accesses engine field `CBaseAnimGraph::m_pMainGraphController` (`CAnimGraphControllerPtr`).
     pub fn main_graph_controller(&self) -> super::CAnimGraphControllerPtr {
         let field = &fields::P_MAIN_GRAPH_CONTROLLER;
         super::CAnimGraphControllerPtr::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseAnimGraph::m_bInitiallyPopulateInterpHistory`.
+    /// Accesses engine field `CBaseAnimGraph::m_bInitiallyPopulateInterpHistory` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_initially_populate_interp_history` to handle errors.
     #[track_caller]
     pub fn initially_populate_interp_history(&self) -> bool {
         crate::schema::expect_access(self.try_initially_populate_interp_history(), "CBaseAnimGraph::m_bInitiallyPopulateInterpHistory")
     }
 
+    /// Reads `initially_populate_interp_history`, returning an error for an invalid object or incompatible schema.
     pub fn try_initially_populate_interp_history(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_INITIALLY_POPULATE_INTERP_HISTORY;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `initially_populate_interp_history` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_initially_populate_interp_history` to handle errors.
     #[track_caller]
     pub fn set_initially_populate_interp_history(&self, value: bool) {
         crate::schema::expect_access(self.try_set_initially_populate_interp_history(value), "CBaseAnimGraph::m_bInitiallyPopulateInterpHistory");
     }
 
+    /// Writes `initially_populate_interp_history` with network notification, returning access errors to the caller.
     pub fn try_set_initially_populate_interp_history(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_INITIALLY_POPULATE_INTERP_HISTORY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseAnimGraph::m_OnExternalChoreoGraphChanged`.
+    /// Accesses engine field `CBaseAnimGraph::m_OnExternalChoreoGraphChanged` (`CEntityIOOutput`).
     pub fn on_external_choreo_graph_changed(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_EXTERNAL_CHOREO_GRAPH_CHANGED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseAnimGraph::m_pChoreoServices`.
+    /// Accesses engine field `CBaseAnimGraph::m_pChoreoServices` (`IChoreoServices*`).
     pub fn choreo_services(&self) -> super::IChoreoServices {
         let field = &fields::P_CHOREO_SERVICES;
         super::IChoreoServices::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseAnimGraph::m_bAnimGraphUpdateEnabled`.
+    /// Accesses engine field `CBaseAnimGraph::m_bAnimGraphUpdateEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_anim_graph_update_enabled` to handle errors.
     #[track_caller]
     pub fn anim_graph_update_enabled(&self) -> bool {
         crate::schema::expect_access(self.try_anim_graph_update_enabled(), "CBaseAnimGraph::m_bAnimGraphUpdateEnabled")
     }
 
+    /// Reads `anim_graph_update_enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_anim_graph_update_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ANIM_GRAPH_UPDATE_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `anim_graph_update_enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_anim_graph_update_enabled` to handle errors.
     #[track_caller]
     pub fn set_anim_graph_update_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_anim_graph_update_enabled(value), "CBaseAnimGraph::m_bAnimGraphUpdateEnabled");
     }
 
+    /// Writes `anim_graph_update_enabled` with network notification, returning access errors to the caller.
     pub fn try_set_anim_graph_update_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ANIM_GRAPH_UPDATE_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseAnimGraph::m_bAnimationUpdateScheduled`.
+    /// Accesses engine field `CBaseAnimGraph::m_bAnimationUpdateScheduled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_animation_update_scheduled` to handle errors.
     #[track_caller]
     pub fn animation_update_scheduled(&self) -> bool {
         crate::schema::expect_access(self.try_animation_update_scheduled(), "CBaseAnimGraph::m_bAnimationUpdateScheduled")
     }
 
+    /// Reads `animation_update_scheduled`, returning an error for an invalid object or incompatible schema.
     pub fn try_animation_update_scheduled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ANIMATION_UPDATE_SCHEDULED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `animation_update_scheduled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_animation_update_scheduled` to handle errors.
     #[track_caller]
     pub fn set_animation_update_scheduled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_animation_update_scheduled(value), "CBaseAnimGraph::m_bAnimationUpdateScheduled");
     }
 
+    /// Writes `animation_update_scheduled` with network notification, returning access errors to the caller.
     pub fn try_set_animation_update_scheduled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ANIMATION_UPDATE_SCHEDULED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseAnimGraph::m_vecForce`.
+    /// Accesses engine field `CBaseAnimGraph::m_vecForce` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force` to handle errors.
     #[track_caller]
     pub fn force(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_force(), "CBaseAnimGraph::m_vecForce")
     }
 
+    /// Reads `force`, returning an error for an invalid object or incompatible schema.
     pub fn try_force(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_FORCE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `force` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force` to handle errors.
     #[track_caller]
     pub fn set_force(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_force(value), "CBaseAnimGraph::m_vecForce");
     }
 
+    /// Writes `force` with network notification, returning access errors to the caller.
     pub fn try_set_force(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_FORCE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseAnimGraph::m_nForceBone`.
+    /// Accesses engine field `CBaseAnimGraph::m_nForceBone` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force_bone` to handle errors.
     #[track_caller]
     pub fn force_bone(&self) -> i32 {
         crate::schema::expect_access(self.try_force_bone(), "CBaseAnimGraph::m_nForceBone")
     }
 
+    /// Reads `force_bone`, returning an error for an invalid object or incompatible schema.
     pub fn try_force_bone(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_FORCE_BONE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `force_bone` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force_bone` to handle errors.
     #[track_caller]
     pub fn set_force_bone(&self, value: i32) {
         crate::schema::expect_access(self.try_set_force_bone(value), "CBaseAnimGraph::m_nForceBone");
     }
 
+    /// Writes `force_bone` with network notification, returning access errors to the caller.
     pub fn try_set_force_bone(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_FORCE_BONE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseAnimGraph::m_pRagdollControl`.
+    /// Accesses engine field `CBaseAnimGraph::m_pRagdollControl` (`IPhysicsRagdollControl*`).
     pub fn ragdoll_control(&self) -> super::IPhysicsRagdollControl {
         let field = &fields::P_RAGDOLL_CONTROL;
         super::IPhysicsRagdollControl::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseAnimGraph::m_RagdollPose`.
+    /// Accesses engine field `CBaseAnimGraph::m_RagdollPose` (`PhysicsRagdollPose_t`).
     pub fn ragdoll_pose(&self) -> super::PhysicsRagdollPose_t {
         let field = &fields::RAGDOLL_POSE;
         super::PhysicsRagdollPose_t::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseAnimGraph::m_bRagdollEnabled`.
+    /// Accesses engine field `CBaseAnimGraph::m_bRagdollEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ragdoll_enabled` to handle errors.
     #[track_caller]
     pub fn ragdoll_enabled(&self) -> bool {
         crate::schema::expect_access(self.try_ragdoll_enabled(), "CBaseAnimGraph::m_bRagdollEnabled")
     }
 
+    /// Reads `ragdoll_enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_ragdoll_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RAGDOLL_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `ragdoll_enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ragdoll_enabled` to handle errors.
     #[track_caller]
     pub fn set_ragdoll_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_ragdoll_enabled(value), "CBaseAnimGraph::m_bRagdollEnabled");
     }
 
+    /// Writes `ragdoll_enabled` with network notification, returning access errors to the caller.
     pub fn try_set_ragdoll_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RAGDOLL_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseAnimGraph::m_bRagdollClientSide`.
+    /// Accesses engine field `CBaseAnimGraph::m_bRagdollClientSide` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ragdoll_client_side` to handle errors.
     #[track_caller]
     pub fn ragdoll_client_side(&self) -> bool {
         crate::schema::expect_access(self.try_ragdoll_client_side(), "CBaseAnimGraph::m_bRagdollClientSide")
     }
 
+    /// Reads `ragdoll_client_side`, returning an error for an invalid object or incompatible schema.
     pub fn try_ragdoll_client_side(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RAGDOLL_CLIENT_SIDE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `ragdoll_client_side` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ragdoll_client_side` to handle errors.
     #[track_caller]
     pub fn set_ragdoll_client_side(&self, value: bool) {
         crate::schema::expect_access(self.try_set_ragdoll_client_side(value), "CBaseAnimGraph::m_bRagdollClientSide");
     }
 
+    /// Writes `ragdoll_client_side` with network notification, returning access errors to the caller.
     pub fn try_set_ragdoll_client_side(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RAGDOLL_CLIENT_SIDE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseAnimGraph::m_bShouldUpdateTransformations`.
+    /// Accesses engine field `CBaseAnimGraph::m_bShouldUpdateTransformations` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_should_update_transformations` to handle errors.
     #[track_caller]
     pub fn should_update_transformations(&self) -> bool {
         crate::schema::expect_access(self.try_should_update_transformations(), "CBaseAnimGraph::m_bShouldUpdateTransformations")
     }
 
+    /// Reads `should_update_transformations`, returning an error for an invalid object or incompatible schema.
     pub fn try_should_update_transformations(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SHOULD_UPDATE_TRANSFORMATIONS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `should_update_transformations` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_should_update_transformations` to handle errors.
     #[track_caller]
     pub fn set_should_update_transformations(&self, value: bool) {
         crate::schema::expect_access(self.try_set_should_update_transformations(value), "CBaseAnimGraph::m_bShouldUpdateTransformations");
     }
 
+    /// Writes `should_update_transformations` with network notification, returning access errors to the caller.
     pub fn try_set_should_update_transformations(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SHOULD_UPDATE_TRANSFORMATIONS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseAnimGraph::m_xParentedRagdollRootInEntitySpace`.
+    /// Accesses engine field `CBaseAnimGraph::m_xParentedRagdollRootInEntitySpace` (`CTransform`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_x_parented_ragdoll_root_in_entity_space` to handle errors.
     #[track_caller]
     pub fn x_parented_ragdoll_root_in_entity_space(&self) -> crate::schema::Transform {
         crate::schema::expect_access(self.try_x_parented_ragdoll_root_in_entity_space(), "CBaseAnimGraph::m_xParentedRagdollRootInEntitySpace")
     }
 
+    /// Reads `x_parented_ragdoll_root_in_entity_space`, returning an error for an invalid object or incompatible schema.
     pub fn try_x_parented_ragdoll_root_in_entity_space(&self) -> Result<crate::schema::Transform, crate::ApiError> {
         let field = &fields::X_PARENTED_RAGDOLL_ROOT_IN_ENTITY_SPACE;
         <crate::schema::Transform as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `x_parented_ragdoll_root_in_entity_space` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_x_parented_ragdoll_root_in_entity_space` to handle errors.
     #[track_caller]
     pub fn set_x_parented_ragdoll_root_in_entity_space(&self, value: crate::schema::Transform) {
         crate::schema::expect_access(self.try_set_x_parented_ragdoll_root_in_entity_space(value), "CBaseAnimGraph::m_xParentedRagdollRootInEntitySpace");
     }
 
+    /// Writes `x_parented_ragdoll_root_in_entity_space` with network notification, returning access errors to the caller.
     pub fn try_set_x_parented_ragdoll_root_in_entity_space(&self, value: crate::schema::Transform) -> Result<(), crate::ApiError> {
         let field = &fields::X_PARENTED_RAGDOLL_ROOT_IN_ENTITY_SPACE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseModelEntity` base class.
     pub fn parent(&self) -> super::CBaseModelEntity {
         self.0.clone()
     }

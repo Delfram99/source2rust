@@ -2,6 +2,45 @@
 use super::super::classes::CEnvCubemap as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CEnvCubemap`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CEnvCubemap)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_Entity_hCubemapTexture` | `CStrongHandle< InfoForResourceTypeCTextureBase >` | [`entity_h_cubemap_texture()`](Self::entity_h_cubemap_texture) → `ResourceHandle` | Read only |
+/// | `m_Entity_bCustomCubemapTexture` | `bool` | [`entity_b_custom_cubemap_texture()`](Self::entity_b_custom_cubemap_texture) → `bool` | [`set_entity_b_custom_cubemap_texture()`](Self::set_entity_b_custom_cubemap_texture) |
+/// | `m_Entity_flInfluenceRadius` | `float32` | [`entity_fl_influence_radius()`](Self::entity_fl_influence_radius) → `f32` | [`set_entity_fl_influence_radius()`](Self::set_entity_fl_influence_radius) |
+/// | `m_Entity_vBoxProjectMins` | `Vector` | [`entity_v_box_project_mins()`](Self::entity_v_box_project_mins) → `Vector` | [`set_entity_v_box_project_mins()`](Self::set_entity_v_box_project_mins) |
+/// | `m_Entity_vBoxProjectMaxs` | `Vector` | [`entity_v_box_project_maxs()`](Self::entity_v_box_project_maxs) → `Vector` | [`set_entity_v_box_project_maxs()`](Self::set_entity_v_box_project_maxs) |
+/// | `m_Entity_bMoveable` | `bool` | [`entity_b_moveable()`](Self::entity_b_moveable) → `bool` | [`set_entity_b_moveable()`](Self::set_entity_b_moveable) |
+/// | `m_Entity_nHandshake` | `int32` | [`entity_n_handshake()`](Self::entity_n_handshake) → `i32` | [`set_entity_n_handshake()`](Self::set_entity_n_handshake) |
+/// | `m_Entity_nEnvCubeMapArrayIndex` | `int32` | [`entity_n_env_cube_map_array_index()`](Self::entity_n_env_cube_map_array_index) → `i32` | [`set_entity_n_env_cube_map_array_index()`](Self::set_entity_n_env_cube_map_array_index) |
+/// | `m_Entity_nPriority` | `int32` | [`entity_n_priority()`](Self::entity_n_priority) → `i32` | [`set_entity_n_priority()`](Self::set_entity_n_priority) |
+/// | `m_Entity_flEdgeFadeDist` | `float32` | [`entity_fl_edge_fade_dist()`](Self::entity_fl_edge_fade_dist) → `f32` | [`set_entity_fl_edge_fade_dist()`](Self::set_entity_fl_edge_fade_dist) |
+/// | `m_Entity_vEdgeFadeDists` | `Vector` | [`entity_v_edge_fade_dists()`](Self::entity_v_edge_fade_dists) → `Vector` | [`set_entity_v_edge_fade_dists()`](Self::set_entity_v_edge_fade_dists) |
+/// | `m_Entity_flDiffuseScale` | `float32` | [`entity_fl_diffuse_scale()`](Self::entity_fl_diffuse_scale) → `f32` | [`set_entity_fl_diffuse_scale()`](Self::set_entity_fl_diffuse_scale) |
+/// | `m_Entity_bStartDisabled` | `bool` | [`entity_b_start_disabled()`](Self::entity_b_start_disabled) → `bool` | [`set_entity_b_start_disabled()`](Self::set_entity_b_start_disabled) |
+/// | `m_Entity_bDefaultEnvMap` | `bool` | [`entity_b_default_env_map()`](Self::entity_b_default_env_map) → `bool` | [`set_entity_b_default_env_map()`](Self::set_entity_b_default_env_map) |
+/// | `m_Entity_bDefaultSpecEnvMap` | `bool` | [`entity_b_default_spec_env_map()`](Self::entity_b_default_spec_env_map) → `bool` | [`set_entity_b_default_spec_env_map()`](Self::set_entity_b_default_spec_env_map) |
+/// | `m_Entity_bIndoorCubeMap` | `bool` | [`entity_b_indoor_cube_map()`](Self::entity_b_indoor_cube_map) → `bool` | [`set_entity_b_indoor_cube_map()`](Self::set_entity_b_indoor_cube_map) |
+/// | `m_Entity_bCopyDiffuseFromDefaultCubemap` | `bool` | [`entity_b_copy_diffuse_from_default_cubemap()`](Self::entity_b_copy_diffuse_from_default_cubemap) → `bool` | [`set_entity_b_copy_diffuse_from_default_cubemap()`](Self::set_entity_b_copy_diffuse_from_default_cubemap) |
+/// | `m_Entity_bEnabled` | `bool` | [`entity_b_enabled()`](Self::entity_b_enabled) → `bool` | [`set_entity_b_enabled()`](Self::set_entity_b_enabled) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CEnvCubemap(pub(crate) super::CBaseEntity);
 
@@ -15,391 +54,518 @@ impl CEnvCubemap {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CEnvCubemap")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CEnvCubemap::m_Entity_hCubemapTexture`.
+    /// Accesses engine field `CEnvCubemap::m_Entity_hCubemapTexture` (`CStrongHandle< InfoForResourceTypeCTextureBase >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_h_cubemap_texture` to handle errors.
     #[track_caller]
     pub fn entity_h_cubemap_texture(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_entity_h_cubemap_texture(), "CEnvCubemap::m_Entity_hCubemapTexture")
     }
 
+    /// Reads `entity_h_cubemap_texture`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_h_cubemap_texture(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::ENTITY_H_CUBEMAP_TEXTURE;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvCubemap::m_Entity_bCustomCubemapTexture`.
+    /// Accesses engine field `CEnvCubemap::m_Entity_bCustomCubemapTexture` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_b_custom_cubemap_texture` to handle errors.
     #[track_caller]
     pub fn entity_b_custom_cubemap_texture(&self) -> bool {
         crate::schema::expect_access(self.try_entity_b_custom_cubemap_texture(), "CEnvCubemap::m_Entity_bCustomCubemapTexture")
     }
 
+    /// Reads `entity_b_custom_cubemap_texture`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_b_custom_cubemap_texture(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ENTITY_B_CUSTOM_CUBEMAP_TEXTURE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `entity_b_custom_cubemap_texture` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_b_custom_cubemap_texture` to handle errors.
     #[track_caller]
     pub fn set_entity_b_custom_cubemap_texture(&self, value: bool) {
         crate::schema::expect_access(self.try_set_entity_b_custom_cubemap_texture(value), "CEnvCubemap::m_Entity_bCustomCubemapTexture");
     }
 
+    /// Writes `entity_b_custom_cubemap_texture` with network notification, returning access errors to the caller.
     pub fn try_set_entity_b_custom_cubemap_texture(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_B_CUSTOM_CUBEMAP_TEXTURE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvCubemap::m_Entity_flInfluenceRadius`.
+    /// Accesses engine field `CEnvCubemap::m_Entity_flInfluenceRadius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_fl_influence_radius` to handle errors.
     #[track_caller]
     pub fn entity_fl_influence_radius(&self) -> f32 {
         crate::schema::expect_access(self.try_entity_fl_influence_radius(), "CEnvCubemap::m_Entity_flInfluenceRadius")
     }
 
+    /// Reads `entity_fl_influence_radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_fl_influence_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ENTITY_FL_INFLUENCE_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `entity_fl_influence_radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_fl_influence_radius` to handle errors.
     #[track_caller]
     pub fn set_entity_fl_influence_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_entity_fl_influence_radius(value), "CEnvCubemap::m_Entity_flInfluenceRadius");
     }
 
+    /// Writes `entity_fl_influence_radius` with network notification, returning access errors to the caller.
     pub fn try_set_entity_fl_influence_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_FL_INFLUENCE_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvCubemap::m_Entity_vBoxProjectMins`.
+    /// Accesses engine field `CEnvCubemap::m_Entity_vBoxProjectMins` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_v_box_project_mins` to handle errors.
     #[track_caller]
     pub fn entity_v_box_project_mins(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_entity_v_box_project_mins(), "CEnvCubemap::m_Entity_vBoxProjectMins")
     }
 
+    /// Reads `entity_v_box_project_mins`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_v_box_project_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::ENTITY_V_BOX_PROJECT_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `entity_v_box_project_mins` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_v_box_project_mins` to handle errors.
     #[track_caller]
     pub fn set_entity_v_box_project_mins(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_entity_v_box_project_mins(value), "CEnvCubemap::m_Entity_vBoxProjectMins");
     }
 
+    /// Writes `entity_v_box_project_mins` with network notification, returning access errors to the caller.
     pub fn try_set_entity_v_box_project_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_V_BOX_PROJECT_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvCubemap::m_Entity_vBoxProjectMaxs`.
+    /// Accesses engine field `CEnvCubemap::m_Entity_vBoxProjectMaxs` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_v_box_project_maxs` to handle errors.
     #[track_caller]
     pub fn entity_v_box_project_maxs(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_entity_v_box_project_maxs(), "CEnvCubemap::m_Entity_vBoxProjectMaxs")
     }
 
+    /// Reads `entity_v_box_project_maxs`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_v_box_project_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::ENTITY_V_BOX_PROJECT_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `entity_v_box_project_maxs` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_v_box_project_maxs` to handle errors.
     #[track_caller]
     pub fn set_entity_v_box_project_maxs(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_entity_v_box_project_maxs(value), "CEnvCubemap::m_Entity_vBoxProjectMaxs");
     }
 
+    /// Writes `entity_v_box_project_maxs` with network notification, returning access errors to the caller.
     pub fn try_set_entity_v_box_project_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_V_BOX_PROJECT_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvCubemap::m_Entity_bMoveable`.
+    /// Accesses engine field `CEnvCubemap::m_Entity_bMoveable` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_b_moveable` to handle errors.
     #[track_caller]
     pub fn entity_b_moveable(&self) -> bool {
         crate::schema::expect_access(self.try_entity_b_moveable(), "CEnvCubemap::m_Entity_bMoveable")
     }
 
+    /// Reads `entity_b_moveable`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_b_moveable(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ENTITY_B_MOVEABLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `entity_b_moveable` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_b_moveable` to handle errors.
     #[track_caller]
     pub fn set_entity_b_moveable(&self, value: bool) {
         crate::schema::expect_access(self.try_set_entity_b_moveable(value), "CEnvCubemap::m_Entity_bMoveable");
     }
 
+    /// Writes `entity_b_moveable` with network notification, returning access errors to the caller.
     pub fn try_set_entity_b_moveable(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_B_MOVEABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvCubemap::m_Entity_nHandshake`.
+    /// Accesses engine field `CEnvCubemap::m_Entity_nHandshake` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_n_handshake` to handle errors.
     #[track_caller]
     pub fn entity_n_handshake(&self) -> i32 {
         crate::schema::expect_access(self.try_entity_n_handshake(), "CEnvCubemap::m_Entity_nHandshake")
     }
 
+    /// Reads `entity_n_handshake`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_n_handshake(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::ENTITY_N_HANDSHAKE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `entity_n_handshake` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_n_handshake` to handle errors.
     #[track_caller]
     pub fn set_entity_n_handshake(&self, value: i32) {
         crate::schema::expect_access(self.try_set_entity_n_handshake(value), "CEnvCubemap::m_Entity_nHandshake");
     }
 
+    /// Writes `entity_n_handshake` with network notification, returning access errors to the caller.
     pub fn try_set_entity_n_handshake(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_N_HANDSHAKE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvCubemap::m_Entity_nEnvCubeMapArrayIndex`.
+    /// Accesses engine field `CEnvCubemap::m_Entity_nEnvCubeMapArrayIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_n_env_cube_map_array_index` to handle errors.
     #[track_caller]
     pub fn entity_n_env_cube_map_array_index(&self) -> i32 {
         crate::schema::expect_access(self.try_entity_n_env_cube_map_array_index(), "CEnvCubemap::m_Entity_nEnvCubeMapArrayIndex")
     }
 
+    /// Reads `entity_n_env_cube_map_array_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_n_env_cube_map_array_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::ENTITY_N_ENV_CUBE_MAP_ARRAY_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `entity_n_env_cube_map_array_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_n_env_cube_map_array_index` to handle errors.
     #[track_caller]
     pub fn set_entity_n_env_cube_map_array_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_entity_n_env_cube_map_array_index(value), "CEnvCubemap::m_Entity_nEnvCubeMapArrayIndex");
     }
 
+    /// Writes `entity_n_env_cube_map_array_index` with network notification, returning access errors to the caller.
     pub fn try_set_entity_n_env_cube_map_array_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_N_ENV_CUBE_MAP_ARRAY_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvCubemap::m_Entity_nPriority`.
+    /// Accesses engine field `CEnvCubemap::m_Entity_nPriority` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_n_priority` to handle errors.
     #[track_caller]
     pub fn entity_n_priority(&self) -> i32 {
         crate::schema::expect_access(self.try_entity_n_priority(), "CEnvCubemap::m_Entity_nPriority")
     }
 
+    /// Reads `entity_n_priority`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_n_priority(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::ENTITY_N_PRIORITY;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `entity_n_priority` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_n_priority` to handle errors.
     #[track_caller]
     pub fn set_entity_n_priority(&self, value: i32) {
         crate::schema::expect_access(self.try_set_entity_n_priority(value), "CEnvCubemap::m_Entity_nPriority");
     }
 
+    /// Writes `entity_n_priority` with network notification, returning access errors to the caller.
     pub fn try_set_entity_n_priority(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_N_PRIORITY;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvCubemap::m_Entity_flEdgeFadeDist`.
+    /// Accesses engine field `CEnvCubemap::m_Entity_flEdgeFadeDist` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_fl_edge_fade_dist` to handle errors.
     #[track_caller]
     pub fn entity_fl_edge_fade_dist(&self) -> f32 {
         crate::schema::expect_access(self.try_entity_fl_edge_fade_dist(), "CEnvCubemap::m_Entity_flEdgeFadeDist")
     }
 
+    /// Reads `entity_fl_edge_fade_dist`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_fl_edge_fade_dist(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ENTITY_FL_EDGE_FADE_DIST;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `entity_fl_edge_fade_dist` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_fl_edge_fade_dist` to handle errors.
     #[track_caller]
     pub fn set_entity_fl_edge_fade_dist(&self, value: f32) {
         crate::schema::expect_access(self.try_set_entity_fl_edge_fade_dist(value), "CEnvCubemap::m_Entity_flEdgeFadeDist");
     }
 
+    /// Writes `entity_fl_edge_fade_dist` with network notification, returning access errors to the caller.
     pub fn try_set_entity_fl_edge_fade_dist(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_FL_EDGE_FADE_DIST;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvCubemap::m_Entity_vEdgeFadeDists`.
+    /// Accesses engine field `CEnvCubemap::m_Entity_vEdgeFadeDists` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_v_edge_fade_dists` to handle errors.
     #[track_caller]
     pub fn entity_v_edge_fade_dists(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_entity_v_edge_fade_dists(), "CEnvCubemap::m_Entity_vEdgeFadeDists")
     }
 
+    /// Reads `entity_v_edge_fade_dists`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_v_edge_fade_dists(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::ENTITY_V_EDGE_FADE_DISTS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `entity_v_edge_fade_dists` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_v_edge_fade_dists` to handle errors.
     #[track_caller]
     pub fn set_entity_v_edge_fade_dists(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_entity_v_edge_fade_dists(value), "CEnvCubemap::m_Entity_vEdgeFadeDists");
     }
 
+    /// Writes `entity_v_edge_fade_dists` with network notification, returning access errors to the caller.
     pub fn try_set_entity_v_edge_fade_dists(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_V_EDGE_FADE_DISTS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvCubemap::m_Entity_flDiffuseScale`.
+    /// Accesses engine field `CEnvCubemap::m_Entity_flDiffuseScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_fl_diffuse_scale` to handle errors.
     #[track_caller]
     pub fn entity_fl_diffuse_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_entity_fl_diffuse_scale(), "CEnvCubemap::m_Entity_flDiffuseScale")
     }
 
+    /// Reads `entity_fl_diffuse_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_fl_diffuse_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ENTITY_FL_DIFFUSE_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `entity_fl_diffuse_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_fl_diffuse_scale` to handle errors.
     #[track_caller]
     pub fn set_entity_fl_diffuse_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_entity_fl_diffuse_scale(value), "CEnvCubemap::m_Entity_flDiffuseScale");
     }
 
+    /// Writes `entity_fl_diffuse_scale` with network notification, returning access errors to the caller.
     pub fn try_set_entity_fl_diffuse_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_FL_DIFFUSE_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvCubemap::m_Entity_bStartDisabled`.
+    /// Accesses engine field `CEnvCubemap::m_Entity_bStartDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_b_start_disabled` to handle errors.
     #[track_caller]
     pub fn entity_b_start_disabled(&self) -> bool {
         crate::schema::expect_access(self.try_entity_b_start_disabled(), "CEnvCubemap::m_Entity_bStartDisabled")
     }
 
+    /// Reads `entity_b_start_disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_b_start_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ENTITY_B_START_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `entity_b_start_disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_b_start_disabled` to handle errors.
     #[track_caller]
     pub fn set_entity_b_start_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_entity_b_start_disabled(value), "CEnvCubemap::m_Entity_bStartDisabled");
     }
 
+    /// Writes `entity_b_start_disabled` with network notification, returning access errors to the caller.
     pub fn try_set_entity_b_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_B_START_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvCubemap::m_Entity_bDefaultEnvMap`.
+    /// Accesses engine field `CEnvCubemap::m_Entity_bDefaultEnvMap` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_b_default_env_map` to handle errors.
     #[track_caller]
     pub fn entity_b_default_env_map(&self) -> bool {
         crate::schema::expect_access(self.try_entity_b_default_env_map(), "CEnvCubemap::m_Entity_bDefaultEnvMap")
     }
 
+    /// Reads `entity_b_default_env_map`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_b_default_env_map(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ENTITY_B_DEFAULT_ENV_MAP;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `entity_b_default_env_map` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_b_default_env_map` to handle errors.
     #[track_caller]
     pub fn set_entity_b_default_env_map(&self, value: bool) {
         crate::schema::expect_access(self.try_set_entity_b_default_env_map(value), "CEnvCubemap::m_Entity_bDefaultEnvMap");
     }
 
+    /// Writes `entity_b_default_env_map` with network notification, returning access errors to the caller.
     pub fn try_set_entity_b_default_env_map(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_B_DEFAULT_ENV_MAP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvCubemap::m_Entity_bDefaultSpecEnvMap`.
+    /// Accesses engine field `CEnvCubemap::m_Entity_bDefaultSpecEnvMap` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_b_default_spec_env_map` to handle errors.
     #[track_caller]
     pub fn entity_b_default_spec_env_map(&self) -> bool {
         crate::schema::expect_access(self.try_entity_b_default_spec_env_map(), "CEnvCubemap::m_Entity_bDefaultSpecEnvMap")
     }
 
+    /// Reads `entity_b_default_spec_env_map`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_b_default_spec_env_map(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ENTITY_B_DEFAULT_SPEC_ENV_MAP;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `entity_b_default_spec_env_map` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_b_default_spec_env_map` to handle errors.
     #[track_caller]
     pub fn set_entity_b_default_spec_env_map(&self, value: bool) {
         crate::schema::expect_access(self.try_set_entity_b_default_spec_env_map(value), "CEnvCubemap::m_Entity_bDefaultSpecEnvMap");
     }
 
+    /// Writes `entity_b_default_spec_env_map` with network notification, returning access errors to the caller.
     pub fn try_set_entity_b_default_spec_env_map(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_B_DEFAULT_SPEC_ENV_MAP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvCubemap::m_Entity_bIndoorCubeMap`.
+    /// Accesses engine field `CEnvCubemap::m_Entity_bIndoorCubeMap` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_b_indoor_cube_map` to handle errors.
     #[track_caller]
     pub fn entity_b_indoor_cube_map(&self) -> bool {
         crate::schema::expect_access(self.try_entity_b_indoor_cube_map(), "CEnvCubemap::m_Entity_bIndoorCubeMap")
     }
 
+    /// Reads `entity_b_indoor_cube_map`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_b_indoor_cube_map(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ENTITY_B_INDOOR_CUBE_MAP;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `entity_b_indoor_cube_map` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_b_indoor_cube_map` to handle errors.
     #[track_caller]
     pub fn set_entity_b_indoor_cube_map(&self, value: bool) {
         crate::schema::expect_access(self.try_set_entity_b_indoor_cube_map(value), "CEnvCubemap::m_Entity_bIndoorCubeMap");
     }
 
+    /// Writes `entity_b_indoor_cube_map` with network notification, returning access errors to the caller.
     pub fn try_set_entity_b_indoor_cube_map(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_B_INDOOR_CUBE_MAP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvCubemap::m_Entity_bCopyDiffuseFromDefaultCubemap`.
+    /// Accesses engine field `CEnvCubemap::m_Entity_bCopyDiffuseFromDefaultCubemap` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_b_copy_diffuse_from_default_cubemap` to handle errors.
     #[track_caller]
     pub fn entity_b_copy_diffuse_from_default_cubemap(&self) -> bool {
         crate::schema::expect_access(self.try_entity_b_copy_diffuse_from_default_cubemap(), "CEnvCubemap::m_Entity_bCopyDiffuseFromDefaultCubemap")
     }
 
+    /// Reads `entity_b_copy_diffuse_from_default_cubemap`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_b_copy_diffuse_from_default_cubemap(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ENTITY_B_COPY_DIFFUSE_FROM_DEFAULT_CUBEMAP;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `entity_b_copy_diffuse_from_default_cubemap` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_b_copy_diffuse_from_default_cubemap` to handle errors.
     #[track_caller]
     pub fn set_entity_b_copy_diffuse_from_default_cubemap(&self, value: bool) {
         crate::schema::expect_access(self.try_set_entity_b_copy_diffuse_from_default_cubemap(value), "CEnvCubemap::m_Entity_bCopyDiffuseFromDefaultCubemap");
     }
 
+    /// Writes `entity_b_copy_diffuse_from_default_cubemap` with network notification, returning access errors to the caller.
     pub fn try_set_entity_b_copy_diffuse_from_default_cubemap(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_B_COPY_DIFFUSE_FROM_DEFAULT_CUBEMAP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvCubemap::m_Entity_bEnabled`.
+    /// Accesses engine field `CEnvCubemap::m_Entity_bEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_b_enabled` to handle errors.
     #[track_caller]
     pub fn entity_b_enabled(&self) -> bool {
         crate::schema::expect_access(self.try_entity_b_enabled(), "CEnvCubemap::m_Entity_bEnabled")
     }
 
+    /// Reads `entity_b_enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_b_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ENTITY_B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `entity_b_enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_b_enabled` to handle errors.
     #[track_caller]
     pub fn set_entity_b_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_entity_b_enabled(value), "CEnvCubemap::m_Entity_bEnabled");
     }
 
+    /// Writes `entity_b_enabled` with network notification, returning access errors to the caller.
     pub fn try_set_entity_b_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

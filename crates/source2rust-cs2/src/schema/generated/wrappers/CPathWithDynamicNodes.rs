@@ -2,6 +2,31 @@
 use super::super::classes::CPathWithDynamicNodes as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPathWithDynamicNodes`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPathSimple`](crate::schema::wrappers::CPathSimple). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPathWithDynamicNodes)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_vecPathNodes` | `CNetworkUtlVectorBase< CHandle< CPathNode > >` | [`path_nodes()`](Self::path_nodes) → `SchemaVector<EntityHandle<wrappers::CPathNode>>` | Through supported collection operations |
+/// | `m_xInitialPathWorldToLocal` | `CTransform` | [`x_initial_path_world_to_local()`](Self::x_initial_path_world_to_local) → `Transform` | [`set_x_initial_path_world_to_local()`](Self::set_x_initial_path_world_to_local) |
+/// | `m_eDesiredDirection` | `DirectionAlongSimplePath_t` | [`desired_direction()`](Self::desired_direction) → `enums::DirectionAlongSimplePath_t` | [`set_desired_direction()`](Self::set_desired_direction) |
+/// | `m_bIgnoreParentRotation` | `bool` | [`ignore_parent_rotation()`](Self::ignore_parent_rotation) → `bool` | [`set_ignore_parent_rotation()`](Self::set_ignore_parent_rotation) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPathWithDynamicNodes(pub(crate) super::CPathSimple);
 
@@ -15,92 +40,118 @@ impl CPathWithDynamicNodes {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPathWithDynamicNodes")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPathWithDynamicNodes::m_vecPathNodes`.
+    /// Accesses engine field `CPathWithDynamicNodes::m_vecPathNodes` (`CNetworkUtlVectorBase< CHandle< CPathNode > >`).
     pub fn path_nodes(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CPathNode>> {
         let field = &fields::VEC_PATH_NODES;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CPathNode>>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPathWithDynamicNodes::m_xInitialPathWorldToLocal`.
+    /// Accesses engine field `CPathWithDynamicNodes::m_xInitialPathWorldToLocal` (`CTransform`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_x_initial_path_world_to_local` to handle errors.
     #[track_caller]
     pub fn x_initial_path_world_to_local(&self) -> crate::schema::Transform {
         crate::schema::expect_access(self.try_x_initial_path_world_to_local(), "CPathWithDynamicNodes::m_xInitialPathWorldToLocal")
     }
 
+    /// Reads `x_initial_path_world_to_local`, returning an error for an invalid object or incompatible schema.
     pub fn try_x_initial_path_world_to_local(&self) -> Result<crate::schema::Transform, crate::ApiError> {
         let field = &fields::X_INITIAL_PATH_WORLD_TO_LOCAL;
         <crate::schema::Transform as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `x_initial_path_world_to_local` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_x_initial_path_world_to_local` to handle errors.
     #[track_caller]
     pub fn set_x_initial_path_world_to_local(&self, value: crate::schema::Transform) {
         crate::schema::expect_access(self.try_set_x_initial_path_world_to_local(value), "CPathWithDynamicNodes::m_xInitialPathWorldToLocal");
     }
 
+    /// Writes `x_initial_path_world_to_local` with network notification, returning access errors to the caller.
     pub fn try_set_x_initial_path_world_to_local(&self, value: crate::schema::Transform) -> Result<(), crate::ApiError> {
         let field = &fields::X_INITIAL_PATH_WORLD_TO_LOCAL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPathWithDynamicNodes::m_eDesiredDirection`.
+    /// Accesses engine field `CPathWithDynamicNodes::m_eDesiredDirection` (`DirectionAlongSimplePath_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_desired_direction` to handle errors.
     #[track_caller]
     pub fn desired_direction(&self) -> crate::schema::enums::DirectionAlongSimplePath_t {
         crate::schema::expect_access(self.try_desired_direction(), "CPathWithDynamicNodes::m_eDesiredDirection")
     }
 
+    /// Reads `desired_direction`, returning an error for an invalid object or incompatible schema.
     pub fn try_desired_direction(&self) -> Result<crate::schema::enums::DirectionAlongSimplePath_t, crate::ApiError> {
         let field = &fields::E_DESIRED_DIRECTION;
         <crate::schema::enums::DirectionAlongSimplePath_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `desired_direction` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_desired_direction` to handle errors.
     #[track_caller]
     pub fn set_desired_direction(&self, value: crate::schema::enums::DirectionAlongSimplePath_t) {
         crate::schema::expect_access(self.try_set_desired_direction(value), "CPathWithDynamicNodes::m_eDesiredDirection");
     }
 
+    /// Writes `desired_direction` with network notification, returning access errors to the caller.
     pub fn try_set_desired_direction(&self, value: crate::schema::enums::DirectionAlongSimplePath_t) -> Result<(), crate::ApiError> {
         let field = &fields::E_DESIRED_DIRECTION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPathWithDynamicNodes::m_bIgnoreParentRotation`.
+    /// Accesses engine field `CPathWithDynamicNodes::m_bIgnoreParentRotation` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ignore_parent_rotation` to handle errors.
     #[track_caller]
     pub fn ignore_parent_rotation(&self) -> bool {
         crate::schema::expect_access(self.try_ignore_parent_rotation(), "CPathWithDynamicNodes::m_bIgnoreParentRotation")
     }
 
+    /// Reads `ignore_parent_rotation`, returning an error for an invalid object or incompatible schema.
     pub fn try_ignore_parent_rotation(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IGNORE_PARENT_ROTATION;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `ignore_parent_rotation` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ignore_parent_rotation` to handle errors.
     #[track_caller]
     pub fn set_ignore_parent_rotation(&self, value: bool) {
         crate::schema::expect_access(self.try_set_ignore_parent_rotation(value), "CPathWithDynamicNodes::m_bIgnoreParentRotation");
     }
 
+    /// Writes `ignore_parent_rotation` with network notification, returning access errors to the caller.
     pub fn try_set_ignore_parent_rotation(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IGNORE_PARENT_ROTATION;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CPathSimple` base class.
     pub fn parent(&self) -> super::CPathSimple {
         self.0.clone()
     }

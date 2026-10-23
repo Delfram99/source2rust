@@ -2,6 +2,32 @@
 use super::super::classes::CCSPlayer_RadioServices as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSPlayer_RadioServices`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPlayerPawnComponent`](crate::schema::wrappers::CPlayerPawnComponent). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSPlayer_RadioServices)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flGotHostageTalkTimer` | `float32` | [`got_hostage_talk_timer()`](Self::got_hostage_talk_timer) → `f32` | [`set_got_hostage_talk_timer()`](Self::set_got_hostage_talk_timer) |
+/// | `m_flDefusingTalkTimer` | `float32` | [`defusing_talk_timer()`](Self::defusing_talk_timer) → `f32` | [`set_defusing_talk_timer()`](Self::set_defusing_talk_timer) |
+/// | `m_flC4PlantTalkTimer` | `float32` | [`c4_plant_talk_timer()`](Self::c4_plant_talk_timer) → `f32` | [`set_c4_plant_talk_timer()`](Self::set_c4_plant_talk_timer) |
+/// | `m_flRadioTokenSlots` | `float32[3]` | [`radio_token_slots()`](Self::radio_token_slots) → `SchemaArray<f32>` | Through supported collection operations |
+/// | `m_bIgnoreRadio` | `bool` | [`ignore_radio()`](Self::ignore_radio) → `bool` | [`set_ignore_radio()`](Self::set_ignore_radio) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSPlayer_RadioServices(pub(crate) super::CPlayerPawnComponent);
 
@@ -15,108 +41,140 @@ impl CCSPlayer_RadioServices {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSPlayer_RadioServices")
     }
 
-    /// `CCSPlayer_RadioServices::m_flGotHostageTalkTimer`.
+    /// Accesses engine field `CCSPlayer_RadioServices::m_flGotHostageTalkTimer` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_got_hostage_talk_timer` to handle errors.
     #[track_caller]
     pub fn got_hostage_talk_timer(&self) -> f32 {
         crate::schema::expect_access(self.try_got_hostage_talk_timer(), "CCSPlayer_RadioServices::m_flGotHostageTalkTimer")
     }
 
+    /// Reads `got_hostage_talk_timer`, returning an error for an invalid object or incompatible schema.
     pub fn try_got_hostage_talk_timer(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_GOT_HOSTAGE_TALK_TIMER;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `got_hostage_talk_timer` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_got_hostage_talk_timer` to handle errors.
     #[track_caller]
     pub fn set_got_hostage_talk_timer(&self, value: f32) {
         crate::schema::expect_access(self.try_set_got_hostage_talk_timer(value), "CCSPlayer_RadioServices::m_flGotHostageTalkTimer");
     }
 
+    /// Writes `got_hostage_talk_timer` with network notification, returning access errors to the caller.
     pub fn try_set_got_hostage_talk_timer(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_GOT_HOSTAGE_TALK_TIMER;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayer_RadioServices::m_flDefusingTalkTimer`.
+    /// Accesses engine field `CCSPlayer_RadioServices::m_flDefusingTalkTimer` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_defusing_talk_timer` to handle errors.
     #[track_caller]
     pub fn defusing_talk_timer(&self) -> f32 {
         crate::schema::expect_access(self.try_defusing_talk_timer(), "CCSPlayer_RadioServices::m_flDefusingTalkTimer")
     }
 
+    /// Reads `defusing_talk_timer`, returning an error for an invalid object or incompatible schema.
     pub fn try_defusing_talk_timer(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DEFUSING_TALK_TIMER;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `defusing_talk_timer` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_defusing_talk_timer` to handle errors.
     #[track_caller]
     pub fn set_defusing_talk_timer(&self, value: f32) {
         crate::schema::expect_access(self.try_set_defusing_talk_timer(value), "CCSPlayer_RadioServices::m_flDefusingTalkTimer");
     }
 
+    /// Writes `defusing_talk_timer` with network notification, returning access errors to the caller.
     pub fn try_set_defusing_talk_timer(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DEFUSING_TALK_TIMER;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayer_RadioServices::m_flC4PlantTalkTimer`.
+    /// Accesses engine field `CCSPlayer_RadioServices::m_flC4PlantTalkTimer` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_c4_plant_talk_timer` to handle errors.
     #[track_caller]
     pub fn c4_plant_talk_timer(&self) -> f32 {
         crate::schema::expect_access(self.try_c4_plant_talk_timer(), "CCSPlayer_RadioServices::m_flC4PlantTalkTimer")
     }
 
+    /// Reads `c4_plant_talk_timer`, returning an error for an invalid object or incompatible schema.
     pub fn try_c4_plant_talk_timer(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_C4_PLANT_TALK_TIMER;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `c4_plant_talk_timer` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_c4_plant_talk_timer` to handle errors.
     #[track_caller]
     pub fn set_c4_plant_talk_timer(&self, value: f32) {
         crate::schema::expect_access(self.try_set_c4_plant_talk_timer(value), "CCSPlayer_RadioServices::m_flC4PlantTalkTimer");
     }
 
+    /// Writes `c4_plant_talk_timer` with network notification, returning access errors to the caller.
     pub fn try_set_c4_plant_talk_timer(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_C4_PLANT_TALK_TIMER;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayer_RadioServices::m_flRadioTokenSlots`.
+    /// Accesses engine field `CCSPlayer_RadioServices::m_flRadioTokenSlots` (`float32[3]`).
     pub fn radio_token_slots(&self) -> crate::schema::SchemaArray<f32> {
         let field = &fields::FL_RADIO_TOKEN_SLOTS;
         <crate::schema::SchemaArray<f32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayer_RadioServices::m_bIgnoreRadio`.
+    /// Accesses engine field `CCSPlayer_RadioServices::m_bIgnoreRadio` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ignore_radio` to handle errors.
     #[track_caller]
     pub fn ignore_radio(&self) -> bool {
         crate::schema::expect_access(self.try_ignore_radio(), "CCSPlayer_RadioServices::m_bIgnoreRadio")
     }
 
+    /// Reads `ignore_radio`, returning an error for an invalid object or incompatible schema.
     pub fn try_ignore_radio(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IGNORE_RADIO;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `ignore_radio` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ignore_radio` to handle errors.
     #[track_caller]
     pub fn set_ignore_radio(&self, value: bool) {
         crate::schema::expect_access(self.try_set_ignore_radio(value), "CCSPlayer_RadioServices::m_bIgnoreRadio");
     }
 
+    /// Writes `ignore_radio` with network notification, returning access errors to the caller.
     pub fn try_set_ignore_radio(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IGNORE_RADIO;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CPlayerPawnComponent` base class.
     pub fn parent(&self) -> super::CPlayerPawnComponent {
         self.0.clone()
     }

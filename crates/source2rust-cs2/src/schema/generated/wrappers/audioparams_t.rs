@@ -2,6 +2,28 @@
 use super::super::classes::audioparams_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `audioparams_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::audioparams_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `localSound` | `Vector[8]` | [`local_sound()`](Self::local_sound) → `SchemaArray<Vector>` | Through supported collection operations |
+/// | `soundscapeIndex` | `int32` | [`soundscape_index()`](Self::soundscape_index) → `i32` | [`set_soundscape_index()`](Self::set_soundscape_index) |
+/// | `localBits` | `uint8` | [`local_bits()`](Self::local_bits) → `u8` | [`set_local_bits()`](Self::set_local_bits) |
+/// | `soundscapeEntityListIndex` | `int32` | [`soundscape_entity_list_index()`](Self::soundscape_entity_list_index) → `i32` | [`set_soundscape_entity_list_index()`](Self::set_soundscape_entity_list_index) |
+/// | `soundEventHash` | `uint32` | [`sound_event_hash()`](Self::sound_event_hash) → `u32` | [`set_sound_event_hash()`](Self::set_sound_event_hash) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct audioparams_t(pub(crate) SchemaObject);
 
@@ -15,103 +37,134 @@ impl audioparams_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"audioparams_t")
     }
 
-    /// `audioparams_t::localSound`.
+    /// Accesses engine field `audioparams_t::localSound` (`Vector[8]`).
     pub fn local_sound(&self) -> crate::schema::SchemaArray<crate::schema::Vector> {
         let field = &fields::LOCAL_SOUND;
         <crate::schema::SchemaArray<crate::schema::Vector>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `audioparams_t::soundscapeIndex`.
+    /// Accesses engine field `audioparams_t::soundscapeIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_soundscape_index` to handle errors.
     #[track_caller]
     pub fn soundscape_index(&self) -> i32 {
         crate::schema::expect_access(self.try_soundscape_index(), "audioparams_t::soundscapeIndex")
     }
 
+    /// Reads `soundscape_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_soundscape_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SOUNDSCAPE_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `soundscape_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_soundscape_index` to handle errors.
     #[track_caller]
     pub fn set_soundscape_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_soundscape_index(value), "audioparams_t::soundscapeIndex");
     }
 
+    /// Writes `soundscape_index` with network notification, returning access errors to the caller.
     pub fn try_set_soundscape_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SOUNDSCAPE_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `audioparams_t::localBits`.
+    /// Accesses engine field `audioparams_t::localBits` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_local_bits` to handle errors.
     #[track_caller]
     pub fn local_bits(&self) -> u8 {
         crate::schema::expect_access(self.try_local_bits(), "audioparams_t::localBits")
     }
 
+    /// Reads `local_bits`, returning an error for an invalid object or incompatible schema.
     pub fn try_local_bits(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::LOCAL_BITS;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `local_bits` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_local_bits` to handle errors.
     #[track_caller]
     pub fn set_local_bits(&self, value: u8) {
         crate::schema::expect_access(self.try_set_local_bits(value), "audioparams_t::localBits");
     }
 
+    /// Writes `local_bits` with network notification, returning access errors to the caller.
     pub fn try_set_local_bits(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::LOCAL_BITS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `audioparams_t::soundscapeEntityListIndex`.
+    /// Accesses engine field `audioparams_t::soundscapeEntityListIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_soundscape_entity_list_index` to handle errors.
     #[track_caller]
     pub fn soundscape_entity_list_index(&self) -> i32 {
         crate::schema::expect_access(self.try_soundscape_entity_list_index(), "audioparams_t::soundscapeEntityListIndex")
     }
 
+    /// Reads `soundscape_entity_list_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_soundscape_entity_list_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SOUNDSCAPE_ENTITY_LIST_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `soundscape_entity_list_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_soundscape_entity_list_index` to handle errors.
     #[track_caller]
     pub fn set_soundscape_entity_list_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_soundscape_entity_list_index(value), "audioparams_t::soundscapeEntityListIndex");
     }
 
+    /// Writes `soundscape_entity_list_index` with network notification, returning access errors to the caller.
     pub fn try_set_soundscape_entity_list_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SOUNDSCAPE_ENTITY_LIST_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `audioparams_t::soundEventHash`.
+    /// Accesses engine field `audioparams_t::soundEventHash` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sound_event_hash` to handle errors.
     #[track_caller]
     pub fn sound_event_hash(&self) -> u32 {
         crate::schema::expect_access(self.try_sound_event_hash(), "audioparams_t::soundEventHash")
     }
 
+    /// Reads `sound_event_hash`, returning an error for an invalid object or incompatible schema.
     pub fn try_sound_event_hash(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::SOUND_EVENT_HASH;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `sound_event_hash` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sound_event_hash` to handle errors.
     #[track_caller]
     pub fn set_sound_event_hash(&self, value: u32) {
         crate::schema::expect_access(self.try_set_sound_event_hash(value), "audioparams_t::soundEventHash");
     }
 
+    /// Writes `sound_event_hash` with network notification, returning access errors to the caller.
     pub fn try_set_sound_event_hash(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::SOUND_EVENT_HASH;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))

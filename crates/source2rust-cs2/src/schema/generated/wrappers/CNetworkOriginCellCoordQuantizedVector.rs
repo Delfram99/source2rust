@@ -2,6 +2,30 @@
 use super::super::classes::CNetworkOriginCellCoordQuantizedVector as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CNetworkOriginCellCoordQuantizedVector`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CNetworkOriginCellCoordQuantizedVector)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_cellX` | `uint16` | [`cell_x()`](Self::cell_x) → `u16` | [`set_cell_x()`](Self::set_cell_x) |
+/// | `m_cellY` | `uint16` | [`cell_y()`](Self::cell_y) → `u16` | [`set_cell_y()`](Self::set_cell_y) |
+/// | `m_cellZ` | `uint16` | [`cell_z()`](Self::cell_z) → `u16` | [`set_cell_z()`](Self::set_cell_z) |
+/// | `m_nOutsideWorld` | `uint16` | [`outside_world()`](Self::outside_world) → `u16` | [`set_outside_world()`](Self::set_outside_world) |
+/// | `m_vecX` | `float32` | [`x()`](Self::x) → `f32` | [`set_x()`](Self::set_x) |
+/// | `m_vecY` | `float32` | [`y()`](Self::y) → `f32` | [`set_y()`](Self::set_y) |
+/// | `m_vecZ` | `float32` | [`z()`](Self::z) → `f32` | [`set_z()`](Self::set_z) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CNetworkOriginCellCoordQuantizedVector(pub(crate) SchemaObject);
 
@@ -15,160 +39,212 @@ impl CNetworkOriginCellCoordQuantizedVector {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CNetworkOriginCellCoordQuantizedVector")
     }
 
-    /// `CNetworkOriginCellCoordQuantizedVector::m_cellX`.
+    /// Accesses engine field `CNetworkOriginCellCoordQuantizedVector::m_cellX` (`uint16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cell_x` to handle errors.
     #[track_caller]
     pub fn cell_x(&self) -> u16 {
         crate::schema::expect_access(self.try_cell_x(), "CNetworkOriginCellCoordQuantizedVector::m_cellX")
     }
 
+    /// Reads `cell_x`, returning an error for an invalid object or incompatible schema.
     pub fn try_cell_x(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::CELL_X;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `cell_x` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cell_x` to handle errors.
     #[track_caller]
     pub fn set_cell_x(&self, value: u16) {
         crate::schema::expect_access(self.try_set_cell_x(value), "CNetworkOriginCellCoordQuantizedVector::m_cellX");
     }
 
+    /// Writes `cell_x` with network notification, returning access errors to the caller.
     pub fn try_set_cell_x(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::CELL_X;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CNetworkOriginCellCoordQuantizedVector::m_cellY`.
+    /// Accesses engine field `CNetworkOriginCellCoordQuantizedVector::m_cellY` (`uint16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cell_y` to handle errors.
     #[track_caller]
     pub fn cell_y(&self) -> u16 {
         crate::schema::expect_access(self.try_cell_y(), "CNetworkOriginCellCoordQuantizedVector::m_cellY")
     }
 
+    /// Reads `cell_y`, returning an error for an invalid object or incompatible schema.
     pub fn try_cell_y(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::CELL_Y;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `cell_y` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cell_y` to handle errors.
     #[track_caller]
     pub fn set_cell_y(&self, value: u16) {
         crate::schema::expect_access(self.try_set_cell_y(value), "CNetworkOriginCellCoordQuantizedVector::m_cellY");
     }
 
+    /// Writes `cell_y` with network notification, returning access errors to the caller.
     pub fn try_set_cell_y(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::CELL_Y;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CNetworkOriginCellCoordQuantizedVector::m_cellZ`.
+    /// Accesses engine field `CNetworkOriginCellCoordQuantizedVector::m_cellZ` (`uint16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cell_z` to handle errors.
     #[track_caller]
     pub fn cell_z(&self) -> u16 {
         crate::schema::expect_access(self.try_cell_z(), "CNetworkOriginCellCoordQuantizedVector::m_cellZ")
     }
 
+    /// Reads `cell_z`, returning an error for an invalid object or incompatible schema.
     pub fn try_cell_z(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::CELL_Z;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `cell_z` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cell_z` to handle errors.
     #[track_caller]
     pub fn set_cell_z(&self, value: u16) {
         crate::schema::expect_access(self.try_set_cell_z(value), "CNetworkOriginCellCoordQuantizedVector::m_cellZ");
     }
 
+    /// Writes `cell_z` with network notification, returning access errors to the caller.
     pub fn try_set_cell_z(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::CELL_Z;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CNetworkOriginCellCoordQuantizedVector::m_nOutsideWorld`.
+    /// Accesses engine field `CNetworkOriginCellCoordQuantizedVector::m_nOutsideWorld` (`uint16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_outside_world` to handle errors.
     #[track_caller]
     pub fn outside_world(&self) -> u16 {
         crate::schema::expect_access(self.try_outside_world(), "CNetworkOriginCellCoordQuantizedVector::m_nOutsideWorld")
     }
 
+    /// Reads `outside_world`, returning an error for an invalid object or incompatible schema.
     pub fn try_outside_world(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::N_OUTSIDE_WORLD;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `outside_world` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_outside_world` to handle errors.
     #[track_caller]
     pub fn set_outside_world(&self, value: u16) {
         crate::schema::expect_access(self.try_set_outside_world(value), "CNetworkOriginCellCoordQuantizedVector::m_nOutsideWorld");
     }
 
+    /// Writes `outside_world` with network notification, returning access errors to the caller.
     pub fn try_set_outside_world(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::N_OUTSIDE_WORLD;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CNetworkOriginCellCoordQuantizedVector::m_vecX`.
+    /// Accesses engine field `CNetworkOriginCellCoordQuantizedVector::m_vecX` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_x` to handle errors.
     #[track_caller]
     pub fn x(&self) -> f32 {
         crate::schema::expect_access(self.try_x(), "CNetworkOriginCellCoordQuantizedVector::m_vecX")
     }
 
+    /// Reads `x`, returning an error for an invalid object or incompatible schema.
     pub fn try_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::VEC_X;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `x` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_x` to handle errors.
     #[track_caller]
     pub fn set_x(&self, value: f32) {
         crate::schema::expect_access(self.try_set_x(value), "CNetworkOriginCellCoordQuantizedVector::m_vecX");
     }
 
+    /// Writes `x` with network notification, returning access errors to the caller.
     pub fn try_set_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CNetworkOriginCellCoordQuantizedVector::m_vecY`.
+    /// Accesses engine field `CNetworkOriginCellCoordQuantizedVector::m_vecY` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_y` to handle errors.
     #[track_caller]
     pub fn y(&self) -> f32 {
         crate::schema::expect_access(self.try_y(), "CNetworkOriginCellCoordQuantizedVector::m_vecY")
     }
 
+    /// Reads `y`, returning an error for an invalid object or incompatible schema.
     pub fn try_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::VEC_Y;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `y` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_y` to handle errors.
     #[track_caller]
     pub fn set_y(&self, value: f32) {
         crate::schema::expect_access(self.try_set_y(value), "CNetworkOriginCellCoordQuantizedVector::m_vecY");
     }
 
+    /// Writes `y` with network notification, returning access errors to the caller.
     pub fn try_set_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CNetworkOriginCellCoordQuantizedVector::m_vecZ`.
+    /// Accesses engine field `CNetworkOriginCellCoordQuantizedVector::m_vecZ` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_z` to handle errors.
     #[track_caller]
     pub fn z(&self) -> f32 {
         crate::schema::expect_access(self.try_z(), "CNetworkOriginCellCoordQuantizedVector::m_vecZ")
     }
 
+    /// Reads `z`, returning an error for an invalid object or incompatible schema.
     pub fn try_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::VEC_Z;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `z` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_z` to handle errors.
     #[track_caller]
     pub fn set_z(&self, value: f32) {
         crate::schema::expect_access(self.try_set_z(value), "CNetworkOriginCellCoordQuantizedVector::m_vecZ");
     }
 
+    /// Writes `z` with network notification, returning access errors to the caller.
     pub fn try_set_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_Z;
         self.object().set_float(field.class, field.field, value, true)

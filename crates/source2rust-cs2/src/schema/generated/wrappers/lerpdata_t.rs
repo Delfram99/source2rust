@@ -2,6 +2,29 @@
 use super::super::classes::lerpdata_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `lerpdata_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::lerpdata_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hEnt` | `CHandle< CBaseEntity >` | [`ent()`](Self::ent) → `wrappers::CBaseEntity` | [`set_ent(i32)`](Self::set_ent) (full handle) |
+/// | `m_MoveType` | `MoveType_t` | [`move_type()`](Self::move_type) → `enums::MoveType_t` | [`set_move_type()`](Self::set_move_type) |
+/// | `m_flStartTime` | `float32` | [`start_time()`](Self::start_time) → `f32` | [`set_start_time()`](Self::set_start_time) |
+/// | `m_vecStartOrigin` | `Vector` | [`start_origin()`](Self::start_origin) → `Vector` | [`set_start_origin()`](Self::set_start_origin) |
+/// | `m_qStartRot` | `Quaternion` | [`q_start_rot()`](Self::q_start_rot) → `Quaternion` | [`set_q_start_rot()`](Self::set_q_start_rot) |
+/// | `m_nFXIndex` | `ParticleIndex_t` | [`fx_index()`](Self::fx_index) → `wrappers::ParticleIndex_t` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct lerpdata_t(pub(crate) SchemaObject);
 
@@ -15,119 +38,154 @@ impl lerpdata_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"lerpdata_t")
     }
 
-    /// `lerpdata_t::m_hEnt`.
+    /// Accesses engine field `lerpdata_t::m_hEnt` (`CHandle< CBaseEntity >`).
     pub fn ent(&self) -> super::CBaseEntity {
         let field = &fields::H_ENT;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `ent` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ent` to handle errors.
     #[track_caller]
     pub fn set_ent(&self, value: i32) {
         crate::schema::expect_access(self.try_set_ent(value), "lerpdata_t::m_hEnt");
     }
 
+    /// Writes `ent` with network notification, returning access errors to the caller.
     pub fn try_set_ent(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ENT;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `lerpdata_t::m_MoveType`.
+    /// Accesses engine field `lerpdata_t::m_MoveType` (`MoveType_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_move_type` to handle errors.
     #[track_caller]
     pub fn move_type(&self) -> crate::schema::enums::MoveType_t {
         crate::schema::expect_access(self.try_move_type(), "lerpdata_t::m_MoveType")
     }
 
+    /// Reads `move_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_move_type(&self) -> Result<crate::schema::enums::MoveType_t, crate::ApiError> {
         let field = &fields::MOVE_TYPE;
         <crate::schema::enums::MoveType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `move_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_move_type` to handle errors.
     #[track_caller]
     pub fn set_move_type(&self, value: crate::schema::enums::MoveType_t) {
         crate::schema::expect_access(self.try_set_move_type(value), "lerpdata_t::m_MoveType");
     }
 
+    /// Writes `move_type` with network notification, returning access errors to the caller.
     pub fn try_set_move_type(&self, value: crate::schema::enums::MoveType_t) -> Result<(), crate::ApiError> {
         let field = &fields::MOVE_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `lerpdata_t::m_flStartTime`.
+    /// Accesses engine field `lerpdata_t::m_flStartTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_time` to handle errors.
     #[track_caller]
     pub fn start_time(&self) -> f32 {
         crate::schema::expect_access(self.try_start_time(), "lerpdata_t::m_flStartTime")
     }
 
+    /// Reads `start_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `start_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_time` to handle errors.
     #[track_caller]
     pub fn set_start_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_start_time(value), "lerpdata_t::m_flStartTime");
     }
 
+    /// Writes `start_time` with network notification, returning access errors to the caller.
     pub fn try_set_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `lerpdata_t::m_vecStartOrigin`.
+    /// Accesses engine field `lerpdata_t::m_vecStartOrigin` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_origin` to handle errors.
     #[track_caller]
     pub fn start_origin(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_start_origin(), "lerpdata_t::m_vecStartOrigin")
     }
 
+    /// Reads `start_origin`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_START_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `start_origin` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_origin` to handle errors.
     #[track_caller]
     pub fn set_start_origin(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_start_origin(value), "lerpdata_t::m_vecStartOrigin");
     }
 
+    /// Writes `start_origin` with network notification, returning access errors to the caller.
     pub fn try_set_start_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_START_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `lerpdata_t::m_qStartRot`.
+    /// Accesses engine field `lerpdata_t::m_qStartRot` (`Quaternion`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_q_start_rot` to handle errors.
     #[track_caller]
     pub fn q_start_rot(&self) -> crate::schema::Quaternion {
         crate::schema::expect_access(self.try_q_start_rot(), "lerpdata_t::m_qStartRot")
     }
 
+    /// Reads `q_start_rot`, returning an error for an invalid object or incompatible schema.
     pub fn try_q_start_rot(&self) -> Result<crate::schema::Quaternion, crate::ApiError> {
         let field = &fields::Q_START_ROT;
         <crate::schema::Quaternion as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `q_start_rot` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_q_start_rot` to handle errors.
     #[track_caller]
     pub fn set_q_start_rot(&self, value: crate::schema::Quaternion) {
         crate::schema::expect_access(self.try_set_q_start_rot(value), "lerpdata_t::m_qStartRot");
     }
 
+    /// Writes `q_start_rot` with network notification, returning access errors to the caller.
     pub fn try_set_q_start_rot(&self, value: crate::schema::Quaternion) -> Result<(), crate::ApiError> {
         let field = &fields::Q_START_ROT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `lerpdata_t::m_nFXIndex`.
+    /// Accesses engine field `lerpdata_t::m_nFXIndex` (`ParticleIndex_t`).
     pub fn fx_index(&self) -> super::ParticleIndex_t {
         let field = &fields::N_FX_INDEX;
         super::ParticleIndex_t::new(self.object().follow(field.class, field.field))

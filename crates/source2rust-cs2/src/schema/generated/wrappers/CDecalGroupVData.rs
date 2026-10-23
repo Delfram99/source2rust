@@ -2,6 +2,25 @@
 use super::super::classes::CDecalGroupVData as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CDecalGroupVData`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CDecalGroupVData)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_vecOptions` | `CUtlVector< DecalGroupOption_t >` | [`options()`](Self::options) → `SchemaVector<wrappers::DecalGroupOption_t>` | Through supported collection operations |
+/// | `m_flTotalProbability` | `float32` | [`total_probability()`](Self::total_probability) → `f32` | [`set_total_probability()`](Self::set_total_probability) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CDecalGroupVData(pub(crate) SchemaObject);
 
@@ -15,40 +34,50 @@ impl CDecalGroupVData {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CDecalGroupVData")
     }
 
-    /// `CDecalGroupVData::m_vecOptions`.
+    /// Accesses engine field `CDecalGroupVData::m_vecOptions` (`CUtlVector< DecalGroupOption_t >`).
     pub fn options(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::DecalGroupOption_t> {
         let field = &fields::VEC_OPTIONS;
         <crate::schema::SchemaVector<crate::schema::wrappers::DecalGroupOption_t>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CDecalGroupVData::m_flTotalProbability`.
+    /// Accesses engine field `CDecalGroupVData::m_flTotalProbability` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_total_probability` to handle errors.
     #[track_caller]
     pub fn total_probability(&self) -> f32 {
         crate::schema::expect_access(self.try_total_probability(), "CDecalGroupVData::m_flTotalProbability")
     }
 
+    /// Reads `total_probability`, returning an error for an invalid object or incompatible schema.
     pub fn try_total_probability(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TOTAL_PROBABILITY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `total_probability` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_total_probability` to handle errors.
     #[track_caller]
     pub fn set_total_probability(&self, value: f32) {
         crate::schema::expect_access(self.try_set_total_probability(value), "CDecalGroupVData::m_flTotalProbability");
     }
 
+    /// Writes `total_probability` with network notification, returning access errors to the caller.
     pub fn try_set_total_probability(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TOTAL_PROBABILITY;
         self.object().set_float(field.class, field.field, value, true)

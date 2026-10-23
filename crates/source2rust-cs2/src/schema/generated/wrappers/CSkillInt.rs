@@ -2,6 +2,24 @@
 use super::super::classes::CSkillInt as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CSkillInt`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CSkillInt)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_pValue` | `int32[4]` | [`value()`](Self::value) → `SchemaArray<i32>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CSkillInt(pub(crate) SchemaObject);
 
@@ -15,19 +33,22 @@ impl CSkillInt {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CSkillInt")
     }
 
-    /// `CSkillInt::m_pValue`.
+    /// Accesses engine field `CSkillInt::m_pValue` (`int32[4]`).
     pub fn value(&self) -> crate::schema::SchemaArray<i32> {
         let field = &fields::P_VALUE;
         <crate::schema::SchemaArray<i32>>::new(self.object().follow(field.class, field.field))

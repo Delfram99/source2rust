@@ -2,6 +2,24 @@
 use super::super::classes::CTestPulseIOEntityNameStringArgs_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CTestPulseIO::EntityNameStringArgs_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CTestPulseIOEntityNameStringArgs_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `strValueB` | `CUtlSymbolLarge` | [`value_b()`](Self::value_b) → `String` | [`set_value_b()`](Self::set_value_b) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CTestPulseIOEntityNameStringArgs_t(pub(crate) SchemaObject);
 
@@ -15,34 +33,44 @@ impl CTestPulseIOEntityNameStringArgs_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CTestPulseIO::EntityNameStringArgs_t")
     }
 
-    /// `CTestPulseIO::EntityNameStringArgs_t::strValueB`.
+    /// Accesses engine field `CTestPulseIO::EntityNameStringArgs_t::strValueB` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_value_b` to handle errors.
     #[track_caller]
     pub fn value_b(&self) -> String {
         crate::schema::expect_access(self.try_value_b(), "CTestPulseIO::EntityNameStringArgs_t::strValueB")
     }
 
+    /// Reads `value_b`, returning an error for an invalid object or incompatible schema.
     pub fn try_value_b(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_VALUE_B;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `value_b` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_value_b` to handle errors.
     #[track_caller]
     pub fn set_value_b(&self, value: &str) {
         crate::schema::expect_access(self.try_set_value_b(value), "CTestPulseIO::EntityNameStringArgs_t::strValueB");
     }
 
+    /// Writes `value_b` with network notification, returning access errors to the caller.
     pub fn try_set_value_b(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_VALUE_B;
         self.object().follow(field.class, field.field).write_string(value, true)

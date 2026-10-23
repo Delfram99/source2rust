@@ -2,6 +2,39 @@
 use super::super::classes::CPhysWheelConstraint as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPhysWheelConstraint`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPhysConstraint`](crate::schema::wrappers::CPhysConstraint). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPhysWheelConstraint)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flSuspensionFrequency` | `float32` | [`suspension_frequency()`](Self::suspension_frequency) → `f32` | [`set_suspension_frequency()`](Self::set_suspension_frequency) |
+/// | `m_flSuspensionDampingRatio` | `float32` | [`suspension_damping_ratio()`](Self::suspension_damping_ratio) → `f32` | [`set_suspension_damping_ratio()`](Self::set_suspension_damping_ratio) |
+/// | `m_flSuspensionHeightOffset` | `float32` | [`suspension_height_offset()`](Self::suspension_height_offset) → `f32` | [`set_suspension_height_offset()`](Self::set_suspension_height_offset) |
+/// | `m_bEnableSuspensionLimit` | `bool` | [`enable_suspension_limit()`](Self::enable_suspension_limit) → `bool` | [`set_enable_suspension_limit()`](Self::set_enable_suspension_limit) |
+/// | `m_flMinSuspensionOffset` | `float32` | [`min_suspension_offset()`](Self::min_suspension_offset) → `f32` | [`set_min_suspension_offset()`](Self::set_min_suspension_offset) |
+/// | `m_flMaxSuspensionOffset` | `float32` | [`max_suspension_offset()`](Self::max_suspension_offset) → `f32` | [`set_max_suspension_offset()`](Self::set_max_suspension_offset) |
+/// | `m_bEnableSteeringLimit` | `bool` | [`enable_steering_limit()`](Self::enable_steering_limit) → `bool` | [`set_enable_steering_limit()`](Self::set_enable_steering_limit) |
+/// | `m_flMinSteeringAngle` | `float32` | [`min_steering_angle()`](Self::min_steering_angle) → `f32` | [`set_min_steering_angle()`](Self::set_min_steering_angle) |
+/// | `m_flMaxSteeringAngle` | `float32` | [`max_steering_angle()`](Self::max_steering_angle) → `f32` | [`set_max_steering_angle()`](Self::set_max_steering_angle) |
+/// | `m_flSteeringAxisFriction` | `float32` | [`steering_axis_friction()`](Self::steering_axis_friction) → `f32` | [`set_steering_axis_friction()`](Self::set_steering_axis_friction) |
+/// | `m_flSpinAxisFriction` | `float32` | [`spin_axis_friction()`](Self::spin_axis_friction) → `f32` | [`set_spin_axis_friction()`](Self::set_spin_axis_friction) |
+/// | `m_hSteeringMimicsEntity` | `CHandle< CBaseEntity >` | [`steering_mimics_entity()`](Self::steering_mimics_entity) → `wrappers::CBaseEntity` | [`set_steering_mimics_entity(i32)`](Self::set_steering_mimics_entity) (full handle) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPhysWheelConstraint(pub(crate) super::CPhysConstraint);
 
@@ -15,270 +48,356 @@ impl CPhysWheelConstraint {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPhysWheelConstraint")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPhysWheelConstraint::m_flSuspensionFrequency`.
+    /// Accesses engine field `CPhysWheelConstraint::m_flSuspensionFrequency` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_suspension_frequency` to handle errors.
     #[track_caller]
     pub fn suspension_frequency(&self) -> f32 {
         crate::schema::expect_access(self.try_suspension_frequency(), "CPhysWheelConstraint::m_flSuspensionFrequency")
     }
 
+    /// Reads `suspension_frequency`, returning an error for an invalid object or incompatible schema.
     pub fn try_suspension_frequency(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SUSPENSION_FREQUENCY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `suspension_frequency` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_suspension_frequency` to handle errors.
     #[track_caller]
     pub fn set_suspension_frequency(&self, value: f32) {
         crate::schema::expect_access(self.try_set_suspension_frequency(value), "CPhysWheelConstraint::m_flSuspensionFrequency");
     }
 
+    /// Writes `suspension_frequency` with network notification, returning access errors to the caller.
     pub fn try_set_suspension_frequency(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SUSPENSION_FREQUENCY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysWheelConstraint::m_flSuspensionDampingRatio`.
+    /// Accesses engine field `CPhysWheelConstraint::m_flSuspensionDampingRatio` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_suspension_damping_ratio` to handle errors.
     #[track_caller]
     pub fn suspension_damping_ratio(&self) -> f32 {
         crate::schema::expect_access(self.try_suspension_damping_ratio(), "CPhysWheelConstraint::m_flSuspensionDampingRatio")
     }
 
+    /// Reads `suspension_damping_ratio`, returning an error for an invalid object or incompatible schema.
     pub fn try_suspension_damping_ratio(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SUSPENSION_DAMPING_RATIO;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `suspension_damping_ratio` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_suspension_damping_ratio` to handle errors.
     #[track_caller]
     pub fn set_suspension_damping_ratio(&self, value: f32) {
         crate::schema::expect_access(self.try_set_suspension_damping_ratio(value), "CPhysWheelConstraint::m_flSuspensionDampingRatio");
     }
 
+    /// Writes `suspension_damping_ratio` with network notification, returning access errors to the caller.
     pub fn try_set_suspension_damping_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SUSPENSION_DAMPING_RATIO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysWheelConstraint::m_flSuspensionHeightOffset`.
+    /// Accesses engine field `CPhysWheelConstraint::m_flSuspensionHeightOffset` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_suspension_height_offset` to handle errors.
     #[track_caller]
     pub fn suspension_height_offset(&self) -> f32 {
         crate::schema::expect_access(self.try_suspension_height_offset(), "CPhysWheelConstraint::m_flSuspensionHeightOffset")
     }
 
+    /// Reads `suspension_height_offset`, returning an error for an invalid object or incompatible schema.
     pub fn try_suspension_height_offset(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SUSPENSION_HEIGHT_OFFSET;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `suspension_height_offset` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_suspension_height_offset` to handle errors.
     #[track_caller]
     pub fn set_suspension_height_offset(&self, value: f32) {
         crate::schema::expect_access(self.try_set_suspension_height_offset(value), "CPhysWheelConstraint::m_flSuspensionHeightOffset");
     }
 
+    /// Writes `suspension_height_offset` with network notification, returning access errors to the caller.
     pub fn try_set_suspension_height_offset(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SUSPENSION_HEIGHT_OFFSET;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysWheelConstraint::m_bEnableSuspensionLimit`.
+    /// Accesses engine field `CPhysWheelConstraint::m_bEnableSuspensionLimit` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enable_suspension_limit` to handle errors.
     #[track_caller]
     pub fn enable_suspension_limit(&self) -> bool {
         crate::schema::expect_access(self.try_enable_suspension_limit(), "CPhysWheelConstraint::m_bEnableSuspensionLimit")
     }
 
+    /// Reads `enable_suspension_limit`, returning an error for an invalid object or incompatible schema.
     pub fn try_enable_suspension_limit(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLE_SUSPENSION_LIMIT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enable_suspension_limit` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enable_suspension_limit` to handle errors.
     #[track_caller]
     pub fn set_enable_suspension_limit(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enable_suspension_limit(value), "CPhysWheelConstraint::m_bEnableSuspensionLimit");
     }
 
+    /// Writes `enable_suspension_limit` with network notification, returning access errors to the caller.
     pub fn try_set_enable_suspension_limit(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLE_SUSPENSION_LIMIT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysWheelConstraint::m_flMinSuspensionOffset`.
+    /// Accesses engine field `CPhysWheelConstraint::m_flMinSuspensionOffset` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_min_suspension_offset` to handle errors.
     #[track_caller]
     pub fn min_suspension_offset(&self) -> f32 {
         crate::schema::expect_access(self.try_min_suspension_offset(), "CPhysWheelConstraint::m_flMinSuspensionOffset")
     }
 
+    /// Reads `min_suspension_offset`, returning an error for an invalid object or incompatible schema.
     pub fn try_min_suspension_offset(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MIN_SUSPENSION_OFFSET;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `min_suspension_offset` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_min_suspension_offset` to handle errors.
     #[track_caller]
     pub fn set_min_suspension_offset(&self, value: f32) {
         crate::schema::expect_access(self.try_set_min_suspension_offset(value), "CPhysWheelConstraint::m_flMinSuspensionOffset");
     }
 
+    /// Writes `min_suspension_offset` with network notification, returning access errors to the caller.
     pub fn try_set_min_suspension_offset(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MIN_SUSPENSION_OFFSET;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysWheelConstraint::m_flMaxSuspensionOffset`.
+    /// Accesses engine field `CPhysWheelConstraint::m_flMaxSuspensionOffset` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_suspension_offset` to handle errors.
     #[track_caller]
     pub fn max_suspension_offset(&self) -> f32 {
         crate::schema::expect_access(self.try_max_suspension_offset(), "CPhysWheelConstraint::m_flMaxSuspensionOffset")
     }
 
+    /// Reads `max_suspension_offset`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_suspension_offset(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_SUSPENSION_OFFSET;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `max_suspension_offset` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_suspension_offset` to handle errors.
     #[track_caller]
     pub fn set_max_suspension_offset(&self, value: f32) {
         crate::schema::expect_access(self.try_set_max_suspension_offset(value), "CPhysWheelConstraint::m_flMaxSuspensionOffset");
     }
 
+    /// Writes `max_suspension_offset` with network notification, returning access errors to the caller.
     pub fn try_set_max_suspension_offset(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_SUSPENSION_OFFSET;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysWheelConstraint::m_bEnableSteeringLimit`.
+    /// Accesses engine field `CPhysWheelConstraint::m_bEnableSteeringLimit` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enable_steering_limit` to handle errors.
     #[track_caller]
     pub fn enable_steering_limit(&self) -> bool {
         crate::schema::expect_access(self.try_enable_steering_limit(), "CPhysWheelConstraint::m_bEnableSteeringLimit")
     }
 
+    /// Reads `enable_steering_limit`, returning an error for an invalid object or incompatible schema.
     pub fn try_enable_steering_limit(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLE_STEERING_LIMIT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enable_steering_limit` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enable_steering_limit` to handle errors.
     #[track_caller]
     pub fn set_enable_steering_limit(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enable_steering_limit(value), "CPhysWheelConstraint::m_bEnableSteeringLimit");
     }
 
+    /// Writes `enable_steering_limit` with network notification, returning access errors to the caller.
     pub fn try_set_enable_steering_limit(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLE_STEERING_LIMIT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysWheelConstraint::m_flMinSteeringAngle`.
+    /// Accesses engine field `CPhysWheelConstraint::m_flMinSteeringAngle` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_min_steering_angle` to handle errors.
     #[track_caller]
     pub fn min_steering_angle(&self) -> f32 {
         crate::schema::expect_access(self.try_min_steering_angle(), "CPhysWheelConstraint::m_flMinSteeringAngle")
     }
 
+    /// Reads `min_steering_angle`, returning an error for an invalid object or incompatible schema.
     pub fn try_min_steering_angle(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MIN_STEERING_ANGLE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `min_steering_angle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_min_steering_angle` to handle errors.
     #[track_caller]
     pub fn set_min_steering_angle(&self, value: f32) {
         crate::schema::expect_access(self.try_set_min_steering_angle(value), "CPhysWheelConstraint::m_flMinSteeringAngle");
     }
 
+    /// Writes `min_steering_angle` with network notification, returning access errors to the caller.
     pub fn try_set_min_steering_angle(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MIN_STEERING_ANGLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysWheelConstraint::m_flMaxSteeringAngle`.
+    /// Accesses engine field `CPhysWheelConstraint::m_flMaxSteeringAngle` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_steering_angle` to handle errors.
     #[track_caller]
     pub fn max_steering_angle(&self) -> f32 {
         crate::schema::expect_access(self.try_max_steering_angle(), "CPhysWheelConstraint::m_flMaxSteeringAngle")
     }
 
+    /// Reads `max_steering_angle`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_steering_angle(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_STEERING_ANGLE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `max_steering_angle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_steering_angle` to handle errors.
     #[track_caller]
     pub fn set_max_steering_angle(&self, value: f32) {
         crate::schema::expect_access(self.try_set_max_steering_angle(value), "CPhysWheelConstraint::m_flMaxSteeringAngle");
     }
 
+    /// Writes `max_steering_angle` with network notification, returning access errors to the caller.
     pub fn try_set_max_steering_angle(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_STEERING_ANGLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysWheelConstraint::m_flSteeringAxisFriction`.
+    /// Accesses engine field `CPhysWheelConstraint::m_flSteeringAxisFriction` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_steering_axis_friction` to handle errors.
     #[track_caller]
     pub fn steering_axis_friction(&self) -> f32 {
         crate::schema::expect_access(self.try_steering_axis_friction(), "CPhysWheelConstraint::m_flSteeringAxisFriction")
     }
 
+    /// Reads `steering_axis_friction`, returning an error for an invalid object or incompatible schema.
     pub fn try_steering_axis_friction(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_STEERING_AXIS_FRICTION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `steering_axis_friction` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_steering_axis_friction` to handle errors.
     #[track_caller]
     pub fn set_steering_axis_friction(&self, value: f32) {
         crate::schema::expect_access(self.try_set_steering_axis_friction(value), "CPhysWheelConstraint::m_flSteeringAxisFriction");
     }
 
+    /// Writes `steering_axis_friction` with network notification, returning access errors to the caller.
     pub fn try_set_steering_axis_friction(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_STEERING_AXIS_FRICTION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysWheelConstraint::m_flSpinAxisFriction`.
+    /// Accesses engine field `CPhysWheelConstraint::m_flSpinAxisFriction` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spin_axis_friction` to handle errors.
     #[track_caller]
     pub fn spin_axis_friction(&self) -> f32 {
         crate::schema::expect_access(self.try_spin_axis_friction(), "CPhysWheelConstraint::m_flSpinAxisFriction")
     }
 
+    /// Reads `spin_axis_friction`, returning an error for an invalid object or incompatible schema.
     pub fn try_spin_axis_friction(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPIN_AXIS_FRICTION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `spin_axis_friction` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spin_axis_friction` to handle errors.
     #[track_caller]
     pub fn set_spin_axis_friction(&self, value: f32) {
         crate::schema::expect_access(self.try_set_spin_axis_friction(value), "CPhysWheelConstraint::m_flSpinAxisFriction");
     }
 
+    /// Writes `spin_axis_friction` with network notification, returning access errors to the caller.
     pub fn try_set_spin_axis_friction(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPIN_AXIS_FRICTION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysWheelConstraint::m_hSteeringMimicsEntity`.
+    /// Accesses engine field `CPhysWheelConstraint::m_hSteeringMimicsEntity` (`CHandle< CBaseEntity >`).
     pub fn steering_mimics_entity(&self) -> super::CBaseEntity {
         let field = &fields::H_STEERING_MIMICS_ENTITY;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `steering_mimics_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_steering_mimics_entity` to handle errors.
     #[track_caller]
     pub fn set_steering_mimics_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_steering_mimics_entity(value), "CPhysWheelConstraint::m_hSteeringMimicsEntity");
     }
 
+    /// Writes `steering_mimics_entity` with network notification, returning access errors to the caller.
     pub fn try_set_steering_mimics_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_STEERING_MIMICS_ENTITY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CPhysConstraint` base class.
     pub fn parent(&self) -> super::CPhysConstraint {
         self.0.clone()
     }

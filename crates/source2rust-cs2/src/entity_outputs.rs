@@ -1,6 +1,10 @@
 //! Entity outputs support exact class/output names and `"*"` in either position.
 //! Hooks default to Pre. Handled blocks the output; Stop also skips remaining Pre handlers.
 //! Post runs after the original output and ignores the returned Action.
+//! The wildcard is a whole name: `"*"` matches every name, but `"prop_*"` is not
+//! a prefix pattern here. Names are matched as stored by the engine.
+//!
+//! # Example
 //!
 //! ```no_run
 //! use source2rust_cs2::prelude::*;
@@ -15,6 +19,45 @@
 //!     Action::Continue
 //! }
 //! ```
+//!
+//! # Modify a variant
+//!
+//! The callback's [`CVariant`] borrows the engine value. Choose its accessor from
+//! [`CVariant::field_type`]; a wrong type panics rather than performing an arbitrary
+//! conversion. Changing a Pre variant affects the pending output immediately.
+//!
+//! ```no_run
+//! use source2rust_cs2::prelude::*;
+//! use schema::enums::fieldtype_t;
+//!
+//! #[entity_output_hook("math_counter", "OutValue")]
+//! fn clamp_value(
+//!     _output: CEntityIOOutput<'_>, _name: &str,
+//!     _activator: Option<wrappers::CEntityInstance>,
+//!     _caller: Option<wrappers::CEntityInstance>,
+//!     mut value: CVariant<'_>, _delay: f32,
+//! ) -> Action {
+//!     if value.field_type() == fieldtype_t::FIELD_FLOAT32 {
+//!         let original = value.get::<f32>();
+//!         if original < 0.0 {
+//!             value.set(0.0_f32);
+//!             return Action::Changed;
+//!         }
+//!     }
+//!     Action::Continue
+//! }
+//! ```
+//!
+//! # Registration and lifetime
+//!
+//! The `plugin!` entry point registers attributed hooks. Use
+//! `register_entity_output!("math_counter", "OutValue", clamp_value)` instead
+//! for manual registration; its [`EntityOutputHook`] supports early unregistration.
+//! Dropping the handle does not unregister the hook. Plugin unload removes it.
+//!
+//! Output and variant values are callback-scoped. Post means the engine output
+//! method ran, not that delayed target inputs already executed. A blocked output
+//! does not produce a Post notification. Engine access requires the game thread.
 
 use std::borrow::Cow;
 
@@ -26,6 +69,7 @@ use crate::schema::{enums::fieldtype_t, wrappers::CEntityInstance};
 
 pub use host::{EntityOutputHook, VariantValue};
 
+/// An entity I/O output borrowed for one hook callback.
 #[derive(Clone, Copy)]
 pub struct CEntityIOOutput<'a>(host::EntityOutput<'a>);
 
@@ -36,26 +80,32 @@ impl<'a> From<host::EntityOutput<'a>> for CEntityIOOutput<'a> {
 }
 
 impl<'a> CEntityIOOutput<'a> {
+    /// Returns the output name, borrowing engine text where possible.
     pub fn name(&self) -> Cow<'a, str> {
         self.0.name()
     }
 
+    /// Returns the caller's engine class name.
     pub fn class_name(&self) -> Cow<'a, str> {
         self.0.class_name()
     }
 
+    /// Returns the opaque native output address for diagnostics, not a persistent identifier.
     pub fn address(&self) -> usize {
         self.0.address()
     }
 
+    /// Returns the output delay in seconds.
     pub fn delay(&self) -> f32 {
         self.0.delay()
     }
 
+    /// Returns a checked path for the activator handle, if present.
     pub fn activator(&self) -> Option<CEntityInstance> {
         entity(self.0.activator())
     }
 
+    /// Returns a checked path for the caller handle, if present.
     pub fn caller(&self) -> Option<CEntityInstance> {
         entity(self.0.caller())
     }
@@ -76,6 +126,7 @@ impl<'a> From<host::Variant<'a>> for CVariant<'a> {
 }
 
 impl CVariant<'_> {
+    /// Returns the engine variant type used to choose an appropriate getter.
     #[track_caller]
     pub fn field_type(&self) -> fieldtype_t {
         fieldtype_t(expect_api(self.0.field_type(), "variant.field_type") as u8)
@@ -87,11 +138,13 @@ impl CVariant<'_> {
         expect_api(self.0.get(), "variant.get")
     }
 
+    /// Writes a supported variant value; use a Pre hook to affect the pending output.
     #[track_caller]
     pub fn set<T: VariantValue>(&mut self, value: T) {
         expect_api(self.0.set(value), "variant.set");
     }
 
+    /// Copies a string into this borrowed variant; use a Pre hook to affect the output.
     #[track_caller]
     pub fn set_string(&mut self, value: &str) {
         expect_api(self.0.set_string(value), "variant.set_string");

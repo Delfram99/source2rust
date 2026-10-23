@@ -2,6 +2,33 @@
 use super::super::classes::CPathMover as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPathMover`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPathWithDynamicNodes`](crate::schema::wrappers::CPathWithDynamicNodes). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPathMover)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_vecMovers` | `CUtlVector< CHandle< CFuncMover > >` | [`movers()`](Self::movers) → `SchemaVector<EntityHandle<wrappers::CFuncMover>>` | Through supported collection operations |
+/// | `m_vecSpawners` | `CUtlVector< CHandle< CPathMoverEntitySpawner > >` | [`spawners()`](Self::spawners) → `SchemaVector<EntityHandle<wrappers::CPathMoverEntitySpawner>>` | Through supported collection operations |
+/// | `m_iszMoverSpawnerName` | `CUtlSymbolLarge` | [`mover_spawner_name()`](Self::mover_spawner_name) → `String` | [`set_mover_spawner_name()`](Self::set_mover_spawner_name) |
+/// | `m_hMoverRouter` | `CHandle< CFuncMoverRouter >` | [`mover_router()`](Self::mover_router) → `wrappers::CFuncMoverRouter` | [`set_mover_router(i32)`](Self::set_mover_router) (full handle) |
+/// | `m_iszMoverRouterName` | `CUtlSymbolLarge` | [`mover_router_name()`](Self::mover_router_name) → `String` | [`set_mover_router_name()`](Self::set_mover_router_name) |
+/// | `m_flSampleSpacing` | `float32` | [`sample_spacing()`](Self::sample_spacing) → `f32` | [`set_sample_spacing()`](Self::set_sample_spacing) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPathMover(pub(crate) super::CPathWithDynamicNodes);
 
@@ -15,114 +42,144 @@ impl CPathMover {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPathMover")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPathMover::m_vecMovers`.
+    /// Accesses engine field `CPathMover::m_vecMovers` (`CUtlVector< CHandle< CFuncMover > >`).
     pub fn movers(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CFuncMover>> {
         let field = &fields::VEC_MOVERS;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CFuncMover>>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPathMover::m_vecSpawners`.
+    /// Accesses engine field `CPathMover::m_vecSpawners` (`CUtlVector< CHandle< CPathMoverEntitySpawner > >`).
     pub fn spawners(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CPathMoverEntitySpawner>> {
         let field = &fields::VEC_SPAWNERS;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CPathMoverEntitySpawner>>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPathMover::m_iszMoverSpawnerName`.
+    /// Accesses engine field `CPathMover::m_iszMoverSpawnerName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_mover_spawner_name` to handle errors.
     #[track_caller]
     pub fn mover_spawner_name(&self) -> String {
         crate::schema::expect_access(self.try_mover_spawner_name(), "CPathMover::m_iszMoverSpawnerName")
     }
 
+    /// Reads `mover_spawner_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_mover_spawner_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_MOVER_SPAWNER_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `mover_spawner_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_mover_spawner_name` to handle errors.
     #[track_caller]
     pub fn set_mover_spawner_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_mover_spawner_name(value), "CPathMover::m_iszMoverSpawnerName");
     }
 
+    /// Writes `mover_spawner_name` with network notification, returning access errors to the caller.
     pub fn try_set_mover_spawner_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_MOVER_SPAWNER_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPathMover::m_hMoverRouter`.
+    /// Accesses engine field `CPathMover::m_hMoverRouter` (`CHandle< CFuncMoverRouter >`).
     pub fn mover_router(&self) -> super::CFuncMoverRouter {
         let field = &fields::H_MOVER_ROUTER;
         super::CFuncMoverRouter::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `mover_router` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_mover_router` to handle errors.
     #[track_caller]
     pub fn set_mover_router(&self, value: i32) {
         crate::schema::expect_access(self.try_set_mover_router(value), "CPathMover::m_hMoverRouter");
     }
 
+    /// Writes `mover_router` with network notification, returning access errors to the caller.
     pub fn try_set_mover_router(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_MOVER_ROUTER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPathMover::m_iszMoverRouterName`.
+    /// Accesses engine field `CPathMover::m_iszMoverRouterName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_mover_router_name` to handle errors.
     #[track_caller]
     pub fn mover_router_name(&self) -> String {
         crate::schema::expect_access(self.try_mover_router_name(), "CPathMover::m_iszMoverRouterName")
     }
 
+    /// Reads `mover_router_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_mover_router_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_MOVER_ROUTER_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `mover_router_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_mover_router_name` to handle errors.
     #[track_caller]
     pub fn set_mover_router_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_mover_router_name(value), "CPathMover::m_iszMoverRouterName");
     }
 
+    /// Writes `mover_router_name` with network notification, returning access errors to the caller.
     pub fn try_set_mover_router_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_MOVER_ROUTER_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPathMover::m_flSampleSpacing`.
+    /// Accesses engine field `CPathMover::m_flSampleSpacing` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sample_spacing` to handle errors.
     #[track_caller]
     pub fn sample_spacing(&self) -> f32 {
         crate::schema::expect_access(self.try_sample_spacing(), "CPathMover::m_flSampleSpacing")
     }
 
+    /// Reads `sample_spacing`, returning an error for an invalid object or incompatible schema.
     pub fn try_sample_spacing(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SAMPLE_SPACING;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `sample_spacing` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sample_spacing` to handle errors.
     #[track_caller]
     pub fn set_sample_spacing(&self, value: f32) {
         crate::schema::expect_access(self.try_set_sample_spacing(value), "CPathMover::m_flSampleSpacing");
     }
 
+    /// Writes `sample_spacing` with network notification, returning access errors to the caller.
     pub fn try_set_sample_spacing(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SAMPLE_SPACING;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CPathWithDynamicNodes` base class.
     pub fn parent(&self) -> super::CPathWithDynamicNodes {
         self.0.clone()
     }

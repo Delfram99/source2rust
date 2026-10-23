@@ -2,6 +2,31 @@
 use super::super::classes::CGameGibManager as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CGameGibManager`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CGameGibManager)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bAllowNewGibs` | `bool` | [`allow_new_gibs()`](Self::allow_new_gibs) → `bool` | [`set_allow_new_gibs()`](Self::set_allow_new_gibs) |
+/// | `m_iCurrentMaxPieces` | `int32` | [`current_max_pieces()`](Self::current_max_pieces) → `i32` | [`set_current_max_pieces()`](Self::set_current_max_pieces) |
+/// | `m_iMaxPieces` | `int32` | [`max_pieces()`](Self::max_pieces) → `i32` | [`set_max_pieces()`](Self::set_max_pieces) |
+/// | `m_iLastFrame` | `int32` | [`last_frame()`](Self::last_frame) → `i32` | [`set_last_frame()`](Self::set_last_frame) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CGameGibManager(pub(crate) super::CBaseEntity);
 
@@ -15,107 +40,140 @@ impl CGameGibManager {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CGameGibManager")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CGameGibManager::m_bAllowNewGibs`.
+    /// Accesses engine field `CGameGibManager::m_bAllowNewGibs` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_allow_new_gibs` to handle errors.
     #[track_caller]
     pub fn allow_new_gibs(&self) -> bool {
         crate::schema::expect_access(self.try_allow_new_gibs(), "CGameGibManager::m_bAllowNewGibs")
     }
 
+    /// Reads `allow_new_gibs`, returning an error for an invalid object or incompatible schema.
     pub fn try_allow_new_gibs(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALLOW_NEW_GIBS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `allow_new_gibs` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_allow_new_gibs` to handle errors.
     #[track_caller]
     pub fn set_allow_new_gibs(&self, value: bool) {
         crate::schema::expect_access(self.try_set_allow_new_gibs(value), "CGameGibManager::m_bAllowNewGibs");
     }
 
+    /// Writes `allow_new_gibs` with network notification, returning access errors to the caller.
     pub fn try_set_allow_new_gibs(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALLOW_NEW_GIBS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CGameGibManager::m_iCurrentMaxPieces`.
+    /// Accesses engine field `CGameGibManager::m_iCurrentMaxPieces` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_current_max_pieces` to handle errors.
     #[track_caller]
     pub fn current_max_pieces(&self) -> i32 {
         crate::schema::expect_access(self.try_current_max_pieces(), "CGameGibManager::m_iCurrentMaxPieces")
     }
 
+    /// Reads `current_max_pieces`, returning an error for an invalid object or incompatible schema.
     pub fn try_current_max_pieces(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_CURRENT_MAX_PIECES;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `current_max_pieces` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_current_max_pieces` to handle errors.
     #[track_caller]
     pub fn set_current_max_pieces(&self, value: i32) {
         crate::schema::expect_access(self.try_set_current_max_pieces(value), "CGameGibManager::m_iCurrentMaxPieces");
     }
 
+    /// Writes `current_max_pieces` with network notification, returning access errors to the caller.
     pub fn try_set_current_max_pieces(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_CURRENT_MAX_PIECES;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CGameGibManager::m_iMaxPieces`.
+    /// Accesses engine field `CGameGibManager::m_iMaxPieces` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_pieces` to handle errors.
     #[track_caller]
     pub fn max_pieces(&self) -> i32 {
         crate::schema::expect_access(self.try_max_pieces(), "CGameGibManager::m_iMaxPieces")
     }
 
+    /// Reads `max_pieces`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_pieces(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_MAX_PIECES;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `max_pieces` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_pieces` to handle errors.
     #[track_caller]
     pub fn set_max_pieces(&self, value: i32) {
         crate::schema::expect_access(self.try_set_max_pieces(value), "CGameGibManager::m_iMaxPieces");
     }
 
+    /// Writes `max_pieces` with network notification, returning access errors to the caller.
     pub fn try_set_max_pieces(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_MAX_PIECES;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CGameGibManager::m_iLastFrame`.
+    /// Accesses engine field `CGameGibManager::m_iLastFrame` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_frame` to handle errors.
     #[track_caller]
     pub fn last_frame(&self) -> i32 {
         crate::schema::expect_access(self.try_last_frame(), "CGameGibManager::m_iLastFrame")
     }
 
+    /// Reads `last_frame`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_frame(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_LAST_FRAME;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `last_frame` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_frame` to handle errors.
     #[track_caller]
     pub fn set_last_frame(&self, value: i32) {
         crate::schema::expect_access(self.try_set_last_frame(value), "CGameGibManager::m_iLastFrame");
     }
 
+    /// Writes `last_frame` with network notification, returning access errors to the caller.
     pub fn try_set_last_frame(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_LAST_FRAME;
         self.object().set_int(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

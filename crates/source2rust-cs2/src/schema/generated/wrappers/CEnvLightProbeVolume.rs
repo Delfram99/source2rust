@@ -2,6 +2,47 @@
 use super::super::classes::CEnvLightProbeVolume as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CEnvLightProbeVolume`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CEnvLightProbeVolume)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_Entity_hLightProbeTexture_AmbientCube` | `CStrongHandle< InfoForResourceTypeCTextureBase >` | [`entity_h_light_probe_texture_ambient_cube()`](Self::entity_h_light_probe_texture_ambient_cube) → `ResourceHandle` | Read only |
+/// | `m_Entity_hLightProbeTexture_SDF` | `CStrongHandle< InfoForResourceTypeCTextureBase >` | [`entity_h_light_probe_texture_sdf()`](Self::entity_h_light_probe_texture_sdf) → `ResourceHandle` | Read only |
+/// | `m_Entity_hLightProbeTexture_SH2_DC` | `CStrongHandle< InfoForResourceTypeCTextureBase >` | [`entity_h_light_probe_texture_sh2_dc()`](Self::entity_h_light_probe_texture_sh2_dc) → `ResourceHandle` | Read only |
+/// | `m_Entity_hLightProbeTexture_SH2_L1` | `CStrongHandle< InfoForResourceTypeCTextureBase >` | [`entity_h_light_probe_texture_sh2_l1()`](Self::entity_h_light_probe_texture_sh2_l1) → `ResourceHandle` | Read only |
+/// | `m_Entity_hLightProbeDirectLightIndicesTexture` | `CStrongHandle< InfoForResourceTypeCTextureBase >` | [`entity_h_light_probe_direct_light_indices_texture()`](Self::entity_h_light_probe_direct_light_indices_texture) → `ResourceHandle` | Read only |
+/// | `m_Entity_hLightProbeDirectLightScalarsTexture` | `CStrongHandle< InfoForResourceTypeCTextureBase >` | [`entity_h_light_probe_direct_light_scalars_texture()`](Self::entity_h_light_probe_direct_light_scalars_texture) → `ResourceHandle` | Read only |
+/// | `m_Entity_hLightProbeDirectLightShadowsTexture` | `CStrongHandle< InfoForResourceTypeCTextureBase >` | [`entity_h_light_probe_direct_light_shadows_texture()`](Self::entity_h_light_probe_direct_light_shadows_texture) → `ResourceHandle` | Read only |
+/// | `m_Entity_vBoxMins` | `Vector` | [`entity_v_box_mins()`](Self::entity_v_box_mins) → `Vector` | [`set_entity_v_box_mins()`](Self::set_entity_v_box_mins) |
+/// | `m_Entity_vBoxMaxs` | `Vector` | [`entity_v_box_maxs()`](Self::entity_v_box_maxs) → `Vector` | [`set_entity_v_box_maxs()`](Self::set_entity_v_box_maxs) |
+/// | `m_Entity_bMoveable` | `bool` | [`entity_b_moveable()`](Self::entity_b_moveable) → `bool` | [`set_entity_b_moveable()`](Self::set_entity_b_moveable) |
+/// | `m_Entity_nHandshake` | `int32` | [`entity_n_handshake()`](Self::entity_n_handshake) → `i32` | [`set_entity_n_handshake()`](Self::set_entity_n_handshake) |
+/// | `m_Entity_nPriority` | `int32` | [`entity_n_priority()`](Self::entity_n_priority) → `i32` | [`set_entity_n_priority()`](Self::set_entity_n_priority) |
+/// | `m_Entity_bStartDisabled` | `bool` | [`entity_b_start_disabled()`](Self::entity_b_start_disabled) → `bool` | [`set_entity_b_start_disabled()`](Self::set_entity_b_start_disabled) |
+/// | `m_Entity_nLightProbeSizeX` | `int32` | [`entity_n_light_probe_size_x()`](Self::entity_n_light_probe_size_x) → `i32` | [`set_entity_n_light_probe_size_x()`](Self::set_entity_n_light_probe_size_x) |
+/// | `m_Entity_nLightProbeSizeY` | `int32` | [`entity_n_light_probe_size_y()`](Self::entity_n_light_probe_size_y) → `i32` | [`set_entity_n_light_probe_size_y()`](Self::set_entity_n_light_probe_size_y) |
+/// | `m_Entity_nLightProbeSizeZ` | `int32` | [`entity_n_light_probe_size_z()`](Self::entity_n_light_probe_size_z) → `i32` | [`set_entity_n_light_probe_size_z()`](Self::set_entity_n_light_probe_size_z) |
+/// | `m_Entity_nLightProbeAtlasX` | `int32` | [`entity_n_light_probe_atlas_x()`](Self::entity_n_light_probe_atlas_x) → `i32` | [`set_entity_n_light_probe_atlas_x()`](Self::set_entity_n_light_probe_atlas_x) |
+/// | `m_Entity_nLightProbeAtlasY` | `int32` | [`entity_n_light_probe_atlas_y()`](Self::entity_n_light_probe_atlas_y) → `i32` | [`set_entity_n_light_probe_atlas_y()`](Self::set_entity_n_light_probe_atlas_y) |
+/// | `m_Entity_nLightProbeAtlasZ` | `int32` | [`entity_n_light_probe_atlas_z()`](Self::entity_n_light_probe_atlas_z) → `i32` | [`set_entity_n_light_probe_atlas_z()`](Self::set_entity_n_light_probe_atlas_z) |
+/// | `m_Entity_bEnabled` | `bool` | [`entity_b_enabled()`](Self::entity_b_enabled) → `bool` | [`set_entity_b_enabled()`](Self::set_entity_b_enabled) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CEnvLightProbeVolume(pub(crate) super::CBaseEntity);
 
@@ -15,373 +56,490 @@ impl CEnvLightProbeVolume {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CEnvLightProbeVolume")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CEnvLightProbeVolume::m_Entity_hLightProbeTexture_AmbientCube`.
+    /// Accesses engine field `CEnvLightProbeVolume::m_Entity_hLightProbeTexture_AmbientCube` (`CStrongHandle< InfoForResourceTypeCTextureBase >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_h_light_probe_texture_ambient_cube` to handle errors.
     #[track_caller]
     pub fn entity_h_light_probe_texture_ambient_cube(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_entity_h_light_probe_texture_ambient_cube(), "CEnvLightProbeVolume::m_Entity_hLightProbeTexture_AmbientCube")
     }
 
+    /// Reads `entity_h_light_probe_texture_ambient_cube`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_h_light_probe_texture_ambient_cube(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::ENTITY_H_LIGHT_PROBE_TEXTURE_AMBIENT_CUBE;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvLightProbeVolume::m_Entity_hLightProbeTexture_SDF`.
+    /// Accesses engine field `CEnvLightProbeVolume::m_Entity_hLightProbeTexture_SDF` (`CStrongHandle< InfoForResourceTypeCTextureBase >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_h_light_probe_texture_sdf` to handle errors.
     #[track_caller]
     pub fn entity_h_light_probe_texture_sdf(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_entity_h_light_probe_texture_sdf(), "CEnvLightProbeVolume::m_Entity_hLightProbeTexture_SDF")
     }
 
+    /// Reads `entity_h_light_probe_texture_sdf`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_h_light_probe_texture_sdf(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::ENTITY_H_LIGHT_PROBE_TEXTURE_SDF;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvLightProbeVolume::m_Entity_hLightProbeTexture_SH2_DC`.
+    /// Accesses engine field `CEnvLightProbeVolume::m_Entity_hLightProbeTexture_SH2_DC` (`CStrongHandle< InfoForResourceTypeCTextureBase >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_h_light_probe_texture_sh2_dc` to handle errors.
     #[track_caller]
     pub fn entity_h_light_probe_texture_sh2_dc(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_entity_h_light_probe_texture_sh2_dc(), "CEnvLightProbeVolume::m_Entity_hLightProbeTexture_SH2_DC")
     }
 
+    /// Reads `entity_h_light_probe_texture_sh2_dc`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_h_light_probe_texture_sh2_dc(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::ENTITY_H_LIGHT_PROBE_TEXTURE_SH2_DC;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvLightProbeVolume::m_Entity_hLightProbeTexture_SH2_L1`.
+    /// Accesses engine field `CEnvLightProbeVolume::m_Entity_hLightProbeTexture_SH2_L1` (`CStrongHandle< InfoForResourceTypeCTextureBase >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_h_light_probe_texture_sh2_l1` to handle errors.
     #[track_caller]
     pub fn entity_h_light_probe_texture_sh2_l1(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_entity_h_light_probe_texture_sh2_l1(), "CEnvLightProbeVolume::m_Entity_hLightProbeTexture_SH2_L1")
     }
 
+    /// Reads `entity_h_light_probe_texture_sh2_l1`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_h_light_probe_texture_sh2_l1(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::ENTITY_H_LIGHT_PROBE_TEXTURE_SH2_L1;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvLightProbeVolume::m_Entity_hLightProbeDirectLightIndicesTexture`.
+    /// Accesses engine field `CEnvLightProbeVolume::m_Entity_hLightProbeDirectLightIndicesTexture` (`CStrongHandle< InfoForResourceTypeCTextureBase >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_h_light_probe_direct_light_indices_texture` to handle errors.
     #[track_caller]
     pub fn entity_h_light_probe_direct_light_indices_texture(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_entity_h_light_probe_direct_light_indices_texture(), "CEnvLightProbeVolume::m_Entity_hLightProbeDirectLightIndicesTexture")
     }
 
+    /// Reads `entity_h_light_probe_direct_light_indices_texture`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_h_light_probe_direct_light_indices_texture(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::ENTITY_H_LIGHT_PROBE_DIRECT_LIGHT_INDICES_TEXTURE;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvLightProbeVolume::m_Entity_hLightProbeDirectLightScalarsTexture`.
+    /// Accesses engine field `CEnvLightProbeVolume::m_Entity_hLightProbeDirectLightScalarsTexture` (`CStrongHandle< InfoForResourceTypeCTextureBase >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_h_light_probe_direct_light_scalars_texture` to handle errors.
     #[track_caller]
     pub fn entity_h_light_probe_direct_light_scalars_texture(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_entity_h_light_probe_direct_light_scalars_texture(), "CEnvLightProbeVolume::m_Entity_hLightProbeDirectLightScalarsTexture")
     }
 
+    /// Reads `entity_h_light_probe_direct_light_scalars_texture`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_h_light_probe_direct_light_scalars_texture(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::ENTITY_H_LIGHT_PROBE_DIRECT_LIGHT_SCALARS_TEXTURE;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvLightProbeVolume::m_Entity_hLightProbeDirectLightShadowsTexture`.
+    /// Accesses engine field `CEnvLightProbeVolume::m_Entity_hLightProbeDirectLightShadowsTexture` (`CStrongHandle< InfoForResourceTypeCTextureBase >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_h_light_probe_direct_light_shadows_texture` to handle errors.
     #[track_caller]
     pub fn entity_h_light_probe_direct_light_shadows_texture(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_entity_h_light_probe_direct_light_shadows_texture(), "CEnvLightProbeVolume::m_Entity_hLightProbeDirectLightShadowsTexture")
     }
 
+    /// Reads `entity_h_light_probe_direct_light_shadows_texture`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_h_light_probe_direct_light_shadows_texture(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::ENTITY_H_LIGHT_PROBE_DIRECT_LIGHT_SHADOWS_TEXTURE;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvLightProbeVolume::m_Entity_vBoxMins`.
+    /// Accesses engine field `CEnvLightProbeVolume::m_Entity_vBoxMins` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_v_box_mins` to handle errors.
     #[track_caller]
     pub fn entity_v_box_mins(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_entity_v_box_mins(), "CEnvLightProbeVolume::m_Entity_vBoxMins")
     }
 
+    /// Reads `entity_v_box_mins`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_v_box_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::ENTITY_V_BOX_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `entity_v_box_mins` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_v_box_mins` to handle errors.
     #[track_caller]
     pub fn set_entity_v_box_mins(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_entity_v_box_mins(value), "CEnvLightProbeVolume::m_Entity_vBoxMins");
     }
 
+    /// Writes `entity_v_box_mins` with network notification, returning access errors to the caller.
     pub fn try_set_entity_v_box_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_V_BOX_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvLightProbeVolume::m_Entity_vBoxMaxs`.
+    /// Accesses engine field `CEnvLightProbeVolume::m_Entity_vBoxMaxs` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_v_box_maxs` to handle errors.
     #[track_caller]
     pub fn entity_v_box_maxs(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_entity_v_box_maxs(), "CEnvLightProbeVolume::m_Entity_vBoxMaxs")
     }
 
+    /// Reads `entity_v_box_maxs`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_v_box_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::ENTITY_V_BOX_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `entity_v_box_maxs` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_v_box_maxs` to handle errors.
     #[track_caller]
     pub fn set_entity_v_box_maxs(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_entity_v_box_maxs(value), "CEnvLightProbeVolume::m_Entity_vBoxMaxs");
     }
 
+    /// Writes `entity_v_box_maxs` with network notification, returning access errors to the caller.
     pub fn try_set_entity_v_box_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_V_BOX_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvLightProbeVolume::m_Entity_bMoveable`.
+    /// Accesses engine field `CEnvLightProbeVolume::m_Entity_bMoveable` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_b_moveable` to handle errors.
     #[track_caller]
     pub fn entity_b_moveable(&self) -> bool {
         crate::schema::expect_access(self.try_entity_b_moveable(), "CEnvLightProbeVolume::m_Entity_bMoveable")
     }
 
+    /// Reads `entity_b_moveable`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_b_moveable(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ENTITY_B_MOVEABLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `entity_b_moveable` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_b_moveable` to handle errors.
     #[track_caller]
     pub fn set_entity_b_moveable(&self, value: bool) {
         crate::schema::expect_access(self.try_set_entity_b_moveable(value), "CEnvLightProbeVolume::m_Entity_bMoveable");
     }
 
+    /// Writes `entity_b_moveable` with network notification, returning access errors to the caller.
     pub fn try_set_entity_b_moveable(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_B_MOVEABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvLightProbeVolume::m_Entity_nHandshake`.
+    /// Accesses engine field `CEnvLightProbeVolume::m_Entity_nHandshake` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_n_handshake` to handle errors.
     #[track_caller]
     pub fn entity_n_handshake(&self) -> i32 {
         crate::schema::expect_access(self.try_entity_n_handshake(), "CEnvLightProbeVolume::m_Entity_nHandshake")
     }
 
+    /// Reads `entity_n_handshake`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_n_handshake(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::ENTITY_N_HANDSHAKE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `entity_n_handshake` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_n_handshake` to handle errors.
     #[track_caller]
     pub fn set_entity_n_handshake(&self, value: i32) {
         crate::schema::expect_access(self.try_set_entity_n_handshake(value), "CEnvLightProbeVolume::m_Entity_nHandshake");
     }
 
+    /// Writes `entity_n_handshake` with network notification, returning access errors to the caller.
     pub fn try_set_entity_n_handshake(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_N_HANDSHAKE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvLightProbeVolume::m_Entity_nPriority`.
+    /// Accesses engine field `CEnvLightProbeVolume::m_Entity_nPriority` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_n_priority` to handle errors.
     #[track_caller]
     pub fn entity_n_priority(&self) -> i32 {
         crate::schema::expect_access(self.try_entity_n_priority(), "CEnvLightProbeVolume::m_Entity_nPriority")
     }
 
+    /// Reads `entity_n_priority`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_n_priority(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::ENTITY_N_PRIORITY;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `entity_n_priority` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_n_priority` to handle errors.
     #[track_caller]
     pub fn set_entity_n_priority(&self, value: i32) {
         crate::schema::expect_access(self.try_set_entity_n_priority(value), "CEnvLightProbeVolume::m_Entity_nPriority");
     }
 
+    /// Writes `entity_n_priority` with network notification, returning access errors to the caller.
     pub fn try_set_entity_n_priority(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_N_PRIORITY;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvLightProbeVolume::m_Entity_bStartDisabled`.
+    /// Accesses engine field `CEnvLightProbeVolume::m_Entity_bStartDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_b_start_disabled` to handle errors.
     #[track_caller]
     pub fn entity_b_start_disabled(&self) -> bool {
         crate::schema::expect_access(self.try_entity_b_start_disabled(), "CEnvLightProbeVolume::m_Entity_bStartDisabled")
     }
 
+    /// Reads `entity_b_start_disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_b_start_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ENTITY_B_START_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `entity_b_start_disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_b_start_disabled` to handle errors.
     #[track_caller]
     pub fn set_entity_b_start_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_entity_b_start_disabled(value), "CEnvLightProbeVolume::m_Entity_bStartDisabled");
     }
 
+    /// Writes `entity_b_start_disabled` with network notification, returning access errors to the caller.
     pub fn try_set_entity_b_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_B_START_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvLightProbeVolume::m_Entity_nLightProbeSizeX`.
+    /// Accesses engine field `CEnvLightProbeVolume::m_Entity_nLightProbeSizeX` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_n_light_probe_size_x` to handle errors.
     #[track_caller]
     pub fn entity_n_light_probe_size_x(&self) -> i32 {
         crate::schema::expect_access(self.try_entity_n_light_probe_size_x(), "CEnvLightProbeVolume::m_Entity_nLightProbeSizeX")
     }
 
+    /// Reads `entity_n_light_probe_size_x`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_n_light_probe_size_x(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::ENTITY_N_LIGHT_PROBE_SIZE_X;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `entity_n_light_probe_size_x` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_n_light_probe_size_x` to handle errors.
     #[track_caller]
     pub fn set_entity_n_light_probe_size_x(&self, value: i32) {
         crate::schema::expect_access(self.try_set_entity_n_light_probe_size_x(value), "CEnvLightProbeVolume::m_Entity_nLightProbeSizeX");
     }
 
+    /// Writes `entity_n_light_probe_size_x` with network notification, returning access errors to the caller.
     pub fn try_set_entity_n_light_probe_size_x(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_N_LIGHT_PROBE_SIZE_X;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvLightProbeVolume::m_Entity_nLightProbeSizeY`.
+    /// Accesses engine field `CEnvLightProbeVolume::m_Entity_nLightProbeSizeY` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_n_light_probe_size_y` to handle errors.
     #[track_caller]
     pub fn entity_n_light_probe_size_y(&self) -> i32 {
         crate::schema::expect_access(self.try_entity_n_light_probe_size_y(), "CEnvLightProbeVolume::m_Entity_nLightProbeSizeY")
     }
 
+    /// Reads `entity_n_light_probe_size_y`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_n_light_probe_size_y(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::ENTITY_N_LIGHT_PROBE_SIZE_Y;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `entity_n_light_probe_size_y` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_n_light_probe_size_y` to handle errors.
     #[track_caller]
     pub fn set_entity_n_light_probe_size_y(&self, value: i32) {
         crate::schema::expect_access(self.try_set_entity_n_light_probe_size_y(value), "CEnvLightProbeVolume::m_Entity_nLightProbeSizeY");
     }
 
+    /// Writes `entity_n_light_probe_size_y` with network notification, returning access errors to the caller.
     pub fn try_set_entity_n_light_probe_size_y(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_N_LIGHT_PROBE_SIZE_Y;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvLightProbeVolume::m_Entity_nLightProbeSizeZ`.
+    /// Accesses engine field `CEnvLightProbeVolume::m_Entity_nLightProbeSizeZ` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_n_light_probe_size_z` to handle errors.
     #[track_caller]
     pub fn entity_n_light_probe_size_z(&self) -> i32 {
         crate::schema::expect_access(self.try_entity_n_light_probe_size_z(), "CEnvLightProbeVolume::m_Entity_nLightProbeSizeZ")
     }
 
+    /// Reads `entity_n_light_probe_size_z`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_n_light_probe_size_z(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::ENTITY_N_LIGHT_PROBE_SIZE_Z;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `entity_n_light_probe_size_z` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_n_light_probe_size_z` to handle errors.
     #[track_caller]
     pub fn set_entity_n_light_probe_size_z(&self, value: i32) {
         crate::schema::expect_access(self.try_set_entity_n_light_probe_size_z(value), "CEnvLightProbeVolume::m_Entity_nLightProbeSizeZ");
     }
 
+    /// Writes `entity_n_light_probe_size_z` with network notification, returning access errors to the caller.
     pub fn try_set_entity_n_light_probe_size_z(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_N_LIGHT_PROBE_SIZE_Z;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvLightProbeVolume::m_Entity_nLightProbeAtlasX`.
+    /// Accesses engine field `CEnvLightProbeVolume::m_Entity_nLightProbeAtlasX` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_n_light_probe_atlas_x` to handle errors.
     #[track_caller]
     pub fn entity_n_light_probe_atlas_x(&self) -> i32 {
         crate::schema::expect_access(self.try_entity_n_light_probe_atlas_x(), "CEnvLightProbeVolume::m_Entity_nLightProbeAtlasX")
     }
 
+    /// Reads `entity_n_light_probe_atlas_x`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_n_light_probe_atlas_x(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::ENTITY_N_LIGHT_PROBE_ATLAS_X;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `entity_n_light_probe_atlas_x` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_n_light_probe_atlas_x` to handle errors.
     #[track_caller]
     pub fn set_entity_n_light_probe_atlas_x(&self, value: i32) {
         crate::schema::expect_access(self.try_set_entity_n_light_probe_atlas_x(value), "CEnvLightProbeVolume::m_Entity_nLightProbeAtlasX");
     }
 
+    /// Writes `entity_n_light_probe_atlas_x` with network notification, returning access errors to the caller.
     pub fn try_set_entity_n_light_probe_atlas_x(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_N_LIGHT_PROBE_ATLAS_X;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvLightProbeVolume::m_Entity_nLightProbeAtlasY`.
+    /// Accesses engine field `CEnvLightProbeVolume::m_Entity_nLightProbeAtlasY` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_n_light_probe_atlas_y` to handle errors.
     #[track_caller]
     pub fn entity_n_light_probe_atlas_y(&self) -> i32 {
         crate::schema::expect_access(self.try_entity_n_light_probe_atlas_y(), "CEnvLightProbeVolume::m_Entity_nLightProbeAtlasY")
     }
 
+    /// Reads `entity_n_light_probe_atlas_y`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_n_light_probe_atlas_y(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::ENTITY_N_LIGHT_PROBE_ATLAS_Y;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `entity_n_light_probe_atlas_y` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_n_light_probe_atlas_y` to handle errors.
     #[track_caller]
     pub fn set_entity_n_light_probe_atlas_y(&self, value: i32) {
         crate::schema::expect_access(self.try_set_entity_n_light_probe_atlas_y(value), "CEnvLightProbeVolume::m_Entity_nLightProbeAtlasY");
     }
 
+    /// Writes `entity_n_light_probe_atlas_y` with network notification, returning access errors to the caller.
     pub fn try_set_entity_n_light_probe_atlas_y(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_N_LIGHT_PROBE_ATLAS_Y;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvLightProbeVolume::m_Entity_nLightProbeAtlasZ`.
+    /// Accesses engine field `CEnvLightProbeVolume::m_Entity_nLightProbeAtlasZ` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_n_light_probe_atlas_z` to handle errors.
     #[track_caller]
     pub fn entity_n_light_probe_atlas_z(&self) -> i32 {
         crate::schema::expect_access(self.try_entity_n_light_probe_atlas_z(), "CEnvLightProbeVolume::m_Entity_nLightProbeAtlasZ")
     }
 
+    /// Reads `entity_n_light_probe_atlas_z`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_n_light_probe_atlas_z(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::ENTITY_N_LIGHT_PROBE_ATLAS_Z;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `entity_n_light_probe_atlas_z` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_n_light_probe_atlas_z` to handle errors.
     #[track_caller]
     pub fn set_entity_n_light_probe_atlas_z(&self, value: i32) {
         crate::schema::expect_access(self.try_set_entity_n_light_probe_atlas_z(value), "CEnvLightProbeVolume::m_Entity_nLightProbeAtlasZ");
     }
 
+    /// Writes `entity_n_light_probe_atlas_z` with network notification, returning access errors to the caller.
     pub fn try_set_entity_n_light_probe_atlas_z(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_N_LIGHT_PROBE_ATLAS_Z;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvLightProbeVolume::m_Entity_bEnabled`.
+    /// Accesses engine field `CEnvLightProbeVolume::m_Entity_bEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_b_enabled` to handle errors.
     #[track_caller]
     pub fn entity_b_enabled(&self) -> bool {
         crate::schema::expect_access(self.try_entity_b_enabled(), "CEnvLightProbeVolume::m_Entity_bEnabled")
     }
 
+    /// Reads `entity_b_enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_b_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ENTITY_B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `entity_b_enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_b_enabled` to handle errors.
     #[track_caller]
     pub fn set_entity_b_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_entity_b_enabled(value), "CEnvLightProbeVolume::m_Entity_bEnabled");
     }
 
+    /// Writes `entity_b_enabled` with network notification, returning access errors to the caller.
     pub fn try_set_entity_b_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ENTITY_B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

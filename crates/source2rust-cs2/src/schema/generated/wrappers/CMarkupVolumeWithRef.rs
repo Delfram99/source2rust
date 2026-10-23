@@ -2,6 +2,31 @@
 use super::super::classes::CMarkupVolumeWithRef as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CMarkupVolumeWithRef`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CMarkupVolumeTagged`](crate::schema::wrappers::CMarkupVolumeTagged). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CMarkupVolumeWithRef)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bUseRef` | `bool` | [`use_ref()`](Self::use_ref) → `bool` | [`set_use_ref()`](Self::set_use_ref) |
+/// | `m_vRefPosEntitySpace` | `Vector` | [`ref_pos_entity_space()`](Self::ref_pos_entity_space) → `Vector` | [`set_ref_pos_entity_space()`](Self::set_ref_pos_entity_space) |
+/// | `m_vRefPosWorldSpace` | `Vector` | [`ref_pos_world_space()`](Self::ref_pos_world_space) → `Vector` | [`set_ref_pos_world_space()`](Self::set_ref_pos_world_space) |
+/// | `m_flRefDot` | `float32` | [`ref_dot()`](Self::ref_dot) → `f32` | [`set_ref_dot()`](Self::set_ref_dot) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CMarkupVolumeWithRef(pub(crate) super::CMarkupVolumeTagged);
 
@@ -15,107 +40,140 @@ impl CMarkupVolumeWithRef {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CMarkupVolumeWithRef")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CMarkupVolumeWithRef::m_bUseRef`.
+    /// Accesses engine field `CMarkupVolumeWithRef::m_bUseRef` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_use_ref` to handle errors.
     #[track_caller]
     pub fn use_ref(&self) -> bool {
         crate::schema::expect_access(self.try_use_ref(), "CMarkupVolumeWithRef::m_bUseRef")
     }
 
+    /// Reads `use_ref`, returning an error for an invalid object or incompatible schema.
     pub fn try_use_ref(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_REF;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `use_ref` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_use_ref` to handle errors.
     #[track_caller]
     pub fn set_use_ref(&self, value: bool) {
         crate::schema::expect_access(self.try_set_use_ref(value), "CMarkupVolumeWithRef::m_bUseRef");
     }
 
+    /// Writes `use_ref` with network notification, returning access errors to the caller.
     pub fn try_set_use_ref(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_REF;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CMarkupVolumeWithRef::m_vRefPosEntitySpace`.
+    /// Accesses engine field `CMarkupVolumeWithRef::m_vRefPosEntitySpace` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ref_pos_entity_space` to handle errors.
     #[track_caller]
     pub fn ref_pos_entity_space(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_ref_pos_entity_space(), "CMarkupVolumeWithRef::m_vRefPosEntitySpace")
     }
 
+    /// Reads `ref_pos_entity_space`, returning an error for an invalid object or incompatible schema.
     pub fn try_ref_pos_entity_space(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_REF_POS_ENTITY_SPACE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `ref_pos_entity_space` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ref_pos_entity_space` to handle errors.
     #[track_caller]
     pub fn set_ref_pos_entity_space(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_ref_pos_entity_space(value), "CMarkupVolumeWithRef::m_vRefPosEntitySpace");
     }
 
+    /// Writes `ref_pos_entity_space` with network notification, returning access errors to the caller.
     pub fn try_set_ref_pos_entity_space(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_REF_POS_ENTITY_SPACE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CMarkupVolumeWithRef::m_vRefPosWorldSpace`.
+    /// Accesses engine field `CMarkupVolumeWithRef::m_vRefPosWorldSpace` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ref_pos_world_space` to handle errors.
     #[track_caller]
     pub fn ref_pos_world_space(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_ref_pos_world_space(), "CMarkupVolumeWithRef::m_vRefPosWorldSpace")
     }
 
+    /// Reads `ref_pos_world_space`, returning an error for an invalid object or incompatible schema.
     pub fn try_ref_pos_world_space(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_REF_POS_WORLD_SPACE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `ref_pos_world_space` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ref_pos_world_space` to handle errors.
     #[track_caller]
     pub fn set_ref_pos_world_space(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_ref_pos_world_space(value), "CMarkupVolumeWithRef::m_vRefPosWorldSpace");
     }
 
+    /// Writes `ref_pos_world_space` with network notification, returning access errors to the caller.
     pub fn try_set_ref_pos_world_space(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_REF_POS_WORLD_SPACE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CMarkupVolumeWithRef::m_flRefDot`.
+    /// Accesses engine field `CMarkupVolumeWithRef::m_flRefDot` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ref_dot` to handle errors.
     #[track_caller]
     pub fn ref_dot(&self) -> f32 {
         crate::schema::expect_access(self.try_ref_dot(), "CMarkupVolumeWithRef::m_flRefDot")
     }
 
+    /// Reads `ref_dot`, returning an error for an invalid object or incompatible schema.
     pub fn try_ref_dot(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_REF_DOT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `ref_dot` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ref_dot` to handle errors.
     #[track_caller]
     pub fn set_ref_dot(&self, value: f32) {
         crate::schema::expect_access(self.try_set_ref_dot(value), "CMarkupVolumeWithRef::m_flRefDot");
     }
 
+    /// Writes `ref_dot` with network notification, returning access errors to the caller.
     pub fn try_set_ref_dot(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_REF_DOT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CMarkupVolumeTagged` base class.
     pub fn parent(&self) -> super::CMarkupVolumeTagged {
         self.0.clone()
     }

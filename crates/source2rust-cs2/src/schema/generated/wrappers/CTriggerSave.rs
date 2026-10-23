@@ -2,6 +2,31 @@
 use super::super::classes::CTriggerSave as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CTriggerSave`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseTrigger`](crate::schema::wrappers::CBaseTrigger). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CTriggerSave)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bForceNewLevelUnit` | `bool` | [`force_new_level_unit()`](Self::force_new_level_unit) → `bool` | [`set_force_new_level_unit()`](Self::set_force_new_level_unit) |
+/// | `m_fDangerousTimer` | `float32` | [`dangerous_timer()`](Self::dangerous_timer) → `f32` | [`set_dangerous_timer()`](Self::set_dangerous_timer) |
+/// | `m_minHitPoints` | `int32` | [`min_hit_points()`](Self::min_hit_points) → `i32` | [`set_min_hit_points()`](Self::set_min_hit_points) |
+/// | `m_flRetriggerDelay` | `float32` | [`retrigger_delay()`](Self::retrigger_delay) → `f32` | [`set_retrigger_delay()`](Self::set_retrigger_delay) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CTriggerSave(pub(crate) super::CBaseTrigger);
 
@@ -15,107 +40,140 @@ impl CTriggerSave {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CTriggerSave")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CTriggerSave::m_bForceNewLevelUnit`.
+    /// Accesses engine field `CTriggerSave::m_bForceNewLevelUnit` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force_new_level_unit` to handle errors.
     #[track_caller]
     pub fn force_new_level_unit(&self) -> bool {
         crate::schema::expect_access(self.try_force_new_level_unit(), "CTriggerSave::m_bForceNewLevelUnit")
     }
 
+    /// Reads `force_new_level_unit`, returning an error for an invalid object or incompatible schema.
     pub fn try_force_new_level_unit(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FORCE_NEW_LEVEL_UNIT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `force_new_level_unit` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force_new_level_unit` to handle errors.
     #[track_caller]
     pub fn set_force_new_level_unit(&self, value: bool) {
         crate::schema::expect_access(self.try_set_force_new_level_unit(value), "CTriggerSave::m_bForceNewLevelUnit");
     }
 
+    /// Writes `force_new_level_unit` with network notification, returning access errors to the caller.
     pub fn try_set_force_new_level_unit(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FORCE_NEW_LEVEL_UNIT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTriggerSave::m_fDangerousTimer`.
+    /// Accesses engine field `CTriggerSave::m_fDangerousTimer` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dangerous_timer` to handle errors.
     #[track_caller]
     pub fn dangerous_timer(&self) -> f32 {
         crate::schema::expect_access(self.try_dangerous_timer(), "CTriggerSave::m_fDangerousTimer")
     }
 
+    /// Reads `dangerous_timer`, returning an error for an invalid object or incompatible schema.
     pub fn try_dangerous_timer(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_DANGEROUS_TIMER;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `dangerous_timer` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dangerous_timer` to handle errors.
     #[track_caller]
     pub fn set_dangerous_timer(&self, value: f32) {
         crate::schema::expect_access(self.try_set_dangerous_timer(value), "CTriggerSave::m_fDangerousTimer");
     }
 
+    /// Writes `dangerous_timer` with network notification, returning access errors to the caller.
     pub fn try_set_dangerous_timer(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_DANGEROUS_TIMER;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerSave::m_minHitPoints`.
+    /// Accesses engine field `CTriggerSave::m_minHitPoints` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_min_hit_points` to handle errors.
     #[track_caller]
     pub fn min_hit_points(&self) -> i32 {
         crate::schema::expect_access(self.try_min_hit_points(), "CTriggerSave::m_minHitPoints")
     }
 
+    /// Reads `min_hit_points`, returning an error for an invalid object or incompatible schema.
     pub fn try_min_hit_points(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::MIN_HIT_POINTS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `min_hit_points` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_min_hit_points` to handle errors.
     #[track_caller]
     pub fn set_min_hit_points(&self, value: i32) {
         crate::schema::expect_access(self.try_set_min_hit_points(value), "CTriggerSave::m_minHitPoints");
     }
 
+    /// Writes `min_hit_points` with network notification, returning access errors to the caller.
     pub fn try_set_min_hit_points(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::MIN_HIT_POINTS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CTriggerSave::m_flRetriggerDelay`.
+    /// Accesses engine field `CTriggerSave::m_flRetriggerDelay` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_retrigger_delay` to handle errors.
     #[track_caller]
     pub fn retrigger_delay(&self) -> f32 {
         crate::schema::expect_access(self.try_retrigger_delay(), "CTriggerSave::m_flRetriggerDelay")
     }
 
+    /// Reads `retrigger_delay`, returning an error for an invalid object or incompatible schema.
     pub fn try_retrigger_delay(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RETRIGGER_DELAY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `retrigger_delay` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_retrigger_delay` to handle errors.
     #[track_caller]
     pub fn set_retrigger_delay(&self, value: f32) {
         crate::schema::expect_access(self.try_set_retrigger_delay(value), "CTriggerSave::m_flRetriggerDelay");
     }
 
+    /// Writes `retrigger_delay` with network notification, returning access errors to the caller.
     pub fn try_set_retrigger_delay(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RETRIGGER_DELAY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseTrigger` base class.
     pub fn parent(&self) -> super::CBaseTrigger {
         self.0.clone()
     }

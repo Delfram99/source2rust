@@ -2,6 +2,37 @@
 use super::super::classes::CPathTrack as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPathTrack`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPointEntity`](crate::schema::wrappers::CPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPathTrack)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_pnext` | `CHandle< CPathTrack >` | [`pnext()`](Self::pnext) → `wrappers::CPathTrack` | [`set_pnext(i32)`](Self::set_pnext) (full handle) |
+/// | `m_pprevious` | `CHandle< CPathTrack >` | [`pprevious()`](Self::pprevious) → `wrappers::CPathTrack` | [`set_pprevious(i32)`](Self::set_pprevious) (full handle) |
+/// | `m_paltpath` | `CHandle< CPathTrack >` | [`paltpath()`](Self::paltpath) → `wrappers::CPathTrack` | [`set_paltpath(i32)`](Self::set_paltpath) (full handle) |
+/// | `m_flSpeed` | `float32` | [`speed()`](Self::speed) → `f32` | [`set_speed()`](Self::set_speed) |
+/// | `m_flRadius` | `float32` | [`radius()`](Self::radius) → `f32` | [`set_radius()`](Self::set_radius) |
+/// | `m_length` | `float32` | [`length()`](Self::length) → `f32` | [`set_length()`](Self::set_length) |
+/// | `m_altName` | `CUtlSymbolLarge` | [`alt_name()`](Self::alt_name) → `String` | [`set_alt_name()`](Self::set_alt_name) |
+/// | `m_nIterVal` | `int32` | [`iter_val()`](Self::iter_val) → `i32` | [`set_iter_val()`](Self::set_iter_val) |
+/// | `m_eOrientationType` | `TrackOrientationType_t` | [`orientation_type()`](Self::orientation_type) → `enums::TrackOrientationType_t` | [`set_orientation_type()`](Self::set_orientation_type) |
+/// | `m_OnPass` | `CEntityIOOutput` | [`on_pass()`](Self::on_pass) → `wrappers::CEntityIOOutput` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPathTrack(pub(crate) super::CPointEntity);
 
@@ -15,203 +46,262 @@ impl CPathTrack {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPathTrack")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPathTrack::m_pnext`.
+    /// Accesses engine field `CPathTrack::m_pnext` (`CHandle< CPathTrack >`).
     pub fn pnext(&self) -> super::CPathTrack {
         let field = &fields::PNEXT;
         super::CPathTrack::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `pnext` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pnext` to handle errors.
     #[track_caller]
     pub fn set_pnext(&self, value: i32) {
         crate::schema::expect_access(self.try_set_pnext(value), "CPathTrack::m_pnext");
     }
 
+    /// Writes `pnext` with network notification, returning access errors to the caller.
     pub fn try_set_pnext(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PNEXT;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPathTrack::m_pprevious`.
+    /// Accesses engine field `CPathTrack::m_pprevious` (`CHandle< CPathTrack >`).
     pub fn pprevious(&self) -> super::CPathTrack {
         let field = &fields::PPREVIOUS;
         super::CPathTrack::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `pprevious` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pprevious` to handle errors.
     #[track_caller]
     pub fn set_pprevious(&self, value: i32) {
         crate::schema::expect_access(self.try_set_pprevious(value), "CPathTrack::m_pprevious");
     }
 
+    /// Writes `pprevious` with network notification, returning access errors to the caller.
     pub fn try_set_pprevious(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PPREVIOUS;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPathTrack::m_paltpath`.
+    /// Accesses engine field `CPathTrack::m_paltpath` (`CHandle< CPathTrack >`).
     pub fn paltpath(&self) -> super::CPathTrack {
         let field = &fields::PALTPATH;
         super::CPathTrack::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `paltpath` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_paltpath` to handle errors.
     #[track_caller]
     pub fn set_paltpath(&self, value: i32) {
         crate::schema::expect_access(self.try_set_paltpath(value), "CPathTrack::m_paltpath");
     }
 
+    /// Writes `paltpath` with network notification, returning access errors to the caller.
     pub fn try_set_paltpath(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PALTPATH;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPathTrack::m_flSpeed`.
+    /// Accesses engine field `CPathTrack::m_flSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_speed` to handle errors.
     #[track_caller]
     pub fn speed(&self) -> f32 {
         crate::schema::expect_access(self.try_speed(), "CPathTrack::m_flSpeed")
     }
 
+    /// Reads `speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_speed` to handle errors.
     #[track_caller]
     pub fn set_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_speed(value), "CPathTrack::m_flSpeed");
     }
 
+    /// Writes `speed` with network notification, returning access errors to the caller.
     pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPathTrack::m_flRadius`.
+    /// Accesses engine field `CPathTrack::m_flRadius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_radius` to handle errors.
     #[track_caller]
     pub fn radius(&self) -> f32 {
         crate::schema::expect_access(self.try_radius(), "CPathTrack::m_flRadius")
     }
 
+    /// Reads `radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_radius` to handle errors.
     #[track_caller]
     pub fn set_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_radius(value), "CPathTrack::m_flRadius");
     }
 
+    /// Writes `radius` with network notification, returning access errors to the caller.
     pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPathTrack::m_length`.
+    /// Accesses engine field `CPathTrack::m_length` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_length` to handle errors.
     #[track_caller]
     pub fn length(&self) -> f32 {
         crate::schema::expect_access(self.try_length(), "CPathTrack::m_length")
     }
 
+    /// Reads `length`, returning an error for an invalid object or incompatible schema.
     pub fn try_length(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LENGTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `length` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_length` to handle errors.
     #[track_caller]
     pub fn set_length(&self, value: f32) {
         crate::schema::expect_access(self.try_set_length(value), "CPathTrack::m_length");
     }
 
+    /// Writes `length` with network notification, returning access errors to the caller.
     pub fn try_set_length(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPathTrack::m_altName`.
+    /// Accesses engine field `CPathTrack::m_altName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_alt_name` to handle errors.
     #[track_caller]
     pub fn alt_name(&self) -> String {
         crate::schema::expect_access(self.try_alt_name(), "CPathTrack::m_altName")
     }
 
+    /// Reads `alt_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_alt_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ALT_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `alt_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_alt_name` to handle errors.
     #[track_caller]
     pub fn set_alt_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_alt_name(value), "CPathTrack::m_altName");
     }
 
+    /// Writes `alt_name` with network notification, returning access errors to the caller.
     pub fn try_set_alt_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ALT_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPathTrack::m_nIterVal`.
+    /// Accesses engine field `CPathTrack::m_nIterVal` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_iter_val` to handle errors.
     #[track_caller]
     pub fn iter_val(&self) -> i32 {
         crate::schema::expect_access(self.try_iter_val(), "CPathTrack::m_nIterVal")
     }
 
+    /// Reads `iter_val`, returning an error for an invalid object or incompatible schema.
     pub fn try_iter_val(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_ITER_VAL;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `iter_val` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_iter_val` to handle errors.
     #[track_caller]
     pub fn set_iter_val(&self, value: i32) {
         crate::schema::expect_access(self.try_set_iter_val(value), "CPathTrack::m_nIterVal");
     }
 
+    /// Writes `iter_val` with network notification, returning access errors to the caller.
     pub fn try_set_iter_val(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_ITER_VAL;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPathTrack::m_eOrientationType`.
+    /// Accesses engine field `CPathTrack::m_eOrientationType` (`TrackOrientationType_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_orientation_type` to handle errors.
     #[track_caller]
     pub fn orientation_type(&self) -> crate::schema::enums::TrackOrientationType_t {
         crate::schema::expect_access(self.try_orientation_type(), "CPathTrack::m_eOrientationType")
     }
 
+    /// Reads `orientation_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_orientation_type(&self) -> Result<crate::schema::enums::TrackOrientationType_t, crate::ApiError> {
         let field = &fields::E_ORIENTATION_TYPE;
         <crate::schema::enums::TrackOrientationType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `orientation_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_orientation_type` to handle errors.
     #[track_caller]
     pub fn set_orientation_type(&self, value: crate::schema::enums::TrackOrientationType_t) {
         crate::schema::expect_access(self.try_set_orientation_type(value), "CPathTrack::m_eOrientationType");
     }
 
+    /// Writes `orientation_type` with network notification, returning access errors to the caller.
     pub fn try_set_orientation_type(&self, value: crate::schema::enums::TrackOrientationType_t) -> Result<(), crate::ApiError> {
         let field = &fields::E_ORIENTATION_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPathTrack::m_OnPass`.
+    /// Accesses engine field `CPathTrack::m_OnPass` (`CEntityIOOutput`).
     pub fn on_pass(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_PASS;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CPointEntity` base class.
     pub fn parent(&self) -> super::CPointEntity {
         self.0.clone()
     }

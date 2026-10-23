@@ -2,6 +2,108 @@
 use super::super::classes::CCSWeaponBaseVData as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSWeaponBaseVData`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBasePlayerWeaponVData`](crate::schema::wrappers::CBasePlayerWeaponVData). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSWeaponBaseVData)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_WeaponType` | `CSWeaponType` | [`weapon_type()`](Self::weapon_type) → `enums::CSWeaponType` | [`set_weapon_type()`](Self::set_weapon_type) |
+/// | `m_WeaponCategory` | `CSWeaponCategory` | [`weapon_category()`](Self::weapon_category) → `enums::CSWeaponCategory` | [`set_weapon_category()`](Self::set_weapon_category) |
+/// | `m_vecMuzzlePos0` | `Vector` | [`muzzle_pos0()`](Self::muzzle_pos0) → `Vector` | [`set_muzzle_pos0()`](Self::set_muzzle_pos0) |
+/// | `m_vecMuzzlePos1` | `Vector` | [`muzzle_pos1()`](Self::muzzle_pos1) → `Vector` | [`set_muzzle_pos1()`](Self::set_muzzle_pos1) |
+/// | `m_GearSlot` | `gear_slot_t` | [`gear_slot()`](Self::gear_slot) → `enums::gear_slot_t` | [`set_gear_slot()`](Self::set_gear_slot) |
+/// | `m_GearSlotPosition` | `int32` | [`gear_slot_position()`](Self::gear_slot_position) → `i32` | [`set_gear_slot_position()`](Self::set_gear_slot_position) |
+/// | `m_DefaultLoadoutSlot` | `loadout_slot_t` | [`default_loadout_slot()`](Self::default_loadout_slot) → `enums::loadout_slot_t` | [`set_default_loadout_slot()`](Self::set_default_loadout_slot) |
+/// | `m_nPrice` | `int32` | [`price()`](Self::price) → `i32` | [`set_price()`](Self::set_price) |
+/// | `m_nKillAward` | `int32` | [`kill_award()`](Self::kill_award) → `i32` | [`set_kill_award()`](Self::set_kill_award) |
+/// | `m_nPrimaryReserveAmmoMax` | `int32` | [`primary_reserve_ammo_max()`](Self::primary_reserve_ammo_max) → `i32` | [`set_primary_reserve_ammo_max()`](Self::set_primary_reserve_ammo_max) |
+/// | `m_nSecondaryReserveAmmoMax` | `int32` | [`secondary_reserve_ammo_max()`](Self::secondary_reserve_ammo_max) → `i32` | [`set_secondary_reserve_ammo_max()`](Self::set_secondary_reserve_ammo_max) |
+/// | `m_bMeleeWeapon` | `bool` | [`melee_weapon()`](Self::melee_weapon) → `bool` | [`set_melee_weapon()`](Self::set_melee_weapon) |
+/// | `m_bHasBurstMode` | `bool` | [`has_burst_mode()`](Self::has_burst_mode) → `bool` | [`set_has_burst_mode()`](Self::set_has_burst_mode) |
+/// | `m_bIsRevolver` | `bool` | [`is_revolver()`](Self::is_revolver) → `bool` | [`set_is_revolver()`](Self::set_is_revolver) |
+/// | `m_bCannotShootUnderwater` | `bool` | [`cannot_shoot_underwater()`](Self::cannot_shoot_underwater) → `bool` | [`set_cannot_shoot_underwater()`](Self::set_cannot_shoot_underwater) |
+/// | `m_szName` | `CGlobalSymbol` | [`name()`](Self::name) → `String` | [`set_name()`](Self::set_name) |
+/// | `m_eSilencerType` | `CSWeaponSilencerType` | [`silencer_type()`](Self::silencer_type) → `enums::CSWeaponSilencerType` | [`set_silencer_type()`](Self::set_silencer_type) |
+/// | `m_bShowCrosshair` | `bool` | [`show_crosshair()`](Self::show_crosshair) → `bool` | [`set_show_crosshair()`](Self::set_show_crosshair) |
+/// | `m_bIsFullAuto` | `bool` | [`is_full_auto()`](Self::is_full_auto) → `bool` | [`set_is_full_auto()`](Self::set_is_full_auto) |
+/// | `m_nNumBullets` | `int32` | [`num_bullets()`](Self::num_bullets) → `i32` | [`set_num_bullets()`](Self::set_num_bullets) |
+/// | `m_bReloadsSingleShells` | `bool` | [`reloads_single_shells()`](Self::reloads_single_shells) → `bool` | [`set_reloads_single_shells()`](Self::set_reloads_single_shells) |
+/// | `m_flCycleTime` | `CFiringModeFloat` | [`cycle_time()`](Self::cycle_time) → `wrappers::CFiringModeFloat` | Through the returned object |
+/// | `m_flCycleTimeWhenInBurstMode` | `float32` | [`cycle_time_when_in_burst_mode()`](Self::cycle_time_when_in_burst_mode) → `f32` | [`set_cycle_time_when_in_burst_mode()`](Self::set_cycle_time_when_in_burst_mode) |
+/// | `m_flTimeBetweenBurstShots` | `float32` | [`time_between_burst_shots()`](Self::time_between_burst_shots) → `f32` | [`set_time_between_burst_shots()`](Self::set_time_between_burst_shots) |
+/// | `m_flMaxSpeed` | `CFiringModeFloat` | [`max_speed()`](Self::max_speed) → `wrappers::CFiringModeFloat` | Through the returned object |
+/// | `m_flSpread` | `CFiringModeFloat` | [`spread()`](Self::spread) → `wrappers::CFiringModeFloat` | Through the returned object |
+/// | `m_flInaccuracyCrouch` | `CFiringModeFloat` | [`inaccuracy_crouch()`](Self::inaccuracy_crouch) → `wrappers::CFiringModeFloat` | Through the returned object |
+/// | `m_flInaccuracyStand` | `CFiringModeFloat` | [`inaccuracy_stand()`](Self::inaccuracy_stand) → `wrappers::CFiringModeFloat` | Through the returned object |
+/// | `m_flInaccuracyJump` | `CFiringModeFloat` | [`inaccuracy_jump()`](Self::inaccuracy_jump) → `wrappers::CFiringModeFloat` | Through the returned object |
+/// | `m_flInaccuracyLand` | `CFiringModeFloat` | [`inaccuracy_land()`](Self::inaccuracy_land) → `wrappers::CFiringModeFloat` | Through the returned object |
+/// | `m_flInaccuracyLadder` | `CFiringModeFloat` | [`inaccuracy_ladder()`](Self::inaccuracy_ladder) → `wrappers::CFiringModeFloat` | Through the returned object |
+/// | `m_flInaccuracyFire` | `CFiringModeFloat` | [`inaccuracy_fire()`](Self::inaccuracy_fire) → `wrappers::CFiringModeFloat` | Through the returned object |
+/// | `m_flInaccuracyMove` | `CFiringModeFloat` | [`inaccuracy_move()`](Self::inaccuracy_move) → `wrappers::CFiringModeFloat` | Through the returned object |
+/// | `m_flRecoilAngle` | `CFiringModeFloat` | [`recoil_angle()`](Self::recoil_angle) → `wrappers::CFiringModeFloat` | Through the returned object |
+/// | `m_flRecoilAngleVariance` | `CFiringModeFloat` | [`recoil_angle_variance()`](Self::recoil_angle_variance) → `wrappers::CFiringModeFloat` | Through the returned object |
+/// | `m_flRecoilMagnitude` | `CFiringModeFloat` | [`recoil_magnitude()`](Self::recoil_magnitude) → `wrappers::CFiringModeFloat` | Through the returned object |
+/// | `m_flRecoilMagnitudeVariance` | `CFiringModeFloat` | [`recoil_magnitude_variance()`](Self::recoil_magnitude_variance) → `wrappers::CFiringModeFloat` | Through the returned object |
+/// | `m_nTracerFrequency` | `CFiringModeInt` | [`tracer_frequency()`](Self::tracer_frequency) → `wrappers::CFiringModeInt` | Through the returned object |
+/// | `m_flInaccuracyJumpInitial` | `float32` | [`inaccuracy_jump_initial()`](Self::inaccuracy_jump_initial) → `f32` | [`set_inaccuracy_jump_initial()`](Self::set_inaccuracy_jump_initial) |
+/// | `m_flInaccuracyJumpApex` | `float32` | [`inaccuracy_jump_apex()`](Self::inaccuracy_jump_apex) → `f32` | [`set_inaccuracy_jump_apex()`](Self::set_inaccuracy_jump_apex) |
+/// | `m_flInaccuracyReload` | `float32` | [`inaccuracy_reload()`](Self::inaccuracy_reload) → `f32` | [`set_inaccuracy_reload()`](Self::set_inaccuracy_reload) |
+/// | `m_flDeployDuration` | `float32` | [`deploy_duration()`](Self::deploy_duration) → `f32` | [`set_deploy_duration()`](Self::set_deploy_duration) |
+/// | `m_flDisallowAttackAfterReloadStartDuration` | `float32` | [`disallow_attack_after_reload_start_duration()`](Self::disallow_attack_after_reload_start_duration) → `f32` | [`set_disallow_attack_after_reload_start_duration()`](Self::set_disallow_attack_after_reload_start_duration) |
+/// | `m_nBurstShotCount` | `int32` | [`burst_shot_count()`](Self::burst_shot_count) → `i32` | [`set_burst_shot_count()`](Self::set_burst_shot_count) |
+/// | `m_bAllowBurstHolster` | `bool` | [`allow_burst_holster()`](Self::allow_burst_holster) → `bool` | [`set_allow_burst_holster()`](Self::set_allow_burst_holster) |
+/// | `m_nRecoilSeed` | `int32` | [`recoil_seed()`](Self::recoil_seed) → `i32` | [`set_recoil_seed()`](Self::set_recoil_seed) |
+/// | `m_nSpreadSeed` | `int32` | [`spread_seed()`](Self::spread_seed) → `i32` | [`set_spread_seed()`](Self::set_spread_seed) |
+/// | `m_flAttackMovespeedFactor` | `float32` | [`attack_movespeed_factor()`](Self::attack_movespeed_factor) → `f32` | [`set_attack_movespeed_factor()`](Self::set_attack_movespeed_factor) |
+/// | `m_flInaccuracyPitchShift` | `float32` | [`inaccuracy_pitch_shift()`](Self::inaccuracy_pitch_shift) → `f32` | [`set_inaccuracy_pitch_shift()`](Self::set_inaccuracy_pitch_shift) |
+/// | `m_flInaccuracyAltSoundThreshold` | `float32` | [`inaccuracy_alt_sound_threshold()`](Self::inaccuracy_alt_sound_threshold) → `f32` | [`set_inaccuracy_alt_sound_threshold()`](Self::set_inaccuracy_alt_sound_threshold) |
+/// | `m_szUseRadioSubtitle` | `CUtlString` | [`use_radio_subtitle()`](Self::use_radio_subtitle) → `String` | [`set_use_radio_subtitle()`](Self::set_use_radio_subtitle) |
+/// | `m_bUnzoomsAfterShot` | `bool` | [`unzooms_after_shot()`](Self::unzooms_after_shot) → `bool` | [`set_unzooms_after_shot()`](Self::set_unzooms_after_shot) |
+/// | `m_bHideViewModelWhenZoomed` | `bool` | [`hide_view_model_when_zoomed()`](Self::hide_view_model_when_zoomed) → `bool` | [`set_hide_view_model_when_zoomed()`](Self::set_hide_view_model_when_zoomed) |
+/// | `m_nZoomLevels` | `int32` | [`zoom_levels()`](Self::zoom_levels) → `i32` | [`set_zoom_levels()`](Self::set_zoom_levels) |
+/// | `m_nZoomFOV1` | `int32` | [`zoom_fov1()`](Self::zoom_fov1) → `i32` | [`set_zoom_fov1()`](Self::set_zoom_fov1) |
+/// | `m_nZoomFOV2` | `int32` | [`zoom_fov2()`](Self::zoom_fov2) → `i32` | [`set_zoom_fov2()`](Self::set_zoom_fov2) |
+/// | `m_flZoomTime0` | `float32` | [`zoom_time0()`](Self::zoom_time0) → `f32` | [`set_zoom_time0()`](Self::set_zoom_time0) |
+/// | `m_flZoomTime1` | `float32` | [`zoom_time1()`](Self::zoom_time1) → `f32` | [`set_zoom_time1()`](Self::set_zoom_time1) |
+/// | `m_flZoomTime2` | `float32` | [`zoom_time2()`](Self::zoom_time2) → `f32` | [`set_zoom_time2()`](Self::set_zoom_time2) |
+/// | `m_flIronSightPullUpSpeed` | `float32` | [`iron_sight_pull_up_speed()`](Self::iron_sight_pull_up_speed) → `f32` | [`set_iron_sight_pull_up_speed()`](Self::set_iron_sight_pull_up_speed) |
+/// | `m_flIronSightPutDownSpeed` | `float32` | [`iron_sight_put_down_speed()`](Self::iron_sight_put_down_speed) → `f32` | [`set_iron_sight_put_down_speed()`](Self::set_iron_sight_put_down_speed) |
+/// | `m_flIronSightFOV` | `float32` | [`iron_sight_fov()`](Self::iron_sight_fov) → `f32` | [`set_iron_sight_fov()`](Self::set_iron_sight_fov) |
+/// | `m_flIronSightPivotForward` | `float32` | [`iron_sight_pivot_forward()`](Self::iron_sight_pivot_forward) → `f32` | [`set_iron_sight_pivot_forward()`](Self::set_iron_sight_pivot_forward) |
+/// | `m_flIronSightLooseness` | `float32` | [`iron_sight_looseness()`](Self::iron_sight_looseness) → `f32` | [`set_iron_sight_looseness()`](Self::set_iron_sight_looseness) |
+/// | `m_nDamage` | `int32` | [`damage()`](Self::damage) → `i32` | [`set_damage()`](Self::set_damage) |
+/// | `m_flHeadshotMultiplier` | `float32` | [`headshot_multiplier()`](Self::headshot_multiplier) → `f32` | [`set_headshot_multiplier()`](Self::set_headshot_multiplier) |
+/// | `m_flArmorRatio` | `float32` | [`armor_ratio()`](Self::armor_ratio) → `f32` | [`set_armor_ratio()`](Self::set_armor_ratio) |
+/// | `m_flPenetration` | `float32` | [`penetration()`](Self::penetration) → `f32` | [`set_penetration()`](Self::set_penetration) |
+/// | `m_flRange` | `float32` | [`range()`](Self::range) → `f32` | [`set_range()`](Self::set_range) |
+/// | `m_flRangeModifier` | `float32` | [`range_modifier()`](Self::range_modifier) → `f32` | [`set_range_modifier()`](Self::set_range_modifier) |
+/// | `m_flFlinchVelocityModifierLarge` | `float32` | [`flinch_velocity_modifier_large()`](Self::flinch_velocity_modifier_large) → `f32` | [`set_flinch_velocity_modifier_large()`](Self::set_flinch_velocity_modifier_large) |
+/// | `m_flFlinchVelocityModifierSmall` | `float32` | [`flinch_velocity_modifier_small()`](Self::flinch_velocity_modifier_small) → `f32` | [`set_flinch_velocity_modifier_small()`](Self::set_flinch_velocity_modifier_small) |
+/// | `m_flRecoveryTimeCrouch` | `float32` | [`recovery_time_crouch()`](Self::recovery_time_crouch) → `f32` | [`set_recovery_time_crouch()`](Self::set_recovery_time_crouch) |
+/// | `m_flRecoveryTimeStand` | `float32` | [`recovery_time_stand()`](Self::recovery_time_stand) → `f32` | [`set_recovery_time_stand()`](Self::set_recovery_time_stand) |
+/// | `m_flRecoveryTimeCrouchFinal` | `float32` | [`recovery_time_crouch_final()`](Self::recovery_time_crouch_final) → `f32` | [`set_recovery_time_crouch_final()`](Self::set_recovery_time_crouch_final) |
+/// | `m_flRecoveryTimeStandFinal` | `float32` | [`recovery_time_stand_final()`](Self::recovery_time_stand_final) → `f32` | [`set_recovery_time_stand_final()`](Self::set_recovery_time_stand_final) |
+/// | `m_nRecoveryTransitionStartBullet` | `int32` | [`recovery_transition_start_bullet()`](Self::recovery_transition_start_bullet) → `i32` | [`set_recovery_transition_start_bullet()`](Self::set_recovery_transition_start_bullet) |
+/// | `m_nRecoveryTransitionEndBullet` | `int32` | [`recovery_transition_end_bullet()`](Self::recovery_transition_end_bullet) → `i32` | [`set_recovery_transition_end_bullet()`](Self::set_recovery_transition_end_bullet) |
+/// | `m_flThrowVelocity` | `float32` | [`throw_velocity()`](Self::throw_velocity) → `f32` | [`set_throw_velocity()`](Self::set_throw_velocity) |
+/// | `m_vSmokeColor` | `Vector` | [`smoke_color()`](Self::smoke_color) → `Vector` | [`set_smoke_color()`](Self::set_smoke_color) |
+/// | `m_szAnimClass` | `CGlobalSymbol` | [`anim_class()`](Self::anim_class) → `String` | [`set_anim_class()`](Self::set_anim_class) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSWeaponBaseVData(pub(crate) super::CBasePlayerWeaponVData);
 
@@ -15,1494 +117,1960 @@ impl CCSWeaponBaseVData {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSWeaponBaseVData")
     }
 
-    /// `CCSWeaponBaseVData::m_WeaponType`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_WeaponType` (`CSWeaponType`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_weapon_type` to handle errors.
     #[track_caller]
     pub fn weapon_type(&self) -> crate::schema::enums::CSWeaponType {
         crate::schema::expect_access(self.try_weapon_type(), "CCSWeaponBaseVData::m_WeaponType")
     }
 
+    /// Reads `weapon_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_weapon_type(&self) -> Result<crate::schema::enums::CSWeaponType, crate::ApiError> {
         let field = &fields::WEAPON_TYPE;
         <crate::schema::enums::CSWeaponType as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `weapon_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_weapon_type` to handle errors.
     #[track_caller]
     pub fn set_weapon_type(&self, value: crate::schema::enums::CSWeaponType) {
         crate::schema::expect_access(self.try_set_weapon_type(value), "CCSWeaponBaseVData::m_WeaponType");
     }
 
+    /// Writes `weapon_type` with network notification, returning access errors to the caller.
     pub fn try_set_weapon_type(&self, value: crate::schema::enums::CSWeaponType) -> Result<(), crate::ApiError> {
         let field = &fields::WEAPON_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSWeaponBaseVData::m_WeaponCategory`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_WeaponCategory` (`CSWeaponCategory`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_weapon_category` to handle errors.
     #[track_caller]
     pub fn weapon_category(&self) -> crate::schema::enums::CSWeaponCategory {
         crate::schema::expect_access(self.try_weapon_category(), "CCSWeaponBaseVData::m_WeaponCategory")
     }
 
+    /// Reads `weapon_category`, returning an error for an invalid object or incompatible schema.
     pub fn try_weapon_category(&self) -> Result<crate::schema::enums::CSWeaponCategory, crate::ApiError> {
         let field = &fields::WEAPON_CATEGORY;
         <crate::schema::enums::CSWeaponCategory as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `weapon_category` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_weapon_category` to handle errors.
     #[track_caller]
     pub fn set_weapon_category(&self, value: crate::schema::enums::CSWeaponCategory) {
         crate::schema::expect_access(self.try_set_weapon_category(value), "CCSWeaponBaseVData::m_WeaponCategory");
     }
 
+    /// Writes `weapon_category` with network notification, returning access errors to the caller.
     pub fn try_set_weapon_category(&self, value: crate::schema::enums::CSWeaponCategory) -> Result<(), crate::ApiError> {
         let field = &fields::WEAPON_CATEGORY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSWeaponBaseVData::m_vecMuzzlePos0`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_vecMuzzlePos0` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_muzzle_pos0` to handle errors.
     #[track_caller]
     pub fn muzzle_pos0(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_muzzle_pos0(), "CCSWeaponBaseVData::m_vecMuzzlePos0")
     }
 
+    /// Reads `muzzle_pos0`, returning an error for an invalid object or incompatible schema.
     pub fn try_muzzle_pos0(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_MUZZLE_POS0;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `muzzle_pos0` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_muzzle_pos0` to handle errors.
     #[track_caller]
     pub fn set_muzzle_pos0(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_muzzle_pos0(value), "CCSWeaponBaseVData::m_vecMuzzlePos0");
     }
 
+    /// Writes `muzzle_pos0` with network notification, returning access errors to the caller.
     pub fn try_set_muzzle_pos0(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_MUZZLE_POS0;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSWeaponBaseVData::m_vecMuzzlePos1`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_vecMuzzlePos1` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_muzzle_pos1` to handle errors.
     #[track_caller]
     pub fn muzzle_pos1(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_muzzle_pos1(), "CCSWeaponBaseVData::m_vecMuzzlePos1")
     }
 
+    /// Reads `muzzle_pos1`, returning an error for an invalid object or incompatible schema.
     pub fn try_muzzle_pos1(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_MUZZLE_POS1;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `muzzle_pos1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_muzzle_pos1` to handle errors.
     #[track_caller]
     pub fn set_muzzle_pos1(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_muzzle_pos1(value), "CCSWeaponBaseVData::m_vecMuzzlePos1");
     }
 
+    /// Writes `muzzle_pos1` with network notification, returning access errors to the caller.
     pub fn try_set_muzzle_pos1(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_MUZZLE_POS1;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSWeaponBaseVData::m_GearSlot`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_GearSlot` (`gear_slot_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_gear_slot` to handle errors.
     #[track_caller]
     pub fn gear_slot(&self) -> crate::schema::enums::gear_slot_t {
         crate::schema::expect_access(self.try_gear_slot(), "CCSWeaponBaseVData::m_GearSlot")
     }
 
+    /// Reads `gear_slot`, returning an error for an invalid object or incompatible schema.
     pub fn try_gear_slot(&self) -> Result<crate::schema::enums::gear_slot_t, crate::ApiError> {
         let field = &fields::GEAR_SLOT;
         <crate::schema::enums::gear_slot_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `gear_slot` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_gear_slot` to handle errors.
     #[track_caller]
     pub fn set_gear_slot(&self, value: crate::schema::enums::gear_slot_t) {
         crate::schema::expect_access(self.try_set_gear_slot(value), "CCSWeaponBaseVData::m_GearSlot");
     }
 
+    /// Writes `gear_slot` with network notification, returning access errors to the caller.
     pub fn try_set_gear_slot(&self, value: crate::schema::enums::gear_slot_t) -> Result<(), crate::ApiError> {
         let field = &fields::GEAR_SLOT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSWeaponBaseVData::m_GearSlotPosition`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_GearSlotPosition` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_gear_slot_position` to handle errors.
     #[track_caller]
     pub fn gear_slot_position(&self) -> i32 {
         crate::schema::expect_access(self.try_gear_slot_position(), "CCSWeaponBaseVData::m_GearSlotPosition")
     }
 
+    /// Reads `gear_slot_position`, returning an error for an invalid object or incompatible schema.
     pub fn try_gear_slot_position(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::GEAR_SLOT_POSITION;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `gear_slot_position` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_gear_slot_position` to handle errors.
     #[track_caller]
     pub fn set_gear_slot_position(&self, value: i32) {
         crate::schema::expect_access(self.try_set_gear_slot_position(value), "CCSWeaponBaseVData::m_GearSlotPosition");
     }
 
+    /// Writes `gear_slot_position` with network notification, returning access errors to the caller.
     pub fn try_set_gear_slot_position(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::GEAR_SLOT_POSITION;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_DefaultLoadoutSlot`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_DefaultLoadoutSlot` (`loadout_slot_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_default_loadout_slot` to handle errors.
     #[track_caller]
     pub fn default_loadout_slot(&self) -> crate::schema::enums::loadout_slot_t {
         crate::schema::expect_access(self.try_default_loadout_slot(), "CCSWeaponBaseVData::m_DefaultLoadoutSlot")
     }
 
+    /// Reads `default_loadout_slot`, returning an error for an invalid object or incompatible schema.
     pub fn try_default_loadout_slot(&self) -> Result<crate::schema::enums::loadout_slot_t, crate::ApiError> {
         let field = &fields::DEFAULT_LOADOUT_SLOT;
         <crate::schema::enums::loadout_slot_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `default_loadout_slot` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_default_loadout_slot` to handle errors.
     #[track_caller]
     pub fn set_default_loadout_slot(&self, value: crate::schema::enums::loadout_slot_t) {
         crate::schema::expect_access(self.try_set_default_loadout_slot(value), "CCSWeaponBaseVData::m_DefaultLoadoutSlot");
     }
 
+    /// Writes `default_loadout_slot` with network notification, returning access errors to the caller.
     pub fn try_set_default_loadout_slot(&self, value: crate::schema::enums::loadout_slot_t) -> Result<(), crate::ApiError> {
         let field = &fields::DEFAULT_LOADOUT_SLOT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSWeaponBaseVData::m_nPrice`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_nPrice` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_price` to handle errors.
     #[track_caller]
     pub fn price(&self) -> i32 {
         crate::schema::expect_access(self.try_price(), "CCSWeaponBaseVData::m_nPrice")
     }
 
+    /// Reads `price`, returning an error for an invalid object or incompatible schema.
     pub fn try_price(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PRICE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `price` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_price` to handle errors.
     #[track_caller]
     pub fn set_price(&self, value: i32) {
         crate::schema::expect_access(self.try_set_price(value), "CCSWeaponBaseVData::m_nPrice");
     }
 
+    /// Writes `price` with network notification, returning access errors to the caller.
     pub fn try_set_price(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PRICE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_nKillAward`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_nKillAward` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_kill_award` to handle errors.
     #[track_caller]
     pub fn kill_award(&self) -> i32 {
         crate::schema::expect_access(self.try_kill_award(), "CCSWeaponBaseVData::m_nKillAward")
     }
 
+    /// Reads `kill_award`, returning an error for an invalid object or incompatible schema.
     pub fn try_kill_award(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_KILL_AWARD;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `kill_award` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_kill_award` to handle errors.
     #[track_caller]
     pub fn set_kill_award(&self, value: i32) {
         crate::schema::expect_access(self.try_set_kill_award(value), "CCSWeaponBaseVData::m_nKillAward");
     }
 
+    /// Writes `kill_award` with network notification, returning access errors to the caller.
     pub fn try_set_kill_award(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_KILL_AWARD;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_nPrimaryReserveAmmoMax`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_nPrimaryReserveAmmoMax` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_primary_reserve_ammo_max` to handle errors.
     #[track_caller]
     pub fn primary_reserve_ammo_max(&self) -> i32 {
         crate::schema::expect_access(self.try_primary_reserve_ammo_max(), "CCSWeaponBaseVData::m_nPrimaryReserveAmmoMax")
     }
 
+    /// Reads `primary_reserve_ammo_max`, returning an error for an invalid object or incompatible schema.
     pub fn try_primary_reserve_ammo_max(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PRIMARY_RESERVE_AMMO_MAX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `primary_reserve_ammo_max` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_primary_reserve_ammo_max` to handle errors.
     #[track_caller]
     pub fn set_primary_reserve_ammo_max(&self, value: i32) {
         crate::schema::expect_access(self.try_set_primary_reserve_ammo_max(value), "CCSWeaponBaseVData::m_nPrimaryReserveAmmoMax");
     }
 
+    /// Writes `primary_reserve_ammo_max` with network notification, returning access errors to the caller.
     pub fn try_set_primary_reserve_ammo_max(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PRIMARY_RESERVE_AMMO_MAX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_nSecondaryReserveAmmoMax`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_nSecondaryReserveAmmoMax` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_secondary_reserve_ammo_max` to handle errors.
     #[track_caller]
     pub fn secondary_reserve_ammo_max(&self) -> i32 {
         crate::schema::expect_access(self.try_secondary_reserve_ammo_max(), "CCSWeaponBaseVData::m_nSecondaryReserveAmmoMax")
     }
 
+    /// Reads `secondary_reserve_ammo_max`, returning an error for an invalid object or incompatible schema.
     pub fn try_secondary_reserve_ammo_max(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SECONDARY_RESERVE_AMMO_MAX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `secondary_reserve_ammo_max` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_secondary_reserve_ammo_max` to handle errors.
     #[track_caller]
     pub fn set_secondary_reserve_ammo_max(&self, value: i32) {
         crate::schema::expect_access(self.try_set_secondary_reserve_ammo_max(value), "CCSWeaponBaseVData::m_nSecondaryReserveAmmoMax");
     }
 
+    /// Writes `secondary_reserve_ammo_max` with network notification, returning access errors to the caller.
     pub fn try_set_secondary_reserve_ammo_max(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SECONDARY_RESERVE_AMMO_MAX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_bMeleeWeapon`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_bMeleeWeapon` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_melee_weapon` to handle errors.
     #[track_caller]
     pub fn melee_weapon(&self) -> bool {
         crate::schema::expect_access(self.try_melee_weapon(), "CCSWeaponBaseVData::m_bMeleeWeapon")
     }
 
+    /// Reads `melee_weapon`, returning an error for an invalid object or incompatible schema.
     pub fn try_melee_weapon(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_MELEE_WEAPON;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `melee_weapon` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_melee_weapon` to handle errors.
     #[track_caller]
     pub fn set_melee_weapon(&self, value: bool) {
         crate::schema::expect_access(self.try_set_melee_weapon(value), "CCSWeaponBaseVData::m_bMeleeWeapon");
     }
 
+    /// Writes `melee_weapon` with network notification, returning access errors to the caller.
     pub fn try_set_melee_weapon(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_MELEE_WEAPON;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_bHasBurstMode`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_bHasBurstMode` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_has_burst_mode` to handle errors.
     #[track_caller]
     pub fn has_burst_mode(&self) -> bool {
         crate::schema::expect_access(self.try_has_burst_mode(), "CCSWeaponBaseVData::m_bHasBurstMode")
     }
 
+    /// Reads `has_burst_mode`, returning an error for an invalid object or incompatible schema.
     pub fn try_has_burst_mode(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_BURST_MODE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `has_burst_mode` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_has_burst_mode` to handle errors.
     #[track_caller]
     pub fn set_has_burst_mode(&self, value: bool) {
         crate::schema::expect_access(self.try_set_has_burst_mode(value), "CCSWeaponBaseVData::m_bHasBurstMode");
     }
 
+    /// Writes `has_burst_mode` with network notification, returning access errors to the caller.
     pub fn try_set_has_burst_mode(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_BURST_MODE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_bIsRevolver`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_bIsRevolver` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_revolver` to handle errors.
     #[track_caller]
     pub fn is_revolver(&self) -> bool {
         crate::schema::expect_access(self.try_is_revolver(), "CCSWeaponBaseVData::m_bIsRevolver")
     }
 
+    /// Reads `is_revolver`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_revolver(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_REVOLVER;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_revolver` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_revolver` to handle errors.
     #[track_caller]
     pub fn set_is_revolver(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_revolver(value), "CCSWeaponBaseVData::m_bIsRevolver");
     }
 
+    /// Writes `is_revolver` with network notification, returning access errors to the caller.
     pub fn try_set_is_revolver(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_REVOLVER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_bCannotShootUnderwater`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_bCannotShootUnderwater` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cannot_shoot_underwater` to handle errors.
     #[track_caller]
     pub fn cannot_shoot_underwater(&self) -> bool {
         crate::schema::expect_access(self.try_cannot_shoot_underwater(), "CCSWeaponBaseVData::m_bCannotShootUnderwater")
     }
 
+    /// Reads `cannot_shoot_underwater`, returning an error for an invalid object or incompatible schema.
     pub fn try_cannot_shoot_underwater(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CANNOT_SHOOT_UNDERWATER;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `cannot_shoot_underwater` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cannot_shoot_underwater` to handle errors.
     #[track_caller]
     pub fn set_cannot_shoot_underwater(&self, value: bool) {
         crate::schema::expect_access(self.try_set_cannot_shoot_underwater(value), "CCSWeaponBaseVData::m_bCannotShootUnderwater");
     }
 
+    /// Writes `cannot_shoot_underwater` with network notification, returning access errors to the caller.
     pub fn try_set_cannot_shoot_underwater(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CANNOT_SHOOT_UNDERWATER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_szName`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_szName` (`CGlobalSymbol`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_name` to handle errors.
     #[track_caller]
     pub fn name(&self) -> String {
         crate::schema::expect_access(self.try_name(), "CCSWeaponBaseVData::m_szName")
     }
 
+    /// Reads `name`, returning an error for an invalid object or incompatible schema.
     pub fn try_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_name` to handle errors.
     #[track_caller]
     pub fn set_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_name(value), "CCSWeaponBaseVData::m_szName");
     }
 
+    /// Writes `name` with network notification, returning access errors to the caller.
     pub fn try_set_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_eSilencerType`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_eSilencerType` (`CSWeaponSilencerType`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_silencer_type` to handle errors.
     #[track_caller]
     pub fn silencer_type(&self) -> crate::schema::enums::CSWeaponSilencerType {
         crate::schema::expect_access(self.try_silencer_type(), "CCSWeaponBaseVData::m_eSilencerType")
     }
 
+    /// Reads `silencer_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_silencer_type(&self) -> Result<crate::schema::enums::CSWeaponSilencerType, crate::ApiError> {
         let field = &fields::E_SILENCER_TYPE;
         <crate::schema::enums::CSWeaponSilencerType as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `silencer_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_silencer_type` to handle errors.
     #[track_caller]
     pub fn set_silencer_type(&self, value: crate::schema::enums::CSWeaponSilencerType) {
         crate::schema::expect_access(self.try_set_silencer_type(value), "CCSWeaponBaseVData::m_eSilencerType");
     }
 
+    /// Writes `silencer_type` with network notification, returning access errors to the caller.
     pub fn try_set_silencer_type(&self, value: crate::schema::enums::CSWeaponSilencerType) -> Result<(), crate::ApiError> {
         let field = &fields::E_SILENCER_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSWeaponBaseVData::m_bShowCrosshair`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_bShowCrosshair` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_show_crosshair` to handle errors.
     #[track_caller]
     pub fn show_crosshair(&self) -> bool {
         crate::schema::expect_access(self.try_show_crosshair(), "CCSWeaponBaseVData::m_bShowCrosshair")
     }
 
+    /// Reads `show_crosshair`, returning an error for an invalid object or incompatible schema.
     pub fn try_show_crosshair(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SHOW_CROSSHAIR;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `show_crosshair` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_show_crosshair` to handle errors.
     #[track_caller]
     pub fn set_show_crosshair(&self, value: bool) {
         crate::schema::expect_access(self.try_set_show_crosshair(value), "CCSWeaponBaseVData::m_bShowCrosshair");
     }
 
+    /// Writes `show_crosshair` with network notification, returning access errors to the caller.
     pub fn try_set_show_crosshair(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SHOW_CROSSHAIR;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_bIsFullAuto`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_bIsFullAuto` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_full_auto` to handle errors.
     #[track_caller]
     pub fn is_full_auto(&self) -> bool {
         crate::schema::expect_access(self.try_is_full_auto(), "CCSWeaponBaseVData::m_bIsFullAuto")
     }
 
+    /// Reads `is_full_auto`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_full_auto(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_FULL_AUTO;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_full_auto` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_full_auto` to handle errors.
     #[track_caller]
     pub fn set_is_full_auto(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_full_auto(value), "CCSWeaponBaseVData::m_bIsFullAuto");
     }
 
+    /// Writes `is_full_auto` with network notification, returning access errors to the caller.
     pub fn try_set_is_full_auto(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_FULL_AUTO;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_nNumBullets`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_nNumBullets` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_num_bullets` to handle errors.
     #[track_caller]
     pub fn num_bullets(&self) -> i32 {
         crate::schema::expect_access(self.try_num_bullets(), "CCSWeaponBaseVData::m_nNumBullets")
     }
 
+    /// Reads `num_bullets`, returning an error for an invalid object or incompatible schema.
     pub fn try_num_bullets(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_NUM_BULLETS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `num_bullets` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_num_bullets` to handle errors.
     #[track_caller]
     pub fn set_num_bullets(&self, value: i32) {
         crate::schema::expect_access(self.try_set_num_bullets(value), "CCSWeaponBaseVData::m_nNumBullets");
     }
 
+    /// Writes `num_bullets` with network notification, returning access errors to the caller.
     pub fn try_set_num_bullets(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_NUM_BULLETS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_bReloadsSingleShells`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_bReloadsSingleShells` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_reloads_single_shells` to handle errors.
     #[track_caller]
     pub fn reloads_single_shells(&self) -> bool {
         crate::schema::expect_access(self.try_reloads_single_shells(), "CCSWeaponBaseVData::m_bReloadsSingleShells")
     }
 
+    /// Reads `reloads_single_shells`, returning an error for an invalid object or incompatible schema.
     pub fn try_reloads_single_shells(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RELOADS_SINGLE_SHELLS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `reloads_single_shells` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_reloads_single_shells` to handle errors.
     #[track_caller]
     pub fn set_reloads_single_shells(&self, value: bool) {
         crate::schema::expect_access(self.try_set_reloads_single_shells(value), "CCSWeaponBaseVData::m_bReloadsSingleShells");
     }
 
+    /// Writes `reloads_single_shells` with network notification, returning access errors to the caller.
     pub fn try_set_reloads_single_shells(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RELOADS_SINGLE_SHELLS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_flCycleTime`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flCycleTime` (`CFiringModeFloat`).
     pub fn cycle_time(&self) -> super::CFiringModeFloat {
         let field = &fields::FL_CYCLE_TIME;
         super::CFiringModeFloat::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSWeaponBaseVData::m_flCycleTimeWhenInBurstMode`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flCycleTimeWhenInBurstMode` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cycle_time_when_in_burst_mode` to handle errors.
     #[track_caller]
     pub fn cycle_time_when_in_burst_mode(&self) -> f32 {
         crate::schema::expect_access(self.try_cycle_time_when_in_burst_mode(), "CCSWeaponBaseVData::m_flCycleTimeWhenInBurstMode")
     }
 
+    /// Reads `cycle_time_when_in_burst_mode`, returning an error for an invalid object or incompatible schema.
     pub fn try_cycle_time_when_in_burst_mode(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CYCLE_TIME_WHEN_IN_BURST_MODE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `cycle_time_when_in_burst_mode` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cycle_time_when_in_burst_mode` to handle errors.
     #[track_caller]
     pub fn set_cycle_time_when_in_burst_mode(&self, value: f32) {
         crate::schema::expect_access(self.try_set_cycle_time_when_in_burst_mode(value), "CCSWeaponBaseVData::m_flCycleTimeWhenInBurstMode");
     }
 
+    /// Writes `cycle_time_when_in_burst_mode` with network notification, returning access errors to the caller.
     pub fn try_set_cycle_time_when_in_burst_mode(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CYCLE_TIME_WHEN_IN_BURST_MODE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_flTimeBetweenBurstShots`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flTimeBetweenBurstShots` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_time_between_burst_shots` to handle errors.
     #[track_caller]
     pub fn time_between_burst_shots(&self) -> f32 {
         crate::schema::expect_access(self.try_time_between_burst_shots(), "CCSWeaponBaseVData::m_flTimeBetweenBurstShots")
     }
 
+    /// Reads `time_between_burst_shots`, returning an error for an invalid object or incompatible schema.
     pub fn try_time_between_burst_shots(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TIME_BETWEEN_BURST_SHOTS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `time_between_burst_shots` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_time_between_burst_shots` to handle errors.
     #[track_caller]
     pub fn set_time_between_burst_shots(&self, value: f32) {
         crate::schema::expect_access(self.try_set_time_between_burst_shots(value), "CCSWeaponBaseVData::m_flTimeBetweenBurstShots");
     }
 
+    /// Writes `time_between_burst_shots` with network notification, returning access errors to the caller.
     pub fn try_set_time_between_burst_shots(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TIME_BETWEEN_BURST_SHOTS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_flMaxSpeed`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flMaxSpeed` (`CFiringModeFloat`).
     pub fn max_speed(&self) -> super::CFiringModeFloat {
         let field = &fields::FL_MAX_SPEED;
         super::CFiringModeFloat::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSWeaponBaseVData::m_flSpread`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flSpread` (`CFiringModeFloat`).
     pub fn spread(&self) -> super::CFiringModeFloat {
         let field = &fields::FL_SPREAD;
         super::CFiringModeFloat::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSWeaponBaseVData::m_flInaccuracyCrouch`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flInaccuracyCrouch` (`CFiringModeFloat`).
     pub fn inaccuracy_crouch(&self) -> super::CFiringModeFloat {
         let field = &fields::FL_INACCURACY_CROUCH;
         super::CFiringModeFloat::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSWeaponBaseVData::m_flInaccuracyStand`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flInaccuracyStand` (`CFiringModeFloat`).
     pub fn inaccuracy_stand(&self) -> super::CFiringModeFloat {
         let field = &fields::FL_INACCURACY_STAND;
         super::CFiringModeFloat::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSWeaponBaseVData::m_flInaccuracyJump`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flInaccuracyJump` (`CFiringModeFloat`).
     pub fn inaccuracy_jump(&self) -> super::CFiringModeFloat {
         let field = &fields::FL_INACCURACY_JUMP;
         super::CFiringModeFloat::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSWeaponBaseVData::m_flInaccuracyLand`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flInaccuracyLand` (`CFiringModeFloat`).
     pub fn inaccuracy_land(&self) -> super::CFiringModeFloat {
         let field = &fields::FL_INACCURACY_LAND;
         super::CFiringModeFloat::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSWeaponBaseVData::m_flInaccuracyLadder`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flInaccuracyLadder` (`CFiringModeFloat`).
     pub fn inaccuracy_ladder(&self) -> super::CFiringModeFloat {
         let field = &fields::FL_INACCURACY_LADDER;
         super::CFiringModeFloat::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSWeaponBaseVData::m_flInaccuracyFire`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flInaccuracyFire` (`CFiringModeFloat`).
     pub fn inaccuracy_fire(&self) -> super::CFiringModeFloat {
         let field = &fields::FL_INACCURACY_FIRE;
         super::CFiringModeFloat::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSWeaponBaseVData::m_flInaccuracyMove`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flInaccuracyMove` (`CFiringModeFloat`).
     pub fn inaccuracy_move(&self) -> super::CFiringModeFloat {
         let field = &fields::FL_INACCURACY_MOVE;
         super::CFiringModeFloat::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSWeaponBaseVData::m_flRecoilAngle`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flRecoilAngle` (`CFiringModeFloat`).
     pub fn recoil_angle(&self) -> super::CFiringModeFloat {
         let field = &fields::FL_RECOIL_ANGLE;
         super::CFiringModeFloat::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSWeaponBaseVData::m_flRecoilAngleVariance`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flRecoilAngleVariance` (`CFiringModeFloat`).
     pub fn recoil_angle_variance(&self) -> super::CFiringModeFloat {
         let field = &fields::FL_RECOIL_ANGLE_VARIANCE;
         super::CFiringModeFloat::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSWeaponBaseVData::m_flRecoilMagnitude`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flRecoilMagnitude` (`CFiringModeFloat`).
     pub fn recoil_magnitude(&self) -> super::CFiringModeFloat {
         let field = &fields::FL_RECOIL_MAGNITUDE;
         super::CFiringModeFloat::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSWeaponBaseVData::m_flRecoilMagnitudeVariance`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flRecoilMagnitudeVariance` (`CFiringModeFloat`).
     pub fn recoil_magnitude_variance(&self) -> super::CFiringModeFloat {
         let field = &fields::FL_RECOIL_MAGNITUDE_VARIANCE;
         super::CFiringModeFloat::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSWeaponBaseVData::m_nTracerFrequency`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_nTracerFrequency` (`CFiringModeInt`).
     pub fn tracer_frequency(&self) -> super::CFiringModeInt {
         let field = &fields::N_TRACER_FREQUENCY;
         super::CFiringModeInt::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSWeaponBaseVData::m_flInaccuracyJumpInitial`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flInaccuracyJumpInitial` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_inaccuracy_jump_initial` to handle errors.
     #[track_caller]
     pub fn inaccuracy_jump_initial(&self) -> f32 {
         crate::schema::expect_access(self.try_inaccuracy_jump_initial(), "CCSWeaponBaseVData::m_flInaccuracyJumpInitial")
     }
 
+    /// Reads `inaccuracy_jump_initial`, returning an error for an invalid object or incompatible schema.
     pub fn try_inaccuracy_jump_initial(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_INACCURACY_JUMP_INITIAL;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `inaccuracy_jump_initial` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_inaccuracy_jump_initial` to handle errors.
     #[track_caller]
     pub fn set_inaccuracy_jump_initial(&self, value: f32) {
         crate::schema::expect_access(self.try_set_inaccuracy_jump_initial(value), "CCSWeaponBaseVData::m_flInaccuracyJumpInitial");
     }
 
+    /// Writes `inaccuracy_jump_initial` with network notification, returning access errors to the caller.
     pub fn try_set_inaccuracy_jump_initial(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_INACCURACY_JUMP_INITIAL;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_flInaccuracyJumpApex`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flInaccuracyJumpApex` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_inaccuracy_jump_apex` to handle errors.
     #[track_caller]
     pub fn inaccuracy_jump_apex(&self) -> f32 {
         crate::schema::expect_access(self.try_inaccuracy_jump_apex(), "CCSWeaponBaseVData::m_flInaccuracyJumpApex")
     }
 
+    /// Reads `inaccuracy_jump_apex`, returning an error for an invalid object or incompatible schema.
     pub fn try_inaccuracy_jump_apex(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_INACCURACY_JUMP_APEX;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `inaccuracy_jump_apex` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_inaccuracy_jump_apex` to handle errors.
     #[track_caller]
     pub fn set_inaccuracy_jump_apex(&self, value: f32) {
         crate::schema::expect_access(self.try_set_inaccuracy_jump_apex(value), "CCSWeaponBaseVData::m_flInaccuracyJumpApex");
     }
 
+    /// Writes `inaccuracy_jump_apex` with network notification, returning access errors to the caller.
     pub fn try_set_inaccuracy_jump_apex(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_INACCURACY_JUMP_APEX;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_flInaccuracyReload`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flInaccuracyReload` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_inaccuracy_reload` to handle errors.
     #[track_caller]
     pub fn inaccuracy_reload(&self) -> f32 {
         crate::schema::expect_access(self.try_inaccuracy_reload(), "CCSWeaponBaseVData::m_flInaccuracyReload")
     }
 
+    /// Reads `inaccuracy_reload`, returning an error for an invalid object or incompatible schema.
     pub fn try_inaccuracy_reload(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_INACCURACY_RELOAD;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `inaccuracy_reload` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_inaccuracy_reload` to handle errors.
     #[track_caller]
     pub fn set_inaccuracy_reload(&self, value: f32) {
         crate::schema::expect_access(self.try_set_inaccuracy_reload(value), "CCSWeaponBaseVData::m_flInaccuracyReload");
     }
 
+    /// Writes `inaccuracy_reload` with network notification, returning access errors to the caller.
     pub fn try_set_inaccuracy_reload(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_INACCURACY_RELOAD;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_flDeployDuration`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flDeployDuration` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_deploy_duration` to handle errors.
     #[track_caller]
     pub fn deploy_duration(&self) -> f32 {
         crate::schema::expect_access(self.try_deploy_duration(), "CCSWeaponBaseVData::m_flDeployDuration")
     }
 
+    /// Reads `deploy_duration`, returning an error for an invalid object or incompatible schema.
     pub fn try_deploy_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DEPLOY_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `deploy_duration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_deploy_duration` to handle errors.
     #[track_caller]
     pub fn set_deploy_duration(&self, value: f32) {
         crate::schema::expect_access(self.try_set_deploy_duration(value), "CCSWeaponBaseVData::m_flDeployDuration");
     }
 
+    /// Writes `deploy_duration` with network notification, returning access errors to the caller.
     pub fn try_set_deploy_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DEPLOY_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_flDisallowAttackAfterReloadStartDuration`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flDisallowAttackAfterReloadStartDuration` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disallow_attack_after_reload_start_duration` to handle errors.
     #[track_caller]
     pub fn disallow_attack_after_reload_start_duration(&self) -> f32 {
         crate::schema::expect_access(self.try_disallow_attack_after_reload_start_duration(), "CCSWeaponBaseVData::m_flDisallowAttackAfterReloadStartDuration")
     }
 
+    /// Reads `disallow_attack_after_reload_start_duration`, returning an error for an invalid object or incompatible schema.
     pub fn try_disallow_attack_after_reload_start_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DISALLOW_ATTACK_AFTER_RELOAD_START_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `disallow_attack_after_reload_start_duration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disallow_attack_after_reload_start_duration` to handle errors.
     #[track_caller]
     pub fn set_disallow_attack_after_reload_start_duration(&self, value: f32) {
         crate::schema::expect_access(self.try_set_disallow_attack_after_reload_start_duration(value), "CCSWeaponBaseVData::m_flDisallowAttackAfterReloadStartDuration");
     }
 
+    /// Writes `disallow_attack_after_reload_start_duration` with network notification, returning access errors to the caller.
     pub fn try_set_disallow_attack_after_reload_start_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DISALLOW_ATTACK_AFTER_RELOAD_START_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_nBurstShotCount`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_nBurstShotCount` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_burst_shot_count` to handle errors.
     #[track_caller]
     pub fn burst_shot_count(&self) -> i32 {
         crate::schema::expect_access(self.try_burst_shot_count(), "CCSWeaponBaseVData::m_nBurstShotCount")
     }
 
+    /// Reads `burst_shot_count`, returning an error for an invalid object or incompatible schema.
     pub fn try_burst_shot_count(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_BURST_SHOT_COUNT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `burst_shot_count` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_burst_shot_count` to handle errors.
     #[track_caller]
     pub fn set_burst_shot_count(&self, value: i32) {
         crate::schema::expect_access(self.try_set_burst_shot_count(value), "CCSWeaponBaseVData::m_nBurstShotCount");
     }
 
+    /// Writes `burst_shot_count` with network notification, returning access errors to the caller.
     pub fn try_set_burst_shot_count(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_BURST_SHOT_COUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_bAllowBurstHolster`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_bAllowBurstHolster` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_allow_burst_holster` to handle errors.
     #[track_caller]
     pub fn allow_burst_holster(&self) -> bool {
         crate::schema::expect_access(self.try_allow_burst_holster(), "CCSWeaponBaseVData::m_bAllowBurstHolster")
     }
 
+    /// Reads `allow_burst_holster`, returning an error for an invalid object or incompatible schema.
     pub fn try_allow_burst_holster(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALLOW_BURST_HOLSTER;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `allow_burst_holster` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_allow_burst_holster` to handle errors.
     #[track_caller]
     pub fn set_allow_burst_holster(&self, value: bool) {
         crate::schema::expect_access(self.try_set_allow_burst_holster(value), "CCSWeaponBaseVData::m_bAllowBurstHolster");
     }
 
+    /// Writes `allow_burst_holster` with network notification, returning access errors to the caller.
     pub fn try_set_allow_burst_holster(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALLOW_BURST_HOLSTER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_nRecoilSeed`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_nRecoilSeed` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_recoil_seed` to handle errors.
     #[track_caller]
     pub fn recoil_seed(&self) -> i32 {
         crate::schema::expect_access(self.try_recoil_seed(), "CCSWeaponBaseVData::m_nRecoilSeed")
     }
 
+    /// Reads `recoil_seed`, returning an error for an invalid object or incompatible schema.
     pub fn try_recoil_seed(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_RECOIL_SEED;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `recoil_seed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_recoil_seed` to handle errors.
     #[track_caller]
     pub fn set_recoil_seed(&self, value: i32) {
         crate::schema::expect_access(self.try_set_recoil_seed(value), "CCSWeaponBaseVData::m_nRecoilSeed");
     }
 
+    /// Writes `recoil_seed` with network notification, returning access errors to the caller.
     pub fn try_set_recoil_seed(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_RECOIL_SEED;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_nSpreadSeed`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_nSpreadSeed` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spread_seed` to handle errors.
     #[track_caller]
     pub fn spread_seed(&self) -> i32 {
         crate::schema::expect_access(self.try_spread_seed(), "CCSWeaponBaseVData::m_nSpreadSeed")
     }
 
+    /// Reads `spread_seed`, returning an error for an invalid object or incompatible schema.
     pub fn try_spread_seed(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SPREAD_SEED;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `spread_seed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spread_seed` to handle errors.
     #[track_caller]
     pub fn set_spread_seed(&self, value: i32) {
         crate::schema::expect_access(self.try_set_spread_seed(value), "CCSWeaponBaseVData::m_nSpreadSeed");
     }
 
+    /// Writes `spread_seed` with network notification, returning access errors to the caller.
     pub fn try_set_spread_seed(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SPREAD_SEED;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_flAttackMovespeedFactor`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flAttackMovespeedFactor` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_attack_movespeed_factor` to handle errors.
     #[track_caller]
     pub fn attack_movespeed_factor(&self) -> f32 {
         crate::schema::expect_access(self.try_attack_movespeed_factor(), "CCSWeaponBaseVData::m_flAttackMovespeedFactor")
     }
 
+    /// Reads `attack_movespeed_factor`, returning an error for an invalid object or incompatible schema.
     pub fn try_attack_movespeed_factor(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ATTACK_MOVESPEED_FACTOR;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `attack_movespeed_factor` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_attack_movespeed_factor` to handle errors.
     #[track_caller]
     pub fn set_attack_movespeed_factor(&self, value: f32) {
         crate::schema::expect_access(self.try_set_attack_movespeed_factor(value), "CCSWeaponBaseVData::m_flAttackMovespeedFactor");
     }
 
+    /// Writes `attack_movespeed_factor` with network notification, returning access errors to the caller.
     pub fn try_set_attack_movespeed_factor(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ATTACK_MOVESPEED_FACTOR;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_flInaccuracyPitchShift`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flInaccuracyPitchShift` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_inaccuracy_pitch_shift` to handle errors.
     #[track_caller]
     pub fn inaccuracy_pitch_shift(&self) -> f32 {
         crate::schema::expect_access(self.try_inaccuracy_pitch_shift(), "CCSWeaponBaseVData::m_flInaccuracyPitchShift")
     }
 
+    /// Reads `inaccuracy_pitch_shift`, returning an error for an invalid object or incompatible schema.
     pub fn try_inaccuracy_pitch_shift(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_INACCURACY_PITCH_SHIFT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `inaccuracy_pitch_shift` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_inaccuracy_pitch_shift` to handle errors.
     #[track_caller]
     pub fn set_inaccuracy_pitch_shift(&self, value: f32) {
         crate::schema::expect_access(self.try_set_inaccuracy_pitch_shift(value), "CCSWeaponBaseVData::m_flInaccuracyPitchShift");
     }
 
+    /// Writes `inaccuracy_pitch_shift` with network notification, returning access errors to the caller.
     pub fn try_set_inaccuracy_pitch_shift(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_INACCURACY_PITCH_SHIFT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_flInaccuracyAltSoundThreshold`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flInaccuracyAltSoundThreshold` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_inaccuracy_alt_sound_threshold` to handle errors.
     #[track_caller]
     pub fn inaccuracy_alt_sound_threshold(&self) -> f32 {
         crate::schema::expect_access(self.try_inaccuracy_alt_sound_threshold(), "CCSWeaponBaseVData::m_flInaccuracyAltSoundThreshold")
     }
 
+    /// Reads `inaccuracy_alt_sound_threshold`, returning an error for an invalid object or incompatible schema.
     pub fn try_inaccuracy_alt_sound_threshold(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_INACCURACY_ALT_SOUND_THRESHOLD;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `inaccuracy_alt_sound_threshold` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_inaccuracy_alt_sound_threshold` to handle errors.
     #[track_caller]
     pub fn set_inaccuracy_alt_sound_threshold(&self, value: f32) {
         crate::schema::expect_access(self.try_set_inaccuracy_alt_sound_threshold(value), "CCSWeaponBaseVData::m_flInaccuracyAltSoundThreshold");
     }
 
+    /// Writes `inaccuracy_alt_sound_threshold` with network notification, returning access errors to the caller.
     pub fn try_set_inaccuracy_alt_sound_threshold(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_INACCURACY_ALT_SOUND_THRESHOLD;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_szUseRadioSubtitle`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_szUseRadioSubtitle` (`CUtlString`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_use_radio_subtitle` to handle errors.
     #[track_caller]
     pub fn use_radio_subtitle(&self) -> String {
         crate::schema::expect_access(self.try_use_radio_subtitle(), "CCSWeaponBaseVData::m_szUseRadioSubtitle")
     }
 
+    /// Reads `use_radio_subtitle`, returning an error for an invalid object or incompatible schema.
     pub fn try_use_radio_subtitle(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_USE_RADIO_SUBTITLE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `use_radio_subtitle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_use_radio_subtitle` to handle errors.
     #[track_caller]
     pub fn set_use_radio_subtitle(&self, value: &str) {
         crate::schema::expect_access(self.try_set_use_radio_subtitle(value), "CCSWeaponBaseVData::m_szUseRadioSubtitle");
     }
 
+    /// Writes `use_radio_subtitle` with network notification, returning access errors to the caller.
     pub fn try_set_use_radio_subtitle(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_USE_RADIO_SUBTITLE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_bUnzoomsAfterShot`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_bUnzoomsAfterShot` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_unzooms_after_shot` to handle errors.
     #[track_caller]
     pub fn unzooms_after_shot(&self) -> bool {
         crate::schema::expect_access(self.try_unzooms_after_shot(), "CCSWeaponBaseVData::m_bUnzoomsAfterShot")
     }
 
+    /// Reads `unzooms_after_shot`, returning an error for an invalid object or incompatible schema.
     pub fn try_unzooms_after_shot(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_UNZOOMS_AFTER_SHOT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `unzooms_after_shot` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_unzooms_after_shot` to handle errors.
     #[track_caller]
     pub fn set_unzooms_after_shot(&self, value: bool) {
         crate::schema::expect_access(self.try_set_unzooms_after_shot(value), "CCSWeaponBaseVData::m_bUnzoomsAfterShot");
     }
 
+    /// Writes `unzooms_after_shot` with network notification, returning access errors to the caller.
     pub fn try_set_unzooms_after_shot(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_UNZOOMS_AFTER_SHOT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_bHideViewModelWhenZoomed`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_bHideViewModelWhenZoomed` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hide_view_model_when_zoomed` to handle errors.
     #[track_caller]
     pub fn hide_view_model_when_zoomed(&self) -> bool {
         crate::schema::expect_access(self.try_hide_view_model_when_zoomed(), "CCSWeaponBaseVData::m_bHideViewModelWhenZoomed")
     }
 
+    /// Reads `hide_view_model_when_zoomed`, returning an error for an invalid object or incompatible schema.
     pub fn try_hide_view_model_when_zoomed(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HIDE_VIEW_MODEL_WHEN_ZOOMED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `hide_view_model_when_zoomed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hide_view_model_when_zoomed` to handle errors.
     #[track_caller]
     pub fn set_hide_view_model_when_zoomed(&self, value: bool) {
         crate::schema::expect_access(self.try_set_hide_view_model_when_zoomed(value), "CCSWeaponBaseVData::m_bHideViewModelWhenZoomed");
     }
 
+    /// Writes `hide_view_model_when_zoomed` with network notification, returning access errors to the caller.
     pub fn try_set_hide_view_model_when_zoomed(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HIDE_VIEW_MODEL_WHEN_ZOOMED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_nZoomLevels`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_nZoomLevels` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_zoom_levels` to handle errors.
     #[track_caller]
     pub fn zoom_levels(&self) -> i32 {
         crate::schema::expect_access(self.try_zoom_levels(), "CCSWeaponBaseVData::m_nZoomLevels")
     }
 
+    /// Reads `zoom_levels`, returning an error for an invalid object or incompatible schema.
     pub fn try_zoom_levels(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_ZOOM_LEVELS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `zoom_levels` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_zoom_levels` to handle errors.
     #[track_caller]
     pub fn set_zoom_levels(&self, value: i32) {
         crate::schema::expect_access(self.try_set_zoom_levels(value), "CCSWeaponBaseVData::m_nZoomLevels");
     }
 
+    /// Writes `zoom_levels` with network notification, returning access errors to the caller.
     pub fn try_set_zoom_levels(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_ZOOM_LEVELS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_nZoomFOV1`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_nZoomFOV1` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_zoom_fov1` to handle errors.
     #[track_caller]
     pub fn zoom_fov1(&self) -> i32 {
         crate::schema::expect_access(self.try_zoom_fov1(), "CCSWeaponBaseVData::m_nZoomFOV1")
     }
 
+    /// Reads `zoom_fov1`, returning an error for an invalid object or incompatible schema.
     pub fn try_zoom_fov1(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_ZOOM_FOV1;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `zoom_fov1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_zoom_fov1` to handle errors.
     #[track_caller]
     pub fn set_zoom_fov1(&self, value: i32) {
         crate::schema::expect_access(self.try_set_zoom_fov1(value), "CCSWeaponBaseVData::m_nZoomFOV1");
     }
 
+    /// Writes `zoom_fov1` with network notification, returning access errors to the caller.
     pub fn try_set_zoom_fov1(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_ZOOM_FOV1;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_nZoomFOV2`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_nZoomFOV2` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_zoom_fov2` to handle errors.
     #[track_caller]
     pub fn zoom_fov2(&self) -> i32 {
         crate::schema::expect_access(self.try_zoom_fov2(), "CCSWeaponBaseVData::m_nZoomFOV2")
     }
 
+    /// Reads `zoom_fov2`, returning an error for an invalid object or incompatible schema.
     pub fn try_zoom_fov2(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_ZOOM_FOV2;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `zoom_fov2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_zoom_fov2` to handle errors.
     #[track_caller]
     pub fn set_zoom_fov2(&self, value: i32) {
         crate::schema::expect_access(self.try_set_zoom_fov2(value), "CCSWeaponBaseVData::m_nZoomFOV2");
     }
 
+    /// Writes `zoom_fov2` with network notification, returning access errors to the caller.
     pub fn try_set_zoom_fov2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_ZOOM_FOV2;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_flZoomTime0`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flZoomTime0` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_zoom_time0` to handle errors.
     #[track_caller]
     pub fn zoom_time0(&self) -> f32 {
         crate::schema::expect_access(self.try_zoom_time0(), "CCSWeaponBaseVData::m_flZoomTime0")
     }
 
+    /// Reads `zoom_time0`, returning an error for an invalid object or incompatible schema.
     pub fn try_zoom_time0(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ZOOM_TIME0;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `zoom_time0` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_zoom_time0` to handle errors.
     #[track_caller]
     pub fn set_zoom_time0(&self, value: f32) {
         crate::schema::expect_access(self.try_set_zoom_time0(value), "CCSWeaponBaseVData::m_flZoomTime0");
     }
 
+    /// Writes `zoom_time0` with network notification, returning access errors to the caller.
     pub fn try_set_zoom_time0(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ZOOM_TIME0;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_flZoomTime1`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flZoomTime1` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_zoom_time1` to handle errors.
     #[track_caller]
     pub fn zoom_time1(&self) -> f32 {
         crate::schema::expect_access(self.try_zoom_time1(), "CCSWeaponBaseVData::m_flZoomTime1")
     }
 
+    /// Reads `zoom_time1`, returning an error for an invalid object or incompatible schema.
     pub fn try_zoom_time1(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ZOOM_TIME1;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `zoom_time1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_zoom_time1` to handle errors.
     #[track_caller]
     pub fn set_zoom_time1(&self, value: f32) {
         crate::schema::expect_access(self.try_set_zoom_time1(value), "CCSWeaponBaseVData::m_flZoomTime1");
     }
 
+    /// Writes `zoom_time1` with network notification, returning access errors to the caller.
     pub fn try_set_zoom_time1(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ZOOM_TIME1;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_flZoomTime2`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flZoomTime2` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_zoom_time2` to handle errors.
     #[track_caller]
     pub fn zoom_time2(&self) -> f32 {
         crate::schema::expect_access(self.try_zoom_time2(), "CCSWeaponBaseVData::m_flZoomTime2")
     }
 
+    /// Reads `zoom_time2`, returning an error for an invalid object or incompatible schema.
     pub fn try_zoom_time2(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ZOOM_TIME2;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `zoom_time2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_zoom_time2` to handle errors.
     #[track_caller]
     pub fn set_zoom_time2(&self, value: f32) {
         crate::schema::expect_access(self.try_set_zoom_time2(value), "CCSWeaponBaseVData::m_flZoomTime2");
     }
 
+    /// Writes `zoom_time2` with network notification, returning access errors to the caller.
     pub fn try_set_zoom_time2(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ZOOM_TIME2;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_flIronSightPullUpSpeed`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flIronSightPullUpSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_iron_sight_pull_up_speed` to handle errors.
     #[track_caller]
     pub fn iron_sight_pull_up_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_iron_sight_pull_up_speed(), "CCSWeaponBaseVData::m_flIronSightPullUpSpeed")
     }
 
+    /// Reads `iron_sight_pull_up_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_iron_sight_pull_up_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_IRON_SIGHT_PULL_UP_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `iron_sight_pull_up_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_iron_sight_pull_up_speed` to handle errors.
     #[track_caller]
     pub fn set_iron_sight_pull_up_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_iron_sight_pull_up_speed(value), "CCSWeaponBaseVData::m_flIronSightPullUpSpeed");
     }
 
+    /// Writes `iron_sight_pull_up_speed` with network notification, returning access errors to the caller.
     pub fn try_set_iron_sight_pull_up_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_IRON_SIGHT_PULL_UP_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_flIronSightPutDownSpeed`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flIronSightPutDownSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_iron_sight_put_down_speed` to handle errors.
     #[track_caller]
     pub fn iron_sight_put_down_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_iron_sight_put_down_speed(), "CCSWeaponBaseVData::m_flIronSightPutDownSpeed")
     }
 
+    /// Reads `iron_sight_put_down_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_iron_sight_put_down_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_IRON_SIGHT_PUT_DOWN_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `iron_sight_put_down_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_iron_sight_put_down_speed` to handle errors.
     #[track_caller]
     pub fn set_iron_sight_put_down_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_iron_sight_put_down_speed(value), "CCSWeaponBaseVData::m_flIronSightPutDownSpeed");
     }
 
+    /// Writes `iron_sight_put_down_speed` with network notification, returning access errors to the caller.
     pub fn try_set_iron_sight_put_down_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_IRON_SIGHT_PUT_DOWN_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_flIronSightFOV`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flIronSightFOV` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_iron_sight_fov` to handle errors.
     #[track_caller]
     pub fn iron_sight_fov(&self) -> f32 {
         crate::schema::expect_access(self.try_iron_sight_fov(), "CCSWeaponBaseVData::m_flIronSightFOV")
     }
 
+    /// Reads `iron_sight_fov`, returning an error for an invalid object or incompatible schema.
     pub fn try_iron_sight_fov(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_IRON_SIGHT_FOV;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `iron_sight_fov` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_iron_sight_fov` to handle errors.
     #[track_caller]
     pub fn set_iron_sight_fov(&self, value: f32) {
         crate::schema::expect_access(self.try_set_iron_sight_fov(value), "CCSWeaponBaseVData::m_flIronSightFOV");
     }
 
+    /// Writes `iron_sight_fov` with network notification, returning access errors to the caller.
     pub fn try_set_iron_sight_fov(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_IRON_SIGHT_FOV;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_flIronSightPivotForward`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flIronSightPivotForward` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_iron_sight_pivot_forward` to handle errors.
     #[track_caller]
     pub fn iron_sight_pivot_forward(&self) -> f32 {
         crate::schema::expect_access(self.try_iron_sight_pivot_forward(), "CCSWeaponBaseVData::m_flIronSightPivotForward")
     }
 
+    /// Reads `iron_sight_pivot_forward`, returning an error for an invalid object or incompatible schema.
     pub fn try_iron_sight_pivot_forward(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_IRON_SIGHT_PIVOT_FORWARD;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `iron_sight_pivot_forward` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_iron_sight_pivot_forward` to handle errors.
     #[track_caller]
     pub fn set_iron_sight_pivot_forward(&self, value: f32) {
         crate::schema::expect_access(self.try_set_iron_sight_pivot_forward(value), "CCSWeaponBaseVData::m_flIronSightPivotForward");
     }
 
+    /// Writes `iron_sight_pivot_forward` with network notification, returning access errors to the caller.
     pub fn try_set_iron_sight_pivot_forward(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_IRON_SIGHT_PIVOT_FORWARD;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_flIronSightLooseness`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flIronSightLooseness` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_iron_sight_looseness` to handle errors.
     #[track_caller]
     pub fn iron_sight_looseness(&self) -> f32 {
         crate::schema::expect_access(self.try_iron_sight_looseness(), "CCSWeaponBaseVData::m_flIronSightLooseness")
     }
 
+    /// Reads `iron_sight_looseness`, returning an error for an invalid object or incompatible schema.
     pub fn try_iron_sight_looseness(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_IRON_SIGHT_LOOSENESS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `iron_sight_looseness` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_iron_sight_looseness` to handle errors.
     #[track_caller]
     pub fn set_iron_sight_looseness(&self, value: f32) {
         crate::schema::expect_access(self.try_set_iron_sight_looseness(value), "CCSWeaponBaseVData::m_flIronSightLooseness");
     }
 
+    /// Writes `iron_sight_looseness` with network notification, returning access errors to the caller.
     pub fn try_set_iron_sight_looseness(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_IRON_SIGHT_LOOSENESS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_nDamage`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_nDamage` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damage` to handle errors.
     #[track_caller]
     pub fn damage(&self) -> i32 {
         crate::schema::expect_access(self.try_damage(), "CCSWeaponBaseVData::m_nDamage")
     }
 
+    /// Reads `damage`, returning an error for an invalid object or incompatible schema.
     pub fn try_damage(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DAMAGE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `damage` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damage` to handle errors.
     #[track_caller]
     pub fn set_damage(&self, value: i32) {
         crate::schema::expect_access(self.try_set_damage(value), "CCSWeaponBaseVData::m_nDamage");
     }
 
+    /// Writes `damage` with network notification, returning access errors to the caller.
     pub fn try_set_damage(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DAMAGE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_flHeadshotMultiplier`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flHeadshotMultiplier` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_headshot_multiplier` to handle errors.
     #[track_caller]
     pub fn headshot_multiplier(&self) -> f32 {
         crate::schema::expect_access(self.try_headshot_multiplier(), "CCSWeaponBaseVData::m_flHeadshotMultiplier")
     }
 
+    /// Reads `headshot_multiplier`, returning an error for an invalid object or incompatible schema.
     pub fn try_headshot_multiplier(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_HEADSHOT_MULTIPLIER;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `headshot_multiplier` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_headshot_multiplier` to handle errors.
     #[track_caller]
     pub fn set_headshot_multiplier(&self, value: f32) {
         crate::schema::expect_access(self.try_set_headshot_multiplier(value), "CCSWeaponBaseVData::m_flHeadshotMultiplier");
     }
 
+    /// Writes `headshot_multiplier` with network notification, returning access errors to the caller.
     pub fn try_set_headshot_multiplier(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_HEADSHOT_MULTIPLIER;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_flArmorRatio`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flArmorRatio` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_armor_ratio` to handle errors.
     #[track_caller]
     pub fn armor_ratio(&self) -> f32 {
         crate::schema::expect_access(self.try_armor_ratio(), "CCSWeaponBaseVData::m_flArmorRatio")
     }
 
+    /// Reads `armor_ratio`, returning an error for an invalid object or incompatible schema.
     pub fn try_armor_ratio(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ARMOR_RATIO;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `armor_ratio` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_armor_ratio` to handle errors.
     #[track_caller]
     pub fn set_armor_ratio(&self, value: f32) {
         crate::schema::expect_access(self.try_set_armor_ratio(value), "CCSWeaponBaseVData::m_flArmorRatio");
     }
 
+    /// Writes `armor_ratio` with network notification, returning access errors to the caller.
     pub fn try_set_armor_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ARMOR_RATIO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_flPenetration`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flPenetration` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_penetration` to handle errors.
     #[track_caller]
     pub fn penetration(&self) -> f32 {
         crate::schema::expect_access(self.try_penetration(), "CCSWeaponBaseVData::m_flPenetration")
     }
 
+    /// Reads `penetration`, returning an error for an invalid object or incompatible schema.
     pub fn try_penetration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PENETRATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `penetration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_penetration` to handle errors.
     #[track_caller]
     pub fn set_penetration(&self, value: f32) {
         crate::schema::expect_access(self.try_set_penetration(value), "CCSWeaponBaseVData::m_flPenetration");
     }
 
+    /// Writes `penetration` with network notification, returning access errors to the caller.
     pub fn try_set_penetration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PENETRATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_flRange`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flRange` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_range` to handle errors.
     #[track_caller]
     pub fn range(&self) -> f32 {
         crate::schema::expect_access(self.try_range(), "CCSWeaponBaseVData::m_flRange")
     }
 
+    /// Reads `range`, returning an error for an invalid object or incompatible schema.
     pub fn try_range(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RANGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `range` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_range` to handle errors.
     #[track_caller]
     pub fn set_range(&self, value: f32) {
         crate::schema::expect_access(self.try_set_range(value), "CCSWeaponBaseVData::m_flRange");
     }
 
+    /// Writes `range` with network notification, returning access errors to the caller.
     pub fn try_set_range(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RANGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_flRangeModifier`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flRangeModifier` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_range_modifier` to handle errors.
     #[track_caller]
     pub fn range_modifier(&self) -> f32 {
         crate::schema::expect_access(self.try_range_modifier(), "CCSWeaponBaseVData::m_flRangeModifier")
     }
 
+    /// Reads `range_modifier`, returning an error for an invalid object or incompatible schema.
     pub fn try_range_modifier(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RANGE_MODIFIER;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `range_modifier` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_range_modifier` to handle errors.
     #[track_caller]
     pub fn set_range_modifier(&self, value: f32) {
         crate::schema::expect_access(self.try_set_range_modifier(value), "CCSWeaponBaseVData::m_flRangeModifier");
     }
 
+    /// Writes `range_modifier` with network notification, returning access errors to the caller.
     pub fn try_set_range_modifier(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RANGE_MODIFIER;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_flFlinchVelocityModifierLarge`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flFlinchVelocityModifierLarge` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_flinch_velocity_modifier_large` to handle errors.
     #[track_caller]
     pub fn flinch_velocity_modifier_large(&self) -> f32 {
         crate::schema::expect_access(self.try_flinch_velocity_modifier_large(), "CCSWeaponBaseVData::m_flFlinchVelocityModifierLarge")
     }
 
+    /// Reads `flinch_velocity_modifier_large`, returning an error for an invalid object or incompatible schema.
     pub fn try_flinch_velocity_modifier_large(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FLINCH_VELOCITY_MODIFIER_LARGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `flinch_velocity_modifier_large` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_flinch_velocity_modifier_large` to handle errors.
     #[track_caller]
     pub fn set_flinch_velocity_modifier_large(&self, value: f32) {
         crate::schema::expect_access(self.try_set_flinch_velocity_modifier_large(value), "CCSWeaponBaseVData::m_flFlinchVelocityModifierLarge");
     }
 
+    /// Writes `flinch_velocity_modifier_large` with network notification, returning access errors to the caller.
     pub fn try_set_flinch_velocity_modifier_large(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FLINCH_VELOCITY_MODIFIER_LARGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_flFlinchVelocityModifierSmall`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flFlinchVelocityModifierSmall` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_flinch_velocity_modifier_small` to handle errors.
     #[track_caller]
     pub fn flinch_velocity_modifier_small(&self) -> f32 {
         crate::schema::expect_access(self.try_flinch_velocity_modifier_small(), "CCSWeaponBaseVData::m_flFlinchVelocityModifierSmall")
     }
 
+    /// Reads `flinch_velocity_modifier_small`, returning an error for an invalid object or incompatible schema.
     pub fn try_flinch_velocity_modifier_small(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FLINCH_VELOCITY_MODIFIER_SMALL;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `flinch_velocity_modifier_small` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_flinch_velocity_modifier_small` to handle errors.
     #[track_caller]
     pub fn set_flinch_velocity_modifier_small(&self, value: f32) {
         crate::schema::expect_access(self.try_set_flinch_velocity_modifier_small(value), "CCSWeaponBaseVData::m_flFlinchVelocityModifierSmall");
     }
 
+    /// Writes `flinch_velocity_modifier_small` with network notification, returning access errors to the caller.
     pub fn try_set_flinch_velocity_modifier_small(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FLINCH_VELOCITY_MODIFIER_SMALL;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_flRecoveryTimeCrouch`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flRecoveryTimeCrouch` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_recovery_time_crouch` to handle errors.
     #[track_caller]
     pub fn recovery_time_crouch(&self) -> f32 {
         crate::schema::expect_access(self.try_recovery_time_crouch(), "CCSWeaponBaseVData::m_flRecoveryTimeCrouch")
     }
 
+    /// Reads `recovery_time_crouch`, returning an error for an invalid object or incompatible schema.
     pub fn try_recovery_time_crouch(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RECOVERY_TIME_CROUCH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `recovery_time_crouch` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_recovery_time_crouch` to handle errors.
     #[track_caller]
     pub fn set_recovery_time_crouch(&self, value: f32) {
         crate::schema::expect_access(self.try_set_recovery_time_crouch(value), "CCSWeaponBaseVData::m_flRecoveryTimeCrouch");
     }
 
+    /// Writes `recovery_time_crouch` with network notification, returning access errors to the caller.
     pub fn try_set_recovery_time_crouch(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RECOVERY_TIME_CROUCH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_flRecoveryTimeStand`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flRecoveryTimeStand` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_recovery_time_stand` to handle errors.
     #[track_caller]
     pub fn recovery_time_stand(&self) -> f32 {
         crate::schema::expect_access(self.try_recovery_time_stand(), "CCSWeaponBaseVData::m_flRecoveryTimeStand")
     }
 
+    /// Reads `recovery_time_stand`, returning an error for an invalid object or incompatible schema.
     pub fn try_recovery_time_stand(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RECOVERY_TIME_STAND;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `recovery_time_stand` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_recovery_time_stand` to handle errors.
     #[track_caller]
     pub fn set_recovery_time_stand(&self, value: f32) {
         crate::schema::expect_access(self.try_set_recovery_time_stand(value), "CCSWeaponBaseVData::m_flRecoveryTimeStand");
     }
 
+    /// Writes `recovery_time_stand` with network notification, returning access errors to the caller.
     pub fn try_set_recovery_time_stand(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RECOVERY_TIME_STAND;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_flRecoveryTimeCrouchFinal`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flRecoveryTimeCrouchFinal` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_recovery_time_crouch_final` to handle errors.
     #[track_caller]
     pub fn recovery_time_crouch_final(&self) -> f32 {
         crate::schema::expect_access(self.try_recovery_time_crouch_final(), "CCSWeaponBaseVData::m_flRecoveryTimeCrouchFinal")
     }
 
+    /// Reads `recovery_time_crouch_final`, returning an error for an invalid object or incompatible schema.
     pub fn try_recovery_time_crouch_final(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RECOVERY_TIME_CROUCH_FINAL;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `recovery_time_crouch_final` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_recovery_time_crouch_final` to handle errors.
     #[track_caller]
     pub fn set_recovery_time_crouch_final(&self, value: f32) {
         crate::schema::expect_access(self.try_set_recovery_time_crouch_final(value), "CCSWeaponBaseVData::m_flRecoveryTimeCrouchFinal");
     }
 
+    /// Writes `recovery_time_crouch_final` with network notification, returning access errors to the caller.
     pub fn try_set_recovery_time_crouch_final(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RECOVERY_TIME_CROUCH_FINAL;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_flRecoveryTimeStandFinal`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flRecoveryTimeStandFinal` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_recovery_time_stand_final` to handle errors.
     #[track_caller]
     pub fn recovery_time_stand_final(&self) -> f32 {
         crate::schema::expect_access(self.try_recovery_time_stand_final(), "CCSWeaponBaseVData::m_flRecoveryTimeStandFinal")
     }
 
+    /// Reads `recovery_time_stand_final`, returning an error for an invalid object or incompatible schema.
     pub fn try_recovery_time_stand_final(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RECOVERY_TIME_STAND_FINAL;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `recovery_time_stand_final` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_recovery_time_stand_final` to handle errors.
     #[track_caller]
     pub fn set_recovery_time_stand_final(&self, value: f32) {
         crate::schema::expect_access(self.try_set_recovery_time_stand_final(value), "CCSWeaponBaseVData::m_flRecoveryTimeStandFinal");
     }
 
+    /// Writes `recovery_time_stand_final` with network notification, returning access errors to the caller.
     pub fn try_set_recovery_time_stand_final(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RECOVERY_TIME_STAND_FINAL;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_nRecoveryTransitionStartBullet`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_nRecoveryTransitionStartBullet` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_recovery_transition_start_bullet` to handle errors.
     #[track_caller]
     pub fn recovery_transition_start_bullet(&self) -> i32 {
         crate::schema::expect_access(self.try_recovery_transition_start_bullet(), "CCSWeaponBaseVData::m_nRecoveryTransitionStartBullet")
     }
 
+    /// Reads `recovery_transition_start_bullet`, returning an error for an invalid object or incompatible schema.
     pub fn try_recovery_transition_start_bullet(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_RECOVERY_TRANSITION_START_BULLET;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `recovery_transition_start_bullet` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_recovery_transition_start_bullet` to handle errors.
     #[track_caller]
     pub fn set_recovery_transition_start_bullet(&self, value: i32) {
         crate::schema::expect_access(self.try_set_recovery_transition_start_bullet(value), "CCSWeaponBaseVData::m_nRecoveryTransitionStartBullet");
     }
 
+    /// Writes `recovery_transition_start_bullet` with network notification, returning access errors to the caller.
     pub fn try_set_recovery_transition_start_bullet(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_RECOVERY_TRANSITION_START_BULLET;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_nRecoveryTransitionEndBullet`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_nRecoveryTransitionEndBullet` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_recovery_transition_end_bullet` to handle errors.
     #[track_caller]
     pub fn recovery_transition_end_bullet(&self) -> i32 {
         crate::schema::expect_access(self.try_recovery_transition_end_bullet(), "CCSWeaponBaseVData::m_nRecoveryTransitionEndBullet")
     }
 
+    /// Reads `recovery_transition_end_bullet`, returning an error for an invalid object or incompatible schema.
     pub fn try_recovery_transition_end_bullet(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_RECOVERY_TRANSITION_END_BULLET;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `recovery_transition_end_bullet` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_recovery_transition_end_bullet` to handle errors.
     #[track_caller]
     pub fn set_recovery_transition_end_bullet(&self, value: i32) {
         crate::schema::expect_access(self.try_set_recovery_transition_end_bullet(value), "CCSWeaponBaseVData::m_nRecoveryTransitionEndBullet");
     }
 
+    /// Writes `recovery_transition_end_bullet` with network notification, returning access errors to the caller.
     pub fn try_set_recovery_transition_end_bullet(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_RECOVERY_TRANSITION_END_BULLET;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_flThrowVelocity`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_flThrowVelocity` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_throw_velocity` to handle errors.
     #[track_caller]
     pub fn throw_velocity(&self) -> f32 {
         crate::schema::expect_access(self.try_throw_velocity(), "CCSWeaponBaseVData::m_flThrowVelocity")
     }
 
+    /// Reads `throw_velocity`, returning an error for an invalid object or incompatible schema.
     pub fn try_throw_velocity(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_THROW_VELOCITY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `throw_velocity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_throw_velocity` to handle errors.
     #[track_caller]
     pub fn set_throw_velocity(&self, value: f32) {
         crate::schema::expect_access(self.try_set_throw_velocity(value), "CCSWeaponBaseVData::m_flThrowVelocity");
     }
 
+    /// Writes `throw_velocity` with network notification, returning access errors to the caller.
     pub fn try_set_throw_velocity(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_THROW_VELOCITY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseVData::m_vSmokeColor`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_vSmokeColor` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_smoke_color` to handle errors.
     #[track_caller]
     pub fn smoke_color(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_smoke_color(), "CCSWeaponBaseVData::m_vSmokeColor")
     }
 
+    /// Reads `smoke_color`, returning an error for an invalid object or incompatible schema.
     pub fn try_smoke_color(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_SMOKE_COLOR;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `smoke_color` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_smoke_color` to handle errors.
     #[track_caller]
     pub fn set_smoke_color(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_smoke_color(value), "CCSWeaponBaseVData::m_vSmokeColor");
     }
 
+    /// Writes `smoke_color` with network notification, returning access errors to the caller.
     pub fn try_set_smoke_color(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_SMOKE_COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSWeaponBaseVData::m_szAnimClass`.
+    /// Accesses engine field `CCSWeaponBaseVData::m_szAnimClass` (`CGlobalSymbol`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_anim_class` to handle errors.
     #[track_caller]
     pub fn anim_class(&self) -> String {
         crate::schema::expect_access(self.try_anim_class(), "CCSWeaponBaseVData::m_szAnimClass")
     }
 
+    /// Reads `anim_class`, returning an error for an invalid object or incompatible schema.
     pub fn try_anim_class(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_ANIM_CLASS;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `anim_class` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_anim_class` to handle errors.
     #[track_caller]
     pub fn set_anim_class(&self, value: &str) {
         crate::schema::expect_access(self.try_set_anim_class(value), "CCSWeaponBaseVData::m_szAnimClass");
     }
 
+    /// Writes `anim_class` with network notification, returning access errors to the caller.
     pub fn try_set_anim_class(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_ANIM_CLASS;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
+    /// Views the same checked path as its `CBasePlayerWeaponVData` base class.
     pub fn parent(&self) -> super::CBasePlayerWeaponVData {
         self.0.clone()
     }

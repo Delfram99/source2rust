@@ -2,6 +2,48 @@
 use super::super::classes::CRopeKeyframe as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CRopeKeyframe`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseModelEntity`](crate::schema::wrappers::CBaseModelEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CRopeKeyframe)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_RopeFlags` | `uint16` | [`rope_flags()`](Self::rope_flags) → `u16` | [`set_rope_flags()`](Self::set_rope_flags) |
+/// | `m_iNextLinkName` | `CUtlSymbolLarge` | [`next_link_name()`](Self::next_link_name) → `String` | [`set_next_link_name()`](Self::set_next_link_name) |
+/// | `m_Slack` | `int16` | [`slack()`](Self::slack) → `i16` | [`set_slack()`](Self::set_slack) |
+/// | `m_Width` | `float32` | [`width()`](Self::width) → `f32` | [`set_width()`](Self::set_width) |
+/// | `m_TextureScale` | `float32` | [`texture_scale()`](Self::texture_scale) → `f32` | [`set_texture_scale()`](Self::set_texture_scale) |
+/// | `m_nSegments` | `uint8` | [`segments()`](Self::segments) → `u8` | [`set_segments()`](Self::set_segments) |
+/// | `m_bConstrainBetweenEndpoints` | `bool` | [`constrain_between_endpoints()`](Self::constrain_between_endpoints) → `bool` | [`set_constrain_between_endpoints()`](Self::set_constrain_between_endpoints) |
+/// | `m_strRopeMaterialModel` | `CUtlSymbolLarge` | [`rope_material_model()`](Self::rope_material_model) → `String` | [`set_rope_material_model()`](Self::set_rope_material_model) |
+/// | `m_iRopeMaterialModelIndex` | `CStrongHandle< InfoForResourceTypeIMaterial2 >` | [`rope_material_model_index()`](Self::rope_material_model_index) → `ResourceHandle` | Read only |
+/// | `m_Subdiv` | `uint8` | [`subdiv()`](Self::subdiv) → `u8` | [`set_subdiv()`](Self::set_subdiv) |
+/// | `m_nChangeCount` | `uint8` | [`change_count()`](Self::change_count) → `u8` | [`set_change_count()`](Self::set_change_count) |
+/// | `m_RopeLength` | `int16` | [`rope_length()`](Self::rope_length) → `i16` | [`set_rope_length()`](Self::set_rope_length) |
+/// | `m_fLockedPoints` | `uint8` | [`locked_points()`](Self::locked_points) → `u8` | [`set_locked_points()`](Self::set_locked_points) |
+/// | `m_bCreatedFromMapFile` | `bool` | [`created_from_map_file()`](Self::created_from_map_file) → `bool` | [`set_created_from_map_file()`](Self::set_created_from_map_file) |
+/// | `m_flScrollSpeed` | `float32` | [`scroll_speed()`](Self::scroll_speed) → `f32` | [`set_scroll_speed()`](Self::set_scroll_speed) |
+/// | `m_bStartPointValid` | `bool` | [`start_point_valid()`](Self::start_point_valid) → `bool` | [`set_start_point_valid()`](Self::set_start_point_valid) |
+/// | `m_bEndPointValid` | `bool` | [`end_point_valid()`](Self::end_point_valid) → `bool` | [`set_end_point_valid()`](Self::set_end_point_valid) |
+/// | `m_hStartPoint` | `CHandle< CBaseEntity >` | [`start_point()`](Self::start_point) → `wrappers::CBaseEntity` | [`set_start_point(i32)`](Self::set_start_point) (full handle) |
+/// | `m_hEndPoint` | `CHandle< CBaseEntity >` | [`end_point()`](Self::end_point) → `wrappers::CBaseEntity` | [`set_end_point(i32)`](Self::set_end_point) (full handle) |
+/// | `m_iStartAttachment` | `int8` | [`start_attachment()`](Self::start_attachment) → `i8` | [`set_start_attachment()`](Self::set_start_attachment) |
+/// | `m_iEndAttachment` | `int8` | [`end_attachment()`](Self::end_attachment) → `i8` | [`set_end_attachment()`](Self::set_end_attachment) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CRopeKeyframe(pub(crate) super::CBaseModelEntity);
 
@@ -15,444 +57,586 @@ impl CRopeKeyframe {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CRopeKeyframe")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CRopeKeyframe::m_RopeFlags`.
+    /// Accesses engine field `CRopeKeyframe::m_RopeFlags` (`uint16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_rope_flags` to handle errors.
     #[track_caller]
     pub fn rope_flags(&self) -> u16 {
         crate::schema::expect_access(self.try_rope_flags(), "CRopeKeyframe::m_RopeFlags")
     }
 
+    /// Reads `rope_flags`, returning an error for an invalid object or incompatible schema.
     pub fn try_rope_flags(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::ROPE_FLAGS;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `rope_flags` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_rope_flags` to handle errors.
     #[track_caller]
     pub fn set_rope_flags(&self, value: u16) {
         crate::schema::expect_access(self.try_set_rope_flags(value), "CRopeKeyframe::m_RopeFlags");
     }
 
+    /// Writes `rope_flags` with network notification, returning access errors to the caller.
     pub fn try_set_rope_flags(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::ROPE_FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CRopeKeyframe::m_iNextLinkName`.
+    /// Accesses engine field `CRopeKeyframe::m_iNextLinkName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_next_link_name` to handle errors.
     #[track_caller]
     pub fn next_link_name(&self) -> String {
         crate::schema::expect_access(self.try_next_link_name(), "CRopeKeyframe::m_iNextLinkName")
     }
 
+    /// Reads `next_link_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_next_link_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::I_NEXT_LINK_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `next_link_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_next_link_name` to handle errors.
     #[track_caller]
     pub fn set_next_link_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_next_link_name(value), "CRopeKeyframe::m_iNextLinkName");
     }
 
+    /// Writes `next_link_name` with network notification, returning access errors to the caller.
     pub fn try_set_next_link_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::I_NEXT_LINK_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CRopeKeyframe::m_Slack`.
+    /// Accesses engine field `CRopeKeyframe::m_Slack` (`int16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_slack` to handle errors.
     #[track_caller]
     pub fn slack(&self) -> i16 {
         crate::schema::expect_access(self.try_slack(), "CRopeKeyframe::m_Slack")
     }
 
+    /// Reads `slack`, returning an error for an invalid object or incompatible schema.
     pub fn try_slack(&self) -> Result<i16, crate::ApiError> {
         let field = &fields::SLACK;
         <i16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `slack` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_slack` to handle errors.
     #[track_caller]
     pub fn set_slack(&self, value: i16) {
         crate::schema::expect_access(self.try_set_slack(value), "CRopeKeyframe::m_Slack");
     }
 
+    /// Writes `slack` with network notification, returning access errors to the caller.
     pub fn try_set_slack(&self, value: i16) -> Result<(), crate::ApiError> {
         let field = &fields::SLACK;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CRopeKeyframe::m_Width`.
+    /// Accesses engine field `CRopeKeyframe::m_Width` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_width` to handle errors.
     #[track_caller]
     pub fn width(&self) -> f32 {
         crate::schema::expect_access(self.try_width(), "CRopeKeyframe::m_Width")
     }
 
+    /// Reads `width`, returning an error for an invalid object or incompatible schema.
     pub fn try_width(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::WIDTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `width` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_width` to handle errors.
     #[track_caller]
     pub fn set_width(&self, value: f32) {
         crate::schema::expect_access(self.try_set_width(value), "CRopeKeyframe::m_Width");
     }
 
+    /// Writes `width` with network notification, returning access errors to the caller.
     pub fn try_set_width(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::WIDTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CRopeKeyframe::m_TextureScale`.
+    /// Accesses engine field `CRopeKeyframe::m_TextureScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_texture_scale` to handle errors.
     #[track_caller]
     pub fn texture_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_texture_scale(), "CRopeKeyframe::m_TextureScale")
     }
 
+    /// Reads `texture_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_texture_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::TEXTURE_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `texture_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_texture_scale` to handle errors.
     #[track_caller]
     pub fn set_texture_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_texture_scale(value), "CRopeKeyframe::m_TextureScale");
     }
 
+    /// Writes `texture_scale` with network notification, returning access errors to the caller.
     pub fn try_set_texture_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::TEXTURE_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CRopeKeyframe::m_nSegments`.
+    /// Accesses engine field `CRopeKeyframe::m_nSegments` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_segments` to handle errors.
     #[track_caller]
     pub fn segments(&self) -> u8 {
         crate::schema::expect_access(self.try_segments(), "CRopeKeyframe::m_nSegments")
     }
 
+    /// Reads `segments`, returning an error for an invalid object or incompatible schema.
     pub fn try_segments(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_SEGMENTS;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `segments` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_segments` to handle errors.
     #[track_caller]
     pub fn set_segments(&self, value: u8) {
         crate::schema::expect_access(self.try_set_segments(value), "CRopeKeyframe::m_nSegments");
     }
 
+    /// Writes `segments` with network notification, returning access errors to the caller.
     pub fn try_set_segments(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_SEGMENTS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CRopeKeyframe::m_bConstrainBetweenEndpoints`.
+    /// Accesses engine field `CRopeKeyframe::m_bConstrainBetweenEndpoints` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_constrain_between_endpoints` to handle errors.
     #[track_caller]
     pub fn constrain_between_endpoints(&self) -> bool {
         crate::schema::expect_access(self.try_constrain_between_endpoints(), "CRopeKeyframe::m_bConstrainBetweenEndpoints")
     }
 
+    /// Reads `constrain_between_endpoints`, returning an error for an invalid object or incompatible schema.
     pub fn try_constrain_between_endpoints(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CONSTRAIN_BETWEEN_ENDPOINTS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `constrain_between_endpoints` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_constrain_between_endpoints` to handle errors.
     #[track_caller]
     pub fn set_constrain_between_endpoints(&self, value: bool) {
         crate::schema::expect_access(self.try_set_constrain_between_endpoints(value), "CRopeKeyframe::m_bConstrainBetweenEndpoints");
     }
 
+    /// Writes `constrain_between_endpoints` with network notification, returning access errors to the caller.
     pub fn try_set_constrain_between_endpoints(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CONSTRAIN_BETWEEN_ENDPOINTS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CRopeKeyframe::m_strRopeMaterialModel`.
+    /// Accesses engine field `CRopeKeyframe::m_strRopeMaterialModel` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_rope_material_model` to handle errors.
     #[track_caller]
     pub fn rope_material_model(&self) -> String {
         crate::schema::expect_access(self.try_rope_material_model(), "CRopeKeyframe::m_strRopeMaterialModel")
     }
 
+    /// Reads `rope_material_model`, returning an error for an invalid object or incompatible schema.
     pub fn try_rope_material_model(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_ROPE_MATERIAL_MODEL;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `rope_material_model` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_rope_material_model` to handle errors.
     #[track_caller]
     pub fn set_rope_material_model(&self, value: &str) {
         crate::schema::expect_access(self.try_set_rope_material_model(value), "CRopeKeyframe::m_strRopeMaterialModel");
     }
 
+    /// Writes `rope_material_model` with network notification, returning access errors to the caller.
     pub fn try_set_rope_material_model(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_ROPE_MATERIAL_MODEL;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CRopeKeyframe::m_iRopeMaterialModelIndex`.
+    /// Accesses engine field `CRopeKeyframe::m_iRopeMaterialModelIndex` (`CStrongHandle< InfoForResourceTypeIMaterial2 >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_rope_material_model_index` to handle errors.
     #[track_caller]
     pub fn rope_material_model_index(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_rope_material_model_index(), "CRopeKeyframe::m_iRopeMaterialModelIndex")
     }
 
+    /// Reads `rope_material_model_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_rope_material_model_index(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::I_ROPE_MATERIAL_MODEL_INDEX;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CRopeKeyframe::m_Subdiv`.
+    /// Accesses engine field `CRopeKeyframe::m_Subdiv` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_subdiv` to handle errors.
     #[track_caller]
     pub fn subdiv(&self) -> u8 {
         crate::schema::expect_access(self.try_subdiv(), "CRopeKeyframe::m_Subdiv")
     }
 
+    /// Reads `subdiv`, returning an error for an invalid object or incompatible schema.
     pub fn try_subdiv(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::SUBDIV;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `subdiv` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_subdiv` to handle errors.
     #[track_caller]
     pub fn set_subdiv(&self, value: u8) {
         crate::schema::expect_access(self.try_set_subdiv(value), "CRopeKeyframe::m_Subdiv");
     }
 
+    /// Writes `subdiv` with network notification, returning access errors to the caller.
     pub fn try_set_subdiv(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::SUBDIV;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CRopeKeyframe::m_nChangeCount`.
+    /// Accesses engine field `CRopeKeyframe::m_nChangeCount` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_change_count` to handle errors.
     #[track_caller]
     pub fn change_count(&self) -> u8 {
         crate::schema::expect_access(self.try_change_count(), "CRopeKeyframe::m_nChangeCount")
     }
 
+    /// Reads `change_count`, returning an error for an invalid object or incompatible schema.
     pub fn try_change_count(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_CHANGE_COUNT;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `change_count` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_change_count` to handle errors.
     #[track_caller]
     pub fn set_change_count(&self, value: u8) {
         crate::schema::expect_access(self.try_set_change_count(value), "CRopeKeyframe::m_nChangeCount");
     }
 
+    /// Writes `change_count` with network notification, returning access errors to the caller.
     pub fn try_set_change_count(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_CHANGE_COUNT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CRopeKeyframe::m_RopeLength`.
+    /// Accesses engine field `CRopeKeyframe::m_RopeLength` (`int16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_rope_length` to handle errors.
     #[track_caller]
     pub fn rope_length(&self) -> i16 {
         crate::schema::expect_access(self.try_rope_length(), "CRopeKeyframe::m_RopeLength")
     }
 
+    /// Reads `rope_length`, returning an error for an invalid object or incompatible schema.
     pub fn try_rope_length(&self) -> Result<i16, crate::ApiError> {
         let field = &fields::ROPE_LENGTH;
         <i16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `rope_length` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_rope_length` to handle errors.
     #[track_caller]
     pub fn set_rope_length(&self, value: i16) {
         crate::schema::expect_access(self.try_set_rope_length(value), "CRopeKeyframe::m_RopeLength");
     }
 
+    /// Writes `rope_length` with network notification, returning access errors to the caller.
     pub fn try_set_rope_length(&self, value: i16) -> Result<(), crate::ApiError> {
         let field = &fields::ROPE_LENGTH;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CRopeKeyframe::m_fLockedPoints`.
+    /// Accesses engine field `CRopeKeyframe::m_fLockedPoints` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_locked_points` to handle errors.
     #[track_caller]
     pub fn locked_points(&self) -> u8 {
         crate::schema::expect_access(self.try_locked_points(), "CRopeKeyframe::m_fLockedPoints")
     }
 
+    /// Reads `locked_points`, returning an error for an invalid object or incompatible schema.
     pub fn try_locked_points(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::F_LOCKED_POINTS;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `locked_points` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_locked_points` to handle errors.
     #[track_caller]
     pub fn set_locked_points(&self, value: u8) {
         crate::schema::expect_access(self.try_set_locked_points(value), "CRopeKeyframe::m_fLockedPoints");
     }
 
+    /// Writes `locked_points` with network notification, returning access errors to the caller.
     pub fn try_set_locked_points(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::F_LOCKED_POINTS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CRopeKeyframe::m_bCreatedFromMapFile`.
+    /// Accesses engine field `CRopeKeyframe::m_bCreatedFromMapFile` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_created_from_map_file` to handle errors.
     #[track_caller]
     pub fn created_from_map_file(&self) -> bool {
         crate::schema::expect_access(self.try_created_from_map_file(), "CRopeKeyframe::m_bCreatedFromMapFile")
     }
 
+    /// Reads `created_from_map_file`, returning an error for an invalid object or incompatible schema.
     pub fn try_created_from_map_file(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CREATED_FROM_MAP_FILE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `created_from_map_file` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_created_from_map_file` to handle errors.
     #[track_caller]
     pub fn set_created_from_map_file(&self, value: bool) {
         crate::schema::expect_access(self.try_set_created_from_map_file(value), "CRopeKeyframe::m_bCreatedFromMapFile");
     }
 
+    /// Writes `created_from_map_file` with network notification, returning access errors to the caller.
     pub fn try_set_created_from_map_file(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CREATED_FROM_MAP_FILE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CRopeKeyframe::m_flScrollSpeed`.
+    /// Accesses engine field `CRopeKeyframe::m_flScrollSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_scroll_speed` to handle errors.
     #[track_caller]
     pub fn scroll_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_scroll_speed(), "CRopeKeyframe::m_flScrollSpeed")
     }
 
+    /// Reads `scroll_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_scroll_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SCROLL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `scroll_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_scroll_speed` to handle errors.
     #[track_caller]
     pub fn set_scroll_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_scroll_speed(value), "CRopeKeyframe::m_flScrollSpeed");
     }
 
+    /// Writes `scroll_speed` with network notification, returning access errors to the caller.
     pub fn try_set_scroll_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SCROLL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CRopeKeyframe::m_bStartPointValid`.
+    /// Accesses engine field `CRopeKeyframe::m_bStartPointValid` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_point_valid` to handle errors.
     #[track_caller]
     pub fn start_point_valid(&self) -> bool {
         crate::schema::expect_access(self.try_start_point_valid(), "CRopeKeyframe::m_bStartPointValid")
     }
 
+    /// Reads `start_point_valid`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_point_valid(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_POINT_VALID;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `start_point_valid` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_point_valid` to handle errors.
     #[track_caller]
     pub fn set_start_point_valid(&self, value: bool) {
         crate::schema::expect_access(self.try_set_start_point_valid(value), "CRopeKeyframe::m_bStartPointValid");
     }
 
+    /// Writes `start_point_valid` with network notification, returning access errors to the caller.
     pub fn try_set_start_point_valid(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_POINT_VALID;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CRopeKeyframe::m_bEndPointValid`.
+    /// Accesses engine field `CRopeKeyframe::m_bEndPointValid` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_end_point_valid` to handle errors.
     #[track_caller]
     pub fn end_point_valid(&self) -> bool {
         crate::schema::expect_access(self.try_end_point_valid(), "CRopeKeyframe::m_bEndPointValid")
     }
 
+    /// Reads `end_point_valid`, returning an error for an invalid object or incompatible schema.
     pub fn try_end_point_valid(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_END_POINT_VALID;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `end_point_valid` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_end_point_valid` to handle errors.
     #[track_caller]
     pub fn set_end_point_valid(&self, value: bool) {
         crate::schema::expect_access(self.try_set_end_point_valid(value), "CRopeKeyframe::m_bEndPointValid");
     }
 
+    /// Writes `end_point_valid` with network notification, returning access errors to the caller.
     pub fn try_set_end_point_valid(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_END_POINT_VALID;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CRopeKeyframe::m_hStartPoint`.
+    /// Accesses engine field `CRopeKeyframe::m_hStartPoint` (`CHandle< CBaseEntity >`).
     pub fn start_point(&self) -> super::CBaseEntity {
         let field = &fields::H_START_POINT;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `start_point` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_point` to handle errors.
     #[track_caller]
     pub fn set_start_point(&self, value: i32) {
         crate::schema::expect_access(self.try_set_start_point(value), "CRopeKeyframe::m_hStartPoint");
     }
 
+    /// Writes `start_point` with network notification, returning access errors to the caller.
     pub fn try_set_start_point(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_START_POINT;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CRopeKeyframe::m_hEndPoint`.
+    /// Accesses engine field `CRopeKeyframe::m_hEndPoint` (`CHandle< CBaseEntity >`).
     pub fn end_point(&self) -> super::CBaseEntity {
         let field = &fields::H_END_POINT;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `end_point` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_end_point` to handle errors.
     #[track_caller]
     pub fn set_end_point(&self, value: i32) {
         crate::schema::expect_access(self.try_set_end_point(value), "CRopeKeyframe::m_hEndPoint");
     }
 
+    /// Writes `end_point` with network notification, returning access errors to the caller.
     pub fn try_set_end_point(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_END_POINT;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CRopeKeyframe::m_iStartAttachment`.
+    /// Accesses engine field `CRopeKeyframe::m_iStartAttachment` (`int8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_attachment` to handle errors.
     #[track_caller]
     pub fn start_attachment(&self) -> i8 {
         crate::schema::expect_access(self.try_start_attachment(), "CRopeKeyframe::m_iStartAttachment")
     }
 
+    /// Reads `start_attachment`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_attachment(&self) -> Result<i8, crate::ApiError> {
         let field = &fields::I_START_ATTACHMENT;
         <i8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `start_attachment` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_attachment` to handle errors.
     #[track_caller]
     pub fn set_start_attachment(&self, value: i8) {
         crate::schema::expect_access(self.try_set_start_attachment(value), "CRopeKeyframe::m_iStartAttachment");
     }
 
+    /// Writes `start_attachment` with network notification, returning access errors to the caller.
     pub fn try_set_start_attachment(&self, value: i8) -> Result<(), crate::ApiError> {
         let field = &fields::I_START_ATTACHMENT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CRopeKeyframe::m_iEndAttachment`.
+    /// Accesses engine field `CRopeKeyframe::m_iEndAttachment` (`int8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_end_attachment` to handle errors.
     #[track_caller]
     pub fn end_attachment(&self) -> i8 {
         crate::schema::expect_access(self.try_end_attachment(), "CRopeKeyframe::m_iEndAttachment")
     }
 
+    /// Reads `end_attachment`, returning an error for an invalid object or incompatible schema.
     pub fn try_end_attachment(&self) -> Result<i8, crate::ApiError> {
         let field = &fields::I_END_ATTACHMENT;
         <i8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `end_attachment` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_end_attachment` to handle errors.
     #[track_caller]
     pub fn set_end_attachment(&self, value: i8) {
         crate::schema::expect_access(self.try_set_end_attachment(value), "CRopeKeyframe::m_iEndAttachment");
     }
 
+    /// Writes `end_attachment` with network notification, returning access errors to the caller.
     pub fn try_set_end_attachment(&self, value: i8) -> Result<(), crate::ApiError> {
         let field = &fields::I_END_ATTACHMENT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseModelEntity` base class.
     pub fn parent(&self) -> super::CBaseModelEntity {
         self.0.clone()
     }

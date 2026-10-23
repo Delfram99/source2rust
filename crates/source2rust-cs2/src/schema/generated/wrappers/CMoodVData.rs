@@ -2,6 +2,24 @@
 use super::super::classes::CMoodVData as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CMoodVData`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CMoodVData)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nMoodType` | `MoodType_t` | [`mood_type()`](Self::mood_type) → `enums::MoodType_t` | [`set_mood_type()`](Self::set_mood_type) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CMoodVData(pub(crate) SchemaObject);
 
@@ -15,34 +33,44 @@ impl CMoodVData {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CMoodVData")
     }
 
-    /// `CMoodVData::m_nMoodType`.
+    /// Accesses engine field `CMoodVData::m_nMoodType` (`MoodType_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_mood_type` to handle errors.
     #[track_caller]
     pub fn mood_type(&self) -> crate::schema::enums::MoodType_t {
         crate::schema::expect_access(self.try_mood_type(), "CMoodVData::m_nMoodType")
     }
 
+    /// Reads `mood_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_mood_type(&self) -> Result<crate::schema::enums::MoodType_t, crate::ApiError> {
         let field = &fields::N_MOOD_TYPE;
         <crate::schema::enums::MoodType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `mood_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_mood_type` to handle errors.
     #[track_caller]
     pub fn set_mood_type(&self, value: crate::schema::enums::MoodType_t) {
         crate::schema::expect_access(self.try_set_mood_type(value), "CMoodVData::m_nMoodType");
     }
 
+    /// Writes `mood_type` with network notification, returning access errors to the caller.
     pub fn try_set_mood_type(&self, value: crate::schema::enums::MoodType_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_MOOD_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))

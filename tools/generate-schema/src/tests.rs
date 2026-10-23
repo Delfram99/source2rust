@@ -26,6 +26,7 @@ fn generated_accessors_keep_field_types_inheritance_and_unique_names() {
     assert!(files["classes/CBaseEntity.rs"].contains("c\"CBaseEntity\", c\"m_iHealth\""));
     assert!(files["wrappers/Pawn.rs"].contains("type Target = super::CBaseEntity;"));
     assert!(files["wrappers/Pawn.rs"].contains("fn c_body_component(&self) -> super::Body"));
+    assert!(files["wrappers/Pawn.rs"].contains("`Pawn::m_CBodyComponent` (`Body*`)"));
     assert!(files["wrappers/Controller.rs"].contains("self.object().entity("));
     assert!(files["wrappers/Body.rs"].contains("self.object().follow("));
     assert!(!files.values().any(|file| file.contains("unsafe {")));
@@ -54,8 +55,42 @@ fn generates_nested_collections_strings_math_and_open_enum_values() {
     assert!(!wrapper.contains("fn try_set_resource("));
     assert!(wrapper.contains("SchemaArray<crate::schema::SchemaVector<crate::schema::enums::Flags>>"));
     assert!(wrapper.contains("fn set_transform(&self, value: crate::schema::Transform)"));
-    assert!(files["enums/Flags.rs"].contains("pub struct Flags(pub u64)"));
+    let enum_code: String = files["enums/Flags.rs"]
+        .lines()
+        .filter(|line| !line.trim_start().starts_with("///"))
+        .flat_map(|line| line.chars().filter(|ch| !ch.is_whitespace()))
+        .collect();
+    assert!(enum_code.contains("pubstructFlags(pubu64)"));
     assert!(files["enums/Flags.rs"].contains("pub const Alias: Self = Self(-1i64 as u64)"));
+}
+
+#[test]
+fn schema_reference_links_real_accessors_and_preserves_raw_enum_values() {
+    let schema = schema(&[
+        "class CEntityInstance\n{\n};",
+        "class Base : public CEntityInstance\n{\nint32 m_iHealth;\nint32 m_health;\n};",
+        "class Child : public Base\n{\nchar* m_Text;\nCHandle< Base > m_hTarget;\nBase* m_pOwner;\nUnsupported m_data;\n};",
+        "enum State::Flags : uint8\n{\nAll = -1,\nAlias = 255,\n};",
+        "enum Empty : uint32\n{\n};",
+    ]);
+    let files = emit::generate(&schema).unwrap();
+    let child = &files["wrappers/Child.rs"];
+    assert!(child.contains("Inherits from [`Base`](crate::schema::wrappers::Base)"));
+    assert!(child.contains("| `m_Text` | `char*` | [`text()`](Self::text) → `String` | Read only |"));
+    assert!(child.contains("[`target()`](Self::target) → `wrappers::Base`"));
+    assert!(child.contains("[`set_target(i32)`](Self::set_target) (full handle)"));
+    assert!(child.contains("| `m_pOwner` | `Base*` | [`owner()`](Self::owner)"));
+    assert!(child.contains("| `m_data` | `Unsupported` | Metadata only; no typed accessor | None |"));
+    assert!(!child.contains("Self::data"));
+    assert!(files["wrappers/Base.rs"].contains("[`health_2()`](Self::health_2)"));
+    assert!(files["wrappers/CEntityInstance.rs"].contains("No declared fields are exposed"));
+    assert!(files["classes/Child.rs"].contains("crate::schema::wrappers::Child"));
+    let flags = &files["enums/StateFlags.rs"];
+    assert!(flags.contains("[`All`](Self::All) | `0xFF`"));
+    assert!(flags.contains("[`Alias`](Self::Alias) | `0xFF`"));
+    assert!(files["enums/Empty.rs"].contains("This schema revision declares no named values"));
+    assert!(files["enum_types.rs"].contains("#[doc(inline)]\npub use super::enums::StateFlags::StateFlags;"));
+    assert!(files["mod.rs"].contains("**3 classes**, **6 declared fields** and **2 enum types**"));
 }
 
 #[test]

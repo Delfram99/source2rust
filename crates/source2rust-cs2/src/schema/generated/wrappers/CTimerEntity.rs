@@ -2,6 +2,40 @@
 use super::super::classes::CTimerEntity as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CTimerEntity`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CTimerEntity)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_OnTimer` | `CEntityIOOutput` | [`on_timer()`](Self::on_timer) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnTimerHigh` | `CEntityIOOutput` | [`on_timer_high()`](Self::on_timer_high) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnTimerLow` | `CEntityIOOutput` | [`on_timer_low()`](Self::on_timer_low) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_iDisabled` | `int32` | [`disabled()`](Self::disabled) → `i32` | [`set_disabled()`](Self::set_disabled) |
+/// | `m_flInitialDelay` | `float32` | [`initial_delay()`](Self::initial_delay) → `f32` | [`set_initial_delay()`](Self::set_initial_delay) |
+/// | `m_flRefireTime` | `float32` | [`refire_time()`](Self::refire_time) → `f32` | [`set_refire_time()`](Self::set_refire_time) |
+/// | `m_bUpDownState` | `bool` | [`up_down_state()`](Self::up_down_state) → `bool` | [`set_up_down_state()`](Self::set_up_down_state) |
+/// | `m_iUseRandomTime` | `int32` | [`use_random_time()`](Self::use_random_time) → `i32` | [`set_use_random_time()`](Self::set_use_random_time) |
+/// | `m_bPauseAfterFiring` | `bool` | [`pause_after_firing()`](Self::pause_after_firing) → `bool` | [`set_pause_after_firing()`](Self::set_pause_after_firing) |
+/// | `m_flLowerRandomBound` | `float32` | [`lower_random_bound()`](Self::lower_random_bound) → `f32` | [`set_lower_random_bound()`](Self::set_lower_random_bound) |
+/// | `m_flUpperRandomBound` | `float32` | [`upper_random_bound()`](Self::upper_random_bound) → `f32` | [`set_upper_random_bound()`](Self::set_upper_random_bound) |
+/// | `m_flRemainingTime` | `float32` | [`remaining_time()`](Self::remaining_time) → `f32` | [`set_remaining_time()`](Self::set_remaining_time) |
+/// | `m_bPaused` | `bool` | [`paused()`](Self::paused) → `bool` | [`set_paused()`](Self::set_paused) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CTimerEntity(pub(crate) super::CLogicalEntity);
 
@@ -15,251 +49,326 @@ impl CTimerEntity {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CTimerEntity")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CTimerEntity::m_OnTimer`.
+    /// Accesses engine field `CTimerEntity::m_OnTimer` (`CEntityIOOutput`).
     pub fn on_timer(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_TIMER;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CTimerEntity::m_OnTimerHigh`.
+    /// Accesses engine field `CTimerEntity::m_OnTimerHigh` (`CEntityIOOutput`).
     pub fn on_timer_high(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_TIMER_HIGH;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CTimerEntity::m_OnTimerLow`.
+    /// Accesses engine field `CTimerEntity::m_OnTimerLow` (`CEntityIOOutput`).
     pub fn on_timer_low(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_TIMER_LOW;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CTimerEntity::m_iDisabled`.
+    /// Accesses engine field `CTimerEntity::m_iDisabled` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disabled` to handle errors.
     #[track_caller]
     pub fn disabled(&self) -> i32 {
         crate::schema::expect_access(self.try_disabled(), "CTimerEntity::m_iDisabled")
     }
 
+    /// Reads `disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_disabled(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_DISABLED;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disabled` to handle errors.
     #[track_caller]
     pub fn set_disabled(&self, value: i32) {
         crate::schema::expect_access(self.try_set_disabled(value), "CTimerEntity::m_iDisabled");
     }
 
+    /// Writes `disabled` with network notification, returning access errors to the caller.
     pub fn try_set_disabled(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_DISABLED;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CTimerEntity::m_flInitialDelay`.
+    /// Accesses engine field `CTimerEntity::m_flInitialDelay` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_initial_delay` to handle errors.
     #[track_caller]
     pub fn initial_delay(&self) -> f32 {
         crate::schema::expect_access(self.try_initial_delay(), "CTimerEntity::m_flInitialDelay")
     }
 
+    /// Reads `initial_delay`, returning an error for an invalid object or incompatible schema.
     pub fn try_initial_delay(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_INITIAL_DELAY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `initial_delay` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_initial_delay` to handle errors.
     #[track_caller]
     pub fn set_initial_delay(&self, value: f32) {
         crate::schema::expect_access(self.try_set_initial_delay(value), "CTimerEntity::m_flInitialDelay");
     }
 
+    /// Writes `initial_delay` with network notification, returning access errors to the caller.
     pub fn try_set_initial_delay(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_INITIAL_DELAY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTimerEntity::m_flRefireTime`.
+    /// Accesses engine field `CTimerEntity::m_flRefireTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_refire_time` to handle errors.
     #[track_caller]
     pub fn refire_time(&self) -> f32 {
         crate::schema::expect_access(self.try_refire_time(), "CTimerEntity::m_flRefireTime")
     }
 
+    /// Reads `refire_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_refire_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_REFIRE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `refire_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_refire_time` to handle errors.
     #[track_caller]
     pub fn set_refire_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_refire_time(value), "CTimerEntity::m_flRefireTime");
     }
 
+    /// Writes `refire_time` with network notification, returning access errors to the caller.
     pub fn try_set_refire_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_REFIRE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTimerEntity::m_bUpDownState`.
+    /// Accesses engine field `CTimerEntity::m_bUpDownState` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_up_down_state` to handle errors.
     #[track_caller]
     pub fn up_down_state(&self) -> bool {
         crate::schema::expect_access(self.try_up_down_state(), "CTimerEntity::m_bUpDownState")
     }
 
+    /// Reads `up_down_state`, returning an error for an invalid object or incompatible schema.
     pub fn try_up_down_state(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_UP_DOWN_STATE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `up_down_state` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_up_down_state` to handle errors.
     #[track_caller]
     pub fn set_up_down_state(&self, value: bool) {
         crate::schema::expect_access(self.try_set_up_down_state(value), "CTimerEntity::m_bUpDownState");
     }
 
+    /// Writes `up_down_state` with network notification, returning access errors to the caller.
     pub fn try_set_up_down_state(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_UP_DOWN_STATE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTimerEntity::m_iUseRandomTime`.
+    /// Accesses engine field `CTimerEntity::m_iUseRandomTime` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_use_random_time` to handle errors.
     #[track_caller]
     pub fn use_random_time(&self) -> i32 {
         crate::schema::expect_access(self.try_use_random_time(), "CTimerEntity::m_iUseRandomTime")
     }
 
+    /// Reads `use_random_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_use_random_time(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_USE_RANDOM_TIME;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `use_random_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_use_random_time` to handle errors.
     #[track_caller]
     pub fn set_use_random_time(&self, value: i32) {
         crate::schema::expect_access(self.try_set_use_random_time(value), "CTimerEntity::m_iUseRandomTime");
     }
 
+    /// Writes `use_random_time` with network notification, returning access errors to the caller.
     pub fn try_set_use_random_time(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_USE_RANDOM_TIME;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CTimerEntity::m_bPauseAfterFiring`.
+    /// Accesses engine field `CTimerEntity::m_bPauseAfterFiring` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pause_after_firing` to handle errors.
     #[track_caller]
     pub fn pause_after_firing(&self) -> bool {
         crate::schema::expect_access(self.try_pause_after_firing(), "CTimerEntity::m_bPauseAfterFiring")
     }
 
+    /// Reads `pause_after_firing`, returning an error for an invalid object or incompatible schema.
     pub fn try_pause_after_firing(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PAUSE_AFTER_FIRING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `pause_after_firing` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pause_after_firing` to handle errors.
     #[track_caller]
     pub fn set_pause_after_firing(&self, value: bool) {
         crate::schema::expect_access(self.try_set_pause_after_firing(value), "CTimerEntity::m_bPauseAfterFiring");
     }
 
+    /// Writes `pause_after_firing` with network notification, returning access errors to the caller.
     pub fn try_set_pause_after_firing(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PAUSE_AFTER_FIRING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTimerEntity::m_flLowerRandomBound`.
+    /// Accesses engine field `CTimerEntity::m_flLowerRandomBound` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_lower_random_bound` to handle errors.
     #[track_caller]
     pub fn lower_random_bound(&self) -> f32 {
         crate::schema::expect_access(self.try_lower_random_bound(), "CTimerEntity::m_flLowerRandomBound")
     }
 
+    /// Reads `lower_random_bound`, returning an error for an invalid object or incompatible schema.
     pub fn try_lower_random_bound(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LOWER_RANDOM_BOUND;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `lower_random_bound` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_lower_random_bound` to handle errors.
     #[track_caller]
     pub fn set_lower_random_bound(&self, value: f32) {
         crate::schema::expect_access(self.try_set_lower_random_bound(value), "CTimerEntity::m_flLowerRandomBound");
     }
 
+    /// Writes `lower_random_bound` with network notification, returning access errors to the caller.
     pub fn try_set_lower_random_bound(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LOWER_RANDOM_BOUND;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTimerEntity::m_flUpperRandomBound`.
+    /// Accesses engine field `CTimerEntity::m_flUpperRandomBound` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_upper_random_bound` to handle errors.
     #[track_caller]
     pub fn upper_random_bound(&self) -> f32 {
         crate::schema::expect_access(self.try_upper_random_bound(), "CTimerEntity::m_flUpperRandomBound")
     }
 
+    /// Reads `upper_random_bound`, returning an error for an invalid object or incompatible schema.
     pub fn try_upper_random_bound(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_UPPER_RANDOM_BOUND;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `upper_random_bound` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_upper_random_bound` to handle errors.
     #[track_caller]
     pub fn set_upper_random_bound(&self, value: f32) {
         crate::schema::expect_access(self.try_set_upper_random_bound(value), "CTimerEntity::m_flUpperRandomBound");
     }
 
+    /// Writes `upper_random_bound` with network notification, returning access errors to the caller.
     pub fn try_set_upper_random_bound(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_UPPER_RANDOM_BOUND;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTimerEntity::m_flRemainingTime`.
+    /// Accesses engine field `CTimerEntity::m_flRemainingTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_remaining_time` to handle errors.
     #[track_caller]
     pub fn remaining_time(&self) -> f32 {
         crate::schema::expect_access(self.try_remaining_time(), "CTimerEntity::m_flRemainingTime")
     }
 
+    /// Reads `remaining_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_remaining_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_REMAINING_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `remaining_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_remaining_time` to handle errors.
     #[track_caller]
     pub fn set_remaining_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_remaining_time(value), "CTimerEntity::m_flRemainingTime");
     }
 
+    /// Writes `remaining_time` with network notification, returning access errors to the caller.
     pub fn try_set_remaining_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_REMAINING_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTimerEntity::m_bPaused`.
+    /// Accesses engine field `CTimerEntity::m_bPaused` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_paused` to handle errors.
     #[track_caller]
     pub fn paused(&self) -> bool {
         crate::schema::expect_access(self.try_paused(), "CTimerEntity::m_bPaused")
     }
 
+    /// Reads `paused`, returning an error for an invalid object or incompatible schema.
     pub fn try_paused(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PAUSED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `paused` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_paused` to handle errors.
     #[track_caller]
     pub fn set_paused(&self, value: bool) {
         crate::schema::expect_access(self.try_set_paused(value), "CTimerEntity::m_bPaused");
     }
 
+    /// Writes `paused` with network notification, returning access errors to the caller.
     pub fn try_set_paused(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PAUSED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

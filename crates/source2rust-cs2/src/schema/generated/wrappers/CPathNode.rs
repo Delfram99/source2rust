@@ -2,6 +2,33 @@
 use super::super::classes::CPathNode as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPathNode`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPointEntity`](crate::schema::wrappers::CPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPathNode)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_vInTangentLocal` | `Vector` | [`in_tangent_local()`](Self::in_tangent_local) → `Vector` | [`set_in_tangent_local()`](Self::set_in_tangent_local) |
+/// | `m_vOutTangentLocal` | `Vector` | [`out_tangent_local()`](Self::out_tangent_local) → `Vector` | [`set_out_tangent_local()`](Self::set_out_tangent_local) |
+/// | `m_strParentPathUniqueID` | `CUtlString` | [`parent_path_unique_id()`](Self::parent_path_unique_id) → `String` | [`set_parent_path_unique_id()`](Self::set_parent_path_unique_id) |
+/// | `m_strPathNodeParameter` | `CUtlString` | [`path_node_parameter()`](Self::path_node_parameter) → `String` | [`set_path_node_parameter()`](Self::set_path_node_parameter) |
+/// | `m_xWSPrevParent` | `CTransform` | [`x_ws_prev_parent()`](Self::x_ws_prev_parent) → `Transform` | [`set_x_ws_prev_parent()`](Self::set_x_ws_prev_parent) |
+/// | `m_hPath` | `CHandle< CPathWithDynamicNodes >` | [`path()`](Self::path) → `wrappers::CPathWithDynamicNodes` | [`set_path(i32)`](Self::set_path) (full handle) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPathNode(pub(crate) super::CPointEntity);
 
@@ -15,144 +42,188 @@ impl CPathNode {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPathNode")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPathNode::m_vInTangentLocal`.
+    /// Accesses engine field `CPathNode::m_vInTangentLocal` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_in_tangent_local` to handle errors.
     #[track_caller]
     pub fn in_tangent_local(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_in_tangent_local(), "CPathNode::m_vInTangentLocal")
     }
 
+    /// Reads `in_tangent_local`, returning an error for an invalid object or incompatible schema.
     pub fn try_in_tangent_local(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_IN_TANGENT_LOCAL;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `in_tangent_local` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_in_tangent_local` to handle errors.
     #[track_caller]
     pub fn set_in_tangent_local(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_in_tangent_local(value), "CPathNode::m_vInTangentLocal");
     }
 
+    /// Writes `in_tangent_local` with network notification, returning access errors to the caller.
     pub fn try_set_in_tangent_local(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_IN_TANGENT_LOCAL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPathNode::m_vOutTangentLocal`.
+    /// Accesses engine field `CPathNode::m_vOutTangentLocal` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_out_tangent_local` to handle errors.
     #[track_caller]
     pub fn out_tangent_local(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_out_tangent_local(), "CPathNode::m_vOutTangentLocal")
     }
 
+    /// Reads `out_tangent_local`, returning an error for an invalid object or incompatible schema.
     pub fn try_out_tangent_local(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_OUT_TANGENT_LOCAL;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `out_tangent_local` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_out_tangent_local` to handle errors.
     #[track_caller]
     pub fn set_out_tangent_local(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_out_tangent_local(value), "CPathNode::m_vOutTangentLocal");
     }
 
+    /// Writes `out_tangent_local` with network notification, returning access errors to the caller.
     pub fn try_set_out_tangent_local(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_OUT_TANGENT_LOCAL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPathNode::m_strParentPathUniqueID`.
+    /// Accesses engine field `CPathNode::m_strParentPathUniqueID` (`CUtlString`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_parent_path_unique_id` to handle errors.
     #[track_caller]
     pub fn parent_path_unique_id(&self) -> String {
         crate::schema::expect_access(self.try_parent_path_unique_id(), "CPathNode::m_strParentPathUniqueID")
     }
 
+    /// Reads `parent_path_unique_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_parent_path_unique_id(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_PARENT_PATH_UNIQUE_ID;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `parent_path_unique_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_parent_path_unique_id` to handle errors.
     #[track_caller]
     pub fn set_parent_path_unique_id(&self, value: &str) {
         crate::schema::expect_access(self.try_set_parent_path_unique_id(value), "CPathNode::m_strParentPathUniqueID");
     }
 
+    /// Writes `parent_path_unique_id` with network notification, returning access errors to the caller.
     pub fn try_set_parent_path_unique_id(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_PARENT_PATH_UNIQUE_ID;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPathNode::m_strPathNodeParameter`.
+    /// Accesses engine field `CPathNode::m_strPathNodeParameter` (`CUtlString`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_path_node_parameter` to handle errors.
     #[track_caller]
     pub fn path_node_parameter(&self) -> String {
         crate::schema::expect_access(self.try_path_node_parameter(), "CPathNode::m_strPathNodeParameter")
     }
 
+    /// Reads `path_node_parameter`, returning an error for an invalid object or incompatible schema.
     pub fn try_path_node_parameter(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_PATH_NODE_PARAMETER;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `path_node_parameter` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_path_node_parameter` to handle errors.
     #[track_caller]
     pub fn set_path_node_parameter(&self, value: &str) {
         crate::schema::expect_access(self.try_set_path_node_parameter(value), "CPathNode::m_strPathNodeParameter");
     }
 
+    /// Writes `path_node_parameter` with network notification, returning access errors to the caller.
     pub fn try_set_path_node_parameter(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_PATH_NODE_PARAMETER;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPathNode::m_xWSPrevParent`.
+    /// Accesses engine field `CPathNode::m_xWSPrevParent` (`CTransform`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_x_ws_prev_parent` to handle errors.
     #[track_caller]
     pub fn x_ws_prev_parent(&self) -> crate::schema::Transform {
         crate::schema::expect_access(self.try_x_ws_prev_parent(), "CPathNode::m_xWSPrevParent")
     }
 
+    /// Reads `x_ws_prev_parent`, returning an error for an invalid object or incompatible schema.
     pub fn try_x_ws_prev_parent(&self) -> Result<crate::schema::Transform, crate::ApiError> {
         let field = &fields::X_WS_PREV_PARENT;
         <crate::schema::Transform as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `x_ws_prev_parent` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_x_ws_prev_parent` to handle errors.
     #[track_caller]
     pub fn set_x_ws_prev_parent(&self, value: crate::schema::Transform) {
         crate::schema::expect_access(self.try_set_x_ws_prev_parent(value), "CPathNode::m_xWSPrevParent");
     }
 
+    /// Writes `x_ws_prev_parent` with network notification, returning access errors to the caller.
     pub fn try_set_x_ws_prev_parent(&self, value: crate::schema::Transform) -> Result<(), crate::ApiError> {
         let field = &fields::X_WS_PREV_PARENT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPathNode::m_hPath`.
+    /// Accesses engine field `CPathNode::m_hPath` (`CHandle< CPathWithDynamicNodes >`).
     pub fn path(&self) -> super::CPathWithDynamicNodes {
         let field = &fields::H_PATH;
         super::CPathWithDynamicNodes::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `path` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_path` to handle errors.
     #[track_caller]
     pub fn set_path(&self, value: i32) {
         crate::schema::expect_access(self.try_set_path(value), "CPathNode::m_hPath");
     }
 
+    /// Writes `path` with network notification, returning access errors to the caller.
     pub fn try_set_path(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PATH;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CPointEntity` base class.
     pub fn parent(&self) -> super::CPointEntity {
         self.0.clone()
     }

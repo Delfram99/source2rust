@@ -2,6 +2,32 @@
 use super::super::classes::CPlayerPing as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPlayerPing`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPlayerPing)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hPlayer` | `CHandle< CCSPlayerPawn >` | [`player()`](Self::player) → `wrappers::CCSPlayerPawn` | [`set_player(i32)`](Self::set_player) (full handle) |
+/// | `m_hPingedEntity` | `CHandle< CBaseEntity >` | [`pinged_entity()`](Self::pinged_entity) → `wrappers::CBaseEntity` | [`set_pinged_entity(i32)`](Self::set_pinged_entity) (full handle) |
+/// | `m_iType` | `int32` | [`type_()`](Self::type_) → `i32` | [`set_type_()`](Self::set_type_) |
+/// | `m_bUrgent` | `bool` | [`urgent()`](Self::urgent) → `bool` | [`set_urgent()`](Self::set_urgent) |
+/// | `m_szPlaceName` | `char[18]` | [`place_name()`](Self::place_name) → `String` | [`set_place_name()`](Self::set_place_name) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPlayerPing(pub(crate) super::CBaseEntity);
 
@@ -15,118 +41,152 @@ impl CPlayerPing {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPlayerPing")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPlayerPing::m_hPlayer`.
+    /// Accesses engine field `CPlayerPing::m_hPlayer` (`CHandle< CCSPlayerPawn >`).
     pub fn player(&self) -> super::CCSPlayerPawn {
         let field = &fields::H_PLAYER;
         super::CCSPlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `player` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_player` to handle errors.
     #[track_caller]
     pub fn set_player(&self, value: i32) {
         crate::schema::expect_access(self.try_set_player(value), "CPlayerPing::m_hPlayer");
     }
 
+    /// Writes `player` with network notification, returning access errors to the caller.
     pub fn try_set_player(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PLAYER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPlayerPing::m_hPingedEntity`.
+    /// Accesses engine field `CPlayerPing::m_hPingedEntity` (`CHandle< CBaseEntity >`).
     pub fn pinged_entity(&self) -> super::CBaseEntity {
         let field = &fields::H_PINGED_ENTITY;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `pinged_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pinged_entity` to handle errors.
     #[track_caller]
     pub fn set_pinged_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_pinged_entity(value), "CPlayerPing::m_hPingedEntity");
     }
 
+    /// Writes `pinged_entity` with network notification, returning access errors to the caller.
     pub fn try_set_pinged_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PINGED_ENTITY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPlayerPing::m_iType`.
+    /// Accesses engine field `CPlayerPing::m_iType` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_type_` to handle errors.
     #[track_caller]
     pub fn type_(&self) -> i32 {
         crate::schema::expect_access(self.try_type_(), "CPlayerPing::m_iType")
     }
 
+    /// Reads `type_`, returning an error for an invalid object or incompatible schema.
     pub fn try_type_(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `type_` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_type_` to handle errors.
     #[track_caller]
     pub fn set_type_(&self, value: i32) {
         crate::schema::expect_access(self.try_set_type_(value), "CPlayerPing::m_iType");
     }
 
+    /// Writes `type_` with network notification, returning access errors to the caller.
     pub fn try_set_type_(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPlayerPing::m_bUrgent`.
+    /// Accesses engine field `CPlayerPing::m_bUrgent` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_urgent` to handle errors.
     #[track_caller]
     pub fn urgent(&self) -> bool {
         crate::schema::expect_access(self.try_urgent(), "CPlayerPing::m_bUrgent")
     }
 
+    /// Reads `urgent`, returning an error for an invalid object or incompatible schema.
     pub fn try_urgent(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_URGENT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `urgent` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_urgent` to handle errors.
     #[track_caller]
     pub fn set_urgent(&self, value: bool) {
         crate::schema::expect_access(self.try_set_urgent(value), "CPlayerPing::m_bUrgent");
     }
 
+    /// Writes `urgent` with network notification, returning access errors to the caller.
     pub fn try_set_urgent(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_URGENT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPlayerPing::m_szPlaceName`.
+    /// Accesses engine field `CPlayerPing::m_szPlaceName` (`char[18]`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_place_name` to handle errors.
     #[track_caller]
     pub fn place_name(&self) -> String {
         crate::schema::expect_access(self.try_place_name(), "CPlayerPing::m_szPlaceName")
     }
 
+    /// Reads `place_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_place_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_PLACE_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `place_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_place_name` to handle errors.
     #[track_caller]
     pub fn set_place_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_place_name(value), "CPlayerPing::m_szPlaceName");
     }
 
+    /// Writes `place_name` with network notification, returning access errors to the caller.
     pub fn try_set_place_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_PLACE_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

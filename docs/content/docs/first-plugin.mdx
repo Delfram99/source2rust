@@ -1,0 +1,175 @@
+---
+title: Create a plugin
+description: Write a native CS2 plugin with a console command.
+icon: Plug
+---
+
+Create a small plugin that registers `my_ping` and replies with `Pong!`.
+The example uses a local SDK checkout and builds a native library for your server.
+
+<Callout title="Before you start">
+
+Use Rust 1.99.1 or newer and a Source2Rust checkout matching the server module.
+The server must already have [Source2Rust installed](./index.mdx).
+Building a Rust plugin does not require the C++ SDK submodules.
+
+</Callout>
+
+## Write the plugin
+
+<Steps>
+<Step>
+
+### Create the crate
+
+Create a plugin next to your Source2Rust checkout:
+
+```sh
+cargo new --lib my-plugin
+cd my-plugin
+```
+
+Use a local SDK dependency during development. The relative path below assumes
+that `my-plugin/` and `source2rust/` are sibling directories.
+
+<Files>
+  <Folder name="my-plugin" defaultOpen>
+    <File name="Cargo.toml" />
+    <Folder name="src" defaultOpen>
+      <File name="lib.rs" />
+    </Folder>
+  </Folder>
+  <Folder name="source2rust">
+    <Folder name="crates" defaultOpen>
+      <Folder name="source2rust-cs2" />
+    </Folder>
+  </Folder>
+</Files>
+
+</Step>
+<Step>
+
+### Add the plugin files
+
+Replace **both files** with the contents below. Choose a filename to view and
+copy its code. `cdylib` produces a loadable library;
+`panic = "unwind"` allows the framework to catch Rust panics at callback boundaries.
+
+<CodeBlockTabs defaultValue="manifest">
+<CodeBlockTabsList aria-label="Plugin files">
+  <CodeBlockTabsTrigger value="manifest">Cargo.toml</CodeBlockTabsTrigger>
+  <CodeBlockTabsTrigger value="plugin">src/lib.rs</CodeBlockTabsTrigger>
+</CodeBlockTabsList>
+<CodeBlockTab value="manifest">
+
+```toml
+[package]
+name = "my-plugin"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+source2rust-cs2 = { path = "../source2rust/crates/source2rust-cs2" }
+
+[profile.dev]
+panic = "unwind"
+
+[profile.release]
+panic = "unwind"
+```
+
+</CodeBlockTab>
+<CodeBlockTab value="plugin">
+
+```rust
+use source2rust_cs2::prelude::*;
+
+plugin! {
+    name: "My Plugin",
+    version: env!("CARGO_PKG_VERSION"),
+    author: "Plugin Author",
+    description: "A minimal native plugin.",
+
+    fn on_load() -> bool {
+        info!("My Plugin loaded");
+        true
+    }
+
+    fn on_unload() {}
+}
+
+#[console_command("my_ping", "Check that the plugin is running")]
+fn ping(_player: Option<CCSPlayerController>, command: &CommandInfo) {
+    command.reply("Pong!");
+}
+```
+
+</CodeBlockTab>
+</CodeBlockTabs>
+
+</Step>
+<Step>
+
+### Build, install and test
+
+Build on the same platform as your server:
+
+```sh
+cargo build --release
+```
+
+Cargo writes the library to `target/release/`. Hyphens in the crate name become
+underscores in the library filename:
+
+<Tabs items={['Windows', 'Linux']} groupId="s2r-server-platform" persist>
+<Tab value="Windows">
+
+The plugin is **`target/release/my_plugin.dll`**. Build for Windows x64 with
+the `x86_64-pc-windows-msvc` Rust toolchain.
+
+</Tab>
+<Tab value="Linux">
+
+The plugin is **`target/release/libmy_plugin.so`**. Build for Linux x64 with
+the `x86_64-unknown-linux-gnu` Rust toolchain.
+
+</Tab>
+</Tabs>
+
+Stop the server, copy the library into
+`game/csgo/addons/source2rust/plugins/`, then start it again.
+The log should show `My Plugin loaded`.
+
+Run this in the server console:
+
+```text title="Server console"
+my_ping
+```
+
+The command should reply **`Pong!`**.
+
+</Step>
+</Steps>
+
+## Execution model
+
+- **Game thread:** call engine APIs inside plugin callbacks. Use `tasks::run`
+  for background I/O and `engine::next_frame` or `engine::next_world_update`
+  to return to the game thread before calling the engine.
+- **Panic handling:** generated callback boundaries catch unwinding Rust panics
+  and log them. Keep `panic = "unwind"` enabled. This does not recover from native
+  crashes or undo side effects.
+
+## Next steps
+
+<Cards>
+  <Card title="Server setup" href="/docs/server-setup">
+    Learn where plugins, configs and translations belong.
+  </Card>
+  <Card title="What is Source2Rust" href="/docs/what-is-source2rust">
+    Understand the common SDK, CS2 SDK and native module.
+  </Card>
+</Cards>

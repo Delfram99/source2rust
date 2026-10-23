@@ -2,6 +2,31 @@
 use super::super::classes::CTriggerTeleport as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CTriggerTeleport`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseTrigger`](crate::schema::wrappers::CBaseTrigger). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CTriggerTeleport)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iLandmark` | `CUtlSymbolLarge` | [`landmark()`](Self::landmark) → `String` | [`set_landmark()`](Self::set_landmark) |
+/// | `m_bUseLandmarkAngles` | `bool` | [`use_landmark_angles()`](Self::use_landmark_angles) → `bool` | [`set_use_landmark_angles()`](Self::set_use_landmark_angles) |
+/// | `m_bMirrorPlayer` | `bool` | [`mirror_player()`](Self::mirror_player) → `bool` | [`set_mirror_player()`](Self::set_mirror_player) |
+/// | `m_bCheckDestIfClearForPlayer` | `bool` | [`check_dest_if_clear_for_player()`](Self::check_dest_if_clear_for_player) → `bool` | [`set_check_dest_if_clear_for_player()`](Self::set_check_dest_if_clear_for_player) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CTriggerTeleport(pub(crate) super::CBaseTrigger);
 
@@ -15,107 +40,140 @@ impl CTriggerTeleport {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CTriggerTeleport")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CTriggerTeleport::m_iLandmark`.
+    /// Accesses engine field `CTriggerTeleport::m_iLandmark` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_landmark` to handle errors.
     #[track_caller]
     pub fn landmark(&self) -> String {
         crate::schema::expect_access(self.try_landmark(), "CTriggerTeleport::m_iLandmark")
     }
 
+    /// Reads `landmark`, returning an error for an invalid object or incompatible schema.
     pub fn try_landmark(&self) -> Result<String, crate::ApiError> {
         let field = &fields::I_LANDMARK;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `landmark` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_landmark` to handle errors.
     #[track_caller]
     pub fn set_landmark(&self, value: &str) {
         crate::schema::expect_access(self.try_set_landmark(value), "CTriggerTeleport::m_iLandmark");
     }
 
+    /// Writes `landmark` with network notification, returning access errors to the caller.
     pub fn try_set_landmark(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::I_LANDMARK;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CTriggerTeleport::m_bUseLandmarkAngles`.
+    /// Accesses engine field `CTriggerTeleport::m_bUseLandmarkAngles` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_use_landmark_angles` to handle errors.
     #[track_caller]
     pub fn use_landmark_angles(&self) -> bool {
         crate::schema::expect_access(self.try_use_landmark_angles(), "CTriggerTeleport::m_bUseLandmarkAngles")
     }
 
+    /// Reads `use_landmark_angles`, returning an error for an invalid object or incompatible schema.
     pub fn try_use_landmark_angles(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_LANDMARK_ANGLES;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `use_landmark_angles` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_use_landmark_angles` to handle errors.
     #[track_caller]
     pub fn set_use_landmark_angles(&self, value: bool) {
         crate::schema::expect_access(self.try_set_use_landmark_angles(value), "CTriggerTeleport::m_bUseLandmarkAngles");
     }
 
+    /// Writes `use_landmark_angles` with network notification, returning access errors to the caller.
     pub fn try_set_use_landmark_angles(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_LANDMARK_ANGLES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTriggerTeleport::m_bMirrorPlayer`.
+    /// Accesses engine field `CTriggerTeleport::m_bMirrorPlayer` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_mirror_player` to handle errors.
     #[track_caller]
     pub fn mirror_player(&self) -> bool {
         crate::schema::expect_access(self.try_mirror_player(), "CTriggerTeleport::m_bMirrorPlayer")
     }
 
+    /// Reads `mirror_player`, returning an error for an invalid object or incompatible schema.
     pub fn try_mirror_player(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_MIRROR_PLAYER;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `mirror_player` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_mirror_player` to handle errors.
     #[track_caller]
     pub fn set_mirror_player(&self, value: bool) {
         crate::schema::expect_access(self.try_set_mirror_player(value), "CTriggerTeleport::m_bMirrorPlayer");
     }
 
+    /// Writes `mirror_player` with network notification, returning access errors to the caller.
     pub fn try_set_mirror_player(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_MIRROR_PLAYER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTriggerTeleport::m_bCheckDestIfClearForPlayer`.
+    /// Accesses engine field `CTriggerTeleport::m_bCheckDestIfClearForPlayer` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_check_dest_if_clear_for_player` to handle errors.
     #[track_caller]
     pub fn check_dest_if_clear_for_player(&self) -> bool {
         crate::schema::expect_access(self.try_check_dest_if_clear_for_player(), "CTriggerTeleport::m_bCheckDestIfClearForPlayer")
     }
 
+    /// Reads `check_dest_if_clear_for_player`, returning an error for an invalid object or incompatible schema.
     pub fn try_check_dest_if_clear_for_player(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CHECK_DEST_IF_CLEAR_FOR_PLAYER;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `check_dest_if_clear_for_player` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_check_dest_if_clear_for_player` to handle errors.
     #[track_caller]
     pub fn set_check_dest_if_clear_for_player(&self, value: bool) {
         crate::schema::expect_access(self.try_set_check_dest_if_clear_for_player(value), "CTriggerTeleport::m_bCheckDestIfClearForPlayer");
     }
 
+    /// Writes `check_dest_if_clear_for_player` with network notification, returning access errors to the caller.
     pub fn try_set_check_dest_if_clear_for_player(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CHECK_DEST_IF_CLEAR_FOR_PLAYER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseTrigger` base class.
     pub fn parent(&self) -> super::CBaseTrigger {
         self.0.clone()
     }

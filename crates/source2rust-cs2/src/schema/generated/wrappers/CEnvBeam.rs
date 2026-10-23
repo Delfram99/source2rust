@@ -2,6 +2,46 @@
 use super::super::classes::CEnvBeam as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CEnvBeam`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBeam`](crate::schema::wrappers::CBeam). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CEnvBeam)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_active` | `int32` | [`active()`](Self::active) → `i32` | [`set_active()`](Self::set_active) |
+/// | `m_spriteTexture` | `CStrongHandle< InfoForResourceTypeIMaterial2 >` | [`sprite_texture()`](Self::sprite_texture) → `ResourceHandle` | Read only |
+/// | `m_iszStartEntity` | `CUtlSymbolLarge` | [`start_entity()`](Self::start_entity) → `String` | [`set_start_entity()`](Self::set_start_entity) |
+/// | `m_iszEndEntity` | `CUtlSymbolLarge` | [`end_entity()`](Self::end_entity) → `String` | [`set_end_entity()`](Self::set_end_entity) |
+/// | `m_life` | `float32` | [`life()`](Self::life) → `f32` | [`set_life()`](Self::set_life) |
+/// | `m_boltWidth` | `float32` | [`bolt_width()`](Self::bolt_width) → `f32` | [`set_bolt_width()`](Self::set_bolt_width) |
+/// | `m_noiseAmplitude` | `float32` | [`noise_amplitude()`](Self::noise_amplitude) → `f32` | [`set_noise_amplitude()`](Self::set_noise_amplitude) |
+/// | `m_speed` | `int32` | [`speed()`](Self::speed) → `i32` | [`set_speed()`](Self::set_speed) |
+/// | `m_restrike` | `float32` | [`restrike()`](Self::restrike) → `f32` | [`set_restrike()`](Self::set_restrike) |
+/// | `m_iszSpriteName` | `CUtlSymbolLarge` | [`sprite_name()`](Self::sprite_name) → `String` | [`set_sprite_name()`](Self::set_sprite_name) |
+/// | `m_frameStart` | `int32` | [`frame_start()`](Self::frame_start) → `i32` | [`set_frame_start()`](Self::set_frame_start) |
+/// | `m_vEndPointWorld` | `Vector` | [`end_point_world()`](Self::end_point_world) → `Vector` | [`set_end_point_world()`](Self::set_end_point_world) |
+/// | `m_vEndPointRelative` | `Vector` | [`end_point_relative()`](Self::end_point_relative) → `Vector` | [`set_end_point_relative()`](Self::set_end_point_relative) |
+/// | `m_radius` | `float32` | [`radius()`](Self::radius) → `f32` | [`set_radius()`](Self::set_radius) |
+/// | `m_TouchType` | `Touch_t` | [`touch_type()`](Self::touch_type) → `enums::Touch_t` | [`set_touch_type()`](Self::set_touch_type) |
+/// | `m_iFilterName` | `CUtlSymbolLarge` | [`filter_name()`](Self::filter_name) → `String` | [`set_filter_name()`](Self::set_filter_name) |
+/// | `m_hFilter` | `CHandle< CBaseEntity >` | [`filter()`](Self::filter) → `wrappers::CBaseEntity` | [`set_filter(i32)`](Self::set_filter) (full handle) |
+/// | `m_iszDecal` | `CUtlSymbolLarge` | [`decal()`](Self::decal) → `String` | [`set_decal()`](Self::set_decal) |
+/// | `m_OnTouchedByEntity` | `CEntityIOOutput` | [`on_touched_by_entity()`](Self::on_touched_by_entity) → `wrappers::CEntityIOOutput` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CEnvBeam(pub(crate) super::CBeam);
 
@@ -15,392 +55,516 @@ impl CEnvBeam {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CEnvBeam")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CEnvBeam::m_active`.
+    /// Accesses engine field `CEnvBeam::m_active` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_active` to handle errors.
     #[track_caller]
     pub fn active(&self) -> i32 {
         crate::schema::expect_access(self.try_active(), "CEnvBeam::m_active")
     }
 
+    /// Reads `active`, returning an error for an invalid object or incompatible schema.
     pub fn try_active(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::ACTIVE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `active` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_active` to handle errors.
     #[track_caller]
     pub fn set_active(&self, value: i32) {
         crate::schema::expect_access(self.try_set_active(value), "CEnvBeam::m_active");
     }
 
+    /// Writes `active` with network notification, returning access errors to the caller.
     pub fn try_set_active(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ACTIVE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvBeam::m_spriteTexture`.
+    /// Accesses engine field `CEnvBeam::m_spriteTexture` (`CStrongHandle< InfoForResourceTypeIMaterial2 >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sprite_texture` to handle errors.
     #[track_caller]
     pub fn sprite_texture(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_sprite_texture(), "CEnvBeam::m_spriteTexture")
     }
 
+    /// Reads `sprite_texture`, returning an error for an invalid object or incompatible schema.
     pub fn try_sprite_texture(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::SPRITE_TEXTURE;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvBeam::m_iszStartEntity`.
+    /// Accesses engine field `CEnvBeam::m_iszStartEntity` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_entity` to handle errors.
     #[track_caller]
     pub fn start_entity(&self) -> String {
         crate::schema::expect_access(self.try_start_entity(), "CEnvBeam::m_iszStartEntity")
     }
 
+    /// Reads `start_entity`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_entity(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_START_ENTITY;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `start_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_entity` to handle errors.
     #[track_caller]
     pub fn set_start_entity(&self, value: &str) {
         crate::schema::expect_access(self.try_set_start_entity(value), "CEnvBeam::m_iszStartEntity");
     }
 
+    /// Writes `start_entity` with network notification, returning access errors to the caller.
     pub fn try_set_start_entity(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_START_ENTITY;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEnvBeam::m_iszEndEntity`.
+    /// Accesses engine field `CEnvBeam::m_iszEndEntity` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_end_entity` to handle errors.
     #[track_caller]
     pub fn end_entity(&self) -> String {
         crate::schema::expect_access(self.try_end_entity(), "CEnvBeam::m_iszEndEntity")
     }
 
+    /// Reads `end_entity`, returning an error for an invalid object or incompatible schema.
     pub fn try_end_entity(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_END_ENTITY;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `end_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_end_entity` to handle errors.
     #[track_caller]
     pub fn set_end_entity(&self, value: &str) {
         crate::schema::expect_access(self.try_set_end_entity(value), "CEnvBeam::m_iszEndEntity");
     }
 
+    /// Writes `end_entity` with network notification, returning access errors to the caller.
     pub fn try_set_end_entity(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_END_ENTITY;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEnvBeam::m_life`.
+    /// Accesses engine field `CEnvBeam::m_life` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_life` to handle errors.
     #[track_caller]
     pub fn life(&self) -> f32 {
         crate::schema::expect_access(self.try_life(), "CEnvBeam::m_life")
     }
 
+    /// Reads `life`, returning an error for an invalid object or incompatible schema.
     pub fn try_life(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LIFE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `life` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_life` to handle errors.
     #[track_caller]
     pub fn set_life(&self, value: f32) {
         crate::schema::expect_access(self.try_set_life(value), "CEnvBeam::m_life");
     }
 
+    /// Writes `life` with network notification, returning access errors to the caller.
     pub fn try_set_life(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LIFE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvBeam::m_boltWidth`.
+    /// Accesses engine field `CEnvBeam::m_boltWidth` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bolt_width` to handle errors.
     #[track_caller]
     pub fn bolt_width(&self) -> f32 {
         crate::schema::expect_access(self.try_bolt_width(), "CEnvBeam::m_boltWidth")
     }
 
+    /// Reads `bolt_width`, returning an error for an invalid object or incompatible schema.
     pub fn try_bolt_width(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::BOLT_WIDTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `bolt_width` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bolt_width` to handle errors.
     #[track_caller]
     pub fn set_bolt_width(&self, value: f32) {
         crate::schema::expect_access(self.try_set_bolt_width(value), "CEnvBeam::m_boltWidth");
     }
 
+    /// Writes `bolt_width` with network notification, returning access errors to the caller.
     pub fn try_set_bolt_width(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::BOLT_WIDTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvBeam::m_noiseAmplitude`.
+    /// Accesses engine field `CEnvBeam::m_noiseAmplitude` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_noise_amplitude` to handle errors.
     #[track_caller]
     pub fn noise_amplitude(&self) -> f32 {
         crate::schema::expect_access(self.try_noise_amplitude(), "CEnvBeam::m_noiseAmplitude")
     }
 
+    /// Reads `noise_amplitude`, returning an error for an invalid object or incompatible schema.
     pub fn try_noise_amplitude(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::NOISE_AMPLITUDE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `noise_amplitude` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_noise_amplitude` to handle errors.
     #[track_caller]
     pub fn set_noise_amplitude(&self, value: f32) {
         crate::schema::expect_access(self.try_set_noise_amplitude(value), "CEnvBeam::m_noiseAmplitude");
     }
 
+    /// Writes `noise_amplitude` with network notification, returning access errors to the caller.
     pub fn try_set_noise_amplitude(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::NOISE_AMPLITUDE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvBeam::m_speed`.
+    /// Accesses engine field `CEnvBeam::m_speed` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_speed` to handle errors.
     #[track_caller]
     pub fn speed(&self) -> i32 {
         crate::schema::expect_access(self.try_speed(), "CEnvBeam::m_speed")
     }
 
+    /// Reads `speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_speed(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SPEED;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_speed` to handle errors.
     #[track_caller]
     pub fn set_speed(&self, value: i32) {
         crate::schema::expect_access(self.try_set_speed(value), "CEnvBeam::m_speed");
     }
 
+    /// Writes `speed` with network notification, returning access errors to the caller.
     pub fn try_set_speed(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SPEED;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvBeam::m_restrike`.
+    /// Accesses engine field `CEnvBeam::m_restrike` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_restrike` to handle errors.
     #[track_caller]
     pub fn restrike(&self) -> f32 {
         crate::schema::expect_access(self.try_restrike(), "CEnvBeam::m_restrike")
     }
 
+    /// Reads `restrike`, returning an error for an invalid object or incompatible schema.
     pub fn try_restrike(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::RESTRIKE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `restrike` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_restrike` to handle errors.
     #[track_caller]
     pub fn set_restrike(&self, value: f32) {
         crate::schema::expect_access(self.try_set_restrike(value), "CEnvBeam::m_restrike");
     }
 
+    /// Writes `restrike` with network notification, returning access errors to the caller.
     pub fn try_set_restrike(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::RESTRIKE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvBeam::m_iszSpriteName`.
+    /// Accesses engine field `CEnvBeam::m_iszSpriteName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sprite_name` to handle errors.
     #[track_caller]
     pub fn sprite_name(&self) -> String {
         crate::schema::expect_access(self.try_sprite_name(), "CEnvBeam::m_iszSpriteName")
     }
 
+    /// Reads `sprite_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_sprite_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SPRITE_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `sprite_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sprite_name` to handle errors.
     #[track_caller]
     pub fn set_sprite_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_sprite_name(value), "CEnvBeam::m_iszSpriteName");
     }
 
+    /// Writes `sprite_name` with network notification, returning access errors to the caller.
     pub fn try_set_sprite_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SPRITE_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEnvBeam::m_frameStart`.
+    /// Accesses engine field `CEnvBeam::m_frameStart` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_frame_start` to handle errors.
     #[track_caller]
     pub fn frame_start(&self) -> i32 {
         crate::schema::expect_access(self.try_frame_start(), "CEnvBeam::m_frameStart")
     }
 
+    /// Reads `frame_start`, returning an error for an invalid object or incompatible schema.
     pub fn try_frame_start(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::FRAME_START;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `frame_start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_frame_start` to handle errors.
     #[track_caller]
     pub fn set_frame_start(&self, value: i32) {
         crate::schema::expect_access(self.try_set_frame_start(value), "CEnvBeam::m_frameStart");
     }
 
+    /// Writes `frame_start` with network notification, returning access errors to the caller.
     pub fn try_set_frame_start(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::FRAME_START;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvBeam::m_vEndPointWorld`.
+    /// Accesses engine field `CEnvBeam::m_vEndPointWorld` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_end_point_world` to handle errors.
     #[track_caller]
     pub fn end_point_world(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_end_point_world(), "CEnvBeam::m_vEndPointWorld")
     }
 
+    /// Reads `end_point_world`, returning an error for an invalid object or incompatible schema.
     pub fn try_end_point_world(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_END_POINT_WORLD;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `end_point_world` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_end_point_world` to handle errors.
     #[track_caller]
     pub fn set_end_point_world(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_end_point_world(value), "CEnvBeam::m_vEndPointWorld");
     }
 
+    /// Writes `end_point_world` with network notification, returning access errors to the caller.
     pub fn try_set_end_point_world(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_END_POINT_WORLD;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvBeam::m_vEndPointRelative`.
+    /// Accesses engine field `CEnvBeam::m_vEndPointRelative` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_end_point_relative` to handle errors.
     #[track_caller]
     pub fn end_point_relative(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_end_point_relative(), "CEnvBeam::m_vEndPointRelative")
     }
 
+    /// Reads `end_point_relative`, returning an error for an invalid object or incompatible schema.
     pub fn try_end_point_relative(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_END_POINT_RELATIVE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `end_point_relative` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_end_point_relative` to handle errors.
     #[track_caller]
     pub fn set_end_point_relative(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_end_point_relative(value), "CEnvBeam::m_vEndPointRelative");
     }
 
+    /// Writes `end_point_relative` with network notification, returning access errors to the caller.
     pub fn try_set_end_point_relative(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_END_POINT_RELATIVE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvBeam::m_radius`.
+    /// Accesses engine field `CEnvBeam::m_radius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_radius` to handle errors.
     #[track_caller]
     pub fn radius(&self) -> f32 {
         crate::schema::expect_access(self.try_radius(), "CEnvBeam::m_radius")
     }
 
+    /// Reads `radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_radius` to handle errors.
     #[track_caller]
     pub fn set_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_radius(value), "CEnvBeam::m_radius");
     }
 
+    /// Writes `radius` with network notification, returning access errors to the caller.
     pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvBeam::m_TouchType`.
+    /// Accesses engine field `CEnvBeam::m_TouchType` (`Touch_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_touch_type` to handle errors.
     #[track_caller]
     pub fn touch_type(&self) -> crate::schema::enums::Touch_t {
         crate::schema::expect_access(self.try_touch_type(), "CEnvBeam::m_TouchType")
     }
 
+    /// Reads `touch_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_touch_type(&self) -> Result<crate::schema::enums::Touch_t, crate::ApiError> {
         let field = &fields::TOUCH_TYPE;
         <crate::schema::enums::Touch_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `touch_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_touch_type` to handle errors.
     #[track_caller]
     pub fn set_touch_type(&self, value: crate::schema::enums::Touch_t) {
         crate::schema::expect_access(self.try_set_touch_type(value), "CEnvBeam::m_TouchType");
     }
 
+    /// Writes `touch_type` with network notification, returning access errors to the caller.
     pub fn try_set_touch_type(&self, value: crate::schema::enums::Touch_t) -> Result<(), crate::ApiError> {
         let field = &fields::TOUCH_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvBeam::m_iFilterName`.
+    /// Accesses engine field `CEnvBeam::m_iFilterName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_filter_name` to handle errors.
     #[track_caller]
     pub fn filter_name(&self) -> String {
         crate::schema::expect_access(self.try_filter_name(), "CEnvBeam::m_iFilterName")
     }
 
+    /// Reads `filter_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_filter_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::I_FILTER_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `filter_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_filter_name` to handle errors.
     #[track_caller]
     pub fn set_filter_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_filter_name(value), "CEnvBeam::m_iFilterName");
     }
 
+    /// Writes `filter_name` with network notification, returning access errors to the caller.
     pub fn try_set_filter_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::I_FILTER_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEnvBeam::m_hFilter`.
+    /// Accesses engine field `CEnvBeam::m_hFilter` (`CHandle< CBaseEntity >`).
     pub fn filter(&self) -> super::CBaseEntity {
         let field = &fields::H_FILTER;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `filter` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_filter` to handle errors.
     #[track_caller]
     pub fn set_filter(&self, value: i32) {
         crate::schema::expect_access(self.try_set_filter(value), "CEnvBeam::m_hFilter");
     }
 
+    /// Writes `filter` with network notification, returning access errors to the caller.
     pub fn try_set_filter(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_FILTER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CEnvBeam::m_iszDecal`.
+    /// Accesses engine field `CEnvBeam::m_iszDecal` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_decal` to handle errors.
     #[track_caller]
     pub fn decal(&self) -> String {
         crate::schema::expect_access(self.try_decal(), "CEnvBeam::m_iszDecal")
     }
 
+    /// Reads `decal`, returning an error for an invalid object or incompatible schema.
     pub fn try_decal(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_DECAL;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `decal` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_decal` to handle errors.
     #[track_caller]
     pub fn set_decal(&self, value: &str) {
         crate::schema::expect_access(self.try_set_decal(value), "CEnvBeam::m_iszDecal");
     }
 
+    /// Writes `decal` with network notification, returning access errors to the caller.
     pub fn try_set_decal(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_DECAL;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEnvBeam::m_OnTouchedByEntity`.
+    /// Accesses engine field `CEnvBeam::m_OnTouchedByEntity` (`CEntityIOOutput`).
     pub fn on_touched_by_entity(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_TOUCHED_BY_ENTITY;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBeam` base class.
     pub fn parent(&self) -> super::CBeam {
         self.0.clone()
     }

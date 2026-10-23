@@ -2,6 +2,34 @@
 use super::super::classes::CGlowProperty as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CGlowProperty`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CGlowProperty)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_fGlowColor` | `Vector` | [`glow_color()`](Self::glow_color) → `Vector` | [`set_glow_color()`](Self::set_glow_color) |
+/// | `m_iGlowType` | `int32` | [`glow_type()`](Self::glow_type) → `i32` | [`set_glow_type()`](Self::set_glow_type) |
+/// | `m_iGlowTeam` | `int32` | [`glow_team()`](Self::glow_team) → `i32` | [`set_glow_team()`](Self::set_glow_team) |
+/// | `m_nGlowRange` | `int32` | [`glow_range()`](Self::glow_range) → `i32` | [`set_glow_range()`](Self::set_glow_range) |
+/// | `m_nGlowRangeMin` | `int32` | [`glow_range_min()`](Self::glow_range_min) → `i32` | [`set_glow_range_min()`](Self::set_glow_range_min) |
+/// | `m_glowColorOverride` | `Color` | [`glow_color_override()`](Self::glow_color_override) → `Color` | [`set_glow_color_override()`](Self::set_glow_color_override) |
+/// | `m_bFlashing` | `bool` | [`flashing()`](Self::flashing) → `bool` | [`set_flashing()`](Self::set_flashing) |
+/// | `m_flGlowTime` | `float32` | [`glow_time()`](Self::glow_time) → `f32` | [`set_glow_time()`](Self::set_glow_time) |
+/// | `m_flGlowStartTime` | `float32` | [`glow_start_time()`](Self::glow_start_time) → `f32` | [`set_glow_start_time()`](Self::set_glow_start_time) |
+/// | `m_bEligibleForScreenHighlight` | `bool` | [`eligible_for_screen_highlight()`](Self::eligible_for_screen_highlight) → `bool` | [`set_eligible_for_screen_highlight()`](Self::set_eligible_for_screen_highlight) |
+/// | `m_bGlowing` | `bool` | [`glowing()`](Self::glowing) → `bool` | [`set_glowing()`](Self::set_glowing) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CGlowProperty(pub(crate) SchemaObject);
 
@@ -15,244 +43,324 @@ impl CGlowProperty {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CGlowProperty")
     }
 
-    /// `CGlowProperty::m_fGlowColor`.
+    /// Accesses engine field `CGlowProperty::m_fGlowColor` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_glow_color` to handle errors.
     #[track_caller]
     pub fn glow_color(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_glow_color(), "CGlowProperty::m_fGlowColor")
     }
 
+    /// Reads `glow_color`, returning an error for an invalid object or incompatible schema.
     pub fn try_glow_color(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::F_GLOW_COLOR;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `glow_color` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_glow_color` to handle errors.
     #[track_caller]
     pub fn set_glow_color(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_glow_color(value), "CGlowProperty::m_fGlowColor");
     }
 
+    /// Writes `glow_color` with network notification, returning access errors to the caller.
     pub fn try_set_glow_color(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::F_GLOW_COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CGlowProperty::m_iGlowType`.
+    /// Accesses engine field `CGlowProperty::m_iGlowType` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_glow_type` to handle errors.
     #[track_caller]
     pub fn glow_type(&self) -> i32 {
         crate::schema::expect_access(self.try_glow_type(), "CGlowProperty::m_iGlowType")
     }
 
+    /// Reads `glow_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_glow_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_GLOW_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `glow_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_glow_type` to handle errors.
     #[track_caller]
     pub fn set_glow_type(&self, value: i32) {
         crate::schema::expect_access(self.try_set_glow_type(value), "CGlowProperty::m_iGlowType");
     }
 
+    /// Writes `glow_type` with network notification, returning access errors to the caller.
     pub fn try_set_glow_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_GLOW_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CGlowProperty::m_iGlowTeam`.
+    /// Accesses engine field `CGlowProperty::m_iGlowTeam` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_glow_team` to handle errors.
     #[track_caller]
     pub fn glow_team(&self) -> i32 {
         crate::schema::expect_access(self.try_glow_team(), "CGlowProperty::m_iGlowTeam")
     }
 
+    /// Reads `glow_team`, returning an error for an invalid object or incompatible schema.
     pub fn try_glow_team(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_GLOW_TEAM;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `glow_team` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_glow_team` to handle errors.
     #[track_caller]
     pub fn set_glow_team(&self, value: i32) {
         crate::schema::expect_access(self.try_set_glow_team(value), "CGlowProperty::m_iGlowTeam");
     }
 
+    /// Writes `glow_team` with network notification, returning access errors to the caller.
     pub fn try_set_glow_team(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_GLOW_TEAM;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CGlowProperty::m_nGlowRange`.
+    /// Accesses engine field `CGlowProperty::m_nGlowRange` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_glow_range` to handle errors.
     #[track_caller]
     pub fn glow_range(&self) -> i32 {
         crate::schema::expect_access(self.try_glow_range(), "CGlowProperty::m_nGlowRange")
     }
 
+    /// Reads `glow_range`, returning an error for an invalid object or incompatible schema.
     pub fn try_glow_range(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_GLOW_RANGE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `glow_range` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_glow_range` to handle errors.
     #[track_caller]
     pub fn set_glow_range(&self, value: i32) {
         crate::schema::expect_access(self.try_set_glow_range(value), "CGlowProperty::m_nGlowRange");
     }
 
+    /// Writes `glow_range` with network notification, returning access errors to the caller.
     pub fn try_set_glow_range(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_GLOW_RANGE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CGlowProperty::m_nGlowRangeMin`.
+    /// Accesses engine field `CGlowProperty::m_nGlowRangeMin` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_glow_range_min` to handle errors.
     #[track_caller]
     pub fn glow_range_min(&self) -> i32 {
         crate::schema::expect_access(self.try_glow_range_min(), "CGlowProperty::m_nGlowRangeMin")
     }
 
+    /// Reads `glow_range_min`, returning an error for an invalid object or incompatible schema.
     pub fn try_glow_range_min(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_GLOW_RANGE_MIN;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `glow_range_min` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_glow_range_min` to handle errors.
     #[track_caller]
     pub fn set_glow_range_min(&self, value: i32) {
         crate::schema::expect_access(self.try_set_glow_range_min(value), "CGlowProperty::m_nGlowRangeMin");
     }
 
+    /// Writes `glow_range_min` with network notification, returning access errors to the caller.
     pub fn try_set_glow_range_min(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_GLOW_RANGE_MIN;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CGlowProperty::m_glowColorOverride`.
+    /// Accesses engine field `CGlowProperty::m_glowColorOverride` (`Color`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_glow_color_override` to handle errors.
     #[track_caller]
     pub fn glow_color_override(&self) -> crate::schema::Color {
         crate::schema::expect_access(self.try_glow_color_override(), "CGlowProperty::m_glowColorOverride")
     }
 
+    /// Reads `glow_color_override`, returning an error for an invalid object or incompatible schema.
     pub fn try_glow_color_override(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::GLOW_COLOR_OVERRIDE;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `glow_color_override` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_glow_color_override` to handle errors.
     #[track_caller]
     pub fn set_glow_color_override(&self, value: crate::schema::Color) {
         crate::schema::expect_access(self.try_set_glow_color_override(value), "CGlowProperty::m_glowColorOverride");
     }
 
+    /// Writes `glow_color_override` with network notification, returning access errors to the caller.
     pub fn try_set_glow_color_override(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::GLOW_COLOR_OVERRIDE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CGlowProperty::m_bFlashing`.
+    /// Accesses engine field `CGlowProperty::m_bFlashing` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_flashing` to handle errors.
     #[track_caller]
     pub fn flashing(&self) -> bool {
         crate::schema::expect_access(self.try_flashing(), "CGlowProperty::m_bFlashing")
     }
 
+    /// Reads `flashing`, returning an error for an invalid object or incompatible schema.
     pub fn try_flashing(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FLASHING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `flashing` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_flashing` to handle errors.
     #[track_caller]
     pub fn set_flashing(&self, value: bool) {
         crate::schema::expect_access(self.try_set_flashing(value), "CGlowProperty::m_bFlashing");
     }
 
+    /// Writes `flashing` with network notification, returning access errors to the caller.
     pub fn try_set_flashing(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FLASHING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CGlowProperty::m_flGlowTime`.
+    /// Accesses engine field `CGlowProperty::m_flGlowTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_glow_time` to handle errors.
     #[track_caller]
     pub fn glow_time(&self) -> f32 {
         crate::schema::expect_access(self.try_glow_time(), "CGlowProperty::m_flGlowTime")
     }
 
+    /// Reads `glow_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_glow_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_GLOW_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `glow_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_glow_time` to handle errors.
     #[track_caller]
     pub fn set_glow_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_glow_time(value), "CGlowProperty::m_flGlowTime");
     }
 
+    /// Writes `glow_time` with network notification, returning access errors to the caller.
     pub fn try_set_glow_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_GLOW_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGlowProperty::m_flGlowStartTime`.
+    /// Accesses engine field `CGlowProperty::m_flGlowStartTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_glow_start_time` to handle errors.
     #[track_caller]
     pub fn glow_start_time(&self) -> f32 {
         crate::schema::expect_access(self.try_glow_start_time(), "CGlowProperty::m_flGlowStartTime")
     }
 
+    /// Reads `glow_start_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_glow_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_GLOW_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `glow_start_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_glow_start_time` to handle errors.
     #[track_caller]
     pub fn set_glow_start_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_glow_start_time(value), "CGlowProperty::m_flGlowStartTime");
     }
 
+    /// Writes `glow_start_time` with network notification, returning access errors to the caller.
     pub fn try_set_glow_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_GLOW_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGlowProperty::m_bEligibleForScreenHighlight`.
+    /// Accesses engine field `CGlowProperty::m_bEligibleForScreenHighlight` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_eligible_for_screen_highlight` to handle errors.
     #[track_caller]
     pub fn eligible_for_screen_highlight(&self) -> bool {
         crate::schema::expect_access(self.try_eligible_for_screen_highlight(), "CGlowProperty::m_bEligibleForScreenHighlight")
     }
 
+    /// Reads `eligible_for_screen_highlight`, returning an error for an invalid object or incompatible schema.
     pub fn try_eligible_for_screen_highlight(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ELIGIBLE_FOR_SCREEN_HIGHLIGHT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `eligible_for_screen_highlight` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_eligible_for_screen_highlight` to handle errors.
     #[track_caller]
     pub fn set_eligible_for_screen_highlight(&self, value: bool) {
         crate::schema::expect_access(self.try_set_eligible_for_screen_highlight(value), "CGlowProperty::m_bEligibleForScreenHighlight");
     }
 
+    /// Writes `eligible_for_screen_highlight` with network notification, returning access errors to the caller.
     pub fn try_set_eligible_for_screen_highlight(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ELIGIBLE_FOR_SCREEN_HIGHLIGHT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CGlowProperty::m_bGlowing`.
+    /// Accesses engine field `CGlowProperty::m_bGlowing` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_glowing` to handle errors.
     #[track_caller]
     pub fn glowing(&self) -> bool {
         crate::schema::expect_access(self.try_glowing(), "CGlowProperty::m_bGlowing")
     }
 
+    /// Reads `glowing`, returning an error for an invalid object or incompatible schema.
     pub fn try_glowing(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_GLOWING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `glowing` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_glowing` to handle errors.
     #[track_caller]
     pub fn set_glowing(&self, value: bool) {
         crate::schema::expect_access(self.try_set_glowing(value), "CGlowProperty::m_bGlowing");
     }
 
+    /// Writes `glowing` with network notification, returning access errors to the caller.
     pub fn try_set_glowing(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_GLOWING;
         self.object().set_bool(field.class, field.field, value, true)

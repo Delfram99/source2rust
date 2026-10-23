@@ -2,6 +2,29 @@
 use super::super::classes::CLogicNavigation as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CLogicNavigation`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CLogicNavigation)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_isOn` | `bool` | [`is_on()`](Self::is_on) → `bool` | [`set_is_on()`](Self::set_is_on) |
+/// | `m_navProperty` | `navproperties_t` | [`nav_property()`](Self::nav_property) → `enums::navproperties_t` | [`set_nav_property()`](Self::set_nav_property) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CLogicNavigation(pub(crate) super::CLogicalEntity);
 
@@ -15,65 +38,84 @@ impl CLogicNavigation {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CLogicNavigation")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CLogicNavigation::m_isOn`.
+    /// Accesses engine field `CLogicNavigation::m_isOn` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_on` to handle errors.
     #[track_caller]
     pub fn is_on(&self) -> bool {
         crate::schema::expect_access(self.try_is_on(), "CLogicNavigation::m_isOn")
     }
 
+    /// Reads `is_on`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_on(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_ON;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_on` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_on` to handle errors.
     #[track_caller]
     pub fn set_is_on(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_on(value), "CLogicNavigation::m_isOn");
     }
 
+    /// Writes `is_on` with network notification, returning access errors to the caller.
     pub fn try_set_is_on(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_ON;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CLogicNavigation::m_navProperty`.
+    /// Accesses engine field `CLogicNavigation::m_navProperty` (`navproperties_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_nav_property` to handle errors.
     #[track_caller]
     pub fn nav_property(&self) -> crate::schema::enums::navproperties_t {
         crate::schema::expect_access(self.try_nav_property(), "CLogicNavigation::m_navProperty")
     }
 
+    /// Reads `nav_property`, returning an error for an invalid object or incompatible schema.
     pub fn try_nav_property(&self) -> Result<crate::schema::enums::navproperties_t, crate::ApiError> {
         let field = &fields::NAV_PROPERTY;
         <crate::schema::enums::navproperties_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `nav_property` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_nav_property` to handle errors.
     #[track_caller]
     pub fn set_nav_property(&self, value: crate::schema::enums::navproperties_t) {
         crate::schema::expect_access(self.try_set_nav_property(value), "CLogicNavigation::m_navProperty");
     }
 
+    /// Writes `nav_property` with network notification, returning access errors to the caller.
     pub fn try_set_nav_property(&self, value: crate::schema::enums::navproperties_t) -> Result<(), crate::ApiError> {
         let field = &fields::NAV_PROPERTY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

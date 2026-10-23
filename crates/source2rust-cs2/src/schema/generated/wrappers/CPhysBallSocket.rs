@@ -2,6 +2,33 @@
 use super::super::classes::CPhysBallSocket as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPhysBallSocket`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPhysConstraint`](crate::schema::wrappers::CPhysConstraint). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPhysBallSocket)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flJointFriction` | `float32` | [`joint_friction()`](Self::joint_friction) → `f32` | [`set_joint_friction()`](Self::set_joint_friction) |
+/// | `m_bEnableSwingLimit` | `bool` | [`enable_swing_limit()`](Self::enable_swing_limit) → `bool` | [`set_enable_swing_limit()`](Self::set_enable_swing_limit) |
+/// | `m_flSwingLimit` | `float32` | [`swing_limit()`](Self::swing_limit) → `f32` | [`set_swing_limit()`](Self::set_swing_limit) |
+/// | `m_bEnableTwistLimit` | `bool` | [`enable_twist_limit()`](Self::enable_twist_limit) → `bool` | [`set_enable_twist_limit()`](Self::set_enable_twist_limit) |
+/// | `m_flMinTwistAngle` | `float32` | [`min_twist_angle()`](Self::min_twist_angle) → `f32` | [`set_min_twist_angle()`](Self::set_min_twist_angle) |
+/// | `m_flMaxTwistAngle` | `float32` | [`max_twist_angle()`](Self::max_twist_angle) → `f32` | [`set_max_twist_angle()`](Self::set_max_twist_angle) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPhysBallSocket(pub(crate) super::CPhysConstraint);
 
@@ -15,149 +42,196 @@ impl CPhysBallSocket {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPhysBallSocket")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPhysBallSocket::m_flJointFriction`.
+    /// Accesses engine field `CPhysBallSocket::m_flJointFriction` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_joint_friction` to handle errors.
     #[track_caller]
     pub fn joint_friction(&self) -> f32 {
         crate::schema::expect_access(self.try_joint_friction(), "CPhysBallSocket::m_flJointFriction")
     }
 
+    /// Reads `joint_friction`, returning an error for an invalid object or incompatible schema.
     pub fn try_joint_friction(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_JOINT_FRICTION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `joint_friction` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_joint_friction` to handle errors.
     #[track_caller]
     pub fn set_joint_friction(&self, value: f32) {
         crate::schema::expect_access(self.try_set_joint_friction(value), "CPhysBallSocket::m_flJointFriction");
     }
 
+    /// Writes `joint_friction` with network notification, returning access errors to the caller.
     pub fn try_set_joint_friction(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_JOINT_FRICTION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysBallSocket::m_bEnableSwingLimit`.
+    /// Accesses engine field `CPhysBallSocket::m_bEnableSwingLimit` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enable_swing_limit` to handle errors.
     #[track_caller]
     pub fn enable_swing_limit(&self) -> bool {
         crate::schema::expect_access(self.try_enable_swing_limit(), "CPhysBallSocket::m_bEnableSwingLimit")
     }
 
+    /// Reads `enable_swing_limit`, returning an error for an invalid object or incompatible schema.
     pub fn try_enable_swing_limit(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLE_SWING_LIMIT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enable_swing_limit` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enable_swing_limit` to handle errors.
     #[track_caller]
     pub fn set_enable_swing_limit(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enable_swing_limit(value), "CPhysBallSocket::m_bEnableSwingLimit");
     }
 
+    /// Writes `enable_swing_limit` with network notification, returning access errors to the caller.
     pub fn try_set_enable_swing_limit(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLE_SWING_LIMIT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysBallSocket::m_flSwingLimit`.
+    /// Accesses engine field `CPhysBallSocket::m_flSwingLimit` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_swing_limit` to handle errors.
     #[track_caller]
     pub fn swing_limit(&self) -> f32 {
         crate::schema::expect_access(self.try_swing_limit(), "CPhysBallSocket::m_flSwingLimit")
     }
 
+    /// Reads `swing_limit`, returning an error for an invalid object or incompatible schema.
     pub fn try_swing_limit(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SWING_LIMIT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `swing_limit` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_swing_limit` to handle errors.
     #[track_caller]
     pub fn set_swing_limit(&self, value: f32) {
         crate::schema::expect_access(self.try_set_swing_limit(value), "CPhysBallSocket::m_flSwingLimit");
     }
 
+    /// Writes `swing_limit` with network notification, returning access errors to the caller.
     pub fn try_set_swing_limit(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SWING_LIMIT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysBallSocket::m_bEnableTwistLimit`.
+    /// Accesses engine field `CPhysBallSocket::m_bEnableTwistLimit` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enable_twist_limit` to handle errors.
     #[track_caller]
     pub fn enable_twist_limit(&self) -> bool {
         crate::schema::expect_access(self.try_enable_twist_limit(), "CPhysBallSocket::m_bEnableTwistLimit")
     }
 
+    /// Reads `enable_twist_limit`, returning an error for an invalid object or incompatible schema.
     pub fn try_enable_twist_limit(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLE_TWIST_LIMIT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enable_twist_limit` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enable_twist_limit` to handle errors.
     #[track_caller]
     pub fn set_enable_twist_limit(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enable_twist_limit(value), "CPhysBallSocket::m_bEnableTwistLimit");
     }
 
+    /// Writes `enable_twist_limit` with network notification, returning access errors to the caller.
     pub fn try_set_enable_twist_limit(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLE_TWIST_LIMIT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysBallSocket::m_flMinTwistAngle`.
+    /// Accesses engine field `CPhysBallSocket::m_flMinTwistAngle` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_min_twist_angle` to handle errors.
     #[track_caller]
     pub fn min_twist_angle(&self) -> f32 {
         crate::schema::expect_access(self.try_min_twist_angle(), "CPhysBallSocket::m_flMinTwistAngle")
     }
 
+    /// Reads `min_twist_angle`, returning an error for an invalid object or incompatible schema.
     pub fn try_min_twist_angle(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MIN_TWIST_ANGLE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `min_twist_angle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_min_twist_angle` to handle errors.
     #[track_caller]
     pub fn set_min_twist_angle(&self, value: f32) {
         crate::schema::expect_access(self.try_set_min_twist_angle(value), "CPhysBallSocket::m_flMinTwistAngle");
     }
 
+    /// Writes `min_twist_angle` with network notification, returning access errors to the caller.
     pub fn try_set_min_twist_angle(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MIN_TWIST_ANGLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysBallSocket::m_flMaxTwistAngle`.
+    /// Accesses engine field `CPhysBallSocket::m_flMaxTwistAngle` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_twist_angle` to handle errors.
     #[track_caller]
     pub fn max_twist_angle(&self) -> f32 {
         crate::schema::expect_access(self.try_max_twist_angle(), "CPhysBallSocket::m_flMaxTwistAngle")
     }
 
+    /// Reads `max_twist_angle`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_twist_angle(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_TWIST_ANGLE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `max_twist_angle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_twist_angle` to handle errors.
     #[track_caller]
     pub fn set_max_twist_angle(&self, value: f32) {
         crate::schema::expect_access(self.try_set_max_twist_angle(value), "CPhysBallSocket::m_flMaxTwistAngle");
     }
 
+    /// Writes `max_twist_angle` with network notification, returning access errors to the caller.
     pub fn try_set_max_twist_angle(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_TWIST_ANGLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CPhysConstraint` base class.
     pub fn parent(&self) -> super::CPhysConstraint {
         self.0.clone()
     }

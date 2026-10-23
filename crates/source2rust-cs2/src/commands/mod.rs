@@ -37,6 +37,7 @@ impl<'a> CommandInfo<'a> {
     pub fn new(slot: i32, context: i32, arguments: CommandArgs<'a>) -> Self {
         Self(source2rust_sdk::commands::TypedCommandInfo::new(slot, context, arguments))
     }
+    /// Consumes this context and returns its borrowed parsed arguments.
     pub fn into_arguments(self) -> CommandArgs<'a> {
         self.0.into_arguments()
     }
@@ -72,6 +73,7 @@ impl<'a> CommandInfo<'a> {
         self.0.validate_with_reply(usage, min_args, syntax, |text| self.reply(text))
     }
 
+    /// Replies through the caller's chat or console, applying CS2 chat tags only for chat output.
     #[track_caller]
     pub fn reply<'m>(&self, message: impl Into<crate::console::Message<'m>>) {
         message.into().with_text(self.caller_slot(), |text| {
@@ -89,6 +91,7 @@ impl<'a> core::ops::Deref for CommandInfo<'a> {
         &self.0
     }
 }
+/// Replies using the same destination and formatting as `CommandInfo::reply`.
 #[track_caller]
 pub fn reply_to_command<'a>(info: &CommandInfo<'_>, message: impl Into<crate::console::Message<'a>>) {
     info.reply(message);

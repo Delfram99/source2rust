@@ -2,6 +2,33 @@
 use super::super::classes::CCSPlayer_WaterServices as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSPlayer_WaterServices`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPlayer_WaterServices`](crate::schema::wrappers::CPlayer_WaterServices). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSPlayer_WaterServices)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_NextDrownDamageTime` | `float32` | [`next_drown_damage_time()`](Self::next_drown_damage_time) → `f32` | [`set_next_drown_damage_time()`](Self::set_next_drown_damage_time) |
+/// | `m_nDrownDmgRate` | `int32` | [`drown_dmg_rate()`](Self::drown_dmg_rate) → `i32` | [`set_drown_dmg_rate()`](Self::set_drown_dmg_rate) |
+/// | `m_AirFinishedTime` | `float32` | [`air_finished_time()`](Self::air_finished_time) → `f32` | [`set_air_finished_time()`](Self::set_air_finished_time) |
+/// | `m_flWaterJumpTime` | `float32` | [`water_jump_time()`](Self::water_jump_time) → `f32` | [`set_water_jump_time()`](Self::set_water_jump_time) |
+/// | `m_vecWaterJumpVel` | `Vector` | [`water_jump_vel()`](Self::water_jump_vel) → `Vector` | [`set_water_jump_vel()`](Self::set_water_jump_vel) |
+/// | `m_flSwimSoundTime` | `float32` | [`swim_sound_time()`](Self::swim_sound_time) → `f32` | [`set_swim_sound_time()`](Self::set_swim_sound_time) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSPlayer_WaterServices(pub(crate) super::CPlayer_WaterServices);
 
@@ -15,144 +42,190 @@ impl CCSPlayer_WaterServices {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSPlayer_WaterServices")
     }
 
-    /// `CCSPlayer_WaterServices::m_NextDrownDamageTime`.
+    /// Accesses engine field `CCSPlayer_WaterServices::m_NextDrownDamageTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_next_drown_damage_time` to handle errors.
     #[track_caller]
     pub fn next_drown_damage_time(&self) -> f32 {
         crate::schema::expect_access(self.try_next_drown_damage_time(), "CCSPlayer_WaterServices::m_NextDrownDamageTime")
     }
 
+    /// Reads `next_drown_damage_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_next_drown_damage_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::NEXT_DROWN_DAMAGE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `next_drown_damage_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_next_drown_damage_time` to handle errors.
     #[track_caller]
     pub fn set_next_drown_damage_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_next_drown_damage_time(value), "CCSPlayer_WaterServices::m_NextDrownDamageTime");
     }
 
+    /// Writes `next_drown_damage_time` with network notification, returning access errors to the caller.
     pub fn try_set_next_drown_damage_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::NEXT_DROWN_DAMAGE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayer_WaterServices::m_nDrownDmgRate`.
+    /// Accesses engine field `CCSPlayer_WaterServices::m_nDrownDmgRate` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_drown_dmg_rate` to handle errors.
     #[track_caller]
     pub fn drown_dmg_rate(&self) -> i32 {
         crate::schema::expect_access(self.try_drown_dmg_rate(), "CCSPlayer_WaterServices::m_nDrownDmgRate")
     }
 
+    /// Reads `drown_dmg_rate`, returning an error for an invalid object or incompatible schema.
     pub fn try_drown_dmg_rate(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DROWN_DMG_RATE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `drown_dmg_rate` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_drown_dmg_rate` to handle errors.
     #[track_caller]
     pub fn set_drown_dmg_rate(&self, value: i32) {
         crate::schema::expect_access(self.try_set_drown_dmg_rate(value), "CCSPlayer_WaterServices::m_nDrownDmgRate");
     }
 
+    /// Writes `drown_dmg_rate` with network notification, returning access errors to the caller.
     pub fn try_set_drown_dmg_rate(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DROWN_DMG_RATE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayer_WaterServices::m_AirFinishedTime`.
+    /// Accesses engine field `CCSPlayer_WaterServices::m_AirFinishedTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_air_finished_time` to handle errors.
     #[track_caller]
     pub fn air_finished_time(&self) -> f32 {
         crate::schema::expect_access(self.try_air_finished_time(), "CCSPlayer_WaterServices::m_AirFinishedTime")
     }
 
+    /// Reads `air_finished_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_air_finished_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::AIR_FINISHED_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `air_finished_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_air_finished_time` to handle errors.
     #[track_caller]
     pub fn set_air_finished_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_air_finished_time(value), "CCSPlayer_WaterServices::m_AirFinishedTime");
     }
 
+    /// Writes `air_finished_time` with network notification, returning access errors to the caller.
     pub fn try_set_air_finished_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::AIR_FINISHED_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayer_WaterServices::m_flWaterJumpTime`.
+    /// Accesses engine field `CCSPlayer_WaterServices::m_flWaterJumpTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_water_jump_time` to handle errors.
     #[track_caller]
     pub fn water_jump_time(&self) -> f32 {
         crate::schema::expect_access(self.try_water_jump_time(), "CCSPlayer_WaterServices::m_flWaterJumpTime")
     }
 
+    /// Reads `water_jump_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_water_jump_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_WATER_JUMP_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `water_jump_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_water_jump_time` to handle errors.
     #[track_caller]
     pub fn set_water_jump_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_water_jump_time(value), "CCSPlayer_WaterServices::m_flWaterJumpTime");
     }
 
+    /// Writes `water_jump_time` with network notification, returning access errors to the caller.
     pub fn try_set_water_jump_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_WATER_JUMP_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayer_WaterServices::m_vecWaterJumpVel`.
+    /// Accesses engine field `CCSPlayer_WaterServices::m_vecWaterJumpVel` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_water_jump_vel` to handle errors.
     #[track_caller]
     pub fn water_jump_vel(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_water_jump_vel(), "CCSPlayer_WaterServices::m_vecWaterJumpVel")
     }
 
+    /// Reads `water_jump_vel`, returning an error for an invalid object or incompatible schema.
     pub fn try_water_jump_vel(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_WATER_JUMP_VEL;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `water_jump_vel` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_water_jump_vel` to handle errors.
     #[track_caller]
     pub fn set_water_jump_vel(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_water_jump_vel(value), "CCSPlayer_WaterServices::m_vecWaterJumpVel");
     }
 
+    /// Writes `water_jump_vel` with network notification, returning access errors to the caller.
     pub fn try_set_water_jump_vel(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_WATER_JUMP_VEL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayer_WaterServices::m_flSwimSoundTime`.
+    /// Accesses engine field `CCSPlayer_WaterServices::m_flSwimSoundTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_swim_sound_time` to handle errors.
     #[track_caller]
     pub fn swim_sound_time(&self) -> f32 {
         crate::schema::expect_access(self.try_swim_sound_time(), "CCSPlayer_WaterServices::m_flSwimSoundTime")
     }
 
+    /// Reads `swim_sound_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_swim_sound_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SWIM_SOUND_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `swim_sound_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_swim_sound_time` to handle errors.
     #[track_caller]
     pub fn set_swim_sound_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_swim_sound_time(value), "CCSPlayer_WaterServices::m_flSwimSoundTime");
     }
 
+    /// Writes `swim_sound_time` with network notification, returning access errors to the caller.
     pub fn try_set_swim_sound_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SWIM_SOUND_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CPlayer_WaterServices` base class.
     pub fn parent(&self) -> super::CPlayer_WaterServices {
         self.0.clone()
     }

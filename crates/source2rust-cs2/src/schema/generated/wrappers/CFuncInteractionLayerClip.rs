@@ -2,6 +2,30 @@
 use super::super::classes::CFuncInteractionLayerClip as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CFuncInteractionLayerClip`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseModelEntity`](crate::schema::wrappers::CBaseModelEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CFuncInteractionLayerClip)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bDisabled` | `bool` | [`disabled()`](Self::disabled) → `bool` | [`set_disabled()`](Self::set_disabled) |
+/// | `m_iszInteractsAs` | `CUtlSymbolLarge` | [`interacts_as()`](Self::interacts_as) → `String` | [`set_interacts_as()`](Self::set_interacts_as) |
+/// | `m_iszInteractsWith` | `CUtlSymbolLarge` | [`interacts_with()`](Self::interacts_with) → `String` | [`set_interacts_with()`](Self::set_interacts_with) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CFuncInteractionLayerClip(pub(crate) super::CBaseModelEntity);
 
@@ -15,86 +39,112 @@ impl CFuncInteractionLayerClip {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CFuncInteractionLayerClip")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CFuncInteractionLayerClip::m_bDisabled`.
+    /// Accesses engine field `CFuncInteractionLayerClip::m_bDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disabled` to handle errors.
     #[track_caller]
     pub fn disabled(&self) -> bool {
         crate::schema::expect_access(self.try_disabled(), "CFuncInteractionLayerClip::m_bDisabled")
     }
 
+    /// Reads `disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disabled` to handle errors.
     #[track_caller]
     pub fn set_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_disabled(value), "CFuncInteractionLayerClip::m_bDisabled");
     }
 
+    /// Writes `disabled` with network notification, returning access errors to the caller.
     pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncInteractionLayerClip::m_iszInteractsAs`.
+    /// Accesses engine field `CFuncInteractionLayerClip::m_iszInteractsAs` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_interacts_as` to handle errors.
     #[track_caller]
     pub fn interacts_as(&self) -> String {
         crate::schema::expect_access(self.try_interacts_as(), "CFuncInteractionLayerClip::m_iszInteractsAs")
     }
 
+    /// Reads `interacts_as`, returning an error for an invalid object or incompatible schema.
     pub fn try_interacts_as(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_INTERACTS_AS;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `interacts_as` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_interacts_as` to handle errors.
     #[track_caller]
     pub fn set_interacts_as(&self, value: &str) {
         crate::schema::expect_access(self.try_set_interacts_as(value), "CFuncInteractionLayerClip::m_iszInteractsAs");
     }
 
+    /// Writes `interacts_as` with network notification, returning access errors to the caller.
     pub fn try_set_interacts_as(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_INTERACTS_AS;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncInteractionLayerClip::m_iszInteractsWith`.
+    /// Accesses engine field `CFuncInteractionLayerClip::m_iszInteractsWith` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_interacts_with` to handle errors.
     #[track_caller]
     pub fn interacts_with(&self) -> String {
         crate::schema::expect_access(self.try_interacts_with(), "CFuncInteractionLayerClip::m_iszInteractsWith")
     }
 
+    /// Reads `interacts_with`, returning an error for an invalid object or incompatible schema.
     pub fn try_interacts_with(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_INTERACTS_WITH;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `interacts_with` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_interacts_with` to handle errors.
     #[track_caller]
     pub fn set_interacts_with(&self, value: &str) {
         crate::schema::expect_access(self.try_set_interacts_with(value), "CFuncInteractionLayerClip::m_iszInteractsWith");
     }
 
+    /// Writes `interacts_with` with network notification, returning access errors to the caller.
     pub fn try_set_interacts_with(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_INTERACTS_WITH;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
+    /// Views the same checked path as its `CBaseModelEntity` base class.
     pub fn parent(&self) -> super::CBaseModelEntity {
         self.0.clone()
     }

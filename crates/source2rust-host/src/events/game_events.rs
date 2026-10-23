@@ -9,18 +9,24 @@ use source2rust_abi::{S2REventApi, S2REventCallback, S2REventContext};
 use crate::host::{event_api, with_c_str};
 use crate::{ApiError, string_from_c_ptr};
 
+/// A static event field name with a lazily cached engine key ID.
+///
+/// Reuse a `static EventKey` for repeated field access; construction performs no host call.
 pub struct EventKey {
     name: &'static CStr,
     id: OnceLock<u32>,
 }
 
 impl EventKey {
+    /// Creates a static field key whose ID is interned on first use.
     pub const fn new(name: &'static CStr) -> Self {
         Self { name, id: OnceLock::new() }
     }
 }
 
+/// Converts a string or cached [`EventKey`] to an engine field ID.
 pub trait AsEventKey {
+    /// Returns the engine key ID, caching it when supported by the implementation.
     fn intern(&self) -> Result<u32, ApiError>;
 }
 
@@ -271,6 +277,7 @@ pub fn register_all() -> Result<(), ApiError> {
     Ok(())
 }
 
+/// Explicit removal handle for a game-event hook. Dropping it does not unregister.
 pub struct EventHook {
     name: String,
     mode: i32,
@@ -279,6 +286,7 @@ pub struct EventHook {
 }
 
 impl EventHook {
+    /// Removes the event hook early; plugin unload also removes it.
     #[track_caller]
     pub fn unregister(self) {
         let result = event_api().and_then(|api| {

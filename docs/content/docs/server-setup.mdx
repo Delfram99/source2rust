@@ -1,0 +1,251 @@
+---
+title: Server setup
+description: Install the runtime, manage settings, and keep your server up to date.
+icon: Settings2
+---
+
+For a first installation, follow [Quick Start](./index.mdx).
+Use this page when you need configuration details or help with an update.
+
+## Installation
+
+<Steps>
+<Step>
+
+### Prepare Metamod
+
+You need **Metamod:Source 2.0.0.1481+**. If `meta version` already works in your
+server console, move to the next step.
+
+Otherwise, stop the server. Download [Metamod for your server's platform](https://github.com/alliedmodders/metamod-source/releases)
+and extract its `addons` folder into `game/csgo/`.
+
+In `game/csgo/gameinfo.gi`, add this as the **first entry** inside
+`FileSystem` → `SearchPaths`, keeping the existing entries below it:
+
+```text title="gameinfo.gi · SearchPaths"
+Game    csgo/addons/metamod
+```
+
+See the [official Source 2 installation guide](https://wiki.alliedmods.net/Installing_Metamod:Source#Source_2)
+for the full Metamod instructions.
+
+</Step>
+<Step>
+
+### Install Source2Rust
+
+Download the **Linux x64** or **Windows x64** binary package from
+[GitHub Releases](https://github.com/Delfram99/source2rust/releases).
+With the server stopped, copy the package's `addons` folder into `game/csgo/`.
+Merge the existing folders and preserve your own configs.
+
+Keep the binary, `source2rust.vdf` and gamedata from the same release.
+The Rust core is included in the module.
+
+<Accordions>
+<Accordion title="Expected package layout">
+
+<Files>
+  <Folder name="game/csgo/addons" defaultOpen>
+    <Folder name="metamod" defaultOpen>
+      <File name="source2rust.vdf" />
+    </Folder>
+    <Folder name="source2rust" defaultOpen>
+      <Folder name="bin" defaultOpen>
+        <Folder name="linuxsteamrt64" defaultOpen>
+          <File name="source2rust.so" />
+        </Folder>
+        <Folder name="win64" defaultOpen>
+          <File name="source2rust.dll" />
+        </Folder>
+      </Folder>
+      <Folder name="configs" defaultOpen>
+        <File name="core.jsonc.example" />
+      </Folder>
+      <Folder name="gamedata" defaultOpen>
+        <File name="gamedata.jsonc" />
+      </Folder>
+      <Folder name="plugins" />
+      <Folder name="translations">
+        <Folder name="core" />
+      </Folder>
+      <Folder name="licenses" />
+    </Folder>
+  </Folder>
+</Files>
+
+Only the binary directory for your server's platform is needed. The VDF tells
+Metamod where to find it. GitHub's automatic source-code archives are not server
+packages; [build from source](./build.mdx) if a binary is unavailable.
+
+</Accordion>
+</Accordions>
+
+</Step>
+<Step>
+
+### First start
+
+Start the server and run:
+
+```text title="Server console"
+meta version
+meta list
+```
+
+Source2Rust should appear as loaded. Its startup log should include
+`Rust core loaded successfully.`
+
+</Step>
+</Steps>
+
+## Configuration
+
+### Core settings
+
+On first load, the core creates `configs/core.jsonc` from `core.jsonc.example`
+if it does not exist. These are the defaults:
+
+```jsonc title="addons/source2rust/configs/core.jsonc"
+{
+  "server_language": "en",
+  "public_chat_trigger": ["!"],
+  "silent_chat_trigger": ["/"],
+  "follow_cs2_server_guidelines": true,
+  "unlock_con_commands": true,
+  "unlock_con_vars": true
+}
+```
+
+<Callout title="Apply your changes">
+
+Edit `core.jsonc` and restart the server. Existing settings are preserved on startup.
+JSONC supports comments; use double-quoted property names and no trailing commas.
+
+</Callout>
+
+<Accordions>
+<Accordion title="Language">
+
+`server_language` sets the default translation language, such as `en`, `de` or
+`fr`. Messages sent to a player can use that player's language instead.
+
+</Accordion>
+<Accordion title="Chat command prefixes">
+
+`public_chat_trigger` defines visible command prefixes; `silent_chat_trigger`
+defines prefixes hidden from chat. With the defaults, a registered `my_ping`
+command can be called as `!my_ping` or `/my_ping`.
+
+Set an array to `[]` to disable that trigger. Prefixes only invoke commands
+registered by plugins.
+
+</Accordion>
+<Accordion title="Valve guidelines and console flags">
+
+Keep `follow_cs2_server_guidelines` set to `true` to enable the framework's
+restrictions for [Valve's server guidelines](https://blog.counter-strike.net/server_guidelines/).
+
+`unlock_con_commands` and `unlock_con_vars` remove hidden and development-only
+flags from eligible console commands and variables.
+
+</Accordion>
+<Accordion title="Config file creation">
+
+The core copies `core.jsonc.example` only when `core.jsonc` is missing. If both
+files are absent, it uses built-in defaults. A malformed existing config produces
+an error rather than being replaced.
+
+A plugin can create its own configs through the SDK's `load_or_create` API.
+Follow that plugin's instructions for filenames, formats and reload behavior.
+
+</Accordion>
+</Accordions>
+
+### File locations
+
+Paths below are relative to `game/csgo/addons/source2rust/`.
+
+| Path | Purpose |
+| --- | --- |
+| `configs/<plugin>/` | Plugin settings in JSONC or KeyValues (`.kv`), as chosen by the plugin. |
+| `gamedata/` | Core and plugin signatures and offsets. |
+| `translations/core/` | Built-in messages, one `.jsonc` file per language. |
+| `translations/<plugin>/` | A plugin's translation files. |
+| `plugins/` | Compiled Rust plugin libraries. |
+
+## Plugins
+
+### Install and verify
+
+Stop the server and copy a compatible plugin into
+`game/csgo/addons/source2rust/plugins/`:
+
+<Tabs items={['Windows', 'Linux']} groupId="s2r-server-platform" persist>
+<Tab value="Windows">
+
+Use the plugin's **Windows x64 `.dll`** library, for example `my_plugin.dll`.
+
+</Tab>
+<Tab value="Linux">
+
+Use the plugin's **Linux x64 `.so`** library, for example `libmy_plugin.so`.
+
+</Tab>
+</Tabs>
+
+Install its accompanying configs, translations and gamedata in the locations
+above, then restart the server.
+
+The startup log reports how many plugins were found and loaded.
+`Loaded 0/0 plugin(s).` is normal for an empty plugin directory. For a failed
+plugin, read the error above that count.
+
+## Updates
+
+### Upgrade Source2Rust
+
+1. Stop the server and back up your configs, plugins and edited translations.
+2. Replace the binary, VDF and gamedata with files from the new release.
+3. Preserve `core.jsonc` and plugin settings. Compare the new `core.jsonc.example`
+   for added options.
+4. Restart and check `meta list` and the plugin startup log.
+
+While the project is experimental, keep plugins and the SDK on a revision that
+matches the server module.
+
+### Troubleshooting
+
+<Accordions>
+<Accordion title="Metamod stopped loading after a CS2 update">
+
+If `meta version` is unknown, check the first search path in `gameinfo.gi`.
+CS2 updates can replace this file and remove the Metamod entry.
+
+</Accordion>
+<Accordion title="Source2Rust reports a missing signature or offset">
+
+Install a Source2Rust release compatible with the current game build. Keep its
+binary and gamedata together. Editing your config cannot fix outdated gamedata.
+
+</Accordion>
+<Accordion title="The module or a plugin fails to load">
+
+Read the first relevant startup error. Check that you installed the correct
+platform binary, kept its required files, and supplied valid configuration.
+Plugin API compatibility errors require a plugin built for your runtime version.
+
+</Accordion>
+</Accordions>
+
+## Next steps
+
+<Cards>
+  <Card title="Quick Start" href="/docs">
+    A short installation walkthrough.
+  </Card>
+  <Card title="Create a plugin" href="/docs/first-plugin">
+    Write your first Rust plugin.
+  </Card>
+</Cards>

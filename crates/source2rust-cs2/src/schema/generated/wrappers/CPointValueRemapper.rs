@@ -2,6 +2,69 @@
 use super::super::classes::CPointValueRemapper as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPointValueRemapper`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPointValueRemapper)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bDisabled` | `bool` | [`disabled()`](Self::disabled) → `bool` | [`set_disabled()`](Self::set_disabled) |
+/// | `m_bUpdateOnClient` | `bool` | [`update_on_client()`](Self::update_on_client) → `bool` | [`set_update_on_client()`](Self::set_update_on_client) |
+/// | `m_nInputType` | `ValueRemapperInputType_t` | [`input_type()`](Self::input_type) → `enums::ValueRemapperInputType_t` | [`set_input_type()`](Self::set_input_type) |
+/// | `m_iszRemapLineStartName` | `CUtlSymbolLarge` | [`remap_line_start_name()`](Self::remap_line_start_name) → `String` | [`set_remap_line_start_name()`](Self::set_remap_line_start_name) |
+/// | `m_iszRemapLineEndName` | `CUtlSymbolLarge` | [`remap_line_end_name()`](Self::remap_line_end_name) → `String` | [`set_remap_line_end_name()`](Self::set_remap_line_end_name) |
+/// | `m_hRemapLineStart` | `CHandle< CBaseEntity >` | [`remap_line_start()`](Self::remap_line_start) → `wrappers::CBaseEntity` | [`set_remap_line_start(i32)`](Self::set_remap_line_start) (full handle) |
+/// | `m_hRemapLineEnd` | `CHandle< CBaseEntity >` | [`remap_line_end()`](Self::remap_line_end) → `wrappers::CBaseEntity` | [`set_remap_line_end(i32)`](Self::set_remap_line_end) (full handle) |
+/// | `m_flMaximumChangePerSecond` | `float32` | [`maximum_change_per_second()`](Self::maximum_change_per_second) → `f32` | [`set_maximum_change_per_second()`](Self::set_maximum_change_per_second) |
+/// | `m_flDisengageDistance` | `float32` | [`disengage_distance()`](Self::disengage_distance) → `f32` | [`set_disengage_distance()`](Self::set_disengage_distance) |
+/// | `m_flEngageDistance` | `float32` | [`engage_distance()`](Self::engage_distance) → `f32` | [`set_engage_distance()`](Self::set_engage_distance) |
+/// | `m_bRequiresUseKey` | `bool` | [`requires_use_key()`](Self::requires_use_key) → `bool` | [`set_requires_use_key()`](Self::set_requires_use_key) |
+/// | `m_nOutputType` | `ValueRemapperOutputType_t` | [`output_type()`](Self::output_type) → `enums::ValueRemapperOutputType_t` | [`set_output_type()`](Self::set_output_type) |
+/// | `m_iszOutputEntityName` | `CUtlSymbolLarge` | [`output_entity_name()`](Self::output_entity_name) → `String` | [`set_output_entity_name()`](Self::set_output_entity_name) |
+/// | `m_iszOutputEntity2Name` | `CUtlSymbolLarge` | [`output_entity2_name()`](Self::output_entity2_name) → `String` | [`set_output_entity2_name()`](Self::set_output_entity2_name) |
+/// | `m_iszOutputEntity3Name` | `CUtlSymbolLarge` | [`output_entity3_name()`](Self::output_entity3_name) → `String` | [`set_output_entity3_name()`](Self::set_output_entity3_name) |
+/// | `m_iszOutputEntity4Name` | `CUtlSymbolLarge` | [`output_entity4_name()`](Self::output_entity4_name) → `String` | [`set_output_entity4_name()`](Self::set_output_entity4_name) |
+/// | `m_hOutputEntities` | `CNetworkUtlVectorBase< CHandle< CBaseEntity > >` | [`output_entities()`](Self::output_entities) → `SchemaVector<EntityHandle<wrappers::CBaseEntity>>` | Through supported collection operations |
+/// | `m_nHapticsType` | `ValueRemapperHapticsType_t` | [`haptics_type()`](Self::haptics_type) → `enums::ValueRemapperHapticsType_t` | [`set_haptics_type()`](Self::set_haptics_type) |
+/// | `m_nMomentumType` | `ValueRemapperMomentumType_t` | [`momentum_type()`](Self::momentum_type) → `enums::ValueRemapperMomentumType_t` | [`set_momentum_type()`](Self::set_momentum_type) |
+/// | `m_flMomentumModifier` | `float32` | [`momentum_modifier()`](Self::momentum_modifier) → `f32` | [`set_momentum_modifier()`](Self::set_momentum_modifier) |
+/// | `m_flSnapValue` | `float32` | [`snap_value()`](Self::snap_value) → `f32` | [`set_snap_value()`](Self::set_snap_value) |
+/// | `m_flCurrentMomentum` | `float32` | [`current_momentum()`](Self::current_momentum) → `f32` | [`set_current_momentum()`](Self::set_current_momentum) |
+/// | `m_nRatchetType` | `ValueRemapperRatchetType_t` | [`ratchet_type()`](Self::ratchet_type) → `enums::ValueRemapperRatchetType_t` | [`set_ratchet_type()`](Self::set_ratchet_type) |
+/// | `m_flRatchetOffset` | `float32` | [`ratchet_offset()`](Self::ratchet_offset) → `f32` | [`set_ratchet_offset()`](Self::set_ratchet_offset) |
+/// | `m_flInputOffset` | `float32` | [`input_offset()`](Self::input_offset) → `f32` | [`set_input_offset()`](Self::set_input_offset) |
+/// | `m_bEngaged` | `bool` | [`engaged()`](Self::engaged) → `bool` | [`set_engaged()`](Self::set_engaged) |
+/// | `m_bFirstUpdate` | `bool` | [`first_update()`](Self::first_update) → `bool` | [`set_first_update()`](Self::set_first_update) |
+/// | `m_flPreviousValue` | `float32` | [`previous_value()`](Self::previous_value) → `f32` | [`set_previous_value()`](Self::set_previous_value) |
+/// | `m_flPreviousUpdateTickTime` | `float32` | [`previous_update_tick_time()`](Self::previous_update_tick_time) → `f32` | [`set_previous_update_tick_time()`](Self::set_previous_update_tick_time) |
+/// | `m_vecPreviousTestPoint` | `Vector` | [`previous_test_point()`](Self::previous_test_point) → `Vector` | [`set_previous_test_point()`](Self::set_previous_test_point) |
+/// | `m_hUsingPlayer` | `CHandle< CBasePlayerPawn >` | [`using_player()`](Self::using_player) → `wrappers::CBasePlayerPawn` | [`set_using_player(i32)`](Self::set_using_player) (full handle) |
+/// | `m_flCustomOutputValue` | `float32` | [`custom_output_value()`](Self::custom_output_value) → `f32` | [`set_custom_output_value()`](Self::set_custom_output_value) |
+/// | `m_iszSoundEngage` | `CUtlSymbolLarge` | [`sound_engage()`](Self::sound_engage) → `String` | [`set_sound_engage()`](Self::set_sound_engage) |
+/// | `m_iszSoundDisengage` | `CUtlSymbolLarge` | [`sound_disengage()`](Self::sound_disengage) → `String` | [`set_sound_disengage()`](Self::set_sound_disengage) |
+/// | `m_iszSoundReachedValueZero` | `CUtlSymbolLarge` | [`sound_reached_value_zero()`](Self::sound_reached_value_zero) → `String` | [`set_sound_reached_value_zero()`](Self::set_sound_reached_value_zero) |
+/// | `m_iszSoundReachedValueOne` | `CUtlSymbolLarge` | [`sound_reached_value_one()`](Self::sound_reached_value_one) → `String` | [`set_sound_reached_value_one()`](Self::set_sound_reached_value_one) |
+/// | `m_iszSoundMovingLoop` | `CUtlSymbolLarge` | [`sound_moving_loop()`](Self::sound_moving_loop) → `String` | [`set_sound_moving_loop()`](Self::set_sound_moving_loop) |
+/// | `m_OnReachedValueZero` | `CEntityIOOutput` | [`on_reached_value_zero()`](Self::on_reached_value_zero) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnReachedValueOne` | `CEntityIOOutput` | [`on_reached_value_one()`](Self::on_reached_value_one) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnReachedValueCustom` | `CEntityIOOutput` | [`on_reached_value_custom()`](Self::on_reached_value_custom) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnEngage` | `CEntityIOOutput` | [`on_engage()`](Self::on_engage) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnDisengage` | `CEntityIOOutput` | [`on_disengage()`](Self::on_disengage) → `wrappers::CEntityIOOutput` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPointValueRemapper(pub(crate) super::CBaseEntity);
 
@@ -15,800 +78,1048 @@ impl CPointValueRemapper {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPointValueRemapper")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPointValueRemapper::m_bDisabled`.
+    /// Accesses engine field `CPointValueRemapper::m_bDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disabled` to handle errors.
     #[track_caller]
     pub fn disabled(&self) -> bool {
         crate::schema::expect_access(self.try_disabled(), "CPointValueRemapper::m_bDisabled")
     }
 
+    /// Reads `disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disabled` to handle errors.
     #[track_caller]
     pub fn set_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_disabled(value), "CPointValueRemapper::m_bDisabled");
     }
 
+    /// Writes `disabled` with network notification, returning access errors to the caller.
     pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointValueRemapper::m_bUpdateOnClient`.
+    /// Accesses engine field `CPointValueRemapper::m_bUpdateOnClient` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_update_on_client` to handle errors.
     #[track_caller]
     pub fn update_on_client(&self) -> bool {
         crate::schema::expect_access(self.try_update_on_client(), "CPointValueRemapper::m_bUpdateOnClient")
     }
 
+    /// Reads `update_on_client`, returning an error for an invalid object or incompatible schema.
     pub fn try_update_on_client(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_UPDATE_ON_CLIENT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `update_on_client` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_update_on_client` to handle errors.
     #[track_caller]
     pub fn set_update_on_client(&self, value: bool) {
         crate::schema::expect_access(self.try_set_update_on_client(value), "CPointValueRemapper::m_bUpdateOnClient");
     }
 
+    /// Writes `update_on_client` with network notification, returning access errors to the caller.
     pub fn try_set_update_on_client(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_UPDATE_ON_CLIENT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointValueRemapper::m_nInputType`.
+    /// Accesses engine field `CPointValueRemapper::m_nInputType` (`ValueRemapperInputType_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_input_type` to handle errors.
     #[track_caller]
     pub fn input_type(&self) -> crate::schema::enums::ValueRemapperInputType_t {
         crate::schema::expect_access(self.try_input_type(), "CPointValueRemapper::m_nInputType")
     }
 
+    /// Reads `input_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_input_type(&self) -> Result<crate::schema::enums::ValueRemapperInputType_t, crate::ApiError> {
         let field = &fields::N_INPUT_TYPE;
         <crate::schema::enums::ValueRemapperInputType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `input_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_input_type` to handle errors.
     #[track_caller]
     pub fn set_input_type(&self, value: crate::schema::enums::ValueRemapperInputType_t) {
         crate::schema::expect_access(self.try_set_input_type(value), "CPointValueRemapper::m_nInputType");
     }
 
+    /// Writes `input_type` with network notification, returning access errors to the caller.
     pub fn try_set_input_type(&self, value: crate::schema::enums::ValueRemapperInputType_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_INPUT_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPointValueRemapper::m_iszRemapLineStartName`.
+    /// Accesses engine field `CPointValueRemapper::m_iszRemapLineStartName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_remap_line_start_name` to handle errors.
     #[track_caller]
     pub fn remap_line_start_name(&self) -> String {
         crate::schema::expect_access(self.try_remap_line_start_name(), "CPointValueRemapper::m_iszRemapLineStartName")
     }
 
+    /// Reads `remap_line_start_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_remap_line_start_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_REMAP_LINE_START_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `remap_line_start_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_remap_line_start_name` to handle errors.
     #[track_caller]
     pub fn set_remap_line_start_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_remap_line_start_name(value), "CPointValueRemapper::m_iszRemapLineStartName");
     }
 
+    /// Writes `remap_line_start_name` with network notification, returning access errors to the caller.
     pub fn try_set_remap_line_start_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_REMAP_LINE_START_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointValueRemapper::m_iszRemapLineEndName`.
+    /// Accesses engine field `CPointValueRemapper::m_iszRemapLineEndName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_remap_line_end_name` to handle errors.
     #[track_caller]
     pub fn remap_line_end_name(&self) -> String {
         crate::schema::expect_access(self.try_remap_line_end_name(), "CPointValueRemapper::m_iszRemapLineEndName")
     }
 
+    /// Reads `remap_line_end_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_remap_line_end_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_REMAP_LINE_END_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `remap_line_end_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_remap_line_end_name` to handle errors.
     #[track_caller]
     pub fn set_remap_line_end_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_remap_line_end_name(value), "CPointValueRemapper::m_iszRemapLineEndName");
     }
 
+    /// Writes `remap_line_end_name` with network notification, returning access errors to the caller.
     pub fn try_set_remap_line_end_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_REMAP_LINE_END_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointValueRemapper::m_hRemapLineStart`.
+    /// Accesses engine field `CPointValueRemapper::m_hRemapLineStart` (`CHandle< CBaseEntity >`).
     pub fn remap_line_start(&self) -> super::CBaseEntity {
         let field = &fields::H_REMAP_LINE_START;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `remap_line_start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_remap_line_start` to handle errors.
     #[track_caller]
     pub fn set_remap_line_start(&self, value: i32) {
         crate::schema::expect_access(self.try_set_remap_line_start(value), "CPointValueRemapper::m_hRemapLineStart");
     }
 
+    /// Writes `remap_line_start` with network notification, returning access errors to the caller.
     pub fn try_set_remap_line_start(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_REMAP_LINE_START;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPointValueRemapper::m_hRemapLineEnd`.
+    /// Accesses engine field `CPointValueRemapper::m_hRemapLineEnd` (`CHandle< CBaseEntity >`).
     pub fn remap_line_end(&self) -> super::CBaseEntity {
         let field = &fields::H_REMAP_LINE_END;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `remap_line_end` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_remap_line_end` to handle errors.
     #[track_caller]
     pub fn set_remap_line_end(&self, value: i32) {
         crate::schema::expect_access(self.try_set_remap_line_end(value), "CPointValueRemapper::m_hRemapLineEnd");
     }
 
+    /// Writes `remap_line_end` with network notification, returning access errors to the caller.
     pub fn try_set_remap_line_end(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_REMAP_LINE_END;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPointValueRemapper::m_flMaximumChangePerSecond`.
+    /// Accesses engine field `CPointValueRemapper::m_flMaximumChangePerSecond` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_maximum_change_per_second` to handle errors.
     #[track_caller]
     pub fn maximum_change_per_second(&self) -> f32 {
         crate::schema::expect_access(self.try_maximum_change_per_second(), "CPointValueRemapper::m_flMaximumChangePerSecond")
     }
 
+    /// Reads `maximum_change_per_second`, returning an error for an invalid object or incompatible schema.
     pub fn try_maximum_change_per_second(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAXIMUM_CHANGE_PER_SECOND;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `maximum_change_per_second` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_maximum_change_per_second` to handle errors.
     #[track_caller]
     pub fn set_maximum_change_per_second(&self, value: f32) {
         crate::schema::expect_access(self.try_set_maximum_change_per_second(value), "CPointValueRemapper::m_flMaximumChangePerSecond");
     }
 
+    /// Writes `maximum_change_per_second` with network notification, returning access errors to the caller.
     pub fn try_set_maximum_change_per_second(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAXIMUM_CHANGE_PER_SECOND;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointValueRemapper::m_flDisengageDistance`.
+    /// Accesses engine field `CPointValueRemapper::m_flDisengageDistance` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disengage_distance` to handle errors.
     #[track_caller]
     pub fn disengage_distance(&self) -> f32 {
         crate::schema::expect_access(self.try_disengage_distance(), "CPointValueRemapper::m_flDisengageDistance")
     }
 
+    /// Reads `disengage_distance`, returning an error for an invalid object or incompatible schema.
     pub fn try_disengage_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DISENGAGE_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `disengage_distance` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disengage_distance` to handle errors.
     #[track_caller]
     pub fn set_disengage_distance(&self, value: f32) {
         crate::schema::expect_access(self.try_set_disengage_distance(value), "CPointValueRemapper::m_flDisengageDistance");
     }
 
+    /// Writes `disengage_distance` with network notification, returning access errors to the caller.
     pub fn try_set_disengage_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DISENGAGE_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointValueRemapper::m_flEngageDistance`.
+    /// Accesses engine field `CPointValueRemapper::m_flEngageDistance` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_engage_distance` to handle errors.
     #[track_caller]
     pub fn engage_distance(&self) -> f32 {
         crate::schema::expect_access(self.try_engage_distance(), "CPointValueRemapper::m_flEngageDistance")
     }
 
+    /// Reads `engage_distance`, returning an error for an invalid object or incompatible schema.
     pub fn try_engage_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ENGAGE_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `engage_distance` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_engage_distance` to handle errors.
     #[track_caller]
     pub fn set_engage_distance(&self, value: f32) {
         crate::schema::expect_access(self.try_set_engage_distance(value), "CPointValueRemapper::m_flEngageDistance");
     }
 
+    /// Writes `engage_distance` with network notification, returning access errors to the caller.
     pub fn try_set_engage_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ENGAGE_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointValueRemapper::m_bRequiresUseKey`.
+    /// Accesses engine field `CPointValueRemapper::m_bRequiresUseKey` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_requires_use_key` to handle errors.
     #[track_caller]
     pub fn requires_use_key(&self) -> bool {
         crate::schema::expect_access(self.try_requires_use_key(), "CPointValueRemapper::m_bRequiresUseKey")
     }
 
+    /// Reads `requires_use_key`, returning an error for an invalid object or incompatible schema.
     pub fn try_requires_use_key(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_REQUIRES_USE_KEY;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `requires_use_key` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_requires_use_key` to handle errors.
     #[track_caller]
     pub fn set_requires_use_key(&self, value: bool) {
         crate::schema::expect_access(self.try_set_requires_use_key(value), "CPointValueRemapper::m_bRequiresUseKey");
     }
 
+    /// Writes `requires_use_key` with network notification, returning access errors to the caller.
     pub fn try_set_requires_use_key(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_REQUIRES_USE_KEY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointValueRemapper::m_nOutputType`.
+    /// Accesses engine field `CPointValueRemapper::m_nOutputType` (`ValueRemapperOutputType_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_output_type` to handle errors.
     #[track_caller]
     pub fn output_type(&self) -> crate::schema::enums::ValueRemapperOutputType_t {
         crate::schema::expect_access(self.try_output_type(), "CPointValueRemapper::m_nOutputType")
     }
 
+    /// Reads `output_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_output_type(&self) -> Result<crate::schema::enums::ValueRemapperOutputType_t, crate::ApiError> {
         let field = &fields::N_OUTPUT_TYPE;
         <crate::schema::enums::ValueRemapperOutputType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `output_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_output_type` to handle errors.
     #[track_caller]
     pub fn set_output_type(&self, value: crate::schema::enums::ValueRemapperOutputType_t) {
         crate::schema::expect_access(self.try_set_output_type(value), "CPointValueRemapper::m_nOutputType");
     }
 
+    /// Writes `output_type` with network notification, returning access errors to the caller.
     pub fn try_set_output_type(&self, value: crate::schema::enums::ValueRemapperOutputType_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_OUTPUT_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPointValueRemapper::m_iszOutputEntityName`.
+    /// Accesses engine field `CPointValueRemapper::m_iszOutputEntityName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_output_entity_name` to handle errors.
     #[track_caller]
     pub fn output_entity_name(&self) -> String {
         crate::schema::expect_access(self.try_output_entity_name(), "CPointValueRemapper::m_iszOutputEntityName")
     }
 
+    /// Reads `output_entity_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_output_entity_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_OUTPUT_ENTITY_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `output_entity_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_output_entity_name` to handle errors.
     #[track_caller]
     pub fn set_output_entity_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_output_entity_name(value), "CPointValueRemapper::m_iszOutputEntityName");
     }
 
+    /// Writes `output_entity_name` with network notification, returning access errors to the caller.
     pub fn try_set_output_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_OUTPUT_ENTITY_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointValueRemapper::m_iszOutputEntity2Name`.
+    /// Accesses engine field `CPointValueRemapper::m_iszOutputEntity2Name` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_output_entity2_name` to handle errors.
     #[track_caller]
     pub fn output_entity2_name(&self) -> String {
         crate::schema::expect_access(self.try_output_entity2_name(), "CPointValueRemapper::m_iszOutputEntity2Name")
     }
 
+    /// Reads `output_entity2_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_output_entity2_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_OUTPUT_ENTITY2_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `output_entity2_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_output_entity2_name` to handle errors.
     #[track_caller]
     pub fn set_output_entity2_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_output_entity2_name(value), "CPointValueRemapper::m_iszOutputEntity2Name");
     }
 
+    /// Writes `output_entity2_name` with network notification, returning access errors to the caller.
     pub fn try_set_output_entity2_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_OUTPUT_ENTITY2_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointValueRemapper::m_iszOutputEntity3Name`.
+    /// Accesses engine field `CPointValueRemapper::m_iszOutputEntity3Name` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_output_entity3_name` to handle errors.
     #[track_caller]
     pub fn output_entity3_name(&self) -> String {
         crate::schema::expect_access(self.try_output_entity3_name(), "CPointValueRemapper::m_iszOutputEntity3Name")
     }
 
+    /// Reads `output_entity3_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_output_entity3_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_OUTPUT_ENTITY3_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `output_entity3_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_output_entity3_name` to handle errors.
     #[track_caller]
     pub fn set_output_entity3_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_output_entity3_name(value), "CPointValueRemapper::m_iszOutputEntity3Name");
     }
 
+    /// Writes `output_entity3_name` with network notification, returning access errors to the caller.
     pub fn try_set_output_entity3_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_OUTPUT_ENTITY3_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointValueRemapper::m_iszOutputEntity4Name`.
+    /// Accesses engine field `CPointValueRemapper::m_iszOutputEntity4Name` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_output_entity4_name` to handle errors.
     #[track_caller]
     pub fn output_entity4_name(&self) -> String {
         crate::schema::expect_access(self.try_output_entity4_name(), "CPointValueRemapper::m_iszOutputEntity4Name")
     }
 
+    /// Reads `output_entity4_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_output_entity4_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_OUTPUT_ENTITY4_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `output_entity4_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_output_entity4_name` to handle errors.
     #[track_caller]
     pub fn set_output_entity4_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_output_entity4_name(value), "CPointValueRemapper::m_iszOutputEntity4Name");
     }
 
+    /// Writes `output_entity4_name` with network notification, returning access errors to the caller.
     pub fn try_set_output_entity4_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_OUTPUT_ENTITY4_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointValueRemapper::m_hOutputEntities`.
+    /// Accesses engine field `CPointValueRemapper::m_hOutputEntities` (`CNetworkUtlVectorBase< CHandle< CBaseEntity > >`).
     pub fn output_entities(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>> {
         let field = &fields::H_OUTPUT_ENTITIES;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPointValueRemapper::m_nHapticsType`.
+    /// Accesses engine field `CPointValueRemapper::m_nHapticsType` (`ValueRemapperHapticsType_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_haptics_type` to handle errors.
     #[track_caller]
     pub fn haptics_type(&self) -> crate::schema::enums::ValueRemapperHapticsType_t {
         crate::schema::expect_access(self.try_haptics_type(), "CPointValueRemapper::m_nHapticsType")
     }
 
+    /// Reads `haptics_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_haptics_type(&self) -> Result<crate::schema::enums::ValueRemapperHapticsType_t, crate::ApiError> {
         let field = &fields::N_HAPTICS_TYPE;
         <crate::schema::enums::ValueRemapperHapticsType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `haptics_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_haptics_type` to handle errors.
     #[track_caller]
     pub fn set_haptics_type(&self, value: crate::schema::enums::ValueRemapperHapticsType_t) {
         crate::schema::expect_access(self.try_set_haptics_type(value), "CPointValueRemapper::m_nHapticsType");
     }
 
+    /// Writes `haptics_type` with network notification, returning access errors to the caller.
     pub fn try_set_haptics_type(&self, value: crate::schema::enums::ValueRemapperHapticsType_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_HAPTICS_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPointValueRemapper::m_nMomentumType`.
+    /// Accesses engine field `CPointValueRemapper::m_nMomentumType` (`ValueRemapperMomentumType_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_momentum_type` to handle errors.
     #[track_caller]
     pub fn momentum_type(&self) -> crate::schema::enums::ValueRemapperMomentumType_t {
         crate::schema::expect_access(self.try_momentum_type(), "CPointValueRemapper::m_nMomentumType")
     }
 
+    /// Reads `momentum_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_momentum_type(&self) -> Result<crate::schema::enums::ValueRemapperMomentumType_t, crate::ApiError> {
         let field = &fields::N_MOMENTUM_TYPE;
         <crate::schema::enums::ValueRemapperMomentumType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `momentum_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_momentum_type` to handle errors.
     #[track_caller]
     pub fn set_momentum_type(&self, value: crate::schema::enums::ValueRemapperMomentumType_t) {
         crate::schema::expect_access(self.try_set_momentum_type(value), "CPointValueRemapper::m_nMomentumType");
     }
 
+    /// Writes `momentum_type` with network notification, returning access errors to the caller.
     pub fn try_set_momentum_type(&self, value: crate::schema::enums::ValueRemapperMomentumType_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_MOMENTUM_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPointValueRemapper::m_flMomentumModifier`.
+    /// Accesses engine field `CPointValueRemapper::m_flMomentumModifier` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_momentum_modifier` to handle errors.
     #[track_caller]
     pub fn momentum_modifier(&self) -> f32 {
         crate::schema::expect_access(self.try_momentum_modifier(), "CPointValueRemapper::m_flMomentumModifier")
     }
 
+    /// Reads `momentum_modifier`, returning an error for an invalid object or incompatible schema.
     pub fn try_momentum_modifier(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MOMENTUM_MODIFIER;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `momentum_modifier` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_momentum_modifier` to handle errors.
     #[track_caller]
     pub fn set_momentum_modifier(&self, value: f32) {
         crate::schema::expect_access(self.try_set_momentum_modifier(value), "CPointValueRemapper::m_flMomentumModifier");
     }
 
+    /// Writes `momentum_modifier` with network notification, returning access errors to the caller.
     pub fn try_set_momentum_modifier(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MOMENTUM_MODIFIER;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointValueRemapper::m_flSnapValue`.
+    /// Accesses engine field `CPointValueRemapper::m_flSnapValue` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_snap_value` to handle errors.
     #[track_caller]
     pub fn snap_value(&self) -> f32 {
         crate::schema::expect_access(self.try_snap_value(), "CPointValueRemapper::m_flSnapValue")
     }
 
+    /// Reads `snap_value`, returning an error for an invalid object or incompatible schema.
     pub fn try_snap_value(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SNAP_VALUE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `snap_value` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_snap_value` to handle errors.
     #[track_caller]
     pub fn set_snap_value(&self, value: f32) {
         crate::schema::expect_access(self.try_set_snap_value(value), "CPointValueRemapper::m_flSnapValue");
     }
 
+    /// Writes `snap_value` with network notification, returning access errors to the caller.
     pub fn try_set_snap_value(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SNAP_VALUE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointValueRemapper::m_flCurrentMomentum`.
+    /// Accesses engine field `CPointValueRemapper::m_flCurrentMomentum` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_current_momentum` to handle errors.
     #[track_caller]
     pub fn current_momentum(&self) -> f32 {
         crate::schema::expect_access(self.try_current_momentum(), "CPointValueRemapper::m_flCurrentMomentum")
     }
 
+    /// Reads `current_momentum`, returning an error for an invalid object or incompatible schema.
     pub fn try_current_momentum(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CURRENT_MOMENTUM;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `current_momentum` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_current_momentum` to handle errors.
     #[track_caller]
     pub fn set_current_momentum(&self, value: f32) {
         crate::schema::expect_access(self.try_set_current_momentum(value), "CPointValueRemapper::m_flCurrentMomentum");
     }
 
+    /// Writes `current_momentum` with network notification, returning access errors to the caller.
     pub fn try_set_current_momentum(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CURRENT_MOMENTUM;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointValueRemapper::m_nRatchetType`.
+    /// Accesses engine field `CPointValueRemapper::m_nRatchetType` (`ValueRemapperRatchetType_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ratchet_type` to handle errors.
     #[track_caller]
     pub fn ratchet_type(&self) -> crate::schema::enums::ValueRemapperRatchetType_t {
         crate::schema::expect_access(self.try_ratchet_type(), "CPointValueRemapper::m_nRatchetType")
     }
 
+    /// Reads `ratchet_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_ratchet_type(&self) -> Result<crate::schema::enums::ValueRemapperRatchetType_t, crate::ApiError> {
         let field = &fields::N_RATCHET_TYPE;
         <crate::schema::enums::ValueRemapperRatchetType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `ratchet_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ratchet_type` to handle errors.
     #[track_caller]
     pub fn set_ratchet_type(&self, value: crate::schema::enums::ValueRemapperRatchetType_t) {
         crate::schema::expect_access(self.try_set_ratchet_type(value), "CPointValueRemapper::m_nRatchetType");
     }
 
+    /// Writes `ratchet_type` with network notification, returning access errors to the caller.
     pub fn try_set_ratchet_type(&self, value: crate::schema::enums::ValueRemapperRatchetType_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_RATCHET_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPointValueRemapper::m_flRatchetOffset`.
+    /// Accesses engine field `CPointValueRemapper::m_flRatchetOffset` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ratchet_offset` to handle errors.
     #[track_caller]
     pub fn ratchet_offset(&self) -> f32 {
         crate::schema::expect_access(self.try_ratchet_offset(), "CPointValueRemapper::m_flRatchetOffset")
     }
 
+    /// Reads `ratchet_offset`, returning an error for an invalid object or incompatible schema.
     pub fn try_ratchet_offset(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RATCHET_OFFSET;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `ratchet_offset` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ratchet_offset` to handle errors.
     #[track_caller]
     pub fn set_ratchet_offset(&self, value: f32) {
         crate::schema::expect_access(self.try_set_ratchet_offset(value), "CPointValueRemapper::m_flRatchetOffset");
     }
 
+    /// Writes `ratchet_offset` with network notification, returning access errors to the caller.
     pub fn try_set_ratchet_offset(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RATCHET_OFFSET;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointValueRemapper::m_flInputOffset`.
+    /// Accesses engine field `CPointValueRemapper::m_flInputOffset` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_input_offset` to handle errors.
     #[track_caller]
     pub fn input_offset(&self) -> f32 {
         crate::schema::expect_access(self.try_input_offset(), "CPointValueRemapper::m_flInputOffset")
     }
 
+    /// Reads `input_offset`, returning an error for an invalid object or incompatible schema.
     pub fn try_input_offset(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_INPUT_OFFSET;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `input_offset` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_input_offset` to handle errors.
     #[track_caller]
     pub fn set_input_offset(&self, value: f32) {
         crate::schema::expect_access(self.try_set_input_offset(value), "CPointValueRemapper::m_flInputOffset");
     }
 
+    /// Writes `input_offset` with network notification, returning access errors to the caller.
     pub fn try_set_input_offset(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_INPUT_OFFSET;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointValueRemapper::m_bEngaged`.
+    /// Accesses engine field `CPointValueRemapper::m_bEngaged` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_engaged` to handle errors.
     #[track_caller]
     pub fn engaged(&self) -> bool {
         crate::schema::expect_access(self.try_engaged(), "CPointValueRemapper::m_bEngaged")
     }
 
+    /// Reads `engaged`, returning an error for an invalid object or incompatible schema.
     pub fn try_engaged(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENGAGED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `engaged` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_engaged` to handle errors.
     #[track_caller]
     pub fn set_engaged(&self, value: bool) {
         crate::schema::expect_access(self.try_set_engaged(value), "CPointValueRemapper::m_bEngaged");
     }
 
+    /// Writes `engaged` with network notification, returning access errors to the caller.
     pub fn try_set_engaged(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENGAGED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointValueRemapper::m_bFirstUpdate`.
+    /// Accesses engine field `CPointValueRemapper::m_bFirstUpdate` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_first_update` to handle errors.
     #[track_caller]
     pub fn first_update(&self) -> bool {
         crate::schema::expect_access(self.try_first_update(), "CPointValueRemapper::m_bFirstUpdate")
     }
 
+    /// Reads `first_update`, returning an error for an invalid object or incompatible schema.
     pub fn try_first_update(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FIRST_UPDATE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `first_update` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_first_update` to handle errors.
     #[track_caller]
     pub fn set_first_update(&self, value: bool) {
         crate::schema::expect_access(self.try_set_first_update(value), "CPointValueRemapper::m_bFirstUpdate");
     }
 
+    /// Writes `first_update` with network notification, returning access errors to the caller.
     pub fn try_set_first_update(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FIRST_UPDATE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointValueRemapper::m_flPreviousValue`.
+    /// Accesses engine field `CPointValueRemapper::m_flPreviousValue` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_previous_value` to handle errors.
     #[track_caller]
     pub fn previous_value(&self) -> f32 {
         crate::schema::expect_access(self.try_previous_value(), "CPointValueRemapper::m_flPreviousValue")
     }
 
+    /// Reads `previous_value`, returning an error for an invalid object or incompatible schema.
     pub fn try_previous_value(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PREVIOUS_VALUE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `previous_value` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_previous_value` to handle errors.
     #[track_caller]
     pub fn set_previous_value(&self, value: f32) {
         crate::schema::expect_access(self.try_set_previous_value(value), "CPointValueRemapper::m_flPreviousValue");
     }
 
+    /// Writes `previous_value` with network notification, returning access errors to the caller.
     pub fn try_set_previous_value(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PREVIOUS_VALUE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointValueRemapper::m_flPreviousUpdateTickTime`.
+    /// Accesses engine field `CPointValueRemapper::m_flPreviousUpdateTickTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_previous_update_tick_time` to handle errors.
     #[track_caller]
     pub fn previous_update_tick_time(&self) -> f32 {
         crate::schema::expect_access(self.try_previous_update_tick_time(), "CPointValueRemapper::m_flPreviousUpdateTickTime")
     }
 
+    /// Reads `previous_update_tick_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_previous_update_tick_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PREVIOUS_UPDATE_TICK_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `previous_update_tick_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_previous_update_tick_time` to handle errors.
     #[track_caller]
     pub fn set_previous_update_tick_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_previous_update_tick_time(value), "CPointValueRemapper::m_flPreviousUpdateTickTime");
     }
 
+    /// Writes `previous_update_tick_time` with network notification, returning access errors to the caller.
     pub fn try_set_previous_update_tick_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PREVIOUS_UPDATE_TICK_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointValueRemapper::m_vecPreviousTestPoint`.
+    /// Accesses engine field `CPointValueRemapper::m_vecPreviousTestPoint` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_previous_test_point` to handle errors.
     #[track_caller]
     pub fn previous_test_point(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_previous_test_point(), "CPointValueRemapper::m_vecPreviousTestPoint")
     }
 
+    /// Reads `previous_test_point`, returning an error for an invalid object or incompatible schema.
     pub fn try_previous_test_point(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_PREVIOUS_TEST_POINT;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `previous_test_point` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_previous_test_point` to handle errors.
     #[track_caller]
     pub fn set_previous_test_point(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_previous_test_point(value), "CPointValueRemapper::m_vecPreviousTestPoint");
     }
 
+    /// Writes `previous_test_point` with network notification, returning access errors to the caller.
     pub fn try_set_previous_test_point(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_PREVIOUS_TEST_POINT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPointValueRemapper::m_hUsingPlayer`.
+    /// Accesses engine field `CPointValueRemapper::m_hUsingPlayer` (`CHandle< CBasePlayerPawn >`).
     pub fn using_player(&self) -> super::CBasePlayerPawn {
         let field = &fields::H_USING_PLAYER;
         super::CBasePlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `using_player` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_using_player` to handle errors.
     #[track_caller]
     pub fn set_using_player(&self, value: i32) {
         crate::schema::expect_access(self.try_set_using_player(value), "CPointValueRemapper::m_hUsingPlayer");
     }
 
+    /// Writes `using_player` with network notification, returning access errors to the caller.
     pub fn try_set_using_player(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_USING_PLAYER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPointValueRemapper::m_flCustomOutputValue`.
+    /// Accesses engine field `CPointValueRemapper::m_flCustomOutputValue` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_custom_output_value` to handle errors.
     #[track_caller]
     pub fn custom_output_value(&self) -> f32 {
         crate::schema::expect_access(self.try_custom_output_value(), "CPointValueRemapper::m_flCustomOutputValue")
     }
 
+    /// Reads `custom_output_value`, returning an error for an invalid object or incompatible schema.
     pub fn try_custom_output_value(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CUSTOM_OUTPUT_VALUE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `custom_output_value` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_custom_output_value` to handle errors.
     #[track_caller]
     pub fn set_custom_output_value(&self, value: f32) {
         crate::schema::expect_access(self.try_set_custom_output_value(value), "CPointValueRemapper::m_flCustomOutputValue");
     }
 
+    /// Writes `custom_output_value` with network notification, returning access errors to the caller.
     pub fn try_set_custom_output_value(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CUSTOM_OUTPUT_VALUE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointValueRemapper::m_iszSoundEngage`.
+    /// Accesses engine field `CPointValueRemapper::m_iszSoundEngage` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sound_engage` to handle errors.
     #[track_caller]
     pub fn sound_engage(&self) -> String {
         crate::schema::expect_access(self.try_sound_engage(), "CPointValueRemapper::m_iszSoundEngage")
     }
 
+    /// Reads `sound_engage`, returning an error for an invalid object or incompatible schema.
     pub fn try_sound_engage(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SOUND_ENGAGE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `sound_engage` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sound_engage` to handle errors.
     #[track_caller]
     pub fn set_sound_engage(&self, value: &str) {
         crate::schema::expect_access(self.try_set_sound_engage(value), "CPointValueRemapper::m_iszSoundEngage");
     }
 
+    /// Writes `sound_engage` with network notification, returning access errors to the caller.
     pub fn try_set_sound_engage(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SOUND_ENGAGE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointValueRemapper::m_iszSoundDisengage`.
+    /// Accesses engine field `CPointValueRemapper::m_iszSoundDisengage` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sound_disengage` to handle errors.
     #[track_caller]
     pub fn sound_disengage(&self) -> String {
         crate::schema::expect_access(self.try_sound_disengage(), "CPointValueRemapper::m_iszSoundDisengage")
     }
 
+    /// Reads `sound_disengage`, returning an error for an invalid object or incompatible schema.
     pub fn try_sound_disengage(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SOUND_DISENGAGE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `sound_disengage` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sound_disengage` to handle errors.
     #[track_caller]
     pub fn set_sound_disengage(&self, value: &str) {
         crate::schema::expect_access(self.try_set_sound_disengage(value), "CPointValueRemapper::m_iszSoundDisengage");
     }
 
+    /// Writes `sound_disengage` with network notification, returning access errors to the caller.
     pub fn try_set_sound_disengage(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SOUND_DISENGAGE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointValueRemapper::m_iszSoundReachedValueZero`.
+    /// Accesses engine field `CPointValueRemapper::m_iszSoundReachedValueZero` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sound_reached_value_zero` to handle errors.
     #[track_caller]
     pub fn sound_reached_value_zero(&self) -> String {
         crate::schema::expect_access(self.try_sound_reached_value_zero(), "CPointValueRemapper::m_iszSoundReachedValueZero")
     }
 
+    /// Reads `sound_reached_value_zero`, returning an error for an invalid object or incompatible schema.
     pub fn try_sound_reached_value_zero(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SOUND_REACHED_VALUE_ZERO;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `sound_reached_value_zero` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sound_reached_value_zero` to handle errors.
     #[track_caller]
     pub fn set_sound_reached_value_zero(&self, value: &str) {
         crate::schema::expect_access(self.try_set_sound_reached_value_zero(value), "CPointValueRemapper::m_iszSoundReachedValueZero");
     }
 
+    /// Writes `sound_reached_value_zero` with network notification, returning access errors to the caller.
     pub fn try_set_sound_reached_value_zero(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SOUND_REACHED_VALUE_ZERO;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointValueRemapper::m_iszSoundReachedValueOne`.
+    /// Accesses engine field `CPointValueRemapper::m_iszSoundReachedValueOne` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sound_reached_value_one` to handle errors.
     #[track_caller]
     pub fn sound_reached_value_one(&self) -> String {
         crate::schema::expect_access(self.try_sound_reached_value_one(), "CPointValueRemapper::m_iszSoundReachedValueOne")
     }
 
+    /// Reads `sound_reached_value_one`, returning an error for an invalid object or incompatible schema.
     pub fn try_sound_reached_value_one(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SOUND_REACHED_VALUE_ONE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `sound_reached_value_one` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sound_reached_value_one` to handle errors.
     #[track_caller]
     pub fn set_sound_reached_value_one(&self, value: &str) {
         crate::schema::expect_access(self.try_set_sound_reached_value_one(value), "CPointValueRemapper::m_iszSoundReachedValueOne");
     }
 
+    /// Writes `sound_reached_value_one` with network notification, returning access errors to the caller.
     pub fn try_set_sound_reached_value_one(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SOUND_REACHED_VALUE_ONE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointValueRemapper::m_iszSoundMovingLoop`.
+    /// Accesses engine field `CPointValueRemapper::m_iszSoundMovingLoop` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sound_moving_loop` to handle errors.
     #[track_caller]
     pub fn sound_moving_loop(&self) -> String {
         crate::schema::expect_access(self.try_sound_moving_loop(), "CPointValueRemapper::m_iszSoundMovingLoop")
     }
 
+    /// Reads `sound_moving_loop`, returning an error for an invalid object or incompatible schema.
     pub fn try_sound_moving_loop(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SOUND_MOVING_LOOP;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `sound_moving_loop` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sound_moving_loop` to handle errors.
     #[track_caller]
     pub fn set_sound_moving_loop(&self, value: &str) {
         crate::schema::expect_access(self.try_set_sound_moving_loop(value), "CPointValueRemapper::m_iszSoundMovingLoop");
     }
 
+    /// Writes `sound_moving_loop` with network notification, returning access errors to the caller.
     pub fn try_set_sound_moving_loop(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SOUND_MOVING_LOOP;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointValueRemapper::m_OnReachedValueZero`.
+    /// Accesses engine field `CPointValueRemapper::m_OnReachedValueZero` (`CEntityIOOutput`).
     pub fn on_reached_value_zero(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_REACHED_VALUE_ZERO;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPointValueRemapper::m_OnReachedValueOne`.
+    /// Accesses engine field `CPointValueRemapper::m_OnReachedValueOne` (`CEntityIOOutput`).
     pub fn on_reached_value_one(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_REACHED_VALUE_ONE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPointValueRemapper::m_OnReachedValueCustom`.
+    /// Accesses engine field `CPointValueRemapper::m_OnReachedValueCustom` (`CEntityIOOutput`).
     pub fn on_reached_value_custom(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_REACHED_VALUE_CUSTOM;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPointValueRemapper::m_OnEngage`.
+    /// Accesses engine field `CPointValueRemapper::m_OnEngage` (`CEntityIOOutput`).
     pub fn on_engage(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_ENGAGE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPointValueRemapper::m_OnDisengage`.
+    /// Accesses engine field `CPointValueRemapper::m_OnDisengage` (`CEntityIOOutput`).
     pub fn on_disengage(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_DISENGAGE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

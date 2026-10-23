@@ -1,5 +1,7 @@
 //! Engine ray, hull, contents and bounds queries.
 //!
+//! # Example
+//!
 //! ```no_run
 //! use source2rust_cs2::prelude::*;
 //! use schema::Vector;
@@ -29,33 +31,56 @@ pub use trace_contents::{contents, masks};
 #[path = "trace_contents.rs"]
 mod trace_contents;
 
+/// Engine trace shape discriminator, retaining unknown values.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct RayType(pub u8);
+pub struct RayType(
+    /// Raw engine discriminator.
+    pub u8,
+);
 
 impl RayType {
+    /// Line ray.
     pub const LINE: Self = Self(0);
+    /// Sphere sweep.
     pub const SPHERE: Self = Self(1);
+    /// Hull sweep.
     pub const HULL: Self = Self(2);
+    /// Capsule sweep.
     pub const CAPSULE: Self = Self(3);
+    /// Mesh trace.
     pub const MESH: Self = Self(4);
 }
 
 /// Scalar results are copied. Opaque pointers remain owned by the engine and may become stale.
 #[derive(Debug, Clone, Copy)]
 pub struct TraceResult {
+    /// Trace start in world coordinates.
     pub start_pos: Vector,
+    /// Trace end or impact position in world coordinates.
     pub end_pos: Vector,
+    /// Surface normal reported by the engine.
     pub normal: Vector,
+    /// Reported hit point; consult `exact_hit_point` before treating it as exact.
     pub hit_point: Vector,
+    /// Fraction of the requested path traveled; 1.0 normally means no obstruction.
     pub fraction: f32,
+    /// Hit contents bit mask; see [`contents`].
     pub contents: u64,
+    /// Engine-reported hit offset, preserved without reinterpretation.
     pub hit_offset: f32,
+    /// Engine triangle index when applicable; otherwise an engine sentinel.
     pub triangle_index: i32,
+    /// Hitbox bone index when provided by the engine.
     pub hitbox_bone_index: i16,
+    /// Shape type used by the engine trace.
     pub ray_type: RayType,
+    /// Whether the trace started in solid geometry.
     pub start_solid: bool,
+    /// Whether the engine marks `hit_point` as exact.
     pub exact_hit_point: bool,
+    /// Hitbox index reported by the engine, if applicable.
     pub hitbox_index: i32,
+    /// Engine hitgroup identifier, if applicable.
     pub hitgroup: i32,
     entity_handle: i32,
     entity: *const c_void,
@@ -66,6 +91,7 @@ pub struct TraceResult {
 }
 
 impl TraceResult {
+    /// Whether the fraction is below 1.0 or the trace starts in solid geometry.
     pub fn did_hit(&self) -> bool {
         self.fraction < 1.0 || self.start_solid
     }
@@ -74,27 +100,34 @@ impl TraceResult {
     pub fn is_all_solid(&self) -> bool {
         self.start_solid
     }
+    /// Whether the engine marks the hit point as exact.
     pub fn has_exact_hit_point(&self) -> bool {
         self.exact_hit_point
     }
 
+    /// Returns a checked entity path when the result contains a handle. Revalidate before later use.
     pub fn hit_entity(&self) -> Option<CEntityInstance> {
         (self.entity_handle != source2rust_abi::INVALID_ENTITY_HANDLE)
             .then(|| CEntityInstance::new(SchemaObject::from_entity(self.entity_handle)))
     }
 
+    /// Returns the opaque engine-owned entity pointer. It may be null or become stale; no ownership is transferred.
     pub fn entity_ptr(&self) -> *const c_void {
         self.entity
     }
+    /// Returns the opaque engine-owned hitbox pointer. It may be null or become stale; no ownership is transferred.
     pub fn hitbox(&self) -> *const c_void {
         self.hitbox
     }
+    /// Returns the opaque engine-owned physics body pointer. It may be null or become stale; no ownership is transferred.
     pub fn body(&self) -> *const c_void {
         self.body
     }
+    /// Returns the opaque engine-owned shape pointer. It may be null or become stale; no ownership is transferred.
     pub fn shape(&self) -> *const c_void {
         self.shape
     }
+    /// Returns the opaque engine-owned surface pointer. It may be null or become stale; no ownership is transferred.
     pub fn surface(&self) -> *const c_void {
         self.surface
     }
@@ -153,6 +186,7 @@ pub fn trace_shape(start: &Vector, angles: &QAngle, ignore: Option<&CBaseEntity>
     .into()
 }
 
+/// Traces a line between two world-space points, optionally ignoring an entity.
 #[track_caller]
 pub fn trace_end_shape(start: &Vector, end: &Vector, ignore: Option<&CBaseEntity>, options: TraceOptions) -> TraceResult {
     expect_api(

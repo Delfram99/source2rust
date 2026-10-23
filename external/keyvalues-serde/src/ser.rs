@@ -1,4 +1,5 @@
 // Modified for Source2Rust, 2026: Serialize finite f64 values directly, without narrowing to f32.
+// Document compound serializer states with explicit links to the Serde trait methods.
 // Based on keyvalues-serde 0.2.4; original MIT OR Apache-2.0 license retained.
 // See SOURCE2RUST.md for provenance and changes.
 
@@ -135,12 +136,19 @@ impl ser::Serializer for &mut Serializer {
 
     type Error = Error;
 
+    /// State for [`serialize_seq`](ser::Serializer::serialize_seq), sharing this token buffer.
     type SerializeSeq = Self;
+    /// State for [`serialize_tuple`](ser::Serializer::serialize_tuple), sharing this token buffer.
     type SerializeTuple = Self;
+    /// State for [`serialize_tuple_struct`](ser::Serializer::serialize_tuple_struct), sharing this token buffer.
     type SerializeTupleStruct = Self;
+    /// State for [`serialize_tuple_variant`](ser::Serializer::serialize_tuple_variant), sharing this token buffer.
     type SerializeTupleVariant = Self;
+    /// State for [`serialize_map`](ser::Serializer::serialize_map), sharing this token buffer.
     type SerializeMap = Self;
+    /// State for [`serialize_struct`](ser::Serializer::serialize_struct), sharing this token buffer.
     type SerializeStruct = Self;
+    /// State for [`serialize_struct_variant`](ser::Serializer::serialize_struct_variant), sharing this token buffer.
     type SerializeStructVariant = Self;
 
     forward_serialize_as_str!(

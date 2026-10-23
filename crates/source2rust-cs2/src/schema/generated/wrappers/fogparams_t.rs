@@ -2,6 +2,48 @@
 use super::super::classes::fogparams_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `fogparams_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::fogparams_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `dirPrimary` | `Vector` | [`dir_primary()`](Self::dir_primary) → `Vector` | [`set_dir_primary()`](Self::set_dir_primary) |
+/// | `colorPrimary` | `Color` | [`color_primary()`](Self::color_primary) → `Color` | [`set_color_primary()`](Self::set_color_primary) |
+/// | `colorSecondary` | `Color` | [`color_secondary()`](Self::color_secondary) → `Color` | [`set_color_secondary()`](Self::set_color_secondary) |
+/// | `colorPrimaryLerpTo` | `Color` | [`color_primary_lerp_to()`](Self::color_primary_lerp_to) → `Color` | [`set_color_primary_lerp_to()`](Self::set_color_primary_lerp_to) |
+/// | `colorSecondaryLerpTo` | `Color` | [`color_secondary_lerp_to()`](Self::color_secondary_lerp_to) → `Color` | [`set_color_secondary_lerp_to()`](Self::set_color_secondary_lerp_to) |
+/// | `start` | `float32` | [`start()`](Self::start) → `f32` | [`set_start()`](Self::set_start) |
+/// | `end` | `float32` | [`end()`](Self::end) → `f32` | [`set_end()`](Self::set_end) |
+/// | `farz` | `float32` | [`farz()`](Self::farz) → `f32` | [`set_farz()`](Self::set_farz) |
+/// | `maxdensity` | `float32` | [`maxdensity()`](Self::maxdensity) → `f32` | [`set_maxdensity()`](Self::set_maxdensity) |
+/// | `exponent` | `float32` | [`exponent()`](Self::exponent) → `f32` | [`set_exponent()`](Self::set_exponent) |
+/// | `HDRColorScale` | `float32` | [`hdr_color_scale()`](Self::hdr_color_scale) → `f32` | [`set_hdr_color_scale()`](Self::set_hdr_color_scale) |
+/// | `skyboxFogFactor` | `float32` | [`skybox_fog_factor()`](Self::skybox_fog_factor) → `f32` | [`set_skybox_fog_factor()`](Self::set_skybox_fog_factor) |
+/// | `skyboxFogFactorLerpTo` | `float32` | [`skybox_fog_factor_lerp_to()`](Self::skybox_fog_factor_lerp_to) → `f32` | [`set_skybox_fog_factor_lerp_to()`](Self::set_skybox_fog_factor_lerp_to) |
+/// | `startLerpTo` | `float32` | [`start_lerp_to()`](Self::start_lerp_to) → `f32` | [`set_start_lerp_to()`](Self::set_start_lerp_to) |
+/// | `endLerpTo` | `float32` | [`end_lerp_to()`](Self::end_lerp_to) → `f32` | [`set_end_lerp_to()`](Self::set_end_lerp_to) |
+/// | `maxdensityLerpTo` | `float32` | [`maxdensity_lerp_to()`](Self::maxdensity_lerp_to) → `f32` | [`set_maxdensity_lerp_to()`](Self::set_maxdensity_lerp_to) |
+/// | `lerptime` | `float32` | [`lerptime()`](Self::lerptime) → `f32` | [`set_lerptime()`](Self::set_lerptime) |
+/// | `duration` | `float32` | [`duration()`](Self::duration) → `f32` | [`set_duration()`](Self::set_duration) |
+/// | `blendtobackground` | `float32` | [`blendtobackground()`](Self::blendtobackground) → `f32` | [`set_blendtobackground()`](Self::set_blendtobackground) |
+/// | `scattering` | `float32` | [`scattering()`](Self::scattering) → `f32` | [`set_scattering()`](Self::set_scattering) |
+/// | `locallightscale` | `float32` | [`locallightscale()`](Self::locallightscale) → `f32` | [`set_locallightscale()`](Self::set_locallightscale) |
+/// | `enable` | `bool` | [`enable()`](Self::enable) → `bool` | [`set_enable()`](Self::set_enable) |
+/// | `blend` | `bool` | [`blend()`](Self::blend) → `bool` | [`set_blend()`](Self::set_blend) |
+/// | `m_bPadding2` | `bool` | [`padding2()`](Self::padding2) → `bool` | [`set_padding2()`](Self::set_padding2) |
+/// | `m_bPadding` | `bool` | [`padding()`](Self::padding) → `bool` | [`set_padding()`](Self::set_padding) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct fogparams_t(pub(crate) SchemaObject);
 
@@ -15,538 +57,716 @@ impl fogparams_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"fogparams_t")
     }
 
-    /// `fogparams_t::dirPrimary`.
+    /// Accesses engine field `fogparams_t::dirPrimary` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dir_primary` to handle errors.
     #[track_caller]
     pub fn dir_primary(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_dir_primary(), "fogparams_t::dirPrimary")
     }
 
+    /// Reads `dir_primary`, returning an error for an invalid object or incompatible schema.
     pub fn try_dir_primary(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::DIR_PRIMARY;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `dir_primary` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dir_primary` to handle errors.
     #[track_caller]
     pub fn set_dir_primary(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_dir_primary(value), "fogparams_t::dirPrimary");
     }
 
+    /// Writes `dir_primary` with network notification, returning access errors to the caller.
     pub fn try_set_dir_primary(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::DIR_PRIMARY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `fogparams_t::colorPrimary`.
+    /// Accesses engine field `fogparams_t::colorPrimary` (`Color`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_color_primary` to handle errors.
     #[track_caller]
     pub fn color_primary(&self) -> crate::schema::Color {
         crate::schema::expect_access(self.try_color_primary(), "fogparams_t::colorPrimary")
     }
 
+    /// Reads `color_primary`, returning an error for an invalid object or incompatible schema.
     pub fn try_color_primary(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::COLOR_PRIMARY;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `color_primary` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_color_primary` to handle errors.
     #[track_caller]
     pub fn set_color_primary(&self, value: crate::schema::Color) {
         crate::schema::expect_access(self.try_set_color_primary(value), "fogparams_t::colorPrimary");
     }
 
+    /// Writes `color_primary` with network notification, returning access errors to the caller.
     pub fn try_set_color_primary(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::COLOR_PRIMARY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `fogparams_t::colorSecondary`.
+    /// Accesses engine field `fogparams_t::colorSecondary` (`Color`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_color_secondary` to handle errors.
     #[track_caller]
     pub fn color_secondary(&self) -> crate::schema::Color {
         crate::schema::expect_access(self.try_color_secondary(), "fogparams_t::colorSecondary")
     }
 
+    /// Reads `color_secondary`, returning an error for an invalid object or incompatible schema.
     pub fn try_color_secondary(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::COLOR_SECONDARY;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `color_secondary` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_color_secondary` to handle errors.
     #[track_caller]
     pub fn set_color_secondary(&self, value: crate::schema::Color) {
         crate::schema::expect_access(self.try_set_color_secondary(value), "fogparams_t::colorSecondary");
     }
 
+    /// Writes `color_secondary` with network notification, returning access errors to the caller.
     pub fn try_set_color_secondary(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::COLOR_SECONDARY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `fogparams_t::colorPrimaryLerpTo`.
+    /// Accesses engine field `fogparams_t::colorPrimaryLerpTo` (`Color`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_color_primary_lerp_to` to handle errors.
     #[track_caller]
     pub fn color_primary_lerp_to(&self) -> crate::schema::Color {
         crate::schema::expect_access(self.try_color_primary_lerp_to(), "fogparams_t::colorPrimaryLerpTo")
     }
 
+    /// Reads `color_primary_lerp_to`, returning an error for an invalid object or incompatible schema.
     pub fn try_color_primary_lerp_to(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::COLOR_PRIMARY_LERP_TO;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `color_primary_lerp_to` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_color_primary_lerp_to` to handle errors.
     #[track_caller]
     pub fn set_color_primary_lerp_to(&self, value: crate::schema::Color) {
         crate::schema::expect_access(self.try_set_color_primary_lerp_to(value), "fogparams_t::colorPrimaryLerpTo");
     }
 
+    /// Writes `color_primary_lerp_to` with network notification, returning access errors to the caller.
     pub fn try_set_color_primary_lerp_to(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::COLOR_PRIMARY_LERP_TO;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `fogparams_t::colorSecondaryLerpTo`.
+    /// Accesses engine field `fogparams_t::colorSecondaryLerpTo` (`Color`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_color_secondary_lerp_to` to handle errors.
     #[track_caller]
     pub fn color_secondary_lerp_to(&self) -> crate::schema::Color {
         crate::schema::expect_access(self.try_color_secondary_lerp_to(), "fogparams_t::colorSecondaryLerpTo")
     }
 
+    /// Reads `color_secondary_lerp_to`, returning an error for an invalid object or incompatible schema.
     pub fn try_color_secondary_lerp_to(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::COLOR_SECONDARY_LERP_TO;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `color_secondary_lerp_to` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_color_secondary_lerp_to` to handle errors.
     #[track_caller]
     pub fn set_color_secondary_lerp_to(&self, value: crate::schema::Color) {
         crate::schema::expect_access(self.try_set_color_secondary_lerp_to(value), "fogparams_t::colorSecondaryLerpTo");
     }
 
+    /// Writes `color_secondary_lerp_to` with network notification, returning access errors to the caller.
     pub fn try_set_color_secondary_lerp_to(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::COLOR_SECONDARY_LERP_TO;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `fogparams_t::start`.
+    /// Accesses engine field `fogparams_t::start` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start` to handle errors.
     #[track_caller]
     pub fn start(&self) -> f32 {
         crate::schema::expect_access(self.try_start(), "fogparams_t::start")
     }
 
+    /// Reads `start`, returning an error for an invalid object or incompatible schema.
     pub fn try_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::START;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start` to handle errors.
     #[track_caller]
     pub fn set_start(&self, value: f32) {
         crate::schema::expect_access(self.try_set_start(value), "fogparams_t::start");
     }
 
+    /// Writes `start` with network notification, returning access errors to the caller.
     pub fn try_set_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `fogparams_t::end`.
+    /// Accesses engine field `fogparams_t::end` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_end` to handle errors.
     #[track_caller]
     pub fn end(&self) -> f32 {
         crate::schema::expect_access(self.try_end(), "fogparams_t::end")
     }
 
+    /// Reads `end`, returning an error for an invalid object or incompatible schema.
     pub fn try_end(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::END;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `end` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_end` to handle errors.
     #[track_caller]
     pub fn set_end(&self, value: f32) {
         crate::schema::expect_access(self.try_set_end(value), "fogparams_t::end");
     }
 
+    /// Writes `end` with network notification, returning access errors to the caller.
     pub fn try_set_end(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::END;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `fogparams_t::farz`.
+    /// Accesses engine field `fogparams_t::farz` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_farz` to handle errors.
     #[track_caller]
     pub fn farz(&self) -> f32 {
         crate::schema::expect_access(self.try_farz(), "fogparams_t::farz")
     }
 
+    /// Reads `farz`, returning an error for an invalid object or incompatible schema.
     pub fn try_farz(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FARZ;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `farz` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_farz` to handle errors.
     #[track_caller]
     pub fn set_farz(&self, value: f32) {
         crate::schema::expect_access(self.try_set_farz(value), "fogparams_t::farz");
     }
 
+    /// Writes `farz` with network notification, returning access errors to the caller.
     pub fn try_set_farz(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FARZ;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `fogparams_t::maxdensity`.
+    /// Accesses engine field `fogparams_t::maxdensity` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_maxdensity` to handle errors.
     #[track_caller]
     pub fn maxdensity(&self) -> f32 {
         crate::schema::expect_access(self.try_maxdensity(), "fogparams_t::maxdensity")
     }
 
+    /// Reads `maxdensity`, returning an error for an invalid object or incompatible schema.
     pub fn try_maxdensity(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::MAXDENSITY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `maxdensity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_maxdensity` to handle errors.
     #[track_caller]
     pub fn set_maxdensity(&self, value: f32) {
         crate::schema::expect_access(self.try_set_maxdensity(value), "fogparams_t::maxdensity");
     }
 
+    /// Writes `maxdensity` with network notification, returning access errors to the caller.
     pub fn try_set_maxdensity(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::MAXDENSITY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `fogparams_t::exponent`.
+    /// Accesses engine field `fogparams_t::exponent` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_exponent` to handle errors.
     #[track_caller]
     pub fn exponent(&self) -> f32 {
         crate::schema::expect_access(self.try_exponent(), "fogparams_t::exponent")
     }
 
+    /// Reads `exponent`, returning an error for an invalid object or incompatible schema.
     pub fn try_exponent(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::EXPONENT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `exponent` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_exponent` to handle errors.
     #[track_caller]
     pub fn set_exponent(&self, value: f32) {
         crate::schema::expect_access(self.try_set_exponent(value), "fogparams_t::exponent");
     }
 
+    /// Writes `exponent` with network notification, returning access errors to the caller.
     pub fn try_set_exponent(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::EXPONENT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `fogparams_t::HDRColorScale`.
+    /// Accesses engine field `fogparams_t::HDRColorScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hdr_color_scale` to handle errors.
     #[track_caller]
     pub fn hdr_color_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_hdr_color_scale(), "fogparams_t::HDRColorScale")
     }
 
+    /// Reads `hdr_color_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_hdr_color_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::HDR_COLOR_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `hdr_color_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hdr_color_scale` to handle errors.
     #[track_caller]
     pub fn set_hdr_color_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_hdr_color_scale(value), "fogparams_t::HDRColorScale");
     }
 
+    /// Writes `hdr_color_scale` with network notification, returning access errors to the caller.
     pub fn try_set_hdr_color_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::HDR_COLOR_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `fogparams_t::skyboxFogFactor`.
+    /// Accesses engine field `fogparams_t::skyboxFogFactor` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_skybox_fog_factor` to handle errors.
     #[track_caller]
     pub fn skybox_fog_factor(&self) -> f32 {
         crate::schema::expect_access(self.try_skybox_fog_factor(), "fogparams_t::skyboxFogFactor")
     }
 
+    /// Reads `skybox_fog_factor`, returning an error for an invalid object or incompatible schema.
     pub fn try_skybox_fog_factor(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::SKYBOX_FOG_FACTOR;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `skybox_fog_factor` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_skybox_fog_factor` to handle errors.
     #[track_caller]
     pub fn set_skybox_fog_factor(&self, value: f32) {
         crate::schema::expect_access(self.try_set_skybox_fog_factor(value), "fogparams_t::skyboxFogFactor");
     }
 
+    /// Writes `skybox_fog_factor` with network notification, returning access errors to the caller.
     pub fn try_set_skybox_fog_factor(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::SKYBOX_FOG_FACTOR;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `fogparams_t::skyboxFogFactorLerpTo`.
+    /// Accesses engine field `fogparams_t::skyboxFogFactorLerpTo` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_skybox_fog_factor_lerp_to` to handle errors.
     #[track_caller]
     pub fn skybox_fog_factor_lerp_to(&self) -> f32 {
         crate::schema::expect_access(self.try_skybox_fog_factor_lerp_to(), "fogparams_t::skyboxFogFactorLerpTo")
     }
 
+    /// Reads `skybox_fog_factor_lerp_to`, returning an error for an invalid object or incompatible schema.
     pub fn try_skybox_fog_factor_lerp_to(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::SKYBOX_FOG_FACTOR_LERP_TO;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `skybox_fog_factor_lerp_to` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_skybox_fog_factor_lerp_to` to handle errors.
     #[track_caller]
     pub fn set_skybox_fog_factor_lerp_to(&self, value: f32) {
         crate::schema::expect_access(self.try_set_skybox_fog_factor_lerp_to(value), "fogparams_t::skyboxFogFactorLerpTo");
     }
 
+    /// Writes `skybox_fog_factor_lerp_to` with network notification, returning access errors to the caller.
     pub fn try_set_skybox_fog_factor_lerp_to(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::SKYBOX_FOG_FACTOR_LERP_TO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `fogparams_t::startLerpTo`.
+    /// Accesses engine field `fogparams_t::startLerpTo` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_lerp_to` to handle errors.
     #[track_caller]
     pub fn start_lerp_to(&self) -> f32 {
         crate::schema::expect_access(self.try_start_lerp_to(), "fogparams_t::startLerpTo")
     }
 
+    /// Reads `start_lerp_to`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_lerp_to(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::START_LERP_TO;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `start_lerp_to` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_lerp_to` to handle errors.
     #[track_caller]
     pub fn set_start_lerp_to(&self, value: f32) {
         crate::schema::expect_access(self.try_set_start_lerp_to(value), "fogparams_t::startLerpTo");
     }
 
+    /// Writes `start_lerp_to` with network notification, returning access errors to the caller.
     pub fn try_set_start_lerp_to(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::START_LERP_TO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `fogparams_t::endLerpTo`.
+    /// Accesses engine field `fogparams_t::endLerpTo` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_end_lerp_to` to handle errors.
     #[track_caller]
     pub fn end_lerp_to(&self) -> f32 {
         crate::schema::expect_access(self.try_end_lerp_to(), "fogparams_t::endLerpTo")
     }
 
+    /// Reads `end_lerp_to`, returning an error for an invalid object or incompatible schema.
     pub fn try_end_lerp_to(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::END_LERP_TO;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `end_lerp_to` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_end_lerp_to` to handle errors.
     #[track_caller]
     pub fn set_end_lerp_to(&self, value: f32) {
         crate::schema::expect_access(self.try_set_end_lerp_to(value), "fogparams_t::endLerpTo");
     }
 
+    /// Writes `end_lerp_to` with network notification, returning access errors to the caller.
     pub fn try_set_end_lerp_to(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::END_LERP_TO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `fogparams_t::maxdensityLerpTo`.
+    /// Accesses engine field `fogparams_t::maxdensityLerpTo` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_maxdensity_lerp_to` to handle errors.
     #[track_caller]
     pub fn maxdensity_lerp_to(&self) -> f32 {
         crate::schema::expect_access(self.try_maxdensity_lerp_to(), "fogparams_t::maxdensityLerpTo")
     }
 
+    /// Reads `maxdensity_lerp_to`, returning an error for an invalid object or incompatible schema.
     pub fn try_maxdensity_lerp_to(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::MAXDENSITY_LERP_TO;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `maxdensity_lerp_to` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_maxdensity_lerp_to` to handle errors.
     #[track_caller]
     pub fn set_maxdensity_lerp_to(&self, value: f32) {
         crate::schema::expect_access(self.try_set_maxdensity_lerp_to(value), "fogparams_t::maxdensityLerpTo");
     }
 
+    /// Writes `maxdensity_lerp_to` with network notification, returning access errors to the caller.
     pub fn try_set_maxdensity_lerp_to(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::MAXDENSITY_LERP_TO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `fogparams_t::lerptime`.
+    /// Accesses engine field `fogparams_t::lerptime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_lerptime` to handle errors.
     #[track_caller]
     pub fn lerptime(&self) -> f32 {
         crate::schema::expect_access(self.try_lerptime(), "fogparams_t::lerptime")
     }
 
+    /// Reads `lerptime`, returning an error for an invalid object or incompatible schema.
     pub fn try_lerptime(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LERPTIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `lerptime` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_lerptime` to handle errors.
     #[track_caller]
     pub fn set_lerptime(&self, value: f32) {
         crate::schema::expect_access(self.try_set_lerptime(value), "fogparams_t::lerptime");
     }
 
+    /// Writes `lerptime` with network notification, returning access errors to the caller.
     pub fn try_set_lerptime(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LERPTIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `fogparams_t::duration`.
+    /// Accesses engine field `fogparams_t::duration` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_duration` to handle errors.
     #[track_caller]
     pub fn duration(&self) -> f32 {
         crate::schema::expect_access(self.try_duration(), "fogparams_t::duration")
     }
 
+    /// Reads `duration`, returning an error for an invalid object or incompatible schema.
     pub fn try_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::DURATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `duration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_duration` to handle errors.
     #[track_caller]
     pub fn set_duration(&self, value: f32) {
         crate::schema::expect_access(self.try_set_duration(value), "fogparams_t::duration");
     }
 
+    /// Writes `duration` with network notification, returning access errors to the caller.
     pub fn try_set_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `fogparams_t::blendtobackground`.
+    /// Accesses engine field `fogparams_t::blendtobackground` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_blendtobackground` to handle errors.
     #[track_caller]
     pub fn blendtobackground(&self) -> f32 {
         crate::schema::expect_access(self.try_blendtobackground(), "fogparams_t::blendtobackground")
     }
 
+    /// Reads `blendtobackground`, returning an error for an invalid object or incompatible schema.
     pub fn try_blendtobackground(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::BLENDTOBACKGROUND;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `blendtobackground` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_blendtobackground` to handle errors.
     #[track_caller]
     pub fn set_blendtobackground(&self, value: f32) {
         crate::schema::expect_access(self.try_set_blendtobackground(value), "fogparams_t::blendtobackground");
     }
 
+    /// Writes `blendtobackground` with network notification, returning access errors to the caller.
     pub fn try_set_blendtobackground(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::BLENDTOBACKGROUND;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `fogparams_t::scattering`.
+    /// Accesses engine field `fogparams_t::scattering` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_scattering` to handle errors.
     #[track_caller]
     pub fn scattering(&self) -> f32 {
         crate::schema::expect_access(self.try_scattering(), "fogparams_t::scattering")
     }
 
+    /// Reads `scattering`, returning an error for an invalid object or incompatible schema.
     pub fn try_scattering(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::SCATTERING;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `scattering` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_scattering` to handle errors.
     #[track_caller]
     pub fn set_scattering(&self, value: f32) {
         crate::schema::expect_access(self.try_set_scattering(value), "fogparams_t::scattering");
     }
 
+    /// Writes `scattering` with network notification, returning access errors to the caller.
     pub fn try_set_scattering(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::SCATTERING;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `fogparams_t::locallightscale`.
+    /// Accesses engine field `fogparams_t::locallightscale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_locallightscale` to handle errors.
     #[track_caller]
     pub fn locallightscale(&self) -> f32 {
         crate::schema::expect_access(self.try_locallightscale(), "fogparams_t::locallightscale")
     }
 
+    /// Reads `locallightscale`, returning an error for an invalid object or incompatible schema.
     pub fn try_locallightscale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LOCALLIGHTSCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `locallightscale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_locallightscale` to handle errors.
     #[track_caller]
     pub fn set_locallightscale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_locallightscale(value), "fogparams_t::locallightscale");
     }
 
+    /// Writes `locallightscale` with network notification, returning access errors to the caller.
     pub fn try_set_locallightscale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LOCALLIGHTSCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `fogparams_t::enable`.
+    /// Accesses engine field `fogparams_t::enable` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enable` to handle errors.
     #[track_caller]
     pub fn enable(&self) -> bool {
         crate::schema::expect_access(self.try_enable(), "fogparams_t::enable")
     }
 
+    /// Reads `enable`, returning an error for an invalid object or incompatible schema.
     pub fn try_enable(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ENABLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enable` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enable` to handle errors.
     #[track_caller]
     pub fn set_enable(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enable(value), "fogparams_t::enable");
     }
 
+    /// Writes `enable` with network notification, returning access errors to the caller.
     pub fn try_set_enable(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ENABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `fogparams_t::blend`.
+    /// Accesses engine field `fogparams_t::blend` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_blend` to handle errors.
     #[track_caller]
     pub fn blend(&self) -> bool {
         crate::schema::expect_access(self.try_blend(), "fogparams_t::blend")
     }
 
+    /// Reads `blend`, returning an error for an invalid object or incompatible schema.
     pub fn try_blend(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::BLEND;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `blend` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_blend` to handle errors.
     #[track_caller]
     pub fn set_blend(&self, value: bool) {
         crate::schema::expect_access(self.try_set_blend(value), "fogparams_t::blend");
     }
 
+    /// Writes `blend` with network notification, returning access errors to the caller.
     pub fn try_set_blend(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::BLEND;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `fogparams_t::m_bPadding2`.
+    /// Accesses engine field `fogparams_t::m_bPadding2` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_padding2` to handle errors.
     #[track_caller]
     pub fn padding2(&self) -> bool {
         crate::schema::expect_access(self.try_padding2(), "fogparams_t::m_bPadding2")
     }
 
+    /// Reads `padding2`, returning an error for an invalid object or incompatible schema.
     pub fn try_padding2(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PADDING2;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `padding2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_padding2` to handle errors.
     #[track_caller]
     pub fn set_padding2(&self, value: bool) {
         crate::schema::expect_access(self.try_set_padding2(value), "fogparams_t::m_bPadding2");
     }
 
+    /// Writes `padding2` with network notification, returning access errors to the caller.
     pub fn try_set_padding2(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PADDING2;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `fogparams_t::m_bPadding`.
+    /// Accesses engine field `fogparams_t::m_bPadding` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_padding` to handle errors.
     #[track_caller]
     pub fn padding(&self) -> bool {
         crate::schema::expect_access(self.try_padding(), "fogparams_t::m_bPadding")
     }
 
+    /// Reads `padding`, returning an error for an invalid object or incompatible schema.
     pub fn try_padding(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PADDING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `padding` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_padding` to handle errors.
     #[track_caller]
     pub fn set_padding(&self, value: bool) {
         crate::schema::expect_access(self.try_set_padding(value), "fogparams_t::m_bPadding");
     }
 
+    /// Writes `padding` with network notification, returning access errors to the caller.
     pub fn try_set_padding(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PADDING;
         self.object().set_bool(field.class, field.field, value, true)

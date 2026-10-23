@@ -2,6 +2,46 @@
 use super::super::classes::CPhysHinge as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPhysHinge`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPhysConstraint`](crate::schema::wrappers::CPhysConstraint). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPhysHinge)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_soundInfo` | `ConstraintSoundInfo` | [`sound_info()`](Self::sound_info) → `wrappers::ConstraintSoundInfo` | Through the returned object |
+/// | `m_NotifyMinLimitReached` | `CEntityIOOutput` | [`notify_min_limit_reached()`](Self::notify_min_limit_reached) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_NotifyMaxLimitReached` | `CEntityIOOutput` | [`notify_max_limit_reached()`](Self::notify_max_limit_reached) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_bAtMinLimit` | `bool` | [`at_min_limit()`](Self::at_min_limit) → `bool` | [`set_at_min_limit()`](Self::set_at_min_limit) |
+/// | `m_bAtMaxLimit` | `bool` | [`at_max_limit()`](Self::at_max_limit) → `bool` | [`set_at_max_limit()`](Self::set_at_max_limit) |
+/// | `m_hinge` | `constraint_hingeparams_t` | [`hinge()`](Self::hinge) → `wrappers::constraint_hingeparams_t` | Through the returned object |
+/// | `m_hingeFriction` | `float32` | [`hinge_friction()`](Self::hinge_friction) → `f32` | [`set_hinge_friction()`](Self::set_hinge_friction) |
+/// | `m_systemLoadScale` | `float32` | [`system_load_scale()`](Self::system_load_scale) → `f32` | [`set_system_load_scale()`](Self::set_system_load_scale) |
+/// | `m_bIsAxisLocal` | `bool` | [`is_axis_local()`](Self::is_axis_local) → `bool` | [`set_is_axis_local()`](Self::set_is_axis_local) |
+/// | `m_flMinRotation` | `float32` | [`min_rotation()`](Self::min_rotation) → `f32` | [`set_min_rotation()`](Self::set_min_rotation) |
+/// | `m_flMaxRotation` | `float32` | [`max_rotation()`](Self::max_rotation) → `f32` | [`set_max_rotation()`](Self::set_max_rotation) |
+/// | `m_flInitialRotation` | `float32` | [`initial_rotation()`](Self::initial_rotation) → `f32` | [`set_initial_rotation()`](Self::set_initial_rotation) |
+/// | `m_flMotorFrequency` | `float32` | [`motor_frequency()`](Self::motor_frequency) → `f32` | [`set_motor_frequency()`](Self::set_motor_frequency) |
+/// | `m_flMotorDampingRatio` | `float32` | [`motor_damping_ratio()`](Self::motor_damping_ratio) → `f32` | [`set_motor_damping_ratio()`](Self::set_motor_damping_ratio) |
+/// | `m_flAngleSpeed` | `float32` | [`angle_speed()`](Self::angle_speed) → `f32` | [`set_angle_speed()`](Self::set_angle_speed) |
+/// | `m_flAngleSpeedThreshold` | `float32` | [`angle_speed_threshold()`](Self::angle_speed_threshold) → `f32` | [`set_angle_speed_threshold()`](Self::set_angle_speed_threshold) |
+/// | `m_flLimitsDebugVisRotation` | `float32` | [`limits_debug_vis_rotation()`](Self::limits_debug_vis_rotation) → `f32` | [`set_limits_debug_vis_rotation()`](Self::set_limits_debug_vis_rotation) |
+/// | `m_OnStartMoving` | `CEntityIOOutput` | [`on_start_moving()`](Self::on_start_moving) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnStopMoving` | `CEntityIOOutput` | [`on_stop_moving()`](Self::on_stop_moving) → `wrappers::CEntityIOOutput` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPhysHinge(pub(crate) super::CPhysConstraint);
 
@@ -15,332 +55,428 @@ impl CPhysHinge {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPhysHinge")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPhysHinge::m_soundInfo`.
+    /// Accesses engine field `CPhysHinge::m_soundInfo` (`ConstraintSoundInfo`).
     pub fn sound_info(&self) -> super::ConstraintSoundInfo {
         let field = &fields::SOUND_INFO;
         super::ConstraintSoundInfo::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysHinge::m_NotifyMinLimitReached`.
+    /// Accesses engine field `CPhysHinge::m_NotifyMinLimitReached` (`CEntityIOOutput`).
     pub fn notify_min_limit_reached(&self) -> super::CEntityIOOutput {
         let field = &fields::NOTIFY_MIN_LIMIT_REACHED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysHinge::m_NotifyMaxLimitReached`.
+    /// Accesses engine field `CPhysHinge::m_NotifyMaxLimitReached` (`CEntityIOOutput`).
     pub fn notify_max_limit_reached(&self) -> super::CEntityIOOutput {
         let field = &fields::NOTIFY_MAX_LIMIT_REACHED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysHinge::m_bAtMinLimit`.
+    /// Accesses engine field `CPhysHinge::m_bAtMinLimit` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_at_min_limit` to handle errors.
     #[track_caller]
     pub fn at_min_limit(&self) -> bool {
         crate::schema::expect_access(self.try_at_min_limit(), "CPhysHinge::m_bAtMinLimit")
     }
 
+    /// Reads `at_min_limit`, returning an error for an invalid object or incompatible schema.
     pub fn try_at_min_limit(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_AT_MIN_LIMIT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `at_min_limit` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_at_min_limit` to handle errors.
     #[track_caller]
     pub fn set_at_min_limit(&self, value: bool) {
         crate::schema::expect_access(self.try_set_at_min_limit(value), "CPhysHinge::m_bAtMinLimit");
     }
 
+    /// Writes `at_min_limit` with network notification, returning access errors to the caller.
     pub fn try_set_at_min_limit(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_AT_MIN_LIMIT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysHinge::m_bAtMaxLimit`.
+    /// Accesses engine field `CPhysHinge::m_bAtMaxLimit` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_at_max_limit` to handle errors.
     #[track_caller]
     pub fn at_max_limit(&self) -> bool {
         crate::schema::expect_access(self.try_at_max_limit(), "CPhysHinge::m_bAtMaxLimit")
     }
 
+    /// Reads `at_max_limit`, returning an error for an invalid object or incompatible schema.
     pub fn try_at_max_limit(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_AT_MAX_LIMIT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `at_max_limit` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_at_max_limit` to handle errors.
     #[track_caller]
     pub fn set_at_max_limit(&self, value: bool) {
         crate::schema::expect_access(self.try_set_at_max_limit(value), "CPhysHinge::m_bAtMaxLimit");
     }
 
+    /// Writes `at_max_limit` with network notification, returning access errors to the caller.
     pub fn try_set_at_max_limit(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_AT_MAX_LIMIT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysHinge::m_hinge`.
+    /// Accesses engine field `CPhysHinge::m_hinge` (`constraint_hingeparams_t`).
     pub fn hinge(&self) -> super::constraint_hingeparams_t {
         let field = &fields::HINGE;
         super::constraint_hingeparams_t::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysHinge::m_hingeFriction`.
+    /// Accesses engine field `CPhysHinge::m_hingeFriction` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hinge_friction` to handle errors.
     #[track_caller]
     pub fn hinge_friction(&self) -> f32 {
         crate::schema::expect_access(self.try_hinge_friction(), "CPhysHinge::m_hingeFriction")
     }
 
+    /// Reads `hinge_friction`, returning an error for an invalid object or incompatible schema.
     pub fn try_hinge_friction(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::HINGE_FRICTION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `hinge_friction` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hinge_friction` to handle errors.
     #[track_caller]
     pub fn set_hinge_friction(&self, value: f32) {
         crate::schema::expect_access(self.try_set_hinge_friction(value), "CPhysHinge::m_hingeFriction");
     }
 
+    /// Writes `hinge_friction` with network notification, returning access errors to the caller.
     pub fn try_set_hinge_friction(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::HINGE_FRICTION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysHinge::m_systemLoadScale`.
+    /// Accesses engine field `CPhysHinge::m_systemLoadScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_system_load_scale` to handle errors.
     #[track_caller]
     pub fn system_load_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_system_load_scale(), "CPhysHinge::m_systemLoadScale")
     }
 
+    /// Reads `system_load_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_system_load_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::SYSTEM_LOAD_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `system_load_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_system_load_scale` to handle errors.
     #[track_caller]
     pub fn set_system_load_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_system_load_scale(value), "CPhysHinge::m_systemLoadScale");
     }
 
+    /// Writes `system_load_scale` with network notification, returning access errors to the caller.
     pub fn try_set_system_load_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::SYSTEM_LOAD_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysHinge::m_bIsAxisLocal`.
+    /// Accesses engine field `CPhysHinge::m_bIsAxisLocal` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_axis_local` to handle errors.
     #[track_caller]
     pub fn is_axis_local(&self) -> bool {
         crate::schema::expect_access(self.try_is_axis_local(), "CPhysHinge::m_bIsAxisLocal")
     }
 
+    /// Reads `is_axis_local`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_axis_local(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_AXIS_LOCAL;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_axis_local` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_axis_local` to handle errors.
     #[track_caller]
     pub fn set_is_axis_local(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_axis_local(value), "CPhysHinge::m_bIsAxisLocal");
     }
 
+    /// Writes `is_axis_local` with network notification, returning access errors to the caller.
     pub fn try_set_is_axis_local(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_AXIS_LOCAL;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysHinge::m_flMinRotation`.
+    /// Accesses engine field `CPhysHinge::m_flMinRotation` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_min_rotation` to handle errors.
     #[track_caller]
     pub fn min_rotation(&self) -> f32 {
         crate::schema::expect_access(self.try_min_rotation(), "CPhysHinge::m_flMinRotation")
     }
 
+    /// Reads `min_rotation`, returning an error for an invalid object or incompatible schema.
     pub fn try_min_rotation(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MIN_ROTATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `min_rotation` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_min_rotation` to handle errors.
     #[track_caller]
     pub fn set_min_rotation(&self, value: f32) {
         crate::schema::expect_access(self.try_set_min_rotation(value), "CPhysHinge::m_flMinRotation");
     }
 
+    /// Writes `min_rotation` with network notification, returning access errors to the caller.
     pub fn try_set_min_rotation(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MIN_ROTATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysHinge::m_flMaxRotation`.
+    /// Accesses engine field `CPhysHinge::m_flMaxRotation` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_rotation` to handle errors.
     #[track_caller]
     pub fn max_rotation(&self) -> f32 {
         crate::schema::expect_access(self.try_max_rotation(), "CPhysHinge::m_flMaxRotation")
     }
 
+    /// Reads `max_rotation`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_rotation(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_ROTATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `max_rotation` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_rotation` to handle errors.
     #[track_caller]
     pub fn set_max_rotation(&self, value: f32) {
         crate::schema::expect_access(self.try_set_max_rotation(value), "CPhysHinge::m_flMaxRotation");
     }
 
+    /// Writes `max_rotation` with network notification, returning access errors to the caller.
     pub fn try_set_max_rotation(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_ROTATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysHinge::m_flInitialRotation`.
+    /// Accesses engine field `CPhysHinge::m_flInitialRotation` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_initial_rotation` to handle errors.
     #[track_caller]
     pub fn initial_rotation(&self) -> f32 {
         crate::schema::expect_access(self.try_initial_rotation(), "CPhysHinge::m_flInitialRotation")
     }
 
+    /// Reads `initial_rotation`, returning an error for an invalid object or incompatible schema.
     pub fn try_initial_rotation(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_INITIAL_ROTATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `initial_rotation` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_initial_rotation` to handle errors.
     #[track_caller]
     pub fn set_initial_rotation(&self, value: f32) {
         crate::schema::expect_access(self.try_set_initial_rotation(value), "CPhysHinge::m_flInitialRotation");
     }
 
+    /// Writes `initial_rotation` with network notification, returning access errors to the caller.
     pub fn try_set_initial_rotation(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_INITIAL_ROTATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysHinge::m_flMotorFrequency`.
+    /// Accesses engine field `CPhysHinge::m_flMotorFrequency` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_motor_frequency` to handle errors.
     #[track_caller]
     pub fn motor_frequency(&self) -> f32 {
         crate::schema::expect_access(self.try_motor_frequency(), "CPhysHinge::m_flMotorFrequency")
     }
 
+    /// Reads `motor_frequency`, returning an error for an invalid object or incompatible schema.
     pub fn try_motor_frequency(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MOTOR_FREQUENCY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `motor_frequency` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_motor_frequency` to handle errors.
     #[track_caller]
     pub fn set_motor_frequency(&self, value: f32) {
         crate::schema::expect_access(self.try_set_motor_frequency(value), "CPhysHinge::m_flMotorFrequency");
     }
 
+    /// Writes `motor_frequency` with network notification, returning access errors to the caller.
     pub fn try_set_motor_frequency(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MOTOR_FREQUENCY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysHinge::m_flMotorDampingRatio`.
+    /// Accesses engine field `CPhysHinge::m_flMotorDampingRatio` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_motor_damping_ratio` to handle errors.
     #[track_caller]
     pub fn motor_damping_ratio(&self) -> f32 {
         crate::schema::expect_access(self.try_motor_damping_ratio(), "CPhysHinge::m_flMotorDampingRatio")
     }
 
+    /// Reads `motor_damping_ratio`, returning an error for an invalid object or incompatible schema.
     pub fn try_motor_damping_ratio(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MOTOR_DAMPING_RATIO;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `motor_damping_ratio` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_motor_damping_ratio` to handle errors.
     #[track_caller]
     pub fn set_motor_damping_ratio(&self, value: f32) {
         crate::schema::expect_access(self.try_set_motor_damping_ratio(value), "CPhysHinge::m_flMotorDampingRatio");
     }
 
+    /// Writes `motor_damping_ratio` with network notification, returning access errors to the caller.
     pub fn try_set_motor_damping_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MOTOR_DAMPING_RATIO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysHinge::m_flAngleSpeed`.
+    /// Accesses engine field `CPhysHinge::m_flAngleSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_angle_speed` to handle errors.
     #[track_caller]
     pub fn angle_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_angle_speed(), "CPhysHinge::m_flAngleSpeed")
     }
 
+    /// Reads `angle_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_angle_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ANGLE_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `angle_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_angle_speed` to handle errors.
     #[track_caller]
     pub fn set_angle_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_angle_speed(value), "CPhysHinge::m_flAngleSpeed");
     }
 
+    /// Writes `angle_speed` with network notification, returning access errors to the caller.
     pub fn try_set_angle_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ANGLE_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysHinge::m_flAngleSpeedThreshold`.
+    /// Accesses engine field `CPhysHinge::m_flAngleSpeedThreshold` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_angle_speed_threshold` to handle errors.
     #[track_caller]
     pub fn angle_speed_threshold(&self) -> f32 {
         crate::schema::expect_access(self.try_angle_speed_threshold(), "CPhysHinge::m_flAngleSpeedThreshold")
     }
 
+    /// Reads `angle_speed_threshold`, returning an error for an invalid object or incompatible schema.
     pub fn try_angle_speed_threshold(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ANGLE_SPEED_THRESHOLD;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `angle_speed_threshold` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_angle_speed_threshold` to handle errors.
     #[track_caller]
     pub fn set_angle_speed_threshold(&self, value: f32) {
         crate::schema::expect_access(self.try_set_angle_speed_threshold(value), "CPhysHinge::m_flAngleSpeedThreshold");
     }
 
+    /// Writes `angle_speed_threshold` with network notification, returning access errors to the caller.
     pub fn try_set_angle_speed_threshold(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ANGLE_SPEED_THRESHOLD;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysHinge::m_flLimitsDebugVisRotation`.
+    /// Accesses engine field `CPhysHinge::m_flLimitsDebugVisRotation` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_limits_debug_vis_rotation` to handle errors.
     #[track_caller]
     pub fn limits_debug_vis_rotation(&self) -> f32 {
         crate::schema::expect_access(self.try_limits_debug_vis_rotation(), "CPhysHinge::m_flLimitsDebugVisRotation")
     }
 
+    /// Reads `limits_debug_vis_rotation`, returning an error for an invalid object or incompatible schema.
     pub fn try_limits_debug_vis_rotation(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LIMITS_DEBUG_VIS_ROTATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `limits_debug_vis_rotation` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_limits_debug_vis_rotation` to handle errors.
     #[track_caller]
     pub fn set_limits_debug_vis_rotation(&self, value: f32) {
         crate::schema::expect_access(self.try_set_limits_debug_vis_rotation(value), "CPhysHinge::m_flLimitsDebugVisRotation");
     }
 
+    /// Writes `limits_debug_vis_rotation` with network notification, returning access errors to the caller.
     pub fn try_set_limits_debug_vis_rotation(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LIMITS_DEBUG_VIS_ROTATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysHinge::m_OnStartMoving`.
+    /// Accesses engine field `CPhysHinge::m_OnStartMoving` (`CEntityIOOutput`).
     pub fn on_start_moving(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_START_MOVING;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysHinge::m_OnStopMoving`.
+    /// Accesses engine field `CPhysHinge::m_OnStopMoving` (`CEntityIOOutput`).
     pub fn on_stop_moving(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_STOP_MOVING;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CPhysConstraint` base class.
     pub fn parent(&self) -> super::CPhysConstraint {
         self.0.clone()
     }

@@ -1,11 +1,15 @@
 //! Voice routing settings, shared by all plugins and reset when a client disconnects.
 //! Methods run on the game thread. The engine applies changes on its next voice routing update.
 //!
+//! # Routing precedence
+//!
 //! Personal client mutes and `MUTED` take precedence over `Hear` and the other flags.
 //! Personal mutes are tracked from the first 32-bit `vban` mask, as in Sharp.
 //! Flags and explicit pair overrides work for all supported player slots.
 //! `TEAM` and `LISTEN_TEAM` follow SourceMod: they grant team communication without
 //! disabling other routes already allowed by the game (for example, alltalk).
+//!
+//! # Configure one direction
 //!
 //! ```no_run
 //! use source2rust_cs2::{CCSPlayerController, players::{ListenOverride, VoiceFlags}};
@@ -49,12 +53,14 @@ pub enum ListenOverride {
     /// Apply voice flags and game rules normally.
     #[default]
     Default = abi::LISTEN_DEFAULT,
+    /// Force this receiver not to hear the sender.
     Mute = abi::LISTEN_MUTE,
     /// Allow hearing unless the sender is muted globally or personally by this receiver.
     Hear = abi::LISTEN_HEAR,
 }
 
 impl CCSPlayerController {
+    /// Returns this player's current framework voice flags.
     #[track_caller]
     pub fn voice_flags(&self) -> VoiceFlags {
         VoiceFlags::from_bits_retain(expect_api(host::get_voice_flags(self.schema()), "CCSPlayerController::voice_flags"))

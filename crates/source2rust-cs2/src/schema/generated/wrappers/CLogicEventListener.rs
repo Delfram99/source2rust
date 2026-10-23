@@ -2,6 +2,30 @@
 use super::super::classes::CLogicEventListener as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CLogicEventListener`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CLogicEventListener)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_strEventName` | `CUtlString` | [`event_name()`](Self::event_name) → `String` | [`set_event_name()`](Self::set_event_name) |
+/// | `m_bIsEnabled` | `bool` | [`is_enabled()`](Self::is_enabled) → `bool` | [`set_is_enabled()`](Self::set_is_enabled) |
+/// | `m_nTeam` | `int32` | [`team()`](Self::team) → `i32` | [`set_team()`](Self::set_team) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CLogicEventListener(pub(crate) super::CLogicalEntity);
 
@@ -15,86 +39,112 @@ impl CLogicEventListener {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CLogicEventListener")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CLogicEventListener::m_strEventName`.
+    /// Accesses engine field `CLogicEventListener::m_strEventName` (`CUtlString`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_event_name` to handle errors.
     #[track_caller]
     pub fn event_name(&self) -> String {
         crate::schema::expect_access(self.try_event_name(), "CLogicEventListener::m_strEventName")
     }
 
+    /// Reads `event_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_event_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_EVENT_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `event_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_event_name` to handle errors.
     #[track_caller]
     pub fn set_event_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_event_name(value), "CLogicEventListener::m_strEventName");
     }
 
+    /// Writes `event_name` with network notification, returning access errors to the caller.
     pub fn try_set_event_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_EVENT_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CLogicEventListener::m_bIsEnabled`.
+    /// Accesses engine field `CLogicEventListener::m_bIsEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_enabled` to handle errors.
     #[track_caller]
     pub fn is_enabled(&self) -> bool {
         crate::schema::expect_access(self.try_is_enabled(), "CLogicEventListener::m_bIsEnabled")
     }
 
+    /// Reads `is_enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_enabled` to handle errors.
     #[track_caller]
     pub fn set_is_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_enabled(value), "CLogicEventListener::m_bIsEnabled");
     }
 
+    /// Writes `is_enabled` with network notification, returning access errors to the caller.
     pub fn try_set_is_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CLogicEventListener::m_nTeam`.
+    /// Accesses engine field `CLogicEventListener::m_nTeam` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_team` to handle errors.
     #[track_caller]
     pub fn team(&self) -> i32 {
         crate::schema::expect_access(self.try_team(), "CLogicEventListener::m_nTeam")
     }
 
+    /// Reads `team`, returning an error for an invalid object or incompatible schema.
     pub fn try_team(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TEAM;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `team` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_team` to handle errors.
     #[track_caller]
     pub fn set_team(&self, value: i32) {
         crate::schema::expect_access(self.try_set_team(value), "CLogicEventListener::m_nTeam");
     }
 
+    /// Writes `team` with network notification, returning access errors to the caller.
     pub fn try_set_team(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TEAM;
         self.object().set_int(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

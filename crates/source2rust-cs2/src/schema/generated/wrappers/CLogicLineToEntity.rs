@@ -2,6 +2,30 @@
 use super::super::classes::CLogicLineToEntity as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CLogicLineToEntity`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CLogicLineToEntity)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_SourceName` | `CUtlSymbolLarge` | [`source_name()`](Self::source_name) → `String` | [`set_source_name()`](Self::set_source_name) |
+/// | `m_StartEntity` | `CHandle< CBaseEntity >` | [`start_entity()`](Self::start_entity) → `wrappers::CBaseEntity` | [`set_start_entity(i32)`](Self::set_start_entity) (full handle) |
+/// | `m_EndEntity` | `CHandle< CBaseEntity >` | [`end_entity()`](Self::end_entity) → `wrappers::CBaseEntity` | [`set_end_entity(i32)`](Self::set_end_entity) (full handle) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CLogicLineToEntity(pub(crate) super::CLogicalEntity);
 
@@ -15,76 +39,96 @@ impl CLogicLineToEntity {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CLogicLineToEntity")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CLogicLineToEntity::m_SourceName`.
+    /// Accesses engine field `CLogicLineToEntity::m_SourceName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_source_name` to handle errors.
     #[track_caller]
     pub fn source_name(&self) -> String {
         crate::schema::expect_access(self.try_source_name(), "CLogicLineToEntity::m_SourceName")
     }
 
+    /// Reads `source_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_source_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SOURCE_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `source_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_source_name` to handle errors.
     #[track_caller]
     pub fn set_source_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_source_name(value), "CLogicLineToEntity::m_SourceName");
     }
 
+    /// Writes `source_name` with network notification, returning access errors to the caller.
     pub fn try_set_source_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SOURCE_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CLogicLineToEntity::m_StartEntity`.
+    /// Accesses engine field `CLogicLineToEntity::m_StartEntity` (`CHandle< CBaseEntity >`).
     pub fn start_entity(&self) -> super::CBaseEntity {
         let field = &fields::START_ENTITY;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `start_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_entity` to handle errors.
     #[track_caller]
     pub fn set_start_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_start_entity(value), "CLogicLineToEntity::m_StartEntity");
     }
 
+    /// Writes `start_entity` with network notification, returning access errors to the caller.
     pub fn try_set_start_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::START_ENTITY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CLogicLineToEntity::m_EndEntity`.
+    /// Accesses engine field `CLogicLineToEntity::m_EndEntity` (`CHandle< CBaseEntity >`).
     pub fn end_entity(&self) -> super::CBaseEntity {
         let field = &fields::END_ENTITY;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `end_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_end_entity` to handle errors.
     #[track_caller]
     pub fn set_end_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_end_entity(value), "CLogicLineToEntity::m_EndEntity");
     }
 
+    /// Writes `end_entity` with network notification, returning access errors to the caller.
     pub fn try_set_end_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::END_ENTITY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

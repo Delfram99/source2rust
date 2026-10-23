@@ -2,6 +2,32 @@
 use super::super::classes::CFogVolume as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CFogVolume`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CServerOnlyModelEntity`](crate::schema::wrappers::CServerOnlyModelEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CFogVolume)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_fogName` | `CUtlSymbolLarge` | [`fog_name()`](Self::fog_name) → `String` | [`set_fog_name()`](Self::set_fog_name) |
+/// | `m_postProcessName` | `CUtlSymbolLarge` | [`post_process_name()`](Self::post_process_name) → `String` | [`set_post_process_name()`](Self::set_post_process_name) |
+/// | `m_colorCorrectionName` | `CUtlSymbolLarge` | [`color_correction_name()`](Self::color_correction_name) → `String` | [`set_color_correction_name()`](Self::set_color_correction_name) |
+/// | `m_bDisabled` | `bool` | [`disabled()`](Self::disabled) → `bool` | [`set_disabled()`](Self::set_disabled) |
+/// | `m_bInFogVolumesList` | `bool` | [`in_fog_volumes_list()`](Self::in_fog_volumes_list) → `bool` | [`set_in_fog_volumes_list()`](Self::set_in_fog_volumes_list) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CFogVolume(pub(crate) super::CServerOnlyModelEntity);
 
@@ -15,128 +41,168 @@ impl CFogVolume {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CFogVolume")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CFogVolume::m_fogName`.
+    /// Accesses engine field `CFogVolume::m_fogName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_name` to handle errors.
     #[track_caller]
     pub fn fog_name(&self) -> String {
         crate::schema::expect_access(self.try_fog_name(), "CFogVolume::m_fogName")
     }
 
+    /// Reads `fog_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::FOG_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `fog_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_name` to handle errors.
     #[track_caller]
     pub fn set_fog_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_fog_name(value), "CFogVolume::m_fogName");
     }
 
+    /// Writes `fog_name` with network notification, returning access errors to the caller.
     pub fn try_set_fog_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::FOG_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFogVolume::m_postProcessName`.
+    /// Accesses engine field `CFogVolume::m_postProcessName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_post_process_name` to handle errors.
     #[track_caller]
     pub fn post_process_name(&self) -> String {
         crate::schema::expect_access(self.try_post_process_name(), "CFogVolume::m_postProcessName")
     }
 
+    /// Reads `post_process_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_post_process_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::POST_PROCESS_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `post_process_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_post_process_name` to handle errors.
     #[track_caller]
     pub fn set_post_process_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_post_process_name(value), "CFogVolume::m_postProcessName");
     }
 
+    /// Writes `post_process_name` with network notification, returning access errors to the caller.
     pub fn try_set_post_process_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::POST_PROCESS_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFogVolume::m_colorCorrectionName`.
+    /// Accesses engine field `CFogVolume::m_colorCorrectionName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_color_correction_name` to handle errors.
     #[track_caller]
     pub fn color_correction_name(&self) -> String {
         crate::schema::expect_access(self.try_color_correction_name(), "CFogVolume::m_colorCorrectionName")
     }
 
+    /// Reads `color_correction_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_color_correction_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::COLOR_CORRECTION_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `color_correction_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_color_correction_name` to handle errors.
     #[track_caller]
     pub fn set_color_correction_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_color_correction_name(value), "CFogVolume::m_colorCorrectionName");
     }
 
+    /// Writes `color_correction_name` with network notification, returning access errors to the caller.
     pub fn try_set_color_correction_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::COLOR_CORRECTION_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFogVolume::m_bDisabled`.
+    /// Accesses engine field `CFogVolume::m_bDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disabled` to handle errors.
     #[track_caller]
     pub fn disabled(&self) -> bool {
         crate::schema::expect_access(self.try_disabled(), "CFogVolume::m_bDisabled")
     }
 
+    /// Reads `disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disabled` to handle errors.
     #[track_caller]
     pub fn set_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_disabled(value), "CFogVolume::m_bDisabled");
     }
 
+    /// Writes `disabled` with network notification, returning access errors to the caller.
     pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFogVolume::m_bInFogVolumesList`.
+    /// Accesses engine field `CFogVolume::m_bInFogVolumesList` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_in_fog_volumes_list` to handle errors.
     #[track_caller]
     pub fn in_fog_volumes_list(&self) -> bool {
         crate::schema::expect_access(self.try_in_fog_volumes_list(), "CFogVolume::m_bInFogVolumesList")
     }
 
+    /// Reads `in_fog_volumes_list`, returning an error for an invalid object or incompatible schema.
     pub fn try_in_fog_volumes_list(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IN_FOG_VOLUMES_LIST;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `in_fog_volumes_list` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_in_fog_volumes_list` to handle errors.
     #[track_caller]
     pub fn set_in_fog_volumes_list(&self, value: bool) {
         crate::schema::expect_access(self.try_set_in_fog_volumes_list(value), "CFogVolume::m_bInFogVolumesList");
     }
 
+    /// Writes `in_fog_volumes_list` with network notification, returning access errors to the caller.
     pub fn try_set_in_fog_volumes_list(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IN_FOG_VOLUMES_LIST;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CServerOnlyModelEntity` base class.
     pub fn parent(&self) -> super::CServerOnlyModelEntity {
         self.0.clone()
     }

@@ -2,6 +2,34 @@
 use super::super::classes::CMarkupVolumeTagged as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CMarkupVolumeTagged`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CMarkupVolume`](crate::schema::wrappers::CMarkupVolume). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CMarkupVolumeTagged)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_GroupNames` | `CUtlVector< CGlobalSymbol >` | [`group_names()`](Self::group_names) → `SchemaVector<String>` | Through supported collection operations |
+/// | `m_Tags` | `CUtlVector< CGlobalSymbol >` | [`tags()`](Self::tags) → `SchemaVector<String>` | Through supported collection operations |
+/// | `m_bIsGroup` | `bool` | [`is_group()`](Self::is_group) → `bool` | [`set_is_group()`](Self::set_is_group) |
+/// | `m_bGroupByPrefab` | `bool` | [`group_by_prefab()`](Self::group_by_prefab) → `bool` | [`set_group_by_prefab()`](Self::set_group_by_prefab) |
+/// | `m_bGroupByVolume` | `bool` | [`group_by_volume()`](Self::group_by_volume) → `bool` | [`set_group_by_volume()`](Self::set_group_by_volume) |
+/// | `m_bGroupOtherGroups` | `bool` | [`group_other_groups()`](Self::group_other_groups) → `bool` | [`set_group_other_groups()`](Self::set_group_other_groups) |
+/// | `m_bIsInGroup` | `bool` | [`is_in_group()`](Self::is_in_group) → `bool` | [`set_is_in_group()`](Self::set_is_in_group) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CMarkupVolumeTagged(pub(crate) super::CMarkupVolume);
 
@@ -15,140 +43,180 @@ impl CMarkupVolumeTagged {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CMarkupVolumeTagged")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CMarkupVolumeTagged::m_GroupNames`.
+    /// Accesses engine field `CMarkupVolumeTagged::m_GroupNames` (`CUtlVector< CGlobalSymbol >`).
     pub fn group_names(&self) -> crate::schema::SchemaVector<String> {
         let field = &fields::GROUP_NAMES;
         <crate::schema::SchemaVector<String>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CMarkupVolumeTagged::m_Tags`.
+    /// Accesses engine field `CMarkupVolumeTagged::m_Tags` (`CUtlVector< CGlobalSymbol >`).
     pub fn tags(&self) -> crate::schema::SchemaVector<String> {
         let field = &fields::TAGS;
         <crate::schema::SchemaVector<String>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CMarkupVolumeTagged::m_bIsGroup`.
+    /// Accesses engine field `CMarkupVolumeTagged::m_bIsGroup` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_group` to handle errors.
     #[track_caller]
     pub fn is_group(&self) -> bool {
         crate::schema::expect_access(self.try_is_group(), "CMarkupVolumeTagged::m_bIsGroup")
     }
 
+    /// Reads `is_group`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_group(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_GROUP;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_group` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_group` to handle errors.
     #[track_caller]
     pub fn set_is_group(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_group(value), "CMarkupVolumeTagged::m_bIsGroup");
     }
 
+    /// Writes `is_group` with network notification, returning access errors to the caller.
     pub fn try_set_is_group(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_GROUP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CMarkupVolumeTagged::m_bGroupByPrefab`.
+    /// Accesses engine field `CMarkupVolumeTagged::m_bGroupByPrefab` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_group_by_prefab` to handle errors.
     #[track_caller]
     pub fn group_by_prefab(&self) -> bool {
         crate::schema::expect_access(self.try_group_by_prefab(), "CMarkupVolumeTagged::m_bGroupByPrefab")
     }
 
+    /// Reads `group_by_prefab`, returning an error for an invalid object or incompatible schema.
     pub fn try_group_by_prefab(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_GROUP_BY_PREFAB;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `group_by_prefab` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_group_by_prefab` to handle errors.
     #[track_caller]
     pub fn set_group_by_prefab(&self, value: bool) {
         crate::schema::expect_access(self.try_set_group_by_prefab(value), "CMarkupVolumeTagged::m_bGroupByPrefab");
     }
 
+    /// Writes `group_by_prefab` with network notification, returning access errors to the caller.
     pub fn try_set_group_by_prefab(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_GROUP_BY_PREFAB;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CMarkupVolumeTagged::m_bGroupByVolume`.
+    /// Accesses engine field `CMarkupVolumeTagged::m_bGroupByVolume` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_group_by_volume` to handle errors.
     #[track_caller]
     pub fn group_by_volume(&self) -> bool {
         crate::schema::expect_access(self.try_group_by_volume(), "CMarkupVolumeTagged::m_bGroupByVolume")
     }
 
+    /// Reads `group_by_volume`, returning an error for an invalid object or incompatible schema.
     pub fn try_group_by_volume(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_GROUP_BY_VOLUME;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `group_by_volume` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_group_by_volume` to handle errors.
     #[track_caller]
     pub fn set_group_by_volume(&self, value: bool) {
         crate::schema::expect_access(self.try_set_group_by_volume(value), "CMarkupVolumeTagged::m_bGroupByVolume");
     }
 
+    /// Writes `group_by_volume` with network notification, returning access errors to the caller.
     pub fn try_set_group_by_volume(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_GROUP_BY_VOLUME;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CMarkupVolumeTagged::m_bGroupOtherGroups`.
+    /// Accesses engine field `CMarkupVolumeTagged::m_bGroupOtherGroups` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_group_other_groups` to handle errors.
     #[track_caller]
     pub fn group_other_groups(&self) -> bool {
         crate::schema::expect_access(self.try_group_other_groups(), "CMarkupVolumeTagged::m_bGroupOtherGroups")
     }
 
+    /// Reads `group_other_groups`, returning an error for an invalid object or incompatible schema.
     pub fn try_group_other_groups(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_GROUP_OTHER_GROUPS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `group_other_groups` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_group_other_groups` to handle errors.
     #[track_caller]
     pub fn set_group_other_groups(&self, value: bool) {
         crate::schema::expect_access(self.try_set_group_other_groups(value), "CMarkupVolumeTagged::m_bGroupOtherGroups");
     }
 
+    /// Writes `group_other_groups` with network notification, returning access errors to the caller.
     pub fn try_set_group_other_groups(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_GROUP_OTHER_GROUPS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CMarkupVolumeTagged::m_bIsInGroup`.
+    /// Accesses engine field `CMarkupVolumeTagged::m_bIsInGroup` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_in_group` to handle errors.
     #[track_caller]
     pub fn is_in_group(&self) -> bool {
         crate::schema::expect_access(self.try_is_in_group(), "CMarkupVolumeTagged::m_bIsInGroup")
     }
 
+    /// Reads `is_in_group`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_in_group(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_IN_GROUP;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_in_group` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_in_group` to handle errors.
     #[track_caller]
     pub fn set_is_in_group(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_in_group(value), "CMarkupVolumeTagged::m_bIsInGroup");
     }
 
+    /// Writes `is_in_group` with network notification, returning access errors to the caller.
     pub fn try_set_is_in_group(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_IN_GROUP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CMarkupVolume` base class.
     pub fn parent(&self) -> super::CMarkupVolume {
         self.0.clone()
     }

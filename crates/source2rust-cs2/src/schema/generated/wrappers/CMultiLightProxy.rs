@@ -2,6 +2,35 @@
 use super::super::classes::CMultiLightProxy as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CMultiLightProxy`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CMultiLightProxy)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iszLightNameFilter` | `CUtlSymbolLarge` | [`light_name_filter()`](Self::light_name_filter) → `String` | [`set_light_name_filter()`](Self::set_light_name_filter) |
+/// | `m_iszLightClassFilter` | `CUtlSymbolLarge` | [`light_class_filter()`](Self::light_class_filter) → `String` | [`set_light_class_filter()`](Self::set_light_class_filter) |
+/// | `m_flLightRadiusFilter` | `float32` | [`light_radius_filter()`](Self::light_radius_filter) → `f32` | [`set_light_radius_filter()`](Self::set_light_radius_filter) |
+/// | `m_flBrightnessDelta` | `float32` | [`brightness_delta()`](Self::brightness_delta) → `f32` | [`set_brightness_delta()`](Self::set_brightness_delta) |
+/// | `m_bPerformScreenFade` | `bool` | [`perform_screen_fade()`](Self::perform_screen_fade) → `bool` | [`set_perform_screen_fade()`](Self::set_perform_screen_fade) |
+/// | `m_flTargetBrightnessMultiplier` | `float32` | [`target_brightness_multiplier()`](Self::target_brightness_multiplier) → `f32` | [`set_target_brightness_multiplier()`](Self::set_target_brightness_multiplier) |
+/// | `m_flCurrentBrightnessMultiplier` | `float32` | [`current_brightness_multiplier()`](Self::current_brightness_multiplier) → `f32` | [`set_current_brightness_multiplier()`](Self::set_current_brightness_multiplier) |
+/// | `m_vecLights` | `CUtlVector< CHandle< CLightEntity > >` | [`lights()`](Self::lights) → `SchemaVector<EntityHandle<wrappers::CLightEntity>>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CMultiLightProxy(pub(crate) super::CLogicalEntity);
 
@@ -15,176 +44,230 @@ impl CMultiLightProxy {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CMultiLightProxy")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CMultiLightProxy::m_iszLightNameFilter`.
+    /// Accesses engine field `CMultiLightProxy::m_iszLightNameFilter` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_light_name_filter` to handle errors.
     #[track_caller]
     pub fn light_name_filter(&self) -> String {
         crate::schema::expect_access(self.try_light_name_filter(), "CMultiLightProxy::m_iszLightNameFilter")
     }
 
+    /// Reads `light_name_filter`, returning an error for an invalid object or incompatible schema.
     pub fn try_light_name_filter(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_LIGHT_NAME_FILTER;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `light_name_filter` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_light_name_filter` to handle errors.
     #[track_caller]
     pub fn set_light_name_filter(&self, value: &str) {
         crate::schema::expect_access(self.try_set_light_name_filter(value), "CMultiLightProxy::m_iszLightNameFilter");
     }
 
+    /// Writes `light_name_filter` with network notification, returning access errors to the caller.
     pub fn try_set_light_name_filter(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_LIGHT_NAME_FILTER;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CMultiLightProxy::m_iszLightClassFilter`.
+    /// Accesses engine field `CMultiLightProxy::m_iszLightClassFilter` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_light_class_filter` to handle errors.
     #[track_caller]
     pub fn light_class_filter(&self) -> String {
         crate::schema::expect_access(self.try_light_class_filter(), "CMultiLightProxy::m_iszLightClassFilter")
     }
 
+    /// Reads `light_class_filter`, returning an error for an invalid object or incompatible schema.
     pub fn try_light_class_filter(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_LIGHT_CLASS_FILTER;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `light_class_filter` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_light_class_filter` to handle errors.
     #[track_caller]
     pub fn set_light_class_filter(&self, value: &str) {
         crate::schema::expect_access(self.try_set_light_class_filter(value), "CMultiLightProxy::m_iszLightClassFilter");
     }
 
+    /// Writes `light_class_filter` with network notification, returning access errors to the caller.
     pub fn try_set_light_class_filter(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_LIGHT_CLASS_FILTER;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CMultiLightProxy::m_flLightRadiusFilter`.
+    /// Accesses engine field `CMultiLightProxy::m_flLightRadiusFilter` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_light_radius_filter` to handle errors.
     #[track_caller]
     pub fn light_radius_filter(&self) -> f32 {
         crate::schema::expect_access(self.try_light_radius_filter(), "CMultiLightProxy::m_flLightRadiusFilter")
     }
 
+    /// Reads `light_radius_filter`, returning an error for an invalid object or incompatible schema.
     pub fn try_light_radius_filter(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LIGHT_RADIUS_FILTER;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `light_radius_filter` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_light_radius_filter` to handle errors.
     #[track_caller]
     pub fn set_light_radius_filter(&self, value: f32) {
         crate::schema::expect_access(self.try_set_light_radius_filter(value), "CMultiLightProxy::m_flLightRadiusFilter");
     }
 
+    /// Writes `light_radius_filter` with network notification, returning access errors to the caller.
     pub fn try_set_light_radius_filter(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LIGHT_RADIUS_FILTER;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CMultiLightProxy::m_flBrightnessDelta`.
+    /// Accesses engine field `CMultiLightProxy::m_flBrightnessDelta` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_brightness_delta` to handle errors.
     #[track_caller]
     pub fn brightness_delta(&self) -> f32 {
         crate::schema::expect_access(self.try_brightness_delta(), "CMultiLightProxy::m_flBrightnessDelta")
     }
 
+    /// Reads `brightness_delta`, returning an error for an invalid object or incompatible schema.
     pub fn try_brightness_delta(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS_DELTA;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `brightness_delta` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_brightness_delta` to handle errors.
     #[track_caller]
     pub fn set_brightness_delta(&self, value: f32) {
         crate::schema::expect_access(self.try_set_brightness_delta(value), "CMultiLightProxy::m_flBrightnessDelta");
     }
 
+    /// Writes `brightness_delta` with network notification, returning access errors to the caller.
     pub fn try_set_brightness_delta(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS_DELTA;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CMultiLightProxy::m_bPerformScreenFade`.
+    /// Accesses engine field `CMultiLightProxy::m_bPerformScreenFade` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_perform_screen_fade` to handle errors.
     #[track_caller]
     pub fn perform_screen_fade(&self) -> bool {
         crate::schema::expect_access(self.try_perform_screen_fade(), "CMultiLightProxy::m_bPerformScreenFade")
     }
 
+    /// Reads `perform_screen_fade`, returning an error for an invalid object or incompatible schema.
     pub fn try_perform_screen_fade(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PERFORM_SCREEN_FADE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `perform_screen_fade` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_perform_screen_fade` to handle errors.
     #[track_caller]
     pub fn set_perform_screen_fade(&self, value: bool) {
         crate::schema::expect_access(self.try_set_perform_screen_fade(value), "CMultiLightProxy::m_bPerformScreenFade");
     }
 
+    /// Writes `perform_screen_fade` with network notification, returning access errors to the caller.
     pub fn try_set_perform_screen_fade(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PERFORM_SCREEN_FADE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CMultiLightProxy::m_flTargetBrightnessMultiplier`.
+    /// Accesses engine field `CMultiLightProxy::m_flTargetBrightnessMultiplier` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_target_brightness_multiplier` to handle errors.
     #[track_caller]
     pub fn target_brightness_multiplier(&self) -> f32 {
         crate::schema::expect_access(self.try_target_brightness_multiplier(), "CMultiLightProxy::m_flTargetBrightnessMultiplier")
     }
 
+    /// Reads `target_brightness_multiplier`, returning an error for an invalid object or incompatible schema.
     pub fn try_target_brightness_multiplier(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TARGET_BRIGHTNESS_MULTIPLIER;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `target_brightness_multiplier` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target_brightness_multiplier` to handle errors.
     #[track_caller]
     pub fn set_target_brightness_multiplier(&self, value: f32) {
         crate::schema::expect_access(self.try_set_target_brightness_multiplier(value), "CMultiLightProxy::m_flTargetBrightnessMultiplier");
     }
 
+    /// Writes `target_brightness_multiplier` with network notification, returning access errors to the caller.
     pub fn try_set_target_brightness_multiplier(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TARGET_BRIGHTNESS_MULTIPLIER;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CMultiLightProxy::m_flCurrentBrightnessMultiplier`.
+    /// Accesses engine field `CMultiLightProxy::m_flCurrentBrightnessMultiplier` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_current_brightness_multiplier` to handle errors.
     #[track_caller]
     pub fn current_brightness_multiplier(&self) -> f32 {
         crate::schema::expect_access(self.try_current_brightness_multiplier(), "CMultiLightProxy::m_flCurrentBrightnessMultiplier")
     }
 
+    /// Reads `current_brightness_multiplier`, returning an error for an invalid object or incompatible schema.
     pub fn try_current_brightness_multiplier(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CURRENT_BRIGHTNESS_MULTIPLIER;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `current_brightness_multiplier` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_current_brightness_multiplier` to handle errors.
     #[track_caller]
     pub fn set_current_brightness_multiplier(&self, value: f32) {
         crate::schema::expect_access(self.try_set_current_brightness_multiplier(value), "CMultiLightProxy::m_flCurrentBrightnessMultiplier");
     }
 
+    /// Writes `current_brightness_multiplier` with network notification, returning access errors to the caller.
     pub fn try_set_current_brightness_multiplier(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CURRENT_BRIGHTNESS_MULTIPLIER;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CMultiLightProxy::m_vecLights`.
+    /// Accesses engine field `CMultiLightProxy::m_vecLights` (`CUtlVector< CHandle< CLightEntity > >`).
     pub fn lights(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CLightEntity>> {
         let field = &fields::VEC_LIGHTS;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CLightEntity>>>::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

@@ -2,6 +2,48 @@
 use super::super::classes::dynpitchvol_base_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `dynpitchvol_base_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::dynpitchvol_base_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `preset` | `int32` | [`preset()`](Self::preset) → `i32` | [`set_preset()`](Self::set_preset) |
+/// | `pitchrun` | `int32` | [`pitchrun()`](Self::pitchrun) → `i32` | [`set_pitchrun()`](Self::set_pitchrun) |
+/// | `pitchstart` | `int32` | [`pitchstart()`](Self::pitchstart) → `i32` | [`set_pitchstart()`](Self::set_pitchstart) |
+/// | `spinup` | `int32` | [`spinup()`](Self::spinup) → `i32` | [`set_spinup()`](Self::set_spinup) |
+/// | `spindown` | `int32` | [`spindown()`](Self::spindown) → `i32` | [`set_spindown()`](Self::set_spindown) |
+/// | `volrun` | `int32` | [`volrun()`](Self::volrun) → `i32` | [`set_volrun()`](Self::set_volrun) |
+/// | `volstart` | `int32` | [`volstart()`](Self::volstart) → `i32` | [`set_volstart()`](Self::set_volstart) |
+/// | `fadein` | `int32` | [`fadein()`](Self::fadein) → `i32` | [`set_fadein()`](Self::set_fadein) |
+/// | `fadeout` | `int32` | [`fadeout()`](Self::fadeout) → `i32` | [`set_fadeout()`](Self::set_fadeout) |
+/// | `lfotype` | `int32` | [`lfotype()`](Self::lfotype) → `i32` | [`set_lfotype()`](Self::set_lfotype) |
+/// | `lforate` | `int32` | [`lforate()`](Self::lforate) → `i32` | [`set_lforate()`](Self::set_lforate) |
+/// | `lfomodpitch` | `int32` | [`lfomodpitch()`](Self::lfomodpitch) → `i32` | [`set_lfomodpitch()`](Self::set_lfomodpitch) |
+/// | `lfomodvol` | `int32` | [`lfomodvol()`](Self::lfomodvol) → `i32` | [`set_lfomodvol()`](Self::set_lfomodvol) |
+/// | `cspinup` | `int32` | [`cspinup()`](Self::cspinup) → `i32` | [`set_cspinup()`](Self::set_cspinup) |
+/// | `cspincount` | `int32` | [`cspincount()`](Self::cspincount) → `i32` | [`set_cspincount()`](Self::set_cspincount) |
+/// | `pitch` | `int32` | [`pitch()`](Self::pitch) → `i32` | [`set_pitch()`](Self::set_pitch) |
+/// | `spinupsav` | `int32` | [`spinupsav()`](Self::spinupsav) → `i32` | [`set_spinupsav()`](Self::set_spinupsav) |
+/// | `spindownsav` | `int32` | [`spindownsav()`](Self::spindownsav) → `i32` | [`set_spindownsav()`](Self::set_spindownsav) |
+/// | `pitchfrac` | `int32` | [`pitchfrac()`](Self::pitchfrac) → `i32` | [`set_pitchfrac()`](Self::set_pitchfrac) |
+/// | `vol` | `int32` | [`vol()`](Self::vol) → `i32` | [`set_vol()`](Self::set_vol) |
+/// | `fadeinsav` | `int32` | [`fadeinsav()`](Self::fadeinsav) → `i32` | [`set_fadeinsav()`](Self::set_fadeinsav) |
+/// | `fadeoutsav` | `int32` | [`fadeoutsav()`](Self::fadeoutsav) → `i32` | [`set_fadeoutsav()`](Self::set_fadeoutsav) |
+/// | `volfrac` | `int32` | [`volfrac()`](Self::volfrac) → `i32` | [`set_volfrac()`](Self::set_volfrac) |
+/// | `lfofrac` | `int32` | [`lfofrac()`](Self::lfofrac) → `i32` | [`set_lfofrac()`](Self::set_lfofrac) |
+/// | `lfomult` | `int32` | [`lfomult()`](Self::lfomult) → `i32` | [`set_lfomult()`](Self::set_lfomult) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct dynpitchvol_base_t(pub(crate) SchemaObject);
 
@@ -15,538 +57,716 @@ impl dynpitchvol_base_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"dynpitchvol_base_t")
     }
 
-    /// `dynpitchvol_base_t::preset`.
+    /// Accesses engine field `dynpitchvol_base_t::preset` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_preset` to handle errors.
     #[track_caller]
     pub fn preset(&self) -> i32 {
         crate::schema::expect_access(self.try_preset(), "dynpitchvol_base_t::preset")
     }
 
+    /// Reads `preset`, returning an error for an invalid object or incompatible schema.
     pub fn try_preset(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::PRESET;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `preset` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_preset` to handle errors.
     #[track_caller]
     pub fn set_preset(&self, value: i32) {
         crate::schema::expect_access(self.try_set_preset(value), "dynpitchvol_base_t::preset");
     }
 
+    /// Writes `preset` with network notification, returning access errors to the caller.
     pub fn try_set_preset(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PRESET;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `dynpitchvol_base_t::pitchrun`.
+    /// Accesses engine field `dynpitchvol_base_t::pitchrun` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pitchrun` to handle errors.
     #[track_caller]
     pub fn pitchrun(&self) -> i32 {
         crate::schema::expect_access(self.try_pitchrun(), "dynpitchvol_base_t::pitchrun")
     }
 
+    /// Reads `pitchrun`, returning an error for an invalid object or incompatible schema.
     pub fn try_pitchrun(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::PITCHRUN;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `pitchrun` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pitchrun` to handle errors.
     #[track_caller]
     pub fn set_pitchrun(&self, value: i32) {
         crate::schema::expect_access(self.try_set_pitchrun(value), "dynpitchvol_base_t::pitchrun");
     }
 
+    /// Writes `pitchrun` with network notification, returning access errors to the caller.
     pub fn try_set_pitchrun(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PITCHRUN;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `dynpitchvol_base_t::pitchstart`.
+    /// Accesses engine field `dynpitchvol_base_t::pitchstart` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pitchstart` to handle errors.
     #[track_caller]
     pub fn pitchstart(&self) -> i32 {
         crate::schema::expect_access(self.try_pitchstart(), "dynpitchvol_base_t::pitchstart")
     }
 
+    /// Reads `pitchstart`, returning an error for an invalid object or incompatible schema.
     pub fn try_pitchstart(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::PITCHSTART;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `pitchstart` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pitchstart` to handle errors.
     #[track_caller]
     pub fn set_pitchstart(&self, value: i32) {
         crate::schema::expect_access(self.try_set_pitchstart(value), "dynpitchvol_base_t::pitchstart");
     }
 
+    /// Writes `pitchstart` with network notification, returning access errors to the caller.
     pub fn try_set_pitchstart(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PITCHSTART;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `dynpitchvol_base_t::spinup`.
+    /// Accesses engine field `dynpitchvol_base_t::spinup` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spinup` to handle errors.
     #[track_caller]
     pub fn spinup(&self) -> i32 {
         crate::schema::expect_access(self.try_spinup(), "dynpitchvol_base_t::spinup")
     }
 
+    /// Reads `spinup`, returning an error for an invalid object or incompatible schema.
     pub fn try_spinup(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SPINUP;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `spinup` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spinup` to handle errors.
     #[track_caller]
     pub fn set_spinup(&self, value: i32) {
         crate::schema::expect_access(self.try_set_spinup(value), "dynpitchvol_base_t::spinup");
     }
 
+    /// Writes `spinup` with network notification, returning access errors to the caller.
     pub fn try_set_spinup(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SPINUP;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `dynpitchvol_base_t::spindown`.
+    /// Accesses engine field `dynpitchvol_base_t::spindown` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spindown` to handle errors.
     #[track_caller]
     pub fn spindown(&self) -> i32 {
         crate::schema::expect_access(self.try_spindown(), "dynpitchvol_base_t::spindown")
     }
 
+    /// Reads `spindown`, returning an error for an invalid object or incompatible schema.
     pub fn try_spindown(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SPINDOWN;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `spindown` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spindown` to handle errors.
     #[track_caller]
     pub fn set_spindown(&self, value: i32) {
         crate::schema::expect_access(self.try_set_spindown(value), "dynpitchvol_base_t::spindown");
     }
 
+    /// Writes `spindown` with network notification, returning access errors to the caller.
     pub fn try_set_spindown(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SPINDOWN;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `dynpitchvol_base_t::volrun`.
+    /// Accesses engine field `dynpitchvol_base_t::volrun` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_volrun` to handle errors.
     #[track_caller]
     pub fn volrun(&self) -> i32 {
         crate::schema::expect_access(self.try_volrun(), "dynpitchvol_base_t::volrun")
     }
 
+    /// Reads `volrun`, returning an error for an invalid object or incompatible schema.
     pub fn try_volrun(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::VOLRUN;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `volrun` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_volrun` to handle errors.
     #[track_caller]
     pub fn set_volrun(&self, value: i32) {
         crate::schema::expect_access(self.try_set_volrun(value), "dynpitchvol_base_t::volrun");
     }
 
+    /// Writes `volrun` with network notification, returning access errors to the caller.
     pub fn try_set_volrun(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::VOLRUN;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `dynpitchvol_base_t::volstart`.
+    /// Accesses engine field `dynpitchvol_base_t::volstart` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_volstart` to handle errors.
     #[track_caller]
     pub fn volstart(&self) -> i32 {
         crate::schema::expect_access(self.try_volstart(), "dynpitchvol_base_t::volstart")
     }
 
+    /// Reads `volstart`, returning an error for an invalid object or incompatible schema.
     pub fn try_volstart(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::VOLSTART;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `volstart` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_volstart` to handle errors.
     #[track_caller]
     pub fn set_volstart(&self, value: i32) {
         crate::schema::expect_access(self.try_set_volstart(value), "dynpitchvol_base_t::volstart");
     }
 
+    /// Writes `volstart` with network notification, returning access errors to the caller.
     pub fn try_set_volstart(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::VOLSTART;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `dynpitchvol_base_t::fadein`.
+    /// Accesses engine field `dynpitchvol_base_t::fadein` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fadein` to handle errors.
     #[track_caller]
     pub fn fadein(&self) -> i32 {
         crate::schema::expect_access(self.try_fadein(), "dynpitchvol_base_t::fadein")
     }
 
+    /// Reads `fadein`, returning an error for an invalid object or incompatible schema.
     pub fn try_fadein(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::FADEIN;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `fadein` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fadein` to handle errors.
     #[track_caller]
     pub fn set_fadein(&self, value: i32) {
         crate::schema::expect_access(self.try_set_fadein(value), "dynpitchvol_base_t::fadein");
     }
 
+    /// Writes `fadein` with network notification, returning access errors to the caller.
     pub fn try_set_fadein(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::FADEIN;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `dynpitchvol_base_t::fadeout`.
+    /// Accesses engine field `dynpitchvol_base_t::fadeout` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fadeout` to handle errors.
     #[track_caller]
     pub fn fadeout(&self) -> i32 {
         crate::schema::expect_access(self.try_fadeout(), "dynpitchvol_base_t::fadeout")
     }
 
+    /// Reads `fadeout`, returning an error for an invalid object or incompatible schema.
     pub fn try_fadeout(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::FADEOUT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `fadeout` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fadeout` to handle errors.
     #[track_caller]
     pub fn set_fadeout(&self, value: i32) {
         crate::schema::expect_access(self.try_set_fadeout(value), "dynpitchvol_base_t::fadeout");
     }
 
+    /// Writes `fadeout` with network notification, returning access errors to the caller.
     pub fn try_set_fadeout(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::FADEOUT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `dynpitchvol_base_t::lfotype`.
+    /// Accesses engine field `dynpitchvol_base_t::lfotype` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_lfotype` to handle errors.
     #[track_caller]
     pub fn lfotype(&self) -> i32 {
         crate::schema::expect_access(self.try_lfotype(), "dynpitchvol_base_t::lfotype")
     }
 
+    /// Reads `lfotype`, returning an error for an invalid object or incompatible schema.
     pub fn try_lfotype(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::LFOTYPE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `lfotype` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_lfotype` to handle errors.
     #[track_caller]
     pub fn set_lfotype(&self, value: i32) {
         crate::schema::expect_access(self.try_set_lfotype(value), "dynpitchvol_base_t::lfotype");
     }
 
+    /// Writes `lfotype` with network notification, returning access errors to the caller.
     pub fn try_set_lfotype(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::LFOTYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `dynpitchvol_base_t::lforate`.
+    /// Accesses engine field `dynpitchvol_base_t::lforate` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_lforate` to handle errors.
     #[track_caller]
     pub fn lforate(&self) -> i32 {
         crate::schema::expect_access(self.try_lforate(), "dynpitchvol_base_t::lforate")
     }
 
+    /// Reads `lforate`, returning an error for an invalid object or incompatible schema.
     pub fn try_lforate(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::LFORATE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `lforate` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_lforate` to handle errors.
     #[track_caller]
     pub fn set_lforate(&self, value: i32) {
         crate::schema::expect_access(self.try_set_lforate(value), "dynpitchvol_base_t::lforate");
     }
 
+    /// Writes `lforate` with network notification, returning access errors to the caller.
     pub fn try_set_lforate(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::LFORATE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `dynpitchvol_base_t::lfomodpitch`.
+    /// Accesses engine field `dynpitchvol_base_t::lfomodpitch` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_lfomodpitch` to handle errors.
     #[track_caller]
     pub fn lfomodpitch(&self) -> i32 {
         crate::schema::expect_access(self.try_lfomodpitch(), "dynpitchvol_base_t::lfomodpitch")
     }
 
+    /// Reads `lfomodpitch`, returning an error for an invalid object or incompatible schema.
     pub fn try_lfomodpitch(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::LFOMODPITCH;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `lfomodpitch` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_lfomodpitch` to handle errors.
     #[track_caller]
     pub fn set_lfomodpitch(&self, value: i32) {
         crate::schema::expect_access(self.try_set_lfomodpitch(value), "dynpitchvol_base_t::lfomodpitch");
     }
 
+    /// Writes `lfomodpitch` with network notification, returning access errors to the caller.
     pub fn try_set_lfomodpitch(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::LFOMODPITCH;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `dynpitchvol_base_t::lfomodvol`.
+    /// Accesses engine field `dynpitchvol_base_t::lfomodvol` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_lfomodvol` to handle errors.
     #[track_caller]
     pub fn lfomodvol(&self) -> i32 {
         crate::schema::expect_access(self.try_lfomodvol(), "dynpitchvol_base_t::lfomodvol")
     }
 
+    /// Reads `lfomodvol`, returning an error for an invalid object or incompatible schema.
     pub fn try_lfomodvol(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::LFOMODVOL;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `lfomodvol` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_lfomodvol` to handle errors.
     #[track_caller]
     pub fn set_lfomodvol(&self, value: i32) {
         crate::schema::expect_access(self.try_set_lfomodvol(value), "dynpitchvol_base_t::lfomodvol");
     }
 
+    /// Writes `lfomodvol` with network notification, returning access errors to the caller.
     pub fn try_set_lfomodvol(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::LFOMODVOL;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `dynpitchvol_base_t::cspinup`.
+    /// Accesses engine field `dynpitchvol_base_t::cspinup` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cspinup` to handle errors.
     #[track_caller]
     pub fn cspinup(&self) -> i32 {
         crate::schema::expect_access(self.try_cspinup(), "dynpitchvol_base_t::cspinup")
     }
 
+    /// Reads `cspinup`, returning an error for an invalid object or incompatible schema.
     pub fn try_cspinup(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::CSPINUP;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `cspinup` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cspinup` to handle errors.
     #[track_caller]
     pub fn set_cspinup(&self, value: i32) {
         crate::schema::expect_access(self.try_set_cspinup(value), "dynpitchvol_base_t::cspinup");
     }
 
+    /// Writes `cspinup` with network notification, returning access errors to the caller.
     pub fn try_set_cspinup(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::CSPINUP;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `dynpitchvol_base_t::cspincount`.
+    /// Accesses engine field `dynpitchvol_base_t::cspincount` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cspincount` to handle errors.
     #[track_caller]
     pub fn cspincount(&self) -> i32 {
         crate::schema::expect_access(self.try_cspincount(), "dynpitchvol_base_t::cspincount")
     }
 
+    /// Reads `cspincount`, returning an error for an invalid object or incompatible schema.
     pub fn try_cspincount(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::CSPINCOUNT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `cspincount` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cspincount` to handle errors.
     #[track_caller]
     pub fn set_cspincount(&self, value: i32) {
         crate::schema::expect_access(self.try_set_cspincount(value), "dynpitchvol_base_t::cspincount");
     }
 
+    /// Writes `cspincount` with network notification, returning access errors to the caller.
     pub fn try_set_cspincount(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::CSPINCOUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `dynpitchvol_base_t::pitch`.
+    /// Accesses engine field `dynpitchvol_base_t::pitch` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pitch` to handle errors.
     #[track_caller]
     pub fn pitch(&self) -> i32 {
         crate::schema::expect_access(self.try_pitch(), "dynpitchvol_base_t::pitch")
     }
 
+    /// Reads `pitch`, returning an error for an invalid object or incompatible schema.
     pub fn try_pitch(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::PITCH;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `pitch` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pitch` to handle errors.
     #[track_caller]
     pub fn set_pitch(&self, value: i32) {
         crate::schema::expect_access(self.try_set_pitch(value), "dynpitchvol_base_t::pitch");
     }
 
+    /// Writes `pitch` with network notification, returning access errors to the caller.
     pub fn try_set_pitch(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PITCH;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `dynpitchvol_base_t::spinupsav`.
+    /// Accesses engine field `dynpitchvol_base_t::spinupsav` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spinupsav` to handle errors.
     #[track_caller]
     pub fn spinupsav(&self) -> i32 {
         crate::schema::expect_access(self.try_spinupsav(), "dynpitchvol_base_t::spinupsav")
     }
 
+    /// Reads `spinupsav`, returning an error for an invalid object or incompatible schema.
     pub fn try_spinupsav(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SPINUPSAV;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `spinupsav` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spinupsav` to handle errors.
     #[track_caller]
     pub fn set_spinupsav(&self, value: i32) {
         crate::schema::expect_access(self.try_set_spinupsav(value), "dynpitchvol_base_t::spinupsav");
     }
 
+    /// Writes `spinupsav` with network notification, returning access errors to the caller.
     pub fn try_set_spinupsav(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SPINUPSAV;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `dynpitchvol_base_t::spindownsav`.
+    /// Accesses engine field `dynpitchvol_base_t::spindownsav` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spindownsav` to handle errors.
     #[track_caller]
     pub fn spindownsav(&self) -> i32 {
         crate::schema::expect_access(self.try_spindownsav(), "dynpitchvol_base_t::spindownsav")
     }
 
+    /// Reads `spindownsav`, returning an error for an invalid object or incompatible schema.
     pub fn try_spindownsav(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SPINDOWNSAV;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `spindownsav` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spindownsav` to handle errors.
     #[track_caller]
     pub fn set_spindownsav(&self, value: i32) {
         crate::schema::expect_access(self.try_set_spindownsav(value), "dynpitchvol_base_t::spindownsav");
     }
 
+    /// Writes `spindownsav` with network notification, returning access errors to the caller.
     pub fn try_set_spindownsav(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SPINDOWNSAV;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `dynpitchvol_base_t::pitchfrac`.
+    /// Accesses engine field `dynpitchvol_base_t::pitchfrac` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pitchfrac` to handle errors.
     #[track_caller]
     pub fn pitchfrac(&self) -> i32 {
         crate::schema::expect_access(self.try_pitchfrac(), "dynpitchvol_base_t::pitchfrac")
     }
 
+    /// Reads `pitchfrac`, returning an error for an invalid object or incompatible schema.
     pub fn try_pitchfrac(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::PITCHFRAC;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `pitchfrac` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pitchfrac` to handle errors.
     #[track_caller]
     pub fn set_pitchfrac(&self, value: i32) {
         crate::schema::expect_access(self.try_set_pitchfrac(value), "dynpitchvol_base_t::pitchfrac");
     }
 
+    /// Writes `pitchfrac` with network notification, returning access errors to the caller.
     pub fn try_set_pitchfrac(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PITCHFRAC;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `dynpitchvol_base_t::vol`.
+    /// Accesses engine field `dynpitchvol_base_t::vol` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_vol` to handle errors.
     #[track_caller]
     pub fn vol(&self) -> i32 {
         crate::schema::expect_access(self.try_vol(), "dynpitchvol_base_t::vol")
     }
 
+    /// Reads `vol`, returning an error for an invalid object or incompatible schema.
     pub fn try_vol(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::VOL;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `vol` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_vol` to handle errors.
     #[track_caller]
     pub fn set_vol(&self, value: i32) {
         crate::schema::expect_access(self.try_set_vol(value), "dynpitchvol_base_t::vol");
     }
 
+    /// Writes `vol` with network notification, returning access errors to the caller.
     pub fn try_set_vol(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::VOL;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `dynpitchvol_base_t::fadeinsav`.
+    /// Accesses engine field `dynpitchvol_base_t::fadeinsav` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fadeinsav` to handle errors.
     #[track_caller]
     pub fn fadeinsav(&self) -> i32 {
         crate::schema::expect_access(self.try_fadeinsav(), "dynpitchvol_base_t::fadeinsav")
     }
 
+    /// Reads `fadeinsav`, returning an error for an invalid object or incompatible schema.
     pub fn try_fadeinsav(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::FADEINSAV;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `fadeinsav` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fadeinsav` to handle errors.
     #[track_caller]
     pub fn set_fadeinsav(&self, value: i32) {
         crate::schema::expect_access(self.try_set_fadeinsav(value), "dynpitchvol_base_t::fadeinsav");
     }
 
+    /// Writes `fadeinsav` with network notification, returning access errors to the caller.
     pub fn try_set_fadeinsav(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::FADEINSAV;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `dynpitchvol_base_t::fadeoutsav`.
+    /// Accesses engine field `dynpitchvol_base_t::fadeoutsav` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fadeoutsav` to handle errors.
     #[track_caller]
     pub fn fadeoutsav(&self) -> i32 {
         crate::schema::expect_access(self.try_fadeoutsav(), "dynpitchvol_base_t::fadeoutsav")
     }
 
+    /// Reads `fadeoutsav`, returning an error for an invalid object or incompatible schema.
     pub fn try_fadeoutsav(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::FADEOUTSAV;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `fadeoutsav` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fadeoutsav` to handle errors.
     #[track_caller]
     pub fn set_fadeoutsav(&self, value: i32) {
         crate::schema::expect_access(self.try_set_fadeoutsav(value), "dynpitchvol_base_t::fadeoutsav");
     }
 
+    /// Writes `fadeoutsav` with network notification, returning access errors to the caller.
     pub fn try_set_fadeoutsav(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::FADEOUTSAV;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `dynpitchvol_base_t::volfrac`.
+    /// Accesses engine field `dynpitchvol_base_t::volfrac` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_volfrac` to handle errors.
     #[track_caller]
     pub fn volfrac(&self) -> i32 {
         crate::schema::expect_access(self.try_volfrac(), "dynpitchvol_base_t::volfrac")
     }
 
+    /// Reads `volfrac`, returning an error for an invalid object or incompatible schema.
     pub fn try_volfrac(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::VOLFRAC;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `volfrac` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_volfrac` to handle errors.
     #[track_caller]
     pub fn set_volfrac(&self, value: i32) {
         crate::schema::expect_access(self.try_set_volfrac(value), "dynpitchvol_base_t::volfrac");
     }
 
+    /// Writes `volfrac` with network notification, returning access errors to the caller.
     pub fn try_set_volfrac(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::VOLFRAC;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `dynpitchvol_base_t::lfofrac`.
+    /// Accesses engine field `dynpitchvol_base_t::lfofrac` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_lfofrac` to handle errors.
     #[track_caller]
     pub fn lfofrac(&self) -> i32 {
         crate::schema::expect_access(self.try_lfofrac(), "dynpitchvol_base_t::lfofrac")
     }
 
+    /// Reads `lfofrac`, returning an error for an invalid object or incompatible schema.
     pub fn try_lfofrac(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::LFOFRAC;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `lfofrac` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_lfofrac` to handle errors.
     #[track_caller]
     pub fn set_lfofrac(&self, value: i32) {
         crate::schema::expect_access(self.try_set_lfofrac(value), "dynpitchvol_base_t::lfofrac");
     }
 
+    /// Writes `lfofrac` with network notification, returning access errors to the caller.
     pub fn try_set_lfofrac(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::LFOFRAC;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `dynpitchvol_base_t::lfomult`.
+    /// Accesses engine field `dynpitchvol_base_t::lfomult` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_lfomult` to handle errors.
     #[track_caller]
     pub fn lfomult(&self) -> i32 {
         crate::schema::expect_access(self.try_lfomult(), "dynpitchvol_base_t::lfomult")
     }
 
+    /// Reads `lfomult`, returning an error for an invalid object or incompatible schema.
     pub fn try_lfomult(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::LFOMULT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `lfomult` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_lfomult` to handle errors.
     #[track_caller]
     pub fn set_lfomult(&self, value: i32) {
         crate::schema::expect_access(self.try_set_lfomult(value), "dynpitchvol_base_t::lfomult");
     }
 
+    /// Writes `lfomult` with network notification, returning access errors to the caller.
     pub fn try_set_lfomult(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::LFOMULT;
         self.object().set_int(field.class, field.field, value, true)

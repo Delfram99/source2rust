@@ -2,6 +2,41 @@
 use super::super::classes::CTriggerSndSosOpvar as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CTriggerSndSosOpvar`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseTrigger`](crate::schema::wrappers::CBaseTrigger). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CTriggerSndSosOpvar)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hTouchingPlayers` | `CUtlVector< CHandle< CBaseEntity > >` | [`touching_players()`](Self::touching_players) → `SchemaVector<EntityHandle<wrappers::CBaseEntity>>` | Through supported collection operations |
+/// | `m_flPosition` | `Vector` | [`position()`](Self::position) → `Vector` | [`set_position()`](Self::set_position) |
+/// | `m_flCenterSize` | `float32` | [`center_size()`](Self::center_size) → `f32` | [`set_center_size()`](Self::set_center_size) |
+/// | `m_flMinVal` | `float32` | [`min_val()`](Self::min_val) → `f32` | [`set_min_val()`](Self::set_min_val) |
+/// | `m_flMaxVal` | `float32` | [`max_val()`](Self::max_val) → `f32` | [`set_max_val()`](Self::set_max_val) |
+/// | `m_opvarName` | `CUtlSymbolLarge` | [`opvar_name()`](Self::opvar_name) → `String` | [`set_opvar_name()`](Self::set_opvar_name) |
+/// | `m_stackName` | `CUtlSymbolLarge` | [`stack_name()`](Self::stack_name) → `String` | [`set_stack_name()`](Self::set_stack_name) |
+/// | `m_operatorName` | `CUtlSymbolLarge` | [`operator_name()`](Self::operator_name) → `String` | [`set_operator_name()`](Self::set_operator_name) |
+/// | `m_bVolIs2D` | `bool` | [`vol_is2_d()`](Self::vol_is2_d) → `bool` | [`set_vol_is2_d()`](Self::set_vol_is2_d) |
+/// | `m_opvarNameChar` | `char[256]` | [`opvar_name_char()`](Self::opvar_name_char) → `String` | [`set_opvar_name_char()`](Self::set_opvar_name_char) |
+/// | `m_stackNameChar` | `char[256]` | [`stack_name_char()`](Self::stack_name_char) → `String` | [`set_stack_name_char()`](Self::set_stack_name_char) |
+/// | `m_operatorNameChar` | `char[256]` | [`operator_name_char()`](Self::operator_name_char) → `String` | [`set_operator_name_char()`](Self::set_operator_name_char) |
+/// | `m_VecNormPos` | `Vector` | [`vec_norm_pos()`](Self::vec_norm_pos) → `Vector` | [`set_vec_norm_pos()`](Self::set_vec_norm_pos) |
+/// | `m_flNormCenterSize` | `float32` | [`norm_center_size()`](Self::norm_center_size) → `f32` | [`set_norm_center_size()`](Self::set_norm_center_size) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CTriggerSndSosOpvar(pub(crate) super::CBaseTrigger);
 
@@ -15,302 +50,398 @@ impl CTriggerSndSosOpvar {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CTriggerSndSosOpvar")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CTriggerSndSosOpvar::m_hTouchingPlayers`.
+    /// Accesses engine field `CTriggerSndSosOpvar::m_hTouchingPlayers` (`CUtlVector< CHandle< CBaseEntity > >`).
     pub fn touching_players(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>> {
         let field = &fields::H_TOUCHING_PLAYERS;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerSndSosOpvar::m_flPosition`.
+    /// Accesses engine field `CTriggerSndSosOpvar::m_flPosition` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_position` to handle errors.
     #[track_caller]
     pub fn position(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_position(), "CTriggerSndSosOpvar::m_flPosition")
     }
 
+    /// Reads `position`, returning an error for an invalid object or incompatible schema.
     pub fn try_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::FL_POSITION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `position` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_position` to handle errors.
     #[track_caller]
     pub fn set_position(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_position(value), "CTriggerSndSosOpvar::m_flPosition");
     }
 
+    /// Writes `position` with network notification, returning access errors to the caller.
     pub fn try_set_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::FL_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerSndSosOpvar::m_flCenterSize`.
+    /// Accesses engine field `CTriggerSndSosOpvar::m_flCenterSize` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_center_size` to handle errors.
     #[track_caller]
     pub fn center_size(&self) -> f32 {
         crate::schema::expect_access(self.try_center_size(), "CTriggerSndSosOpvar::m_flCenterSize")
     }
 
+    /// Reads `center_size`, returning an error for an invalid object or incompatible schema.
     pub fn try_center_size(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CENTER_SIZE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `center_size` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_center_size` to handle errors.
     #[track_caller]
     pub fn set_center_size(&self, value: f32) {
         crate::schema::expect_access(self.try_set_center_size(value), "CTriggerSndSosOpvar::m_flCenterSize");
     }
 
+    /// Writes `center_size` with network notification, returning access errors to the caller.
     pub fn try_set_center_size(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CENTER_SIZE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerSndSosOpvar::m_flMinVal`.
+    /// Accesses engine field `CTriggerSndSosOpvar::m_flMinVal` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_min_val` to handle errors.
     #[track_caller]
     pub fn min_val(&self) -> f32 {
         crate::schema::expect_access(self.try_min_val(), "CTriggerSndSosOpvar::m_flMinVal")
     }
 
+    /// Reads `min_val`, returning an error for an invalid object or incompatible schema.
     pub fn try_min_val(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MIN_VAL;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `min_val` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_min_val` to handle errors.
     #[track_caller]
     pub fn set_min_val(&self, value: f32) {
         crate::schema::expect_access(self.try_set_min_val(value), "CTriggerSndSosOpvar::m_flMinVal");
     }
 
+    /// Writes `min_val` with network notification, returning access errors to the caller.
     pub fn try_set_min_val(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MIN_VAL;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerSndSosOpvar::m_flMaxVal`.
+    /// Accesses engine field `CTriggerSndSosOpvar::m_flMaxVal` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_val` to handle errors.
     #[track_caller]
     pub fn max_val(&self) -> f32 {
         crate::schema::expect_access(self.try_max_val(), "CTriggerSndSosOpvar::m_flMaxVal")
     }
 
+    /// Reads `max_val`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_val(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_VAL;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `max_val` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_val` to handle errors.
     #[track_caller]
     pub fn set_max_val(&self, value: f32) {
         crate::schema::expect_access(self.try_set_max_val(value), "CTriggerSndSosOpvar::m_flMaxVal");
     }
 
+    /// Writes `max_val` with network notification, returning access errors to the caller.
     pub fn try_set_max_val(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_VAL;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerSndSosOpvar::m_opvarName`.
+    /// Accesses engine field `CTriggerSndSosOpvar::m_opvarName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_opvar_name` to handle errors.
     #[track_caller]
     pub fn opvar_name(&self) -> String {
         crate::schema::expect_access(self.try_opvar_name(), "CTriggerSndSosOpvar::m_opvarName")
     }
 
+    /// Reads `opvar_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_opvar_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::OPVAR_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `opvar_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_opvar_name` to handle errors.
     #[track_caller]
     pub fn set_opvar_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_opvar_name(value), "CTriggerSndSosOpvar::m_opvarName");
     }
 
+    /// Writes `opvar_name` with network notification, returning access errors to the caller.
     pub fn try_set_opvar_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::OPVAR_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CTriggerSndSosOpvar::m_stackName`.
+    /// Accesses engine field `CTriggerSndSosOpvar::m_stackName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_stack_name` to handle errors.
     #[track_caller]
     pub fn stack_name(&self) -> String {
         crate::schema::expect_access(self.try_stack_name(), "CTriggerSndSosOpvar::m_stackName")
     }
 
+    /// Reads `stack_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_stack_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STACK_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `stack_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_stack_name` to handle errors.
     #[track_caller]
     pub fn set_stack_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_stack_name(value), "CTriggerSndSosOpvar::m_stackName");
     }
 
+    /// Writes `stack_name` with network notification, returning access errors to the caller.
     pub fn try_set_stack_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STACK_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CTriggerSndSosOpvar::m_operatorName`.
+    /// Accesses engine field `CTriggerSndSosOpvar::m_operatorName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_operator_name` to handle errors.
     #[track_caller]
     pub fn operator_name(&self) -> String {
         crate::schema::expect_access(self.try_operator_name(), "CTriggerSndSosOpvar::m_operatorName")
     }
 
+    /// Reads `operator_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_operator_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::OPERATOR_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `operator_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_operator_name` to handle errors.
     #[track_caller]
     pub fn set_operator_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_operator_name(value), "CTriggerSndSosOpvar::m_operatorName");
     }
 
+    /// Writes `operator_name` with network notification, returning access errors to the caller.
     pub fn try_set_operator_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::OPERATOR_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CTriggerSndSosOpvar::m_bVolIs2D`.
+    /// Accesses engine field `CTriggerSndSosOpvar::m_bVolIs2D` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_vol_is2_d` to handle errors.
     #[track_caller]
     pub fn vol_is2_d(&self) -> bool {
         crate::schema::expect_access(self.try_vol_is2_d(), "CTriggerSndSosOpvar::m_bVolIs2D")
     }
 
+    /// Reads `vol_is2_d`, returning an error for an invalid object or incompatible schema.
     pub fn try_vol_is2_d(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_VOL_IS2_D;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `vol_is2_d` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_vol_is2_d` to handle errors.
     #[track_caller]
     pub fn set_vol_is2_d(&self, value: bool) {
         crate::schema::expect_access(self.try_set_vol_is2_d(value), "CTriggerSndSosOpvar::m_bVolIs2D");
     }
 
+    /// Writes `vol_is2_d` with network notification, returning access errors to the caller.
     pub fn try_set_vol_is2_d(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_VOL_IS2_D;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTriggerSndSosOpvar::m_opvarNameChar`.
+    /// Accesses engine field `CTriggerSndSosOpvar::m_opvarNameChar` (`char[256]`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_opvar_name_char` to handle errors.
     #[track_caller]
     pub fn opvar_name_char(&self) -> String {
         crate::schema::expect_access(self.try_opvar_name_char(), "CTriggerSndSosOpvar::m_opvarNameChar")
     }
 
+    /// Reads `opvar_name_char`, returning an error for an invalid object or incompatible schema.
     pub fn try_opvar_name_char(&self) -> Result<String, crate::ApiError> {
         let field = &fields::OPVAR_NAME_CHAR;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `opvar_name_char` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_opvar_name_char` to handle errors.
     #[track_caller]
     pub fn set_opvar_name_char(&self, value: &str) {
         crate::schema::expect_access(self.try_set_opvar_name_char(value), "CTriggerSndSosOpvar::m_opvarNameChar");
     }
 
+    /// Writes `opvar_name_char` with network notification, returning access errors to the caller.
     pub fn try_set_opvar_name_char(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::OPVAR_NAME_CHAR;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CTriggerSndSosOpvar::m_stackNameChar`.
+    /// Accesses engine field `CTriggerSndSosOpvar::m_stackNameChar` (`char[256]`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_stack_name_char` to handle errors.
     #[track_caller]
     pub fn stack_name_char(&self) -> String {
         crate::schema::expect_access(self.try_stack_name_char(), "CTriggerSndSosOpvar::m_stackNameChar")
     }
 
+    /// Reads `stack_name_char`, returning an error for an invalid object or incompatible schema.
     pub fn try_stack_name_char(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STACK_NAME_CHAR;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `stack_name_char` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_stack_name_char` to handle errors.
     #[track_caller]
     pub fn set_stack_name_char(&self, value: &str) {
         crate::schema::expect_access(self.try_set_stack_name_char(value), "CTriggerSndSosOpvar::m_stackNameChar");
     }
 
+    /// Writes `stack_name_char` with network notification, returning access errors to the caller.
     pub fn try_set_stack_name_char(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STACK_NAME_CHAR;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CTriggerSndSosOpvar::m_operatorNameChar`.
+    /// Accesses engine field `CTriggerSndSosOpvar::m_operatorNameChar` (`char[256]`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_operator_name_char` to handle errors.
     #[track_caller]
     pub fn operator_name_char(&self) -> String {
         crate::schema::expect_access(self.try_operator_name_char(), "CTriggerSndSosOpvar::m_operatorNameChar")
     }
 
+    /// Reads `operator_name_char`, returning an error for an invalid object or incompatible schema.
     pub fn try_operator_name_char(&self) -> Result<String, crate::ApiError> {
         let field = &fields::OPERATOR_NAME_CHAR;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `operator_name_char` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_operator_name_char` to handle errors.
     #[track_caller]
     pub fn set_operator_name_char(&self, value: &str) {
         crate::schema::expect_access(self.try_set_operator_name_char(value), "CTriggerSndSosOpvar::m_operatorNameChar");
     }
 
+    /// Writes `operator_name_char` with network notification, returning access errors to the caller.
     pub fn try_set_operator_name_char(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::OPERATOR_NAME_CHAR;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CTriggerSndSosOpvar::m_VecNormPos`.
+    /// Accesses engine field `CTriggerSndSosOpvar::m_VecNormPos` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_vec_norm_pos` to handle errors.
     #[track_caller]
     pub fn vec_norm_pos(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_vec_norm_pos(), "CTriggerSndSosOpvar::m_VecNormPos")
     }
 
+    /// Reads `vec_norm_pos`, returning an error for an invalid object or incompatible schema.
     pub fn try_vec_norm_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_NORM_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `vec_norm_pos` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_vec_norm_pos` to handle errors.
     #[track_caller]
     pub fn set_vec_norm_pos(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_vec_norm_pos(value), "CTriggerSndSosOpvar::m_VecNormPos");
     }
 
+    /// Writes `vec_norm_pos` with network notification, returning access errors to the caller.
     pub fn try_set_vec_norm_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_NORM_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerSndSosOpvar::m_flNormCenterSize`.
+    /// Accesses engine field `CTriggerSndSosOpvar::m_flNormCenterSize` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_norm_center_size` to handle errors.
     #[track_caller]
     pub fn norm_center_size(&self) -> f32 {
         crate::schema::expect_access(self.try_norm_center_size(), "CTriggerSndSosOpvar::m_flNormCenterSize")
     }
 
+    /// Reads `norm_center_size`, returning an error for an invalid object or incompatible schema.
     pub fn try_norm_center_size(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NORM_CENTER_SIZE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `norm_center_size` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_norm_center_size` to handle errors.
     #[track_caller]
     pub fn set_norm_center_size(&self, value: f32) {
         crate::schema::expect_access(self.try_set_norm_center_size(value), "CTriggerSndSosOpvar::m_flNormCenterSize");
     }
 
+    /// Writes `norm_center_size` with network notification, returning access errors to the caller.
     pub fn try_set_norm_center_size(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NORM_CENTER_SIZE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseTrigger` base class.
     pub fn parent(&self) -> super::CBaseTrigger {
         self.0.clone()
     }

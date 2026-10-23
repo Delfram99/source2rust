@@ -2,6 +2,26 @@
 use super::super::classes::SoundOpvarTraceResult_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `SoundOpvarTraceResult_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::SoundOpvarTraceResult_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `vPos` | `Vector` | [`pos()`](Self::pos) → `Vector` | [`set_pos()`](Self::set_pos) |
+/// | `bDidHit` | `bool` | [`did_hit()`](Self::did_hit) → `bool` | [`set_did_hit()`](Self::set_did_hit) |
+/// | `flDistSqrToCenter` | `float32` | [`dist_sqr_to_center()`](Self::dist_sqr_to_center) → `f32` | [`set_dist_sqr_to_center()`](Self::set_dist_sqr_to_center) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct SoundOpvarTraceResult_t(pub(crate) SchemaObject);
 
@@ -15,76 +35,100 @@ impl SoundOpvarTraceResult_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"SoundOpvarTraceResult_t")
     }
 
-    /// `SoundOpvarTraceResult_t::vPos`.
+    /// Accesses engine field `SoundOpvarTraceResult_t::vPos` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pos` to handle errors.
     #[track_caller]
     pub fn pos(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_pos(), "SoundOpvarTraceResult_t::vPos")
     }
 
+    /// Reads `pos`, returning an error for an invalid object or incompatible schema.
     pub fn try_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `pos` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pos` to handle errors.
     #[track_caller]
     pub fn set_pos(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_pos(value), "SoundOpvarTraceResult_t::vPos");
     }
 
+    /// Writes `pos` with network notification, returning access errors to the caller.
     pub fn try_set_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `SoundOpvarTraceResult_t::bDidHit`.
+    /// Accesses engine field `SoundOpvarTraceResult_t::bDidHit` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_did_hit` to handle errors.
     #[track_caller]
     pub fn did_hit(&self) -> bool {
         crate::schema::expect_access(self.try_did_hit(), "SoundOpvarTraceResult_t::bDidHit")
     }
 
+    /// Reads `did_hit`, returning an error for an invalid object or incompatible schema.
     pub fn try_did_hit(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DID_HIT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `did_hit` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_did_hit` to handle errors.
     #[track_caller]
     pub fn set_did_hit(&self, value: bool) {
         crate::schema::expect_access(self.try_set_did_hit(value), "SoundOpvarTraceResult_t::bDidHit");
     }
 
+    /// Writes `did_hit` with network notification, returning access errors to the caller.
     pub fn try_set_did_hit(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DID_HIT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `SoundOpvarTraceResult_t::flDistSqrToCenter`.
+    /// Accesses engine field `SoundOpvarTraceResult_t::flDistSqrToCenter` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dist_sqr_to_center` to handle errors.
     #[track_caller]
     pub fn dist_sqr_to_center(&self) -> f32 {
         crate::schema::expect_access(self.try_dist_sqr_to_center(), "SoundOpvarTraceResult_t::flDistSqrToCenter")
     }
 
+    /// Reads `dist_sqr_to_center`, returning an error for an invalid object or incompatible schema.
     pub fn try_dist_sqr_to_center(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DIST_SQR_TO_CENTER;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `dist_sqr_to_center` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dist_sqr_to_center` to handle errors.
     #[track_caller]
     pub fn set_dist_sqr_to_center(&self, value: f32) {
         crate::schema::expect_access(self.try_set_dist_sqr_to_center(value), "SoundOpvarTraceResult_t::flDistSqrToCenter");
     }
 
+    /// Writes `dist_sqr_to_center` with network notification, returning access errors to the caller.
     pub fn try_set_dist_sqr_to_center(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DIST_SQR_TO_CENTER;
         self.object().set_float(field.class, field.field, value, true)

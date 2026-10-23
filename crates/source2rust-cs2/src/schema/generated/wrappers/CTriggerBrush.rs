@@ -2,6 +2,32 @@
 use super::super::classes::CTriggerBrush as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CTriggerBrush`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseModelEntity`](crate::schema::wrappers::CBaseModelEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CTriggerBrush)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_OnStartTouch` | `CEntityIOOutput` | [`on_start_touch()`](Self::on_start_touch) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnEndTouch` | `CEntityIOOutput` | [`on_end_touch()`](Self::on_end_touch) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnUse` | `CEntityIOOutput` | [`on_use()`](Self::on_use) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_iInputFilter` | `int32` | [`input_filter()`](Self::input_filter) → `i32` | [`set_input_filter()`](Self::set_input_filter) |
+/// | `m_iDontMessageParent` | `int32` | [`dont_message_parent()`](Self::dont_message_parent) → `i32` | [`set_dont_message_parent()`](Self::set_dont_message_parent) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CTriggerBrush(pub(crate) super::CBaseModelEntity);
 
@@ -15,83 +41,102 @@ impl CTriggerBrush {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CTriggerBrush")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CTriggerBrush::m_OnStartTouch`.
+    /// Accesses engine field `CTriggerBrush::m_OnStartTouch` (`CEntityIOOutput`).
     pub fn on_start_touch(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_START_TOUCH;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerBrush::m_OnEndTouch`.
+    /// Accesses engine field `CTriggerBrush::m_OnEndTouch` (`CEntityIOOutput`).
     pub fn on_end_touch(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_END_TOUCH;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerBrush::m_OnUse`.
+    /// Accesses engine field `CTriggerBrush::m_OnUse` (`CEntityIOOutput`).
     pub fn on_use(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_USE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerBrush::m_iInputFilter`.
+    /// Accesses engine field `CTriggerBrush::m_iInputFilter` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_input_filter` to handle errors.
     #[track_caller]
     pub fn input_filter(&self) -> i32 {
         crate::schema::expect_access(self.try_input_filter(), "CTriggerBrush::m_iInputFilter")
     }
 
+    /// Reads `input_filter`, returning an error for an invalid object or incompatible schema.
     pub fn try_input_filter(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_INPUT_FILTER;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `input_filter` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_input_filter` to handle errors.
     #[track_caller]
     pub fn set_input_filter(&self, value: i32) {
         crate::schema::expect_access(self.try_set_input_filter(value), "CTriggerBrush::m_iInputFilter");
     }
 
+    /// Writes `input_filter` with network notification, returning access errors to the caller.
     pub fn try_set_input_filter(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_INPUT_FILTER;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CTriggerBrush::m_iDontMessageParent`.
+    /// Accesses engine field `CTriggerBrush::m_iDontMessageParent` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dont_message_parent` to handle errors.
     #[track_caller]
     pub fn dont_message_parent(&self) -> i32 {
         crate::schema::expect_access(self.try_dont_message_parent(), "CTriggerBrush::m_iDontMessageParent")
     }
 
+    /// Reads `dont_message_parent`, returning an error for an invalid object or incompatible schema.
     pub fn try_dont_message_parent(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_DONT_MESSAGE_PARENT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `dont_message_parent` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dont_message_parent` to handle errors.
     #[track_caller]
     pub fn set_dont_message_parent(&self, value: i32) {
         crate::schema::expect_access(self.try_set_dont_message_parent(value), "CTriggerBrush::m_iDontMessageParent");
     }
 
+    /// Writes `dont_message_parent` with network notification, returning access errors to the caller.
     pub fn try_set_dont_message_parent(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_DONT_MESSAGE_PARENT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseModelEntity` base class.
     pub fn parent(&self) -> super::CBaseModelEntity {
         self.0.clone()
     }

@@ -2,6 +2,34 @@
 use super::super::classes::CCSCustomHudLayout as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSCustomHudLayout`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSCustomHudLayout)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_strLayout` | `CUtlSymbolLarge` | [`layout()`](Self::layout) → `String` | [`set_layout()`](Self::set_layout) |
+/// | `m_bObservable` | `bool` | [`observable()`](Self::observable) → `bool` | [`set_observable()`](Self::set_observable) |
+/// | `m_vecPlayerLayoutStates` | `CUtlVectorEmbeddedNetworkVar< CCSCustomHudLayoutState >` | [`player_layout_states()`](Self::player_layout_states) → `SchemaVector<wrappers::CCSCustomHudLayoutState>` | Through supported collection operations |
+/// | `m_globalLayoutState` | `CCSCustomHudLayoutState` | [`global_layout_state()`](Self::global_layout_state) → `wrappers::CCSCustomHudLayoutState` | Through the returned object |
+/// | `m_vecPanelIds` | `CNetworkUtlVectorBase< CUtlString >` | [`panel_ids()`](Self::panel_ids) → `SchemaVector<String>` | Through supported collection operations |
+/// | `m_vecClassNames` | `CNetworkUtlVectorBase< CUtlString >` | [`class_names()`](Self::class_names) → `SchemaVector<String>` | Through supported collection operations |
+/// | `m_vecDialogVariableNames` | `CNetworkUtlVectorBase< CUtlString >` | [`dialog_variable_names()`](Self::dialog_variable_names) → `SchemaVector<String>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSCustomHudLayout(pub(crate) super::CBaseEntity);
 
@@ -15,95 +43,114 @@ impl CCSCustomHudLayout {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSCustomHudLayout")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CCSCustomHudLayout::m_strLayout`.
+    /// Accesses engine field `CCSCustomHudLayout::m_strLayout` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_layout` to handle errors.
     #[track_caller]
     pub fn layout(&self) -> String {
         crate::schema::expect_access(self.try_layout(), "CCSCustomHudLayout::m_strLayout")
     }
 
+    /// Reads `layout`, returning an error for an invalid object or incompatible schema.
     pub fn try_layout(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_LAYOUT;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `layout` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_layout` to handle errors.
     #[track_caller]
     pub fn set_layout(&self, value: &str) {
         crate::schema::expect_access(self.try_set_layout(value), "CCSCustomHudLayout::m_strLayout");
     }
 
+    /// Writes `layout` with network notification, returning access errors to the caller.
     pub fn try_set_layout(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_LAYOUT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CCSCustomHudLayout::m_bObservable`.
+    /// Accesses engine field `CCSCustomHudLayout::m_bObservable` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_observable` to handle errors.
     #[track_caller]
     pub fn observable(&self) -> bool {
         crate::schema::expect_access(self.try_observable(), "CCSCustomHudLayout::m_bObservable")
     }
 
+    /// Reads `observable`, returning an error for an invalid object or incompatible schema.
     pub fn try_observable(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_OBSERVABLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `observable` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_observable` to handle errors.
     #[track_caller]
     pub fn set_observable(&self, value: bool) {
         crate::schema::expect_access(self.try_set_observable(value), "CCSCustomHudLayout::m_bObservable");
     }
 
+    /// Writes `observable` with network notification, returning access errors to the caller.
     pub fn try_set_observable(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_OBSERVABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSCustomHudLayout::m_vecPlayerLayoutStates`.
+    /// Accesses engine field `CCSCustomHudLayout::m_vecPlayerLayoutStates` (`CUtlVectorEmbeddedNetworkVar< CCSCustomHudLayoutState >`).
     pub fn player_layout_states(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::CCSCustomHudLayoutState> {
         let field = &fields::VEC_PLAYER_LAYOUT_STATES;
         <crate::schema::SchemaVector<crate::schema::wrappers::CCSCustomHudLayoutState>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSCustomHudLayout::m_globalLayoutState`.
+    /// Accesses engine field `CCSCustomHudLayout::m_globalLayoutState` (`CCSCustomHudLayoutState`).
     pub fn global_layout_state(&self) -> super::CCSCustomHudLayoutState {
         let field = &fields::GLOBAL_LAYOUT_STATE;
         super::CCSCustomHudLayoutState::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSCustomHudLayout::m_vecPanelIds`.
+    /// Accesses engine field `CCSCustomHudLayout::m_vecPanelIds` (`CNetworkUtlVectorBase< CUtlString >`).
     pub fn panel_ids(&self) -> crate::schema::SchemaVector<String> {
         let field = &fields::VEC_PANEL_IDS;
         <crate::schema::SchemaVector<String>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSCustomHudLayout::m_vecClassNames`.
+    /// Accesses engine field `CCSCustomHudLayout::m_vecClassNames` (`CNetworkUtlVectorBase< CUtlString >`).
     pub fn class_names(&self) -> crate::schema::SchemaVector<String> {
         let field = &fields::VEC_CLASS_NAMES;
         <crate::schema::SchemaVector<String>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSCustomHudLayout::m_vecDialogVariableNames`.
+    /// Accesses engine field `CCSCustomHudLayout::m_vecDialogVariableNames` (`CNetworkUtlVectorBase< CUtlString >`).
     pub fn dialog_variable_names(&self) -> crate::schema::SchemaVector<String> {
         let field = &fields::VEC_DIALOG_VARIABLE_NAMES;
         <crate::schema::SchemaVector<String>>::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

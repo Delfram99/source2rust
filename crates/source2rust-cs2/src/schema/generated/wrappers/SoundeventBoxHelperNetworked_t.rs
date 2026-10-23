@@ -2,6 +2,27 @@
 use super::super::classes::SoundeventBoxHelperNetworked_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `SoundeventBoxHelperNetworked_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::SoundeventBoxHelperNetworked_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `vOrigin` | `Vector` | [`origin()`](Self::origin) → `Vector` | [`set_origin()`](Self::set_origin) |
+/// | `qAngles` | `QAngle` | [`q_angles()`](Self::q_angles) → `QAngle` | [`set_q_angles()`](Self::set_q_angles) |
+/// | `vMins` | `Vector` | [`mins()`](Self::mins) → `Vector` | [`set_mins()`](Self::set_mins) |
+/// | `vMaxs` | `Vector` | [`maxs()`](Self::maxs) → `Vector` | [`set_maxs()`](Self::set_maxs) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct SoundeventBoxHelperNetworked_t(pub(crate) SchemaObject);
 
@@ -15,97 +36,128 @@ impl SoundeventBoxHelperNetworked_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"SoundeventBoxHelperNetworked_t")
     }
 
-    /// `SoundeventBoxHelperNetworked_t::vOrigin`.
+    /// Accesses engine field `SoundeventBoxHelperNetworked_t::vOrigin` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_origin` to handle errors.
     #[track_caller]
     pub fn origin(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_origin(), "SoundeventBoxHelperNetworked_t::vOrigin")
     }
 
+    /// Reads `origin`, returning an error for an invalid object or incompatible schema.
     pub fn try_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `origin` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_origin` to handle errors.
     #[track_caller]
     pub fn set_origin(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_origin(value), "SoundeventBoxHelperNetworked_t::vOrigin");
     }
 
+    /// Writes `origin` with network notification, returning access errors to the caller.
     pub fn try_set_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `SoundeventBoxHelperNetworked_t::qAngles`.
+    /// Accesses engine field `SoundeventBoxHelperNetworked_t::qAngles` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_q_angles` to handle errors.
     #[track_caller]
     pub fn q_angles(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_q_angles(), "SoundeventBoxHelperNetworked_t::qAngles")
     }
 
+    /// Reads `q_angles`, returning an error for an invalid object or incompatible schema.
     pub fn try_q_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::Q_ANGLES;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `q_angles` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_q_angles` to handle errors.
     #[track_caller]
     pub fn set_q_angles(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_q_angles(value), "SoundeventBoxHelperNetworked_t::qAngles");
     }
 
+    /// Writes `q_angles` with network notification, returning access errors to the caller.
     pub fn try_set_q_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::Q_ANGLES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `SoundeventBoxHelperNetworked_t::vMins`.
+    /// Accesses engine field `SoundeventBoxHelperNetworked_t::vMins` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_mins` to handle errors.
     #[track_caller]
     pub fn mins(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_mins(), "SoundeventBoxHelperNetworked_t::vMins")
     }
 
+    /// Reads `mins`, returning an error for an invalid object or incompatible schema.
     pub fn try_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `mins` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_mins` to handle errors.
     #[track_caller]
     pub fn set_mins(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_mins(value), "SoundeventBoxHelperNetworked_t::vMins");
     }
 
+    /// Writes `mins` with network notification, returning access errors to the caller.
     pub fn try_set_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `SoundeventBoxHelperNetworked_t::vMaxs`.
+    /// Accesses engine field `SoundeventBoxHelperNetworked_t::vMaxs` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_maxs` to handle errors.
     #[track_caller]
     pub fn maxs(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_maxs(), "SoundeventBoxHelperNetworked_t::vMaxs")
     }
 
+    /// Reads `maxs`, returning an error for an invalid object or incompatible schema.
     pub fn try_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `maxs` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_maxs` to handle errors.
     #[track_caller]
     pub fn set_maxs(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_maxs(value), "SoundeventBoxHelperNetworked_t::vMaxs");
     }
 
+    /// Writes `maxs` with network notification, returning access errors to the caller.
     pub fn try_set_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))

@@ -2,6 +2,29 @@
 use super::super::classes::CCSPlayer_PingServices as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSPlayer_PingServices`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPlayerPawnComponent`](crate::schema::wrappers::CPlayerPawnComponent). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSPlayer_PingServices)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flPlayerPingTokens` | `float32[5]` | [`player_ping_tokens()`](Self::player_ping_tokens) → `SchemaArray<f32>` | Through supported collection operations |
+/// | `m_hPlayerPing` | `CHandle< CPlayerPing >` | [`player_ping()`](Self::player_ping) → `wrappers::CPlayerPing` | [`set_player_ping(i32)`](Self::set_player_ping) (full handle) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSPlayer_PingServices(pub(crate) super::CPlayerPawnComponent);
 
@@ -15,40 +38,48 @@ impl CCSPlayer_PingServices {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSPlayer_PingServices")
     }
 
-    /// `CCSPlayer_PingServices::m_flPlayerPingTokens`.
+    /// Accesses engine field `CCSPlayer_PingServices::m_flPlayerPingTokens` (`float32[5]`).
     pub fn player_ping_tokens(&self) -> crate::schema::SchemaArray<f32> {
         let field = &fields::FL_PLAYER_PING_TOKENS;
         <crate::schema::SchemaArray<f32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayer_PingServices::m_hPlayerPing`.
+    /// Accesses engine field `CCSPlayer_PingServices::m_hPlayerPing` (`CHandle< CPlayerPing >`).
     pub fn player_ping(&self) -> super::CPlayerPing {
         let field = &fields::H_PLAYER_PING;
         super::CPlayerPing::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `player_ping` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_player_ping` to handle errors.
     #[track_caller]
     pub fn set_player_ping(&self, value: i32) {
         crate::schema::expect_access(self.try_set_player_ping(value), "CCSPlayer_PingServices::m_hPlayerPing");
     }
 
+    /// Writes `player_ping` with network notification, returning access errors to the caller.
     pub fn try_set_player_ping(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PLAYER_PING;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CPlayerPawnComponent` base class.
     pub fn parent(&self) -> super::CPlayerPawnComponent {
         self.0.clone()
     }

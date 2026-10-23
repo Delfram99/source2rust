@@ -2,6 +2,33 @@
 use super::super::classes::CLogicDistanceAutosave as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CLogicDistanceAutosave`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CLogicDistanceAutosave)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iszTargetEntity` | `CUtlSymbolLarge` | [`target_entity()`](Self::target_entity) → `String` | [`set_target_entity()`](Self::set_target_entity) |
+/// | `m_flDistanceToPlayer` | `float32` | [`distance_to_player()`](Self::distance_to_player) → `f32` | [`set_distance_to_player()`](Self::set_distance_to_player) |
+/// | `m_bForceNewLevelUnit` | `bool` | [`force_new_level_unit()`](Self::force_new_level_unit) → `bool` | [`set_force_new_level_unit()`](Self::set_force_new_level_unit) |
+/// | `m_bCheckCough` | `bool` | [`check_cough()`](Self::check_cough) → `bool` | [`set_check_cough()`](Self::set_check_cough) |
+/// | `m_bThinkDangerous` | `bool` | [`think_dangerous()`](Self::think_dangerous) → `bool` | [`set_think_dangerous()`](Self::set_think_dangerous) |
+/// | `m_flDangerousTime` | `float32` | [`dangerous_time()`](Self::dangerous_time) → `f32` | [`set_dangerous_time()`](Self::set_dangerous_time) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CLogicDistanceAutosave(pub(crate) super::CLogicalEntity);
 
@@ -15,149 +42,196 @@ impl CLogicDistanceAutosave {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CLogicDistanceAutosave")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CLogicDistanceAutosave::m_iszTargetEntity`.
+    /// Accesses engine field `CLogicDistanceAutosave::m_iszTargetEntity` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_target_entity` to handle errors.
     #[track_caller]
     pub fn target_entity(&self) -> String {
         crate::schema::expect_access(self.try_target_entity(), "CLogicDistanceAutosave::m_iszTargetEntity")
     }
 
+    /// Reads `target_entity`, returning an error for an invalid object or incompatible schema.
     pub fn try_target_entity(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_TARGET_ENTITY;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `target_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target_entity` to handle errors.
     #[track_caller]
     pub fn set_target_entity(&self, value: &str) {
         crate::schema::expect_access(self.try_set_target_entity(value), "CLogicDistanceAutosave::m_iszTargetEntity");
     }
 
+    /// Writes `target_entity` with network notification, returning access errors to the caller.
     pub fn try_set_target_entity(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_TARGET_ENTITY;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CLogicDistanceAutosave::m_flDistanceToPlayer`.
+    /// Accesses engine field `CLogicDistanceAutosave::m_flDistanceToPlayer` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_distance_to_player` to handle errors.
     #[track_caller]
     pub fn distance_to_player(&self) -> f32 {
         crate::schema::expect_access(self.try_distance_to_player(), "CLogicDistanceAutosave::m_flDistanceToPlayer")
     }
 
+    /// Reads `distance_to_player`, returning an error for an invalid object or incompatible schema.
     pub fn try_distance_to_player(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DISTANCE_TO_PLAYER;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `distance_to_player` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_distance_to_player` to handle errors.
     #[track_caller]
     pub fn set_distance_to_player(&self, value: f32) {
         crate::schema::expect_access(self.try_set_distance_to_player(value), "CLogicDistanceAutosave::m_flDistanceToPlayer");
     }
 
+    /// Writes `distance_to_player` with network notification, returning access errors to the caller.
     pub fn try_set_distance_to_player(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DISTANCE_TO_PLAYER;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLogicDistanceAutosave::m_bForceNewLevelUnit`.
+    /// Accesses engine field `CLogicDistanceAutosave::m_bForceNewLevelUnit` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force_new_level_unit` to handle errors.
     #[track_caller]
     pub fn force_new_level_unit(&self) -> bool {
         crate::schema::expect_access(self.try_force_new_level_unit(), "CLogicDistanceAutosave::m_bForceNewLevelUnit")
     }
 
+    /// Reads `force_new_level_unit`, returning an error for an invalid object or incompatible schema.
     pub fn try_force_new_level_unit(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FORCE_NEW_LEVEL_UNIT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `force_new_level_unit` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force_new_level_unit` to handle errors.
     #[track_caller]
     pub fn set_force_new_level_unit(&self, value: bool) {
         crate::schema::expect_access(self.try_set_force_new_level_unit(value), "CLogicDistanceAutosave::m_bForceNewLevelUnit");
     }
 
+    /// Writes `force_new_level_unit` with network notification, returning access errors to the caller.
     pub fn try_set_force_new_level_unit(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FORCE_NEW_LEVEL_UNIT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CLogicDistanceAutosave::m_bCheckCough`.
+    /// Accesses engine field `CLogicDistanceAutosave::m_bCheckCough` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_check_cough` to handle errors.
     #[track_caller]
     pub fn check_cough(&self) -> bool {
         crate::schema::expect_access(self.try_check_cough(), "CLogicDistanceAutosave::m_bCheckCough")
     }
 
+    /// Reads `check_cough`, returning an error for an invalid object or incompatible schema.
     pub fn try_check_cough(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CHECK_COUGH;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `check_cough` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_check_cough` to handle errors.
     #[track_caller]
     pub fn set_check_cough(&self, value: bool) {
         crate::schema::expect_access(self.try_set_check_cough(value), "CLogicDistanceAutosave::m_bCheckCough");
     }
 
+    /// Writes `check_cough` with network notification, returning access errors to the caller.
     pub fn try_set_check_cough(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CHECK_COUGH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CLogicDistanceAutosave::m_bThinkDangerous`.
+    /// Accesses engine field `CLogicDistanceAutosave::m_bThinkDangerous` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_think_dangerous` to handle errors.
     #[track_caller]
     pub fn think_dangerous(&self) -> bool {
         crate::schema::expect_access(self.try_think_dangerous(), "CLogicDistanceAutosave::m_bThinkDangerous")
     }
 
+    /// Reads `think_dangerous`, returning an error for an invalid object or incompatible schema.
     pub fn try_think_dangerous(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_THINK_DANGEROUS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `think_dangerous` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_think_dangerous` to handle errors.
     #[track_caller]
     pub fn set_think_dangerous(&self, value: bool) {
         crate::schema::expect_access(self.try_set_think_dangerous(value), "CLogicDistanceAutosave::m_bThinkDangerous");
     }
 
+    /// Writes `think_dangerous` with network notification, returning access errors to the caller.
     pub fn try_set_think_dangerous(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_THINK_DANGEROUS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CLogicDistanceAutosave::m_flDangerousTime`.
+    /// Accesses engine field `CLogicDistanceAutosave::m_flDangerousTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dangerous_time` to handle errors.
     #[track_caller]
     pub fn dangerous_time(&self) -> f32 {
         crate::schema::expect_access(self.try_dangerous_time(), "CLogicDistanceAutosave::m_flDangerousTime")
     }
 
+    /// Reads `dangerous_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_dangerous_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DANGEROUS_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `dangerous_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dangerous_time` to handle errors.
     #[track_caller]
     pub fn set_dangerous_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_dangerous_time(value), "CLogicDistanceAutosave::m_flDangerousTime");
     }
 
+    /// Writes `dangerous_time` with network notification, returning access errors to the caller.
     pub fn try_set_dangerous_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DANGEROUS_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

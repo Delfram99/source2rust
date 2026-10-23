@@ -241,21 +241,36 @@ pub(crate) fn expand(arguments: TokenStream, item: ItemTrait) -> syn::Result<Tok
         mod #module {
             #definition
             #(#structures)*
+            #[doc = concat!("Cached game-thread client for [`", stringify!(#trait_name), "`].")]
+            ///
+            /// Import the interface trait to call its methods. This client does not keep
+            /// the provider loaded or reconnect after a reload. Resolve it again when a
+            /// new provider is registered; a call through a stale client panics.
             #[derive(Clone, Copy, Debug)]
             pub struct #client { handle: #sdk::__host::interfaces::InterfaceHandle }
             impl #client {
+                /// Exact service name used to look up the provider.
                 pub const NAME: &'static str = #name;
+                /// Exact required interface version; this is not a minimum version.
                 pub const VERSION: u32 = #version;
+                /// Generated wire signature checked in addition to name and version.
                 pub const CONTRACT: &'static str = #contract;
                 /// Looks up the provider once; cache this client for later calls.
+                ///
+                /// Returns `None` for a missing provider or a version/contract mismatch.
+                /// Requires the initialized host API on the game thread.
                 pub fn get() -> Option<Self> {
                     #sdk::__host::interfaces::find(Self::NAME, Self::VERSION, Self::CONTRACT).map(|handle| Self { handle })
                 }
             }
             impl #trait_name for #client { #(#methods)* }
+            #[doc = concat!("Registers the owning provider for [`", stringify!(#trait_name), "`].")]
             pub struct #registrar;
             impl #registrar {
                 /// Transfers the provider to the host until this plugin unloads.
+                ///
+                /// Call on the game thread from the active provider plugin, normally
+                /// during `on_load`. Registration failures panic; no handle must be retained.
                 pub fn register(provider: impl #trait_name + 'static) {
                     unsafe { #sdk::__host::interfaces::register(#client::NAME, #client::VERSION, #client::CONTRACT, provider, dispatch) };
                 }

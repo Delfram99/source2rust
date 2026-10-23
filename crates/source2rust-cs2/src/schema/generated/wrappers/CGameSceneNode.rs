@@ -2,6 +2,44 @@
 use super::super::classes::CGameSceneNode as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CGameSceneNode`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CGameSceneNode)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nodeToWorld` | `CTransform` | [`node_to_world()`](Self::node_to_world) → `Transform` | [`set_node_to_world()`](Self::set_node_to_world) |
+/// | `m_pOwner` | `CEntityInstance*` | [`owner()`](Self::owner) → `wrappers::CEntityInstance` | Through the returned object |
+/// | `m_pParent` | `CGameSceneNode*` | [`parent_2()`](Self::parent_2) → `wrappers::CGameSceneNode` | Through the returned object |
+/// | `m_pChild` | `CGameSceneNode*` | [`child()`](Self::child) → `wrappers::CGameSceneNode` | Through the returned object |
+/// | `m_pNextSibling` | `CGameSceneNode*` | [`next_sibling()`](Self::next_sibling) → `wrappers::CGameSceneNode` | Through the returned object |
+/// | `m_vecOrigin` | `CNetworkOriginCellCoordQuantizedVector` | [`origin()`](Self::origin) → `wrappers::CNetworkOriginCellCoordQuantizedVector` | Through the returned object |
+/// | `m_angRotation` | `QAngle` | [`rotation()`](Self::rotation) → `QAngle` | [`set_rotation()`](Self::set_rotation) |
+/// | `m_flScale` | `float32` | [`scale()`](Self::scale) → `f32` | [`set_scale()`](Self::set_scale) |
+/// | `m_vecAbsOrigin` | `Vector` | [`abs_origin()`](Self::abs_origin) → `Vector` | [`set_abs_origin()`](Self::set_abs_origin) |
+/// | `m_angAbsRotation` | `QAngle` | [`abs_rotation()`](Self::abs_rotation) → `QAngle` | [`set_abs_rotation()`](Self::set_abs_rotation) |
+/// | `m_flAbsScale` | `float32` | [`abs_scale()`](Self::abs_scale) → `f32` | [`set_abs_scale()`](Self::set_abs_scale) |
+/// | `m_nParentAttachmentOrBone` | `int16` | [`parent_attachment_or_bone()`](Self::parent_attachment_or_bone) → `i16` | [`set_parent_attachment_or_bone()`](Self::set_parent_attachment_or_bone) |
+/// | `m_bDebugAbsOriginChanges` | `bool` | [`debug_abs_origin_changes()`](Self::debug_abs_origin_changes) → `bool` | [`set_debug_abs_origin_changes()`](Self::set_debug_abs_origin_changes) |
+/// | `m_bDormant` | `bool` | [`dormant()`](Self::dormant) → `bool` | [`set_dormant()`](Self::set_dormant) |
+/// | `m_bForceParentToBeNetworked` | `bool` | [`force_parent_to_be_networked()`](Self::force_parent_to_be_networked) → `bool` | [`set_force_parent_to_be_networked()`](Self::set_force_parent_to_be_networked) |
+/// | `m_nHierarchicalDepth` | `uint8` | [`hierarchical_depth()`](Self::hierarchical_depth) → `u8` | [`set_hierarchical_depth()`](Self::set_hierarchical_depth) |
+/// | `m_nHierarchyType` | `uint8` | [`hierarchy_type()`](Self::hierarchy_type) → `u8` | [`set_hierarchy_type()`](Self::set_hierarchy_type) |
+/// | `m_nDoNotSetAnimTimeInInvalidatePhysicsCount` | `uint8` | [`do_not_set_anim_time_in_invalidate_physics_count()`](Self::do_not_set_anim_time_in_invalidate_physics_count) → `u8` | [`set_do_not_set_anim_time_in_invalidate_physics_count()`](Self::set_do_not_set_anim_time_in_invalidate_physics_count) |
+/// | `m_name` | `CUtlStringToken` | [`name()`](Self::name) → `StringToken` | [`set_name()`](Self::set_name) |
+/// | `m_hierarchyAttachName` | `CUtlStringToken` | [`hierarchy_attach_name()`](Self::hierarchy_attach_name) → `StringToken` | [`set_hierarchy_attach_name()`](Self::set_hierarchy_attach_name) |
+/// | `m_flClientLocalScale` | `float32` | [`client_local_scale()`](Self::client_local_scale) → `f32` | [`set_client_local_scale()`](Self::set_client_local_scale) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CGameSceneNode(pub(crate) SchemaObject);
 
@@ -15,379 +53,494 @@ impl CGameSceneNode {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CGameSceneNode")
     }
 
-    /// `CGameSceneNode::m_nodeToWorld`.
+    /// Accesses engine field `CGameSceneNode::m_nodeToWorld` (`CTransform`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_node_to_world` to handle errors.
     #[track_caller]
     pub fn node_to_world(&self) -> crate::schema::Transform {
         crate::schema::expect_access(self.try_node_to_world(), "CGameSceneNode::m_nodeToWorld")
     }
 
+    /// Reads `node_to_world`, returning an error for an invalid object or incompatible schema.
     pub fn try_node_to_world(&self) -> Result<crate::schema::Transform, crate::ApiError> {
         let field = &fields::NODE_TO_WORLD;
         <crate::schema::Transform as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `node_to_world` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_node_to_world` to handle errors.
     #[track_caller]
     pub fn set_node_to_world(&self, value: crate::schema::Transform) {
         crate::schema::expect_access(self.try_set_node_to_world(value), "CGameSceneNode::m_nodeToWorld");
     }
 
+    /// Writes `node_to_world` with network notification, returning access errors to the caller.
     pub fn try_set_node_to_world(&self, value: crate::schema::Transform) -> Result<(), crate::ApiError> {
         let field = &fields::NODE_TO_WORLD;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CGameSceneNode::m_pOwner`.
+    /// Accesses engine field `CGameSceneNode::m_pOwner` (`CEntityInstance*`).
     pub fn owner(&self) -> super::CEntityInstance {
         let field = &fields::P_OWNER;
         super::CEntityInstance::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CGameSceneNode::m_pParent`.
+    /// Accesses engine field `CGameSceneNode::m_pParent` (`CGameSceneNode*`).
     pub fn parent_2(&self) -> super::CGameSceneNode {
         let field = &fields::P_PARENT;
         super::CGameSceneNode::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CGameSceneNode::m_pChild`.
+    /// Accesses engine field `CGameSceneNode::m_pChild` (`CGameSceneNode*`).
     pub fn child(&self) -> super::CGameSceneNode {
         let field = &fields::P_CHILD;
         super::CGameSceneNode::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CGameSceneNode::m_pNextSibling`.
+    /// Accesses engine field `CGameSceneNode::m_pNextSibling` (`CGameSceneNode*`).
     pub fn next_sibling(&self) -> super::CGameSceneNode {
         let field = &fields::P_NEXT_SIBLING;
         super::CGameSceneNode::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CGameSceneNode::m_vecOrigin`.
+    /// Accesses engine field `CGameSceneNode::m_vecOrigin` (`CNetworkOriginCellCoordQuantizedVector`).
     pub fn origin(&self) -> super::CNetworkOriginCellCoordQuantizedVector {
         let field = &fields::VEC_ORIGIN;
         super::CNetworkOriginCellCoordQuantizedVector::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CGameSceneNode::m_angRotation`.
+    /// Accesses engine field `CGameSceneNode::m_angRotation` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_rotation` to handle errors.
     #[track_caller]
     pub fn rotation(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_rotation(), "CGameSceneNode::m_angRotation")
     }
 
+    /// Reads `rotation`, returning an error for an invalid object or incompatible schema.
     pub fn try_rotation(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANG_ROTATION;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `rotation` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_rotation` to handle errors.
     #[track_caller]
     pub fn set_rotation(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_rotation(value), "CGameSceneNode::m_angRotation");
     }
 
+    /// Writes `rotation` with network notification, returning access errors to the caller.
     pub fn try_set_rotation(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANG_ROTATION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CGameSceneNode::m_flScale`.
+    /// Accesses engine field `CGameSceneNode::m_flScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_scale` to handle errors.
     #[track_caller]
     pub fn scale(&self) -> f32 {
         crate::schema::expect_access(self.try_scale(), "CGameSceneNode::m_flScale")
     }
 
+    /// Reads `scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_scale` to handle errors.
     #[track_caller]
     pub fn set_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_scale(value), "CGameSceneNode::m_flScale");
     }
 
+    /// Writes `scale` with network notification, returning access errors to the caller.
     pub fn try_set_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGameSceneNode::m_vecAbsOrigin`.
+    /// Accesses engine field `CGameSceneNode::m_vecAbsOrigin` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_abs_origin` to handle errors.
     #[track_caller]
     pub fn abs_origin(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_abs_origin(), "CGameSceneNode::m_vecAbsOrigin")
     }
 
+    /// Reads `abs_origin`, returning an error for an invalid object or incompatible schema.
     pub fn try_abs_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_ABS_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `abs_origin` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_abs_origin` to handle errors.
     #[track_caller]
     pub fn set_abs_origin(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_abs_origin(value), "CGameSceneNode::m_vecAbsOrigin");
     }
 
+    /// Writes `abs_origin` with network notification, returning access errors to the caller.
     pub fn try_set_abs_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_ABS_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CGameSceneNode::m_angAbsRotation`.
+    /// Accesses engine field `CGameSceneNode::m_angAbsRotation` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_abs_rotation` to handle errors.
     #[track_caller]
     pub fn abs_rotation(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_abs_rotation(), "CGameSceneNode::m_angAbsRotation")
     }
 
+    /// Reads `abs_rotation`, returning an error for an invalid object or incompatible schema.
     pub fn try_abs_rotation(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANG_ABS_ROTATION;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `abs_rotation` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_abs_rotation` to handle errors.
     #[track_caller]
     pub fn set_abs_rotation(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_abs_rotation(value), "CGameSceneNode::m_angAbsRotation");
     }
 
+    /// Writes `abs_rotation` with network notification, returning access errors to the caller.
     pub fn try_set_abs_rotation(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANG_ABS_ROTATION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CGameSceneNode::m_flAbsScale`.
+    /// Accesses engine field `CGameSceneNode::m_flAbsScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_abs_scale` to handle errors.
     #[track_caller]
     pub fn abs_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_abs_scale(), "CGameSceneNode::m_flAbsScale")
     }
 
+    /// Reads `abs_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_abs_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ABS_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `abs_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_abs_scale` to handle errors.
     #[track_caller]
     pub fn set_abs_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_abs_scale(value), "CGameSceneNode::m_flAbsScale");
     }
 
+    /// Writes `abs_scale` with network notification, returning access errors to the caller.
     pub fn try_set_abs_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ABS_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CGameSceneNode::m_nParentAttachmentOrBone`.
+    /// Accesses engine field `CGameSceneNode::m_nParentAttachmentOrBone` (`int16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_parent_attachment_or_bone` to handle errors.
     #[track_caller]
     pub fn parent_attachment_or_bone(&self) -> i16 {
         crate::schema::expect_access(self.try_parent_attachment_or_bone(), "CGameSceneNode::m_nParentAttachmentOrBone")
     }
 
+    /// Reads `parent_attachment_or_bone`, returning an error for an invalid object or incompatible schema.
     pub fn try_parent_attachment_or_bone(&self) -> Result<i16, crate::ApiError> {
         let field = &fields::N_PARENT_ATTACHMENT_OR_BONE;
         <i16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `parent_attachment_or_bone` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_parent_attachment_or_bone` to handle errors.
     #[track_caller]
     pub fn set_parent_attachment_or_bone(&self, value: i16) {
         crate::schema::expect_access(self.try_set_parent_attachment_or_bone(value), "CGameSceneNode::m_nParentAttachmentOrBone");
     }
 
+    /// Writes `parent_attachment_or_bone` with network notification, returning access errors to the caller.
     pub fn try_set_parent_attachment_or_bone(&self, value: i16) -> Result<(), crate::ApiError> {
         let field = &fields::N_PARENT_ATTACHMENT_OR_BONE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CGameSceneNode::m_bDebugAbsOriginChanges`.
+    /// Accesses engine field `CGameSceneNode::m_bDebugAbsOriginChanges` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_debug_abs_origin_changes` to handle errors.
     #[track_caller]
     pub fn debug_abs_origin_changes(&self) -> bool {
         crate::schema::expect_access(self.try_debug_abs_origin_changes(), "CGameSceneNode::m_bDebugAbsOriginChanges")
     }
 
+    /// Reads `debug_abs_origin_changes`, returning an error for an invalid object or incompatible schema.
     pub fn try_debug_abs_origin_changes(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DEBUG_ABS_ORIGIN_CHANGES;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `debug_abs_origin_changes` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_debug_abs_origin_changes` to handle errors.
     #[track_caller]
     pub fn set_debug_abs_origin_changes(&self, value: bool) {
         crate::schema::expect_access(self.try_set_debug_abs_origin_changes(value), "CGameSceneNode::m_bDebugAbsOriginChanges");
     }
 
+    /// Writes `debug_abs_origin_changes` with network notification, returning access errors to the caller.
     pub fn try_set_debug_abs_origin_changes(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DEBUG_ABS_ORIGIN_CHANGES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CGameSceneNode::m_bDormant`.
+    /// Accesses engine field `CGameSceneNode::m_bDormant` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dormant` to handle errors.
     #[track_caller]
     pub fn dormant(&self) -> bool {
         crate::schema::expect_access(self.try_dormant(), "CGameSceneNode::m_bDormant")
     }
 
+    /// Reads `dormant`, returning an error for an invalid object or incompatible schema.
     pub fn try_dormant(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DORMANT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `dormant` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dormant` to handle errors.
     #[track_caller]
     pub fn set_dormant(&self, value: bool) {
         crate::schema::expect_access(self.try_set_dormant(value), "CGameSceneNode::m_bDormant");
     }
 
+    /// Writes `dormant` with network notification, returning access errors to the caller.
     pub fn try_set_dormant(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DORMANT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CGameSceneNode::m_bForceParentToBeNetworked`.
+    /// Accesses engine field `CGameSceneNode::m_bForceParentToBeNetworked` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force_parent_to_be_networked` to handle errors.
     #[track_caller]
     pub fn force_parent_to_be_networked(&self) -> bool {
         crate::schema::expect_access(self.try_force_parent_to_be_networked(), "CGameSceneNode::m_bForceParentToBeNetworked")
     }
 
+    /// Reads `force_parent_to_be_networked`, returning an error for an invalid object or incompatible schema.
     pub fn try_force_parent_to_be_networked(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FORCE_PARENT_TO_BE_NETWORKED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `force_parent_to_be_networked` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force_parent_to_be_networked` to handle errors.
     #[track_caller]
     pub fn set_force_parent_to_be_networked(&self, value: bool) {
         crate::schema::expect_access(self.try_set_force_parent_to_be_networked(value), "CGameSceneNode::m_bForceParentToBeNetworked");
     }
 
+    /// Writes `force_parent_to_be_networked` with network notification, returning access errors to the caller.
     pub fn try_set_force_parent_to_be_networked(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FORCE_PARENT_TO_BE_NETWORKED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CGameSceneNode::m_nHierarchicalDepth`.
+    /// Accesses engine field `CGameSceneNode::m_nHierarchicalDepth` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hierarchical_depth` to handle errors.
     #[track_caller]
     pub fn hierarchical_depth(&self) -> u8 {
         crate::schema::expect_access(self.try_hierarchical_depth(), "CGameSceneNode::m_nHierarchicalDepth")
     }
 
+    /// Reads `hierarchical_depth`, returning an error for an invalid object or incompatible schema.
     pub fn try_hierarchical_depth(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_HIERARCHICAL_DEPTH;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `hierarchical_depth` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hierarchical_depth` to handle errors.
     #[track_caller]
     pub fn set_hierarchical_depth(&self, value: u8) {
         crate::schema::expect_access(self.try_set_hierarchical_depth(value), "CGameSceneNode::m_nHierarchicalDepth");
     }
 
+    /// Writes `hierarchical_depth` with network notification, returning access errors to the caller.
     pub fn try_set_hierarchical_depth(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_HIERARCHICAL_DEPTH;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CGameSceneNode::m_nHierarchyType`.
+    /// Accesses engine field `CGameSceneNode::m_nHierarchyType` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hierarchy_type` to handle errors.
     #[track_caller]
     pub fn hierarchy_type(&self) -> u8 {
         crate::schema::expect_access(self.try_hierarchy_type(), "CGameSceneNode::m_nHierarchyType")
     }
 
+    /// Reads `hierarchy_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_hierarchy_type(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_HIERARCHY_TYPE;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `hierarchy_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hierarchy_type` to handle errors.
     #[track_caller]
     pub fn set_hierarchy_type(&self, value: u8) {
         crate::schema::expect_access(self.try_set_hierarchy_type(value), "CGameSceneNode::m_nHierarchyType");
     }
 
+    /// Writes `hierarchy_type` with network notification, returning access errors to the caller.
     pub fn try_set_hierarchy_type(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_HIERARCHY_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CGameSceneNode::m_nDoNotSetAnimTimeInInvalidatePhysicsCount`.
+    /// Accesses engine field `CGameSceneNode::m_nDoNotSetAnimTimeInInvalidatePhysicsCount` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_do_not_set_anim_time_in_invalidate_physics_count` to handle errors.
     #[track_caller]
     pub fn do_not_set_anim_time_in_invalidate_physics_count(&self) -> u8 {
         crate::schema::expect_access(self.try_do_not_set_anim_time_in_invalidate_physics_count(), "CGameSceneNode::m_nDoNotSetAnimTimeInInvalidatePhysicsCount")
     }
 
+    /// Reads `do_not_set_anim_time_in_invalidate_physics_count`, returning an error for an invalid object or incompatible schema.
     pub fn try_do_not_set_anim_time_in_invalidate_physics_count(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_DO_NOT_SET_ANIM_TIME_IN_INVALIDATE_PHYSICS_COUNT;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `do_not_set_anim_time_in_invalidate_physics_count` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_do_not_set_anim_time_in_invalidate_physics_count` to handle errors.
     #[track_caller]
     pub fn set_do_not_set_anim_time_in_invalidate_physics_count(&self, value: u8) {
         crate::schema::expect_access(self.try_set_do_not_set_anim_time_in_invalidate_physics_count(value), "CGameSceneNode::m_nDoNotSetAnimTimeInInvalidatePhysicsCount");
     }
 
+    /// Writes `do_not_set_anim_time_in_invalidate_physics_count` with network notification, returning access errors to the caller.
     pub fn try_set_do_not_set_anim_time_in_invalidate_physics_count(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_DO_NOT_SET_ANIM_TIME_IN_INVALIDATE_PHYSICS_COUNT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CGameSceneNode::m_name`.
+    /// Accesses engine field `CGameSceneNode::m_name` (`CUtlStringToken`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_name` to handle errors.
     #[track_caller]
     pub fn name(&self) -> crate::schema::StringToken {
         crate::schema::expect_access(self.try_name(), "CGameSceneNode::m_name")
     }
 
+    /// Reads `name`, returning an error for an invalid object or incompatible schema.
     pub fn try_name(&self) -> Result<crate::schema::StringToken, crate::ApiError> {
         let field = &fields::NAME;
         <crate::schema::StringToken as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_name` to handle errors.
     #[track_caller]
     pub fn set_name(&self, value: crate::schema::StringToken) {
         crate::schema::expect_access(self.try_set_name(value), "CGameSceneNode::m_name");
     }
 
+    /// Writes `name` with network notification, returning access errors to the caller.
     pub fn try_set_name(&self, value: crate::schema::StringToken) -> Result<(), crate::ApiError> {
         let field = &fields::NAME;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CGameSceneNode::m_hierarchyAttachName`.
+    /// Accesses engine field `CGameSceneNode::m_hierarchyAttachName` (`CUtlStringToken`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hierarchy_attach_name` to handle errors.
     #[track_caller]
     pub fn hierarchy_attach_name(&self) -> crate::schema::StringToken {
         crate::schema::expect_access(self.try_hierarchy_attach_name(), "CGameSceneNode::m_hierarchyAttachName")
     }
 
+    /// Reads `hierarchy_attach_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_hierarchy_attach_name(&self) -> Result<crate::schema::StringToken, crate::ApiError> {
         let field = &fields::HIERARCHY_ATTACH_NAME;
         <crate::schema::StringToken as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `hierarchy_attach_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hierarchy_attach_name` to handle errors.
     #[track_caller]
     pub fn set_hierarchy_attach_name(&self, value: crate::schema::StringToken) {
         crate::schema::expect_access(self.try_set_hierarchy_attach_name(value), "CGameSceneNode::m_hierarchyAttachName");
     }
 
+    /// Writes `hierarchy_attach_name` with network notification, returning access errors to the caller.
     pub fn try_set_hierarchy_attach_name(&self, value: crate::schema::StringToken) -> Result<(), crate::ApiError> {
         let field = &fields::HIERARCHY_ATTACH_NAME;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CGameSceneNode::m_flClientLocalScale`.
+    /// Accesses engine field `CGameSceneNode::m_flClientLocalScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_client_local_scale` to handle errors.
     #[track_caller]
     pub fn client_local_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_client_local_scale(), "CGameSceneNode::m_flClientLocalScale")
     }
 
+    /// Reads `client_local_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_client_local_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CLIENT_LOCAL_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `client_local_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_client_local_scale` to handle errors.
     #[track_caller]
     pub fn set_client_local_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_client_local_scale(value), "CGameSceneNode::m_flClientLocalScale");
     }
 
+    /// Writes `client_local_scale` with network notification, returning access errors to the caller.
     pub fn try_set_client_local_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CLIENT_LOCAL_SCALE;
         self.object().set_float(field.class, field.field, value, true)

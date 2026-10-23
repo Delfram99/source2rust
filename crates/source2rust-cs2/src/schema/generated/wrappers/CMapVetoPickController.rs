@@ -2,6 +2,46 @@
 use super::super::classes::CMapVetoPickController as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CMapVetoPickController`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CMapVetoPickController)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bPlayedIntroVcd` | `bool` | [`played_intro_vcd()`](Self::played_intro_vcd) → `bool` | [`set_played_intro_vcd()`](Self::set_played_intro_vcd) |
+/// | `m_bNeedToPlayFiveSecondsRemaining` | `bool` | [`need_to_play_five_seconds_remaining()`](Self::need_to_play_five_seconds_remaining) → `bool` | [`set_need_to_play_five_seconds_remaining()`](Self::set_need_to_play_five_seconds_remaining) |
+/// | `m_dblPreMatchDraftSequenceTime` | `float64` | [`dbl_pre_match_draft_sequence_time()`](Self::dbl_pre_match_draft_sequence_time) → `f64` | [`set_dbl_pre_match_draft_sequence_time()`](Self::set_dbl_pre_match_draft_sequence_time) |
+/// | `m_bPreMatchDraftStateChanged` | `bool` | [`pre_match_draft_state_changed()`](Self::pre_match_draft_state_changed) → `bool` | [`set_pre_match_draft_state_changed()`](Self::set_pre_match_draft_state_changed) |
+/// | `m_nDraftType` | `int32` | [`draft_type()`](Self::draft_type) → `i32` | [`set_draft_type()`](Self::set_draft_type) |
+/// | `m_nTeamWinningCoinToss` | `int32` | [`team_winning_coin_toss()`](Self::team_winning_coin_toss) → `i32` | [`set_team_winning_coin_toss()`](Self::set_team_winning_coin_toss) |
+/// | `m_nTeamWithFirstChoice` | `int32[64]` | [`team_with_first_choice()`](Self::team_with_first_choice) → `SchemaArray<i32>` | Through supported collection operations |
+/// | `m_nVoteMapIdsList` | `int32[7]` | [`vote_map_ids_list()`](Self::vote_map_ids_list) → `SchemaArray<i32>` | Through supported collection operations |
+/// | `m_nAccountIDs` | `int32[64]` | [`account_i_ds()`](Self::account_i_ds) → `SchemaArray<i32>` | Through supported collection operations |
+/// | `m_nMapId0` | `int32[64]` | [`map_id0()`](Self::map_id0) → `SchemaArray<i32>` | Through supported collection operations |
+/// | `m_nMapId1` | `int32[64]` | [`map_id1()`](Self::map_id1) → `SchemaArray<i32>` | Through supported collection operations |
+/// | `m_nMapId2` | `int32[64]` | [`map_id2()`](Self::map_id2) → `SchemaArray<i32>` | Through supported collection operations |
+/// | `m_nMapId3` | `int32[64]` | [`map_id3()`](Self::map_id3) → `SchemaArray<i32>` | Through supported collection operations |
+/// | `m_nMapId4` | `int32[64]` | [`map_id4()`](Self::map_id4) → `SchemaArray<i32>` | Through supported collection operations |
+/// | `m_nMapId5` | `int32[64]` | [`map_id5()`](Self::map_id5) → `SchemaArray<i32>` | Through supported collection operations |
+/// | `m_nStartingSide0` | `int32[64]` | [`starting_side0()`](Self::starting_side0) → `SchemaArray<i32>` | Through supported collection operations |
+/// | `m_nCurrentPhase` | `int32` | [`current_phase()`](Self::current_phase) → `i32` | [`set_current_phase()`](Self::set_current_phase) |
+/// | `m_nPhaseStartTick` | `int32` | [`phase_start_tick()`](Self::phase_start_tick) → `i32` | [`set_phase_start_tick()`](Self::set_phase_start_tick) |
+/// | `m_nPhaseDurationTicks` | `int32` | [`phase_duration_ticks()`](Self::phase_duration_ticks) → `i32` | [`set_phase_duration_ticks()`](Self::set_phase_duration_ticks) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CMapVetoPickController(pub(crate) super::CBaseEntity);
 
@@ -15,272 +55,340 @@ impl CMapVetoPickController {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CMapVetoPickController")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CMapVetoPickController::m_bPlayedIntroVcd`.
+    /// Accesses engine field `CMapVetoPickController::m_bPlayedIntroVcd` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_played_intro_vcd` to handle errors.
     #[track_caller]
     pub fn played_intro_vcd(&self) -> bool {
         crate::schema::expect_access(self.try_played_intro_vcd(), "CMapVetoPickController::m_bPlayedIntroVcd")
     }
 
+    /// Reads `played_intro_vcd`, returning an error for an invalid object or incompatible schema.
     pub fn try_played_intro_vcd(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PLAYED_INTRO_VCD;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `played_intro_vcd` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_played_intro_vcd` to handle errors.
     #[track_caller]
     pub fn set_played_intro_vcd(&self, value: bool) {
         crate::schema::expect_access(self.try_set_played_intro_vcd(value), "CMapVetoPickController::m_bPlayedIntroVcd");
     }
 
+    /// Writes `played_intro_vcd` with network notification, returning access errors to the caller.
     pub fn try_set_played_intro_vcd(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PLAYED_INTRO_VCD;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CMapVetoPickController::m_bNeedToPlayFiveSecondsRemaining`.
+    /// Accesses engine field `CMapVetoPickController::m_bNeedToPlayFiveSecondsRemaining` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_need_to_play_five_seconds_remaining` to handle errors.
     #[track_caller]
     pub fn need_to_play_five_seconds_remaining(&self) -> bool {
         crate::schema::expect_access(self.try_need_to_play_five_seconds_remaining(), "CMapVetoPickController::m_bNeedToPlayFiveSecondsRemaining")
     }
 
+    /// Reads `need_to_play_five_seconds_remaining`, returning an error for an invalid object or incompatible schema.
     pub fn try_need_to_play_five_seconds_remaining(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NEED_TO_PLAY_FIVE_SECONDS_REMAINING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `need_to_play_five_seconds_remaining` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_need_to_play_five_seconds_remaining` to handle errors.
     #[track_caller]
     pub fn set_need_to_play_five_seconds_remaining(&self, value: bool) {
         crate::schema::expect_access(self.try_set_need_to_play_five_seconds_remaining(value), "CMapVetoPickController::m_bNeedToPlayFiveSecondsRemaining");
     }
 
+    /// Writes `need_to_play_five_seconds_remaining` with network notification, returning access errors to the caller.
     pub fn try_set_need_to_play_five_seconds_remaining(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NEED_TO_PLAY_FIVE_SECONDS_REMAINING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CMapVetoPickController::m_dblPreMatchDraftSequenceTime`.
+    /// Accesses engine field `CMapVetoPickController::m_dblPreMatchDraftSequenceTime` (`float64`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dbl_pre_match_draft_sequence_time` to handle errors.
     #[track_caller]
     pub fn dbl_pre_match_draft_sequence_time(&self) -> f64 {
         crate::schema::expect_access(self.try_dbl_pre_match_draft_sequence_time(), "CMapVetoPickController::m_dblPreMatchDraftSequenceTime")
     }
 
+    /// Reads `dbl_pre_match_draft_sequence_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_dbl_pre_match_draft_sequence_time(&self) -> Result<f64, crate::ApiError> {
         let field = &fields::DBL_PRE_MATCH_DRAFT_SEQUENCE_TIME;
         <f64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `dbl_pre_match_draft_sequence_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dbl_pre_match_draft_sequence_time` to handle errors.
     #[track_caller]
     pub fn set_dbl_pre_match_draft_sequence_time(&self, value: f64) {
         crate::schema::expect_access(self.try_set_dbl_pre_match_draft_sequence_time(value), "CMapVetoPickController::m_dblPreMatchDraftSequenceTime");
     }
 
+    /// Writes `dbl_pre_match_draft_sequence_time` with network notification, returning access errors to the caller.
     pub fn try_set_dbl_pre_match_draft_sequence_time(&self, value: f64) -> Result<(), crate::ApiError> {
         let field = &fields::DBL_PRE_MATCH_DRAFT_SEQUENCE_TIME;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CMapVetoPickController::m_bPreMatchDraftStateChanged`.
+    /// Accesses engine field `CMapVetoPickController::m_bPreMatchDraftStateChanged` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pre_match_draft_state_changed` to handle errors.
     #[track_caller]
     pub fn pre_match_draft_state_changed(&self) -> bool {
         crate::schema::expect_access(self.try_pre_match_draft_state_changed(), "CMapVetoPickController::m_bPreMatchDraftStateChanged")
     }
 
+    /// Reads `pre_match_draft_state_changed`, returning an error for an invalid object or incompatible schema.
     pub fn try_pre_match_draft_state_changed(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PRE_MATCH_DRAFT_STATE_CHANGED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `pre_match_draft_state_changed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pre_match_draft_state_changed` to handle errors.
     #[track_caller]
     pub fn set_pre_match_draft_state_changed(&self, value: bool) {
         crate::schema::expect_access(self.try_set_pre_match_draft_state_changed(value), "CMapVetoPickController::m_bPreMatchDraftStateChanged");
     }
 
+    /// Writes `pre_match_draft_state_changed` with network notification, returning access errors to the caller.
     pub fn try_set_pre_match_draft_state_changed(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PRE_MATCH_DRAFT_STATE_CHANGED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CMapVetoPickController::m_nDraftType`.
+    /// Accesses engine field `CMapVetoPickController::m_nDraftType` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_draft_type` to handle errors.
     #[track_caller]
     pub fn draft_type(&self) -> i32 {
         crate::schema::expect_access(self.try_draft_type(), "CMapVetoPickController::m_nDraftType")
     }
 
+    /// Reads `draft_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_draft_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DRAFT_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `draft_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_draft_type` to handle errors.
     #[track_caller]
     pub fn set_draft_type(&self, value: i32) {
         crate::schema::expect_access(self.try_set_draft_type(value), "CMapVetoPickController::m_nDraftType");
     }
 
+    /// Writes `draft_type` with network notification, returning access errors to the caller.
     pub fn try_set_draft_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DRAFT_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CMapVetoPickController::m_nTeamWinningCoinToss`.
+    /// Accesses engine field `CMapVetoPickController::m_nTeamWinningCoinToss` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_team_winning_coin_toss` to handle errors.
     #[track_caller]
     pub fn team_winning_coin_toss(&self) -> i32 {
         crate::schema::expect_access(self.try_team_winning_coin_toss(), "CMapVetoPickController::m_nTeamWinningCoinToss")
     }
 
+    /// Reads `team_winning_coin_toss`, returning an error for an invalid object or incompatible schema.
     pub fn try_team_winning_coin_toss(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TEAM_WINNING_COIN_TOSS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `team_winning_coin_toss` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_team_winning_coin_toss` to handle errors.
     #[track_caller]
     pub fn set_team_winning_coin_toss(&self, value: i32) {
         crate::schema::expect_access(self.try_set_team_winning_coin_toss(value), "CMapVetoPickController::m_nTeamWinningCoinToss");
     }
 
+    /// Writes `team_winning_coin_toss` with network notification, returning access errors to the caller.
     pub fn try_set_team_winning_coin_toss(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TEAM_WINNING_COIN_TOSS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CMapVetoPickController::m_nTeamWithFirstChoice`.
+    /// Accesses engine field `CMapVetoPickController::m_nTeamWithFirstChoice` (`int32[64]`).
     pub fn team_with_first_choice(&self) -> crate::schema::SchemaArray<i32> {
         let field = &fields::N_TEAM_WITH_FIRST_CHOICE;
         <crate::schema::SchemaArray<i32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CMapVetoPickController::m_nVoteMapIdsList`.
+    /// Accesses engine field `CMapVetoPickController::m_nVoteMapIdsList` (`int32[7]`).
     pub fn vote_map_ids_list(&self) -> crate::schema::SchemaArray<i32> {
         let field = &fields::N_VOTE_MAP_IDS_LIST;
         <crate::schema::SchemaArray<i32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CMapVetoPickController::m_nAccountIDs`.
+    /// Accesses engine field `CMapVetoPickController::m_nAccountIDs` (`int32[64]`).
     pub fn account_i_ds(&self) -> crate::schema::SchemaArray<i32> {
         let field = &fields::N_ACCOUNT_I_DS;
         <crate::schema::SchemaArray<i32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CMapVetoPickController::m_nMapId0`.
+    /// Accesses engine field `CMapVetoPickController::m_nMapId0` (`int32[64]`).
     pub fn map_id0(&self) -> crate::schema::SchemaArray<i32> {
         let field = &fields::N_MAP_ID0;
         <crate::schema::SchemaArray<i32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CMapVetoPickController::m_nMapId1`.
+    /// Accesses engine field `CMapVetoPickController::m_nMapId1` (`int32[64]`).
     pub fn map_id1(&self) -> crate::schema::SchemaArray<i32> {
         let field = &fields::N_MAP_ID1;
         <crate::schema::SchemaArray<i32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CMapVetoPickController::m_nMapId2`.
+    /// Accesses engine field `CMapVetoPickController::m_nMapId2` (`int32[64]`).
     pub fn map_id2(&self) -> crate::schema::SchemaArray<i32> {
         let field = &fields::N_MAP_ID2;
         <crate::schema::SchemaArray<i32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CMapVetoPickController::m_nMapId3`.
+    /// Accesses engine field `CMapVetoPickController::m_nMapId3` (`int32[64]`).
     pub fn map_id3(&self) -> crate::schema::SchemaArray<i32> {
         let field = &fields::N_MAP_ID3;
         <crate::schema::SchemaArray<i32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CMapVetoPickController::m_nMapId4`.
+    /// Accesses engine field `CMapVetoPickController::m_nMapId4` (`int32[64]`).
     pub fn map_id4(&self) -> crate::schema::SchemaArray<i32> {
         let field = &fields::N_MAP_ID4;
         <crate::schema::SchemaArray<i32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CMapVetoPickController::m_nMapId5`.
+    /// Accesses engine field `CMapVetoPickController::m_nMapId5` (`int32[64]`).
     pub fn map_id5(&self) -> crate::schema::SchemaArray<i32> {
         let field = &fields::N_MAP_ID5;
         <crate::schema::SchemaArray<i32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CMapVetoPickController::m_nStartingSide0`.
+    /// Accesses engine field `CMapVetoPickController::m_nStartingSide0` (`int32[64]`).
     pub fn starting_side0(&self) -> crate::schema::SchemaArray<i32> {
         let field = &fields::N_STARTING_SIDE0;
         <crate::schema::SchemaArray<i32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CMapVetoPickController::m_nCurrentPhase`.
+    /// Accesses engine field `CMapVetoPickController::m_nCurrentPhase` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_current_phase` to handle errors.
     #[track_caller]
     pub fn current_phase(&self) -> i32 {
         crate::schema::expect_access(self.try_current_phase(), "CMapVetoPickController::m_nCurrentPhase")
     }
 
+    /// Reads `current_phase`, returning an error for an invalid object or incompatible schema.
     pub fn try_current_phase(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_CURRENT_PHASE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `current_phase` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_current_phase` to handle errors.
     #[track_caller]
     pub fn set_current_phase(&self, value: i32) {
         crate::schema::expect_access(self.try_set_current_phase(value), "CMapVetoPickController::m_nCurrentPhase");
     }
 
+    /// Writes `current_phase` with network notification, returning access errors to the caller.
     pub fn try_set_current_phase(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_CURRENT_PHASE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CMapVetoPickController::m_nPhaseStartTick`.
+    /// Accesses engine field `CMapVetoPickController::m_nPhaseStartTick` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_phase_start_tick` to handle errors.
     #[track_caller]
     pub fn phase_start_tick(&self) -> i32 {
         crate::schema::expect_access(self.try_phase_start_tick(), "CMapVetoPickController::m_nPhaseStartTick")
     }
 
+    /// Reads `phase_start_tick`, returning an error for an invalid object or incompatible schema.
     pub fn try_phase_start_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PHASE_START_TICK;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `phase_start_tick` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_phase_start_tick` to handle errors.
     #[track_caller]
     pub fn set_phase_start_tick(&self, value: i32) {
         crate::schema::expect_access(self.try_set_phase_start_tick(value), "CMapVetoPickController::m_nPhaseStartTick");
     }
 
+    /// Writes `phase_start_tick` with network notification, returning access errors to the caller.
     pub fn try_set_phase_start_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PHASE_START_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CMapVetoPickController::m_nPhaseDurationTicks`.
+    /// Accesses engine field `CMapVetoPickController::m_nPhaseDurationTicks` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_phase_duration_ticks` to handle errors.
     #[track_caller]
     pub fn phase_duration_ticks(&self) -> i32 {
         crate::schema::expect_access(self.try_phase_duration_ticks(), "CMapVetoPickController::m_nPhaseDurationTicks")
     }
 
+    /// Reads `phase_duration_ticks`, returning an error for an invalid object or incompatible schema.
     pub fn try_phase_duration_ticks(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PHASE_DURATION_TICKS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `phase_duration_ticks` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_phase_duration_ticks` to handle errors.
     #[track_caller]
     pub fn set_phase_duration_ticks(&self, value: i32) {
         crate::schema::expect_access(self.try_set_phase_duration_ticks(value), "CMapVetoPickController::m_nPhaseDurationTicks");
     }
 
+    /// Writes `phase_duration_ticks` with network notification, returning access errors to the caller.
     pub fn try_set_phase_duration_ticks(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PHASE_DURATION_TICKS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

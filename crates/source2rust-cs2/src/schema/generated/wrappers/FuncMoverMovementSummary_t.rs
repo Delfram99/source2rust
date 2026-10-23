@@ -2,6 +2,31 @@
 use super::super::classes::FuncMoverMovementSummary_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `FuncMoverMovementSummary_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::FuncMoverMovementSummary_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `flStartT` | `float32` | [`start_t()`](Self::start_t) → `f32` | [`set_start_t()`](Self::set_start_t) |
+/// | `flEndT` | `float32` | [`end_t()`](Self::end_t) → `f32` | [`set_end_t()`](Self::set_end_t) |
+/// | `nStartNodeIndex` | `int32` | [`start_node_index()`](Self::start_node_index) → `i32` | [`set_start_node_index()`](Self::set_start_node_index) |
+/// | `nStopNodeIndex` | `int32` | [`stop_node_index()`](Self::stop_node_index) → `i32` | [`set_stop_node_index()`](Self::set_stop_node_index) |
+/// | `nMovementMode` | `int32` | [`movement_mode()`](Self::movement_mode) → `i32` | [`set_movement_mode()`](Self::set_movement_mode) |
+/// | `nFlags` | `FuncMoverMovementSummaryFlags_t` | [`flags()`](Self::flags) → `enums::FuncMoverMovementSummaryFlags_t` | [`set_flags()`](Self::set_flags) |
+/// | `nTick` | `int32` | [`tick()`](Self::tick) → `i32` | [`set_tick()`](Self::set_tick) |
+/// | `hPathMover` | `CHandle< CPathMover >` | [`path_mover()`](Self::path_mover) → `wrappers::CPathMover` | [`set_path_mover(i32)`](Self::set_path_mover) (full handle) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct FuncMoverMovementSummary_t(pub(crate) SchemaObject);
 
@@ -15,176 +40,232 @@ impl FuncMoverMovementSummary_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"FuncMoverMovementSummary_t")
     }
 
-    /// `FuncMoverMovementSummary_t::flStartT`.
+    /// Accesses engine field `FuncMoverMovementSummary_t::flStartT` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_t` to handle errors.
     #[track_caller]
     pub fn start_t(&self) -> f32 {
         crate::schema::expect_access(self.try_start_t(), "FuncMoverMovementSummary_t::flStartT")
     }
 
+    /// Reads `start_t`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_t(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_T;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `start_t` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_t` to handle errors.
     #[track_caller]
     pub fn set_start_t(&self, value: f32) {
         crate::schema::expect_access(self.try_set_start_t(value), "FuncMoverMovementSummary_t::flStartT");
     }
 
+    /// Writes `start_t` with network notification, returning access errors to the caller.
     pub fn try_set_start_t(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_T;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `FuncMoverMovementSummary_t::flEndT`.
+    /// Accesses engine field `FuncMoverMovementSummary_t::flEndT` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_end_t` to handle errors.
     #[track_caller]
     pub fn end_t(&self) -> f32 {
         crate::schema::expect_access(self.try_end_t(), "FuncMoverMovementSummary_t::flEndT")
     }
 
+    /// Reads `end_t`, returning an error for an invalid object or incompatible schema.
     pub fn try_end_t(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_END_T;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `end_t` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_end_t` to handle errors.
     #[track_caller]
     pub fn set_end_t(&self, value: f32) {
         crate::schema::expect_access(self.try_set_end_t(value), "FuncMoverMovementSummary_t::flEndT");
     }
 
+    /// Writes `end_t` with network notification, returning access errors to the caller.
     pub fn try_set_end_t(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_END_T;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `FuncMoverMovementSummary_t::nStartNodeIndex`.
+    /// Accesses engine field `FuncMoverMovementSummary_t::nStartNodeIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_node_index` to handle errors.
     #[track_caller]
     pub fn start_node_index(&self) -> i32 {
         crate::schema::expect_access(self.try_start_node_index(), "FuncMoverMovementSummary_t::nStartNodeIndex")
     }
 
+    /// Reads `start_node_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_node_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_START_NODE_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `start_node_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_node_index` to handle errors.
     #[track_caller]
     pub fn set_start_node_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_start_node_index(value), "FuncMoverMovementSummary_t::nStartNodeIndex");
     }
 
+    /// Writes `start_node_index` with network notification, returning access errors to the caller.
     pub fn try_set_start_node_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_START_NODE_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `FuncMoverMovementSummary_t::nStopNodeIndex`.
+    /// Accesses engine field `FuncMoverMovementSummary_t::nStopNodeIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_stop_node_index` to handle errors.
     #[track_caller]
     pub fn stop_node_index(&self) -> i32 {
         crate::schema::expect_access(self.try_stop_node_index(), "FuncMoverMovementSummary_t::nStopNodeIndex")
     }
 
+    /// Reads `stop_node_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_stop_node_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_STOP_NODE_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `stop_node_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_stop_node_index` to handle errors.
     #[track_caller]
     pub fn set_stop_node_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_stop_node_index(value), "FuncMoverMovementSummary_t::nStopNodeIndex");
     }
 
+    /// Writes `stop_node_index` with network notification, returning access errors to the caller.
     pub fn try_set_stop_node_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_STOP_NODE_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `FuncMoverMovementSummary_t::nMovementMode`.
+    /// Accesses engine field `FuncMoverMovementSummary_t::nMovementMode` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_movement_mode` to handle errors.
     #[track_caller]
     pub fn movement_mode(&self) -> i32 {
         crate::schema::expect_access(self.try_movement_mode(), "FuncMoverMovementSummary_t::nMovementMode")
     }
 
+    /// Reads `movement_mode`, returning an error for an invalid object or incompatible schema.
     pub fn try_movement_mode(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MOVEMENT_MODE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `movement_mode` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_movement_mode` to handle errors.
     #[track_caller]
     pub fn set_movement_mode(&self, value: i32) {
         crate::schema::expect_access(self.try_set_movement_mode(value), "FuncMoverMovementSummary_t::nMovementMode");
     }
 
+    /// Writes `movement_mode` with network notification, returning access errors to the caller.
     pub fn try_set_movement_mode(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MOVEMENT_MODE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `FuncMoverMovementSummary_t::nFlags`.
+    /// Accesses engine field `FuncMoverMovementSummary_t::nFlags` (`FuncMoverMovementSummaryFlags_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_flags` to handle errors.
     #[track_caller]
     pub fn flags(&self) -> crate::schema::enums::FuncMoverMovementSummaryFlags_t {
         crate::schema::expect_access(self.try_flags(), "FuncMoverMovementSummary_t::nFlags")
     }
 
+    /// Reads `flags`, returning an error for an invalid object or incompatible schema.
     pub fn try_flags(&self) -> Result<crate::schema::enums::FuncMoverMovementSummaryFlags_t, crate::ApiError> {
         let field = &fields::N_FLAGS;
         <crate::schema::enums::FuncMoverMovementSummaryFlags_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `flags` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_flags` to handle errors.
     #[track_caller]
     pub fn set_flags(&self, value: crate::schema::enums::FuncMoverMovementSummaryFlags_t) {
         crate::schema::expect_access(self.try_set_flags(value), "FuncMoverMovementSummary_t::nFlags");
     }
 
+    /// Writes `flags` with network notification, returning access errors to the caller.
     pub fn try_set_flags(&self, value: crate::schema::enums::FuncMoverMovementSummaryFlags_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `FuncMoverMovementSummary_t::nTick`.
+    /// Accesses engine field `FuncMoverMovementSummary_t::nTick` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_tick` to handle errors.
     #[track_caller]
     pub fn tick(&self) -> i32 {
         crate::schema::expect_access(self.try_tick(), "FuncMoverMovementSummary_t::nTick")
     }
 
+    /// Reads `tick`, returning an error for an invalid object or incompatible schema.
     pub fn try_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TICK;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `tick` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_tick` to handle errors.
     #[track_caller]
     pub fn set_tick(&self, value: i32) {
         crate::schema::expect_access(self.try_set_tick(value), "FuncMoverMovementSummary_t::nTick");
     }
 
+    /// Writes `tick` with network notification, returning access errors to the caller.
     pub fn try_set_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `FuncMoverMovementSummary_t::hPathMover`.
+    /// Accesses engine field `FuncMoverMovementSummary_t::hPathMover` (`CHandle< CPathMover >`).
     pub fn path_mover(&self) -> super::CPathMover {
         let field = &fields::H_PATH_MOVER;
         super::CPathMover::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `path_mover` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_path_mover` to handle errors.
     #[track_caller]
     pub fn set_path_mover(&self, value: i32) {
         crate::schema::expect_access(self.try_set_path_mover(value), "FuncMoverMovementSummary_t::hPathMover");
     }
 
+    /// Writes `path_mover` with network notification, returning access errors to the caller.
     pub fn try_set_path_mover(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PATH_MOVER;
         self.object().set_handle(field.class, field.field, value, true)

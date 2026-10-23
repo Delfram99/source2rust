@@ -1,19 +1,57 @@
 //! Player state, game operations and network statistics.
 //!
+//! # Controllers, pawns and identity
+//!
+//! [`CCSPlayerController`] stores a client slot and its full controller handle.
+//! It implements the shared [`Player`] trait and dereferences to the generated
+//! [controller wrapper](crate::schema::wrappers::CCSPlayerController). Network/client
+//! methods are on `Player`; schema fields and engine gameplay methods are on the wrapper.
+//!
+//! A controller is not its pawn. [`CCSPlayerController::pawn_handle`] refers to the
+//! game pawn; [`CCSPlayerController::current_pawn`] may instead return an observer
+//! pawn. Either can be absent during a connection or transition. Cloning a wrapper
+//! does not keep the player connected, and saved slots can be reused by another client.
+//!
+//! # Inspect a player
+//!
 //! ```no_run
 //! use source2rust_cs2::{CCSPlayerController, players::{NetworkFlow, Player}};
 //!
 //! fn inspect(player: &CCSPlayerController) {
 //!     let latency_ms = player.avg_latency() * 1000.0;
 //!     let loss = player.avg_loss(NetworkFlow::Incoming);
-//!     player.switch_team(3);
-//!     player.respawn();
+//!     source2rust_cs2::info!("Latency: {latency_ms} ms, incoming packet loss: {loss}");
+//!     if let Some(pawn) = player.pawn_handle().and_then(|handle| handle.get()) {
+//!         source2rust_cs2::info!("Health: {}", pawn.health());
+//!     }
+//! }
+//! ```
+//!
+//! # Change gameplay state
+//!
+//! ```no_run
+//! use source2rust_cs2::prelude::*;
+//!
+//! fn give_weapon(player: &CCSPlayerController) {
+//!     if player.pawn_handle().and_then(|handle| handle.get()).is_none() {
+//!         return;
+//!     }
 //!     let weapon = player.give_named_item("weapon_ak47");
 //!     if let Some(weapon) = weapon.and_then(|entity| entity.cast()) {
 //!         player.select_weapon(&weapon);
 //!     }
 //! }
 //! ```
+//!
+//! Team changes, respawn and inventory methods invoke engine operations; they are
+//! not equivalent to writing a schema field. See the method's documentation before
+//! choosing `change_team` versus `switch_team`.
+//!
+//! # Voice and targeting
+//!
+//! [`VoiceFlags`] and [`ListenOverride`] document directional voice routing and its
+//! precedence rules. Command player selection, ambiguity and immunity are documented
+//! in [`crate::commands::targeting`]. All engine access belongs on the game thread.
 
 use crate::expect_api;
 use crate::schema::{
@@ -35,6 +73,7 @@ pub fn iter() -> impl Iterator<Item = CCSPlayerController> {
         .filter_map(CCSPlayerController::from_slot)
 }
 
+/// CS2 player facade preserving slot and full controller identity, with typed schema access.
 #[derive(Clone, PartialEq, Eq, Hash)]
 pub struct CCSPlayerController {
     slot: i32,
@@ -43,6 +82,7 @@ pub struct CCSPlayerController {
 }
 
 impl CCSPlayerController {
+    /// Resolves the current controller for a zero-based client slot.
     pub fn from_slot(slot: i32) -> Option<Self> {
         let handle = source2rust_host::players::get_controller_handle(slot).ok()??;
         Some(Self {
@@ -52,14 +92,17 @@ impl CCSPlayerController {
         })
     }
 
+    /// Returns the saved client slot; slots can be reused after disconnect.
     pub fn slot(&self) -> i32 {
         self.slot
     }
 
+    /// Returns the full controller handle, including its serial number.
     pub fn handle(&self) -> i32 {
         self.handle
     }
 
+    /// Whether the current slot still resolves to this controller identity.
     pub fn is_valid(&self) -> bool {
         self.checked_slot().is_ok()
     }
@@ -92,6 +135,7 @@ impl crate::schema::wrappers::CCSPlayerController {
         expect_api(host::respawn(self.schema()), "CCSPlayerController::respawn");
     }
 
+    /// Invokes the engine suicide operation with its explode and force options.
     #[track_caller]
     pub fn commit_suicide(&self, explode: bool, force: bool) {
         expect_api(
@@ -128,6 +172,7 @@ impl crate::schema::wrappers::CCSPlayerController {
             .map(|handle| CBaseEntity::new(source2rust_host::schema::SchemaObject::from_entity(handle)))
     }
 
+    /// Sets pawn view angles in degrees (pitch, yaw, roll).
     #[track_caller]
     pub fn snap_view_angles(&self, angles: &QAngle) {
         self.pawn().snap_view_angles(angles);
@@ -139,6 +184,7 @@ impl crate::schema::wrappers::CCSPlayerController {
         expect_api(host::equip_weapon(self.schema(), weapon.schema()), "player::equip_weapon");
     }
 
+    /// Requests the engine to drop this weapon from the player.
     #[track_caller]
     pub fn drop_weapon(&self, weapon: &CBasePlayerWeapon) {
         expect_api(
@@ -156,6 +202,7 @@ impl crate::schema::wrappers::CCSPlayerController {
         );
     }
 
+    /// Asks the engine whether the player may use this weapon.
     #[track_caller]
     pub fn can_use_weapon(&self, weapon: &CBasePlayerWeapon) -> bool {
         expect_api(
@@ -164,6 +211,7 @@ impl crate::schema::wrappers::CCSPlayerController {
         )
     }
 
+    /// Requests selection of this weapon through the player's weapon services.
     #[track_caller]
     pub fn select_weapon(&self, weapon: &CBasePlayerWeapon) {
         expect_api(
@@ -181,11 +229,13 @@ impl crate::schema::wrappers::CCSPlayerController {
         )
     }
 
+    /// Gives an item by engine name and returns its entity if creation succeeds.
     #[track_caller]
     pub fn give_named_item(&self, name: &str) -> Option<CBaseEntity> {
         expect_api(host::give_named_item(self.schema(), name), "CCSPlayerController::give_named_item").and_then(CBaseEntity::from_handle)
     }
 
+    /// Removes carried items through item services; `remove_suit` also requests suit removal.
     #[track_caller]
     pub fn remove_all_items(&self, remove_suit: bool) {
         expect_api(
@@ -196,6 +246,7 @@ impl crate::schema::wrappers::CCSPlayerController {
 }
 
 impl CBasePlayerPawn {
+    /// Sets pawn view angles in degrees (pitch, yaw, roll).
     #[track_caller]
     pub fn snap_view_angles(&self, angles: &QAngle) {
         expect_api(
@@ -227,11 +278,13 @@ impl Player for CCSPlayerController {
 }
 
 impl CCSPlayerController {
+    /// Returns the player-pawn handle when available; this may differ from the current observer pawn.
     #[track_caller]
     pub fn pawn_handle(&self) -> Option<crate::schema::EntityHandle<crate::schema::wrappers::CCSPlayerPawn>> {
         expect_api(self.checked_slot().and_then(host::get_pawn_handle), "player::pawn_handle").map(crate::schema::EntityHandle::new)
     }
 
+    /// Returns the current pawn handle, including an observer pawn where applicable.
     #[track_caller]
     pub fn current_pawn_handle(&self) -> Option<crate::schema::EntityHandle<CBasePlayerPawn>> {
         expect_api(
@@ -241,6 +294,7 @@ impl CCSPlayerController {
         .map(crate::schema::EntityHandle::new)
     }
 
+    /// Resolves the currently controlled pawn, including observer pawns, if available.
     pub fn current_pawn(&self) -> Option<CBasePlayerPawn> {
         self.current_pawn_handle().and_then(|handle| handle.get())
     }

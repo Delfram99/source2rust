@@ -2,6 +2,36 @@
 use super::super::classes::CEnvInstructorVRHint as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CEnvInstructorVRHint`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPointEntity`](crate::schema::wrappers::CPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CEnvInstructorVRHint)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iszName` | `CUtlSymbolLarge` | [`name()`](Self::name) → `String` | [`set_name()`](Self::set_name) |
+/// | `m_iszHintTargetEntity` | `CUtlSymbolLarge` | [`hint_target_entity()`](Self::hint_target_entity) → `String` | [`set_hint_target_entity()`](Self::set_hint_target_entity) |
+/// | `m_iTimeout` | `int32` | [`timeout()`](Self::timeout) → `i32` | [`set_timeout()`](Self::set_timeout) |
+/// | `m_iszCaption` | `CUtlSymbolLarge` | [`caption()`](Self::caption) → `String` | [`set_caption()`](Self::set_caption) |
+/// | `m_iszStartSound` | `CUtlSymbolLarge` | [`start_sound()`](Self::start_sound) → `String` | [`set_start_sound()`](Self::set_start_sound) |
+/// | `m_iLayoutFileType` | `int32` | [`layout_file_type()`](Self::layout_file_type) → `i32` | [`set_layout_file_type()`](Self::set_layout_file_type) |
+/// | `m_iszCustomLayoutFile` | `CUtlSymbolLarge` | [`custom_layout_file()`](Self::custom_layout_file) → `String` | [`set_custom_layout_file()`](Self::set_custom_layout_file) |
+/// | `m_iAttachType` | `int32` | [`attach_type()`](Self::attach_type) → `i32` | [`set_attach_type()`](Self::set_attach_type) |
+/// | `m_flHeightOffset` | `float32` | [`height_offset()`](Self::height_offset) → `f32` | [`set_height_offset()`](Self::set_height_offset) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CEnvInstructorVRHint(pub(crate) super::CPointEntity);
 
@@ -15,212 +45,280 @@ impl CEnvInstructorVRHint {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CEnvInstructorVRHint")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CEnvInstructorVRHint::m_iszName`.
+    /// Accesses engine field `CEnvInstructorVRHint::m_iszName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_name` to handle errors.
     #[track_caller]
     pub fn name(&self) -> String {
         crate::schema::expect_access(self.try_name(), "CEnvInstructorVRHint::m_iszName")
     }
 
+    /// Reads `name`, returning an error for an invalid object or incompatible schema.
     pub fn try_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_name` to handle errors.
     #[track_caller]
     pub fn set_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_name(value), "CEnvInstructorVRHint::m_iszName");
     }
 
+    /// Writes `name` with network notification, returning access errors to the caller.
     pub fn try_set_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEnvInstructorVRHint::m_iszHintTargetEntity`.
+    /// Accesses engine field `CEnvInstructorVRHint::m_iszHintTargetEntity` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hint_target_entity` to handle errors.
     #[track_caller]
     pub fn hint_target_entity(&self) -> String {
         crate::schema::expect_access(self.try_hint_target_entity(), "CEnvInstructorVRHint::m_iszHintTargetEntity")
     }
 
+    /// Reads `hint_target_entity`, returning an error for an invalid object or incompatible schema.
     pub fn try_hint_target_entity(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_HINT_TARGET_ENTITY;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `hint_target_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hint_target_entity` to handle errors.
     #[track_caller]
     pub fn set_hint_target_entity(&self, value: &str) {
         crate::schema::expect_access(self.try_set_hint_target_entity(value), "CEnvInstructorVRHint::m_iszHintTargetEntity");
     }
 
+    /// Writes `hint_target_entity` with network notification, returning access errors to the caller.
     pub fn try_set_hint_target_entity(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_HINT_TARGET_ENTITY;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEnvInstructorVRHint::m_iTimeout`.
+    /// Accesses engine field `CEnvInstructorVRHint::m_iTimeout` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_timeout` to handle errors.
     #[track_caller]
     pub fn timeout(&self) -> i32 {
         crate::schema::expect_access(self.try_timeout(), "CEnvInstructorVRHint::m_iTimeout")
     }
 
+    /// Reads `timeout`, returning an error for an invalid object or incompatible schema.
     pub fn try_timeout(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_TIMEOUT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `timeout` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_timeout` to handle errors.
     #[track_caller]
     pub fn set_timeout(&self, value: i32) {
         crate::schema::expect_access(self.try_set_timeout(value), "CEnvInstructorVRHint::m_iTimeout");
     }
 
+    /// Writes `timeout` with network notification, returning access errors to the caller.
     pub fn try_set_timeout(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_TIMEOUT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvInstructorVRHint::m_iszCaption`.
+    /// Accesses engine field `CEnvInstructorVRHint::m_iszCaption` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_caption` to handle errors.
     #[track_caller]
     pub fn caption(&self) -> String {
         crate::schema::expect_access(self.try_caption(), "CEnvInstructorVRHint::m_iszCaption")
     }
 
+    /// Reads `caption`, returning an error for an invalid object or incompatible schema.
     pub fn try_caption(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_CAPTION;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `caption` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_caption` to handle errors.
     #[track_caller]
     pub fn set_caption(&self, value: &str) {
         crate::schema::expect_access(self.try_set_caption(value), "CEnvInstructorVRHint::m_iszCaption");
     }
 
+    /// Writes `caption` with network notification, returning access errors to the caller.
     pub fn try_set_caption(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_CAPTION;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEnvInstructorVRHint::m_iszStartSound`.
+    /// Accesses engine field `CEnvInstructorVRHint::m_iszStartSound` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_sound` to handle errors.
     #[track_caller]
     pub fn start_sound(&self) -> String {
         crate::schema::expect_access(self.try_start_sound(), "CEnvInstructorVRHint::m_iszStartSound")
     }
 
+    /// Reads `start_sound`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_START_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `start_sound` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_sound` to handle errors.
     #[track_caller]
     pub fn set_start_sound(&self, value: &str) {
         crate::schema::expect_access(self.try_set_start_sound(value), "CEnvInstructorVRHint::m_iszStartSound");
     }
 
+    /// Writes `start_sound` with network notification, returning access errors to the caller.
     pub fn try_set_start_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_START_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEnvInstructorVRHint::m_iLayoutFileType`.
+    /// Accesses engine field `CEnvInstructorVRHint::m_iLayoutFileType` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_layout_file_type` to handle errors.
     #[track_caller]
     pub fn layout_file_type(&self) -> i32 {
         crate::schema::expect_access(self.try_layout_file_type(), "CEnvInstructorVRHint::m_iLayoutFileType")
     }
 
+    /// Reads `layout_file_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_layout_file_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_LAYOUT_FILE_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `layout_file_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_layout_file_type` to handle errors.
     #[track_caller]
     pub fn set_layout_file_type(&self, value: i32) {
         crate::schema::expect_access(self.try_set_layout_file_type(value), "CEnvInstructorVRHint::m_iLayoutFileType");
     }
 
+    /// Writes `layout_file_type` with network notification, returning access errors to the caller.
     pub fn try_set_layout_file_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_LAYOUT_FILE_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvInstructorVRHint::m_iszCustomLayoutFile`.
+    /// Accesses engine field `CEnvInstructorVRHint::m_iszCustomLayoutFile` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_custom_layout_file` to handle errors.
     #[track_caller]
     pub fn custom_layout_file(&self) -> String {
         crate::schema::expect_access(self.try_custom_layout_file(), "CEnvInstructorVRHint::m_iszCustomLayoutFile")
     }
 
+    /// Reads `custom_layout_file`, returning an error for an invalid object or incompatible schema.
     pub fn try_custom_layout_file(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_CUSTOM_LAYOUT_FILE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `custom_layout_file` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_custom_layout_file` to handle errors.
     #[track_caller]
     pub fn set_custom_layout_file(&self, value: &str) {
         crate::schema::expect_access(self.try_set_custom_layout_file(value), "CEnvInstructorVRHint::m_iszCustomLayoutFile");
     }
 
+    /// Writes `custom_layout_file` with network notification, returning access errors to the caller.
     pub fn try_set_custom_layout_file(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_CUSTOM_LAYOUT_FILE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEnvInstructorVRHint::m_iAttachType`.
+    /// Accesses engine field `CEnvInstructorVRHint::m_iAttachType` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_attach_type` to handle errors.
     #[track_caller]
     pub fn attach_type(&self) -> i32 {
         crate::schema::expect_access(self.try_attach_type(), "CEnvInstructorVRHint::m_iAttachType")
     }
 
+    /// Reads `attach_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_attach_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_ATTACH_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `attach_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_attach_type` to handle errors.
     #[track_caller]
     pub fn set_attach_type(&self, value: i32) {
         crate::schema::expect_access(self.try_set_attach_type(value), "CEnvInstructorVRHint::m_iAttachType");
     }
 
+    /// Writes `attach_type` with network notification, returning access errors to the caller.
     pub fn try_set_attach_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ATTACH_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvInstructorVRHint::m_flHeightOffset`.
+    /// Accesses engine field `CEnvInstructorVRHint::m_flHeightOffset` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_height_offset` to handle errors.
     #[track_caller]
     pub fn height_offset(&self) -> f32 {
         crate::schema::expect_access(self.try_height_offset(), "CEnvInstructorVRHint::m_flHeightOffset")
     }
 
+    /// Reads `height_offset`, returning an error for an invalid object or incompatible schema.
     pub fn try_height_offset(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_HEIGHT_OFFSET;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `height_offset` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_height_offset` to handle errors.
     #[track_caller]
     pub fn set_height_offset(&self, value: f32) {
         crate::schema::expect_access(self.try_set_height_offset(value), "CEnvInstructorVRHint::m_flHeightOffset");
     }
 
+    /// Writes `height_offset` with network notification, returning access errors to the caller.
     pub fn try_set_height_offset(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_HEIGHT_OFFSET;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CPointEntity` base class.
     pub fn parent(&self) -> super::CPointEntity {
         self.0.clone()
     }

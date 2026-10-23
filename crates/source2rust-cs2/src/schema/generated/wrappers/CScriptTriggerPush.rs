@@ -2,6 +2,28 @@
 use super::super::classes::CScriptTriggerPush as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CScriptTriggerPush`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CTriggerPush`](crate::schema::wrappers::CTriggerPush). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CScriptTriggerPush)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_vExtent` | `Vector` | [`extent()`](Self::extent) → `Vector` | [`set_extent()`](Self::set_extent) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CScriptTriggerPush(pub(crate) super::CTriggerPush);
 
@@ -15,44 +37,56 @@ impl CScriptTriggerPush {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CScriptTriggerPush")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CScriptTriggerPush::m_vExtent`.
+    /// Accesses engine field `CScriptTriggerPush::m_vExtent` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_extent` to handle errors.
     #[track_caller]
     pub fn extent(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_extent(), "CScriptTriggerPush::m_vExtent")
     }
 
+    /// Reads `extent`, returning an error for an invalid object or incompatible schema.
     pub fn try_extent(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_EXTENT;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `extent` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_extent` to handle errors.
     #[track_caller]
     pub fn set_extent(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_extent(value), "CScriptTriggerPush::m_vExtent");
     }
 
+    /// Writes `extent` with network notification, returning access errors to the caller.
     pub fn try_set_extent(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_EXTENT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CTriggerPush` base class.
     pub fn parent(&self) -> super::CTriggerPush {
         self.0.clone()
     }

@@ -2,6 +2,56 @@
 use super::super::classes::CBaseDoor as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CBaseDoor`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseToggle`](crate::schema::wrappers::CBaseToggle). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CBaseDoor)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_angMoveEntitySpace` | `QAngle` | [`move_entity_space()`](Self::move_entity_space) → `QAngle` | [`set_move_entity_space()`](Self::set_move_entity_space) |
+/// | `m_vecMoveDirParentSpace` | `Vector` | [`move_dir_parent_space()`](Self::move_dir_parent_space) → `Vector` | [`set_move_dir_parent_space()`](Self::set_move_dir_parent_space) |
+/// | `m_ls` | `locksound_t` | [`ls()`](Self::ls) → `wrappers::locksound_t` | Through the returned object |
+/// | `m_bForceClosed` | `bool` | [`force_closed()`](Self::force_closed) → `bool` | [`set_force_closed()`](Self::set_force_closed) |
+/// | `m_bDoorGroup` | `bool` | [`door_group()`](Self::door_group) → `bool` | [`set_door_group()`](Self::set_door_group) |
+/// | `m_bLocked` | `bool` | [`locked()`](Self::locked) → `bool` | [`set_locked()`](Self::set_locked) |
+/// | `m_bIgnoreDebris` | `bool` | [`ignore_debris()`](Self::ignore_debris) → `bool` | [`set_ignore_debris()`](Self::set_ignore_debris) |
+/// | `m_bNoNPCs` | `bool` | [`no_np_cs()`](Self::no_np_cs) → `bool` | [`set_no_np_cs()`](Self::set_no_np_cs) |
+/// | `m_eSpawnPosition` | `FuncDoorSpawnPos_t` | [`spawn_position()`](Self::spawn_position) → `enums::FuncDoorSpawnPos_t` | [`set_spawn_position()`](Self::set_spawn_position) |
+/// | `m_flBlockDamage` | `float32` | [`block_damage()`](Self::block_damage) → `f32` | [`set_block_damage()`](Self::set_block_damage) |
+/// | `m_NoiseMoving` | `CGameSoundEventName` | [`noise_moving()`](Self::noise_moving) → `String` | [`set_noise_moving()`](Self::set_noise_moving) |
+/// | `m_NoiseArrived` | `CGameSoundEventName` | [`noise_arrived()`](Self::noise_arrived) → `String` | [`set_noise_arrived()`](Self::set_noise_arrived) |
+/// | `m_NoiseMovingClosed` | `CGameSoundEventName` | [`noise_moving_closed()`](Self::noise_moving_closed) → `String` | [`set_noise_moving_closed()`](Self::set_noise_moving_closed) |
+/// | `m_NoiseArrivedClosed` | `CGameSoundEventName` | [`noise_arrived_closed()`](Self::noise_arrived_closed) → `String` | [`set_noise_arrived_closed()`](Self::set_noise_arrived_closed) |
+/// | `m_ChainTarget` | `CUtlSymbolLarge` | [`chain_target()`](Self::chain_target) → `String` | [`set_chain_target()`](Self::set_chain_target) |
+/// | `m_OnBlockedClosing` | `CEntityIOOutput` | [`on_blocked_closing()`](Self::on_blocked_closing) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnBlockedOpening` | `CEntityIOOutput` | [`on_blocked_opening()`](Self::on_blocked_opening) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnUnblockedClosing` | `CEntityIOOutput` | [`on_unblocked_closing()`](Self::on_unblocked_closing) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnUnblockedOpening` | `CEntityIOOutput` | [`on_unblocked_opening()`](Self::on_unblocked_opening) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnFullyClosed` | `CEntityIOOutput` | [`on_fully_closed()`](Self::on_fully_closed) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnFullyOpen` | `CEntityIOOutput` | [`on_fully_open()`](Self::on_fully_open) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnClose` | `CEntityIOOutput` | [`on_close()`](Self::on_close) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnOpen` | `CEntityIOOutput` | [`on_open()`](Self::on_open) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnLockedUse` | `CEntityIOOutput` | [`on_locked_use()`](Self::on_locked_use) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_bLoopMoveSound` | `bool` | [`loop_move_sound()`](Self::loop_move_sound) → `bool` | [`set_loop_move_sound()`](Self::set_loop_move_sound) |
+/// | `m_bCreateNavObstacle` | `bool` | [`create_nav_obstacle()`](Self::create_nav_obstacle) → `bool` | [`set_create_nav_obstacle()`](Self::set_create_nav_obstacle) |
+/// | `m_flSpeed` | `float32` | [`speed()`](Self::speed) → `f32` | [`set_speed()`](Self::set_speed) |
+/// | `m_isChaining` | `bool` | [`is_chaining()`](Self::is_chaining) → `bool` | [`set_is_chaining()`](Self::set_is_chaining) |
+/// | `m_bIsUsable` | `bool` | [`is_usable()`](Self::is_usable) → `bool` | [`set_is_usable()`](Self::set_is_usable) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CBaseDoor(pub(crate) super::CBaseToggle);
 
@@ -15,482 +65,620 @@ impl CBaseDoor {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CBaseDoor")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CBaseDoor::m_angMoveEntitySpace`.
+    /// Accesses engine field `CBaseDoor::m_angMoveEntitySpace` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_move_entity_space` to handle errors.
     #[track_caller]
     pub fn move_entity_space(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_move_entity_space(), "CBaseDoor::m_angMoveEntitySpace")
     }
 
+    /// Reads `move_entity_space`, returning an error for an invalid object or incompatible schema.
     pub fn try_move_entity_space(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANG_MOVE_ENTITY_SPACE;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `move_entity_space` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_move_entity_space` to handle errors.
     #[track_caller]
     pub fn set_move_entity_space(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_move_entity_space(value), "CBaseDoor::m_angMoveEntitySpace");
     }
 
+    /// Writes `move_entity_space` with network notification, returning access errors to the caller.
     pub fn try_set_move_entity_space(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANG_MOVE_ENTITY_SPACE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseDoor::m_vecMoveDirParentSpace`.
+    /// Accesses engine field `CBaseDoor::m_vecMoveDirParentSpace` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_move_dir_parent_space` to handle errors.
     #[track_caller]
     pub fn move_dir_parent_space(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_move_dir_parent_space(), "CBaseDoor::m_vecMoveDirParentSpace")
     }
 
+    /// Reads `move_dir_parent_space`, returning an error for an invalid object or incompatible schema.
     pub fn try_move_dir_parent_space(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_MOVE_DIR_PARENT_SPACE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `move_dir_parent_space` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_move_dir_parent_space` to handle errors.
     #[track_caller]
     pub fn set_move_dir_parent_space(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_move_dir_parent_space(value), "CBaseDoor::m_vecMoveDirParentSpace");
     }
 
+    /// Writes `move_dir_parent_space` with network notification, returning access errors to the caller.
     pub fn try_set_move_dir_parent_space(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_MOVE_DIR_PARENT_SPACE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseDoor::m_ls`.
+    /// Accesses engine field `CBaseDoor::m_ls` (`locksound_t`).
     pub fn ls(&self) -> super::locksound_t {
         let field = &fields::LS;
         super::locksound_t::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseDoor::m_bForceClosed`.
+    /// Accesses engine field `CBaseDoor::m_bForceClosed` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force_closed` to handle errors.
     #[track_caller]
     pub fn force_closed(&self) -> bool {
         crate::schema::expect_access(self.try_force_closed(), "CBaseDoor::m_bForceClosed")
     }
 
+    /// Reads `force_closed`, returning an error for an invalid object or incompatible schema.
     pub fn try_force_closed(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FORCE_CLOSED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `force_closed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force_closed` to handle errors.
     #[track_caller]
     pub fn set_force_closed(&self, value: bool) {
         crate::schema::expect_access(self.try_set_force_closed(value), "CBaseDoor::m_bForceClosed");
     }
 
+    /// Writes `force_closed` with network notification, returning access errors to the caller.
     pub fn try_set_force_closed(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FORCE_CLOSED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseDoor::m_bDoorGroup`.
+    /// Accesses engine field `CBaseDoor::m_bDoorGroup` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_door_group` to handle errors.
     #[track_caller]
     pub fn door_group(&self) -> bool {
         crate::schema::expect_access(self.try_door_group(), "CBaseDoor::m_bDoorGroup")
     }
 
+    /// Reads `door_group`, returning an error for an invalid object or incompatible schema.
     pub fn try_door_group(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DOOR_GROUP;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `door_group` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_door_group` to handle errors.
     #[track_caller]
     pub fn set_door_group(&self, value: bool) {
         crate::schema::expect_access(self.try_set_door_group(value), "CBaseDoor::m_bDoorGroup");
     }
 
+    /// Writes `door_group` with network notification, returning access errors to the caller.
     pub fn try_set_door_group(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DOOR_GROUP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseDoor::m_bLocked`.
+    /// Accesses engine field `CBaseDoor::m_bLocked` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_locked` to handle errors.
     #[track_caller]
     pub fn locked(&self) -> bool {
         crate::schema::expect_access(self.try_locked(), "CBaseDoor::m_bLocked")
     }
 
+    /// Reads `locked`, returning an error for an invalid object or incompatible schema.
     pub fn try_locked(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LOCKED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `locked` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_locked` to handle errors.
     #[track_caller]
     pub fn set_locked(&self, value: bool) {
         crate::schema::expect_access(self.try_set_locked(value), "CBaseDoor::m_bLocked");
     }
 
+    /// Writes `locked` with network notification, returning access errors to the caller.
     pub fn try_set_locked(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LOCKED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseDoor::m_bIgnoreDebris`.
+    /// Accesses engine field `CBaseDoor::m_bIgnoreDebris` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ignore_debris` to handle errors.
     #[track_caller]
     pub fn ignore_debris(&self) -> bool {
         crate::schema::expect_access(self.try_ignore_debris(), "CBaseDoor::m_bIgnoreDebris")
     }
 
+    /// Reads `ignore_debris`, returning an error for an invalid object or incompatible schema.
     pub fn try_ignore_debris(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IGNORE_DEBRIS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `ignore_debris` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ignore_debris` to handle errors.
     #[track_caller]
     pub fn set_ignore_debris(&self, value: bool) {
         crate::schema::expect_access(self.try_set_ignore_debris(value), "CBaseDoor::m_bIgnoreDebris");
     }
 
+    /// Writes `ignore_debris` with network notification, returning access errors to the caller.
     pub fn try_set_ignore_debris(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IGNORE_DEBRIS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseDoor::m_bNoNPCs`.
+    /// Accesses engine field `CBaseDoor::m_bNoNPCs` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_no_np_cs` to handle errors.
     #[track_caller]
     pub fn no_np_cs(&self) -> bool {
         crate::schema::expect_access(self.try_no_np_cs(), "CBaseDoor::m_bNoNPCs")
     }
 
+    /// Reads `no_np_cs`, returning an error for an invalid object or incompatible schema.
     pub fn try_no_np_cs(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NO_NP_CS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `no_np_cs` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_no_np_cs` to handle errors.
     #[track_caller]
     pub fn set_no_np_cs(&self, value: bool) {
         crate::schema::expect_access(self.try_set_no_np_cs(value), "CBaseDoor::m_bNoNPCs");
     }
 
+    /// Writes `no_np_cs` with network notification, returning access errors to the caller.
     pub fn try_set_no_np_cs(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NO_NP_CS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseDoor::m_eSpawnPosition`.
+    /// Accesses engine field `CBaseDoor::m_eSpawnPosition` (`FuncDoorSpawnPos_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spawn_position` to handle errors.
     #[track_caller]
     pub fn spawn_position(&self) -> crate::schema::enums::FuncDoorSpawnPos_t {
         crate::schema::expect_access(self.try_spawn_position(), "CBaseDoor::m_eSpawnPosition")
     }
 
+    /// Reads `spawn_position`, returning an error for an invalid object or incompatible schema.
     pub fn try_spawn_position(&self) -> Result<crate::schema::enums::FuncDoorSpawnPos_t, crate::ApiError> {
         let field = &fields::E_SPAWN_POSITION;
         <crate::schema::enums::FuncDoorSpawnPos_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `spawn_position` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spawn_position` to handle errors.
     #[track_caller]
     pub fn set_spawn_position(&self, value: crate::schema::enums::FuncDoorSpawnPos_t) {
         crate::schema::expect_access(self.try_set_spawn_position(value), "CBaseDoor::m_eSpawnPosition");
     }
 
+    /// Writes `spawn_position` with network notification, returning access errors to the caller.
     pub fn try_set_spawn_position(&self, value: crate::schema::enums::FuncDoorSpawnPos_t) -> Result<(), crate::ApiError> {
         let field = &fields::E_SPAWN_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseDoor::m_flBlockDamage`.
+    /// Accesses engine field `CBaseDoor::m_flBlockDamage` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_block_damage` to handle errors.
     #[track_caller]
     pub fn block_damage(&self) -> f32 {
         crate::schema::expect_access(self.try_block_damage(), "CBaseDoor::m_flBlockDamage")
     }
 
+    /// Reads `block_damage`, returning an error for an invalid object or incompatible schema.
     pub fn try_block_damage(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BLOCK_DAMAGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `block_damage` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_block_damage` to handle errors.
     #[track_caller]
     pub fn set_block_damage(&self, value: f32) {
         crate::schema::expect_access(self.try_set_block_damage(value), "CBaseDoor::m_flBlockDamage");
     }
 
+    /// Writes `block_damage` with network notification, returning access errors to the caller.
     pub fn try_set_block_damage(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BLOCK_DAMAGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseDoor::m_NoiseMoving`.
+    /// Accesses engine field `CBaseDoor::m_NoiseMoving` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_noise_moving` to handle errors.
     #[track_caller]
     pub fn noise_moving(&self) -> String {
         crate::schema::expect_access(self.try_noise_moving(), "CBaseDoor::m_NoiseMoving")
     }
 
+    /// Reads `noise_moving`, returning an error for an invalid object or incompatible schema.
     pub fn try_noise_moving(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NOISE_MOVING;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `noise_moving` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_noise_moving` to handle errors.
     #[track_caller]
     pub fn set_noise_moving(&self, value: &str) {
         crate::schema::expect_access(self.try_set_noise_moving(value), "CBaseDoor::m_NoiseMoving");
     }
 
+    /// Writes `noise_moving` with network notification, returning access errors to the caller.
     pub fn try_set_noise_moving(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NOISE_MOVING;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBaseDoor::m_NoiseArrived`.
+    /// Accesses engine field `CBaseDoor::m_NoiseArrived` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_noise_arrived` to handle errors.
     #[track_caller]
     pub fn noise_arrived(&self) -> String {
         crate::schema::expect_access(self.try_noise_arrived(), "CBaseDoor::m_NoiseArrived")
     }
 
+    /// Reads `noise_arrived`, returning an error for an invalid object or incompatible schema.
     pub fn try_noise_arrived(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NOISE_ARRIVED;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `noise_arrived` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_noise_arrived` to handle errors.
     #[track_caller]
     pub fn set_noise_arrived(&self, value: &str) {
         crate::schema::expect_access(self.try_set_noise_arrived(value), "CBaseDoor::m_NoiseArrived");
     }
 
+    /// Writes `noise_arrived` with network notification, returning access errors to the caller.
     pub fn try_set_noise_arrived(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NOISE_ARRIVED;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBaseDoor::m_NoiseMovingClosed`.
+    /// Accesses engine field `CBaseDoor::m_NoiseMovingClosed` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_noise_moving_closed` to handle errors.
     #[track_caller]
     pub fn noise_moving_closed(&self) -> String {
         crate::schema::expect_access(self.try_noise_moving_closed(), "CBaseDoor::m_NoiseMovingClosed")
     }
 
+    /// Reads `noise_moving_closed`, returning an error for an invalid object or incompatible schema.
     pub fn try_noise_moving_closed(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NOISE_MOVING_CLOSED;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `noise_moving_closed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_noise_moving_closed` to handle errors.
     #[track_caller]
     pub fn set_noise_moving_closed(&self, value: &str) {
         crate::schema::expect_access(self.try_set_noise_moving_closed(value), "CBaseDoor::m_NoiseMovingClosed");
     }
 
+    /// Writes `noise_moving_closed` with network notification, returning access errors to the caller.
     pub fn try_set_noise_moving_closed(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NOISE_MOVING_CLOSED;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBaseDoor::m_NoiseArrivedClosed`.
+    /// Accesses engine field `CBaseDoor::m_NoiseArrivedClosed` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_noise_arrived_closed` to handle errors.
     #[track_caller]
     pub fn noise_arrived_closed(&self) -> String {
         crate::schema::expect_access(self.try_noise_arrived_closed(), "CBaseDoor::m_NoiseArrivedClosed")
     }
 
+    /// Reads `noise_arrived_closed`, returning an error for an invalid object or incompatible schema.
     pub fn try_noise_arrived_closed(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NOISE_ARRIVED_CLOSED;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `noise_arrived_closed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_noise_arrived_closed` to handle errors.
     #[track_caller]
     pub fn set_noise_arrived_closed(&self, value: &str) {
         crate::schema::expect_access(self.try_set_noise_arrived_closed(value), "CBaseDoor::m_NoiseArrivedClosed");
     }
 
+    /// Writes `noise_arrived_closed` with network notification, returning access errors to the caller.
     pub fn try_set_noise_arrived_closed(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NOISE_ARRIVED_CLOSED;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBaseDoor::m_ChainTarget`.
+    /// Accesses engine field `CBaseDoor::m_ChainTarget` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_chain_target` to handle errors.
     #[track_caller]
     pub fn chain_target(&self) -> String {
         crate::schema::expect_access(self.try_chain_target(), "CBaseDoor::m_ChainTarget")
     }
 
+    /// Reads `chain_target`, returning an error for an invalid object or incompatible schema.
     pub fn try_chain_target(&self) -> Result<String, crate::ApiError> {
         let field = &fields::CHAIN_TARGET;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `chain_target` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_chain_target` to handle errors.
     #[track_caller]
     pub fn set_chain_target(&self, value: &str) {
         crate::schema::expect_access(self.try_set_chain_target(value), "CBaseDoor::m_ChainTarget");
     }
 
+    /// Writes `chain_target` with network notification, returning access errors to the caller.
     pub fn try_set_chain_target(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::CHAIN_TARGET;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBaseDoor::m_OnBlockedClosing`.
+    /// Accesses engine field `CBaseDoor::m_OnBlockedClosing` (`CEntityIOOutput`).
     pub fn on_blocked_closing(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_BLOCKED_CLOSING;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseDoor::m_OnBlockedOpening`.
+    /// Accesses engine field `CBaseDoor::m_OnBlockedOpening` (`CEntityIOOutput`).
     pub fn on_blocked_opening(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_BLOCKED_OPENING;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseDoor::m_OnUnblockedClosing`.
+    /// Accesses engine field `CBaseDoor::m_OnUnblockedClosing` (`CEntityIOOutput`).
     pub fn on_unblocked_closing(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_UNBLOCKED_CLOSING;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseDoor::m_OnUnblockedOpening`.
+    /// Accesses engine field `CBaseDoor::m_OnUnblockedOpening` (`CEntityIOOutput`).
     pub fn on_unblocked_opening(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_UNBLOCKED_OPENING;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseDoor::m_OnFullyClosed`.
+    /// Accesses engine field `CBaseDoor::m_OnFullyClosed` (`CEntityIOOutput`).
     pub fn on_fully_closed(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_FULLY_CLOSED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseDoor::m_OnFullyOpen`.
+    /// Accesses engine field `CBaseDoor::m_OnFullyOpen` (`CEntityIOOutput`).
     pub fn on_fully_open(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_FULLY_OPEN;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseDoor::m_OnClose`.
+    /// Accesses engine field `CBaseDoor::m_OnClose` (`CEntityIOOutput`).
     pub fn on_close(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_CLOSE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseDoor::m_OnOpen`.
+    /// Accesses engine field `CBaseDoor::m_OnOpen` (`CEntityIOOutput`).
     pub fn on_open(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_OPEN;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseDoor::m_OnLockedUse`.
+    /// Accesses engine field `CBaseDoor::m_OnLockedUse` (`CEntityIOOutput`).
     pub fn on_locked_use(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_LOCKED_USE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseDoor::m_bLoopMoveSound`.
+    /// Accesses engine field `CBaseDoor::m_bLoopMoveSound` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_loop_move_sound` to handle errors.
     #[track_caller]
     pub fn loop_move_sound(&self) -> bool {
         crate::schema::expect_access(self.try_loop_move_sound(), "CBaseDoor::m_bLoopMoveSound")
     }
 
+    /// Reads `loop_move_sound`, returning an error for an invalid object or incompatible schema.
     pub fn try_loop_move_sound(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LOOP_MOVE_SOUND;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `loop_move_sound` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_loop_move_sound` to handle errors.
     #[track_caller]
     pub fn set_loop_move_sound(&self, value: bool) {
         crate::schema::expect_access(self.try_set_loop_move_sound(value), "CBaseDoor::m_bLoopMoveSound");
     }
 
+    /// Writes `loop_move_sound` with network notification, returning access errors to the caller.
     pub fn try_set_loop_move_sound(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LOOP_MOVE_SOUND;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseDoor::m_bCreateNavObstacle`.
+    /// Accesses engine field `CBaseDoor::m_bCreateNavObstacle` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_create_nav_obstacle` to handle errors.
     #[track_caller]
     pub fn create_nav_obstacle(&self) -> bool {
         crate::schema::expect_access(self.try_create_nav_obstacle(), "CBaseDoor::m_bCreateNavObstacle")
     }
 
+    /// Reads `create_nav_obstacle`, returning an error for an invalid object or incompatible schema.
     pub fn try_create_nav_obstacle(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CREATE_NAV_OBSTACLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `create_nav_obstacle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_create_nav_obstacle` to handle errors.
     #[track_caller]
     pub fn set_create_nav_obstacle(&self, value: bool) {
         crate::schema::expect_access(self.try_set_create_nav_obstacle(value), "CBaseDoor::m_bCreateNavObstacle");
     }
 
+    /// Writes `create_nav_obstacle` with network notification, returning access errors to the caller.
     pub fn try_set_create_nav_obstacle(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CREATE_NAV_OBSTACLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseDoor::m_flSpeed`.
+    /// Accesses engine field `CBaseDoor::m_flSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_speed` to handle errors.
     #[track_caller]
     pub fn speed(&self) -> f32 {
         crate::schema::expect_access(self.try_speed(), "CBaseDoor::m_flSpeed")
     }
 
+    /// Reads `speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_speed` to handle errors.
     #[track_caller]
     pub fn set_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_speed(value), "CBaseDoor::m_flSpeed");
     }
 
+    /// Writes `speed` with network notification, returning access errors to the caller.
     pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseDoor::m_isChaining`.
+    /// Accesses engine field `CBaseDoor::m_isChaining` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_chaining` to handle errors.
     #[track_caller]
     pub fn is_chaining(&self) -> bool {
         crate::schema::expect_access(self.try_is_chaining(), "CBaseDoor::m_isChaining")
     }
 
+    /// Reads `is_chaining`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_chaining(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_CHAINING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_chaining` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_chaining` to handle errors.
     #[track_caller]
     pub fn set_is_chaining(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_chaining(value), "CBaseDoor::m_isChaining");
     }
 
+    /// Writes `is_chaining` with network notification, returning access errors to the caller.
     pub fn try_set_is_chaining(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_CHAINING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseDoor::m_bIsUsable`.
+    /// Accesses engine field `CBaseDoor::m_bIsUsable` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_usable` to handle errors.
     #[track_caller]
     pub fn is_usable(&self) -> bool {
         crate::schema::expect_access(self.try_is_usable(), "CBaseDoor::m_bIsUsable")
     }
 
+    /// Reads `is_usable`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_usable(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_USABLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_usable` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_usable` to handle errors.
     #[track_caller]
     pub fn set_is_usable(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_usable(value), "CBaseDoor::m_bIsUsable");
     }
 
+    /// Writes `is_usable` with network notification, returning access errors to the caller.
     pub fn try_set_is_usable(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_USABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseToggle` base class.
     pub fn parent(&self) -> super::CBaseToggle {
         self.0.clone()
     }

@@ -2,6 +2,40 @@
 use super::super::classes::CInfoSpawnGroupLoadUnload as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CInfoSpawnGroupLoadUnload`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CInfoSpawnGroupLoadUnload)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_OnSpawnGroupLoadStarted` | `CEntityIOOutput` | [`on_spawn_group_load_started()`](Self::on_spawn_group_load_started) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnSpawnGroupLoadFinished` | `CEntityIOOutput` | [`on_spawn_group_load_finished()`](Self::on_spawn_group_load_finished) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnSpawnGroupUnloadStarted` | `CEntityIOOutput` | [`on_spawn_group_unload_started()`](Self::on_spawn_group_unload_started) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnSpawnGroupUnloadFinished` | `CEntityIOOutput` | [`on_spawn_group_unload_finished()`](Self::on_spawn_group_unload_finished) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_iszSpawnGroupName` | `CUtlSymbolLarge` | [`spawn_group_name()`](Self::spawn_group_name) → `String` | [`set_spawn_group_name()`](Self::set_spawn_group_name) |
+/// | `m_iszSpawnGroupFilterName` | `CUtlSymbolLarge` | [`spawn_group_filter_name()`](Self::spawn_group_filter_name) → `String` | [`set_spawn_group_filter_name()`](Self::set_spawn_group_filter_name) |
+/// | `m_iszLandmarkName` | `CUtlSymbolLarge` | [`landmark_name()`](Self::landmark_name) → `String` | [`set_landmark_name()`](Self::set_landmark_name) |
+/// | `m_sFixedSpawnGroupName` | `CUtlString` | [`s_fixed_spawn_group_name()`](Self::s_fixed_spawn_group_name) → `String` | [`set_s_fixed_spawn_group_name()`](Self::set_s_fixed_spawn_group_name) |
+/// | `m_flTimeoutInterval` | `float32` | [`timeout_interval()`](Self::timeout_interval) → `f32` | [`set_timeout_interval()`](Self::set_timeout_interval) |
+/// | `m_bAutoActivate` | `bool` | [`auto_activate()`](Self::auto_activate) → `bool` | [`set_auto_activate()`](Self::set_auto_activate) |
+/// | `m_bUnloadingStarted` | `bool` | [`unloading_started()`](Self::unloading_started) → `bool` | [`set_unloading_started()`](Self::set_unloading_started) |
+/// | `m_bQueueActiveSpawnGroupChange` | `bool` | [`queue_active_spawn_group_change()`](Self::queue_active_spawn_group_change) → `bool` | [`set_queue_active_spawn_group_change()`](Self::set_queue_active_spawn_group_change) |
+/// | `m_bQueueFinishLoading` | `bool` | [`queue_finish_loading()`](Self::queue_finish_loading) → `bool` | [`set_queue_finish_loading()`](Self::set_queue_finish_loading) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CInfoSpawnGroupLoadUnload(pub(crate) super::CLogicalEntity);
 
@@ -15,236 +49,304 @@ impl CInfoSpawnGroupLoadUnload {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CInfoSpawnGroupLoadUnload")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CInfoSpawnGroupLoadUnload::m_OnSpawnGroupLoadStarted`.
+    /// Accesses engine field `CInfoSpawnGroupLoadUnload::m_OnSpawnGroupLoadStarted` (`CEntityIOOutput`).
     pub fn on_spawn_group_load_started(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_SPAWN_GROUP_LOAD_STARTED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CInfoSpawnGroupLoadUnload::m_OnSpawnGroupLoadFinished`.
+    /// Accesses engine field `CInfoSpawnGroupLoadUnload::m_OnSpawnGroupLoadFinished` (`CEntityIOOutput`).
     pub fn on_spawn_group_load_finished(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_SPAWN_GROUP_LOAD_FINISHED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CInfoSpawnGroupLoadUnload::m_OnSpawnGroupUnloadStarted`.
+    /// Accesses engine field `CInfoSpawnGroupLoadUnload::m_OnSpawnGroupUnloadStarted` (`CEntityIOOutput`).
     pub fn on_spawn_group_unload_started(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_SPAWN_GROUP_UNLOAD_STARTED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CInfoSpawnGroupLoadUnload::m_OnSpawnGroupUnloadFinished`.
+    /// Accesses engine field `CInfoSpawnGroupLoadUnload::m_OnSpawnGroupUnloadFinished` (`CEntityIOOutput`).
     pub fn on_spawn_group_unload_finished(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_SPAWN_GROUP_UNLOAD_FINISHED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CInfoSpawnGroupLoadUnload::m_iszSpawnGroupName`.
+    /// Accesses engine field `CInfoSpawnGroupLoadUnload::m_iszSpawnGroupName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spawn_group_name` to handle errors.
     #[track_caller]
     pub fn spawn_group_name(&self) -> String {
         crate::schema::expect_access(self.try_spawn_group_name(), "CInfoSpawnGroupLoadUnload::m_iszSpawnGroupName")
     }
 
+    /// Reads `spawn_group_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_spawn_group_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SPAWN_GROUP_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `spawn_group_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spawn_group_name` to handle errors.
     #[track_caller]
     pub fn set_spawn_group_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_spawn_group_name(value), "CInfoSpawnGroupLoadUnload::m_iszSpawnGroupName");
     }
 
+    /// Writes `spawn_group_name` with network notification, returning access errors to the caller.
     pub fn try_set_spawn_group_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SPAWN_GROUP_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CInfoSpawnGroupLoadUnload::m_iszSpawnGroupFilterName`.
+    /// Accesses engine field `CInfoSpawnGroupLoadUnload::m_iszSpawnGroupFilterName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spawn_group_filter_name` to handle errors.
     #[track_caller]
     pub fn spawn_group_filter_name(&self) -> String {
         crate::schema::expect_access(self.try_spawn_group_filter_name(), "CInfoSpawnGroupLoadUnload::m_iszSpawnGroupFilterName")
     }
 
+    /// Reads `spawn_group_filter_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_spawn_group_filter_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SPAWN_GROUP_FILTER_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `spawn_group_filter_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spawn_group_filter_name` to handle errors.
     #[track_caller]
     pub fn set_spawn_group_filter_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_spawn_group_filter_name(value), "CInfoSpawnGroupLoadUnload::m_iszSpawnGroupFilterName");
     }
 
+    /// Writes `spawn_group_filter_name` with network notification, returning access errors to the caller.
     pub fn try_set_spawn_group_filter_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SPAWN_GROUP_FILTER_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CInfoSpawnGroupLoadUnload::m_iszLandmarkName`.
+    /// Accesses engine field `CInfoSpawnGroupLoadUnload::m_iszLandmarkName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_landmark_name` to handle errors.
     #[track_caller]
     pub fn landmark_name(&self) -> String {
         crate::schema::expect_access(self.try_landmark_name(), "CInfoSpawnGroupLoadUnload::m_iszLandmarkName")
     }
 
+    /// Reads `landmark_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_landmark_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_LANDMARK_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `landmark_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_landmark_name` to handle errors.
     #[track_caller]
     pub fn set_landmark_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_landmark_name(value), "CInfoSpawnGroupLoadUnload::m_iszLandmarkName");
     }
 
+    /// Writes `landmark_name` with network notification, returning access errors to the caller.
     pub fn try_set_landmark_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_LANDMARK_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CInfoSpawnGroupLoadUnload::m_sFixedSpawnGroupName`.
+    /// Accesses engine field `CInfoSpawnGroupLoadUnload::m_sFixedSpawnGroupName` (`CUtlString`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_fixed_spawn_group_name` to handle errors.
     #[track_caller]
     pub fn s_fixed_spawn_group_name(&self) -> String {
         crate::schema::expect_access(self.try_s_fixed_spawn_group_name(), "CInfoSpawnGroupLoadUnload::m_sFixedSpawnGroupName")
     }
 
+    /// Reads `s_fixed_spawn_group_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_fixed_spawn_group_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_FIXED_SPAWN_GROUP_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_fixed_spawn_group_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_fixed_spawn_group_name` to handle errors.
     #[track_caller]
     pub fn set_s_fixed_spawn_group_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_fixed_spawn_group_name(value), "CInfoSpawnGroupLoadUnload::m_sFixedSpawnGroupName");
     }
 
+    /// Writes `s_fixed_spawn_group_name` with network notification, returning access errors to the caller.
     pub fn try_set_s_fixed_spawn_group_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_FIXED_SPAWN_GROUP_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CInfoSpawnGroupLoadUnload::m_flTimeoutInterval`.
+    /// Accesses engine field `CInfoSpawnGroupLoadUnload::m_flTimeoutInterval` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_timeout_interval` to handle errors.
     #[track_caller]
     pub fn timeout_interval(&self) -> f32 {
         crate::schema::expect_access(self.try_timeout_interval(), "CInfoSpawnGroupLoadUnload::m_flTimeoutInterval")
     }
 
+    /// Reads `timeout_interval`, returning an error for an invalid object or incompatible schema.
     pub fn try_timeout_interval(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TIMEOUT_INTERVAL;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `timeout_interval` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_timeout_interval` to handle errors.
     #[track_caller]
     pub fn set_timeout_interval(&self, value: f32) {
         crate::schema::expect_access(self.try_set_timeout_interval(value), "CInfoSpawnGroupLoadUnload::m_flTimeoutInterval");
     }
 
+    /// Writes `timeout_interval` with network notification, returning access errors to the caller.
     pub fn try_set_timeout_interval(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TIMEOUT_INTERVAL;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CInfoSpawnGroupLoadUnload::m_bAutoActivate`.
+    /// Accesses engine field `CInfoSpawnGroupLoadUnload::m_bAutoActivate` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_auto_activate` to handle errors.
     #[track_caller]
     pub fn auto_activate(&self) -> bool {
         crate::schema::expect_access(self.try_auto_activate(), "CInfoSpawnGroupLoadUnload::m_bAutoActivate")
     }
 
+    /// Reads `auto_activate`, returning an error for an invalid object or incompatible schema.
     pub fn try_auto_activate(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_AUTO_ACTIVATE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `auto_activate` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_auto_activate` to handle errors.
     #[track_caller]
     pub fn set_auto_activate(&self, value: bool) {
         crate::schema::expect_access(self.try_set_auto_activate(value), "CInfoSpawnGroupLoadUnload::m_bAutoActivate");
     }
 
+    /// Writes `auto_activate` with network notification, returning access errors to the caller.
     pub fn try_set_auto_activate(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_AUTO_ACTIVATE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CInfoSpawnGroupLoadUnload::m_bUnloadingStarted`.
+    /// Accesses engine field `CInfoSpawnGroupLoadUnload::m_bUnloadingStarted` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_unloading_started` to handle errors.
     #[track_caller]
     pub fn unloading_started(&self) -> bool {
         crate::schema::expect_access(self.try_unloading_started(), "CInfoSpawnGroupLoadUnload::m_bUnloadingStarted")
     }
 
+    /// Reads `unloading_started`, returning an error for an invalid object or incompatible schema.
     pub fn try_unloading_started(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_UNLOADING_STARTED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `unloading_started` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_unloading_started` to handle errors.
     #[track_caller]
     pub fn set_unloading_started(&self, value: bool) {
         crate::schema::expect_access(self.try_set_unloading_started(value), "CInfoSpawnGroupLoadUnload::m_bUnloadingStarted");
     }
 
+    /// Writes `unloading_started` with network notification, returning access errors to the caller.
     pub fn try_set_unloading_started(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_UNLOADING_STARTED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CInfoSpawnGroupLoadUnload::m_bQueueActiveSpawnGroupChange`.
+    /// Accesses engine field `CInfoSpawnGroupLoadUnload::m_bQueueActiveSpawnGroupChange` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_queue_active_spawn_group_change` to handle errors.
     #[track_caller]
     pub fn queue_active_spawn_group_change(&self) -> bool {
         crate::schema::expect_access(self.try_queue_active_spawn_group_change(), "CInfoSpawnGroupLoadUnload::m_bQueueActiveSpawnGroupChange")
     }
 
+    /// Reads `queue_active_spawn_group_change`, returning an error for an invalid object or incompatible schema.
     pub fn try_queue_active_spawn_group_change(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_QUEUE_ACTIVE_SPAWN_GROUP_CHANGE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `queue_active_spawn_group_change` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_queue_active_spawn_group_change` to handle errors.
     #[track_caller]
     pub fn set_queue_active_spawn_group_change(&self, value: bool) {
         crate::schema::expect_access(self.try_set_queue_active_spawn_group_change(value), "CInfoSpawnGroupLoadUnload::m_bQueueActiveSpawnGroupChange");
     }
 
+    /// Writes `queue_active_spawn_group_change` with network notification, returning access errors to the caller.
     pub fn try_set_queue_active_spawn_group_change(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_QUEUE_ACTIVE_SPAWN_GROUP_CHANGE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CInfoSpawnGroupLoadUnload::m_bQueueFinishLoading`.
+    /// Accesses engine field `CInfoSpawnGroupLoadUnload::m_bQueueFinishLoading` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_queue_finish_loading` to handle errors.
     #[track_caller]
     pub fn queue_finish_loading(&self) -> bool {
         crate::schema::expect_access(self.try_queue_finish_loading(), "CInfoSpawnGroupLoadUnload::m_bQueueFinishLoading")
     }
 
+    /// Reads `queue_finish_loading`, returning an error for an invalid object or incompatible schema.
     pub fn try_queue_finish_loading(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_QUEUE_FINISH_LOADING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `queue_finish_loading` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_queue_finish_loading` to handle errors.
     #[track_caller]
     pub fn set_queue_finish_loading(&self, value: bool) {
         crate::schema::expect_access(self.try_set_queue_finish_loading(value), "CInfoSpawnGroupLoadUnload::m_bQueueFinishLoading");
     }
 
+    /// Writes `queue_finish_loading` with network notification, returning access errors to the caller.
     pub fn try_set_queue_finish_loading(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_QUEUE_FINISH_LOADING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

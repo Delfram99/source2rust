@@ -2,6 +2,28 @@
 use super::super::classes::CEconItemAttribute as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CEconItemAttribute`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CEconItemAttribute)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iAttributeDefinitionIndex` | `uint16` | [`attribute_definition_index()`](Self::attribute_definition_index) → `u16` | [`set_attribute_definition_index()`](Self::set_attribute_definition_index) |
+/// | `m_flValue` | `float32` | [`value()`](Self::value) → `f32` | [`set_value()`](Self::set_value) |
+/// | `m_flInitialValue` | `float32` | [`initial_value()`](Self::initial_value) → `f32` | [`set_initial_value()`](Self::set_initial_value) |
+/// | `m_nRefundableCurrency` | `int32` | [`refundable_currency()`](Self::refundable_currency) → `i32` | [`set_refundable_currency()`](Self::set_refundable_currency) |
+/// | `m_bSetBonus` | `bool` | [`set_bonus()`](Self::set_bonus) → `bool` | [`set_set_bonus()`](Self::set_set_bonus) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CEconItemAttribute(pub(crate) SchemaObject);
 
@@ -15,118 +37,156 @@ impl CEconItemAttribute {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CEconItemAttribute")
     }
 
-    /// `CEconItemAttribute::m_iAttributeDefinitionIndex`.
+    /// Accesses engine field `CEconItemAttribute::m_iAttributeDefinitionIndex` (`uint16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_attribute_definition_index` to handle errors.
     #[track_caller]
     pub fn attribute_definition_index(&self) -> u16 {
         crate::schema::expect_access(self.try_attribute_definition_index(), "CEconItemAttribute::m_iAttributeDefinitionIndex")
     }
 
+    /// Reads `attribute_definition_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_attribute_definition_index(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::I_ATTRIBUTE_DEFINITION_INDEX;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `attribute_definition_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_attribute_definition_index` to handle errors.
     #[track_caller]
     pub fn set_attribute_definition_index(&self, value: u16) {
         crate::schema::expect_access(self.try_set_attribute_definition_index(value), "CEconItemAttribute::m_iAttributeDefinitionIndex");
     }
 
+    /// Writes `attribute_definition_index` with network notification, returning access errors to the caller.
     pub fn try_set_attribute_definition_index(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::I_ATTRIBUTE_DEFINITION_INDEX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEconItemAttribute::m_flValue`.
+    /// Accesses engine field `CEconItemAttribute::m_flValue` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_value` to handle errors.
     #[track_caller]
     pub fn value(&self) -> f32 {
         crate::schema::expect_access(self.try_value(), "CEconItemAttribute::m_flValue")
     }
 
+    /// Reads `value`, returning an error for an invalid object or incompatible schema.
     pub fn try_value(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_VALUE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `value` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_value` to handle errors.
     #[track_caller]
     pub fn set_value(&self, value: f32) {
         crate::schema::expect_access(self.try_set_value(value), "CEconItemAttribute::m_flValue");
     }
 
+    /// Writes `value` with network notification, returning access errors to the caller.
     pub fn try_set_value(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_VALUE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEconItemAttribute::m_flInitialValue`.
+    /// Accesses engine field `CEconItemAttribute::m_flInitialValue` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_initial_value` to handle errors.
     #[track_caller]
     pub fn initial_value(&self) -> f32 {
         crate::schema::expect_access(self.try_initial_value(), "CEconItemAttribute::m_flInitialValue")
     }
 
+    /// Reads `initial_value`, returning an error for an invalid object or incompatible schema.
     pub fn try_initial_value(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_INITIAL_VALUE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `initial_value` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_initial_value` to handle errors.
     #[track_caller]
     pub fn set_initial_value(&self, value: f32) {
         crate::schema::expect_access(self.try_set_initial_value(value), "CEconItemAttribute::m_flInitialValue");
     }
 
+    /// Writes `initial_value` with network notification, returning access errors to the caller.
     pub fn try_set_initial_value(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_INITIAL_VALUE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEconItemAttribute::m_nRefundableCurrency`.
+    /// Accesses engine field `CEconItemAttribute::m_nRefundableCurrency` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_refundable_currency` to handle errors.
     #[track_caller]
     pub fn refundable_currency(&self) -> i32 {
         crate::schema::expect_access(self.try_refundable_currency(), "CEconItemAttribute::m_nRefundableCurrency")
     }
 
+    /// Reads `refundable_currency`, returning an error for an invalid object or incompatible schema.
     pub fn try_refundable_currency(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_REFUNDABLE_CURRENCY;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `refundable_currency` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_refundable_currency` to handle errors.
     #[track_caller]
     pub fn set_refundable_currency(&self, value: i32) {
         crate::schema::expect_access(self.try_set_refundable_currency(value), "CEconItemAttribute::m_nRefundableCurrency");
     }
 
+    /// Writes `refundable_currency` with network notification, returning access errors to the caller.
     pub fn try_set_refundable_currency(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_REFUNDABLE_CURRENCY;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEconItemAttribute::m_bSetBonus`.
+    /// Accesses engine field `CEconItemAttribute::m_bSetBonus` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_set_bonus` to handle errors.
     #[track_caller]
     pub fn set_bonus(&self) -> bool {
         crate::schema::expect_access(self.try_set_bonus(), "CEconItemAttribute::m_bSetBonus")
     }
 
+    /// Reads `set_bonus`, returning an error for an invalid object or incompatible schema.
     pub fn try_set_bonus(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SET_BONUS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `set_bonus` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_set_bonus` to handle errors.
     #[track_caller]
     pub fn set_set_bonus(&self, value: bool) {
         crate::schema::expect_access(self.try_set_set_bonus(value), "CEconItemAttribute::m_bSetBonus");
     }
 
+    /// Writes `set_bonus` with network notification, returning access errors to the caller.
     pub fn try_set_set_bonus(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SET_BONUS;
         self.object().set_bool(field.class, field.field, value, true)

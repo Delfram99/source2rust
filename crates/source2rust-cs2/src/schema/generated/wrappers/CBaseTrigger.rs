@@ -2,6 +2,40 @@
 use super::super::classes::CBaseTrigger as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CBaseTrigger`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseToggle`](crate::schema::wrappers::CBaseToggle). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CBaseTrigger)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_OnStartTouch` | `CEntityIOOutput` | [`on_start_touch()`](Self::on_start_touch) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnStartTouchAll` | `CEntityIOOutput` | [`on_start_touch_all()`](Self::on_start_touch_all) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnEndTouch` | `CEntityIOOutput` | [`on_end_touch()`](Self::on_end_touch) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnEndTouchAll` | `CEntityIOOutput` | [`on_end_touch_all()`](Self::on_end_touch_all) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnTouching` | `CEntityIOOutput` | [`on_touching()`](Self::on_touching) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnTouchingEachEntity` | `CEntityIOOutput` | [`on_touching_each_entity()`](Self::on_touching_each_entity) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnNotTouching` | `CEntityIOOutput` | [`on_not_touching()`](Self::on_not_touching) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnTouchingChanged` | `CEntityIOOutput` | [`on_touching_changed()`](Self::on_touching_changed) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_hTouchingEntities` | `CUtlVector< CHandle< CBaseEntity > >` | [`touching_entities()`](Self::touching_entities) → `SchemaVector<EntityHandle<wrappers::CBaseEntity>>` | Through supported collection operations |
+/// | `m_iFilterName` | `CUtlSymbolLarge` | [`filter_name()`](Self::filter_name) → `String` | [`set_filter_name()`](Self::set_filter_name) |
+/// | `m_hFilter` | `CHandle< CBaseFilter >` | [`filter()`](Self::filter) → `wrappers::CBaseFilter` | [`set_filter(i32)`](Self::set_filter) (full handle) |
+/// | `m_bDisabled` | `bool` | [`disabled()`](Self::disabled) → `bool` | [`set_disabled()`](Self::set_disabled) |
+/// | `m_bUseAsyncQueries` | `bool` | [`use_async_queries()`](Self::use_async_queries) → `bool` | [`set_use_async_queries()`](Self::set_use_async_queries) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CBaseTrigger(pub(crate) super::CBaseToggle);
 
@@ -15,156 +49,186 @@ impl CBaseTrigger {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CBaseTrigger")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CBaseTrigger::m_OnStartTouch`.
+    /// Accesses engine field `CBaseTrigger::m_OnStartTouch` (`CEntityIOOutput`).
     pub fn on_start_touch(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_START_TOUCH;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseTrigger::m_OnStartTouchAll`.
+    /// Accesses engine field `CBaseTrigger::m_OnStartTouchAll` (`CEntityIOOutput`).
     pub fn on_start_touch_all(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_START_TOUCH_ALL;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseTrigger::m_OnEndTouch`.
+    /// Accesses engine field `CBaseTrigger::m_OnEndTouch` (`CEntityIOOutput`).
     pub fn on_end_touch(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_END_TOUCH;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseTrigger::m_OnEndTouchAll`.
+    /// Accesses engine field `CBaseTrigger::m_OnEndTouchAll` (`CEntityIOOutput`).
     pub fn on_end_touch_all(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_END_TOUCH_ALL;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseTrigger::m_OnTouching`.
+    /// Accesses engine field `CBaseTrigger::m_OnTouching` (`CEntityIOOutput`).
     pub fn on_touching(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_TOUCHING;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseTrigger::m_OnTouchingEachEntity`.
+    /// Accesses engine field `CBaseTrigger::m_OnTouchingEachEntity` (`CEntityIOOutput`).
     pub fn on_touching_each_entity(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_TOUCHING_EACH_ENTITY;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseTrigger::m_OnNotTouching`.
+    /// Accesses engine field `CBaseTrigger::m_OnNotTouching` (`CEntityIOOutput`).
     pub fn on_not_touching(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_NOT_TOUCHING;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseTrigger::m_OnTouchingChanged`.
+    /// Accesses engine field `CBaseTrigger::m_OnTouchingChanged` (`CEntityIOOutput`).
     pub fn on_touching_changed(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_TOUCHING_CHANGED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseTrigger::m_hTouchingEntities`.
+    /// Accesses engine field `CBaseTrigger::m_hTouchingEntities` (`CUtlVector< CHandle< CBaseEntity > >`).
     pub fn touching_entities(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>> {
         let field = &fields::H_TOUCHING_ENTITIES;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseTrigger::m_iFilterName`.
+    /// Accesses engine field `CBaseTrigger::m_iFilterName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_filter_name` to handle errors.
     #[track_caller]
     pub fn filter_name(&self) -> String {
         crate::schema::expect_access(self.try_filter_name(), "CBaseTrigger::m_iFilterName")
     }
 
+    /// Reads `filter_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_filter_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::I_FILTER_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `filter_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_filter_name` to handle errors.
     #[track_caller]
     pub fn set_filter_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_filter_name(value), "CBaseTrigger::m_iFilterName");
     }
 
+    /// Writes `filter_name` with network notification, returning access errors to the caller.
     pub fn try_set_filter_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::I_FILTER_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBaseTrigger::m_hFilter`.
+    /// Accesses engine field `CBaseTrigger::m_hFilter` (`CHandle< CBaseFilter >`).
     pub fn filter(&self) -> super::CBaseFilter {
         let field = &fields::H_FILTER;
         super::CBaseFilter::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `filter` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_filter` to handle errors.
     #[track_caller]
     pub fn set_filter(&self, value: i32) {
         crate::schema::expect_access(self.try_set_filter(value), "CBaseTrigger::m_hFilter");
     }
 
+    /// Writes `filter` with network notification, returning access errors to the caller.
     pub fn try_set_filter(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_FILTER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CBaseTrigger::m_bDisabled`.
+    /// Accesses engine field `CBaseTrigger::m_bDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disabled` to handle errors.
     #[track_caller]
     pub fn disabled(&self) -> bool {
         crate::schema::expect_access(self.try_disabled(), "CBaseTrigger::m_bDisabled")
     }
 
+    /// Reads `disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disabled` to handle errors.
     #[track_caller]
     pub fn set_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_disabled(value), "CBaseTrigger::m_bDisabled");
     }
 
+    /// Writes `disabled` with network notification, returning access errors to the caller.
     pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseTrigger::m_bUseAsyncQueries`.
+    /// Accesses engine field `CBaseTrigger::m_bUseAsyncQueries` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_use_async_queries` to handle errors.
     #[track_caller]
     pub fn use_async_queries(&self) -> bool {
         crate::schema::expect_access(self.try_use_async_queries(), "CBaseTrigger::m_bUseAsyncQueries")
     }
 
+    /// Reads `use_async_queries`, returning an error for an invalid object or incompatible schema.
     pub fn try_use_async_queries(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_ASYNC_QUERIES;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `use_async_queries` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_use_async_queries` to handle errors.
     #[track_caller]
     pub fn set_use_async_queries(&self, value: bool) {
         crate::schema::expect_access(self.try_set_use_async_queries(value), "CBaseTrigger::m_bUseAsyncQueries");
     }
 
+    /// Writes `use_async_queries` with network notification, returning access errors to the caller.
     pub fn try_set_use_async_queries(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_ASYNC_QUERIES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseToggle` base class.
     pub fn parent(&self) -> super::CBaseToggle {
         self.0.clone()
     }

@@ -2,6 +2,38 @@
 use super::super::classes::CNavHullVData as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CNavHullVData`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CNavHullVData)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bAgentEnabled` | `bool` | [`agent_enabled()`](Self::agent_enabled) → `bool` | [`set_agent_enabled()`](Self::set_agent_enabled) |
+/// | `m_agentRadius` | `float32` | [`agent_radius()`](Self::agent_radius) → `f32` | [`set_agent_radius()`](Self::set_agent_radius) |
+/// | `m_agentHeight` | `float32` | [`agent_height()`](Self::agent_height) → `f32` | [`set_agent_height()`](Self::set_agent_height) |
+/// | `m_agentShortHeightEnabled` | `bool` | [`agent_short_height_enabled()`](Self::agent_short_height_enabled) → `bool` | [`set_agent_short_height_enabled()`](Self::set_agent_short_height_enabled) |
+/// | `m_agentShortHeight` | `float32` | [`agent_short_height()`](Self::agent_short_height) → `f32` | [`set_agent_short_height()`](Self::set_agent_short_height) |
+/// | `m_agentCrawlEnabled` | `bool` | [`agent_crawl_enabled()`](Self::agent_crawl_enabled) → `bool` | [`set_agent_crawl_enabled()`](Self::set_agent_crawl_enabled) |
+/// | `m_agentCrawlHeight` | `float32` | [`agent_crawl_height()`](Self::agent_crawl_height) → `f32` | [`set_agent_crawl_height()`](Self::set_agent_crawl_height) |
+/// | `m_agentMaxClimb` | `float32` | [`agent_max_climb()`](Self::agent_max_climb) → `f32` | [`set_agent_max_climb()`](Self::set_agent_max_climb) |
+/// | `m_agentMaxSlope` | `int32` | [`agent_max_slope()`](Self::agent_max_slope) → `i32` | [`set_agent_max_slope()`](Self::set_agent_max_slope) |
+/// | `m_agentMaxJumpDownDist` | `float32` | [`agent_max_jump_down_dist()`](Self::agent_max_jump_down_dist) → `f32` | [`set_agent_max_jump_down_dist()`](Self::set_agent_max_jump_down_dist) |
+/// | `m_agentMaxJumpHorizDistBase` | `float32` | [`agent_max_jump_horiz_dist_base()`](Self::agent_max_jump_horiz_dist_base) → `f32` | [`set_agent_max_jump_horiz_dist_base()`](Self::set_agent_max_jump_horiz_dist_base) |
+/// | `m_agentMaxJumpUpDist` | `float32` | [`agent_max_jump_up_dist()`](Self::agent_max_jump_up_dist) → `f32` | [`set_agent_max_jump_up_dist()`](Self::set_agent_max_jump_up_dist) |
+/// | `m_agentBorderErosion` | `int32` | [`agent_border_erosion()`](Self::agent_border_erosion) → `i32` | [`set_agent_border_erosion()`](Self::set_agent_border_erosion) |
+/// | `m_flowMapGenerationEnabled` | `bool` | [`flow_map_generation_enabled()`](Self::flow_map_generation_enabled) → `bool` | [`set_flow_map_generation_enabled()`](Self::set_flow_map_generation_enabled) |
+/// | `m_flowMapNodeMaxRadius` | `float32` | [`flow_map_node_max_radius()`](Self::flow_map_node_max_radius) → `f32` | [`set_flow_map_node_max_radius()`](Self::set_flow_map_node_max_radius) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CNavHullVData(pub(crate) SchemaObject);
 
@@ -15,328 +47,436 @@ impl CNavHullVData {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CNavHullVData")
     }
 
-    /// `CNavHullVData::m_bAgentEnabled`.
+    /// Accesses engine field `CNavHullVData::m_bAgentEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_agent_enabled` to handle errors.
     #[track_caller]
     pub fn agent_enabled(&self) -> bool {
         crate::schema::expect_access(self.try_agent_enabled(), "CNavHullVData::m_bAgentEnabled")
     }
 
+    /// Reads `agent_enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_agent_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_AGENT_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `agent_enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_agent_enabled` to handle errors.
     #[track_caller]
     pub fn set_agent_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_agent_enabled(value), "CNavHullVData::m_bAgentEnabled");
     }
 
+    /// Writes `agent_enabled` with network notification, returning access errors to the caller.
     pub fn try_set_agent_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_AGENT_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CNavHullVData::m_agentRadius`.
+    /// Accesses engine field `CNavHullVData::m_agentRadius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_agent_radius` to handle errors.
     #[track_caller]
     pub fn agent_radius(&self) -> f32 {
         crate::schema::expect_access(self.try_agent_radius(), "CNavHullVData::m_agentRadius")
     }
 
+    /// Reads `agent_radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_agent_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::AGENT_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `agent_radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_agent_radius` to handle errors.
     #[track_caller]
     pub fn set_agent_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_agent_radius(value), "CNavHullVData::m_agentRadius");
     }
 
+    /// Writes `agent_radius` with network notification, returning access errors to the caller.
     pub fn try_set_agent_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::AGENT_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CNavHullVData::m_agentHeight`.
+    /// Accesses engine field `CNavHullVData::m_agentHeight` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_agent_height` to handle errors.
     #[track_caller]
     pub fn agent_height(&self) -> f32 {
         crate::schema::expect_access(self.try_agent_height(), "CNavHullVData::m_agentHeight")
     }
 
+    /// Reads `agent_height`, returning an error for an invalid object or incompatible schema.
     pub fn try_agent_height(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::AGENT_HEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `agent_height` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_agent_height` to handle errors.
     #[track_caller]
     pub fn set_agent_height(&self, value: f32) {
         crate::schema::expect_access(self.try_set_agent_height(value), "CNavHullVData::m_agentHeight");
     }
 
+    /// Writes `agent_height` with network notification, returning access errors to the caller.
     pub fn try_set_agent_height(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::AGENT_HEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CNavHullVData::m_agentShortHeightEnabled`.
+    /// Accesses engine field `CNavHullVData::m_agentShortHeightEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_agent_short_height_enabled` to handle errors.
     #[track_caller]
     pub fn agent_short_height_enabled(&self) -> bool {
         crate::schema::expect_access(self.try_agent_short_height_enabled(), "CNavHullVData::m_agentShortHeightEnabled")
     }
 
+    /// Reads `agent_short_height_enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_agent_short_height_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::AGENT_SHORT_HEIGHT_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `agent_short_height_enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_agent_short_height_enabled` to handle errors.
     #[track_caller]
     pub fn set_agent_short_height_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_agent_short_height_enabled(value), "CNavHullVData::m_agentShortHeightEnabled");
     }
 
+    /// Writes `agent_short_height_enabled` with network notification, returning access errors to the caller.
     pub fn try_set_agent_short_height_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::AGENT_SHORT_HEIGHT_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CNavHullVData::m_agentShortHeight`.
+    /// Accesses engine field `CNavHullVData::m_agentShortHeight` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_agent_short_height` to handle errors.
     #[track_caller]
     pub fn agent_short_height(&self) -> f32 {
         crate::schema::expect_access(self.try_agent_short_height(), "CNavHullVData::m_agentShortHeight")
     }
 
+    /// Reads `agent_short_height`, returning an error for an invalid object or incompatible schema.
     pub fn try_agent_short_height(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::AGENT_SHORT_HEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `agent_short_height` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_agent_short_height` to handle errors.
     #[track_caller]
     pub fn set_agent_short_height(&self, value: f32) {
         crate::schema::expect_access(self.try_set_agent_short_height(value), "CNavHullVData::m_agentShortHeight");
     }
 
+    /// Writes `agent_short_height` with network notification, returning access errors to the caller.
     pub fn try_set_agent_short_height(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::AGENT_SHORT_HEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CNavHullVData::m_agentCrawlEnabled`.
+    /// Accesses engine field `CNavHullVData::m_agentCrawlEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_agent_crawl_enabled` to handle errors.
     #[track_caller]
     pub fn agent_crawl_enabled(&self) -> bool {
         crate::schema::expect_access(self.try_agent_crawl_enabled(), "CNavHullVData::m_agentCrawlEnabled")
     }
 
+    /// Reads `agent_crawl_enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_agent_crawl_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::AGENT_CRAWL_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `agent_crawl_enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_agent_crawl_enabled` to handle errors.
     #[track_caller]
     pub fn set_agent_crawl_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_agent_crawl_enabled(value), "CNavHullVData::m_agentCrawlEnabled");
     }
 
+    /// Writes `agent_crawl_enabled` with network notification, returning access errors to the caller.
     pub fn try_set_agent_crawl_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::AGENT_CRAWL_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CNavHullVData::m_agentCrawlHeight`.
+    /// Accesses engine field `CNavHullVData::m_agentCrawlHeight` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_agent_crawl_height` to handle errors.
     #[track_caller]
     pub fn agent_crawl_height(&self) -> f32 {
         crate::schema::expect_access(self.try_agent_crawl_height(), "CNavHullVData::m_agentCrawlHeight")
     }
 
+    /// Reads `agent_crawl_height`, returning an error for an invalid object or incompatible schema.
     pub fn try_agent_crawl_height(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::AGENT_CRAWL_HEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `agent_crawl_height` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_agent_crawl_height` to handle errors.
     #[track_caller]
     pub fn set_agent_crawl_height(&self, value: f32) {
         crate::schema::expect_access(self.try_set_agent_crawl_height(value), "CNavHullVData::m_agentCrawlHeight");
     }
 
+    /// Writes `agent_crawl_height` with network notification, returning access errors to the caller.
     pub fn try_set_agent_crawl_height(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::AGENT_CRAWL_HEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CNavHullVData::m_agentMaxClimb`.
+    /// Accesses engine field `CNavHullVData::m_agentMaxClimb` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_agent_max_climb` to handle errors.
     #[track_caller]
     pub fn agent_max_climb(&self) -> f32 {
         crate::schema::expect_access(self.try_agent_max_climb(), "CNavHullVData::m_agentMaxClimb")
     }
 
+    /// Reads `agent_max_climb`, returning an error for an invalid object or incompatible schema.
     pub fn try_agent_max_climb(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::AGENT_MAX_CLIMB;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `agent_max_climb` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_agent_max_climb` to handle errors.
     #[track_caller]
     pub fn set_agent_max_climb(&self, value: f32) {
         crate::schema::expect_access(self.try_set_agent_max_climb(value), "CNavHullVData::m_agentMaxClimb");
     }
 
+    /// Writes `agent_max_climb` with network notification, returning access errors to the caller.
     pub fn try_set_agent_max_climb(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::AGENT_MAX_CLIMB;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CNavHullVData::m_agentMaxSlope`.
+    /// Accesses engine field `CNavHullVData::m_agentMaxSlope` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_agent_max_slope` to handle errors.
     #[track_caller]
     pub fn agent_max_slope(&self) -> i32 {
         crate::schema::expect_access(self.try_agent_max_slope(), "CNavHullVData::m_agentMaxSlope")
     }
 
+    /// Reads `agent_max_slope`, returning an error for an invalid object or incompatible schema.
     pub fn try_agent_max_slope(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::AGENT_MAX_SLOPE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `agent_max_slope` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_agent_max_slope` to handle errors.
     #[track_caller]
     pub fn set_agent_max_slope(&self, value: i32) {
         crate::schema::expect_access(self.try_set_agent_max_slope(value), "CNavHullVData::m_agentMaxSlope");
     }
 
+    /// Writes `agent_max_slope` with network notification, returning access errors to the caller.
     pub fn try_set_agent_max_slope(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::AGENT_MAX_SLOPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CNavHullVData::m_agentMaxJumpDownDist`.
+    /// Accesses engine field `CNavHullVData::m_agentMaxJumpDownDist` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_agent_max_jump_down_dist` to handle errors.
     #[track_caller]
     pub fn agent_max_jump_down_dist(&self) -> f32 {
         crate::schema::expect_access(self.try_agent_max_jump_down_dist(), "CNavHullVData::m_agentMaxJumpDownDist")
     }
 
+    /// Reads `agent_max_jump_down_dist`, returning an error for an invalid object or incompatible schema.
     pub fn try_agent_max_jump_down_dist(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::AGENT_MAX_JUMP_DOWN_DIST;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `agent_max_jump_down_dist` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_agent_max_jump_down_dist` to handle errors.
     #[track_caller]
     pub fn set_agent_max_jump_down_dist(&self, value: f32) {
         crate::schema::expect_access(self.try_set_agent_max_jump_down_dist(value), "CNavHullVData::m_agentMaxJumpDownDist");
     }
 
+    /// Writes `agent_max_jump_down_dist` with network notification, returning access errors to the caller.
     pub fn try_set_agent_max_jump_down_dist(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::AGENT_MAX_JUMP_DOWN_DIST;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CNavHullVData::m_agentMaxJumpHorizDistBase`.
+    /// Accesses engine field `CNavHullVData::m_agentMaxJumpHorizDistBase` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_agent_max_jump_horiz_dist_base` to handle errors.
     #[track_caller]
     pub fn agent_max_jump_horiz_dist_base(&self) -> f32 {
         crate::schema::expect_access(self.try_agent_max_jump_horiz_dist_base(), "CNavHullVData::m_agentMaxJumpHorizDistBase")
     }
 
+    /// Reads `agent_max_jump_horiz_dist_base`, returning an error for an invalid object or incompatible schema.
     pub fn try_agent_max_jump_horiz_dist_base(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::AGENT_MAX_JUMP_HORIZ_DIST_BASE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `agent_max_jump_horiz_dist_base` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_agent_max_jump_horiz_dist_base` to handle errors.
     #[track_caller]
     pub fn set_agent_max_jump_horiz_dist_base(&self, value: f32) {
         crate::schema::expect_access(self.try_set_agent_max_jump_horiz_dist_base(value), "CNavHullVData::m_agentMaxJumpHorizDistBase");
     }
 
+    /// Writes `agent_max_jump_horiz_dist_base` with network notification, returning access errors to the caller.
     pub fn try_set_agent_max_jump_horiz_dist_base(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::AGENT_MAX_JUMP_HORIZ_DIST_BASE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CNavHullVData::m_agentMaxJumpUpDist`.
+    /// Accesses engine field `CNavHullVData::m_agentMaxJumpUpDist` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_agent_max_jump_up_dist` to handle errors.
     #[track_caller]
     pub fn agent_max_jump_up_dist(&self) -> f32 {
         crate::schema::expect_access(self.try_agent_max_jump_up_dist(), "CNavHullVData::m_agentMaxJumpUpDist")
     }
 
+    /// Reads `agent_max_jump_up_dist`, returning an error for an invalid object or incompatible schema.
     pub fn try_agent_max_jump_up_dist(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::AGENT_MAX_JUMP_UP_DIST;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `agent_max_jump_up_dist` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_agent_max_jump_up_dist` to handle errors.
     #[track_caller]
     pub fn set_agent_max_jump_up_dist(&self, value: f32) {
         crate::schema::expect_access(self.try_set_agent_max_jump_up_dist(value), "CNavHullVData::m_agentMaxJumpUpDist");
     }
 
+    /// Writes `agent_max_jump_up_dist` with network notification, returning access errors to the caller.
     pub fn try_set_agent_max_jump_up_dist(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::AGENT_MAX_JUMP_UP_DIST;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CNavHullVData::m_agentBorderErosion`.
+    /// Accesses engine field `CNavHullVData::m_agentBorderErosion` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_agent_border_erosion` to handle errors.
     #[track_caller]
     pub fn agent_border_erosion(&self) -> i32 {
         crate::schema::expect_access(self.try_agent_border_erosion(), "CNavHullVData::m_agentBorderErosion")
     }
 
+    /// Reads `agent_border_erosion`, returning an error for an invalid object or incompatible schema.
     pub fn try_agent_border_erosion(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::AGENT_BORDER_EROSION;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `agent_border_erosion` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_agent_border_erosion` to handle errors.
     #[track_caller]
     pub fn set_agent_border_erosion(&self, value: i32) {
         crate::schema::expect_access(self.try_set_agent_border_erosion(value), "CNavHullVData::m_agentBorderErosion");
     }
 
+    /// Writes `agent_border_erosion` with network notification, returning access errors to the caller.
     pub fn try_set_agent_border_erosion(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::AGENT_BORDER_EROSION;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CNavHullVData::m_flowMapGenerationEnabled`.
+    /// Accesses engine field `CNavHullVData::m_flowMapGenerationEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_flow_map_generation_enabled` to handle errors.
     #[track_caller]
     pub fn flow_map_generation_enabled(&self) -> bool {
         crate::schema::expect_access(self.try_flow_map_generation_enabled(), "CNavHullVData::m_flowMapGenerationEnabled")
     }
 
+    /// Reads `flow_map_generation_enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_flow_map_generation_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::FLOW_MAP_GENERATION_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `flow_map_generation_enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_flow_map_generation_enabled` to handle errors.
     #[track_caller]
     pub fn set_flow_map_generation_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_flow_map_generation_enabled(value), "CNavHullVData::m_flowMapGenerationEnabled");
     }
 
+    /// Writes `flow_map_generation_enabled` with network notification, returning access errors to the caller.
     pub fn try_set_flow_map_generation_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::FLOW_MAP_GENERATION_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CNavHullVData::m_flowMapNodeMaxRadius`.
+    /// Accesses engine field `CNavHullVData::m_flowMapNodeMaxRadius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_flow_map_node_max_radius` to handle errors.
     #[track_caller]
     pub fn flow_map_node_max_radius(&self) -> f32 {
         crate::schema::expect_access(self.try_flow_map_node_max_radius(), "CNavHullVData::m_flowMapNodeMaxRadius")
     }
 
+    /// Reads `flow_map_node_max_radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_flow_map_node_max_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FLOW_MAP_NODE_MAX_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `flow_map_node_max_radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_flow_map_node_max_radius` to handle errors.
     #[track_caller]
     pub fn set_flow_map_node_max_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_flow_map_node_max_radius(value), "CNavHullVData::m_flowMapNodeMaxRadius");
     }
 
+    /// Writes `flow_map_node_max_radius` with network notification, returning access errors to the caller.
     pub fn try_set_flow_map_node_max_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FLOW_MAP_NODE_MAX_RADIUS;
         self.object().set_float(field.class, field.field, value, true)

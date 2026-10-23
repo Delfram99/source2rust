@@ -2,6 +2,30 @@
 use super::super::classes::SpawnPoint as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `SpawnPoint`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CServerOnlyPointEntity`](crate::schema::wrappers::CServerOnlyPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::SpawnPoint)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iPriority` | `int32` | [`priority()`](Self::priority) → `i32` | [`set_priority()`](Self::set_priority) |
+/// | `m_bEnabled` | `bool` | [`enabled()`](Self::enabled) → `bool` | [`set_enabled()`](Self::set_enabled) |
+/// | `m_nType` | `int32` | [`type_()`](Self::type_) → `i32` | [`set_type_()`](Self::set_type_) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct SpawnPoint(pub(crate) super::CServerOnlyPointEntity);
 
@@ -15,86 +39,112 @@ impl SpawnPoint {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"SpawnPoint")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `SpawnPoint::m_iPriority`.
+    /// Accesses engine field `SpawnPoint::m_iPriority` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_priority` to handle errors.
     #[track_caller]
     pub fn priority(&self) -> i32 {
         crate::schema::expect_access(self.try_priority(), "SpawnPoint::m_iPriority")
     }
 
+    /// Reads `priority`, returning an error for an invalid object or incompatible schema.
     pub fn try_priority(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_PRIORITY;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `priority` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_priority` to handle errors.
     #[track_caller]
     pub fn set_priority(&self, value: i32) {
         crate::schema::expect_access(self.try_set_priority(value), "SpawnPoint::m_iPriority");
     }
 
+    /// Writes `priority` with network notification, returning access errors to the caller.
     pub fn try_set_priority(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_PRIORITY;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `SpawnPoint::m_bEnabled`.
+    /// Accesses engine field `SpawnPoint::m_bEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enabled` to handle errors.
     #[track_caller]
     pub fn enabled(&self) -> bool {
         crate::schema::expect_access(self.try_enabled(), "SpawnPoint::m_bEnabled")
     }
 
+    /// Reads `enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enabled` to handle errors.
     #[track_caller]
     pub fn set_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enabled(value), "SpawnPoint::m_bEnabled");
     }
 
+    /// Writes `enabled` with network notification, returning access errors to the caller.
     pub fn try_set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `SpawnPoint::m_nType`.
+    /// Accesses engine field `SpawnPoint::m_nType` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_type_` to handle errors.
     #[track_caller]
     pub fn type_(&self) -> i32 {
         crate::schema::expect_access(self.try_type_(), "SpawnPoint::m_nType")
     }
 
+    /// Reads `type_`, returning an error for an invalid object or incompatible schema.
     pub fn try_type_(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `type_` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_type_` to handle errors.
     #[track_caller]
     pub fn set_type_(&self, value: i32) {
         crate::schema::expect_access(self.try_set_type_(value), "SpawnPoint::m_nType");
     }
 
+    /// Writes `type_` with network notification, returning access errors to the caller.
     pub fn try_set_type_(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CServerOnlyPointEntity` base class.
     pub fn parent(&self) -> super::CServerOnlyPointEntity {
         self.0.clone()
     }

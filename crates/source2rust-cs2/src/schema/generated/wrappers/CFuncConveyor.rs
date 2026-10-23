@@ -2,6 +2,38 @@
 use super::super::classes::CFuncConveyor as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CFuncConveyor`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseModelEntity`](crate::schema::wrappers::CBaseModelEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CFuncConveyor)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_szConveyorModels` | `CUtlSymbolLarge` | [`conveyor_models()`](Self::conveyor_models) → `String` | [`set_conveyor_models()`](Self::set_conveyor_models) |
+/// | `m_flTransitionDurationSeconds` | `float32` | [`transition_duration_seconds()`](Self::transition_duration_seconds) → `f32` | [`set_transition_duration_seconds()`](Self::set_transition_duration_seconds) |
+/// | `m_flSpeed` | `float32` | [`speed()`](Self::speed) → `f32` | [`set_speed()`](Self::set_speed) |
+/// | `m_angMoveEntitySpace` | `QAngle` | [`move_entity_space()`](Self::move_entity_space) → `QAngle` | [`set_move_entity_space()`](Self::set_move_entity_space) |
+/// | `m_vecMoveDirEntitySpace` | `Vector` | [`move_dir_entity_space()`](Self::move_dir_entity_space) → `Vector` | [`set_move_dir_entity_space()`](Self::set_move_dir_entity_space) |
+/// | `m_flTargetSpeed` | `float32` | [`target_speed()`](Self::target_speed) → `f32` | [`set_target_speed()`](Self::set_target_speed) |
+/// | `m_nTransitionStartTick` | `int32` | [`transition_start_tick()`](Self::transition_start_tick) → `i32` | [`set_transition_start_tick()`](Self::set_transition_start_tick) |
+/// | `m_nTransitionDurationTicks` | `int32` | [`transition_duration_ticks()`](Self::transition_duration_ticks) → `i32` | [`set_transition_duration_ticks()`](Self::set_transition_duration_ticks) |
+/// | `m_flTransitionStartSpeed` | `float32` | [`transition_start_speed()`](Self::transition_start_speed) → `f32` | [`set_transition_start_speed()`](Self::set_transition_start_speed) |
+/// | `m_flFrictionScale` | `float32` | [`friction_scale()`](Self::friction_scale) → `f32` | [`set_friction_scale()`](Self::set_friction_scale) |
+/// | `m_hConveyorModels` | `CNetworkUtlVectorBase< CHandle< CBaseEntity > >` | [`conveyor_models_2()`](Self::conveyor_models_2) → `SchemaVector<EntityHandle<wrappers::CBaseEntity>>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CFuncConveyor(pub(crate) super::CBaseModelEntity);
 
@@ -15,239 +47,314 @@ impl CFuncConveyor {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CFuncConveyor")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CFuncConveyor::m_szConveyorModels`.
+    /// Accesses engine field `CFuncConveyor::m_szConveyorModels` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_conveyor_models` to handle errors.
     #[track_caller]
     pub fn conveyor_models(&self) -> String {
         crate::schema::expect_access(self.try_conveyor_models(), "CFuncConveyor::m_szConveyorModels")
     }
 
+    /// Reads `conveyor_models`, returning an error for an invalid object or incompatible schema.
     pub fn try_conveyor_models(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_CONVEYOR_MODELS;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `conveyor_models` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_conveyor_models` to handle errors.
     #[track_caller]
     pub fn set_conveyor_models(&self, value: &str) {
         crate::schema::expect_access(self.try_set_conveyor_models(value), "CFuncConveyor::m_szConveyorModels");
     }
 
+    /// Writes `conveyor_models` with network notification, returning access errors to the caller.
     pub fn try_set_conveyor_models(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_CONVEYOR_MODELS;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncConveyor::m_flTransitionDurationSeconds`.
+    /// Accesses engine field `CFuncConveyor::m_flTransitionDurationSeconds` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_transition_duration_seconds` to handle errors.
     #[track_caller]
     pub fn transition_duration_seconds(&self) -> f32 {
         crate::schema::expect_access(self.try_transition_duration_seconds(), "CFuncConveyor::m_flTransitionDurationSeconds")
     }
 
+    /// Reads `transition_duration_seconds`, returning an error for an invalid object or incompatible schema.
     pub fn try_transition_duration_seconds(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TRANSITION_DURATION_SECONDS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `transition_duration_seconds` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_transition_duration_seconds` to handle errors.
     #[track_caller]
     pub fn set_transition_duration_seconds(&self, value: f32) {
         crate::schema::expect_access(self.try_set_transition_duration_seconds(value), "CFuncConveyor::m_flTransitionDurationSeconds");
     }
 
+    /// Writes `transition_duration_seconds` with network notification, returning access errors to the caller.
     pub fn try_set_transition_duration_seconds(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TRANSITION_DURATION_SECONDS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncConveyor::m_flSpeed`.
+    /// Accesses engine field `CFuncConveyor::m_flSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_speed` to handle errors.
     #[track_caller]
     pub fn speed(&self) -> f32 {
         crate::schema::expect_access(self.try_speed(), "CFuncConveyor::m_flSpeed")
     }
 
+    /// Reads `speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_speed` to handle errors.
     #[track_caller]
     pub fn set_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_speed(value), "CFuncConveyor::m_flSpeed");
     }
 
+    /// Writes `speed` with network notification, returning access errors to the caller.
     pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncConveyor::m_angMoveEntitySpace`.
+    /// Accesses engine field `CFuncConveyor::m_angMoveEntitySpace` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_move_entity_space` to handle errors.
     #[track_caller]
     pub fn move_entity_space(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_move_entity_space(), "CFuncConveyor::m_angMoveEntitySpace")
     }
 
+    /// Reads `move_entity_space`, returning an error for an invalid object or incompatible schema.
     pub fn try_move_entity_space(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANG_MOVE_ENTITY_SPACE;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `move_entity_space` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_move_entity_space` to handle errors.
     #[track_caller]
     pub fn set_move_entity_space(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_move_entity_space(value), "CFuncConveyor::m_angMoveEntitySpace");
     }
 
+    /// Writes `move_entity_space` with network notification, returning access errors to the caller.
     pub fn try_set_move_entity_space(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANG_MOVE_ENTITY_SPACE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncConveyor::m_vecMoveDirEntitySpace`.
+    /// Accesses engine field `CFuncConveyor::m_vecMoveDirEntitySpace` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_move_dir_entity_space` to handle errors.
     #[track_caller]
     pub fn move_dir_entity_space(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_move_dir_entity_space(), "CFuncConveyor::m_vecMoveDirEntitySpace")
     }
 
+    /// Reads `move_dir_entity_space`, returning an error for an invalid object or incompatible schema.
     pub fn try_move_dir_entity_space(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_MOVE_DIR_ENTITY_SPACE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `move_dir_entity_space` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_move_dir_entity_space` to handle errors.
     #[track_caller]
     pub fn set_move_dir_entity_space(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_move_dir_entity_space(value), "CFuncConveyor::m_vecMoveDirEntitySpace");
     }
 
+    /// Writes `move_dir_entity_space` with network notification, returning access errors to the caller.
     pub fn try_set_move_dir_entity_space(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_MOVE_DIR_ENTITY_SPACE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncConveyor::m_flTargetSpeed`.
+    /// Accesses engine field `CFuncConveyor::m_flTargetSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_target_speed` to handle errors.
     #[track_caller]
     pub fn target_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_target_speed(), "CFuncConveyor::m_flTargetSpeed")
     }
 
+    /// Reads `target_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_target_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TARGET_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `target_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target_speed` to handle errors.
     #[track_caller]
     pub fn set_target_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_target_speed(value), "CFuncConveyor::m_flTargetSpeed");
     }
 
+    /// Writes `target_speed` with network notification, returning access errors to the caller.
     pub fn try_set_target_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TARGET_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncConveyor::m_nTransitionStartTick`.
+    /// Accesses engine field `CFuncConveyor::m_nTransitionStartTick` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_transition_start_tick` to handle errors.
     #[track_caller]
     pub fn transition_start_tick(&self) -> i32 {
         crate::schema::expect_access(self.try_transition_start_tick(), "CFuncConveyor::m_nTransitionStartTick")
     }
 
+    /// Reads `transition_start_tick`, returning an error for an invalid object or incompatible schema.
     pub fn try_transition_start_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TRANSITION_START_TICK;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `transition_start_tick` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_transition_start_tick` to handle errors.
     #[track_caller]
     pub fn set_transition_start_tick(&self, value: i32) {
         crate::schema::expect_access(self.try_set_transition_start_tick(value), "CFuncConveyor::m_nTransitionStartTick");
     }
 
+    /// Writes `transition_start_tick` with network notification, returning access errors to the caller.
     pub fn try_set_transition_start_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TRANSITION_START_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CFuncConveyor::m_nTransitionDurationTicks`.
+    /// Accesses engine field `CFuncConveyor::m_nTransitionDurationTicks` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_transition_duration_ticks` to handle errors.
     #[track_caller]
     pub fn transition_duration_ticks(&self) -> i32 {
         crate::schema::expect_access(self.try_transition_duration_ticks(), "CFuncConveyor::m_nTransitionDurationTicks")
     }
 
+    /// Reads `transition_duration_ticks`, returning an error for an invalid object or incompatible schema.
     pub fn try_transition_duration_ticks(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TRANSITION_DURATION_TICKS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `transition_duration_ticks` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_transition_duration_ticks` to handle errors.
     #[track_caller]
     pub fn set_transition_duration_ticks(&self, value: i32) {
         crate::schema::expect_access(self.try_set_transition_duration_ticks(value), "CFuncConveyor::m_nTransitionDurationTicks");
     }
 
+    /// Writes `transition_duration_ticks` with network notification, returning access errors to the caller.
     pub fn try_set_transition_duration_ticks(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TRANSITION_DURATION_TICKS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CFuncConveyor::m_flTransitionStartSpeed`.
+    /// Accesses engine field `CFuncConveyor::m_flTransitionStartSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_transition_start_speed` to handle errors.
     #[track_caller]
     pub fn transition_start_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_transition_start_speed(), "CFuncConveyor::m_flTransitionStartSpeed")
     }
 
+    /// Reads `transition_start_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_transition_start_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TRANSITION_START_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `transition_start_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_transition_start_speed` to handle errors.
     #[track_caller]
     pub fn set_transition_start_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_transition_start_speed(value), "CFuncConveyor::m_flTransitionStartSpeed");
     }
 
+    /// Writes `transition_start_speed` with network notification, returning access errors to the caller.
     pub fn try_set_transition_start_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TRANSITION_START_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncConveyor::m_flFrictionScale`.
+    /// Accesses engine field `CFuncConveyor::m_flFrictionScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_friction_scale` to handle errors.
     #[track_caller]
     pub fn friction_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_friction_scale(), "CFuncConveyor::m_flFrictionScale")
     }
 
+    /// Reads `friction_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_friction_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FRICTION_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `friction_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_friction_scale` to handle errors.
     #[track_caller]
     pub fn set_friction_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_friction_scale(value), "CFuncConveyor::m_flFrictionScale");
     }
 
+    /// Writes `friction_scale` with network notification, returning access errors to the caller.
     pub fn try_set_friction_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FRICTION_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncConveyor::m_hConveyorModels`.
+    /// Accesses engine field `CFuncConveyor::m_hConveyorModels` (`CNetworkUtlVectorBase< CHandle< CBaseEntity > >`).
     pub fn conveyor_models_2(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>> {
         let field = &fields::H_CONVEYOR_MODELS;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>>>::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseModelEntity` base class.
     pub fn parent(&self) -> super::CBaseModelEntity {
         self.0.clone()
     }

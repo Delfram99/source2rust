@@ -2,6 +2,35 @@
 use super::super::classes::CPrecipitationVData as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPrecipitationVData`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CEntitySubclassVDataBase`](crate::schema::wrappers::CEntitySubclassVDataBase). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPrecipitationVData)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flInnerDistance` | `float32` | [`inner_distance()`](Self::inner_distance) → `f32` | [`set_inner_distance()`](Self::set_inner_distance) |
+/// | `m_nAttachType` | `ParticleAttachment_t` | [`attach_type()`](Self::attach_type) → `enums::ParticleAttachment_t` | [`set_attach_type()`](Self::set_attach_type) |
+/// | `m_bBatchSameVolumeType` | `bool` | [`batch_same_volume_type()`](Self::batch_same_volume_type) → `bool` | [`set_batch_same_volume_type()`](Self::set_batch_same_volume_type) |
+/// | `m_nRTEnvCP` | `int32` | [`rt_env_cp()`](Self::rt_env_cp) → `i32` | [`set_rt_env_cp()`](Self::set_rt_env_cp) |
+/// | `m_nRTEnvCPComponent` | `int32` | [`rt_env_cp_component()`](Self::rt_env_cp_component) → `i32` | [`set_rt_env_cp_component()`](Self::set_rt_env_cp_component) |
+/// | `m_szModifier` | `CUtlString` | [`modifier()`](Self::modifier) → `String` | [`set_modifier()`](Self::set_modifier) |
+/// | `m_nUseSnapshotFromSurfaceGraph` | `int32` | [`use_snapshot_from_surface_graph()`](Self::use_snapshot_from_surface_graph) → `i32` | [`set_use_snapshot_from_surface_graph()`](Self::set_use_snapshot_from_surface_graph) |
+/// | `m_snapshotFilter` | `PrecipitationFilter_t` | [`snapshot_filter()`](Self::snapshot_filter) → `wrappers::PrecipitationFilter_t` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPrecipitationVData(pub(crate) super::CEntitySubclassVDataBase);
 
@@ -15,171 +44,224 @@ impl CPrecipitationVData {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPrecipitationVData")
     }
 
-    /// `CPrecipitationVData::m_flInnerDistance`.
+    /// Accesses engine field `CPrecipitationVData::m_flInnerDistance` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_inner_distance` to handle errors.
     #[track_caller]
     pub fn inner_distance(&self) -> f32 {
         crate::schema::expect_access(self.try_inner_distance(), "CPrecipitationVData::m_flInnerDistance")
     }
 
+    /// Reads `inner_distance`, returning an error for an invalid object or incompatible schema.
     pub fn try_inner_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_INNER_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `inner_distance` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_inner_distance` to handle errors.
     #[track_caller]
     pub fn set_inner_distance(&self, value: f32) {
         crate::schema::expect_access(self.try_set_inner_distance(value), "CPrecipitationVData::m_flInnerDistance");
     }
 
+    /// Writes `inner_distance` with network notification, returning access errors to the caller.
     pub fn try_set_inner_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_INNER_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPrecipitationVData::m_nAttachType`.
+    /// Accesses engine field `CPrecipitationVData::m_nAttachType` (`ParticleAttachment_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_attach_type` to handle errors.
     #[track_caller]
     pub fn attach_type(&self) -> crate::schema::enums::ParticleAttachment_t {
         crate::schema::expect_access(self.try_attach_type(), "CPrecipitationVData::m_nAttachType")
     }
 
+    /// Reads `attach_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_attach_type(&self) -> Result<crate::schema::enums::ParticleAttachment_t, crate::ApiError> {
         let field = &fields::N_ATTACH_TYPE;
         <crate::schema::enums::ParticleAttachment_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `attach_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_attach_type` to handle errors.
     #[track_caller]
     pub fn set_attach_type(&self, value: crate::schema::enums::ParticleAttachment_t) {
         crate::schema::expect_access(self.try_set_attach_type(value), "CPrecipitationVData::m_nAttachType");
     }
 
+    /// Writes `attach_type` with network notification, returning access errors to the caller.
     pub fn try_set_attach_type(&self, value: crate::schema::enums::ParticleAttachment_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_ATTACH_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPrecipitationVData::m_bBatchSameVolumeType`.
+    /// Accesses engine field `CPrecipitationVData::m_bBatchSameVolumeType` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_batch_same_volume_type` to handle errors.
     #[track_caller]
     pub fn batch_same_volume_type(&self) -> bool {
         crate::schema::expect_access(self.try_batch_same_volume_type(), "CPrecipitationVData::m_bBatchSameVolumeType")
     }
 
+    /// Reads `batch_same_volume_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_batch_same_volume_type(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_BATCH_SAME_VOLUME_TYPE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `batch_same_volume_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_batch_same_volume_type` to handle errors.
     #[track_caller]
     pub fn set_batch_same_volume_type(&self, value: bool) {
         crate::schema::expect_access(self.try_set_batch_same_volume_type(value), "CPrecipitationVData::m_bBatchSameVolumeType");
     }
 
+    /// Writes `batch_same_volume_type` with network notification, returning access errors to the caller.
     pub fn try_set_batch_same_volume_type(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_BATCH_SAME_VOLUME_TYPE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPrecipitationVData::m_nRTEnvCP`.
+    /// Accesses engine field `CPrecipitationVData::m_nRTEnvCP` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_rt_env_cp` to handle errors.
     #[track_caller]
     pub fn rt_env_cp(&self) -> i32 {
         crate::schema::expect_access(self.try_rt_env_cp(), "CPrecipitationVData::m_nRTEnvCP")
     }
 
+    /// Reads `rt_env_cp`, returning an error for an invalid object or incompatible schema.
     pub fn try_rt_env_cp(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_RT_ENV_CP;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `rt_env_cp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_rt_env_cp` to handle errors.
     #[track_caller]
     pub fn set_rt_env_cp(&self, value: i32) {
         crate::schema::expect_access(self.try_set_rt_env_cp(value), "CPrecipitationVData::m_nRTEnvCP");
     }
 
+    /// Writes `rt_env_cp` with network notification, returning access errors to the caller.
     pub fn try_set_rt_env_cp(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_RT_ENV_CP;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPrecipitationVData::m_nRTEnvCPComponent`.
+    /// Accesses engine field `CPrecipitationVData::m_nRTEnvCPComponent` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_rt_env_cp_component` to handle errors.
     #[track_caller]
     pub fn rt_env_cp_component(&self) -> i32 {
         crate::schema::expect_access(self.try_rt_env_cp_component(), "CPrecipitationVData::m_nRTEnvCPComponent")
     }
 
+    /// Reads `rt_env_cp_component`, returning an error for an invalid object or incompatible schema.
     pub fn try_rt_env_cp_component(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_RT_ENV_CP_COMPONENT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `rt_env_cp_component` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_rt_env_cp_component` to handle errors.
     #[track_caller]
     pub fn set_rt_env_cp_component(&self, value: i32) {
         crate::schema::expect_access(self.try_set_rt_env_cp_component(value), "CPrecipitationVData::m_nRTEnvCPComponent");
     }
 
+    /// Writes `rt_env_cp_component` with network notification, returning access errors to the caller.
     pub fn try_set_rt_env_cp_component(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_RT_ENV_CP_COMPONENT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPrecipitationVData::m_szModifier`.
+    /// Accesses engine field `CPrecipitationVData::m_szModifier` (`CUtlString`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_modifier` to handle errors.
     #[track_caller]
     pub fn modifier(&self) -> String {
         crate::schema::expect_access(self.try_modifier(), "CPrecipitationVData::m_szModifier")
     }
 
+    /// Reads `modifier`, returning an error for an invalid object or incompatible schema.
     pub fn try_modifier(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_MODIFIER;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `modifier` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_modifier` to handle errors.
     #[track_caller]
     pub fn set_modifier(&self, value: &str) {
         crate::schema::expect_access(self.try_set_modifier(value), "CPrecipitationVData::m_szModifier");
     }
 
+    /// Writes `modifier` with network notification, returning access errors to the caller.
     pub fn try_set_modifier(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_MODIFIER;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPrecipitationVData::m_nUseSnapshotFromSurfaceGraph`.
+    /// Accesses engine field `CPrecipitationVData::m_nUseSnapshotFromSurfaceGraph` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_use_snapshot_from_surface_graph` to handle errors.
     #[track_caller]
     pub fn use_snapshot_from_surface_graph(&self) -> i32 {
         crate::schema::expect_access(self.try_use_snapshot_from_surface_graph(), "CPrecipitationVData::m_nUseSnapshotFromSurfaceGraph")
     }
 
+    /// Reads `use_snapshot_from_surface_graph`, returning an error for an invalid object or incompatible schema.
     pub fn try_use_snapshot_from_surface_graph(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_USE_SNAPSHOT_FROM_SURFACE_GRAPH;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `use_snapshot_from_surface_graph` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_use_snapshot_from_surface_graph` to handle errors.
     #[track_caller]
     pub fn set_use_snapshot_from_surface_graph(&self, value: i32) {
         crate::schema::expect_access(self.try_set_use_snapshot_from_surface_graph(value), "CPrecipitationVData::m_nUseSnapshotFromSurfaceGraph");
     }
 
+    /// Writes `use_snapshot_from_surface_graph` with network notification, returning access errors to the caller.
     pub fn try_set_use_snapshot_from_surface_graph(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_USE_SNAPSHOT_FROM_SURFACE_GRAPH;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPrecipitationVData::m_snapshotFilter`.
+    /// Accesses engine field `CPrecipitationVData::m_snapshotFilter` (`PrecipitationFilter_t`).
     pub fn snapshot_filter(&self) -> super::PrecipitationFilter_t {
         let field = &fields::SNAPSHOT_FILTER;
         super::PrecipitationFilter_t::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CEntitySubclassVDataBase` base class.
     pub fn parent(&self) -> super::CEntitySubclassVDataBase {
         self.0.clone()
     }

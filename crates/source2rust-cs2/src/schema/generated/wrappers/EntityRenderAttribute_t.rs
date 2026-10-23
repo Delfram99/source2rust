@@ -2,6 +2,25 @@
 use super::super::classes::EntityRenderAttribute_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `EntityRenderAttribute_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::EntityRenderAttribute_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_ID` | `CUtlStringToken` | [`id()`](Self::id) → `StringToken` | [`set_id()`](Self::set_id) |
+/// | `m_Values` | `Vector4D` | [`values()`](Self::values) → `Vector4D` | [`set_values()`](Self::set_values) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct EntityRenderAttribute_t(pub(crate) SchemaObject);
 
@@ -15,55 +34,72 @@ impl EntityRenderAttribute_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"EntityRenderAttribute_t")
     }
 
-    /// `EntityRenderAttribute_t::m_ID`.
+    /// Accesses engine field `EntityRenderAttribute_t::m_ID` (`CUtlStringToken`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_id` to handle errors.
     #[track_caller]
     pub fn id(&self) -> crate::schema::StringToken {
         crate::schema::expect_access(self.try_id(), "EntityRenderAttribute_t::m_ID")
     }
 
+    /// Reads `id`, returning an error for an invalid object or incompatible schema.
     pub fn try_id(&self) -> Result<crate::schema::StringToken, crate::ApiError> {
         let field = &fields::ID;
         <crate::schema::StringToken as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_id` to handle errors.
     #[track_caller]
     pub fn set_id(&self, value: crate::schema::StringToken) {
         crate::schema::expect_access(self.try_set_id(value), "EntityRenderAttribute_t::m_ID");
     }
 
+    /// Writes `id` with network notification, returning access errors to the caller.
     pub fn try_set_id(&self, value: crate::schema::StringToken) -> Result<(), crate::ApiError> {
         let field = &fields::ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `EntityRenderAttribute_t::m_Values`.
+    /// Accesses engine field `EntityRenderAttribute_t::m_Values` (`Vector4D`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_values` to handle errors.
     #[track_caller]
     pub fn values(&self) -> crate::schema::Vector4D {
         crate::schema::expect_access(self.try_values(), "EntityRenderAttribute_t::m_Values")
     }
 
+    /// Reads `values`, returning an error for an invalid object or incompatible schema.
     pub fn try_values(&self) -> Result<crate::schema::Vector4D, crate::ApiError> {
         let field = &fields::VALUES;
         <crate::schema::Vector4D as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `values` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_values` to handle errors.
     #[track_caller]
     pub fn set_values(&self, value: crate::schema::Vector4D) {
         crate::schema::expect_access(self.try_set_values(value), "EntityRenderAttribute_t::m_Values");
     }
 
+    /// Writes `values` with network notification, returning access errors to the caller.
     pub fn try_set_values(&self, value: crate::schema::Vector4D) -> Result<(), crate::ApiError> {
         let field = &fields::VALUES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))

@@ -2,6 +2,27 @@
 use super::super::classes::CDestructiblePartsComponent as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CDestructiblePartsComponent`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CDestructiblePartsComponent)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `__m_pChainEntity` | `CNetworkVarChainer` | [`__m_p_chain_entity()`](Self::__m_p_chain_entity) → `wrappers::CNetworkVarChainer` | Through the returned object |
+/// | `m_vecDamageTakenByHitGroup` | `CUtlVector< uint16 >` | [`damage_taken_by_hit_group()`](Self::damage_taken_by_hit_group) → `SchemaVector<u16>` | Through supported collection operations |
+/// | `m_hOwner` | `CHandle< CBaseModelEntity >` | [`owner()`](Self::owner) → `wrappers::CBaseModelEntity` | [`set_owner(i32)`](Self::set_owner) (full handle) |
+/// | `m_pAnimGraphDestructibleGraphController` | `CAnimGraphControllerPtr` | [`anim_graph_destructible_graph_controller()`](Self::anim_graph_destructible_graph_controller) → `wrappers::CAnimGraphControllerPtr` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CDestructiblePartsComponent(pub(crate) SchemaObject);
 
@@ -15,47 +36,54 @@ impl CDestructiblePartsComponent {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CDestructiblePartsComponent")
     }
 
-    /// `CDestructiblePartsComponent::__m_pChainEntity`.
+    /// Accesses engine field `CDestructiblePartsComponent::__m_pChainEntity` (`CNetworkVarChainer`).
     pub fn __m_p_chain_entity(&self) -> super::CNetworkVarChainer {
         let field = &fields::__M_P_CHAIN_ENTITY;
         super::CNetworkVarChainer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CDestructiblePartsComponent::m_vecDamageTakenByHitGroup`.
+    /// Accesses engine field `CDestructiblePartsComponent::m_vecDamageTakenByHitGroup` (`CUtlVector< uint16 >`).
     pub fn damage_taken_by_hit_group(&self) -> crate::schema::SchemaVector<u16> {
         let field = &fields::VEC_DAMAGE_TAKEN_BY_HIT_GROUP;
         <crate::schema::SchemaVector<u16>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CDestructiblePartsComponent::m_hOwner`.
+    /// Accesses engine field `CDestructiblePartsComponent::m_hOwner` (`CHandle< CBaseModelEntity >`).
     pub fn owner(&self) -> super::CBaseModelEntity {
         let field = &fields::H_OWNER;
         super::CBaseModelEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `owner` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_owner` to handle errors.
     #[track_caller]
     pub fn set_owner(&self, value: i32) {
         crate::schema::expect_access(self.try_set_owner(value), "CDestructiblePartsComponent::m_hOwner");
     }
 
+    /// Writes `owner` with network notification, returning access errors to the caller.
     pub fn try_set_owner(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_OWNER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CDestructiblePartsComponent::m_pAnimGraphDestructibleGraphController`.
+    /// Accesses engine field `CDestructiblePartsComponent::m_pAnimGraphDestructibleGraphController` (`CAnimGraphControllerPtr`).
     pub fn anim_graph_destructible_graph_controller(&self) -> super::CAnimGraphControllerPtr {
         let field = &fields::P_ANIM_GRAPH_DESTRUCTIBLE_GRAPH_CONTROLLER;
         super::CAnimGraphControllerPtr::new(self.object().follow(field.class, field.field))

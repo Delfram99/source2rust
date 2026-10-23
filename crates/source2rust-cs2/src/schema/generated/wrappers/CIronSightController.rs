@@ -2,6 +2,27 @@
 use super::super::classes::CIronSightController as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CIronSightController`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CIronSightController)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bIronSightAvailable` | `bool` | [`iron_sight_available()`](Self::iron_sight_available) → `bool` | [`set_iron_sight_available()`](Self::set_iron_sight_available) |
+/// | `m_flIronSightAmount` | `float32` | [`iron_sight_amount()`](Self::iron_sight_amount) → `f32` | [`set_iron_sight_amount()`](Self::set_iron_sight_amount) |
+/// | `m_flIronSightAmountGained` | `float32` | [`iron_sight_amount_gained()`](Self::iron_sight_amount_gained) → `f32` | [`set_iron_sight_amount_gained()`](Self::set_iron_sight_amount_gained) |
+/// | `m_flIronSightAmountBiased` | `float32` | [`iron_sight_amount_biased()`](Self::iron_sight_amount_biased) → `f32` | [`set_iron_sight_amount_biased()`](Self::set_iron_sight_amount_biased) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CIronSightController(pub(crate) SchemaObject);
 
@@ -15,97 +36,128 @@ impl CIronSightController {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CIronSightController")
     }
 
-    /// `CIronSightController::m_bIronSightAvailable`.
+    /// Accesses engine field `CIronSightController::m_bIronSightAvailable` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_iron_sight_available` to handle errors.
     #[track_caller]
     pub fn iron_sight_available(&self) -> bool {
         crate::schema::expect_access(self.try_iron_sight_available(), "CIronSightController::m_bIronSightAvailable")
     }
 
+    /// Reads `iron_sight_available`, returning an error for an invalid object or incompatible schema.
     pub fn try_iron_sight_available(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IRON_SIGHT_AVAILABLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `iron_sight_available` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_iron_sight_available` to handle errors.
     #[track_caller]
     pub fn set_iron_sight_available(&self, value: bool) {
         crate::schema::expect_access(self.try_set_iron_sight_available(value), "CIronSightController::m_bIronSightAvailable");
     }
 
+    /// Writes `iron_sight_available` with network notification, returning access errors to the caller.
     pub fn try_set_iron_sight_available(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IRON_SIGHT_AVAILABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CIronSightController::m_flIronSightAmount`.
+    /// Accesses engine field `CIronSightController::m_flIronSightAmount` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_iron_sight_amount` to handle errors.
     #[track_caller]
     pub fn iron_sight_amount(&self) -> f32 {
         crate::schema::expect_access(self.try_iron_sight_amount(), "CIronSightController::m_flIronSightAmount")
     }
 
+    /// Reads `iron_sight_amount`, returning an error for an invalid object or incompatible schema.
     pub fn try_iron_sight_amount(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_IRON_SIGHT_AMOUNT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `iron_sight_amount` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_iron_sight_amount` to handle errors.
     #[track_caller]
     pub fn set_iron_sight_amount(&self, value: f32) {
         crate::schema::expect_access(self.try_set_iron_sight_amount(value), "CIronSightController::m_flIronSightAmount");
     }
 
+    /// Writes `iron_sight_amount` with network notification, returning access errors to the caller.
     pub fn try_set_iron_sight_amount(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_IRON_SIGHT_AMOUNT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CIronSightController::m_flIronSightAmountGained`.
+    /// Accesses engine field `CIronSightController::m_flIronSightAmountGained` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_iron_sight_amount_gained` to handle errors.
     #[track_caller]
     pub fn iron_sight_amount_gained(&self) -> f32 {
         crate::schema::expect_access(self.try_iron_sight_amount_gained(), "CIronSightController::m_flIronSightAmountGained")
     }
 
+    /// Reads `iron_sight_amount_gained`, returning an error for an invalid object or incompatible schema.
     pub fn try_iron_sight_amount_gained(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_IRON_SIGHT_AMOUNT_GAINED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `iron_sight_amount_gained` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_iron_sight_amount_gained` to handle errors.
     #[track_caller]
     pub fn set_iron_sight_amount_gained(&self, value: f32) {
         crate::schema::expect_access(self.try_set_iron_sight_amount_gained(value), "CIronSightController::m_flIronSightAmountGained");
     }
 
+    /// Writes `iron_sight_amount_gained` with network notification, returning access errors to the caller.
     pub fn try_set_iron_sight_amount_gained(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_IRON_SIGHT_AMOUNT_GAINED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CIronSightController::m_flIronSightAmountBiased`.
+    /// Accesses engine field `CIronSightController::m_flIronSightAmountBiased` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_iron_sight_amount_biased` to handle errors.
     #[track_caller]
     pub fn iron_sight_amount_biased(&self) -> f32 {
         crate::schema::expect_access(self.try_iron_sight_amount_biased(), "CIronSightController::m_flIronSightAmountBiased")
     }
 
+    /// Reads `iron_sight_amount_biased`, returning an error for an invalid object or incompatible schema.
     pub fn try_iron_sight_amount_biased(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_IRON_SIGHT_AMOUNT_BIASED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `iron_sight_amount_biased` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_iron_sight_amount_biased` to handle errors.
     #[track_caller]
     pub fn set_iron_sight_amount_biased(&self, value: f32) {
         crate::schema::expect_access(self.try_set_iron_sight_amount_biased(value), "CIronSightController::m_flIronSightAmountBiased");
     }
 
+    /// Writes `iron_sight_amount_biased` with network notification, returning access errors to the caller.
     pub fn try_set_iron_sight_amount_biased(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_IRON_SIGHT_AMOUNT_BIASED;
         self.object().set_float(field.class, field.field, value, true)

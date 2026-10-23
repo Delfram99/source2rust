@@ -2,6 +2,25 @@
 use super::super::classes::IntervalTimer as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `IntervalTimer`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::IntervalTimer)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_timestamp` | `float32` | [`timestamp()`](Self::timestamp) → `f32` | [`set_timestamp()`](Self::set_timestamp) |
+/// | `m_nWorldGroupId` | `WorldGroupId_t` | [`world_group_id()`](Self::world_group_id) → `WorldGroupId` | [`set_world_group_id()`](Self::set_world_group_id) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct IntervalTimer(pub(crate) SchemaObject);
 
@@ -15,55 +34,72 @@ impl IntervalTimer {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"IntervalTimer")
     }
 
-    /// `IntervalTimer::m_timestamp`.
+    /// Accesses engine field `IntervalTimer::m_timestamp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_timestamp` to handle errors.
     #[track_caller]
     pub fn timestamp(&self) -> f32 {
         crate::schema::expect_access(self.try_timestamp(), "IntervalTimer::m_timestamp")
     }
 
+    /// Reads `timestamp`, returning an error for an invalid object or incompatible schema.
     pub fn try_timestamp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::TIMESTAMP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `timestamp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_timestamp` to handle errors.
     #[track_caller]
     pub fn set_timestamp(&self, value: f32) {
         crate::schema::expect_access(self.try_set_timestamp(value), "IntervalTimer::m_timestamp");
     }
 
+    /// Writes `timestamp` with network notification, returning access errors to the caller.
     pub fn try_set_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::TIMESTAMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `IntervalTimer::m_nWorldGroupId`.
+    /// Accesses engine field `IntervalTimer::m_nWorldGroupId` (`WorldGroupId_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_world_group_id` to handle errors.
     #[track_caller]
     pub fn world_group_id(&self) -> crate::schema::WorldGroupId {
         crate::schema::expect_access(self.try_world_group_id(), "IntervalTimer::m_nWorldGroupId")
     }
 
+    /// Reads `world_group_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_world_group_id(&self) -> Result<crate::schema::WorldGroupId, crate::ApiError> {
         let field = &fields::N_WORLD_GROUP_ID;
         <crate::schema::WorldGroupId as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `world_group_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_world_group_id` to handle errors.
     #[track_caller]
     pub fn set_world_group_id(&self, value: crate::schema::WorldGroupId) {
         crate::schema::expect_access(self.try_set_world_group_id(value), "IntervalTimer::m_nWorldGroupId");
     }
 
+    /// Writes `world_group_id` with network notification, returning access errors to the caller.
     pub fn try_set_world_group_id(&self, value: crate::schema::WorldGroupId) -> Result<(), crate::ApiError> {
         let field = &fields::N_WORLD_GROUP_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))

@@ -2,6 +2,31 @@
 use super::super::classes::CGameRules as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CGameRules`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CGameRules)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `__m_pChainEntity` | `CNetworkVarChainer` | [`__m_p_chain_entity()`](Self::__m_p_chain_entity) → `wrappers::CNetworkVarChainer` | Through the returned object |
+/// | `m_szQuestName` | `char[128]` | [`quest_name()`](Self::quest_name) → `String` | [`set_quest_name()`](Self::set_quest_name) |
+/// | `m_nQuestPhase` | `int32` | [`quest_phase()`](Self::quest_phase) → `i32` | [`set_quest_phase()`](Self::set_quest_phase) |
+/// | `m_nLastMatchTime` | `uint32` | [`last_match_time()`](Self::last_match_time) → `u32` | [`set_last_match_time()`](Self::set_last_match_time) |
+/// | `m_nLastMatchTime_MatchID64` | `uint64` | [`last_match_time_match_id64()`](Self::last_match_time_match_id64) → `u64` | [`set_last_match_time_match_id64()`](Self::set_last_match_time_match_id64) |
+/// | `m_nTotalPausedTicks` | `int32` | [`total_paused_ticks()`](Self::total_paused_ticks) → `i32` | [`set_total_paused_ticks()`](Self::set_total_paused_ticks) |
+/// | `m_nPauseStartTick` | `int32` | [`pause_start_tick()`](Self::pause_start_tick) → `i32` | [`set_pause_start_tick()`](Self::set_pause_start_tick) |
+/// | `m_bGamePaused` | `bool` | [`game_paused()`](Self::game_paused) → `bool` | [`set_game_paused()`](Self::set_game_paused) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CGameRules(pub(crate) SchemaObject);
 
@@ -15,166 +40,218 @@ impl CGameRules {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CGameRules")
     }
 
-    /// `CGameRules::__m_pChainEntity`.
+    /// Accesses engine field `CGameRules::__m_pChainEntity` (`CNetworkVarChainer`).
     pub fn __m_p_chain_entity(&self) -> super::CNetworkVarChainer {
         let field = &fields::__M_P_CHAIN_ENTITY;
         super::CNetworkVarChainer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CGameRules::m_szQuestName`.
+    /// Accesses engine field `CGameRules::m_szQuestName` (`char[128]`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_quest_name` to handle errors.
     #[track_caller]
     pub fn quest_name(&self) -> String {
         crate::schema::expect_access(self.try_quest_name(), "CGameRules::m_szQuestName")
     }
 
+    /// Reads `quest_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_quest_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_QUEST_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `quest_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_quest_name` to handle errors.
     #[track_caller]
     pub fn set_quest_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_quest_name(value), "CGameRules::m_szQuestName");
     }
 
+    /// Writes `quest_name` with network notification, returning access errors to the caller.
     pub fn try_set_quest_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_QUEST_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CGameRules::m_nQuestPhase`.
+    /// Accesses engine field `CGameRules::m_nQuestPhase` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_quest_phase` to handle errors.
     #[track_caller]
     pub fn quest_phase(&self) -> i32 {
         crate::schema::expect_access(self.try_quest_phase(), "CGameRules::m_nQuestPhase")
     }
 
+    /// Reads `quest_phase`, returning an error for an invalid object or incompatible schema.
     pub fn try_quest_phase(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_QUEST_PHASE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `quest_phase` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_quest_phase` to handle errors.
     #[track_caller]
     pub fn set_quest_phase(&self, value: i32) {
         crate::schema::expect_access(self.try_set_quest_phase(value), "CGameRules::m_nQuestPhase");
     }
 
+    /// Writes `quest_phase` with network notification, returning access errors to the caller.
     pub fn try_set_quest_phase(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_QUEST_PHASE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CGameRules::m_nLastMatchTime`.
+    /// Accesses engine field `CGameRules::m_nLastMatchTime` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_match_time` to handle errors.
     #[track_caller]
     pub fn last_match_time(&self) -> u32 {
         crate::schema::expect_access(self.try_last_match_time(), "CGameRules::m_nLastMatchTime")
     }
 
+    /// Reads `last_match_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_match_time(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_LAST_MATCH_TIME;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `last_match_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_match_time` to handle errors.
     #[track_caller]
     pub fn set_last_match_time(&self, value: u32) {
         crate::schema::expect_access(self.try_set_last_match_time(value), "CGameRules::m_nLastMatchTime");
     }
 
+    /// Writes `last_match_time` with network notification, returning access errors to the caller.
     pub fn try_set_last_match_time(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LAST_MATCH_TIME;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CGameRules::m_nLastMatchTime_MatchID64`.
+    /// Accesses engine field `CGameRules::m_nLastMatchTime_MatchID64` (`uint64`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_match_time_match_id64` to handle errors.
     #[track_caller]
     pub fn last_match_time_match_id64(&self) -> u64 {
         crate::schema::expect_access(self.try_last_match_time_match_id64(), "CGameRules::m_nLastMatchTime_MatchID64")
     }
 
+    /// Reads `last_match_time_match_id64`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_match_time_match_id64(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::N_LAST_MATCH_TIME_MATCH_ID64;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `last_match_time_match_id64` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_match_time_match_id64` to handle errors.
     #[track_caller]
     pub fn set_last_match_time_match_id64(&self, value: u64) {
         crate::schema::expect_access(self.try_set_last_match_time_match_id64(value), "CGameRules::m_nLastMatchTime_MatchID64");
     }
 
+    /// Writes `last_match_time_match_id64` with network notification, returning access errors to the caller.
     pub fn try_set_last_match_time_match_id64(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::N_LAST_MATCH_TIME_MATCH_ID64;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CGameRules::m_nTotalPausedTicks`.
+    /// Accesses engine field `CGameRules::m_nTotalPausedTicks` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_total_paused_ticks` to handle errors.
     #[track_caller]
     pub fn total_paused_ticks(&self) -> i32 {
         crate::schema::expect_access(self.try_total_paused_ticks(), "CGameRules::m_nTotalPausedTicks")
     }
 
+    /// Reads `total_paused_ticks`, returning an error for an invalid object or incompatible schema.
     pub fn try_total_paused_ticks(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TOTAL_PAUSED_TICKS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `total_paused_ticks` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_total_paused_ticks` to handle errors.
     #[track_caller]
     pub fn set_total_paused_ticks(&self, value: i32) {
         crate::schema::expect_access(self.try_set_total_paused_ticks(value), "CGameRules::m_nTotalPausedTicks");
     }
 
+    /// Writes `total_paused_ticks` with network notification, returning access errors to the caller.
     pub fn try_set_total_paused_ticks(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TOTAL_PAUSED_TICKS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CGameRules::m_nPauseStartTick`.
+    /// Accesses engine field `CGameRules::m_nPauseStartTick` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pause_start_tick` to handle errors.
     #[track_caller]
     pub fn pause_start_tick(&self) -> i32 {
         crate::schema::expect_access(self.try_pause_start_tick(), "CGameRules::m_nPauseStartTick")
     }
 
+    /// Reads `pause_start_tick`, returning an error for an invalid object or incompatible schema.
     pub fn try_pause_start_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PAUSE_START_TICK;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `pause_start_tick` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pause_start_tick` to handle errors.
     #[track_caller]
     pub fn set_pause_start_tick(&self, value: i32) {
         crate::schema::expect_access(self.try_set_pause_start_tick(value), "CGameRules::m_nPauseStartTick");
     }
 
+    /// Writes `pause_start_tick` with network notification, returning access errors to the caller.
     pub fn try_set_pause_start_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PAUSE_START_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CGameRules::m_bGamePaused`.
+    /// Accesses engine field `CGameRules::m_bGamePaused` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_game_paused` to handle errors.
     #[track_caller]
     pub fn game_paused(&self) -> bool {
         crate::schema::expect_access(self.try_game_paused(), "CGameRules::m_bGamePaused")
     }
 
+    /// Reads `game_paused`, returning an error for an invalid object or incompatible schema.
     pub fn try_game_paused(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_GAME_PAUSED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `game_paused` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_game_paused` to handle errors.
     #[track_caller]
     pub fn set_game_paused(&self, value: bool) {
         crate::schema::expect_access(self.try_set_game_paused(value), "CGameRules::m_bGamePaused");
     }
 
+    /// Writes `game_paused` with network notification, returning access errors to the caller.
     pub fn try_set_game_paused(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_GAME_PAUSED;
         self.object().set_bool(field.class, field.field, value, true)

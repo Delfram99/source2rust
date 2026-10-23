@@ -2,6 +2,98 @@
 use super::super::classes::CLightComponent as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CLightComponent`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CEntityComponent`](crate::schema::wrappers::CEntityComponent). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CLightComponent)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `__m_pChainEntity` | `CNetworkVarChainer` | [`__m_p_chain_entity()`](Self::__m_p_chain_entity) → `wrappers::CNetworkVarChainer` | Through the returned object |
+/// | `m_Color` | `Color` | [`color()`](Self::color) → `Color` | [`set_color()`](Self::set_color) |
+/// | `m_SecondaryColor` | `Color` | [`secondary_color()`](Self::secondary_color) → `Color` | [`set_secondary_color()`](Self::set_secondary_color) |
+/// | `m_flBrightness` | `float32` | [`brightness()`](Self::brightness) → `f32` | [`set_brightness()`](Self::set_brightness) |
+/// | `m_flBrightnessScale` | `float32` | [`brightness_scale()`](Self::brightness_scale) → `f32` | [`set_brightness_scale()`](Self::set_brightness_scale) |
+/// | `m_flBrightnessMult` | `float32` | [`brightness_mult()`](Self::brightness_mult) → `f32` | [`set_brightness_mult()`](Self::set_brightness_mult) |
+/// | `m_flRange` | `float32` | [`range()`](Self::range) → `f32` | [`set_range()`](Self::set_range) |
+/// | `m_flFalloff` | `float32` | [`falloff()`](Self::falloff) → `f32` | [`set_falloff()`](Self::set_falloff) |
+/// | `m_flAttenuation0` | `float32` | [`attenuation0()`](Self::attenuation0) → `f32` | [`set_attenuation0()`](Self::set_attenuation0) |
+/// | `m_flAttenuation1` | `float32` | [`attenuation1()`](Self::attenuation1) → `f32` | [`set_attenuation1()`](Self::set_attenuation1) |
+/// | `m_flAttenuation2` | `float32` | [`attenuation2()`](Self::attenuation2) → `f32` | [`set_attenuation2()`](Self::set_attenuation2) |
+/// | `m_flTheta` | `float32` | [`theta()`](Self::theta) → `f32` | [`set_theta()`](Self::set_theta) |
+/// | `m_flPhi` | `float32` | [`phi()`](Self::phi) → `f32` | [`set_phi()`](Self::set_phi) |
+/// | `m_hLightCookie` | `CStrongHandle< InfoForResourceTypeCTextureBase >` | [`light_cookie()`](Self::light_cookie) → `ResourceHandle` | Read only |
+/// | `m_nCascades` | `int32` | [`cascades()`](Self::cascades) → `i32` | [`set_cascades()`](Self::set_cascades) |
+/// | `m_nCastShadows` | `int32` | [`cast_shadows()`](Self::cast_shadows) → `i32` | [`set_cast_shadows()`](Self::set_cast_shadows) |
+/// | `m_nShadowWidth` | `int32` | [`shadow_width()`](Self::shadow_width) → `i32` | [`set_shadow_width()`](Self::set_shadow_width) |
+/// | `m_nShadowHeight` | `int32` | [`shadow_height()`](Self::shadow_height) → `i32` | [`set_shadow_height()`](Self::set_shadow_height) |
+/// | `m_bRenderDiffuse` | `bool` | [`render_diffuse()`](Self::render_diffuse) → `bool` | [`set_render_diffuse()`](Self::set_render_diffuse) |
+/// | `m_nRenderSpecular` | `int32` | [`render_specular()`](Self::render_specular) → `i32` | [`set_render_specular()`](Self::set_render_specular) |
+/// | `m_bRenderTransmissive` | `bool` | [`render_transmissive()`](Self::render_transmissive) → `bool` | [`set_render_transmissive()`](Self::set_render_transmissive) |
+/// | `m_flOrthoLightWidth` | `float32` | [`ortho_light_width()`](Self::ortho_light_width) → `f32` | [`set_ortho_light_width()`](Self::set_ortho_light_width) |
+/// | `m_flOrthoLightHeight` | `float32` | [`ortho_light_height()`](Self::ortho_light_height) → `f32` | [`set_ortho_light_height()`](Self::set_ortho_light_height) |
+/// | `m_nStyle` | `int32` | [`style()`](Self::style) → `i32` | [`set_style()`](Self::set_style) |
+/// | `m_Pattern` | `CUtlString` | [`pattern()`](Self::pattern) → `String` | [`set_pattern()`](Self::set_pattern) |
+/// | `m_nCascadeRenderStaticObjects` | `int32` | [`cascade_render_static_objects()`](Self::cascade_render_static_objects) → `i32` | [`set_cascade_render_static_objects()`](Self::set_cascade_render_static_objects) |
+/// | `m_flShadowCascadeCrossFade` | `float32` | [`shadow_cascade_cross_fade()`](Self::shadow_cascade_cross_fade) → `f32` | [`set_shadow_cascade_cross_fade()`](Self::set_shadow_cascade_cross_fade) |
+/// | `m_flShadowCascadeDistanceFade` | `float32` | [`shadow_cascade_distance_fade()`](Self::shadow_cascade_distance_fade) → `f32` | [`set_shadow_cascade_distance_fade()`](Self::set_shadow_cascade_distance_fade) |
+/// | `m_flShadowCascadeDistance0` | `float32` | [`shadow_cascade_distance0()`](Self::shadow_cascade_distance0) → `f32` | [`set_shadow_cascade_distance0()`](Self::set_shadow_cascade_distance0) |
+/// | `m_flShadowCascadeDistance1` | `float32` | [`shadow_cascade_distance1()`](Self::shadow_cascade_distance1) → `f32` | [`set_shadow_cascade_distance1()`](Self::set_shadow_cascade_distance1) |
+/// | `m_flShadowCascadeDistance2` | `float32` | [`shadow_cascade_distance2()`](Self::shadow_cascade_distance2) → `f32` | [`set_shadow_cascade_distance2()`](Self::set_shadow_cascade_distance2) |
+/// | `m_flShadowCascadeDistance3` | `float32` | [`shadow_cascade_distance3()`](Self::shadow_cascade_distance3) → `f32` | [`set_shadow_cascade_distance3()`](Self::set_shadow_cascade_distance3) |
+/// | `m_nShadowCascadeResolution0` | `int32` | [`shadow_cascade_resolution0()`](Self::shadow_cascade_resolution0) → `i32` | [`set_shadow_cascade_resolution0()`](Self::set_shadow_cascade_resolution0) |
+/// | `m_nShadowCascadeResolution1` | `int32` | [`shadow_cascade_resolution1()`](Self::shadow_cascade_resolution1) → `i32` | [`set_shadow_cascade_resolution1()`](Self::set_shadow_cascade_resolution1) |
+/// | `m_nShadowCascadeResolution2` | `int32` | [`shadow_cascade_resolution2()`](Self::shadow_cascade_resolution2) → `i32` | [`set_shadow_cascade_resolution2()`](Self::set_shadow_cascade_resolution2) |
+/// | `m_nShadowCascadeResolution3` | `int32` | [`shadow_cascade_resolution3()`](Self::shadow_cascade_resolution3) → `i32` | [`set_shadow_cascade_resolution3()`](Self::set_shadow_cascade_resolution3) |
+/// | `m_bUsesBakedShadowing` | `bool` | [`uses_baked_shadowing()`](Self::uses_baked_shadowing) → `bool` | [`set_uses_baked_shadowing()`](Self::set_uses_baked_shadowing) |
+/// | `m_nShadowPriority` | `int32` | [`shadow_priority()`](Self::shadow_priority) → `i32` | [`set_shadow_priority()`](Self::set_shadow_priority) |
+/// | `m_nBakedShadowIndex` | `int32` | [`baked_shadow_index()`](Self::baked_shadow_index) → `i32` | [`set_baked_shadow_index()`](Self::set_baked_shadow_index) |
+/// | `m_nLightPathUniqueId` | `int32` | [`light_path_unique_id()`](Self::light_path_unique_id) → `i32` | [`set_light_path_unique_id()`](Self::set_light_path_unique_id) |
+/// | `m_nLightMapUniqueId` | `int32` | [`light_map_unique_id()`](Self::light_map_unique_id) → `i32` | [`set_light_map_unique_id()`](Self::set_light_map_unique_id) |
+/// | `m_bRenderToCubemaps` | `bool` | [`render_to_cubemaps()`](Self::render_to_cubemaps) → `bool` | [`set_render_to_cubemaps()`](Self::set_render_to_cubemaps) |
+/// | `m_bAllowSSTGeneration` | `bool` | [`allow_sst_generation()`](Self::allow_sst_generation) → `bool` | [`set_allow_sst_generation()`](Self::set_allow_sst_generation) |
+/// | `m_nDirectLight` | `int32` | [`direct_light()`](Self::direct_light) → `i32` | [`set_direct_light()`](Self::set_direct_light) |
+/// | `m_nBounceLight` | `int32` | [`bounce_light()`](Self::bounce_light) → `i32` | [`set_bounce_light()`](Self::set_bounce_light) |
+/// | `m_flBounceScale` | `float32` | [`bounce_scale()`](Self::bounce_scale) → `f32` | [`set_bounce_scale()`](Self::set_bounce_scale) |
+/// | `m_flFadeMinDist` | `float32` | [`fade_min_dist()`](Self::fade_min_dist) → `f32` | [`set_fade_min_dist()`](Self::set_fade_min_dist) |
+/// | `m_flFadeMaxDist` | `float32` | [`fade_max_dist()`](Self::fade_max_dist) → `f32` | [`set_fade_max_dist()`](Self::set_fade_max_dist) |
+/// | `m_flShadowFadeMinDist` | `float32` | [`shadow_fade_min_dist()`](Self::shadow_fade_min_dist) → `f32` | [`set_shadow_fade_min_dist()`](Self::set_shadow_fade_min_dist) |
+/// | `m_flShadowFadeMaxDist` | `float32` | [`shadow_fade_max_dist()`](Self::shadow_fade_max_dist) → `f32` | [`set_shadow_fade_max_dist()`](Self::set_shadow_fade_max_dist) |
+/// | `m_bEnabled` | `bool` | [`enabled()`](Self::enabled) → `bool` | [`set_enabled()`](Self::set_enabled) |
+/// | `m_bFlicker` | `bool` | [`flicker()`](Self::flicker) → `bool` | [`set_flicker()`](Self::set_flicker) |
+/// | `m_bPrecomputedFieldsValid` | `bool` | [`precomputed_fields_valid()`](Self::precomputed_fields_valid) → `bool` | [`set_precomputed_fields_valid()`](Self::set_precomputed_fields_valid) |
+/// | `m_vPrecomputedBoundsMins` | `Vector` | [`precomputed_bounds_mins()`](Self::precomputed_bounds_mins) → `Vector` | [`set_precomputed_bounds_mins()`](Self::set_precomputed_bounds_mins) |
+/// | `m_vPrecomputedBoundsMaxs` | `Vector` | [`precomputed_bounds_maxs()`](Self::precomputed_bounds_maxs) → `Vector` | [`set_precomputed_bounds_maxs()`](Self::set_precomputed_bounds_maxs) |
+/// | `m_vPrecomputedOBBOrigin` | `Vector` | [`precomputed_obb_origin()`](Self::precomputed_obb_origin) → `Vector` | [`set_precomputed_obb_origin()`](Self::set_precomputed_obb_origin) |
+/// | `m_vPrecomputedOBBAngles` | `QAngle` | [`precomputed_obb_angles()`](Self::precomputed_obb_angles) → `QAngle` | [`set_precomputed_obb_angles()`](Self::set_precomputed_obb_angles) |
+/// | `m_vPrecomputedOBBExtent` | `Vector` | [`precomputed_obb_extent()`](Self::precomputed_obb_extent) → `Vector` | [`set_precomputed_obb_extent()`](Self::set_precomputed_obb_extent) |
+/// | `m_flPrecomputedMaxRange` | `float32` | [`precomputed_max_range()`](Self::precomputed_max_range) → `f32` | [`set_precomputed_max_range()`](Self::set_precomputed_max_range) |
+/// | `m_nFogLightingMode` | `int32` | [`fog_lighting_mode()`](Self::fog_lighting_mode) → `i32` | [`set_fog_lighting_mode()`](Self::set_fog_lighting_mode) |
+/// | `m_flFogContributionStength` | `float32` | [`fog_contribution_stength()`](Self::fog_contribution_stength) → `f32` | [`set_fog_contribution_stength()`](Self::set_fog_contribution_stength) |
+/// | `m_flNearClipPlane` | `float32` | [`near_clip_plane()`](Self::near_clip_plane) → `f32` | [`set_near_clip_plane()`](Self::set_near_clip_plane) |
+/// | `m_SkyColor` | `Color` | [`sky_color()`](Self::sky_color) → `Color` | [`set_sky_color()`](Self::set_sky_color) |
+/// | `m_flSkyIntensity` | `float32` | [`sky_intensity()`](Self::sky_intensity) → `f32` | [`set_sky_intensity()`](Self::set_sky_intensity) |
+/// | `m_SkyAmbientBounce` | `Color` | [`sky_ambient_bounce()`](Self::sky_ambient_bounce) → `Color` | [`set_sky_ambient_bounce()`](Self::set_sky_ambient_bounce) |
+/// | `m_bUseSecondaryColor` | `bool` | [`use_secondary_color()`](Self::use_secondary_color) → `bool` | [`set_use_secondary_color()`](Self::set_use_secondary_color) |
+/// | `m_bMixedShadows` | `bool` | [`mixed_shadows()`](Self::mixed_shadows) → `bool` | [`set_mixed_shadows()`](Self::set_mixed_shadows) |
+/// | `m_flLightStyleStartTime` | `float32` | [`light_style_start_time()`](Self::light_style_start_time) → `f32` | [`set_light_style_start_time()`](Self::set_light_style_start_time) |
+/// | `m_flCapsuleLength` | `float32` | [`capsule_length()`](Self::capsule_length) → `f32` | [`set_capsule_length()`](Self::set_capsule_length) |
+/// | `m_flMinRoughness` | `float32` | [`min_roughness()`](Self::min_roughness) → `f32` | [`set_min_roughness()`](Self::set_min_roughness) |
+/// | `m_bPvsModifyEntity` | `bool` | [`pvs_modify_entity()`](Self::pvs_modify_entity) → `bool` | [`set_pvs_modify_entity()`](Self::set_pvs_modify_entity) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CLightComponent(pub(crate) super::CEntityComponent);
 
@@ -15,1484 +107,1974 @@ impl CLightComponent {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CLightComponent")
     }
 
-    /// `CLightComponent::__m_pChainEntity`.
+    /// Accesses engine field `CLightComponent::__m_pChainEntity` (`CNetworkVarChainer`).
     pub fn __m_p_chain_entity(&self) -> super::CNetworkVarChainer {
         let field = &fields::__M_P_CHAIN_ENTITY;
         super::CNetworkVarChainer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLightComponent::m_Color`.
+    /// Accesses engine field `CLightComponent::m_Color` (`Color`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_color` to handle errors.
     #[track_caller]
     pub fn color(&self) -> crate::schema::Color {
         crate::schema::expect_access(self.try_color(), "CLightComponent::m_Color")
     }
 
+    /// Reads `color`, returning an error for an invalid object or incompatible schema.
     pub fn try_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::COLOR;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `color` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_color` to handle errors.
     #[track_caller]
     pub fn set_color(&self, value: crate::schema::Color) {
         crate::schema::expect_access(self.try_set_color(value), "CLightComponent::m_Color");
     }
 
+    /// Writes `color` with network notification, returning access errors to the caller.
     pub fn try_set_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CLightComponent::m_SecondaryColor`.
+    /// Accesses engine field `CLightComponent::m_SecondaryColor` (`Color`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_secondary_color` to handle errors.
     #[track_caller]
     pub fn secondary_color(&self) -> crate::schema::Color {
         crate::schema::expect_access(self.try_secondary_color(), "CLightComponent::m_SecondaryColor")
     }
 
+    /// Reads `secondary_color`, returning an error for an invalid object or incompatible schema.
     pub fn try_secondary_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::SECONDARY_COLOR;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `secondary_color` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_secondary_color` to handle errors.
     #[track_caller]
     pub fn set_secondary_color(&self, value: crate::schema::Color) {
         crate::schema::expect_access(self.try_set_secondary_color(value), "CLightComponent::m_SecondaryColor");
     }
 
+    /// Writes `secondary_color` with network notification, returning access errors to the caller.
     pub fn try_set_secondary_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::SECONDARY_COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CLightComponent::m_flBrightness`.
+    /// Accesses engine field `CLightComponent::m_flBrightness` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_brightness` to handle errors.
     #[track_caller]
     pub fn brightness(&self) -> f32 {
         crate::schema::expect_access(self.try_brightness(), "CLightComponent::m_flBrightness")
     }
 
+    /// Reads `brightness`, returning an error for an invalid object or incompatible schema.
     pub fn try_brightness(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `brightness` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_brightness` to handle errors.
     #[track_caller]
     pub fn set_brightness(&self, value: f32) {
         crate::schema::expect_access(self.try_set_brightness(value), "CLightComponent::m_flBrightness");
     }
 
+    /// Writes `brightness` with network notification, returning access errors to the caller.
     pub fn try_set_brightness(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_flBrightnessScale`.
+    /// Accesses engine field `CLightComponent::m_flBrightnessScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_brightness_scale` to handle errors.
     #[track_caller]
     pub fn brightness_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_brightness_scale(), "CLightComponent::m_flBrightnessScale")
     }
 
+    /// Reads `brightness_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_brightness_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `brightness_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_brightness_scale` to handle errors.
     #[track_caller]
     pub fn set_brightness_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_brightness_scale(value), "CLightComponent::m_flBrightnessScale");
     }
 
+    /// Writes `brightness_scale` with network notification, returning access errors to the caller.
     pub fn try_set_brightness_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_flBrightnessMult`.
+    /// Accesses engine field `CLightComponent::m_flBrightnessMult` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_brightness_mult` to handle errors.
     #[track_caller]
     pub fn brightness_mult(&self) -> f32 {
         crate::schema::expect_access(self.try_brightness_mult(), "CLightComponent::m_flBrightnessMult")
     }
 
+    /// Reads `brightness_mult`, returning an error for an invalid object or incompatible schema.
     pub fn try_brightness_mult(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS_MULT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `brightness_mult` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_brightness_mult` to handle errors.
     #[track_caller]
     pub fn set_brightness_mult(&self, value: f32) {
         crate::schema::expect_access(self.try_set_brightness_mult(value), "CLightComponent::m_flBrightnessMult");
     }
 
+    /// Writes `brightness_mult` with network notification, returning access errors to the caller.
     pub fn try_set_brightness_mult(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS_MULT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_flRange`.
+    /// Accesses engine field `CLightComponent::m_flRange` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_range` to handle errors.
     #[track_caller]
     pub fn range(&self) -> f32 {
         crate::schema::expect_access(self.try_range(), "CLightComponent::m_flRange")
     }
 
+    /// Reads `range`, returning an error for an invalid object or incompatible schema.
     pub fn try_range(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RANGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `range` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_range` to handle errors.
     #[track_caller]
     pub fn set_range(&self, value: f32) {
         crate::schema::expect_access(self.try_set_range(value), "CLightComponent::m_flRange");
     }
 
+    /// Writes `range` with network notification, returning access errors to the caller.
     pub fn try_set_range(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RANGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_flFalloff`.
+    /// Accesses engine field `CLightComponent::m_flFalloff` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_falloff` to handle errors.
     #[track_caller]
     pub fn falloff(&self) -> f32 {
         crate::schema::expect_access(self.try_falloff(), "CLightComponent::m_flFalloff")
     }
 
+    /// Reads `falloff`, returning an error for an invalid object or incompatible schema.
     pub fn try_falloff(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FALLOFF;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `falloff` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_falloff` to handle errors.
     #[track_caller]
     pub fn set_falloff(&self, value: f32) {
         crate::schema::expect_access(self.try_set_falloff(value), "CLightComponent::m_flFalloff");
     }
 
+    /// Writes `falloff` with network notification, returning access errors to the caller.
     pub fn try_set_falloff(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FALLOFF;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_flAttenuation0`.
+    /// Accesses engine field `CLightComponent::m_flAttenuation0` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_attenuation0` to handle errors.
     #[track_caller]
     pub fn attenuation0(&self) -> f32 {
         crate::schema::expect_access(self.try_attenuation0(), "CLightComponent::m_flAttenuation0")
     }
 
+    /// Reads `attenuation0`, returning an error for an invalid object or incompatible schema.
     pub fn try_attenuation0(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ATTENUATION0;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `attenuation0` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_attenuation0` to handle errors.
     #[track_caller]
     pub fn set_attenuation0(&self, value: f32) {
         crate::schema::expect_access(self.try_set_attenuation0(value), "CLightComponent::m_flAttenuation0");
     }
 
+    /// Writes `attenuation0` with network notification, returning access errors to the caller.
     pub fn try_set_attenuation0(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ATTENUATION0;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_flAttenuation1`.
+    /// Accesses engine field `CLightComponent::m_flAttenuation1` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_attenuation1` to handle errors.
     #[track_caller]
     pub fn attenuation1(&self) -> f32 {
         crate::schema::expect_access(self.try_attenuation1(), "CLightComponent::m_flAttenuation1")
     }
 
+    /// Reads `attenuation1`, returning an error for an invalid object or incompatible schema.
     pub fn try_attenuation1(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ATTENUATION1;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `attenuation1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_attenuation1` to handle errors.
     #[track_caller]
     pub fn set_attenuation1(&self, value: f32) {
         crate::schema::expect_access(self.try_set_attenuation1(value), "CLightComponent::m_flAttenuation1");
     }
 
+    /// Writes `attenuation1` with network notification, returning access errors to the caller.
     pub fn try_set_attenuation1(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ATTENUATION1;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_flAttenuation2`.
+    /// Accesses engine field `CLightComponent::m_flAttenuation2` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_attenuation2` to handle errors.
     #[track_caller]
     pub fn attenuation2(&self) -> f32 {
         crate::schema::expect_access(self.try_attenuation2(), "CLightComponent::m_flAttenuation2")
     }
 
+    /// Reads `attenuation2`, returning an error for an invalid object or incompatible schema.
     pub fn try_attenuation2(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ATTENUATION2;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `attenuation2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_attenuation2` to handle errors.
     #[track_caller]
     pub fn set_attenuation2(&self, value: f32) {
         crate::schema::expect_access(self.try_set_attenuation2(value), "CLightComponent::m_flAttenuation2");
     }
 
+    /// Writes `attenuation2` with network notification, returning access errors to the caller.
     pub fn try_set_attenuation2(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ATTENUATION2;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_flTheta`.
+    /// Accesses engine field `CLightComponent::m_flTheta` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_theta` to handle errors.
     #[track_caller]
     pub fn theta(&self) -> f32 {
         crate::schema::expect_access(self.try_theta(), "CLightComponent::m_flTheta")
     }
 
+    /// Reads `theta`, returning an error for an invalid object or incompatible schema.
     pub fn try_theta(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_THETA;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `theta` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_theta` to handle errors.
     #[track_caller]
     pub fn set_theta(&self, value: f32) {
         crate::schema::expect_access(self.try_set_theta(value), "CLightComponent::m_flTheta");
     }
 
+    /// Writes `theta` with network notification, returning access errors to the caller.
     pub fn try_set_theta(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_THETA;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_flPhi`.
+    /// Accesses engine field `CLightComponent::m_flPhi` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_phi` to handle errors.
     #[track_caller]
     pub fn phi(&self) -> f32 {
         crate::schema::expect_access(self.try_phi(), "CLightComponent::m_flPhi")
     }
 
+    /// Reads `phi`, returning an error for an invalid object or incompatible schema.
     pub fn try_phi(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PHI;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `phi` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_phi` to handle errors.
     #[track_caller]
     pub fn set_phi(&self, value: f32) {
         crate::schema::expect_access(self.try_set_phi(value), "CLightComponent::m_flPhi");
     }
 
+    /// Writes `phi` with network notification, returning access errors to the caller.
     pub fn try_set_phi(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PHI;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_hLightCookie`.
+    /// Accesses engine field `CLightComponent::m_hLightCookie` (`CStrongHandle< InfoForResourceTypeCTextureBase >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_light_cookie` to handle errors.
     #[track_caller]
     pub fn light_cookie(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_light_cookie(), "CLightComponent::m_hLightCookie")
     }
 
+    /// Reads `light_cookie`, returning an error for an invalid object or incompatible schema.
     pub fn try_light_cookie(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_LIGHT_COOKIE;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CLightComponent::m_nCascades`.
+    /// Accesses engine field `CLightComponent::m_nCascades` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cascades` to handle errors.
     #[track_caller]
     pub fn cascades(&self) -> i32 {
         crate::schema::expect_access(self.try_cascades(), "CLightComponent::m_nCascades")
     }
 
+    /// Reads `cascades`, returning an error for an invalid object or incompatible schema.
     pub fn try_cascades(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_CASCADES;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `cascades` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cascades` to handle errors.
     #[track_caller]
     pub fn set_cascades(&self, value: i32) {
         crate::schema::expect_access(self.try_set_cascades(value), "CLightComponent::m_nCascades");
     }
 
+    /// Writes `cascades` with network notification, returning access errors to the caller.
     pub fn try_set_cascades(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_CASCADES;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_nCastShadows`.
+    /// Accesses engine field `CLightComponent::m_nCastShadows` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cast_shadows` to handle errors.
     #[track_caller]
     pub fn cast_shadows(&self) -> i32 {
         crate::schema::expect_access(self.try_cast_shadows(), "CLightComponent::m_nCastShadows")
     }
 
+    /// Reads `cast_shadows`, returning an error for an invalid object or incompatible schema.
     pub fn try_cast_shadows(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_CAST_SHADOWS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `cast_shadows` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cast_shadows` to handle errors.
     #[track_caller]
     pub fn set_cast_shadows(&self, value: i32) {
         crate::schema::expect_access(self.try_set_cast_shadows(value), "CLightComponent::m_nCastShadows");
     }
 
+    /// Writes `cast_shadows` with network notification, returning access errors to the caller.
     pub fn try_set_cast_shadows(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_CAST_SHADOWS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_nShadowWidth`.
+    /// Accesses engine field `CLightComponent::m_nShadowWidth` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_shadow_width` to handle errors.
     #[track_caller]
     pub fn shadow_width(&self) -> i32 {
         crate::schema::expect_access(self.try_shadow_width(), "CLightComponent::m_nShadowWidth")
     }
 
+    /// Reads `shadow_width`, returning an error for an invalid object or incompatible schema.
     pub fn try_shadow_width(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SHADOW_WIDTH;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `shadow_width` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_shadow_width` to handle errors.
     #[track_caller]
     pub fn set_shadow_width(&self, value: i32) {
         crate::schema::expect_access(self.try_set_shadow_width(value), "CLightComponent::m_nShadowWidth");
     }
 
+    /// Writes `shadow_width` with network notification, returning access errors to the caller.
     pub fn try_set_shadow_width(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SHADOW_WIDTH;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_nShadowHeight`.
+    /// Accesses engine field `CLightComponent::m_nShadowHeight` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_shadow_height` to handle errors.
     #[track_caller]
     pub fn shadow_height(&self) -> i32 {
         crate::schema::expect_access(self.try_shadow_height(), "CLightComponent::m_nShadowHeight")
     }
 
+    /// Reads `shadow_height`, returning an error for an invalid object or incompatible schema.
     pub fn try_shadow_height(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SHADOW_HEIGHT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `shadow_height` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_shadow_height` to handle errors.
     #[track_caller]
     pub fn set_shadow_height(&self, value: i32) {
         crate::schema::expect_access(self.try_set_shadow_height(value), "CLightComponent::m_nShadowHeight");
     }
 
+    /// Writes `shadow_height` with network notification, returning access errors to the caller.
     pub fn try_set_shadow_height(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SHADOW_HEIGHT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_bRenderDiffuse`.
+    /// Accesses engine field `CLightComponent::m_bRenderDiffuse` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_render_diffuse` to handle errors.
     #[track_caller]
     pub fn render_diffuse(&self) -> bool {
         crate::schema::expect_access(self.try_render_diffuse(), "CLightComponent::m_bRenderDiffuse")
     }
 
+    /// Reads `render_diffuse`, returning an error for an invalid object or incompatible schema.
     pub fn try_render_diffuse(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RENDER_DIFFUSE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `render_diffuse` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_render_diffuse` to handle errors.
     #[track_caller]
     pub fn set_render_diffuse(&self, value: bool) {
         crate::schema::expect_access(self.try_set_render_diffuse(value), "CLightComponent::m_bRenderDiffuse");
     }
 
+    /// Writes `render_diffuse` with network notification, returning access errors to the caller.
     pub fn try_set_render_diffuse(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RENDER_DIFFUSE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_nRenderSpecular`.
+    /// Accesses engine field `CLightComponent::m_nRenderSpecular` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_render_specular` to handle errors.
     #[track_caller]
     pub fn render_specular(&self) -> i32 {
         crate::schema::expect_access(self.try_render_specular(), "CLightComponent::m_nRenderSpecular")
     }
 
+    /// Reads `render_specular`, returning an error for an invalid object or incompatible schema.
     pub fn try_render_specular(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_RENDER_SPECULAR;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `render_specular` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_render_specular` to handle errors.
     #[track_caller]
     pub fn set_render_specular(&self, value: i32) {
         crate::schema::expect_access(self.try_set_render_specular(value), "CLightComponent::m_nRenderSpecular");
     }
 
+    /// Writes `render_specular` with network notification, returning access errors to the caller.
     pub fn try_set_render_specular(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_RENDER_SPECULAR;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_bRenderTransmissive`.
+    /// Accesses engine field `CLightComponent::m_bRenderTransmissive` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_render_transmissive` to handle errors.
     #[track_caller]
     pub fn render_transmissive(&self) -> bool {
         crate::schema::expect_access(self.try_render_transmissive(), "CLightComponent::m_bRenderTransmissive")
     }
 
+    /// Reads `render_transmissive`, returning an error for an invalid object or incompatible schema.
     pub fn try_render_transmissive(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RENDER_TRANSMISSIVE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `render_transmissive` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_render_transmissive` to handle errors.
     #[track_caller]
     pub fn set_render_transmissive(&self, value: bool) {
         crate::schema::expect_access(self.try_set_render_transmissive(value), "CLightComponent::m_bRenderTransmissive");
     }
 
+    /// Writes `render_transmissive` with network notification, returning access errors to the caller.
     pub fn try_set_render_transmissive(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RENDER_TRANSMISSIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_flOrthoLightWidth`.
+    /// Accesses engine field `CLightComponent::m_flOrthoLightWidth` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ortho_light_width` to handle errors.
     #[track_caller]
     pub fn ortho_light_width(&self) -> f32 {
         crate::schema::expect_access(self.try_ortho_light_width(), "CLightComponent::m_flOrthoLightWidth")
     }
 
+    /// Reads `ortho_light_width`, returning an error for an invalid object or incompatible schema.
     pub fn try_ortho_light_width(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ORTHO_LIGHT_WIDTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `ortho_light_width` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ortho_light_width` to handle errors.
     #[track_caller]
     pub fn set_ortho_light_width(&self, value: f32) {
         crate::schema::expect_access(self.try_set_ortho_light_width(value), "CLightComponent::m_flOrthoLightWidth");
     }
 
+    /// Writes `ortho_light_width` with network notification, returning access errors to the caller.
     pub fn try_set_ortho_light_width(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ORTHO_LIGHT_WIDTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_flOrthoLightHeight`.
+    /// Accesses engine field `CLightComponent::m_flOrthoLightHeight` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ortho_light_height` to handle errors.
     #[track_caller]
     pub fn ortho_light_height(&self) -> f32 {
         crate::schema::expect_access(self.try_ortho_light_height(), "CLightComponent::m_flOrthoLightHeight")
     }
 
+    /// Reads `ortho_light_height`, returning an error for an invalid object or incompatible schema.
     pub fn try_ortho_light_height(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ORTHO_LIGHT_HEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `ortho_light_height` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ortho_light_height` to handle errors.
     #[track_caller]
     pub fn set_ortho_light_height(&self, value: f32) {
         crate::schema::expect_access(self.try_set_ortho_light_height(value), "CLightComponent::m_flOrthoLightHeight");
     }
 
+    /// Writes `ortho_light_height` with network notification, returning access errors to the caller.
     pub fn try_set_ortho_light_height(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ORTHO_LIGHT_HEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_nStyle`.
+    /// Accesses engine field `CLightComponent::m_nStyle` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_style` to handle errors.
     #[track_caller]
     pub fn style(&self) -> i32 {
         crate::schema::expect_access(self.try_style(), "CLightComponent::m_nStyle")
     }
 
+    /// Reads `style`, returning an error for an invalid object or incompatible schema.
     pub fn try_style(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_STYLE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `style` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_style` to handle errors.
     #[track_caller]
     pub fn set_style(&self, value: i32) {
         crate::schema::expect_access(self.try_set_style(value), "CLightComponent::m_nStyle");
     }
 
+    /// Writes `style` with network notification, returning access errors to the caller.
     pub fn try_set_style(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_STYLE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_Pattern`.
+    /// Accesses engine field `CLightComponent::m_Pattern` (`CUtlString`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pattern` to handle errors.
     #[track_caller]
     pub fn pattern(&self) -> String {
         crate::schema::expect_access(self.try_pattern(), "CLightComponent::m_Pattern")
     }
 
+    /// Reads `pattern`, returning an error for an invalid object or incompatible schema.
     pub fn try_pattern(&self) -> Result<String, crate::ApiError> {
         let field = &fields::PATTERN;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `pattern` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pattern` to handle errors.
     #[track_caller]
     pub fn set_pattern(&self, value: &str) {
         crate::schema::expect_access(self.try_set_pattern(value), "CLightComponent::m_Pattern");
     }
 
+    /// Writes `pattern` with network notification, returning access errors to the caller.
     pub fn try_set_pattern(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::PATTERN;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CLightComponent::m_nCascadeRenderStaticObjects`.
+    /// Accesses engine field `CLightComponent::m_nCascadeRenderStaticObjects` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cascade_render_static_objects` to handle errors.
     #[track_caller]
     pub fn cascade_render_static_objects(&self) -> i32 {
         crate::schema::expect_access(self.try_cascade_render_static_objects(), "CLightComponent::m_nCascadeRenderStaticObjects")
     }
 
+    /// Reads `cascade_render_static_objects`, returning an error for an invalid object or incompatible schema.
     pub fn try_cascade_render_static_objects(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_CASCADE_RENDER_STATIC_OBJECTS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `cascade_render_static_objects` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cascade_render_static_objects` to handle errors.
     #[track_caller]
     pub fn set_cascade_render_static_objects(&self, value: i32) {
         crate::schema::expect_access(self.try_set_cascade_render_static_objects(value), "CLightComponent::m_nCascadeRenderStaticObjects");
     }
 
+    /// Writes `cascade_render_static_objects` with network notification, returning access errors to the caller.
     pub fn try_set_cascade_render_static_objects(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_CASCADE_RENDER_STATIC_OBJECTS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_flShadowCascadeCrossFade`.
+    /// Accesses engine field `CLightComponent::m_flShadowCascadeCrossFade` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_shadow_cascade_cross_fade` to handle errors.
     #[track_caller]
     pub fn shadow_cascade_cross_fade(&self) -> f32 {
         crate::schema::expect_access(self.try_shadow_cascade_cross_fade(), "CLightComponent::m_flShadowCascadeCrossFade")
     }
 
+    /// Reads `shadow_cascade_cross_fade`, returning an error for an invalid object or incompatible schema.
     pub fn try_shadow_cascade_cross_fade(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SHADOW_CASCADE_CROSS_FADE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `shadow_cascade_cross_fade` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_shadow_cascade_cross_fade` to handle errors.
     #[track_caller]
     pub fn set_shadow_cascade_cross_fade(&self, value: f32) {
         crate::schema::expect_access(self.try_set_shadow_cascade_cross_fade(value), "CLightComponent::m_flShadowCascadeCrossFade");
     }
 
+    /// Writes `shadow_cascade_cross_fade` with network notification, returning access errors to the caller.
     pub fn try_set_shadow_cascade_cross_fade(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SHADOW_CASCADE_CROSS_FADE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_flShadowCascadeDistanceFade`.
+    /// Accesses engine field `CLightComponent::m_flShadowCascadeDistanceFade` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_shadow_cascade_distance_fade` to handle errors.
     #[track_caller]
     pub fn shadow_cascade_distance_fade(&self) -> f32 {
         crate::schema::expect_access(self.try_shadow_cascade_distance_fade(), "CLightComponent::m_flShadowCascadeDistanceFade")
     }
 
+    /// Reads `shadow_cascade_distance_fade`, returning an error for an invalid object or incompatible schema.
     pub fn try_shadow_cascade_distance_fade(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SHADOW_CASCADE_DISTANCE_FADE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `shadow_cascade_distance_fade` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_shadow_cascade_distance_fade` to handle errors.
     #[track_caller]
     pub fn set_shadow_cascade_distance_fade(&self, value: f32) {
         crate::schema::expect_access(self.try_set_shadow_cascade_distance_fade(value), "CLightComponent::m_flShadowCascadeDistanceFade");
     }
 
+    /// Writes `shadow_cascade_distance_fade` with network notification, returning access errors to the caller.
     pub fn try_set_shadow_cascade_distance_fade(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SHADOW_CASCADE_DISTANCE_FADE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_flShadowCascadeDistance0`.
+    /// Accesses engine field `CLightComponent::m_flShadowCascadeDistance0` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_shadow_cascade_distance0` to handle errors.
     #[track_caller]
     pub fn shadow_cascade_distance0(&self) -> f32 {
         crate::schema::expect_access(self.try_shadow_cascade_distance0(), "CLightComponent::m_flShadowCascadeDistance0")
     }
 
+    /// Reads `shadow_cascade_distance0`, returning an error for an invalid object or incompatible schema.
     pub fn try_shadow_cascade_distance0(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SHADOW_CASCADE_DISTANCE0;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `shadow_cascade_distance0` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_shadow_cascade_distance0` to handle errors.
     #[track_caller]
     pub fn set_shadow_cascade_distance0(&self, value: f32) {
         crate::schema::expect_access(self.try_set_shadow_cascade_distance0(value), "CLightComponent::m_flShadowCascadeDistance0");
     }
 
+    /// Writes `shadow_cascade_distance0` with network notification, returning access errors to the caller.
     pub fn try_set_shadow_cascade_distance0(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SHADOW_CASCADE_DISTANCE0;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_flShadowCascadeDistance1`.
+    /// Accesses engine field `CLightComponent::m_flShadowCascadeDistance1` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_shadow_cascade_distance1` to handle errors.
     #[track_caller]
     pub fn shadow_cascade_distance1(&self) -> f32 {
         crate::schema::expect_access(self.try_shadow_cascade_distance1(), "CLightComponent::m_flShadowCascadeDistance1")
     }
 
+    /// Reads `shadow_cascade_distance1`, returning an error for an invalid object or incompatible schema.
     pub fn try_shadow_cascade_distance1(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SHADOW_CASCADE_DISTANCE1;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `shadow_cascade_distance1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_shadow_cascade_distance1` to handle errors.
     #[track_caller]
     pub fn set_shadow_cascade_distance1(&self, value: f32) {
         crate::schema::expect_access(self.try_set_shadow_cascade_distance1(value), "CLightComponent::m_flShadowCascadeDistance1");
     }
 
+    /// Writes `shadow_cascade_distance1` with network notification, returning access errors to the caller.
     pub fn try_set_shadow_cascade_distance1(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SHADOW_CASCADE_DISTANCE1;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_flShadowCascadeDistance2`.
+    /// Accesses engine field `CLightComponent::m_flShadowCascadeDistance2` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_shadow_cascade_distance2` to handle errors.
     #[track_caller]
     pub fn shadow_cascade_distance2(&self) -> f32 {
         crate::schema::expect_access(self.try_shadow_cascade_distance2(), "CLightComponent::m_flShadowCascadeDistance2")
     }
 
+    /// Reads `shadow_cascade_distance2`, returning an error for an invalid object or incompatible schema.
     pub fn try_shadow_cascade_distance2(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SHADOW_CASCADE_DISTANCE2;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `shadow_cascade_distance2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_shadow_cascade_distance2` to handle errors.
     #[track_caller]
     pub fn set_shadow_cascade_distance2(&self, value: f32) {
         crate::schema::expect_access(self.try_set_shadow_cascade_distance2(value), "CLightComponent::m_flShadowCascadeDistance2");
     }
 
+    /// Writes `shadow_cascade_distance2` with network notification, returning access errors to the caller.
     pub fn try_set_shadow_cascade_distance2(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SHADOW_CASCADE_DISTANCE2;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_flShadowCascadeDistance3`.
+    /// Accesses engine field `CLightComponent::m_flShadowCascadeDistance3` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_shadow_cascade_distance3` to handle errors.
     #[track_caller]
     pub fn shadow_cascade_distance3(&self) -> f32 {
         crate::schema::expect_access(self.try_shadow_cascade_distance3(), "CLightComponent::m_flShadowCascadeDistance3")
     }
 
+    /// Reads `shadow_cascade_distance3`, returning an error for an invalid object or incompatible schema.
     pub fn try_shadow_cascade_distance3(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SHADOW_CASCADE_DISTANCE3;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `shadow_cascade_distance3` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_shadow_cascade_distance3` to handle errors.
     #[track_caller]
     pub fn set_shadow_cascade_distance3(&self, value: f32) {
         crate::schema::expect_access(self.try_set_shadow_cascade_distance3(value), "CLightComponent::m_flShadowCascadeDistance3");
     }
 
+    /// Writes `shadow_cascade_distance3` with network notification, returning access errors to the caller.
     pub fn try_set_shadow_cascade_distance3(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SHADOW_CASCADE_DISTANCE3;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_nShadowCascadeResolution0`.
+    /// Accesses engine field `CLightComponent::m_nShadowCascadeResolution0` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_shadow_cascade_resolution0` to handle errors.
     #[track_caller]
     pub fn shadow_cascade_resolution0(&self) -> i32 {
         crate::schema::expect_access(self.try_shadow_cascade_resolution0(), "CLightComponent::m_nShadowCascadeResolution0")
     }
 
+    /// Reads `shadow_cascade_resolution0`, returning an error for an invalid object or incompatible schema.
     pub fn try_shadow_cascade_resolution0(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SHADOW_CASCADE_RESOLUTION0;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `shadow_cascade_resolution0` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_shadow_cascade_resolution0` to handle errors.
     #[track_caller]
     pub fn set_shadow_cascade_resolution0(&self, value: i32) {
         crate::schema::expect_access(self.try_set_shadow_cascade_resolution0(value), "CLightComponent::m_nShadowCascadeResolution0");
     }
 
+    /// Writes `shadow_cascade_resolution0` with network notification, returning access errors to the caller.
     pub fn try_set_shadow_cascade_resolution0(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SHADOW_CASCADE_RESOLUTION0;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_nShadowCascadeResolution1`.
+    /// Accesses engine field `CLightComponent::m_nShadowCascadeResolution1` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_shadow_cascade_resolution1` to handle errors.
     #[track_caller]
     pub fn shadow_cascade_resolution1(&self) -> i32 {
         crate::schema::expect_access(self.try_shadow_cascade_resolution1(), "CLightComponent::m_nShadowCascadeResolution1")
     }
 
+    /// Reads `shadow_cascade_resolution1`, returning an error for an invalid object or incompatible schema.
     pub fn try_shadow_cascade_resolution1(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SHADOW_CASCADE_RESOLUTION1;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `shadow_cascade_resolution1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_shadow_cascade_resolution1` to handle errors.
     #[track_caller]
     pub fn set_shadow_cascade_resolution1(&self, value: i32) {
         crate::schema::expect_access(self.try_set_shadow_cascade_resolution1(value), "CLightComponent::m_nShadowCascadeResolution1");
     }
 
+    /// Writes `shadow_cascade_resolution1` with network notification, returning access errors to the caller.
     pub fn try_set_shadow_cascade_resolution1(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SHADOW_CASCADE_RESOLUTION1;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_nShadowCascadeResolution2`.
+    /// Accesses engine field `CLightComponent::m_nShadowCascadeResolution2` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_shadow_cascade_resolution2` to handle errors.
     #[track_caller]
     pub fn shadow_cascade_resolution2(&self) -> i32 {
         crate::schema::expect_access(self.try_shadow_cascade_resolution2(), "CLightComponent::m_nShadowCascadeResolution2")
     }
 
+    /// Reads `shadow_cascade_resolution2`, returning an error for an invalid object or incompatible schema.
     pub fn try_shadow_cascade_resolution2(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SHADOW_CASCADE_RESOLUTION2;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `shadow_cascade_resolution2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_shadow_cascade_resolution2` to handle errors.
     #[track_caller]
     pub fn set_shadow_cascade_resolution2(&self, value: i32) {
         crate::schema::expect_access(self.try_set_shadow_cascade_resolution2(value), "CLightComponent::m_nShadowCascadeResolution2");
     }
 
+    /// Writes `shadow_cascade_resolution2` with network notification, returning access errors to the caller.
     pub fn try_set_shadow_cascade_resolution2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SHADOW_CASCADE_RESOLUTION2;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_nShadowCascadeResolution3`.
+    /// Accesses engine field `CLightComponent::m_nShadowCascadeResolution3` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_shadow_cascade_resolution3` to handle errors.
     #[track_caller]
     pub fn shadow_cascade_resolution3(&self) -> i32 {
         crate::schema::expect_access(self.try_shadow_cascade_resolution3(), "CLightComponent::m_nShadowCascadeResolution3")
     }
 
+    /// Reads `shadow_cascade_resolution3`, returning an error for an invalid object or incompatible schema.
     pub fn try_shadow_cascade_resolution3(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SHADOW_CASCADE_RESOLUTION3;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `shadow_cascade_resolution3` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_shadow_cascade_resolution3` to handle errors.
     #[track_caller]
     pub fn set_shadow_cascade_resolution3(&self, value: i32) {
         crate::schema::expect_access(self.try_set_shadow_cascade_resolution3(value), "CLightComponent::m_nShadowCascadeResolution3");
     }
 
+    /// Writes `shadow_cascade_resolution3` with network notification, returning access errors to the caller.
     pub fn try_set_shadow_cascade_resolution3(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SHADOW_CASCADE_RESOLUTION3;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_bUsesBakedShadowing`.
+    /// Accesses engine field `CLightComponent::m_bUsesBakedShadowing` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_uses_baked_shadowing` to handle errors.
     #[track_caller]
     pub fn uses_baked_shadowing(&self) -> bool {
         crate::schema::expect_access(self.try_uses_baked_shadowing(), "CLightComponent::m_bUsesBakedShadowing")
     }
 
+    /// Reads `uses_baked_shadowing`, returning an error for an invalid object or incompatible schema.
     pub fn try_uses_baked_shadowing(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USES_BAKED_SHADOWING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `uses_baked_shadowing` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_uses_baked_shadowing` to handle errors.
     #[track_caller]
     pub fn set_uses_baked_shadowing(&self, value: bool) {
         crate::schema::expect_access(self.try_set_uses_baked_shadowing(value), "CLightComponent::m_bUsesBakedShadowing");
     }
 
+    /// Writes `uses_baked_shadowing` with network notification, returning access errors to the caller.
     pub fn try_set_uses_baked_shadowing(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USES_BAKED_SHADOWING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_nShadowPriority`.
+    /// Accesses engine field `CLightComponent::m_nShadowPriority` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_shadow_priority` to handle errors.
     #[track_caller]
     pub fn shadow_priority(&self) -> i32 {
         crate::schema::expect_access(self.try_shadow_priority(), "CLightComponent::m_nShadowPriority")
     }
 
+    /// Reads `shadow_priority`, returning an error for an invalid object or incompatible schema.
     pub fn try_shadow_priority(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SHADOW_PRIORITY;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `shadow_priority` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_shadow_priority` to handle errors.
     #[track_caller]
     pub fn set_shadow_priority(&self, value: i32) {
         crate::schema::expect_access(self.try_set_shadow_priority(value), "CLightComponent::m_nShadowPriority");
     }
 
+    /// Writes `shadow_priority` with network notification, returning access errors to the caller.
     pub fn try_set_shadow_priority(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SHADOW_PRIORITY;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_nBakedShadowIndex`.
+    /// Accesses engine field `CLightComponent::m_nBakedShadowIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_baked_shadow_index` to handle errors.
     #[track_caller]
     pub fn baked_shadow_index(&self) -> i32 {
         crate::schema::expect_access(self.try_baked_shadow_index(), "CLightComponent::m_nBakedShadowIndex")
     }
 
+    /// Reads `baked_shadow_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_baked_shadow_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_BAKED_SHADOW_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `baked_shadow_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_baked_shadow_index` to handle errors.
     #[track_caller]
     pub fn set_baked_shadow_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_baked_shadow_index(value), "CLightComponent::m_nBakedShadowIndex");
     }
 
+    /// Writes `baked_shadow_index` with network notification, returning access errors to the caller.
     pub fn try_set_baked_shadow_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_BAKED_SHADOW_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_nLightPathUniqueId`.
+    /// Accesses engine field `CLightComponent::m_nLightPathUniqueId` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_light_path_unique_id` to handle errors.
     #[track_caller]
     pub fn light_path_unique_id(&self) -> i32 {
         crate::schema::expect_access(self.try_light_path_unique_id(), "CLightComponent::m_nLightPathUniqueId")
     }
 
+    /// Reads `light_path_unique_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_light_path_unique_id(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_LIGHT_PATH_UNIQUE_ID;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `light_path_unique_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_light_path_unique_id` to handle errors.
     #[track_caller]
     pub fn set_light_path_unique_id(&self, value: i32) {
         crate::schema::expect_access(self.try_set_light_path_unique_id(value), "CLightComponent::m_nLightPathUniqueId");
     }
 
+    /// Writes `light_path_unique_id` with network notification, returning access errors to the caller.
     pub fn try_set_light_path_unique_id(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LIGHT_PATH_UNIQUE_ID;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_nLightMapUniqueId`.
+    /// Accesses engine field `CLightComponent::m_nLightMapUniqueId` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_light_map_unique_id` to handle errors.
     #[track_caller]
     pub fn light_map_unique_id(&self) -> i32 {
         crate::schema::expect_access(self.try_light_map_unique_id(), "CLightComponent::m_nLightMapUniqueId")
     }
 
+    /// Reads `light_map_unique_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_light_map_unique_id(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_LIGHT_MAP_UNIQUE_ID;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `light_map_unique_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_light_map_unique_id` to handle errors.
     #[track_caller]
     pub fn set_light_map_unique_id(&self, value: i32) {
         crate::schema::expect_access(self.try_set_light_map_unique_id(value), "CLightComponent::m_nLightMapUniqueId");
     }
 
+    /// Writes `light_map_unique_id` with network notification, returning access errors to the caller.
     pub fn try_set_light_map_unique_id(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LIGHT_MAP_UNIQUE_ID;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_bRenderToCubemaps`.
+    /// Accesses engine field `CLightComponent::m_bRenderToCubemaps` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_render_to_cubemaps` to handle errors.
     #[track_caller]
     pub fn render_to_cubemaps(&self) -> bool {
         crate::schema::expect_access(self.try_render_to_cubemaps(), "CLightComponent::m_bRenderToCubemaps")
     }
 
+    /// Reads `render_to_cubemaps`, returning an error for an invalid object or incompatible schema.
     pub fn try_render_to_cubemaps(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RENDER_TO_CUBEMAPS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `render_to_cubemaps` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_render_to_cubemaps` to handle errors.
     #[track_caller]
     pub fn set_render_to_cubemaps(&self, value: bool) {
         crate::schema::expect_access(self.try_set_render_to_cubemaps(value), "CLightComponent::m_bRenderToCubemaps");
     }
 
+    /// Writes `render_to_cubemaps` with network notification, returning access errors to the caller.
     pub fn try_set_render_to_cubemaps(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RENDER_TO_CUBEMAPS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_bAllowSSTGeneration`.
+    /// Accesses engine field `CLightComponent::m_bAllowSSTGeneration` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_allow_sst_generation` to handle errors.
     #[track_caller]
     pub fn allow_sst_generation(&self) -> bool {
         crate::schema::expect_access(self.try_allow_sst_generation(), "CLightComponent::m_bAllowSSTGeneration")
     }
 
+    /// Reads `allow_sst_generation`, returning an error for an invalid object or incompatible schema.
     pub fn try_allow_sst_generation(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALLOW_SST_GENERATION;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `allow_sst_generation` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_allow_sst_generation` to handle errors.
     #[track_caller]
     pub fn set_allow_sst_generation(&self, value: bool) {
         crate::schema::expect_access(self.try_set_allow_sst_generation(value), "CLightComponent::m_bAllowSSTGeneration");
     }
 
+    /// Writes `allow_sst_generation` with network notification, returning access errors to the caller.
     pub fn try_set_allow_sst_generation(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALLOW_SST_GENERATION;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_nDirectLight`.
+    /// Accesses engine field `CLightComponent::m_nDirectLight` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_direct_light` to handle errors.
     #[track_caller]
     pub fn direct_light(&self) -> i32 {
         crate::schema::expect_access(self.try_direct_light(), "CLightComponent::m_nDirectLight")
     }
 
+    /// Reads `direct_light`, returning an error for an invalid object or incompatible schema.
     pub fn try_direct_light(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DIRECT_LIGHT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `direct_light` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_direct_light` to handle errors.
     #[track_caller]
     pub fn set_direct_light(&self, value: i32) {
         crate::schema::expect_access(self.try_set_direct_light(value), "CLightComponent::m_nDirectLight");
     }
 
+    /// Writes `direct_light` with network notification, returning access errors to the caller.
     pub fn try_set_direct_light(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DIRECT_LIGHT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_nBounceLight`.
+    /// Accesses engine field `CLightComponent::m_nBounceLight` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bounce_light` to handle errors.
     #[track_caller]
     pub fn bounce_light(&self) -> i32 {
         crate::schema::expect_access(self.try_bounce_light(), "CLightComponent::m_nBounceLight")
     }
 
+    /// Reads `bounce_light`, returning an error for an invalid object or incompatible schema.
     pub fn try_bounce_light(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_BOUNCE_LIGHT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `bounce_light` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bounce_light` to handle errors.
     #[track_caller]
     pub fn set_bounce_light(&self, value: i32) {
         crate::schema::expect_access(self.try_set_bounce_light(value), "CLightComponent::m_nBounceLight");
     }
 
+    /// Writes `bounce_light` with network notification, returning access errors to the caller.
     pub fn try_set_bounce_light(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_BOUNCE_LIGHT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_flBounceScale`.
+    /// Accesses engine field `CLightComponent::m_flBounceScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bounce_scale` to handle errors.
     #[track_caller]
     pub fn bounce_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_bounce_scale(), "CLightComponent::m_flBounceScale")
     }
 
+    /// Reads `bounce_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_bounce_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BOUNCE_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `bounce_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bounce_scale` to handle errors.
     #[track_caller]
     pub fn set_bounce_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_bounce_scale(value), "CLightComponent::m_flBounceScale");
     }
 
+    /// Writes `bounce_scale` with network notification, returning access errors to the caller.
     pub fn try_set_bounce_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BOUNCE_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_flFadeMinDist`.
+    /// Accesses engine field `CLightComponent::m_flFadeMinDist` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fade_min_dist` to handle errors.
     #[track_caller]
     pub fn fade_min_dist(&self) -> f32 {
         crate::schema::expect_access(self.try_fade_min_dist(), "CLightComponent::m_flFadeMinDist")
     }
 
+    /// Reads `fade_min_dist`, returning an error for an invalid object or incompatible schema.
     pub fn try_fade_min_dist(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_MIN_DIST;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fade_min_dist` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fade_min_dist` to handle errors.
     #[track_caller]
     pub fn set_fade_min_dist(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fade_min_dist(value), "CLightComponent::m_flFadeMinDist");
     }
 
+    /// Writes `fade_min_dist` with network notification, returning access errors to the caller.
     pub fn try_set_fade_min_dist(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_MIN_DIST;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_flFadeMaxDist`.
+    /// Accesses engine field `CLightComponent::m_flFadeMaxDist` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fade_max_dist` to handle errors.
     #[track_caller]
     pub fn fade_max_dist(&self) -> f32 {
         crate::schema::expect_access(self.try_fade_max_dist(), "CLightComponent::m_flFadeMaxDist")
     }
 
+    /// Reads `fade_max_dist`, returning an error for an invalid object or incompatible schema.
     pub fn try_fade_max_dist(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_MAX_DIST;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fade_max_dist` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fade_max_dist` to handle errors.
     #[track_caller]
     pub fn set_fade_max_dist(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fade_max_dist(value), "CLightComponent::m_flFadeMaxDist");
     }
 
+    /// Writes `fade_max_dist` with network notification, returning access errors to the caller.
     pub fn try_set_fade_max_dist(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_MAX_DIST;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_flShadowFadeMinDist`.
+    /// Accesses engine field `CLightComponent::m_flShadowFadeMinDist` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_shadow_fade_min_dist` to handle errors.
     #[track_caller]
     pub fn shadow_fade_min_dist(&self) -> f32 {
         crate::schema::expect_access(self.try_shadow_fade_min_dist(), "CLightComponent::m_flShadowFadeMinDist")
     }
 
+    /// Reads `shadow_fade_min_dist`, returning an error for an invalid object or incompatible schema.
     pub fn try_shadow_fade_min_dist(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SHADOW_FADE_MIN_DIST;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `shadow_fade_min_dist` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_shadow_fade_min_dist` to handle errors.
     #[track_caller]
     pub fn set_shadow_fade_min_dist(&self, value: f32) {
         crate::schema::expect_access(self.try_set_shadow_fade_min_dist(value), "CLightComponent::m_flShadowFadeMinDist");
     }
 
+    /// Writes `shadow_fade_min_dist` with network notification, returning access errors to the caller.
     pub fn try_set_shadow_fade_min_dist(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SHADOW_FADE_MIN_DIST;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_flShadowFadeMaxDist`.
+    /// Accesses engine field `CLightComponent::m_flShadowFadeMaxDist` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_shadow_fade_max_dist` to handle errors.
     #[track_caller]
     pub fn shadow_fade_max_dist(&self) -> f32 {
         crate::schema::expect_access(self.try_shadow_fade_max_dist(), "CLightComponent::m_flShadowFadeMaxDist")
     }
 
+    /// Reads `shadow_fade_max_dist`, returning an error for an invalid object or incompatible schema.
     pub fn try_shadow_fade_max_dist(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SHADOW_FADE_MAX_DIST;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `shadow_fade_max_dist` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_shadow_fade_max_dist` to handle errors.
     #[track_caller]
     pub fn set_shadow_fade_max_dist(&self, value: f32) {
         crate::schema::expect_access(self.try_set_shadow_fade_max_dist(value), "CLightComponent::m_flShadowFadeMaxDist");
     }
 
+    /// Writes `shadow_fade_max_dist` with network notification, returning access errors to the caller.
     pub fn try_set_shadow_fade_max_dist(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SHADOW_FADE_MAX_DIST;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_bEnabled`.
+    /// Accesses engine field `CLightComponent::m_bEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enabled` to handle errors.
     #[track_caller]
     pub fn enabled(&self) -> bool {
         crate::schema::expect_access(self.try_enabled(), "CLightComponent::m_bEnabled")
     }
 
+    /// Reads `enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enabled` to handle errors.
     #[track_caller]
     pub fn set_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enabled(value), "CLightComponent::m_bEnabled");
     }
 
+    /// Writes `enabled` with network notification, returning access errors to the caller.
     pub fn try_set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_bFlicker`.
+    /// Accesses engine field `CLightComponent::m_bFlicker` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_flicker` to handle errors.
     #[track_caller]
     pub fn flicker(&self) -> bool {
         crate::schema::expect_access(self.try_flicker(), "CLightComponent::m_bFlicker")
     }
 
+    /// Reads `flicker`, returning an error for an invalid object or incompatible schema.
     pub fn try_flicker(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FLICKER;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `flicker` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_flicker` to handle errors.
     #[track_caller]
     pub fn set_flicker(&self, value: bool) {
         crate::schema::expect_access(self.try_set_flicker(value), "CLightComponent::m_bFlicker");
     }
 
+    /// Writes `flicker` with network notification, returning access errors to the caller.
     pub fn try_set_flicker(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FLICKER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_bPrecomputedFieldsValid`.
+    /// Accesses engine field `CLightComponent::m_bPrecomputedFieldsValid` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_fields_valid` to handle errors.
     #[track_caller]
     pub fn precomputed_fields_valid(&self) -> bool {
         crate::schema::expect_access(self.try_precomputed_fields_valid(), "CLightComponent::m_bPrecomputedFieldsValid")
     }
 
+    /// Reads `precomputed_fields_valid`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_fields_valid(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PRECOMPUTED_FIELDS_VALID;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `precomputed_fields_valid` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_fields_valid` to handle errors.
     #[track_caller]
     pub fn set_precomputed_fields_valid(&self, value: bool) {
         crate::schema::expect_access(self.try_set_precomputed_fields_valid(value), "CLightComponent::m_bPrecomputedFieldsValid");
     }
 
+    /// Writes `precomputed_fields_valid` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_fields_valid(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PRECOMPUTED_FIELDS_VALID;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_vPrecomputedBoundsMins`.
+    /// Accesses engine field `CLightComponent::m_vPrecomputedBoundsMins` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_bounds_mins` to handle errors.
     #[track_caller]
     pub fn precomputed_bounds_mins(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_precomputed_bounds_mins(), "CLightComponent::m_vPrecomputedBoundsMins")
     }
 
+    /// Reads `precomputed_bounds_mins`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_bounds_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_BOUNDS_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `precomputed_bounds_mins` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_bounds_mins` to handle errors.
     #[track_caller]
     pub fn set_precomputed_bounds_mins(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_precomputed_bounds_mins(value), "CLightComponent::m_vPrecomputedBoundsMins");
     }
 
+    /// Writes `precomputed_bounds_mins` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_bounds_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_BOUNDS_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CLightComponent::m_vPrecomputedBoundsMaxs`.
+    /// Accesses engine field `CLightComponent::m_vPrecomputedBoundsMaxs` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_bounds_maxs` to handle errors.
     #[track_caller]
     pub fn precomputed_bounds_maxs(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_precomputed_bounds_maxs(), "CLightComponent::m_vPrecomputedBoundsMaxs")
     }
 
+    /// Reads `precomputed_bounds_maxs`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_bounds_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_BOUNDS_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `precomputed_bounds_maxs` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_bounds_maxs` to handle errors.
     #[track_caller]
     pub fn set_precomputed_bounds_maxs(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_precomputed_bounds_maxs(value), "CLightComponent::m_vPrecomputedBoundsMaxs");
     }
 
+    /// Writes `precomputed_bounds_maxs` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_bounds_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_BOUNDS_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CLightComponent::m_vPrecomputedOBBOrigin`.
+    /// Accesses engine field `CLightComponent::m_vPrecomputedOBBOrigin` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_obb_origin` to handle errors.
     #[track_caller]
     pub fn precomputed_obb_origin(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_precomputed_obb_origin(), "CLightComponent::m_vPrecomputedOBBOrigin")
     }
 
+    /// Reads `precomputed_obb_origin`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_obb_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `precomputed_obb_origin` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_obb_origin` to handle errors.
     #[track_caller]
     pub fn set_precomputed_obb_origin(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_precomputed_obb_origin(value), "CLightComponent::m_vPrecomputedOBBOrigin");
     }
 
+    /// Writes `precomputed_obb_origin` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_obb_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CLightComponent::m_vPrecomputedOBBAngles`.
+    /// Accesses engine field `CLightComponent::m_vPrecomputedOBBAngles` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_obb_angles` to handle errors.
     #[track_caller]
     pub fn precomputed_obb_angles(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_precomputed_obb_angles(), "CLightComponent::m_vPrecomputedOBBAngles")
     }
 
+    /// Reads `precomputed_obb_angles`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_obb_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ANGLES;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `precomputed_obb_angles` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_obb_angles` to handle errors.
     #[track_caller]
     pub fn set_precomputed_obb_angles(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_precomputed_obb_angles(value), "CLightComponent::m_vPrecomputedOBBAngles");
     }
 
+    /// Writes `precomputed_obb_angles` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_obb_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ANGLES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CLightComponent::m_vPrecomputedOBBExtent`.
+    /// Accesses engine field `CLightComponent::m_vPrecomputedOBBExtent` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_obb_extent` to handle errors.
     #[track_caller]
     pub fn precomputed_obb_extent(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_precomputed_obb_extent(), "CLightComponent::m_vPrecomputedOBBExtent")
     }
 
+    /// Reads `precomputed_obb_extent`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_obb_extent(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_EXTENT;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `precomputed_obb_extent` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_obb_extent` to handle errors.
     #[track_caller]
     pub fn set_precomputed_obb_extent(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_precomputed_obb_extent(value), "CLightComponent::m_vPrecomputedOBBExtent");
     }
 
+    /// Writes `precomputed_obb_extent` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_obb_extent(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_EXTENT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CLightComponent::m_flPrecomputedMaxRange`.
+    /// Accesses engine field `CLightComponent::m_flPrecomputedMaxRange` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_max_range` to handle errors.
     #[track_caller]
     pub fn precomputed_max_range(&self) -> f32 {
         crate::schema::expect_access(self.try_precomputed_max_range(), "CLightComponent::m_flPrecomputedMaxRange")
     }
 
+    /// Reads `precomputed_max_range`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_max_range(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PRECOMPUTED_MAX_RANGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `precomputed_max_range` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_max_range` to handle errors.
     #[track_caller]
     pub fn set_precomputed_max_range(&self, value: f32) {
         crate::schema::expect_access(self.try_set_precomputed_max_range(value), "CLightComponent::m_flPrecomputedMaxRange");
     }
 
+    /// Writes `precomputed_max_range` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_max_range(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PRECOMPUTED_MAX_RANGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_nFogLightingMode`.
+    /// Accesses engine field `CLightComponent::m_nFogLightingMode` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_lighting_mode` to handle errors.
     #[track_caller]
     pub fn fog_lighting_mode(&self) -> i32 {
         crate::schema::expect_access(self.try_fog_lighting_mode(), "CLightComponent::m_nFogLightingMode")
     }
 
+    /// Reads `fog_lighting_mode`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_lighting_mode(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_FOG_LIGHTING_MODE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `fog_lighting_mode` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_lighting_mode` to handle errors.
     #[track_caller]
     pub fn set_fog_lighting_mode(&self, value: i32) {
         crate::schema::expect_access(self.try_set_fog_lighting_mode(value), "CLightComponent::m_nFogLightingMode");
     }
 
+    /// Writes `fog_lighting_mode` with network notification, returning access errors to the caller.
     pub fn try_set_fog_lighting_mode(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_FOG_LIGHTING_MODE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_flFogContributionStength`.
+    /// Accesses engine field `CLightComponent::m_flFogContributionStength` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_contribution_stength` to handle errors.
     #[track_caller]
     pub fn fog_contribution_stength(&self) -> f32 {
         crate::schema::expect_access(self.try_fog_contribution_stength(), "CLightComponent::m_flFogContributionStength")
     }
 
+    /// Reads `fog_contribution_stength`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_contribution_stength(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_CONTRIBUTION_STENGTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fog_contribution_stength` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_contribution_stength` to handle errors.
     #[track_caller]
     pub fn set_fog_contribution_stength(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fog_contribution_stength(value), "CLightComponent::m_flFogContributionStength");
     }
 
+    /// Writes `fog_contribution_stength` with network notification, returning access errors to the caller.
     pub fn try_set_fog_contribution_stength(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_CONTRIBUTION_STENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_flNearClipPlane`.
+    /// Accesses engine field `CLightComponent::m_flNearClipPlane` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_near_clip_plane` to handle errors.
     #[track_caller]
     pub fn near_clip_plane(&self) -> f32 {
         crate::schema::expect_access(self.try_near_clip_plane(), "CLightComponent::m_flNearClipPlane")
     }
 
+    /// Reads `near_clip_plane`, returning an error for an invalid object or incompatible schema.
     pub fn try_near_clip_plane(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEAR_CLIP_PLANE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `near_clip_plane` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_near_clip_plane` to handle errors.
     #[track_caller]
     pub fn set_near_clip_plane(&self, value: f32) {
         crate::schema::expect_access(self.try_set_near_clip_plane(value), "CLightComponent::m_flNearClipPlane");
     }
 
+    /// Writes `near_clip_plane` with network notification, returning access errors to the caller.
     pub fn try_set_near_clip_plane(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEAR_CLIP_PLANE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_SkyColor`.
+    /// Accesses engine field `CLightComponent::m_SkyColor` (`Color`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sky_color` to handle errors.
     #[track_caller]
     pub fn sky_color(&self) -> crate::schema::Color {
         crate::schema::expect_access(self.try_sky_color(), "CLightComponent::m_SkyColor")
     }
 
+    /// Reads `sky_color`, returning an error for an invalid object or incompatible schema.
     pub fn try_sky_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::SKY_COLOR;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `sky_color` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sky_color` to handle errors.
     #[track_caller]
     pub fn set_sky_color(&self, value: crate::schema::Color) {
         crate::schema::expect_access(self.try_set_sky_color(value), "CLightComponent::m_SkyColor");
     }
 
+    /// Writes `sky_color` with network notification, returning access errors to the caller.
     pub fn try_set_sky_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::SKY_COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CLightComponent::m_flSkyIntensity`.
+    /// Accesses engine field `CLightComponent::m_flSkyIntensity` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sky_intensity` to handle errors.
     #[track_caller]
     pub fn sky_intensity(&self) -> f32 {
         crate::schema::expect_access(self.try_sky_intensity(), "CLightComponent::m_flSkyIntensity")
     }
 
+    /// Reads `sky_intensity`, returning an error for an invalid object or incompatible schema.
     pub fn try_sky_intensity(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SKY_INTENSITY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `sky_intensity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sky_intensity` to handle errors.
     #[track_caller]
     pub fn set_sky_intensity(&self, value: f32) {
         crate::schema::expect_access(self.try_set_sky_intensity(value), "CLightComponent::m_flSkyIntensity");
     }
 
+    /// Writes `sky_intensity` with network notification, returning access errors to the caller.
     pub fn try_set_sky_intensity(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SKY_INTENSITY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_SkyAmbientBounce`.
+    /// Accesses engine field `CLightComponent::m_SkyAmbientBounce` (`Color`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sky_ambient_bounce` to handle errors.
     #[track_caller]
     pub fn sky_ambient_bounce(&self) -> crate::schema::Color {
         crate::schema::expect_access(self.try_sky_ambient_bounce(), "CLightComponent::m_SkyAmbientBounce")
     }
 
+    /// Reads `sky_ambient_bounce`, returning an error for an invalid object or incompatible schema.
     pub fn try_sky_ambient_bounce(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::SKY_AMBIENT_BOUNCE;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `sky_ambient_bounce` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sky_ambient_bounce` to handle errors.
     #[track_caller]
     pub fn set_sky_ambient_bounce(&self, value: crate::schema::Color) {
         crate::schema::expect_access(self.try_set_sky_ambient_bounce(value), "CLightComponent::m_SkyAmbientBounce");
     }
 
+    /// Writes `sky_ambient_bounce` with network notification, returning access errors to the caller.
     pub fn try_set_sky_ambient_bounce(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::SKY_AMBIENT_BOUNCE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CLightComponent::m_bUseSecondaryColor`.
+    /// Accesses engine field `CLightComponent::m_bUseSecondaryColor` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_use_secondary_color` to handle errors.
     #[track_caller]
     pub fn use_secondary_color(&self) -> bool {
         crate::schema::expect_access(self.try_use_secondary_color(), "CLightComponent::m_bUseSecondaryColor")
     }
 
+    /// Reads `use_secondary_color`, returning an error for an invalid object or incompatible schema.
     pub fn try_use_secondary_color(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_SECONDARY_COLOR;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `use_secondary_color` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_use_secondary_color` to handle errors.
     #[track_caller]
     pub fn set_use_secondary_color(&self, value: bool) {
         crate::schema::expect_access(self.try_set_use_secondary_color(value), "CLightComponent::m_bUseSecondaryColor");
     }
 
+    /// Writes `use_secondary_color` with network notification, returning access errors to the caller.
     pub fn try_set_use_secondary_color(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_SECONDARY_COLOR;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_bMixedShadows`.
+    /// Accesses engine field `CLightComponent::m_bMixedShadows` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_mixed_shadows` to handle errors.
     #[track_caller]
     pub fn mixed_shadows(&self) -> bool {
         crate::schema::expect_access(self.try_mixed_shadows(), "CLightComponent::m_bMixedShadows")
     }
 
+    /// Reads `mixed_shadows`, returning an error for an invalid object or incompatible schema.
     pub fn try_mixed_shadows(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_MIXED_SHADOWS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `mixed_shadows` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_mixed_shadows` to handle errors.
     #[track_caller]
     pub fn set_mixed_shadows(&self, value: bool) {
         crate::schema::expect_access(self.try_set_mixed_shadows(value), "CLightComponent::m_bMixedShadows");
     }
 
+    /// Writes `mixed_shadows` with network notification, returning access errors to the caller.
     pub fn try_set_mixed_shadows(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_MIXED_SHADOWS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_flLightStyleStartTime`.
+    /// Accesses engine field `CLightComponent::m_flLightStyleStartTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_light_style_start_time` to handle errors.
     #[track_caller]
     pub fn light_style_start_time(&self) -> f32 {
         crate::schema::expect_access(self.try_light_style_start_time(), "CLightComponent::m_flLightStyleStartTime")
     }
 
+    /// Reads `light_style_start_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_light_style_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LIGHT_STYLE_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `light_style_start_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_light_style_start_time` to handle errors.
     #[track_caller]
     pub fn set_light_style_start_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_light_style_start_time(value), "CLightComponent::m_flLightStyleStartTime");
     }
 
+    /// Writes `light_style_start_time` with network notification, returning access errors to the caller.
     pub fn try_set_light_style_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LIGHT_STYLE_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_flCapsuleLength`.
+    /// Accesses engine field `CLightComponent::m_flCapsuleLength` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_capsule_length` to handle errors.
     #[track_caller]
     pub fn capsule_length(&self) -> f32 {
         crate::schema::expect_access(self.try_capsule_length(), "CLightComponent::m_flCapsuleLength")
     }
 
+    /// Reads `capsule_length`, returning an error for an invalid object or incompatible schema.
     pub fn try_capsule_length(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CAPSULE_LENGTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `capsule_length` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_capsule_length` to handle errors.
     #[track_caller]
     pub fn set_capsule_length(&self, value: f32) {
         crate::schema::expect_access(self.try_set_capsule_length(value), "CLightComponent::m_flCapsuleLength");
     }
 
+    /// Writes `capsule_length` with network notification, returning access errors to the caller.
     pub fn try_set_capsule_length(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CAPSULE_LENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_flMinRoughness`.
+    /// Accesses engine field `CLightComponent::m_flMinRoughness` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_min_roughness` to handle errors.
     #[track_caller]
     pub fn min_roughness(&self) -> f32 {
         crate::schema::expect_access(self.try_min_roughness(), "CLightComponent::m_flMinRoughness")
     }
 
+    /// Reads `min_roughness`, returning an error for an invalid object or incompatible schema.
     pub fn try_min_roughness(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MIN_ROUGHNESS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `min_roughness` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_min_roughness` to handle errors.
     #[track_caller]
     pub fn set_min_roughness(&self, value: f32) {
         crate::schema::expect_access(self.try_set_min_roughness(value), "CLightComponent::m_flMinRoughness");
     }
 
+    /// Writes `min_roughness` with network notification, returning access errors to the caller.
     pub fn try_set_min_roughness(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MIN_ROUGHNESS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLightComponent::m_bPvsModifyEntity`.
+    /// Accesses engine field `CLightComponent::m_bPvsModifyEntity` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pvs_modify_entity` to handle errors.
     #[track_caller]
     pub fn pvs_modify_entity(&self) -> bool {
         crate::schema::expect_access(self.try_pvs_modify_entity(), "CLightComponent::m_bPvsModifyEntity")
     }
 
+    /// Reads `pvs_modify_entity`, returning an error for an invalid object or incompatible schema.
     pub fn try_pvs_modify_entity(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PVS_MODIFY_ENTITY;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `pvs_modify_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pvs_modify_entity` to handle errors.
     #[track_caller]
     pub fn set_pvs_modify_entity(&self, value: bool) {
         crate::schema::expect_access(self.try_set_pvs_modify_entity(value), "CLightComponent::m_bPvsModifyEntity");
     }
 
+    /// Writes `pvs_modify_entity` with network notification, returning access errors to the caller.
     pub fn try_set_pvs_modify_entity(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PVS_MODIFY_ENTITY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CEntityComponent` base class.
     pub fn parent(&self) -> super::CEntityComponent {
         self.0.clone()
     }

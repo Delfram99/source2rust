@@ -2,6 +2,32 @@
 use super::super::classes::CTonemapController2 as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CTonemapController2`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CTonemapController2)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flAutoExposureMin` | `float32` | [`auto_exposure_min()`](Self::auto_exposure_min) → `f32` | [`set_auto_exposure_min()`](Self::set_auto_exposure_min) |
+/// | `m_flAutoExposureMax` | `float32` | [`auto_exposure_max()`](Self::auto_exposure_max) → `f32` | [`set_auto_exposure_max()`](Self::set_auto_exposure_max) |
+/// | `m_flExposureAdaptationSpeedUp` | `float32` | [`exposure_adaptation_speed_up()`](Self::exposure_adaptation_speed_up) → `f32` | [`set_exposure_adaptation_speed_up()`](Self::set_exposure_adaptation_speed_up) |
+/// | `m_flExposureAdaptationSpeedDown` | `float32` | [`exposure_adaptation_speed_down()`](Self::exposure_adaptation_speed_down) → `f32` | [`set_exposure_adaptation_speed_down()`](Self::set_exposure_adaptation_speed_down) |
+/// | `m_flTonemapEVSmoothingRange` | `float32` | [`tonemap_ev_smoothing_range()`](Self::tonemap_ev_smoothing_range) → `f32` | [`set_tonemap_ev_smoothing_range()`](Self::set_tonemap_ev_smoothing_range) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CTonemapController2(pub(crate) super::CBaseEntity);
 
@@ -15,128 +41,168 @@ impl CTonemapController2 {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CTonemapController2")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CTonemapController2::m_flAutoExposureMin`.
+    /// Accesses engine field `CTonemapController2::m_flAutoExposureMin` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_auto_exposure_min` to handle errors.
     #[track_caller]
     pub fn auto_exposure_min(&self) -> f32 {
         crate::schema::expect_access(self.try_auto_exposure_min(), "CTonemapController2::m_flAutoExposureMin")
     }
 
+    /// Reads `auto_exposure_min`, returning an error for an invalid object or incompatible schema.
     pub fn try_auto_exposure_min(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_AUTO_EXPOSURE_MIN;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `auto_exposure_min` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_auto_exposure_min` to handle errors.
     #[track_caller]
     pub fn set_auto_exposure_min(&self, value: f32) {
         crate::schema::expect_access(self.try_set_auto_exposure_min(value), "CTonemapController2::m_flAutoExposureMin");
     }
 
+    /// Writes `auto_exposure_min` with network notification, returning access errors to the caller.
     pub fn try_set_auto_exposure_min(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_AUTO_EXPOSURE_MIN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTonemapController2::m_flAutoExposureMax`.
+    /// Accesses engine field `CTonemapController2::m_flAutoExposureMax` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_auto_exposure_max` to handle errors.
     #[track_caller]
     pub fn auto_exposure_max(&self) -> f32 {
         crate::schema::expect_access(self.try_auto_exposure_max(), "CTonemapController2::m_flAutoExposureMax")
     }
 
+    /// Reads `auto_exposure_max`, returning an error for an invalid object or incompatible schema.
     pub fn try_auto_exposure_max(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_AUTO_EXPOSURE_MAX;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `auto_exposure_max` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_auto_exposure_max` to handle errors.
     #[track_caller]
     pub fn set_auto_exposure_max(&self, value: f32) {
         crate::schema::expect_access(self.try_set_auto_exposure_max(value), "CTonemapController2::m_flAutoExposureMax");
     }
 
+    /// Writes `auto_exposure_max` with network notification, returning access errors to the caller.
     pub fn try_set_auto_exposure_max(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_AUTO_EXPOSURE_MAX;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTonemapController2::m_flExposureAdaptationSpeedUp`.
+    /// Accesses engine field `CTonemapController2::m_flExposureAdaptationSpeedUp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_exposure_adaptation_speed_up` to handle errors.
     #[track_caller]
     pub fn exposure_adaptation_speed_up(&self) -> f32 {
         crate::schema::expect_access(self.try_exposure_adaptation_speed_up(), "CTonemapController2::m_flExposureAdaptationSpeedUp")
     }
 
+    /// Reads `exposure_adaptation_speed_up`, returning an error for an invalid object or incompatible schema.
     pub fn try_exposure_adaptation_speed_up(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_EXPOSURE_ADAPTATION_SPEED_UP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `exposure_adaptation_speed_up` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_exposure_adaptation_speed_up` to handle errors.
     #[track_caller]
     pub fn set_exposure_adaptation_speed_up(&self, value: f32) {
         crate::schema::expect_access(self.try_set_exposure_adaptation_speed_up(value), "CTonemapController2::m_flExposureAdaptationSpeedUp");
     }
 
+    /// Writes `exposure_adaptation_speed_up` with network notification, returning access errors to the caller.
     pub fn try_set_exposure_adaptation_speed_up(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_EXPOSURE_ADAPTATION_SPEED_UP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTonemapController2::m_flExposureAdaptationSpeedDown`.
+    /// Accesses engine field `CTonemapController2::m_flExposureAdaptationSpeedDown` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_exposure_adaptation_speed_down` to handle errors.
     #[track_caller]
     pub fn exposure_adaptation_speed_down(&self) -> f32 {
         crate::schema::expect_access(self.try_exposure_adaptation_speed_down(), "CTonemapController2::m_flExposureAdaptationSpeedDown")
     }
 
+    /// Reads `exposure_adaptation_speed_down`, returning an error for an invalid object or incompatible schema.
     pub fn try_exposure_adaptation_speed_down(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_EXPOSURE_ADAPTATION_SPEED_DOWN;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `exposure_adaptation_speed_down` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_exposure_adaptation_speed_down` to handle errors.
     #[track_caller]
     pub fn set_exposure_adaptation_speed_down(&self, value: f32) {
         crate::schema::expect_access(self.try_set_exposure_adaptation_speed_down(value), "CTonemapController2::m_flExposureAdaptationSpeedDown");
     }
 
+    /// Writes `exposure_adaptation_speed_down` with network notification, returning access errors to the caller.
     pub fn try_set_exposure_adaptation_speed_down(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_EXPOSURE_ADAPTATION_SPEED_DOWN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTonemapController2::m_flTonemapEVSmoothingRange`.
+    /// Accesses engine field `CTonemapController2::m_flTonemapEVSmoothingRange` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_tonemap_ev_smoothing_range` to handle errors.
     #[track_caller]
     pub fn tonemap_ev_smoothing_range(&self) -> f32 {
         crate::schema::expect_access(self.try_tonemap_ev_smoothing_range(), "CTonemapController2::m_flTonemapEVSmoothingRange")
     }
 
+    /// Reads `tonemap_ev_smoothing_range`, returning an error for an invalid object or incompatible schema.
     pub fn try_tonemap_ev_smoothing_range(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TONEMAP_EV_SMOOTHING_RANGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `tonemap_ev_smoothing_range` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_tonemap_ev_smoothing_range` to handle errors.
     #[track_caller]
     pub fn set_tonemap_ev_smoothing_range(&self, value: f32) {
         crate::schema::expect_access(self.try_set_tonemap_ev_smoothing_range(value), "CTonemapController2::m_flTonemapEVSmoothingRange");
     }
 
+    /// Writes `tonemap_ev_smoothing_range` with network notification, returning access errors to the caller.
     pub fn try_set_tonemap_ev_smoothing_range(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TONEMAP_EV_SMOOTHING_RANGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

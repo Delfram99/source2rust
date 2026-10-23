@@ -2,6 +2,31 @@
 use super::super::classes::CPropDoorRotatingBreakable as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPropDoorRotatingBreakable`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPropDoorRotating`](crate::schema::wrappers::CPropDoorRotating). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPropDoorRotatingBreakable)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bBreakable` | `bool` | [`breakable()`](Self::breakable) → `bool` | [`set_breakable()`](Self::set_breakable) |
+/// | `m_isAbleToCloseAreaPortals` | `bool` | [`is_able_to_close_area_portals()`](Self::is_able_to_close_area_portals) → `bool` | [`set_is_able_to_close_area_portals()`](Self::set_is_able_to_close_area_portals) |
+/// | `m_currentDamageState` | `int32` | [`current_damage_state()`](Self::current_damage_state) → `i32` | [`set_current_damage_state()`](Self::set_current_damage_state) |
+/// | `m_damageStates` | `CUtlVector< CUtlSymbolLarge >` | [`damage_states()`](Self::damage_states) → `SchemaVector<String>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPropDoorRotatingBreakable(pub(crate) super::CPropDoorRotating);
 
@@ -15,92 +40,118 @@ impl CPropDoorRotatingBreakable {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPropDoorRotatingBreakable")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPropDoorRotatingBreakable::m_bBreakable`.
+    /// Accesses engine field `CPropDoorRotatingBreakable::m_bBreakable` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_breakable` to handle errors.
     #[track_caller]
     pub fn breakable(&self) -> bool {
         crate::schema::expect_access(self.try_breakable(), "CPropDoorRotatingBreakable::m_bBreakable")
     }
 
+    /// Reads `breakable`, returning an error for an invalid object or incompatible schema.
     pub fn try_breakable(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_BREAKABLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `breakable` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_breakable` to handle errors.
     #[track_caller]
     pub fn set_breakable(&self, value: bool) {
         crate::schema::expect_access(self.try_set_breakable(value), "CPropDoorRotatingBreakable::m_bBreakable");
     }
 
+    /// Writes `breakable` with network notification, returning access errors to the caller.
     pub fn try_set_breakable(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_BREAKABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPropDoorRotatingBreakable::m_isAbleToCloseAreaPortals`.
+    /// Accesses engine field `CPropDoorRotatingBreakable::m_isAbleToCloseAreaPortals` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_able_to_close_area_portals` to handle errors.
     #[track_caller]
     pub fn is_able_to_close_area_portals(&self) -> bool {
         crate::schema::expect_access(self.try_is_able_to_close_area_portals(), "CPropDoorRotatingBreakable::m_isAbleToCloseAreaPortals")
     }
 
+    /// Reads `is_able_to_close_area_portals`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_able_to_close_area_portals(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_ABLE_TO_CLOSE_AREA_PORTALS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_able_to_close_area_portals` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_able_to_close_area_portals` to handle errors.
     #[track_caller]
     pub fn set_is_able_to_close_area_portals(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_able_to_close_area_portals(value), "CPropDoorRotatingBreakable::m_isAbleToCloseAreaPortals");
     }
 
+    /// Writes `is_able_to_close_area_portals` with network notification, returning access errors to the caller.
     pub fn try_set_is_able_to_close_area_portals(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_ABLE_TO_CLOSE_AREA_PORTALS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPropDoorRotatingBreakable::m_currentDamageState`.
+    /// Accesses engine field `CPropDoorRotatingBreakable::m_currentDamageState` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_current_damage_state` to handle errors.
     #[track_caller]
     pub fn current_damage_state(&self) -> i32 {
         crate::schema::expect_access(self.try_current_damage_state(), "CPropDoorRotatingBreakable::m_currentDamageState")
     }
 
+    /// Reads `current_damage_state`, returning an error for an invalid object or incompatible schema.
     pub fn try_current_damage_state(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::CURRENT_DAMAGE_STATE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `current_damage_state` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_current_damage_state` to handle errors.
     #[track_caller]
     pub fn set_current_damage_state(&self, value: i32) {
         crate::schema::expect_access(self.try_set_current_damage_state(value), "CPropDoorRotatingBreakable::m_currentDamageState");
     }
 
+    /// Writes `current_damage_state` with network notification, returning access errors to the caller.
     pub fn try_set_current_damage_state(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::CURRENT_DAMAGE_STATE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPropDoorRotatingBreakable::m_damageStates`.
+    /// Accesses engine field `CPropDoorRotatingBreakable::m_damageStates` (`CUtlVector< CUtlSymbolLarge >`).
     pub fn damage_states(&self) -> crate::schema::SchemaVector<String> {
         let field = &fields::DAMAGE_STATES;
         <crate::schema::SchemaVector<String>>::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CPropDoorRotating` base class.
     pub fn parent(&self) -> super::CPropDoorRotating {
         self.0.clone()
     }

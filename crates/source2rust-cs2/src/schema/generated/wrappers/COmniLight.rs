@@ -2,6 +2,30 @@
 use super::super::classes::COmniLight as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `COmniLight`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBarnLight`](crate::schema::wrappers::CBarnLight). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::COmniLight)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flInnerAngle` | `float32` | [`inner_angle()`](Self::inner_angle) → `f32` | [`set_inner_angle()`](Self::set_inner_angle) |
+/// | `m_flOuterAngle` | `float32` | [`outer_angle()`](Self::outer_angle) → `f32` | [`set_outer_angle()`](Self::set_outer_angle) |
+/// | `m_bShowLight` | `bool` | [`show_light()`](Self::show_light) → `bool` | [`set_show_light()`](Self::set_show_light) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct COmniLight(pub(crate) super::CBarnLight);
 
@@ -15,86 +39,112 @@ impl COmniLight {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"COmniLight")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `COmniLight::m_flInnerAngle`.
+    /// Accesses engine field `COmniLight::m_flInnerAngle` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_inner_angle` to handle errors.
     #[track_caller]
     pub fn inner_angle(&self) -> f32 {
         crate::schema::expect_access(self.try_inner_angle(), "COmniLight::m_flInnerAngle")
     }
 
+    /// Reads `inner_angle`, returning an error for an invalid object or incompatible schema.
     pub fn try_inner_angle(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_INNER_ANGLE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `inner_angle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_inner_angle` to handle errors.
     #[track_caller]
     pub fn set_inner_angle(&self, value: f32) {
         crate::schema::expect_access(self.try_set_inner_angle(value), "COmniLight::m_flInnerAngle");
     }
 
+    /// Writes `inner_angle` with network notification, returning access errors to the caller.
     pub fn try_set_inner_angle(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_INNER_ANGLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `COmniLight::m_flOuterAngle`.
+    /// Accesses engine field `COmniLight::m_flOuterAngle` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_outer_angle` to handle errors.
     #[track_caller]
     pub fn outer_angle(&self) -> f32 {
         crate::schema::expect_access(self.try_outer_angle(), "COmniLight::m_flOuterAngle")
     }
 
+    /// Reads `outer_angle`, returning an error for an invalid object or incompatible schema.
     pub fn try_outer_angle(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OUTER_ANGLE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `outer_angle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_outer_angle` to handle errors.
     #[track_caller]
     pub fn set_outer_angle(&self, value: f32) {
         crate::schema::expect_access(self.try_set_outer_angle(value), "COmniLight::m_flOuterAngle");
     }
 
+    /// Writes `outer_angle` with network notification, returning access errors to the caller.
     pub fn try_set_outer_angle(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OUTER_ANGLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `COmniLight::m_bShowLight`.
+    /// Accesses engine field `COmniLight::m_bShowLight` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_show_light` to handle errors.
     #[track_caller]
     pub fn show_light(&self) -> bool {
         crate::schema::expect_access(self.try_show_light(), "COmniLight::m_bShowLight")
     }
 
+    /// Reads `show_light`, returning an error for an invalid object or incompatible schema.
     pub fn try_show_light(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SHOW_LIGHT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `show_light` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_show_light` to handle errors.
     #[track_caller]
     pub fn set_show_light(&self, value: bool) {
         crate::schema::expect_access(self.try_set_show_light(value), "COmniLight::m_bShowLight");
     }
 
+    /// Writes `show_light` with network notification, returning access errors to the caller.
     pub fn try_set_show_light(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SHOW_LIGHT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBarnLight` base class.
     pub fn parent(&self) -> super::CBarnLight {
         self.0.clone()
     }

@@ -2,6 +2,32 @@
 use super::super::classes::CTestEffect as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CTestEffect`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CTestEffect)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iLoop` | `int32` | [`loop_()`](Self::loop_) → `i32` | [`set_loop_()`](Self::set_loop_) |
+/// | `m_iBeam` | `int32` | [`beam()`](Self::beam) → `i32` | [`set_beam()`](Self::set_beam) |
+/// | `m_pBeam` | `CHandle< CBeam >[24]` | [`beam_2()`](Self::beam_2) → `SchemaArray<EntityHandle<wrappers::CBeam>>` | Through supported collection operations |
+/// | `m_flBeamTime` | `float32[24]` | [`beam_time()`](Self::beam_time) → `SchemaArray<f32>` | Through supported collection operations |
+/// | `m_flStartTime` | `float32` | [`start_time()`](Self::start_time) → `f32` | [`set_start_time()`](Self::set_start_time) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CTestEffect(pub(crate) super::CBaseEntity);
 
@@ -15,98 +41,124 @@ impl CTestEffect {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CTestEffect")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CTestEffect::m_iLoop`.
+    /// Accesses engine field `CTestEffect::m_iLoop` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_loop_` to handle errors.
     #[track_caller]
     pub fn loop_(&self) -> i32 {
         crate::schema::expect_access(self.try_loop_(), "CTestEffect::m_iLoop")
     }
 
+    /// Reads `loop_`, returning an error for an invalid object or incompatible schema.
     pub fn try_loop_(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_LOOP;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `loop_` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_loop_` to handle errors.
     #[track_caller]
     pub fn set_loop_(&self, value: i32) {
         crate::schema::expect_access(self.try_set_loop_(value), "CTestEffect::m_iLoop");
     }
 
+    /// Writes `loop_` with network notification, returning access errors to the caller.
     pub fn try_set_loop_(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_LOOP;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CTestEffect::m_iBeam`.
+    /// Accesses engine field `CTestEffect::m_iBeam` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_beam` to handle errors.
     #[track_caller]
     pub fn beam(&self) -> i32 {
         crate::schema::expect_access(self.try_beam(), "CTestEffect::m_iBeam")
     }
 
+    /// Reads `beam`, returning an error for an invalid object or incompatible schema.
     pub fn try_beam(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_BEAM;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `beam` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_beam` to handle errors.
     #[track_caller]
     pub fn set_beam(&self, value: i32) {
         crate::schema::expect_access(self.try_set_beam(value), "CTestEffect::m_iBeam");
     }
 
+    /// Writes `beam` with network notification, returning access errors to the caller.
     pub fn try_set_beam(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_BEAM;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CTestEffect::m_pBeam`.
+    /// Accesses engine field `CTestEffect::m_pBeam` (`CHandle< CBeam >[24]`).
     pub fn beam_2(&self) -> crate::schema::SchemaArray<crate::schema::EntityHandle<crate::schema::wrappers::CBeam>> {
         let field = &fields::P_BEAM;
         <crate::schema::SchemaArray<crate::schema::EntityHandle<crate::schema::wrappers::CBeam>>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CTestEffect::m_flBeamTime`.
+    /// Accesses engine field `CTestEffect::m_flBeamTime` (`float32[24]`).
     pub fn beam_time(&self) -> crate::schema::SchemaArray<f32> {
         let field = &fields::FL_BEAM_TIME;
         <crate::schema::SchemaArray<f32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CTestEffect::m_flStartTime`.
+    /// Accesses engine field `CTestEffect::m_flStartTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_time` to handle errors.
     #[track_caller]
     pub fn start_time(&self) -> f32 {
         crate::schema::expect_access(self.try_start_time(), "CTestEffect::m_flStartTime")
     }
 
+    /// Reads `start_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `start_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_time` to handle errors.
     #[track_caller]
     pub fn set_start_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_start_time(value), "CTestEffect::m_flStartTime");
     }
 
+    /// Writes `start_time` with network notification, returning access errors to the caller.
     pub fn try_set_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

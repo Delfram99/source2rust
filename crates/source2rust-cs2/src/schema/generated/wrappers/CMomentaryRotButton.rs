@@ -2,6 +2,40 @@
 use super::super::classes::CMomentaryRotButton as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CMomentaryRotButton`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CRotButton`](crate::schema::wrappers::CRotButton). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CMomentaryRotButton)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_OnUnpressed` | `CEntityIOOutput` | [`on_unpressed()`](Self::on_unpressed) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnFullyOpen` | `CEntityIOOutput` | [`on_fully_open()`](Self::on_fully_open) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnFullyClosed` | `CEntityIOOutput` | [`on_fully_closed()`](Self::on_fully_closed) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnReachedPosition` | `CEntityIOOutput` | [`on_reached_position()`](Self::on_reached_position) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_lastUsed` | `int32` | [`last_used()`](Self::last_used) → `i32` | [`set_last_used()`](Self::set_last_used) |
+/// | `m_start` | `QAngle` | [`start()`](Self::start) → `QAngle` | [`set_start()`](Self::set_start) |
+/// | `m_end` | `QAngle` | [`end()`](Self::end) → `QAngle` | [`set_end()`](Self::set_end) |
+/// | `m_IdealYaw` | `float32` | [`ideal_yaw()`](Self::ideal_yaw) → `f32` | [`set_ideal_yaw()`](Self::set_ideal_yaw) |
+/// | `m_sNoise` | `CUtlSymbolLarge` | [`s_noise()`](Self::s_noise) → `String` | [`set_s_noise()`](Self::set_s_noise) |
+/// | `m_bUpdateTarget` | `bool` | [`update_target()`](Self::update_target) → `bool` | [`set_update_target()`](Self::set_update_target) |
+/// | `m_direction` | `int32` | [`direction()`](Self::direction) → `i32` | [`set_direction()`](Self::set_direction) |
+/// | `m_returnSpeed` | `float32` | [`return_speed()`](Self::return_speed) → `f32` | [`set_return_speed()`](Self::set_return_speed) |
+/// | `m_flStartPosition` | `float32` | [`start_position()`](Self::start_position) → `f32` | [`set_start_position()`](Self::set_start_position) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CMomentaryRotButton(pub(crate) super::CRotButton);
 
@@ -15,236 +49,304 @@ impl CMomentaryRotButton {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CMomentaryRotButton")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CMomentaryRotButton::m_OnUnpressed`.
+    /// Accesses engine field `CMomentaryRotButton::m_OnUnpressed` (`CEntityIOOutput`).
     pub fn on_unpressed(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_UNPRESSED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CMomentaryRotButton::m_OnFullyOpen`.
+    /// Accesses engine field `CMomentaryRotButton::m_OnFullyOpen` (`CEntityIOOutput`).
     pub fn on_fully_open(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_FULLY_OPEN;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CMomentaryRotButton::m_OnFullyClosed`.
+    /// Accesses engine field `CMomentaryRotButton::m_OnFullyClosed` (`CEntityIOOutput`).
     pub fn on_fully_closed(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_FULLY_CLOSED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CMomentaryRotButton::m_OnReachedPosition`.
+    /// Accesses engine field `CMomentaryRotButton::m_OnReachedPosition` (`CEntityIOOutput`).
     pub fn on_reached_position(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_REACHED_POSITION;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CMomentaryRotButton::m_lastUsed`.
+    /// Accesses engine field `CMomentaryRotButton::m_lastUsed` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_used` to handle errors.
     #[track_caller]
     pub fn last_used(&self) -> i32 {
         crate::schema::expect_access(self.try_last_used(), "CMomentaryRotButton::m_lastUsed")
     }
 
+    /// Reads `last_used`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_used(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::LAST_USED;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `last_used` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_used` to handle errors.
     #[track_caller]
     pub fn set_last_used(&self, value: i32) {
         crate::schema::expect_access(self.try_set_last_used(value), "CMomentaryRotButton::m_lastUsed");
     }
 
+    /// Writes `last_used` with network notification, returning access errors to the caller.
     pub fn try_set_last_used(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::LAST_USED;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CMomentaryRotButton::m_start`.
+    /// Accesses engine field `CMomentaryRotButton::m_start` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start` to handle errors.
     #[track_caller]
     pub fn start(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_start(), "CMomentaryRotButton::m_start")
     }
 
+    /// Reads `start`, returning an error for an invalid object or incompatible schema.
     pub fn try_start(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::START;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start` to handle errors.
     #[track_caller]
     pub fn set_start(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_start(value), "CMomentaryRotButton::m_start");
     }
 
+    /// Writes `start` with network notification, returning access errors to the caller.
     pub fn try_set_start(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::START;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CMomentaryRotButton::m_end`.
+    /// Accesses engine field `CMomentaryRotButton::m_end` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_end` to handle errors.
     #[track_caller]
     pub fn end(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_end(), "CMomentaryRotButton::m_end")
     }
 
+    /// Reads `end`, returning an error for an invalid object or incompatible schema.
     pub fn try_end(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::END;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `end` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_end` to handle errors.
     #[track_caller]
     pub fn set_end(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_end(value), "CMomentaryRotButton::m_end");
     }
 
+    /// Writes `end` with network notification, returning access errors to the caller.
     pub fn try_set_end(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::END;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CMomentaryRotButton::m_IdealYaw`.
+    /// Accesses engine field `CMomentaryRotButton::m_IdealYaw` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ideal_yaw` to handle errors.
     #[track_caller]
     pub fn ideal_yaw(&self) -> f32 {
         crate::schema::expect_access(self.try_ideal_yaw(), "CMomentaryRotButton::m_IdealYaw")
     }
 
+    /// Reads `ideal_yaw`, returning an error for an invalid object or incompatible schema.
     pub fn try_ideal_yaw(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::IDEAL_YAW;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `ideal_yaw` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ideal_yaw` to handle errors.
     #[track_caller]
     pub fn set_ideal_yaw(&self, value: f32) {
         crate::schema::expect_access(self.try_set_ideal_yaw(value), "CMomentaryRotButton::m_IdealYaw");
     }
 
+    /// Writes `ideal_yaw` with network notification, returning access errors to the caller.
     pub fn try_set_ideal_yaw(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::IDEAL_YAW;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CMomentaryRotButton::m_sNoise`.
+    /// Accesses engine field `CMomentaryRotButton::m_sNoise` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_noise` to handle errors.
     #[track_caller]
     pub fn s_noise(&self) -> String {
         crate::schema::expect_access(self.try_s_noise(), "CMomentaryRotButton::m_sNoise")
     }
 
+    /// Reads `s_noise`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_noise(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_NOISE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_noise` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_noise` to handle errors.
     #[track_caller]
     pub fn set_s_noise(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_noise(value), "CMomentaryRotButton::m_sNoise");
     }
 
+    /// Writes `s_noise` with network notification, returning access errors to the caller.
     pub fn try_set_s_noise(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_NOISE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CMomentaryRotButton::m_bUpdateTarget`.
+    /// Accesses engine field `CMomentaryRotButton::m_bUpdateTarget` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_update_target` to handle errors.
     #[track_caller]
     pub fn update_target(&self) -> bool {
         crate::schema::expect_access(self.try_update_target(), "CMomentaryRotButton::m_bUpdateTarget")
     }
 
+    /// Reads `update_target`, returning an error for an invalid object or incompatible schema.
     pub fn try_update_target(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_UPDATE_TARGET;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `update_target` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_update_target` to handle errors.
     #[track_caller]
     pub fn set_update_target(&self, value: bool) {
         crate::schema::expect_access(self.try_set_update_target(value), "CMomentaryRotButton::m_bUpdateTarget");
     }
 
+    /// Writes `update_target` with network notification, returning access errors to the caller.
     pub fn try_set_update_target(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_UPDATE_TARGET;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CMomentaryRotButton::m_direction`.
+    /// Accesses engine field `CMomentaryRotButton::m_direction` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_direction` to handle errors.
     #[track_caller]
     pub fn direction(&self) -> i32 {
         crate::schema::expect_access(self.try_direction(), "CMomentaryRotButton::m_direction")
     }
 
+    /// Reads `direction`, returning an error for an invalid object or incompatible schema.
     pub fn try_direction(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::DIRECTION;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `direction` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_direction` to handle errors.
     #[track_caller]
     pub fn set_direction(&self, value: i32) {
         crate::schema::expect_access(self.try_set_direction(value), "CMomentaryRotButton::m_direction");
     }
 
+    /// Writes `direction` with network notification, returning access errors to the caller.
     pub fn try_set_direction(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::DIRECTION;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CMomentaryRotButton::m_returnSpeed`.
+    /// Accesses engine field `CMomentaryRotButton::m_returnSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_return_speed` to handle errors.
     #[track_caller]
     pub fn return_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_return_speed(), "CMomentaryRotButton::m_returnSpeed")
     }
 
+    /// Reads `return_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_return_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::RETURN_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `return_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_return_speed` to handle errors.
     #[track_caller]
     pub fn set_return_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_return_speed(value), "CMomentaryRotButton::m_returnSpeed");
     }
 
+    /// Writes `return_speed` with network notification, returning access errors to the caller.
     pub fn try_set_return_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::RETURN_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CMomentaryRotButton::m_flStartPosition`.
+    /// Accesses engine field `CMomentaryRotButton::m_flStartPosition` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_position` to handle errors.
     #[track_caller]
     pub fn start_position(&self) -> f32 {
         crate::schema::expect_access(self.try_start_position(), "CMomentaryRotButton::m_flStartPosition")
     }
 
+    /// Reads `start_position`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_position(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_POSITION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `start_position` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_position` to handle errors.
     #[track_caller]
     pub fn set_start_position(&self, value: f32) {
         crate::schema::expect_access(self.try_set_start_position(value), "CMomentaryRotButton::m_flStartPosition");
     }
 
+    /// Writes `start_position` with network notification, returning access errors to the caller.
     pub fn try_set_start_position(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_POSITION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CRotButton` base class.
     pub fn parent(&self) -> super::CRotButton {
         self.0.clone()
     }

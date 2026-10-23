@@ -2,6 +2,31 @@
 use super::super::classes::CShatterGlassShardPhysics as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CShatterGlassShardPhysics`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseModelEntity`](crate::schema::wrappers::CBaseModelEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CShatterGlassShardPhysics)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hParentShard` | `uint32` | [`parent_shard()`](Self::parent_shard) → `u32` | [`set_parent_shard()`](Self::set_parent_shard) |
+/// | `m_ShardDesc` | `shard_model_desc_t` | [`shard_desc()`](Self::shard_desc) → `wrappers::shard_model_desc_t` | Through the returned object |
+/// | `m_nPoolState` | `ShatterGlassEntityPoolState_t` | [`pool_state()`](Self::pool_state) → `enums::ShatterGlassEntityPoolState_t` | [`set_pool_state()`](Self::set_pool_state) |
+/// | `m_bTouchedByPlayer` | `bool` | [`touched_by_player()`](Self::touched_by_player) → `bool` | [`set_touched_by_player()`](Self::set_touched_by_player) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CShatterGlassShardPhysics(pub(crate) super::CBaseModelEntity);
 
@@ -15,92 +40,118 @@ impl CShatterGlassShardPhysics {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CShatterGlassShardPhysics")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CShatterGlassShardPhysics::m_hParentShard`.
+    /// Accesses engine field `CShatterGlassShardPhysics::m_hParentShard` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_parent_shard` to handle errors.
     #[track_caller]
     pub fn parent_shard(&self) -> u32 {
         crate::schema::expect_access(self.try_parent_shard(), "CShatterGlassShardPhysics::m_hParentShard")
     }
 
+    /// Reads `parent_shard`, returning an error for an invalid object or incompatible schema.
     pub fn try_parent_shard(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::H_PARENT_SHARD;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `parent_shard` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_parent_shard` to handle errors.
     #[track_caller]
     pub fn set_parent_shard(&self, value: u32) {
         crate::schema::expect_access(self.try_set_parent_shard(value), "CShatterGlassShardPhysics::m_hParentShard");
     }
 
+    /// Writes `parent_shard` with network notification, returning access errors to the caller.
     pub fn try_set_parent_shard(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PARENT_SHARD;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CShatterGlassShardPhysics::m_ShardDesc`.
+    /// Accesses engine field `CShatterGlassShardPhysics::m_ShardDesc` (`shard_model_desc_t`).
     pub fn shard_desc(&self) -> super::shard_model_desc_t {
         let field = &fields::SHARD_DESC;
         super::shard_model_desc_t::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CShatterGlassShardPhysics::m_nPoolState`.
+    /// Accesses engine field `CShatterGlassShardPhysics::m_nPoolState` (`ShatterGlassEntityPoolState_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pool_state` to handle errors.
     #[track_caller]
     pub fn pool_state(&self) -> crate::schema::enums::ShatterGlassEntityPoolState_t {
         crate::schema::expect_access(self.try_pool_state(), "CShatterGlassShardPhysics::m_nPoolState")
     }
 
+    /// Reads `pool_state`, returning an error for an invalid object or incompatible schema.
     pub fn try_pool_state(&self) -> Result<crate::schema::enums::ShatterGlassEntityPoolState_t, crate::ApiError> {
         let field = &fields::N_POOL_STATE;
         <crate::schema::enums::ShatterGlassEntityPoolState_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `pool_state` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pool_state` to handle errors.
     #[track_caller]
     pub fn set_pool_state(&self, value: crate::schema::enums::ShatterGlassEntityPoolState_t) {
         crate::schema::expect_access(self.try_set_pool_state(value), "CShatterGlassShardPhysics::m_nPoolState");
     }
 
+    /// Writes `pool_state` with network notification, returning access errors to the caller.
     pub fn try_set_pool_state(&self, value: crate::schema::enums::ShatterGlassEntityPoolState_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_POOL_STATE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CShatterGlassShardPhysics::m_bTouchedByPlayer`.
+    /// Accesses engine field `CShatterGlassShardPhysics::m_bTouchedByPlayer` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_touched_by_player` to handle errors.
     #[track_caller]
     pub fn touched_by_player(&self) -> bool {
         crate::schema::expect_access(self.try_touched_by_player(), "CShatterGlassShardPhysics::m_bTouchedByPlayer")
     }
 
+    /// Reads `touched_by_player`, returning an error for an invalid object or incompatible schema.
     pub fn try_touched_by_player(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TOUCHED_BY_PLAYER;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `touched_by_player` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_touched_by_player` to handle errors.
     #[track_caller]
     pub fn set_touched_by_player(&self, value: bool) {
         crate::schema::expect_access(self.try_set_touched_by_player(value), "CShatterGlassShardPhysics::m_bTouchedByPlayer");
     }
 
+    /// Writes `touched_by_player` with network notification, returning access errors to the caller.
     pub fn try_set_touched_by_player(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TOUCHED_BY_PLAYER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseModelEntity` base class.
     pub fn parent(&self) -> super::CBaseModelEntity {
         self.0.clone()
     }

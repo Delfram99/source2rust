@@ -2,6 +2,29 @@
 use super::super::classes::CEnvMuzzleFlash as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CEnvMuzzleFlash`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPointEntity`](crate::schema::wrappers::CPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CEnvMuzzleFlash)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flScale` | `float32` | [`scale()`](Self::scale) → `f32` | [`set_scale()`](Self::set_scale) |
+/// | `m_iszParentAttachment` | `CUtlSymbolLarge` | [`parent_attachment()`](Self::parent_attachment) → `String` | [`set_parent_attachment()`](Self::set_parent_attachment) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CEnvMuzzleFlash(pub(crate) super::CPointEntity);
 
@@ -15,65 +38,84 @@ impl CEnvMuzzleFlash {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CEnvMuzzleFlash")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CEnvMuzzleFlash::m_flScale`.
+    /// Accesses engine field `CEnvMuzzleFlash::m_flScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_scale` to handle errors.
     #[track_caller]
     pub fn scale(&self) -> f32 {
         crate::schema::expect_access(self.try_scale(), "CEnvMuzzleFlash::m_flScale")
     }
 
+    /// Reads `scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_scale` to handle errors.
     #[track_caller]
     pub fn set_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_scale(value), "CEnvMuzzleFlash::m_flScale");
     }
 
+    /// Writes `scale` with network notification, returning access errors to the caller.
     pub fn try_set_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvMuzzleFlash::m_iszParentAttachment`.
+    /// Accesses engine field `CEnvMuzzleFlash::m_iszParentAttachment` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_parent_attachment` to handle errors.
     #[track_caller]
     pub fn parent_attachment(&self) -> String {
         crate::schema::expect_access(self.try_parent_attachment(), "CEnvMuzzleFlash::m_iszParentAttachment")
     }
 
+    /// Reads `parent_attachment`, returning an error for an invalid object or incompatible schema.
     pub fn try_parent_attachment(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_PARENT_ATTACHMENT;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `parent_attachment` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_parent_attachment` to handle errors.
     #[track_caller]
     pub fn set_parent_attachment(&self, value: &str) {
         crate::schema::expect_access(self.try_set_parent_attachment(value), "CEnvMuzzleFlash::m_iszParentAttachment");
     }
 
+    /// Writes `parent_attachment` with network notification, returning access errors to the caller.
     pub fn try_set_parent_attachment(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_PARENT_ATTACHMENT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
+    /// Views the same checked path as its `CPointEntity` base class.
     pub fn parent(&self) -> super::CPointEntity {
         self.0.clone()
     }

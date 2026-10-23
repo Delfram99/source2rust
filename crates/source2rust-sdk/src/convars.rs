@@ -1,5 +1,7 @@
 //! Server ConVars and client queries.
 //!
+//! # Server variables and change hooks
+//!
 //! ```no_run
 //! use source2rust_sdk::prelude::*;
 //!
@@ -17,8 +19,20 @@
 //! }
 //! ```
 //!
-//! ConVars are shared by name. Plugin unload removes its subscriptions and pending queries.
+//! # Lifetime and client queries
+//!
+//! ConVars are shared by name. Creating an existing name reuses the ConVar only if
+//! its native type matches; it does not reset its value, flags, bounds or description.
+//! A type mismatch or a conflicting console command is an error.
+//!
+//! Plugin unload removes its subscriptions and pending queries, **not** the shared
+//! ConVar. Framework-created ConVars remain until the native module shuts down.
+//! Copying or dropping a [`ConVar`] handle does not change that lifetime.
 //! Setters respect engine bounds and change callbacks. Writes inside a change callback may be deferred to the next frame.
+//!
+//! [`get_client_value`] reads cached userinfo. [`query_client_value`] asks a real
+//! client asynchronously and reports a [`QueryCvarStatus`]; see its example below.
+//! [`replicate_to_client`] changes a client-side value without changing the server ConVar.
 
 use std::ffi::c_void;
 use std::marker::PhantomData;
@@ -30,31 +44,56 @@ use source2rust_host::convars as host;
 pub use host::ConVarHook;
 
 bitflags::bitflags! {
+    /// Engine ConVar flags controlling visibility, replication and policy.
     #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
     pub struct ConVarFlags: u64 {
+        /// Development-only visibility in the engine.
         const DEVELOPMENT_ONLY = 1 << 1;
+        /// Declared by the game server module.
         const GAME_DLL = 1 << 2;
+        /// Declared by the client module.
         const CLIENT_DLL = 1 << 3;
+        /// Hidden from ordinary ConVar listings.
         const HIDDEN = 1 << 4;
+        /// Protects sensitive values such as passwords from ordinary disclosure.
         const PROTECTED = 1 << 5;
+        /// Prevents clients changing the value while connected to a multiplayer server.
         const SINGLE_PLAYER_ONLY = 1 << 6;
+        /// Persisted by the engine configuration system.
         const ARCHIVE = 1 << 7;
+        /// Notify clients when the value changes.
         const NOTIFY = 1 << 8;
+        /// Included in client userinfo.
         const USER_INFO = 1 << 9;
+        /// Suppress normal change logging.
         const UNLOGGED = 1 << 11;
+        /// Server value replicated to clients.
         const REPLICATED = 1 << 13;
+        /// Subject to the engine cheat policy.
         const CHEAT = 1 << 14;
+        /// Engine per-user/splitscreen variable behavior.
         const PER_USER = 1 << 15;
+        /// Recorded as part of demo state.
         const DEMO = 1 << 16;
+        /// Excluded from ordinary demo recording.
         const DONT_RECORD = 1 << 17;
+        /// Available in release products.
         const RELEASE = 1 << 19;
+        /// Preserves launch-option values during applicable reset operations.
         const COMMAND_LINE_ENFORCED = 1 << 21;
+        /// Client changes restricted while connected to a server.
         const NOT_CONNECTED = 1 << 22;
+        /// Client value must not be queried by the server.
         const SERVER_CANNOT_QUERY = 1 << 26;
+        /// Engine defensive lookup/access flag.
         const DEFENSIVE = 1 << 32;
     }
 }
 
+/// A non-owning handle to a shared native ConVar. Dropping it does not remove the variable.
+///
+/// Creation requires an active plugin, but the variable outlives that plugin's unload.
+/// See the [module's lifetime rules](crate::convars#lifetime-and-client-queries) for name reuse.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct ConVar {
     handle: u64,
@@ -69,6 +108,7 @@ impl ConVar {
         }
     }
 
+    /// Creates a boolean ConVar with a default, description and flags.
     #[track_caller]
     pub fn create_bool(name: &str, value: bool, description: &str, flags: ConVarFlags) -> Self {
         Self::from_handle(expect_api(
@@ -77,6 +117,7 @@ impl ConVar {
         ))
     }
 
+    /// Creates a 32-bit integer ConVar with a default, description and flags. Bounds are optional.
     #[track_caller]
     pub fn create_i32(name: &str, value: i32, description: &str, flags: ConVarFlags, min: Option<i32>, max: Option<i32>) -> Self {
         Self::from_handle(expect_api(
@@ -85,6 +126,7 @@ impl ConVar {
         ))
     }
 
+    /// Creates a floating-point ConVar with a default, description and flags. Bounds are optional.
     #[track_caller]
     pub fn create_f32(name: &str, value: f32, description: &str, flags: ConVarFlags, min: Option<f32>, max: Option<f32>) -> Self {
         Self::from_handle(expect_api(
@@ -93,6 +135,7 @@ impl ConVar {
         ))
     }
 
+    /// Creates a string ConVar with a default, description and flags.
     #[track_caller]
     pub fn create_string(name: &str, value: &str, description: &str, flags: ConVarFlags) -> Self {
         Self::from_handle(expect_api(
@@ -101,56 +144,67 @@ impl ConVar {
         ))
     }
 
+    /// Finds an existing ConVar without creating one.
     #[track_caller]
     pub fn find(name: &str) -> Option<Self> {
         expect_api(host::find(name), "convar.find").map(Self::from_handle)
     }
 
+    /// Reads the ConVar as a boolean.
     #[track_caller]
     pub fn get_bool(self) -> bool {
         expect_api(host::get_bool(self.handle), "convar.get_bool")
     }
 
+    /// Reads the ConVar as a 32-bit integer.
     #[track_caller]
     pub fn get_i32(self) -> i32 {
         expect_api(host::get_i32(self.handle), "convar.get_i32")
     }
 
+    /// Reads the ConVar as a floating-point value.
     #[track_caller]
     pub fn get_f32(self) -> f32 {
         expect_api(host::get_f32(self.handle), "convar.get_f32")
     }
 
+    /// Reads the ConVar as an owned string.
     #[track_caller]
     pub fn get_string(self) -> String {
         expect_api(host::get_string(self.handle), "convar.get_string")
     }
 
+    /// Sets the ConVar from a boolean through the engine.
     #[track_caller]
     pub fn set_bool(self, value: bool) {
         expect_api(host::set_bool(self.handle, value), "convar.set_bool");
     }
 
+    /// Sets the ConVar from a 32-bit integer through the engine.
     #[track_caller]
     pub fn set_i32(self, value: i32) {
         expect_api(host::set_i32(self.handle, value), "convar.set_i32");
     }
 
+    /// Sets the ConVar from a floating-point value through the engine.
     #[track_caller]
     pub fn set_f32(self, value: f32) {
         expect_api(host::set_f32(self.handle, value), "convar.set_f32");
     }
 
+    /// Sets the ConVar from a string through the engine.
     #[track_caller]
     pub fn set_string(self, value: &str) {
         expect_api(host::set_string(self.handle, value), "convar.set_string");
     }
 
+    /// Returns the native ConVar flags.
     #[track_caller]
     pub fn flags(self) -> ConVarFlags {
         ConVarFlags::from_bits_retain(expect_api(host::get_flags(self.handle), "convar.flags"))
     }
 
+    /// Replaces the native ConVar flags.
     #[track_caller]
     pub fn set_flags(self, flags: ConVarFlags) {
         expect_api(host::set_flags(self.handle, flags.bits()), "convar.set_flags");
@@ -172,13 +226,20 @@ impl ConVar {
     }
 }
 
+/// Completion status of an asynchronous client ConVar query.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum QueryCvarStatus {
+    /// Query canceled before a usable reply.
     Cancelled,
+    /// The client returned a value.
     ValueIntact,
+    /// No client ConVar with this name exists.
     CvarNotFound,
+    /// The name refers to something other than a ConVar.
     NotACvar,
+    /// The client refuses to disclose this ConVar.
     CvarProtected,
+    /// An unrecognized engine status code, preserved for diagnostics.
     Unknown(i32),
 }
 
@@ -237,6 +298,7 @@ pub fn replicate_to_client(player: &impl Player, name: &str, value: &str) {
     );
 }
 
+/// Sends multiple client-side ConVar values without changing the server ConVars.
 #[track_caller]
 pub fn send_multiple_values(player: &impl Player, values: &[(&str, &str)]) {
     expect_api(

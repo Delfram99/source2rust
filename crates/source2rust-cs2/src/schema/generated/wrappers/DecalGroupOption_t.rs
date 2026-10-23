@@ -2,6 +2,29 @@
 use super::super::classes::DecalGroupOption_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `DecalGroupOption_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::DecalGroupOption_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hMaterial` | `CStrongHandleCopyable< InfoForResourceTypeIMaterial2 >` | [`material()`](Self::material) → `ResourceHandle` | Read only |
+/// | `m_sSequenceName` | `CGlobalSymbol` | [`s_sequence_name()`](Self::s_sequence_name) → `String` | [`set_s_sequence_name()`](Self::set_s_sequence_name) |
+/// | `m_flProbability` | `float32` | [`probability()`](Self::probability) → `f32` | [`set_probability()`](Self::set_probability) |
+/// | `m_bEnableAngleBetweenNormalAndGravityRange` | `bool` | [`enable_angle_between_normal_and_gravity_range()`](Self::enable_angle_between_normal_and_gravity_range) → `bool` | [`set_enable_angle_between_normal_and_gravity_range()`](Self::set_enable_angle_between_normal_and_gravity_range) |
+/// | `m_flMinAngleBetweenNormalAndGravity` | `float32` | [`min_angle_between_normal_and_gravity()`](Self::min_angle_between_normal_and_gravity) → `f32` | [`set_min_angle_between_normal_and_gravity()`](Self::set_min_angle_between_normal_and_gravity) |
+/// | `m_flMaxAngleBetweenNormalAndGravity` | `float32` | [`max_angle_between_normal_and_gravity()`](Self::max_angle_between_normal_and_gravity) → `f32` | [`set_max_angle_between_normal_and_gravity()`](Self::set_max_angle_between_normal_and_gravity) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct DecalGroupOption_t(pub(crate) SchemaObject);
 
@@ -15,129 +38,170 @@ impl DecalGroupOption_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"DecalGroupOption_t")
     }
 
-    /// `DecalGroupOption_t::m_hMaterial`.
+    /// Accesses engine field `DecalGroupOption_t::m_hMaterial` (`CStrongHandleCopyable< InfoForResourceTypeIMaterial2 >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_material` to handle errors.
     #[track_caller]
     pub fn material(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_material(), "DecalGroupOption_t::m_hMaterial")
     }
 
+    /// Reads `material`, returning an error for an invalid object or incompatible schema.
     pub fn try_material(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_MATERIAL;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `DecalGroupOption_t::m_sSequenceName`.
+    /// Accesses engine field `DecalGroupOption_t::m_sSequenceName` (`CGlobalSymbol`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_sequence_name` to handle errors.
     #[track_caller]
     pub fn s_sequence_name(&self) -> String {
         crate::schema::expect_access(self.try_s_sequence_name(), "DecalGroupOption_t::m_sSequenceName")
     }
 
+    /// Reads `s_sequence_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_sequence_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_SEQUENCE_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_sequence_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_sequence_name` to handle errors.
     #[track_caller]
     pub fn set_s_sequence_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_sequence_name(value), "DecalGroupOption_t::m_sSequenceName");
     }
 
+    /// Writes `s_sequence_name` with network notification, returning access errors to the caller.
     pub fn try_set_s_sequence_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_SEQUENCE_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `DecalGroupOption_t::m_flProbability`.
+    /// Accesses engine field `DecalGroupOption_t::m_flProbability` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_probability` to handle errors.
     #[track_caller]
     pub fn probability(&self) -> f32 {
         crate::schema::expect_access(self.try_probability(), "DecalGroupOption_t::m_flProbability")
     }
 
+    /// Reads `probability`, returning an error for an invalid object or incompatible schema.
     pub fn try_probability(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PROBABILITY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `probability` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_probability` to handle errors.
     #[track_caller]
     pub fn set_probability(&self, value: f32) {
         crate::schema::expect_access(self.try_set_probability(value), "DecalGroupOption_t::m_flProbability");
     }
 
+    /// Writes `probability` with network notification, returning access errors to the caller.
     pub fn try_set_probability(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PROBABILITY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `DecalGroupOption_t::m_bEnableAngleBetweenNormalAndGravityRange`.
+    /// Accesses engine field `DecalGroupOption_t::m_bEnableAngleBetweenNormalAndGravityRange` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enable_angle_between_normal_and_gravity_range` to handle errors.
     #[track_caller]
     pub fn enable_angle_between_normal_and_gravity_range(&self) -> bool {
         crate::schema::expect_access(self.try_enable_angle_between_normal_and_gravity_range(), "DecalGroupOption_t::m_bEnableAngleBetweenNormalAndGravityRange")
     }
 
+    /// Reads `enable_angle_between_normal_and_gravity_range`, returning an error for an invalid object or incompatible schema.
     pub fn try_enable_angle_between_normal_and_gravity_range(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLE_ANGLE_BETWEEN_NORMAL_AND_GRAVITY_RANGE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enable_angle_between_normal_and_gravity_range` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enable_angle_between_normal_and_gravity_range` to handle errors.
     #[track_caller]
     pub fn set_enable_angle_between_normal_and_gravity_range(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enable_angle_between_normal_and_gravity_range(value), "DecalGroupOption_t::m_bEnableAngleBetweenNormalAndGravityRange");
     }
 
+    /// Writes `enable_angle_between_normal_and_gravity_range` with network notification, returning access errors to the caller.
     pub fn try_set_enable_angle_between_normal_and_gravity_range(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLE_ANGLE_BETWEEN_NORMAL_AND_GRAVITY_RANGE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `DecalGroupOption_t::m_flMinAngleBetweenNormalAndGravity`.
+    /// Accesses engine field `DecalGroupOption_t::m_flMinAngleBetweenNormalAndGravity` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_min_angle_between_normal_and_gravity` to handle errors.
     #[track_caller]
     pub fn min_angle_between_normal_and_gravity(&self) -> f32 {
         crate::schema::expect_access(self.try_min_angle_between_normal_and_gravity(), "DecalGroupOption_t::m_flMinAngleBetweenNormalAndGravity")
     }
 
+    /// Reads `min_angle_between_normal_and_gravity`, returning an error for an invalid object or incompatible schema.
     pub fn try_min_angle_between_normal_and_gravity(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MIN_ANGLE_BETWEEN_NORMAL_AND_GRAVITY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `min_angle_between_normal_and_gravity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_min_angle_between_normal_and_gravity` to handle errors.
     #[track_caller]
     pub fn set_min_angle_between_normal_and_gravity(&self, value: f32) {
         crate::schema::expect_access(self.try_set_min_angle_between_normal_and_gravity(value), "DecalGroupOption_t::m_flMinAngleBetweenNormalAndGravity");
     }
 
+    /// Writes `min_angle_between_normal_and_gravity` with network notification, returning access errors to the caller.
     pub fn try_set_min_angle_between_normal_and_gravity(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MIN_ANGLE_BETWEEN_NORMAL_AND_GRAVITY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `DecalGroupOption_t::m_flMaxAngleBetweenNormalAndGravity`.
+    /// Accesses engine field `DecalGroupOption_t::m_flMaxAngleBetweenNormalAndGravity` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_angle_between_normal_and_gravity` to handle errors.
     #[track_caller]
     pub fn max_angle_between_normal_and_gravity(&self) -> f32 {
         crate::schema::expect_access(self.try_max_angle_between_normal_and_gravity(), "DecalGroupOption_t::m_flMaxAngleBetweenNormalAndGravity")
     }
 
+    /// Reads `max_angle_between_normal_and_gravity`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_angle_between_normal_and_gravity(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_ANGLE_BETWEEN_NORMAL_AND_GRAVITY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `max_angle_between_normal_and_gravity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_angle_between_normal_and_gravity` to handle errors.
     #[track_caller]
     pub fn set_max_angle_between_normal_and_gravity(&self, value: f32) {
         crate::schema::expect_access(self.try_set_max_angle_between_normal_and_gravity(value), "DecalGroupOption_t::m_flMaxAngleBetweenNormalAndGravity");
     }
 
+    /// Writes `max_angle_between_normal_and_gravity` with network notification, returning access errors to the caller.
     pub fn try_set_max_angle_between_normal_and_gravity(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_ANGLE_BETWEEN_NORMAL_AND_GRAVITY;
         self.object().set_float(field.class, field.field, value, true)

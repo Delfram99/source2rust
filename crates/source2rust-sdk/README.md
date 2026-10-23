@@ -68,8 +68,21 @@ controller. It does not contain CS2 schema, events, menus or gameplay bindings.
 The existence of this shared layer does not imply that servers for other games
 are already supported. Each game needs its own SDK and native host implementation.
 
-See the module documentation for `configs`, `translations`, `commands`, `admin`,
-`timers`, `tasks`, `interfaces`, `schema` and `user_messages`.
+| Task | Modules |
+| --- | --- |
+| Register commands and check permissions | `commands`, `admin` |
+| Observe lifecycle callbacks or use event transport | `listeners`, `events` |
+| Work with client identities | `players` |
+| Send text and translations | `console`, `translations` |
+| Load plugin settings or engine metadata | `configs`, `gamedata`, `convars` |
+| Work with native key/value data | `keyvalues`, `entity_keyvalues` |
+| Access dynamic schema fields and value types | `schema`, `math` |
+| Read and write protobuf messages | `user_messages` |
+| Schedule work and access engine services | `timers`, `tasks`, `engine` |
+| Share a service between plugins | `interfaces` |
+| Import the usual plugin types and macros | `prelude` |
+
+Each module contains usage examples and links to its public types and functions.
 
 ## Compatibility and execution
 
@@ -79,8 +92,9 @@ Supported targets are `x86_64-pc-windows-msvc` and `x86_64-unknown-linux-gnu`.
 The current minimum supported Rust version is 1.99.1.
 
 Host operations belong on the game thread, in plugin callbacks. Use `tasks::run`
-for background I/O and `engine::next_frame` or `engine::next_world_update` to return
-to the game thread before calling the engine. Do not keep raw engine pointers
+for background I/O. Inside those tasks, await `engine::next_frame_async` or
+`engine::next_world_update_async` to run a closure on the game thread. The task
+then resumes on its background executor. Do not keep raw engine pointers
 across frames or map changes.
 
 SDK operations generally return values directly. An API failure can panic;

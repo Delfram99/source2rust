@@ -2,6 +2,29 @@
 use super::super::classes::CNmTarget as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CNmTarget`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CNmTarget)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_transform` | `CTransform` | [`transform()`](Self::transform) → `Transform` | [`set_transform()`](Self::set_transform) |
+/// | `m_boneID` | `CGlobalSymbol` | [`bone_id()`](Self::bone_id) → `String` | [`set_bone_id()`](Self::set_bone_id) |
+/// | `m_bIsBoneTarget` | `bool` | [`is_bone_target()`](Self::is_bone_target) → `bool` | [`set_is_bone_target()`](Self::set_is_bone_target) |
+/// | `m_bIsUsingBoneSpaceOffsets` | `bool` | [`is_using_bone_space_offsets()`](Self::is_using_bone_space_offsets) → `bool` | [`set_is_using_bone_space_offsets()`](Self::set_is_using_bone_space_offsets) |
+/// | `m_bHasOffsets` | `bool` | [`has_offsets()`](Self::has_offsets) → `bool` | [`set_has_offsets()`](Self::set_has_offsets) |
+/// | `m_bIsSet` | `bool` | [`is_set()`](Self::is_set) → `bool` | [`set_is_set()`](Self::set_is_set) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CNmTarget(pub(crate) SchemaObject);
 
@@ -15,139 +38,184 @@ impl CNmTarget {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CNmTarget")
     }
 
-    /// `CNmTarget::m_transform`.
+    /// Accesses engine field `CNmTarget::m_transform` (`CTransform`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_transform` to handle errors.
     #[track_caller]
     pub fn transform(&self) -> crate::schema::Transform {
         crate::schema::expect_access(self.try_transform(), "CNmTarget::m_transform")
     }
 
+    /// Reads `transform`, returning an error for an invalid object or incompatible schema.
     pub fn try_transform(&self) -> Result<crate::schema::Transform, crate::ApiError> {
         let field = &fields::TRANSFORM;
         <crate::schema::Transform as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `transform` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_transform` to handle errors.
     #[track_caller]
     pub fn set_transform(&self, value: crate::schema::Transform) {
         crate::schema::expect_access(self.try_set_transform(value), "CNmTarget::m_transform");
     }
 
+    /// Writes `transform` with network notification, returning access errors to the caller.
     pub fn try_set_transform(&self, value: crate::schema::Transform) -> Result<(), crate::ApiError> {
         let field = &fields::TRANSFORM;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CNmTarget::m_boneID`.
+    /// Accesses engine field `CNmTarget::m_boneID` (`CGlobalSymbol`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bone_id` to handle errors.
     #[track_caller]
     pub fn bone_id(&self) -> String {
         crate::schema::expect_access(self.try_bone_id(), "CNmTarget::m_boneID")
     }
 
+    /// Reads `bone_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_bone_id(&self) -> Result<String, crate::ApiError> {
         let field = &fields::BONE_ID;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `bone_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bone_id` to handle errors.
     #[track_caller]
     pub fn set_bone_id(&self, value: &str) {
         crate::schema::expect_access(self.try_set_bone_id(value), "CNmTarget::m_boneID");
     }
 
+    /// Writes `bone_id` with network notification, returning access errors to the caller.
     pub fn try_set_bone_id(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::BONE_ID;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CNmTarget::m_bIsBoneTarget`.
+    /// Accesses engine field `CNmTarget::m_bIsBoneTarget` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_bone_target` to handle errors.
     #[track_caller]
     pub fn is_bone_target(&self) -> bool {
         crate::schema::expect_access(self.try_is_bone_target(), "CNmTarget::m_bIsBoneTarget")
     }
 
+    /// Reads `is_bone_target`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_bone_target(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_BONE_TARGET;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_bone_target` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_bone_target` to handle errors.
     #[track_caller]
     pub fn set_is_bone_target(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_bone_target(value), "CNmTarget::m_bIsBoneTarget");
     }
 
+    /// Writes `is_bone_target` with network notification, returning access errors to the caller.
     pub fn try_set_is_bone_target(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_BONE_TARGET;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CNmTarget::m_bIsUsingBoneSpaceOffsets`.
+    /// Accesses engine field `CNmTarget::m_bIsUsingBoneSpaceOffsets` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_using_bone_space_offsets` to handle errors.
     #[track_caller]
     pub fn is_using_bone_space_offsets(&self) -> bool {
         crate::schema::expect_access(self.try_is_using_bone_space_offsets(), "CNmTarget::m_bIsUsingBoneSpaceOffsets")
     }
 
+    /// Reads `is_using_bone_space_offsets`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_using_bone_space_offsets(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_USING_BONE_SPACE_OFFSETS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_using_bone_space_offsets` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_using_bone_space_offsets` to handle errors.
     #[track_caller]
     pub fn set_is_using_bone_space_offsets(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_using_bone_space_offsets(value), "CNmTarget::m_bIsUsingBoneSpaceOffsets");
     }
 
+    /// Writes `is_using_bone_space_offsets` with network notification, returning access errors to the caller.
     pub fn try_set_is_using_bone_space_offsets(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_USING_BONE_SPACE_OFFSETS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CNmTarget::m_bHasOffsets`.
+    /// Accesses engine field `CNmTarget::m_bHasOffsets` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_has_offsets` to handle errors.
     #[track_caller]
     pub fn has_offsets(&self) -> bool {
         crate::schema::expect_access(self.try_has_offsets(), "CNmTarget::m_bHasOffsets")
     }
 
+    /// Reads `has_offsets`, returning an error for an invalid object or incompatible schema.
     pub fn try_has_offsets(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_OFFSETS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `has_offsets` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_has_offsets` to handle errors.
     #[track_caller]
     pub fn set_has_offsets(&self, value: bool) {
         crate::schema::expect_access(self.try_set_has_offsets(value), "CNmTarget::m_bHasOffsets");
     }
 
+    /// Writes `has_offsets` with network notification, returning access errors to the caller.
     pub fn try_set_has_offsets(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_OFFSETS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CNmTarget::m_bIsSet`.
+    /// Accesses engine field `CNmTarget::m_bIsSet` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_set` to handle errors.
     #[track_caller]
     pub fn is_set(&self) -> bool {
         crate::schema::expect_access(self.try_is_set(), "CNmTarget::m_bIsSet")
     }
 
+    /// Reads `is_set`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_set(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_SET;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_set` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_set` to handle errors.
     #[track_caller]
     pub fn set_is_set(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_set(value), "CNmTarget::m_bIsSet");
     }
 
+    /// Writes `is_set` with network notification, returning access errors to the caller.
     pub fn try_set_is_set(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_SET;
         self.object().set_bool(field.class, field.field, value, true)

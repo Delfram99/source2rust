@@ -2,6 +2,43 @@
 use super::super::classes::CPathParticleRope as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPathParticleRope`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPathParticleRope)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bStartActive` | `bool` | [`start_active()`](Self::start_active) → `bool` | [`set_start_active()`](Self::set_start_active) |
+/// | `m_flMaxSimulationTime` | `float32` | [`max_simulation_time()`](Self::max_simulation_time) → `f32` | [`set_max_simulation_time()`](Self::set_max_simulation_time) |
+/// | `m_iszEffectName` | `CUtlSymbolLarge` | [`effect_name()`](Self::effect_name) → `String` | [`set_effect_name()`](Self::set_effect_name) |
+/// | `m_PathNodes_Name` | `CUtlVector< CUtlSymbolLarge >` | [`path_nodes_name()`](Self::path_nodes_name) → `SchemaVector<String>` | Through supported collection operations |
+/// | `m_flParticleSpacing` | `float32` | [`particle_spacing()`](Self::particle_spacing) → `f32` | [`set_particle_spacing()`](Self::set_particle_spacing) |
+/// | `m_flSlack` | `float32` | [`slack()`](Self::slack) → `f32` | [`set_slack()`](Self::set_slack) |
+/// | `m_flRadius` | `float32` | [`radius()`](Self::radius) → `f32` | [`set_radius()`](Self::set_radius) |
+/// | `m_ColorTint` | `Color` | [`color_tint()`](Self::color_tint) → `Color` | [`set_color_tint()`](Self::set_color_tint) |
+/// | `m_nEffectState` | `int32` | [`effect_state()`](Self::effect_state) → `i32` | [`set_effect_state()`](Self::set_effect_state) |
+/// | `m_iEffectIndex` | `CStrongHandle< InfoForResourceTypeIParticleSystemDefinition >` | [`effect_index()`](Self::effect_index) → `ResourceHandle` | Read only |
+/// | `m_PathNodes_Position` | `CNetworkUtlVectorBase< Vector >` | [`path_nodes_position()`](Self::path_nodes_position) → `SchemaVector<Vector>` | Through supported collection operations |
+/// | `m_PathNodes_TangentIn` | `CNetworkUtlVectorBase< Vector >` | [`path_nodes_tangent_in()`](Self::path_nodes_tangent_in) → `SchemaVector<Vector>` | Through supported collection operations |
+/// | `m_PathNodes_TangentOut` | `CNetworkUtlVectorBase< Vector >` | [`path_nodes_tangent_out()`](Self::path_nodes_tangent_out) → `SchemaVector<Vector>` | Through supported collection operations |
+/// | `m_PathNodes_Color` | `CNetworkUtlVectorBase< Vector >` | [`path_nodes_color()`](Self::path_nodes_color) → `SchemaVector<Vector>` | Through supported collection operations |
+/// | `m_PathNodes_PinEnabled` | `CNetworkUtlVectorBase< bool >` | [`path_nodes_pin_enabled()`](Self::path_nodes_pin_enabled) → `SchemaVector<bool>` | Through supported collection operations |
+/// | `m_PathNodes_RadiusScale` | `CNetworkUtlVectorBase< float32 >` | [`path_nodes_radius_scale()`](Self::path_nodes_radius_scale) → `SchemaVector<f32>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPathParticleRope(pub(crate) super::CBaseEntity);
 
@@ -15,244 +52,308 @@ impl CPathParticleRope {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPathParticleRope")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPathParticleRope::m_bStartActive`.
+    /// Accesses engine field `CPathParticleRope::m_bStartActive` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_active` to handle errors.
     #[track_caller]
     pub fn start_active(&self) -> bool {
         crate::schema::expect_access(self.try_start_active(), "CPathParticleRope::m_bStartActive")
     }
 
+    /// Reads `start_active`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_active(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_ACTIVE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `start_active` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_active` to handle errors.
     #[track_caller]
     pub fn set_start_active(&self, value: bool) {
         crate::schema::expect_access(self.try_set_start_active(value), "CPathParticleRope::m_bStartActive");
     }
 
+    /// Writes `start_active` with network notification, returning access errors to the caller.
     pub fn try_set_start_active(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_ACTIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPathParticleRope::m_flMaxSimulationTime`.
+    /// Accesses engine field `CPathParticleRope::m_flMaxSimulationTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_simulation_time` to handle errors.
     #[track_caller]
     pub fn max_simulation_time(&self) -> f32 {
         crate::schema::expect_access(self.try_max_simulation_time(), "CPathParticleRope::m_flMaxSimulationTime")
     }
 
+    /// Reads `max_simulation_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_simulation_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_SIMULATION_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `max_simulation_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_simulation_time` to handle errors.
     #[track_caller]
     pub fn set_max_simulation_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_max_simulation_time(value), "CPathParticleRope::m_flMaxSimulationTime");
     }
 
+    /// Writes `max_simulation_time` with network notification, returning access errors to the caller.
     pub fn try_set_max_simulation_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_SIMULATION_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPathParticleRope::m_iszEffectName`.
+    /// Accesses engine field `CPathParticleRope::m_iszEffectName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_effect_name` to handle errors.
     #[track_caller]
     pub fn effect_name(&self) -> String {
         crate::schema::expect_access(self.try_effect_name(), "CPathParticleRope::m_iszEffectName")
     }
 
+    /// Reads `effect_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_effect_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_EFFECT_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `effect_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_effect_name` to handle errors.
     #[track_caller]
     pub fn set_effect_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_effect_name(value), "CPathParticleRope::m_iszEffectName");
     }
 
+    /// Writes `effect_name` with network notification, returning access errors to the caller.
     pub fn try_set_effect_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_EFFECT_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPathParticleRope::m_PathNodes_Name`.
+    /// Accesses engine field `CPathParticleRope::m_PathNodes_Name` (`CUtlVector< CUtlSymbolLarge >`).
     pub fn path_nodes_name(&self) -> crate::schema::SchemaVector<String> {
         let field = &fields::PATH_NODES_NAME;
         <crate::schema::SchemaVector<String>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPathParticleRope::m_flParticleSpacing`.
+    /// Accesses engine field `CPathParticleRope::m_flParticleSpacing` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_particle_spacing` to handle errors.
     #[track_caller]
     pub fn particle_spacing(&self) -> f32 {
         crate::schema::expect_access(self.try_particle_spacing(), "CPathParticleRope::m_flParticleSpacing")
     }
 
+    /// Reads `particle_spacing`, returning an error for an invalid object or incompatible schema.
     pub fn try_particle_spacing(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PARTICLE_SPACING;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `particle_spacing` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_particle_spacing` to handle errors.
     #[track_caller]
     pub fn set_particle_spacing(&self, value: f32) {
         crate::schema::expect_access(self.try_set_particle_spacing(value), "CPathParticleRope::m_flParticleSpacing");
     }
 
+    /// Writes `particle_spacing` with network notification, returning access errors to the caller.
     pub fn try_set_particle_spacing(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PARTICLE_SPACING;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPathParticleRope::m_flSlack`.
+    /// Accesses engine field `CPathParticleRope::m_flSlack` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_slack` to handle errors.
     #[track_caller]
     pub fn slack(&self) -> f32 {
         crate::schema::expect_access(self.try_slack(), "CPathParticleRope::m_flSlack")
     }
 
+    /// Reads `slack`, returning an error for an invalid object or incompatible schema.
     pub fn try_slack(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SLACK;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `slack` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_slack` to handle errors.
     #[track_caller]
     pub fn set_slack(&self, value: f32) {
         crate::schema::expect_access(self.try_set_slack(value), "CPathParticleRope::m_flSlack");
     }
 
+    /// Writes `slack` with network notification, returning access errors to the caller.
     pub fn try_set_slack(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SLACK;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPathParticleRope::m_flRadius`.
+    /// Accesses engine field `CPathParticleRope::m_flRadius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_radius` to handle errors.
     #[track_caller]
     pub fn radius(&self) -> f32 {
         crate::schema::expect_access(self.try_radius(), "CPathParticleRope::m_flRadius")
     }
 
+    /// Reads `radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_radius` to handle errors.
     #[track_caller]
     pub fn set_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_radius(value), "CPathParticleRope::m_flRadius");
     }
 
+    /// Writes `radius` with network notification, returning access errors to the caller.
     pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPathParticleRope::m_ColorTint`.
+    /// Accesses engine field `CPathParticleRope::m_ColorTint` (`Color`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_color_tint` to handle errors.
     #[track_caller]
     pub fn color_tint(&self) -> crate::schema::Color {
         crate::schema::expect_access(self.try_color_tint(), "CPathParticleRope::m_ColorTint")
     }
 
+    /// Reads `color_tint`, returning an error for an invalid object or incompatible schema.
     pub fn try_color_tint(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::COLOR_TINT;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `color_tint` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_color_tint` to handle errors.
     #[track_caller]
     pub fn set_color_tint(&self, value: crate::schema::Color) {
         crate::schema::expect_access(self.try_set_color_tint(value), "CPathParticleRope::m_ColorTint");
     }
 
+    /// Writes `color_tint` with network notification, returning access errors to the caller.
     pub fn try_set_color_tint(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::COLOR_TINT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPathParticleRope::m_nEffectState`.
+    /// Accesses engine field `CPathParticleRope::m_nEffectState` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_effect_state` to handle errors.
     #[track_caller]
     pub fn effect_state(&self) -> i32 {
         crate::schema::expect_access(self.try_effect_state(), "CPathParticleRope::m_nEffectState")
     }
 
+    /// Reads `effect_state`, returning an error for an invalid object or incompatible schema.
     pub fn try_effect_state(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_EFFECT_STATE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `effect_state` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_effect_state` to handle errors.
     #[track_caller]
     pub fn set_effect_state(&self, value: i32) {
         crate::schema::expect_access(self.try_set_effect_state(value), "CPathParticleRope::m_nEffectState");
     }
 
+    /// Writes `effect_state` with network notification, returning access errors to the caller.
     pub fn try_set_effect_state(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_EFFECT_STATE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPathParticleRope::m_iEffectIndex`.
+    /// Accesses engine field `CPathParticleRope::m_iEffectIndex` (`CStrongHandle< InfoForResourceTypeIParticleSystemDefinition >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_effect_index` to handle errors.
     #[track_caller]
     pub fn effect_index(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_effect_index(), "CPathParticleRope::m_iEffectIndex")
     }
 
+    /// Reads `effect_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_effect_index(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::I_EFFECT_INDEX;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CPathParticleRope::m_PathNodes_Position`.
+    /// Accesses engine field `CPathParticleRope::m_PathNodes_Position` (`CNetworkUtlVectorBase< Vector >`).
     pub fn path_nodes_position(&self) -> crate::schema::SchemaVector<crate::schema::Vector> {
         let field = &fields::PATH_NODES_POSITION;
         <crate::schema::SchemaVector<crate::schema::Vector>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPathParticleRope::m_PathNodes_TangentIn`.
+    /// Accesses engine field `CPathParticleRope::m_PathNodes_TangentIn` (`CNetworkUtlVectorBase< Vector >`).
     pub fn path_nodes_tangent_in(&self) -> crate::schema::SchemaVector<crate::schema::Vector> {
         let field = &fields::PATH_NODES_TANGENT_IN;
         <crate::schema::SchemaVector<crate::schema::Vector>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPathParticleRope::m_PathNodes_TangentOut`.
+    /// Accesses engine field `CPathParticleRope::m_PathNodes_TangentOut` (`CNetworkUtlVectorBase< Vector >`).
     pub fn path_nodes_tangent_out(&self) -> crate::schema::SchemaVector<crate::schema::Vector> {
         let field = &fields::PATH_NODES_TANGENT_OUT;
         <crate::schema::SchemaVector<crate::schema::Vector>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPathParticleRope::m_PathNodes_Color`.
+    /// Accesses engine field `CPathParticleRope::m_PathNodes_Color` (`CNetworkUtlVectorBase< Vector >`).
     pub fn path_nodes_color(&self) -> crate::schema::SchemaVector<crate::schema::Vector> {
         let field = &fields::PATH_NODES_COLOR;
         <crate::schema::SchemaVector<crate::schema::Vector>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPathParticleRope::m_PathNodes_PinEnabled`.
+    /// Accesses engine field `CPathParticleRope::m_PathNodes_PinEnabled` (`CNetworkUtlVectorBase< bool >`).
     pub fn path_nodes_pin_enabled(&self) -> crate::schema::SchemaVector<bool> {
         let field = &fields::PATH_NODES_PIN_ENABLED;
         <crate::schema::SchemaVector<bool>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPathParticleRope::m_PathNodes_RadiusScale`.
+    /// Accesses engine field `CPathParticleRope::m_PathNodes_RadiusScale` (`CNetworkUtlVectorBase< float32 >`).
     pub fn path_nodes_radius_scale(&self) -> crate::schema::SchemaVector<f32> {
         let field = &fields::PATH_NODES_RADIUS_SCALE;
         <crate::schema::SchemaVector<f32>>::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

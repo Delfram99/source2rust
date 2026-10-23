@@ -2,6 +2,38 @@
 use super::super::classes::CEnvSoundscape as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CEnvSoundscape`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CEnvSoundscape)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_OnPlay` | `CEntityIOOutput` | [`on_play()`](Self::on_play) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_flRadius` | `float32` | [`radius()`](Self::radius) → `f32` | [`set_radius()`](Self::set_radius) |
+/// | `m_soundEventName` | `CGameSoundEventName` | [`sound_event_name()`](Self::sound_event_name) → `String` | [`set_sound_event_name()`](Self::set_sound_event_name) |
+/// | `m_bOverrideWithEvent` | `bool` | [`override_with_event()`](Self::override_with_event) → `bool` | [`set_override_with_event()`](Self::set_override_with_event) |
+/// | `m_soundscapeIndex` | `int32` | [`soundscape_index()`](Self::soundscape_index) → `i32` | [`set_soundscape_index()`](Self::set_soundscape_index) |
+/// | `m_soundscapeEntityListId` | `int32` | [`soundscape_entity_list_id()`](Self::soundscape_entity_list_id) → `i32` | [`set_soundscape_entity_list_id()`](Self::set_soundscape_entity_list_id) |
+/// | `m_positionNames` | `CUtlSymbolLarge[8]` | [`position_names()`](Self::position_names) → `SchemaArray<String>` | Through supported collection operations |
+/// | `m_hProxySoundscape` | `CHandle< CEnvSoundscape >` | [`proxy_soundscape()`](Self::proxy_soundscape) → `wrappers::CEnvSoundscape` | [`set_proxy_soundscape(i32)`](Self::set_proxy_soundscape) (full handle) |
+/// | `m_bDisabled` | `bool` | [`disabled()`](Self::disabled) → `bool` | [`set_disabled()`](Self::set_disabled) |
+/// | `m_soundscapeName` | `CUtlSymbolLarge` | [`soundscape_name()`](Self::soundscape_name) → `String` | [`set_soundscape_name()`](Self::set_soundscape_name) |
+/// | `m_soundEventHash` | `uint32` | [`sound_event_hash()`](Self::sound_event_hash) → `u32` | [`set_sound_event_hash()`](Self::set_sound_event_hash) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CEnvSoundscape(pub(crate) super::CBaseEntity);
 
@@ -15,219 +47,284 @@ impl CEnvSoundscape {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CEnvSoundscape")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CEnvSoundscape::m_OnPlay`.
+    /// Accesses engine field `CEnvSoundscape::m_OnPlay` (`CEntityIOOutput`).
     pub fn on_play(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_PLAY;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvSoundscape::m_flRadius`.
+    /// Accesses engine field `CEnvSoundscape::m_flRadius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_radius` to handle errors.
     #[track_caller]
     pub fn radius(&self) -> f32 {
         crate::schema::expect_access(self.try_radius(), "CEnvSoundscape::m_flRadius")
     }
 
+    /// Reads `radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_radius` to handle errors.
     #[track_caller]
     pub fn set_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_radius(value), "CEnvSoundscape::m_flRadius");
     }
 
+    /// Writes `radius` with network notification, returning access errors to the caller.
     pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvSoundscape::m_soundEventName`.
+    /// Accesses engine field `CEnvSoundscape::m_soundEventName` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sound_event_name` to handle errors.
     #[track_caller]
     pub fn sound_event_name(&self) -> String {
         crate::schema::expect_access(self.try_sound_event_name(), "CEnvSoundscape::m_soundEventName")
     }
 
+    /// Reads `sound_event_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_sound_event_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SOUND_EVENT_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `sound_event_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sound_event_name` to handle errors.
     #[track_caller]
     pub fn set_sound_event_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_sound_event_name(value), "CEnvSoundscape::m_soundEventName");
     }
 
+    /// Writes `sound_event_name` with network notification, returning access errors to the caller.
     pub fn try_set_sound_event_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SOUND_EVENT_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEnvSoundscape::m_bOverrideWithEvent`.
+    /// Accesses engine field `CEnvSoundscape::m_bOverrideWithEvent` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_override_with_event` to handle errors.
     #[track_caller]
     pub fn override_with_event(&self) -> bool {
         crate::schema::expect_access(self.try_override_with_event(), "CEnvSoundscape::m_bOverrideWithEvent")
     }
 
+    /// Reads `override_with_event`, returning an error for an invalid object or incompatible schema.
     pub fn try_override_with_event(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_OVERRIDE_WITH_EVENT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `override_with_event` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_override_with_event` to handle errors.
     #[track_caller]
     pub fn set_override_with_event(&self, value: bool) {
         crate::schema::expect_access(self.try_set_override_with_event(value), "CEnvSoundscape::m_bOverrideWithEvent");
     }
 
+    /// Writes `override_with_event` with network notification, returning access errors to the caller.
     pub fn try_set_override_with_event(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_OVERRIDE_WITH_EVENT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvSoundscape::m_soundscapeIndex`.
+    /// Accesses engine field `CEnvSoundscape::m_soundscapeIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_soundscape_index` to handle errors.
     #[track_caller]
     pub fn soundscape_index(&self) -> i32 {
         crate::schema::expect_access(self.try_soundscape_index(), "CEnvSoundscape::m_soundscapeIndex")
     }
 
+    /// Reads `soundscape_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_soundscape_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SOUNDSCAPE_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `soundscape_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_soundscape_index` to handle errors.
     #[track_caller]
     pub fn set_soundscape_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_soundscape_index(value), "CEnvSoundscape::m_soundscapeIndex");
     }
 
+    /// Writes `soundscape_index` with network notification, returning access errors to the caller.
     pub fn try_set_soundscape_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SOUNDSCAPE_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvSoundscape::m_soundscapeEntityListId`.
+    /// Accesses engine field `CEnvSoundscape::m_soundscapeEntityListId` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_soundscape_entity_list_id` to handle errors.
     #[track_caller]
     pub fn soundscape_entity_list_id(&self) -> i32 {
         crate::schema::expect_access(self.try_soundscape_entity_list_id(), "CEnvSoundscape::m_soundscapeEntityListId")
     }
 
+    /// Reads `soundscape_entity_list_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_soundscape_entity_list_id(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SOUNDSCAPE_ENTITY_LIST_ID;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `soundscape_entity_list_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_soundscape_entity_list_id` to handle errors.
     #[track_caller]
     pub fn set_soundscape_entity_list_id(&self, value: i32) {
         crate::schema::expect_access(self.try_set_soundscape_entity_list_id(value), "CEnvSoundscape::m_soundscapeEntityListId");
     }
 
+    /// Writes `soundscape_entity_list_id` with network notification, returning access errors to the caller.
     pub fn try_set_soundscape_entity_list_id(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SOUNDSCAPE_ENTITY_LIST_ID;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvSoundscape::m_positionNames`.
+    /// Accesses engine field `CEnvSoundscape::m_positionNames` (`CUtlSymbolLarge[8]`).
     pub fn position_names(&self) -> crate::schema::SchemaArray<String> {
         let field = &fields::POSITION_NAMES;
         <crate::schema::SchemaArray<String>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvSoundscape::m_hProxySoundscape`.
+    /// Accesses engine field `CEnvSoundscape::m_hProxySoundscape` (`CHandle< CEnvSoundscape >`).
     pub fn proxy_soundscape(&self) -> super::CEnvSoundscape {
         let field = &fields::H_PROXY_SOUNDSCAPE;
         super::CEnvSoundscape::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `proxy_soundscape` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_proxy_soundscape` to handle errors.
     #[track_caller]
     pub fn set_proxy_soundscape(&self, value: i32) {
         crate::schema::expect_access(self.try_set_proxy_soundscape(value), "CEnvSoundscape::m_hProxySoundscape");
     }
 
+    /// Writes `proxy_soundscape` with network notification, returning access errors to the caller.
     pub fn try_set_proxy_soundscape(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PROXY_SOUNDSCAPE;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CEnvSoundscape::m_bDisabled`.
+    /// Accesses engine field `CEnvSoundscape::m_bDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disabled` to handle errors.
     #[track_caller]
     pub fn disabled(&self) -> bool {
         crate::schema::expect_access(self.try_disabled(), "CEnvSoundscape::m_bDisabled")
     }
 
+    /// Reads `disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disabled` to handle errors.
     #[track_caller]
     pub fn set_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_disabled(value), "CEnvSoundscape::m_bDisabled");
     }
 
+    /// Writes `disabled` with network notification, returning access errors to the caller.
     pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvSoundscape::m_soundscapeName`.
+    /// Accesses engine field `CEnvSoundscape::m_soundscapeName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_soundscape_name` to handle errors.
     #[track_caller]
     pub fn soundscape_name(&self) -> String {
         crate::schema::expect_access(self.try_soundscape_name(), "CEnvSoundscape::m_soundscapeName")
     }
 
+    /// Reads `soundscape_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_soundscape_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SOUNDSCAPE_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `soundscape_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_soundscape_name` to handle errors.
     #[track_caller]
     pub fn set_soundscape_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_soundscape_name(value), "CEnvSoundscape::m_soundscapeName");
     }
 
+    /// Writes `soundscape_name` with network notification, returning access errors to the caller.
     pub fn try_set_soundscape_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SOUNDSCAPE_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEnvSoundscape::m_soundEventHash`.
+    /// Accesses engine field `CEnvSoundscape::m_soundEventHash` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sound_event_hash` to handle errors.
     #[track_caller]
     pub fn sound_event_hash(&self) -> u32 {
         crate::schema::expect_access(self.try_sound_event_hash(), "CEnvSoundscape::m_soundEventHash")
     }
 
+    /// Reads `sound_event_hash`, returning an error for an invalid object or incompatible schema.
     pub fn try_sound_event_hash(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::SOUND_EVENT_HASH;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `sound_event_hash` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sound_event_hash` to handle errors.
     #[track_caller]
     pub fn set_sound_event_hash(&self, value: u32) {
         crate::schema::expect_access(self.try_set_sound_event_hash(value), "CEnvSoundscape::m_soundEventHash");
     }
 
+    /// Writes `sound_event_hash` with network notification, returning access errors to the caller.
     pub fn try_set_sound_event_hash(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::SOUND_EVENT_HASH;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

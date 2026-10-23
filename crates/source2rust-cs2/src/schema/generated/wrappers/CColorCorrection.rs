@@ -2,6 +2,44 @@
 use super::super::classes::CColorCorrection as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CColorCorrection`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CColorCorrection)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flFadeInDuration` | `float32` | [`fade_in_duration()`](Self::fade_in_duration) → `f32` | [`set_fade_in_duration()`](Self::set_fade_in_duration) |
+/// | `m_flFadeOutDuration` | `float32` | [`fade_out_duration()`](Self::fade_out_duration) → `f32` | [`set_fade_out_duration()`](Self::set_fade_out_duration) |
+/// | `m_flStartFadeInWeight` | `float32` | [`start_fade_in_weight()`](Self::start_fade_in_weight) → `f32` | [`set_start_fade_in_weight()`](Self::set_start_fade_in_weight) |
+/// | `m_flStartFadeOutWeight` | `float32` | [`start_fade_out_weight()`](Self::start_fade_out_weight) → `f32` | [`set_start_fade_out_weight()`](Self::set_start_fade_out_weight) |
+/// | `m_flTimeStartFadeIn` | `float32` | [`time_start_fade_in()`](Self::time_start_fade_in) → `f32` | [`set_time_start_fade_in()`](Self::set_time_start_fade_in) |
+/// | `m_flTimeStartFadeOut` | `float32` | [`time_start_fade_out()`](Self::time_start_fade_out) → `f32` | [`set_time_start_fade_out()`](Self::set_time_start_fade_out) |
+/// | `m_flMaxWeight` | `float32` | [`max_weight()`](Self::max_weight) → `f32` | [`set_max_weight()`](Self::set_max_weight) |
+/// | `m_bStartDisabled` | `bool` | [`start_disabled()`](Self::start_disabled) → `bool` | [`set_start_disabled()`](Self::set_start_disabled) |
+/// | `m_bEnabled` | `bool` | [`enabled()`](Self::enabled) → `bool` | [`set_enabled()`](Self::set_enabled) |
+/// | `m_bMaster` | `bool` | [`master()`](Self::master) → `bool` | [`set_master()`](Self::set_master) |
+/// | `m_bClientSide` | `bool` | [`client_side()`](Self::client_side) → `bool` | [`set_client_side()`](Self::set_client_side) |
+/// | `m_bExclusive` | `bool` | [`exclusive()`](Self::exclusive) → `bool` | [`set_exclusive()`](Self::set_exclusive) |
+/// | `m_MinFalloff` | `float32` | [`min_falloff()`](Self::min_falloff) → `f32` | [`set_min_falloff()`](Self::set_min_falloff) |
+/// | `m_MaxFalloff` | `float32` | [`max_falloff()`](Self::max_falloff) → `f32` | [`set_max_falloff()`](Self::set_max_falloff) |
+/// | `m_flCurWeight` | `float32` | [`cur_weight()`](Self::cur_weight) → `f32` | [`set_cur_weight()`](Self::set_cur_weight) |
+/// | `m_netlookupFilename` | `char[512]` | [`netlookup_filename()`](Self::netlookup_filename) → `String` | [`set_netlookup_filename()`](Self::set_netlookup_filename) |
+/// | `m_lookupFilename` | `CUtlSymbolLarge` | [`lookup_filename()`](Self::lookup_filename) → `String` | [`set_lookup_filename()`](Self::set_lookup_filename) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CColorCorrection(pub(crate) super::CBaseEntity);
 
@@ -15,380 +53,504 @@ impl CColorCorrection {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CColorCorrection")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CColorCorrection::m_flFadeInDuration`.
+    /// Accesses engine field `CColorCorrection::m_flFadeInDuration` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fade_in_duration` to handle errors.
     #[track_caller]
     pub fn fade_in_duration(&self) -> f32 {
         crate::schema::expect_access(self.try_fade_in_duration(), "CColorCorrection::m_flFadeInDuration")
     }
 
+    /// Reads `fade_in_duration`, returning an error for an invalid object or incompatible schema.
     pub fn try_fade_in_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_IN_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fade_in_duration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fade_in_duration` to handle errors.
     #[track_caller]
     pub fn set_fade_in_duration(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fade_in_duration(value), "CColorCorrection::m_flFadeInDuration");
     }
 
+    /// Writes `fade_in_duration` with network notification, returning access errors to the caller.
     pub fn try_set_fade_in_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_IN_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CColorCorrection::m_flFadeOutDuration`.
+    /// Accesses engine field `CColorCorrection::m_flFadeOutDuration` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fade_out_duration` to handle errors.
     #[track_caller]
     pub fn fade_out_duration(&self) -> f32 {
         crate::schema::expect_access(self.try_fade_out_duration(), "CColorCorrection::m_flFadeOutDuration")
     }
 
+    /// Reads `fade_out_duration`, returning an error for an invalid object or incompatible schema.
     pub fn try_fade_out_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_OUT_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fade_out_duration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fade_out_duration` to handle errors.
     #[track_caller]
     pub fn set_fade_out_duration(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fade_out_duration(value), "CColorCorrection::m_flFadeOutDuration");
     }
 
+    /// Writes `fade_out_duration` with network notification, returning access errors to the caller.
     pub fn try_set_fade_out_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_OUT_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CColorCorrection::m_flStartFadeInWeight`.
+    /// Accesses engine field `CColorCorrection::m_flStartFadeInWeight` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_fade_in_weight` to handle errors.
     #[track_caller]
     pub fn start_fade_in_weight(&self) -> f32 {
         crate::schema::expect_access(self.try_start_fade_in_weight(), "CColorCorrection::m_flStartFadeInWeight")
     }
 
+    /// Reads `start_fade_in_weight`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_fade_in_weight(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_FADE_IN_WEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `start_fade_in_weight` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_fade_in_weight` to handle errors.
     #[track_caller]
     pub fn set_start_fade_in_weight(&self, value: f32) {
         crate::schema::expect_access(self.try_set_start_fade_in_weight(value), "CColorCorrection::m_flStartFadeInWeight");
     }
 
+    /// Writes `start_fade_in_weight` with network notification, returning access errors to the caller.
     pub fn try_set_start_fade_in_weight(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_FADE_IN_WEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CColorCorrection::m_flStartFadeOutWeight`.
+    /// Accesses engine field `CColorCorrection::m_flStartFadeOutWeight` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_fade_out_weight` to handle errors.
     #[track_caller]
     pub fn start_fade_out_weight(&self) -> f32 {
         crate::schema::expect_access(self.try_start_fade_out_weight(), "CColorCorrection::m_flStartFadeOutWeight")
     }
 
+    /// Reads `start_fade_out_weight`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_fade_out_weight(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_FADE_OUT_WEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `start_fade_out_weight` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_fade_out_weight` to handle errors.
     #[track_caller]
     pub fn set_start_fade_out_weight(&self, value: f32) {
         crate::schema::expect_access(self.try_set_start_fade_out_weight(value), "CColorCorrection::m_flStartFadeOutWeight");
     }
 
+    /// Writes `start_fade_out_weight` with network notification, returning access errors to the caller.
     pub fn try_set_start_fade_out_weight(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_FADE_OUT_WEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CColorCorrection::m_flTimeStartFadeIn`.
+    /// Accesses engine field `CColorCorrection::m_flTimeStartFadeIn` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_time_start_fade_in` to handle errors.
     #[track_caller]
     pub fn time_start_fade_in(&self) -> f32 {
         crate::schema::expect_access(self.try_time_start_fade_in(), "CColorCorrection::m_flTimeStartFadeIn")
     }
 
+    /// Reads `time_start_fade_in`, returning an error for an invalid object or incompatible schema.
     pub fn try_time_start_fade_in(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TIME_START_FADE_IN;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `time_start_fade_in` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_time_start_fade_in` to handle errors.
     #[track_caller]
     pub fn set_time_start_fade_in(&self, value: f32) {
         crate::schema::expect_access(self.try_set_time_start_fade_in(value), "CColorCorrection::m_flTimeStartFadeIn");
     }
 
+    /// Writes `time_start_fade_in` with network notification, returning access errors to the caller.
     pub fn try_set_time_start_fade_in(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TIME_START_FADE_IN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CColorCorrection::m_flTimeStartFadeOut`.
+    /// Accesses engine field `CColorCorrection::m_flTimeStartFadeOut` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_time_start_fade_out` to handle errors.
     #[track_caller]
     pub fn time_start_fade_out(&self) -> f32 {
         crate::schema::expect_access(self.try_time_start_fade_out(), "CColorCorrection::m_flTimeStartFadeOut")
     }
 
+    /// Reads `time_start_fade_out`, returning an error for an invalid object or incompatible schema.
     pub fn try_time_start_fade_out(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TIME_START_FADE_OUT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `time_start_fade_out` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_time_start_fade_out` to handle errors.
     #[track_caller]
     pub fn set_time_start_fade_out(&self, value: f32) {
         crate::schema::expect_access(self.try_set_time_start_fade_out(value), "CColorCorrection::m_flTimeStartFadeOut");
     }
 
+    /// Writes `time_start_fade_out` with network notification, returning access errors to the caller.
     pub fn try_set_time_start_fade_out(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TIME_START_FADE_OUT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CColorCorrection::m_flMaxWeight`.
+    /// Accesses engine field `CColorCorrection::m_flMaxWeight` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_weight` to handle errors.
     #[track_caller]
     pub fn max_weight(&self) -> f32 {
         crate::schema::expect_access(self.try_max_weight(), "CColorCorrection::m_flMaxWeight")
     }
 
+    /// Reads `max_weight`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_weight(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_WEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `max_weight` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_weight` to handle errors.
     #[track_caller]
     pub fn set_max_weight(&self, value: f32) {
         crate::schema::expect_access(self.try_set_max_weight(value), "CColorCorrection::m_flMaxWeight");
     }
 
+    /// Writes `max_weight` with network notification, returning access errors to the caller.
     pub fn try_set_max_weight(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_WEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CColorCorrection::m_bStartDisabled`.
+    /// Accesses engine field `CColorCorrection::m_bStartDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_disabled` to handle errors.
     #[track_caller]
     pub fn start_disabled(&self) -> bool {
         crate::schema::expect_access(self.try_start_disabled(), "CColorCorrection::m_bStartDisabled")
     }
 
+    /// Reads `start_disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `start_disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_disabled` to handle errors.
     #[track_caller]
     pub fn set_start_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_start_disabled(value), "CColorCorrection::m_bStartDisabled");
     }
 
+    /// Writes `start_disabled` with network notification, returning access errors to the caller.
     pub fn try_set_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CColorCorrection::m_bEnabled`.
+    /// Accesses engine field `CColorCorrection::m_bEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enabled` to handle errors.
     #[track_caller]
     pub fn enabled(&self) -> bool {
         crate::schema::expect_access(self.try_enabled(), "CColorCorrection::m_bEnabled")
     }
 
+    /// Reads `enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enabled` to handle errors.
     #[track_caller]
     pub fn set_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enabled(value), "CColorCorrection::m_bEnabled");
     }
 
+    /// Writes `enabled` with network notification, returning access errors to the caller.
     pub fn try_set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CColorCorrection::m_bMaster`.
+    /// Accesses engine field `CColorCorrection::m_bMaster` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_master` to handle errors.
     #[track_caller]
     pub fn master(&self) -> bool {
         crate::schema::expect_access(self.try_master(), "CColorCorrection::m_bMaster")
     }
 
+    /// Reads `master`, returning an error for an invalid object or incompatible schema.
     pub fn try_master(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_MASTER;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `master` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_master` to handle errors.
     #[track_caller]
     pub fn set_master(&self, value: bool) {
         crate::schema::expect_access(self.try_set_master(value), "CColorCorrection::m_bMaster");
     }
 
+    /// Writes `master` with network notification, returning access errors to the caller.
     pub fn try_set_master(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_MASTER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CColorCorrection::m_bClientSide`.
+    /// Accesses engine field `CColorCorrection::m_bClientSide` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_client_side` to handle errors.
     #[track_caller]
     pub fn client_side(&self) -> bool {
         crate::schema::expect_access(self.try_client_side(), "CColorCorrection::m_bClientSide")
     }
 
+    /// Reads `client_side`, returning an error for an invalid object or incompatible schema.
     pub fn try_client_side(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CLIENT_SIDE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `client_side` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_client_side` to handle errors.
     #[track_caller]
     pub fn set_client_side(&self, value: bool) {
         crate::schema::expect_access(self.try_set_client_side(value), "CColorCorrection::m_bClientSide");
     }
 
+    /// Writes `client_side` with network notification, returning access errors to the caller.
     pub fn try_set_client_side(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CLIENT_SIDE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CColorCorrection::m_bExclusive`.
+    /// Accesses engine field `CColorCorrection::m_bExclusive` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_exclusive` to handle errors.
     #[track_caller]
     pub fn exclusive(&self) -> bool {
         crate::schema::expect_access(self.try_exclusive(), "CColorCorrection::m_bExclusive")
     }
 
+    /// Reads `exclusive`, returning an error for an invalid object or incompatible schema.
     pub fn try_exclusive(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_EXCLUSIVE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `exclusive` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_exclusive` to handle errors.
     #[track_caller]
     pub fn set_exclusive(&self, value: bool) {
         crate::schema::expect_access(self.try_set_exclusive(value), "CColorCorrection::m_bExclusive");
     }
 
+    /// Writes `exclusive` with network notification, returning access errors to the caller.
     pub fn try_set_exclusive(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_EXCLUSIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CColorCorrection::m_MinFalloff`.
+    /// Accesses engine field `CColorCorrection::m_MinFalloff` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_min_falloff` to handle errors.
     #[track_caller]
     pub fn min_falloff(&self) -> f32 {
         crate::schema::expect_access(self.try_min_falloff(), "CColorCorrection::m_MinFalloff")
     }
 
+    /// Reads `min_falloff`, returning an error for an invalid object or incompatible schema.
     pub fn try_min_falloff(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::MIN_FALLOFF;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `min_falloff` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_min_falloff` to handle errors.
     #[track_caller]
     pub fn set_min_falloff(&self, value: f32) {
         crate::schema::expect_access(self.try_set_min_falloff(value), "CColorCorrection::m_MinFalloff");
     }
 
+    /// Writes `min_falloff` with network notification, returning access errors to the caller.
     pub fn try_set_min_falloff(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::MIN_FALLOFF;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CColorCorrection::m_MaxFalloff`.
+    /// Accesses engine field `CColorCorrection::m_MaxFalloff` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_falloff` to handle errors.
     #[track_caller]
     pub fn max_falloff(&self) -> f32 {
         crate::schema::expect_access(self.try_max_falloff(), "CColorCorrection::m_MaxFalloff")
     }
 
+    /// Reads `max_falloff`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_falloff(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::MAX_FALLOFF;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `max_falloff` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_falloff` to handle errors.
     #[track_caller]
     pub fn set_max_falloff(&self, value: f32) {
         crate::schema::expect_access(self.try_set_max_falloff(value), "CColorCorrection::m_MaxFalloff");
     }
 
+    /// Writes `max_falloff` with network notification, returning access errors to the caller.
     pub fn try_set_max_falloff(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::MAX_FALLOFF;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CColorCorrection::m_flCurWeight`.
+    /// Accesses engine field `CColorCorrection::m_flCurWeight` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cur_weight` to handle errors.
     #[track_caller]
     pub fn cur_weight(&self) -> f32 {
         crate::schema::expect_access(self.try_cur_weight(), "CColorCorrection::m_flCurWeight")
     }
 
+    /// Reads `cur_weight`, returning an error for an invalid object or incompatible schema.
     pub fn try_cur_weight(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CUR_WEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `cur_weight` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cur_weight` to handle errors.
     #[track_caller]
     pub fn set_cur_weight(&self, value: f32) {
         crate::schema::expect_access(self.try_set_cur_weight(value), "CColorCorrection::m_flCurWeight");
     }
 
+    /// Writes `cur_weight` with network notification, returning access errors to the caller.
     pub fn try_set_cur_weight(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CUR_WEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CColorCorrection::m_netlookupFilename`.
+    /// Accesses engine field `CColorCorrection::m_netlookupFilename` (`char[512]`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_netlookup_filename` to handle errors.
     #[track_caller]
     pub fn netlookup_filename(&self) -> String {
         crate::schema::expect_access(self.try_netlookup_filename(), "CColorCorrection::m_netlookupFilename")
     }
 
+    /// Reads `netlookup_filename`, returning an error for an invalid object or incompatible schema.
     pub fn try_netlookup_filename(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NETLOOKUP_FILENAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `netlookup_filename` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_netlookup_filename` to handle errors.
     #[track_caller]
     pub fn set_netlookup_filename(&self, value: &str) {
         crate::schema::expect_access(self.try_set_netlookup_filename(value), "CColorCorrection::m_netlookupFilename");
     }
 
+    /// Writes `netlookup_filename` with network notification, returning access errors to the caller.
     pub fn try_set_netlookup_filename(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NETLOOKUP_FILENAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CColorCorrection::m_lookupFilename`.
+    /// Accesses engine field `CColorCorrection::m_lookupFilename` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_lookup_filename` to handle errors.
     #[track_caller]
     pub fn lookup_filename(&self) -> String {
         crate::schema::expect_access(self.try_lookup_filename(), "CColorCorrection::m_lookupFilename")
     }
 
+    /// Reads `lookup_filename`, returning an error for an invalid object or incompatible schema.
     pub fn try_lookup_filename(&self) -> Result<String, crate::ApiError> {
         let field = &fields::LOOKUP_FILENAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `lookup_filename` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_lookup_filename` to handle errors.
     #[track_caller]
     pub fn set_lookup_filename(&self, value: &str) {
         crate::schema::expect_access(self.try_set_lookup_filename(value), "CColorCorrection::m_lookupFilename");
     }
 
+    /// Writes `lookup_filename` with network notification, returning access errors to the caller.
     pub fn try_set_lookup_filename(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::LOOKUP_FILENAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

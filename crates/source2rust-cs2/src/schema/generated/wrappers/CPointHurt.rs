@@ -2,6 +2,33 @@
 use super::super::classes::CPointHurt as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPointHurt`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPointEntity`](crate::schema::wrappers::CPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPointHurt)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nDamage` | `int32` | [`damage()`](Self::damage) → `i32` | [`set_damage()`](Self::set_damage) |
+/// | `m_bitsDamageType` | `DamageTypes_t` | [`bits_damage_type()`](Self::bits_damage_type) → `enums::DamageTypes_t` | [`set_bits_damage_type()`](Self::set_bits_damage_type) |
+/// | `m_flRadius` | `float32` | [`radius()`](Self::radius) → `f32` | [`set_radius()`](Self::set_radius) |
+/// | `m_flDelay` | `float32` | [`delay()`](Self::delay) → `f32` | [`set_delay()`](Self::set_delay) |
+/// | `m_strTarget` | `CUtlSymbolLarge` | [`target()`](Self::target) → `String` | [`set_target()`](Self::set_target) |
+/// | `m_pActivator` | `CHandle< CBaseEntity >` | [`activator()`](Self::activator) → `wrappers::CBaseEntity` | [`set_activator(i32)`](Self::set_activator) (full handle) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPointHurt(pub(crate) super::CPointEntity);
 
@@ -15,144 +42,188 @@ impl CPointHurt {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPointHurt")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPointHurt::m_nDamage`.
+    /// Accesses engine field `CPointHurt::m_nDamage` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damage` to handle errors.
     #[track_caller]
     pub fn damage(&self) -> i32 {
         crate::schema::expect_access(self.try_damage(), "CPointHurt::m_nDamage")
     }
 
+    /// Reads `damage`, returning an error for an invalid object or incompatible schema.
     pub fn try_damage(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DAMAGE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `damage` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damage` to handle errors.
     #[track_caller]
     pub fn set_damage(&self, value: i32) {
         crate::schema::expect_access(self.try_set_damage(value), "CPointHurt::m_nDamage");
     }
 
+    /// Writes `damage` with network notification, returning access errors to the caller.
     pub fn try_set_damage(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DAMAGE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPointHurt::m_bitsDamageType`.
+    /// Accesses engine field `CPointHurt::m_bitsDamageType` (`DamageTypes_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bits_damage_type` to handle errors.
     #[track_caller]
     pub fn bits_damage_type(&self) -> crate::schema::enums::DamageTypes_t {
         crate::schema::expect_access(self.try_bits_damage_type(), "CPointHurt::m_bitsDamageType")
     }
 
+    /// Reads `bits_damage_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_bits_damage_type(&self) -> Result<crate::schema::enums::DamageTypes_t, crate::ApiError> {
         let field = &fields::BITS_DAMAGE_TYPE;
         <crate::schema::enums::DamageTypes_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `bits_damage_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bits_damage_type` to handle errors.
     #[track_caller]
     pub fn set_bits_damage_type(&self, value: crate::schema::enums::DamageTypes_t) {
         crate::schema::expect_access(self.try_set_bits_damage_type(value), "CPointHurt::m_bitsDamageType");
     }
 
+    /// Writes `bits_damage_type` with network notification, returning access errors to the caller.
     pub fn try_set_bits_damage_type(&self, value: crate::schema::enums::DamageTypes_t) -> Result<(), crate::ApiError> {
         let field = &fields::BITS_DAMAGE_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPointHurt::m_flRadius`.
+    /// Accesses engine field `CPointHurt::m_flRadius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_radius` to handle errors.
     #[track_caller]
     pub fn radius(&self) -> f32 {
         crate::schema::expect_access(self.try_radius(), "CPointHurt::m_flRadius")
     }
 
+    /// Reads `radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_radius` to handle errors.
     #[track_caller]
     pub fn set_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_radius(value), "CPointHurt::m_flRadius");
     }
 
+    /// Writes `radius` with network notification, returning access errors to the caller.
     pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointHurt::m_flDelay`.
+    /// Accesses engine field `CPointHurt::m_flDelay` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_delay` to handle errors.
     #[track_caller]
     pub fn delay(&self) -> f32 {
         crate::schema::expect_access(self.try_delay(), "CPointHurt::m_flDelay")
     }
 
+    /// Reads `delay`, returning an error for an invalid object or incompatible schema.
     pub fn try_delay(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DELAY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `delay` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_delay` to handle errors.
     #[track_caller]
     pub fn set_delay(&self, value: f32) {
         crate::schema::expect_access(self.try_set_delay(value), "CPointHurt::m_flDelay");
     }
 
+    /// Writes `delay` with network notification, returning access errors to the caller.
     pub fn try_set_delay(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DELAY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointHurt::m_strTarget`.
+    /// Accesses engine field `CPointHurt::m_strTarget` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_target` to handle errors.
     #[track_caller]
     pub fn target(&self) -> String {
         crate::schema::expect_access(self.try_target(), "CPointHurt::m_strTarget")
     }
 
+    /// Reads `target`, returning an error for an invalid object or incompatible schema.
     pub fn try_target(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_TARGET;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `target` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target` to handle errors.
     #[track_caller]
     pub fn set_target(&self, value: &str) {
         crate::schema::expect_access(self.try_set_target(value), "CPointHurt::m_strTarget");
     }
 
+    /// Writes `target` with network notification, returning access errors to the caller.
     pub fn try_set_target(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_TARGET;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointHurt::m_pActivator`.
+    /// Accesses engine field `CPointHurt::m_pActivator` (`CHandle< CBaseEntity >`).
     pub fn activator(&self) -> super::CBaseEntity {
         let field = &fields::P_ACTIVATOR;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `activator` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_activator` to handle errors.
     #[track_caller]
     pub fn set_activator(&self, value: i32) {
         crate::schema::expect_access(self.try_set_activator(value), "CPointHurt::m_pActivator");
     }
 
+    /// Writes `activator` with network notification, returning access errors to the caller.
     pub fn try_set_activator(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::P_ACTIVATOR;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CPointEntity` base class.
     pub fn parent(&self) -> super::CPointEntity {
         self.0.clone()
     }

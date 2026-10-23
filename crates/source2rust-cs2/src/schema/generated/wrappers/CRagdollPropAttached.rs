@@ -2,6 +2,33 @@
 use super::super::classes::CRagdollPropAttached as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CRagdollPropAttached`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CRagdollProp`](crate::schema::wrappers::CRagdollProp). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CRagdollPropAttached)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_boneIndexAttached` | `uint32` | [`bone_index_attached()`](Self::bone_index_attached) → `u32` | [`set_bone_index_attached()`](Self::set_bone_index_attached) |
+/// | `m_ragdollAttachedObjectIndex` | `uint32` | [`ragdoll_attached_object_index()`](Self::ragdoll_attached_object_index) → `u32` | [`set_ragdoll_attached_object_index()`](Self::set_ragdoll_attached_object_index) |
+/// | `m_attachmentPointBoneSpace` | `Vector` | [`attachment_point_bone_space()`](Self::attachment_point_bone_space) → `Vector` | [`set_attachment_point_bone_space()`](Self::set_attachment_point_bone_space) |
+/// | `m_attachmentPointRagdollSpace` | `Vector` | [`attachment_point_ragdoll_space()`](Self::attachment_point_ragdoll_space) → `Vector` | [`set_attachment_point_ragdoll_space()`](Self::set_attachment_point_ragdoll_space) |
+/// | `m_bShouldDetach` | `bool` | [`should_detach()`](Self::should_detach) → `bool` | [`set_should_detach()`](Self::set_should_detach) |
+/// | `m_bShouldDeleteAttachedActivationRecord` | `bool` | [`should_delete_attached_activation_record()`](Self::should_delete_attached_activation_record) → `bool` | [`set_should_delete_attached_activation_record()`](Self::set_should_delete_attached_activation_record) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CRagdollPropAttached(pub(crate) super::CRagdollProp);
 
@@ -15,149 +42,196 @@ impl CRagdollPropAttached {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CRagdollPropAttached")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CRagdollPropAttached::m_boneIndexAttached`.
+    /// Accesses engine field `CRagdollPropAttached::m_boneIndexAttached` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bone_index_attached` to handle errors.
     #[track_caller]
     pub fn bone_index_attached(&self) -> u32 {
         crate::schema::expect_access(self.try_bone_index_attached(), "CRagdollPropAttached::m_boneIndexAttached")
     }
 
+    /// Reads `bone_index_attached`, returning an error for an invalid object or incompatible schema.
     pub fn try_bone_index_attached(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::BONE_INDEX_ATTACHED;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `bone_index_attached` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bone_index_attached` to handle errors.
     #[track_caller]
     pub fn set_bone_index_attached(&self, value: u32) {
         crate::schema::expect_access(self.try_set_bone_index_attached(value), "CRagdollPropAttached::m_boneIndexAttached");
     }
 
+    /// Writes `bone_index_attached` with network notification, returning access errors to the caller.
     pub fn try_set_bone_index_attached(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::BONE_INDEX_ATTACHED;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CRagdollPropAttached::m_ragdollAttachedObjectIndex`.
+    /// Accesses engine field `CRagdollPropAttached::m_ragdollAttachedObjectIndex` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ragdoll_attached_object_index` to handle errors.
     #[track_caller]
     pub fn ragdoll_attached_object_index(&self) -> u32 {
         crate::schema::expect_access(self.try_ragdoll_attached_object_index(), "CRagdollPropAttached::m_ragdollAttachedObjectIndex")
     }
 
+    /// Reads `ragdoll_attached_object_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_ragdoll_attached_object_index(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::RAGDOLL_ATTACHED_OBJECT_INDEX;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `ragdoll_attached_object_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ragdoll_attached_object_index` to handle errors.
     #[track_caller]
     pub fn set_ragdoll_attached_object_index(&self, value: u32) {
         crate::schema::expect_access(self.try_set_ragdoll_attached_object_index(value), "CRagdollPropAttached::m_ragdollAttachedObjectIndex");
     }
 
+    /// Writes `ragdoll_attached_object_index` with network notification, returning access errors to the caller.
     pub fn try_set_ragdoll_attached_object_index(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::RAGDOLL_ATTACHED_OBJECT_INDEX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CRagdollPropAttached::m_attachmentPointBoneSpace`.
+    /// Accesses engine field `CRagdollPropAttached::m_attachmentPointBoneSpace` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_attachment_point_bone_space` to handle errors.
     #[track_caller]
     pub fn attachment_point_bone_space(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_attachment_point_bone_space(), "CRagdollPropAttached::m_attachmentPointBoneSpace")
     }
 
+    /// Reads `attachment_point_bone_space`, returning an error for an invalid object or incompatible schema.
     pub fn try_attachment_point_bone_space(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::ATTACHMENT_POINT_BONE_SPACE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `attachment_point_bone_space` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_attachment_point_bone_space` to handle errors.
     #[track_caller]
     pub fn set_attachment_point_bone_space(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_attachment_point_bone_space(value), "CRagdollPropAttached::m_attachmentPointBoneSpace");
     }
 
+    /// Writes `attachment_point_bone_space` with network notification, returning access errors to the caller.
     pub fn try_set_attachment_point_bone_space(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::ATTACHMENT_POINT_BONE_SPACE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CRagdollPropAttached::m_attachmentPointRagdollSpace`.
+    /// Accesses engine field `CRagdollPropAttached::m_attachmentPointRagdollSpace` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_attachment_point_ragdoll_space` to handle errors.
     #[track_caller]
     pub fn attachment_point_ragdoll_space(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_attachment_point_ragdoll_space(), "CRagdollPropAttached::m_attachmentPointRagdollSpace")
     }
 
+    /// Reads `attachment_point_ragdoll_space`, returning an error for an invalid object or incompatible schema.
     pub fn try_attachment_point_ragdoll_space(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::ATTACHMENT_POINT_RAGDOLL_SPACE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `attachment_point_ragdoll_space` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_attachment_point_ragdoll_space` to handle errors.
     #[track_caller]
     pub fn set_attachment_point_ragdoll_space(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_attachment_point_ragdoll_space(value), "CRagdollPropAttached::m_attachmentPointRagdollSpace");
     }
 
+    /// Writes `attachment_point_ragdoll_space` with network notification, returning access errors to the caller.
     pub fn try_set_attachment_point_ragdoll_space(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::ATTACHMENT_POINT_RAGDOLL_SPACE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CRagdollPropAttached::m_bShouldDetach`.
+    /// Accesses engine field `CRagdollPropAttached::m_bShouldDetach` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_should_detach` to handle errors.
     #[track_caller]
     pub fn should_detach(&self) -> bool {
         crate::schema::expect_access(self.try_should_detach(), "CRagdollPropAttached::m_bShouldDetach")
     }
 
+    /// Reads `should_detach`, returning an error for an invalid object or incompatible schema.
     pub fn try_should_detach(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SHOULD_DETACH;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `should_detach` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_should_detach` to handle errors.
     #[track_caller]
     pub fn set_should_detach(&self, value: bool) {
         crate::schema::expect_access(self.try_set_should_detach(value), "CRagdollPropAttached::m_bShouldDetach");
     }
 
+    /// Writes `should_detach` with network notification, returning access errors to the caller.
     pub fn try_set_should_detach(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SHOULD_DETACH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CRagdollPropAttached::m_bShouldDeleteAttachedActivationRecord`.
+    /// Accesses engine field `CRagdollPropAttached::m_bShouldDeleteAttachedActivationRecord` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_should_delete_attached_activation_record` to handle errors.
     #[track_caller]
     pub fn should_delete_attached_activation_record(&self) -> bool {
         crate::schema::expect_access(self.try_should_delete_attached_activation_record(), "CRagdollPropAttached::m_bShouldDeleteAttachedActivationRecord")
     }
 
+    /// Reads `should_delete_attached_activation_record`, returning an error for an invalid object or incompatible schema.
     pub fn try_should_delete_attached_activation_record(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SHOULD_DELETE_ATTACHED_ACTIVATION_RECORD;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `should_delete_attached_activation_record` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_should_delete_attached_activation_record` to handle errors.
     #[track_caller]
     pub fn set_should_delete_attached_activation_record(&self, value: bool) {
         crate::schema::expect_access(self.try_set_should_delete_attached_activation_record(value), "CRagdollPropAttached::m_bShouldDeleteAttachedActivationRecord");
     }
 
+    /// Writes `should_delete_attached_activation_record` with network notification, returning access errors to the caller.
     pub fn try_set_should_delete_attached_activation_record(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SHOULD_DELETE_ATTACHED_ACTIVATION_RECORD;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CRagdollProp` base class.
     pub fn parent(&self) -> super::CRagdollProp {
         self.0.clone()
     }

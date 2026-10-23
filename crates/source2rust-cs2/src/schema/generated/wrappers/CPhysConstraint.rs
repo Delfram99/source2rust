@@ -2,6 +2,41 @@
 use super::super::classes::CPhysConstraint as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPhysConstraint`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPhysConstraint)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hJoint` | `IPhysicsJoint*` | [`joint()`](Self::joint) → `wrappers::IPhysicsJoint` | Through the returned object |
+/// | `m_nameAttach1` | `CUtlSymbolLarge` | [`name_attach1()`](Self::name_attach1) → `String` | [`set_name_attach1()`](Self::set_name_attach1) |
+/// | `m_nameAttach2` | `CUtlSymbolLarge` | [`name_attach2()`](Self::name_attach2) → `String` | [`set_name_attach2()`](Self::set_name_attach2) |
+/// | `m_hAttach1` | `CHandle< CBaseEntity >` | [`attach1()`](Self::attach1) → `wrappers::CBaseEntity` | [`set_attach1(i32)`](Self::set_attach1) (full handle) |
+/// | `m_hAttach2` | `CHandle< CBaseEntity >` | [`attach2()`](Self::attach2) → `wrappers::CBaseEntity` | [`set_attach2(i32)`](Self::set_attach2) (full handle) |
+/// | `m_nameAttachment1` | `CUtlSymbolLarge` | [`name_attachment1()`](Self::name_attachment1) → `String` | [`set_name_attachment1()`](Self::set_name_attachment1) |
+/// | `m_nameAttachment2` | `CUtlSymbolLarge` | [`name_attachment2()`](Self::name_attachment2) → `String` | [`set_name_attachment2()`](Self::set_name_attachment2) |
+/// | `m_breakSound` | `CGameSoundEventName` | [`break_sound()`](Self::break_sound) → `String` | [`set_break_sound()`](Self::set_break_sound) |
+/// | `m_forceLimit` | `float32` | [`force_limit()`](Self::force_limit) → `f32` | [`set_force_limit()`](Self::set_force_limit) |
+/// | `m_torqueLimit` | `float32` | [`torque_limit()`](Self::torque_limit) → `f32` | [`set_torque_limit()`](Self::set_torque_limit) |
+/// | `m_minTeleportDistance` | `float32` | [`min_teleport_distance()`](Self::min_teleport_distance) → `f32` | [`set_min_teleport_distance()`](Self::set_min_teleport_distance) |
+/// | `m_bSnapObjectPositions` | `bool` | [`snap_object_positions()`](Self::snap_object_positions) → `bool` | [`set_snap_object_positions()`](Self::set_snap_object_positions) |
+/// | `m_bTreatEntity1AsInfiniteMass` | `bool` | [`treat_entity1_as_infinite_mass()`](Self::treat_entity1_as_infinite_mass) → `bool` | [`set_treat_entity1_as_infinite_mass()`](Self::set_treat_entity1_as_infinite_mass) |
+/// | `m_OnBreak` | `CEntityIOOutput` | [`on_break()`](Self::on_break) → `wrappers::CEntityIOOutput` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPhysConstraint(pub(crate) super::CLogicalEntity);
 
@@ -15,277 +50,360 @@ impl CPhysConstraint {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPhysConstraint")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPhysConstraint::m_hJoint`.
+    /// Accesses engine field `CPhysConstraint::m_hJoint` (`IPhysicsJoint*`).
     pub fn joint(&self) -> super::IPhysicsJoint {
         let field = &fields::H_JOINT;
         super::IPhysicsJoint::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysConstraint::m_nameAttach1`.
+    /// Accesses engine field `CPhysConstraint::m_nameAttach1` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_name_attach1` to handle errors.
     #[track_caller]
     pub fn name_attach1(&self) -> String {
         crate::schema::expect_access(self.try_name_attach1(), "CPhysConstraint::m_nameAttach1")
     }
 
+    /// Reads `name_attach1`, returning an error for an invalid object or incompatible schema.
     pub fn try_name_attach1(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NAME_ATTACH1;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `name_attach1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_name_attach1` to handle errors.
     #[track_caller]
     pub fn set_name_attach1(&self, value: &str) {
         crate::schema::expect_access(self.try_set_name_attach1(value), "CPhysConstraint::m_nameAttach1");
     }
 
+    /// Writes `name_attach1` with network notification, returning access errors to the caller.
     pub fn try_set_name_attach1(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NAME_ATTACH1;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPhysConstraint::m_nameAttach2`.
+    /// Accesses engine field `CPhysConstraint::m_nameAttach2` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_name_attach2` to handle errors.
     #[track_caller]
     pub fn name_attach2(&self) -> String {
         crate::schema::expect_access(self.try_name_attach2(), "CPhysConstraint::m_nameAttach2")
     }
 
+    /// Reads `name_attach2`, returning an error for an invalid object or incompatible schema.
     pub fn try_name_attach2(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NAME_ATTACH2;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `name_attach2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_name_attach2` to handle errors.
     #[track_caller]
     pub fn set_name_attach2(&self, value: &str) {
         crate::schema::expect_access(self.try_set_name_attach2(value), "CPhysConstraint::m_nameAttach2");
     }
 
+    /// Writes `name_attach2` with network notification, returning access errors to the caller.
     pub fn try_set_name_attach2(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NAME_ATTACH2;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPhysConstraint::m_hAttach1`.
+    /// Accesses engine field `CPhysConstraint::m_hAttach1` (`CHandle< CBaseEntity >`).
     pub fn attach1(&self) -> super::CBaseEntity {
         let field = &fields::H_ATTACH1;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `attach1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_attach1` to handle errors.
     #[track_caller]
     pub fn set_attach1(&self, value: i32) {
         crate::schema::expect_access(self.try_set_attach1(value), "CPhysConstraint::m_hAttach1");
     }
 
+    /// Writes `attach1` with network notification, returning access errors to the caller.
     pub fn try_set_attach1(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ATTACH1;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPhysConstraint::m_hAttach2`.
+    /// Accesses engine field `CPhysConstraint::m_hAttach2` (`CHandle< CBaseEntity >`).
     pub fn attach2(&self) -> super::CBaseEntity {
         let field = &fields::H_ATTACH2;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `attach2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_attach2` to handle errors.
     #[track_caller]
     pub fn set_attach2(&self, value: i32) {
         crate::schema::expect_access(self.try_set_attach2(value), "CPhysConstraint::m_hAttach2");
     }
 
+    /// Writes `attach2` with network notification, returning access errors to the caller.
     pub fn try_set_attach2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ATTACH2;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPhysConstraint::m_nameAttachment1`.
+    /// Accesses engine field `CPhysConstraint::m_nameAttachment1` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_name_attachment1` to handle errors.
     #[track_caller]
     pub fn name_attachment1(&self) -> String {
         crate::schema::expect_access(self.try_name_attachment1(), "CPhysConstraint::m_nameAttachment1")
     }
 
+    /// Reads `name_attachment1`, returning an error for an invalid object or incompatible schema.
     pub fn try_name_attachment1(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NAME_ATTACHMENT1;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `name_attachment1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_name_attachment1` to handle errors.
     #[track_caller]
     pub fn set_name_attachment1(&self, value: &str) {
         crate::schema::expect_access(self.try_set_name_attachment1(value), "CPhysConstraint::m_nameAttachment1");
     }
 
+    /// Writes `name_attachment1` with network notification, returning access errors to the caller.
     pub fn try_set_name_attachment1(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NAME_ATTACHMENT1;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPhysConstraint::m_nameAttachment2`.
+    /// Accesses engine field `CPhysConstraint::m_nameAttachment2` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_name_attachment2` to handle errors.
     #[track_caller]
     pub fn name_attachment2(&self) -> String {
         crate::schema::expect_access(self.try_name_attachment2(), "CPhysConstraint::m_nameAttachment2")
     }
 
+    /// Reads `name_attachment2`, returning an error for an invalid object or incompatible schema.
     pub fn try_name_attachment2(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NAME_ATTACHMENT2;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `name_attachment2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_name_attachment2` to handle errors.
     #[track_caller]
     pub fn set_name_attachment2(&self, value: &str) {
         crate::schema::expect_access(self.try_set_name_attachment2(value), "CPhysConstraint::m_nameAttachment2");
     }
 
+    /// Writes `name_attachment2` with network notification, returning access errors to the caller.
     pub fn try_set_name_attachment2(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NAME_ATTACHMENT2;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPhysConstraint::m_breakSound`.
+    /// Accesses engine field `CPhysConstraint::m_breakSound` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_break_sound` to handle errors.
     #[track_caller]
     pub fn break_sound(&self) -> String {
         crate::schema::expect_access(self.try_break_sound(), "CPhysConstraint::m_breakSound")
     }
 
+    /// Reads `break_sound`, returning an error for an invalid object or incompatible schema.
     pub fn try_break_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::BREAK_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `break_sound` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_break_sound` to handle errors.
     #[track_caller]
     pub fn set_break_sound(&self, value: &str) {
         crate::schema::expect_access(self.try_set_break_sound(value), "CPhysConstraint::m_breakSound");
     }
 
+    /// Writes `break_sound` with network notification, returning access errors to the caller.
     pub fn try_set_break_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::BREAK_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPhysConstraint::m_forceLimit`.
+    /// Accesses engine field `CPhysConstraint::m_forceLimit` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force_limit` to handle errors.
     #[track_caller]
     pub fn force_limit(&self) -> f32 {
         crate::schema::expect_access(self.try_force_limit(), "CPhysConstraint::m_forceLimit")
     }
 
+    /// Reads `force_limit`, returning an error for an invalid object or incompatible schema.
     pub fn try_force_limit(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FORCE_LIMIT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `force_limit` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force_limit` to handle errors.
     #[track_caller]
     pub fn set_force_limit(&self, value: f32) {
         crate::schema::expect_access(self.try_set_force_limit(value), "CPhysConstraint::m_forceLimit");
     }
 
+    /// Writes `force_limit` with network notification, returning access errors to the caller.
     pub fn try_set_force_limit(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FORCE_LIMIT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysConstraint::m_torqueLimit`.
+    /// Accesses engine field `CPhysConstraint::m_torqueLimit` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_torque_limit` to handle errors.
     #[track_caller]
     pub fn torque_limit(&self) -> f32 {
         crate::schema::expect_access(self.try_torque_limit(), "CPhysConstraint::m_torqueLimit")
     }
 
+    /// Reads `torque_limit`, returning an error for an invalid object or incompatible schema.
     pub fn try_torque_limit(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::TORQUE_LIMIT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `torque_limit` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_torque_limit` to handle errors.
     #[track_caller]
     pub fn set_torque_limit(&self, value: f32) {
         crate::schema::expect_access(self.try_set_torque_limit(value), "CPhysConstraint::m_torqueLimit");
     }
 
+    /// Writes `torque_limit` with network notification, returning access errors to the caller.
     pub fn try_set_torque_limit(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::TORQUE_LIMIT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysConstraint::m_minTeleportDistance`.
+    /// Accesses engine field `CPhysConstraint::m_minTeleportDistance` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_min_teleport_distance` to handle errors.
     #[track_caller]
     pub fn min_teleport_distance(&self) -> f32 {
         crate::schema::expect_access(self.try_min_teleport_distance(), "CPhysConstraint::m_minTeleportDistance")
     }
 
+    /// Reads `min_teleport_distance`, returning an error for an invalid object or incompatible schema.
     pub fn try_min_teleport_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::MIN_TELEPORT_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `min_teleport_distance` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_min_teleport_distance` to handle errors.
     #[track_caller]
     pub fn set_min_teleport_distance(&self, value: f32) {
         crate::schema::expect_access(self.try_set_min_teleport_distance(value), "CPhysConstraint::m_minTeleportDistance");
     }
 
+    /// Writes `min_teleport_distance` with network notification, returning access errors to the caller.
     pub fn try_set_min_teleport_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::MIN_TELEPORT_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysConstraint::m_bSnapObjectPositions`.
+    /// Accesses engine field `CPhysConstraint::m_bSnapObjectPositions` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_snap_object_positions` to handle errors.
     #[track_caller]
     pub fn snap_object_positions(&self) -> bool {
         crate::schema::expect_access(self.try_snap_object_positions(), "CPhysConstraint::m_bSnapObjectPositions")
     }
 
+    /// Reads `snap_object_positions`, returning an error for an invalid object or incompatible schema.
     pub fn try_snap_object_positions(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SNAP_OBJECT_POSITIONS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `snap_object_positions` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_snap_object_positions` to handle errors.
     #[track_caller]
     pub fn set_snap_object_positions(&self, value: bool) {
         crate::schema::expect_access(self.try_set_snap_object_positions(value), "CPhysConstraint::m_bSnapObjectPositions");
     }
 
+    /// Writes `snap_object_positions` with network notification, returning access errors to the caller.
     pub fn try_set_snap_object_positions(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SNAP_OBJECT_POSITIONS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysConstraint::m_bTreatEntity1AsInfiniteMass`.
+    /// Accesses engine field `CPhysConstraint::m_bTreatEntity1AsInfiniteMass` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_treat_entity1_as_infinite_mass` to handle errors.
     #[track_caller]
     pub fn treat_entity1_as_infinite_mass(&self) -> bool {
         crate::schema::expect_access(self.try_treat_entity1_as_infinite_mass(), "CPhysConstraint::m_bTreatEntity1AsInfiniteMass")
     }
 
+    /// Reads `treat_entity1_as_infinite_mass`, returning an error for an invalid object or incompatible schema.
     pub fn try_treat_entity1_as_infinite_mass(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TREAT_ENTITY1_AS_INFINITE_MASS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `treat_entity1_as_infinite_mass` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_treat_entity1_as_infinite_mass` to handle errors.
     #[track_caller]
     pub fn set_treat_entity1_as_infinite_mass(&self, value: bool) {
         crate::schema::expect_access(self.try_set_treat_entity1_as_infinite_mass(value), "CPhysConstraint::m_bTreatEntity1AsInfiniteMass");
     }
 
+    /// Writes `treat_entity1_as_infinite_mass` with network notification, returning access errors to the caller.
     pub fn try_set_treat_entity1_as_infinite_mass(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TREAT_ENTITY1_AS_INFINITE_MASS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysConstraint::m_OnBreak`.
+    /// Accesses engine field `CPhysConstraint::m_OnBreak` (`CEntityIOOutput`).
     pub fn on_break(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_BREAK;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

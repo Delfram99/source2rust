@@ -2,6 +2,38 @@
 use super::super::classes::CSoundOpvarSetPointBase as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CSoundOpvarSetPointBase`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CSoundOpvarSetPointBase)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bDisabled` | `bool` | [`disabled()`](Self::disabled) → `bool` | [`set_disabled()`](Self::set_disabled) |
+/// | `m_hSource` | `CEntityHandle` | [`source()`](Self::source) → `EntityHandle<wrappers::CEntityInstance>` | [`set_source()`](Self::set_source) |
+/// | `m_iszSourceEntityName` | `CUtlSymbolLarge` | [`source_entity_name()`](Self::source_entity_name) → `String` | [`set_source_entity_name()`](Self::set_source_entity_name) |
+/// | `m_vLastPosition` | `Vector` | [`last_position()`](Self::last_position) → `Vector` | [`set_last_position()`](Self::set_last_position) |
+/// | `m_flRefreshTime` | `float32` | [`refresh_time()`](Self::refresh_time) → `f32` | [`set_refresh_time()`](Self::set_refresh_time) |
+/// | `m_iszStackName` | `CUtlSymbolLarge` | [`stack_name()`](Self::stack_name) → `String` | [`set_stack_name()`](Self::set_stack_name) |
+/// | `m_iszOperatorName` | `CUtlSymbolLarge` | [`operator_name()`](Self::operator_name) → `String` | [`set_operator_name()`](Self::set_operator_name) |
+/// | `m_iszOpvarName` | `CUtlSymbolLarge` | [`opvar_name()`](Self::opvar_name) → `String` | [`set_opvar_name()`](Self::set_opvar_name) |
+/// | `m_iOpvarIndex` | `int32` | [`opvar_index()`](Self::opvar_index) → `i32` | [`set_opvar_index()`](Self::set_opvar_index) |
+/// | `m_bUseAutoCompare` | `bool` | [`use_auto_compare()`](Self::use_auto_compare) → `bool` | [`set_use_auto_compare()`](Self::set_use_auto_compare) |
+/// | `m_bFastRefresh` | `bool` | [`fast_refresh()`](Self::fast_refresh) → `bool` | [`set_fast_refresh()`](Self::set_fast_refresh) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CSoundOpvarSetPointBase(pub(crate) super::CBaseEntity);
 
@@ -15,254 +47,336 @@ impl CSoundOpvarSetPointBase {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CSoundOpvarSetPointBase")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CSoundOpvarSetPointBase::m_bDisabled`.
+    /// Accesses engine field `CSoundOpvarSetPointBase::m_bDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disabled` to handle errors.
     #[track_caller]
     pub fn disabled(&self) -> bool {
         crate::schema::expect_access(self.try_disabled(), "CSoundOpvarSetPointBase::m_bDisabled")
     }
 
+    /// Reads `disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disabled` to handle errors.
     #[track_caller]
     pub fn set_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_disabled(value), "CSoundOpvarSetPointBase::m_bDisabled");
     }
 
+    /// Writes `disabled` with network notification, returning access errors to the caller.
     pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetPointBase::m_hSource`.
+    /// Accesses engine field `CSoundOpvarSetPointBase::m_hSource` (`CEntityHandle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_source` to handle errors.
     #[track_caller]
     pub fn source(&self) -> crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> {
         crate::schema::expect_access(self.try_source(), "CSoundOpvarSetPointBase::m_hSource")
     }
 
+    /// Reads `source`, returning an error for an invalid object or incompatible schema.
     pub fn try_source(&self) -> Result<crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>, crate::ApiError> {
         let field = &fields::H_SOURCE;
         <crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `source` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_source` to handle errors.
     #[track_caller]
     pub fn set_source(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) {
         crate::schema::expect_access(self.try_set_source(value), "CSoundOpvarSetPointBase::m_hSource");
     }
 
+    /// Writes `source` with network notification, returning access errors to the caller.
     pub fn try_set_source(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) -> Result<(), crate::ApiError> {
         let field = &fields::H_SOURCE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetPointBase::m_iszSourceEntityName`.
+    /// Accesses engine field `CSoundOpvarSetPointBase::m_iszSourceEntityName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_source_entity_name` to handle errors.
     #[track_caller]
     pub fn source_entity_name(&self) -> String {
         crate::schema::expect_access(self.try_source_entity_name(), "CSoundOpvarSetPointBase::m_iszSourceEntityName")
     }
 
+    /// Reads `source_entity_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_source_entity_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SOURCE_ENTITY_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `source_entity_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_source_entity_name` to handle errors.
     #[track_caller]
     pub fn set_source_entity_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_source_entity_name(value), "CSoundOpvarSetPointBase::m_iszSourceEntityName");
     }
 
+    /// Writes `source_entity_name` with network notification, returning access errors to the caller.
     pub fn try_set_source_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SOURCE_ENTITY_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CSoundOpvarSetPointBase::m_vLastPosition`.
+    /// Accesses engine field `CSoundOpvarSetPointBase::m_vLastPosition` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_position` to handle errors.
     #[track_caller]
     pub fn last_position(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_last_position(), "CSoundOpvarSetPointBase::m_vLastPosition")
     }
 
+    /// Reads `last_position`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_LAST_POSITION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `last_position` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_position` to handle errors.
     #[track_caller]
     pub fn set_last_position(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_last_position(value), "CSoundOpvarSetPointBase::m_vLastPosition");
     }
 
+    /// Writes `last_position` with network notification, returning access errors to the caller.
     pub fn try_set_last_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_LAST_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetPointBase::m_flRefreshTime`.
+    /// Accesses engine field `CSoundOpvarSetPointBase::m_flRefreshTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_refresh_time` to handle errors.
     #[track_caller]
     pub fn refresh_time(&self) -> f32 {
         crate::schema::expect_access(self.try_refresh_time(), "CSoundOpvarSetPointBase::m_flRefreshTime")
     }
 
+    /// Reads `refresh_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_refresh_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_REFRESH_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `refresh_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_refresh_time` to handle errors.
     #[track_caller]
     pub fn set_refresh_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_refresh_time(value), "CSoundOpvarSetPointBase::m_flRefreshTime");
     }
 
+    /// Writes `refresh_time` with network notification, returning access errors to the caller.
     pub fn try_set_refresh_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_REFRESH_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetPointBase::m_iszStackName`.
+    /// Accesses engine field `CSoundOpvarSetPointBase::m_iszStackName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_stack_name` to handle errors.
     #[track_caller]
     pub fn stack_name(&self) -> String {
         crate::schema::expect_access(self.try_stack_name(), "CSoundOpvarSetPointBase::m_iszStackName")
     }
 
+    /// Reads `stack_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_stack_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_STACK_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `stack_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_stack_name` to handle errors.
     #[track_caller]
     pub fn set_stack_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_stack_name(value), "CSoundOpvarSetPointBase::m_iszStackName");
     }
 
+    /// Writes `stack_name` with network notification, returning access errors to the caller.
     pub fn try_set_stack_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_STACK_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CSoundOpvarSetPointBase::m_iszOperatorName`.
+    /// Accesses engine field `CSoundOpvarSetPointBase::m_iszOperatorName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_operator_name` to handle errors.
     #[track_caller]
     pub fn operator_name(&self) -> String {
         crate::schema::expect_access(self.try_operator_name(), "CSoundOpvarSetPointBase::m_iszOperatorName")
     }
 
+    /// Reads `operator_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_operator_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_OPERATOR_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `operator_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_operator_name` to handle errors.
     #[track_caller]
     pub fn set_operator_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_operator_name(value), "CSoundOpvarSetPointBase::m_iszOperatorName");
     }
 
+    /// Writes `operator_name` with network notification, returning access errors to the caller.
     pub fn try_set_operator_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_OPERATOR_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CSoundOpvarSetPointBase::m_iszOpvarName`.
+    /// Accesses engine field `CSoundOpvarSetPointBase::m_iszOpvarName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_opvar_name` to handle errors.
     #[track_caller]
     pub fn opvar_name(&self) -> String {
         crate::schema::expect_access(self.try_opvar_name(), "CSoundOpvarSetPointBase::m_iszOpvarName")
     }
 
+    /// Reads `opvar_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_opvar_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_OPVAR_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `opvar_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_opvar_name` to handle errors.
     #[track_caller]
     pub fn set_opvar_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_opvar_name(value), "CSoundOpvarSetPointBase::m_iszOpvarName");
     }
 
+    /// Writes `opvar_name` with network notification, returning access errors to the caller.
     pub fn try_set_opvar_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_OPVAR_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CSoundOpvarSetPointBase::m_iOpvarIndex`.
+    /// Accesses engine field `CSoundOpvarSetPointBase::m_iOpvarIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_opvar_index` to handle errors.
     #[track_caller]
     pub fn opvar_index(&self) -> i32 {
         crate::schema::expect_access(self.try_opvar_index(), "CSoundOpvarSetPointBase::m_iOpvarIndex")
     }
 
+    /// Reads `opvar_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_opvar_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_OPVAR_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `opvar_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_opvar_index` to handle errors.
     #[track_caller]
     pub fn set_opvar_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_opvar_index(value), "CSoundOpvarSetPointBase::m_iOpvarIndex");
     }
 
+    /// Writes `opvar_index` with network notification, returning access errors to the caller.
     pub fn try_set_opvar_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_OPVAR_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetPointBase::m_bUseAutoCompare`.
+    /// Accesses engine field `CSoundOpvarSetPointBase::m_bUseAutoCompare` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_use_auto_compare` to handle errors.
     #[track_caller]
     pub fn use_auto_compare(&self) -> bool {
         crate::schema::expect_access(self.try_use_auto_compare(), "CSoundOpvarSetPointBase::m_bUseAutoCompare")
     }
 
+    /// Reads `use_auto_compare`, returning an error for an invalid object or incompatible schema.
     pub fn try_use_auto_compare(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_AUTO_COMPARE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `use_auto_compare` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_use_auto_compare` to handle errors.
     #[track_caller]
     pub fn set_use_auto_compare(&self, value: bool) {
         crate::schema::expect_access(self.try_set_use_auto_compare(value), "CSoundOpvarSetPointBase::m_bUseAutoCompare");
     }
 
+    /// Writes `use_auto_compare` with network notification, returning access errors to the caller.
     pub fn try_set_use_auto_compare(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_AUTO_COMPARE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetPointBase::m_bFastRefresh`.
+    /// Accesses engine field `CSoundOpvarSetPointBase::m_bFastRefresh` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fast_refresh` to handle errors.
     #[track_caller]
     pub fn fast_refresh(&self) -> bool {
         crate::schema::expect_access(self.try_fast_refresh(), "CSoundOpvarSetPointBase::m_bFastRefresh")
     }
 
+    /// Reads `fast_refresh`, returning an error for an invalid object or incompatible schema.
     pub fn try_fast_refresh(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FAST_REFRESH;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `fast_refresh` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fast_refresh` to handle errors.
     #[track_caller]
     pub fn set_fast_refresh(&self, value: bool) {
         crate::schema::expect_access(self.try_set_fast_refresh(value), "CSoundOpvarSetPointBase::m_bFastRefresh");
     }
 
+    /// Writes `fast_refresh` with network notification, returning access errors to the caller.
     pub fn try_set_fast_refresh(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FAST_REFRESH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

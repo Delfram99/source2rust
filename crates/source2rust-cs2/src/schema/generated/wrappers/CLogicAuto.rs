@@ -2,6 +2,38 @@
 use super::super::classes::CLogicAuto as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CLogicAuto`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CLogicAuto)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_OnMapSpawn` | `CEntityIOOutput` | [`on_map_spawn()`](Self::on_map_spawn) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnDemoMapSpawn` | `CEntityIOOutput` | [`on_demo_map_spawn()`](Self::on_demo_map_spawn) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnNewGame` | `CEntityIOOutput` | [`on_new_game()`](Self::on_new_game) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnLoadGame` | `CEntityIOOutput` | [`on_load_game()`](Self::on_load_game) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnMapTransition` | `CEntityIOOutput` | [`on_map_transition()`](Self::on_map_transition) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnBackgroundMap` | `CEntityIOOutput` | [`on_background_map()`](Self::on_background_map) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnMultiNewMap` | `CEntityIOOutput` | [`on_multi_new_map()`](Self::on_multi_new_map) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnMultiNewRound` | `CEntityIOOutput` | [`on_multi_new_round()`](Self::on_multi_new_round) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnVREnabled` | `CEntityIOOutput` | [`on_vr_enabled()`](Self::on_vr_enabled) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnVRNotEnabled` | `CEntityIOOutput` | [`on_vr_not_enabled()`](Self::on_vr_not_enabled) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_globalstate` | `CUtlSymbolLarge` | [`globalstate()`](Self::globalstate) → `String` | [`set_globalstate()`](Self::set_globalstate) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CLogicAuto(pub(crate) super::CBaseEntity);
 
@@ -15,104 +47,116 @@ impl CLogicAuto {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CLogicAuto")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CLogicAuto::m_OnMapSpawn`.
+    /// Accesses engine field `CLogicAuto::m_OnMapSpawn` (`CEntityIOOutput`).
     pub fn on_map_spawn(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_MAP_SPAWN;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicAuto::m_OnDemoMapSpawn`.
+    /// Accesses engine field `CLogicAuto::m_OnDemoMapSpawn` (`CEntityIOOutput`).
     pub fn on_demo_map_spawn(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_DEMO_MAP_SPAWN;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicAuto::m_OnNewGame`.
+    /// Accesses engine field `CLogicAuto::m_OnNewGame` (`CEntityIOOutput`).
     pub fn on_new_game(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_NEW_GAME;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicAuto::m_OnLoadGame`.
+    /// Accesses engine field `CLogicAuto::m_OnLoadGame` (`CEntityIOOutput`).
     pub fn on_load_game(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_LOAD_GAME;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicAuto::m_OnMapTransition`.
+    /// Accesses engine field `CLogicAuto::m_OnMapTransition` (`CEntityIOOutput`).
     pub fn on_map_transition(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_MAP_TRANSITION;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicAuto::m_OnBackgroundMap`.
+    /// Accesses engine field `CLogicAuto::m_OnBackgroundMap` (`CEntityIOOutput`).
     pub fn on_background_map(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_BACKGROUND_MAP;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicAuto::m_OnMultiNewMap`.
+    /// Accesses engine field `CLogicAuto::m_OnMultiNewMap` (`CEntityIOOutput`).
     pub fn on_multi_new_map(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_MULTI_NEW_MAP;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicAuto::m_OnMultiNewRound`.
+    /// Accesses engine field `CLogicAuto::m_OnMultiNewRound` (`CEntityIOOutput`).
     pub fn on_multi_new_round(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_MULTI_NEW_ROUND;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicAuto::m_OnVREnabled`.
+    /// Accesses engine field `CLogicAuto::m_OnVREnabled` (`CEntityIOOutput`).
     pub fn on_vr_enabled(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_VR_ENABLED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicAuto::m_OnVRNotEnabled`.
+    /// Accesses engine field `CLogicAuto::m_OnVRNotEnabled` (`CEntityIOOutput`).
     pub fn on_vr_not_enabled(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_VR_NOT_ENABLED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicAuto::m_globalstate`.
+    /// Accesses engine field `CLogicAuto::m_globalstate` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_globalstate` to handle errors.
     #[track_caller]
     pub fn globalstate(&self) -> String {
         crate::schema::expect_access(self.try_globalstate(), "CLogicAuto::m_globalstate")
     }
 
+    /// Reads `globalstate`, returning an error for an invalid object or incompatible schema.
     pub fn try_globalstate(&self) -> Result<String, crate::ApiError> {
         let field = &fields::GLOBALSTATE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `globalstate` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_globalstate` to handle errors.
     #[track_caller]
     pub fn set_globalstate(&self, value: &str) {
         crate::schema::expect_access(self.try_set_globalstate(value), "CLogicAuto::m_globalstate");
     }
 
+    /// Writes `globalstate` with network notification, returning access errors to the caller.
     pub fn try_set_globalstate(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::GLOBALSTATE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

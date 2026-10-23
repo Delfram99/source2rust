@@ -2,6 +2,29 @@
 use super::super::classes::CFuncPlatRot as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CFuncPlatRot`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CFuncPlat`](crate::schema::wrappers::CFuncPlat). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CFuncPlatRot)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_end` | `QAngle` | [`end()`](Self::end) → `QAngle` | [`set_end()`](Self::set_end) |
+/// | `m_start` | `QAngle` | [`start()`](Self::start) → `QAngle` | [`set_start()`](Self::set_start) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CFuncPlatRot(pub(crate) super::CFuncPlat);
 
@@ -15,65 +38,84 @@ impl CFuncPlatRot {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CFuncPlatRot")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CFuncPlatRot::m_end`.
+    /// Accesses engine field `CFuncPlatRot::m_end` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_end` to handle errors.
     #[track_caller]
     pub fn end(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_end(), "CFuncPlatRot::m_end")
     }
 
+    /// Reads `end`, returning an error for an invalid object or incompatible schema.
     pub fn try_end(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::END;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `end` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_end` to handle errors.
     #[track_caller]
     pub fn set_end(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_end(value), "CFuncPlatRot::m_end");
     }
 
+    /// Writes `end` with network notification, returning access errors to the caller.
     pub fn try_set_end(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::END;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncPlatRot::m_start`.
+    /// Accesses engine field `CFuncPlatRot::m_start` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start` to handle errors.
     #[track_caller]
     pub fn start(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_start(), "CFuncPlatRot::m_start")
     }
 
+    /// Reads `start`, returning an error for an invalid object or incompatible schema.
     pub fn try_start(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::START;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start` to handle errors.
     #[track_caller]
     pub fn set_start(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_start(value), "CFuncPlatRot::m_start");
     }
 
+    /// Writes `start` with network notification, returning access errors to the caller.
     pub fn try_set_start(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::START;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CFuncPlat` base class.
     pub fn parent(&self) -> super::CFuncPlat {
         self.0.clone()
     }

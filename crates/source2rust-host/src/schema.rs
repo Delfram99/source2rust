@@ -17,6 +17,10 @@ enum PathStep {
     VData,
 }
 
+/// A checked path rooted at a full entity handle, resolved on each engine access.
+///
+/// Cloning preserves the path, not the target lifetime. Short paths fit inline;
+/// longer paths may allocate. Prefer game SDK wrappers for ordinary plugin code.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct SchemaObject {
     entity_handle: i32,
@@ -25,6 +29,7 @@ pub struct SchemaObject {
 }
 
 impl SchemaObject {
+    /// Builds a root path from a full handle without eagerly validating the entity.
     pub const fn from_entity(entity_handle: i32) -> Self {
         Self {
             entity_handle,
@@ -33,24 +38,28 @@ impl SchemaObject {
         }
     }
 
+    /// Appends a field step without reading the target yet.
     pub fn follow(&self, class: &'static CStr, field: &'static CStr) -> Self {
         let mut result = self.clone();
         result.path.push(PathStep::Field(class, field));
         result
     }
 
+    /// Appends an engine skeleton-instance step to this path.
     pub fn skeleton_instance(&self) -> Self {
         let mut result = self.clone();
         result.path.push(PathStep::SkeletonInstance);
         result
     }
 
+    /// Appends a static VData step to this path.
     pub fn v_data(&self) -> Self {
         let mut result = self.clone();
         result.path.push(PathStep::VData);
         result
     }
 
+    /// Reads an entity-handle field and creates a new root path. Read errors are retained for later access.
     pub fn entity(&self, class: &CStr, field: &CStr) -> Self {
         match self.get_handle(class, field) {
             Ok(handle) => Self::from_entity(handle),
@@ -61,6 +70,7 @@ impl SchemaObject {
         }
     }
 
+    /// Validates this path against an expected class; host failures return false.
     pub fn is_valid(&self, class: &CStr) -> bool {
         self.with_object(|object| {
             let function = host::schema_api()?.schema_is_valid.ok_or(ApiError::FunctionNotAvailable)?;
@@ -69,6 +79,7 @@ impl SchemaObject {
         .unwrap_or(false)
     }
 
+    /// Appends a collection index step; bounds are checked when the path is accessed.
     pub fn element(&self, index: usize) -> Result<Self, ApiError> {
         let index = i32::try_from(index).map_err(|_| ApiError::SchemaAccessFailed)?;
         let mut value = self.clone();
@@ -76,6 +87,7 @@ impl SchemaObject {
         Ok(value)
     }
 
+    /// Reads an engine-validated value of the given type and byte width.
     pub fn read_value<const N: usize>(&self, kind: ValueType) -> Result<[u8; N], ApiError> {
         self.with_object(|object| {
             let function = host::schema_api()?.schema_read.ok_or(ApiError::FunctionNotAvailable)?;
@@ -88,6 +100,7 @@ impl SchemaObject {
         })
     }
 
+    /// Writes a type-checked value, optionally notifying networking.
     pub fn write_value(&self, kind: ValueType, input: &[u8], change_state: bool) -> Result<(), ApiError> {
         self.with_object(|object| {
             let function = host::schema_api()?.schema_write.ok_or(ApiError::FunctionNotAvailable)?;
@@ -99,6 +112,7 @@ impl SchemaObject {
         })
     }
 
+    /// Copies engine text into UTF-8, replacing invalid UTF-8 sequences.
     pub fn read_string(&self) -> Result<String, ApiError> {
         self.with_object(|object| {
             let function = host::schema_api()?.schema_read_string.ok_or(ApiError::FunctionNotAvailable)?;
@@ -121,6 +135,7 @@ impl SchemaObject {
         })
     }
 
+    /// Copies text into the engine field, optionally notifying networking.
     pub fn write_string(&self, input: &str, change_state: bool) -> Result<(), ApiError> {
         host::with_c_str(input, |input| {
             self.with_object(|object| {
@@ -133,6 +148,7 @@ impl SchemaObject {
         })
     }
 
+    /// Reads the current collection length.
     pub fn collection_count(&self) -> Result<usize, ApiError> {
         self.with_object(|object| {
             let function = host::schema_api()?.schema_collection_count.ok_or(ApiError::FunctionNotAvailable)?;
@@ -144,6 +160,7 @@ impl SchemaObject {
         })
     }
 
+    /// Performs a checked engine collection edit with network notification.
     pub fn edit_collection(&self, action: CollectionAction, index: usize, count: usize) -> Result<(), ApiError> {
         let index = u32::try_from(index).map_err(|_| ApiError::SchemaAccessFailed)?;
         let count = u32::try_from(count).map_err(|_| ApiError::SchemaAccessFailed)?;
@@ -156,6 +173,7 @@ impl SchemaObject {
         })
     }
 
+    /// Marks the resolved field changed for networking.
     pub fn state_changed(&self) -> Result<(), ApiError> {
         self.with_object(|object| {
             let function = host::schema_api()?.schema_state_changed.ok_or(ApiError::FunctionNotAvailable)?;
@@ -207,6 +225,7 @@ impl SchemaObject {
 macro_rules! object_accessors {
     ($get:ident, $set:ident, $api_get:ident, $api_set:ident, $ty:ty, $abi_ty:ty, $from_abi:expr) => {
         impl SchemaObject {
+            /// Reads a typed field relative to this checked object path.
             pub fn $get(&self, class: &CStr, field: &CStr) -> Result<$ty, ApiError> {
                 self.with_object(|object| {
                     let function = host::schema_api()?.$api_get.ok_or(ApiError::FunctionNotAvailable)?;
@@ -218,6 +237,7 @@ macro_rules! object_accessors {
                 })
             }
 
+            /// Writes a typed field relative to this path, with optional network notification.
             pub fn $set(&self, class: &CStr, field: &CStr, value: $ty, change_state: bool) -> Result<(), ApiError> {
                 self.with_object(|object| {
                     let function = host::schema_api()?.$api_set.ok_or(ApiError::FunctionNotAvailable)?;

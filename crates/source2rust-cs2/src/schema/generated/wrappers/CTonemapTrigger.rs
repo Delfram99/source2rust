@@ -2,6 +2,29 @@
 use super::super::classes::CTonemapTrigger as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CTonemapTrigger`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseTrigger`](crate::schema::wrappers::CBaseTrigger). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CTonemapTrigger)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_tonemapControllerName` | `CUtlSymbolLarge` | [`tonemap_controller_name()`](Self::tonemap_controller_name) → `String` | [`set_tonemap_controller_name()`](Self::set_tonemap_controller_name) |
+/// | `m_hTonemapController` | `CEntityHandle` | [`tonemap_controller()`](Self::tonemap_controller) → `EntityHandle<wrappers::CEntityInstance>` | [`set_tonemap_controller()`](Self::set_tonemap_controller) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CTonemapTrigger(pub(crate) super::CBaseTrigger);
 
@@ -15,65 +38,84 @@ impl CTonemapTrigger {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CTonemapTrigger")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CTonemapTrigger::m_tonemapControllerName`.
+    /// Accesses engine field `CTonemapTrigger::m_tonemapControllerName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_tonemap_controller_name` to handle errors.
     #[track_caller]
     pub fn tonemap_controller_name(&self) -> String {
         crate::schema::expect_access(self.try_tonemap_controller_name(), "CTonemapTrigger::m_tonemapControllerName")
     }
 
+    /// Reads `tonemap_controller_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_tonemap_controller_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::TONEMAP_CONTROLLER_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `tonemap_controller_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_tonemap_controller_name` to handle errors.
     #[track_caller]
     pub fn set_tonemap_controller_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_tonemap_controller_name(value), "CTonemapTrigger::m_tonemapControllerName");
     }
 
+    /// Writes `tonemap_controller_name` with network notification, returning access errors to the caller.
     pub fn try_set_tonemap_controller_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::TONEMAP_CONTROLLER_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CTonemapTrigger::m_hTonemapController`.
+    /// Accesses engine field `CTonemapTrigger::m_hTonemapController` (`CEntityHandle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_tonemap_controller` to handle errors.
     #[track_caller]
     pub fn tonemap_controller(&self) -> crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> {
         crate::schema::expect_access(self.try_tonemap_controller(), "CTonemapTrigger::m_hTonemapController")
     }
 
+    /// Reads `tonemap_controller`, returning an error for an invalid object or incompatible schema.
     pub fn try_tonemap_controller(&self) -> Result<crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>, crate::ApiError> {
         let field = &fields::H_TONEMAP_CONTROLLER;
         <crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `tonemap_controller` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_tonemap_controller` to handle errors.
     #[track_caller]
     pub fn set_tonemap_controller(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) {
         crate::schema::expect_access(self.try_set_tonemap_controller(value), "CTonemapTrigger::m_hTonemapController");
     }
 
+    /// Writes `tonemap_controller` with network notification, returning access errors to the caller.
     pub fn try_set_tonemap_controller(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) -> Result<(), crate::ApiError> {
         let field = &fields::H_TONEMAP_CONTROLLER;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseTrigger` base class.
     pub fn parent(&self) -> super::CBaseTrigger {
         self.0.clone()
     }

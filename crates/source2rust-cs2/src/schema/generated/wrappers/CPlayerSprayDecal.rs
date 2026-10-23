@@ -2,6 +2,42 @@
 use super::super::classes::CPlayerSprayDecal as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPlayerSprayDecal`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CModelPointEntity`](crate::schema::wrappers::CModelPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPlayerSprayDecal)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nUniqueID` | `int32` | [`unique_id()`](Self::unique_id) → `i32` | [`set_unique_id()`](Self::set_unique_id) |
+/// | `m_unAccountID` | `uint32` | [`account_id()`](Self::account_id) → `u32` | [`set_account_id()`](Self::set_account_id) |
+/// | `m_unTraceID` | `uint32` | [`trace_id()`](Self::trace_id) → `u32` | [`set_trace_id()`](Self::set_trace_id) |
+/// | `m_rtGcTime` | `uint32` | [`rt_gc_time()`](Self::rt_gc_time) → `u32` | [`set_rt_gc_time()`](Self::set_rt_gc_time) |
+/// | `m_vecEndPos` | `Vector` | [`end_pos()`](Self::end_pos) → `Vector` | [`set_end_pos()`](Self::set_end_pos) |
+/// | `m_vecStart` | `Vector` | [`start()`](Self::start) → `Vector` | [`set_start()`](Self::set_start) |
+/// | `m_vecLeft` | `Vector` | [`left()`](Self::left) → `Vector` | [`set_left()`](Self::set_left) |
+/// | `m_vecNormal` | `Vector` | [`normal()`](Self::normal) → `Vector` | [`set_normal()`](Self::set_normal) |
+/// | `m_nPlayer` | `int32` | [`player()`](Self::player) → `i32` | [`set_player()`](Self::set_player) |
+/// | `m_nEntity` | `int32` | [`entity()`](Self::entity) → `i32` | [`set_entity()`](Self::set_entity) |
+/// | `m_nHitbox` | `int32` | [`hitbox()`](Self::hitbox) → `i32` | [`set_hitbox()`](Self::set_hitbox) |
+/// | `m_flCreationTime` | `float32` | [`creation_time()`](Self::creation_time) → `f32` | [`set_creation_time()`](Self::set_creation_time) |
+/// | `m_nTintID` | `int32` | [`tint_id()`](Self::tint_id) → `i32` | [`set_tint_id()`](Self::set_tint_id) |
+/// | `m_nVersion` | `uint8` | [`version()`](Self::version) → `u8` | [`set_version()`](Self::set_version) |
+/// | `m_ubSignature` | `uint8[128]` | [`ub_signature()`](Self::ub_signature) → `SchemaArray<u8>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPlayerSprayDecal(pub(crate) super::CModelPointEntity);
 
@@ -15,323 +51,426 @@ impl CPlayerSprayDecal {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPlayerSprayDecal")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPlayerSprayDecal::m_nUniqueID`.
+    /// Accesses engine field `CPlayerSprayDecal::m_nUniqueID` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_unique_id` to handle errors.
     #[track_caller]
     pub fn unique_id(&self) -> i32 {
         crate::schema::expect_access(self.try_unique_id(), "CPlayerSprayDecal::m_nUniqueID")
     }
 
+    /// Reads `unique_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_unique_id(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_UNIQUE_ID;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `unique_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_unique_id` to handle errors.
     #[track_caller]
     pub fn set_unique_id(&self, value: i32) {
         crate::schema::expect_access(self.try_set_unique_id(value), "CPlayerSprayDecal::m_nUniqueID");
     }
 
+    /// Writes `unique_id` with network notification, returning access errors to the caller.
     pub fn try_set_unique_id(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_UNIQUE_ID;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPlayerSprayDecal::m_unAccountID`.
+    /// Accesses engine field `CPlayerSprayDecal::m_unAccountID` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_account_id` to handle errors.
     #[track_caller]
     pub fn account_id(&self) -> u32 {
         crate::schema::expect_access(self.try_account_id(), "CPlayerSprayDecal::m_unAccountID")
     }
 
+    /// Reads `account_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_account_id(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::UN_ACCOUNT_ID;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `account_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_account_id` to handle errors.
     #[track_caller]
     pub fn set_account_id(&self, value: u32) {
         crate::schema::expect_access(self.try_set_account_id(value), "CPlayerSprayDecal::m_unAccountID");
     }
 
+    /// Writes `account_id` with network notification, returning access errors to the caller.
     pub fn try_set_account_id(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::UN_ACCOUNT_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPlayerSprayDecal::m_unTraceID`.
+    /// Accesses engine field `CPlayerSprayDecal::m_unTraceID` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_trace_id` to handle errors.
     #[track_caller]
     pub fn trace_id(&self) -> u32 {
         crate::schema::expect_access(self.try_trace_id(), "CPlayerSprayDecal::m_unTraceID")
     }
 
+    /// Reads `trace_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_trace_id(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::UN_TRACE_ID;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `trace_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_trace_id` to handle errors.
     #[track_caller]
     pub fn set_trace_id(&self, value: u32) {
         crate::schema::expect_access(self.try_set_trace_id(value), "CPlayerSprayDecal::m_unTraceID");
     }
 
+    /// Writes `trace_id` with network notification, returning access errors to the caller.
     pub fn try_set_trace_id(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::UN_TRACE_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPlayerSprayDecal::m_rtGcTime`.
+    /// Accesses engine field `CPlayerSprayDecal::m_rtGcTime` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_rt_gc_time` to handle errors.
     #[track_caller]
     pub fn rt_gc_time(&self) -> u32 {
         crate::schema::expect_access(self.try_rt_gc_time(), "CPlayerSprayDecal::m_rtGcTime")
     }
 
+    /// Reads `rt_gc_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_rt_gc_time(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::RT_GC_TIME;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `rt_gc_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_rt_gc_time` to handle errors.
     #[track_caller]
     pub fn set_rt_gc_time(&self, value: u32) {
         crate::schema::expect_access(self.try_set_rt_gc_time(value), "CPlayerSprayDecal::m_rtGcTime");
     }
 
+    /// Writes `rt_gc_time` with network notification, returning access errors to the caller.
     pub fn try_set_rt_gc_time(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::RT_GC_TIME;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPlayerSprayDecal::m_vecEndPos`.
+    /// Accesses engine field `CPlayerSprayDecal::m_vecEndPos` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_end_pos` to handle errors.
     #[track_caller]
     pub fn end_pos(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_end_pos(), "CPlayerSprayDecal::m_vecEndPos")
     }
 
+    /// Reads `end_pos`, returning an error for an invalid object or incompatible schema.
     pub fn try_end_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_END_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `end_pos` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_end_pos` to handle errors.
     #[track_caller]
     pub fn set_end_pos(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_end_pos(value), "CPlayerSprayDecal::m_vecEndPos");
     }
 
+    /// Writes `end_pos` with network notification, returning access errors to the caller.
     pub fn try_set_end_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_END_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPlayerSprayDecal::m_vecStart`.
+    /// Accesses engine field `CPlayerSprayDecal::m_vecStart` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start` to handle errors.
     #[track_caller]
     pub fn start(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_start(), "CPlayerSprayDecal::m_vecStart")
     }
 
+    /// Reads `start`, returning an error for an invalid object or incompatible schema.
     pub fn try_start(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_START;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start` to handle errors.
     #[track_caller]
     pub fn set_start(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_start(value), "CPlayerSprayDecal::m_vecStart");
     }
 
+    /// Writes `start` with network notification, returning access errors to the caller.
     pub fn try_set_start(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_START;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPlayerSprayDecal::m_vecLeft`.
+    /// Accesses engine field `CPlayerSprayDecal::m_vecLeft` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_left` to handle errors.
     #[track_caller]
     pub fn left(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_left(), "CPlayerSprayDecal::m_vecLeft")
     }
 
+    /// Reads `left`, returning an error for an invalid object or incompatible schema.
     pub fn try_left(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_LEFT;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `left` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_left` to handle errors.
     #[track_caller]
     pub fn set_left(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_left(value), "CPlayerSprayDecal::m_vecLeft");
     }
 
+    /// Writes `left` with network notification, returning access errors to the caller.
     pub fn try_set_left(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_LEFT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPlayerSprayDecal::m_vecNormal`.
+    /// Accesses engine field `CPlayerSprayDecal::m_vecNormal` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_normal` to handle errors.
     #[track_caller]
     pub fn normal(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_normal(), "CPlayerSprayDecal::m_vecNormal")
     }
 
+    /// Reads `normal`, returning an error for an invalid object or incompatible schema.
     pub fn try_normal(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_NORMAL;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `normal` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_normal` to handle errors.
     #[track_caller]
     pub fn set_normal(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_normal(value), "CPlayerSprayDecal::m_vecNormal");
     }
 
+    /// Writes `normal` with network notification, returning access errors to the caller.
     pub fn try_set_normal(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_NORMAL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPlayerSprayDecal::m_nPlayer`.
+    /// Accesses engine field `CPlayerSprayDecal::m_nPlayer` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_player` to handle errors.
     #[track_caller]
     pub fn player(&self) -> i32 {
         crate::schema::expect_access(self.try_player(), "CPlayerSprayDecal::m_nPlayer")
     }
 
+    /// Reads `player`, returning an error for an invalid object or incompatible schema.
     pub fn try_player(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PLAYER;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `player` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_player` to handle errors.
     #[track_caller]
     pub fn set_player(&self, value: i32) {
         crate::schema::expect_access(self.try_set_player(value), "CPlayerSprayDecal::m_nPlayer");
     }
 
+    /// Writes `player` with network notification, returning access errors to the caller.
     pub fn try_set_player(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PLAYER;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPlayerSprayDecal::m_nEntity`.
+    /// Accesses engine field `CPlayerSprayDecal::m_nEntity` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity` to handle errors.
     #[track_caller]
     pub fn entity(&self) -> i32 {
         crate::schema::expect_access(self.try_entity(), "CPlayerSprayDecal::m_nEntity")
     }
 
+    /// Reads `entity`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_ENTITY;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity` to handle errors.
     #[track_caller]
     pub fn set_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_entity(value), "CPlayerSprayDecal::m_nEntity");
     }
 
+    /// Writes `entity` with network notification, returning access errors to the caller.
     pub fn try_set_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_ENTITY;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPlayerSprayDecal::m_nHitbox`.
+    /// Accesses engine field `CPlayerSprayDecal::m_nHitbox` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hitbox` to handle errors.
     #[track_caller]
     pub fn hitbox(&self) -> i32 {
         crate::schema::expect_access(self.try_hitbox(), "CPlayerSprayDecal::m_nHitbox")
     }
 
+    /// Reads `hitbox`, returning an error for an invalid object or incompatible schema.
     pub fn try_hitbox(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_HITBOX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `hitbox` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hitbox` to handle errors.
     #[track_caller]
     pub fn set_hitbox(&self, value: i32) {
         crate::schema::expect_access(self.try_set_hitbox(value), "CPlayerSprayDecal::m_nHitbox");
     }
 
+    /// Writes `hitbox` with network notification, returning access errors to the caller.
     pub fn try_set_hitbox(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_HITBOX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPlayerSprayDecal::m_flCreationTime`.
+    /// Accesses engine field `CPlayerSprayDecal::m_flCreationTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_creation_time` to handle errors.
     #[track_caller]
     pub fn creation_time(&self) -> f32 {
         crate::schema::expect_access(self.try_creation_time(), "CPlayerSprayDecal::m_flCreationTime")
     }
 
+    /// Reads `creation_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_creation_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CREATION_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `creation_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_creation_time` to handle errors.
     #[track_caller]
     pub fn set_creation_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_creation_time(value), "CPlayerSprayDecal::m_flCreationTime");
     }
 
+    /// Writes `creation_time` with network notification, returning access errors to the caller.
     pub fn try_set_creation_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CREATION_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPlayerSprayDecal::m_nTintID`.
+    /// Accesses engine field `CPlayerSprayDecal::m_nTintID` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_tint_id` to handle errors.
     #[track_caller]
     pub fn tint_id(&self) -> i32 {
         crate::schema::expect_access(self.try_tint_id(), "CPlayerSprayDecal::m_nTintID")
     }
 
+    /// Reads `tint_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_tint_id(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TINT_ID;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `tint_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_tint_id` to handle errors.
     #[track_caller]
     pub fn set_tint_id(&self, value: i32) {
         crate::schema::expect_access(self.try_set_tint_id(value), "CPlayerSprayDecal::m_nTintID");
     }
 
+    /// Writes `tint_id` with network notification, returning access errors to the caller.
     pub fn try_set_tint_id(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TINT_ID;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPlayerSprayDecal::m_nVersion`.
+    /// Accesses engine field `CPlayerSprayDecal::m_nVersion` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_version` to handle errors.
     #[track_caller]
     pub fn version(&self) -> u8 {
         crate::schema::expect_access(self.try_version(), "CPlayerSprayDecal::m_nVersion")
     }
 
+    /// Reads `version`, returning an error for an invalid object or incompatible schema.
     pub fn try_version(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_VERSION;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `version` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_version` to handle errors.
     #[track_caller]
     pub fn set_version(&self, value: u8) {
         crate::schema::expect_access(self.try_set_version(value), "CPlayerSprayDecal::m_nVersion");
     }
 
+    /// Writes `version` with network notification, returning access errors to the caller.
     pub fn try_set_version(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_VERSION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPlayerSprayDecal::m_ubSignature`.
+    /// Accesses engine field `CPlayerSprayDecal::m_ubSignature` (`uint8[128]`).
     pub fn ub_signature(&self) -> crate::schema::SchemaArray<u8> {
         let field = &fields::UB_SIGNATURE;
         <crate::schema::SchemaArray<u8>>::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CModelPointEntity` base class.
     pub fn parent(&self) -> super::CModelPointEntity {
         self.0.clone()
     }

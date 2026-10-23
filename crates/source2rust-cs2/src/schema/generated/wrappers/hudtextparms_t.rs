@@ -2,6 +2,29 @@
 use super::super::classes::hudtextparms_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `hudtextparms_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::hudtextparms_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `color1` | `Color` | [`color1()`](Self::color1) → `Color` | [`set_color1()`](Self::set_color1) |
+/// | `color2` | `Color` | [`color2()`](Self::color2) → `Color` | [`set_color2()`](Self::set_color2) |
+/// | `effect` | `uint8` | [`effect()`](Self::effect) → `u8` | [`set_effect()`](Self::set_effect) |
+/// | `channel` | `uint8` | [`channel()`](Self::channel) → `u8` | [`set_channel()`](Self::set_channel) |
+/// | `x` | `float32` | [`x()`](Self::x) → `f32` | [`set_x()`](Self::set_x) |
+/// | `y` | `float32` | [`y()`](Self::y) → `f32` | [`set_y()`](Self::set_y) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct hudtextparms_t(pub(crate) SchemaObject);
 
@@ -15,139 +38,184 @@ impl hudtextparms_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"hudtextparms_t")
     }
 
-    /// `hudtextparms_t::color1`.
+    /// Accesses engine field `hudtextparms_t::color1` (`Color`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_color1` to handle errors.
     #[track_caller]
     pub fn color1(&self) -> crate::schema::Color {
         crate::schema::expect_access(self.try_color1(), "hudtextparms_t::color1")
     }
 
+    /// Reads `color1`, returning an error for an invalid object or incompatible schema.
     pub fn try_color1(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::COLOR1;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `color1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_color1` to handle errors.
     #[track_caller]
     pub fn set_color1(&self, value: crate::schema::Color) {
         crate::schema::expect_access(self.try_set_color1(value), "hudtextparms_t::color1");
     }
 
+    /// Writes `color1` with network notification, returning access errors to the caller.
     pub fn try_set_color1(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::COLOR1;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `hudtextparms_t::color2`.
+    /// Accesses engine field `hudtextparms_t::color2` (`Color`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_color2` to handle errors.
     #[track_caller]
     pub fn color2(&self) -> crate::schema::Color {
         crate::schema::expect_access(self.try_color2(), "hudtextparms_t::color2")
     }
 
+    /// Reads `color2`, returning an error for an invalid object or incompatible schema.
     pub fn try_color2(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::COLOR2;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `color2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_color2` to handle errors.
     #[track_caller]
     pub fn set_color2(&self, value: crate::schema::Color) {
         crate::schema::expect_access(self.try_set_color2(value), "hudtextparms_t::color2");
     }
 
+    /// Writes `color2` with network notification, returning access errors to the caller.
     pub fn try_set_color2(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::COLOR2;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `hudtextparms_t::effect`.
+    /// Accesses engine field `hudtextparms_t::effect` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_effect` to handle errors.
     #[track_caller]
     pub fn effect(&self) -> u8 {
         crate::schema::expect_access(self.try_effect(), "hudtextparms_t::effect")
     }
 
+    /// Reads `effect`, returning an error for an invalid object or incompatible schema.
     pub fn try_effect(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::EFFECT;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `effect` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_effect` to handle errors.
     #[track_caller]
     pub fn set_effect(&self, value: u8) {
         crate::schema::expect_access(self.try_set_effect(value), "hudtextparms_t::effect");
     }
 
+    /// Writes `effect` with network notification, returning access errors to the caller.
     pub fn try_set_effect(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::EFFECT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `hudtextparms_t::channel`.
+    /// Accesses engine field `hudtextparms_t::channel` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_channel` to handle errors.
     #[track_caller]
     pub fn channel(&self) -> u8 {
         crate::schema::expect_access(self.try_channel(), "hudtextparms_t::channel")
     }
 
+    /// Reads `channel`, returning an error for an invalid object or incompatible schema.
     pub fn try_channel(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::CHANNEL;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `channel` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_channel` to handle errors.
     #[track_caller]
     pub fn set_channel(&self, value: u8) {
         crate::schema::expect_access(self.try_set_channel(value), "hudtextparms_t::channel");
     }
 
+    /// Writes `channel` with network notification, returning access errors to the caller.
     pub fn try_set_channel(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::CHANNEL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `hudtextparms_t::x`.
+    /// Accesses engine field `hudtextparms_t::x` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_x` to handle errors.
     #[track_caller]
     pub fn x(&self) -> f32 {
         crate::schema::expect_access(self.try_x(), "hudtextparms_t::x")
     }
 
+    /// Reads `x`, returning an error for an invalid object or incompatible schema.
     pub fn try_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::X;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `x` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_x` to handle errors.
     #[track_caller]
     pub fn set_x(&self, value: f32) {
         crate::schema::expect_access(self.try_set_x(value), "hudtextparms_t::x");
     }
 
+    /// Writes `x` with network notification, returning access errors to the caller.
     pub fn try_set_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `hudtextparms_t::y`.
+    /// Accesses engine field `hudtextparms_t::y` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_y` to handle errors.
     #[track_caller]
     pub fn y(&self) -> f32 {
         crate::schema::expect_access(self.try_y(), "hudtextparms_t::y")
     }
 
+    /// Reads `y`, returning an error for an invalid object or incompatible schema.
     pub fn try_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::Y;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `y` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_y` to handle errors.
     #[track_caller]
     pub fn set_y(&self, value: f32) {
         crate::schema::expect_access(self.try_set_y(value), "hudtextparms_t::y");
     }
 
+    /// Writes `y` with network notification, returning access errors to the caller.
     pub fn try_set_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::Y;
         self.object().set_float(field.class, field.field, value, true)

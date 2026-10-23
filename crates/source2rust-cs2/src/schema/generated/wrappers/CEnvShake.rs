@@ -2,6 +2,38 @@
 use super::super::classes::CEnvShake as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CEnvShake`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPointEntity`](crate::schema::wrappers::CPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CEnvShake)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_limitToEntity` | `CUtlSymbolLarge` | [`limit_to_entity()`](Self::limit_to_entity) → `String` | [`set_limit_to_entity()`](Self::set_limit_to_entity) |
+/// | `m_Amplitude` | `float32` | [`amplitude()`](Self::amplitude) → `f32` | [`set_amplitude()`](Self::set_amplitude) |
+/// | `m_Frequency` | `float32` | [`frequency()`](Self::frequency) → `f32` | [`set_frequency()`](Self::set_frequency) |
+/// | `m_Duration` | `float32` | [`duration()`](Self::duration) → `f32` | [`set_duration()`](Self::set_duration) |
+/// | `m_Radius` | `float32` | [`radius()`](Self::radius) → `f32` | [`set_radius()`](Self::set_radius) |
+/// | `m_stopTime` | `float32` | [`stop_time()`](Self::stop_time) → `f32` | [`set_stop_time()`](Self::set_stop_time) |
+/// | `m_nextShake` | `float32` | [`next_shake()`](Self::next_shake) → `f32` | [`set_next_shake()`](Self::set_next_shake) |
+/// | `m_currentAmp` | `float32` | [`current_amp()`](Self::current_amp) → `f32` | [`set_current_amp()`](Self::set_current_amp) |
+/// | `m_maxForce` | `Vector` | [`max_force()`](Self::max_force) → `Vector` | [`set_max_force()`](Self::set_max_force) |
+/// | `m_pShakeController` | `IPhysicsMotionController*` | [`shake_controller()`](Self::shake_controller) → `wrappers::IPhysicsMotionController` | Through the returned object |
+/// | `m_shakeCallback` | `CPhysicsShake` | [`shake_callback()`](Self::shake_callback) → `wrappers::CPhysicsShake` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CEnvShake(pub(crate) super::CPointEntity);
 
@@ -15,224 +47,292 @@ impl CEnvShake {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CEnvShake")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CEnvShake::m_limitToEntity`.
+    /// Accesses engine field `CEnvShake::m_limitToEntity` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_limit_to_entity` to handle errors.
     #[track_caller]
     pub fn limit_to_entity(&self) -> String {
         crate::schema::expect_access(self.try_limit_to_entity(), "CEnvShake::m_limitToEntity")
     }
 
+    /// Reads `limit_to_entity`, returning an error for an invalid object or incompatible schema.
     pub fn try_limit_to_entity(&self) -> Result<String, crate::ApiError> {
         let field = &fields::LIMIT_TO_ENTITY;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `limit_to_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_limit_to_entity` to handle errors.
     #[track_caller]
     pub fn set_limit_to_entity(&self, value: &str) {
         crate::schema::expect_access(self.try_set_limit_to_entity(value), "CEnvShake::m_limitToEntity");
     }
 
+    /// Writes `limit_to_entity` with network notification, returning access errors to the caller.
     pub fn try_set_limit_to_entity(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::LIMIT_TO_ENTITY;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEnvShake::m_Amplitude`.
+    /// Accesses engine field `CEnvShake::m_Amplitude` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_amplitude` to handle errors.
     #[track_caller]
     pub fn amplitude(&self) -> f32 {
         crate::schema::expect_access(self.try_amplitude(), "CEnvShake::m_Amplitude")
     }
 
+    /// Reads `amplitude`, returning an error for an invalid object or incompatible schema.
     pub fn try_amplitude(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::AMPLITUDE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `amplitude` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_amplitude` to handle errors.
     #[track_caller]
     pub fn set_amplitude(&self, value: f32) {
         crate::schema::expect_access(self.try_set_amplitude(value), "CEnvShake::m_Amplitude");
     }
 
+    /// Writes `amplitude` with network notification, returning access errors to the caller.
     pub fn try_set_amplitude(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::AMPLITUDE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvShake::m_Frequency`.
+    /// Accesses engine field `CEnvShake::m_Frequency` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_frequency` to handle errors.
     #[track_caller]
     pub fn frequency(&self) -> f32 {
         crate::schema::expect_access(self.try_frequency(), "CEnvShake::m_Frequency")
     }
 
+    /// Reads `frequency`, returning an error for an invalid object or incompatible schema.
     pub fn try_frequency(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FREQUENCY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `frequency` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_frequency` to handle errors.
     #[track_caller]
     pub fn set_frequency(&self, value: f32) {
         crate::schema::expect_access(self.try_set_frequency(value), "CEnvShake::m_Frequency");
     }
 
+    /// Writes `frequency` with network notification, returning access errors to the caller.
     pub fn try_set_frequency(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FREQUENCY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvShake::m_Duration`.
+    /// Accesses engine field `CEnvShake::m_Duration` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_duration` to handle errors.
     #[track_caller]
     pub fn duration(&self) -> f32 {
         crate::schema::expect_access(self.try_duration(), "CEnvShake::m_Duration")
     }
 
+    /// Reads `duration`, returning an error for an invalid object or incompatible schema.
     pub fn try_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::DURATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `duration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_duration` to handle errors.
     #[track_caller]
     pub fn set_duration(&self, value: f32) {
         crate::schema::expect_access(self.try_set_duration(value), "CEnvShake::m_Duration");
     }
 
+    /// Writes `duration` with network notification, returning access errors to the caller.
     pub fn try_set_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvShake::m_Radius`.
+    /// Accesses engine field `CEnvShake::m_Radius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_radius` to handle errors.
     #[track_caller]
     pub fn radius(&self) -> f32 {
         crate::schema::expect_access(self.try_radius(), "CEnvShake::m_Radius")
     }
 
+    /// Reads `radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_radius` to handle errors.
     #[track_caller]
     pub fn set_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_radius(value), "CEnvShake::m_Radius");
     }
 
+    /// Writes `radius` with network notification, returning access errors to the caller.
     pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvShake::m_stopTime`.
+    /// Accesses engine field `CEnvShake::m_stopTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_stop_time` to handle errors.
     #[track_caller]
     pub fn stop_time(&self) -> f32 {
         crate::schema::expect_access(self.try_stop_time(), "CEnvShake::m_stopTime")
     }
 
+    /// Reads `stop_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_stop_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::STOP_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `stop_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_stop_time` to handle errors.
     #[track_caller]
     pub fn set_stop_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_stop_time(value), "CEnvShake::m_stopTime");
     }
 
+    /// Writes `stop_time` with network notification, returning access errors to the caller.
     pub fn try_set_stop_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::STOP_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvShake::m_nextShake`.
+    /// Accesses engine field `CEnvShake::m_nextShake` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_next_shake` to handle errors.
     #[track_caller]
     pub fn next_shake(&self) -> f32 {
         crate::schema::expect_access(self.try_next_shake(), "CEnvShake::m_nextShake")
     }
 
+    /// Reads `next_shake`, returning an error for an invalid object or incompatible schema.
     pub fn try_next_shake(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::NEXT_SHAKE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `next_shake` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_next_shake` to handle errors.
     #[track_caller]
     pub fn set_next_shake(&self, value: f32) {
         crate::schema::expect_access(self.try_set_next_shake(value), "CEnvShake::m_nextShake");
     }
 
+    /// Writes `next_shake` with network notification, returning access errors to the caller.
     pub fn try_set_next_shake(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::NEXT_SHAKE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvShake::m_currentAmp`.
+    /// Accesses engine field `CEnvShake::m_currentAmp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_current_amp` to handle errors.
     #[track_caller]
     pub fn current_amp(&self) -> f32 {
         crate::schema::expect_access(self.try_current_amp(), "CEnvShake::m_currentAmp")
     }
 
+    /// Reads `current_amp`, returning an error for an invalid object or incompatible schema.
     pub fn try_current_amp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::CURRENT_AMP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `current_amp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_current_amp` to handle errors.
     #[track_caller]
     pub fn set_current_amp(&self, value: f32) {
         crate::schema::expect_access(self.try_set_current_amp(value), "CEnvShake::m_currentAmp");
     }
 
+    /// Writes `current_amp` with network notification, returning access errors to the caller.
     pub fn try_set_current_amp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::CURRENT_AMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvShake::m_maxForce`.
+    /// Accesses engine field `CEnvShake::m_maxForce` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_force` to handle errors.
     #[track_caller]
     pub fn max_force(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_max_force(), "CEnvShake::m_maxForce")
     }
 
+    /// Reads `max_force`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_force(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::MAX_FORCE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `max_force` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_force` to handle errors.
     #[track_caller]
     pub fn set_max_force(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_max_force(value), "CEnvShake::m_maxForce");
     }
 
+    /// Writes `max_force` with network notification, returning access errors to the caller.
     pub fn try_set_max_force(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::MAX_FORCE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvShake::m_pShakeController`.
+    /// Accesses engine field `CEnvShake::m_pShakeController` (`IPhysicsMotionController*`).
     pub fn shake_controller(&self) -> super::IPhysicsMotionController {
         let field = &fields::P_SHAKE_CONTROLLER;
         super::IPhysicsMotionController::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvShake::m_shakeCallback`.
+    /// Accesses engine field `CEnvShake::m_shakeCallback` (`CPhysicsShake`).
     pub fn shake_callback(&self) -> super::CPhysicsShake {
         let field = &fields::SHAKE_CALLBACK;
         super::CPhysicsShake::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CPointEntity` base class.
     pub fn parent(&self) -> super::CPointEntity {
         self.0.clone()
     }

@@ -2,6 +2,31 @@
 use super::super::classes::CBlood as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CBlood`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPointEntity`](crate::schema::wrappers::CPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CBlood)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_vecSprayAngles` | `QAngle` | [`spray_angles()`](Self::spray_angles) → `QAngle` | [`set_spray_angles()`](Self::set_spray_angles) |
+/// | `m_vecSprayDir` | `Vector` | [`spray_dir()`](Self::spray_dir) → `Vector` | [`set_spray_dir()`](Self::set_spray_dir) |
+/// | `m_flAmount` | `float32` | [`amount()`](Self::amount) → `f32` | [`set_amount()`](Self::set_amount) |
+/// | `m_Color` | `BloodType` | [`color()`](Self::color) → `enums::BloodType` | [`set_color()`](Self::set_color) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CBlood(pub(crate) super::CPointEntity);
 
@@ -15,107 +40,140 @@ impl CBlood {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CBlood")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CBlood::m_vecSprayAngles`.
+    /// Accesses engine field `CBlood::m_vecSprayAngles` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spray_angles` to handle errors.
     #[track_caller]
     pub fn spray_angles(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_spray_angles(), "CBlood::m_vecSprayAngles")
     }
 
+    /// Reads `spray_angles`, returning an error for an invalid object or incompatible schema.
     pub fn try_spray_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::VEC_SPRAY_ANGLES;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `spray_angles` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spray_angles` to handle errors.
     #[track_caller]
     pub fn set_spray_angles(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_spray_angles(value), "CBlood::m_vecSprayAngles");
     }
 
+    /// Writes `spray_angles` with network notification, returning access errors to the caller.
     pub fn try_set_spray_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_SPRAY_ANGLES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBlood::m_vecSprayDir`.
+    /// Accesses engine field `CBlood::m_vecSprayDir` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spray_dir` to handle errors.
     #[track_caller]
     pub fn spray_dir(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_spray_dir(), "CBlood::m_vecSprayDir")
     }
 
+    /// Reads `spray_dir`, returning an error for an invalid object or incompatible schema.
     pub fn try_spray_dir(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_SPRAY_DIR;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `spray_dir` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spray_dir` to handle errors.
     #[track_caller]
     pub fn set_spray_dir(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_spray_dir(value), "CBlood::m_vecSprayDir");
     }
 
+    /// Writes `spray_dir` with network notification, returning access errors to the caller.
     pub fn try_set_spray_dir(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_SPRAY_DIR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBlood::m_flAmount`.
+    /// Accesses engine field `CBlood::m_flAmount` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_amount` to handle errors.
     #[track_caller]
     pub fn amount(&self) -> f32 {
         crate::schema::expect_access(self.try_amount(), "CBlood::m_flAmount")
     }
 
+    /// Reads `amount`, returning an error for an invalid object or incompatible schema.
     pub fn try_amount(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_AMOUNT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `amount` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_amount` to handle errors.
     #[track_caller]
     pub fn set_amount(&self, value: f32) {
         crate::schema::expect_access(self.try_set_amount(value), "CBlood::m_flAmount");
     }
 
+    /// Writes `amount` with network notification, returning access errors to the caller.
     pub fn try_set_amount(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_AMOUNT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBlood::m_Color`.
+    /// Accesses engine field `CBlood::m_Color` (`BloodType`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_color` to handle errors.
     #[track_caller]
     pub fn color(&self) -> crate::schema::enums::BloodType {
         crate::schema::expect_access(self.try_color(), "CBlood::m_Color")
     }
 
+    /// Reads `color`, returning an error for an invalid object or incompatible schema.
     pub fn try_color(&self) -> Result<crate::schema::enums::BloodType, crate::ApiError> {
         let field = &fields::COLOR;
         <crate::schema::enums::BloodType as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `color` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_color` to handle errors.
     #[track_caller]
     pub fn set_color(&self, value: crate::schema::enums::BloodType) {
         crate::schema::expect_access(self.try_set_color(value), "CBlood::m_Color");
     }
 
+    /// Writes `color` with network notification, returning access errors to the caller.
     pub fn try_set_color(&self, value: crate::schema::enums::BloodType) -> Result<(), crate::ApiError> {
         let field = &fields::COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CPointEntity` base class.
     pub fn parent(&self) -> super::CPointEntity {
         self.0.clone()
     }

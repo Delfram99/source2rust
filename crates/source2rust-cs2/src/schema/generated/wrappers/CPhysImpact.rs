@@ -2,6 +2,30 @@
 use super::super::classes::CPhysImpact as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPhysImpact`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPointEntity`](crate::schema::wrappers::CPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPhysImpact)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_damage` | `float32` | [`damage()`](Self::damage) → `f32` | [`set_damage()`](Self::set_damage) |
+/// | `m_distance` | `float32` | [`distance()`](Self::distance) → `f32` | [`set_distance()`](Self::set_distance) |
+/// | `m_directionEntityName` | `CUtlSymbolLarge` | [`direction_entity_name()`](Self::direction_entity_name) → `String` | [`set_direction_entity_name()`](Self::set_direction_entity_name) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPhysImpact(pub(crate) super::CPointEntity);
 
@@ -15,86 +39,112 @@ impl CPhysImpact {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPhysImpact")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPhysImpact::m_damage`.
+    /// Accesses engine field `CPhysImpact::m_damage` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damage` to handle errors.
     #[track_caller]
     pub fn damage(&self) -> f32 {
         crate::schema::expect_access(self.try_damage(), "CPhysImpact::m_damage")
     }
 
+    /// Reads `damage`, returning an error for an invalid object or incompatible schema.
     pub fn try_damage(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::DAMAGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `damage` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damage` to handle errors.
     #[track_caller]
     pub fn set_damage(&self, value: f32) {
         crate::schema::expect_access(self.try_set_damage(value), "CPhysImpact::m_damage");
     }
 
+    /// Writes `damage` with network notification, returning access errors to the caller.
     pub fn try_set_damage(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::DAMAGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysImpact::m_distance`.
+    /// Accesses engine field `CPhysImpact::m_distance` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_distance` to handle errors.
     #[track_caller]
     pub fn distance(&self) -> f32 {
         crate::schema::expect_access(self.try_distance(), "CPhysImpact::m_distance")
     }
 
+    /// Reads `distance`, returning an error for an invalid object or incompatible schema.
     pub fn try_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `distance` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_distance` to handle errors.
     #[track_caller]
     pub fn set_distance(&self, value: f32) {
         crate::schema::expect_access(self.try_set_distance(value), "CPhysImpact::m_distance");
     }
 
+    /// Writes `distance` with network notification, returning access errors to the caller.
     pub fn try_set_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysImpact::m_directionEntityName`.
+    /// Accesses engine field `CPhysImpact::m_directionEntityName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_direction_entity_name` to handle errors.
     #[track_caller]
     pub fn direction_entity_name(&self) -> String {
         crate::schema::expect_access(self.try_direction_entity_name(), "CPhysImpact::m_directionEntityName")
     }
 
+    /// Reads `direction_entity_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_direction_entity_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::DIRECTION_ENTITY_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `direction_entity_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_direction_entity_name` to handle errors.
     #[track_caller]
     pub fn set_direction_entity_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_direction_entity_name(value), "CPhysImpact::m_directionEntityName");
     }
 
+    /// Writes `direction_entity_name` with network notification, returning access errors to the caller.
     pub fn try_set_direction_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::DIRECTION_ENTITY_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
+    /// Views the same checked path as its `CPointEntity` base class.
     pub fn parent(&self) -> super::CPointEntity {
         self.0.clone()
     }

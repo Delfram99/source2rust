@@ -2,6 +2,42 @@
 use super::super::classes::CPointAngularVelocitySensor as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPointAngularVelocitySensor`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPointEntity`](crate::schema::wrappers::CPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPointAngularVelocitySensor)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hTargetEntity` | `CHandle< CBaseEntity >` | [`target_entity()`](Self::target_entity) → `wrappers::CBaseEntity` | [`set_target_entity(i32)`](Self::set_target_entity) (full handle) |
+/// | `m_flThreshold` | `float32` | [`threshold()`](Self::threshold) → `f32` | [`set_threshold()`](Self::set_threshold) |
+/// | `m_nLastCompareResult` | `int32` | [`last_compare_result()`](Self::last_compare_result) → `i32` | [`set_last_compare_result()`](Self::set_last_compare_result) |
+/// | `m_nLastFireResult` | `int32` | [`last_fire_result()`](Self::last_fire_result) → `i32` | [`set_last_fire_result()`](Self::set_last_fire_result) |
+/// | `m_flFireTime` | `float32` | [`fire_time()`](Self::fire_time) → `f32` | [`set_fire_time()`](Self::set_fire_time) |
+/// | `m_flFireInterval` | `float32` | [`fire_interval()`](Self::fire_interval) → `f32` | [`set_fire_interval()`](Self::set_fire_interval) |
+/// | `m_flLastAngVelocity` | `float32` | [`last_ang_velocity()`](Self::last_ang_velocity) → `f32` | [`set_last_ang_velocity()`](Self::set_last_ang_velocity) |
+/// | `m_lastOrientation` | `QAngle` | [`last_orientation()`](Self::last_orientation) → `QAngle` | [`set_last_orientation()`](Self::set_last_orientation) |
+/// | `m_vecAxis` | `Vector` | [`axis()`](Self::axis) → `Vector` | [`set_axis()`](Self::set_axis) |
+/// | `m_bUseHelper` | `bool` | [`use_helper()`](Self::use_helper) → `bool` | [`set_use_helper()`](Self::set_use_helper) |
+/// | `m_OnLessThan` | `CEntityIOOutput` | [`on_less_than()`](Self::on_less_than) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnLessThanOrEqualTo` | `CEntityIOOutput` | [`on_less_than_or_equal_to()`](Self::on_less_than_or_equal_to) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnGreaterThan` | `CEntityIOOutput` | [`on_greater_than()`](Self::on_greater_than) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnGreaterThanOrEqualTo` | `CEntityIOOutput` | [`on_greater_than_or_equal_to()`](Self::on_greater_than_or_equal_to) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnEqualTo` | `CEntityIOOutput` | [`on_equal_to()`](Self::on_equal_to) → `wrappers::CEntityIOOutput` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPointAngularVelocitySensor(pub(crate) super::CPointEntity);
 
@@ -15,258 +51,330 @@ impl CPointAngularVelocitySensor {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPointAngularVelocitySensor")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPointAngularVelocitySensor::m_hTargetEntity`.
+    /// Accesses engine field `CPointAngularVelocitySensor::m_hTargetEntity` (`CHandle< CBaseEntity >`).
     pub fn target_entity(&self) -> super::CBaseEntity {
         let field = &fields::H_TARGET_ENTITY;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `target_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target_entity` to handle errors.
     #[track_caller]
     pub fn set_target_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_target_entity(value), "CPointAngularVelocitySensor::m_hTargetEntity");
     }
 
+    /// Writes `target_entity` with network notification, returning access errors to the caller.
     pub fn try_set_target_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TARGET_ENTITY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPointAngularVelocitySensor::m_flThreshold`.
+    /// Accesses engine field `CPointAngularVelocitySensor::m_flThreshold` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_threshold` to handle errors.
     #[track_caller]
     pub fn threshold(&self) -> f32 {
         crate::schema::expect_access(self.try_threshold(), "CPointAngularVelocitySensor::m_flThreshold")
     }
 
+    /// Reads `threshold`, returning an error for an invalid object or incompatible schema.
     pub fn try_threshold(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_THRESHOLD;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `threshold` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_threshold` to handle errors.
     #[track_caller]
     pub fn set_threshold(&self, value: f32) {
         crate::schema::expect_access(self.try_set_threshold(value), "CPointAngularVelocitySensor::m_flThreshold");
     }
 
+    /// Writes `threshold` with network notification, returning access errors to the caller.
     pub fn try_set_threshold(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_THRESHOLD;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointAngularVelocitySensor::m_nLastCompareResult`.
+    /// Accesses engine field `CPointAngularVelocitySensor::m_nLastCompareResult` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_compare_result` to handle errors.
     #[track_caller]
     pub fn last_compare_result(&self) -> i32 {
         crate::schema::expect_access(self.try_last_compare_result(), "CPointAngularVelocitySensor::m_nLastCompareResult")
     }
 
+    /// Reads `last_compare_result`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_compare_result(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_LAST_COMPARE_RESULT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `last_compare_result` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_compare_result` to handle errors.
     #[track_caller]
     pub fn set_last_compare_result(&self, value: i32) {
         crate::schema::expect_access(self.try_set_last_compare_result(value), "CPointAngularVelocitySensor::m_nLastCompareResult");
     }
 
+    /// Writes `last_compare_result` with network notification, returning access errors to the caller.
     pub fn try_set_last_compare_result(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LAST_COMPARE_RESULT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPointAngularVelocitySensor::m_nLastFireResult`.
+    /// Accesses engine field `CPointAngularVelocitySensor::m_nLastFireResult` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_fire_result` to handle errors.
     #[track_caller]
     pub fn last_fire_result(&self) -> i32 {
         crate::schema::expect_access(self.try_last_fire_result(), "CPointAngularVelocitySensor::m_nLastFireResult")
     }
 
+    /// Reads `last_fire_result`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_fire_result(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_LAST_FIRE_RESULT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `last_fire_result` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_fire_result` to handle errors.
     #[track_caller]
     pub fn set_last_fire_result(&self, value: i32) {
         crate::schema::expect_access(self.try_set_last_fire_result(value), "CPointAngularVelocitySensor::m_nLastFireResult");
     }
 
+    /// Writes `last_fire_result` with network notification, returning access errors to the caller.
     pub fn try_set_last_fire_result(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LAST_FIRE_RESULT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPointAngularVelocitySensor::m_flFireTime`.
+    /// Accesses engine field `CPointAngularVelocitySensor::m_flFireTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fire_time` to handle errors.
     #[track_caller]
     pub fn fire_time(&self) -> f32 {
         crate::schema::expect_access(self.try_fire_time(), "CPointAngularVelocitySensor::m_flFireTime")
     }
 
+    /// Reads `fire_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_fire_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FIRE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fire_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fire_time` to handle errors.
     #[track_caller]
     pub fn set_fire_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fire_time(value), "CPointAngularVelocitySensor::m_flFireTime");
     }
 
+    /// Writes `fire_time` with network notification, returning access errors to the caller.
     pub fn try_set_fire_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FIRE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointAngularVelocitySensor::m_flFireInterval`.
+    /// Accesses engine field `CPointAngularVelocitySensor::m_flFireInterval` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fire_interval` to handle errors.
     #[track_caller]
     pub fn fire_interval(&self) -> f32 {
         crate::schema::expect_access(self.try_fire_interval(), "CPointAngularVelocitySensor::m_flFireInterval")
     }
 
+    /// Reads `fire_interval`, returning an error for an invalid object or incompatible schema.
     pub fn try_fire_interval(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FIRE_INTERVAL;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fire_interval` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fire_interval` to handle errors.
     #[track_caller]
     pub fn set_fire_interval(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fire_interval(value), "CPointAngularVelocitySensor::m_flFireInterval");
     }
 
+    /// Writes `fire_interval` with network notification, returning access errors to the caller.
     pub fn try_set_fire_interval(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FIRE_INTERVAL;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointAngularVelocitySensor::m_flLastAngVelocity`.
+    /// Accesses engine field `CPointAngularVelocitySensor::m_flLastAngVelocity` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_ang_velocity` to handle errors.
     #[track_caller]
     pub fn last_ang_velocity(&self) -> f32 {
         crate::schema::expect_access(self.try_last_ang_velocity(), "CPointAngularVelocitySensor::m_flLastAngVelocity")
     }
 
+    /// Reads `last_ang_velocity`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_ang_velocity(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_ANG_VELOCITY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_ang_velocity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_ang_velocity` to handle errors.
     #[track_caller]
     pub fn set_last_ang_velocity(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_ang_velocity(value), "CPointAngularVelocitySensor::m_flLastAngVelocity");
     }
 
+    /// Writes `last_ang_velocity` with network notification, returning access errors to the caller.
     pub fn try_set_last_ang_velocity(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_ANG_VELOCITY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointAngularVelocitySensor::m_lastOrientation`.
+    /// Accesses engine field `CPointAngularVelocitySensor::m_lastOrientation` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_orientation` to handle errors.
     #[track_caller]
     pub fn last_orientation(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_last_orientation(), "CPointAngularVelocitySensor::m_lastOrientation")
     }
 
+    /// Reads `last_orientation`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_orientation(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::LAST_ORIENTATION;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `last_orientation` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_orientation` to handle errors.
     #[track_caller]
     pub fn set_last_orientation(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_last_orientation(value), "CPointAngularVelocitySensor::m_lastOrientation");
     }
 
+    /// Writes `last_orientation` with network notification, returning access errors to the caller.
     pub fn try_set_last_orientation(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::LAST_ORIENTATION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPointAngularVelocitySensor::m_vecAxis`.
+    /// Accesses engine field `CPointAngularVelocitySensor::m_vecAxis` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_axis` to handle errors.
     #[track_caller]
     pub fn axis(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_axis(), "CPointAngularVelocitySensor::m_vecAxis")
     }
 
+    /// Reads `axis`, returning an error for an invalid object or incompatible schema.
     pub fn try_axis(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_AXIS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `axis` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_axis` to handle errors.
     #[track_caller]
     pub fn set_axis(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_axis(value), "CPointAngularVelocitySensor::m_vecAxis");
     }
 
+    /// Writes `axis` with network notification, returning access errors to the caller.
     pub fn try_set_axis(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_AXIS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPointAngularVelocitySensor::m_bUseHelper`.
+    /// Accesses engine field `CPointAngularVelocitySensor::m_bUseHelper` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_use_helper` to handle errors.
     #[track_caller]
     pub fn use_helper(&self) -> bool {
         crate::schema::expect_access(self.try_use_helper(), "CPointAngularVelocitySensor::m_bUseHelper")
     }
 
+    /// Reads `use_helper`, returning an error for an invalid object or incompatible schema.
     pub fn try_use_helper(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_HELPER;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `use_helper` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_use_helper` to handle errors.
     #[track_caller]
     pub fn set_use_helper(&self, value: bool) {
         crate::schema::expect_access(self.try_set_use_helper(value), "CPointAngularVelocitySensor::m_bUseHelper");
     }
 
+    /// Writes `use_helper` with network notification, returning access errors to the caller.
     pub fn try_set_use_helper(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_HELPER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointAngularVelocitySensor::m_OnLessThan`.
+    /// Accesses engine field `CPointAngularVelocitySensor::m_OnLessThan` (`CEntityIOOutput`).
     pub fn on_less_than(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_LESS_THAN;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPointAngularVelocitySensor::m_OnLessThanOrEqualTo`.
+    /// Accesses engine field `CPointAngularVelocitySensor::m_OnLessThanOrEqualTo` (`CEntityIOOutput`).
     pub fn on_less_than_or_equal_to(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_LESS_THAN_OR_EQUAL_TO;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPointAngularVelocitySensor::m_OnGreaterThan`.
+    /// Accesses engine field `CPointAngularVelocitySensor::m_OnGreaterThan` (`CEntityIOOutput`).
     pub fn on_greater_than(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_GREATER_THAN;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPointAngularVelocitySensor::m_OnGreaterThanOrEqualTo`.
+    /// Accesses engine field `CPointAngularVelocitySensor::m_OnGreaterThanOrEqualTo` (`CEntityIOOutput`).
     pub fn on_greater_than_or_equal_to(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_GREATER_THAN_OR_EQUAL_TO;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPointAngularVelocitySensor::m_OnEqualTo`.
+    /// Accesses engine field `CPointAngularVelocitySensor::m_OnEqualTo` (`CEntityIOOutput`).
     pub fn on_equal_to(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_EQUAL_TO;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CPointEntity` base class.
     pub fn parent(&self) -> super::CPointEntity {
         self.0.clone()
     }

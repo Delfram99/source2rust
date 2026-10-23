@@ -2,6 +2,29 @@
 use super::super::classes::CBaseModelEntityBodyGroupRequest_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CBaseModelEntity::BodyGroupRequest_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CBaseModelEntityBodyGroupRequest_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_uRequestID` | `uint32` | [`u_request_id()`](Self::u_request_id) → `u32` | [`set_u_request_id()`](Self::set_u_request_id) |
+/// | `m_nGroupName` | `CUtlStringToken` | [`group_name()`](Self::group_name) → `StringToken` | [`set_group_name()`](Self::set_group_name) |
+/// | `m_sChoiceName` | `CGlobalSymbol` | [`s_choice_name()`](Self::s_choice_name) → `String` | [`set_s_choice_name()`](Self::set_s_choice_name) |
+/// | `m_nGroup` | `int32` | [`group()`](Self::group) → `i32` | [`set_group()`](Self::set_group) |
+/// | `m_uChoice` | `uint16` | [`u_choice()`](Self::u_choice) → `u16` | [`set_u_choice()`](Self::set_u_choice) |
+/// | `m_uRefCount` | `uint16` | [`u_ref_count()`](Self::u_ref_count) → `u16` | [`set_u_ref_count()`](Self::set_u_ref_count) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CBaseModelEntityBodyGroupRequest_t(pub(crate) SchemaObject);
 
@@ -15,139 +38,184 @@ impl CBaseModelEntityBodyGroupRequest_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CBaseModelEntity::BodyGroupRequest_t")
     }
 
-    /// `CBaseModelEntity::BodyGroupRequest_t::m_uRequestID`.
+    /// Accesses engine field `CBaseModelEntity::BodyGroupRequest_t::m_uRequestID` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_u_request_id` to handle errors.
     #[track_caller]
     pub fn u_request_id(&self) -> u32 {
         crate::schema::expect_access(self.try_u_request_id(), "CBaseModelEntity::BodyGroupRequest_t::m_uRequestID")
     }
 
+    /// Reads `u_request_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_u_request_id(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::U_REQUEST_ID;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `u_request_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_u_request_id` to handle errors.
     #[track_caller]
     pub fn set_u_request_id(&self, value: u32) {
         crate::schema::expect_access(self.try_set_u_request_id(value), "CBaseModelEntity::BodyGroupRequest_t::m_uRequestID");
     }
 
+    /// Writes `u_request_id` with network notification, returning access errors to the caller.
     pub fn try_set_u_request_id(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::U_REQUEST_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseModelEntity::BodyGroupRequest_t::m_nGroupName`.
+    /// Accesses engine field `CBaseModelEntity::BodyGroupRequest_t::m_nGroupName` (`CUtlStringToken`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_group_name` to handle errors.
     #[track_caller]
     pub fn group_name(&self) -> crate::schema::StringToken {
         crate::schema::expect_access(self.try_group_name(), "CBaseModelEntity::BodyGroupRequest_t::m_nGroupName")
     }
 
+    /// Reads `group_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_group_name(&self) -> Result<crate::schema::StringToken, crate::ApiError> {
         let field = &fields::N_GROUP_NAME;
         <crate::schema::StringToken as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `group_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_group_name` to handle errors.
     #[track_caller]
     pub fn set_group_name(&self, value: crate::schema::StringToken) {
         crate::schema::expect_access(self.try_set_group_name(value), "CBaseModelEntity::BodyGroupRequest_t::m_nGroupName");
     }
 
+    /// Writes `group_name` with network notification, returning access errors to the caller.
     pub fn try_set_group_name(&self, value: crate::schema::StringToken) -> Result<(), crate::ApiError> {
         let field = &fields::N_GROUP_NAME;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseModelEntity::BodyGroupRequest_t::m_sChoiceName`.
+    /// Accesses engine field `CBaseModelEntity::BodyGroupRequest_t::m_sChoiceName` (`CGlobalSymbol`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_choice_name` to handle errors.
     #[track_caller]
     pub fn s_choice_name(&self) -> String {
         crate::schema::expect_access(self.try_s_choice_name(), "CBaseModelEntity::BodyGroupRequest_t::m_sChoiceName")
     }
 
+    /// Reads `s_choice_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_choice_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_CHOICE_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_choice_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_choice_name` to handle errors.
     #[track_caller]
     pub fn set_s_choice_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_choice_name(value), "CBaseModelEntity::BodyGroupRequest_t::m_sChoiceName");
     }
 
+    /// Writes `s_choice_name` with network notification, returning access errors to the caller.
     pub fn try_set_s_choice_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_CHOICE_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBaseModelEntity::BodyGroupRequest_t::m_nGroup`.
+    /// Accesses engine field `CBaseModelEntity::BodyGroupRequest_t::m_nGroup` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_group` to handle errors.
     #[track_caller]
     pub fn group(&self) -> i32 {
         crate::schema::expect_access(self.try_group(), "CBaseModelEntity::BodyGroupRequest_t::m_nGroup")
     }
 
+    /// Reads `group`, returning an error for an invalid object or incompatible schema.
     pub fn try_group(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_GROUP;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `group` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_group` to handle errors.
     #[track_caller]
     pub fn set_group(&self, value: i32) {
         crate::schema::expect_access(self.try_set_group(value), "CBaseModelEntity::BodyGroupRequest_t::m_nGroup");
     }
 
+    /// Writes `group` with network notification, returning access errors to the caller.
     pub fn try_set_group(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_GROUP;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseModelEntity::BodyGroupRequest_t::m_uChoice`.
+    /// Accesses engine field `CBaseModelEntity::BodyGroupRequest_t::m_uChoice` (`uint16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_u_choice` to handle errors.
     #[track_caller]
     pub fn u_choice(&self) -> u16 {
         crate::schema::expect_access(self.try_u_choice(), "CBaseModelEntity::BodyGroupRequest_t::m_uChoice")
     }
 
+    /// Reads `u_choice`, returning an error for an invalid object or incompatible schema.
     pub fn try_u_choice(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::U_CHOICE;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `u_choice` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_u_choice` to handle errors.
     #[track_caller]
     pub fn set_u_choice(&self, value: u16) {
         crate::schema::expect_access(self.try_set_u_choice(value), "CBaseModelEntity::BodyGroupRequest_t::m_uChoice");
     }
 
+    /// Writes `u_choice` with network notification, returning access errors to the caller.
     pub fn try_set_u_choice(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::U_CHOICE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseModelEntity::BodyGroupRequest_t::m_uRefCount`.
+    /// Accesses engine field `CBaseModelEntity::BodyGroupRequest_t::m_uRefCount` (`uint16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_u_ref_count` to handle errors.
     #[track_caller]
     pub fn u_ref_count(&self) -> u16 {
         crate::schema::expect_access(self.try_u_ref_count(), "CBaseModelEntity::BodyGroupRequest_t::m_uRefCount")
     }
 
+    /// Reads `u_ref_count`, returning an error for an invalid object or incompatible schema.
     pub fn try_u_ref_count(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::U_REF_COUNT;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `u_ref_count` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_u_ref_count` to handle errors.
     #[track_caller]
     pub fn set_u_ref_count(&self, value: u16) {
         crate::schema::expect_access(self.try_set_u_ref_count(value), "CBaseModelEntity::BodyGroupRequest_t::m_uRefCount");
     }
 
+    /// Writes `u_ref_count` with network notification, returning access errors to the caller.
     pub fn try_set_u_ref_count(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::U_REF_COUNT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))

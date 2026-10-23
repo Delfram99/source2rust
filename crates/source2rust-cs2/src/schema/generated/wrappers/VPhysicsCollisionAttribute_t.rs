@@ -2,6 +2,34 @@
 use super::super::classes::VPhysicsCollisionAttribute_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `VPhysicsCollisionAttribute_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::VPhysicsCollisionAttribute_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nInteractsAs` | `uint64` | [`interacts_as()`](Self::interacts_as) → `u64` | [`set_interacts_as()`](Self::set_interacts_as) |
+/// | `m_nInteractsWith` | `uint64` | [`interacts_with()`](Self::interacts_with) → `u64` | [`set_interacts_with()`](Self::set_interacts_with) |
+/// | `m_nInteractsExclude` | `uint64` | [`interacts_exclude()`](Self::interacts_exclude) → `u64` | [`set_interacts_exclude()`](Self::set_interacts_exclude) |
+/// | `m_nEntityId` | `uint32` | [`entity_id()`](Self::entity_id) → `u32` | [`set_entity_id()`](Self::set_entity_id) |
+/// | `m_nOwnerId` | `uint32` | [`owner_id()`](Self::owner_id) → `u32` | [`set_owner_id()`](Self::set_owner_id) |
+/// | `m_nHierarchyId` | `uint16` | [`hierarchy_id()`](Self::hierarchy_id) → `u16` | [`set_hierarchy_id()`](Self::set_hierarchy_id) |
+/// | `m_nDetailLayerMask` | `uint16` | [`detail_layer_mask()`](Self::detail_layer_mask) → `u16` | [`set_detail_layer_mask()`](Self::set_detail_layer_mask) |
+/// | `m_nDetailLayerMaskType` | `uint8` | [`detail_layer_mask_type()`](Self::detail_layer_mask_type) → `u8` | [`set_detail_layer_mask_type()`](Self::set_detail_layer_mask_type) |
+/// | `m_nTargetDetailLayer` | `uint8` | [`target_detail_layer()`](Self::target_detail_layer) → `u8` | [`set_target_detail_layer()`](Self::set_target_detail_layer) |
+/// | `m_nCollisionGroup` | `uint8` | [`collision_group()`](Self::collision_group) → `u8` | [`set_collision_group()`](Self::set_collision_group) |
+/// | `m_nCollisionFunctionMask` | `uint8` | [`collision_function_mask()`](Self::collision_function_mask) → `u8` | [`set_collision_function_mask()`](Self::set_collision_function_mask) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct VPhysicsCollisionAttribute_t(pub(crate) SchemaObject);
 
@@ -15,244 +43,324 @@ impl VPhysicsCollisionAttribute_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"VPhysicsCollisionAttribute_t")
     }
 
-    /// `VPhysicsCollisionAttribute_t::m_nInteractsAs`.
+    /// Accesses engine field `VPhysicsCollisionAttribute_t::m_nInteractsAs` (`uint64`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_interacts_as` to handle errors.
     #[track_caller]
     pub fn interacts_as(&self) -> u64 {
         crate::schema::expect_access(self.try_interacts_as(), "VPhysicsCollisionAttribute_t::m_nInteractsAs")
     }
 
+    /// Reads `interacts_as`, returning an error for an invalid object or incompatible schema.
     pub fn try_interacts_as(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::N_INTERACTS_AS;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `interacts_as` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_interacts_as` to handle errors.
     #[track_caller]
     pub fn set_interacts_as(&self, value: u64) {
         crate::schema::expect_access(self.try_set_interacts_as(value), "VPhysicsCollisionAttribute_t::m_nInteractsAs");
     }
 
+    /// Writes `interacts_as` with network notification, returning access errors to the caller.
     pub fn try_set_interacts_as(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::N_INTERACTS_AS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `VPhysicsCollisionAttribute_t::m_nInteractsWith`.
+    /// Accesses engine field `VPhysicsCollisionAttribute_t::m_nInteractsWith` (`uint64`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_interacts_with` to handle errors.
     #[track_caller]
     pub fn interacts_with(&self) -> u64 {
         crate::schema::expect_access(self.try_interacts_with(), "VPhysicsCollisionAttribute_t::m_nInteractsWith")
     }
 
+    /// Reads `interacts_with`, returning an error for an invalid object or incompatible schema.
     pub fn try_interacts_with(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::N_INTERACTS_WITH;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `interacts_with` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_interacts_with` to handle errors.
     #[track_caller]
     pub fn set_interacts_with(&self, value: u64) {
         crate::schema::expect_access(self.try_set_interacts_with(value), "VPhysicsCollisionAttribute_t::m_nInteractsWith");
     }
 
+    /// Writes `interacts_with` with network notification, returning access errors to the caller.
     pub fn try_set_interacts_with(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::N_INTERACTS_WITH;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `VPhysicsCollisionAttribute_t::m_nInteractsExclude`.
+    /// Accesses engine field `VPhysicsCollisionAttribute_t::m_nInteractsExclude` (`uint64`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_interacts_exclude` to handle errors.
     #[track_caller]
     pub fn interacts_exclude(&self) -> u64 {
         crate::schema::expect_access(self.try_interacts_exclude(), "VPhysicsCollisionAttribute_t::m_nInteractsExclude")
     }
 
+    /// Reads `interacts_exclude`, returning an error for an invalid object or incompatible schema.
     pub fn try_interacts_exclude(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::N_INTERACTS_EXCLUDE;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `interacts_exclude` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_interacts_exclude` to handle errors.
     #[track_caller]
     pub fn set_interacts_exclude(&self, value: u64) {
         crate::schema::expect_access(self.try_set_interacts_exclude(value), "VPhysicsCollisionAttribute_t::m_nInteractsExclude");
     }
 
+    /// Writes `interacts_exclude` with network notification, returning access errors to the caller.
     pub fn try_set_interacts_exclude(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::N_INTERACTS_EXCLUDE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `VPhysicsCollisionAttribute_t::m_nEntityId`.
+    /// Accesses engine field `VPhysicsCollisionAttribute_t::m_nEntityId` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_id` to handle errors.
     #[track_caller]
     pub fn entity_id(&self) -> u32 {
         crate::schema::expect_access(self.try_entity_id(), "VPhysicsCollisionAttribute_t::m_nEntityId")
     }
 
+    /// Reads `entity_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_id(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_ENTITY_ID;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `entity_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_id` to handle errors.
     #[track_caller]
     pub fn set_entity_id(&self, value: u32) {
         crate::schema::expect_access(self.try_set_entity_id(value), "VPhysicsCollisionAttribute_t::m_nEntityId");
     }
 
+    /// Writes `entity_id` with network notification, returning access errors to the caller.
     pub fn try_set_entity_id(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_ENTITY_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `VPhysicsCollisionAttribute_t::m_nOwnerId`.
+    /// Accesses engine field `VPhysicsCollisionAttribute_t::m_nOwnerId` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_owner_id` to handle errors.
     #[track_caller]
     pub fn owner_id(&self) -> u32 {
         crate::schema::expect_access(self.try_owner_id(), "VPhysicsCollisionAttribute_t::m_nOwnerId")
     }
 
+    /// Reads `owner_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_owner_id(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_OWNER_ID;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `owner_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_owner_id` to handle errors.
     #[track_caller]
     pub fn set_owner_id(&self, value: u32) {
         crate::schema::expect_access(self.try_set_owner_id(value), "VPhysicsCollisionAttribute_t::m_nOwnerId");
     }
 
+    /// Writes `owner_id` with network notification, returning access errors to the caller.
     pub fn try_set_owner_id(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_OWNER_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `VPhysicsCollisionAttribute_t::m_nHierarchyId`.
+    /// Accesses engine field `VPhysicsCollisionAttribute_t::m_nHierarchyId` (`uint16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hierarchy_id` to handle errors.
     #[track_caller]
     pub fn hierarchy_id(&self) -> u16 {
         crate::schema::expect_access(self.try_hierarchy_id(), "VPhysicsCollisionAttribute_t::m_nHierarchyId")
     }
 
+    /// Reads `hierarchy_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_hierarchy_id(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::N_HIERARCHY_ID;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `hierarchy_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hierarchy_id` to handle errors.
     #[track_caller]
     pub fn set_hierarchy_id(&self, value: u16) {
         crate::schema::expect_access(self.try_set_hierarchy_id(value), "VPhysicsCollisionAttribute_t::m_nHierarchyId");
     }
 
+    /// Writes `hierarchy_id` with network notification, returning access errors to the caller.
     pub fn try_set_hierarchy_id(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::N_HIERARCHY_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `VPhysicsCollisionAttribute_t::m_nDetailLayerMask`.
+    /// Accesses engine field `VPhysicsCollisionAttribute_t::m_nDetailLayerMask` (`uint16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_detail_layer_mask` to handle errors.
     #[track_caller]
     pub fn detail_layer_mask(&self) -> u16 {
         crate::schema::expect_access(self.try_detail_layer_mask(), "VPhysicsCollisionAttribute_t::m_nDetailLayerMask")
     }
 
+    /// Reads `detail_layer_mask`, returning an error for an invalid object or incompatible schema.
     pub fn try_detail_layer_mask(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::N_DETAIL_LAYER_MASK;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `detail_layer_mask` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_detail_layer_mask` to handle errors.
     #[track_caller]
     pub fn set_detail_layer_mask(&self, value: u16) {
         crate::schema::expect_access(self.try_set_detail_layer_mask(value), "VPhysicsCollisionAttribute_t::m_nDetailLayerMask");
     }
 
+    /// Writes `detail_layer_mask` with network notification, returning access errors to the caller.
     pub fn try_set_detail_layer_mask(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::N_DETAIL_LAYER_MASK;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `VPhysicsCollisionAttribute_t::m_nDetailLayerMaskType`.
+    /// Accesses engine field `VPhysicsCollisionAttribute_t::m_nDetailLayerMaskType` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_detail_layer_mask_type` to handle errors.
     #[track_caller]
     pub fn detail_layer_mask_type(&self) -> u8 {
         crate::schema::expect_access(self.try_detail_layer_mask_type(), "VPhysicsCollisionAttribute_t::m_nDetailLayerMaskType")
     }
 
+    /// Reads `detail_layer_mask_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_detail_layer_mask_type(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_DETAIL_LAYER_MASK_TYPE;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `detail_layer_mask_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_detail_layer_mask_type` to handle errors.
     #[track_caller]
     pub fn set_detail_layer_mask_type(&self, value: u8) {
         crate::schema::expect_access(self.try_set_detail_layer_mask_type(value), "VPhysicsCollisionAttribute_t::m_nDetailLayerMaskType");
     }
 
+    /// Writes `detail_layer_mask_type` with network notification, returning access errors to the caller.
     pub fn try_set_detail_layer_mask_type(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_DETAIL_LAYER_MASK_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `VPhysicsCollisionAttribute_t::m_nTargetDetailLayer`.
+    /// Accesses engine field `VPhysicsCollisionAttribute_t::m_nTargetDetailLayer` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_target_detail_layer` to handle errors.
     #[track_caller]
     pub fn target_detail_layer(&self) -> u8 {
         crate::schema::expect_access(self.try_target_detail_layer(), "VPhysicsCollisionAttribute_t::m_nTargetDetailLayer")
     }
 
+    /// Reads `target_detail_layer`, returning an error for an invalid object or incompatible schema.
     pub fn try_target_detail_layer(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_TARGET_DETAIL_LAYER;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `target_detail_layer` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target_detail_layer` to handle errors.
     #[track_caller]
     pub fn set_target_detail_layer(&self, value: u8) {
         crate::schema::expect_access(self.try_set_target_detail_layer(value), "VPhysicsCollisionAttribute_t::m_nTargetDetailLayer");
     }
 
+    /// Writes `target_detail_layer` with network notification, returning access errors to the caller.
     pub fn try_set_target_detail_layer(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_TARGET_DETAIL_LAYER;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `VPhysicsCollisionAttribute_t::m_nCollisionGroup`.
+    /// Accesses engine field `VPhysicsCollisionAttribute_t::m_nCollisionGroup` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_collision_group` to handle errors.
     #[track_caller]
     pub fn collision_group(&self) -> u8 {
         crate::schema::expect_access(self.try_collision_group(), "VPhysicsCollisionAttribute_t::m_nCollisionGroup")
     }
 
+    /// Reads `collision_group`, returning an error for an invalid object or incompatible schema.
     pub fn try_collision_group(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_COLLISION_GROUP;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `collision_group` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_collision_group` to handle errors.
     #[track_caller]
     pub fn set_collision_group(&self, value: u8) {
         crate::schema::expect_access(self.try_set_collision_group(value), "VPhysicsCollisionAttribute_t::m_nCollisionGroup");
     }
 
+    /// Writes `collision_group` with network notification, returning access errors to the caller.
     pub fn try_set_collision_group(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_COLLISION_GROUP;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `VPhysicsCollisionAttribute_t::m_nCollisionFunctionMask`.
+    /// Accesses engine field `VPhysicsCollisionAttribute_t::m_nCollisionFunctionMask` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_collision_function_mask` to handle errors.
     #[track_caller]
     pub fn collision_function_mask(&self) -> u8 {
         crate::schema::expect_access(self.try_collision_function_mask(), "VPhysicsCollisionAttribute_t::m_nCollisionFunctionMask")
     }
 
+    /// Reads `collision_function_mask`, returning an error for an invalid object or incompatible schema.
     pub fn try_collision_function_mask(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_COLLISION_FUNCTION_MASK;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `collision_function_mask` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_collision_function_mask` to handle errors.
     #[track_caller]
     pub fn set_collision_function_mask(&self, value: u8) {
         crate::schema::expect_access(self.try_set_collision_function_mask(value), "VPhysicsCollisionAttribute_t::m_nCollisionFunctionMask");
     }
 
+    /// Writes `collision_function_mask` with network notification, returning access errors to the caller.
     pub fn try_set_collision_function_mask(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_COLLISION_FUNCTION_MASK;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))

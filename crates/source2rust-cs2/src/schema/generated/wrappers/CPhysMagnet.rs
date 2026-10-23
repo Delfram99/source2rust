@@ -2,6 +2,39 @@
 use super::super::classes::CPhysMagnet as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPhysMagnet`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseAnimGraph`](crate::schema::wrappers::CBaseAnimGraph). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPhysMagnet)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_OnMagnetAttach` | `CEntityIOOutput` | [`on_magnet_attach()`](Self::on_magnet_attach) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnMagnetDetach` | `CEntityIOOutput` | [`on_magnet_detach()`](Self::on_magnet_detach) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_massScale` | `float32` | [`mass_scale()`](Self::mass_scale) → `f32` | [`set_mass_scale()`](Self::set_mass_scale) |
+/// | `m_forceLimit` | `float32` | [`force_limit()`](Self::force_limit) → `f32` | [`set_force_limit()`](Self::set_force_limit) |
+/// | `m_torqueLimit` | `float32` | [`torque_limit()`](Self::torque_limit) → `f32` | [`set_torque_limit()`](Self::set_torque_limit) |
+/// | `m_MagnettedEntities` | `CUtlVector< magnetted_objects_t >` | [`magnetted_entities()`](Self::magnetted_entities) → `SchemaVector<wrappers::magnetted_objects_t>` | Through supported collection operations |
+/// | `m_bActive` | `bool` | [`active()`](Self::active) → `bool` | [`set_active()`](Self::set_active) |
+/// | `m_bHasHitSomething` | `bool` | [`has_hit_something()`](Self::has_hit_something) → `bool` | [`set_has_hit_something()`](Self::set_has_hit_something) |
+/// | `m_flTotalMass` | `float32` | [`total_mass()`](Self::total_mass) → `f32` | [`set_total_mass()`](Self::set_total_mass) |
+/// | `m_flRadius` | `float32` | [`radius()`](Self::radius) → `f32` | [`set_radius()`](Self::set_radius) |
+/// | `m_flNextSuckTime` | `float32` | [`next_suck_time()`](Self::next_suck_time) → `f32` | [`set_next_suck_time()`](Self::set_next_suck_time) |
+/// | `m_iMaxObjectsAttached` | `int32` | [`max_objects_attached()`](Self::max_objects_attached) → `i32` | [`set_max_objects_attached()`](Self::set_max_objects_attached) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPhysMagnet(pub(crate) super::CBaseAnimGraph);
 
@@ -15,230 +48,298 @@ impl CPhysMagnet {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPhysMagnet")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPhysMagnet::m_OnMagnetAttach`.
+    /// Accesses engine field `CPhysMagnet::m_OnMagnetAttach` (`CEntityIOOutput`).
     pub fn on_magnet_attach(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_MAGNET_ATTACH;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysMagnet::m_OnMagnetDetach`.
+    /// Accesses engine field `CPhysMagnet::m_OnMagnetDetach` (`CEntityIOOutput`).
     pub fn on_magnet_detach(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_MAGNET_DETACH;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysMagnet::m_massScale`.
+    /// Accesses engine field `CPhysMagnet::m_massScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_mass_scale` to handle errors.
     #[track_caller]
     pub fn mass_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_mass_scale(), "CPhysMagnet::m_massScale")
     }
 
+    /// Reads `mass_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_mass_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::MASS_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `mass_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_mass_scale` to handle errors.
     #[track_caller]
     pub fn set_mass_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_mass_scale(value), "CPhysMagnet::m_massScale");
     }
 
+    /// Writes `mass_scale` with network notification, returning access errors to the caller.
     pub fn try_set_mass_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::MASS_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysMagnet::m_forceLimit`.
+    /// Accesses engine field `CPhysMagnet::m_forceLimit` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force_limit` to handle errors.
     #[track_caller]
     pub fn force_limit(&self) -> f32 {
         crate::schema::expect_access(self.try_force_limit(), "CPhysMagnet::m_forceLimit")
     }
 
+    /// Reads `force_limit`, returning an error for an invalid object or incompatible schema.
     pub fn try_force_limit(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FORCE_LIMIT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `force_limit` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force_limit` to handle errors.
     #[track_caller]
     pub fn set_force_limit(&self, value: f32) {
         crate::schema::expect_access(self.try_set_force_limit(value), "CPhysMagnet::m_forceLimit");
     }
 
+    /// Writes `force_limit` with network notification, returning access errors to the caller.
     pub fn try_set_force_limit(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FORCE_LIMIT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysMagnet::m_torqueLimit`.
+    /// Accesses engine field `CPhysMagnet::m_torqueLimit` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_torque_limit` to handle errors.
     #[track_caller]
     pub fn torque_limit(&self) -> f32 {
         crate::schema::expect_access(self.try_torque_limit(), "CPhysMagnet::m_torqueLimit")
     }
 
+    /// Reads `torque_limit`, returning an error for an invalid object or incompatible schema.
     pub fn try_torque_limit(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::TORQUE_LIMIT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `torque_limit` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_torque_limit` to handle errors.
     #[track_caller]
     pub fn set_torque_limit(&self, value: f32) {
         crate::schema::expect_access(self.try_set_torque_limit(value), "CPhysMagnet::m_torqueLimit");
     }
 
+    /// Writes `torque_limit` with network notification, returning access errors to the caller.
     pub fn try_set_torque_limit(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::TORQUE_LIMIT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysMagnet::m_MagnettedEntities`.
+    /// Accesses engine field `CPhysMagnet::m_MagnettedEntities` (`CUtlVector< magnetted_objects_t >`).
     pub fn magnetted_entities(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::magnetted_objects_t> {
         let field = &fields::MAGNETTED_ENTITIES;
         <crate::schema::SchemaVector<crate::schema::wrappers::magnetted_objects_t>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysMagnet::m_bActive`.
+    /// Accesses engine field `CPhysMagnet::m_bActive` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_active` to handle errors.
     #[track_caller]
     pub fn active(&self) -> bool {
         crate::schema::expect_access(self.try_active(), "CPhysMagnet::m_bActive")
     }
 
+    /// Reads `active`, returning an error for an invalid object or incompatible schema.
     pub fn try_active(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `active` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_active` to handle errors.
     #[track_caller]
     pub fn set_active(&self, value: bool) {
         crate::schema::expect_access(self.try_set_active(value), "CPhysMagnet::m_bActive");
     }
 
+    /// Writes `active` with network notification, returning access errors to the caller.
     pub fn try_set_active(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysMagnet::m_bHasHitSomething`.
+    /// Accesses engine field `CPhysMagnet::m_bHasHitSomething` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_has_hit_something` to handle errors.
     #[track_caller]
     pub fn has_hit_something(&self) -> bool {
         crate::schema::expect_access(self.try_has_hit_something(), "CPhysMagnet::m_bHasHitSomething")
     }
 
+    /// Reads `has_hit_something`, returning an error for an invalid object or incompatible schema.
     pub fn try_has_hit_something(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_HIT_SOMETHING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `has_hit_something` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_has_hit_something` to handle errors.
     #[track_caller]
     pub fn set_has_hit_something(&self, value: bool) {
         crate::schema::expect_access(self.try_set_has_hit_something(value), "CPhysMagnet::m_bHasHitSomething");
     }
 
+    /// Writes `has_hit_something` with network notification, returning access errors to the caller.
     pub fn try_set_has_hit_something(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_HIT_SOMETHING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysMagnet::m_flTotalMass`.
+    /// Accesses engine field `CPhysMagnet::m_flTotalMass` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_total_mass` to handle errors.
     #[track_caller]
     pub fn total_mass(&self) -> f32 {
         crate::schema::expect_access(self.try_total_mass(), "CPhysMagnet::m_flTotalMass")
     }
 
+    /// Reads `total_mass`, returning an error for an invalid object or incompatible schema.
     pub fn try_total_mass(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TOTAL_MASS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `total_mass` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_total_mass` to handle errors.
     #[track_caller]
     pub fn set_total_mass(&self, value: f32) {
         crate::schema::expect_access(self.try_set_total_mass(value), "CPhysMagnet::m_flTotalMass");
     }
 
+    /// Writes `total_mass` with network notification, returning access errors to the caller.
     pub fn try_set_total_mass(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TOTAL_MASS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysMagnet::m_flRadius`.
+    /// Accesses engine field `CPhysMagnet::m_flRadius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_radius` to handle errors.
     #[track_caller]
     pub fn radius(&self) -> f32 {
         crate::schema::expect_access(self.try_radius(), "CPhysMagnet::m_flRadius")
     }
 
+    /// Reads `radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_radius` to handle errors.
     #[track_caller]
     pub fn set_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_radius(value), "CPhysMagnet::m_flRadius");
     }
 
+    /// Writes `radius` with network notification, returning access errors to the caller.
     pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysMagnet::m_flNextSuckTime`.
+    /// Accesses engine field `CPhysMagnet::m_flNextSuckTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_next_suck_time` to handle errors.
     #[track_caller]
     pub fn next_suck_time(&self) -> f32 {
         crate::schema::expect_access(self.try_next_suck_time(), "CPhysMagnet::m_flNextSuckTime")
     }
 
+    /// Reads `next_suck_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_next_suck_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEXT_SUCK_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `next_suck_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_next_suck_time` to handle errors.
     #[track_caller]
     pub fn set_next_suck_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_next_suck_time(value), "CPhysMagnet::m_flNextSuckTime");
     }
 
+    /// Writes `next_suck_time` with network notification, returning access errors to the caller.
     pub fn try_set_next_suck_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEXT_SUCK_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysMagnet::m_iMaxObjectsAttached`.
+    /// Accesses engine field `CPhysMagnet::m_iMaxObjectsAttached` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_objects_attached` to handle errors.
     #[track_caller]
     pub fn max_objects_attached(&self) -> i32 {
         crate::schema::expect_access(self.try_max_objects_attached(), "CPhysMagnet::m_iMaxObjectsAttached")
     }
 
+    /// Reads `max_objects_attached`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_objects_attached(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_MAX_OBJECTS_ATTACHED;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `max_objects_attached` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_objects_attached` to handle errors.
     #[track_caller]
     pub fn set_max_objects_attached(&self, value: i32) {
         crate::schema::expect_access(self.try_set_max_objects_attached(value), "CPhysMagnet::m_iMaxObjectsAttached");
     }
 
+    /// Writes `max_objects_attached` with network notification, returning access errors to the caller.
     pub fn try_set_max_objects_attached(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_MAX_OBJECTS_ATTACHED;
         self.object().set_int(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseAnimGraph` base class.
     pub fn parent(&self) -> super::CBaseAnimGraph {
         self.0.clone()
     }

@@ -2,6 +2,27 @@
 use super::super::classes::constraint_hingeparams_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `constraint_hingeparams_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::constraint_hingeparams_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `worldPosition` | `Vector` | [`world_position()`](Self::world_position) → `Vector` | [`set_world_position()`](Self::set_world_position) |
+/// | `worldAxisDirection` | `Vector` | [`world_axis_direction()`](Self::world_axis_direction) → `Vector` | [`set_world_axis_direction()`](Self::set_world_axis_direction) |
+/// | `hingeAxis` | `constraint_axislimit_t` | [`hinge_axis()`](Self::hinge_axis) → `wrappers::constraint_axislimit_t` | Through the returned object |
+/// | `constraint` | `constraint_breakableparams_t` | [`constraint()`](Self::constraint) → `wrappers::constraint_breakableparams_t` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct constraint_hingeparams_t(pub(crate) SchemaObject);
 
@@ -15,67 +36,84 @@ impl constraint_hingeparams_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"constraint_hingeparams_t")
     }
 
-    /// `constraint_hingeparams_t::worldPosition`.
+    /// Accesses engine field `constraint_hingeparams_t::worldPosition` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_world_position` to handle errors.
     #[track_caller]
     pub fn world_position(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_world_position(), "constraint_hingeparams_t::worldPosition")
     }
 
+    /// Reads `world_position`, returning an error for an invalid object or incompatible schema.
     pub fn try_world_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::WORLD_POSITION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `world_position` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_world_position` to handle errors.
     #[track_caller]
     pub fn set_world_position(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_world_position(value), "constraint_hingeparams_t::worldPosition");
     }
 
+    /// Writes `world_position` with network notification, returning access errors to the caller.
     pub fn try_set_world_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::WORLD_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `constraint_hingeparams_t::worldAxisDirection`.
+    /// Accesses engine field `constraint_hingeparams_t::worldAxisDirection` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_world_axis_direction` to handle errors.
     #[track_caller]
     pub fn world_axis_direction(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_world_axis_direction(), "constraint_hingeparams_t::worldAxisDirection")
     }
 
+    /// Reads `world_axis_direction`, returning an error for an invalid object or incompatible schema.
     pub fn try_world_axis_direction(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::WORLD_AXIS_DIRECTION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `world_axis_direction` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_world_axis_direction` to handle errors.
     #[track_caller]
     pub fn set_world_axis_direction(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_world_axis_direction(value), "constraint_hingeparams_t::worldAxisDirection");
     }
 
+    /// Writes `world_axis_direction` with network notification, returning access errors to the caller.
     pub fn try_set_world_axis_direction(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::WORLD_AXIS_DIRECTION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `constraint_hingeparams_t::hingeAxis`.
+    /// Accesses engine field `constraint_hingeparams_t::hingeAxis` (`constraint_axislimit_t`).
     pub fn hinge_axis(&self) -> super::constraint_axislimit_t {
         let field = &fields::HINGE_AXIS;
         super::constraint_axislimit_t::new(self.object().follow(field.class, field.field))
     }
 
-    /// `constraint_hingeparams_t::constraint`.
+    /// Accesses engine field `constraint_hingeparams_t::constraint` (`constraint_breakableparams_t`).
     pub fn constraint(&self) -> super::constraint_breakableparams_t {
         let field = &fields::CONSTRAINT;
         super::constraint_breakableparams_t::new(self.object().follow(field.class, field.field))

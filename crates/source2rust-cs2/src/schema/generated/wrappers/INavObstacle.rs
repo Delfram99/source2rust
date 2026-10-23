@@ -2,6 +2,24 @@
 use super::super::classes::INavObstacle as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `INavObstacle`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::INavObstacle)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nId` | `uint64` | [`id()`](Self::id) → `u64` | [`set_id()`](Self::set_id) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct INavObstacle(pub(crate) SchemaObject);
 
@@ -15,34 +33,44 @@ impl INavObstacle {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"INavObstacle")
     }
 
-    /// `INavObstacle::m_nId`.
+    /// Accesses engine field `INavObstacle::m_nId` (`uint64`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_id` to handle errors.
     #[track_caller]
     pub fn id(&self) -> u64 {
         crate::schema::expect_access(self.try_id(), "INavObstacle::m_nId")
     }
 
+    /// Reads `id`, returning an error for an invalid object or incompatible schema.
     pub fn try_id(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::N_ID;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_id` to handle errors.
     #[track_caller]
     pub fn set_id(&self, value: u64) {
         crate::schema::expect_access(self.try_set_id(value), "INavObstacle::m_nId");
     }
 
+    /// Writes `id` with network notification, returning access errors to the caller.
     pub fn try_set_id(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::N_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))

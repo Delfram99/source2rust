@@ -2,6 +2,27 @@
 use super::super::classes::CCSCustomHudLayoutState as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSCustomHudLayoutState`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSCustomHudLayoutState)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_playerSlot` | `int32` | [`player_slot()`](Self::player_slot) → `i32` | [`set_player_slot()`](Self::set_player_slot) |
+/// | `m_bInputCaptureEnabled` | `bool` | [`input_capture_enabled()`](Self::input_capture_enabled) → `bool` | [`set_input_capture_enabled()`](Self::set_input_capture_enabled) |
+/// | `m_vecHasClasses` | `CNetworkUtlVectorBase< HUDPanelHasClass_t >` | [`has_classes()`](Self::has_classes) → `SchemaVector<wrappers::HUDPanelHasClass_t>` | Through supported collection operations |
+/// | `m_vecDialogVariableStrings` | `CNetworkUtlVectorBase< HUDPanelDialogVariableString_t >` | [`dialog_variable_strings()`](Self::dialog_variable_strings) → `SchemaVector<wrappers::HUDPanelDialogVariableString_t>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSCustomHudLayoutState(pub(crate) SchemaObject);
 
@@ -15,67 +36,84 @@ impl CCSCustomHudLayoutState {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSCustomHudLayoutState")
     }
 
-    /// `CCSCustomHudLayoutState::m_playerSlot`.
+    /// Accesses engine field `CCSCustomHudLayoutState::m_playerSlot` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_player_slot` to handle errors.
     #[track_caller]
     pub fn player_slot(&self) -> i32 {
         crate::schema::expect_access(self.try_player_slot(), "CCSCustomHudLayoutState::m_playerSlot")
     }
 
+    /// Reads `player_slot`, returning an error for an invalid object or incompatible schema.
     pub fn try_player_slot(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::PLAYER_SLOT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `player_slot` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_player_slot` to handle errors.
     #[track_caller]
     pub fn set_player_slot(&self, value: i32) {
         crate::schema::expect_access(self.try_set_player_slot(value), "CCSCustomHudLayoutState::m_playerSlot");
     }
 
+    /// Writes `player_slot` with network notification, returning access errors to the caller.
     pub fn try_set_player_slot(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PLAYER_SLOT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSCustomHudLayoutState::m_bInputCaptureEnabled`.
+    /// Accesses engine field `CCSCustomHudLayoutState::m_bInputCaptureEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_input_capture_enabled` to handle errors.
     #[track_caller]
     pub fn input_capture_enabled(&self) -> bool {
         crate::schema::expect_access(self.try_input_capture_enabled(), "CCSCustomHudLayoutState::m_bInputCaptureEnabled")
     }
 
+    /// Reads `input_capture_enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_input_capture_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_INPUT_CAPTURE_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `input_capture_enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_input_capture_enabled` to handle errors.
     #[track_caller]
     pub fn set_input_capture_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_input_capture_enabled(value), "CCSCustomHudLayoutState::m_bInputCaptureEnabled");
     }
 
+    /// Writes `input_capture_enabled` with network notification, returning access errors to the caller.
     pub fn try_set_input_capture_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_INPUT_CAPTURE_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSCustomHudLayoutState::m_vecHasClasses`.
+    /// Accesses engine field `CCSCustomHudLayoutState::m_vecHasClasses` (`CNetworkUtlVectorBase< HUDPanelHasClass_t >`).
     pub fn has_classes(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::HUDPanelHasClass_t> {
         let field = &fields::VEC_HAS_CLASSES;
         <crate::schema::SchemaVector<crate::schema::wrappers::HUDPanelHasClass_t>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSCustomHudLayoutState::m_vecDialogVariableStrings`.
+    /// Accesses engine field `CCSCustomHudLayoutState::m_vecDialogVariableStrings` (`CNetworkUtlVectorBase< HUDPanelDialogVariableString_t >`).
     pub fn dialog_variable_strings(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::HUDPanelDialogVariableString_t> {
         let field = &fields::VEC_DIALOG_VARIABLE_STRINGS;
         <crate::schema::SchemaVector<crate::schema::wrappers::HUDPanelDialogVariableString_t>>::new(self.object().follow(field.class, field.field))

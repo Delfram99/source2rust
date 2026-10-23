@@ -2,6 +2,37 @@
 use super::super::classes::CCSPlayerController_InventoryServices as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSPlayerController_InventoryServices`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPlayerControllerComponent`](crate::schema::wrappers::CPlayerControllerComponent). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSPlayerController_InventoryServices)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_unMusicID` | `uint16` | [`music_id()`](Self::music_id) → `u16` | [`set_music_id()`](Self::set_music_id) |
+/// | `m_rank` | `MedalRank_t[6]` | [`rank()`](Self::rank) → `SchemaArray<enums::MedalRank_t>` | Through supported collection operations |
+/// | `m_nPersonaDataPublicLevel` | `int32` | [`persona_data_public_level()`](Self::persona_data_public_level) → `i32` | [`set_persona_data_public_level()`](Self::set_persona_data_public_level) |
+/// | `m_nPersonaDataPublicCommendsLeader` | `int32` | [`persona_data_public_commends_leader()`](Self::persona_data_public_commends_leader) → `i32` | [`set_persona_data_public_commends_leader()`](Self::set_persona_data_public_commends_leader) |
+/// | `m_nPersonaDataPublicCommendsTeacher` | `int32` | [`persona_data_public_commends_teacher()`](Self::persona_data_public_commends_teacher) → `i32` | [`set_persona_data_public_commends_teacher()`](Self::set_persona_data_public_commends_teacher) |
+/// | `m_nPersonaDataPublicCommendsFriendly` | `int32` | [`persona_data_public_commends_friendly()`](Self::persona_data_public_commends_friendly) → `i32` | [`set_persona_data_public_commends_friendly()`](Self::set_persona_data_public_commends_friendly) |
+/// | `m_nPersonaDataXpTrailLevel` | `int32` | [`persona_data_xp_trail_level()`](Self::persona_data_xp_trail_level) → `i32` | [`set_persona_data_xp_trail_level()`](Self::set_persona_data_xp_trail_level) |
+/// | `m_unEquippedPlayerSprayIDs` | `uint32[1]` | [`equipped_player_spray_i_ds()`](Self::equipped_player_spray_i_ds) → `SchemaArray<u32>` | Through supported collection operations |
+/// | `m_unCurrentLoadoutHash` | `uint64` | [`current_loadout_hash()`](Self::current_loadout_hash) → `u64` | [`set_current_loadout_hash()`](Self::set_current_loadout_hash) |
+/// | `m_vecServerAuthoritativeWeaponSlots` | `CUtlVectorEmbeddedNetworkVar< ServerAuthoritativeWeaponSlot_t >` | [`server_authoritative_weapon_slots()`](Self::server_authoritative_weapon_slots) → `SchemaVector<wrappers::ServerAuthoritativeWeaponSlot_t>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSPlayerController_InventoryServices(pub(crate) super::CPlayerControllerComponent);
 
@@ -15,183 +46,236 @@ impl CCSPlayerController_InventoryServices {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSPlayerController_InventoryServices")
     }
 
-    /// `CCSPlayerController_InventoryServices::m_unMusicID`.
+    /// Accesses engine field `CCSPlayerController_InventoryServices::m_unMusicID` (`uint16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_music_id` to handle errors.
     #[track_caller]
     pub fn music_id(&self) -> u16 {
         crate::schema::expect_access(self.try_music_id(), "CCSPlayerController_InventoryServices::m_unMusicID")
     }
 
+    /// Reads `music_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_music_id(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::UN_MUSIC_ID;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `music_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_music_id` to handle errors.
     #[track_caller]
     pub fn set_music_id(&self, value: u16) {
         crate::schema::expect_access(self.try_set_music_id(value), "CCSPlayerController_InventoryServices::m_unMusicID");
     }
 
+    /// Writes `music_id` with network notification, returning access errors to the caller.
     pub fn try_set_music_id(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::UN_MUSIC_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayerController_InventoryServices::m_rank`.
+    /// Accesses engine field `CCSPlayerController_InventoryServices::m_rank` (`MedalRank_t[6]`).
     pub fn rank(&self) -> crate::schema::SchemaArray<crate::schema::enums::MedalRank_t> {
         let field = &fields::RANK;
         <crate::schema::SchemaArray<crate::schema::enums::MedalRank_t>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayerController_InventoryServices::m_nPersonaDataPublicLevel`.
+    /// Accesses engine field `CCSPlayerController_InventoryServices::m_nPersonaDataPublicLevel` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_persona_data_public_level` to handle errors.
     #[track_caller]
     pub fn persona_data_public_level(&self) -> i32 {
         crate::schema::expect_access(self.try_persona_data_public_level(), "CCSPlayerController_InventoryServices::m_nPersonaDataPublicLevel")
     }
 
+    /// Reads `persona_data_public_level`, returning an error for an invalid object or incompatible schema.
     pub fn try_persona_data_public_level(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PERSONA_DATA_PUBLIC_LEVEL;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `persona_data_public_level` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_persona_data_public_level` to handle errors.
     #[track_caller]
     pub fn set_persona_data_public_level(&self, value: i32) {
         crate::schema::expect_access(self.try_set_persona_data_public_level(value), "CCSPlayerController_InventoryServices::m_nPersonaDataPublicLevel");
     }
 
+    /// Writes `persona_data_public_level` with network notification, returning access errors to the caller.
     pub fn try_set_persona_data_public_level(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PERSONA_DATA_PUBLIC_LEVEL;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerController_InventoryServices::m_nPersonaDataPublicCommendsLeader`.
+    /// Accesses engine field `CCSPlayerController_InventoryServices::m_nPersonaDataPublicCommendsLeader` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_persona_data_public_commends_leader` to handle errors.
     #[track_caller]
     pub fn persona_data_public_commends_leader(&self) -> i32 {
         crate::schema::expect_access(self.try_persona_data_public_commends_leader(), "CCSPlayerController_InventoryServices::m_nPersonaDataPublicCommendsLeader")
     }
 
+    /// Reads `persona_data_public_commends_leader`, returning an error for an invalid object or incompatible schema.
     pub fn try_persona_data_public_commends_leader(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PERSONA_DATA_PUBLIC_COMMENDS_LEADER;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `persona_data_public_commends_leader` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_persona_data_public_commends_leader` to handle errors.
     #[track_caller]
     pub fn set_persona_data_public_commends_leader(&self, value: i32) {
         crate::schema::expect_access(self.try_set_persona_data_public_commends_leader(value), "CCSPlayerController_InventoryServices::m_nPersonaDataPublicCommendsLeader");
     }
 
+    /// Writes `persona_data_public_commends_leader` with network notification, returning access errors to the caller.
     pub fn try_set_persona_data_public_commends_leader(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PERSONA_DATA_PUBLIC_COMMENDS_LEADER;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerController_InventoryServices::m_nPersonaDataPublicCommendsTeacher`.
+    /// Accesses engine field `CCSPlayerController_InventoryServices::m_nPersonaDataPublicCommendsTeacher` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_persona_data_public_commends_teacher` to handle errors.
     #[track_caller]
     pub fn persona_data_public_commends_teacher(&self) -> i32 {
         crate::schema::expect_access(self.try_persona_data_public_commends_teacher(), "CCSPlayerController_InventoryServices::m_nPersonaDataPublicCommendsTeacher")
     }
 
+    /// Reads `persona_data_public_commends_teacher`, returning an error for an invalid object or incompatible schema.
     pub fn try_persona_data_public_commends_teacher(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PERSONA_DATA_PUBLIC_COMMENDS_TEACHER;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `persona_data_public_commends_teacher` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_persona_data_public_commends_teacher` to handle errors.
     #[track_caller]
     pub fn set_persona_data_public_commends_teacher(&self, value: i32) {
         crate::schema::expect_access(self.try_set_persona_data_public_commends_teacher(value), "CCSPlayerController_InventoryServices::m_nPersonaDataPublicCommendsTeacher");
     }
 
+    /// Writes `persona_data_public_commends_teacher` with network notification, returning access errors to the caller.
     pub fn try_set_persona_data_public_commends_teacher(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PERSONA_DATA_PUBLIC_COMMENDS_TEACHER;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerController_InventoryServices::m_nPersonaDataPublicCommendsFriendly`.
+    /// Accesses engine field `CCSPlayerController_InventoryServices::m_nPersonaDataPublicCommendsFriendly` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_persona_data_public_commends_friendly` to handle errors.
     #[track_caller]
     pub fn persona_data_public_commends_friendly(&self) -> i32 {
         crate::schema::expect_access(self.try_persona_data_public_commends_friendly(), "CCSPlayerController_InventoryServices::m_nPersonaDataPublicCommendsFriendly")
     }
 
+    /// Reads `persona_data_public_commends_friendly`, returning an error for an invalid object or incompatible schema.
     pub fn try_persona_data_public_commends_friendly(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PERSONA_DATA_PUBLIC_COMMENDS_FRIENDLY;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `persona_data_public_commends_friendly` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_persona_data_public_commends_friendly` to handle errors.
     #[track_caller]
     pub fn set_persona_data_public_commends_friendly(&self, value: i32) {
         crate::schema::expect_access(self.try_set_persona_data_public_commends_friendly(value), "CCSPlayerController_InventoryServices::m_nPersonaDataPublicCommendsFriendly");
     }
 
+    /// Writes `persona_data_public_commends_friendly` with network notification, returning access errors to the caller.
     pub fn try_set_persona_data_public_commends_friendly(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PERSONA_DATA_PUBLIC_COMMENDS_FRIENDLY;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerController_InventoryServices::m_nPersonaDataXpTrailLevel`.
+    /// Accesses engine field `CCSPlayerController_InventoryServices::m_nPersonaDataXpTrailLevel` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_persona_data_xp_trail_level` to handle errors.
     #[track_caller]
     pub fn persona_data_xp_trail_level(&self) -> i32 {
         crate::schema::expect_access(self.try_persona_data_xp_trail_level(), "CCSPlayerController_InventoryServices::m_nPersonaDataXpTrailLevel")
     }
 
+    /// Reads `persona_data_xp_trail_level`, returning an error for an invalid object or incompatible schema.
     pub fn try_persona_data_xp_trail_level(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PERSONA_DATA_XP_TRAIL_LEVEL;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `persona_data_xp_trail_level` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_persona_data_xp_trail_level` to handle errors.
     #[track_caller]
     pub fn set_persona_data_xp_trail_level(&self, value: i32) {
         crate::schema::expect_access(self.try_set_persona_data_xp_trail_level(value), "CCSPlayerController_InventoryServices::m_nPersonaDataXpTrailLevel");
     }
 
+    /// Writes `persona_data_xp_trail_level` with network notification, returning access errors to the caller.
     pub fn try_set_persona_data_xp_trail_level(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PERSONA_DATA_XP_TRAIL_LEVEL;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerController_InventoryServices::m_unEquippedPlayerSprayIDs`.
+    /// Accesses engine field `CCSPlayerController_InventoryServices::m_unEquippedPlayerSprayIDs` (`uint32[1]`).
     pub fn equipped_player_spray_i_ds(&self) -> crate::schema::SchemaArray<u32> {
         let field = &fields::UN_EQUIPPED_PLAYER_SPRAY_I_DS;
         <crate::schema::SchemaArray<u32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayerController_InventoryServices::m_unCurrentLoadoutHash`.
+    /// Accesses engine field `CCSPlayerController_InventoryServices::m_unCurrentLoadoutHash` (`uint64`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_current_loadout_hash` to handle errors.
     #[track_caller]
     pub fn current_loadout_hash(&self) -> u64 {
         crate::schema::expect_access(self.try_current_loadout_hash(), "CCSPlayerController_InventoryServices::m_unCurrentLoadoutHash")
     }
 
+    /// Reads `current_loadout_hash`, returning an error for an invalid object or incompatible schema.
     pub fn try_current_loadout_hash(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::UN_CURRENT_LOADOUT_HASH;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `current_loadout_hash` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_current_loadout_hash` to handle errors.
     #[track_caller]
     pub fn set_current_loadout_hash(&self, value: u64) {
         crate::schema::expect_access(self.try_set_current_loadout_hash(value), "CCSPlayerController_InventoryServices::m_unCurrentLoadoutHash");
     }
 
+    /// Writes `current_loadout_hash` with network notification, returning access errors to the caller.
     pub fn try_set_current_loadout_hash(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::UN_CURRENT_LOADOUT_HASH;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayerController_InventoryServices::m_vecServerAuthoritativeWeaponSlots`.
+    /// Accesses engine field `CCSPlayerController_InventoryServices::m_vecServerAuthoritativeWeaponSlots` (`CUtlVectorEmbeddedNetworkVar< ServerAuthoritativeWeaponSlot_t >`).
     pub fn server_authoritative_weapon_slots(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::ServerAuthoritativeWeaponSlot_t> {
         let field = &fields::VEC_SERVER_AUTHORITATIVE_WEAPON_SLOTS;
         <crate::schema::SchemaVector<crate::schema::wrappers::ServerAuthoritativeWeaponSlot_t>>::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CPlayerControllerComponent` base class.
     pub fn parent(&self) -> super::CPlayerControllerComponent {
         self.0.clone()
     }

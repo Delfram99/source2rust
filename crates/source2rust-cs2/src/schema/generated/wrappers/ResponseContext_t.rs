@@ -2,6 +2,26 @@
 use super::super::classes::ResponseContext_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `ResponseContext_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::ResponseContext_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iszName` | `CUtlSymbolLarge` | [`name()`](Self::name) → `String` | [`set_name()`](Self::set_name) |
+/// | `m_iszValue` | `CUtlSymbolLarge` | [`value()`](Self::value) → `String` | [`set_value()`](Self::set_value) |
+/// | `m_fExpirationTime` | `float32` | [`expiration_time()`](Self::expiration_time) → `f32` | [`set_expiration_time()`](Self::set_expiration_time) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ResponseContext_t(pub(crate) SchemaObject);
 
@@ -15,76 +35,100 @@ impl ResponseContext_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"ResponseContext_t")
     }
 
-    /// `ResponseContext_t::m_iszName`.
+    /// Accesses engine field `ResponseContext_t::m_iszName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_name` to handle errors.
     #[track_caller]
     pub fn name(&self) -> String {
         crate::schema::expect_access(self.try_name(), "ResponseContext_t::m_iszName")
     }
 
+    /// Reads `name`, returning an error for an invalid object or incompatible schema.
     pub fn try_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_name` to handle errors.
     #[track_caller]
     pub fn set_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_name(value), "ResponseContext_t::m_iszName");
     }
 
+    /// Writes `name` with network notification, returning access errors to the caller.
     pub fn try_set_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `ResponseContext_t::m_iszValue`.
+    /// Accesses engine field `ResponseContext_t::m_iszValue` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_value` to handle errors.
     #[track_caller]
     pub fn value(&self) -> String {
         crate::schema::expect_access(self.try_value(), "ResponseContext_t::m_iszValue")
     }
 
+    /// Reads `value`, returning an error for an invalid object or incompatible schema.
     pub fn try_value(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_VALUE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `value` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_value` to handle errors.
     #[track_caller]
     pub fn set_value(&self, value: &str) {
         crate::schema::expect_access(self.try_set_value(value), "ResponseContext_t::m_iszValue");
     }
 
+    /// Writes `value` with network notification, returning access errors to the caller.
     pub fn try_set_value(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_VALUE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `ResponseContext_t::m_fExpirationTime`.
+    /// Accesses engine field `ResponseContext_t::m_fExpirationTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_expiration_time` to handle errors.
     #[track_caller]
     pub fn expiration_time(&self) -> f32 {
         crate::schema::expect_access(self.try_expiration_time(), "ResponseContext_t::m_fExpirationTime")
     }
 
+    /// Reads `expiration_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_expiration_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_EXPIRATION_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `expiration_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_expiration_time` to handle errors.
     #[track_caller]
     pub fn set_expiration_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_expiration_time(value), "ResponseContext_t::m_fExpirationTime");
     }
 
+    /// Writes `expiration_time` with network notification, returning access errors to the caller.
     pub fn try_set_expiration_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_EXPIRATION_TIME;
         self.object().set_float(field.class, field.field, value, true)

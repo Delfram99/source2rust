@@ -2,6 +2,36 @@
 use super::super::classes::CMathCounter as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CMathCounter`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CMathCounter)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flMin` | `float32` | [`min()`](Self::min) → `f32` | [`set_min()`](Self::set_min) |
+/// | `m_flMax` | `float32` | [`max()`](Self::max) → `f32` | [`set_max()`](Self::set_max) |
+/// | `m_bHitMin` | `bool` | [`hit_min()`](Self::hit_min) → `bool` | [`set_hit_min()`](Self::set_hit_min) |
+/// | `m_bHitMax` | `bool` | [`hit_max()`](Self::hit_max) → `bool` | [`set_hit_max()`](Self::set_hit_max) |
+/// | `m_bDisabled` | `bool` | [`disabled()`](Self::disabled) → `bool` | [`set_disabled()`](Self::set_disabled) |
+/// | `m_OnHitMin` | `CEntityIOOutput` | [`on_hit_min()`](Self::on_hit_min) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnHitMax` | `CEntityIOOutput` | [`on_hit_max()`](Self::on_hit_max) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnChangedFromMin` | `CEntityIOOutput` | [`on_changed_from_min()`](Self::on_changed_from_min) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnChangedFromMax` | `CEntityIOOutput` | [`on_changed_from_max()`](Self::on_changed_from_max) → `wrappers::CEntityIOOutput` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CMathCounter(pub(crate) super::CLogicalEntity);
 
@@ -15,152 +45,192 @@ impl CMathCounter {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CMathCounter")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CMathCounter::m_flMin`.
+    /// Accesses engine field `CMathCounter::m_flMin` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_min` to handle errors.
     #[track_caller]
     pub fn min(&self) -> f32 {
         crate::schema::expect_access(self.try_min(), "CMathCounter::m_flMin")
     }
 
+    /// Reads `min`, returning an error for an invalid object or incompatible schema.
     pub fn try_min(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MIN;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `min` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_min` to handle errors.
     #[track_caller]
     pub fn set_min(&self, value: f32) {
         crate::schema::expect_access(self.try_set_min(value), "CMathCounter::m_flMin");
     }
 
+    /// Writes `min` with network notification, returning access errors to the caller.
     pub fn try_set_min(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MIN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CMathCounter::m_flMax`.
+    /// Accesses engine field `CMathCounter::m_flMax` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max` to handle errors.
     #[track_caller]
     pub fn max(&self) -> f32 {
         crate::schema::expect_access(self.try_max(), "CMathCounter::m_flMax")
     }
 
+    /// Reads `max`, returning an error for an invalid object or incompatible schema.
     pub fn try_max(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `max` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max` to handle errors.
     #[track_caller]
     pub fn set_max(&self, value: f32) {
         crate::schema::expect_access(self.try_set_max(value), "CMathCounter::m_flMax");
     }
 
+    /// Writes `max` with network notification, returning access errors to the caller.
     pub fn try_set_max(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CMathCounter::m_bHitMin`.
+    /// Accesses engine field `CMathCounter::m_bHitMin` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hit_min` to handle errors.
     #[track_caller]
     pub fn hit_min(&self) -> bool {
         crate::schema::expect_access(self.try_hit_min(), "CMathCounter::m_bHitMin")
     }
 
+    /// Reads `hit_min`, returning an error for an invalid object or incompatible schema.
     pub fn try_hit_min(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HIT_MIN;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `hit_min` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hit_min` to handle errors.
     #[track_caller]
     pub fn set_hit_min(&self, value: bool) {
         crate::schema::expect_access(self.try_set_hit_min(value), "CMathCounter::m_bHitMin");
     }
 
+    /// Writes `hit_min` with network notification, returning access errors to the caller.
     pub fn try_set_hit_min(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HIT_MIN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CMathCounter::m_bHitMax`.
+    /// Accesses engine field `CMathCounter::m_bHitMax` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hit_max` to handle errors.
     #[track_caller]
     pub fn hit_max(&self) -> bool {
         crate::schema::expect_access(self.try_hit_max(), "CMathCounter::m_bHitMax")
     }
 
+    /// Reads `hit_max`, returning an error for an invalid object or incompatible schema.
     pub fn try_hit_max(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HIT_MAX;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `hit_max` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hit_max` to handle errors.
     #[track_caller]
     pub fn set_hit_max(&self, value: bool) {
         crate::schema::expect_access(self.try_set_hit_max(value), "CMathCounter::m_bHitMax");
     }
 
+    /// Writes `hit_max` with network notification, returning access errors to the caller.
     pub fn try_set_hit_max(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HIT_MAX;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CMathCounter::m_bDisabled`.
+    /// Accesses engine field `CMathCounter::m_bDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disabled` to handle errors.
     #[track_caller]
     pub fn disabled(&self) -> bool {
         crate::schema::expect_access(self.try_disabled(), "CMathCounter::m_bDisabled")
     }
 
+    /// Reads `disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disabled` to handle errors.
     #[track_caller]
     pub fn set_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_disabled(value), "CMathCounter::m_bDisabled");
     }
 
+    /// Writes `disabled` with network notification, returning access errors to the caller.
     pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CMathCounter::m_OnHitMin`.
+    /// Accesses engine field `CMathCounter::m_OnHitMin` (`CEntityIOOutput`).
     pub fn on_hit_min(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_HIT_MIN;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CMathCounter::m_OnHitMax`.
+    /// Accesses engine field `CMathCounter::m_OnHitMax` (`CEntityIOOutput`).
     pub fn on_hit_max(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_HIT_MAX;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CMathCounter::m_OnChangedFromMin`.
+    /// Accesses engine field `CMathCounter::m_OnChangedFromMin` (`CEntityIOOutput`).
     pub fn on_changed_from_min(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_CHANGED_FROM_MIN;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CMathCounter::m_OnChangedFromMax`.
+    /// Accesses engine field `CMathCounter::m_OnChangedFromMax` (`CEntityIOOutput`).
     pub fn on_changed_from_max(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_CHANGED_FROM_MAX;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

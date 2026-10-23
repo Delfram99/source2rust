@@ -2,6 +2,26 @@
 use super::super::classes::ServerAuthoritativeWeaponSlot_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `ServerAuthoritativeWeaponSlot_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::ServerAuthoritativeWeaponSlot_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `unClass` | `uint16` | [`class()`](Self::class) → `u16` | [`set_class()`](Self::set_class) |
+/// | `unSlot` | `uint16` | [`slot()`](Self::slot) → `u16` | [`set_slot()`](Self::set_slot) |
+/// | `unItemDefIdx` | `uint16` | [`item_def_idx()`](Self::item_def_idx) → `u16` | [`set_item_def_idx()`](Self::set_item_def_idx) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ServerAuthoritativeWeaponSlot_t(pub(crate) SchemaObject);
 
@@ -15,76 +35,100 @@ impl ServerAuthoritativeWeaponSlot_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"ServerAuthoritativeWeaponSlot_t")
     }
 
-    /// `ServerAuthoritativeWeaponSlot_t::unClass`.
+    /// Accesses engine field `ServerAuthoritativeWeaponSlot_t::unClass` (`uint16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_class` to handle errors.
     #[track_caller]
     pub fn class(&self) -> u16 {
         crate::schema::expect_access(self.try_class(), "ServerAuthoritativeWeaponSlot_t::unClass")
     }
 
+    /// Reads `class`, returning an error for an invalid object or incompatible schema.
     pub fn try_class(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::UN_CLASS;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `class` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_class` to handle errors.
     #[track_caller]
     pub fn set_class(&self, value: u16) {
         crate::schema::expect_access(self.try_set_class(value), "ServerAuthoritativeWeaponSlot_t::unClass");
     }
 
+    /// Writes `class` with network notification, returning access errors to the caller.
     pub fn try_set_class(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::UN_CLASS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `ServerAuthoritativeWeaponSlot_t::unSlot`.
+    /// Accesses engine field `ServerAuthoritativeWeaponSlot_t::unSlot` (`uint16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_slot` to handle errors.
     #[track_caller]
     pub fn slot(&self) -> u16 {
         crate::schema::expect_access(self.try_slot(), "ServerAuthoritativeWeaponSlot_t::unSlot")
     }
 
+    /// Reads `slot`, returning an error for an invalid object or incompatible schema.
     pub fn try_slot(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::UN_SLOT;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `slot` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_slot` to handle errors.
     #[track_caller]
     pub fn set_slot(&self, value: u16) {
         crate::schema::expect_access(self.try_set_slot(value), "ServerAuthoritativeWeaponSlot_t::unSlot");
     }
 
+    /// Writes `slot` with network notification, returning access errors to the caller.
     pub fn try_set_slot(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::UN_SLOT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `ServerAuthoritativeWeaponSlot_t::unItemDefIdx`.
+    /// Accesses engine field `ServerAuthoritativeWeaponSlot_t::unItemDefIdx` (`uint16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_item_def_idx` to handle errors.
     #[track_caller]
     pub fn item_def_idx(&self) -> u16 {
         crate::schema::expect_access(self.try_item_def_idx(), "ServerAuthoritativeWeaponSlot_t::unItemDefIdx")
     }
 
+    /// Reads `item_def_idx`, returning an error for an invalid object or incompatible schema.
     pub fn try_item_def_idx(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::UN_ITEM_DEF_IDX;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `item_def_idx` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_item_def_idx` to handle errors.
     #[track_caller]
     pub fn set_item_def_idx(&self, value: u16) {
         crate::schema::expect_access(self.try_set_item_def_idx(value), "ServerAuthoritativeWeaponSlot_t::unItemDefIdx");
     }
 
+    /// Writes `item_def_idx` with network notification, returning access errors to the caller.
     pub fn try_set_item_def_idx(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::UN_ITEM_DEF_IDX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))

@@ -2,6 +2,24 @@
 use super::super::classes::ResourceId_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `ResourceId_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::ResourceId_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_Value` | `uint64` | [`value()`](Self::value) → `u64` | [`set_value()`](Self::set_value) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ResourceId_t(pub(crate) SchemaObject);
 
@@ -15,34 +33,44 @@ impl ResourceId_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"ResourceId_t")
     }
 
-    /// `ResourceId_t::m_Value`.
+    /// Accesses engine field `ResourceId_t::m_Value` (`uint64`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_value` to handle errors.
     #[track_caller]
     pub fn value(&self) -> u64 {
         crate::schema::expect_access(self.try_value(), "ResourceId_t::m_Value")
     }
 
+    /// Reads `value`, returning an error for an invalid object or incompatible schema.
     pub fn try_value(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::VALUE;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `value` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_value` to handle errors.
     #[track_caller]
     pub fn set_value(&self, value: u64) {
         crate::schema::expect_access(self.try_set_value(value), "ResourceId_t::m_Value");
     }
 
+    /// Writes `value` with network notification, returning access errors to the caller.
     pub fn try_set_value(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::VALUE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))

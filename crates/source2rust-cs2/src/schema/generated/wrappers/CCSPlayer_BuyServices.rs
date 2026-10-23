@@ -2,6 +2,28 @@
 use super::super::classes::CCSPlayer_BuyServices as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSPlayer_BuyServices`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPlayerPawnComponent`](crate::schema::wrappers::CPlayerPawnComponent). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSPlayer_BuyServices)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_vecSellbackPurchaseEntries` | `CUtlVectorEmbeddedNetworkVar< SellbackPurchaseEntry_t >` | [`sellback_purchase_entries()`](Self::sellback_purchase_entries) → `SchemaVector<wrappers::SellbackPurchaseEntry_t>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSPlayer_BuyServices(pub(crate) super::CPlayerPawnComponent);
 
@@ -15,24 +37,28 @@ impl CCSPlayer_BuyServices {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSPlayer_BuyServices")
     }
 
-    /// `CCSPlayer_BuyServices::m_vecSellbackPurchaseEntries`.
+    /// Accesses engine field `CCSPlayer_BuyServices::m_vecSellbackPurchaseEntries` (`CUtlVectorEmbeddedNetworkVar< SellbackPurchaseEntry_t >`).
     pub fn sellback_purchase_entries(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::SellbackPurchaseEntry_t> {
         let field = &fields::VEC_SELLBACK_PURCHASE_ENTRIES;
         <crate::schema::SchemaVector<crate::schema::wrappers::SellbackPurchaseEntry_t>>::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CPlayerPawnComponent` base class.
     pub fn parent(&self) -> super::CPlayerPawnComponent {
         self.0.clone()
     }

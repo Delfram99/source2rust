@@ -2,6 +2,27 @@
 use super::super::classes::CConstantForceController as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CConstantForceController`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CConstantForceController)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_linear` | `Vector` | [`linear()`](Self::linear) → `Vector` | [`set_linear()`](Self::set_linear) |
+/// | `m_angular` | `RotationVector` | [`angular()`](Self::angular) → `Vector` | [`set_angular()`](Self::set_angular) |
+/// | `m_linearSave` | `Vector` | [`linear_save()`](Self::linear_save) → `Vector` | [`set_linear_save()`](Self::set_linear_save) |
+/// | `m_angularSave` | `RotationVector` | [`angular_save()`](Self::angular_save) → `Vector` | [`set_angular_save()`](Self::set_angular_save) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CConstantForceController(pub(crate) SchemaObject);
 
@@ -15,97 +36,128 @@ impl CConstantForceController {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CConstantForceController")
     }
 
-    /// `CConstantForceController::m_linear`.
+    /// Accesses engine field `CConstantForceController::m_linear` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_linear` to handle errors.
     #[track_caller]
     pub fn linear(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_linear(), "CConstantForceController::m_linear")
     }
 
+    /// Reads `linear`, returning an error for an invalid object or incompatible schema.
     pub fn try_linear(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::LINEAR;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `linear` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_linear` to handle errors.
     #[track_caller]
     pub fn set_linear(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_linear(value), "CConstantForceController::m_linear");
     }
 
+    /// Writes `linear` with network notification, returning access errors to the caller.
     pub fn try_set_linear(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::LINEAR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CConstantForceController::m_angular`.
+    /// Accesses engine field `CConstantForceController::m_angular` (`RotationVector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_angular` to handle errors.
     #[track_caller]
     pub fn angular(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_angular(), "CConstantForceController::m_angular")
     }
 
+    /// Reads `angular`, returning an error for an invalid object or incompatible schema.
     pub fn try_angular(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::ANGULAR;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `angular` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_angular` to handle errors.
     #[track_caller]
     pub fn set_angular(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_angular(value), "CConstantForceController::m_angular");
     }
 
+    /// Writes `angular` with network notification, returning access errors to the caller.
     pub fn try_set_angular(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::ANGULAR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CConstantForceController::m_linearSave`.
+    /// Accesses engine field `CConstantForceController::m_linearSave` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_linear_save` to handle errors.
     #[track_caller]
     pub fn linear_save(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_linear_save(), "CConstantForceController::m_linearSave")
     }
 
+    /// Reads `linear_save`, returning an error for an invalid object or incompatible schema.
     pub fn try_linear_save(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::LINEAR_SAVE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `linear_save` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_linear_save` to handle errors.
     #[track_caller]
     pub fn set_linear_save(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_linear_save(value), "CConstantForceController::m_linearSave");
     }
 
+    /// Writes `linear_save` with network notification, returning access errors to the caller.
     pub fn try_set_linear_save(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::LINEAR_SAVE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CConstantForceController::m_angularSave`.
+    /// Accesses engine field `CConstantForceController::m_angularSave` (`RotationVector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_angular_save` to handle errors.
     #[track_caller]
     pub fn angular_save(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_angular_save(), "CConstantForceController::m_angularSave")
     }
 
+    /// Reads `angular_save`, returning an error for an invalid object or incompatible schema.
     pub fn try_angular_save(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::ANGULAR_SAVE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `angular_save` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_angular_save` to handle errors.
     #[track_caller]
     pub fn set_angular_save(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_angular_save(value), "CConstantForceController::m_angularSave");
     }
 
+    /// Writes `angular_save` with network notification, returning access errors to the caller.
     pub fn try_set_angular_save(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::ANGULAR_SAVE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))

@@ -2,6 +2,34 @@
 use super::super::classes::CBuoyancyHelper as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CBuoyancyHelper`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CBuoyancyHelper)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_pController` | `IPhysicsMotionController*` | [`controller()`](Self::controller) → `wrappers::IPhysicsMotionController` | Through the returned object |
+/// | `m_nFluidType` | `CUtlStringToken` | [`fluid_type()`](Self::fluid_type) → `StringToken` | [`set_fluid_type()`](Self::set_fluid_type) |
+/// | `m_flFluidDensity` | `float32` | [`fluid_density()`](Self::fluid_density) → `f32` | [`set_fluid_density()`](Self::set_fluid_density) |
+/// | `m_flNeutrallyBuoyantGravity` | `float32` | [`neutrally_buoyant_gravity()`](Self::neutrally_buoyant_gravity) → `f32` | [`set_neutrally_buoyant_gravity()`](Self::set_neutrally_buoyant_gravity) |
+/// | `m_flNeutrallyBuoyantLinearDamping` | `float32` | [`neutrally_buoyant_linear_damping()`](Self::neutrally_buoyant_linear_damping) → `f32` | [`set_neutrally_buoyant_linear_damping()`](Self::set_neutrally_buoyant_linear_damping) |
+/// | `m_flNeutrallyBuoyantAngularDamping` | `float32` | [`neutrally_buoyant_angular_damping()`](Self::neutrally_buoyant_angular_damping) → `f32` | [`set_neutrally_buoyant_angular_damping()`](Self::set_neutrally_buoyant_angular_damping) |
+/// | `m_bNeutrallyBuoyant` | `bool` | [`neutrally_buoyant()`](Self::neutrally_buoyant) → `bool` | [`set_neutrally_buoyant()`](Self::set_neutrally_buoyant) |
+/// | `m_vecFractionOfWheelSubmergedForWheelFriction` | `CUtlVector< float32 >` | [`fraction_of_wheel_submerged_for_wheel_friction()`](Self::fraction_of_wheel_submerged_for_wheel_friction) → `SchemaVector<f32>` | Through supported collection operations |
+/// | `m_vecWheelFrictionScales` | `CUtlVector< float32 >` | [`wheel_friction_scales()`](Self::wheel_friction_scales) → `SchemaVector<f32>` | Through supported collection operations |
+/// | `m_vecFractionOfWheelSubmergedForWheelDrag` | `CUtlVector< float32 >` | [`fraction_of_wheel_submerged_for_wheel_drag()`](Self::fraction_of_wheel_submerged_for_wheel_drag) → `SchemaVector<f32>` | Through supported collection operations |
+/// | `m_vecWheelDrag` | `CUtlVector< float32 >` | [`wheel_drag()`](Self::wheel_drag) → `SchemaVector<f32>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CBuoyancyHelper(pub(crate) SchemaObject);
 
@@ -15,169 +43,214 @@ impl CBuoyancyHelper {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CBuoyancyHelper")
     }
 
-    /// `CBuoyancyHelper::m_pController`.
+    /// Accesses engine field `CBuoyancyHelper::m_pController` (`IPhysicsMotionController*`).
     pub fn controller(&self) -> super::IPhysicsMotionController {
         let field = &fields::P_CONTROLLER;
         super::IPhysicsMotionController::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBuoyancyHelper::m_nFluidType`.
+    /// Accesses engine field `CBuoyancyHelper::m_nFluidType` (`CUtlStringToken`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fluid_type` to handle errors.
     #[track_caller]
     pub fn fluid_type(&self) -> crate::schema::StringToken {
         crate::schema::expect_access(self.try_fluid_type(), "CBuoyancyHelper::m_nFluidType")
     }
 
+    /// Reads `fluid_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_fluid_type(&self) -> Result<crate::schema::StringToken, crate::ApiError> {
         let field = &fields::N_FLUID_TYPE;
         <crate::schema::StringToken as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `fluid_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fluid_type` to handle errors.
     #[track_caller]
     pub fn set_fluid_type(&self, value: crate::schema::StringToken) {
         crate::schema::expect_access(self.try_set_fluid_type(value), "CBuoyancyHelper::m_nFluidType");
     }
 
+    /// Writes `fluid_type` with network notification, returning access errors to the caller.
     pub fn try_set_fluid_type(&self, value: crate::schema::StringToken) -> Result<(), crate::ApiError> {
         let field = &fields::N_FLUID_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBuoyancyHelper::m_flFluidDensity`.
+    /// Accesses engine field `CBuoyancyHelper::m_flFluidDensity` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fluid_density` to handle errors.
     #[track_caller]
     pub fn fluid_density(&self) -> f32 {
         crate::schema::expect_access(self.try_fluid_density(), "CBuoyancyHelper::m_flFluidDensity")
     }
 
+    /// Reads `fluid_density`, returning an error for an invalid object or incompatible schema.
     pub fn try_fluid_density(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FLUID_DENSITY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fluid_density` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fluid_density` to handle errors.
     #[track_caller]
     pub fn set_fluid_density(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fluid_density(value), "CBuoyancyHelper::m_flFluidDensity");
     }
 
+    /// Writes `fluid_density` with network notification, returning access errors to the caller.
     pub fn try_set_fluid_density(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FLUID_DENSITY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBuoyancyHelper::m_flNeutrallyBuoyantGravity`.
+    /// Accesses engine field `CBuoyancyHelper::m_flNeutrallyBuoyantGravity` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_neutrally_buoyant_gravity` to handle errors.
     #[track_caller]
     pub fn neutrally_buoyant_gravity(&self) -> f32 {
         crate::schema::expect_access(self.try_neutrally_buoyant_gravity(), "CBuoyancyHelper::m_flNeutrallyBuoyantGravity")
     }
 
+    /// Reads `neutrally_buoyant_gravity`, returning an error for an invalid object or incompatible schema.
     pub fn try_neutrally_buoyant_gravity(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEUTRALLY_BUOYANT_GRAVITY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `neutrally_buoyant_gravity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_neutrally_buoyant_gravity` to handle errors.
     #[track_caller]
     pub fn set_neutrally_buoyant_gravity(&self, value: f32) {
         crate::schema::expect_access(self.try_set_neutrally_buoyant_gravity(value), "CBuoyancyHelper::m_flNeutrallyBuoyantGravity");
     }
 
+    /// Writes `neutrally_buoyant_gravity` with network notification, returning access errors to the caller.
     pub fn try_set_neutrally_buoyant_gravity(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEUTRALLY_BUOYANT_GRAVITY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBuoyancyHelper::m_flNeutrallyBuoyantLinearDamping`.
+    /// Accesses engine field `CBuoyancyHelper::m_flNeutrallyBuoyantLinearDamping` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_neutrally_buoyant_linear_damping` to handle errors.
     #[track_caller]
     pub fn neutrally_buoyant_linear_damping(&self) -> f32 {
         crate::schema::expect_access(self.try_neutrally_buoyant_linear_damping(), "CBuoyancyHelper::m_flNeutrallyBuoyantLinearDamping")
     }
 
+    /// Reads `neutrally_buoyant_linear_damping`, returning an error for an invalid object or incompatible schema.
     pub fn try_neutrally_buoyant_linear_damping(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEUTRALLY_BUOYANT_LINEAR_DAMPING;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `neutrally_buoyant_linear_damping` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_neutrally_buoyant_linear_damping` to handle errors.
     #[track_caller]
     pub fn set_neutrally_buoyant_linear_damping(&self, value: f32) {
         crate::schema::expect_access(self.try_set_neutrally_buoyant_linear_damping(value), "CBuoyancyHelper::m_flNeutrallyBuoyantLinearDamping");
     }
 
+    /// Writes `neutrally_buoyant_linear_damping` with network notification, returning access errors to the caller.
     pub fn try_set_neutrally_buoyant_linear_damping(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEUTRALLY_BUOYANT_LINEAR_DAMPING;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBuoyancyHelper::m_flNeutrallyBuoyantAngularDamping`.
+    /// Accesses engine field `CBuoyancyHelper::m_flNeutrallyBuoyantAngularDamping` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_neutrally_buoyant_angular_damping` to handle errors.
     #[track_caller]
     pub fn neutrally_buoyant_angular_damping(&self) -> f32 {
         crate::schema::expect_access(self.try_neutrally_buoyant_angular_damping(), "CBuoyancyHelper::m_flNeutrallyBuoyantAngularDamping")
     }
 
+    /// Reads `neutrally_buoyant_angular_damping`, returning an error for an invalid object or incompatible schema.
     pub fn try_neutrally_buoyant_angular_damping(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEUTRALLY_BUOYANT_ANGULAR_DAMPING;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `neutrally_buoyant_angular_damping` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_neutrally_buoyant_angular_damping` to handle errors.
     #[track_caller]
     pub fn set_neutrally_buoyant_angular_damping(&self, value: f32) {
         crate::schema::expect_access(self.try_set_neutrally_buoyant_angular_damping(value), "CBuoyancyHelper::m_flNeutrallyBuoyantAngularDamping");
     }
 
+    /// Writes `neutrally_buoyant_angular_damping` with network notification, returning access errors to the caller.
     pub fn try_set_neutrally_buoyant_angular_damping(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEUTRALLY_BUOYANT_ANGULAR_DAMPING;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBuoyancyHelper::m_bNeutrallyBuoyant`.
+    /// Accesses engine field `CBuoyancyHelper::m_bNeutrallyBuoyant` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_neutrally_buoyant` to handle errors.
     #[track_caller]
     pub fn neutrally_buoyant(&self) -> bool {
         crate::schema::expect_access(self.try_neutrally_buoyant(), "CBuoyancyHelper::m_bNeutrallyBuoyant")
     }
 
+    /// Reads `neutrally_buoyant`, returning an error for an invalid object or incompatible schema.
     pub fn try_neutrally_buoyant(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NEUTRALLY_BUOYANT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `neutrally_buoyant` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_neutrally_buoyant` to handle errors.
     #[track_caller]
     pub fn set_neutrally_buoyant(&self, value: bool) {
         crate::schema::expect_access(self.try_set_neutrally_buoyant(value), "CBuoyancyHelper::m_bNeutrallyBuoyant");
     }
 
+    /// Writes `neutrally_buoyant` with network notification, returning access errors to the caller.
     pub fn try_set_neutrally_buoyant(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NEUTRALLY_BUOYANT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBuoyancyHelper::m_vecFractionOfWheelSubmergedForWheelFriction`.
+    /// Accesses engine field `CBuoyancyHelper::m_vecFractionOfWheelSubmergedForWheelFriction` (`CUtlVector< float32 >`).
     pub fn fraction_of_wheel_submerged_for_wheel_friction(&self) -> crate::schema::SchemaVector<f32> {
         let field = &fields::VEC_FRACTION_OF_WHEEL_SUBMERGED_FOR_WHEEL_FRICTION;
         <crate::schema::SchemaVector<f32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBuoyancyHelper::m_vecWheelFrictionScales`.
+    /// Accesses engine field `CBuoyancyHelper::m_vecWheelFrictionScales` (`CUtlVector< float32 >`).
     pub fn wheel_friction_scales(&self) -> crate::schema::SchemaVector<f32> {
         let field = &fields::VEC_WHEEL_FRICTION_SCALES;
         <crate::schema::SchemaVector<f32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBuoyancyHelper::m_vecFractionOfWheelSubmergedForWheelDrag`.
+    /// Accesses engine field `CBuoyancyHelper::m_vecFractionOfWheelSubmergedForWheelDrag` (`CUtlVector< float32 >`).
     pub fn fraction_of_wheel_submerged_for_wheel_drag(&self) -> crate::schema::SchemaVector<f32> {
         let field = &fields::VEC_FRACTION_OF_WHEEL_SUBMERGED_FOR_WHEEL_DRAG;
         <crate::schema::SchemaVector<f32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBuoyancyHelper::m_vecWheelDrag`.
+    /// Accesses engine field `CBuoyancyHelper::m_vecWheelDrag` (`CUtlVector< float32 >`).
     pub fn wheel_drag(&self) -> crate::schema::SchemaVector<f32> {
         let field = &fields::VEC_WHEEL_DRAG;
         <crate::schema::SchemaVector<f32>>::new(self.object().follow(field.class, field.field))

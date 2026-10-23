@@ -2,6 +2,30 @@
 use super::super::classes::CInstructorEventEntity as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CInstructorEventEntity`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPointEntity`](crate::schema::wrappers::CPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CInstructorEventEntity)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iszName` | `CUtlSymbolLarge` | [`name()`](Self::name) → `String` | [`set_name()`](Self::set_name) |
+/// | `m_iszHintTargetEntity` | `CUtlSymbolLarge` | [`hint_target_entity()`](Self::hint_target_entity) → `String` | [`set_hint_target_entity()`](Self::set_hint_target_entity) |
+/// | `m_hTargetPlayer` | `CHandle< CBasePlayerPawn >` | [`target_player()`](Self::target_player) → `wrappers::CBasePlayerPawn` | [`set_target_player(i32)`](Self::set_target_player) (full handle) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CInstructorEventEntity(pub(crate) super::CPointEntity);
 
@@ -15,81 +39,104 @@ impl CInstructorEventEntity {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CInstructorEventEntity")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CInstructorEventEntity::m_iszName`.
+    /// Accesses engine field `CInstructorEventEntity::m_iszName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_name` to handle errors.
     #[track_caller]
     pub fn name(&self) -> String {
         crate::schema::expect_access(self.try_name(), "CInstructorEventEntity::m_iszName")
     }
 
+    /// Reads `name`, returning an error for an invalid object or incompatible schema.
     pub fn try_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_name` to handle errors.
     #[track_caller]
     pub fn set_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_name(value), "CInstructorEventEntity::m_iszName");
     }
 
+    /// Writes `name` with network notification, returning access errors to the caller.
     pub fn try_set_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CInstructorEventEntity::m_iszHintTargetEntity`.
+    /// Accesses engine field `CInstructorEventEntity::m_iszHintTargetEntity` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hint_target_entity` to handle errors.
     #[track_caller]
     pub fn hint_target_entity(&self) -> String {
         crate::schema::expect_access(self.try_hint_target_entity(), "CInstructorEventEntity::m_iszHintTargetEntity")
     }
 
+    /// Reads `hint_target_entity`, returning an error for an invalid object or incompatible schema.
     pub fn try_hint_target_entity(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_HINT_TARGET_ENTITY;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `hint_target_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hint_target_entity` to handle errors.
     #[track_caller]
     pub fn set_hint_target_entity(&self, value: &str) {
         crate::schema::expect_access(self.try_set_hint_target_entity(value), "CInstructorEventEntity::m_iszHintTargetEntity");
     }
 
+    /// Writes `hint_target_entity` with network notification, returning access errors to the caller.
     pub fn try_set_hint_target_entity(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_HINT_TARGET_ENTITY;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CInstructorEventEntity::m_hTargetPlayer`.
+    /// Accesses engine field `CInstructorEventEntity::m_hTargetPlayer` (`CHandle< CBasePlayerPawn >`).
     pub fn target_player(&self) -> super::CBasePlayerPawn {
         let field = &fields::H_TARGET_PLAYER;
         super::CBasePlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `target_player` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target_player` to handle errors.
     #[track_caller]
     pub fn set_target_player(&self, value: i32) {
         crate::schema::expect_access(self.try_set_target_player(value), "CInstructorEventEntity::m_hTargetPlayer");
     }
 
+    /// Writes `target_player` with network notification, returning access errors to the caller.
     pub fn try_set_target_player(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TARGET_PLAYER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CPointEntity` base class.
     pub fn parent(&self) -> super::CPointEntity {
         self.0.clone()
     }

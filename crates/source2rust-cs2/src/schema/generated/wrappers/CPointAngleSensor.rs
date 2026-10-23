@@ -2,6 +2,37 @@
 use super::super::classes::CPointAngleSensor as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPointAngleSensor`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPointEntity`](crate::schema::wrappers::CPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPointAngleSensor)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bDisabled` | `bool` | [`disabled()`](Self::disabled) → `bool` | [`set_disabled()`](Self::set_disabled) |
+/// | `m_nLookAtName` | `CUtlSymbolLarge` | [`look_at_name()`](Self::look_at_name) → `String` | [`set_look_at_name()`](Self::set_look_at_name) |
+/// | `m_hTargetEntity` | `CHandle< CBaseEntity >` | [`target_entity()`](Self::target_entity) → `wrappers::CBaseEntity` | [`set_target_entity(i32)`](Self::set_target_entity) (full handle) |
+/// | `m_hLookAtEntity` | `CHandle< CBaseEntity >` | [`look_at_entity()`](Self::look_at_entity) → `wrappers::CBaseEntity` | [`set_look_at_entity(i32)`](Self::set_look_at_entity) (full handle) |
+/// | `m_flDuration` | `float32` | [`duration()`](Self::duration) → `f32` | [`set_duration()`](Self::set_duration) |
+/// | `m_flDotTolerance` | `float32` | [`dot_tolerance()`](Self::dot_tolerance) → `f32` | [`set_dot_tolerance()`](Self::set_dot_tolerance) |
+/// | `m_flFacingTime` | `float32` | [`facing_time()`](Self::facing_time) → `f32` | [`set_facing_time()`](Self::set_facing_time) |
+/// | `m_bFired` | `bool` | [`fired()`](Self::fired) → `bool` | [`set_fired()`](Self::set_fired) |
+/// | `m_OnFacingLookat` | `CEntityIOOutput` | [`on_facing_lookat()`](Self::on_facing_lookat) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnNotFacingLookat` | `CEntityIOOutput` | [`on_not_facing_lookat()`](Self::on_not_facing_lookat) → `wrappers::CEntityIOOutput` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPointAngleSensor(pub(crate) super::CPointEntity);
 
@@ -15,193 +46,248 @@ impl CPointAngleSensor {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPointAngleSensor")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPointAngleSensor::m_bDisabled`.
+    /// Accesses engine field `CPointAngleSensor::m_bDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disabled` to handle errors.
     #[track_caller]
     pub fn disabled(&self) -> bool {
         crate::schema::expect_access(self.try_disabled(), "CPointAngleSensor::m_bDisabled")
     }
 
+    /// Reads `disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disabled` to handle errors.
     #[track_caller]
     pub fn set_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_disabled(value), "CPointAngleSensor::m_bDisabled");
     }
 
+    /// Writes `disabled` with network notification, returning access errors to the caller.
     pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointAngleSensor::m_nLookAtName`.
+    /// Accesses engine field `CPointAngleSensor::m_nLookAtName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_look_at_name` to handle errors.
     #[track_caller]
     pub fn look_at_name(&self) -> String {
         crate::schema::expect_access(self.try_look_at_name(), "CPointAngleSensor::m_nLookAtName")
     }
 
+    /// Reads `look_at_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_look_at_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::N_LOOK_AT_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `look_at_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_look_at_name` to handle errors.
     #[track_caller]
     pub fn set_look_at_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_look_at_name(value), "CPointAngleSensor::m_nLookAtName");
     }
 
+    /// Writes `look_at_name` with network notification, returning access errors to the caller.
     pub fn try_set_look_at_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::N_LOOK_AT_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointAngleSensor::m_hTargetEntity`.
+    /// Accesses engine field `CPointAngleSensor::m_hTargetEntity` (`CHandle< CBaseEntity >`).
     pub fn target_entity(&self) -> super::CBaseEntity {
         let field = &fields::H_TARGET_ENTITY;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `target_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target_entity` to handle errors.
     #[track_caller]
     pub fn set_target_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_target_entity(value), "CPointAngleSensor::m_hTargetEntity");
     }
 
+    /// Writes `target_entity` with network notification, returning access errors to the caller.
     pub fn try_set_target_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TARGET_ENTITY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPointAngleSensor::m_hLookAtEntity`.
+    /// Accesses engine field `CPointAngleSensor::m_hLookAtEntity` (`CHandle< CBaseEntity >`).
     pub fn look_at_entity(&self) -> super::CBaseEntity {
         let field = &fields::H_LOOK_AT_ENTITY;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `look_at_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_look_at_entity` to handle errors.
     #[track_caller]
     pub fn set_look_at_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_look_at_entity(value), "CPointAngleSensor::m_hLookAtEntity");
     }
 
+    /// Writes `look_at_entity` with network notification, returning access errors to the caller.
     pub fn try_set_look_at_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_LOOK_AT_ENTITY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPointAngleSensor::m_flDuration`.
+    /// Accesses engine field `CPointAngleSensor::m_flDuration` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_duration` to handle errors.
     #[track_caller]
     pub fn duration(&self) -> f32 {
         crate::schema::expect_access(self.try_duration(), "CPointAngleSensor::m_flDuration")
     }
 
+    /// Reads `duration`, returning an error for an invalid object or incompatible schema.
     pub fn try_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `duration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_duration` to handle errors.
     #[track_caller]
     pub fn set_duration(&self, value: f32) {
         crate::schema::expect_access(self.try_set_duration(value), "CPointAngleSensor::m_flDuration");
     }
 
+    /// Writes `duration` with network notification, returning access errors to the caller.
     pub fn try_set_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointAngleSensor::m_flDotTolerance`.
+    /// Accesses engine field `CPointAngleSensor::m_flDotTolerance` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dot_tolerance` to handle errors.
     #[track_caller]
     pub fn dot_tolerance(&self) -> f32 {
         crate::schema::expect_access(self.try_dot_tolerance(), "CPointAngleSensor::m_flDotTolerance")
     }
 
+    /// Reads `dot_tolerance`, returning an error for an invalid object or incompatible schema.
     pub fn try_dot_tolerance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DOT_TOLERANCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `dot_tolerance` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dot_tolerance` to handle errors.
     #[track_caller]
     pub fn set_dot_tolerance(&self, value: f32) {
         crate::schema::expect_access(self.try_set_dot_tolerance(value), "CPointAngleSensor::m_flDotTolerance");
     }
 
+    /// Writes `dot_tolerance` with network notification, returning access errors to the caller.
     pub fn try_set_dot_tolerance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DOT_TOLERANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointAngleSensor::m_flFacingTime`.
+    /// Accesses engine field `CPointAngleSensor::m_flFacingTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_facing_time` to handle errors.
     #[track_caller]
     pub fn facing_time(&self) -> f32 {
         crate::schema::expect_access(self.try_facing_time(), "CPointAngleSensor::m_flFacingTime")
     }
 
+    /// Reads `facing_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_facing_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FACING_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `facing_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_facing_time` to handle errors.
     #[track_caller]
     pub fn set_facing_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_facing_time(value), "CPointAngleSensor::m_flFacingTime");
     }
 
+    /// Writes `facing_time` with network notification, returning access errors to the caller.
     pub fn try_set_facing_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FACING_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointAngleSensor::m_bFired`.
+    /// Accesses engine field `CPointAngleSensor::m_bFired` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fired` to handle errors.
     #[track_caller]
     pub fn fired(&self) -> bool {
         crate::schema::expect_access(self.try_fired(), "CPointAngleSensor::m_bFired")
     }
 
+    /// Reads `fired`, returning an error for an invalid object or incompatible schema.
     pub fn try_fired(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FIRED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `fired` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fired` to handle errors.
     #[track_caller]
     pub fn set_fired(&self, value: bool) {
         crate::schema::expect_access(self.try_set_fired(value), "CPointAngleSensor::m_bFired");
     }
 
+    /// Writes `fired` with network notification, returning access errors to the caller.
     pub fn try_set_fired(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FIRED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointAngleSensor::m_OnFacingLookat`.
+    /// Accesses engine field `CPointAngleSensor::m_OnFacingLookat` (`CEntityIOOutput`).
     pub fn on_facing_lookat(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_FACING_LOOKAT;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPointAngleSensor::m_OnNotFacingLookat`.
+    /// Accesses engine field `CPointAngleSensor::m_OnNotFacingLookat` (`CEntityIOOutput`).
     pub fn on_not_facing_lookat(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_NOT_FACING_LOOKAT;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CPointEntity` base class.
     pub fn parent(&self) -> super::CPointEntity {
         self.0.clone()
     }

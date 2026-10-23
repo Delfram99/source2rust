@@ -2,6 +2,27 @@
 use super::super::classes::constraint_axislimit_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `constraint_axislimit_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::constraint_axislimit_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `flMinRotation` | `float32` | [`min_rotation()`](Self::min_rotation) → `f32` | [`set_min_rotation()`](Self::set_min_rotation) |
+/// | `flMaxRotation` | `float32` | [`max_rotation()`](Self::max_rotation) → `f32` | [`set_max_rotation()`](Self::set_max_rotation) |
+/// | `flMotorTargetAngSpeed` | `float32` | [`motor_target_ang_speed()`](Self::motor_target_ang_speed) → `f32` | [`set_motor_target_ang_speed()`](Self::set_motor_target_ang_speed) |
+/// | `flMotorMaxTorque` | `float32` | [`motor_max_torque()`](Self::motor_max_torque) → `f32` | [`set_motor_max_torque()`](Self::set_motor_max_torque) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct constraint_axislimit_t(pub(crate) SchemaObject);
 
@@ -15,97 +36,128 @@ impl constraint_axislimit_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"constraint_axislimit_t")
     }
 
-    /// `constraint_axislimit_t::flMinRotation`.
+    /// Accesses engine field `constraint_axislimit_t::flMinRotation` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_min_rotation` to handle errors.
     #[track_caller]
     pub fn min_rotation(&self) -> f32 {
         crate::schema::expect_access(self.try_min_rotation(), "constraint_axislimit_t::flMinRotation")
     }
 
+    /// Reads `min_rotation`, returning an error for an invalid object or incompatible schema.
     pub fn try_min_rotation(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MIN_ROTATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `min_rotation` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_min_rotation` to handle errors.
     #[track_caller]
     pub fn set_min_rotation(&self, value: f32) {
         crate::schema::expect_access(self.try_set_min_rotation(value), "constraint_axislimit_t::flMinRotation");
     }
 
+    /// Writes `min_rotation` with network notification, returning access errors to the caller.
     pub fn try_set_min_rotation(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MIN_ROTATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `constraint_axislimit_t::flMaxRotation`.
+    /// Accesses engine field `constraint_axislimit_t::flMaxRotation` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_rotation` to handle errors.
     #[track_caller]
     pub fn max_rotation(&self) -> f32 {
         crate::schema::expect_access(self.try_max_rotation(), "constraint_axislimit_t::flMaxRotation")
     }
 
+    /// Reads `max_rotation`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_rotation(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_ROTATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `max_rotation` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_rotation` to handle errors.
     #[track_caller]
     pub fn set_max_rotation(&self, value: f32) {
         crate::schema::expect_access(self.try_set_max_rotation(value), "constraint_axislimit_t::flMaxRotation");
     }
 
+    /// Writes `max_rotation` with network notification, returning access errors to the caller.
     pub fn try_set_max_rotation(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_ROTATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `constraint_axislimit_t::flMotorTargetAngSpeed`.
+    /// Accesses engine field `constraint_axislimit_t::flMotorTargetAngSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_motor_target_ang_speed` to handle errors.
     #[track_caller]
     pub fn motor_target_ang_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_motor_target_ang_speed(), "constraint_axislimit_t::flMotorTargetAngSpeed")
     }
 
+    /// Reads `motor_target_ang_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_motor_target_ang_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MOTOR_TARGET_ANG_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `motor_target_ang_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_motor_target_ang_speed` to handle errors.
     #[track_caller]
     pub fn set_motor_target_ang_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_motor_target_ang_speed(value), "constraint_axislimit_t::flMotorTargetAngSpeed");
     }
 
+    /// Writes `motor_target_ang_speed` with network notification, returning access errors to the caller.
     pub fn try_set_motor_target_ang_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MOTOR_TARGET_ANG_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `constraint_axislimit_t::flMotorMaxTorque`.
+    /// Accesses engine field `constraint_axislimit_t::flMotorMaxTorque` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_motor_max_torque` to handle errors.
     #[track_caller]
     pub fn motor_max_torque(&self) -> f32 {
         crate::schema::expect_access(self.try_motor_max_torque(), "constraint_axislimit_t::flMotorMaxTorque")
     }
 
+    /// Reads `motor_max_torque`, returning an error for an invalid object or incompatible schema.
     pub fn try_motor_max_torque(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MOTOR_MAX_TORQUE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `motor_max_torque` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_motor_max_torque` to handle errors.
     #[track_caller]
     pub fn set_motor_max_torque(&self, value: f32) {
         crate::schema::expect_access(self.try_set_motor_max_torque(value), "constraint_axislimit_t::flMotorMaxTorque");
     }
 
+    /// Writes `motor_max_torque` with network notification, returning access errors to the caller.
     pub fn try_set_motor_max_torque(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MOTOR_MAX_TORQUE;
         self.object().set_float(field.class, field.field, value, true)

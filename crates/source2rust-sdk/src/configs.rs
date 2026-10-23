@@ -1,27 +1,10 @@
 //! Typed plugin configuration in `source2rust/configs/<plugin>/`.
 //!
-//! The extension selects JSONC (`.jsonc`, `.json`) or KeyValues 1 (`.kv`).
-//! Load once during `on_load`, then read ordinary Rust fields without I/O or ABI calls.
-//! `load_or_create` uses a neighboring `.example` file, or `Default`, only when the
-//! target is missing. Invalid files produce an error; they are never overwritten.
-//! `reload` replaces the in-memory value only after successful parsing. `save`
-//! atomically replaces the file and regenerates formatting, without preserving comments.
-//!
-//! KV files have one named root, booleans use `"1"`/`"0"`, and repeated keys represent
-//! sequences. These are data files: engine `#include`, `#base` and conditionals are
-//! not supported. `#[plugin_config]` supplies defaults for missing fields and
-//! generates serialization and `Default`. The optional filename defaults to
-//! `config.jsonc`; choose `.kv` to use KeyValues. String literal defaults are
-//! converted into the field type; other defaults are ordinary Rust expressions.
-//! Fields without `#[config(default = ...)]` use their type's `Default`.
-//! Serde attributes such as `#[serde(rename = "Enabled")]` remain available.
-//! Before saving, the serialized data must survive a typed round trip unchanged.
-//! KV omits empty sequences and `None`: if a declared default would restore a
-//! different value, saving fails without replacing the file. Use JSONC when
-//! explicit empty lists or nulls must override non-empty defaults.
+//! # Define and load a config
 //!
 //! ```no_run
 //! use source2rust_sdk::prelude::*;
+//!
 //! #[plugin_config("my_plugin", "settings.jsonc")]
 //! struct Settings {
 //!     #[config(default = true)]
@@ -33,12 +16,57 @@
 //! }
 //!
 //! let mut config = Settings::load();
-//! config.enabled = true;
+//! config.enabled = false;
 //! config.save();
 //! config.reload();
-//! // Another file/format can use the same type:
-//! let kv = Config::<Settings>::load_or_create("my_plugin", "settings.kv");
 //! ```
+//!
+//! Load during `on_load`, then read ordinary Rust fields without I/O or ABI calls.
+//! The macro generates Serde implementations, `Default` and `Settings::load()`.
+//! String-literal defaults convert into the field type; other defaults are Rust
+//! expressions. Unannotated fields use their type's `Default`. Serde attributes
+//! such as `#[serde(rename = "Enabled")]` remain available.
+//!
+//! # File formats
+//!
+//! The extension chooses the format; the default filename is `config.jsonc`.
+//!
+//! | Extension | Format | Notes |
+//! | --- | --- | --- |
+//! | `.jsonc`, `.json` | JSON with comments | Suitable for explicit empty lists and null values |
+//! | `.kv` | KeyValues 1 | One named root; booleans are `"1"`/`"0"`; repeated keys represent sequences |
+//!
+//! KV files are data files. Engine `#include`, `#base` and conditionals are not
+//! supported. This file parser is separate from native [`crate::keyvalues`] trees
+//! and KV3-backed [`crate::entity_keyvalues`] spawn parameters.
+//!
+//! ```no_run
+//! # use source2rust_sdk::prelude::*;
+//! # #[plugin_config("my_plugin")]
+//! # struct Settings { enabled: bool }
+//! // The same type can be stored in a different supported format.
+//! let config = Config::<Settings>::load_or_create("my_plugin", "settings.kv");
+//! ```
+//!
+//! # Creation, reload and save
+//!
+//! | Operation | Behavior |
+//! | --- | --- |
+//! | [`Config::load`] | Read an existing file; absence is an error |
+//! | [`Config::load_or_create`] | If missing, use a neighboring `.example` file, otherwise `Default` |
+//! | [`Config::reload`] | Replace in-memory values only after successful parsing |
+//! | [`Config::save`] | Serialize and atomically replace the file; comments/formatting are regenerated |
+//!
+//! Invalid existing files are never silently replaced with defaults. SDK methods
+//! panic with file diagnostics on failure; callback boundaries catch those panics.
+//! Use normal relative plugin/file names, without escaping the configured directory.
+//!
+//! # KeyValues round-trip limits
+//!
+//! Before saving, serialized data must survive a typed round trip unchanged.
+//! KV omits empty sequences and `None`. If a declared default would restore a
+//! different value, saving fails without replacing the file. Use JSONC when explicit
+//! empty lists or nulls must override non-empty defaults.
 
 use std::io::{self, Write};
 use std::ops::{Deref, DerefMut};
@@ -52,6 +80,9 @@ enum Format {
     KeyValues,
 }
 
+/// An owned deserialized configuration plus its resolved file path.
+///
+/// Mutating values in memory does not write the file; call `save` explicitly.
 pub struct Config<T> {
     path: PathBuf,
     format: Format,
@@ -60,12 +91,14 @@ pub struct Config<T> {
 }
 
 impl<T> Config<T> {
+    /// Returns the resolved configuration path used by load, reload and save.
     pub fn path(&self) -> &Path {
         &self.path
     }
 }
 
 impl<T: DeserializeOwned> Config<T> {
+    /// Loads an existing plugin config. Panics on path, I/O or deserialization errors.
     #[track_caller]
     pub fn load(plugin: &str, file: &str) -> Self {
         Self::read(config_path(plugin, file))
@@ -78,6 +111,7 @@ impl<T: DeserializeOwned> Config<T> {
         Self { path, format, root, value }
     }
 
+    /// Replaces in-memory values with the file contents after a successful read and parse.
     #[track_caller]
     pub fn reload(&mut self) {
         let loaded = Self::read(self.path.clone());
@@ -86,6 +120,7 @@ impl<T: DeserializeOwned> Config<T> {
 }
 
 impl<T: Serialize + DeserializeOwned> Config<T> {
+    /// Serializes current values to this config's file; see module docs for format preservation limits.
     #[track_caller]
     pub fn save(&self) {
         let (text, _) = prepare(&self.value, self.format, &self.root, &self.path);
@@ -94,6 +129,9 @@ impl<T: Serialize + DeserializeOwned> Config<T> {
 }
 
 impl<T: DeserializeOwned + Serialize + Default> Config<T> {
+    /// Loads an existing config or creates it from a neighboring `.example` file, then `T::default()`.
+    ///
+    /// An invalid existing file is an error; it is not replaced with defaults.
     #[track_caller]
     pub fn load_or_create(plugin: &str, file: &str) -> Self {
         Self::read_or_create(config_path(plugin, file), plugin)

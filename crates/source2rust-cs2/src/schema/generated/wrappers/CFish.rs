@@ -2,6 +2,51 @@
 use super::super::classes::CFish as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CFish`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseAnimGraph`](crate::schema::wrappers::CBaseAnimGraph). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CFish)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_pool` | `CHandle< CFishPool >` | [`pool()`](Self::pool) → `wrappers::CFishPool` | [`set_pool(i32)`](Self::set_pool) (full handle) |
+/// | `m_id` | `uint32` | [`id()`](Self::id) → `u32` | [`set_id()`](Self::set_id) |
+/// | `m_x` | `float32` | [`x()`](Self::x) → `f32` | [`set_x()`](Self::set_x) |
+/// | `m_y` | `float32` | [`y()`](Self::y) → `f32` | [`set_y()`](Self::set_y) |
+/// | `m_z` | `float32` | [`z()`](Self::z) → `f32` | [`set_z()`](Self::set_z) |
+/// | `m_angle` | `float32` | [`angle()`](Self::angle) → `f32` | [`set_angle()`](Self::set_angle) |
+/// | `m_angleChange` | `float32` | [`angle_change()`](Self::angle_change) → `f32` | [`set_angle_change()`](Self::set_angle_change) |
+/// | `m_forward` | `Vector` | [`forward()`](Self::forward) → `Vector` | [`set_forward()`](Self::set_forward) |
+/// | `m_perp` | `Vector` | [`perp()`](Self::perp) → `Vector` | [`set_perp()`](Self::set_perp) |
+/// | `m_poolOrigin` | `Vector` | [`pool_origin()`](Self::pool_origin) → `Vector` | [`set_pool_origin()`](Self::set_pool_origin) |
+/// | `m_waterLevel` | `float32` | [`water_level()`](Self::water_level) → `f32` | [`set_water_level()`](Self::set_water_level) |
+/// | `m_speed` | `float32` | [`speed()`](Self::speed) → `f32` | [`set_speed()`](Self::set_speed) |
+/// | `m_desiredSpeed` | `float32` | [`desired_speed()`](Self::desired_speed) → `f32` | [`set_desired_speed()`](Self::set_desired_speed) |
+/// | `m_calmSpeed` | `float32` | [`calm_speed()`](Self::calm_speed) → `f32` | [`set_calm_speed()`](Self::set_calm_speed) |
+/// | `m_panicSpeed` | `float32` | [`panic_speed()`](Self::panic_speed) → `f32` | [`set_panic_speed()`](Self::set_panic_speed) |
+/// | `m_avoidRange` | `float32` | [`avoid_range()`](Self::avoid_range) → `f32` | [`set_avoid_range()`](Self::set_avoid_range) |
+/// | `m_turnTimer` | `CountdownTimer` | [`turn_timer()`](Self::turn_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_turnClockwise` | `bool` | [`turn_clockwise()`](Self::turn_clockwise) → `bool` | [`set_turn_clockwise()`](Self::set_turn_clockwise) |
+/// | `m_goTimer` | `CountdownTimer` | [`go_timer()`](Self::go_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_moveTimer` | `CountdownTimer` | [`move_timer()`](Self::move_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_panicTimer` | `CountdownTimer` | [`panic_timer()`](Self::panic_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_disperseTimer` | `CountdownTimer` | [`disperse_timer()`](Self::disperse_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_proximityTimer` | `CountdownTimer` | [`proximity_timer()`](Self::proximity_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_visible` | `CUtlVector< CFish* >` | [`visible()`](Self::visible) → `SchemaVector<wrappers::CFish>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CFish(pub(crate) super::CBaseAnimGraph);
 
@@ -15,417 +60,538 @@ impl CFish {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CFish")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CFish::m_pool`.
+    /// Accesses engine field `CFish::m_pool` (`CHandle< CFishPool >`).
     pub fn pool(&self) -> super::CFishPool {
         let field = &fields::POOL;
         super::CFishPool::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `pool` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pool` to handle errors.
     #[track_caller]
     pub fn set_pool(&self, value: i32) {
         crate::schema::expect_access(self.try_set_pool(value), "CFish::m_pool");
     }
 
+    /// Writes `pool` with network notification, returning access errors to the caller.
     pub fn try_set_pool(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::POOL;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CFish::m_id`.
+    /// Accesses engine field `CFish::m_id` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_id` to handle errors.
     #[track_caller]
     pub fn id(&self) -> u32 {
         crate::schema::expect_access(self.try_id(), "CFish::m_id")
     }
 
+    /// Reads `id`, returning an error for an invalid object or incompatible schema.
     pub fn try_id(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::ID;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_id` to handle errors.
     #[track_caller]
     pub fn set_id(&self, value: u32) {
         crate::schema::expect_access(self.try_set_id(value), "CFish::m_id");
     }
 
+    /// Writes `id` with network notification, returning access errors to the caller.
     pub fn try_set_id(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFish::m_x`.
+    /// Accesses engine field `CFish::m_x` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_x` to handle errors.
     #[track_caller]
     pub fn x(&self) -> f32 {
         crate::schema::expect_access(self.try_x(), "CFish::m_x")
     }
 
+    /// Reads `x`, returning an error for an invalid object or incompatible schema.
     pub fn try_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::X;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `x` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_x` to handle errors.
     #[track_caller]
     pub fn set_x(&self, value: f32) {
         crate::schema::expect_access(self.try_set_x(value), "CFish::m_x");
     }
 
+    /// Writes `x` with network notification, returning access errors to the caller.
     pub fn try_set_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFish::m_y`.
+    /// Accesses engine field `CFish::m_y` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_y` to handle errors.
     #[track_caller]
     pub fn y(&self) -> f32 {
         crate::schema::expect_access(self.try_y(), "CFish::m_y")
     }
 
+    /// Reads `y`, returning an error for an invalid object or incompatible schema.
     pub fn try_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::Y;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `y` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_y` to handle errors.
     #[track_caller]
     pub fn set_y(&self, value: f32) {
         crate::schema::expect_access(self.try_set_y(value), "CFish::m_y");
     }
 
+    /// Writes `y` with network notification, returning access errors to the caller.
     pub fn try_set_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFish::m_z`.
+    /// Accesses engine field `CFish::m_z` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_z` to handle errors.
     #[track_caller]
     pub fn z(&self) -> f32 {
         crate::schema::expect_access(self.try_z(), "CFish::m_z")
     }
 
+    /// Reads `z`, returning an error for an invalid object or incompatible schema.
     pub fn try_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::Z;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `z` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_z` to handle errors.
     #[track_caller]
     pub fn set_z(&self, value: f32) {
         crate::schema::expect_access(self.try_set_z(value), "CFish::m_z");
     }
 
+    /// Writes `z` with network notification, returning access errors to the caller.
     pub fn try_set_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFish::m_angle`.
+    /// Accesses engine field `CFish::m_angle` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_angle` to handle errors.
     #[track_caller]
     pub fn angle(&self) -> f32 {
         crate::schema::expect_access(self.try_angle(), "CFish::m_angle")
     }
 
+    /// Reads `angle`, returning an error for an invalid object or incompatible schema.
     pub fn try_angle(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ANGLE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `angle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_angle` to handle errors.
     #[track_caller]
     pub fn set_angle(&self, value: f32) {
         crate::schema::expect_access(self.try_set_angle(value), "CFish::m_angle");
     }
 
+    /// Writes `angle` with network notification, returning access errors to the caller.
     pub fn try_set_angle(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ANGLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFish::m_angleChange`.
+    /// Accesses engine field `CFish::m_angleChange` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_angle_change` to handle errors.
     #[track_caller]
     pub fn angle_change(&self) -> f32 {
         crate::schema::expect_access(self.try_angle_change(), "CFish::m_angleChange")
     }
 
+    /// Reads `angle_change`, returning an error for an invalid object or incompatible schema.
     pub fn try_angle_change(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ANGLE_CHANGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `angle_change` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_angle_change` to handle errors.
     #[track_caller]
     pub fn set_angle_change(&self, value: f32) {
         crate::schema::expect_access(self.try_set_angle_change(value), "CFish::m_angleChange");
     }
 
+    /// Writes `angle_change` with network notification, returning access errors to the caller.
     pub fn try_set_angle_change(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ANGLE_CHANGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFish::m_forward`.
+    /// Accesses engine field `CFish::m_forward` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_forward` to handle errors.
     #[track_caller]
     pub fn forward(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_forward(), "CFish::m_forward")
     }
 
+    /// Reads `forward`, returning an error for an invalid object or incompatible schema.
     pub fn try_forward(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::FORWARD;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `forward` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_forward` to handle errors.
     #[track_caller]
     pub fn set_forward(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_forward(value), "CFish::m_forward");
     }
 
+    /// Writes `forward` with network notification, returning access errors to the caller.
     pub fn try_set_forward(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::FORWARD;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFish::m_perp`.
+    /// Accesses engine field `CFish::m_perp` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_perp` to handle errors.
     #[track_caller]
     pub fn perp(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_perp(), "CFish::m_perp")
     }
 
+    /// Reads `perp`, returning an error for an invalid object or incompatible schema.
     pub fn try_perp(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::PERP;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `perp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_perp` to handle errors.
     #[track_caller]
     pub fn set_perp(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_perp(value), "CFish::m_perp");
     }
 
+    /// Writes `perp` with network notification, returning access errors to the caller.
     pub fn try_set_perp(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::PERP;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFish::m_poolOrigin`.
+    /// Accesses engine field `CFish::m_poolOrigin` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pool_origin` to handle errors.
     #[track_caller]
     pub fn pool_origin(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_pool_origin(), "CFish::m_poolOrigin")
     }
 
+    /// Reads `pool_origin`, returning an error for an invalid object or incompatible schema.
     pub fn try_pool_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::POOL_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `pool_origin` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pool_origin` to handle errors.
     #[track_caller]
     pub fn set_pool_origin(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_pool_origin(value), "CFish::m_poolOrigin");
     }
 
+    /// Writes `pool_origin` with network notification, returning access errors to the caller.
     pub fn try_set_pool_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::POOL_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFish::m_waterLevel`.
+    /// Accesses engine field `CFish::m_waterLevel` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_water_level` to handle errors.
     #[track_caller]
     pub fn water_level(&self) -> f32 {
         crate::schema::expect_access(self.try_water_level(), "CFish::m_waterLevel")
     }
 
+    /// Reads `water_level`, returning an error for an invalid object or incompatible schema.
     pub fn try_water_level(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::WATER_LEVEL;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `water_level` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_water_level` to handle errors.
     #[track_caller]
     pub fn set_water_level(&self, value: f32) {
         crate::schema::expect_access(self.try_set_water_level(value), "CFish::m_waterLevel");
     }
 
+    /// Writes `water_level` with network notification, returning access errors to the caller.
     pub fn try_set_water_level(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::WATER_LEVEL;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFish::m_speed`.
+    /// Accesses engine field `CFish::m_speed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_speed` to handle errors.
     #[track_caller]
     pub fn speed(&self) -> f32 {
         crate::schema::expect_access(self.try_speed(), "CFish::m_speed")
     }
 
+    /// Reads `speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_speed` to handle errors.
     #[track_caller]
     pub fn set_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_speed(value), "CFish::m_speed");
     }
 
+    /// Writes `speed` with network notification, returning access errors to the caller.
     pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFish::m_desiredSpeed`.
+    /// Accesses engine field `CFish::m_desiredSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_desired_speed` to handle errors.
     #[track_caller]
     pub fn desired_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_desired_speed(), "CFish::m_desiredSpeed")
     }
 
+    /// Reads `desired_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_desired_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::DESIRED_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `desired_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_desired_speed` to handle errors.
     #[track_caller]
     pub fn set_desired_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_desired_speed(value), "CFish::m_desiredSpeed");
     }
 
+    /// Writes `desired_speed` with network notification, returning access errors to the caller.
     pub fn try_set_desired_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::DESIRED_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFish::m_calmSpeed`.
+    /// Accesses engine field `CFish::m_calmSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_calm_speed` to handle errors.
     #[track_caller]
     pub fn calm_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_calm_speed(), "CFish::m_calmSpeed")
     }
 
+    /// Reads `calm_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_calm_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::CALM_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `calm_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_calm_speed` to handle errors.
     #[track_caller]
     pub fn set_calm_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_calm_speed(value), "CFish::m_calmSpeed");
     }
 
+    /// Writes `calm_speed` with network notification, returning access errors to the caller.
     pub fn try_set_calm_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::CALM_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFish::m_panicSpeed`.
+    /// Accesses engine field `CFish::m_panicSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_panic_speed` to handle errors.
     #[track_caller]
     pub fn panic_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_panic_speed(), "CFish::m_panicSpeed")
     }
 
+    /// Reads `panic_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_panic_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::PANIC_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `panic_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_panic_speed` to handle errors.
     #[track_caller]
     pub fn set_panic_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_panic_speed(value), "CFish::m_panicSpeed");
     }
 
+    /// Writes `panic_speed` with network notification, returning access errors to the caller.
     pub fn try_set_panic_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::PANIC_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFish::m_avoidRange`.
+    /// Accesses engine field `CFish::m_avoidRange` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_avoid_range` to handle errors.
     #[track_caller]
     pub fn avoid_range(&self) -> f32 {
         crate::schema::expect_access(self.try_avoid_range(), "CFish::m_avoidRange")
     }
 
+    /// Reads `avoid_range`, returning an error for an invalid object or incompatible schema.
     pub fn try_avoid_range(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::AVOID_RANGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `avoid_range` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_avoid_range` to handle errors.
     #[track_caller]
     pub fn set_avoid_range(&self, value: f32) {
         crate::schema::expect_access(self.try_set_avoid_range(value), "CFish::m_avoidRange");
     }
 
+    /// Writes `avoid_range` with network notification, returning access errors to the caller.
     pub fn try_set_avoid_range(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::AVOID_RANGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFish::m_turnTimer`.
+    /// Accesses engine field `CFish::m_turnTimer` (`CountdownTimer`).
     pub fn turn_timer(&self) -> super::CountdownTimer {
         let field = &fields::TURN_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFish::m_turnClockwise`.
+    /// Accesses engine field `CFish::m_turnClockwise` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_turn_clockwise` to handle errors.
     #[track_caller]
     pub fn turn_clockwise(&self) -> bool {
         crate::schema::expect_access(self.try_turn_clockwise(), "CFish::m_turnClockwise")
     }
 
+    /// Reads `turn_clockwise`, returning an error for an invalid object or incompatible schema.
     pub fn try_turn_clockwise(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::TURN_CLOCKWISE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `turn_clockwise` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_turn_clockwise` to handle errors.
     #[track_caller]
     pub fn set_turn_clockwise(&self, value: bool) {
         crate::schema::expect_access(self.try_set_turn_clockwise(value), "CFish::m_turnClockwise");
     }
 
+    /// Writes `turn_clockwise` with network notification, returning access errors to the caller.
     pub fn try_set_turn_clockwise(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::TURN_CLOCKWISE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFish::m_goTimer`.
+    /// Accesses engine field `CFish::m_goTimer` (`CountdownTimer`).
     pub fn go_timer(&self) -> super::CountdownTimer {
         let field = &fields::GO_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFish::m_moveTimer`.
+    /// Accesses engine field `CFish::m_moveTimer` (`CountdownTimer`).
     pub fn move_timer(&self) -> super::CountdownTimer {
         let field = &fields::MOVE_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFish::m_panicTimer`.
+    /// Accesses engine field `CFish::m_panicTimer` (`CountdownTimer`).
     pub fn panic_timer(&self) -> super::CountdownTimer {
         let field = &fields::PANIC_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFish::m_disperseTimer`.
+    /// Accesses engine field `CFish::m_disperseTimer` (`CountdownTimer`).
     pub fn disperse_timer(&self) -> super::CountdownTimer {
         let field = &fields::DISPERSE_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFish::m_proximityTimer`.
+    /// Accesses engine field `CFish::m_proximityTimer` (`CountdownTimer`).
     pub fn proximity_timer(&self) -> super::CountdownTimer {
         let field = &fields::PROXIMITY_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFish::m_visible`.
+    /// Accesses engine field `CFish::m_visible` (`CUtlVector< CFish* >`).
     pub fn visible(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::CFish> {
         let field = &fields::VISIBLE;
         <crate::schema::SchemaVector<crate::schema::wrappers::CFish>>::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseAnimGraph` base class.
     pub fn parent(&self) -> super::CBaseAnimGraph {
         self.0.clone()
     }

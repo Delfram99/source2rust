@@ -2,6 +2,26 @@
 use super::super::classes::thinkfunc_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `thinkfunc_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::thinkfunc_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nContext` | `CUtlStringToken` | [`context()`](Self::context) → `StringToken` | [`set_context()`](Self::set_context) |
+/// | `m_nNextThinkTick` | `int32` | [`next_think_tick()`](Self::next_think_tick) → `i32` | [`set_next_think_tick()`](Self::set_next_think_tick) |
+/// | `m_nLastThinkTick` | `int32` | [`last_think_tick()`](Self::last_think_tick) → `i32` | [`set_last_think_tick()`](Self::set_last_think_tick) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct thinkfunc_t(pub(crate) SchemaObject);
 
@@ -15,76 +35,100 @@ impl thinkfunc_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"thinkfunc_t")
     }
 
-    /// `thinkfunc_t::m_nContext`.
+    /// Accesses engine field `thinkfunc_t::m_nContext` (`CUtlStringToken`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_context` to handle errors.
     #[track_caller]
     pub fn context(&self) -> crate::schema::StringToken {
         crate::schema::expect_access(self.try_context(), "thinkfunc_t::m_nContext")
     }
 
+    /// Reads `context`, returning an error for an invalid object or incompatible schema.
     pub fn try_context(&self) -> Result<crate::schema::StringToken, crate::ApiError> {
         let field = &fields::N_CONTEXT;
         <crate::schema::StringToken as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `context` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_context` to handle errors.
     #[track_caller]
     pub fn set_context(&self, value: crate::schema::StringToken) {
         crate::schema::expect_access(self.try_set_context(value), "thinkfunc_t::m_nContext");
     }
 
+    /// Writes `context` with network notification, returning access errors to the caller.
     pub fn try_set_context(&self, value: crate::schema::StringToken) -> Result<(), crate::ApiError> {
         let field = &fields::N_CONTEXT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `thinkfunc_t::m_nNextThinkTick`.
+    /// Accesses engine field `thinkfunc_t::m_nNextThinkTick` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_next_think_tick` to handle errors.
     #[track_caller]
     pub fn next_think_tick(&self) -> i32 {
         crate::schema::expect_access(self.try_next_think_tick(), "thinkfunc_t::m_nNextThinkTick")
     }
 
+    /// Reads `next_think_tick`, returning an error for an invalid object or incompatible schema.
     pub fn try_next_think_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_NEXT_THINK_TICK;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `next_think_tick` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_next_think_tick` to handle errors.
     #[track_caller]
     pub fn set_next_think_tick(&self, value: i32) {
         crate::schema::expect_access(self.try_set_next_think_tick(value), "thinkfunc_t::m_nNextThinkTick");
     }
 
+    /// Writes `next_think_tick` with network notification, returning access errors to the caller.
     pub fn try_set_next_think_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_NEXT_THINK_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `thinkfunc_t::m_nLastThinkTick`.
+    /// Accesses engine field `thinkfunc_t::m_nLastThinkTick` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_think_tick` to handle errors.
     #[track_caller]
     pub fn last_think_tick(&self) -> i32 {
         crate::schema::expect_access(self.try_last_think_tick(), "thinkfunc_t::m_nLastThinkTick")
     }
 
+    /// Reads `last_think_tick`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_think_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_LAST_THINK_TICK;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `last_think_tick` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_think_tick` to handle errors.
     #[track_caller]
     pub fn set_last_think_tick(&self, value: i32) {
         crate::schema::expect_access(self.try_set_last_think_tick(value), "thinkfunc_t::m_nLastThinkTick");
     }
 
+    /// Writes `last_think_tick` with network notification, returning access errors to the caller.
     pub fn try_set_last_think_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LAST_THINK_TICK;
         self.object().set_int(field.class, field.field, value, true)

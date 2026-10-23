@@ -2,6 +2,34 @@
 use super::super::classes::CPhysForce as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPhysForce`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPointEntity`](crate::schema::wrappers::CPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPhysForce)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_pController` | `IPhysicsMotionController*` | [`controller()`](Self::controller) → `wrappers::IPhysicsMotionController` | Through the returned object |
+/// | `m_nameAttach` | `CUtlSymbolLarge` | [`name_attach()`](Self::name_attach) → `String` | [`set_name_attach()`](Self::set_name_attach) |
+/// | `m_force` | `float32` | [`force()`](Self::force) → `f32` | [`set_force()`](Self::set_force) |
+/// | `m_forceTime` | `float32` | [`force_time()`](Self::force_time) → `f32` | [`set_force_time()`](Self::set_force_time) |
+/// | `m_attachedObject` | `CHandle< CBaseEntity >` | [`attached_object()`](Self::attached_object) → `wrappers::CBaseEntity` | [`set_attached_object(i32)`](Self::set_attached_object) (full handle) |
+/// | `m_wasRestored` | `bool` | [`was_restored()`](Self::was_restored) → `bool` | [`set_was_restored()`](Self::set_was_restored) |
+/// | `m_integrator` | `CConstantForceController` | [`integrator()`](Self::integrator) → `wrappers::CConstantForceController` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPhysForce(pub(crate) super::CPointEntity);
 
@@ -15,135 +43,172 @@ impl CPhysForce {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPhysForce")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPhysForce::m_pController`.
+    /// Accesses engine field `CPhysForce::m_pController` (`IPhysicsMotionController*`).
     pub fn controller(&self) -> super::IPhysicsMotionController {
         let field = &fields::P_CONTROLLER;
         super::IPhysicsMotionController::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysForce::m_nameAttach`.
+    /// Accesses engine field `CPhysForce::m_nameAttach` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_name_attach` to handle errors.
     #[track_caller]
     pub fn name_attach(&self) -> String {
         crate::schema::expect_access(self.try_name_attach(), "CPhysForce::m_nameAttach")
     }
 
+    /// Reads `name_attach`, returning an error for an invalid object or incompatible schema.
     pub fn try_name_attach(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NAME_ATTACH;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `name_attach` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_name_attach` to handle errors.
     #[track_caller]
     pub fn set_name_attach(&self, value: &str) {
         crate::schema::expect_access(self.try_set_name_attach(value), "CPhysForce::m_nameAttach");
     }
 
+    /// Writes `name_attach` with network notification, returning access errors to the caller.
     pub fn try_set_name_attach(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NAME_ATTACH;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPhysForce::m_force`.
+    /// Accesses engine field `CPhysForce::m_force` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force` to handle errors.
     #[track_caller]
     pub fn force(&self) -> f32 {
         crate::schema::expect_access(self.try_force(), "CPhysForce::m_force")
     }
 
+    /// Reads `force`, returning an error for an invalid object or incompatible schema.
     pub fn try_force(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FORCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `force` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force` to handle errors.
     #[track_caller]
     pub fn set_force(&self, value: f32) {
         crate::schema::expect_access(self.try_set_force(value), "CPhysForce::m_force");
     }
 
+    /// Writes `force` with network notification, returning access errors to the caller.
     pub fn try_set_force(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FORCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysForce::m_forceTime`.
+    /// Accesses engine field `CPhysForce::m_forceTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force_time` to handle errors.
     #[track_caller]
     pub fn force_time(&self) -> f32 {
         crate::schema::expect_access(self.try_force_time(), "CPhysForce::m_forceTime")
     }
 
+    /// Reads `force_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_force_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FORCE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `force_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force_time` to handle errors.
     #[track_caller]
     pub fn set_force_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_force_time(value), "CPhysForce::m_forceTime");
     }
 
+    /// Writes `force_time` with network notification, returning access errors to the caller.
     pub fn try_set_force_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FORCE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysForce::m_attachedObject`.
+    /// Accesses engine field `CPhysForce::m_attachedObject` (`CHandle< CBaseEntity >`).
     pub fn attached_object(&self) -> super::CBaseEntity {
         let field = &fields::ATTACHED_OBJECT;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `attached_object` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_attached_object` to handle errors.
     #[track_caller]
     pub fn set_attached_object(&self, value: i32) {
         crate::schema::expect_access(self.try_set_attached_object(value), "CPhysForce::m_attachedObject");
     }
 
+    /// Writes `attached_object` with network notification, returning access errors to the caller.
     pub fn try_set_attached_object(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ATTACHED_OBJECT;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPhysForce::m_wasRestored`.
+    /// Accesses engine field `CPhysForce::m_wasRestored` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_was_restored` to handle errors.
     #[track_caller]
     pub fn was_restored(&self) -> bool {
         crate::schema::expect_access(self.try_was_restored(), "CPhysForce::m_wasRestored")
     }
 
+    /// Reads `was_restored`, returning an error for an invalid object or incompatible schema.
     pub fn try_was_restored(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::WAS_RESTORED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `was_restored` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_was_restored` to handle errors.
     #[track_caller]
     pub fn set_was_restored(&self, value: bool) {
         crate::schema::expect_access(self.try_set_was_restored(value), "CPhysForce::m_wasRestored");
     }
 
+    /// Writes `was_restored` with network notification, returning access errors to the caller.
     pub fn try_set_was_restored(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::WAS_RESTORED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysForce::m_integrator`.
+    /// Accesses engine field `CPhysForce::m_integrator` (`CConstantForceController`).
     pub fn integrator(&self) -> super::CConstantForceController {
         let field = &fields::INTEGRATOR;
         super::CConstantForceController::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CPointEntity` base class.
     pub fn parent(&self) -> super::CPointEntity {
         self.0.clone()
     }

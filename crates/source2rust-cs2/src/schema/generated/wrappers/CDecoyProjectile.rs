@@ -2,6 +2,31 @@
 use super::super::classes::CDecoyProjectile as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CDecoyProjectile`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseCSGrenadeProjectile`](crate::schema::wrappers::CBaseCSGrenadeProjectile). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CDecoyProjectile)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nDecoyShotTick` | `int32` | [`decoy_shot_tick()`](Self::decoy_shot_tick) → `i32` | [`set_decoy_shot_tick()`](Self::set_decoy_shot_tick) |
+/// | `m_shotsRemaining` | `int32` | [`shots_remaining()`](Self::shots_remaining) → `i32` | [`set_shots_remaining()`](Self::set_shots_remaining) |
+/// | `m_fExpireTime` | `float32` | [`expire_time()`](Self::expire_time) → `f32` | [`set_expire_time()`](Self::set_expire_time) |
+/// | `m_decoyWeaponDefIndex` | `uint16` | [`decoy_weapon_def_index()`](Self::decoy_weapon_def_index) → `u16` | [`set_decoy_weapon_def_index()`](Self::set_decoy_weapon_def_index) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CDecoyProjectile(pub(crate) super::CBaseCSGrenadeProjectile);
 
@@ -15,107 +40,140 @@ impl CDecoyProjectile {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CDecoyProjectile")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CDecoyProjectile::m_nDecoyShotTick`.
+    /// Accesses engine field `CDecoyProjectile::m_nDecoyShotTick` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_decoy_shot_tick` to handle errors.
     #[track_caller]
     pub fn decoy_shot_tick(&self) -> i32 {
         crate::schema::expect_access(self.try_decoy_shot_tick(), "CDecoyProjectile::m_nDecoyShotTick")
     }
 
+    /// Reads `decoy_shot_tick`, returning an error for an invalid object or incompatible schema.
     pub fn try_decoy_shot_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DECOY_SHOT_TICK;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `decoy_shot_tick` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_decoy_shot_tick` to handle errors.
     #[track_caller]
     pub fn set_decoy_shot_tick(&self, value: i32) {
         crate::schema::expect_access(self.try_set_decoy_shot_tick(value), "CDecoyProjectile::m_nDecoyShotTick");
     }
 
+    /// Writes `decoy_shot_tick` with network notification, returning access errors to the caller.
     pub fn try_set_decoy_shot_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DECOY_SHOT_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CDecoyProjectile::m_shotsRemaining`.
+    /// Accesses engine field `CDecoyProjectile::m_shotsRemaining` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_shots_remaining` to handle errors.
     #[track_caller]
     pub fn shots_remaining(&self) -> i32 {
         crate::schema::expect_access(self.try_shots_remaining(), "CDecoyProjectile::m_shotsRemaining")
     }
 
+    /// Reads `shots_remaining`, returning an error for an invalid object or incompatible schema.
     pub fn try_shots_remaining(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SHOTS_REMAINING;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `shots_remaining` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_shots_remaining` to handle errors.
     #[track_caller]
     pub fn set_shots_remaining(&self, value: i32) {
         crate::schema::expect_access(self.try_set_shots_remaining(value), "CDecoyProjectile::m_shotsRemaining");
     }
 
+    /// Writes `shots_remaining` with network notification, returning access errors to the caller.
     pub fn try_set_shots_remaining(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SHOTS_REMAINING;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CDecoyProjectile::m_fExpireTime`.
+    /// Accesses engine field `CDecoyProjectile::m_fExpireTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_expire_time` to handle errors.
     #[track_caller]
     pub fn expire_time(&self) -> f32 {
         crate::schema::expect_access(self.try_expire_time(), "CDecoyProjectile::m_fExpireTime")
     }
 
+    /// Reads `expire_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_expire_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_EXPIRE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `expire_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_expire_time` to handle errors.
     #[track_caller]
     pub fn set_expire_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_expire_time(value), "CDecoyProjectile::m_fExpireTime");
     }
 
+    /// Writes `expire_time` with network notification, returning access errors to the caller.
     pub fn try_set_expire_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_EXPIRE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CDecoyProjectile::m_decoyWeaponDefIndex`.
+    /// Accesses engine field `CDecoyProjectile::m_decoyWeaponDefIndex` (`uint16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_decoy_weapon_def_index` to handle errors.
     #[track_caller]
     pub fn decoy_weapon_def_index(&self) -> u16 {
         crate::schema::expect_access(self.try_decoy_weapon_def_index(), "CDecoyProjectile::m_decoyWeaponDefIndex")
     }
 
+    /// Reads `decoy_weapon_def_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_decoy_weapon_def_index(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::DECOY_WEAPON_DEF_INDEX;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `decoy_weapon_def_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_decoy_weapon_def_index` to handle errors.
     #[track_caller]
     pub fn set_decoy_weapon_def_index(&self, value: u16) {
         crate::schema::expect_access(self.try_set_decoy_weapon_def_index(value), "CDecoyProjectile::m_decoyWeaponDefIndex");
     }
 
+    /// Writes `decoy_weapon_def_index` with network notification, returning access errors to the caller.
     pub fn try_set_decoy_weapon_def_index(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::DECOY_WEAPON_DEF_INDEX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseCSGrenadeProjectile` base class.
     pub fn parent(&self) -> super::CBaseCSGrenadeProjectile {
         self.0.clone()
     }

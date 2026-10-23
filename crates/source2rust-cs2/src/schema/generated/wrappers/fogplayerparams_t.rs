@@ -2,6 +2,37 @@
 use super::super::classes::fogplayerparams_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `fogplayerparams_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::fogplayerparams_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hCtrl` | `CHandle< CFogController >` | [`ctrl()`](Self::ctrl) → `wrappers::CFogController` | [`set_ctrl(i32)`](Self::set_ctrl) (full handle) |
+/// | `m_flTransitionTime` | `float32` | [`transition_time()`](Self::transition_time) → `f32` | [`set_transition_time()`](Self::set_transition_time) |
+/// | `m_OldColor` | `Color` | [`old_color()`](Self::old_color) → `Color` | [`set_old_color()`](Self::set_old_color) |
+/// | `m_flOldStart` | `float32` | [`old_start()`](Self::old_start) → `f32` | [`set_old_start()`](Self::set_old_start) |
+/// | `m_flOldEnd` | `float32` | [`old_end()`](Self::old_end) → `f32` | [`set_old_end()`](Self::set_old_end) |
+/// | `m_flOldMaxDensity` | `float32` | [`old_max_density()`](Self::old_max_density) → `f32` | [`set_old_max_density()`](Self::set_old_max_density) |
+/// | `m_flOldHDRColorScale` | `float32` | [`old_hdr_color_scale()`](Self::old_hdr_color_scale) → `f32` | [`set_old_hdr_color_scale()`](Self::set_old_hdr_color_scale) |
+/// | `m_flOldFarZ` | `float32` | [`old_far_z()`](Self::old_far_z) → `f32` | [`set_old_far_z()`](Self::set_old_far_z) |
+/// | `m_NewColor` | `Color` | [`new_color()`](Self::new_color) → `Color` | [`set_new_color()`](Self::set_new_color) |
+/// | `m_flNewStart` | `float32` | [`new_start()`](Self::new_start) → `f32` | [`set_new_start()`](Self::set_new_start) |
+/// | `m_flNewEnd` | `float32` | [`new_end()`](Self::new_end) → `f32` | [`set_new_end()`](Self::set_new_end) |
+/// | `m_flNewMaxDensity` | `float32` | [`new_max_density()`](Self::new_max_density) → `f32` | [`set_new_max_density()`](Self::set_new_max_density) |
+/// | `m_flNewHDRColorScale` | `float32` | [`new_hdr_color_scale()`](Self::new_hdr_color_scale) → `f32` | [`set_new_hdr_color_scale()`](Self::set_new_hdr_color_scale) |
+/// | `m_flNewFarZ` | `float32` | [`new_far_z()`](Self::new_far_z) → `f32` | [`set_new_far_z()`](Self::set_new_far_z) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct fogplayerparams_t(pub(crate) SchemaObject);
 
@@ -15,302 +46,400 @@ impl fogplayerparams_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"fogplayerparams_t")
     }
 
-    /// `fogplayerparams_t::m_hCtrl`.
+    /// Accesses engine field `fogplayerparams_t::m_hCtrl` (`CHandle< CFogController >`).
     pub fn ctrl(&self) -> super::CFogController {
         let field = &fields::H_CTRL;
         super::CFogController::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `ctrl` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ctrl` to handle errors.
     #[track_caller]
     pub fn set_ctrl(&self, value: i32) {
         crate::schema::expect_access(self.try_set_ctrl(value), "fogplayerparams_t::m_hCtrl");
     }
 
+    /// Writes `ctrl` with network notification, returning access errors to the caller.
     pub fn try_set_ctrl(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_CTRL;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `fogplayerparams_t::m_flTransitionTime`.
+    /// Accesses engine field `fogplayerparams_t::m_flTransitionTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_transition_time` to handle errors.
     #[track_caller]
     pub fn transition_time(&self) -> f32 {
         crate::schema::expect_access(self.try_transition_time(), "fogplayerparams_t::m_flTransitionTime")
     }
 
+    /// Reads `transition_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_transition_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TRANSITION_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `transition_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_transition_time` to handle errors.
     #[track_caller]
     pub fn set_transition_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_transition_time(value), "fogplayerparams_t::m_flTransitionTime");
     }
 
+    /// Writes `transition_time` with network notification, returning access errors to the caller.
     pub fn try_set_transition_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TRANSITION_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `fogplayerparams_t::m_OldColor`.
+    /// Accesses engine field `fogplayerparams_t::m_OldColor` (`Color`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_old_color` to handle errors.
     #[track_caller]
     pub fn old_color(&self) -> crate::schema::Color {
         crate::schema::expect_access(self.try_old_color(), "fogplayerparams_t::m_OldColor")
     }
 
+    /// Reads `old_color`, returning an error for an invalid object or incompatible schema.
     pub fn try_old_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::OLD_COLOR;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `old_color` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_old_color` to handle errors.
     #[track_caller]
     pub fn set_old_color(&self, value: crate::schema::Color) {
         crate::schema::expect_access(self.try_set_old_color(value), "fogplayerparams_t::m_OldColor");
     }
 
+    /// Writes `old_color` with network notification, returning access errors to the caller.
     pub fn try_set_old_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::OLD_COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `fogplayerparams_t::m_flOldStart`.
+    /// Accesses engine field `fogplayerparams_t::m_flOldStart` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_old_start` to handle errors.
     #[track_caller]
     pub fn old_start(&self) -> f32 {
         crate::schema::expect_access(self.try_old_start(), "fogplayerparams_t::m_flOldStart")
     }
 
+    /// Reads `old_start`, returning an error for an invalid object or incompatible schema.
     pub fn try_old_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OLD_START;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `old_start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_old_start` to handle errors.
     #[track_caller]
     pub fn set_old_start(&self, value: f32) {
         crate::schema::expect_access(self.try_set_old_start(value), "fogplayerparams_t::m_flOldStart");
     }
 
+    /// Writes `old_start` with network notification, returning access errors to the caller.
     pub fn try_set_old_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OLD_START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `fogplayerparams_t::m_flOldEnd`.
+    /// Accesses engine field `fogplayerparams_t::m_flOldEnd` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_old_end` to handle errors.
     #[track_caller]
     pub fn old_end(&self) -> f32 {
         crate::schema::expect_access(self.try_old_end(), "fogplayerparams_t::m_flOldEnd")
     }
 
+    /// Reads `old_end`, returning an error for an invalid object or incompatible schema.
     pub fn try_old_end(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OLD_END;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `old_end` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_old_end` to handle errors.
     #[track_caller]
     pub fn set_old_end(&self, value: f32) {
         crate::schema::expect_access(self.try_set_old_end(value), "fogplayerparams_t::m_flOldEnd");
     }
 
+    /// Writes `old_end` with network notification, returning access errors to the caller.
     pub fn try_set_old_end(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OLD_END;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `fogplayerparams_t::m_flOldMaxDensity`.
+    /// Accesses engine field `fogplayerparams_t::m_flOldMaxDensity` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_old_max_density` to handle errors.
     #[track_caller]
     pub fn old_max_density(&self) -> f32 {
         crate::schema::expect_access(self.try_old_max_density(), "fogplayerparams_t::m_flOldMaxDensity")
     }
 
+    /// Reads `old_max_density`, returning an error for an invalid object or incompatible schema.
     pub fn try_old_max_density(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OLD_MAX_DENSITY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `old_max_density` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_old_max_density` to handle errors.
     #[track_caller]
     pub fn set_old_max_density(&self, value: f32) {
         crate::schema::expect_access(self.try_set_old_max_density(value), "fogplayerparams_t::m_flOldMaxDensity");
     }
 
+    /// Writes `old_max_density` with network notification, returning access errors to the caller.
     pub fn try_set_old_max_density(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OLD_MAX_DENSITY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `fogplayerparams_t::m_flOldHDRColorScale`.
+    /// Accesses engine field `fogplayerparams_t::m_flOldHDRColorScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_old_hdr_color_scale` to handle errors.
     #[track_caller]
     pub fn old_hdr_color_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_old_hdr_color_scale(), "fogplayerparams_t::m_flOldHDRColorScale")
     }
 
+    /// Reads `old_hdr_color_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_old_hdr_color_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OLD_HDR_COLOR_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `old_hdr_color_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_old_hdr_color_scale` to handle errors.
     #[track_caller]
     pub fn set_old_hdr_color_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_old_hdr_color_scale(value), "fogplayerparams_t::m_flOldHDRColorScale");
     }
 
+    /// Writes `old_hdr_color_scale` with network notification, returning access errors to the caller.
     pub fn try_set_old_hdr_color_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OLD_HDR_COLOR_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `fogplayerparams_t::m_flOldFarZ`.
+    /// Accesses engine field `fogplayerparams_t::m_flOldFarZ` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_old_far_z` to handle errors.
     #[track_caller]
     pub fn old_far_z(&self) -> f32 {
         crate::schema::expect_access(self.try_old_far_z(), "fogplayerparams_t::m_flOldFarZ")
     }
 
+    /// Reads `old_far_z`, returning an error for an invalid object or incompatible schema.
     pub fn try_old_far_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OLD_FAR_Z;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `old_far_z` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_old_far_z` to handle errors.
     #[track_caller]
     pub fn set_old_far_z(&self, value: f32) {
         crate::schema::expect_access(self.try_set_old_far_z(value), "fogplayerparams_t::m_flOldFarZ");
     }
 
+    /// Writes `old_far_z` with network notification, returning access errors to the caller.
     pub fn try_set_old_far_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OLD_FAR_Z;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `fogplayerparams_t::m_NewColor`.
+    /// Accesses engine field `fogplayerparams_t::m_NewColor` (`Color`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_new_color` to handle errors.
     #[track_caller]
     pub fn new_color(&self) -> crate::schema::Color {
         crate::schema::expect_access(self.try_new_color(), "fogplayerparams_t::m_NewColor")
     }
 
+    /// Reads `new_color`, returning an error for an invalid object or incompatible schema.
     pub fn try_new_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::NEW_COLOR;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `new_color` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_new_color` to handle errors.
     #[track_caller]
     pub fn set_new_color(&self, value: crate::schema::Color) {
         crate::schema::expect_access(self.try_set_new_color(value), "fogplayerparams_t::m_NewColor");
     }
 
+    /// Writes `new_color` with network notification, returning access errors to the caller.
     pub fn try_set_new_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::NEW_COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `fogplayerparams_t::m_flNewStart`.
+    /// Accesses engine field `fogplayerparams_t::m_flNewStart` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_new_start` to handle errors.
     #[track_caller]
     pub fn new_start(&self) -> f32 {
         crate::schema::expect_access(self.try_new_start(), "fogplayerparams_t::m_flNewStart")
     }
 
+    /// Reads `new_start`, returning an error for an invalid object or incompatible schema.
     pub fn try_new_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEW_START;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `new_start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_new_start` to handle errors.
     #[track_caller]
     pub fn set_new_start(&self, value: f32) {
         crate::schema::expect_access(self.try_set_new_start(value), "fogplayerparams_t::m_flNewStart");
     }
 
+    /// Writes `new_start` with network notification, returning access errors to the caller.
     pub fn try_set_new_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEW_START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `fogplayerparams_t::m_flNewEnd`.
+    /// Accesses engine field `fogplayerparams_t::m_flNewEnd` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_new_end` to handle errors.
     #[track_caller]
     pub fn new_end(&self) -> f32 {
         crate::schema::expect_access(self.try_new_end(), "fogplayerparams_t::m_flNewEnd")
     }
 
+    /// Reads `new_end`, returning an error for an invalid object or incompatible schema.
     pub fn try_new_end(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEW_END;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `new_end` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_new_end` to handle errors.
     #[track_caller]
     pub fn set_new_end(&self, value: f32) {
         crate::schema::expect_access(self.try_set_new_end(value), "fogplayerparams_t::m_flNewEnd");
     }
 
+    /// Writes `new_end` with network notification, returning access errors to the caller.
     pub fn try_set_new_end(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEW_END;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `fogplayerparams_t::m_flNewMaxDensity`.
+    /// Accesses engine field `fogplayerparams_t::m_flNewMaxDensity` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_new_max_density` to handle errors.
     #[track_caller]
     pub fn new_max_density(&self) -> f32 {
         crate::schema::expect_access(self.try_new_max_density(), "fogplayerparams_t::m_flNewMaxDensity")
     }
 
+    /// Reads `new_max_density`, returning an error for an invalid object or incompatible schema.
     pub fn try_new_max_density(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEW_MAX_DENSITY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `new_max_density` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_new_max_density` to handle errors.
     #[track_caller]
     pub fn set_new_max_density(&self, value: f32) {
         crate::schema::expect_access(self.try_set_new_max_density(value), "fogplayerparams_t::m_flNewMaxDensity");
     }
 
+    /// Writes `new_max_density` with network notification, returning access errors to the caller.
     pub fn try_set_new_max_density(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEW_MAX_DENSITY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `fogplayerparams_t::m_flNewHDRColorScale`.
+    /// Accesses engine field `fogplayerparams_t::m_flNewHDRColorScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_new_hdr_color_scale` to handle errors.
     #[track_caller]
     pub fn new_hdr_color_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_new_hdr_color_scale(), "fogplayerparams_t::m_flNewHDRColorScale")
     }
 
+    /// Reads `new_hdr_color_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_new_hdr_color_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEW_HDR_COLOR_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `new_hdr_color_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_new_hdr_color_scale` to handle errors.
     #[track_caller]
     pub fn set_new_hdr_color_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_new_hdr_color_scale(value), "fogplayerparams_t::m_flNewHDRColorScale");
     }
 
+    /// Writes `new_hdr_color_scale` with network notification, returning access errors to the caller.
     pub fn try_set_new_hdr_color_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEW_HDR_COLOR_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `fogplayerparams_t::m_flNewFarZ`.
+    /// Accesses engine field `fogplayerparams_t::m_flNewFarZ` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_new_far_z` to handle errors.
     #[track_caller]
     pub fn new_far_z(&self) -> f32 {
         crate::schema::expect_access(self.try_new_far_z(), "fogplayerparams_t::m_flNewFarZ")
     }
 
+    /// Reads `new_far_z`, returning an error for an invalid object or incompatible schema.
     pub fn try_new_far_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEW_FAR_Z;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `new_far_z` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_new_far_z` to handle errors.
     #[track_caller]
     pub fn set_new_far_z(&self, value: f32) {
         crate::schema::expect_access(self.try_set_new_far_z(value), "fogplayerparams_t::m_flNewFarZ");
     }
 
+    /// Writes `new_far_z` with network notification, returning access errors to the caller.
     pub fn try_set_new_far_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEW_FAR_Z;
         self.object().set_float(field.class, field.field, value, true)

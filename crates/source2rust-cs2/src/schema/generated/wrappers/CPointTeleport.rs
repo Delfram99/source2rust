@@ -2,6 +2,31 @@
 use super::super::classes::CPointTeleport as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPointTeleport`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CServerOnlyPointEntity`](crate::schema::wrappers::CServerOnlyPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPointTeleport)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_vSaveOrigin` | `Vector` | [`save_origin()`](Self::save_origin) → `Vector` | [`set_save_origin()`](Self::set_save_origin) |
+/// | `m_vSaveAngles` | `QAngle` | [`save_angles()`](Self::save_angles) → `QAngle` | [`set_save_angles()`](Self::set_save_angles) |
+/// | `m_bTeleportParentedEntities` | `bool` | [`teleport_parented_entities()`](Self::teleport_parented_entities) → `bool` | [`set_teleport_parented_entities()`](Self::set_teleport_parented_entities) |
+/// | `m_bTeleportUseCurrentAngle` | `bool` | [`teleport_use_current_angle()`](Self::teleport_use_current_angle) → `bool` | [`set_teleport_use_current_angle()`](Self::set_teleport_use_current_angle) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPointTeleport(pub(crate) super::CServerOnlyPointEntity);
 
@@ -15,107 +40,140 @@ impl CPointTeleport {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPointTeleport")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPointTeleport::m_vSaveOrigin`.
+    /// Accesses engine field `CPointTeleport::m_vSaveOrigin` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_save_origin` to handle errors.
     #[track_caller]
     pub fn save_origin(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_save_origin(), "CPointTeleport::m_vSaveOrigin")
     }
 
+    /// Reads `save_origin`, returning an error for an invalid object or incompatible schema.
     pub fn try_save_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_SAVE_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `save_origin` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_save_origin` to handle errors.
     #[track_caller]
     pub fn set_save_origin(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_save_origin(value), "CPointTeleport::m_vSaveOrigin");
     }
 
+    /// Writes `save_origin` with network notification, returning access errors to the caller.
     pub fn try_set_save_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_SAVE_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPointTeleport::m_vSaveAngles`.
+    /// Accesses engine field `CPointTeleport::m_vSaveAngles` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_save_angles` to handle errors.
     #[track_caller]
     pub fn save_angles(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_save_angles(), "CPointTeleport::m_vSaveAngles")
     }
 
+    /// Reads `save_angles`, returning an error for an invalid object or incompatible schema.
     pub fn try_save_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::V_SAVE_ANGLES;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `save_angles` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_save_angles` to handle errors.
     #[track_caller]
     pub fn set_save_angles(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_save_angles(value), "CPointTeleport::m_vSaveAngles");
     }
 
+    /// Writes `save_angles` with network notification, returning access errors to the caller.
     pub fn try_set_save_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::V_SAVE_ANGLES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPointTeleport::m_bTeleportParentedEntities`.
+    /// Accesses engine field `CPointTeleport::m_bTeleportParentedEntities` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_teleport_parented_entities` to handle errors.
     #[track_caller]
     pub fn teleport_parented_entities(&self) -> bool {
         crate::schema::expect_access(self.try_teleport_parented_entities(), "CPointTeleport::m_bTeleportParentedEntities")
     }
 
+    /// Reads `teleport_parented_entities`, returning an error for an invalid object or incompatible schema.
     pub fn try_teleport_parented_entities(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TELEPORT_PARENTED_ENTITIES;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `teleport_parented_entities` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_teleport_parented_entities` to handle errors.
     #[track_caller]
     pub fn set_teleport_parented_entities(&self, value: bool) {
         crate::schema::expect_access(self.try_set_teleport_parented_entities(value), "CPointTeleport::m_bTeleportParentedEntities");
     }
 
+    /// Writes `teleport_parented_entities` with network notification, returning access errors to the caller.
     pub fn try_set_teleport_parented_entities(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TELEPORT_PARENTED_ENTITIES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointTeleport::m_bTeleportUseCurrentAngle`.
+    /// Accesses engine field `CPointTeleport::m_bTeleportUseCurrentAngle` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_teleport_use_current_angle` to handle errors.
     #[track_caller]
     pub fn teleport_use_current_angle(&self) -> bool {
         crate::schema::expect_access(self.try_teleport_use_current_angle(), "CPointTeleport::m_bTeleportUseCurrentAngle")
     }
 
+    /// Reads `teleport_use_current_angle`, returning an error for an invalid object or incompatible schema.
     pub fn try_teleport_use_current_angle(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TELEPORT_USE_CURRENT_ANGLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `teleport_use_current_angle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_teleport_use_current_angle` to handle errors.
     #[track_caller]
     pub fn set_teleport_use_current_angle(&self, value: bool) {
         crate::schema::expect_access(self.try_set_teleport_use_current_angle(value), "CPointTeleport::m_bTeleportUseCurrentAngle");
     }
 
+    /// Writes `teleport_use_current_angle` with network notification, returning access errors to the caller.
     pub fn try_set_teleport_use_current_angle(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TELEPORT_USE_CURRENT_ANGLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CServerOnlyPointEntity` base class.
     pub fn parent(&self) -> super::CServerOnlyPointEntity {
         self.0.clone()
     }

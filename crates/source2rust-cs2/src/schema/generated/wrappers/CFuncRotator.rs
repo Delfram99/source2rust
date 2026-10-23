@@ -2,6 +2,63 @@
 use super::super::classes::CFuncRotator as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CFuncRotator`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseModelEntity`](crate::schema::wrappers::CBaseModelEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CFuncRotator)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_eRotateType` | `CFuncRotator::Rotate_t` | [`rotate_type()`](Self::rotate_type) → `enums::CFuncRotatorRotate_t` | [`set_rotate_type()`](Self::set_rotate_type) |
+/// | `m_bIsRotating` | `bool` | [`is_rotating()`](Self::is_rotating) → `bool` | [`set_is_rotating()`](Self::set_is_rotating) |
+/// | `m_eSolidType` | `SolidType_t` | [`solid_type()`](Self::solid_type) → `enums::SolidType_t` | [`set_solid_type()`](Self::set_solid_type) |
+/// | `m_flSpeed` | `float32` | [`speed()`](Self::speed) → `f32` | [`set_speed()`](Self::set_speed) |
+/// | `m_flRotationDistanceDegrees` | `float32` | [`rotation_distance_degrees()`](Self::rotation_distance_degrees) → `f32` | [`set_rotation_distance_degrees()`](Self::set_rotation_distance_degrees) |
+/// | `m_flTimeToCompleteRotation` | `float32` | [`time_to_complete_rotation()`](Self::time_to_complete_rotation) → `f32` | [`set_time_to_complete_rotation()`](Self::set_time_to_complete_rotation) |
+/// | `m_hRotatorTarget` | `CHandle< CBaseEntity >` | [`rotator_target()`](Self::rotator_target) → `wrappers::CBaseEntity` | [`set_rotator_target(i32)`](Self::set_rotator_target) (full handle) |
+/// | `m_strRotatorTarget` | `CUtlSymbolLarge` | [`rotator_target_2()`](Self::rotator_target_2) → `String` | [`set_rotator_target_2()`](Self::set_rotator_target_2) |
+/// | `m_OnRotationStarted` | `CEntityIOOutput` | [`on_rotation_started()`](Self::on_rotation_started) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnRotationCompleted` | `CEntityIOOutput` | [`on_rotation_completed()`](Self::on_rotation_completed) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnOscillate` | `CEntityIOOutput` | [`on_oscillate()`](Self::on_oscillate) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnOscillateStartArrive` | `CEntityIOOutput` | [`on_oscillate_start_arrive()`](Self::on_oscillate_start_arrive) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnOscillateStartDepart` | `CEntityIOOutput` | [`on_oscillate_start_depart()`](Self::on_oscillate_start_depart) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnOscillateEndArrive` | `CEntityIOOutput` | [`on_oscillate_end_arrive()`](Self::on_oscillate_end_arrive) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnOscillateEndDepart` | `CEntityIOOutput` | [`on_oscillate_end_depart()`](Self::on_oscillate_end_depart) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_nTickRotateRan` | `int32` | [`tick_rotate_ran()`](Self::tick_rotate_ran) → `i32` | [`set_tick_rotate_ran()`](Self::set_tick_rotate_ran) |
+/// | `m_bStartedRotating` | `bool` | [`started_rotating()`](Self::started_rotating) → `bool` | [`set_started_rotating()`](Self::set_started_rotating) |
+/// | `m_rotationSummary` | `FuncRotatorRotationSummary_t` | [`rotation_summary()`](Self::rotation_summary) → `wrappers::FuncRotatorRotationSummary_t` | Through the returned object |
+/// | `m_flTimeToReachMaxSpeed` | `float32` | [`time_to_reach_max_speed()`](Self::time_to_reach_max_speed) → `f32` | [`set_time_to_reach_max_speed()`](Self::set_time_to_reach_max_speed) |
+/// | `m_flTimeToReachZeroSpeed` | `float32` | [`time_to_reach_zero_speed()`](Self::time_to_reach_zero_speed) → `f32` | [`set_time_to_reach_zero_speed()`](Self::set_time_to_reach_zero_speed) |
+/// | `m_flTimeRotationStart` | `float32` | [`time_rotation_start()`](Self::time_rotation_start) → `f32` | [`set_time_rotation_start()`](Self::set_time_rotation_start) |
+/// | `m_flTimeRotationStop` | `float32` | [`time_rotation_stop()`](Self::time_rotation_stop) → `f32` | [`set_time_rotation_stop()`](Self::set_time_rotation_stop) |
+/// | `m_flStartSpeed` | `float32` | [`start_speed()`](Self::start_speed) → `f32` | [`set_start_speed()`](Self::set_start_speed) |
+/// | `m_qSpawnOrientation` | `Quaternion` | [`q_spawn_orientation()`](Self::q_spawn_orientation) → `Quaternion` | [`set_q_spawn_orientation()`](Self::set_q_spawn_orientation) |
+/// | `m_bReturningToInitialRotation` | `bool` | [`returning_to_initial_rotation()`](Self::returning_to_initial_rotation) → `bool` | [`set_returning_to_initial_rotation()`](Self::set_returning_to_initial_rotation) |
+/// | `m_flMinYawRotation` | `float32` | [`min_yaw_rotation()`](Self::min_yaw_rotation) → `f32` | [`set_min_yaw_rotation()`](Self::set_min_yaw_rotation) |
+/// | `m_flMaxYawRotation` | `float32` | [`max_yaw_rotation()`](Self::max_yaw_rotation) → `f32` | [`set_max_yaw_rotation()`](Self::set_max_yaw_rotation) |
+/// | `m_bOscillationFromStart` | `bool` | [`oscillation_from_start()`](Self::oscillation_from_start) → `bool` | [`set_oscillation_from_start()`](Self::set_oscillation_from_start) |
+/// | `m_iszStartSound` | `CGameSoundEventName` | [`start_sound()`](Self::start_sound) → `String` | [`set_start_sound()`](Self::set_start_sound) |
+/// | `m_iszLoopSound` | `CGameSoundEventName` | [`loop_sound()`](Self::loop_sound) → `String` | [`set_loop_sound()`](Self::set_loop_sound) |
+/// | `m_iszStopSound` | `CGameSoundEventName` | [`stop_sound()`](Self::stop_sound) → `String` | [`set_stop_sound()`](Self::set_stop_sound) |
+/// | `m_flTargetAngle` | `float32` | [`target_angle()`](Self::target_angle) → `f32` | [`set_target_angle()`](Self::set_target_angle) |
+/// | `m_flCurrentAngle` | `float32` | [`current_angle()`](Self::current_angle) → `f32` | [`set_current_angle()`](Self::set_current_angle) |
+/// | `m_eRotationAxis` | `CFuncRotator::RotationAxis_t` | [`rotation_axis()`](Self::rotation_axis) → `enums::CFuncRotatorRotationAxis_t` | [`set_rotation_axis()`](Self::set_rotation_axis) |
+/// | `m_flSpeedDriftFromOverRotate` | `float32` | [`speed_drift_from_over_rotate()`](Self::speed_drift_from_over_rotate) → `f32` | [`set_speed_drift_from_over_rotate()`](Self::set_speed_drift_from_over_rotate) |
+/// | `m_bQueueStop` | `bool` | [`queue_stop()`](Self::queue_stop) → `bool` | [`set_queue_stop()`](Self::set_queue_stop) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CFuncRotator(pub(crate) super::CBaseModelEntity);
 
@@ -15,654 +72,852 @@ impl CFuncRotator {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CFuncRotator")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CFuncRotator::m_eRotateType`.
+    /// Accesses engine field `CFuncRotator::m_eRotateType` (`CFuncRotator::Rotate_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_rotate_type` to handle errors.
     #[track_caller]
     pub fn rotate_type(&self) -> crate::schema::enums::CFuncRotatorRotate_t {
         crate::schema::expect_access(self.try_rotate_type(), "CFuncRotator::m_eRotateType")
     }
 
+    /// Reads `rotate_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_rotate_type(&self) -> Result<crate::schema::enums::CFuncRotatorRotate_t, crate::ApiError> {
         let field = &fields::E_ROTATE_TYPE;
         <crate::schema::enums::CFuncRotatorRotate_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `rotate_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_rotate_type` to handle errors.
     #[track_caller]
     pub fn set_rotate_type(&self, value: crate::schema::enums::CFuncRotatorRotate_t) {
         crate::schema::expect_access(self.try_set_rotate_type(value), "CFuncRotator::m_eRotateType");
     }
 
+    /// Writes `rotate_type` with network notification, returning access errors to the caller.
     pub fn try_set_rotate_type(&self, value: crate::schema::enums::CFuncRotatorRotate_t) -> Result<(), crate::ApiError> {
         let field = &fields::E_ROTATE_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncRotator::m_bIsRotating`.
+    /// Accesses engine field `CFuncRotator::m_bIsRotating` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_rotating` to handle errors.
     #[track_caller]
     pub fn is_rotating(&self) -> bool {
         crate::schema::expect_access(self.try_is_rotating(), "CFuncRotator::m_bIsRotating")
     }
 
+    /// Reads `is_rotating`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_rotating(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_ROTATING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_rotating` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_rotating` to handle errors.
     #[track_caller]
     pub fn set_is_rotating(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_rotating(value), "CFuncRotator::m_bIsRotating");
     }
 
+    /// Writes `is_rotating` with network notification, returning access errors to the caller.
     pub fn try_set_is_rotating(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_ROTATING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncRotator::m_eSolidType`.
+    /// Accesses engine field `CFuncRotator::m_eSolidType` (`SolidType_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_solid_type` to handle errors.
     #[track_caller]
     pub fn solid_type(&self) -> crate::schema::enums::SolidType_t {
         crate::schema::expect_access(self.try_solid_type(), "CFuncRotator::m_eSolidType")
     }
 
+    /// Reads `solid_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_solid_type(&self) -> Result<crate::schema::enums::SolidType_t, crate::ApiError> {
         let field = &fields::E_SOLID_TYPE;
         <crate::schema::enums::SolidType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `solid_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_solid_type` to handle errors.
     #[track_caller]
     pub fn set_solid_type(&self, value: crate::schema::enums::SolidType_t) {
         crate::schema::expect_access(self.try_set_solid_type(value), "CFuncRotator::m_eSolidType");
     }
 
+    /// Writes `solid_type` with network notification, returning access errors to the caller.
     pub fn try_set_solid_type(&self, value: crate::schema::enums::SolidType_t) -> Result<(), crate::ApiError> {
         let field = &fields::E_SOLID_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncRotator::m_flSpeed`.
+    /// Accesses engine field `CFuncRotator::m_flSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_speed` to handle errors.
     #[track_caller]
     pub fn speed(&self) -> f32 {
         crate::schema::expect_access(self.try_speed(), "CFuncRotator::m_flSpeed")
     }
 
+    /// Reads `speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_speed` to handle errors.
     #[track_caller]
     pub fn set_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_speed(value), "CFuncRotator::m_flSpeed");
     }
 
+    /// Writes `speed` with network notification, returning access errors to the caller.
     pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncRotator::m_flRotationDistanceDegrees`.
+    /// Accesses engine field `CFuncRotator::m_flRotationDistanceDegrees` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_rotation_distance_degrees` to handle errors.
     #[track_caller]
     pub fn rotation_distance_degrees(&self) -> f32 {
         crate::schema::expect_access(self.try_rotation_distance_degrees(), "CFuncRotator::m_flRotationDistanceDegrees")
     }
 
+    /// Reads `rotation_distance_degrees`, returning an error for an invalid object or incompatible schema.
     pub fn try_rotation_distance_degrees(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ROTATION_DISTANCE_DEGREES;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `rotation_distance_degrees` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_rotation_distance_degrees` to handle errors.
     #[track_caller]
     pub fn set_rotation_distance_degrees(&self, value: f32) {
         crate::schema::expect_access(self.try_set_rotation_distance_degrees(value), "CFuncRotator::m_flRotationDistanceDegrees");
     }
 
+    /// Writes `rotation_distance_degrees` with network notification, returning access errors to the caller.
     pub fn try_set_rotation_distance_degrees(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ROTATION_DISTANCE_DEGREES;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncRotator::m_flTimeToCompleteRotation`.
+    /// Accesses engine field `CFuncRotator::m_flTimeToCompleteRotation` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_time_to_complete_rotation` to handle errors.
     #[track_caller]
     pub fn time_to_complete_rotation(&self) -> f32 {
         crate::schema::expect_access(self.try_time_to_complete_rotation(), "CFuncRotator::m_flTimeToCompleteRotation")
     }
 
+    /// Reads `time_to_complete_rotation`, returning an error for an invalid object or incompatible schema.
     pub fn try_time_to_complete_rotation(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TIME_TO_COMPLETE_ROTATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `time_to_complete_rotation` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_time_to_complete_rotation` to handle errors.
     #[track_caller]
     pub fn set_time_to_complete_rotation(&self, value: f32) {
         crate::schema::expect_access(self.try_set_time_to_complete_rotation(value), "CFuncRotator::m_flTimeToCompleteRotation");
     }
 
+    /// Writes `time_to_complete_rotation` with network notification, returning access errors to the caller.
     pub fn try_set_time_to_complete_rotation(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TIME_TO_COMPLETE_ROTATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncRotator::m_hRotatorTarget`.
+    /// Accesses engine field `CFuncRotator::m_hRotatorTarget` (`CHandle< CBaseEntity >`).
     pub fn rotator_target(&self) -> super::CBaseEntity {
         let field = &fields::H_ROTATOR_TARGET;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `rotator_target` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_rotator_target` to handle errors.
     #[track_caller]
     pub fn set_rotator_target(&self, value: i32) {
         crate::schema::expect_access(self.try_set_rotator_target(value), "CFuncRotator::m_hRotatorTarget");
     }
 
+    /// Writes `rotator_target` with network notification, returning access errors to the caller.
     pub fn try_set_rotator_target(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ROTATOR_TARGET;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CFuncRotator::m_strRotatorTarget`.
+    /// Accesses engine field `CFuncRotator::m_strRotatorTarget` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_rotator_target_2` to handle errors.
     #[track_caller]
     pub fn rotator_target_2(&self) -> String {
         crate::schema::expect_access(self.try_rotator_target_2(), "CFuncRotator::m_strRotatorTarget")
     }
 
+    /// Reads `rotator_target_2`, returning an error for an invalid object or incompatible schema.
     pub fn try_rotator_target_2(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_ROTATOR_TARGET;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `rotator_target_2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_rotator_target_2` to handle errors.
     #[track_caller]
     pub fn set_rotator_target_2(&self, value: &str) {
         crate::schema::expect_access(self.try_set_rotator_target_2(value), "CFuncRotator::m_strRotatorTarget");
     }
 
+    /// Writes `rotator_target_2` with network notification, returning access errors to the caller.
     pub fn try_set_rotator_target_2(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_ROTATOR_TARGET;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncRotator::m_OnRotationStarted`.
+    /// Accesses engine field `CFuncRotator::m_OnRotationStarted` (`CEntityIOOutput`).
     pub fn on_rotation_started(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_ROTATION_STARTED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncRotator::m_OnRotationCompleted`.
+    /// Accesses engine field `CFuncRotator::m_OnRotationCompleted` (`CEntityIOOutput`).
     pub fn on_rotation_completed(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_ROTATION_COMPLETED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncRotator::m_OnOscillate`.
+    /// Accesses engine field `CFuncRotator::m_OnOscillate` (`CEntityIOOutput`).
     pub fn on_oscillate(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_OSCILLATE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncRotator::m_OnOscillateStartArrive`.
+    /// Accesses engine field `CFuncRotator::m_OnOscillateStartArrive` (`CEntityIOOutput`).
     pub fn on_oscillate_start_arrive(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_OSCILLATE_START_ARRIVE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncRotator::m_OnOscillateStartDepart`.
+    /// Accesses engine field `CFuncRotator::m_OnOscillateStartDepart` (`CEntityIOOutput`).
     pub fn on_oscillate_start_depart(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_OSCILLATE_START_DEPART;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncRotator::m_OnOscillateEndArrive`.
+    /// Accesses engine field `CFuncRotator::m_OnOscillateEndArrive` (`CEntityIOOutput`).
     pub fn on_oscillate_end_arrive(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_OSCILLATE_END_ARRIVE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncRotator::m_OnOscillateEndDepart`.
+    /// Accesses engine field `CFuncRotator::m_OnOscillateEndDepart` (`CEntityIOOutput`).
     pub fn on_oscillate_end_depart(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_OSCILLATE_END_DEPART;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncRotator::m_nTickRotateRan`.
+    /// Accesses engine field `CFuncRotator::m_nTickRotateRan` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_tick_rotate_ran` to handle errors.
     #[track_caller]
     pub fn tick_rotate_ran(&self) -> i32 {
         crate::schema::expect_access(self.try_tick_rotate_ran(), "CFuncRotator::m_nTickRotateRan")
     }
 
+    /// Reads `tick_rotate_ran`, returning an error for an invalid object or incompatible schema.
     pub fn try_tick_rotate_ran(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TICK_ROTATE_RAN;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `tick_rotate_ran` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_tick_rotate_ran` to handle errors.
     #[track_caller]
     pub fn set_tick_rotate_ran(&self, value: i32) {
         crate::schema::expect_access(self.try_set_tick_rotate_ran(value), "CFuncRotator::m_nTickRotateRan");
     }
 
+    /// Writes `tick_rotate_ran` with network notification, returning access errors to the caller.
     pub fn try_set_tick_rotate_ran(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TICK_ROTATE_RAN;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CFuncRotator::m_bStartedRotating`.
+    /// Accesses engine field `CFuncRotator::m_bStartedRotating` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_started_rotating` to handle errors.
     #[track_caller]
     pub fn started_rotating(&self) -> bool {
         crate::schema::expect_access(self.try_started_rotating(), "CFuncRotator::m_bStartedRotating")
     }
 
+    /// Reads `started_rotating`, returning an error for an invalid object or incompatible schema.
     pub fn try_started_rotating(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_STARTED_ROTATING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `started_rotating` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_started_rotating` to handle errors.
     #[track_caller]
     pub fn set_started_rotating(&self, value: bool) {
         crate::schema::expect_access(self.try_set_started_rotating(value), "CFuncRotator::m_bStartedRotating");
     }
 
+    /// Writes `started_rotating` with network notification, returning access errors to the caller.
     pub fn try_set_started_rotating(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_STARTED_ROTATING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncRotator::m_rotationSummary`.
+    /// Accesses engine field `CFuncRotator::m_rotationSummary` (`FuncRotatorRotationSummary_t`).
     pub fn rotation_summary(&self) -> super::FuncRotatorRotationSummary_t {
         let field = &fields::ROTATION_SUMMARY;
         super::FuncRotatorRotationSummary_t::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncRotator::m_flTimeToReachMaxSpeed`.
+    /// Accesses engine field `CFuncRotator::m_flTimeToReachMaxSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_time_to_reach_max_speed` to handle errors.
     #[track_caller]
     pub fn time_to_reach_max_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_time_to_reach_max_speed(), "CFuncRotator::m_flTimeToReachMaxSpeed")
     }
 
+    /// Reads `time_to_reach_max_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_time_to_reach_max_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TIME_TO_REACH_MAX_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `time_to_reach_max_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_time_to_reach_max_speed` to handle errors.
     #[track_caller]
     pub fn set_time_to_reach_max_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_time_to_reach_max_speed(value), "CFuncRotator::m_flTimeToReachMaxSpeed");
     }
 
+    /// Writes `time_to_reach_max_speed` with network notification, returning access errors to the caller.
     pub fn try_set_time_to_reach_max_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TIME_TO_REACH_MAX_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncRotator::m_flTimeToReachZeroSpeed`.
+    /// Accesses engine field `CFuncRotator::m_flTimeToReachZeroSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_time_to_reach_zero_speed` to handle errors.
     #[track_caller]
     pub fn time_to_reach_zero_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_time_to_reach_zero_speed(), "CFuncRotator::m_flTimeToReachZeroSpeed")
     }
 
+    /// Reads `time_to_reach_zero_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_time_to_reach_zero_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TIME_TO_REACH_ZERO_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `time_to_reach_zero_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_time_to_reach_zero_speed` to handle errors.
     #[track_caller]
     pub fn set_time_to_reach_zero_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_time_to_reach_zero_speed(value), "CFuncRotator::m_flTimeToReachZeroSpeed");
     }
 
+    /// Writes `time_to_reach_zero_speed` with network notification, returning access errors to the caller.
     pub fn try_set_time_to_reach_zero_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TIME_TO_REACH_ZERO_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncRotator::m_flTimeRotationStart`.
+    /// Accesses engine field `CFuncRotator::m_flTimeRotationStart` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_time_rotation_start` to handle errors.
     #[track_caller]
     pub fn time_rotation_start(&self) -> f32 {
         crate::schema::expect_access(self.try_time_rotation_start(), "CFuncRotator::m_flTimeRotationStart")
     }
 
+    /// Reads `time_rotation_start`, returning an error for an invalid object or incompatible schema.
     pub fn try_time_rotation_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TIME_ROTATION_START;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `time_rotation_start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_time_rotation_start` to handle errors.
     #[track_caller]
     pub fn set_time_rotation_start(&self, value: f32) {
         crate::schema::expect_access(self.try_set_time_rotation_start(value), "CFuncRotator::m_flTimeRotationStart");
     }
 
+    /// Writes `time_rotation_start` with network notification, returning access errors to the caller.
     pub fn try_set_time_rotation_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TIME_ROTATION_START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncRotator::m_flTimeRotationStop`.
+    /// Accesses engine field `CFuncRotator::m_flTimeRotationStop` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_time_rotation_stop` to handle errors.
     #[track_caller]
     pub fn time_rotation_stop(&self) -> f32 {
         crate::schema::expect_access(self.try_time_rotation_stop(), "CFuncRotator::m_flTimeRotationStop")
     }
 
+    /// Reads `time_rotation_stop`, returning an error for an invalid object or incompatible schema.
     pub fn try_time_rotation_stop(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TIME_ROTATION_STOP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `time_rotation_stop` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_time_rotation_stop` to handle errors.
     #[track_caller]
     pub fn set_time_rotation_stop(&self, value: f32) {
         crate::schema::expect_access(self.try_set_time_rotation_stop(value), "CFuncRotator::m_flTimeRotationStop");
     }
 
+    /// Writes `time_rotation_stop` with network notification, returning access errors to the caller.
     pub fn try_set_time_rotation_stop(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TIME_ROTATION_STOP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncRotator::m_flStartSpeed`.
+    /// Accesses engine field `CFuncRotator::m_flStartSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_speed` to handle errors.
     #[track_caller]
     pub fn start_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_start_speed(), "CFuncRotator::m_flStartSpeed")
     }
 
+    /// Reads `start_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `start_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_speed` to handle errors.
     #[track_caller]
     pub fn set_start_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_start_speed(value), "CFuncRotator::m_flStartSpeed");
     }
 
+    /// Writes `start_speed` with network notification, returning access errors to the caller.
     pub fn try_set_start_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncRotator::m_qSpawnOrientation`.
+    /// Accesses engine field `CFuncRotator::m_qSpawnOrientation` (`Quaternion`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_q_spawn_orientation` to handle errors.
     #[track_caller]
     pub fn q_spawn_orientation(&self) -> crate::schema::Quaternion {
         crate::schema::expect_access(self.try_q_spawn_orientation(), "CFuncRotator::m_qSpawnOrientation")
     }
 
+    /// Reads `q_spawn_orientation`, returning an error for an invalid object or incompatible schema.
     pub fn try_q_spawn_orientation(&self) -> Result<crate::schema::Quaternion, crate::ApiError> {
         let field = &fields::Q_SPAWN_ORIENTATION;
         <crate::schema::Quaternion as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `q_spawn_orientation` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_q_spawn_orientation` to handle errors.
     #[track_caller]
     pub fn set_q_spawn_orientation(&self, value: crate::schema::Quaternion) {
         crate::schema::expect_access(self.try_set_q_spawn_orientation(value), "CFuncRotator::m_qSpawnOrientation");
     }
 
+    /// Writes `q_spawn_orientation` with network notification, returning access errors to the caller.
     pub fn try_set_q_spawn_orientation(&self, value: crate::schema::Quaternion) -> Result<(), crate::ApiError> {
         let field = &fields::Q_SPAWN_ORIENTATION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncRotator::m_bReturningToInitialRotation`.
+    /// Accesses engine field `CFuncRotator::m_bReturningToInitialRotation` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_returning_to_initial_rotation` to handle errors.
     #[track_caller]
     pub fn returning_to_initial_rotation(&self) -> bool {
         crate::schema::expect_access(self.try_returning_to_initial_rotation(), "CFuncRotator::m_bReturningToInitialRotation")
     }
 
+    /// Reads `returning_to_initial_rotation`, returning an error for an invalid object or incompatible schema.
     pub fn try_returning_to_initial_rotation(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RETURNING_TO_INITIAL_ROTATION;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `returning_to_initial_rotation` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_returning_to_initial_rotation` to handle errors.
     #[track_caller]
     pub fn set_returning_to_initial_rotation(&self, value: bool) {
         crate::schema::expect_access(self.try_set_returning_to_initial_rotation(value), "CFuncRotator::m_bReturningToInitialRotation");
     }
 
+    /// Writes `returning_to_initial_rotation` with network notification, returning access errors to the caller.
     pub fn try_set_returning_to_initial_rotation(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RETURNING_TO_INITIAL_ROTATION;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncRotator::m_flMinYawRotation`.
+    /// Accesses engine field `CFuncRotator::m_flMinYawRotation` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_min_yaw_rotation` to handle errors.
     #[track_caller]
     pub fn min_yaw_rotation(&self) -> f32 {
         crate::schema::expect_access(self.try_min_yaw_rotation(), "CFuncRotator::m_flMinYawRotation")
     }
 
+    /// Reads `min_yaw_rotation`, returning an error for an invalid object or incompatible schema.
     pub fn try_min_yaw_rotation(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MIN_YAW_ROTATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `min_yaw_rotation` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_min_yaw_rotation` to handle errors.
     #[track_caller]
     pub fn set_min_yaw_rotation(&self, value: f32) {
         crate::schema::expect_access(self.try_set_min_yaw_rotation(value), "CFuncRotator::m_flMinYawRotation");
     }
 
+    /// Writes `min_yaw_rotation` with network notification, returning access errors to the caller.
     pub fn try_set_min_yaw_rotation(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MIN_YAW_ROTATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncRotator::m_flMaxYawRotation`.
+    /// Accesses engine field `CFuncRotator::m_flMaxYawRotation` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_yaw_rotation` to handle errors.
     #[track_caller]
     pub fn max_yaw_rotation(&self) -> f32 {
         crate::schema::expect_access(self.try_max_yaw_rotation(), "CFuncRotator::m_flMaxYawRotation")
     }
 
+    /// Reads `max_yaw_rotation`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_yaw_rotation(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_YAW_ROTATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `max_yaw_rotation` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_yaw_rotation` to handle errors.
     #[track_caller]
     pub fn set_max_yaw_rotation(&self, value: f32) {
         crate::schema::expect_access(self.try_set_max_yaw_rotation(value), "CFuncRotator::m_flMaxYawRotation");
     }
 
+    /// Writes `max_yaw_rotation` with network notification, returning access errors to the caller.
     pub fn try_set_max_yaw_rotation(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_YAW_ROTATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncRotator::m_bOscillationFromStart`.
+    /// Accesses engine field `CFuncRotator::m_bOscillationFromStart` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_oscillation_from_start` to handle errors.
     #[track_caller]
     pub fn oscillation_from_start(&self) -> bool {
         crate::schema::expect_access(self.try_oscillation_from_start(), "CFuncRotator::m_bOscillationFromStart")
     }
 
+    /// Reads `oscillation_from_start`, returning an error for an invalid object or incompatible schema.
     pub fn try_oscillation_from_start(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_OSCILLATION_FROM_START;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `oscillation_from_start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_oscillation_from_start` to handle errors.
     #[track_caller]
     pub fn set_oscillation_from_start(&self, value: bool) {
         crate::schema::expect_access(self.try_set_oscillation_from_start(value), "CFuncRotator::m_bOscillationFromStart");
     }
 
+    /// Writes `oscillation_from_start` with network notification, returning access errors to the caller.
     pub fn try_set_oscillation_from_start(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_OSCILLATION_FROM_START;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncRotator::m_iszStartSound`.
+    /// Accesses engine field `CFuncRotator::m_iszStartSound` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_sound` to handle errors.
     #[track_caller]
     pub fn start_sound(&self) -> String {
         crate::schema::expect_access(self.try_start_sound(), "CFuncRotator::m_iszStartSound")
     }
 
+    /// Reads `start_sound`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_START_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `start_sound` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_sound` to handle errors.
     #[track_caller]
     pub fn set_start_sound(&self, value: &str) {
         crate::schema::expect_access(self.try_set_start_sound(value), "CFuncRotator::m_iszStartSound");
     }
 
+    /// Writes `start_sound` with network notification, returning access errors to the caller.
     pub fn try_set_start_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_START_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncRotator::m_iszLoopSound`.
+    /// Accesses engine field `CFuncRotator::m_iszLoopSound` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_loop_sound` to handle errors.
     #[track_caller]
     pub fn loop_sound(&self) -> String {
         crate::schema::expect_access(self.try_loop_sound(), "CFuncRotator::m_iszLoopSound")
     }
 
+    /// Reads `loop_sound`, returning an error for an invalid object or incompatible schema.
     pub fn try_loop_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_LOOP_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `loop_sound` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_loop_sound` to handle errors.
     #[track_caller]
     pub fn set_loop_sound(&self, value: &str) {
         crate::schema::expect_access(self.try_set_loop_sound(value), "CFuncRotator::m_iszLoopSound");
     }
 
+    /// Writes `loop_sound` with network notification, returning access errors to the caller.
     pub fn try_set_loop_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_LOOP_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncRotator::m_iszStopSound`.
+    /// Accesses engine field `CFuncRotator::m_iszStopSound` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_stop_sound` to handle errors.
     #[track_caller]
     pub fn stop_sound(&self) -> String {
         crate::schema::expect_access(self.try_stop_sound(), "CFuncRotator::m_iszStopSound")
     }
 
+    /// Reads `stop_sound`, returning an error for an invalid object or incompatible schema.
     pub fn try_stop_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_STOP_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `stop_sound` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_stop_sound` to handle errors.
     #[track_caller]
     pub fn set_stop_sound(&self, value: &str) {
         crate::schema::expect_access(self.try_set_stop_sound(value), "CFuncRotator::m_iszStopSound");
     }
 
+    /// Writes `stop_sound` with network notification, returning access errors to the caller.
     pub fn try_set_stop_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_STOP_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncRotator::m_flTargetAngle`.
+    /// Accesses engine field `CFuncRotator::m_flTargetAngle` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_target_angle` to handle errors.
     #[track_caller]
     pub fn target_angle(&self) -> f32 {
         crate::schema::expect_access(self.try_target_angle(), "CFuncRotator::m_flTargetAngle")
     }
 
+    /// Reads `target_angle`, returning an error for an invalid object or incompatible schema.
     pub fn try_target_angle(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TARGET_ANGLE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `target_angle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target_angle` to handle errors.
     #[track_caller]
     pub fn set_target_angle(&self, value: f32) {
         crate::schema::expect_access(self.try_set_target_angle(value), "CFuncRotator::m_flTargetAngle");
     }
 
+    /// Writes `target_angle` with network notification, returning access errors to the caller.
     pub fn try_set_target_angle(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TARGET_ANGLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncRotator::m_flCurrentAngle`.
+    /// Accesses engine field `CFuncRotator::m_flCurrentAngle` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_current_angle` to handle errors.
     #[track_caller]
     pub fn current_angle(&self) -> f32 {
         crate::schema::expect_access(self.try_current_angle(), "CFuncRotator::m_flCurrentAngle")
     }
 
+    /// Reads `current_angle`, returning an error for an invalid object or incompatible schema.
     pub fn try_current_angle(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CURRENT_ANGLE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `current_angle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_current_angle` to handle errors.
     #[track_caller]
     pub fn set_current_angle(&self, value: f32) {
         crate::schema::expect_access(self.try_set_current_angle(value), "CFuncRotator::m_flCurrentAngle");
     }
 
+    /// Writes `current_angle` with network notification, returning access errors to the caller.
     pub fn try_set_current_angle(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CURRENT_ANGLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncRotator::m_eRotationAxis`.
+    /// Accesses engine field `CFuncRotator::m_eRotationAxis` (`CFuncRotator::RotationAxis_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_rotation_axis` to handle errors.
     #[track_caller]
     pub fn rotation_axis(&self) -> crate::schema::enums::CFuncRotatorRotationAxis_t {
         crate::schema::expect_access(self.try_rotation_axis(), "CFuncRotator::m_eRotationAxis")
     }
 
+    /// Reads `rotation_axis`, returning an error for an invalid object or incompatible schema.
     pub fn try_rotation_axis(&self) -> Result<crate::schema::enums::CFuncRotatorRotationAxis_t, crate::ApiError> {
         let field = &fields::E_ROTATION_AXIS;
         <crate::schema::enums::CFuncRotatorRotationAxis_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `rotation_axis` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_rotation_axis` to handle errors.
     #[track_caller]
     pub fn set_rotation_axis(&self, value: crate::schema::enums::CFuncRotatorRotationAxis_t) {
         crate::schema::expect_access(self.try_set_rotation_axis(value), "CFuncRotator::m_eRotationAxis");
     }
 
+    /// Writes `rotation_axis` with network notification, returning access errors to the caller.
     pub fn try_set_rotation_axis(&self, value: crate::schema::enums::CFuncRotatorRotationAxis_t) -> Result<(), crate::ApiError> {
         let field = &fields::E_ROTATION_AXIS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncRotator::m_flSpeedDriftFromOverRotate`.
+    /// Accesses engine field `CFuncRotator::m_flSpeedDriftFromOverRotate` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_speed_drift_from_over_rotate` to handle errors.
     #[track_caller]
     pub fn speed_drift_from_over_rotate(&self) -> f32 {
         crate::schema::expect_access(self.try_speed_drift_from_over_rotate(), "CFuncRotator::m_flSpeedDriftFromOverRotate")
     }
 
+    /// Reads `speed_drift_from_over_rotate`, returning an error for an invalid object or incompatible schema.
     pub fn try_speed_drift_from_over_rotate(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPEED_DRIFT_FROM_OVER_ROTATE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `speed_drift_from_over_rotate` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_speed_drift_from_over_rotate` to handle errors.
     #[track_caller]
     pub fn set_speed_drift_from_over_rotate(&self, value: f32) {
         crate::schema::expect_access(self.try_set_speed_drift_from_over_rotate(value), "CFuncRotator::m_flSpeedDriftFromOverRotate");
     }
 
+    /// Writes `speed_drift_from_over_rotate` with network notification, returning access errors to the caller.
     pub fn try_set_speed_drift_from_over_rotate(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPEED_DRIFT_FROM_OVER_ROTATE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncRotator::m_bQueueStop`.
+    /// Accesses engine field `CFuncRotator::m_bQueueStop` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_queue_stop` to handle errors.
     #[track_caller]
     pub fn queue_stop(&self) -> bool {
         crate::schema::expect_access(self.try_queue_stop(), "CFuncRotator::m_bQueueStop")
     }
 
+    /// Reads `queue_stop`, returning an error for an invalid object or incompatible schema.
     pub fn try_queue_stop(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_QUEUE_STOP;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `queue_stop` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_queue_stop` to handle errors.
     #[track_caller]
     pub fn set_queue_stop(&self, value: bool) {
         crate::schema::expect_access(self.try_set_queue_stop(value), "CFuncRotator::m_bQueueStop");
     }
 
+    /// Writes `queue_stop` with network notification, returning access errors to the caller.
     pub fn try_set_queue_stop(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_QUEUE_STOP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseModelEntity` base class.
     pub fn parent(&self) -> super::CBaseModelEntity {
         self.0.clone()
     }

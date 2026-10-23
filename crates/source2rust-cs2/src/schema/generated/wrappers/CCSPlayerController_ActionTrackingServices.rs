@@ -2,6 +2,32 @@
 use super::super::classes::CCSPlayerController_ActionTrackingServices as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSPlayerController_ActionTrackingServices`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPlayerControllerComponent`](crate::schema::wrappers::CPlayerControllerComponent). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSPlayerController_ActionTrackingServices)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_perRoundStats` | `CUtlVectorEmbeddedNetworkVar< CSPerRoundStats_t >` | [`per_round_stats()`](Self::per_round_stats) → `SchemaVector<wrappers::CSPerRoundStats_t>` | Through supported collection operations |
+/// | `m_matchStats` | `CSMatchStats_t` | [`match_stats()`](Self::match_stats) → `wrappers::CSMatchStats_t` | Through the returned object |
+/// | `m_iNumRoundKills` | `int32` | [`num_round_kills()`](Self::num_round_kills) → `i32` | [`set_num_round_kills()`](Self::set_num_round_kills) |
+/// | `m_iNumRoundKillsHeadshots` | `int32` | [`num_round_kills_headshots()`](Self::num_round_kills_headshots) → `i32` | [`set_num_round_kills_headshots()`](Self::set_num_round_kills_headshots) |
+/// | `m_flTotalRoundDamageDealt` | `float32` | [`total_round_damage_dealt()`](Self::total_round_damage_dealt) → `f32` | [`set_total_round_damage_dealt()`](Self::set_total_round_damage_dealt) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSPlayerController_ActionTrackingServices(pub(crate) super::CPlayerControllerComponent);
 
@@ -15,93 +41,118 @@ impl CCSPlayerController_ActionTrackingServices {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSPlayerController_ActionTrackingServices")
     }
 
-    /// `CCSPlayerController_ActionTrackingServices::m_perRoundStats`.
+    /// Accesses engine field `CCSPlayerController_ActionTrackingServices::m_perRoundStats` (`CUtlVectorEmbeddedNetworkVar< CSPerRoundStats_t >`).
     pub fn per_round_stats(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::CSPerRoundStats_t> {
         let field = &fields::PER_ROUND_STATS;
         <crate::schema::SchemaVector<crate::schema::wrappers::CSPerRoundStats_t>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayerController_ActionTrackingServices::m_matchStats`.
+    /// Accesses engine field `CCSPlayerController_ActionTrackingServices::m_matchStats` (`CSMatchStats_t`).
     pub fn match_stats(&self) -> super::CSMatchStats_t {
         let field = &fields::MATCH_STATS;
         super::CSMatchStats_t::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayerController_ActionTrackingServices::m_iNumRoundKills`.
+    /// Accesses engine field `CCSPlayerController_ActionTrackingServices::m_iNumRoundKills` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_num_round_kills` to handle errors.
     #[track_caller]
     pub fn num_round_kills(&self) -> i32 {
         crate::schema::expect_access(self.try_num_round_kills(), "CCSPlayerController_ActionTrackingServices::m_iNumRoundKills")
     }
 
+    /// Reads `num_round_kills`, returning an error for an invalid object or incompatible schema.
     pub fn try_num_round_kills(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_NUM_ROUND_KILLS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `num_round_kills` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_num_round_kills` to handle errors.
     #[track_caller]
     pub fn set_num_round_kills(&self, value: i32) {
         crate::schema::expect_access(self.try_set_num_round_kills(value), "CCSPlayerController_ActionTrackingServices::m_iNumRoundKills");
     }
 
+    /// Writes `num_round_kills` with network notification, returning access errors to the caller.
     pub fn try_set_num_round_kills(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_NUM_ROUND_KILLS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerController_ActionTrackingServices::m_iNumRoundKillsHeadshots`.
+    /// Accesses engine field `CCSPlayerController_ActionTrackingServices::m_iNumRoundKillsHeadshots` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_num_round_kills_headshots` to handle errors.
     #[track_caller]
     pub fn num_round_kills_headshots(&self) -> i32 {
         crate::schema::expect_access(self.try_num_round_kills_headshots(), "CCSPlayerController_ActionTrackingServices::m_iNumRoundKillsHeadshots")
     }
 
+    /// Reads `num_round_kills_headshots`, returning an error for an invalid object or incompatible schema.
     pub fn try_num_round_kills_headshots(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_NUM_ROUND_KILLS_HEADSHOTS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `num_round_kills_headshots` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_num_round_kills_headshots` to handle errors.
     #[track_caller]
     pub fn set_num_round_kills_headshots(&self, value: i32) {
         crate::schema::expect_access(self.try_set_num_round_kills_headshots(value), "CCSPlayerController_ActionTrackingServices::m_iNumRoundKillsHeadshots");
     }
 
+    /// Writes `num_round_kills_headshots` with network notification, returning access errors to the caller.
     pub fn try_set_num_round_kills_headshots(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_NUM_ROUND_KILLS_HEADSHOTS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerController_ActionTrackingServices::m_flTotalRoundDamageDealt`.
+    /// Accesses engine field `CCSPlayerController_ActionTrackingServices::m_flTotalRoundDamageDealt` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_total_round_damage_dealt` to handle errors.
     #[track_caller]
     pub fn total_round_damage_dealt(&self) -> f32 {
         crate::schema::expect_access(self.try_total_round_damage_dealt(), "CCSPlayerController_ActionTrackingServices::m_flTotalRoundDamageDealt")
     }
 
+    /// Reads `total_round_damage_dealt`, returning an error for an invalid object or incompatible schema.
     pub fn try_total_round_damage_dealt(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TOTAL_ROUND_DAMAGE_DEALT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `total_round_damage_dealt` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_total_round_damage_dealt` to handle errors.
     #[track_caller]
     pub fn set_total_round_damage_dealt(&self, value: f32) {
         crate::schema::expect_access(self.try_set_total_round_damage_dealt(value), "CCSPlayerController_ActionTrackingServices::m_flTotalRoundDamageDealt");
     }
 
+    /// Writes `total_round_damage_dealt` with network notification, returning access errors to the caller.
     pub fn try_set_total_round_damage_dealt(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TOTAL_ROUND_DAMAGE_DEALT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CPlayerControllerComponent` base class.
     pub fn parent(&self) -> super::CPlayerControllerComponent {
         self.0.clone()
     }

@@ -2,6 +2,34 @@
 use super::super::classes::CInfoWorldLayer as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CInfoWorldLayer`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CInfoWorldLayer)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_pOutputOnEntitiesSpawned` | `CEntityIOOutput` | [`output_on_entities_spawned()`](Self::output_on_entities_spawned) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_worldName` | `CUtlSymbolLarge` | [`world_name()`](Self::world_name) → `String` | [`set_world_name()`](Self::set_world_name) |
+/// | `m_layerName` | `CUtlSymbolLarge` | [`layer_name()`](Self::layer_name) → `String` | [`set_layer_name()`](Self::set_layer_name) |
+/// | `m_bWorldLayerVisible` | `bool` | [`world_layer_visible()`](Self::world_layer_visible) → `bool` | [`set_world_layer_visible()`](Self::set_world_layer_visible) |
+/// | `m_bEntitiesSpawned` | `bool` | [`entities_spawned()`](Self::entities_spawned) → `bool` | [`set_entities_spawned()`](Self::set_entities_spawned) |
+/// | `m_bCreateAsChildSpawnGroup` | `bool` | [`create_as_child_spawn_group()`](Self::create_as_child_spawn_group) → `bool` | [`set_create_as_child_spawn_group()`](Self::set_create_as_child_spawn_group) |
+/// | `m_hLayerSpawnGroup` | `uint32` | [`layer_spawn_group()`](Self::layer_spawn_group) → `u32` | [`set_layer_spawn_group()`](Self::set_layer_spawn_group) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CInfoWorldLayer(pub(crate) super::CBaseEntity);
 
@@ -15,155 +43,202 @@ impl CInfoWorldLayer {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CInfoWorldLayer")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CInfoWorldLayer::m_pOutputOnEntitiesSpawned`.
+    /// Accesses engine field `CInfoWorldLayer::m_pOutputOnEntitiesSpawned` (`CEntityIOOutput`).
     pub fn output_on_entities_spawned(&self) -> super::CEntityIOOutput {
         let field = &fields::P_OUTPUT_ON_ENTITIES_SPAWNED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CInfoWorldLayer::m_worldName`.
+    /// Accesses engine field `CInfoWorldLayer::m_worldName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_world_name` to handle errors.
     #[track_caller]
     pub fn world_name(&self) -> String {
         crate::schema::expect_access(self.try_world_name(), "CInfoWorldLayer::m_worldName")
     }
 
+    /// Reads `world_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_world_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::WORLD_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `world_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_world_name` to handle errors.
     #[track_caller]
     pub fn set_world_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_world_name(value), "CInfoWorldLayer::m_worldName");
     }
 
+    /// Writes `world_name` with network notification, returning access errors to the caller.
     pub fn try_set_world_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::WORLD_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CInfoWorldLayer::m_layerName`.
+    /// Accesses engine field `CInfoWorldLayer::m_layerName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_layer_name` to handle errors.
     #[track_caller]
     pub fn layer_name(&self) -> String {
         crate::schema::expect_access(self.try_layer_name(), "CInfoWorldLayer::m_layerName")
     }
 
+    /// Reads `layer_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_layer_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::LAYER_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `layer_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_layer_name` to handle errors.
     #[track_caller]
     pub fn set_layer_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_layer_name(value), "CInfoWorldLayer::m_layerName");
     }
 
+    /// Writes `layer_name` with network notification, returning access errors to the caller.
     pub fn try_set_layer_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::LAYER_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CInfoWorldLayer::m_bWorldLayerVisible`.
+    /// Accesses engine field `CInfoWorldLayer::m_bWorldLayerVisible` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_world_layer_visible` to handle errors.
     #[track_caller]
     pub fn world_layer_visible(&self) -> bool {
         crate::schema::expect_access(self.try_world_layer_visible(), "CInfoWorldLayer::m_bWorldLayerVisible")
     }
 
+    /// Reads `world_layer_visible`, returning an error for an invalid object or incompatible schema.
     pub fn try_world_layer_visible(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_WORLD_LAYER_VISIBLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `world_layer_visible` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_world_layer_visible` to handle errors.
     #[track_caller]
     pub fn set_world_layer_visible(&self, value: bool) {
         crate::schema::expect_access(self.try_set_world_layer_visible(value), "CInfoWorldLayer::m_bWorldLayerVisible");
     }
 
+    /// Writes `world_layer_visible` with network notification, returning access errors to the caller.
     pub fn try_set_world_layer_visible(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_WORLD_LAYER_VISIBLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CInfoWorldLayer::m_bEntitiesSpawned`.
+    /// Accesses engine field `CInfoWorldLayer::m_bEntitiesSpawned` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entities_spawned` to handle errors.
     #[track_caller]
     pub fn entities_spawned(&self) -> bool {
         crate::schema::expect_access(self.try_entities_spawned(), "CInfoWorldLayer::m_bEntitiesSpawned")
     }
 
+    /// Reads `entities_spawned`, returning an error for an invalid object or incompatible schema.
     pub fn try_entities_spawned(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENTITIES_SPAWNED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `entities_spawned` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entities_spawned` to handle errors.
     #[track_caller]
     pub fn set_entities_spawned(&self, value: bool) {
         crate::schema::expect_access(self.try_set_entities_spawned(value), "CInfoWorldLayer::m_bEntitiesSpawned");
     }
 
+    /// Writes `entities_spawned` with network notification, returning access errors to the caller.
     pub fn try_set_entities_spawned(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENTITIES_SPAWNED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CInfoWorldLayer::m_bCreateAsChildSpawnGroup`.
+    /// Accesses engine field `CInfoWorldLayer::m_bCreateAsChildSpawnGroup` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_create_as_child_spawn_group` to handle errors.
     #[track_caller]
     pub fn create_as_child_spawn_group(&self) -> bool {
         crate::schema::expect_access(self.try_create_as_child_spawn_group(), "CInfoWorldLayer::m_bCreateAsChildSpawnGroup")
     }
 
+    /// Reads `create_as_child_spawn_group`, returning an error for an invalid object or incompatible schema.
     pub fn try_create_as_child_spawn_group(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CREATE_AS_CHILD_SPAWN_GROUP;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `create_as_child_spawn_group` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_create_as_child_spawn_group` to handle errors.
     #[track_caller]
     pub fn set_create_as_child_spawn_group(&self, value: bool) {
         crate::schema::expect_access(self.try_set_create_as_child_spawn_group(value), "CInfoWorldLayer::m_bCreateAsChildSpawnGroup");
     }
 
+    /// Writes `create_as_child_spawn_group` with network notification, returning access errors to the caller.
     pub fn try_set_create_as_child_spawn_group(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CREATE_AS_CHILD_SPAWN_GROUP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CInfoWorldLayer::m_hLayerSpawnGroup`.
+    /// Accesses engine field `CInfoWorldLayer::m_hLayerSpawnGroup` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_layer_spawn_group` to handle errors.
     #[track_caller]
     pub fn layer_spawn_group(&self) -> u32 {
         crate::schema::expect_access(self.try_layer_spawn_group(), "CInfoWorldLayer::m_hLayerSpawnGroup")
     }
 
+    /// Reads `layer_spawn_group`, returning an error for an invalid object or incompatible schema.
     pub fn try_layer_spawn_group(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::H_LAYER_SPAWN_GROUP;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `layer_spawn_group` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_layer_spawn_group` to handle errors.
     #[track_caller]
     pub fn set_layer_spawn_group(&self, value: u32) {
         crate::schema::expect_access(self.try_set_layer_spawn_group(value), "CInfoWorldLayer::m_hLayerSpawnGroup");
     }
 
+    /// Writes `layer_spawn_group` with network notification, returning access errors to the caller.
     pub fn try_set_layer_spawn_group(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::H_LAYER_SPAWN_GROUP;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

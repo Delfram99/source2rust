@@ -2,6 +2,35 @@
 use super::super::classes::CTextureBasedAnimatable as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CTextureBasedAnimatable`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseModelEntity`](crate::schema::wrappers::CBaseModelEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CTextureBasedAnimatable)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bLoop` | `bool` | [`loop_()`](Self::loop_) → `bool` | [`set_loop_()`](Self::set_loop_) |
+/// | `m_flFPS` | `float32` | [`fps()`](Self::fps) → `f32` | [`set_fps()`](Self::set_fps) |
+/// | `m_hPositionKeys` | `CStrongHandle< InfoForResourceTypeCTextureBase >` | [`position_keys()`](Self::position_keys) → `ResourceHandle` | Read only |
+/// | `m_hRotationKeys` | `CStrongHandle< InfoForResourceTypeCTextureBase >` | [`rotation_keys()`](Self::rotation_keys) → `ResourceHandle` | Read only |
+/// | `m_vAnimationBoundsMin` | `Vector` | [`animation_bounds_min()`](Self::animation_bounds_min) → `Vector` | [`set_animation_bounds_min()`](Self::set_animation_bounds_min) |
+/// | `m_vAnimationBoundsMax` | `Vector` | [`animation_bounds_max()`](Self::animation_bounds_max) → `Vector` | [`set_animation_bounds_max()`](Self::set_animation_bounds_max) |
+/// | `m_flStartTime` | `float32` | [`start_time()`](Self::start_time) → `f32` | [`set_start_time()`](Self::set_start_time) |
+/// | `m_flStartFrame` | `float32` | [`start_frame()`](Self::start_frame) → `f32` | [`set_start_frame()`](Self::set_start_frame) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CTextureBasedAnimatable(pub(crate) super::CBaseModelEntity);
 
@@ -15,171 +44,224 @@ impl CTextureBasedAnimatable {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CTextureBasedAnimatable")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CTextureBasedAnimatable::m_bLoop`.
+    /// Accesses engine field `CTextureBasedAnimatable::m_bLoop` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_loop_` to handle errors.
     #[track_caller]
     pub fn loop_(&self) -> bool {
         crate::schema::expect_access(self.try_loop_(), "CTextureBasedAnimatable::m_bLoop")
     }
 
+    /// Reads `loop_`, returning an error for an invalid object or incompatible schema.
     pub fn try_loop_(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LOOP;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `loop_` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_loop_` to handle errors.
     #[track_caller]
     pub fn set_loop_(&self, value: bool) {
         crate::schema::expect_access(self.try_set_loop_(value), "CTextureBasedAnimatable::m_bLoop");
     }
 
+    /// Writes `loop_` with network notification, returning access errors to the caller.
     pub fn try_set_loop_(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LOOP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTextureBasedAnimatable::m_flFPS`.
+    /// Accesses engine field `CTextureBasedAnimatable::m_flFPS` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fps` to handle errors.
     #[track_caller]
     pub fn fps(&self) -> f32 {
         crate::schema::expect_access(self.try_fps(), "CTextureBasedAnimatable::m_flFPS")
     }
 
+    /// Reads `fps`, returning an error for an invalid object or incompatible schema.
     pub fn try_fps(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FPS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fps` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fps` to handle errors.
     #[track_caller]
     pub fn set_fps(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fps(value), "CTextureBasedAnimatable::m_flFPS");
     }
 
+    /// Writes `fps` with network notification, returning access errors to the caller.
     pub fn try_set_fps(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FPS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTextureBasedAnimatable::m_hPositionKeys`.
+    /// Accesses engine field `CTextureBasedAnimatable::m_hPositionKeys` (`CStrongHandle< InfoForResourceTypeCTextureBase >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_position_keys` to handle errors.
     #[track_caller]
     pub fn position_keys(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_position_keys(), "CTextureBasedAnimatable::m_hPositionKeys")
     }
 
+    /// Reads `position_keys`, returning an error for an invalid object or incompatible schema.
     pub fn try_position_keys(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_POSITION_KEYS;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CTextureBasedAnimatable::m_hRotationKeys`.
+    /// Accesses engine field `CTextureBasedAnimatable::m_hRotationKeys` (`CStrongHandle< InfoForResourceTypeCTextureBase >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_rotation_keys` to handle errors.
     #[track_caller]
     pub fn rotation_keys(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_rotation_keys(), "CTextureBasedAnimatable::m_hRotationKeys")
     }
 
+    /// Reads `rotation_keys`, returning an error for an invalid object or incompatible schema.
     pub fn try_rotation_keys(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_ROTATION_KEYS;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CTextureBasedAnimatable::m_vAnimationBoundsMin`.
+    /// Accesses engine field `CTextureBasedAnimatable::m_vAnimationBoundsMin` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_animation_bounds_min` to handle errors.
     #[track_caller]
     pub fn animation_bounds_min(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_animation_bounds_min(), "CTextureBasedAnimatable::m_vAnimationBoundsMin")
     }
 
+    /// Reads `animation_bounds_min`, returning an error for an invalid object or incompatible schema.
     pub fn try_animation_bounds_min(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_ANIMATION_BOUNDS_MIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `animation_bounds_min` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_animation_bounds_min` to handle errors.
     #[track_caller]
     pub fn set_animation_bounds_min(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_animation_bounds_min(value), "CTextureBasedAnimatable::m_vAnimationBoundsMin");
     }
 
+    /// Writes `animation_bounds_min` with network notification, returning access errors to the caller.
     pub fn try_set_animation_bounds_min(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_ANIMATION_BOUNDS_MIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CTextureBasedAnimatable::m_vAnimationBoundsMax`.
+    /// Accesses engine field `CTextureBasedAnimatable::m_vAnimationBoundsMax` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_animation_bounds_max` to handle errors.
     #[track_caller]
     pub fn animation_bounds_max(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_animation_bounds_max(), "CTextureBasedAnimatable::m_vAnimationBoundsMax")
     }
 
+    /// Reads `animation_bounds_max`, returning an error for an invalid object or incompatible schema.
     pub fn try_animation_bounds_max(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_ANIMATION_BOUNDS_MAX;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `animation_bounds_max` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_animation_bounds_max` to handle errors.
     #[track_caller]
     pub fn set_animation_bounds_max(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_animation_bounds_max(value), "CTextureBasedAnimatable::m_vAnimationBoundsMax");
     }
 
+    /// Writes `animation_bounds_max` with network notification, returning access errors to the caller.
     pub fn try_set_animation_bounds_max(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_ANIMATION_BOUNDS_MAX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CTextureBasedAnimatable::m_flStartTime`.
+    /// Accesses engine field `CTextureBasedAnimatable::m_flStartTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_time` to handle errors.
     #[track_caller]
     pub fn start_time(&self) -> f32 {
         crate::schema::expect_access(self.try_start_time(), "CTextureBasedAnimatable::m_flStartTime")
     }
 
+    /// Reads `start_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `start_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_time` to handle errors.
     #[track_caller]
     pub fn set_start_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_start_time(value), "CTextureBasedAnimatable::m_flStartTime");
     }
 
+    /// Writes `start_time` with network notification, returning access errors to the caller.
     pub fn try_set_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTextureBasedAnimatable::m_flStartFrame`.
+    /// Accesses engine field `CTextureBasedAnimatable::m_flStartFrame` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_frame` to handle errors.
     #[track_caller]
     pub fn start_frame(&self) -> f32 {
         crate::schema::expect_access(self.try_start_frame(), "CTextureBasedAnimatable::m_flStartFrame")
     }
 
+    /// Reads `start_frame`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_frame(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_FRAME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `start_frame` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_frame` to handle errors.
     #[track_caller]
     pub fn set_start_frame(&self, value: f32) {
         crate::schema::expect_access(self.try_set_start_frame(value), "CTextureBasedAnimatable::m_flStartFrame");
     }
 
+    /// Writes `start_frame` with network notification, returning access errors to the caller.
     pub fn try_set_start_frame(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_FRAME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseModelEntity` base class.
     pub fn parent(&self) -> super::CBaseModelEntity {
         self.0.clone()
     }

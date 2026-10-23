@@ -2,6 +2,104 @@
 use super::super::classes::CBarnLight as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CBarnLight`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseModelEntity`](crate::schema::wrappers::CBaseModelEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CBarnLight)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bEnabled` | `bool` | [`enabled()`](Self::enabled) → `bool` | [`set_enabled()`](Self::set_enabled) |
+/// | `m_nColorMode` | `int32` | [`color_mode()`](Self::color_mode) → `i32` | [`set_color_mode()`](Self::set_color_mode) |
+/// | `m_Color` | `Color` | [`color()`](Self::color) → `Color` | [`set_color()`](Self::set_color) |
+/// | `m_flColorTemperature` | `float32` | [`color_temperature()`](Self::color_temperature) → `f32` | [`set_color_temperature()`](Self::set_color_temperature) |
+/// | `m_flBrightness` | `float32` | [`brightness()`](Self::brightness) → `f32` | [`set_brightness()`](Self::set_brightness) |
+/// | `m_flBrightnessScale` | `float32` | [`brightness_scale()`](Self::brightness_scale) → `f32` | [`set_brightness_scale()`](Self::set_brightness_scale) |
+/// | `m_nDirectLight` | `int32` | [`direct_light()`](Self::direct_light) → `i32` | [`set_direct_light()`](Self::set_direct_light) |
+/// | `m_nBakedShadowIndex` | `int32` | [`baked_shadow_index()`](Self::baked_shadow_index) → `i32` | [`set_baked_shadow_index()`](Self::set_baked_shadow_index) |
+/// | `m_nLightPathUniqueId` | `int32` | [`light_path_unique_id()`](Self::light_path_unique_id) → `i32` | [`set_light_path_unique_id()`](Self::set_light_path_unique_id) |
+/// | `m_nLightMapUniqueId` | `int32` | [`light_map_unique_id()`](Self::light_map_unique_id) → `i32` | [`set_light_map_unique_id()`](Self::set_light_map_unique_id) |
+/// | `m_nLuminaireShape` | `int32` | [`luminaire_shape()`](Self::luminaire_shape) → `i32` | [`set_luminaire_shape()`](Self::set_luminaire_shape) |
+/// | `m_flLuminaireSize` | `float32` | [`luminaire_size()`](Self::luminaire_size) → `f32` | [`set_luminaire_size()`](Self::set_luminaire_size) |
+/// | `m_flLuminaireAnisotropy` | `float32` | [`luminaire_anisotropy()`](Self::luminaire_anisotropy) → `f32` | [`set_luminaire_anisotropy()`](Self::set_luminaire_anisotropy) |
+/// | `m_LightStyleString` | `CUtlString` | [`light_style_string()`](Self::light_style_string) → `String` | [`set_light_style_string()`](Self::set_light_style_string) |
+/// | `m_flLightStyleStartTime` | `float32` | [`light_style_start_time()`](Self::light_style_start_time) → `f32` | [`set_light_style_start_time()`](Self::set_light_style_start_time) |
+/// | `m_QueuedLightStyleStrings` | `CNetworkUtlVectorBase< CUtlString >` | [`queued_light_style_strings()`](Self::queued_light_style_strings) → `SchemaVector<String>` | Through supported collection operations |
+/// | `m_LightStyleEvents` | `CNetworkUtlVectorBase< CUtlString >` | [`light_style_events()`](Self::light_style_events) → `SchemaVector<String>` | Through supported collection operations |
+/// | `m_LightStyleTargets` | `CNetworkUtlVectorBase< CHandle< CBaseModelEntity > >` | [`light_style_targets()`](Self::light_style_targets) → `SchemaVector<EntityHandle<wrappers::CBaseModelEntity>>` | Through supported collection operations |
+/// | `m_StyleEvent` | `CEntityIOOutput[4]` | [`style_event()`](Self::style_event) → `SchemaArray<wrappers::CEntityIOOutput>` | Through supported collection operations |
+/// | `m_hLightCookie` | `CStrongHandle< InfoForResourceTypeCTextureBase >` | [`light_cookie()`](Self::light_cookie) → `ResourceHandle` | Read only |
+/// | `m_flShape` | `float32` | [`shape()`](Self::shape) → `f32` | [`set_shape()`](Self::set_shape) |
+/// | `m_flSoftX` | `float32` | [`soft_x()`](Self::soft_x) → `f32` | [`set_soft_x()`](Self::set_soft_x) |
+/// | `m_flSoftY` | `float32` | [`soft_y()`](Self::soft_y) → `f32` | [`set_soft_y()`](Self::set_soft_y) |
+/// | `m_flSkirt` | `float32` | [`skirt()`](Self::skirt) → `f32` | [`set_skirt()`](Self::set_skirt) |
+/// | `m_flSkirtNear` | `float32` | [`skirt_near()`](Self::skirt_near) → `f32` | [`set_skirt_near()`](Self::set_skirt_near) |
+/// | `m_vSizeParams` | `Vector` | [`size_params()`](Self::size_params) → `Vector` | [`set_size_params()`](Self::set_size_params) |
+/// | `m_flRange` | `float32` | [`range()`](Self::range) → `f32` | [`set_range()`](Self::set_range) |
+/// | `m_vShear` | `Vector` | [`shear()`](Self::shear) → `Vector` | [`set_shear()`](Self::set_shear) |
+/// | `m_nBakeSpecularToCubemaps` | `int32` | [`bake_specular_to_cubemaps()`](Self::bake_specular_to_cubemaps) → `i32` | [`set_bake_specular_to_cubemaps()`](Self::set_bake_specular_to_cubemaps) |
+/// | `m_vBakeSpecularToCubemapsSize` | `Vector` | [`bake_specular_to_cubemaps_size()`](Self::bake_specular_to_cubemaps_size) → `Vector` | [`set_bake_specular_to_cubemaps_size()`](Self::set_bake_specular_to_cubemaps_size) |
+/// | `m_flBakeSpecularToCubemapsScale` | `float32` | [`bake_specular_to_cubemaps_scale()`](Self::bake_specular_to_cubemaps_scale) → `f32` | [`set_bake_specular_to_cubemaps_scale()`](Self::set_bake_specular_to_cubemaps_scale) |
+/// | `m_nCastShadows` | `int32` | [`cast_shadows()`](Self::cast_shadows) → `i32` | [`set_cast_shadows()`](Self::set_cast_shadows) |
+/// | `m_nShadowMapSize` | `int32` | [`shadow_map_size()`](Self::shadow_map_size) → `i32` | [`set_shadow_map_size()`](Self::set_shadow_map_size) |
+/// | `m_nShadowPriority` | `int32` | [`shadow_priority()`](Self::shadow_priority) → `i32` | [`set_shadow_priority()`](Self::set_shadow_priority) |
+/// | `m_bContactShadow` | `bool` | [`contact_shadow()`](Self::contact_shadow) → `bool` | [`set_contact_shadow()`](Self::set_contact_shadow) |
+/// | `m_bForceShadowsEnabled` | `bool` | [`force_shadows_enabled()`](Self::force_shadows_enabled) → `bool` | [`set_force_shadows_enabled()`](Self::set_force_shadows_enabled) |
+/// | `m_nBounceLight` | `int32` | [`bounce_light()`](Self::bounce_light) → `i32` | [`set_bounce_light()`](Self::set_bounce_light) |
+/// | `m_flBounceScale` | `float32` | [`bounce_scale()`](Self::bounce_scale) → `f32` | [`set_bounce_scale()`](Self::set_bounce_scale) |
+/// | `m_flMinRoughness` | `float32` | [`min_roughness()`](Self::min_roughness) → `f32` | [`set_min_roughness()`](Self::set_min_roughness) |
+/// | `m_vAlternateColor` | `Vector` | [`alternate_color()`](Self::alternate_color) → `Vector` | [`set_alternate_color()`](Self::set_alternate_color) |
+/// | `m_fAlternateColorBrightness` | `float32` | [`alternate_color_brightness()`](Self::alternate_color_brightness) → `f32` | [`set_alternate_color_brightness()`](Self::set_alternate_color_brightness) |
+/// | `m_nFog` | `int32` | [`fog()`](Self::fog) → `i32` | [`set_fog()`](Self::set_fog) |
+/// | `m_flFogStrength` | `float32` | [`fog_strength()`](Self::fog_strength) → `f32` | [`set_fog_strength()`](Self::set_fog_strength) |
+/// | `m_nFogShadows` | `int32` | [`fog_shadows()`](Self::fog_shadows) → `i32` | [`set_fog_shadows()`](Self::set_fog_shadows) |
+/// | `m_flFogScale` | `float32` | [`fog_scale()`](Self::fog_scale) → `f32` | [`set_fog_scale()`](Self::set_fog_scale) |
+/// | `m_flFadeSizeStart` | `float32` | [`fade_size_start()`](Self::fade_size_start) → `f32` | [`set_fade_size_start()`](Self::set_fade_size_start) |
+/// | `m_flFadeSizeEnd` | `float32` | [`fade_size_end()`](Self::fade_size_end) → `f32` | [`set_fade_size_end()`](Self::set_fade_size_end) |
+/// | `m_flShadowFadeSizeStart` | `float32` | [`shadow_fade_size_start()`](Self::shadow_fade_size_start) → `f32` | [`set_shadow_fade_size_start()`](Self::set_shadow_fade_size_start) |
+/// | `m_flShadowFadeSizeEnd` | `float32` | [`shadow_fade_size_end()`](Self::shadow_fade_size_end) → `f32` | [`set_shadow_fade_size_end()`](Self::set_shadow_fade_size_end) |
+/// | `m_bPrecomputedFieldsValid` | `bool` | [`precomputed_fields_valid()`](Self::precomputed_fields_valid) → `bool` | [`set_precomputed_fields_valid()`](Self::set_precomputed_fields_valid) |
+/// | `m_vPrecomputedBoundsMins` | `Vector` | [`precomputed_bounds_mins()`](Self::precomputed_bounds_mins) → `Vector` | [`set_precomputed_bounds_mins()`](Self::set_precomputed_bounds_mins) |
+/// | `m_vPrecomputedBoundsMaxs` | `Vector` | [`precomputed_bounds_maxs()`](Self::precomputed_bounds_maxs) → `Vector` | [`set_precomputed_bounds_maxs()`](Self::set_precomputed_bounds_maxs) |
+/// | `m_vPrecomputedOBBOrigin` | `Vector` | [`precomputed_obb_origin()`](Self::precomputed_obb_origin) → `Vector` | [`set_precomputed_obb_origin()`](Self::set_precomputed_obb_origin) |
+/// | `m_vPrecomputedOBBAngles` | `QAngle` | [`precomputed_obb_angles()`](Self::precomputed_obb_angles) → `QAngle` | [`set_precomputed_obb_angles()`](Self::set_precomputed_obb_angles) |
+/// | `m_vPrecomputedOBBExtent` | `Vector` | [`precomputed_obb_extent()`](Self::precomputed_obb_extent) → `Vector` | [`set_precomputed_obb_extent()`](Self::set_precomputed_obb_extent) |
+/// | `m_nPrecomputedSubFrusta` | `int32` | [`precomputed_sub_frusta()`](Self::precomputed_sub_frusta) → `i32` | [`set_precomputed_sub_frusta()`](Self::set_precomputed_sub_frusta) |
+/// | `m_vPrecomputedOBBOrigin0` | `Vector` | [`precomputed_obb_origin0()`](Self::precomputed_obb_origin0) → `Vector` | [`set_precomputed_obb_origin0()`](Self::set_precomputed_obb_origin0) |
+/// | `m_vPrecomputedOBBAngles0` | `QAngle` | [`precomputed_obb_angles0()`](Self::precomputed_obb_angles0) → `QAngle` | [`set_precomputed_obb_angles0()`](Self::set_precomputed_obb_angles0) |
+/// | `m_vPrecomputedOBBExtent0` | `Vector` | [`precomputed_obb_extent0()`](Self::precomputed_obb_extent0) → `Vector` | [`set_precomputed_obb_extent0()`](Self::set_precomputed_obb_extent0) |
+/// | `m_vPrecomputedOBBOrigin1` | `Vector` | [`precomputed_obb_origin1()`](Self::precomputed_obb_origin1) → `Vector` | [`set_precomputed_obb_origin1()`](Self::set_precomputed_obb_origin1) |
+/// | `m_vPrecomputedOBBAngles1` | `QAngle` | [`precomputed_obb_angles1()`](Self::precomputed_obb_angles1) → `QAngle` | [`set_precomputed_obb_angles1()`](Self::set_precomputed_obb_angles1) |
+/// | `m_vPrecomputedOBBExtent1` | `Vector` | [`precomputed_obb_extent1()`](Self::precomputed_obb_extent1) → `Vector` | [`set_precomputed_obb_extent1()`](Self::set_precomputed_obb_extent1) |
+/// | `m_vPrecomputedOBBOrigin2` | `Vector` | [`precomputed_obb_origin2()`](Self::precomputed_obb_origin2) → `Vector` | [`set_precomputed_obb_origin2()`](Self::set_precomputed_obb_origin2) |
+/// | `m_vPrecomputedOBBAngles2` | `QAngle` | [`precomputed_obb_angles2()`](Self::precomputed_obb_angles2) → `QAngle` | [`set_precomputed_obb_angles2()`](Self::set_precomputed_obb_angles2) |
+/// | `m_vPrecomputedOBBExtent2` | `Vector` | [`precomputed_obb_extent2()`](Self::precomputed_obb_extent2) → `Vector` | [`set_precomputed_obb_extent2()`](Self::set_precomputed_obb_extent2) |
+/// | `m_vPrecomputedOBBOrigin3` | `Vector` | [`precomputed_obb_origin3()`](Self::precomputed_obb_origin3) → `Vector` | [`set_precomputed_obb_origin3()`](Self::set_precomputed_obb_origin3) |
+/// | `m_vPrecomputedOBBAngles3` | `QAngle` | [`precomputed_obb_angles3()`](Self::precomputed_obb_angles3) → `QAngle` | [`set_precomputed_obb_angles3()`](Self::set_precomputed_obb_angles3) |
+/// | `m_vPrecomputedOBBExtent3` | `Vector` | [`precomputed_obb_extent3()`](Self::precomputed_obb_extent3) → `Vector` | [`set_precomputed_obb_extent3()`](Self::set_precomputed_obb_extent3) |
+/// | `m_vPrecomputedOBBOrigin4` | `Vector` | [`precomputed_obb_origin4()`](Self::precomputed_obb_origin4) → `Vector` | [`set_precomputed_obb_origin4()`](Self::set_precomputed_obb_origin4) |
+/// | `m_vPrecomputedOBBAngles4` | `QAngle` | [`precomputed_obb_angles4()`](Self::precomputed_obb_angles4) → `QAngle` | [`set_precomputed_obb_angles4()`](Self::set_precomputed_obb_angles4) |
+/// | `m_vPrecomputedOBBExtent4` | `Vector` | [`precomputed_obb_extent4()`](Self::precomputed_obb_extent4) → `Vector` | [`set_precomputed_obb_extent4()`](Self::set_precomputed_obb_extent4) |
+/// | `m_vPrecomputedOBBOrigin5` | `Vector` | [`precomputed_obb_origin5()`](Self::precomputed_obb_origin5) → `Vector` | [`set_precomputed_obb_origin5()`](Self::set_precomputed_obb_origin5) |
+/// | `m_vPrecomputedOBBAngles5` | `QAngle` | [`precomputed_obb_angles5()`](Self::precomputed_obb_angles5) → `QAngle` | [`set_precomputed_obb_angles5()`](Self::set_precomputed_obb_angles5) |
+/// | `m_vPrecomputedOBBExtent5` | `Vector` | [`precomputed_obb_extent5()`](Self::precomputed_obb_extent5) → `Vector` | [`set_precomputed_obb_extent5()`](Self::set_precomputed_obb_extent5) |
+/// | `m_bPvsModifyEntity` | `bool` | [`pvs_modify_entity()`](Self::pvs_modify_entity) → `bool` | [`set_pvs_modify_entity()`](Self::set_pvs_modify_entity) |
+/// | `m_bTransmitAlways` | `bool` | [`transmit_always()`](Self::transmit_always) → `bool` | [`set_transmit_always()`](Self::set_transmit_always) |
+/// | `m_VisClusters` | `CNetworkUtlVectorBase< uint16 >` | [`vis_clusters()`](Self::vis_clusters) → `SchemaVector<u16>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CBarnLight(pub(crate) super::CBaseModelEntity);
 
@@ -15,1555 +113,2060 @@ impl CBarnLight {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CBarnLight")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CBarnLight::m_bEnabled`.
+    /// Accesses engine field `CBarnLight::m_bEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enabled` to handle errors.
     #[track_caller]
     pub fn enabled(&self) -> bool {
         crate::schema::expect_access(self.try_enabled(), "CBarnLight::m_bEnabled")
     }
 
+    /// Reads `enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enabled` to handle errors.
     #[track_caller]
     pub fn set_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enabled(value), "CBarnLight::m_bEnabled");
     }
 
+    /// Writes `enabled` with network notification, returning access errors to the caller.
     pub fn try_set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_nColorMode`.
+    /// Accesses engine field `CBarnLight::m_nColorMode` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_color_mode` to handle errors.
     #[track_caller]
     pub fn color_mode(&self) -> i32 {
         crate::schema::expect_access(self.try_color_mode(), "CBarnLight::m_nColorMode")
     }
 
+    /// Reads `color_mode`, returning an error for an invalid object or incompatible schema.
     pub fn try_color_mode(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_COLOR_MODE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `color_mode` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_color_mode` to handle errors.
     #[track_caller]
     pub fn set_color_mode(&self, value: i32) {
         crate::schema::expect_access(self.try_set_color_mode(value), "CBarnLight::m_nColorMode");
     }
 
+    /// Writes `color_mode` with network notification, returning access errors to the caller.
     pub fn try_set_color_mode(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_COLOR_MODE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_Color`.
+    /// Accesses engine field `CBarnLight::m_Color` (`Color`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_color` to handle errors.
     #[track_caller]
     pub fn color(&self) -> crate::schema::Color {
         crate::schema::expect_access(self.try_color(), "CBarnLight::m_Color")
     }
 
+    /// Reads `color`, returning an error for an invalid object or incompatible schema.
     pub fn try_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::COLOR;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `color` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_color` to handle errors.
     #[track_caller]
     pub fn set_color(&self, value: crate::schema::Color) {
         crate::schema::expect_access(self.try_set_color(value), "CBarnLight::m_Color");
     }
 
+    /// Writes `color` with network notification, returning access errors to the caller.
     pub fn try_set_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_flColorTemperature`.
+    /// Accesses engine field `CBarnLight::m_flColorTemperature` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_color_temperature` to handle errors.
     #[track_caller]
     pub fn color_temperature(&self) -> f32 {
         crate::schema::expect_access(self.try_color_temperature(), "CBarnLight::m_flColorTemperature")
     }
 
+    /// Reads `color_temperature`, returning an error for an invalid object or incompatible schema.
     pub fn try_color_temperature(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_COLOR_TEMPERATURE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `color_temperature` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_color_temperature` to handle errors.
     #[track_caller]
     pub fn set_color_temperature(&self, value: f32) {
         crate::schema::expect_access(self.try_set_color_temperature(value), "CBarnLight::m_flColorTemperature");
     }
 
+    /// Writes `color_temperature` with network notification, returning access errors to the caller.
     pub fn try_set_color_temperature(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_COLOR_TEMPERATURE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_flBrightness`.
+    /// Accesses engine field `CBarnLight::m_flBrightness` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_brightness` to handle errors.
     #[track_caller]
     pub fn brightness(&self) -> f32 {
         crate::schema::expect_access(self.try_brightness(), "CBarnLight::m_flBrightness")
     }
 
+    /// Reads `brightness`, returning an error for an invalid object or incompatible schema.
     pub fn try_brightness(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `brightness` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_brightness` to handle errors.
     #[track_caller]
     pub fn set_brightness(&self, value: f32) {
         crate::schema::expect_access(self.try_set_brightness(value), "CBarnLight::m_flBrightness");
     }
 
+    /// Writes `brightness` with network notification, returning access errors to the caller.
     pub fn try_set_brightness(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_flBrightnessScale`.
+    /// Accesses engine field `CBarnLight::m_flBrightnessScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_brightness_scale` to handle errors.
     #[track_caller]
     pub fn brightness_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_brightness_scale(), "CBarnLight::m_flBrightnessScale")
     }
 
+    /// Reads `brightness_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_brightness_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `brightness_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_brightness_scale` to handle errors.
     #[track_caller]
     pub fn set_brightness_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_brightness_scale(value), "CBarnLight::m_flBrightnessScale");
     }
 
+    /// Writes `brightness_scale` with network notification, returning access errors to the caller.
     pub fn try_set_brightness_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BRIGHTNESS_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_nDirectLight`.
+    /// Accesses engine field `CBarnLight::m_nDirectLight` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_direct_light` to handle errors.
     #[track_caller]
     pub fn direct_light(&self) -> i32 {
         crate::schema::expect_access(self.try_direct_light(), "CBarnLight::m_nDirectLight")
     }
 
+    /// Reads `direct_light`, returning an error for an invalid object or incompatible schema.
     pub fn try_direct_light(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DIRECT_LIGHT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `direct_light` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_direct_light` to handle errors.
     #[track_caller]
     pub fn set_direct_light(&self, value: i32) {
         crate::schema::expect_access(self.try_set_direct_light(value), "CBarnLight::m_nDirectLight");
     }
 
+    /// Writes `direct_light` with network notification, returning access errors to the caller.
     pub fn try_set_direct_light(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DIRECT_LIGHT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_nBakedShadowIndex`.
+    /// Accesses engine field `CBarnLight::m_nBakedShadowIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_baked_shadow_index` to handle errors.
     #[track_caller]
     pub fn baked_shadow_index(&self) -> i32 {
         crate::schema::expect_access(self.try_baked_shadow_index(), "CBarnLight::m_nBakedShadowIndex")
     }
 
+    /// Reads `baked_shadow_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_baked_shadow_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_BAKED_SHADOW_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `baked_shadow_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_baked_shadow_index` to handle errors.
     #[track_caller]
     pub fn set_baked_shadow_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_baked_shadow_index(value), "CBarnLight::m_nBakedShadowIndex");
     }
 
+    /// Writes `baked_shadow_index` with network notification, returning access errors to the caller.
     pub fn try_set_baked_shadow_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_BAKED_SHADOW_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_nLightPathUniqueId`.
+    /// Accesses engine field `CBarnLight::m_nLightPathUniqueId` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_light_path_unique_id` to handle errors.
     #[track_caller]
     pub fn light_path_unique_id(&self) -> i32 {
         crate::schema::expect_access(self.try_light_path_unique_id(), "CBarnLight::m_nLightPathUniqueId")
     }
 
+    /// Reads `light_path_unique_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_light_path_unique_id(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_LIGHT_PATH_UNIQUE_ID;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `light_path_unique_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_light_path_unique_id` to handle errors.
     #[track_caller]
     pub fn set_light_path_unique_id(&self, value: i32) {
         crate::schema::expect_access(self.try_set_light_path_unique_id(value), "CBarnLight::m_nLightPathUniqueId");
     }
 
+    /// Writes `light_path_unique_id` with network notification, returning access errors to the caller.
     pub fn try_set_light_path_unique_id(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LIGHT_PATH_UNIQUE_ID;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_nLightMapUniqueId`.
+    /// Accesses engine field `CBarnLight::m_nLightMapUniqueId` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_light_map_unique_id` to handle errors.
     #[track_caller]
     pub fn light_map_unique_id(&self) -> i32 {
         crate::schema::expect_access(self.try_light_map_unique_id(), "CBarnLight::m_nLightMapUniqueId")
     }
 
+    /// Reads `light_map_unique_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_light_map_unique_id(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_LIGHT_MAP_UNIQUE_ID;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `light_map_unique_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_light_map_unique_id` to handle errors.
     #[track_caller]
     pub fn set_light_map_unique_id(&self, value: i32) {
         crate::schema::expect_access(self.try_set_light_map_unique_id(value), "CBarnLight::m_nLightMapUniqueId");
     }
 
+    /// Writes `light_map_unique_id` with network notification, returning access errors to the caller.
     pub fn try_set_light_map_unique_id(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LIGHT_MAP_UNIQUE_ID;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_nLuminaireShape`.
+    /// Accesses engine field `CBarnLight::m_nLuminaireShape` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_luminaire_shape` to handle errors.
     #[track_caller]
     pub fn luminaire_shape(&self) -> i32 {
         crate::schema::expect_access(self.try_luminaire_shape(), "CBarnLight::m_nLuminaireShape")
     }
 
+    /// Reads `luminaire_shape`, returning an error for an invalid object or incompatible schema.
     pub fn try_luminaire_shape(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_LUMINAIRE_SHAPE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `luminaire_shape` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_luminaire_shape` to handle errors.
     #[track_caller]
     pub fn set_luminaire_shape(&self, value: i32) {
         crate::schema::expect_access(self.try_set_luminaire_shape(value), "CBarnLight::m_nLuminaireShape");
     }
 
+    /// Writes `luminaire_shape` with network notification, returning access errors to the caller.
     pub fn try_set_luminaire_shape(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LUMINAIRE_SHAPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_flLuminaireSize`.
+    /// Accesses engine field `CBarnLight::m_flLuminaireSize` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_luminaire_size` to handle errors.
     #[track_caller]
     pub fn luminaire_size(&self) -> f32 {
         crate::schema::expect_access(self.try_luminaire_size(), "CBarnLight::m_flLuminaireSize")
     }
 
+    /// Reads `luminaire_size`, returning an error for an invalid object or incompatible schema.
     pub fn try_luminaire_size(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LUMINAIRE_SIZE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `luminaire_size` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_luminaire_size` to handle errors.
     #[track_caller]
     pub fn set_luminaire_size(&self, value: f32) {
         crate::schema::expect_access(self.try_set_luminaire_size(value), "CBarnLight::m_flLuminaireSize");
     }
 
+    /// Writes `luminaire_size` with network notification, returning access errors to the caller.
     pub fn try_set_luminaire_size(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LUMINAIRE_SIZE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_flLuminaireAnisotropy`.
+    /// Accesses engine field `CBarnLight::m_flLuminaireAnisotropy` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_luminaire_anisotropy` to handle errors.
     #[track_caller]
     pub fn luminaire_anisotropy(&self) -> f32 {
         crate::schema::expect_access(self.try_luminaire_anisotropy(), "CBarnLight::m_flLuminaireAnisotropy")
     }
 
+    /// Reads `luminaire_anisotropy`, returning an error for an invalid object or incompatible schema.
     pub fn try_luminaire_anisotropy(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LUMINAIRE_ANISOTROPY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `luminaire_anisotropy` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_luminaire_anisotropy` to handle errors.
     #[track_caller]
     pub fn set_luminaire_anisotropy(&self, value: f32) {
         crate::schema::expect_access(self.try_set_luminaire_anisotropy(value), "CBarnLight::m_flLuminaireAnisotropy");
     }
 
+    /// Writes `luminaire_anisotropy` with network notification, returning access errors to the caller.
     pub fn try_set_luminaire_anisotropy(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LUMINAIRE_ANISOTROPY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_LightStyleString`.
+    /// Accesses engine field `CBarnLight::m_LightStyleString` (`CUtlString`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_light_style_string` to handle errors.
     #[track_caller]
     pub fn light_style_string(&self) -> String {
         crate::schema::expect_access(self.try_light_style_string(), "CBarnLight::m_LightStyleString")
     }
 
+    /// Reads `light_style_string`, returning an error for an invalid object or incompatible schema.
     pub fn try_light_style_string(&self) -> Result<String, crate::ApiError> {
         let field = &fields::LIGHT_STYLE_STRING;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `light_style_string` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_light_style_string` to handle errors.
     #[track_caller]
     pub fn set_light_style_string(&self, value: &str) {
         crate::schema::expect_access(self.try_set_light_style_string(value), "CBarnLight::m_LightStyleString");
     }
 
+    /// Writes `light_style_string` with network notification, returning access errors to the caller.
     pub fn try_set_light_style_string(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::LIGHT_STYLE_STRING;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBarnLight::m_flLightStyleStartTime`.
+    /// Accesses engine field `CBarnLight::m_flLightStyleStartTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_light_style_start_time` to handle errors.
     #[track_caller]
     pub fn light_style_start_time(&self) -> f32 {
         crate::schema::expect_access(self.try_light_style_start_time(), "CBarnLight::m_flLightStyleStartTime")
     }
 
+    /// Reads `light_style_start_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_light_style_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LIGHT_STYLE_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `light_style_start_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_light_style_start_time` to handle errors.
     #[track_caller]
     pub fn set_light_style_start_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_light_style_start_time(value), "CBarnLight::m_flLightStyleStartTime");
     }
 
+    /// Writes `light_style_start_time` with network notification, returning access errors to the caller.
     pub fn try_set_light_style_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LIGHT_STYLE_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_QueuedLightStyleStrings`.
+    /// Accesses engine field `CBarnLight::m_QueuedLightStyleStrings` (`CNetworkUtlVectorBase< CUtlString >`).
     pub fn queued_light_style_strings(&self) -> crate::schema::SchemaVector<String> {
         let field = &fields::QUEUED_LIGHT_STYLE_STRINGS;
         <crate::schema::SchemaVector<String>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_LightStyleEvents`.
+    /// Accesses engine field `CBarnLight::m_LightStyleEvents` (`CNetworkUtlVectorBase< CUtlString >`).
     pub fn light_style_events(&self) -> crate::schema::SchemaVector<String> {
         let field = &fields::LIGHT_STYLE_EVENTS;
         <crate::schema::SchemaVector<String>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_LightStyleTargets`.
+    /// Accesses engine field `CBarnLight::m_LightStyleTargets` (`CNetworkUtlVectorBase< CHandle< CBaseModelEntity > >`).
     pub fn light_style_targets(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBaseModelEntity>> {
         let field = &fields::LIGHT_STYLE_TARGETS;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBaseModelEntity>>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_StyleEvent`.
+    /// Accesses engine field `CBarnLight::m_StyleEvent` (`CEntityIOOutput[4]`).
     pub fn style_event(&self) -> crate::schema::SchemaArray<crate::schema::wrappers::CEntityIOOutput> {
         let field = &fields::STYLE_EVENT;
         <crate::schema::SchemaArray<crate::schema::wrappers::CEntityIOOutput>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_hLightCookie`.
+    /// Accesses engine field `CBarnLight::m_hLightCookie` (`CStrongHandle< InfoForResourceTypeCTextureBase >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_light_cookie` to handle errors.
     #[track_caller]
     pub fn light_cookie(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_light_cookie(), "CBarnLight::m_hLightCookie")
     }
 
+    /// Reads `light_cookie`, returning an error for an invalid object or incompatible schema.
     pub fn try_light_cookie(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_LIGHT_COOKIE;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_flShape`.
+    /// Accesses engine field `CBarnLight::m_flShape` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_shape` to handle errors.
     #[track_caller]
     pub fn shape(&self) -> f32 {
         crate::schema::expect_access(self.try_shape(), "CBarnLight::m_flShape")
     }
 
+    /// Reads `shape`, returning an error for an invalid object or incompatible schema.
     pub fn try_shape(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SHAPE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `shape` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_shape` to handle errors.
     #[track_caller]
     pub fn set_shape(&self, value: f32) {
         crate::schema::expect_access(self.try_set_shape(value), "CBarnLight::m_flShape");
     }
 
+    /// Writes `shape` with network notification, returning access errors to the caller.
     pub fn try_set_shape(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SHAPE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_flSoftX`.
+    /// Accesses engine field `CBarnLight::m_flSoftX` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_soft_x` to handle errors.
     #[track_caller]
     pub fn soft_x(&self) -> f32 {
         crate::schema::expect_access(self.try_soft_x(), "CBarnLight::m_flSoftX")
     }
 
+    /// Reads `soft_x`, returning an error for an invalid object or incompatible schema.
     pub fn try_soft_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SOFT_X;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `soft_x` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_soft_x` to handle errors.
     #[track_caller]
     pub fn set_soft_x(&self, value: f32) {
         crate::schema::expect_access(self.try_set_soft_x(value), "CBarnLight::m_flSoftX");
     }
 
+    /// Writes `soft_x` with network notification, returning access errors to the caller.
     pub fn try_set_soft_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SOFT_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_flSoftY`.
+    /// Accesses engine field `CBarnLight::m_flSoftY` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_soft_y` to handle errors.
     #[track_caller]
     pub fn soft_y(&self) -> f32 {
         crate::schema::expect_access(self.try_soft_y(), "CBarnLight::m_flSoftY")
     }
 
+    /// Reads `soft_y`, returning an error for an invalid object or incompatible schema.
     pub fn try_soft_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SOFT_Y;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `soft_y` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_soft_y` to handle errors.
     #[track_caller]
     pub fn set_soft_y(&self, value: f32) {
         crate::schema::expect_access(self.try_set_soft_y(value), "CBarnLight::m_flSoftY");
     }
 
+    /// Writes `soft_y` with network notification, returning access errors to the caller.
     pub fn try_set_soft_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SOFT_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_flSkirt`.
+    /// Accesses engine field `CBarnLight::m_flSkirt` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_skirt` to handle errors.
     #[track_caller]
     pub fn skirt(&self) -> f32 {
         crate::schema::expect_access(self.try_skirt(), "CBarnLight::m_flSkirt")
     }
 
+    /// Reads `skirt`, returning an error for an invalid object or incompatible schema.
     pub fn try_skirt(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SKIRT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `skirt` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_skirt` to handle errors.
     #[track_caller]
     pub fn set_skirt(&self, value: f32) {
         crate::schema::expect_access(self.try_set_skirt(value), "CBarnLight::m_flSkirt");
     }
 
+    /// Writes `skirt` with network notification, returning access errors to the caller.
     pub fn try_set_skirt(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SKIRT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_flSkirtNear`.
+    /// Accesses engine field `CBarnLight::m_flSkirtNear` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_skirt_near` to handle errors.
     #[track_caller]
     pub fn skirt_near(&self) -> f32 {
         crate::schema::expect_access(self.try_skirt_near(), "CBarnLight::m_flSkirtNear")
     }
 
+    /// Reads `skirt_near`, returning an error for an invalid object or incompatible schema.
     pub fn try_skirt_near(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SKIRT_NEAR;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `skirt_near` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_skirt_near` to handle errors.
     #[track_caller]
     pub fn set_skirt_near(&self, value: f32) {
         crate::schema::expect_access(self.try_set_skirt_near(value), "CBarnLight::m_flSkirtNear");
     }
 
+    /// Writes `skirt_near` with network notification, returning access errors to the caller.
     pub fn try_set_skirt_near(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SKIRT_NEAR;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_vSizeParams`.
+    /// Accesses engine field `CBarnLight::m_vSizeParams` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_size_params` to handle errors.
     #[track_caller]
     pub fn size_params(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_size_params(), "CBarnLight::m_vSizeParams")
     }
 
+    /// Reads `size_params`, returning an error for an invalid object or incompatible schema.
     pub fn try_size_params(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_SIZE_PARAMS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `size_params` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_size_params` to handle errors.
     #[track_caller]
     pub fn set_size_params(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_size_params(value), "CBarnLight::m_vSizeParams");
     }
 
+    /// Writes `size_params` with network notification, returning access errors to the caller.
     pub fn try_set_size_params(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_SIZE_PARAMS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_flRange`.
+    /// Accesses engine field `CBarnLight::m_flRange` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_range` to handle errors.
     #[track_caller]
     pub fn range(&self) -> f32 {
         crate::schema::expect_access(self.try_range(), "CBarnLight::m_flRange")
     }
 
+    /// Reads `range`, returning an error for an invalid object or incompatible schema.
     pub fn try_range(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RANGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `range` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_range` to handle errors.
     #[track_caller]
     pub fn set_range(&self, value: f32) {
         crate::schema::expect_access(self.try_set_range(value), "CBarnLight::m_flRange");
     }
 
+    /// Writes `range` with network notification, returning access errors to the caller.
     pub fn try_set_range(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RANGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_vShear`.
+    /// Accesses engine field `CBarnLight::m_vShear` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_shear` to handle errors.
     #[track_caller]
     pub fn shear(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_shear(), "CBarnLight::m_vShear")
     }
 
+    /// Reads `shear`, returning an error for an invalid object or incompatible schema.
     pub fn try_shear(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_SHEAR;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `shear` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_shear` to handle errors.
     #[track_caller]
     pub fn set_shear(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_shear(value), "CBarnLight::m_vShear");
     }
 
+    /// Writes `shear` with network notification, returning access errors to the caller.
     pub fn try_set_shear(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_SHEAR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_nBakeSpecularToCubemaps`.
+    /// Accesses engine field `CBarnLight::m_nBakeSpecularToCubemaps` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bake_specular_to_cubemaps` to handle errors.
     #[track_caller]
     pub fn bake_specular_to_cubemaps(&self) -> i32 {
         crate::schema::expect_access(self.try_bake_specular_to_cubemaps(), "CBarnLight::m_nBakeSpecularToCubemaps")
     }
 
+    /// Reads `bake_specular_to_cubemaps`, returning an error for an invalid object or incompatible schema.
     pub fn try_bake_specular_to_cubemaps(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_BAKE_SPECULAR_TO_CUBEMAPS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `bake_specular_to_cubemaps` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bake_specular_to_cubemaps` to handle errors.
     #[track_caller]
     pub fn set_bake_specular_to_cubemaps(&self, value: i32) {
         crate::schema::expect_access(self.try_set_bake_specular_to_cubemaps(value), "CBarnLight::m_nBakeSpecularToCubemaps");
     }
 
+    /// Writes `bake_specular_to_cubemaps` with network notification, returning access errors to the caller.
     pub fn try_set_bake_specular_to_cubemaps(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_BAKE_SPECULAR_TO_CUBEMAPS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_vBakeSpecularToCubemapsSize`.
+    /// Accesses engine field `CBarnLight::m_vBakeSpecularToCubemapsSize` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bake_specular_to_cubemaps_size` to handle errors.
     #[track_caller]
     pub fn bake_specular_to_cubemaps_size(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_bake_specular_to_cubemaps_size(), "CBarnLight::m_vBakeSpecularToCubemapsSize")
     }
 
+    /// Reads `bake_specular_to_cubemaps_size`, returning an error for an invalid object or incompatible schema.
     pub fn try_bake_specular_to_cubemaps_size(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_BAKE_SPECULAR_TO_CUBEMAPS_SIZE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `bake_specular_to_cubemaps_size` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bake_specular_to_cubemaps_size` to handle errors.
     #[track_caller]
     pub fn set_bake_specular_to_cubemaps_size(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_bake_specular_to_cubemaps_size(value), "CBarnLight::m_vBakeSpecularToCubemapsSize");
     }
 
+    /// Writes `bake_specular_to_cubemaps_size` with network notification, returning access errors to the caller.
     pub fn try_set_bake_specular_to_cubemaps_size(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_BAKE_SPECULAR_TO_CUBEMAPS_SIZE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_flBakeSpecularToCubemapsScale`.
+    /// Accesses engine field `CBarnLight::m_flBakeSpecularToCubemapsScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bake_specular_to_cubemaps_scale` to handle errors.
     #[track_caller]
     pub fn bake_specular_to_cubemaps_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_bake_specular_to_cubemaps_scale(), "CBarnLight::m_flBakeSpecularToCubemapsScale")
     }
 
+    /// Reads `bake_specular_to_cubemaps_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_bake_specular_to_cubemaps_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BAKE_SPECULAR_TO_CUBEMAPS_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `bake_specular_to_cubemaps_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bake_specular_to_cubemaps_scale` to handle errors.
     #[track_caller]
     pub fn set_bake_specular_to_cubemaps_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_bake_specular_to_cubemaps_scale(value), "CBarnLight::m_flBakeSpecularToCubemapsScale");
     }
 
+    /// Writes `bake_specular_to_cubemaps_scale` with network notification, returning access errors to the caller.
     pub fn try_set_bake_specular_to_cubemaps_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BAKE_SPECULAR_TO_CUBEMAPS_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_nCastShadows`.
+    /// Accesses engine field `CBarnLight::m_nCastShadows` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cast_shadows` to handle errors.
     #[track_caller]
     pub fn cast_shadows(&self) -> i32 {
         crate::schema::expect_access(self.try_cast_shadows(), "CBarnLight::m_nCastShadows")
     }
 
+    /// Reads `cast_shadows`, returning an error for an invalid object or incompatible schema.
     pub fn try_cast_shadows(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_CAST_SHADOWS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `cast_shadows` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cast_shadows` to handle errors.
     #[track_caller]
     pub fn set_cast_shadows(&self, value: i32) {
         crate::schema::expect_access(self.try_set_cast_shadows(value), "CBarnLight::m_nCastShadows");
     }
 
+    /// Writes `cast_shadows` with network notification, returning access errors to the caller.
     pub fn try_set_cast_shadows(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_CAST_SHADOWS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_nShadowMapSize`.
+    /// Accesses engine field `CBarnLight::m_nShadowMapSize` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_shadow_map_size` to handle errors.
     #[track_caller]
     pub fn shadow_map_size(&self) -> i32 {
         crate::schema::expect_access(self.try_shadow_map_size(), "CBarnLight::m_nShadowMapSize")
     }
 
+    /// Reads `shadow_map_size`, returning an error for an invalid object or incompatible schema.
     pub fn try_shadow_map_size(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SHADOW_MAP_SIZE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `shadow_map_size` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_shadow_map_size` to handle errors.
     #[track_caller]
     pub fn set_shadow_map_size(&self, value: i32) {
         crate::schema::expect_access(self.try_set_shadow_map_size(value), "CBarnLight::m_nShadowMapSize");
     }
 
+    /// Writes `shadow_map_size` with network notification, returning access errors to the caller.
     pub fn try_set_shadow_map_size(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SHADOW_MAP_SIZE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_nShadowPriority`.
+    /// Accesses engine field `CBarnLight::m_nShadowPriority` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_shadow_priority` to handle errors.
     #[track_caller]
     pub fn shadow_priority(&self) -> i32 {
         crate::schema::expect_access(self.try_shadow_priority(), "CBarnLight::m_nShadowPriority")
     }
 
+    /// Reads `shadow_priority`, returning an error for an invalid object or incompatible schema.
     pub fn try_shadow_priority(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SHADOW_PRIORITY;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `shadow_priority` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_shadow_priority` to handle errors.
     #[track_caller]
     pub fn set_shadow_priority(&self, value: i32) {
         crate::schema::expect_access(self.try_set_shadow_priority(value), "CBarnLight::m_nShadowPriority");
     }
 
+    /// Writes `shadow_priority` with network notification, returning access errors to the caller.
     pub fn try_set_shadow_priority(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SHADOW_PRIORITY;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_bContactShadow`.
+    /// Accesses engine field `CBarnLight::m_bContactShadow` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_contact_shadow` to handle errors.
     #[track_caller]
     pub fn contact_shadow(&self) -> bool {
         crate::schema::expect_access(self.try_contact_shadow(), "CBarnLight::m_bContactShadow")
     }
 
+    /// Reads `contact_shadow`, returning an error for an invalid object or incompatible schema.
     pub fn try_contact_shadow(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CONTACT_SHADOW;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `contact_shadow` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_contact_shadow` to handle errors.
     #[track_caller]
     pub fn set_contact_shadow(&self, value: bool) {
         crate::schema::expect_access(self.try_set_contact_shadow(value), "CBarnLight::m_bContactShadow");
     }
 
+    /// Writes `contact_shadow` with network notification, returning access errors to the caller.
     pub fn try_set_contact_shadow(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CONTACT_SHADOW;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_bForceShadowsEnabled`.
+    /// Accesses engine field `CBarnLight::m_bForceShadowsEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force_shadows_enabled` to handle errors.
     #[track_caller]
     pub fn force_shadows_enabled(&self) -> bool {
         crate::schema::expect_access(self.try_force_shadows_enabled(), "CBarnLight::m_bForceShadowsEnabled")
     }
 
+    /// Reads `force_shadows_enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_force_shadows_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FORCE_SHADOWS_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `force_shadows_enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force_shadows_enabled` to handle errors.
     #[track_caller]
     pub fn set_force_shadows_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_force_shadows_enabled(value), "CBarnLight::m_bForceShadowsEnabled");
     }
 
+    /// Writes `force_shadows_enabled` with network notification, returning access errors to the caller.
     pub fn try_set_force_shadows_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FORCE_SHADOWS_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_nBounceLight`.
+    /// Accesses engine field `CBarnLight::m_nBounceLight` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bounce_light` to handle errors.
     #[track_caller]
     pub fn bounce_light(&self) -> i32 {
         crate::schema::expect_access(self.try_bounce_light(), "CBarnLight::m_nBounceLight")
     }
 
+    /// Reads `bounce_light`, returning an error for an invalid object or incompatible schema.
     pub fn try_bounce_light(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_BOUNCE_LIGHT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `bounce_light` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bounce_light` to handle errors.
     #[track_caller]
     pub fn set_bounce_light(&self, value: i32) {
         crate::schema::expect_access(self.try_set_bounce_light(value), "CBarnLight::m_nBounceLight");
     }
 
+    /// Writes `bounce_light` with network notification, returning access errors to the caller.
     pub fn try_set_bounce_light(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_BOUNCE_LIGHT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_flBounceScale`.
+    /// Accesses engine field `CBarnLight::m_flBounceScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bounce_scale` to handle errors.
     #[track_caller]
     pub fn bounce_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_bounce_scale(), "CBarnLight::m_flBounceScale")
     }
 
+    /// Reads `bounce_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_bounce_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BOUNCE_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `bounce_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bounce_scale` to handle errors.
     #[track_caller]
     pub fn set_bounce_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_bounce_scale(value), "CBarnLight::m_flBounceScale");
     }
 
+    /// Writes `bounce_scale` with network notification, returning access errors to the caller.
     pub fn try_set_bounce_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BOUNCE_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_flMinRoughness`.
+    /// Accesses engine field `CBarnLight::m_flMinRoughness` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_min_roughness` to handle errors.
     #[track_caller]
     pub fn min_roughness(&self) -> f32 {
         crate::schema::expect_access(self.try_min_roughness(), "CBarnLight::m_flMinRoughness")
     }
 
+    /// Reads `min_roughness`, returning an error for an invalid object or incompatible schema.
     pub fn try_min_roughness(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MIN_ROUGHNESS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `min_roughness` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_min_roughness` to handle errors.
     #[track_caller]
     pub fn set_min_roughness(&self, value: f32) {
         crate::schema::expect_access(self.try_set_min_roughness(value), "CBarnLight::m_flMinRoughness");
     }
 
+    /// Writes `min_roughness` with network notification, returning access errors to the caller.
     pub fn try_set_min_roughness(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MIN_ROUGHNESS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_vAlternateColor`.
+    /// Accesses engine field `CBarnLight::m_vAlternateColor` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_alternate_color` to handle errors.
     #[track_caller]
     pub fn alternate_color(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_alternate_color(), "CBarnLight::m_vAlternateColor")
     }
 
+    /// Reads `alternate_color`, returning an error for an invalid object or incompatible schema.
     pub fn try_alternate_color(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_ALTERNATE_COLOR;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `alternate_color` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_alternate_color` to handle errors.
     #[track_caller]
     pub fn set_alternate_color(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_alternate_color(value), "CBarnLight::m_vAlternateColor");
     }
 
+    /// Writes `alternate_color` with network notification, returning access errors to the caller.
     pub fn try_set_alternate_color(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_ALTERNATE_COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_fAlternateColorBrightness`.
+    /// Accesses engine field `CBarnLight::m_fAlternateColorBrightness` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_alternate_color_brightness` to handle errors.
     #[track_caller]
     pub fn alternate_color_brightness(&self) -> f32 {
         crate::schema::expect_access(self.try_alternate_color_brightness(), "CBarnLight::m_fAlternateColorBrightness")
     }
 
+    /// Reads `alternate_color_brightness`, returning an error for an invalid object or incompatible schema.
     pub fn try_alternate_color_brightness(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_ALTERNATE_COLOR_BRIGHTNESS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `alternate_color_brightness` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_alternate_color_brightness` to handle errors.
     #[track_caller]
     pub fn set_alternate_color_brightness(&self, value: f32) {
         crate::schema::expect_access(self.try_set_alternate_color_brightness(value), "CBarnLight::m_fAlternateColorBrightness");
     }
 
+    /// Writes `alternate_color_brightness` with network notification, returning access errors to the caller.
     pub fn try_set_alternate_color_brightness(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_ALTERNATE_COLOR_BRIGHTNESS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_nFog`.
+    /// Accesses engine field `CBarnLight::m_nFog` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog` to handle errors.
     #[track_caller]
     pub fn fog(&self) -> i32 {
         crate::schema::expect_access(self.try_fog(), "CBarnLight::m_nFog")
     }
 
+    /// Reads `fog`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_FOG;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `fog` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog` to handle errors.
     #[track_caller]
     pub fn set_fog(&self, value: i32) {
         crate::schema::expect_access(self.try_set_fog(value), "CBarnLight::m_nFog");
     }
 
+    /// Writes `fog` with network notification, returning access errors to the caller.
     pub fn try_set_fog(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_FOG;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_flFogStrength`.
+    /// Accesses engine field `CBarnLight::m_flFogStrength` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_strength` to handle errors.
     #[track_caller]
     pub fn fog_strength(&self) -> f32 {
         crate::schema::expect_access(self.try_fog_strength(), "CBarnLight::m_flFogStrength")
     }
 
+    /// Reads `fog_strength`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_strength(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_STRENGTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fog_strength` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_strength` to handle errors.
     #[track_caller]
     pub fn set_fog_strength(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fog_strength(value), "CBarnLight::m_flFogStrength");
     }
 
+    /// Writes `fog_strength` with network notification, returning access errors to the caller.
     pub fn try_set_fog_strength(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_STRENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_nFogShadows`.
+    /// Accesses engine field `CBarnLight::m_nFogShadows` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_shadows` to handle errors.
     #[track_caller]
     pub fn fog_shadows(&self) -> i32 {
         crate::schema::expect_access(self.try_fog_shadows(), "CBarnLight::m_nFogShadows")
     }
 
+    /// Reads `fog_shadows`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_shadows(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_FOG_SHADOWS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `fog_shadows` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_shadows` to handle errors.
     #[track_caller]
     pub fn set_fog_shadows(&self, value: i32) {
         crate::schema::expect_access(self.try_set_fog_shadows(value), "CBarnLight::m_nFogShadows");
     }
 
+    /// Writes `fog_shadows` with network notification, returning access errors to the caller.
     pub fn try_set_fog_shadows(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_FOG_SHADOWS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_flFogScale`.
+    /// Accesses engine field `CBarnLight::m_flFogScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_scale` to handle errors.
     #[track_caller]
     pub fn fog_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_fog_scale(), "CBarnLight::m_flFogScale")
     }
 
+    /// Reads `fog_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fog_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_scale` to handle errors.
     #[track_caller]
     pub fn set_fog_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fog_scale(value), "CBarnLight::m_flFogScale");
     }
 
+    /// Writes `fog_scale` with network notification, returning access errors to the caller.
     pub fn try_set_fog_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_flFadeSizeStart`.
+    /// Accesses engine field `CBarnLight::m_flFadeSizeStart` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fade_size_start` to handle errors.
     #[track_caller]
     pub fn fade_size_start(&self) -> f32 {
         crate::schema::expect_access(self.try_fade_size_start(), "CBarnLight::m_flFadeSizeStart")
     }
 
+    /// Reads `fade_size_start`, returning an error for an invalid object or incompatible schema.
     pub fn try_fade_size_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_SIZE_START;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fade_size_start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fade_size_start` to handle errors.
     #[track_caller]
     pub fn set_fade_size_start(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fade_size_start(value), "CBarnLight::m_flFadeSizeStart");
     }
 
+    /// Writes `fade_size_start` with network notification, returning access errors to the caller.
     pub fn try_set_fade_size_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_SIZE_START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_flFadeSizeEnd`.
+    /// Accesses engine field `CBarnLight::m_flFadeSizeEnd` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fade_size_end` to handle errors.
     #[track_caller]
     pub fn fade_size_end(&self) -> f32 {
         crate::schema::expect_access(self.try_fade_size_end(), "CBarnLight::m_flFadeSizeEnd")
     }
 
+    /// Reads `fade_size_end`, returning an error for an invalid object or incompatible schema.
     pub fn try_fade_size_end(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_SIZE_END;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fade_size_end` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fade_size_end` to handle errors.
     #[track_caller]
     pub fn set_fade_size_end(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fade_size_end(value), "CBarnLight::m_flFadeSizeEnd");
     }
 
+    /// Writes `fade_size_end` with network notification, returning access errors to the caller.
     pub fn try_set_fade_size_end(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_SIZE_END;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_flShadowFadeSizeStart`.
+    /// Accesses engine field `CBarnLight::m_flShadowFadeSizeStart` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_shadow_fade_size_start` to handle errors.
     #[track_caller]
     pub fn shadow_fade_size_start(&self) -> f32 {
         crate::schema::expect_access(self.try_shadow_fade_size_start(), "CBarnLight::m_flShadowFadeSizeStart")
     }
 
+    /// Reads `shadow_fade_size_start`, returning an error for an invalid object or incompatible schema.
     pub fn try_shadow_fade_size_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SHADOW_FADE_SIZE_START;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `shadow_fade_size_start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_shadow_fade_size_start` to handle errors.
     #[track_caller]
     pub fn set_shadow_fade_size_start(&self, value: f32) {
         crate::schema::expect_access(self.try_set_shadow_fade_size_start(value), "CBarnLight::m_flShadowFadeSizeStart");
     }
 
+    /// Writes `shadow_fade_size_start` with network notification, returning access errors to the caller.
     pub fn try_set_shadow_fade_size_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SHADOW_FADE_SIZE_START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_flShadowFadeSizeEnd`.
+    /// Accesses engine field `CBarnLight::m_flShadowFadeSizeEnd` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_shadow_fade_size_end` to handle errors.
     #[track_caller]
     pub fn shadow_fade_size_end(&self) -> f32 {
         crate::schema::expect_access(self.try_shadow_fade_size_end(), "CBarnLight::m_flShadowFadeSizeEnd")
     }
 
+    /// Reads `shadow_fade_size_end`, returning an error for an invalid object or incompatible schema.
     pub fn try_shadow_fade_size_end(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SHADOW_FADE_SIZE_END;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `shadow_fade_size_end` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_shadow_fade_size_end` to handle errors.
     #[track_caller]
     pub fn set_shadow_fade_size_end(&self, value: f32) {
         crate::schema::expect_access(self.try_set_shadow_fade_size_end(value), "CBarnLight::m_flShadowFadeSizeEnd");
     }
 
+    /// Writes `shadow_fade_size_end` with network notification, returning access errors to the caller.
     pub fn try_set_shadow_fade_size_end(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SHADOW_FADE_SIZE_END;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_bPrecomputedFieldsValid`.
+    /// Accesses engine field `CBarnLight::m_bPrecomputedFieldsValid` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_fields_valid` to handle errors.
     #[track_caller]
     pub fn precomputed_fields_valid(&self) -> bool {
         crate::schema::expect_access(self.try_precomputed_fields_valid(), "CBarnLight::m_bPrecomputedFieldsValid")
     }
 
+    /// Reads `precomputed_fields_valid`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_fields_valid(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PRECOMPUTED_FIELDS_VALID;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `precomputed_fields_valid` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_fields_valid` to handle errors.
     #[track_caller]
     pub fn set_precomputed_fields_valid(&self, value: bool) {
         crate::schema::expect_access(self.try_set_precomputed_fields_valid(value), "CBarnLight::m_bPrecomputedFieldsValid");
     }
 
+    /// Writes `precomputed_fields_valid` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_fields_valid(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PRECOMPUTED_FIELDS_VALID;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_vPrecomputedBoundsMins`.
+    /// Accesses engine field `CBarnLight::m_vPrecomputedBoundsMins` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_bounds_mins` to handle errors.
     #[track_caller]
     pub fn precomputed_bounds_mins(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_precomputed_bounds_mins(), "CBarnLight::m_vPrecomputedBoundsMins")
     }
 
+    /// Reads `precomputed_bounds_mins`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_bounds_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_BOUNDS_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `precomputed_bounds_mins` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_bounds_mins` to handle errors.
     #[track_caller]
     pub fn set_precomputed_bounds_mins(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_precomputed_bounds_mins(value), "CBarnLight::m_vPrecomputedBoundsMins");
     }
 
+    /// Writes `precomputed_bounds_mins` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_bounds_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_BOUNDS_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_vPrecomputedBoundsMaxs`.
+    /// Accesses engine field `CBarnLight::m_vPrecomputedBoundsMaxs` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_bounds_maxs` to handle errors.
     #[track_caller]
     pub fn precomputed_bounds_maxs(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_precomputed_bounds_maxs(), "CBarnLight::m_vPrecomputedBoundsMaxs")
     }
 
+    /// Reads `precomputed_bounds_maxs`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_bounds_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_BOUNDS_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `precomputed_bounds_maxs` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_bounds_maxs` to handle errors.
     #[track_caller]
     pub fn set_precomputed_bounds_maxs(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_precomputed_bounds_maxs(value), "CBarnLight::m_vPrecomputedBoundsMaxs");
     }
 
+    /// Writes `precomputed_bounds_maxs` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_bounds_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_BOUNDS_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_vPrecomputedOBBOrigin`.
+    /// Accesses engine field `CBarnLight::m_vPrecomputedOBBOrigin` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_obb_origin` to handle errors.
     #[track_caller]
     pub fn precomputed_obb_origin(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_precomputed_obb_origin(), "CBarnLight::m_vPrecomputedOBBOrigin")
     }
 
+    /// Reads `precomputed_obb_origin`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_obb_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `precomputed_obb_origin` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_obb_origin` to handle errors.
     #[track_caller]
     pub fn set_precomputed_obb_origin(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_precomputed_obb_origin(value), "CBarnLight::m_vPrecomputedOBBOrigin");
     }
 
+    /// Writes `precomputed_obb_origin` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_obb_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_vPrecomputedOBBAngles`.
+    /// Accesses engine field `CBarnLight::m_vPrecomputedOBBAngles` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_obb_angles` to handle errors.
     #[track_caller]
     pub fn precomputed_obb_angles(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_precomputed_obb_angles(), "CBarnLight::m_vPrecomputedOBBAngles")
     }
 
+    /// Reads `precomputed_obb_angles`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_obb_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ANGLES;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `precomputed_obb_angles` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_obb_angles` to handle errors.
     #[track_caller]
     pub fn set_precomputed_obb_angles(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_precomputed_obb_angles(value), "CBarnLight::m_vPrecomputedOBBAngles");
     }
 
+    /// Writes `precomputed_obb_angles` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_obb_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ANGLES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_vPrecomputedOBBExtent`.
+    /// Accesses engine field `CBarnLight::m_vPrecomputedOBBExtent` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_obb_extent` to handle errors.
     #[track_caller]
     pub fn precomputed_obb_extent(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_precomputed_obb_extent(), "CBarnLight::m_vPrecomputedOBBExtent")
     }
 
+    /// Reads `precomputed_obb_extent`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_obb_extent(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_EXTENT;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `precomputed_obb_extent` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_obb_extent` to handle errors.
     #[track_caller]
     pub fn set_precomputed_obb_extent(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_precomputed_obb_extent(value), "CBarnLight::m_vPrecomputedOBBExtent");
     }
 
+    /// Writes `precomputed_obb_extent` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_obb_extent(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_EXTENT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_nPrecomputedSubFrusta`.
+    /// Accesses engine field `CBarnLight::m_nPrecomputedSubFrusta` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_sub_frusta` to handle errors.
     #[track_caller]
     pub fn precomputed_sub_frusta(&self) -> i32 {
         crate::schema::expect_access(self.try_precomputed_sub_frusta(), "CBarnLight::m_nPrecomputedSubFrusta")
     }
 
+    /// Reads `precomputed_sub_frusta`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_sub_frusta(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PRECOMPUTED_SUB_FRUSTA;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `precomputed_sub_frusta` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_sub_frusta` to handle errors.
     #[track_caller]
     pub fn set_precomputed_sub_frusta(&self, value: i32) {
         crate::schema::expect_access(self.try_set_precomputed_sub_frusta(value), "CBarnLight::m_nPrecomputedSubFrusta");
     }
 
+    /// Writes `precomputed_sub_frusta` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_sub_frusta(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PRECOMPUTED_SUB_FRUSTA;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_vPrecomputedOBBOrigin0`.
+    /// Accesses engine field `CBarnLight::m_vPrecomputedOBBOrigin0` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_obb_origin0` to handle errors.
     #[track_caller]
     pub fn precomputed_obb_origin0(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_precomputed_obb_origin0(), "CBarnLight::m_vPrecomputedOBBOrigin0")
     }
 
+    /// Reads `precomputed_obb_origin0`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_obb_origin0(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ORIGIN0;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `precomputed_obb_origin0` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_obb_origin0` to handle errors.
     #[track_caller]
     pub fn set_precomputed_obb_origin0(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_precomputed_obb_origin0(value), "CBarnLight::m_vPrecomputedOBBOrigin0");
     }
 
+    /// Writes `precomputed_obb_origin0` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_obb_origin0(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ORIGIN0;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_vPrecomputedOBBAngles0`.
+    /// Accesses engine field `CBarnLight::m_vPrecomputedOBBAngles0` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_obb_angles0` to handle errors.
     #[track_caller]
     pub fn precomputed_obb_angles0(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_precomputed_obb_angles0(), "CBarnLight::m_vPrecomputedOBBAngles0")
     }
 
+    /// Reads `precomputed_obb_angles0`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_obb_angles0(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ANGLES0;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `precomputed_obb_angles0` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_obb_angles0` to handle errors.
     #[track_caller]
     pub fn set_precomputed_obb_angles0(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_precomputed_obb_angles0(value), "CBarnLight::m_vPrecomputedOBBAngles0");
     }
 
+    /// Writes `precomputed_obb_angles0` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_obb_angles0(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ANGLES0;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_vPrecomputedOBBExtent0`.
+    /// Accesses engine field `CBarnLight::m_vPrecomputedOBBExtent0` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_obb_extent0` to handle errors.
     #[track_caller]
     pub fn precomputed_obb_extent0(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_precomputed_obb_extent0(), "CBarnLight::m_vPrecomputedOBBExtent0")
     }
 
+    /// Reads `precomputed_obb_extent0`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_obb_extent0(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_EXTENT0;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `precomputed_obb_extent0` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_obb_extent0` to handle errors.
     #[track_caller]
     pub fn set_precomputed_obb_extent0(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_precomputed_obb_extent0(value), "CBarnLight::m_vPrecomputedOBBExtent0");
     }
 
+    /// Writes `precomputed_obb_extent0` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_obb_extent0(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_EXTENT0;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_vPrecomputedOBBOrigin1`.
+    /// Accesses engine field `CBarnLight::m_vPrecomputedOBBOrigin1` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_obb_origin1` to handle errors.
     #[track_caller]
     pub fn precomputed_obb_origin1(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_precomputed_obb_origin1(), "CBarnLight::m_vPrecomputedOBBOrigin1")
     }
 
+    /// Reads `precomputed_obb_origin1`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_obb_origin1(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ORIGIN1;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `precomputed_obb_origin1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_obb_origin1` to handle errors.
     #[track_caller]
     pub fn set_precomputed_obb_origin1(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_precomputed_obb_origin1(value), "CBarnLight::m_vPrecomputedOBBOrigin1");
     }
 
+    /// Writes `precomputed_obb_origin1` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_obb_origin1(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ORIGIN1;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_vPrecomputedOBBAngles1`.
+    /// Accesses engine field `CBarnLight::m_vPrecomputedOBBAngles1` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_obb_angles1` to handle errors.
     #[track_caller]
     pub fn precomputed_obb_angles1(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_precomputed_obb_angles1(), "CBarnLight::m_vPrecomputedOBBAngles1")
     }
 
+    /// Reads `precomputed_obb_angles1`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_obb_angles1(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ANGLES1;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `precomputed_obb_angles1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_obb_angles1` to handle errors.
     #[track_caller]
     pub fn set_precomputed_obb_angles1(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_precomputed_obb_angles1(value), "CBarnLight::m_vPrecomputedOBBAngles1");
     }
 
+    /// Writes `precomputed_obb_angles1` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_obb_angles1(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ANGLES1;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_vPrecomputedOBBExtent1`.
+    /// Accesses engine field `CBarnLight::m_vPrecomputedOBBExtent1` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_obb_extent1` to handle errors.
     #[track_caller]
     pub fn precomputed_obb_extent1(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_precomputed_obb_extent1(), "CBarnLight::m_vPrecomputedOBBExtent1")
     }
 
+    /// Reads `precomputed_obb_extent1`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_obb_extent1(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_EXTENT1;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `precomputed_obb_extent1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_obb_extent1` to handle errors.
     #[track_caller]
     pub fn set_precomputed_obb_extent1(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_precomputed_obb_extent1(value), "CBarnLight::m_vPrecomputedOBBExtent1");
     }
 
+    /// Writes `precomputed_obb_extent1` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_obb_extent1(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_EXTENT1;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_vPrecomputedOBBOrigin2`.
+    /// Accesses engine field `CBarnLight::m_vPrecomputedOBBOrigin2` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_obb_origin2` to handle errors.
     #[track_caller]
     pub fn precomputed_obb_origin2(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_precomputed_obb_origin2(), "CBarnLight::m_vPrecomputedOBBOrigin2")
     }
 
+    /// Reads `precomputed_obb_origin2`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_obb_origin2(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ORIGIN2;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `precomputed_obb_origin2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_obb_origin2` to handle errors.
     #[track_caller]
     pub fn set_precomputed_obb_origin2(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_precomputed_obb_origin2(value), "CBarnLight::m_vPrecomputedOBBOrigin2");
     }
 
+    /// Writes `precomputed_obb_origin2` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_obb_origin2(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ORIGIN2;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_vPrecomputedOBBAngles2`.
+    /// Accesses engine field `CBarnLight::m_vPrecomputedOBBAngles2` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_obb_angles2` to handle errors.
     #[track_caller]
     pub fn precomputed_obb_angles2(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_precomputed_obb_angles2(), "CBarnLight::m_vPrecomputedOBBAngles2")
     }
 
+    /// Reads `precomputed_obb_angles2`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_obb_angles2(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ANGLES2;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `precomputed_obb_angles2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_obb_angles2` to handle errors.
     #[track_caller]
     pub fn set_precomputed_obb_angles2(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_precomputed_obb_angles2(value), "CBarnLight::m_vPrecomputedOBBAngles2");
     }
 
+    /// Writes `precomputed_obb_angles2` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_obb_angles2(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ANGLES2;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_vPrecomputedOBBExtent2`.
+    /// Accesses engine field `CBarnLight::m_vPrecomputedOBBExtent2` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_obb_extent2` to handle errors.
     #[track_caller]
     pub fn precomputed_obb_extent2(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_precomputed_obb_extent2(), "CBarnLight::m_vPrecomputedOBBExtent2")
     }
 
+    /// Reads `precomputed_obb_extent2`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_obb_extent2(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_EXTENT2;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `precomputed_obb_extent2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_obb_extent2` to handle errors.
     #[track_caller]
     pub fn set_precomputed_obb_extent2(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_precomputed_obb_extent2(value), "CBarnLight::m_vPrecomputedOBBExtent2");
     }
 
+    /// Writes `precomputed_obb_extent2` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_obb_extent2(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_EXTENT2;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_vPrecomputedOBBOrigin3`.
+    /// Accesses engine field `CBarnLight::m_vPrecomputedOBBOrigin3` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_obb_origin3` to handle errors.
     #[track_caller]
     pub fn precomputed_obb_origin3(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_precomputed_obb_origin3(), "CBarnLight::m_vPrecomputedOBBOrigin3")
     }
 
+    /// Reads `precomputed_obb_origin3`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_obb_origin3(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ORIGIN3;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `precomputed_obb_origin3` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_obb_origin3` to handle errors.
     #[track_caller]
     pub fn set_precomputed_obb_origin3(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_precomputed_obb_origin3(value), "CBarnLight::m_vPrecomputedOBBOrigin3");
     }
 
+    /// Writes `precomputed_obb_origin3` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_obb_origin3(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ORIGIN3;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_vPrecomputedOBBAngles3`.
+    /// Accesses engine field `CBarnLight::m_vPrecomputedOBBAngles3` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_obb_angles3` to handle errors.
     #[track_caller]
     pub fn precomputed_obb_angles3(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_precomputed_obb_angles3(), "CBarnLight::m_vPrecomputedOBBAngles3")
     }
 
+    /// Reads `precomputed_obb_angles3`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_obb_angles3(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ANGLES3;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `precomputed_obb_angles3` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_obb_angles3` to handle errors.
     #[track_caller]
     pub fn set_precomputed_obb_angles3(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_precomputed_obb_angles3(value), "CBarnLight::m_vPrecomputedOBBAngles3");
     }
 
+    /// Writes `precomputed_obb_angles3` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_obb_angles3(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ANGLES3;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_vPrecomputedOBBExtent3`.
+    /// Accesses engine field `CBarnLight::m_vPrecomputedOBBExtent3` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_obb_extent3` to handle errors.
     #[track_caller]
     pub fn precomputed_obb_extent3(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_precomputed_obb_extent3(), "CBarnLight::m_vPrecomputedOBBExtent3")
     }
 
+    /// Reads `precomputed_obb_extent3`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_obb_extent3(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_EXTENT3;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `precomputed_obb_extent3` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_obb_extent3` to handle errors.
     #[track_caller]
     pub fn set_precomputed_obb_extent3(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_precomputed_obb_extent3(value), "CBarnLight::m_vPrecomputedOBBExtent3");
     }
 
+    /// Writes `precomputed_obb_extent3` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_obb_extent3(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_EXTENT3;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_vPrecomputedOBBOrigin4`.
+    /// Accesses engine field `CBarnLight::m_vPrecomputedOBBOrigin4` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_obb_origin4` to handle errors.
     #[track_caller]
     pub fn precomputed_obb_origin4(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_precomputed_obb_origin4(), "CBarnLight::m_vPrecomputedOBBOrigin4")
     }
 
+    /// Reads `precomputed_obb_origin4`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_obb_origin4(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ORIGIN4;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `precomputed_obb_origin4` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_obb_origin4` to handle errors.
     #[track_caller]
     pub fn set_precomputed_obb_origin4(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_precomputed_obb_origin4(value), "CBarnLight::m_vPrecomputedOBBOrigin4");
     }
 
+    /// Writes `precomputed_obb_origin4` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_obb_origin4(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ORIGIN4;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_vPrecomputedOBBAngles4`.
+    /// Accesses engine field `CBarnLight::m_vPrecomputedOBBAngles4` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_obb_angles4` to handle errors.
     #[track_caller]
     pub fn precomputed_obb_angles4(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_precomputed_obb_angles4(), "CBarnLight::m_vPrecomputedOBBAngles4")
     }
 
+    /// Reads `precomputed_obb_angles4`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_obb_angles4(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ANGLES4;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `precomputed_obb_angles4` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_obb_angles4` to handle errors.
     #[track_caller]
     pub fn set_precomputed_obb_angles4(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_precomputed_obb_angles4(value), "CBarnLight::m_vPrecomputedOBBAngles4");
     }
 
+    /// Writes `precomputed_obb_angles4` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_obb_angles4(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ANGLES4;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_vPrecomputedOBBExtent4`.
+    /// Accesses engine field `CBarnLight::m_vPrecomputedOBBExtent4` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_obb_extent4` to handle errors.
     #[track_caller]
     pub fn precomputed_obb_extent4(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_precomputed_obb_extent4(), "CBarnLight::m_vPrecomputedOBBExtent4")
     }
 
+    /// Reads `precomputed_obb_extent4`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_obb_extent4(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_EXTENT4;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `precomputed_obb_extent4` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_obb_extent4` to handle errors.
     #[track_caller]
     pub fn set_precomputed_obb_extent4(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_precomputed_obb_extent4(value), "CBarnLight::m_vPrecomputedOBBExtent4");
     }
 
+    /// Writes `precomputed_obb_extent4` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_obb_extent4(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_EXTENT4;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_vPrecomputedOBBOrigin5`.
+    /// Accesses engine field `CBarnLight::m_vPrecomputedOBBOrigin5` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_obb_origin5` to handle errors.
     #[track_caller]
     pub fn precomputed_obb_origin5(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_precomputed_obb_origin5(), "CBarnLight::m_vPrecomputedOBBOrigin5")
     }
 
+    /// Reads `precomputed_obb_origin5`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_obb_origin5(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ORIGIN5;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `precomputed_obb_origin5` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_obb_origin5` to handle errors.
     #[track_caller]
     pub fn set_precomputed_obb_origin5(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_precomputed_obb_origin5(value), "CBarnLight::m_vPrecomputedOBBOrigin5");
     }
 
+    /// Writes `precomputed_obb_origin5` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_obb_origin5(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ORIGIN5;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_vPrecomputedOBBAngles5`.
+    /// Accesses engine field `CBarnLight::m_vPrecomputedOBBAngles5` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_obb_angles5` to handle errors.
     #[track_caller]
     pub fn precomputed_obb_angles5(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_precomputed_obb_angles5(), "CBarnLight::m_vPrecomputedOBBAngles5")
     }
 
+    /// Reads `precomputed_obb_angles5`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_obb_angles5(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ANGLES5;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `precomputed_obb_angles5` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_obb_angles5` to handle errors.
     #[track_caller]
     pub fn set_precomputed_obb_angles5(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_precomputed_obb_angles5(value), "CBarnLight::m_vPrecomputedOBBAngles5");
     }
 
+    /// Writes `precomputed_obb_angles5` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_obb_angles5(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_ANGLES5;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_vPrecomputedOBBExtent5`.
+    /// Accesses engine field `CBarnLight::m_vPrecomputedOBBExtent5` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_precomputed_obb_extent5` to handle errors.
     #[track_caller]
     pub fn precomputed_obb_extent5(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_precomputed_obb_extent5(), "CBarnLight::m_vPrecomputedOBBExtent5")
     }
 
+    /// Reads `precomputed_obb_extent5`, returning an error for an invalid object or incompatible schema.
     pub fn try_precomputed_obb_extent5(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_EXTENT5;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `precomputed_obb_extent5` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_precomputed_obb_extent5` to handle errors.
     #[track_caller]
     pub fn set_precomputed_obb_extent5(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_precomputed_obb_extent5(value), "CBarnLight::m_vPrecomputedOBBExtent5");
     }
 
+    /// Writes `precomputed_obb_extent5` with network notification, returning access errors to the caller.
     pub fn try_set_precomputed_obb_extent5(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRECOMPUTED_OBB_EXTENT5;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBarnLight::m_bPvsModifyEntity`.
+    /// Accesses engine field `CBarnLight::m_bPvsModifyEntity` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pvs_modify_entity` to handle errors.
     #[track_caller]
     pub fn pvs_modify_entity(&self) -> bool {
         crate::schema::expect_access(self.try_pvs_modify_entity(), "CBarnLight::m_bPvsModifyEntity")
     }
 
+    /// Reads `pvs_modify_entity`, returning an error for an invalid object or incompatible schema.
     pub fn try_pvs_modify_entity(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PVS_MODIFY_ENTITY;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `pvs_modify_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pvs_modify_entity` to handle errors.
     #[track_caller]
     pub fn set_pvs_modify_entity(&self, value: bool) {
         crate::schema::expect_access(self.try_set_pvs_modify_entity(value), "CBarnLight::m_bPvsModifyEntity");
     }
 
+    /// Writes `pvs_modify_entity` with network notification, returning access errors to the caller.
     pub fn try_set_pvs_modify_entity(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PVS_MODIFY_ENTITY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_bTransmitAlways`.
+    /// Accesses engine field `CBarnLight::m_bTransmitAlways` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_transmit_always` to handle errors.
     #[track_caller]
     pub fn transmit_always(&self) -> bool {
         crate::schema::expect_access(self.try_transmit_always(), "CBarnLight::m_bTransmitAlways")
     }
 
+    /// Reads `transmit_always`, returning an error for an invalid object or incompatible schema.
     pub fn try_transmit_always(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TRANSMIT_ALWAYS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `transmit_always` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_transmit_always` to handle errors.
     #[track_caller]
     pub fn set_transmit_always(&self, value: bool) {
         crate::schema::expect_access(self.try_set_transmit_always(value), "CBarnLight::m_bTransmitAlways");
     }
 
+    /// Writes `transmit_always` with network notification, returning access errors to the caller.
     pub fn try_set_transmit_always(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TRANSMIT_ALWAYS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBarnLight::m_VisClusters`.
+    /// Accesses engine field `CBarnLight::m_VisClusters` (`CNetworkUtlVectorBase< uint16 >`).
     pub fn vis_clusters(&self) -> crate::schema::SchemaVector<u16> {
         let field = &fields::VIS_CLUSTERS;
         <crate::schema::SchemaVector<u16>>::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseModelEntity` base class.
     pub fn parent(&self) -> super::CBaseModelEntity {
         self.0.clone()
     }

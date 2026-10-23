@@ -2,6 +2,28 @@
 use super::super::classes::CCS2ChickenGraphController as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCS2ChickenGraphController`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CAnimGraphControllerBase`](crate::schema::wrappers::CAnimGraphControllerBase). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCS2ChickenGraphController)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bHasActionCompletedEvent` | `bool` | [`has_action_completed_event()`](Self::has_action_completed_event) → `bool` | [`set_has_action_completed_event()`](Self::set_has_action_completed_event) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCS2ChickenGraphController(pub(crate) super::CAnimGraphControllerBase);
 
@@ -15,39 +37,50 @@ impl CCS2ChickenGraphController {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCS2ChickenGraphController")
     }
 
-    /// `CCS2ChickenGraphController::m_bHasActionCompletedEvent`.
+    /// Accesses engine field `CCS2ChickenGraphController::m_bHasActionCompletedEvent` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_has_action_completed_event` to handle errors.
     #[track_caller]
     pub fn has_action_completed_event(&self) -> bool {
         crate::schema::expect_access(self.try_has_action_completed_event(), "CCS2ChickenGraphController::m_bHasActionCompletedEvent")
     }
 
+    /// Reads `has_action_completed_event`, returning an error for an invalid object or incompatible schema.
     pub fn try_has_action_completed_event(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_ACTION_COMPLETED_EVENT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `has_action_completed_event` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_has_action_completed_event` to handle errors.
     #[track_caller]
     pub fn set_has_action_completed_event(&self, value: bool) {
         crate::schema::expect_access(self.try_set_has_action_completed_event(value), "CCS2ChickenGraphController::m_bHasActionCompletedEvent");
     }
 
+    /// Writes `has_action_completed_event` with network notification, returning access errors to the caller.
     pub fn try_set_has_action_completed_event(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_ACTION_COMPLETED_EVENT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CAnimGraphControllerBase` base class.
     pub fn parent(&self) -> super::CAnimGraphControllerBase {
         self.0.clone()
     }

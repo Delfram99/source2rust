@@ -2,6 +2,35 @@
 use super::super::classes::CItem as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CItem`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseAnimGraph`](crate::schema::wrappers::CBaseAnimGraph). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CItem)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_OnPlayerTouch` | `CEntityIOOutput` | [`on_player_touch()`](Self::on_player_touch) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnPlayerPickup` | `CEntityIOOutput` | [`on_player_pickup()`](Self::on_player_pickup) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_bActivateWhenAtRest` | `bool` | [`activate_when_at_rest()`](Self::activate_when_at_rest) → `bool` | [`set_activate_when_at_rest()`](Self::set_activate_when_at_rest) |
+/// | `m_OnCacheInteraction` | `CEntityIOOutput` | [`on_cache_interaction()`](Self::on_cache_interaction) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnGlovePulled` | `CEntityIOOutput` | [`on_glove_pulled()`](Self::on_glove_pulled) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_vOriginalSpawnOrigin` | `Vector` | [`original_spawn_origin()`](Self::original_spawn_origin) → `Vector` | [`set_original_spawn_origin()`](Self::set_original_spawn_origin) |
+/// | `m_vOriginalSpawnAngles` | `QAngle` | [`original_spawn_angles()`](Self::original_spawn_angles) → `QAngle` | [`set_original_spawn_angles()`](Self::set_original_spawn_angles) |
+/// | `m_bPhysStartAsleep` | `bool` | [`phys_start_asleep()`](Self::phys_start_asleep) → `bool` | [`set_phys_start_asleep()`](Self::set_phys_start_asleep) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CItem(pub(crate) super::CBaseAnimGraph);
 
@@ -15,131 +44,164 @@ impl CItem {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CItem")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CItem::m_OnPlayerTouch`.
+    /// Accesses engine field `CItem::m_OnPlayerTouch` (`CEntityIOOutput`).
     pub fn on_player_touch(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_PLAYER_TOUCH;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CItem::m_OnPlayerPickup`.
+    /// Accesses engine field `CItem::m_OnPlayerPickup` (`CEntityIOOutput`).
     pub fn on_player_pickup(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_PLAYER_PICKUP;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CItem::m_bActivateWhenAtRest`.
+    /// Accesses engine field `CItem::m_bActivateWhenAtRest` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_activate_when_at_rest` to handle errors.
     #[track_caller]
     pub fn activate_when_at_rest(&self) -> bool {
         crate::schema::expect_access(self.try_activate_when_at_rest(), "CItem::m_bActivateWhenAtRest")
     }
 
+    /// Reads `activate_when_at_rest`, returning an error for an invalid object or incompatible schema.
     pub fn try_activate_when_at_rest(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ACTIVATE_WHEN_AT_REST;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `activate_when_at_rest` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_activate_when_at_rest` to handle errors.
     #[track_caller]
     pub fn set_activate_when_at_rest(&self, value: bool) {
         crate::schema::expect_access(self.try_set_activate_when_at_rest(value), "CItem::m_bActivateWhenAtRest");
     }
 
+    /// Writes `activate_when_at_rest` with network notification, returning access errors to the caller.
     pub fn try_set_activate_when_at_rest(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ACTIVATE_WHEN_AT_REST;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CItem::m_OnCacheInteraction`.
+    /// Accesses engine field `CItem::m_OnCacheInteraction` (`CEntityIOOutput`).
     pub fn on_cache_interaction(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_CACHE_INTERACTION;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CItem::m_OnGlovePulled`.
+    /// Accesses engine field `CItem::m_OnGlovePulled` (`CEntityIOOutput`).
     pub fn on_glove_pulled(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_GLOVE_PULLED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CItem::m_vOriginalSpawnOrigin`.
+    /// Accesses engine field `CItem::m_vOriginalSpawnOrigin` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_original_spawn_origin` to handle errors.
     #[track_caller]
     pub fn original_spawn_origin(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_original_spawn_origin(), "CItem::m_vOriginalSpawnOrigin")
     }
 
+    /// Reads `original_spawn_origin`, returning an error for an invalid object or incompatible schema.
     pub fn try_original_spawn_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_ORIGINAL_SPAWN_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `original_spawn_origin` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_original_spawn_origin` to handle errors.
     #[track_caller]
     pub fn set_original_spawn_origin(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_original_spawn_origin(value), "CItem::m_vOriginalSpawnOrigin");
     }
 
+    /// Writes `original_spawn_origin` with network notification, returning access errors to the caller.
     pub fn try_set_original_spawn_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_ORIGINAL_SPAWN_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CItem::m_vOriginalSpawnAngles`.
+    /// Accesses engine field `CItem::m_vOriginalSpawnAngles` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_original_spawn_angles` to handle errors.
     #[track_caller]
     pub fn original_spawn_angles(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_original_spawn_angles(), "CItem::m_vOriginalSpawnAngles")
     }
 
+    /// Reads `original_spawn_angles`, returning an error for an invalid object or incompatible schema.
     pub fn try_original_spawn_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::V_ORIGINAL_SPAWN_ANGLES;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `original_spawn_angles` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_original_spawn_angles` to handle errors.
     #[track_caller]
     pub fn set_original_spawn_angles(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_original_spawn_angles(value), "CItem::m_vOriginalSpawnAngles");
     }
 
+    /// Writes `original_spawn_angles` with network notification, returning access errors to the caller.
     pub fn try_set_original_spawn_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::V_ORIGINAL_SPAWN_ANGLES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CItem::m_bPhysStartAsleep`.
+    /// Accesses engine field `CItem::m_bPhysStartAsleep` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_phys_start_asleep` to handle errors.
     #[track_caller]
     pub fn phys_start_asleep(&self) -> bool {
         crate::schema::expect_access(self.try_phys_start_asleep(), "CItem::m_bPhysStartAsleep")
     }
 
+    /// Reads `phys_start_asleep`, returning an error for an invalid object or incompatible schema.
     pub fn try_phys_start_asleep(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PHYS_START_ASLEEP;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `phys_start_asleep` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_phys_start_asleep` to handle errors.
     #[track_caller]
     pub fn set_phys_start_asleep(&self, value: bool) {
         crate::schema::expect_access(self.try_set_phys_start_asleep(value), "CItem::m_bPhysStartAsleep");
     }
 
+    /// Writes `phys_start_asleep` with network notification, returning access errors to the caller.
     pub fn try_set_phys_start_asleep(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PHYS_START_ASLEEP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseAnimGraph` base class.
     pub fn parent(&self) -> super::CBaseAnimGraph {
         self.0.clone()
     }

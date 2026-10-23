@@ -2,6 +2,58 @@
 use super::super::classes::CBaseAnimGraphController as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CBaseAnimGraphController`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CSkeletonAnimationController`](crate::schema::wrappers::CSkeletonAnimationController). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CBaseAnimGraphController)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nAnimationAlgorithm` | `AnimationAlgorithm_t` | [`animation_algorithm()`](Self::animation_algorithm) → `enums::AnimationAlgorithm_t` | [`set_animation_algorithm()`](Self::set_animation_algorithm) |
+/// | `m_nNextExternalGraphHandle` | `ExternalAnimGraphHandle_t` | [`next_external_graph_handle()`](Self::next_external_graph_handle) → `wrappers::ExternalAnimGraphHandle_t` | Through the returned object |
+/// | `m_vecSecondarySkeletonSlotIDs` | `CNetworkUtlVectorBase< CGlobalSymbol >` | [`secondary_skeleton_slot_i_ds()`](Self::secondary_skeleton_slot_i_ds) → `SchemaVector<String>` | Through supported collection operations |
+/// | `m_vecSecondarySkeletons` | `CNetworkUtlVectorBase< CHandle< CBaseAnimGraph > >` | [`secondary_skeletons()`](Self::secondary_skeletons) → `SchemaVector<EntityHandle<wrappers::CBaseAnimGraph>>` | Through supported collection operations |
+/// | `m_nSecondarySkeletonMasterCount` | `int32` | [`secondary_skeleton_master_count()`](Self::secondary_skeleton_master_count) → `i32` | [`set_secondary_skeleton_master_count()`](Self::set_secondary_skeleton_master_count) |
+/// | `m_flSoundSyncTime` | `float32` | [`sound_sync_time()`](Self::sound_sync_time) → `f32` | [`set_sound_sync_time()`](Self::set_sound_sync_time) |
+/// | `m_nActiveIKChainMask` | `uint32` | [`active_ik_chain_mask()`](Self::active_ik_chain_mask) → `u32` | [`set_active_ik_chain_mask()`](Self::set_active_ik_chain_mask) |
+/// | `m_hSequence` | `int32` | [`sequence()`](Self::sequence) → `i32` | [`set_sequence()`](Self::set_sequence) |
+/// | `m_flSeqStartTime` | `float32` | [`seq_start_time()`](Self::seq_start_time) → `f32` | [`set_seq_start_time()`](Self::set_seq_start_time) |
+/// | `m_flSeqFixedCycle` | `float32` | [`seq_fixed_cycle()`](Self::seq_fixed_cycle) → `f32` | [`set_seq_fixed_cycle()`](Self::set_seq_fixed_cycle) |
+/// | `m_nAnimLoopMode` | `AnimLoopMode_t` | [`anim_loop_mode()`](Self::anim_loop_mode) → `enums::AnimLoopMode_t` | [`set_anim_loop_mode()`](Self::set_anim_loop_mode) |
+/// | `m_flPlaybackRate` | `float32` | [`playback_rate()`](Self::playback_rate) → `f32` | [`set_playback_rate()`](Self::set_playback_rate) |
+/// | `m_nNotifyState` | `SequenceFinishNotifyState_t` | [`notify_state()`](Self::notify_state) → `enums::SequenceFinishNotifyState_t` | [`set_notify_state()`](Self::set_notify_state) |
+/// | `m_bNetworkedAnimationInputsChanged` | `bool` | [`networked_animation_inputs_changed()`](Self::networked_animation_inputs_changed) → `bool` | [`set_networked_animation_inputs_changed()`](Self::set_networked_animation_inputs_changed) |
+/// | `m_bNetworkedSequenceChanged` | `bool` | [`networked_sequence_changed()`](Self::networked_sequence_changed) → `bool` | [`set_networked_sequence_changed()`](Self::set_networked_sequence_changed) |
+/// | `m_bLastUpdateSkipped` | `bool` | [`last_update_skipped()`](Self::last_update_skipped) → `bool` | [`set_last_update_skipped()`](Self::set_last_update_skipped) |
+/// | `m_bSequenceFinished` | `bool` | [`sequence_finished()`](Self::sequence_finished) → `bool` | [`set_sequence_finished()`](Self::set_sequence_finished) |
+/// | `m_nPrevAnimUpdateTick` | `int32` | [`prev_anim_update_tick()`](Self::prev_anim_update_tick) → `i32` | [`set_prev_anim_update_tick()`](Self::set_prev_anim_update_tick) |
+/// | `m_hGraphDefinitionAG2` | `CStrongHandle< InfoForResourceTypeCNmGraphDefinition >` | [`graph_definition_ag2()`](Self::graph_definition_ag2) → `ResourceHandle` | Read only |
+/// | `m_SerializePoseRecipeAG2Slots` | `CUtlVectorEmbeddedNetworkVar< AnimGraph2SerializedPoseRecipeSlot_t >` | [`serialize_pose_recipe_ag2_slots()`](Self::serialize_pose_recipe_ag2_slots) → `SchemaVector<wrappers::AnimGraph2SerializedPoseRecipeSlot_t>` | Through supported collection operations |
+/// | `m_SerializePoseRecipeAG2Dynamic` | `CNetworkUtlVectorBase< uint8 >` | [`serialize_pose_recipe_ag2_dynamic()`](Self::serialize_pose_recipe_ag2_dynamic) → `SchemaVector<u8>` | Through supported collection operations |
+/// | `m_nSerializePoseRecipeAG2ActiveSlot` | `uint32` | [`serialize_pose_recipe_ag2_active_slot()`](Self::serialize_pose_recipe_ag2_active_slot) → `u32` | [`set_serialize_pose_recipe_ag2_active_slot()`](Self::set_serialize_pose_recipe_ag2_active_slot) |
+/// | `m_nSerializePoseRecipeVersionAG2` | `int32` | [`serialize_pose_recipe_version_ag2()`](Self::serialize_pose_recipe_version_ag2) → `i32` | [`set_serialize_pose_recipe_version_ag2()`](Self::set_serialize_pose_recipe_version_ag2) |
+/// | `m_nServerGraphInstanceIteration` | `int32` | [`server_graph_instance_iteration()`](Self::server_graph_instance_iteration) → `i32` | [`set_server_graph_instance_iteration()`](Self::set_server_graph_instance_iteration) |
+/// | `m_nServerSerializationContextIteration` | `int32` | [`server_serialization_context_iteration()`](Self::server_serialization_context_iteration) → `i32` | [`set_server_serialization_context_iteration()`](Self::set_server_serialization_context_iteration) |
+/// | `m_primaryGraphId` | `ResourceId_t` | [`primary_graph_id()`](Self::primary_graph_id) → `wrappers::ResourceId_t` | Through the returned object |
+/// | `m_vecExternalGraphIds` | `CNetworkUtlVectorBase< ResourceId_t >` | [`external_graph_ids()`](Self::external_graph_ids) → `SchemaVector<wrappers::ResourceId_t>` | Through supported collection operations |
+/// | `m_vecExternalClipIds` | `CNetworkUtlVectorBase< ResourceId_t >` | [`external_clip_ids()`](Self::external_clip_ids) → `SchemaVector<wrappers::ResourceId_t>` | Through supported collection operations |
+/// | `m_sAnimGraph2Identifier` | `CGlobalSymbol` | [`s_anim_graph2_identifier()`](Self::s_anim_graph2_identifier) → `String` | [`set_s_anim_graph2_identifier()`](Self::set_s_anim_graph2_identifier) |
+/// | `m_pGraphInstanceAG2` | `CAnimGraph2InstancePtr` | [`graph_instance_ag2()`](Self::graph_instance_ag2) → `wrappers::CAnimGraph2InstancePtr` | Through the returned object |
+/// | `m_vecExternalGraphs` | `CExternalAnimGraphList` | [`external_graphs()`](Self::external_graphs) → `wrappers::CExternalAnimGraphList` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CBaseAnimGraphController(pub(crate) super::CSkeletonAnimationController);
 
@@ -15,509 +67,656 @@ impl CBaseAnimGraphController {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CBaseAnimGraphController")
     }
 
-    /// `CBaseAnimGraphController::m_nAnimationAlgorithm`.
+    /// Accesses engine field `CBaseAnimGraphController::m_nAnimationAlgorithm` (`AnimationAlgorithm_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_animation_algorithm` to handle errors.
     #[track_caller]
     pub fn animation_algorithm(&self) -> crate::schema::enums::AnimationAlgorithm_t {
         crate::schema::expect_access(self.try_animation_algorithm(), "CBaseAnimGraphController::m_nAnimationAlgorithm")
     }
 
+    /// Reads `animation_algorithm`, returning an error for an invalid object or incompatible schema.
     pub fn try_animation_algorithm(&self) -> Result<crate::schema::enums::AnimationAlgorithm_t, crate::ApiError> {
         let field = &fields::N_ANIMATION_ALGORITHM;
         <crate::schema::enums::AnimationAlgorithm_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `animation_algorithm` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_animation_algorithm` to handle errors.
     #[track_caller]
     pub fn set_animation_algorithm(&self, value: crate::schema::enums::AnimationAlgorithm_t) {
         crate::schema::expect_access(self.try_set_animation_algorithm(value), "CBaseAnimGraphController::m_nAnimationAlgorithm");
     }
 
+    /// Writes `animation_algorithm` with network notification, returning access errors to the caller.
     pub fn try_set_animation_algorithm(&self, value: crate::schema::enums::AnimationAlgorithm_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_ANIMATION_ALGORITHM;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseAnimGraphController::m_nNextExternalGraphHandle`.
+    /// Accesses engine field `CBaseAnimGraphController::m_nNextExternalGraphHandle` (`ExternalAnimGraphHandle_t`).
     pub fn next_external_graph_handle(&self) -> super::ExternalAnimGraphHandle_t {
         let field = &fields::N_NEXT_EXTERNAL_GRAPH_HANDLE;
         super::ExternalAnimGraphHandle_t::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseAnimGraphController::m_vecSecondarySkeletonSlotIDs`.
+    /// Accesses engine field `CBaseAnimGraphController::m_vecSecondarySkeletonSlotIDs` (`CNetworkUtlVectorBase< CGlobalSymbol >`).
     pub fn secondary_skeleton_slot_i_ds(&self) -> crate::schema::SchemaVector<String> {
         let field = &fields::VEC_SECONDARY_SKELETON_SLOT_I_DS;
         <crate::schema::SchemaVector<String>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseAnimGraphController::m_vecSecondarySkeletons`.
+    /// Accesses engine field `CBaseAnimGraphController::m_vecSecondarySkeletons` (`CNetworkUtlVectorBase< CHandle< CBaseAnimGraph > >`).
     pub fn secondary_skeletons(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBaseAnimGraph>> {
         let field = &fields::VEC_SECONDARY_SKELETONS;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBaseAnimGraph>>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseAnimGraphController::m_nSecondarySkeletonMasterCount`.
+    /// Accesses engine field `CBaseAnimGraphController::m_nSecondarySkeletonMasterCount` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_secondary_skeleton_master_count` to handle errors.
     #[track_caller]
     pub fn secondary_skeleton_master_count(&self) -> i32 {
         crate::schema::expect_access(self.try_secondary_skeleton_master_count(), "CBaseAnimGraphController::m_nSecondarySkeletonMasterCount")
     }
 
+    /// Reads `secondary_skeleton_master_count`, returning an error for an invalid object or incompatible schema.
     pub fn try_secondary_skeleton_master_count(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SECONDARY_SKELETON_MASTER_COUNT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `secondary_skeleton_master_count` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_secondary_skeleton_master_count` to handle errors.
     #[track_caller]
     pub fn set_secondary_skeleton_master_count(&self, value: i32) {
         crate::schema::expect_access(self.try_set_secondary_skeleton_master_count(value), "CBaseAnimGraphController::m_nSecondarySkeletonMasterCount");
     }
 
+    /// Writes `secondary_skeleton_master_count` with network notification, returning access errors to the caller.
     pub fn try_set_secondary_skeleton_master_count(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SECONDARY_SKELETON_MASTER_COUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseAnimGraphController::m_flSoundSyncTime`.
+    /// Accesses engine field `CBaseAnimGraphController::m_flSoundSyncTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sound_sync_time` to handle errors.
     #[track_caller]
     pub fn sound_sync_time(&self) -> f32 {
         crate::schema::expect_access(self.try_sound_sync_time(), "CBaseAnimGraphController::m_flSoundSyncTime")
     }
 
+    /// Reads `sound_sync_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_sound_sync_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SOUND_SYNC_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `sound_sync_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sound_sync_time` to handle errors.
     #[track_caller]
     pub fn set_sound_sync_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_sound_sync_time(value), "CBaseAnimGraphController::m_flSoundSyncTime");
     }
 
+    /// Writes `sound_sync_time` with network notification, returning access errors to the caller.
     pub fn try_set_sound_sync_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SOUND_SYNC_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseAnimGraphController::m_nActiveIKChainMask`.
+    /// Accesses engine field `CBaseAnimGraphController::m_nActiveIKChainMask` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_active_ik_chain_mask` to handle errors.
     #[track_caller]
     pub fn active_ik_chain_mask(&self) -> u32 {
         crate::schema::expect_access(self.try_active_ik_chain_mask(), "CBaseAnimGraphController::m_nActiveIKChainMask")
     }
 
+    /// Reads `active_ik_chain_mask`, returning an error for an invalid object or incompatible schema.
     pub fn try_active_ik_chain_mask(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_ACTIVE_IK_CHAIN_MASK;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `active_ik_chain_mask` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_active_ik_chain_mask` to handle errors.
     #[track_caller]
     pub fn set_active_ik_chain_mask(&self, value: u32) {
         crate::schema::expect_access(self.try_set_active_ik_chain_mask(value), "CBaseAnimGraphController::m_nActiveIKChainMask");
     }
 
+    /// Writes `active_ik_chain_mask` with network notification, returning access errors to the caller.
     pub fn try_set_active_ik_chain_mask(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_ACTIVE_IK_CHAIN_MASK;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseAnimGraphController::m_hSequence`.
+    /// Accesses engine field `CBaseAnimGraphController::m_hSequence` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sequence` to handle errors.
     #[track_caller]
     pub fn sequence(&self) -> i32 {
         crate::schema::expect_access(self.try_sequence(), "CBaseAnimGraphController::m_hSequence")
     }
 
+    /// Reads `sequence`, returning an error for an invalid object or incompatible schema.
     pub fn try_sequence(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::H_SEQUENCE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `sequence` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sequence` to handle errors.
     #[track_caller]
     pub fn set_sequence(&self, value: i32) {
         crate::schema::expect_access(self.try_set_sequence(value), "CBaseAnimGraphController::m_hSequence");
     }
 
+    /// Writes `sequence` with network notification, returning access errors to the caller.
     pub fn try_set_sequence(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_SEQUENCE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseAnimGraphController::m_flSeqStartTime`.
+    /// Accesses engine field `CBaseAnimGraphController::m_flSeqStartTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_seq_start_time` to handle errors.
     #[track_caller]
     pub fn seq_start_time(&self) -> f32 {
         crate::schema::expect_access(self.try_seq_start_time(), "CBaseAnimGraphController::m_flSeqStartTime")
     }
 
+    /// Reads `seq_start_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_seq_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SEQ_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `seq_start_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_seq_start_time` to handle errors.
     #[track_caller]
     pub fn set_seq_start_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_seq_start_time(value), "CBaseAnimGraphController::m_flSeqStartTime");
     }
 
+    /// Writes `seq_start_time` with network notification, returning access errors to the caller.
     pub fn try_set_seq_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SEQ_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseAnimGraphController::m_flSeqFixedCycle`.
+    /// Accesses engine field `CBaseAnimGraphController::m_flSeqFixedCycle` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_seq_fixed_cycle` to handle errors.
     #[track_caller]
     pub fn seq_fixed_cycle(&self) -> f32 {
         crate::schema::expect_access(self.try_seq_fixed_cycle(), "CBaseAnimGraphController::m_flSeqFixedCycle")
     }
 
+    /// Reads `seq_fixed_cycle`, returning an error for an invalid object or incompatible schema.
     pub fn try_seq_fixed_cycle(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SEQ_FIXED_CYCLE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `seq_fixed_cycle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_seq_fixed_cycle` to handle errors.
     #[track_caller]
     pub fn set_seq_fixed_cycle(&self, value: f32) {
         crate::schema::expect_access(self.try_set_seq_fixed_cycle(value), "CBaseAnimGraphController::m_flSeqFixedCycle");
     }
 
+    /// Writes `seq_fixed_cycle` with network notification, returning access errors to the caller.
     pub fn try_set_seq_fixed_cycle(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SEQ_FIXED_CYCLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseAnimGraphController::m_nAnimLoopMode`.
+    /// Accesses engine field `CBaseAnimGraphController::m_nAnimLoopMode` (`AnimLoopMode_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_anim_loop_mode` to handle errors.
     #[track_caller]
     pub fn anim_loop_mode(&self) -> crate::schema::enums::AnimLoopMode_t {
         crate::schema::expect_access(self.try_anim_loop_mode(), "CBaseAnimGraphController::m_nAnimLoopMode")
     }
 
+    /// Reads `anim_loop_mode`, returning an error for an invalid object or incompatible schema.
     pub fn try_anim_loop_mode(&self) -> Result<crate::schema::enums::AnimLoopMode_t, crate::ApiError> {
         let field = &fields::N_ANIM_LOOP_MODE;
         <crate::schema::enums::AnimLoopMode_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `anim_loop_mode` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_anim_loop_mode` to handle errors.
     #[track_caller]
     pub fn set_anim_loop_mode(&self, value: crate::schema::enums::AnimLoopMode_t) {
         crate::schema::expect_access(self.try_set_anim_loop_mode(value), "CBaseAnimGraphController::m_nAnimLoopMode");
     }
 
+    /// Writes `anim_loop_mode` with network notification, returning access errors to the caller.
     pub fn try_set_anim_loop_mode(&self, value: crate::schema::enums::AnimLoopMode_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_ANIM_LOOP_MODE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseAnimGraphController::m_flPlaybackRate`.
+    /// Accesses engine field `CBaseAnimGraphController::m_flPlaybackRate` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_playback_rate` to handle errors.
     #[track_caller]
     pub fn playback_rate(&self) -> f32 {
         crate::schema::expect_access(self.try_playback_rate(), "CBaseAnimGraphController::m_flPlaybackRate")
     }
 
+    /// Reads `playback_rate`, returning an error for an invalid object or incompatible schema.
     pub fn try_playback_rate(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PLAYBACK_RATE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `playback_rate` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_playback_rate` to handle errors.
     #[track_caller]
     pub fn set_playback_rate(&self, value: f32) {
         crate::schema::expect_access(self.try_set_playback_rate(value), "CBaseAnimGraphController::m_flPlaybackRate");
     }
 
+    /// Writes `playback_rate` with network notification, returning access errors to the caller.
     pub fn try_set_playback_rate(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PLAYBACK_RATE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseAnimGraphController::m_nNotifyState`.
+    /// Accesses engine field `CBaseAnimGraphController::m_nNotifyState` (`SequenceFinishNotifyState_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_notify_state` to handle errors.
     #[track_caller]
     pub fn notify_state(&self) -> crate::schema::enums::SequenceFinishNotifyState_t {
         crate::schema::expect_access(self.try_notify_state(), "CBaseAnimGraphController::m_nNotifyState")
     }
 
+    /// Reads `notify_state`, returning an error for an invalid object or incompatible schema.
     pub fn try_notify_state(&self) -> Result<crate::schema::enums::SequenceFinishNotifyState_t, crate::ApiError> {
         let field = &fields::N_NOTIFY_STATE;
         <crate::schema::enums::SequenceFinishNotifyState_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `notify_state` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_notify_state` to handle errors.
     #[track_caller]
     pub fn set_notify_state(&self, value: crate::schema::enums::SequenceFinishNotifyState_t) {
         crate::schema::expect_access(self.try_set_notify_state(value), "CBaseAnimGraphController::m_nNotifyState");
     }
 
+    /// Writes `notify_state` with network notification, returning access errors to the caller.
     pub fn try_set_notify_state(&self, value: crate::schema::enums::SequenceFinishNotifyState_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_NOTIFY_STATE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseAnimGraphController::m_bNetworkedAnimationInputsChanged`.
+    /// Accesses engine field `CBaseAnimGraphController::m_bNetworkedAnimationInputsChanged` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_networked_animation_inputs_changed` to handle errors.
     #[track_caller]
     pub fn networked_animation_inputs_changed(&self) -> bool {
         crate::schema::expect_access(self.try_networked_animation_inputs_changed(), "CBaseAnimGraphController::m_bNetworkedAnimationInputsChanged")
     }
 
+    /// Reads `networked_animation_inputs_changed`, returning an error for an invalid object or incompatible schema.
     pub fn try_networked_animation_inputs_changed(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NETWORKED_ANIMATION_INPUTS_CHANGED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `networked_animation_inputs_changed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_networked_animation_inputs_changed` to handle errors.
     #[track_caller]
     pub fn set_networked_animation_inputs_changed(&self, value: bool) {
         crate::schema::expect_access(self.try_set_networked_animation_inputs_changed(value), "CBaseAnimGraphController::m_bNetworkedAnimationInputsChanged");
     }
 
+    /// Writes `networked_animation_inputs_changed` with network notification, returning access errors to the caller.
     pub fn try_set_networked_animation_inputs_changed(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NETWORKED_ANIMATION_INPUTS_CHANGED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseAnimGraphController::m_bNetworkedSequenceChanged`.
+    /// Accesses engine field `CBaseAnimGraphController::m_bNetworkedSequenceChanged` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_networked_sequence_changed` to handle errors.
     #[track_caller]
     pub fn networked_sequence_changed(&self) -> bool {
         crate::schema::expect_access(self.try_networked_sequence_changed(), "CBaseAnimGraphController::m_bNetworkedSequenceChanged")
     }
 
+    /// Reads `networked_sequence_changed`, returning an error for an invalid object or incompatible schema.
     pub fn try_networked_sequence_changed(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NETWORKED_SEQUENCE_CHANGED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `networked_sequence_changed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_networked_sequence_changed` to handle errors.
     #[track_caller]
     pub fn set_networked_sequence_changed(&self, value: bool) {
         crate::schema::expect_access(self.try_set_networked_sequence_changed(value), "CBaseAnimGraphController::m_bNetworkedSequenceChanged");
     }
 
+    /// Writes `networked_sequence_changed` with network notification, returning access errors to the caller.
     pub fn try_set_networked_sequence_changed(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NETWORKED_SEQUENCE_CHANGED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseAnimGraphController::m_bLastUpdateSkipped`.
+    /// Accesses engine field `CBaseAnimGraphController::m_bLastUpdateSkipped` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_update_skipped` to handle errors.
     #[track_caller]
     pub fn last_update_skipped(&self) -> bool {
         crate::schema::expect_access(self.try_last_update_skipped(), "CBaseAnimGraphController::m_bLastUpdateSkipped")
     }
 
+    /// Reads `last_update_skipped`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_update_skipped(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LAST_UPDATE_SKIPPED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `last_update_skipped` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_update_skipped` to handle errors.
     #[track_caller]
     pub fn set_last_update_skipped(&self, value: bool) {
         crate::schema::expect_access(self.try_set_last_update_skipped(value), "CBaseAnimGraphController::m_bLastUpdateSkipped");
     }
 
+    /// Writes `last_update_skipped` with network notification, returning access errors to the caller.
     pub fn try_set_last_update_skipped(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LAST_UPDATE_SKIPPED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseAnimGraphController::m_bSequenceFinished`.
+    /// Accesses engine field `CBaseAnimGraphController::m_bSequenceFinished` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sequence_finished` to handle errors.
     #[track_caller]
     pub fn sequence_finished(&self) -> bool {
         crate::schema::expect_access(self.try_sequence_finished(), "CBaseAnimGraphController::m_bSequenceFinished")
     }
 
+    /// Reads `sequence_finished`, returning an error for an invalid object or incompatible schema.
     pub fn try_sequence_finished(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SEQUENCE_FINISHED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `sequence_finished` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sequence_finished` to handle errors.
     #[track_caller]
     pub fn set_sequence_finished(&self, value: bool) {
         crate::schema::expect_access(self.try_set_sequence_finished(value), "CBaseAnimGraphController::m_bSequenceFinished");
     }
 
+    /// Writes `sequence_finished` with network notification, returning access errors to the caller.
     pub fn try_set_sequence_finished(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SEQUENCE_FINISHED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseAnimGraphController::m_nPrevAnimUpdateTick`.
+    /// Accesses engine field `CBaseAnimGraphController::m_nPrevAnimUpdateTick` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_prev_anim_update_tick` to handle errors.
     #[track_caller]
     pub fn prev_anim_update_tick(&self) -> i32 {
         crate::schema::expect_access(self.try_prev_anim_update_tick(), "CBaseAnimGraphController::m_nPrevAnimUpdateTick")
     }
 
+    /// Reads `prev_anim_update_tick`, returning an error for an invalid object or incompatible schema.
     pub fn try_prev_anim_update_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PREV_ANIM_UPDATE_TICK;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `prev_anim_update_tick` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_prev_anim_update_tick` to handle errors.
     #[track_caller]
     pub fn set_prev_anim_update_tick(&self, value: i32) {
         crate::schema::expect_access(self.try_set_prev_anim_update_tick(value), "CBaseAnimGraphController::m_nPrevAnimUpdateTick");
     }
 
+    /// Writes `prev_anim_update_tick` with network notification, returning access errors to the caller.
     pub fn try_set_prev_anim_update_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PREV_ANIM_UPDATE_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseAnimGraphController::m_hGraphDefinitionAG2`.
+    /// Accesses engine field `CBaseAnimGraphController::m_hGraphDefinitionAG2` (`CStrongHandle< InfoForResourceTypeCNmGraphDefinition >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_graph_definition_ag2` to handle errors.
     #[track_caller]
     pub fn graph_definition_ag2(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_graph_definition_ag2(), "CBaseAnimGraphController::m_hGraphDefinitionAG2")
     }
 
+    /// Reads `graph_definition_ag2`, returning an error for an invalid object or incompatible schema.
     pub fn try_graph_definition_ag2(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_GRAPH_DEFINITION_AG2;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseAnimGraphController::m_SerializePoseRecipeAG2Slots`.
+    /// Accesses engine field `CBaseAnimGraphController::m_SerializePoseRecipeAG2Slots` (`CUtlVectorEmbeddedNetworkVar< AnimGraph2SerializedPoseRecipeSlot_t >`).
     pub fn serialize_pose_recipe_ag2_slots(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::AnimGraph2SerializedPoseRecipeSlot_t> {
         let field = &fields::SERIALIZE_POSE_RECIPE_AG2_SLOTS;
         <crate::schema::SchemaVector<crate::schema::wrappers::AnimGraph2SerializedPoseRecipeSlot_t>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseAnimGraphController::m_SerializePoseRecipeAG2Dynamic`.
+    /// Accesses engine field `CBaseAnimGraphController::m_SerializePoseRecipeAG2Dynamic` (`CNetworkUtlVectorBase< uint8 >`).
     pub fn serialize_pose_recipe_ag2_dynamic(&self) -> crate::schema::SchemaVector<u8> {
         let field = &fields::SERIALIZE_POSE_RECIPE_AG2_DYNAMIC;
         <crate::schema::SchemaVector<u8>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseAnimGraphController::m_nSerializePoseRecipeAG2ActiveSlot`.
+    /// Accesses engine field `CBaseAnimGraphController::m_nSerializePoseRecipeAG2ActiveSlot` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_serialize_pose_recipe_ag2_active_slot` to handle errors.
     #[track_caller]
     pub fn serialize_pose_recipe_ag2_active_slot(&self) -> u32 {
         crate::schema::expect_access(self.try_serialize_pose_recipe_ag2_active_slot(), "CBaseAnimGraphController::m_nSerializePoseRecipeAG2ActiveSlot")
     }
 
+    /// Reads `serialize_pose_recipe_ag2_active_slot`, returning an error for an invalid object or incompatible schema.
     pub fn try_serialize_pose_recipe_ag2_active_slot(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_SERIALIZE_POSE_RECIPE_AG2_ACTIVE_SLOT;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `serialize_pose_recipe_ag2_active_slot` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_serialize_pose_recipe_ag2_active_slot` to handle errors.
     #[track_caller]
     pub fn set_serialize_pose_recipe_ag2_active_slot(&self, value: u32) {
         crate::schema::expect_access(self.try_set_serialize_pose_recipe_ag2_active_slot(value), "CBaseAnimGraphController::m_nSerializePoseRecipeAG2ActiveSlot");
     }
 
+    /// Writes `serialize_pose_recipe_ag2_active_slot` with network notification, returning access errors to the caller.
     pub fn try_set_serialize_pose_recipe_ag2_active_slot(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SERIALIZE_POSE_RECIPE_AG2_ACTIVE_SLOT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseAnimGraphController::m_nSerializePoseRecipeVersionAG2`.
+    /// Accesses engine field `CBaseAnimGraphController::m_nSerializePoseRecipeVersionAG2` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_serialize_pose_recipe_version_ag2` to handle errors.
     #[track_caller]
     pub fn serialize_pose_recipe_version_ag2(&self) -> i32 {
         crate::schema::expect_access(self.try_serialize_pose_recipe_version_ag2(), "CBaseAnimGraphController::m_nSerializePoseRecipeVersionAG2")
     }
 
+    /// Reads `serialize_pose_recipe_version_ag2`, returning an error for an invalid object or incompatible schema.
     pub fn try_serialize_pose_recipe_version_ag2(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SERIALIZE_POSE_RECIPE_VERSION_AG2;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `serialize_pose_recipe_version_ag2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_serialize_pose_recipe_version_ag2` to handle errors.
     #[track_caller]
     pub fn set_serialize_pose_recipe_version_ag2(&self, value: i32) {
         crate::schema::expect_access(self.try_set_serialize_pose_recipe_version_ag2(value), "CBaseAnimGraphController::m_nSerializePoseRecipeVersionAG2");
     }
 
+    /// Writes `serialize_pose_recipe_version_ag2` with network notification, returning access errors to the caller.
     pub fn try_set_serialize_pose_recipe_version_ag2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SERIALIZE_POSE_RECIPE_VERSION_AG2;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseAnimGraphController::m_nServerGraphInstanceIteration`.
+    /// Accesses engine field `CBaseAnimGraphController::m_nServerGraphInstanceIteration` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_server_graph_instance_iteration` to handle errors.
     #[track_caller]
     pub fn server_graph_instance_iteration(&self) -> i32 {
         crate::schema::expect_access(self.try_server_graph_instance_iteration(), "CBaseAnimGraphController::m_nServerGraphInstanceIteration")
     }
 
+    /// Reads `server_graph_instance_iteration`, returning an error for an invalid object or incompatible schema.
     pub fn try_server_graph_instance_iteration(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SERVER_GRAPH_INSTANCE_ITERATION;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `server_graph_instance_iteration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_server_graph_instance_iteration` to handle errors.
     #[track_caller]
     pub fn set_server_graph_instance_iteration(&self, value: i32) {
         crate::schema::expect_access(self.try_set_server_graph_instance_iteration(value), "CBaseAnimGraphController::m_nServerGraphInstanceIteration");
     }
 
+    /// Writes `server_graph_instance_iteration` with network notification, returning access errors to the caller.
     pub fn try_set_server_graph_instance_iteration(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SERVER_GRAPH_INSTANCE_ITERATION;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseAnimGraphController::m_nServerSerializationContextIteration`.
+    /// Accesses engine field `CBaseAnimGraphController::m_nServerSerializationContextIteration` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_server_serialization_context_iteration` to handle errors.
     #[track_caller]
     pub fn server_serialization_context_iteration(&self) -> i32 {
         crate::schema::expect_access(self.try_server_serialization_context_iteration(), "CBaseAnimGraphController::m_nServerSerializationContextIteration")
     }
 
+    /// Reads `server_serialization_context_iteration`, returning an error for an invalid object or incompatible schema.
     pub fn try_server_serialization_context_iteration(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SERVER_SERIALIZATION_CONTEXT_ITERATION;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `server_serialization_context_iteration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_server_serialization_context_iteration` to handle errors.
     #[track_caller]
     pub fn set_server_serialization_context_iteration(&self, value: i32) {
         crate::schema::expect_access(self.try_set_server_serialization_context_iteration(value), "CBaseAnimGraphController::m_nServerSerializationContextIteration");
     }
 
+    /// Writes `server_serialization_context_iteration` with network notification, returning access errors to the caller.
     pub fn try_set_server_serialization_context_iteration(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SERVER_SERIALIZATION_CONTEXT_ITERATION;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseAnimGraphController::m_primaryGraphId`.
+    /// Accesses engine field `CBaseAnimGraphController::m_primaryGraphId` (`ResourceId_t`).
     pub fn primary_graph_id(&self) -> super::ResourceId_t {
         let field = &fields::PRIMARY_GRAPH_ID;
         super::ResourceId_t::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseAnimGraphController::m_vecExternalGraphIds`.
+    /// Accesses engine field `CBaseAnimGraphController::m_vecExternalGraphIds` (`CNetworkUtlVectorBase< ResourceId_t >`).
     pub fn external_graph_ids(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::ResourceId_t> {
         let field = &fields::VEC_EXTERNAL_GRAPH_IDS;
         <crate::schema::SchemaVector<crate::schema::wrappers::ResourceId_t>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseAnimGraphController::m_vecExternalClipIds`.
+    /// Accesses engine field `CBaseAnimGraphController::m_vecExternalClipIds` (`CNetworkUtlVectorBase< ResourceId_t >`).
     pub fn external_clip_ids(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::ResourceId_t> {
         let field = &fields::VEC_EXTERNAL_CLIP_IDS;
         <crate::schema::SchemaVector<crate::schema::wrappers::ResourceId_t>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseAnimGraphController::m_sAnimGraph2Identifier`.
+    /// Accesses engine field `CBaseAnimGraphController::m_sAnimGraph2Identifier` (`CGlobalSymbol`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_anim_graph2_identifier` to handle errors.
     #[track_caller]
     pub fn s_anim_graph2_identifier(&self) -> String {
         crate::schema::expect_access(self.try_s_anim_graph2_identifier(), "CBaseAnimGraphController::m_sAnimGraph2Identifier")
     }
 
+    /// Reads `s_anim_graph2_identifier`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_anim_graph2_identifier(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_ANIM_GRAPH2_IDENTIFIER;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_anim_graph2_identifier` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_anim_graph2_identifier` to handle errors.
     #[track_caller]
     pub fn set_s_anim_graph2_identifier(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_anim_graph2_identifier(value), "CBaseAnimGraphController::m_sAnimGraph2Identifier");
     }
 
+    /// Writes `s_anim_graph2_identifier` with network notification, returning access errors to the caller.
     pub fn try_set_s_anim_graph2_identifier(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_ANIM_GRAPH2_IDENTIFIER;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBaseAnimGraphController::m_pGraphInstanceAG2`.
+    /// Accesses engine field `CBaseAnimGraphController::m_pGraphInstanceAG2` (`CAnimGraph2InstancePtr`).
     pub fn graph_instance_ag2(&self) -> super::CAnimGraph2InstancePtr {
         let field = &fields::P_GRAPH_INSTANCE_AG2;
         super::CAnimGraph2InstancePtr::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseAnimGraphController::m_vecExternalGraphs`.
+    /// Accesses engine field `CBaseAnimGraphController::m_vecExternalGraphs` (`CExternalAnimGraphList`).
     pub fn external_graphs(&self) -> super::CExternalAnimGraphList {
         let field = &fields::VEC_EXTERNAL_GRAPHS;
         super::CExternalAnimGraphList::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CSkeletonAnimationController` base class.
     pub fn parent(&self) -> super::CSkeletonAnimationController {
         self.0.clone()
     }

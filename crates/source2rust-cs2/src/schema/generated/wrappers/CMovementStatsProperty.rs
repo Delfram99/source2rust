@@ -2,6 +2,25 @@
 use super::super::classes::CMovementStatsProperty as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CMovementStatsProperty`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CMovementStatsProperty)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nUseCounter` | `int32` | [`use_counter()`](Self::use_counter) → `i32` | [`set_use_counter()`](Self::set_use_counter) |
+/// | `m_emaMovementDirection` | `CVectorExponentialMovingAverage` | [`ema_movement_direction()`](Self::ema_movement_direction) → `wrappers::CVectorExponentialMovingAverage` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CMovementStatsProperty(pub(crate) SchemaObject);
 
@@ -15,40 +34,50 @@ impl CMovementStatsProperty {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CMovementStatsProperty")
     }
 
-    /// `CMovementStatsProperty::m_nUseCounter`.
+    /// Accesses engine field `CMovementStatsProperty::m_nUseCounter` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_use_counter` to handle errors.
     #[track_caller]
     pub fn use_counter(&self) -> i32 {
         crate::schema::expect_access(self.try_use_counter(), "CMovementStatsProperty::m_nUseCounter")
     }
 
+    /// Reads `use_counter`, returning an error for an invalid object or incompatible schema.
     pub fn try_use_counter(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_USE_COUNTER;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `use_counter` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_use_counter` to handle errors.
     #[track_caller]
     pub fn set_use_counter(&self, value: i32) {
         crate::schema::expect_access(self.try_set_use_counter(value), "CMovementStatsProperty::m_nUseCounter");
     }
 
+    /// Writes `use_counter` with network notification, returning access errors to the caller.
     pub fn try_set_use_counter(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_USE_COUNTER;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CMovementStatsProperty::m_emaMovementDirection`.
+    /// Accesses engine field `CMovementStatsProperty::m_emaMovementDirection` (`CVectorExponentialMovingAverage`).
     pub fn ema_movement_direction(&self) -> super::CVectorExponentialMovingAverage {
         let field = &fields::EMA_MOVEMENT_DIRECTION;
         super::CVectorExponentialMovingAverage::new(self.object().follow(field.class, field.field))

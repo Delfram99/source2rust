@@ -2,6 +2,31 @@
 use super::super::classes::CGameMoney as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CGameMoney`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CRulePointEntity`](crate::schema::wrappers::CRulePointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CGameMoney)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_OnMoneySpent` | `CEntityIOOutput` | [`on_money_spent()`](Self::on_money_spent) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnMoneySpentFail` | `CEntityIOOutput` | [`on_money_spent_fail()`](Self::on_money_spent_fail) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_nMoney` | `int32` | [`money()`](Self::money) → `i32` | [`set_money()`](Self::set_money) |
+/// | `m_strAwardText` | `CUtlString` | [`award_text()`](Self::award_text) → `String` | [`set_award_text()`](Self::set_award_text) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CGameMoney(pub(crate) super::CRulePointEntity);
 
@@ -15,77 +40,96 @@ impl CGameMoney {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CGameMoney")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CGameMoney::m_OnMoneySpent`.
+    /// Accesses engine field `CGameMoney::m_OnMoneySpent` (`CEntityIOOutput`).
     pub fn on_money_spent(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_MONEY_SPENT;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CGameMoney::m_OnMoneySpentFail`.
+    /// Accesses engine field `CGameMoney::m_OnMoneySpentFail` (`CEntityIOOutput`).
     pub fn on_money_spent_fail(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_MONEY_SPENT_FAIL;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CGameMoney::m_nMoney`.
+    /// Accesses engine field `CGameMoney::m_nMoney` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_money` to handle errors.
     #[track_caller]
     pub fn money(&self) -> i32 {
         crate::schema::expect_access(self.try_money(), "CGameMoney::m_nMoney")
     }
 
+    /// Reads `money`, returning an error for an invalid object or incompatible schema.
     pub fn try_money(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MONEY;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `money` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_money` to handle errors.
     #[track_caller]
     pub fn set_money(&self, value: i32) {
         crate::schema::expect_access(self.try_set_money(value), "CGameMoney::m_nMoney");
     }
 
+    /// Writes `money` with network notification, returning access errors to the caller.
     pub fn try_set_money(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MONEY;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CGameMoney::m_strAwardText`.
+    /// Accesses engine field `CGameMoney::m_strAwardText` (`CUtlString`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_award_text` to handle errors.
     #[track_caller]
     pub fn award_text(&self) -> String {
         crate::schema::expect_access(self.try_award_text(), "CGameMoney::m_strAwardText")
     }
 
+    /// Reads `award_text`, returning an error for an invalid object or incompatible schema.
     pub fn try_award_text(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_AWARD_TEXT;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `award_text` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_award_text` to handle errors.
     #[track_caller]
     pub fn set_award_text(&self, value: &str) {
         crate::schema::expect_access(self.try_set_award_text(value), "CGameMoney::m_strAwardText");
     }
 
+    /// Writes `award_text` with network notification, returning access errors to the caller.
     pub fn try_set_award_text(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_AWARD_TEXT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
+    /// Views the same checked path as its `CRulePointEntity` base class.
     pub fn parent(&self) -> super::CRulePointEntity {
         self.0.clone()
     }

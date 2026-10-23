@@ -2,6 +2,40 @@
 use super::super::classes::CCSPlayer_WeaponServices as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSPlayer_WeaponServices`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPlayer_WeaponServices`](crate::schema::wrappers::CPlayer_WeaponServices). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSPlayer_WeaponServices)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flNextAttack` | `float32` | [`next_attack()`](Self::next_attack) → `f32` | [`set_next_attack()`](Self::set_next_attack) |
+/// | `m_hSavedWeapon` | `CHandle< CBasePlayerWeapon >` | [`saved_weapon()`](Self::saved_weapon) → `wrappers::CBasePlayerWeapon` | [`set_saved_weapon(i32)`](Self::set_saved_weapon) (full handle) |
+/// | `m_nTimeToMelee` | `int32` | [`time_to_melee()`](Self::time_to_melee) → `i32` | [`set_time_to_melee()`](Self::set_time_to_melee) |
+/// | `m_nTimeToSecondary` | `int32` | [`time_to_secondary()`](Self::time_to_secondary) → `i32` | [`set_time_to_secondary()`](Self::set_time_to_secondary) |
+/// | `m_nTimeToPrimary` | `int32` | [`time_to_primary()`](Self::time_to_primary) → `i32` | [`set_time_to_primary()`](Self::set_time_to_primary) |
+/// | `m_nTimeToSniperRifle` | `int32` | [`time_to_sniper_rifle()`](Self::time_to_sniper_rifle) → `i32` | [`set_time_to_sniper_rifle()`](Self::set_time_to_sniper_rifle) |
+/// | `m_bIsBeingGivenItem` | `bool` | [`is_being_given_item()`](Self::is_being_given_item) → `bool` | [`set_is_being_given_item()`](Self::set_is_being_given_item) |
+/// | `m_bIsPickingUpItemWithUse` | `bool` | [`is_picking_up_item_with_use()`](Self::is_picking_up_item_with_use) → `bool` | [`set_is_picking_up_item_with_use()`](Self::set_is_picking_up_item_with_use) |
+/// | `m_bPickedUpWeapon` | `bool` | [`picked_up_weapon()`](Self::picked_up_weapon) → `bool` | [`set_picked_up_weapon()`](Self::set_picked_up_weapon) |
+/// | `m_bDisableAutoDeploy` | `bool` | [`disable_auto_deploy()`](Self::disable_auto_deploy) → `bool` | [`set_disable_auto_deploy()`](Self::set_disable_auto_deploy) |
+/// | `m_bIsPickingUpGroundWeapon` | `bool` | [`is_picking_up_ground_weapon()`](Self::is_picking_up_ground_weapon) → `bool` | [`set_is_picking_up_ground_weapon()`](Self::set_is_picking_up_ground_weapon) |
+/// | `m_networkAnimTiming` | `CNetworkUtlVectorBase< uint8 >` | [`network_anim_timing()`](Self::network_anim_timing) → `SchemaVector<u8>` | Through supported collection operations |
+/// | `m_bBlockInspectUntilNextGraphUpdate` | `bool` | [`block_inspect_until_next_graph_update()`](Self::block_inspect_until_next_graph_update) → `bool` | [`set_block_inspect_until_next_graph_update()`](Self::set_block_inspect_until_next_graph_update) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSPlayer_WeaponServices(pub(crate) super::CPlayer_WeaponServices);
 
@@ -15,271 +49,356 @@ impl CCSPlayer_WeaponServices {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSPlayer_WeaponServices")
     }
 
-    /// `CCSPlayer_WeaponServices::m_flNextAttack`.
+    /// Accesses engine field `CCSPlayer_WeaponServices::m_flNextAttack` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_next_attack` to handle errors.
     #[track_caller]
     pub fn next_attack(&self) -> f32 {
         crate::schema::expect_access(self.try_next_attack(), "CCSPlayer_WeaponServices::m_flNextAttack")
     }
 
+    /// Reads `next_attack`, returning an error for an invalid object or incompatible schema.
     pub fn try_next_attack(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEXT_ATTACK;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `next_attack` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_next_attack` to handle errors.
     #[track_caller]
     pub fn set_next_attack(&self, value: f32) {
         crate::schema::expect_access(self.try_set_next_attack(value), "CCSPlayer_WeaponServices::m_flNextAttack");
     }
 
+    /// Writes `next_attack` with network notification, returning access errors to the caller.
     pub fn try_set_next_attack(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEXT_ATTACK;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayer_WeaponServices::m_hSavedWeapon`.
+    /// Accesses engine field `CCSPlayer_WeaponServices::m_hSavedWeapon` (`CHandle< CBasePlayerWeapon >`).
     pub fn saved_weapon(&self) -> super::CBasePlayerWeapon {
         let field = &fields::H_SAVED_WEAPON;
         super::CBasePlayerWeapon::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `saved_weapon` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_saved_weapon` to handle errors.
     #[track_caller]
     pub fn set_saved_weapon(&self, value: i32) {
         crate::schema::expect_access(self.try_set_saved_weapon(value), "CCSPlayer_WeaponServices::m_hSavedWeapon");
     }
 
+    /// Writes `saved_weapon` with network notification, returning access errors to the caller.
     pub fn try_set_saved_weapon(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_SAVED_WEAPON;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayer_WeaponServices::m_nTimeToMelee`.
+    /// Accesses engine field `CCSPlayer_WeaponServices::m_nTimeToMelee` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_time_to_melee` to handle errors.
     #[track_caller]
     pub fn time_to_melee(&self) -> i32 {
         crate::schema::expect_access(self.try_time_to_melee(), "CCSPlayer_WeaponServices::m_nTimeToMelee")
     }
 
+    /// Reads `time_to_melee`, returning an error for an invalid object or incompatible schema.
     pub fn try_time_to_melee(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TIME_TO_MELEE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `time_to_melee` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_time_to_melee` to handle errors.
     #[track_caller]
     pub fn set_time_to_melee(&self, value: i32) {
         crate::schema::expect_access(self.try_set_time_to_melee(value), "CCSPlayer_WeaponServices::m_nTimeToMelee");
     }
 
+    /// Writes `time_to_melee` with network notification, returning access errors to the caller.
     pub fn try_set_time_to_melee(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TIME_TO_MELEE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayer_WeaponServices::m_nTimeToSecondary`.
+    /// Accesses engine field `CCSPlayer_WeaponServices::m_nTimeToSecondary` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_time_to_secondary` to handle errors.
     #[track_caller]
     pub fn time_to_secondary(&self) -> i32 {
         crate::schema::expect_access(self.try_time_to_secondary(), "CCSPlayer_WeaponServices::m_nTimeToSecondary")
     }
 
+    /// Reads `time_to_secondary`, returning an error for an invalid object or incompatible schema.
     pub fn try_time_to_secondary(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TIME_TO_SECONDARY;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `time_to_secondary` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_time_to_secondary` to handle errors.
     #[track_caller]
     pub fn set_time_to_secondary(&self, value: i32) {
         crate::schema::expect_access(self.try_set_time_to_secondary(value), "CCSPlayer_WeaponServices::m_nTimeToSecondary");
     }
 
+    /// Writes `time_to_secondary` with network notification, returning access errors to the caller.
     pub fn try_set_time_to_secondary(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TIME_TO_SECONDARY;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayer_WeaponServices::m_nTimeToPrimary`.
+    /// Accesses engine field `CCSPlayer_WeaponServices::m_nTimeToPrimary` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_time_to_primary` to handle errors.
     #[track_caller]
     pub fn time_to_primary(&self) -> i32 {
         crate::schema::expect_access(self.try_time_to_primary(), "CCSPlayer_WeaponServices::m_nTimeToPrimary")
     }
 
+    /// Reads `time_to_primary`, returning an error for an invalid object or incompatible schema.
     pub fn try_time_to_primary(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TIME_TO_PRIMARY;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `time_to_primary` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_time_to_primary` to handle errors.
     #[track_caller]
     pub fn set_time_to_primary(&self, value: i32) {
         crate::schema::expect_access(self.try_set_time_to_primary(value), "CCSPlayer_WeaponServices::m_nTimeToPrimary");
     }
 
+    /// Writes `time_to_primary` with network notification, returning access errors to the caller.
     pub fn try_set_time_to_primary(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TIME_TO_PRIMARY;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayer_WeaponServices::m_nTimeToSniperRifle`.
+    /// Accesses engine field `CCSPlayer_WeaponServices::m_nTimeToSniperRifle` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_time_to_sniper_rifle` to handle errors.
     #[track_caller]
     pub fn time_to_sniper_rifle(&self) -> i32 {
         crate::schema::expect_access(self.try_time_to_sniper_rifle(), "CCSPlayer_WeaponServices::m_nTimeToSniperRifle")
     }
 
+    /// Reads `time_to_sniper_rifle`, returning an error for an invalid object or incompatible schema.
     pub fn try_time_to_sniper_rifle(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TIME_TO_SNIPER_RIFLE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `time_to_sniper_rifle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_time_to_sniper_rifle` to handle errors.
     #[track_caller]
     pub fn set_time_to_sniper_rifle(&self, value: i32) {
         crate::schema::expect_access(self.try_set_time_to_sniper_rifle(value), "CCSPlayer_WeaponServices::m_nTimeToSniperRifle");
     }
 
+    /// Writes `time_to_sniper_rifle` with network notification, returning access errors to the caller.
     pub fn try_set_time_to_sniper_rifle(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TIME_TO_SNIPER_RIFLE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayer_WeaponServices::m_bIsBeingGivenItem`.
+    /// Accesses engine field `CCSPlayer_WeaponServices::m_bIsBeingGivenItem` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_being_given_item` to handle errors.
     #[track_caller]
     pub fn is_being_given_item(&self) -> bool {
         crate::schema::expect_access(self.try_is_being_given_item(), "CCSPlayer_WeaponServices::m_bIsBeingGivenItem")
     }
 
+    /// Reads `is_being_given_item`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_being_given_item(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_BEING_GIVEN_ITEM;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_being_given_item` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_being_given_item` to handle errors.
     #[track_caller]
     pub fn set_is_being_given_item(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_being_given_item(value), "CCSPlayer_WeaponServices::m_bIsBeingGivenItem");
     }
 
+    /// Writes `is_being_given_item` with network notification, returning access errors to the caller.
     pub fn try_set_is_being_given_item(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_BEING_GIVEN_ITEM;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayer_WeaponServices::m_bIsPickingUpItemWithUse`.
+    /// Accesses engine field `CCSPlayer_WeaponServices::m_bIsPickingUpItemWithUse` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_picking_up_item_with_use` to handle errors.
     #[track_caller]
     pub fn is_picking_up_item_with_use(&self) -> bool {
         crate::schema::expect_access(self.try_is_picking_up_item_with_use(), "CCSPlayer_WeaponServices::m_bIsPickingUpItemWithUse")
     }
 
+    /// Reads `is_picking_up_item_with_use`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_picking_up_item_with_use(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_PICKING_UP_ITEM_WITH_USE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_picking_up_item_with_use` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_picking_up_item_with_use` to handle errors.
     #[track_caller]
     pub fn set_is_picking_up_item_with_use(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_picking_up_item_with_use(value), "CCSPlayer_WeaponServices::m_bIsPickingUpItemWithUse");
     }
 
+    /// Writes `is_picking_up_item_with_use` with network notification, returning access errors to the caller.
     pub fn try_set_is_picking_up_item_with_use(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_PICKING_UP_ITEM_WITH_USE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayer_WeaponServices::m_bPickedUpWeapon`.
+    /// Accesses engine field `CCSPlayer_WeaponServices::m_bPickedUpWeapon` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_picked_up_weapon` to handle errors.
     #[track_caller]
     pub fn picked_up_weapon(&self) -> bool {
         crate::schema::expect_access(self.try_picked_up_weapon(), "CCSPlayer_WeaponServices::m_bPickedUpWeapon")
     }
 
+    /// Reads `picked_up_weapon`, returning an error for an invalid object or incompatible schema.
     pub fn try_picked_up_weapon(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PICKED_UP_WEAPON;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `picked_up_weapon` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_picked_up_weapon` to handle errors.
     #[track_caller]
     pub fn set_picked_up_weapon(&self, value: bool) {
         crate::schema::expect_access(self.try_set_picked_up_weapon(value), "CCSPlayer_WeaponServices::m_bPickedUpWeapon");
     }
 
+    /// Writes `picked_up_weapon` with network notification, returning access errors to the caller.
     pub fn try_set_picked_up_weapon(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PICKED_UP_WEAPON;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayer_WeaponServices::m_bDisableAutoDeploy`.
+    /// Accesses engine field `CCSPlayer_WeaponServices::m_bDisableAutoDeploy` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disable_auto_deploy` to handle errors.
     #[track_caller]
     pub fn disable_auto_deploy(&self) -> bool {
         crate::schema::expect_access(self.try_disable_auto_deploy(), "CCSPlayer_WeaponServices::m_bDisableAutoDeploy")
     }
 
+    /// Reads `disable_auto_deploy`, returning an error for an invalid object or incompatible schema.
     pub fn try_disable_auto_deploy(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLE_AUTO_DEPLOY;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `disable_auto_deploy` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disable_auto_deploy` to handle errors.
     #[track_caller]
     pub fn set_disable_auto_deploy(&self, value: bool) {
         crate::schema::expect_access(self.try_set_disable_auto_deploy(value), "CCSPlayer_WeaponServices::m_bDisableAutoDeploy");
     }
 
+    /// Writes `disable_auto_deploy` with network notification, returning access errors to the caller.
     pub fn try_set_disable_auto_deploy(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLE_AUTO_DEPLOY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayer_WeaponServices::m_bIsPickingUpGroundWeapon`.
+    /// Accesses engine field `CCSPlayer_WeaponServices::m_bIsPickingUpGroundWeapon` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_picking_up_ground_weapon` to handle errors.
     #[track_caller]
     pub fn is_picking_up_ground_weapon(&self) -> bool {
         crate::schema::expect_access(self.try_is_picking_up_ground_weapon(), "CCSPlayer_WeaponServices::m_bIsPickingUpGroundWeapon")
     }
 
+    /// Reads `is_picking_up_ground_weapon`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_picking_up_ground_weapon(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_PICKING_UP_GROUND_WEAPON;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_picking_up_ground_weapon` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_picking_up_ground_weapon` to handle errors.
     #[track_caller]
     pub fn set_is_picking_up_ground_weapon(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_picking_up_ground_weapon(value), "CCSPlayer_WeaponServices::m_bIsPickingUpGroundWeapon");
     }
 
+    /// Writes `is_picking_up_ground_weapon` with network notification, returning access errors to the caller.
     pub fn try_set_is_picking_up_ground_weapon(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_PICKING_UP_GROUND_WEAPON;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayer_WeaponServices::m_networkAnimTiming`.
+    /// Accesses engine field `CCSPlayer_WeaponServices::m_networkAnimTiming` (`CNetworkUtlVectorBase< uint8 >`).
     pub fn network_anim_timing(&self) -> crate::schema::SchemaVector<u8> {
         let field = &fields::NETWORK_ANIM_TIMING;
         <crate::schema::SchemaVector<u8>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayer_WeaponServices::m_bBlockInspectUntilNextGraphUpdate`.
+    /// Accesses engine field `CCSPlayer_WeaponServices::m_bBlockInspectUntilNextGraphUpdate` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_block_inspect_until_next_graph_update` to handle errors.
     #[track_caller]
     pub fn block_inspect_until_next_graph_update(&self) -> bool {
         crate::schema::expect_access(self.try_block_inspect_until_next_graph_update(), "CCSPlayer_WeaponServices::m_bBlockInspectUntilNextGraphUpdate")
     }
 
+    /// Reads `block_inspect_until_next_graph_update`, returning an error for an invalid object or incompatible schema.
     pub fn try_block_inspect_until_next_graph_update(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_BLOCK_INSPECT_UNTIL_NEXT_GRAPH_UPDATE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `block_inspect_until_next_graph_update` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_block_inspect_until_next_graph_update` to handle errors.
     #[track_caller]
     pub fn set_block_inspect_until_next_graph_update(&self, value: bool) {
         crate::schema::expect_access(self.try_set_block_inspect_until_next_graph_update(value), "CCSPlayer_WeaponServices::m_bBlockInspectUntilNextGraphUpdate");
     }
 
+    /// Writes `block_inspect_until_next_graph_update` with network notification, returning access errors to the caller.
     pub fn try_set_block_inspect_until_next_graph_update(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_BLOCK_INSPECT_UNTIL_NEXT_GRAPH_UPDATE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CPlayer_WeaponServices` base class.
     pub fn parent(&self) -> super::CPlayer_WeaponServices {
         self.0.clone()
     }

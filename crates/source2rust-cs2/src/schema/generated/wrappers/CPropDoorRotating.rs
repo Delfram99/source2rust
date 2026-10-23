@@ -2,6 +2,45 @@
 use super::super::classes::CPropDoorRotating as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPropDoorRotating`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBasePropDoor`](crate::schema::wrappers::CBasePropDoor). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPropDoorRotating)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_vecAxis` | `Vector` | [`axis()`](Self::axis) → `Vector` | [`set_axis()`](Self::set_axis) |
+/// | `m_flDistance` | `float32` | [`distance()`](Self::distance) → `f32` | [`set_distance()`](Self::set_distance) |
+/// | `m_eSpawnPosition` | `PropDoorRotatingSpawnPos_t` | [`spawn_position()`](Self::spawn_position) → `enums::PropDoorRotatingSpawnPos_t` | [`set_spawn_position()`](Self::set_spawn_position) |
+/// | `m_eOpenDirection` | `PropDoorRotatingOpenDirection_e` | [`open_direction()`](Self::open_direction) → `enums::PropDoorRotatingOpenDirection_e` | [`set_open_direction()`](Self::set_open_direction) |
+/// | `m_eCurrentOpenDirection` | `PropDoorRotatingOpenDirection_e` | [`current_open_direction()`](Self::current_open_direction) → `enums::PropDoorRotatingOpenDirection_e` | [`set_current_open_direction()`](Self::set_current_open_direction) |
+/// | `m_eDefaultCheckDirection` | `doorCheck_e` | [`default_check_direction()`](Self::default_check_direction) → `enums::doorCheck_e` | [`set_default_check_direction()`](Self::set_default_check_direction) |
+/// | `m_flAjarAngle` | `float32` | [`ajar_angle()`](Self::ajar_angle) → `f32` | [`set_ajar_angle()`](Self::set_ajar_angle) |
+/// | `m_angRotationAjarDeprecated` | `QAngle` | [`rotation_ajar_deprecated()`](Self::rotation_ajar_deprecated) → `QAngle` | [`set_rotation_ajar_deprecated()`](Self::set_rotation_ajar_deprecated) |
+/// | `m_angRotationClosed` | `QAngle` | [`rotation_closed()`](Self::rotation_closed) → `QAngle` | [`set_rotation_closed()`](Self::set_rotation_closed) |
+/// | `m_angRotationOpenForward` | `QAngle` | [`rotation_open_forward()`](Self::rotation_open_forward) → `QAngle` | [`set_rotation_open_forward()`](Self::set_rotation_open_forward) |
+/// | `m_angRotationOpenBack` | `QAngle` | [`rotation_open_back()`](Self::rotation_open_back) → `QAngle` | [`set_rotation_open_back()`](Self::set_rotation_open_back) |
+/// | `m_angGoal` | `QAngle` | [`goal()`](Self::goal) → `QAngle` | [`set_goal()`](Self::set_goal) |
+/// | `m_vecForwardBoundsMin` | `Vector` | [`forward_bounds_min()`](Self::forward_bounds_min) → `Vector` | [`set_forward_bounds_min()`](Self::set_forward_bounds_min) |
+/// | `m_vecForwardBoundsMax` | `Vector` | [`forward_bounds_max()`](Self::forward_bounds_max) → `Vector` | [`set_forward_bounds_max()`](Self::set_forward_bounds_max) |
+/// | `m_vecBackBoundsMin` | `Vector` | [`back_bounds_min()`](Self::back_bounds_min) → `Vector` | [`set_back_bounds_min()`](Self::set_back_bounds_min) |
+/// | `m_vecBackBoundsMax` | `Vector` | [`back_bounds_max()`](Self::back_bounds_max) → `Vector` | [`set_back_bounds_max()`](Self::set_back_bounds_max) |
+/// | `m_bAjarDoorShouldntAlwaysOpen` | `bool` | [`ajar_door_shouldnt_always_open()`](Self::ajar_door_shouldnt_always_open) → `bool` | [`set_ajar_door_shouldnt_always_open()`](Self::set_ajar_door_shouldnt_always_open) |
+/// | `m_hEntityBlocker` | `CHandle< CEntityBlocker >` | [`entity_blocker()`](Self::entity_blocker) → `wrappers::CEntityBlocker` | [`set_entity_blocker(i32)`](Self::set_entity_blocker) (full handle) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPropDoorRotating(pub(crate) super::CBasePropDoor);
 
@@ -15,396 +54,524 @@ impl CPropDoorRotating {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPropDoorRotating")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPropDoorRotating::m_vecAxis`.
+    /// Accesses engine field `CPropDoorRotating::m_vecAxis` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_axis` to handle errors.
     #[track_caller]
     pub fn axis(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_axis(), "CPropDoorRotating::m_vecAxis")
     }
 
+    /// Reads `axis`, returning an error for an invalid object or incompatible schema.
     pub fn try_axis(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_AXIS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `axis` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_axis` to handle errors.
     #[track_caller]
     pub fn set_axis(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_axis(value), "CPropDoorRotating::m_vecAxis");
     }
 
+    /// Writes `axis` with network notification, returning access errors to the caller.
     pub fn try_set_axis(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_AXIS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPropDoorRotating::m_flDistance`.
+    /// Accesses engine field `CPropDoorRotating::m_flDistance` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_distance` to handle errors.
     #[track_caller]
     pub fn distance(&self) -> f32 {
         crate::schema::expect_access(self.try_distance(), "CPropDoorRotating::m_flDistance")
     }
 
+    /// Reads `distance`, returning an error for an invalid object or incompatible schema.
     pub fn try_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `distance` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_distance` to handle errors.
     #[track_caller]
     pub fn set_distance(&self, value: f32) {
         crate::schema::expect_access(self.try_set_distance(value), "CPropDoorRotating::m_flDistance");
     }
 
+    /// Writes `distance` with network notification, returning access errors to the caller.
     pub fn try_set_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPropDoorRotating::m_eSpawnPosition`.
+    /// Accesses engine field `CPropDoorRotating::m_eSpawnPosition` (`PropDoorRotatingSpawnPos_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spawn_position` to handle errors.
     #[track_caller]
     pub fn spawn_position(&self) -> crate::schema::enums::PropDoorRotatingSpawnPos_t {
         crate::schema::expect_access(self.try_spawn_position(), "CPropDoorRotating::m_eSpawnPosition")
     }
 
+    /// Reads `spawn_position`, returning an error for an invalid object or incompatible schema.
     pub fn try_spawn_position(&self) -> Result<crate::schema::enums::PropDoorRotatingSpawnPos_t, crate::ApiError> {
         let field = &fields::E_SPAWN_POSITION;
         <crate::schema::enums::PropDoorRotatingSpawnPos_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `spawn_position` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spawn_position` to handle errors.
     #[track_caller]
     pub fn set_spawn_position(&self, value: crate::schema::enums::PropDoorRotatingSpawnPos_t) {
         crate::schema::expect_access(self.try_set_spawn_position(value), "CPropDoorRotating::m_eSpawnPosition");
     }
 
+    /// Writes `spawn_position` with network notification, returning access errors to the caller.
     pub fn try_set_spawn_position(&self, value: crate::schema::enums::PropDoorRotatingSpawnPos_t) -> Result<(), crate::ApiError> {
         let field = &fields::E_SPAWN_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPropDoorRotating::m_eOpenDirection`.
+    /// Accesses engine field `CPropDoorRotating::m_eOpenDirection` (`PropDoorRotatingOpenDirection_e`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_open_direction` to handle errors.
     #[track_caller]
     pub fn open_direction(&self) -> crate::schema::enums::PropDoorRotatingOpenDirection_e {
         crate::schema::expect_access(self.try_open_direction(), "CPropDoorRotating::m_eOpenDirection")
     }
 
+    /// Reads `open_direction`, returning an error for an invalid object or incompatible schema.
     pub fn try_open_direction(&self) -> Result<crate::schema::enums::PropDoorRotatingOpenDirection_e, crate::ApiError> {
         let field = &fields::E_OPEN_DIRECTION;
         <crate::schema::enums::PropDoorRotatingOpenDirection_e as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `open_direction` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_open_direction` to handle errors.
     #[track_caller]
     pub fn set_open_direction(&self, value: crate::schema::enums::PropDoorRotatingOpenDirection_e) {
         crate::schema::expect_access(self.try_set_open_direction(value), "CPropDoorRotating::m_eOpenDirection");
     }
 
+    /// Writes `open_direction` with network notification, returning access errors to the caller.
     pub fn try_set_open_direction(&self, value: crate::schema::enums::PropDoorRotatingOpenDirection_e) -> Result<(), crate::ApiError> {
         let field = &fields::E_OPEN_DIRECTION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPropDoorRotating::m_eCurrentOpenDirection`.
+    /// Accesses engine field `CPropDoorRotating::m_eCurrentOpenDirection` (`PropDoorRotatingOpenDirection_e`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_current_open_direction` to handle errors.
     #[track_caller]
     pub fn current_open_direction(&self) -> crate::schema::enums::PropDoorRotatingOpenDirection_e {
         crate::schema::expect_access(self.try_current_open_direction(), "CPropDoorRotating::m_eCurrentOpenDirection")
     }
 
+    /// Reads `current_open_direction`, returning an error for an invalid object or incompatible schema.
     pub fn try_current_open_direction(&self) -> Result<crate::schema::enums::PropDoorRotatingOpenDirection_e, crate::ApiError> {
         let field = &fields::E_CURRENT_OPEN_DIRECTION;
         <crate::schema::enums::PropDoorRotatingOpenDirection_e as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `current_open_direction` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_current_open_direction` to handle errors.
     #[track_caller]
     pub fn set_current_open_direction(&self, value: crate::schema::enums::PropDoorRotatingOpenDirection_e) {
         crate::schema::expect_access(self.try_set_current_open_direction(value), "CPropDoorRotating::m_eCurrentOpenDirection");
     }
 
+    /// Writes `current_open_direction` with network notification, returning access errors to the caller.
     pub fn try_set_current_open_direction(&self, value: crate::schema::enums::PropDoorRotatingOpenDirection_e) -> Result<(), crate::ApiError> {
         let field = &fields::E_CURRENT_OPEN_DIRECTION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPropDoorRotating::m_eDefaultCheckDirection`.
+    /// Accesses engine field `CPropDoorRotating::m_eDefaultCheckDirection` (`doorCheck_e`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_default_check_direction` to handle errors.
     #[track_caller]
     pub fn default_check_direction(&self) -> crate::schema::enums::doorCheck_e {
         crate::schema::expect_access(self.try_default_check_direction(), "CPropDoorRotating::m_eDefaultCheckDirection")
     }
 
+    /// Reads `default_check_direction`, returning an error for an invalid object or incompatible schema.
     pub fn try_default_check_direction(&self) -> Result<crate::schema::enums::doorCheck_e, crate::ApiError> {
         let field = &fields::E_DEFAULT_CHECK_DIRECTION;
         <crate::schema::enums::doorCheck_e as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `default_check_direction` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_default_check_direction` to handle errors.
     #[track_caller]
     pub fn set_default_check_direction(&self, value: crate::schema::enums::doorCheck_e) {
         crate::schema::expect_access(self.try_set_default_check_direction(value), "CPropDoorRotating::m_eDefaultCheckDirection");
     }
 
+    /// Writes `default_check_direction` with network notification, returning access errors to the caller.
     pub fn try_set_default_check_direction(&self, value: crate::schema::enums::doorCheck_e) -> Result<(), crate::ApiError> {
         let field = &fields::E_DEFAULT_CHECK_DIRECTION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPropDoorRotating::m_flAjarAngle`.
+    /// Accesses engine field `CPropDoorRotating::m_flAjarAngle` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ajar_angle` to handle errors.
     #[track_caller]
     pub fn ajar_angle(&self) -> f32 {
         crate::schema::expect_access(self.try_ajar_angle(), "CPropDoorRotating::m_flAjarAngle")
     }
 
+    /// Reads `ajar_angle`, returning an error for an invalid object or incompatible schema.
     pub fn try_ajar_angle(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_AJAR_ANGLE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `ajar_angle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ajar_angle` to handle errors.
     #[track_caller]
     pub fn set_ajar_angle(&self, value: f32) {
         crate::schema::expect_access(self.try_set_ajar_angle(value), "CPropDoorRotating::m_flAjarAngle");
     }
 
+    /// Writes `ajar_angle` with network notification, returning access errors to the caller.
     pub fn try_set_ajar_angle(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_AJAR_ANGLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPropDoorRotating::m_angRotationAjarDeprecated`.
+    /// Accesses engine field `CPropDoorRotating::m_angRotationAjarDeprecated` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_rotation_ajar_deprecated` to handle errors.
     #[track_caller]
     pub fn rotation_ajar_deprecated(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_rotation_ajar_deprecated(), "CPropDoorRotating::m_angRotationAjarDeprecated")
     }
 
+    /// Reads `rotation_ajar_deprecated`, returning an error for an invalid object or incompatible schema.
     pub fn try_rotation_ajar_deprecated(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANG_ROTATION_AJAR_DEPRECATED;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `rotation_ajar_deprecated` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_rotation_ajar_deprecated` to handle errors.
     #[track_caller]
     pub fn set_rotation_ajar_deprecated(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_rotation_ajar_deprecated(value), "CPropDoorRotating::m_angRotationAjarDeprecated");
     }
 
+    /// Writes `rotation_ajar_deprecated` with network notification, returning access errors to the caller.
     pub fn try_set_rotation_ajar_deprecated(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANG_ROTATION_AJAR_DEPRECATED;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPropDoorRotating::m_angRotationClosed`.
+    /// Accesses engine field `CPropDoorRotating::m_angRotationClosed` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_rotation_closed` to handle errors.
     #[track_caller]
     pub fn rotation_closed(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_rotation_closed(), "CPropDoorRotating::m_angRotationClosed")
     }
 
+    /// Reads `rotation_closed`, returning an error for an invalid object or incompatible schema.
     pub fn try_rotation_closed(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANG_ROTATION_CLOSED;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `rotation_closed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_rotation_closed` to handle errors.
     #[track_caller]
     pub fn set_rotation_closed(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_rotation_closed(value), "CPropDoorRotating::m_angRotationClosed");
     }
 
+    /// Writes `rotation_closed` with network notification, returning access errors to the caller.
     pub fn try_set_rotation_closed(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANG_ROTATION_CLOSED;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPropDoorRotating::m_angRotationOpenForward`.
+    /// Accesses engine field `CPropDoorRotating::m_angRotationOpenForward` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_rotation_open_forward` to handle errors.
     #[track_caller]
     pub fn rotation_open_forward(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_rotation_open_forward(), "CPropDoorRotating::m_angRotationOpenForward")
     }
 
+    /// Reads `rotation_open_forward`, returning an error for an invalid object or incompatible schema.
     pub fn try_rotation_open_forward(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANG_ROTATION_OPEN_FORWARD;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `rotation_open_forward` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_rotation_open_forward` to handle errors.
     #[track_caller]
     pub fn set_rotation_open_forward(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_rotation_open_forward(value), "CPropDoorRotating::m_angRotationOpenForward");
     }
 
+    /// Writes `rotation_open_forward` with network notification, returning access errors to the caller.
     pub fn try_set_rotation_open_forward(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANG_ROTATION_OPEN_FORWARD;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPropDoorRotating::m_angRotationOpenBack`.
+    /// Accesses engine field `CPropDoorRotating::m_angRotationOpenBack` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_rotation_open_back` to handle errors.
     #[track_caller]
     pub fn rotation_open_back(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_rotation_open_back(), "CPropDoorRotating::m_angRotationOpenBack")
     }
 
+    /// Reads `rotation_open_back`, returning an error for an invalid object or incompatible schema.
     pub fn try_rotation_open_back(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANG_ROTATION_OPEN_BACK;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `rotation_open_back` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_rotation_open_back` to handle errors.
     #[track_caller]
     pub fn set_rotation_open_back(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_rotation_open_back(value), "CPropDoorRotating::m_angRotationOpenBack");
     }
 
+    /// Writes `rotation_open_back` with network notification, returning access errors to the caller.
     pub fn try_set_rotation_open_back(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANG_ROTATION_OPEN_BACK;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPropDoorRotating::m_angGoal`.
+    /// Accesses engine field `CPropDoorRotating::m_angGoal` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_goal` to handle errors.
     #[track_caller]
     pub fn goal(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_goal(), "CPropDoorRotating::m_angGoal")
     }
 
+    /// Reads `goal`, returning an error for an invalid object or incompatible schema.
     pub fn try_goal(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANG_GOAL;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `goal` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_goal` to handle errors.
     #[track_caller]
     pub fn set_goal(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_goal(value), "CPropDoorRotating::m_angGoal");
     }
 
+    /// Writes `goal` with network notification, returning access errors to the caller.
     pub fn try_set_goal(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANG_GOAL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPropDoorRotating::m_vecForwardBoundsMin`.
+    /// Accesses engine field `CPropDoorRotating::m_vecForwardBoundsMin` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_forward_bounds_min` to handle errors.
     #[track_caller]
     pub fn forward_bounds_min(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_forward_bounds_min(), "CPropDoorRotating::m_vecForwardBoundsMin")
     }
 
+    /// Reads `forward_bounds_min`, returning an error for an invalid object or incompatible schema.
     pub fn try_forward_bounds_min(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_FORWARD_BOUNDS_MIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `forward_bounds_min` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_forward_bounds_min` to handle errors.
     #[track_caller]
     pub fn set_forward_bounds_min(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_forward_bounds_min(value), "CPropDoorRotating::m_vecForwardBoundsMin");
     }
 
+    /// Writes `forward_bounds_min` with network notification, returning access errors to the caller.
     pub fn try_set_forward_bounds_min(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_FORWARD_BOUNDS_MIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPropDoorRotating::m_vecForwardBoundsMax`.
+    /// Accesses engine field `CPropDoorRotating::m_vecForwardBoundsMax` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_forward_bounds_max` to handle errors.
     #[track_caller]
     pub fn forward_bounds_max(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_forward_bounds_max(), "CPropDoorRotating::m_vecForwardBoundsMax")
     }
 
+    /// Reads `forward_bounds_max`, returning an error for an invalid object or incompatible schema.
     pub fn try_forward_bounds_max(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_FORWARD_BOUNDS_MAX;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `forward_bounds_max` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_forward_bounds_max` to handle errors.
     #[track_caller]
     pub fn set_forward_bounds_max(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_forward_bounds_max(value), "CPropDoorRotating::m_vecForwardBoundsMax");
     }
 
+    /// Writes `forward_bounds_max` with network notification, returning access errors to the caller.
     pub fn try_set_forward_bounds_max(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_FORWARD_BOUNDS_MAX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPropDoorRotating::m_vecBackBoundsMin`.
+    /// Accesses engine field `CPropDoorRotating::m_vecBackBoundsMin` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_back_bounds_min` to handle errors.
     #[track_caller]
     pub fn back_bounds_min(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_back_bounds_min(), "CPropDoorRotating::m_vecBackBoundsMin")
     }
 
+    /// Reads `back_bounds_min`, returning an error for an invalid object or incompatible schema.
     pub fn try_back_bounds_min(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_BACK_BOUNDS_MIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `back_bounds_min` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_back_bounds_min` to handle errors.
     #[track_caller]
     pub fn set_back_bounds_min(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_back_bounds_min(value), "CPropDoorRotating::m_vecBackBoundsMin");
     }
 
+    /// Writes `back_bounds_min` with network notification, returning access errors to the caller.
     pub fn try_set_back_bounds_min(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_BACK_BOUNDS_MIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPropDoorRotating::m_vecBackBoundsMax`.
+    /// Accesses engine field `CPropDoorRotating::m_vecBackBoundsMax` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_back_bounds_max` to handle errors.
     #[track_caller]
     pub fn back_bounds_max(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_back_bounds_max(), "CPropDoorRotating::m_vecBackBoundsMax")
     }
 
+    /// Reads `back_bounds_max`, returning an error for an invalid object or incompatible schema.
     pub fn try_back_bounds_max(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_BACK_BOUNDS_MAX;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `back_bounds_max` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_back_bounds_max` to handle errors.
     #[track_caller]
     pub fn set_back_bounds_max(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_back_bounds_max(value), "CPropDoorRotating::m_vecBackBoundsMax");
     }
 
+    /// Writes `back_bounds_max` with network notification, returning access errors to the caller.
     pub fn try_set_back_bounds_max(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_BACK_BOUNDS_MAX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPropDoorRotating::m_bAjarDoorShouldntAlwaysOpen`.
+    /// Accesses engine field `CPropDoorRotating::m_bAjarDoorShouldntAlwaysOpen` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ajar_door_shouldnt_always_open` to handle errors.
     #[track_caller]
     pub fn ajar_door_shouldnt_always_open(&self) -> bool {
         crate::schema::expect_access(self.try_ajar_door_shouldnt_always_open(), "CPropDoorRotating::m_bAjarDoorShouldntAlwaysOpen")
     }
 
+    /// Reads `ajar_door_shouldnt_always_open`, returning an error for an invalid object or incompatible schema.
     pub fn try_ajar_door_shouldnt_always_open(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_AJAR_DOOR_SHOULDNT_ALWAYS_OPEN;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `ajar_door_shouldnt_always_open` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ajar_door_shouldnt_always_open` to handle errors.
     #[track_caller]
     pub fn set_ajar_door_shouldnt_always_open(&self, value: bool) {
         crate::schema::expect_access(self.try_set_ajar_door_shouldnt_always_open(value), "CPropDoorRotating::m_bAjarDoorShouldntAlwaysOpen");
     }
 
+    /// Writes `ajar_door_shouldnt_always_open` with network notification, returning access errors to the caller.
     pub fn try_set_ajar_door_shouldnt_always_open(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_AJAR_DOOR_SHOULDNT_ALWAYS_OPEN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPropDoorRotating::m_hEntityBlocker`.
+    /// Accesses engine field `CPropDoorRotating::m_hEntityBlocker` (`CHandle< CEntityBlocker >`).
     pub fn entity_blocker(&self) -> super::CEntityBlocker {
         let field = &fields::H_ENTITY_BLOCKER;
         super::CEntityBlocker::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `entity_blocker` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_blocker` to handle errors.
     #[track_caller]
     pub fn set_entity_blocker(&self, value: i32) {
         crate::schema::expect_access(self.try_set_entity_blocker(value), "CPropDoorRotating::m_hEntityBlocker");
     }
 
+    /// Writes `entity_blocker` with network notification, returning access errors to the caller.
     pub fn try_set_entity_blocker(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ENTITY_BLOCKER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBasePropDoor` base class.
     pub fn parent(&self) -> super::CBasePropDoor {
         self.0.clone()
     }

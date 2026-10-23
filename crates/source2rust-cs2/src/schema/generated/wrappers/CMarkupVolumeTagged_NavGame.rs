@@ -2,6 +2,30 @@
 use super::super::classes::CMarkupVolumeTagged_NavGame as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CMarkupVolumeTagged_NavGame`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CMarkupVolumeWithRef`](crate::schema::wrappers::CMarkupVolumeWithRef). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CMarkupVolumeTagged_NavGame)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nScopes` | `NavScopeFlags_t` | [`scopes()`](Self::scopes) → `enums::NavScopeFlags_t` | [`set_scopes()`](Self::set_scopes) |
+/// | `m_bFloodFillAttribute` | `bool` | [`flood_fill_attribute()`](Self::flood_fill_attribute) → `bool` | [`set_flood_fill_attribute()`](Self::set_flood_fill_attribute) |
+/// | `m_bSplitNavSpace` | `bool` | [`split_nav_space()`](Self::split_nav_space) → `bool` | [`set_split_nav_space()`](Self::set_split_nav_space) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CMarkupVolumeTagged_NavGame(pub(crate) super::CMarkupVolumeWithRef);
 
@@ -15,86 +39,112 @@ impl CMarkupVolumeTagged_NavGame {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CMarkupVolumeTagged_NavGame")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CMarkupVolumeTagged_NavGame::m_nScopes`.
+    /// Accesses engine field `CMarkupVolumeTagged_NavGame::m_nScopes` (`NavScopeFlags_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_scopes` to handle errors.
     #[track_caller]
     pub fn scopes(&self) -> crate::schema::enums::NavScopeFlags_t {
         crate::schema::expect_access(self.try_scopes(), "CMarkupVolumeTagged_NavGame::m_nScopes")
     }
 
+    /// Reads `scopes`, returning an error for an invalid object or incompatible schema.
     pub fn try_scopes(&self) -> Result<crate::schema::enums::NavScopeFlags_t, crate::ApiError> {
         let field = &fields::N_SCOPES;
         <crate::schema::enums::NavScopeFlags_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `scopes` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_scopes` to handle errors.
     #[track_caller]
     pub fn set_scopes(&self, value: crate::schema::enums::NavScopeFlags_t) {
         crate::schema::expect_access(self.try_set_scopes(value), "CMarkupVolumeTagged_NavGame::m_nScopes");
     }
 
+    /// Writes `scopes` with network notification, returning access errors to the caller.
     pub fn try_set_scopes(&self, value: crate::schema::enums::NavScopeFlags_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_SCOPES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CMarkupVolumeTagged_NavGame::m_bFloodFillAttribute`.
+    /// Accesses engine field `CMarkupVolumeTagged_NavGame::m_bFloodFillAttribute` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_flood_fill_attribute` to handle errors.
     #[track_caller]
     pub fn flood_fill_attribute(&self) -> bool {
         crate::schema::expect_access(self.try_flood_fill_attribute(), "CMarkupVolumeTagged_NavGame::m_bFloodFillAttribute")
     }
 
+    /// Reads `flood_fill_attribute`, returning an error for an invalid object or incompatible schema.
     pub fn try_flood_fill_attribute(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FLOOD_FILL_ATTRIBUTE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `flood_fill_attribute` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_flood_fill_attribute` to handle errors.
     #[track_caller]
     pub fn set_flood_fill_attribute(&self, value: bool) {
         crate::schema::expect_access(self.try_set_flood_fill_attribute(value), "CMarkupVolumeTagged_NavGame::m_bFloodFillAttribute");
     }
 
+    /// Writes `flood_fill_attribute` with network notification, returning access errors to the caller.
     pub fn try_set_flood_fill_attribute(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FLOOD_FILL_ATTRIBUTE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CMarkupVolumeTagged_NavGame::m_bSplitNavSpace`.
+    /// Accesses engine field `CMarkupVolumeTagged_NavGame::m_bSplitNavSpace` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_split_nav_space` to handle errors.
     #[track_caller]
     pub fn split_nav_space(&self) -> bool {
         crate::schema::expect_access(self.try_split_nav_space(), "CMarkupVolumeTagged_NavGame::m_bSplitNavSpace")
     }
 
+    /// Reads `split_nav_space`, returning an error for an invalid object or incompatible schema.
     pub fn try_split_nav_space(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SPLIT_NAV_SPACE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `split_nav_space` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_split_nav_space` to handle errors.
     #[track_caller]
     pub fn set_split_nav_space(&self, value: bool) {
         crate::schema::expect_access(self.try_set_split_nav_space(value), "CMarkupVolumeTagged_NavGame::m_bSplitNavSpace");
     }
 
+    /// Writes `split_nav_space` with network notification, returning access errors to the caller.
     pub fn try_set_split_nav_space(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SPLIT_NAV_SPACE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CMarkupVolumeWithRef` base class.
     pub fn parent(&self) -> super::CMarkupVolumeWithRef {
         self.0.clone()
     }

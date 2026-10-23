@@ -2,6 +2,34 @@
 use super::super::classes::CLogicCollisionPair as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CLogicCollisionPair`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CLogicCollisionPair)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nameAttach1` | `CUtlSymbolLarge` | [`name_attach1()`](Self::name_attach1) → `String` | [`set_name_attach1()`](Self::set_name_attach1) |
+/// | `m_nameAttach2` | `CUtlSymbolLarge` | [`name_attach2()`](Self::name_attach2) → `String` | [`set_name_attach2()`](Self::set_name_attach2) |
+/// | `m_includeHierarchy` | `bool` | [`include_hierarchy()`](Self::include_hierarchy) → `bool` | [`set_include_hierarchy()`](Self::set_include_hierarchy) |
+/// | `m_supportMultipleEntitiesWithSameName` | `bool` | [`support_multiple_entities_with_same_name()`](Self::support_multiple_entities_with_same_name) → `bool` | [`set_support_multiple_entities_with_same_name()`](Self::set_support_multiple_entities_with_same_name) |
+/// | `m_disabled` | `bool` | [`disabled()`](Self::disabled) → `bool` | [`set_disabled()`](Self::set_disabled) |
+/// | `m_succeeded` | `bool` | [`succeeded()`](Self::succeeded) → `bool` | [`set_succeeded()`](Self::set_succeeded) |
+/// | `m_allowMissing` | `bool` | [`allow_missing()`](Self::allow_missing) → `bool` | [`set_allow_missing()`](Self::set_allow_missing) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CLogicCollisionPair(pub(crate) super::CLogicalEntity);
 
@@ -15,170 +43,224 @@ impl CLogicCollisionPair {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CLogicCollisionPair")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CLogicCollisionPair::m_nameAttach1`.
+    /// Accesses engine field `CLogicCollisionPair::m_nameAttach1` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_name_attach1` to handle errors.
     #[track_caller]
     pub fn name_attach1(&self) -> String {
         crate::schema::expect_access(self.try_name_attach1(), "CLogicCollisionPair::m_nameAttach1")
     }
 
+    /// Reads `name_attach1`, returning an error for an invalid object or incompatible schema.
     pub fn try_name_attach1(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NAME_ATTACH1;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `name_attach1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_name_attach1` to handle errors.
     #[track_caller]
     pub fn set_name_attach1(&self, value: &str) {
         crate::schema::expect_access(self.try_set_name_attach1(value), "CLogicCollisionPair::m_nameAttach1");
     }
 
+    /// Writes `name_attach1` with network notification, returning access errors to the caller.
     pub fn try_set_name_attach1(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NAME_ATTACH1;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CLogicCollisionPair::m_nameAttach2`.
+    /// Accesses engine field `CLogicCollisionPair::m_nameAttach2` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_name_attach2` to handle errors.
     #[track_caller]
     pub fn name_attach2(&self) -> String {
         crate::schema::expect_access(self.try_name_attach2(), "CLogicCollisionPair::m_nameAttach2")
     }
 
+    /// Reads `name_attach2`, returning an error for an invalid object or incompatible schema.
     pub fn try_name_attach2(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NAME_ATTACH2;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `name_attach2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_name_attach2` to handle errors.
     #[track_caller]
     pub fn set_name_attach2(&self, value: &str) {
         crate::schema::expect_access(self.try_set_name_attach2(value), "CLogicCollisionPair::m_nameAttach2");
     }
 
+    /// Writes `name_attach2` with network notification, returning access errors to the caller.
     pub fn try_set_name_attach2(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NAME_ATTACH2;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CLogicCollisionPair::m_includeHierarchy`.
+    /// Accesses engine field `CLogicCollisionPair::m_includeHierarchy` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_include_hierarchy` to handle errors.
     #[track_caller]
     pub fn include_hierarchy(&self) -> bool {
         crate::schema::expect_access(self.try_include_hierarchy(), "CLogicCollisionPair::m_includeHierarchy")
     }
 
+    /// Reads `include_hierarchy`, returning an error for an invalid object or incompatible schema.
     pub fn try_include_hierarchy(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::INCLUDE_HIERARCHY;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `include_hierarchy` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_include_hierarchy` to handle errors.
     #[track_caller]
     pub fn set_include_hierarchy(&self, value: bool) {
         crate::schema::expect_access(self.try_set_include_hierarchy(value), "CLogicCollisionPair::m_includeHierarchy");
     }
 
+    /// Writes `include_hierarchy` with network notification, returning access errors to the caller.
     pub fn try_set_include_hierarchy(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::INCLUDE_HIERARCHY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CLogicCollisionPair::m_supportMultipleEntitiesWithSameName`.
+    /// Accesses engine field `CLogicCollisionPair::m_supportMultipleEntitiesWithSameName` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_support_multiple_entities_with_same_name` to handle errors.
     #[track_caller]
     pub fn support_multiple_entities_with_same_name(&self) -> bool {
         crate::schema::expect_access(self.try_support_multiple_entities_with_same_name(), "CLogicCollisionPair::m_supportMultipleEntitiesWithSameName")
     }
 
+    /// Reads `support_multiple_entities_with_same_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_support_multiple_entities_with_same_name(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::SUPPORT_MULTIPLE_ENTITIES_WITH_SAME_NAME;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `support_multiple_entities_with_same_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_support_multiple_entities_with_same_name` to handle errors.
     #[track_caller]
     pub fn set_support_multiple_entities_with_same_name(&self, value: bool) {
         crate::schema::expect_access(self.try_set_support_multiple_entities_with_same_name(value), "CLogicCollisionPair::m_supportMultipleEntitiesWithSameName");
     }
 
+    /// Writes `support_multiple_entities_with_same_name` with network notification, returning access errors to the caller.
     pub fn try_set_support_multiple_entities_with_same_name(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::SUPPORT_MULTIPLE_ENTITIES_WITH_SAME_NAME;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CLogicCollisionPair::m_disabled`.
+    /// Accesses engine field `CLogicCollisionPair::m_disabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disabled` to handle errors.
     #[track_caller]
     pub fn disabled(&self) -> bool {
         crate::schema::expect_access(self.try_disabled(), "CLogicCollisionPair::m_disabled")
     }
 
+    /// Reads `disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disabled` to handle errors.
     #[track_caller]
     pub fn set_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_disabled(value), "CLogicCollisionPair::m_disabled");
     }
 
+    /// Writes `disabled` with network notification, returning access errors to the caller.
     pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CLogicCollisionPair::m_succeeded`.
+    /// Accesses engine field `CLogicCollisionPair::m_succeeded` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_succeeded` to handle errors.
     #[track_caller]
     pub fn succeeded(&self) -> bool {
         crate::schema::expect_access(self.try_succeeded(), "CLogicCollisionPair::m_succeeded")
     }
 
+    /// Reads `succeeded`, returning an error for an invalid object or incompatible schema.
     pub fn try_succeeded(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::SUCCEEDED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `succeeded` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_succeeded` to handle errors.
     #[track_caller]
     pub fn set_succeeded(&self, value: bool) {
         crate::schema::expect_access(self.try_set_succeeded(value), "CLogicCollisionPair::m_succeeded");
     }
 
+    /// Writes `succeeded` with network notification, returning access errors to the caller.
     pub fn try_set_succeeded(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::SUCCEEDED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CLogicCollisionPair::m_allowMissing`.
+    /// Accesses engine field `CLogicCollisionPair::m_allowMissing` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_allow_missing` to handle errors.
     #[track_caller]
     pub fn allow_missing(&self) -> bool {
         crate::schema::expect_access(self.try_allow_missing(), "CLogicCollisionPair::m_allowMissing")
     }
 
+    /// Reads `allow_missing`, returning an error for an invalid object or incompatible schema.
     pub fn try_allow_missing(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ALLOW_MISSING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `allow_missing` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_allow_missing` to handle errors.
     #[track_caller]
     pub fn set_allow_missing(&self, value: bool) {
         crate::schema::expect_access(self.try_set_allow_missing(value), "CLogicCollisionPair::m_allowMissing");
     }
 
+    /// Writes `allow_missing` with network notification, returning access errors to the caller.
     pub fn try_set_allow_missing(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ALLOW_MISSING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

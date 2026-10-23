@@ -2,6 +2,28 @@
 use super::super::classes::SellbackPurchaseEntry_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `SellbackPurchaseEntry_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::SellbackPurchaseEntry_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_unDefIdx` | `uint16` | [`def_idx()`](Self::def_idx) → `u16` | [`set_def_idx()`](Self::set_def_idx) |
+/// | `m_nCost` | `int32` | [`cost()`](Self::cost) → `i32` | [`set_cost()`](Self::set_cost) |
+/// | `m_nPrevArmor` | `int32` | [`prev_armor()`](Self::prev_armor) → `i32` | [`set_prev_armor()`](Self::set_prev_armor) |
+/// | `m_bPrevHelmet` | `bool` | [`prev_helmet()`](Self::prev_helmet) → `bool` | [`set_prev_helmet()`](Self::set_prev_helmet) |
+/// | `m_hItem` | `CEntityHandle` | [`item()`](Self::item) → `EntityHandle<wrappers::CEntityInstance>` | [`set_item()`](Self::set_item) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct SellbackPurchaseEntry_t(pub(crate) SchemaObject);
 
@@ -15,118 +37,156 @@ impl SellbackPurchaseEntry_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"SellbackPurchaseEntry_t")
     }
 
-    /// `SellbackPurchaseEntry_t::m_unDefIdx`.
+    /// Accesses engine field `SellbackPurchaseEntry_t::m_unDefIdx` (`uint16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_def_idx` to handle errors.
     #[track_caller]
     pub fn def_idx(&self) -> u16 {
         crate::schema::expect_access(self.try_def_idx(), "SellbackPurchaseEntry_t::m_unDefIdx")
     }
 
+    /// Reads `def_idx`, returning an error for an invalid object or incompatible schema.
     pub fn try_def_idx(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::UN_DEF_IDX;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `def_idx` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_def_idx` to handle errors.
     #[track_caller]
     pub fn set_def_idx(&self, value: u16) {
         crate::schema::expect_access(self.try_set_def_idx(value), "SellbackPurchaseEntry_t::m_unDefIdx");
     }
 
+    /// Writes `def_idx` with network notification, returning access errors to the caller.
     pub fn try_set_def_idx(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::UN_DEF_IDX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `SellbackPurchaseEntry_t::m_nCost`.
+    /// Accesses engine field `SellbackPurchaseEntry_t::m_nCost` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cost` to handle errors.
     #[track_caller]
     pub fn cost(&self) -> i32 {
         crate::schema::expect_access(self.try_cost(), "SellbackPurchaseEntry_t::m_nCost")
     }
 
+    /// Reads `cost`, returning an error for an invalid object or incompatible schema.
     pub fn try_cost(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_COST;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `cost` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cost` to handle errors.
     #[track_caller]
     pub fn set_cost(&self, value: i32) {
         crate::schema::expect_access(self.try_set_cost(value), "SellbackPurchaseEntry_t::m_nCost");
     }
 
+    /// Writes `cost` with network notification, returning access errors to the caller.
     pub fn try_set_cost(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_COST;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `SellbackPurchaseEntry_t::m_nPrevArmor`.
+    /// Accesses engine field `SellbackPurchaseEntry_t::m_nPrevArmor` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_prev_armor` to handle errors.
     #[track_caller]
     pub fn prev_armor(&self) -> i32 {
         crate::schema::expect_access(self.try_prev_armor(), "SellbackPurchaseEntry_t::m_nPrevArmor")
     }
 
+    /// Reads `prev_armor`, returning an error for an invalid object or incompatible schema.
     pub fn try_prev_armor(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PREV_ARMOR;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `prev_armor` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_prev_armor` to handle errors.
     #[track_caller]
     pub fn set_prev_armor(&self, value: i32) {
         crate::schema::expect_access(self.try_set_prev_armor(value), "SellbackPurchaseEntry_t::m_nPrevArmor");
     }
 
+    /// Writes `prev_armor` with network notification, returning access errors to the caller.
     pub fn try_set_prev_armor(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PREV_ARMOR;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `SellbackPurchaseEntry_t::m_bPrevHelmet`.
+    /// Accesses engine field `SellbackPurchaseEntry_t::m_bPrevHelmet` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_prev_helmet` to handle errors.
     #[track_caller]
     pub fn prev_helmet(&self) -> bool {
         crate::schema::expect_access(self.try_prev_helmet(), "SellbackPurchaseEntry_t::m_bPrevHelmet")
     }
 
+    /// Reads `prev_helmet`, returning an error for an invalid object or incompatible schema.
     pub fn try_prev_helmet(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PREV_HELMET;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `prev_helmet` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_prev_helmet` to handle errors.
     #[track_caller]
     pub fn set_prev_helmet(&self, value: bool) {
         crate::schema::expect_access(self.try_set_prev_helmet(value), "SellbackPurchaseEntry_t::m_bPrevHelmet");
     }
 
+    /// Writes `prev_helmet` with network notification, returning access errors to the caller.
     pub fn try_set_prev_helmet(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PREV_HELMET;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `SellbackPurchaseEntry_t::m_hItem`.
+    /// Accesses engine field `SellbackPurchaseEntry_t::m_hItem` (`CEntityHandle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_item` to handle errors.
     #[track_caller]
     pub fn item(&self) -> crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> {
         crate::schema::expect_access(self.try_item(), "SellbackPurchaseEntry_t::m_hItem")
     }
 
+    /// Reads `item`, returning an error for an invalid object or incompatible schema.
     pub fn try_item(&self) -> Result<crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>, crate::ApiError> {
         let field = &fields::H_ITEM;
         <crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `item` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_item` to handle errors.
     #[track_caller]
     pub fn set_item(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) {
         crate::schema::expect_access(self.try_set_item(value), "SellbackPurchaseEntry_t::m_hItem");
     }
 
+    /// Writes `item` with network notification, returning access errors to the caller.
     pub fn try_set_item(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) -> Result<(), crate::ApiError> {
         let field = &fields::H_ITEM;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))

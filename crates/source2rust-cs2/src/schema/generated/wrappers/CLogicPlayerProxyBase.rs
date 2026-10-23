@@ -2,6 +2,31 @@
 use super::super::classes::CLogicPlayerProxyBase as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CLogicPlayerProxyBase`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CLogicPlayerProxyBase)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_PlayerHasAmmo` | `CEntityIOOutput` | [`player_has_ammo()`](Self::player_has_ammo) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_PlayerHasNoAmmo` | `CEntityIOOutput` | [`player_has_no_ammo()`](Self::player_has_no_ammo) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_PlayerDied` | `CEntityIOOutput` | [`player_died()`](Self::player_died) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_hPlayer` | `CHandle< CBaseEntity >` | [`player()`](Self::player) → `wrappers::CBaseEntity` | [`set_player(i32)`](Self::set_player) (full handle) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CLogicPlayerProxyBase(pub(crate) super::CLogicalEntity);
 
@@ -15,57 +40,66 @@ impl CLogicPlayerProxyBase {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CLogicPlayerProxyBase")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CLogicPlayerProxyBase::m_PlayerHasAmmo`.
+    /// Accesses engine field `CLogicPlayerProxyBase::m_PlayerHasAmmo` (`CEntityIOOutput`).
     pub fn player_has_ammo(&self) -> super::CEntityIOOutput {
         let field = &fields::PLAYER_HAS_AMMO;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicPlayerProxyBase::m_PlayerHasNoAmmo`.
+    /// Accesses engine field `CLogicPlayerProxyBase::m_PlayerHasNoAmmo` (`CEntityIOOutput`).
     pub fn player_has_no_ammo(&self) -> super::CEntityIOOutput {
         let field = &fields::PLAYER_HAS_NO_AMMO;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicPlayerProxyBase::m_PlayerDied`.
+    /// Accesses engine field `CLogicPlayerProxyBase::m_PlayerDied` (`CEntityIOOutput`).
     pub fn player_died(&self) -> super::CEntityIOOutput {
         let field = &fields::PLAYER_DIED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicPlayerProxyBase::m_hPlayer`.
+    /// Accesses engine field `CLogicPlayerProxyBase::m_hPlayer` (`CHandle< CBaseEntity >`).
     pub fn player(&self) -> super::CBaseEntity {
         let field = &fields::H_PLAYER;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `player` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_player` to handle errors.
     #[track_caller]
     pub fn set_player(&self, value: i32) {
         crate::schema::expect_access(self.try_set_player(value), "CLogicPlayerProxyBase::m_hPlayer");
     }
 
+    /// Writes `player` with network notification, returning access errors to the caller.
     pub fn try_set_player(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PLAYER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

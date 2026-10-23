@@ -2,6 +2,67 @@
 use super::super::classes::CPhysicsProp as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPhysicsProp`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBreakableProp`](crate::schema::wrappers::CBreakableProp). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPhysicsProp)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_MotionEnabled` | `CEntityIOOutput` | [`motion_enabled()`](Self::motion_enabled) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnAwakened` | `CEntityIOOutput` | [`on_awakened()`](Self::on_awakened) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnAwake` | `CEntityIOOutput` | [`on_awake()`](Self::on_awake) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnAsleep` | `CEntityIOOutput` | [`on_asleep()`](Self::on_asleep) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnPlayerUse` | `CEntityIOOutput` | [`on_player_use()`](Self::on_player_use) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnOutOfWorld` | `CEntityIOOutput` | [`on_out_of_world()`](Self::on_out_of_world) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnPlayerPickup` | `CEntityIOOutput` | [`on_player_pickup()`](Self::on_player_pickup) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_bForceNavIgnore` | `bool` | [`force_nav_ignore()`](Self::force_nav_ignore) → `bool` | [`set_force_nav_ignore()`](Self::set_force_nav_ignore) |
+/// | `m_bNoNavmeshBlocker` | `bool` | [`no_navmesh_blocker()`](Self::no_navmesh_blocker) → `bool` | [`set_no_navmesh_blocker()`](Self::set_no_navmesh_blocker) |
+/// | `m_bForceNpcExclude` | `bool` | [`force_npc_exclude()`](Self::force_npc_exclude) → `bool` | [`set_force_npc_exclude()`](Self::set_force_npc_exclude) |
+/// | `m_massScale` | `float32` | [`mass_scale()`](Self::mass_scale) → `f32` | [`set_mass_scale()`](Self::set_mass_scale) |
+/// | `m_buoyancyScale` | `float32` | [`buoyancy_scale()`](Self::buoyancy_scale) → `f32` | [`set_buoyancy_scale()`](Self::set_buoyancy_scale) |
+/// | `m_damageType` | `int32` | [`damage_type()`](Self::damage_type) → `i32` | [`set_damage_type()`](Self::set_damage_type) |
+/// | `m_damageToEnableMotion` | `int32` | [`damage_to_enable_motion()`](Self::damage_to_enable_motion) → `i32` | [`set_damage_to_enable_motion()`](Self::set_damage_to_enable_motion) |
+/// | `m_flForceToEnableMotion` | `float32` | [`force_to_enable_motion()`](Self::force_to_enable_motion) → `f32` | [`set_force_to_enable_motion()`](Self::set_force_to_enable_motion) |
+/// | `m_bDroppedByPlayer` | `bool` | [`dropped_by_player()`](Self::dropped_by_player) → `bool` | [`set_dropped_by_player()`](Self::set_dropped_by_player) |
+/// | `m_bTouchedByPlayer` | `bool` | [`touched_by_player()`](Self::touched_by_player) → `bool` | [`set_touched_by_player()`](Self::set_touched_by_player) |
+/// | `m_bFirstCollisionAfterLaunch` | `bool` | [`first_collision_after_launch()`](Self::first_collision_after_launch) → `bool` | [`set_first_collision_after_launch()`](Self::set_first_collision_after_launch) |
+/// | `m_bHasBeenAwakened` | `bool` | [`has_been_awakened()`](Self::has_been_awakened) → `bool` | [`set_has_been_awakened()`](Self::set_has_been_awakened) |
+/// | `m_bIsOverrideProp` | `bool` | [`is_override_prop()`](Self::is_override_prop) → `bool` | [`set_is_override_prop()`](Self::set_is_override_prop) |
+/// | `m_flLastBurn` | `float32` | [`last_burn()`](Self::last_burn) → `f32` | [`set_last_burn()`](Self::set_last_burn) |
+/// | `m_nDynamicContinuousContactBehavior` | `DynamicContinuousContactBehavior_t` | [`dynamic_continuous_contact_behavior()`](Self::dynamic_continuous_contact_behavior) → `enums::DynamicContinuousContactBehavior_t` | [`set_dynamic_continuous_contact_behavior()`](Self::set_dynamic_continuous_contact_behavior) |
+/// | `m_fNextCheckDisableMotionContactsTime` | `float32` | [`next_check_disable_motion_contacts_time()`](Self::next_check_disable_motion_contacts_time) → `f32` | [`set_next_check_disable_motion_contacts_time()`](Self::set_next_check_disable_motion_contacts_time) |
+/// | `m_iInitialGlowState` | `int32` | [`initial_glow_state()`](Self::initial_glow_state) → `i32` | [`set_initial_glow_state()`](Self::set_initial_glow_state) |
+/// | `m_nGlowRange` | `int32` | [`glow_range()`](Self::glow_range) → `i32` | [`set_glow_range()`](Self::set_glow_range) |
+/// | `m_nGlowRangeMin` | `int32` | [`glow_range_min()`](Self::glow_range_min) → `i32` | [`set_glow_range_min()`](Self::set_glow_range_min) |
+/// | `m_glowColor` | `Color` | [`glow_color()`](Self::glow_color) → `Color` | [`set_glow_color()`](Self::set_glow_color) |
+/// | `m_bShouldAutoConvertBackFromDebris` | `bool` | [`should_auto_convert_back_from_debris()`](Self::should_auto_convert_back_from_debris) → `bool` | [`set_should_auto_convert_back_from_debris()`](Self::set_should_auto_convert_back_from_debris) |
+/// | `m_bMuteImpactEffects` | `bool` | [`mute_impact_effects()`](Self::mute_impact_effects) → `bool` | [`set_mute_impact_effects()`](Self::set_mute_impact_effects) |
+/// | `m_nNavObstacleType` | `INavObstacle::NavObstacleType_t` | [`nav_obstacle_type()`](Self::nav_obstacle_type) → `enums::INavObstacleNavObstacleType_t` | [`set_nav_obstacle_type()`](Self::set_nav_obstacle_type) |
+/// | `m_bUpdateNavWhenMoving` | `bool` | [`update_nav_when_moving()`](Self::update_nav_when_moving) → `bool` | [`set_update_nav_when_moving()`](Self::set_update_nav_when_moving) |
+/// | `m_bForceNavObstacleCut` | `bool` | [`force_nav_obstacle_cut()`](Self::force_nav_obstacle_cut) → `bool` | [`set_force_nav_obstacle_cut()`](Self::set_force_nav_obstacle_cut) |
+/// | `m_bAcceptDamageFromHeldObjects` | `bool` | [`accept_damage_from_held_objects()`](Self::accept_damage_from_held_objects) → `bool` | [`set_accept_damage_from_held_objects()`](Self::set_accept_damage_from_held_objects) |
+/// | `m_bEnableUseOutput` | `bool` | [`enable_use_output()`](Self::enable_use_output) → `bool` | [`set_enable_use_output()`](Self::set_enable_use_output) |
+/// | `m_CrateType` | `CPhysicsProp::CrateType_t` | [`crate_type()`](Self::crate_type) → `enums::CPhysicsPropCrateType_t` | [`set_crate_type()`](Self::set_crate_type) |
+/// | `m_strItemClass` | `CUtlSymbolLarge[4]` | [`item_class()`](Self::item_class) → `SchemaArray<String>` | Through supported collection operations |
+/// | `m_nItemCount` | `int32[4]` | [`item_count()`](Self::item_count) → `SchemaArray<i32>` | Through supported collection operations |
+/// | `m_bRemovableForAmmoBalancing` | `bool` | [`removable_for_ammo_balancing()`](Self::removable_for_ammo_balancing) → `bool` | [`set_removable_for_ammo_balancing()`](Self::set_removable_for_ammo_balancing) |
+/// | `m_bAwake` | `bool` | [`awake()`](Self::awake) → `bool` | [`set_awake()`](Self::set_awake) |
+/// | `m_bAttachedToReferenceFrame` | `bool` | [`attached_to_reference_frame()`](Self::attached_to_reference_frame) → `bool` | [`set_attached_to_reference_frame()`](Self::set_attached_to_reference_frame) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPhysicsProp(pub(crate) super::CBreakableProp);
 
@@ -15,728 +76,950 @@ impl CPhysicsProp {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPhysicsProp")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPhysicsProp::m_MotionEnabled`.
+    /// Accesses engine field `CPhysicsProp::m_MotionEnabled` (`CEntityIOOutput`).
     pub fn motion_enabled(&self) -> super::CEntityIOOutput {
         let field = &fields::MOTION_ENABLED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysicsProp::m_OnAwakened`.
+    /// Accesses engine field `CPhysicsProp::m_OnAwakened` (`CEntityIOOutput`).
     pub fn on_awakened(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_AWAKENED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysicsProp::m_OnAwake`.
+    /// Accesses engine field `CPhysicsProp::m_OnAwake` (`CEntityIOOutput`).
     pub fn on_awake(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_AWAKE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysicsProp::m_OnAsleep`.
+    /// Accesses engine field `CPhysicsProp::m_OnAsleep` (`CEntityIOOutput`).
     pub fn on_asleep(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_ASLEEP;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysicsProp::m_OnPlayerUse`.
+    /// Accesses engine field `CPhysicsProp::m_OnPlayerUse` (`CEntityIOOutput`).
     pub fn on_player_use(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_PLAYER_USE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysicsProp::m_OnOutOfWorld`.
+    /// Accesses engine field `CPhysicsProp::m_OnOutOfWorld` (`CEntityIOOutput`).
     pub fn on_out_of_world(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_OUT_OF_WORLD;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysicsProp::m_OnPlayerPickup`.
+    /// Accesses engine field `CPhysicsProp::m_OnPlayerPickup` (`CEntityIOOutput`).
     pub fn on_player_pickup(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_PLAYER_PICKUP;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysicsProp::m_bForceNavIgnore`.
+    /// Accesses engine field `CPhysicsProp::m_bForceNavIgnore` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force_nav_ignore` to handle errors.
     #[track_caller]
     pub fn force_nav_ignore(&self) -> bool {
         crate::schema::expect_access(self.try_force_nav_ignore(), "CPhysicsProp::m_bForceNavIgnore")
     }
 
+    /// Reads `force_nav_ignore`, returning an error for an invalid object or incompatible schema.
     pub fn try_force_nav_ignore(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FORCE_NAV_IGNORE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `force_nav_ignore` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force_nav_ignore` to handle errors.
     #[track_caller]
     pub fn set_force_nav_ignore(&self, value: bool) {
         crate::schema::expect_access(self.try_set_force_nav_ignore(value), "CPhysicsProp::m_bForceNavIgnore");
     }
 
+    /// Writes `force_nav_ignore` with network notification, returning access errors to the caller.
     pub fn try_set_force_nav_ignore(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FORCE_NAV_IGNORE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsProp::m_bNoNavmeshBlocker`.
+    /// Accesses engine field `CPhysicsProp::m_bNoNavmeshBlocker` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_no_navmesh_blocker` to handle errors.
     #[track_caller]
     pub fn no_navmesh_blocker(&self) -> bool {
         crate::schema::expect_access(self.try_no_navmesh_blocker(), "CPhysicsProp::m_bNoNavmeshBlocker")
     }
 
+    /// Reads `no_navmesh_blocker`, returning an error for an invalid object or incompatible schema.
     pub fn try_no_navmesh_blocker(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NO_NAVMESH_BLOCKER;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `no_navmesh_blocker` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_no_navmesh_blocker` to handle errors.
     #[track_caller]
     pub fn set_no_navmesh_blocker(&self, value: bool) {
         crate::schema::expect_access(self.try_set_no_navmesh_blocker(value), "CPhysicsProp::m_bNoNavmeshBlocker");
     }
 
+    /// Writes `no_navmesh_blocker` with network notification, returning access errors to the caller.
     pub fn try_set_no_navmesh_blocker(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NO_NAVMESH_BLOCKER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsProp::m_bForceNpcExclude`.
+    /// Accesses engine field `CPhysicsProp::m_bForceNpcExclude` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force_npc_exclude` to handle errors.
     #[track_caller]
     pub fn force_npc_exclude(&self) -> bool {
         crate::schema::expect_access(self.try_force_npc_exclude(), "CPhysicsProp::m_bForceNpcExclude")
     }
 
+    /// Reads `force_npc_exclude`, returning an error for an invalid object or incompatible schema.
     pub fn try_force_npc_exclude(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FORCE_NPC_EXCLUDE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `force_npc_exclude` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force_npc_exclude` to handle errors.
     #[track_caller]
     pub fn set_force_npc_exclude(&self, value: bool) {
         crate::schema::expect_access(self.try_set_force_npc_exclude(value), "CPhysicsProp::m_bForceNpcExclude");
     }
 
+    /// Writes `force_npc_exclude` with network notification, returning access errors to the caller.
     pub fn try_set_force_npc_exclude(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FORCE_NPC_EXCLUDE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsProp::m_massScale`.
+    /// Accesses engine field `CPhysicsProp::m_massScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_mass_scale` to handle errors.
     #[track_caller]
     pub fn mass_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_mass_scale(), "CPhysicsProp::m_massScale")
     }
 
+    /// Reads `mass_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_mass_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::MASS_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `mass_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_mass_scale` to handle errors.
     #[track_caller]
     pub fn set_mass_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_mass_scale(value), "CPhysicsProp::m_massScale");
     }
 
+    /// Writes `mass_scale` with network notification, returning access errors to the caller.
     pub fn try_set_mass_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::MASS_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsProp::m_buoyancyScale`.
+    /// Accesses engine field `CPhysicsProp::m_buoyancyScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_buoyancy_scale` to handle errors.
     #[track_caller]
     pub fn buoyancy_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_buoyancy_scale(), "CPhysicsProp::m_buoyancyScale")
     }
 
+    /// Reads `buoyancy_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_buoyancy_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::BUOYANCY_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `buoyancy_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_buoyancy_scale` to handle errors.
     #[track_caller]
     pub fn set_buoyancy_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_buoyancy_scale(value), "CPhysicsProp::m_buoyancyScale");
     }
 
+    /// Writes `buoyancy_scale` with network notification, returning access errors to the caller.
     pub fn try_set_buoyancy_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::BUOYANCY_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsProp::m_damageType`.
+    /// Accesses engine field `CPhysicsProp::m_damageType` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damage_type` to handle errors.
     #[track_caller]
     pub fn damage_type(&self) -> i32 {
         crate::schema::expect_access(self.try_damage_type(), "CPhysicsProp::m_damageType")
     }
 
+    /// Reads `damage_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_damage_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::DAMAGE_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `damage_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damage_type` to handle errors.
     #[track_caller]
     pub fn set_damage_type(&self, value: i32) {
         crate::schema::expect_access(self.try_set_damage_type(value), "CPhysicsProp::m_damageType");
     }
 
+    /// Writes `damage_type` with network notification, returning access errors to the caller.
     pub fn try_set_damage_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::DAMAGE_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsProp::m_damageToEnableMotion`.
+    /// Accesses engine field `CPhysicsProp::m_damageToEnableMotion` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damage_to_enable_motion` to handle errors.
     #[track_caller]
     pub fn damage_to_enable_motion(&self) -> i32 {
         crate::schema::expect_access(self.try_damage_to_enable_motion(), "CPhysicsProp::m_damageToEnableMotion")
     }
 
+    /// Reads `damage_to_enable_motion`, returning an error for an invalid object or incompatible schema.
     pub fn try_damage_to_enable_motion(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::DAMAGE_TO_ENABLE_MOTION;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `damage_to_enable_motion` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damage_to_enable_motion` to handle errors.
     #[track_caller]
     pub fn set_damage_to_enable_motion(&self, value: i32) {
         crate::schema::expect_access(self.try_set_damage_to_enable_motion(value), "CPhysicsProp::m_damageToEnableMotion");
     }
 
+    /// Writes `damage_to_enable_motion` with network notification, returning access errors to the caller.
     pub fn try_set_damage_to_enable_motion(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::DAMAGE_TO_ENABLE_MOTION;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsProp::m_flForceToEnableMotion`.
+    /// Accesses engine field `CPhysicsProp::m_flForceToEnableMotion` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force_to_enable_motion` to handle errors.
     #[track_caller]
     pub fn force_to_enable_motion(&self) -> f32 {
         crate::schema::expect_access(self.try_force_to_enable_motion(), "CPhysicsProp::m_flForceToEnableMotion")
     }
 
+    /// Reads `force_to_enable_motion`, returning an error for an invalid object or incompatible schema.
     pub fn try_force_to_enable_motion(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FORCE_TO_ENABLE_MOTION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `force_to_enable_motion` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force_to_enable_motion` to handle errors.
     #[track_caller]
     pub fn set_force_to_enable_motion(&self, value: f32) {
         crate::schema::expect_access(self.try_set_force_to_enable_motion(value), "CPhysicsProp::m_flForceToEnableMotion");
     }
 
+    /// Writes `force_to_enable_motion` with network notification, returning access errors to the caller.
     pub fn try_set_force_to_enable_motion(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FORCE_TO_ENABLE_MOTION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsProp::m_bDroppedByPlayer`.
+    /// Accesses engine field `CPhysicsProp::m_bDroppedByPlayer` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dropped_by_player` to handle errors.
     #[track_caller]
     pub fn dropped_by_player(&self) -> bool {
         crate::schema::expect_access(self.try_dropped_by_player(), "CPhysicsProp::m_bDroppedByPlayer")
     }
 
+    /// Reads `dropped_by_player`, returning an error for an invalid object or incompatible schema.
     pub fn try_dropped_by_player(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DROPPED_BY_PLAYER;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `dropped_by_player` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dropped_by_player` to handle errors.
     #[track_caller]
     pub fn set_dropped_by_player(&self, value: bool) {
         crate::schema::expect_access(self.try_set_dropped_by_player(value), "CPhysicsProp::m_bDroppedByPlayer");
     }
 
+    /// Writes `dropped_by_player` with network notification, returning access errors to the caller.
     pub fn try_set_dropped_by_player(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DROPPED_BY_PLAYER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsProp::m_bTouchedByPlayer`.
+    /// Accesses engine field `CPhysicsProp::m_bTouchedByPlayer` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_touched_by_player` to handle errors.
     #[track_caller]
     pub fn touched_by_player(&self) -> bool {
         crate::schema::expect_access(self.try_touched_by_player(), "CPhysicsProp::m_bTouchedByPlayer")
     }
 
+    /// Reads `touched_by_player`, returning an error for an invalid object or incompatible schema.
     pub fn try_touched_by_player(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TOUCHED_BY_PLAYER;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `touched_by_player` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_touched_by_player` to handle errors.
     #[track_caller]
     pub fn set_touched_by_player(&self, value: bool) {
         crate::schema::expect_access(self.try_set_touched_by_player(value), "CPhysicsProp::m_bTouchedByPlayer");
     }
 
+    /// Writes `touched_by_player` with network notification, returning access errors to the caller.
     pub fn try_set_touched_by_player(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TOUCHED_BY_PLAYER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsProp::m_bFirstCollisionAfterLaunch`.
+    /// Accesses engine field `CPhysicsProp::m_bFirstCollisionAfterLaunch` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_first_collision_after_launch` to handle errors.
     #[track_caller]
     pub fn first_collision_after_launch(&self) -> bool {
         crate::schema::expect_access(self.try_first_collision_after_launch(), "CPhysicsProp::m_bFirstCollisionAfterLaunch")
     }
 
+    /// Reads `first_collision_after_launch`, returning an error for an invalid object or incompatible schema.
     pub fn try_first_collision_after_launch(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FIRST_COLLISION_AFTER_LAUNCH;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `first_collision_after_launch` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_first_collision_after_launch` to handle errors.
     #[track_caller]
     pub fn set_first_collision_after_launch(&self, value: bool) {
         crate::schema::expect_access(self.try_set_first_collision_after_launch(value), "CPhysicsProp::m_bFirstCollisionAfterLaunch");
     }
 
+    /// Writes `first_collision_after_launch` with network notification, returning access errors to the caller.
     pub fn try_set_first_collision_after_launch(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FIRST_COLLISION_AFTER_LAUNCH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsProp::m_bHasBeenAwakened`.
+    /// Accesses engine field `CPhysicsProp::m_bHasBeenAwakened` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_has_been_awakened` to handle errors.
     #[track_caller]
     pub fn has_been_awakened(&self) -> bool {
         crate::schema::expect_access(self.try_has_been_awakened(), "CPhysicsProp::m_bHasBeenAwakened")
     }
 
+    /// Reads `has_been_awakened`, returning an error for an invalid object or incompatible schema.
     pub fn try_has_been_awakened(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_BEEN_AWAKENED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `has_been_awakened` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_has_been_awakened` to handle errors.
     #[track_caller]
     pub fn set_has_been_awakened(&self, value: bool) {
         crate::schema::expect_access(self.try_set_has_been_awakened(value), "CPhysicsProp::m_bHasBeenAwakened");
     }
 
+    /// Writes `has_been_awakened` with network notification, returning access errors to the caller.
     pub fn try_set_has_been_awakened(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_BEEN_AWAKENED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsProp::m_bIsOverrideProp`.
+    /// Accesses engine field `CPhysicsProp::m_bIsOverrideProp` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_override_prop` to handle errors.
     #[track_caller]
     pub fn is_override_prop(&self) -> bool {
         crate::schema::expect_access(self.try_is_override_prop(), "CPhysicsProp::m_bIsOverrideProp")
     }
 
+    /// Reads `is_override_prop`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_override_prop(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_OVERRIDE_PROP;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_override_prop` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_override_prop` to handle errors.
     #[track_caller]
     pub fn set_is_override_prop(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_override_prop(value), "CPhysicsProp::m_bIsOverrideProp");
     }
 
+    /// Writes `is_override_prop` with network notification, returning access errors to the caller.
     pub fn try_set_is_override_prop(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_OVERRIDE_PROP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsProp::m_flLastBurn`.
+    /// Accesses engine field `CPhysicsProp::m_flLastBurn` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_burn` to handle errors.
     #[track_caller]
     pub fn last_burn(&self) -> f32 {
         crate::schema::expect_access(self.try_last_burn(), "CPhysicsProp::m_flLastBurn")
     }
 
+    /// Reads `last_burn`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_burn(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_BURN;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_burn` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_burn` to handle errors.
     #[track_caller]
     pub fn set_last_burn(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_burn(value), "CPhysicsProp::m_flLastBurn");
     }
 
+    /// Writes `last_burn` with network notification, returning access errors to the caller.
     pub fn try_set_last_burn(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_BURN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsProp::m_nDynamicContinuousContactBehavior`.
+    /// Accesses engine field `CPhysicsProp::m_nDynamicContinuousContactBehavior` (`DynamicContinuousContactBehavior_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dynamic_continuous_contact_behavior` to handle errors.
     #[track_caller]
     pub fn dynamic_continuous_contact_behavior(&self) -> crate::schema::enums::DynamicContinuousContactBehavior_t {
         crate::schema::expect_access(self.try_dynamic_continuous_contact_behavior(), "CPhysicsProp::m_nDynamicContinuousContactBehavior")
     }
 
+    /// Reads `dynamic_continuous_contact_behavior`, returning an error for an invalid object or incompatible schema.
     pub fn try_dynamic_continuous_contact_behavior(&self) -> Result<crate::schema::enums::DynamicContinuousContactBehavior_t, crate::ApiError> {
         let field = &fields::N_DYNAMIC_CONTINUOUS_CONTACT_BEHAVIOR;
         <crate::schema::enums::DynamicContinuousContactBehavior_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `dynamic_continuous_contact_behavior` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dynamic_continuous_contact_behavior` to handle errors.
     #[track_caller]
     pub fn set_dynamic_continuous_contact_behavior(&self, value: crate::schema::enums::DynamicContinuousContactBehavior_t) {
         crate::schema::expect_access(self.try_set_dynamic_continuous_contact_behavior(value), "CPhysicsProp::m_nDynamicContinuousContactBehavior");
     }
 
+    /// Writes `dynamic_continuous_contact_behavior` with network notification, returning access errors to the caller.
     pub fn try_set_dynamic_continuous_contact_behavior(&self, value: crate::schema::enums::DynamicContinuousContactBehavior_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_DYNAMIC_CONTINUOUS_CONTACT_BEHAVIOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysicsProp::m_fNextCheckDisableMotionContactsTime`.
+    /// Accesses engine field `CPhysicsProp::m_fNextCheckDisableMotionContactsTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_next_check_disable_motion_contacts_time` to handle errors.
     #[track_caller]
     pub fn next_check_disable_motion_contacts_time(&self) -> f32 {
         crate::schema::expect_access(self.try_next_check_disable_motion_contacts_time(), "CPhysicsProp::m_fNextCheckDisableMotionContactsTime")
     }
 
+    /// Reads `next_check_disable_motion_contacts_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_next_check_disable_motion_contacts_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_NEXT_CHECK_DISABLE_MOTION_CONTACTS_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `next_check_disable_motion_contacts_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_next_check_disable_motion_contacts_time` to handle errors.
     #[track_caller]
     pub fn set_next_check_disable_motion_contacts_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_next_check_disable_motion_contacts_time(value), "CPhysicsProp::m_fNextCheckDisableMotionContactsTime");
     }
 
+    /// Writes `next_check_disable_motion_contacts_time` with network notification, returning access errors to the caller.
     pub fn try_set_next_check_disable_motion_contacts_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_NEXT_CHECK_DISABLE_MOTION_CONTACTS_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsProp::m_iInitialGlowState`.
+    /// Accesses engine field `CPhysicsProp::m_iInitialGlowState` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_initial_glow_state` to handle errors.
     #[track_caller]
     pub fn initial_glow_state(&self) -> i32 {
         crate::schema::expect_access(self.try_initial_glow_state(), "CPhysicsProp::m_iInitialGlowState")
     }
 
+    /// Reads `initial_glow_state`, returning an error for an invalid object or incompatible schema.
     pub fn try_initial_glow_state(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_INITIAL_GLOW_STATE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `initial_glow_state` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_initial_glow_state` to handle errors.
     #[track_caller]
     pub fn set_initial_glow_state(&self, value: i32) {
         crate::schema::expect_access(self.try_set_initial_glow_state(value), "CPhysicsProp::m_iInitialGlowState");
     }
 
+    /// Writes `initial_glow_state` with network notification, returning access errors to the caller.
     pub fn try_set_initial_glow_state(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_INITIAL_GLOW_STATE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsProp::m_nGlowRange`.
+    /// Accesses engine field `CPhysicsProp::m_nGlowRange` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_glow_range` to handle errors.
     #[track_caller]
     pub fn glow_range(&self) -> i32 {
         crate::schema::expect_access(self.try_glow_range(), "CPhysicsProp::m_nGlowRange")
     }
 
+    /// Reads `glow_range`, returning an error for an invalid object or incompatible schema.
     pub fn try_glow_range(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_GLOW_RANGE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `glow_range` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_glow_range` to handle errors.
     #[track_caller]
     pub fn set_glow_range(&self, value: i32) {
         crate::schema::expect_access(self.try_set_glow_range(value), "CPhysicsProp::m_nGlowRange");
     }
 
+    /// Writes `glow_range` with network notification, returning access errors to the caller.
     pub fn try_set_glow_range(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_GLOW_RANGE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsProp::m_nGlowRangeMin`.
+    /// Accesses engine field `CPhysicsProp::m_nGlowRangeMin` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_glow_range_min` to handle errors.
     #[track_caller]
     pub fn glow_range_min(&self) -> i32 {
         crate::schema::expect_access(self.try_glow_range_min(), "CPhysicsProp::m_nGlowRangeMin")
     }
 
+    /// Reads `glow_range_min`, returning an error for an invalid object or incompatible schema.
     pub fn try_glow_range_min(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_GLOW_RANGE_MIN;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `glow_range_min` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_glow_range_min` to handle errors.
     #[track_caller]
     pub fn set_glow_range_min(&self, value: i32) {
         crate::schema::expect_access(self.try_set_glow_range_min(value), "CPhysicsProp::m_nGlowRangeMin");
     }
 
+    /// Writes `glow_range_min` with network notification, returning access errors to the caller.
     pub fn try_set_glow_range_min(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_GLOW_RANGE_MIN;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsProp::m_glowColor`.
+    /// Accesses engine field `CPhysicsProp::m_glowColor` (`Color`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_glow_color` to handle errors.
     #[track_caller]
     pub fn glow_color(&self) -> crate::schema::Color {
         crate::schema::expect_access(self.try_glow_color(), "CPhysicsProp::m_glowColor")
     }
 
+    /// Reads `glow_color`, returning an error for an invalid object or incompatible schema.
     pub fn try_glow_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::GLOW_COLOR;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `glow_color` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_glow_color` to handle errors.
     #[track_caller]
     pub fn set_glow_color(&self, value: crate::schema::Color) {
         crate::schema::expect_access(self.try_set_glow_color(value), "CPhysicsProp::m_glowColor");
     }
 
+    /// Writes `glow_color` with network notification, returning access errors to the caller.
     pub fn try_set_glow_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::GLOW_COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysicsProp::m_bShouldAutoConvertBackFromDebris`.
+    /// Accesses engine field `CPhysicsProp::m_bShouldAutoConvertBackFromDebris` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_should_auto_convert_back_from_debris` to handle errors.
     #[track_caller]
     pub fn should_auto_convert_back_from_debris(&self) -> bool {
         crate::schema::expect_access(self.try_should_auto_convert_back_from_debris(), "CPhysicsProp::m_bShouldAutoConvertBackFromDebris")
     }
 
+    /// Reads `should_auto_convert_back_from_debris`, returning an error for an invalid object or incompatible schema.
     pub fn try_should_auto_convert_back_from_debris(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SHOULD_AUTO_CONVERT_BACK_FROM_DEBRIS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `should_auto_convert_back_from_debris` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_should_auto_convert_back_from_debris` to handle errors.
     #[track_caller]
     pub fn set_should_auto_convert_back_from_debris(&self, value: bool) {
         crate::schema::expect_access(self.try_set_should_auto_convert_back_from_debris(value), "CPhysicsProp::m_bShouldAutoConvertBackFromDebris");
     }
 
+    /// Writes `should_auto_convert_back_from_debris` with network notification, returning access errors to the caller.
     pub fn try_set_should_auto_convert_back_from_debris(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SHOULD_AUTO_CONVERT_BACK_FROM_DEBRIS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsProp::m_bMuteImpactEffects`.
+    /// Accesses engine field `CPhysicsProp::m_bMuteImpactEffects` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_mute_impact_effects` to handle errors.
     #[track_caller]
     pub fn mute_impact_effects(&self) -> bool {
         crate::schema::expect_access(self.try_mute_impact_effects(), "CPhysicsProp::m_bMuteImpactEffects")
     }
 
+    /// Reads `mute_impact_effects`, returning an error for an invalid object or incompatible schema.
     pub fn try_mute_impact_effects(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_MUTE_IMPACT_EFFECTS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `mute_impact_effects` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_mute_impact_effects` to handle errors.
     #[track_caller]
     pub fn set_mute_impact_effects(&self, value: bool) {
         crate::schema::expect_access(self.try_set_mute_impact_effects(value), "CPhysicsProp::m_bMuteImpactEffects");
     }
 
+    /// Writes `mute_impact_effects` with network notification, returning access errors to the caller.
     pub fn try_set_mute_impact_effects(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_MUTE_IMPACT_EFFECTS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsProp::m_nNavObstacleType`.
+    /// Accesses engine field `CPhysicsProp::m_nNavObstacleType` (`INavObstacle::NavObstacleType_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_nav_obstacle_type` to handle errors.
     #[track_caller]
     pub fn nav_obstacle_type(&self) -> crate::schema::enums::INavObstacleNavObstacleType_t {
         crate::schema::expect_access(self.try_nav_obstacle_type(), "CPhysicsProp::m_nNavObstacleType")
     }
 
+    /// Reads `nav_obstacle_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_nav_obstacle_type(&self) -> Result<crate::schema::enums::INavObstacleNavObstacleType_t, crate::ApiError> {
         let field = &fields::N_NAV_OBSTACLE_TYPE;
         <crate::schema::enums::INavObstacleNavObstacleType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `nav_obstacle_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_nav_obstacle_type` to handle errors.
     #[track_caller]
     pub fn set_nav_obstacle_type(&self, value: crate::schema::enums::INavObstacleNavObstacleType_t) {
         crate::schema::expect_access(self.try_set_nav_obstacle_type(value), "CPhysicsProp::m_nNavObstacleType");
     }
 
+    /// Writes `nav_obstacle_type` with network notification, returning access errors to the caller.
     pub fn try_set_nav_obstacle_type(&self, value: crate::schema::enums::INavObstacleNavObstacleType_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_NAV_OBSTACLE_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysicsProp::m_bUpdateNavWhenMoving`.
+    /// Accesses engine field `CPhysicsProp::m_bUpdateNavWhenMoving` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_update_nav_when_moving` to handle errors.
     #[track_caller]
     pub fn update_nav_when_moving(&self) -> bool {
         crate::schema::expect_access(self.try_update_nav_when_moving(), "CPhysicsProp::m_bUpdateNavWhenMoving")
     }
 
+    /// Reads `update_nav_when_moving`, returning an error for an invalid object or incompatible schema.
     pub fn try_update_nav_when_moving(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_UPDATE_NAV_WHEN_MOVING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `update_nav_when_moving` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_update_nav_when_moving` to handle errors.
     #[track_caller]
     pub fn set_update_nav_when_moving(&self, value: bool) {
         crate::schema::expect_access(self.try_set_update_nav_when_moving(value), "CPhysicsProp::m_bUpdateNavWhenMoving");
     }
 
+    /// Writes `update_nav_when_moving` with network notification, returning access errors to the caller.
     pub fn try_set_update_nav_when_moving(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_UPDATE_NAV_WHEN_MOVING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsProp::m_bForceNavObstacleCut`.
+    /// Accesses engine field `CPhysicsProp::m_bForceNavObstacleCut` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force_nav_obstacle_cut` to handle errors.
     #[track_caller]
     pub fn force_nav_obstacle_cut(&self) -> bool {
         crate::schema::expect_access(self.try_force_nav_obstacle_cut(), "CPhysicsProp::m_bForceNavObstacleCut")
     }
 
+    /// Reads `force_nav_obstacle_cut`, returning an error for an invalid object or incompatible schema.
     pub fn try_force_nav_obstacle_cut(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FORCE_NAV_OBSTACLE_CUT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `force_nav_obstacle_cut` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force_nav_obstacle_cut` to handle errors.
     #[track_caller]
     pub fn set_force_nav_obstacle_cut(&self, value: bool) {
         crate::schema::expect_access(self.try_set_force_nav_obstacle_cut(value), "CPhysicsProp::m_bForceNavObstacleCut");
     }
 
+    /// Writes `force_nav_obstacle_cut` with network notification, returning access errors to the caller.
     pub fn try_set_force_nav_obstacle_cut(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FORCE_NAV_OBSTACLE_CUT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsProp::m_bAcceptDamageFromHeldObjects`.
+    /// Accesses engine field `CPhysicsProp::m_bAcceptDamageFromHeldObjects` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_accept_damage_from_held_objects` to handle errors.
     #[track_caller]
     pub fn accept_damage_from_held_objects(&self) -> bool {
         crate::schema::expect_access(self.try_accept_damage_from_held_objects(), "CPhysicsProp::m_bAcceptDamageFromHeldObjects")
     }
 
+    /// Reads `accept_damage_from_held_objects`, returning an error for an invalid object or incompatible schema.
     pub fn try_accept_damage_from_held_objects(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ACCEPT_DAMAGE_FROM_HELD_OBJECTS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `accept_damage_from_held_objects` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_accept_damage_from_held_objects` to handle errors.
     #[track_caller]
     pub fn set_accept_damage_from_held_objects(&self, value: bool) {
         crate::schema::expect_access(self.try_set_accept_damage_from_held_objects(value), "CPhysicsProp::m_bAcceptDamageFromHeldObjects");
     }
 
+    /// Writes `accept_damage_from_held_objects` with network notification, returning access errors to the caller.
     pub fn try_set_accept_damage_from_held_objects(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ACCEPT_DAMAGE_FROM_HELD_OBJECTS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsProp::m_bEnableUseOutput`.
+    /// Accesses engine field `CPhysicsProp::m_bEnableUseOutput` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enable_use_output` to handle errors.
     #[track_caller]
     pub fn enable_use_output(&self) -> bool {
         crate::schema::expect_access(self.try_enable_use_output(), "CPhysicsProp::m_bEnableUseOutput")
     }
 
+    /// Reads `enable_use_output`, returning an error for an invalid object or incompatible schema.
     pub fn try_enable_use_output(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLE_USE_OUTPUT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enable_use_output` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enable_use_output` to handle errors.
     #[track_caller]
     pub fn set_enable_use_output(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enable_use_output(value), "CPhysicsProp::m_bEnableUseOutput");
     }
 
+    /// Writes `enable_use_output` with network notification, returning access errors to the caller.
     pub fn try_set_enable_use_output(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLE_USE_OUTPUT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsProp::m_CrateType`.
+    /// Accesses engine field `CPhysicsProp::m_CrateType` (`CPhysicsProp::CrateType_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_crate_type` to handle errors.
     #[track_caller]
     pub fn crate_type(&self) -> crate::schema::enums::CPhysicsPropCrateType_t {
         crate::schema::expect_access(self.try_crate_type(), "CPhysicsProp::m_CrateType")
     }
 
+    /// Reads `crate_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_crate_type(&self) -> Result<crate::schema::enums::CPhysicsPropCrateType_t, crate::ApiError> {
         let field = &fields::CRATE_TYPE;
         <crate::schema::enums::CPhysicsPropCrateType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `crate_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_crate_type` to handle errors.
     #[track_caller]
     pub fn set_crate_type(&self, value: crate::schema::enums::CPhysicsPropCrateType_t) {
         crate::schema::expect_access(self.try_set_crate_type(value), "CPhysicsProp::m_CrateType");
     }
 
+    /// Writes `crate_type` with network notification, returning access errors to the caller.
     pub fn try_set_crate_type(&self, value: crate::schema::enums::CPhysicsPropCrateType_t) -> Result<(), crate::ApiError> {
         let field = &fields::CRATE_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysicsProp::m_strItemClass`.
+    /// Accesses engine field `CPhysicsProp::m_strItemClass` (`CUtlSymbolLarge[4]`).
     pub fn item_class(&self) -> crate::schema::SchemaArray<String> {
         let field = &fields::STR_ITEM_CLASS;
         <crate::schema::SchemaArray<String>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysicsProp::m_nItemCount`.
+    /// Accesses engine field `CPhysicsProp::m_nItemCount` (`int32[4]`).
     pub fn item_count(&self) -> crate::schema::SchemaArray<i32> {
         let field = &fields::N_ITEM_COUNT;
         <crate::schema::SchemaArray<i32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysicsProp::m_bRemovableForAmmoBalancing`.
+    /// Accesses engine field `CPhysicsProp::m_bRemovableForAmmoBalancing` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_removable_for_ammo_balancing` to handle errors.
     #[track_caller]
     pub fn removable_for_ammo_balancing(&self) -> bool {
         crate::schema::expect_access(self.try_removable_for_ammo_balancing(), "CPhysicsProp::m_bRemovableForAmmoBalancing")
     }
 
+    /// Reads `removable_for_ammo_balancing`, returning an error for an invalid object or incompatible schema.
     pub fn try_removable_for_ammo_balancing(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_REMOVABLE_FOR_AMMO_BALANCING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `removable_for_ammo_balancing` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_removable_for_ammo_balancing` to handle errors.
     #[track_caller]
     pub fn set_removable_for_ammo_balancing(&self, value: bool) {
         crate::schema::expect_access(self.try_set_removable_for_ammo_balancing(value), "CPhysicsProp::m_bRemovableForAmmoBalancing");
     }
 
+    /// Writes `removable_for_ammo_balancing` with network notification, returning access errors to the caller.
     pub fn try_set_removable_for_ammo_balancing(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_REMOVABLE_FOR_AMMO_BALANCING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsProp::m_bAwake`.
+    /// Accesses engine field `CPhysicsProp::m_bAwake` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_awake` to handle errors.
     #[track_caller]
     pub fn awake(&self) -> bool {
         crate::schema::expect_access(self.try_awake(), "CPhysicsProp::m_bAwake")
     }
 
+    /// Reads `awake`, returning an error for an invalid object or incompatible schema.
     pub fn try_awake(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_AWAKE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `awake` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_awake` to handle errors.
     #[track_caller]
     pub fn set_awake(&self, value: bool) {
         crate::schema::expect_access(self.try_set_awake(value), "CPhysicsProp::m_bAwake");
     }
 
+    /// Writes `awake` with network notification, returning access errors to the caller.
     pub fn try_set_awake(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_AWAKE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsProp::m_bAttachedToReferenceFrame`.
+    /// Accesses engine field `CPhysicsProp::m_bAttachedToReferenceFrame` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_attached_to_reference_frame` to handle errors.
     #[track_caller]
     pub fn attached_to_reference_frame(&self) -> bool {
         crate::schema::expect_access(self.try_attached_to_reference_frame(), "CPhysicsProp::m_bAttachedToReferenceFrame")
     }
 
+    /// Reads `attached_to_reference_frame`, returning an error for an invalid object or incompatible schema.
     pub fn try_attached_to_reference_frame(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ATTACHED_TO_REFERENCE_FRAME;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `attached_to_reference_frame` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_attached_to_reference_frame` to handle errors.
     #[track_caller]
     pub fn set_attached_to_reference_frame(&self, value: bool) {
         crate::schema::expect_access(self.try_set_attached_to_reference_frame(value), "CPhysicsProp::m_bAttachedToReferenceFrame");
     }
 
+    /// Writes `attached_to_reference_frame` with network notification, returning access errors to the caller.
     pub fn try_set_attached_to_reference_frame(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ATTACHED_TO_REFERENCE_FRAME;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBreakableProp` base class.
     pub fn parent(&self) -> super::CBreakableProp {
         self.0.clone()
     }

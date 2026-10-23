@@ -2,6 +2,28 @@
 use super::super::classes::CFilterClass as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CFilterClass`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseFilter`](crate::schema::wrappers::CBaseFilter). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CFilterClass)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iFilterClass` | `CUtlSymbolLarge` | [`filter_class()`](Self::filter_class) → `String` | [`set_filter_class()`](Self::set_filter_class) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CFilterClass(pub(crate) super::CBaseFilter);
 
@@ -15,44 +37,56 @@ impl CFilterClass {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CFilterClass")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CFilterClass::m_iFilterClass`.
+    /// Accesses engine field `CFilterClass::m_iFilterClass` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_filter_class` to handle errors.
     #[track_caller]
     pub fn filter_class(&self) -> String {
         crate::schema::expect_access(self.try_filter_class(), "CFilterClass::m_iFilterClass")
     }
 
+    /// Reads `filter_class`, returning an error for an invalid object or incompatible schema.
     pub fn try_filter_class(&self) -> Result<String, crate::ApiError> {
         let field = &fields::I_FILTER_CLASS;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `filter_class` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_filter_class` to handle errors.
     #[track_caller]
     pub fn set_filter_class(&self, value: &str) {
         crate::schema::expect_access(self.try_set_filter_class(value), "CFilterClass::m_iFilterClass");
     }
 
+    /// Writes `filter_class` with network notification, returning access errors to the caller.
     pub fn try_set_filter_class(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::I_FILTER_CLASS;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
+    /// Views the same checked path as its `CBaseFilter` base class.
     pub fn parent(&self) -> super::CBaseFilter {
         self.0.clone()
     }

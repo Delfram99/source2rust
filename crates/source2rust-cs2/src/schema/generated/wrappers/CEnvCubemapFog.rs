@@ -2,6 +2,51 @@
 use super::super::classes::CEnvCubemapFog as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CEnvCubemapFog`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CEnvCubemapFog)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flEndDistance` | `float32` | [`end_distance()`](Self::end_distance) → `f32` | [`set_end_distance()`](Self::set_end_distance) |
+/// | `m_flStartDistance` | `float32` | [`start_distance()`](Self::start_distance) → `f32` | [`set_start_distance()`](Self::set_start_distance) |
+/// | `m_flFogFalloffExponent` | `float32` | [`fog_falloff_exponent()`](Self::fog_falloff_exponent) → `f32` | [`set_fog_falloff_exponent()`](Self::set_fog_falloff_exponent) |
+/// | `m_bHeightFogEnabled` | `bool` | [`height_fog_enabled()`](Self::height_fog_enabled) → `bool` | [`set_height_fog_enabled()`](Self::set_height_fog_enabled) |
+/// | `m_flFogHeightWidth` | `float32` | [`fog_height_width()`](Self::fog_height_width) → `f32` | [`set_fog_height_width()`](Self::set_fog_height_width) |
+/// | `m_flFogHeightEnd` | `float32` | [`fog_height_end()`](Self::fog_height_end) → `f32` | [`set_fog_height_end()`](Self::set_fog_height_end) |
+/// | `m_flFogHeightStart` | `float32` | [`fog_height_start()`](Self::fog_height_start) → `f32` | [`set_fog_height_start()`](Self::set_fog_height_start) |
+/// | `m_flFogHeightExponent` | `float32` | [`fog_height_exponent()`](Self::fog_height_exponent) → `f32` | [`set_fog_height_exponent()`](Self::set_fog_height_exponent) |
+/// | `m_flLODBias` | `float32` | [`lod_bias()`](Self::lod_bias) → `f32` | [`set_lod_bias()`](Self::set_lod_bias) |
+/// | `m_bActive` | `bool` | [`active()`](Self::active) → `bool` | [`set_active()`](Self::set_active) |
+/// | `m_bStartDisabled` | `bool` | [`start_disabled()`](Self::start_disabled) → `bool` | [`set_start_disabled()`](Self::set_start_disabled) |
+/// | `m_flFogMaxOpacity` | `float32` | [`fog_max_opacity()`](Self::fog_max_opacity) → `f32` | [`set_fog_max_opacity()`](Self::set_fog_max_opacity) |
+/// | `m_nCubemapSourceType` | `int32` | [`cubemap_source_type()`](Self::cubemap_source_type) → `i32` | [`set_cubemap_source_type()`](Self::set_cubemap_source_type) |
+/// | `m_hSkyMaterial` | `CStrongHandle< InfoForResourceTypeIMaterial2 >` | [`sky_material()`](Self::sky_material) → `ResourceHandle` | Read only |
+/// | `m_iszSkyEntity` | `CUtlSymbolLarge` | [`sky_entity()`](Self::sky_entity) → `String` | [`set_sky_entity()`](Self::set_sky_entity) |
+/// | `m_nHeightFogType` | `int32` | [`height_fog_type()`](Self::height_fog_type) → `i32` | [`set_height_fog_type()`](Self::set_height_fog_type) |
+/// | `m_nFogHeightBlendMode` | `int32` | [`fog_height_blend_mode()`](Self::fog_height_blend_mode) → `i32` | [`set_fog_height_blend_mode()`](Self::set_fog_height_blend_mode) |
+/// | `m_nFogHeightCoordinateSpace` | `int32` | [`fog_height_coordinate_space()`](Self::fog_height_coordinate_space) → `i32` | [`set_fog_height_coordinate_space()`](Self::set_fog_height_coordinate_space) |
+/// | `m_nDistanceFogType` | `int32` | [`distance_fog_type()`](Self::distance_fog_type) → `i32` | [`set_distance_fog_type()`](Self::set_distance_fog_type) |
+/// | `m_DistanceFogCurveString` | `CUtlSymbolLarge` | [`distance_fog_curve_string()`](Self::distance_fog_curve_string) → `String` | [`set_distance_fog_curve_string()`](Self::set_distance_fog_curve_string) |
+/// | `m_HeightFogCurveString` | `CUtlSymbolLarge` | [`height_fog_curve_string()`](Self::height_fog_curve_string) → `String` | [`set_height_fog_curve_string()`](Self::set_height_fog_curve_string) |
+/// | `m_hFogCubemapTexture` | `CStrongHandle< InfoForResourceTypeCTextureBase >` | [`fog_cubemap_texture()`](Self::fog_cubemap_texture) → `ResourceHandle` | Read only |
+/// | `m_bHasHeightFogEnd` | `bool` | [`has_height_fog_end()`](Self::has_height_fog_end) → `bool` | [`set_has_height_fog_end()`](Self::set_has_height_fog_end) |
+/// | `m_bFirstTime` | `bool` | [`first_time()`](Self::first_time) → `bool` | [`set_first_time()`](Self::set_first_time) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CEnvCubemapFog(pub(crate) super::CBaseEntity);
 
@@ -15,507 +60,672 @@ impl CEnvCubemapFog {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CEnvCubemapFog")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CEnvCubemapFog::m_flEndDistance`.
+    /// Accesses engine field `CEnvCubemapFog::m_flEndDistance` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_end_distance` to handle errors.
     #[track_caller]
     pub fn end_distance(&self) -> f32 {
         crate::schema::expect_access(self.try_end_distance(), "CEnvCubemapFog::m_flEndDistance")
     }
 
+    /// Reads `end_distance`, returning an error for an invalid object or incompatible schema.
     pub fn try_end_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_END_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `end_distance` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_end_distance` to handle errors.
     #[track_caller]
     pub fn set_end_distance(&self, value: f32) {
         crate::schema::expect_access(self.try_set_end_distance(value), "CEnvCubemapFog::m_flEndDistance");
     }
 
+    /// Writes `end_distance` with network notification, returning access errors to the caller.
     pub fn try_set_end_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_END_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvCubemapFog::m_flStartDistance`.
+    /// Accesses engine field `CEnvCubemapFog::m_flStartDistance` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_distance` to handle errors.
     #[track_caller]
     pub fn start_distance(&self) -> f32 {
         crate::schema::expect_access(self.try_start_distance(), "CEnvCubemapFog::m_flStartDistance")
     }
 
+    /// Reads `start_distance`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `start_distance` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_distance` to handle errors.
     #[track_caller]
     pub fn set_start_distance(&self, value: f32) {
         crate::schema::expect_access(self.try_set_start_distance(value), "CEnvCubemapFog::m_flStartDistance");
     }
 
+    /// Writes `start_distance` with network notification, returning access errors to the caller.
     pub fn try_set_start_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvCubemapFog::m_flFogFalloffExponent`.
+    /// Accesses engine field `CEnvCubemapFog::m_flFogFalloffExponent` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_falloff_exponent` to handle errors.
     #[track_caller]
     pub fn fog_falloff_exponent(&self) -> f32 {
         crate::schema::expect_access(self.try_fog_falloff_exponent(), "CEnvCubemapFog::m_flFogFalloffExponent")
     }
 
+    /// Reads `fog_falloff_exponent`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_falloff_exponent(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_FALLOFF_EXPONENT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fog_falloff_exponent` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_falloff_exponent` to handle errors.
     #[track_caller]
     pub fn set_fog_falloff_exponent(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fog_falloff_exponent(value), "CEnvCubemapFog::m_flFogFalloffExponent");
     }
 
+    /// Writes `fog_falloff_exponent` with network notification, returning access errors to the caller.
     pub fn try_set_fog_falloff_exponent(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_FALLOFF_EXPONENT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvCubemapFog::m_bHeightFogEnabled`.
+    /// Accesses engine field `CEnvCubemapFog::m_bHeightFogEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_height_fog_enabled` to handle errors.
     #[track_caller]
     pub fn height_fog_enabled(&self) -> bool {
         crate::schema::expect_access(self.try_height_fog_enabled(), "CEnvCubemapFog::m_bHeightFogEnabled")
     }
 
+    /// Reads `height_fog_enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_height_fog_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HEIGHT_FOG_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `height_fog_enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_height_fog_enabled` to handle errors.
     #[track_caller]
     pub fn set_height_fog_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_height_fog_enabled(value), "CEnvCubemapFog::m_bHeightFogEnabled");
     }
 
+    /// Writes `height_fog_enabled` with network notification, returning access errors to the caller.
     pub fn try_set_height_fog_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HEIGHT_FOG_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvCubemapFog::m_flFogHeightWidth`.
+    /// Accesses engine field `CEnvCubemapFog::m_flFogHeightWidth` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_height_width` to handle errors.
     #[track_caller]
     pub fn fog_height_width(&self) -> f32 {
         crate::schema::expect_access(self.try_fog_height_width(), "CEnvCubemapFog::m_flFogHeightWidth")
     }
 
+    /// Reads `fog_height_width`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_height_width(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_HEIGHT_WIDTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fog_height_width` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_height_width` to handle errors.
     #[track_caller]
     pub fn set_fog_height_width(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fog_height_width(value), "CEnvCubemapFog::m_flFogHeightWidth");
     }
 
+    /// Writes `fog_height_width` with network notification, returning access errors to the caller.
     pub fn try_set_fog_height_width(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_HEIGHT_WIDTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvCubemapFog::m_flFogHeightEnd`.
+    /// Accesses engine field `CEnvCubemapFog::m_flFogHeightEnd` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_height_end` to handle errors.
     #[track_caller]
     pub fn fog_height_end(&self) -> f32 {
         crate::schema::expect_access(self.try_fog_height_end(), "CEnvCubemapFog::m_flFogHeightEnd")
     }
 
+    /// Reads `fog_height_end`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_height_end(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_HEIGHT_END;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fog_height_end` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_height_end` to handle errors.
     #[track_caller]
     pub fn set_fog_height_end(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fog_height_end(value), "CEnvCubemapFog::m_flFogHeightEnd");
     }
 
+    /// Writes `fog_height_end` with network notification, returning access errors to the caller.
     pub fn try_set_fog_height_end(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_HEIGHT_END;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvCubemapFog::m_flFogHeightStart`.
+    /// Accesses engine field `CEnvCubemapFog::m_flFogHeightStart` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_height_start` to handle errors.
     #[track_caller]
     pub fn fog_height_start(&self) -> f32 {
         crate::schema::expect_access(self.try_fog_height_start(), "CEnvCubemapFog::m_flFogHeightStart")
     }
 
+    /// Reads `fog_height_start`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_height_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_HEIGHT_START;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fog_height_start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_height_start` to handle errors.
     #[track_caller]
     pub fn set_fog_height_start(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fog_height_start(value), "CEnvCubemapFog::m_flFogHeightStart");
     }
 
+    /// Writes `fog_height_start` with network notification, returning access errors to the caller.
     pub fn try_set_fog_height_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_HEIGHT_START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvCubemapFog::m_flFogHeightExponent`.
+    /// Accesses engine field `CEnvCubemapFog::m_flFogHeightExponent` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_height_exponent` to handle errors.
     #[track_caller]
     pub fn fog_height_exponent(&self) -> f32 {
         crate::schema::expect_access(self.try_fog_height_exponent(), "CEnvCubemapFog::m_flFogHeightExponent")
     }
 
+    /// Reads `fog_height_exponent`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_height_exponent(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_HEIGHT_EXPONENT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fog_height_exponent` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_height_exponent` to handle errors.
     #[track_caller]
     pub fn set_fog_height_exponent(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fog_height_exponent(value), "CEnvCubemapFog::m_flFogHeightExponent");
     }
 
+    /// Writes `fog_height_exponent` with network notification, returning access errors to the caller.
     pub fn try_set_fog_height_exponent(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_HEIGHT_EXPONENT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvCubemapFog::m_flLODBias`.
+    /// Accesses engine field `CEnvCubemapFog::m_flLODBias` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_lod_bias` to handle errors.
     #[track_caller]
     pub fn lod_bias(&self) -> f32 {
         crate::schema::expect_access(self.try_lod_bias(), "CEnvCubemapFog::m_flLODBias")
     }
 
+    /// Reads `lod_bias`, returning an error for an invalid object or incompatible schema.
     pub fn try_lod_bias(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LOD_BIAS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `lod_bias` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_lod_bias` to handle errors.
     #[track_caller]
     pub fn set_lod_bias(&self, value: f32) {
         crate::schema::expect_access(self.try_set_lod_bias(value), "CEnvCubemapFog::m_flLODBias");
     }
 
+    /// Writes `lod_bias` with network notification, returning access errors to the caller.
     pub fn try_set_lod_bias(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LOD_BIAS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvCubemapFog::m_bActive`.
+    /// Accesses engine field `CEnvCubemapFog::m_bActive` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_active` to handle errors.
     #[track_caller]
     pub fn active(&self) -> bool {
         crate::schema::expect_access(self.try_active(), "CEnvCubemapFog::m_bActive")
     }
 
+    /// Reads `active`, returning an error for an invalid object or incompatible schema.
     pub fn try_active(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `active` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_active` to handle errors.
     #[track_caller]
     pub fn set_active(&self, value: bool) {
         crate::schema::expect_access(self.try_set_active(value), "CEnvCubemapFog::m_bActive");
     }
 
+    /// Writes `active` with network notification, returning access errors to the caller.
     pub fn try_set_active(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvCubemapFog::m_bStartDisabled`.
+    /// Accesses engine field `CEnvCubemapFog::m_bStartDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_disabled` to handle errors.
     #[track_caller]
     pub fn start_disabled(&self) -> bool {
         crate::schema::expect_access(self.try_start_disabled(), "CEnvCubemapFog::m_bStartDisabled")
     }
 
+    /// Reads `start_disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `start_disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_disabled` to handle errors.
     #[track_caller]
     pub fn set_start_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_start_disabled(value), "CEnvCubemapFog::m_bStartDisabled");
     }
 
+    /// Writes `start_disabled` with network notification, returning access errors to the caller.
     pub fn try_set_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvCubemapFog::m_flFogMaxOpacity`.
+    /// Accesses engine field `CEnvCubemapFog::m_flFogMaxOpacity` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_max_opacity` to handle errors.
     #[track_caller]
     pub fn fog_max_opacity(&self) -> f32 {
         crate::schema::expect_access(self.try_fog_max_opacity(), "CEnvCubemapFog::m_flFogMaxOpacity")
     }
 
+    /// Reads `fog_max_opacity`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_max_opacity(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_MAX_OPACITY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fog_max_opacity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_max_opacity` to handle errors.
     #[track_caller]
     pub fn set_fog_max_opacity(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fog_max_opacity(value), "CEnvCubemapFog::m_flFogMaxOpacity");
     }
 
+    /// Writes `fog_max_opacity` with network notification, returning access errors to the caller.
     pub fn try_set_fog_max_opacity(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_MAX_OPACITY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvCubemapFog::m_nCubemapSourceType`.
+    /// Accesses engine field `CEnvCubemapFog::m_nCubemapSourceType` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cubemap_source_type` to handle errors.
     #[track_caller]
     pub fn cubemap_source_type(&self) -> i32 {
         crate::schema::expect_access(self.try_cubemap_source_type(), "CEnvCubemapFog::m_nCubemapSourceType")
     }
 
+    /// Reads `cubemap_source_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_cubemap_source_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_CUBEMAP_SOURCE_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `cubemap_source_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cubemap_source_type` to handle errors.
     #[track_caller]
     pub fn set_cubemap_source_type(&self, value: i32) {
         crate::schema::expect_access(self.try_set_cubemap_source_type(value), "CEnvCubemapFog::m_nCubemapSourceType");
     }
 
+    /// Writes `cubemap_source_type` with network notification, returning access errors to the caller.
     pub fn try_set_cubemap_source_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_CUBEMAP_SOURCE_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvCubemapFog::m_hSkyMaterial`.
+    /// Accesses engine field `CEnvCubemapFog::m_hSkyMaterial` (`CStrongHandle< InfoForResourceTypeIMaterial2 >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sky_material` to handle errors.
     #[track_caller]
     pub fn sky_material(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_sky_material(), "CEnvCubemapFog::m_hSkyMaterial")
     }
 
+    /// Reads `sky_material`, returning an error for an invalid object or incompatible schema.
     pub fn try_sky_material(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_SKY_MATERIAL;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvCubemapFog::m_iszSkyEntity`.
+    /// Accesses engine field `CEnvCubemapFog::m_iszSkyEntity` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sky_entity` to handle errors.
     #[track_caller]
     pub fn sky_entity(&self) -> String {
         crate::schema::expect_access(self.try_sky_entity(), "CEnvCubemapFog::m_iszSkyEntity")
     }
 
+    /// Reads `sky_entity`, returning an error for an invalid object or incompatible schema.
     pub fn try_sky_entity(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SKY_ENTITY;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `sky_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sky_entity` to handle errors.
     #[track_caller]
     pub fn set_sky_entity(&self, value: &str) {
         crate::schema::expect_access(self.try_set_sky_entity(value), "CEnvCubemapFog::m_iszSkyEntity");
     }
 
+    /// Writes `sky_entity` with network notification, returning access errors to the caller.
     pub fn try_set_sky_entity(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SKY_ENTITY;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEnvCubemapFog::m_nHeightFogType`.
+    /// Accesses engine field `CEnvCubemapFog::m_nHeightFogType` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_height_fog_type` to handle errors.
     #[track_caller]
     pub fn height_fog_type(&self) -> i32 {
         crate::schema::expect_access(self.try_height_fog_type(), "CEnvCubemapFog::m_nHeightFogType")
     }
 
+    /// Reads `height_fog_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_height_fog_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_HEIGHT_FOG_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `height_fog_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_height_fog_type` to handle errors.
     #[track_caller]
     pub fn set_height_fog_type(&self, value: i32) {
         crate::schema::expect_access(self.try_set_height_fog_type(value), "CEnvCubemapFog::m_nHeightFogType");
     }
 
+    /// Writes `height_fog_type` with network notification, returning access errors to the caller.
     pub fn try_set_height_fog_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_HEIGHT_FOG_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvCubemapFog::m_nFogHeightBlendMode`.
+    /// Accesses engine field `CEnvCubemapFog::m_nFogHeightBlendMode` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_height_blend_mode` to handle errors.
     #[track_caller]
     pub fn fog_height_blend_mode(&self) -> i32 {
         crate::schema::expect_access(self.try_fog_height_blend_mode(), "CEnvCubemapFog::m_nFogHeightBlendMode")
     }
 
+    /// Reads `fog_height_blend_mode`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_height_blend_mode(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_FOG_HEIGHT_BLEND_MODE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `fog_height_blend_mode` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_height_blend_mode` to handle errors.
     #[track_caller]
     pub fn set_fog_height_blend_mode(&self, value: i32) {
         crate::schema::expect_access(self.try_set_fog_height_blend_mode(value), "CEnvCubemapFog::m_nFogHeightBlendMode");
     }
 
+    /// Writes `fog_height_blend_mode` with network notification, returning access errors to the caller.
     pub fn try_set_fog_height_blend_mode(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_FOG_HEIGHT_BLEND_MODE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvCubemapFog::m_nFogHeightCoordinateSpace`.
+    /// Accesses engine field `CEnvCubemapFog::m_nFogHeightCoordinateSpace` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_height_coordinate_space` to handle errors.
     #[track_caller]
     pub fn fog_height_coordinate_space(&self) -> i32 {
         crate::schema::expect_access(self.try_fog_height_coordinate_space(), "CEnvCubemapFog::m_nFogHeightCoordinateSpace")
     }
 
+    /// Reads `fog_height_coordinate_space`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_height_coordinate_space(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_FOG_HEIGHT_COORDINATE_SPACE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `fog_height_coordinate_space` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_height_coordinate_space` to handle errors.
     #[track_caller]
     pub fn set_fog_height_coordinate_space(&self, value: i32) {
         crate::schema::expect_access(self.try_set_fog_height_coordinate_space(value), "CEnvCubemapFog::m_nFogHeightCoordinateSpace");
     }
 
+    /// Writes `fog_height_coordinate_space` with network notification, returning access errors to the caller.
     pub fn try_set_fog_height_coordinate_space(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_FOG_HEIGHT_COORDINATE_SPACE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvCubemapFog::m_nDistanceFogType`.
+    /// Accesses engine field `CEnvCubemapFog::m_nDistanceFogType` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_distance_fog_type` to handle errors.
     #[track_caller]
     pub fn distance_fog_type(&self) -> i32 {
         crate::schema::expect_access(self.try_distance_fog_type(), "CEnvCubemapFog::m_nDistanceFogType")
     }
 
+    /// Reads `distance_fog_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_distance_fog_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DISTANCE_FOG_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `distance_fog_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_distance_fog_type` to handle errors.
     #[track_caller]
     pub fn set_distance_fog_type(&self, value: i32) {
         crate::schema::expect_access(self.try_set_distance_fog_type(value), "CEnvCubemapFog::m_nDistanceFogType");
     }
 
+    /// Writes `distance_fog_type` with network notification, returning access errors to the caller.
     pub fn try_set_distance_fog_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DISTANCE_FOG_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvCubemapFog::m_DistanceFogCurveString`.
+    /// Accesses engine field `CEnvCubemapFog::m_DistanceFogCurveString` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_distance_fog_curve_string` to handle errors.
     #[track_caller]
     pub fn distance_fog_curve_string(&self) -> String {
         crate::schema::expect_access(self.try_distance_fog_curve_string(), "CEnvCubemapFog::m_DistanceFogCurveString")
     }
 
+    /// Reads `distance_fog_curve_string`, returning an error for an invalid object or incompatible schema.
     pub fn try_distance_fog_curve_string(&self) -> Result<String, crate::ApiError> {
         let field = &fields::DISTANCE_FOG_CURVE_STRING;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `distance_fog_curve_string` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_distance_fog_curve_string` to handle errors.
     #[track_caller]
     pub fn set_distance_fog_curve_string(&self, value: &str) {
         crate::schema::expect_access(self.try_set_distance_fog_curve_string(value), "CEnvCubemapFog::m_DistanceFogCurveString");
     }
 
+    /// Writes `distance_fog_curve_string` with network notification, returning access errors to the caller.
     pub fn try_set_distance_fog_curve_string(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::DISTANCE_FOG_CURVE_STRING;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEnvCubemapFog::m_HeightFogCurveString`.
+    /// Accesses engine field `CEnvCubemapFog::m_HeightFogCurveString` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_height_fog_curve_string` to handle errors.
     #[track_caller]
     pub fn height_fog_curve_string(&self) -> String {
         crate::schema::expect_access(self.try_height_fog_curve_string(), "CEnvCubemapFog::m_HeightFogCurveString")
     }
 
+    /// Reads `height_fog_curve_string`, returning an error for an invalid object or incompatible schema.
     pub fn try_height_fog_curve_string(&self) -> Result<String, crate::ApiError> {
         let field = &fields::HEIGHT_FOG_CURVE_STRING;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `height_fog_curve_string` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_height_fog_curve_string` to handle errors.
     #[track_caller]
     pub fn set_height_fog_curve_string(&self, value: &str) {
         crate::schema::expect_access(self.try_set_height_fog_curve_string(value), "CEnvCubemapFog::m_HeightFogCurveString");
     }
 
+    /// Writes `height_fog_curve_string` with network notification, returning access errors to the caller.
     pub fn try_set_height_fog_curve_string(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::HEIGHT_FOG_CURVE_STRING;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEnvCubemapFog::m_hFogCubemapTexture`.
+    /// Accesses engine field `CEnvCubemapFog::m_hFogCubemapTexture` (`CStrongHandle< InfoForResourceTypeCTextureBase >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_cubemap_texture` to handle errors.
     #[track_caller]
     pub fn fog_cubemap_texture(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_fog_cubemap_texture(), "CEnvCubemapFog::m_hFogCubemapTexture")
     }
 
+    /// Reads `fog_cubemap_texture`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_cubemap_texture(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_FOG_CUBEMAP_TEXTURE;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvCubemapFog::m_bHasHeightFogEnd`.
+    /// Accesses engine field `CEnvCubemapFog::m_bHasHeightFogEnd` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_has_height_fog_end` to handle errors.
     #[track_caller]
     pub fn has_height_fog_end(&self) -> bool {
         crate::schema::expect_access(self.try_has_height_fog_end(), "CEnvCubemapFog::m_bHasHeightFogEnd")
     }
 
+    /// Reads `has_height_fog_end`, returning an error for an invalid object or incompatible schema.
     pub fn try_has_height_fog_end(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_HEIGHT_FOG_END;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `has_height_fog_end` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_has_height_fog_end` to handle errors.
     #[track_caller]
     pub fn set_has_height_fog_end(&self, value: bool) {
         crate::schema::expect_access(self.try_set_has_height_fog_end(value), "CEnvCubemapFog::m_bHasHeightFogEnd");
     }
 
+    /// Writes `has_height_fog_end` with network notification, returning access errors to the caller.
     pub fn try_set_has_height_fog_end(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_HEIGHT_FOG_END;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvCubemapFog::m_bFirstTime`.
+    /// Accesses engine field `CEnvCubemapFog::m_bFirstTime` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_first_time` to handle errors.
     #[track_caller]
     pub fn first_time(&self) -> bool {
         crate::schema::expect_access(self.try_first_time(), "CEnvCubemapFog::m_bFirstTime")
     }
 
+    /// Reads `first_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_first_time(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FIRST_TIME;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `first_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_first_time` to handle errors.
     #[track_caller]
     pub fn set_first_time(&self, value: bool) {
         crate::schema::expect_access(self.try_set_first_time(value), "CEnvCubemapFog::m_bFirstTime");
     }
 
+    /// Writes `first_time` with network notification, returning access errors to the caller.
     pub fn try_set_first_time(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FIRST_TIME;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

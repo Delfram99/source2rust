@@ -2,6 +2,29 @@
 use super::super::classes::CSoundEventParameter as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CSoundEventParameter`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CSoundEventParameter)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iszParamName` | `CUtlSymbolLarge` | [`param_name()`](Self::param_name) → `String` | [`set_param_name()`](Self::set_param_name) |
+/// | `m_flFloatValue` | `float32` | [`float_value()`](Self::float_value) → `f32` | [`set_float_value()`](Self::set_float_value) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CSoundEventParameter(pub(crate) super::CBaseEntity);
 
@@ -15,65 +38,84 @@ impl CSoundEventParameter {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CSoundEventParameter")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CSoundEventParameter::m_iszParamName`.
+    /// Accesses engine field `CSoundEventParameter::m_iszParamName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_param_name` to handle errors.
     #[track_caller]
     pub fn param_name(&self) -> String {
         crate::schema::expect_access(self.try_param_name(), "CSoundEventParameter::m_iszParamName")
     }
 
+    /// Reads `param_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_param_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_PARAM_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `param_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_param_name` to handle errors.
     #[track_caller]
     pub fn set_param_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_param_name(value), "CSoundEventParameter::m_iszParamName");
     }
 
+    /// Writes `param_name` with network notification, returning access errors to the caller.
     pub fn try_set_param_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_PARAM_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CSoundEventParameter::m_flFloatValue`.
+    /// Accesses engine field `CSoundEventParameter::m_flFloatValue` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_float_value` to handle errors.
     #[track_caller]
     pub fn float_value(&self) -> f32 {
         crate::schema::expect_access(self.try_float_value(), "CSoundEventParameter::m_flFloatValue")
     }
 
+    /// Reads `float_value`, returning an error for an invalid object or incompatible schema.
     pub fn try_float_value(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FLOAT_VALUE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `float_value` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_float_value` to handle errors.
     #[track_caller]
     pub fn set_float_value(&self, value: f32) {
         crate::schema::expect_access(self.try_set_float_value(value), "CSoundEventParameter::m_flFloatValue");
     }
 
+    /// Writes `float_value` with network notification, returning access errors to the caller.
     pub fn try_set_float_value(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FLOAT_VALUE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

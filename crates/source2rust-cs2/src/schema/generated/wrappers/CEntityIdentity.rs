@@ -2,6 +2,35 @@
 use super::super::classes::CEntityIdentity as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CEntityIdentity`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CEntityIdentity)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nameStringTableIndex` | `int32` | [`name_string_table_index()`](Self::name_string_table_index) → `i32` | [`set_name_string_table_index()`](Self::set_name_string_table_index) |
+/// | `m_name` | `CUtlSymbolLarge` | [`name()`](Self::name) → `String` | [`set_name()`](Self::set_name) |
+/// | `m_designerName` | `CUtlSymbolLarge` | [`designer_name()`](Self::designer_name) → `String` | [`set_designer_name()`](Self::set_designer_name) |
+/// | `m_flags` | `uint32` | [`flags()`](Self::flags) → `u32` | [`set_flags()`](Self::set_flags) |
+/// | `m_worldGroupId` | `WorldGroupId_t` | [`world_group_id()`](Self::world_group_id) → `WorldGroupId` | [`set_world_group_id()`](Self::set_world_group_id) |
+/// | `m_fDataObjectTypes` | `uint32` | [`data_object_types()`](Self::data_object_types) → `u32` | [`set_data_object_types()`](Self::set_data_object_types) |
+/// | `m_PathIndex` | `ChangeAccessorFieldPathIndex_t` | [`path_index()`](Self::path_index) → `wrappers::ChangeAccessorFieldPathIndex_t` | Through the returned object |
+/// | `m_pAttributes` | `CEntityAttributeTable*` | [`attributes()`](Self::attributes) → `wrappers::CEntityAttributeTable` | Through the returned object |
+/// | `m_pPrev` | `CEntityIdentity*` | [`prev()`](Self::prev) → `wrappers::CEntityIdentity` | Through the returned object |
+/// | `m_pNext` | `CEntityIdentity*` | [`next()`](Self::next) → `wrappers::CEntityIdentity` | Through the returned object |
+/// | `m_pPrevByClass` | `CEntityIdentity*` | [`prev_by_class()`](Self::prev_by_class) → `wrappers::CEntityIdentity` | Through the returned object |
+/// | `m_pNextByClass` | `CEntityIdentity*` | [`next_by_class()`](Self::next_by_class) → `wrappers::CEntityIdentity` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CEntityIdentity(pub(crate) SchemaObject);
 
@@ -15,175 +44,220 @@ impl CEntityIdentity {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CEntityIdentity")
     }
 
-    /// `CEntityIdentity::m_nameStringTableIndex`.
+    /// Accesses engine field `CEntityIdentity::m_nameStringTableIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_name_string_table_index` to handle errors.
     #[track_caller]
     pub fn name_string_table_index(&self) -> i32 {
         crate::schema::expect_access(self.try_name_string_table_index(), "CEntityIdentity::m_nameStringTableIndex")
     }
 
+    /// Reads `name_string_table_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_name_string_table_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::NAME_STRING_TABLE_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `name_string_table_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_name_string_table_index` to handle errors.
     #[track_caller]
     pub fn set_name_string_table_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_name_string_table_index(value), "CEntityIdentity::m_nameStringTableIndex");
     }
 
+    /// Writes `name_string_table_index` with network notification, returning access errors to the caller.
     pub fn try_set_name_string_table_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::NAME_STRING_TABLE_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEntityIdentity::m_name`.
+    /// Accesses engine field `CEntityIdentity::m_name` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_name` to handle errors.
     #[track_caller]
     pub fn name(&self) -> String {
         crate::schema::expect_access(self.try_name(), "CEntityIdentity::m_name")
     }
 
+    /// Reads `name`, returning an error for an invalid object or incompatible schema.
     pub fn try_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_name` to handle errors.
     #[track_caller]
     pub fn set_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_name(value), "CEntityIdentity::m_name");
     }
 
+    /// Writes `name` with network notification, returning access errors to the caller.
     pub fn try_set_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEntityIdentity::m_designerName`.
+    /// Accesses engine field `CEntityIdentity::m_designerName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_designer_name` to handle errors.
     #[track_caller]
     pub fn designer_name(&self) -> String {
         crate::schema::expect_access(self.try_designer_name(), "CEntityIdentity::m_designerName")
     }
 
+    /// Reads `designer_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_designer_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::DESIGNER_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `designer_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_designer_name` to handle errors.
     #[track_caller]
     pub fn set_designer_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_designer_name(value), "CEntityIdentity::m_designerName");
     }
 
+    /// Writes `designer_name` with network notification, returning access errors to the caller.
     pub fn try_set_designer_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::DESIGNER_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEntityIdentity::m_flags`.
+    /// Accesses engine field `CEntityIdentity::m_flags` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_flags` to handle errors.
     #[track_caller]
     pub fn flags(&self) -> u32 {
         crate::schema::expect_access(self.try_flags(), "CEntityIdentity::m_flags")
     }
 
+    /// Reads `flags`, returning an error for an invalid object or incompatible schema.
     pub fn try_flags(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::FLAGS;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `flags` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_flags` to handle errors.
     #[track_caller]
     pub fn set_flags(&self, value: u32) {
         crate::schema::expect_access(self.try_set_flags(value), "CEntityIdentity::m_flags");
     }
 
+    /// Writes `flags` with network notification, returning access errors to the caller.
     pub fn try_set_flags(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEntityIdentity::m_worldGroupId`.
+    /// Accesses engine field `CEntityIdentity::m_worldGroupId` (`WorldGroupId_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_world_group_id` to handle errors.
     #[track_caller]
     pub fn world_group_id(&self) -> crate::schema::WorldGroupId {
         crate::schema::expect_access(self.try_world_group_id(), "CEntityIdentity::m_worldGroupId")
     }
 
+    /// Reads `world_group_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_world_group_id(&self) -> Result<crate::schema::WorldGroupId, crate::ApiError> {
         let field = &fields::WORLD_GROUP_ID;
         <crate::schema::WorldGroupId as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `world_group_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_world_group_id` to handle errors.
     #[track_caller]
     pub fn set_world_group_id(&self, value: crate::schema::WorldGroupId) {
         crate::schema::expect_access(self.try_set_world_group_id(value), "CEntityIdentity::m_worldGroupId");
     }
 
+    /// Writes `world_group_id` with network notification, returning access errors to the caller.
     pub fn try_set_world_group_id(&self, value: crate::schema::WorldGroupId) -> Result<(), crate::ApiError> {
         let field = &fields::WORLD_GROUP_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEntityIdentity::m_fDataObjectTypes`.
+    /// Accesses engine field `CEntityIdentity::m_fDataObjectTypes` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_data_object_types` to handle errors.
     #[track_caller]
     pub fn data_object_types(&self) -> u32 {
         crate::schema::expect_access(self.try_data_object_types(), "CEntityIdentity::m_fDataObjectTypes")
     }
 
+    /// Reads `data_object_types`, returning an error for an invalid object or incompatible schema.
     pub fn try_data_object_types(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::F_DATA_OBJECT_TYPES;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `data_object_types` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_data_object_types` to handle errors.
     #[track_caller]
     pub fn set_data_object_types(&self, value: u32) {
         crate::schema::expect_access(self.try_set_data_object_types(value), "CEntityIdentity::m_fDataObjectTypes");
     }
 
+    /// Writes `data_object_types` with network notification, returning access errors to the caller.
     pub fn try_set_data_object_types(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::F_DATA_OBJECT_TYPES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEntityIdentity::m_PathIndex`.
+    /// Accesses engine field `CEntityIdentity::m_PathIndex` (`ChangeAccessorFieldPathIndex_t`).
     pub fn path_index(&self) -> super::ChangeAccessorFieldPathIndex_t {
         let field = &fields::PATH_INDEX;
         super::ChangeAccessorFieldPathIndex_t::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CEntityIdentity::m_pAttributes`.
+    /// Accesses engine field `CEntityIdentity::m_pAttributes` (`CEntityAttributeTable*`).
     pub fn attributes(&self) -> super::CEntityAttributeTable {
         let field = &fields::P_ATTRIBUTES;
         super::CEntityAttributeTable::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CEntityIdentity::m_pPrev`.
+    /// Accesses engine field `CEntityIdentity::m_pPrev` (`CEntityIdentity*`).
     pub fn prev(&self) -> super::CEntityIdentity {
         let field = &fields::P_PREV;
         super::CEntityIdentity::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CEntityIdentity::m_pNext`.
+    /// Accesses engine field `CEntityIdentity::m_pNext` (`CEntityIdentity*`).
     pub fn next(&self) -> super::CEntityIdentity {
         let field = &fields::P_NEXT;
         super::CEntityIdentity::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CEntityIdentity::m_pPrevByClass`.
+    /// Accesses engine field `CEntityIdentity::m_pPrevByClass` (`CEntityIdentity*`).
     pub fn prev_by_class(&self) -> super::CEntityIdentity {
         let field = &fields::P_PREV_BY_CLASS;
         super::CEntityIdentity::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CEntityIdentity::m_pNextByClass`.
+    /// Accesses engine field `CEntityIdentity::m_pNextByClass` (`CEntityIdentity*`).
     pub fn next_by_class(&self) -> super::CEntityIdentity {
         let field = &fields::P_NEXT_BY_CLASS;
         super::CEntityIdentity::new(self.object().follow(field.class, field.field))

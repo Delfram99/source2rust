@@ -2,6 +2,33 @@
 use super::super::classes::CFuncBrush as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CFuncBrush`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseModelEntity`](crate::schema::wrappers::CBaseModelEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CFuncBrush)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iSolidity` | `BrushSolidities_e` | [`solidity()`](Self::solidity) → `enums::BrushSolidities_e` | [`set_solidity()`](Self::set_solidity) |
+/// | `m_iDisabled` | `int32` | [`disabled()`](Self::disabled) → `i32` | [`set_disabled()`](Self::set_disabled) |
+/// | `m_bSolidBsp` | `bool` | [`solid_bsp()`](Self::solid_bsp) → `bool` | [`set_solid_bsp()`](Self::set_solid_bsp) |
+/// | `m_iszExcludedClass` | `CUtlSymbolLarge` | [`excluded_class()`](Self::excluded_class) → `String` | [`set_excluded_class()`](Self::set_excluded_class) |
+/// | `m_bInvertExclusion` | `bool` | [`invert_exclusion()`](Self::invert_exclusion) → `bool` | [`set_invert_exclusion()`](Self::set_invert_exclusion) |
+/// | `m_bScriptedMovement` | `bool` | [`scripted_movement()`](Self::scripted_movement) → `bool` | [`set_scripted_movement()`](Self::set_scripted_movement) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CFuncBrush(pub(crate) super::CBaseModelEntity);
 
@@ -15,149 +42,196 @@ impl CFuncBrush {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CFuncBrush")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CFuncBrush::m_iSolidity`.
+    /// Accesses engine field `CFuncBrush::m_iSolidity` (`BrushSolidities_e`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_solidity` to handle errors.
     #[track_caller]
     pub fn solidity(&self) -> crate::schema::enums::BrushSolidities_e {
         crate::schema::expect_access(self.try_solidity(), "CFuncBrush::m_iSolidity")
     }
 
+    /// Reads `solidity`, returning an error for an invalid object or incompatible schema.
     pub fn try_solidity(&self) -> Result<crate::schema::enums::BrushSolidities_e, crate::ApiError> {
         let field = &fields::I_SOLIDITY;
         <crate::schema::enums::BrushSolidities_e as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `solidity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_solidity` to handle errors.
     #[track_caller]
     pub fn set_solidity(&self, value: crate::schema::enums::BrushSolidities_e) {
         crate::schema::expect_access(self.try_set_solidity(value), "CFuncBrush::m_iSolidity");
     }
 
+    /// Writes `solidity` with network notification, returning access errors to the caller.
     pub fn try_set_solidity(&self, value: crate::schema::enums::BrushSolidities_e) -> Result<(), crate::ApiError> {
         let field = &fields::I_SOLIDITY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncBrush::m_iDisabled`.
+    /// Accesses engine field `CFuncBrush::m_iDisabled` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disabled` to handle errors.
     #[track_caller]
     pub fn disabled(&self) -> i32 {
         crate::schema::expect_access(self.try_disabled(), "CFuncBrush::m_iDisabled")
     }
 
+    /// Reads `disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_disabled(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_DISABLED;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disabled` to handle errors.
     #[track_caller]
     pub fn set_disabled(&self, value: i32) {
         crate::schema::expect_access(self.try_set_disabled(value), "CFuncBrush::m_iDisabled");
     }
 
+    /// Writes `disabled` with network notification, returning access errors to the caller.
     pub fn try_set_disabled(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_DISABLED;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CFuncBrush::m_bSolidBsp`.
+    /// Accesses engine field `CFuncBrush::m_bSolidBsp` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_solid_bsp` to handle errors.
     #[track_caller]
     pub fn solid_bsp(&self) -> bool {
         crate::schema::expect_access(self.try_solid_bsp(), "CFuncBrush::m_bSolidBsp")
     }
 
+    /// Reads `solid_bsp`, returning an error for an invalid object or incompatible schema.
     pub fn try_solid_bsp(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SOLID_BSP;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `solid_bsp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_solid_bsp` to handle errors.
     #[track_caller]
     pub fn set_solid_bsp(&self, value: bool) {
         crate::schema::expect_access(self.try_set_solid_bsp(value), "CFuncBrush::m_bSolidBsp");
     }
 
+    /// Writes `solid_bsp` with network notification, returning access errors to the caller.
     pub fn try_set_solid_bsp(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SOLID_BSP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncBrush::m_iszExcludedClass`.
+    /// Accesses engine field `CFuncBrush::m_iszExcludedClass` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_excluded_class` to handle errors.
     #[track_caller]
     pub fn excluded_class(&self) -> String {
         crate::schema::expect_access(self.try_excluded_class(), "CFuncBrush::m_iszExcludedClass")
     }
 
+    /// Reads `excluded_class`, returning an error for an invalid object or incompatible schema.
     pub fn try_excluded_class(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_EXCLUDED_CLASS;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `excluded_class` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_excluded_class` to handle errors.
     #[track_caller]
     pub fn set_excluded_class(&self, value: &str) {
         crate::schema::expect_access(self.try_set_excluded_class(value), "CFuncBrush::m_iszExcludedClass");
     }
 
+    /// Writes `excluded_class` with network notification, returning access errors to the caller.
     pub fn try_set_excluded_class(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_EXCLUDED_CLASS;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncBrush::m_bInvertExclusion`.
+    /// Accesses engine field `CFuncBrush::m_bInvertExclusion` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_invert_exclusion` to handle errors.
     #[track_caller]
     pub fn invert_exclusion(&self) -> bool {
         crate::schema::expect_access(self.try_invert_exclusion(), "CFuncBrush::m_bInvertExclusion")
     }
 
+    /// Reads `invert_exclusion`, returning an error for an invalid object or incompatible schema.
     pub fn try_invert_exclusion(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_INVERT_EXCLUSION;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `invert_exclusion` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_invert_exclusion` to handle errors.
     #[track_caller]
     pub fn set_invert_exclusion(&self, value: bool) {
         crate::schema::expect_access(self.try_set_invert_exclusion(value), "CFuncBrush::m_bInvertExclusion");
     }
 
+    /// Writes `invert_exclusion` with network notification, returning access errors to the caller.
     pub fn try_set_invert_exclusion(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_INVERT_EXCLUSION;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncBrush::m_bScriptedMovement`.
+    /// Accesses engine field `CFuncBrush::m_bScriptedMovement` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_scripted_movement` to handle errors.
     #[track_caller]
     pub fn scripted_movement(&self) -> bool {
         crate::schema::expect_access(self.try_scripted_movement(), "CFuncBrush::m_bScriptedMovement")
     }
 
+    /// Reads `scripted_movement`, returning an error for an invalid object or incompatible schema.
     pub fn try_scripted_movement(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SCRIPTED_MOVEMENT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `scripted_movement` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_scripted_movement` to handle errors.
     #[track_caller]
     pub fn set_scripted_movement(&self, value: bool) {
         crate::schema::expect_access(self.try_set_scripted_movement(value), "CFuncBrush::m_bScriptedMovement");
     }
 
+    /// Writes `scripted_movement` with network notification, returning access errors to the caller.
     pub fn try_set_scripted_movement(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SCRIPTED_MOVEMENT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseModelEntity` base class.
     pub fn parent(&self) -> super::CBaseModelEntity {
         self.0.clone()
     }

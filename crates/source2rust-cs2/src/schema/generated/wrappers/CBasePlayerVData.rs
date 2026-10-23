@@ -2,6 +2,40 @@
 use super::super::classes::CBasePlayerVData as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CBasePlayerVData`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CEntitySubclassVDataBase`](crate::schema::wrappers::CEntitySubclassVDataBase). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CBasePlayerVData)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flHeadDamageMultiplier` | `CSkillFloat` | [`head_damage_multiplier()`](Self::head_damage_multiplier) → `wrappers::CSkillFloat` | Through the returned object |
+/// | `m_flChestDamageMultiplier` | `CSkillFloat` | [`chest_damage_multiplier()`](Self::chest_damage_multiplier) → `wrappers::CSkillFloat` | Through the returned object |
+/// | `m_flStomachDamageMultiplier` | `CSkillFloat` | [`stomach_damage_multiplier()`](Self::stomach_damage_multiplier) → `wrappers::CSkillFloat` | Through the returned object |
+/// | `m_flArmDamageMultiplier` | `CSkillFloat` | [`arm_damage_multiplier()`](Self::arm_damage_multiplier) → `wrappers::CSkillFloat` | Through the returned object |
+/// | `m_flLegDamageMultiplier` | `CSkillFloat` | [`leg_damage_multiplier()`](Self::leg_damage_multiplier) → `wrappers::CSkillFloat` | Through the returned object |
+/// | `m_flHoldBreathTime` | `float32` | [`hold_breath_time()`](Self::hold_breath_time) → `f32` | [`set_hold_breath_time()`](Self::set_hold_breath_time) |
+/// | `m_flDrowningDamageInterval` | `float32` | [`drowning_damage_interval()`](Self::drowning_damage_interval) → `f32` | [`set_drowning_damage_interval()`](Self::set_drowning_damage_interval) |
+/// | `m_nDrowningDamageInitial` | `int32` | [`drowning_damage_initial()`](Self::drowning_damage_initial) → `i32` | [`set_drowning_damage_initial()`](Self::set_drowning_damage_initial) |
+/// | `m_nDrowningDamageMax` | `int32` | [`drowning_damage_max()`](Self::drowning_damage_max) → `i32` | [`set_drowning_damage_max()`](Self::set_drowning_damage_max) |
+/// | `m_nWaterSpeed` | `int32` | [`water_speed()`](Self::water_speed) → `i32` | [`set_water_speed()`](Self::set_water_speed) |
+/// | `m_flUseRange` | `float32` | [`use_range()`](Self::use_range) → `f32` | [`set_use_range()`](Self::set_use_range) |
+/// | `m_flUseAngleTolerance` | `float32` | [`use_angle_tolerance()`](Self::use_angle_tolerance) → `f32` | [`set_use_angle_tolerance()`](Self::set_use_angle_tolerance) |
+/// | `m_flCrouchTime` | `float32` | [`crouch_time()`](Self::crouch_time) → `f32` | [`set_crouch_time()`](Self::set_crouch_time) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CBasePlayerVData(pub(crate) super::CEntitySubclassVDataBase);
 
@@ -15,216 +49,276 @@ impl CBasePlayerVData {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CBasePlayerVData")
     }
 
-    /// `CBasePlayerVData::m_flHeadDamageMultiplier`.
+    /// Accesses engine field `CBasePlayerVData::m_flHeadDamageMultiplier` (`CSkillFloat`).
     pub fn head_damage_multiplier(&self) -> super::CSkillFloat {
         let field = &fields::FL_HEAD_DAMAGE_MULTIPLIER;
         super::CSkillFloat::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerVData::m_flChestDamageMultiplier`.
+    /// Accesses engine field `CBasePlayerVData::m_flChestDamageMultiplier` (`CSkillFloat`).
     pub fn chest_damage_multiplier(&self) -> super::CSkillFloat {
         let field = &fields::FL_CHEST_DAMAGE_MULTIPLIER;
         super::CSkillFloat::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerVData::m_flStomachDamageMultiplier`.
+    /// Accesses engine field `CBasePlayerVData::m_flStomachDamageMultiplier` (`CSkillFloat`).
     pub fn stomach_damage_multiplier(&self) -> super::CSkillFloat {
         let field = &fields::FL_STOMACH_DAMAGE_MULTIPLIER;
         super::CSkillFloat::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerVData::m_flArmDamageMultiplier`.
+    /// Accesses engine field `CBasePlayerVData::m_flArmDamageMultiplier` (`CSkillFloat`).
     pub fn arm_damage_multiplier(&self) -> super::CSkillFloat {
         let field = &fields::FL_ARM_DAMAGE_MULTIPLIER;
         super::CSkillFloat::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerVData::m_flLegDamageMultiplier`.
+    /// Accesses engine field `CBasePlayerVData::m_flLegDamageMultiplier` (`CSkillFloat`).
     pub fn leg_damage_multiplier(&self) -> super::CSkillFloat {
         let field = &fields::FL_LEG_DAMAGE_MULTIPLIER;
         super::CSkillFloat::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerVData::m_flHoldBreathTime`.
+    /// Accesses engine field `CBasePlayerVData::m_flHoldBreathTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hold_breath_time` to handle errors.
     #[track_caller]
     pub fn hold_breath_time(&self) -> f32 {
         crate::schema::expect_access(self.try_hold_breath_time(), "CBasePlayerVData::m_flHoldBreathTime")
     }
 
+    /// Reads `hold_breath_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_hold_breath_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_HOLD_BREATH_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `hold_breath_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hold_breath_time` to handle errors.
     #[track_caller]
     pub fn set_hold_breath_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_hold_breath_time(value), "CBasePlayerVData::m_flHoldBreathTime");
     }
 
+    /// Writes `hold_breath_time` with network notification, returning access errors to the caller.
     pub fn try_set_hold_breath_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_HOLD_BREATH_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerVData::m_flDrowningDamageInterval`.
+    /// Accesses engine field `CBasePlayerVData::m_flDrowningDamageInterval` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_drowning_damage_interval` to handle errors.
     #[track_caller]
     pub fn drowning_damage_interval(&self) -> f32 {
         crate::schema::expect_access(self.try_drowning_damage_interval(), "CBasePlayerVData::m_flDrowningDamageInterval")
     }
 
+    /// Reads `drowning_damage_interval`, returning an error for an invalid object or incompatible schema.
     pub fn try_drowning_damage_interval(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DROWNING_DAMAGE_INTERVAL;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `drowning_damage_interval` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_drowning_damage_interval` to handle errors.
     #[track_caller]
     pub fn set_drowning_damage_interval(&self, value: f32) {
         crate::schema::expect_access(self.try_set_drowning_damage_interval(value), "CBasePlayerVData::m_flDrowningDamageInterval");
     }
 
+    /// Writes `drowning_damage_interval` with network notification, returning access errors to the caller.
     pub fn try_set_drowning_damage_interval(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DROWNING_DAMAGE_INTERVAL;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerVData::m_nDrowningDamageInitial`.
+    /// Accesses engine field `CBasePlayerVData::m_nDrowningDamageInitial` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_drowning_damage_initial` to handle errors.
     #[track_caller]
     pub fn drowning_damage_initial(&self) -> i32 {
         crate::schema::expect_access(self.try_drowning_damage_initial(), "CBasePlayerVData::m_nDrowningDamageInitial")
     }
 
+    /// Reads `drowning_damage_initial`, returning an error for an invalid object or incompatible schema.
     pub fn try_drowning_damage_initial(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DROWNING_DAMAGE_INITIAL;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `drowning_damage_initial` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_drowning_damage_initial` to handle errors.
     #[track_caller]
     pub fn set_drowning_damage_initial(&self, value: i32) {
         crate::schema::expect_access(self.try_set_drowning_damage_initial(value), "CBasePlayerVData::m_nDrowningDamageInitial");
     }
 
+    /// Writes `drowning_damage_initial` with network notification, returning access errors to the caller.
     pub fn try_set_drowning_damage_initial(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DROWNING_DAMAGE_INITIAL;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerVData::m_nDrowningDamageMax`.
+    /// Accesses engine field `CBasePlayerVData::m_nDrowningDamageMax` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_drowning_damage_max` to handle errors.
     #[track_caller]
     pub fn drowning_damage_max(&self) -> i32 {
         crate::schema::expect_access(self.try_drowning_damage_max(), "CBasePlayerVData::m_nDrowningDamageMax")
     }
 
+    /// Reads `drowning_damage_max`, returning an error for an invalid object or incompatible schema.
     pub fn try_drowning_damage_max(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DROWNING_DAMAGE_MAX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `drowning_damage_max` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_drowning_damage_max` to handle errors.
     #[track_caller]
     pub fn set_drowning_damage_max(&self, value: i32) {
         crate::schema::expect_access(self.try_set_drowning_damage_max(value), "CBasePlayerVData::m_nDrowningDamageMax");
     }
 
+    /// Writes `drowning_damage_max` with network notification, returning access errors to the caller.
     pub fn try_set_drowning_damage_max(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DROWNING_DAMAGE_MAX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerVData::m_nWaterSpeed`.
+    /// Accesses engine field `CBasePlayerVData::m_nWaterSpeed` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_water_speed` to handle errors.
     #[track_caller]
     pub fn water_speed(&self) -> i32 {
         crate::schema::expect_access(self.try_water_speed(), "CBasePlayerVData::m_nWaterSpeed")
     }
 
+    /// Reads `water_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_water_speed(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_WATER_SPEED;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `water_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_water_speed` to handle errors.
     #[track_caller]
     pub fn set_water_speed(&self, value: i32) {
         crate::schema::expect_access(self.try_set_water_speed(value), "CBasePlayerVData::m_nWaterSpeed");
     }
 
+    /// Writes `water_speed` with network notification, returning access errors to the caller.
     pub fn try_set_water_speed(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_WATER_SPEED;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerVData::m_flUseRange`.
+    /// Accesses engine field `CBasePlayerVData::m_flUseRange` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_use_range` to handle errors.
     #[track_caller]
     pub fn use_range(&self) -> f32 {
         crate::schema::expect_access(self.try_use_range(), "CBasePlayerVData::m_flUseRange")
     }
 
+    /// Reads `use_range`, returning an error for an invalid object or incompatible schema.
     pub fn try_use_range(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_USE_RANGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `use_range` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_use_range` to handle errors.
     #[track_caller]
     pub fn set_use_range(&self, value: f32) {
         crate::schema::expect_access(self.try_set_use_range(value), "CBasePlayerVData::m_flUseRange");
     }
 
+    /// Writes `use_range` with network notification, returning access errors to the caller.
     pub fn try_set_use_range(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_USE_RANGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerVData::m_flUseAngleTolerance`.
+    /// Accesses engine field `CBasePlayerVData::m_flUseAngleTolerance` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_use_angle_tolerance` to handle errors.
     #[track_caller]
     pub fn use_angle_tolerance(&self) -> f32 {
         crate::schema::expect_access(self.try_use_angle_tolerance(), "CBasePlayerVData::m_flUseAngleTolerance")
     }
 
+    /// Reads `use_angle_tolerance`, returning an error for an invalid object or incompatible schema.
     pub fn try_use_angle_tolerance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_USE_ANGLE_TOLERANCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `use_angle_tolerance` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_use_angle_tolerance` to handle errors.
     #[track_caller]
     pub fn set_use_angle_tolerance(&self, value: f32) {
         crate::schema::expect_access(self.try_set_use_angle_tolerance(value), "CBasePlayerVData::m_flUseAngleTolerance");
     }
 
+    /// Writes `use_angle_tolerance` with network notification, returning access errors to the caller.
     pub fn try_set_use_angle_tolerance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_USE_ANGLE_TOLERANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerVData::m_flCrouchTime`.
+    /// Accesses engine field `CBasePlayerVData::m_flCrouchTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_crouch_time` to handle errors.
     #[track_caller]
     pub fn crouch_time(&self) -> f32 {
         crate::schema::expect_access(self.try_crouch_time(), "CBasePlayerVData::m_flCrouchTime")
     }
 
+    /// Reads `crouch_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_crouch_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CROUCH_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `crouch_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_crouch_time` to handle errors.
     #[track_caller]
     pub fn set_crouch_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_crouch_time(value), "CBasePlayerVData::m_flCrouchTime");
     }
 
+    /// Writes `crouch_time` with network notification, returning access errors to the caller.
     pub fn try_set_crouch_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CROUCH_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CEntitySubclassVDataBase` base class.
     pub fn parent(&self) -> super::CEntitySubclassVDataBase {
         self.0.clone()
     }

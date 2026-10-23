@@ -2,6 +2,33 @@
 use super::super::classes::CPulseGraphInstance_ServerEntity as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPulseGraphInstance_ServerEntity`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBasePulseGraphInstance`](crate::schema::wrappers::CBasePulseGraphInstance). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPulseGraphInstance_ServerEntity)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hOwner` | `CHandle< CBaseEntity >` | [`owner()`](Self::owner) → `wrappers::CBaseEntity` | [`set_owner(i32)`](Self::set_owner) (full handle) |
+/// | `m_bActivated` | `bool` | [`activated()`](Self::activated) → `bool` | [`set_activated()`](Self::set_activated) |
+/// | `m_sNameFixupStaticPrefix` | `CUtlSymbolLarge` | [`s_name_fixup_static_prefix()`](Self::s_name_fixup_static_prefix) → `String` | [`set_s_name_fixup_static_prefix()`](Self::set_s_name_fixup_static_prefix) |
+/// | `m_sNameFixupParent` | `CUtlSymbolLarge` | [`s_name_fixup_parent()`](Self::s_name_fixup_parent) → `String` | [`set_s_name_fixup_parent()`](Self::set_s_name_fixup_parent) |
+/// | `m_sNameFixupLocal` | `CUtlSymbolLarge` | [`s_name_fixup_local()`](Self::s_name_fixup_local) → `String` | [`set_s_name_fixup_local()`](Self::set_s_name_fixup_local) |
+/// | `m_sProceduralWorldNameForRelays` | `CUtlSymbolLarge` | [`s_procedural_world_name_for_relays()`](Self::s_procedural_world_name_for_relays) → `String` | [`set_s_procedural_world_name_for_relays()`](Self::set_s_procedural_world_name_for_relays) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPulseGraphInstance_ServerEntity(pub(crate) super::CBasePulseGraphInstance);
 
@@ -15,139 +42,182 @@ impl CPulseGraphInstance_ServerEntity {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPulseGraphInstance_ServerEntity")
     }
 
-    /// `CPulseGraphInstance_ServerEntity::m_hOwner`.
+    /// Accesses engine field `CPulseGraphInstance_ServerEntity::m_hOwner` (`CHandle< CBaseEntity >`).
     pub fn owner(&self) -> super::CBaseEntity {
         let field = &fields::H_OWNER;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `owner` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_owner` to handle errors.
     #[track_caller]
     pub fn set_owner(&self, value: i32) {
         crate::schema::expect_access(self.try_set_owner(value), "CPulseGraphInstance_ServerEntity::m_hOwner");
     }
 
+    /// Writes `owner` with network notification, returning access errors to the caller.
     pub fn try_set_owner(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_OWNER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPulseGraphInstance_ServerEntity::m_bActivated`.
+    /// Accesses engine field `CPulseGraphInstance_ServerEntity::m_bActivated` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_activated` to handle errors.
     #[track_caller]
     pub fn activated(&self) -> bool {
         crate::schema::expect_access(self.try_activated(), "CPulseGraphInstance_ServerEntity::m_bActivated")
     }
 
+    /// Reads `activated`, returning an error for an invalid object or incompatible schema.
     pub fn try_activated(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ACTIVATED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `activated` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_activated` to handle errors.
     #[track_caller]
     pub fn set_activated(&self, value: bool) {
         crate::schema::expect_access(self.try_set_activated(value), "CPulseGraphInstance_ServerEntity::m_bActivated");
     }
 
+    /// Writes `activated` with network notification, returning access errors to the caller.
     pub fn try_set_activated(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ACTIVATED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPulseGraphInstance_ServerEntity::m_sNameFixupStaticPrefix`.
+    /// Accesses engine field `CPulseGraphInstance_ServerEntity::m_sNameFixupStaticPrefix` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_name_fixup_static_prefix` to handle errors.
     #[track_caller]
     pub fn s_name_fixup_static_prefix(&self) -> String {
         crate::schema::expect_access(self.try_s_name_fixup_static_prefix(), "CPulseGraphInstance_ServerEntity::m_sNameFixupStaticPrefix")
     }
 
+    /// Reads `s_name_fixup_static_prefix`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_name_fixup_static_prefix(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_NAME_FIXUP_STATIC_PREFIX;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_name_fixup_static_prefix` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_name_fixup_static_prefix` to handle errors.
     #[track_caller]
     pub fn set_s_name_fixup_static_prefix(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_name_fixup_static_prefix(value), "CPulseGraphInstance_ServerEntity::m_sNameFixupStaticPrefix");
     }
 
+    /// Writes `s_name_fixup_static_prefix` with network notification, returning access errors to the caller.
     pub fn try_set_s_name_fixup_static_prefix(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_NAME_FIXUP_STATIC_PREFIX;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPulseGraphInstance_ServerEntity::m_sNameFixupParent`.
+    /// Accesses engine field `CPulseGraphInstance_ServerEntity::m_sNameFixupParent` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_name_fixup_parent` to handle errors.
     #[track_caller]
     pub fn s_name_fixup_parent(&self) -> String {
         crate::schema::expect_access(self.try_s_name_fixup_parent(), "CPulseGraphInstance_ServerEntity::m_sNameFixupParent")
     }
 
+    /// Reads `s_name_fixup_parent`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_name_fixup_parent(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_NAME_FIXUP_PARENT;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_name_fixup_parent` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_name_fixup_parent` to handle errors.
     #[track_caller]
     pub fn set_s_name_fixup_parent(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_name_fixup_parent(value), "CPulseGraphInstance_ServerEntity::m_sNameFixupParent");
     }
 
+    /// Writes `s_name_fixup_parent` with network notification, returning access errors to the caller.
     pub fn try_set_s_name_fixup_parent(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_NAME_FIXUP_PARENT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPulseGraphInstance_ServerEntity::m_sNameFixupLocal`.
+    /// Accesses engine field `CPulseGraphInstance_ServerEntity::m_sNameFixupLocal` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_name_fixup_local` to handle errors.
     #[track_caller]
     pub fn s_name_fixup_local(&self) -> String {
         crate::schema::expect_access(self.try_s_name_fixup_local(), "CPulseGraphInstance_ServerEntity::m_sNameFixupLocal")
     }
 
+    /// Reads `s_name_fixup_local`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_name_fixup_local(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_NAME_FIXUP_LOCAL;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_name_fixup_local` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_name_fixup_local` to handle errors.
     #[track_caller]
     pub fn set_s_name_fixup_local(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_name_fixup_local(value), "CPulseGraphInstance_ServerEntity::m_sNameFixupLocal");
     }
 
+    /// Writes `s_name_fixup_local` with network notification, returning access errors to the caller.
     pub fn try_set_s_name_fixup_local(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_NAME_FIXUP_LOCAL;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPulseGraphInstance_ServerEntity::m_sProceduralWorldNameForRelays`.
+    /// Accesses engine field `CPulseGraphInstance_ServerEntity::m_sProceduralWorldNameForRelays` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_procedural_world_name_for_relays` to handle errors.
     #[track_caller]
     pub fn s_procedural_world_name_for_relays(&self) -> String {
         crate::schema::expect_access(self.try_s_procedural_world_name_for_relays(), "CPulseGraphInstance_ServerEntity::m_sProceduralWorldNameForRelays")
     }
 
+    /// Reads `s_procedural_world_name_for_relays`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_procedural_world_name_for_relays(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_PROCEDURAL_WORLD_NAME_FOR_RELAYS;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_procedural_world_name_for_relays` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_procedural_world_name_for_relays` to handle errors.
     #[track_caller]
     pub fn set_s_procedural_world_name_for_relays(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_procedural_world_name_for_relays(value), "CPulseGraphInstance_ServerEntity::m_sProceduralWorldNameForRelays");
     }
 
+    /// Writes `s_procedural_world_name_for_relays` with network notification, returning access errors to the caller.
     pub fn try_set_s_procedural_world_name_for_relays(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_PROCEDURAL_WORLD_NAME_FOR_RELAYS;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
+    /// Views the same checked path as its `CBasePulseGraphInstance` base class.
     pub fn parent(&self) -> super::CBasePulseGraphInstance {
         self.0.clone()
     }

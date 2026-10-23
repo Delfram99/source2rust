@@ -2,6 +2,24 @@
 use super::super::classes::CExampleSchemaVData_PolymorphicBase as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CExampleSchemaVData_PolymorphicBase`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CExampleSchemaVData_PolymorphicBase)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nBase` | `int32` | [`base()`](Self::base) → `i32` | [`set_base()`](Self::set_base) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CExampleSchemaVData_PolymorphicBase(pub(crate) SchemaObject);
 
@@ -15,34 +33,44 @@ impl CExampleSchemaVData_PolymorphicBase {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CExampleSchemaVData_PolymorphicBase")
     }
 
-    /// `CExampleSchemaVData_PolymorphicBase::m_nBase`.
+    /// Accesses engine field `CExampleSchemaVData_PolymorphicBase::m_nBase` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_base` to handle errors.
     #[track_caller]
     pub fn base(&self) -> i32 {
         crate::schema::expect_access(self.try_base(), "CExampleSchemaVData_PolymorphicBase::m_nBase")
     }
 
+    /// Reads `base`, returning an error for an invalid object or incompatible schema.
     pub fn try_base(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_BASE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `base` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_base` to handle errors.
     #[track_caller]
     pub fn set_base(&self, value: i32) {
         crate::schema::expect_access(self.try_set_base(value), "CExampleSchemaVData_PolymorphicBase::m_nBase");
     }
 
+    /// Writes `base` with network notification, returning access errors to the caller.
     pub fn try_set_base(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_BASE;
         self.object().set_int(field.class, field.field, value, true)

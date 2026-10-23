@@ -2,6 +2,31 @@
 use super::super::classes::CLogicBranch as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CLogicBranch`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CLogicBranch)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bInValue` | `bool` | [`in_value()`](Self::in_value) → `bool` | [`set_in_value()`](Self::set_in_value) |
+/// | `m_Listeners` | `CUtlVector< CHandle< CBaseEntity > >` | [`listeners()`](Self::listeners) → `SchemaVector<EntityHandle<wrappers::CBaseEntity>>` | Through supported collection operations |
+/// | `m_OnTrue` | `CEntityIOOutput` | [`on_true()`](Self::on_true) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnFalse` | `CEntityIOOutput` | [`on_false()`](Self::on_false) → `wrappers::CEntityIOOutput` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CLogicBranch(pub(crate) super::CLogicalEntity);
 
@@ -15,62 +40,74 @@ impl CLogicBranch {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CLogicBranch")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CLogicBranch::m_bInValue`.
+    /// Accesses engine field `CLogicBranch::m_bInValue` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_in_value` to handle errors.
     #[track_caller]
     pub fn in_value(&self) -> bool {
         crate::schema::expect_access(self.try_in_value(), "CLogicBranch::m_bInValue")
     }
 
+    /// Reads `in_value`, returning an error for an invalid object or incompatible schema.
     pub fn try_in_value(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IN_VALUE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `in_value` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_in_value` to handle errors.
     #[track_caller]
     pub fn set_in_value(&self, value: bool) {
         crate::schema::expect_access(self.try_set_in_value(value), "CLogicBranch::m_bInValue");
     }
 
+    /// Writes `in_value` with network notification, returning access errors to the caller.
     pub fn try_set_in_value(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IN_VALUE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CLogicBranch::m_Listeners`.
+    /// Accesses engine field `CLogicBranch::m_Listeners` (`CUtlVector< CHandle< CBaseEntity > >`).
     pub fn listeners(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>> {
         let field = &fields::LISTENERS;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicBranch::m_OnTrue`.
+    /// Accesses engine field `CLogicBranch::m_OnTrue` (`CEntityIOOutput`).
     pub fn on_true(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_TRUE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicBranch::m_OnFalse`.
+    /// Accesses engine field `CLogicBranch::m_OnFalse` (`CEntityIOOutput`).
     pub fn on_false(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_FALSE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

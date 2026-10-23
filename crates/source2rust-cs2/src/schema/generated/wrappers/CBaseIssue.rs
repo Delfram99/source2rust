@@ -2,6 +2,29 @@
 use super::super::classes::CBaseIssue as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CBaseIssue`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CBaseIssue)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_szTypeString` | `char[64]` | [`type_string()`](Self::type_string) → `String` | [`set_type_string()`](Self::set_type_string) |
+/// | `m_szDetailsString` | `char[260]` | [`details_string()`](Self::details_string) → `String` | [`set_details_string()`](Self::set_details_string) |
+/// | `m_iNumYesVotes` | `int32` | [`num_yes_votes()`](Self::num_yes_votes) → `i32` | [`set_num_yes_votes()`](Self::set_num_yes_votes) |
+/// | `m_iNumNoVotes` | `int32` | [`num_no_votes()`](Self::num_no_votes) → `i32` | [`set_num_no_votes()`](Self::set_num_no_votes) |
+/// | `m_iNumPotentialVotes` | `int32` | [`num_potential_votes()`](Self::num_potential_votes) → `i32` | [`set_num_potential_votes()`](Self::set_num_potential_votes) |
+/// | `m_pVoteController` | `CVoteController*` | [`vote_controller()`](Self::vote_controller) → `wrappers::CVoteController` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CBaseIssue(pub(crate) SchemaObject);
 
@@ -15,124 +38,162 @@ impl CBaseIssue {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CBaseIssue")
     }
 
-    /// `CBaseIssue::m_szTypeString`.
+    /// Accesses engine field `CBaseIssue::m_szTypeString` (`char[64]`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_type_string` to handle errors.
     #[track_caller]
     pub fn type_string(&self) -> String {
         crate::schema::expect_access(self.try_type_string(), "CBaseIssue::m_szTypeString")
     }
 
+    /// Reads `type_string`, returning an error for an invalid object or incompatible schema.
     pub fn try_type_string(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_TYPE_STRING;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `type_string` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_type_string` to handle errors.
     #[track_caller]
     pub fn set_type_string(&self, value: &str) {
         crate::schema::expect_access(self.try_set_type_string(value), "CBaseIssue::m_szTypeString");
     }
 
+    /// Writes `type_string` with network notification, returning access errors to the caller.
     pub fn try_set_type_string(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_TYPE_STRING;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBaseIssue::m_szDetailsString`.
+    /// Accesses engine field `CBaseIssue::m_szDetailsString` (`char[260]`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_details_string` to handle errors.
     #[track_caller]
     pub fn details_string(&self) -> String {
         crate::schema::expect_access(self.try_details_string(), "CBaseIssue::m_szDetailsString")
     }
 
+    /// Reads `details_string`, returning an error for an invalid object or incompatible schema.
     pub fn try_details_string(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_DETAILS_STRING;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `details_string` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_details_string` to handle errors.
     #[track_caller]
     pub fn set_details_string(&self, value: &str) {
         crate::schema::expect_access(self.try_set_details_string(value), "CBaseIssue::m_szDetailsString");
     }
 
+    /// Writes `details_string` with network notification, returning access errors to the caller.
     pub fn try_set_details_string(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_DETAILS_STRING;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBaseIssue::m_iNumYesVotes`.
+    /// Accesses engine field `CBaseIssue::m_iNumYesVotes` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_num_yes_votes` to handle errors.
     #[track_caller]
     pub fn num_yes_votes(&self) -> i32 {
         crate::schema::expect_access(self.try_num_yes_votes(), "CBaseIssue::m_iNumYesVotes")
     }
 
+    /// Reads `num_yes_votes`, returning an error for an invalid object or incompatible schema.
     pub fn try_num_yes_votes(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_NUM_YES_VOTES;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `num_yes_votes` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_num_yes_votes` to handle errors.
     #[track_caller]
     pub fn set_num_yes_votes(&self, value: i32) {
         crate::schema::expect_access(self.try_set_num_yes_votes(value), "CBaseIssue::m_iNumYesVotes");
     }
 
+    /// Writes `num_yes_votes` with network notification, returning access errors to the caller.
     pub fn try_set_num_yes_votes(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_NUM_YES_VOTES;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseIssue::m_iNumNoVotes`.
+    /// Accesses engine field `CBaseIssue::m_iNumNoVotes` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_num_no_votes` to handle errors.
     #[track_caller]
     pub fn num_no_votes(&self) -> i32 {
         crate::schema::expect_access(self.try_num_no_votes(), "CBaseIssue::m_iNumNoVotes")
     }
 
+    /// Reads `num_no_votes`, returning an error for an invalid object or incompatible schema.
     pub fn try_num_no_votes(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_NUM_NO_VOTES;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `num_no_votes` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_num_no_votes` to handle errors.
     #[track_caller]
     pub fn set_num_no_votes(&self, value: i32) {
         crate::schema::expect_access(self.try_set_num_no_votes(value), "CBaseIssue::m_iNumNoVotes");
     }
 
+    /// Writes `num_no_votes` with network notification, returning access errors to the caller.
     pub fn try_set_num_no_votes(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_NUM_NO_VOTES;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseIssue::m_iNumPotentialVotes`.
+    /// Accesses engine field `CBaseIssue::m_iNumPotentialVotes` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_num_potential_votes` to handle errors.
     #[track_caller]
     pub fn num_potential_votes(&self) -> i32 {
         crate::schema::expect_access(self.try_num_potential_votes(), "CBaseIssue::m_iNumPotentialVotes")
     }
 
+    /// Reads `num_potential_votes`, returning an error for an invalid object or incompatible schema.
     pub fn try_num_potential_votes(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_NUM_POTENTIAL_VOTES;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `num_potential_votes` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_num_potential_votes` to handle errors.
     #[track_caller]
     pub fn set_num_potential_votes(&self, value: i32) {
         crate::schema::expect_access(self.try_set_num_potential_votes(value), "CBaseIssue::m_iNumPotentialVotes");
     }
 
+    /// Writes `num_potential_votes` with network notification, returning access errors to the caller.
     pub fn try_set_num_potential_votes(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_NUM_POTENTIAL_VOTES;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseIssue::m_pVoteController`.
+    /// Accesses engine field `CBaseIssue::m_pVoteController` (`CVoteController*`).
     pub fn vote_controller(&self) -> super::CVoteController {
         let field = &fields::P_VOTE_CONTROLLER;
         super::CVoteController::new(self.object().follow(field.class, field.field))

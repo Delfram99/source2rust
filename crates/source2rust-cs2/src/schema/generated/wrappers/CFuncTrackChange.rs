@@ -2,6 +2,36 @@
 use super::super::classes::CFuncTrackChange as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CFuncTrackChange`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CFuncPlatRot`](crate::schema::wrappers::CFuncPlatRot). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CFuncTrackChange)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_trackTop` | `CHandle< CPathTrack >` | [`track_top()`](Self::track_top) → `wrappers::CPathTrack` | [`set_track_top(i32)`](Self::set_track_top) (full handle) |
+/// | `m_trackBottom` | `CHandle< CPathTrack >` | [`track_bottom()`](Self::track_bottom) → `wrappers::CPathTrack` | [`set_track_bottom(i32)`](Self::set_track_bottom) (full handle) |
+/// | `m_train` | `CHandle< CFuncTrackTrain >` | [`train()`](Self::train) → `wrappers::CFuncTrackTrain` | [`set_train(i32)`](Self::set_train) (full handle) |
+/// | `m_trackTopName` | `CUtlSymbolLarge` | [`track_top_name()`](Self::track_top_name) → `String` | [`set_track_top_name()`](Self::set_track_top_name) |
+/// | `m_trackBottomName` | `CUtlSymbolLarge` | [`track_bottom_name()`](Self::track_bottom_name) → `String` | [`set_track_bottom_name()`](Self::set_track_bottom_name) |
+/// | `m_trainName` | `CUtlSymbolLarge` | [`train_name()`](Self::train_name) → `String` | [`set_train_name()`](Self::set_train_name) |
+/// | `m_code` | `TRAIN_CODE` | [`code()`](Self::code) → `enums::TRAIN_CODE` | [`set_code()`](Self::set_code) |
+/// | `m_targetState` | `int32` | [`target_state()`](Self::target_state) → `i32` | [`set_target_state()`](Self::set_target_state) |
+/// | `m_use` | `int32` | [`use_()`](Self::use_) → `i32` | [`set_use_()`](Self::set_use_) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CFuncTrackChange(pub(crate) super::CFuncPlatRot);
 
@@ -15,197 +45,256 @@ impl CFuncTrackChange {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CFuncTrackChange")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CFuncTrackChange::m_trackTop`.
+    /// Accesses engine field `CFuncTrackChange::m_trackTop` (`CHandle< CPathTrack >`).
     pub fn track_top(&self) -> super::CPathTrack {
         let field = &fields::TRACK_TOP;
         super::CPathTrack::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `track_top` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_track_top` to handle errors.
     #[track_caller]
     pub fn set_track_top(&self, value: i32) {
         crate::schema::expect_access(self.try_set_track_top(value), "CFuncTrackChange::m_trackTop");
     }
 
+    /// Writes `track_top` with network notification, returning access errors to the caller.
     pub fn try_set_track_top(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::TRACK_TOP;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CFuncTrackChange::m_trackBottom`.
+    /// Accesses engine field `CFuncTrackChange::m_trackBottom` (`CHandle< CPathTrack >`).
     pub fn track_bottom(&self) -> super::CPathTrack {
         let field = &fields::TRACK_BOTTOM;
         super::CPathTrack::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `track_bottom` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_track_bottom` to handle errors.
     #[track_caller]
     pub fn set_track_bottom(&self, value: i32) {
         crate::schema::expect_access(self.try_set_track_bottom(value), "CFuncTrackChange::m_trackBottom");
     }
 
+    /// Writes `track_bottom` with network notification, returning access errors to the caller.
     pub fn try_set_track_bottom(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::TRACK_BOTTOM;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CFuncTrackChange::m_train`.
+    /// Accesses engine field `CFuncTrackChange::m_train` (`CHandle< CFuncTrackTrain >`).
     pub fn train(&self) -> super::CFuncTrackTrain {
         let field = &fields::TRAIN;
         super::CFuncTrackTrain::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `train` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_train` to handle errors.
     #[track_caller]
     pub fn set_train(&self, value: i32) {
         crate::schema::expect_access(self.try_set_train(value), "CFuncTrackChange::m_train");
     }
 
+    /// Writes `train` with network notification, returning access errors to the caller.
     pub fn try_set_train(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::TRAIN;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CFuncTrackChange::m_trackTopName`.
+    /// Accesses engine field `CFuncTrackChange::m_trackTopName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_track_top_name` to handle errors.
     #[track_caller]
     pub fn track_top_name(&self) -> String {
         crate::schema::expect_access(self.try_track_top_name(), "CFuncTrackChange::m_trackTopName")
     }
 
+    /// Reads `track_top_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_track_top_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::TRACK_TOP_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `track_top_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_track_top_name` to handle errors.
     #[track_caller]
     pub fn set_track_top_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_track_top_name(value), "CFuncTrackChange::m_trackTopName");
     }
 
+    /// Writes `track_top_name` with network notification, returning access errors to the caller.
     pub fn try_set_track_top_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::TRACK_TOP_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncTrackChange::m_trackBottomName`.
+    /// Accesses engine field `CFuncTrackChange::m_trackBottomName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_track_bottom_name` to handle errors.
     #[track_caller]
     pub fn track_bottom_name(&self) -> String {
         crate::schema::expect_access(self.try_track_bottom_name(), "CFuncTrackChange::m_trackBottomName")
     }
 
+    /// Reads `track_bottom_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_track_bottom_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::TRACK_BOTTOM_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `track_bottom_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_track_bottom_name` to handle errors.
     #[track_caller]
     pub fn set_track_bottom_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_track_bottom_name(value), "CFuncTrackChange::m_trackBottomName");
     }
 
+    /// Writes `track_bottom_name` with network notification, returning access errors to the caller.
     pub fn try_set_track_bottom_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::TRACK_BOTTOM_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncTrackChange::m_trainName`.
+    /// Accesses engine field `CFuncTrackChange::m_trainName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_train_name` to handle errors.
     #[track_caller]
     pub fn train_name(&self) -> String {
         crate::schema::expect_access(self.try_train_name(), "CFuncTrackChange::m_trainName")
     }
 
+    /// Reads `train_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_train_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::TRAIN_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `train_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_train_name` to handle errors.
     #[track_caller]
     pub fn set_train_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_train_name(value), "CFuncTrackChange::m_trainName");
     }
 
+    /// Writes `train_name` with network notification, returning access errors to the caller.
     pub fn try_set_train_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::TRAIN_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncTrackChange::m_code`.
+    /// Accesses engine field `CFuncTrackChange::m_code` (`TRAIN_CODE`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_code` to handle errors.
     #[track_caller]
     pub fn code(&self) -> crate::schema::enums::TRAIN_CODE {
         crate::schema::expect_access(self.try_code(), "CFuncTrackChange::m_code")
     }
 
+    /// Reads `code`, returning an error for an invalid object or incompatible schema.
     pub fn try_code(&self) -> Result<crate::schema::enums::TRAIN_CODE, crate::ApiError> {
         let field = &fields::CODE;
         <crate::schema::enums::TRAIN_CODE as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `code` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_code` to handle errors.
     #[track_caller]
     pub fn set_code(&self, value: crate::schema::enums::TRAIN_CODE) {
         crate::schema::expect_access(self.try_set_code(value), "CFuncTrackChange::m_code");
     }
 
+    /// Writes `code` with network notification, returning access errors to the caller.
     pub fn try_set_code(&self, value: crate::schema::enums::TRAIN_CODE) -> Result<(), crate::ApiError> {
         let field = &fields::CODE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncTrackChange::m_targetState`.
+    /// Accesses engine field `CFuncTrackChange::m_targetState` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_target_state` to handle errors.
     #[track_caller]
     pub fn target_state(&self) -> i32 {
         crate::schema::expect_access(self.try_target_state(), "CFuncTrackChange::m_targetState")
     }
 
+    /// Reads `target_state`, returning an error for an invalid object or incompatible schema.
     pub fn try_target_state(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::TARGET_STATE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `target_state` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target_state` to handle errors.
     #[track_caller]
     pub fn set_target_state(&self, value: i32) {
         crate::schema::expect_access(self.try_set_target_state(value), "CFuncTrackChange::m_targetState");
     }
 
+    /// Writes `target_state` with network notification, returning access errors to the caller.
     pub fn try_set_target_state(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::TARGET_STATE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CFuncTrackChange::m_use`.
+    /// Accesses engine field `CFuncTrackChange::m_use` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_use_` to handle errors.
     #[track_caller]
     pub fn use_(&self) -> i32 {
         crate::schema::expect_access(self.try_use_(), "CFuncTrackChange::m_use")
     }
 
+    /// Reads `use_`, returning an error for an invalid object or incompatible schema.
     pub fn try_use_(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::USE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `use_` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_use_` to handle errors.
     #[track_caller]
     pub fn set_use_(&self, value: i32) {
         crate::schema::expect_access(self.try_set_use_(value), "CFuncTrackChange::m_use");
     }
 
+    /// Writes `use_` with network notification, returning access errors to the caller.
     pub fn try_set_use_(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::USE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CFuncPlatRot` base class.
     pub fn parent(&self) -> super::CFuncPlatRot {
         self.0.clone()
     }

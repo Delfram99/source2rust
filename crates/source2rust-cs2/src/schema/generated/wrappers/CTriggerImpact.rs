@@ -2,6 +2,30 @@
 use super::super::classes::CTriggerImpact as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CTriggerImpact`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CTriggerMultiple`](crate::schema::wrappers::CTriggerMultiple). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CTriggerImpact)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flMagnitude` | `float32` | [`magnitude()`](Self::magnitude) → `f32` | [`set_magnitude()`](Self::set_magnitude) |
+/// | `m_flNoise` | `float32` | [`noise()`](Self::noise) → `f32` | [`set_noise()`](Self::set_noise) |
+/// | `m_flViewkick` | `float32` | [`viewkick()`](Self::viewkick) → `f32` | [`set_viewkick()`](Self::set_viewkick) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CTriggerImpact(pub(crate) super::CTriggerMultiple);
 
@@ -15,86 +39,112 @@ impl CTriggerImpact {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CTriggerImpact")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CTriggerImpact::m_flMagnitude`.
+    /// Accesses engine field `CTriggerImpact::m_flMagnitude` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_magnitude` to handle errors.
     #[track_caller]
     pub fn magnitude(&self) -> f32 {
         crate::schema::expect_access(self.try_magnitude(), "CTriggerImpact::m_flMagnitude")
     }
 
+    /// Reads `magnitude`, returning an error for an invalid object or incompatible schema.
     pub fn try_magnitude(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAGNITUDE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `magnitude` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_magnitude` to handle errors.
     #[track_caller]
     pub fn set_magnitude(&self, value: f32) {
         crate::schema::expect_access(self.try_set_magnitude(value), "CTriggerImpact::m_flMagnitude");
     }
 
+    /// Writes `magnitude` with network notification, returning access errors to the caller.
     pub fn try_set_magnitude(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAGNITUDE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerImpact::m_flNoise`.
+    /// Accesses engine field `CTriggerImpact::m_flNoise` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_noise` to handle errors.
     #[track_caller]
     pub fn noise(&self) -> f32 {
         crate::schema::expect_access(self.try_noise(), "CTriggerImpact::m_flNoise")
     }
 
+    /// Reads `noise`, returning an error for an invalid object or incompatible schema.
     pub fn try_noise(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NOISE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `noise` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_noise` to handle errors.
     #[track_caller]
     pub fn set_noise(&self, value: f32) {
         crate::schema::expect_access(self.try_set_noise(value), "CTriggerImpact::m_flNoise");
     }
 
+    /// Writes `noise` with network notification, returning access errors to the caller.
     pub fn try_set_noise(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NOISE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerImpact::m_flViewkick`.
+    /// Accesses engine field `CTriggerImpact::m_flViewkick` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_viewkick` to handle errors.
     #[track_caller]
     pub fn viewkick(&self) -> f32 {
         crate::schema::expect_access(self.try_viewkick(), "CTriggerImpact::m_flViewkick")
     }
 
+    /// Reads `viewkick`, returning an error for an invalid object or incompatible schema.
     pub fn try_viewkick(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_VIEWKICK;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `viewkick` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_viewkick` to handle errors.
     #[track_caller]
     pub fn set_viewkick(&self, value: f32) {
         crate::schema::expect_access(self.try_set_viewkick(value), "CTriggerImpact::m_flViewkick");
     }
 
+    /// Writes `viewkick` with network notification, returning access errors to the caller.
     pub fn try_set_viewkick(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_VIEWKICK;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CTriggerMultiple` base class.
     pub fn parent(&self) -> super::CTriggerMultiple {
         self.0.clone()
     }

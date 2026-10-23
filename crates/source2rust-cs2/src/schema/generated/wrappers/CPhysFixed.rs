@@ -2,6 +2,35 @@
 use super::super::classes::CPhysFixed as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPhysFixed`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPhysConstraint`](crate::schema::wrappers::CPhysConstraint). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPhysFixed)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flLinearFrequency` | `float32` | [`linear_frequency()`](Self::linear_frequency) → `f32` | [`set_linear_frequency()`](Self::set_linear_frequency) |
+/// | `m_flLinearDampingRatio` | `float32` | [`linear_damping_ratio()`](Self::linear_damping_ratio) → `f32` | [`set_linear_damping_ratio()`](Self::set_linear_damping_ratio) |
+/// | `m_flAngularFrequency` | `float32` | [`angular_frequency()`](Self::angular_frequency) → `f32` | [`set_angular_frequency()`](Self::set_angular_frequency) |
+/// | `m_flAngularDampingRatio` | `float32` | [`angular_damping_ratio()`](Self::angular_damping_ratio) → `f32` | [`set_angular_damping_ratio()`](Self::set_angular_damping_ratio) |
+/// | `m_bEnableLinearConstraint` | `bool` | [`enable_linear_constraint()`](Self::enable_linear_constraint) → `bool` | [`set_enable_linear_constraint()`](Self::set_enable_linear_constraint) |
+/// | `m_bEnableAngularConstraint` | `bool` | [`enable_angular_constraint()`](Self::enable_angular_constraint) → `bool` | [`set_enable_angular_constraint()`](Self::set_enable_angular_constraint) |
+/// | `m_sBoneName1` | `CUtlSymbolLarge` | [`s_bone_name1()`](Self::s_bone_name1) → `String` | [`set_s_bone_name1()`](Self::set_s_bone_name1) |
+/// | `m_sBoneName2` | `CUtlSymbolLarge` | [`s_bone_name2()`](Self::s_bone_name2) → `String` | [`set_s_bone_name2()`](Self::set_s_bone_name2) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPhysFixed(pub(crate) super::CPhysConstraint);
 
@@ -15,191 +44,252 @@ impl CPhysFixed {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPhysFixed")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPhysFixed::m_flLinearFrequency`.
+    /// Accesses engine field `CPhysFixed::m_flLinearFrequency` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_linear_frequency` to handle errors.
     #[track_caller]
     pub fn linear_frequency(&self) -> f32 {
         crate::schema::expect_access(self.try_linear_frequency(), "CPhysFixed::m_flLinearFrequency")
     }
 
+    /// Reads `linear_frequency`, returning an error for an invalid object or incompatible schema.
     pub fn try_linear_frequency(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LINEAR_FREQUENCY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `linear_frequency` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_linear_frequency` to handle errors.
     #[track_caller]
     pub fn set_linear_frequency(&self, value: f32) {
         crate::schema::expect_access(self.try_set_linear_frequency(value), "CPhysFixed::m_flLinearFrequency");
     }
 
+    /// Writes `linear_frequency` with network notification, returning access errors to the caller.
     pub fn try_set_linear_frequency(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LINEAR_FREQUENCY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysFixed::m_flLinearDampingRatio`.
+    /// Accesses engine field `CPhysFixed::m_flLinearDampingRatio` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_linear_damping_ratio` to handle errors.
     #[track_caller]
     pub fn linear_damping_ratio(&self) -> f32 {
         crate::schema::expect_access(self.try_linear_damping_ratio(), "CPhysFixed::m_flLinearDampingRatio")
     }
 
+    /// Reads `linear_damping_ratio`, returning an error for an invalid object or incompatible schema.
     pub fn try_linear_damping_ratio(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LINEAR_DAMPING_RATIO;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `linear_damping_ratio` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_linear_damping_ratio` to handle errors.
     #[track_caller]
     pub fn set_linear_damping_ratio(&self, value: f32) {
         crate::schema::expect_access(self.try_set_linear_damping_ratio(value), "CPhysFixed::m_flLinearDampingRatio");
     }
 
+    /// Writes `linear_damping_ratio` with network notification, returning access errors to the caller.
     pub fn try_set_linear_damping_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LINEAR_DAMPING_RATIO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysFixed::m_flAngularFrequency`.
+    /// Accesses engine field `CPhysFixed::m_flAngularFrequency` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_angular_frequency` to handle errors.
     #[track_caller]
     pub fn angular_frequency(&self) -> f32 {
         crate::schema::expect_access(self.try_angular_frequency(), "CPhysFixed::m_flAngularFrequency")
     }
 
+    /// Reads `angular_frequency`, returning an error for an invalid object or incompatible schema.
     pub fn try_angular_frequency(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ANGULAR_FREQUENCY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `angular_frequency` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_angular_frequency` to handle errors.
     #[track_caller]
     pub fn set_angular_frequency(&self, value: f32) {
         crate::schema::expect_access(self.try_set_angular_frequency(value), "CPhysFixed::m_flAngularFrequency");
     }
 
+    /// Writes `angular_frequency` with network notification, returning access errors to the caller.
     pub fn try_set_angular_frequency(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ANGULAR_FREQUENCY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysFixed::m_flAngularDampingRatio`.
+    /// Accesses engine field `CPhysFixed::m_flAngularDampingRatio` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_angular_damping_ratio` to handle errors.
     #[track_caller]
     pub fn angular_damping_ratio(&self) -> f32 {
         crate::schema::expect_access(self.try_angular_damping_ratio(), "CPhysFixed::m_flAngularDampingRatio")
     }
 
+    /// Reads `angular_damping_ratio`, returning an error for an invalid object or incompatible schema.
     pub fn try_angular_damping_ratio(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ANGULAR_DAMPING_RATIO;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `angular_damping_ratio` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_angular_damping_ratio` to handle errors.
     #[track_caller]
     pub fn set_angular_damping_ratio(&self, value: f32) {
         crate::schema::expect_access(self.try_set_angular_damping_ratio(value), "CPhysFixed::m_flAngularDampingRatio");
     }
 
+    /// Writes `angular_damping_ratio` with network notification, returning access errors to the caller.
     pub fn try_set_angular_damping_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ANGULAR_DAMPING_RATIO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysFixed::m_bEnableLinearConstraint`.
+    /// Accesses engine field `CPhysFixed::m_bEnableLinearConstraint` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enable_linear_constraint` to handle errors.
     #[track_caller]
     pub fn enable_linear_constraint(&self) -> bool {
         crate::schema::expect_access(self.try_enable_linear_constraint(), "CPhysFixed::m_bEnableLinearConstraint")
     }
 
+    /// Reads `enable_linear_constraint`, returning an error for an invalid object or incompatible schema.
     pub fn try_enable_linear_constraint(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLE_LINEAR_CONSTRAINT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enable_linear_constraint` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enable_linear_constraint` to handle errors.
     #[track_caller]
     pub fn set_enable_linear_constraint(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enable_linear_constraint(value), "CPhysFixed::m_bEnableLinearConstraint");
     }
 
+    /// Writes `enable_linear_constraint` with network notification, returning access errors to the caller.
     pub fn try_set_enable_linear_constraint(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLE_LINEAR_CONSTRAINT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysFixed::m_bEnableAngularConstraint`.
+    /// Accesses engine field `CPhysFixed::m_bEnableAngularConstraint` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enable_angular_constraint` to handle errors.
     #[track_caller]
     pub fn enable_angular_constraint(&self) -> bool {
         crate::schema::expect_access(self.try_enable_angular_constraint(), "CPhysFixed::m_bEnableAngularConstraint")
     }
 
+    /// Reads `enable_angular_constraint`, returning an error for an invalid object or incompatible schema.
     pub fn try_enable_angular_constraint(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLE_ANGULAR_CONSTRAINT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enable_angular_constraint` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enable_angular_constraint` to handle errors.
     #[track_caller]
     pub fn set_enable_angular_constraint(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enable_angular_constraint(value), "CPhysFixed::m_bEnableAngularConstraint");
     }
 
+    /// Writes `enable_angular_constraint` with network notification, returning access errors to the caller.
     pub fn try_set_enable_angular_constraint(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLE_ANGULAR_CONSTRAINT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysFixed::m_sBoneName1`.
+    /// Accesses engine field `CPhysFixed::m_sBoneName1` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_bone_name1` to handle errors.
     #[track_caller]
     pub fn s_bone_name1(&self) -> String {
         crate::schema::expect_access(self.try_s_bone_name1(), "CPhysFixed::m_sBoneName1")
     }
 
+    /// Reads `s_bone_name1`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_bone_name1(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_BONE_NAME1;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_bone_name1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_bone_name1` to handle errors.
     #[track_caller]
     pub fn set_s_bone_name1(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_bone_name1(value), "CPhysFixed::m_sBoneName1");
     }
 
+    /// Writes `s_bone_name1` with network notification, returning access errors to the caller.
     pub fn try_set_s_bone_name1(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_BONE_NAME1;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPhysFixed::m_sBoneName2`.
+    /// Accesses engine field `CPhysFixed::m_sBoneName2` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_bone_name2` to handle errors.
     #[track_caller]
     pub fn s_bone_name2(&self) -> String {
         crate::schema::expect_access(self.try_s_bone_name2(), "CPhysFixed::m_sBoneName2")
     }
 
+    /// Reads `s_bone_name2`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_bone_name2(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_BONE_NAME2;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_bone_name2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_bone_name2` to handle errors.
     #[track_caller]
     pub fn set_s_bone_name2(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_bone_name2(value), "CPhysFixed::m_sBoneName2");
     }
 
+    /// Writes `s_bone_name2` with network notification, returning access errors to the caller.
     pub fn try_set_s_bone_name2(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_BONE_NAME2;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
+    /// Views the same checked path as its `CPhysConstraint` base class.
     pub fn parent(&self) -> super::CPhysConstraint {
         self.0.clone()
     }

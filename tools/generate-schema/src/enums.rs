@@ -1,7 +1,7 @@
 use std::fmt::Write;
 
 use crate::Result;
-use crate::emit::identifier;
+use crate::emit::{enum_value, identifier};
 use crate::model::Enum;
 
 pub fn append(out: &mut String, name: &str, en: &Enum) -> Result<()> {
@@ -9,12 +9,35 @@ pub fn append(out: &mut String, name: &str, en: &Enum) -> Result<()> {
     let bits = en.size * 8;
     writeln!(
         out,
-        "\n#[repr(transparent)]\n#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]\npub struct {ident}(pub u{bits});"
+        "\n/// Engine enum `{name}`, preserving its {bits}-bit representation.\n///\n/// This is an open `u{bits}` newtype, not an exhaustive Rust `enum`.\n/// Unknown values and aliases are retained. Read raw bits with `.0`, or construct\n/// a value with `{ident}(bits)`. `Default` produces zero, which need not be a named value.\n/// See the [enum guide](crate::schema::enums) for imports, matching and bit flags.\n///\n/// # Named values\n///"
+    )?;
+    if en.items.is_empty() {
+        out.push_str("/// This schema revision declares no named values.\n");
+    } else {
+        writeln!(out, "/// | Constant | Raw bits (`u{bits}`) |\n/// | --- | --- |")?;
+        for item in &en.items {
+            writeln!(
+                out,
+                "/// | [`{}`](Self::{}) | `0x{:0width$X}` |",
+                item.name,
+                identifier(&item.name)?,
+                enum_value(item.value, en.size),
+                width = en.size as usize * 2
+            )?;
+        }
+    }
+    writeln!(
+        out,
+        "#[repr(transparent)]\n#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]\npub struct {ident}(\n    /// Raw engine bits, including values not named by this SDK revision.\n    pub u{bits}\n);"
     )?;
     writeln!(out, "\n#[allow(non_upper_case_globals)]\nimpl {ident} {{")?;
     for item in &en.items {
         let constant = identifier(&item.name)?;
-        writeln!(out, "    pub const {constant}: Self = Self({}i64 as u{bits});", item.value)?;
+        writeln!(
+            out,
+            "    /// Engine constant `{}` (value `{}`).\n    pub const {constant}: Self = Self({}i64 as u{bits});",
+            item.name, item.value, item.value
+        )?;
     }
     out.push_str("}\n");
     writeln!(

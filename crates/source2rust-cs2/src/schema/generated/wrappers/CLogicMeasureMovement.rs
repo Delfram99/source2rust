@@ -2,6 +2,36 @@
 use super::super::classes::CLogicMeasureMovement as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CLogicMeasureMovement`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CLogicMeasureMovement)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_strMeasureTarget` | `CUtlSymbolLarge` | [`measure_target()`](Self::measure_target) → `String` | [`set_measure_target()`](Self::set_measure_target) |
+/// | `m_strMeasureReference` | `CUtlSymbolLarge` | [`measure_reference()`](Self::measure_reference) → `String` | [`set_measure_reference()`](Self::set_measure_reference) |
+/// | `m_strTargetReference` | `CUtlSymbolLarge` | [`target_reference()`](Self::target_reference) → `String` | [`set_target_reference()`](Self::set_target_reference) |
+/// | `m_hMeasureTarget` | `CHandle< CBaseEntity >` | [`measure_target_2()`](Self::measure_target_2) → `wrappers::CBaseEntity` | [`set_measure_target_2(i32)`](Self::set_measure_target_2) (full handle) |
+/// | `m_hMeasureReference` | `CHandle< CBaseEntity >` | [`measure_reference_2()`](Self::measure_reference_2) → `wrappers::CBaseEntity` | [`set_measure_reference_2(i32)`](Self::set_measure_reference_2) (full handle) |
+/// | `m_hTarget` | `CHandle< CBaseEntity >` | [`target()`](Self::target) → `wrappers::CBaseEntity` | [`set_target(i32)`](Self::set_target) (full handle) |
+/// | `m_hTargetReference` | `CHandle< CBaseEntity >` | [`target_reference_2()`](Self::target_reference_2) → `wrappers::CBaseEntity` | [`set_target_reference_2(i32)`](Self::set_target_reference_2) (full handle) |
+/// | `m_flScale` | `float32` | [`scale()`](Self::scale) → `f32` | [`set_scale()`](Self::set_scale) |
+/// | `m_nMeasureType` | `int32` | [`measure_type()`](Self::measure_type) → `i32` | [`set_measure_type()`](Self::set_measure_type) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CLogicMeasureMovement(pub(crate) super::CLogicalEntity);
 
@@ -15,192 +45,248 @@ impl CLogicMeasureMovement {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CLogicMeasureMovement")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CLogicMeasureMovement::m_strMeasureTarget`.
+    /// Accesses engine field `CLogicMeasureMovement::m_strMeasureTarget` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_measure_target` to handle errors.
     #[track_caller]
     pub fn measure_target(&self) -> String {
         crate::schema::expect_access(self.try_measure_target(), "CLogicMeasureMovement::m_strMeasureTarget")
     }
 
+    /// Reads `measure_target`, returning an error for an invalid object or incompatible schema.
     pub fn try_measure_target(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_MEASURE_TARGET;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `measure_target` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_measure_target` to handle errors.
     #[track_caller]
     pub fn set_measure_target(&self, value: &str) {
         crate::schema::expect_access(self.try_set_measure_target(value), "CLogicMeasureMovement::m_strMeasureTarget");
     }
 
+    /// Writes `measure_target` with network notification, returning access errors to the caller.
     pub fn try_set_measure_target(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_MEASURE_TARGET;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CLogicMeasureMovement::m_strMeasureReference`.
+    /// Accesses engine field `CLogicMeasureMovement::m_strMeasureReference` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_measure_reference` to handle errors.
     #[track_caller]
     pub fn measure_reference(&self) -> String {
         crate::schema::expect_access(self.try_measure_reference(), "CLogicMeasureMovement::m_strMeasureReference")
     }
 
+    /// Reads `measure_reference`, returning an error for an invalid object or incompatible schema.
     pub fn try_measure_reference(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_MEASURE_REFERENCE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `measure_reference` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_measure_reference` to handle errors.
     #[track_caller]
     pub fn set_measure_reference(&self, value: &str) {
         crate::schema::expect_access(self.try_set_measure_reference(value), "CLogicMeasureMovement::m_strMeasureReference");
     }
 
+    /// Writes `measure_reference` with network notification, returning access errors to the caller.
     pub fn try_set_measure_reference(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_MEASURE_REFERENCE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CLogicMeasureMovement::m_strTargetReference`.
+    /// Accesses engine field `CLogicMeasureMovement::m_strTargetReference` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_target_reference` to handle errors.
     #[track_caller]
     pub fn target_reference(&self) -> String {
         crate::schema::expect_access(self.try_target_reference(), "CLogicMeasureMovement::m_strTargetReference")
     }
 
+    /// Reads `target_reference`, returning an error for an invalid object or incompatible schema.
     pub fn try_target_reference(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_TARGET_REFERENCE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `target_reference` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target_reference` to handle errors.
     #[track_caller]
     pub fn set_target_reference(&self, value: &str) {
         crate::schema::expect_access(self.try_set_target_reference(value), "CLogicMeasureMovement::m_strTargetReference");
     }
 
+    /// Writes `target_reference` with network notification, returning access errors to the caller.
     pub fn try_set_target_reference(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_TARGET_REFERENCE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CLogicMeasureMovement::m_hMeasureTarget`.
+    /// Accesses engine field `CLogicMeasureMovement::m_hMeasureTarget` (`CHandle< CBaseEntity >`).
     pub fn measure_target_2(&self) -> super::CBaseEntity {
         let field = &fields::H_MEASURE_TARGET;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `measure_target_2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_measure_target_2` to handle errors.
     #[track_caller]
     pub fn set_measure_target_2(&self, value: i32) {
         crate::schema::expect_access(self.try_set_measure_target_2(value), "CLogicMeasureMovement::m_hMeasureTarget");
     }
 
+    /// Writes `measure_target_2` with network notification, returning access errors to the caller.
     pub fn try_set_measure_target_2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_MEASURE_TARGET;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CLogicMeasureMovement::m_hMeasureReference`.
+    /// Accesses engine field `CLogicMeasureMovement::m_hMeasureReference` (`CHandle< CBaseEntity >`).
     pub fn measure_reference_2(&self) -> super::CBaseEntity {
         let field = &fields::H_MEASURE_REFERENCE;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `measure_reference_2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_measure_reference_2` to handle errors.
     #[track_caller]
     pub fn set_measure_reference_2(&self, value: i32) {
         crate::schema::expect_access(self.try_set_measure_reference_2(value), "CLogicMeasureMovement::m_hMeasureReference");
     }
 
+    /// Writes `measure_reference_2` with network notification, returning access errors to the caller.
     pub fn try_set_measure_reference_2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_MEASURE_REFERENCE;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CLogicMeasureMovement::m_hTarget`.
+    /// Accesses engine field `CLogicMeasureMovement::m_hTarget` (`CHandle< CBaseEntity >`).
     pub fn target(&self) -> super::CBaseEntity {
         let field = &fields::H_TARGET;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `target` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target` to handle errors.
     #[track_caller]
     pub fn set_target(&self, value: i32) {
         crate::schema::expect_access(self.try_set_target(value), "CLogicMeasureMovement::m_hTarget");
     }
 
+    /// Writes `target` with network notification, returning access errors to the caller.
     pub fn try_set_target(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TARGET;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CLogicMeasureMovement::m_hTargetReference`.
+    /// Accesses engine field `CLogicMeasureMovement::m_hTargetReference` (`CHandle< CBaseEntity >`).
     pub fn target_reference_2(&self) -> super::CBaseEntity {
         let field = &fields::H_TARGET_REFERENCE;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `target_reference_2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target_reference_2` to handle errors.
     #[track_caller]
     pub fn set_target_reference_2(&self, value: i32) {
         crate::schema::expect_access(self.try_set_target_reference_2(value), "CLogicMeasureMovement::m_hTargetReference");
     }
 
+    /// Writes `target_reference_2` with network notification, returning access errors to the caller.
     pub fn try_set_target_reference_2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TARGET_REFERENCE;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CLogicMeasureMovement::m_flScale`.
+    /// Accesses engine field `CLogicMeasureMovement::m_flScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_scale` to handle errors.
     #[track_caller]
     pub fn scale(&self) -> f32 {
         crate::schema::expect_access(self.try_scale(), "CLogicMeasureMovement::m_flScale")
     }
 
+    /// Reads `scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_scale` to handle errors.
     #[track_caller]
     pub fn set_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_scale(value), "CLogicMeasureMovement::m_flScale");
     }
 
+    /// Writes `scale` with network notification, returning access errors to the caller.
     pub fn try_set_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLogicMeasureMovement::m_nMeasureType`.
+    /// Accesses engine field `CLogicMeasureMovement::m_nMeasureType` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_measure_type` to handle errors.
     #[track_caller]
     pub fn measure_type(&self) -> i32 {
         crate::schema::expect_access(self.try_measure_type(), "CLogicMeasureMovement::m_nMeasureType")
     }
 
+    /// Reads `measure_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_measure_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MEASURE_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `measure_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_measure_type` to handle errors.
     #[track_caller]
     pub fn set_measure_type(&self, value: i32) {
         crate::schema::expect_access(self.try_set_measure_type(value), "CLogicMeasureMovement::m_nMeasureType");
     }
 
+    /// Writes `measure_type` with network notification, returning access errors to the caller.
     pub fn try_set_measure_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MEASURE_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

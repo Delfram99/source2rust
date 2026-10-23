@@ -19,6 +19,7 @@ pub fn register_all() -> Result<(), ApiError> {
     Ok(())
 }
 
+/// Explicit removal handle for an engine listener; dropping it leaves registration intact.
 #[derive(Clone, Copy)]
 pub struct ListenerHandle {
     id: i32,
@@ -26,6 +27,7 @@ pub struct ListenerHandle {
     _thread: PhantomData<Rc<()>>,
 }
 
+/// Callback-scoped engine resource manifest. Resources are added immediately.
 pub struct ResourceManifest<'a> {
     raw: &'a source2rust_abi::S2RResourceManifest,
     _thread: PhantomData<Rc<()>>,
@@ -38,6 +40,7 @@ impl<'a> ResourceManifest<'a> {
         Self { raw, _thread: PhantomData }
     }
 
+    /// Adds an engine-relative resource path to this manifest; does not distribute asset files.
     #[track_caller]
     pub fn add_resource(&self, resource: &str) {
         crate::expect_api(
@@ -51,6 +54,7 @@ impl<'a> ResourceManifest<'a> {
 }
 
 impl ListenerHandle {
+    /// Removes the listener and returns whether removal succeeded.
     #[track_caller]
     pub fn unregister(self) -> bool {
         crate::expect_api(unsafe { unregister_listener(self.id, self.callback) }, "listener.unregister")

@@ -2,6 +2,58 @@
 use super::super::classes::CSoundOpvarSetDomeEntity as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CSoundOpvarSetDomeEntity`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CSoundOpvarSetPointEntity`](crate::schema::wrappers::CSoundOpvarSetPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CSoundOpvarSetDomeEntity)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_arDirections` | `CUtlVector< Vector >` | [`ar_directions()`](Self::ar_directions) → `SchemaVector<Vector>` | Through supported collection operations |
+/// | `m_arOpenness` | `CUtlVector< float32 >` | [`ar_openness()`](Self::ar_openness) → `SchemaVector<f32>` | Through supported collection operations |
+/// | `m_arNeighbors` | `CUtlVector< int32 >` | [`ar_neighbors()`](Self::ar_neighbors) → `SchemaVector<i32>` | Through supported collection operations |
+/// | `m_nCurrentIndex` | `int32` | [`current_index()`](Self::current_index) → `i32` | [`set_current_index()`](Self::set_current_index) |
+/// | `m_arClusterParent` | `CUtlVector< int32 >` | [`ar_cluster_parent()`](Self::ar_cluster_parent) → `SchemaVector<i32>` | Through supported collection operations |
+/// | `m_arClusterSize` | `CUtlVector< int32 >` | [`ar_cluster_size()`](Self::ar_cluster_size) → `SchemaVector<i32>` | Through supported collection operations |
+/// | `m_arClusterWeight` | `CUtlVector< float32 >` | [`ar_cluster_weight()`](Self::ar_cluster_weight) → `SchemaVector<f32>` | Through supported collection operations |
+/// | `m_arClusterDirSum` | `CUtlVector< Vector >` | [`ar_cluster_dir_sum()`](Self::ar_cluster_dir_sum) → `SchemaVector<Vector>` | Through supported collection operations |
+/// | `m_nClusterIndex` | `int32` | [`cluster_index()`](Self::cluster_index) → `i32` | [`set_cluster_index()`](Self::set_cluster_index) |
+/// | `m_flClusteredOpenness` | `float32` | [`clustered_openness()`](Self::clustered_openness) → `f32` | [`set_clustered_openness()`](Self::set_clustered_openness) |
+/// | `m_vClusterDirection` | `Vector` | [`cluster_direction()`](Self::cluster_direction) → `Vector` | [`set_cluster_direction()`](Self::set_cluster_direction) |
+/// | `m_vSmoothedOpenDir` | `Vector` | [`smoothed_open_dir()`](Self::smoothed_open_dir) → `Vector` | [`set_smoothed_open_dir()`](Self::set_smoothed_open_dir) |
+/// | `m_nDirWarmupThinksRemaining` | `int32` | [`dir_warmup_thinks_remaining()`](Self::dir_warmup_thinks_remaining) → `i32` | [`set_dir_warmup_thinks_remaining()`](Self::set_dir_warmup_thinks_remaining) |
+/// | `m_vLastTraceOrigin` | `Vector` | [`last_trace_origin()`](Self::last_trace_origin) → `Vector` | [`set_last_trace_origin()`](Self::set_last_trace_origin) |
+/// | `m_bTraceOriginValid` | `bool` | [`trace_origin_valid()`](Self::trace_origin_valid) → `bool` | [`set_trace_origin_valid()`](Self::set_trace_origin_valid) |
+/// | `m_nCatchUpThinksRemaining` | `int32` | [`catch_up_thinks_remaining()`](Self::catch_up_thinks_remaining) → `i32` | [`set_catch_up_thinks_remaining()`](Self::set_catch_up_thinks_remaining) |
+/// | `m_bDiscontinuityPending` | `bool` | [`discontinuity_pending()`](Self::discontinuity_pending) → `bool` | [`set_discontinuity_pending()`](Self::set_discontinuity_pending) |
+/// | `m_flSmoothedOpenness` | `float32` | [`smoothed_openness()`](Self::smoothed_openness) → `f32` | [`set_smoothed_openness()`](Self::set_smoothed_openness) |
+/// | `m_flLastSmoothTime` | `float32` | [`last_smooth_time()`](Self::last_smooth_time) → `f32` | [`set_last_smooth_time()`](Self::set_last_smooth_time) |
+/// | `m_flSize` | `float32` | [`size()`](Self::size) → `f32` | [`set_size()`](Self::set_size) |
+/// | `m_nTotalDirections` | `int32` | [`total_directions()`](Self::total_directions) → `i32` | [`set_total_directions()`](Self::set_total_directions) |
+/// | `m_nTracesPerFrame` | `int32` | [`traces_per_frame()`](Self::traces_per_frame) → `i32` | [`set_traces_per_frame()`](Self::set_traces_per_frame) |
+/// | `m_bDomeMode` | `bool` | [`dome_mode()`](Self::dome_mode) → `bool` | [`set_dome_mode()`](Self::set_dome_mode) |
+/// | `m_bMultiWall` | `bool` | [`multi_wall()`](Self::multi_wall) → `bool` | [`set_multi_wall()`](Self::set_multi_wall) |
+/// | `m_flWallTransmission` | `float32` | [`wall_transmission()`](Self::wall_transmission) → `f32` | [`set_wall_transmission()`](Self::set_wall_transmission) |
+/// | `m_nClusterK` | `int32` | [`cluster_k()`](Self::cluster_k) → `i32` | [`set_cluster_k()`](Self::set_cluster_k) |
+/// | `m_flClusterP` | `float32` | [`cluster_p()`](Self::cluster_p) → `f32` | [`set_cluster_p()`](Self::set_cluster_p) |
+/// | `m_flClusterBlend` | `float32` | [`cluster_blend()`](Self::cluster_blend) → `f32` | [`set_cluster_blend()`](Self::set_cluster_blend) |
+/// | `m_flOpennessExponent` | `float32` | [`openness_exponent()`](Self::openness_exponent) → `f32` | [`set_openness_exponent()`](Self::set_openness_exponent) |
+/// | `m_flShoulderExponent` | `float32` | [`shoulder_exponent()`](Self::shoulder_exponent) → `f32` | [`set_shoulder_exponent()`](Self::set_shoulder_exponent) |
+/// | `m_flSmoothHalfLife` | `float32` | [`smooth_half_life()`](Self::smooth_half_life) → `f32` | [`set_smooth_half_life()`](Self::set_smooth_half_life) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CSoundOpvarSetDomeEntity(pub(crate) super::CSoundOpvarSetPointEntity);
 
@@ -15,569 +67,742 @@ impl CSoundOpvarSetDomeEntity {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CSoundOpvarSetDomeEntity")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CSoundOpvarSetDomeEntity::m_arDirections`.
+    /// Accesses engine field `CSoundOpvarSetDomeEntity::m_arDirections` (`CUtlVector< Vector >`).
     pub fn ar_directions(&self) -> crate::schema::SchemaVector<crate::schema::Vector> {
         let field = &fields::AR_DIRECTIONS;
         <crate::schema::SchemaVector<crate::schema::Vector>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetDomeEntity::m_arOpenness`.
+    /// Accesses engine field `CSoundOpvarSetDomeEntity::m_arOpenness` (`CUtlVector< float32 >`).
     pub fn ar_openness(&self) -> crate::schema::SchemaVector<f32> {
         let field = &fields::AR_OPENNESS;
         <crate::schema::SchemaVector<f32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetDomeEntity::m_arNeighbors`.
+    /// Accesses engine field `CSoundOpvarSetDomeEntity::m_arNeighbors` (`CUtlVector< int32 >`).
     pub fn ar_neighbors(&self) -> crate::schema::SchemaVector<i32> {
         let field = &fields::AR_NEIGHBORS;
         <crate::schema::SchemaVector<i32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetDomeEntity::m_nCurrentIndex`.
+    /// Accesses engine field `CSoundOpvarSetDomeEntity::m_nCurrentIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_current_index` to handle errors.
     #[track_caller]
     pub fn current_index(&self) -> i32 {
         crate::schema::expect_access(self.try_current_index(), "CSoundOpvarSetDomeEntity::m_nCurrentIndex")
     }
 
+    /// Reads `current_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_current_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_CURRENT_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `current_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_current_index` to handle errors.
     #[track_caller]
     pub fn set_current_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_current_index(value), "CSoundOpvarSetDomeEntity::m_nCurrentIndex");
     }
 
+    /// Writes `current_index` with network notification, returning access errors to the caller.
     pub fn try_set_current_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_CURRENT_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetDomeEntity::m_arClusterParent`.
+    /// Accesses engine field `CSoundOpvarSetDomeEntity::m_arClusterParent` (`CUtlVector< int32 >`).
     pub fn ar_cluster_parent(&self) -> crate::schema::SchemaVector<i32> {
         let field = &fields::AR_CLUSTER_PARENT;
         <crate::schema::SchemaVector<i32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetDomeEntity::m_arClusterSize`.
+    /// Accesses engine field `CSoundOpvarSetDomeEntity::m_arClusterSize` (`CUtlVector< int32 >`).
     pub fn ar_cluster_size(&self) -> crate::schema::SchemaVector<i32> {
         let field = &fields::AR_CLUSTER_SIZE;
         <crate::schema::SchemaVector<i32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetDomeEntity::m_arClusterWeight`.
+    /// Accesses engine field `CSoundOpvarSetDomeEntity::m_arClusterWeight` (`CUtlVector< float32 >`).
     pub fn ar_cluster_weight(&self) -> crate::schema::SchemaVector<f32> {
         let field = &fields::AR_CLUSTER_WEIGHT;
         <crate::schema::SchemaVector<f32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetDomeEntity::m_arClusterDirSum`.
+    /// Accesses engine field `CSoundOpvarSetDomeEntity::m_arClusterDirSum` (`CUtlVector< Vector >`).
     pub fn ar_cluster_dir_sum(&self) -> crate::schema::SchemaVector<crate::schema::Vector> {
         let field = &fields::AR_CLUSTER_DIR_SUM;
         <crate::schema::SchemaVector<crate::schema::Vector>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetDomeEntity::m_nClusterIndex`.
+    /// Accesses engine field `CSoundOpvarSetDomeEntity::m_nClusterIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cluster_index` to handle errors.
     #[track_caller]
     pub fn cluster_index(&self) -> i32 {
         crate::schema::expect_access(self.try_cluster_index(), "CSoundOpvarSetDomeEntity::m_nClusterIndex")
     }
 
+    /// Reads `cluster_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_cluster_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_CLUSTER_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `cluster_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cluster_index` to handle errors.
     #[track_caller]
     pub fn set_cluster_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_cluster_index(value), "CSoundOpvarSetDomeEntity::m_nClusterIndex");
     }
 
+    /// Writes `cluster_index` with network notification, returning access errors to the caller.
     pub fn try_set_cluster_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_CLUSTER_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetDomeEntity::m_flClusteredOpenness`.
+    /// Accesses engine field `CSoundOpvarSetDomeEntity::m_flClusteredOpenness` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_clustered_openness` to handle errors.
     #[track_caller]
     pub fn clustered_openness(&self) -> f32 {
         crate::schema::expect_access(self.try_clustered_openness(), "CSoundOpvarSetDomeEntity::m_flClusteredOpenness")
     }
 
+    /// Reads `clustered_openness`, returning an error for an invalid object or incompatible schema.
     pub fn try_clustered_openness(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CLUSTERED_OPENNESS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `clustered_openness` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_clustered_openness` to handle errors.
     #[track_caller]
     pub fn set_clustered_openness(&self, value: f32) {
         crate::schema::expect_access(self.try_set_clustered_openness(value), "CSoundOpvarSetDomeEntity::m_flClusteredOpenness");
     }
 
+    /// Writes `clustered_openness` with network notification, returning access errors to the caller.
     pub fn try_set_clustered_openness(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CLUSTERED_OPENNESS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetDomeEntity::m_vClusterDirection`.
+    /// Accesses engine field `CSoundOpvarSetDomeEntity::m_vClusterDirection` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cluster_direction` to handle errors.
     #[track_caller]
     pub fn cluster_direction(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_cluster_direction(), "CSoundOpvarSetDomeEntity::m_vClusterDirection")
     }
 
+    /// Reads `cluster_direction`, returning an error for an invalid object or incompatible schema.
     pub fn try_cluster_direction(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_CLUSTER_DIRECTION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `cluster_direction` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cluster_direction` to handle errors.
     #[track_caller]
     pub fn set_cluster_direction(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_cluster_direction(value), "CSoundOpvarSetDomeEntity::m_vClusterDirection");
     }
 
+    /// Writes `cluster_direction` with network notification, returning access errors to the caller.
     pub fn try_set_cluster_direction(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_CLUSTER_DIRECTION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetDomeEntity::m_vSmoothedOpenDir`.
+    /// Accesses engine field `CSoundOpvarSetDomeEntity::m_vSmoothedOpenDir` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_smoothed_open_dir` to handle errors.
     #[track_caller]
     pub fn smoothed_open_dir(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_smoothed_open_dir(), "CSoundOpvarSetDomeEntity::m_vSmoothedOpenDir")
     }
 
+    /// Reads `smoothed_open_dir`, returning an error for an invalid object or incompatible schema.
     pub fn try_smoothed_open_dir(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_SMOOTHED_OPEN_DIR;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `smoothed_open_dir` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_smoothed_open_dir` to handle errors.
     #[track_caller]
     pub fn set_smoothed_open_dir(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_smoothed_open_dir(value), "CSoundOpvarSetDomeEntity::m_vSmoothedOpenDir");
     }
 
+    /// Writes `smoothed_open_dir` with network notification, returning access errors to the caller.
     pub fn try_set_smoothed_open_dir(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_SMOOTHED_OPEN_DIR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetDomeEntity::m_nDirWarmupThinksRemaining`.
+    /// Accesses engine field `CSoundOpvarSetDomeEntity::m_nDirWarmupThinksRemaining` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dir_warmup_thinks_remaining` to handle errors.
     #[track_caller]
     pub fn dir_warmup_thinks_remaining(&self) -> i32 {
         crate::schema::expect_access(self.try_dir_warmup_thinks_remaining(), "CSoundOpvarSetDomeEntity::m_nDirWarmupThinksRemaining")
     }
 
+    /// Reads `dir_warmup_thinks_remaining`, returning an error for an invalid object or incompatible schema.
     pub fn try_dir_warmup_thinks_remaining(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DIR_WARMUP_THINKS_REMAINING;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `dir_warmup_thinks_remaining` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dir_warmup_thinks_remaining` to handle errors.
     #[track_caller]
     pub fn set_dir_warmup_thinks_remaining(&self, value: i32) {
         crate::schema::expect_access(self.try_set_dir_warmup_thinks_remaining(value), "CSoundOpvarSetDomeEntity::m_nDirWarmupThinksRemaining");
     }
 
+    /// Writes `dir_warmup_thinks_remaining` with network notification, returning access errors to the caller.
     pub fn try_set_dir_warmup_thinks_remaining(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DIR_WARMUP_THINKS_REMAINING;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetDomeEntity::m_vLastTraceOrigin`.
+    /// Accesses engine field `CSoundOpvarSetDomeEntity::m_vLastTraceOrigin` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_trace_origin` to handle errors.
     #[track_caller]
     pub fn last_trace_origin(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_last_trace_origin(), "CSoundOpvarSetDomeEntity::m_vLastTraceOrigin")
     }
 
+    /// Reads `last_trace_origin`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_trace_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_LAST_TRACE_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `last_trace_origin` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_trace_origin` to handle errors.
     #[track_caller]
     pub fn set_last_trace_origin(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_last_trace_origin(value), "CSoundOpvarSetDomeEntity::m_vLastTraceOrigin");
     }
 
+    /// Writes `last_trace_origin` with network notification, returning access errors to the caller.
     pub fn try_set_last_trace_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_LAST_TRACE_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetDomeEntity::m_bTraceOriginValid`.
+    /// Accesses engine field `CSoundOpvarSetDomeEntity::m_bTraceOriginValid` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_trace_origin_valid` to handle errors.
     #[track_caller]
     pub fn trace_origin_valid(&self) -> bool {
         crate::schema::expect_access(self.try_trace_origin_valid(), "CSoundOpvarSetDomeEntity::m_bTraceOriginValid")
     }
 
+    /// Reads `trace_origin_valid`, returning an error for an invalid object or incompatible schema.
     pub fn try_trace_origin_valid(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TRACE_ORIGIN_VALID;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `trace_origin_valid` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_trace_origin_valid` to handle errors.
     #[track_caller]
     pub fn set_trace_origin_valid(&self, value: bool) {
         crate::schema::expect_access(self.try_set_trace_origin_valid(value), "CSoundOpvarSetDomeEntity::m_bTraceOriginValid");
     }
 
+    /// Writes `trace_origin_valid` with network notification, returning access errors to the caller.
     pub fn try_set_trace_origin_valid(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TRACE_ORIGIN_VALID;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetDomeEntity::m_nCatchUpThinksRemaining`.
+    /// Accesses engine field `CSoundOpvarSetDomeEntity::m_nCatchUpThinksRemaining` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_catch_up_thinks_remaining` to handle errors.
     #[track_caller]
     pub fn catch_up_thinks_remaining(&self) -> i32 {
         crate::schema::expect_access(self.try_catch_up_thinks_remaining(), "CSoundOpvarSetDomeEntity::m_nCatchUpThinksRemaining")
     }
 
+    /// Reads `catch_up_thinks_remaining`, returning an error for an invalid object or incompatible schema.
     pub fn try_catch_up_thinks_remaining(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_CATCH_UP_THINKS_REMAINING;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `catch_up_thinks_remaining` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_catch_up_thinks_remaining` to handle errors.
     #[track_caller]
     pub fn set_catch_up_thinks_remaining(&self, value: i32) {
         crate::schema::expect_access(self.try_set_catch_up_thinks_remaining(value), "CSoundOpvarSetDomeEntity::m_nCatchUpThinksRemaining");
     }
 
+    /// Writes `catch_up_thinks_remaining` with network notification, returning access errors to the caller.
     pub fn try_set_catch_up_thinks_remaining(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_CATCH_UP_THINKS_REMAINING;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetDomeEntity::m_bDiscontinuityPending`.
+    /// Accesses engine field `CSoundOpvarSetDomeEntity::m_bDiscontinuityPending` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_discontinuity_pending` to handle errors.
     #[track_caller]
     pub fn discontinuity_pending(&self) -> bool {
         crate::schema::expect_access(self.try_discontinuity_pending(), "CSoundOpvarSetDomeEntity::m_bDiscontinuityPending")
     }
 
+    /// Reads `discontinuity_pending`, returning an error for an invalid object or incompatible schema.
     pub fn try_discontinuity_pending(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISCONTINUITY_PENDING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `discontinuity_pending` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_discontinuity_pending` to handle errors.
     #[track_caller]
     pub fn set_discontinuity_pending(&self, value: bool) {
         crate::schema::expect_access(self.try_set_discontinuity_pending(value), "CSoundOpvarSetDomeEntity::m_bDiscontinuityPending");
     }
 
+    /// Writes `discontinuity_pending` with network notification, returning access errors to the caller.
     pub fn try_set_discontinuity_pending(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISCONTINUITY_PENDING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetDomeEntity::m_flSmoothedOpenness`.
+    /// Accesses engine field `CSoundOpvarSetDomeEntity::m_flSmoothedOpenness` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_smoothed_openness` to handle errors.
     #[track_caller]
     pub fn smoothed_openness(&self) -> f32 {
         crate::schema::expect_access(self.try_smoothed_openness(), "CSoundOpvarSetDomeEntity::m_flSmoothedOpenness")
     }
 
+    /// Reads `smoothed_openness`, returning an error for an invalid object or incompatible schema.
     pub fn try_smoothed_openness(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SMOOTHED_OPENNESS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `smoothed_openness` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_smoothed_openness` to handle errors.
     #[track_caller]
     pub fn set_smoothed_openness(&self, value: f32) {
         crate::schema::expect_access(self.try_set_smoothed_openness(value), "CSoundOpvarSetDomeEntity::m_flSmoothedOpenness");
     }
 
+    /// Writes `smoothed_openness` with network notification, returning access errors to the caller.
     pub fn try_set_smoothed_openness(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SMOOTHED_OPENNESS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetDomeEntity::m_flLastSmoothTime`.
+    /// Accesses engine field `CSoundOpvarSetDomeEntity::m_flLastSmoothTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_smooth_time` to handle errors.
     #[track_caller]
     pub fn last_smooth_time(&self) -> f32 {
         crate::schema::expect_access(self.try_last_smooth_time(), "CSoundOpvarSetDomeEntity::m_flLastSmoothTime")
     }
 
+    /// Reads `last_smooth_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_smooth_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_SMOOTH_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_smooth_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_smooth_time` to handle errors.
     #[track_caller]
     pub fn set_last_smooth_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_smooth_time(value), "CSoundOpvarSetDomeEntity::m_flLastSmoothTime");
     }
 
+    /// Writes `last_smooth_time` with network notification, returning access errors to the caller.
     pub fn try_set_last_smooth_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_SMOOTH_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetDomeEntity::m_flSize`.
+    /// Accesses engine field `CSoundOpvarSetDomeEntity::m_flSize` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_size` to handle errors.
     #[track_caller]
     pub fn size(&self) -> f32 {
         crate::schema::expect_access(self.try_size(), "CSoundOpvarSetDomeEntity::m_flSize")
     }
 
+    /// Reads `size`, returning an error for an invalid object or incompatible schema.
     pub fn try_size(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SIZE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `size` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_size` to handle errors.
     #[track_caller]
     pub fn set_size(&self, value: f32) {
         crate::schema::expect_access(self.try_set_size(value), "CSoundOpvarSetDomeEntity::m_flSize");
     }
 
+    /// Writes `size` with network notification, returning access errors to the caller.
     pub fn try_set_size(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SIZE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetDomeEntity::m_nTotalDirections`.
+    /// Accesses engine field `CSoundOpvarSetDomeEntity::m_nTotalDirections` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_total_directions` to handle errors.
     #[track_caller]
     pub fn total_directions(&self) -> i32 {
         crate::schema::expect_access(self.try_total_directions(), "CSoundOpvarSetDomeEntity::m_nTotalDirections")
     }
 
+    /// Reads `total_directions`, returning an error for an invalid object or incompatible schema.
     pub fn try_total_directions(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TOTAL_DIRECTIONS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `total_directions` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_total_directions` to handle errors.
     #[track_caller]
     pub fn set_total_directions(&self, value: i32) {
         crate::schema::expect_access(self.try_set_total_directions(value), "CSoundOpvarSetDomeEntity::m_nTotalDirections");
     }
 
+    /// Writes `total_directions` with network notification, returning access errors to the caller.
     pub fn try_set_total_directions(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TOTAL_DIRECTIONS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetDomeEntity::m_nTracesPerFrame`.
+    /// Accesses engine field `CSoundOpvarSetDomeEntity::m_nTracesPerFrame` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_traces_per_frame` to handle errors.
     #[track_caller]
     pub fn traces_per_frame(&self) -> i32 {
         crate::schema::expect_access(self.try_traces_per_frame(), "CSoundOpvarSetDomeEntity::m_nTracesPerFrame")
     }
 
+    /// Reads `traces_per_frame`, returning an error for an invalid object or incompatible schema.
     pub fn try_traces_per_frame(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TRACES_PER_FRAME;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `traces_per_frame` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_traces_per_frame` to handle errors.
     #[track_caller]
     pub fn set_traces_per_frame(&self, value: i32) {
         crate::schema::expect_access(self.try_set_traces_per_frame(value), "CSoundOpvarSetDomeEntity::m_nTracesPerFrame");
     }
 
+    /// Writes `traces_per_frame` with network notification, returning access errors to the caller.
     pub fn try_set_traces_per_frame(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TRACES_PER_FRAME;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetDomeEntity::m_bDomeMode`.
+    /// Accesses engine field `CSoundOpvarSetDomeEntity::m_bDomeMode` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dome_mode` to handle errors.
     #[track_caller]
     pub fn dome_mode(&self) -> bool {
         crate::schema::expect_access(self.try_dome_mode(), "CSoundOpvarSetDomeEntity::m_bDomeMode")
     }
 
+    /// Reads `dome_mode`, returning an error for an invalid object or incompatible schema.
     pub fn try_dome_mode(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DOME_MODE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `dome_mode` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dome_mode` to handle errors.
     #[track_caller]
     pub fn set_dome_mode(&self, value: bool) {
         crate::schema::expect_access(self.try_set_dome_mode(value), "CSoundOpvarSetDomeEntity::m_bDomeMode");
     }
 
+    /// Writes `dome_mode` with network notification, returning access errors to the caller.
     pub fn try_set_dome_mode(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DOME_MODE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetDomeEntity::m_bMultiWall`.
+    /// Accesses engine field `CSoundOpvarSetDomeEntity::m_bMultiWall` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_multi_wall` to handle errors.
     #[track_caller]
     pub fn multi_wall(&self) -> bool {
         crate::schema::expect_access(self.try_multi_wall(), "CSoundOpvarSetDomeEntity::m_bMultiWall")
     }
 
+    /// Reads `multi_wall`, returning an error for an invalid object or incompatible schema.
     pub fn try_multi_wall(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_MULTI_WALL;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `multi_wall` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_multi_wall` to handle errors.
     #[track_caller]
     pub fn set_multi_wall(&self, value: bool) {
         crate::schema::expect_access(self.try_set_multi_wall(value), "CSoundOpvarSetDomeEntity::m_bMultiWall");
     }
 
+    /// Writes `multi_wall` with network notification, returning access errors to the caller.
     pub fn try_set_multi_wall(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_MULTI_WALL;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetDomeEntity::m_flWallTransmission`.
+    /// Accesses engine field `CSoundOpvarSetDomeEntity::m_flWallTransmission` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_wall_transmission` to handle errors.
     #[track_caller]
     pub fn wall_transmission(&self) -> f32 {
         crate::schema::expect_access(self.try_wall_transmission(), "CSoundOpvarSetDomeEntity::m_flWallTransmission")
     }
 
+    /// Reads `wall_transmission`, returning an error for an invalid object or incompatible schema.
     pub fn try_wall_transmission(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_WALL_TRANSMISSION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `wall_transmission` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_wall_transmission` to handle errors.
     #[track_caller]
     pub fn set_wall_transmission(&self, value: f32) {
         crate::schema::expect_access(self.try_set_wall_transmission(value), "CSoundOpvarSetDomeEntity::m_flWallTransmission");
     }
 
+    /// Writes `wall_transmission` with network notification, returning access errors to the caller.
     pub fn try_set_wall_transmission(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_WALL_TRANSMISSION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetDomeEntity::m_nClusterK`.
+    /// Accesses engine field `CSoundOpvarSetDomeEntity::m_nClusterK` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cluster_k` to handle errors.
     #[track_caller]
     pub fn cluster_k(&self) -> i32 {
         crate::schema::expect_access(self.try_cluster_k(), "CSoundOpvarSetDomeEntity::m_nClusterK")
     }
 
+    /// Reads `cluster_k`, returning an error for an invalid object or incompatible schema.
     pub fn try_cluster_k(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_CLUSTER_K;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `cluster_k` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cluster_k` to handle errors.
     #[track_caller]
     pub fn set_cluster_k(&self, value: i32) {
         crate::schema::expect_access(self.try_set_cluster_k(value), "CSoundOpvarSetDomeEntity::m_nClusterK");
     }
 
+    /// Writes `cluster_k` with network notification, returning access errors to the caller.
     pub fn try_set_cluster_k(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_CLUSTER_K;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetDomeEntity::m_flClusterP`.
+    /// Accesses engine field `CSoundOpvarSetDomeEntity::m_flClusterP` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cluster_p` to handle errors.
     #[track_caller]
     pub fn cluster_p(&self) -> f32 {
         crate::schema::expect_access(self.try_cluster_p(), "CSoundOpvarSetDomeEntity::m_flClusterP")
     }
 
+    /// Reads `cluster_p`, returning an error for an invalid object or incompatible schema.
     pub fn try_cluster_p(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CLUSTER_P;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `cluster_p` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cluster_p` to handle errors.
     #[track_caller]
     pub fn set_cluster_p(&self, value: f32) {
         crate::schema::expect_access(self.try_set_cluster_p(value), "CSoundOpvarSetDomeEntity::m_flClusterP");
     }
 
+    /// Writes `cluster_p` with network notification, returning access errors to the caller.
     pub fn try_set_cluster_p(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CLUSTER_P;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetDomeEntity::m_flClusterBlend`.
+    /// Accesses engine field `CSoundOpvarSetDomeEntity::m_flClusterBlend` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cluster_blend` to handle errors.
     #[track_caller]
     pub fn cluster_blend(&self) -> f32 {
         crate::schema::expect_access(self.try_cluster_blend(), "CSoundOpvarSetDomeEntity::m_flClusterBlend")
     }
 
+    /// Reads `cluster_blend`, returning an error for an invalid object or incompatible schema.
     pub fn try_cluster_blend(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CLUSTER_BLEND;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `cluster_blend` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cluster_blend` to handle errors.
     #[track_caller]
     pub fn set_cluster_blend(&self, value: f32) {
         crate::schema::expect_access(self.try_set_cluster_blend(value), "CSoundOpvarSetDomeEntity::m_flClusterBlend");
     }
 
+    /// Writes `cluster_blend` with network notification, returning access errors to the caller.
     pub fn try_set_cluster_blend(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CLUSTER_BLEND;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetDomeEntity::m_flOpennessExponent`.
+    /// Accesses engine field `CSoundOpvarSetDomeEntity::m_flOpennessExponent` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_openness_exponent` to handle errors.
     #[track_caller]
     pub fn openness_exponent(&self) -> f32 {
         crate::schema::expect_access(self.try_openness_exponent(), "CSoundOpvarSetDomeEntity::m_flOpennessExponent")
     }
 
+    /// Reads `openness_exponent`, returning an error for an invalid object or incompatible schema.
     pub fn try_openness_exponent(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OPENNESS_EXPONENT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `openness_exponent` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_openness_exponent` to handle errors.
     #[track_caller]
     pub fn set_openness_exponent(&self, value: f32) {
         crate::schema::expect_access(self.try_set_openness_exponent(value), "CSoundOpvarSetDomeEntity::m_flOpennessExponent");
     }
 
+    /// Writes `openness_exponent` with network notification, returning access errors to the caller.
     pub fn try_set_openness_exponent(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OPENNESS_EXPONENT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetDomeEntity::m_flShoulderExponent`.
+    /// Accesses engine field `CSoundOpvarSetDomeEntity::m_flShoulderExponent` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_shoulder_exponent` to handle errors.
     #[track_caller]
     pub fn shoulder_exponent(&self) -> f32 {
         crate::schema::expect_access(self.try_shoulder_exponent(), "CSoundOpvarSetDomeEntity::m_flShoulderExponent")
     }
 
+    /// Reads `shoulder_exponent`, returning an error for an invalid object or incompatible schema.
     pub fn try_shoulder_exponent(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SHOULDER_EXPONENT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `shoulder_exponent` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_shoulder_exponent` to handle errors.
     #[track_caller]
     pub fn set_shoulder_exponent(&self, value: f32) {
         crate::schema::expect_access(self.try_set_shoulder_exponent(value), "CSoundOpvarSetDomeEntity::m_flShoulderExponent");
     }
 
+    /// Writes `shoulder_exponent` with network notification, returning access errors to the caller.
     pub fn try_set_shoulder_exponent(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SHOULDER_EXPONENT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetDomeEntity::m_flSmoothHalfLife`.
+    /// Accesses engine field `CSoundOpvarSetDomeEntity::m_flSmoothHalfLife` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_smooth_half_life` to handle errors.
     #[track_caller]
     pub fn smooth_half_life(&self) -> f32 {
         crate::schema::expect_access(self.try_smooth_half_life(), "CSoundOpvarSetDomeEntity::m_flSmoothHalfLife")
     }
 
+    /// Reads `smooth_half_life`, returning an error for an invalid object or incompatible schema.
     pub fn try_smooth_half_life(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SMOOTH_HALF_LIFE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `smooth_half_life` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_smooth_half_life` to handle errors.
     #[track_caller]
     pub fn set_smooth_half_life(&self, value: f32) {
         crate::schema::expect_access(self.try_set_smooth_half_life(value), "CSoundOpvarSetDomeEntity::m_flSmoothHalfLife");
     }
 
+    /// Writes `smooth_half_life` with network notification, returning access errors to the caller.
     pub fn try_set_smooth_half_life(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SMOOTH_HALF_LIFE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CSoundOpvarSetPointEntity` base class.
     pub fn parent(&self) -> super::CSoundOpvarSetPointEntity {
         self.0.clone()
     }

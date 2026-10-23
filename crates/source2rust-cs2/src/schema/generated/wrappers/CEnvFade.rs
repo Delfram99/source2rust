@@ -2,6 +2,31 @@
 use super::super::classes::CEnvFade as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CEnvFade`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CEnvFade)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_fadeColor` | `Color` | [`fade_color()`](Self::fade_color) → `Color` | [`set_fade_color()`](Self::set_fade_color) |
+/// | `m_Duration` | `float32` | [`duration()`](Self::duration) → `f32` | [`set_duration()`](Self::set_duration) |
+/// | `m_HoldDuration` | `float32` | [`hold_duration()`](Self::hold_duration) → `f32` | [`set_hold_duration()`](Self::set_hold_duration) |
+/// | `m_OnBeginFade` | `CEntityIOOutput` | [`on_begin_fade()`](Self::on_begin_fade) → `wrappers::CEntityIOOutput` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CEnvFade(pub(crate) super::CLogicalEntity);
 
@@ -15,92 +40,118 @@ impl CEnvFade {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CEnvFade")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CEnvFade::m_fadeColor`.
+    /// Accesses engine field `CEnvFade::m_fadeColor` (`Color`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fade_color` to handle errors.
     #[track_caller]
     pub fn fade_color(&self) -> crate::schema::Color {
         crate::schema::expect_access(self.try_fade_color(), "CEnvFade::m_fadeColor")
     }
 
+    /// Reads `fade_color`, returning an error for an invalid object or incompatible schema.
     pub fn try_fade_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::FADE_COLOR;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `fade_color` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fade_color` to handle errors.
     #[track_caller]
     pub fn set_fade_color(&self, value: crate::schema::Color) {
         crate::schema::expect_access(self.try_set_fade_color(value), "CEnvFade::m_fadeColor");
     }
 
+    /// Writes `fade_color` with network notification, returning access errors to the caller.
     pub fn try_set_fade_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::FADE_COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvFade::m_Duration`.
+    /// Accesses engine field `CEnvFade::m_Duration` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_duration` to handle errors.
     #[track_caller]
     pub fn duration(&self) -> f32 {
         crate::schema::expect_access(self.try_duration(), "CEnvFade::m_Duration")
     }
 
+    /// Reads `duration`, returning an error for an invalid object or incompatible schema.
     pub fn try_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::DURATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `duration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_duration` to handle errors.
     #[track_caller]
     pub fn set_duration(&self, value: f32) {
         crate::schema::expect_access(self.try_set_duration(value), "CEnvFade::m_Duration");
     }
 
+    /// Writes `duration` with network notification, returning access errors to the caller.
     pub fn try_set_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvFade::m_HoldDuration`.
+    /// Accesses engine field `CEnvFade::m_HoldDuration` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hold_duration` to handle errors.
     #[track_caller]
     pub fn hold_duration(&self) -> f32 {
         crate::schema::expect_access(self.try_hold_duration(), "CEnvFade::m_HoldDuration")
     }
 
+    /// Reads `hold_duration`, returning an error for an invalid object or incompatible schema.
     pub fn try_hold_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::HOLD_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `hold_duration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hold_duration` to handle errors.
     #[track_caller]
     pub fn set_hold_duration(&self, value: f32) {
         crate::schema::expect_access(self.try_set_hold_duration(value), "CEnvFade::m_HoldDuration");
     }
 
+    /// Writes `hold_duration` with network notification, returning access errors to the caller.
     pub fn try_set_hold_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::HOLD_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvFade::m_OnBeginFade`.
+    /// Accesses engine field `CEnvFade::m_OnBeginFade` (`CEntityIOOutput`).
     pub fn on_begin_fade(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_BEGIN_FADE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

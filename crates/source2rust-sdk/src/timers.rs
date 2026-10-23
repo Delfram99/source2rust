@@ -3,6 +3,11 @@
 //!
 //! Without flags, a timer runs once and survives map changes. Use `REPEAT` to repeat
 //! and `STOP_ON_MAPCHANGE` to cancel when the map ends. Combine flags with `|`.
+//! Delays are finite, nonnegative seconds. Expiration is checked on game frames,
+//! so a delay is not an exact wall-clock deadline. [`crate::tasks::sleep`] uses
+//! Tokio's clock on a background task instead and cannot access the engine directly.
+//!
+//! # One-shot timers
 //!
 //! Run once, keeping the remaining delay if the map changes:
 //!
@@ -19,6 +24,8 @@
 //!
 //! add_timer!(5.0, || info!("Current map"), TimerFlags::STOP_ON_MAPCHANGE);
 //! ```
+//!
+//! # Repeating and cancellation
 //!
 //! Repeat on the current map, or keep repeating across map changes:
 //!
@@ -38,6 +45,8 @@
 //! persistent_timer.cancel();
 //! ```
 //!
+//! # Captured data
+//!
 //! Capture owned data with `move`. A zero delay runs on the next game frame:
 //!
 //! ```no_run
@@ -46,6 +55,12 @@
 //! let message = String::from("Next frame");
 //! add_timer!(0.0, move || info!("{message}"));
 //! ```
+//!
+//! Callbacks run on the game thread. When retaining player/entity identity, save a
+//! full handle and resolve it again inside the callback, rather than assuming a
+//! slot or raw pointer still denotes the same object. Timer handles do not own the
+//! registration: dropping one leaves the timer active. A callback panic is logged
+//! and stops that timer, including a repeating timer.
 
 use source2rust_abi::{TIMER_FLAG_REPEAT, TIMER_FLAG_STOP_ON_MAP_CHANGE};
 
@@ -55,6 +70,7 @@ pub use source2rust_host::timers::TimerHandle;
 pub use source2rust_macros::add_timer;
 
 bitflags::bitflags! {
+    /// Timer repetition and map-change lifetime options. Plugin unload always cancels timers.
     #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
     pub struct TimerFlags: u32 {
         /// Repeats until cancelled, stopped by a map change, or the plugin unloads.

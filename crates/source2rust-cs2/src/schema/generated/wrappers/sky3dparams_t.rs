@@ -2,6 +2,29 @@
 use super::super::classes::sky3dparams_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `sky3dparams_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::sky3dparams_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `scale` | `int16` | [`scale()`](Self::scale) → `i16` | [`set_scale()`](Self::set_scale) |
+/// | `origin` | `Vector` | [`origin()`](Self::origin) → `Vector` | [`set_origin()`](Self::set_origin) |
+/// | `bClip3DSkyBoxNearToWorldFar` | `bool` | [`clip3_d_sky_box_near_to_world_far()`](Self::clip3_d_sky_box_near_to_world_far) → `bool` | [`set_clip3_d_sky_box_near_to_world_far()`](Self::set_clip3_d_sky_box_near_to_world_far) |
+/// | `flClip3DSkyBoxNearToWorldFarOffset` | `float32` | [`clip3_d_sky_box_near_to_world_far_offset()`](Self::clip3_d_sky_box_near_to_world_far_offset) → `f32` | [`set_clip3_d_sky_box_near_to_world_far_offset()`](Self::set_clip3_d_sky_box_near_to_world_far_offset) |
+/// | `fog` | `fogparams_t` | [`fog()`](Self::fog) → `wrappers::fogparams_t` | Through the returned object |
+/// | `m_nWorldGroupID` | `WorldGroupId_t` | [`world_group_id()`](Self::world_group_id) → `WorldGroupId` | [`set_world_group_id()`](Self::set_world_group_id) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct sky3dparams_t(pub(crate) SchemaObject);
 
@@ -15,124 +38,162 @@ impl sky3dparams_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"sky3dparams_t")
     }
 
-    /// `sky3dparams_t::scale`.
+    /// Accesses engine field `sky3dparams_t::scale` (`int16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_scale` to handle errors.
     #[track_caller]
     pub fn scale(&self) -> i16 {
         crate::schema::expect_access(self.try_scale(), "sky3dparams_t::scale")
     }
 
+    /// Reads `scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_scale(&self) -> Result<i16, crate::ApiError> {
         let field = &fields::SCALE;
         <i16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_scale` to handle errors.
     #[track_caller]
     pub fn set_scale(&self, value: i16) {
         crate::schema::expect_access(self.try_set_scale(value), "sky3dparams_t::scale");
     }
 
+    /// Writes `scale` with network notification, returning access errors to the caller.
     pub fn try_set_scale(&self, value: i16) -> Result<(), crate::ApiError> {
         let field = &fields::SCALE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `sky3dparams_t::origin`.
+    /// Accesses engine field `sky3dparams_t::origin` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_origin` to handle errors.
     #[track_caller]
     pub fn origin(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_origin(), "sky3dparams_t::origin")
     }
 
+    /// Reads `origin`, returning an error for an invalid object or incompatible schema.
     pub fn try_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `origin` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_origin` to handle errors.
     #[track_caller]
     pub fn set_origin(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_origin(value), "sky3dparams_t::origin");
     }
 
+    /// Writes `origin` with network notification, returning access errors to the caller.
     pub fn try_set_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `sky3dparams_t::bClip3DSkyBoxNearToWorldFar`.
+    /// Accesses engine field `sky3dparams_t::bClip3DSkyBoxNearToWorldFar` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_clip3_d_sky_box_near_to_world_far` to handle errors.
     #[track_caller]
     pub fn clip3_d_sky_box_near_to_world_far(&self) -> bool {
         crate::schema::expect_access(self.try_clip3_d_sky_box_near_to_world_far(), "sky3dparams_t::bClip3DSkyBoxNearToWorldFar")
     }
 
+    /// Reads `clip3_d_sky_box_near_to_world_far`, returning an error for an invalid object or incompatible schema.
     pub fn try_clip3_d_sky_box_near_to_world_far(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CLIP3_D_SKY_BOX_NEAR_TO_WORLD_FAR;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `clip3_d_sky_box_near_to_world_far` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_clip3_d_sky_box_near_to_world_far` to handle errors.
     #[track_caller]
     pub fn set_clip3_d_sky_box_near_to_world_far(&self, value: bool) {
         crate::schema::expect_access(self.try_set_clip3_d_sky_box_near_to_world_far(value), "sky3dparams_t::bClip3DSkyBoxNearToWorldFar");
     }
 
+    /// Writes `clip3_d_sky_box_near_to_world_far` with network notification, returning access errors to the caller.
     pub fn try_set_clip3_d_sky_box_near_to_world_far(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CLIP3_D_SKY_BOX_NEAR_TO_WORLD_FAR;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `sky3dparams_t::flClip3DSkyBoxNearToWorldFarOffset`.
+    /// Accesses engine field `sky3dparams_t::flClip3DSkyBoxNearToWorldFarOffset` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_clip3_d_sky_box_near_to_world_far_offset` to handle errors.
     #[track_caller]
     pub fn clip3_d_sky_box_near_to_world_far_offset(&self) -> f32 {
         crate::schema::expect_access(self.try_clip3_d_sky_box_near_to_world_far_offset(), "sky3dparams_t::flClip3DSkyBoxNearToWorldFarOffset")
     }
 
+    /// Reads `clip3_d_sky_box_near_to_world_far_offset`, returning an error for an invalid object or incompatible schema.
     pub fn try_clip3_d_sky_box_near_to_world_far_offset(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CLIP3_D_SKY_BOX_NEAR_TO_WORLD_FAR_OFFSET;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `clip3_d_sky_box_near_to_world_far_offset` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_clip3_d_sky_box_near_to_world_far_offset` to handle errors.
     #[track_caller]
     pub fn set_clip3_d_sky_box_near_to_world_far_offset(&self, value: f32) {
         crate::schema::expect_access(self.try_set_clip3_d_sky_box_near_to_world_far_offset(value), "sky3dparams_t::flClip3DSkyBoxNearToWorldFarOffset");
     }
 
+    /// Writes `clip3_d_sky_box_near_to_world_far_offset` with network notification, returning access errors to the caller.
     pub fn try_set_clip3_d_sky_box_near_to_world_far_offset(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CLIP3_D_SKY_BOX_NEAR_TO_WORLD_FAR_OFFSET;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `sky3dparams_t::fog`.
+    /// Accesses engine field `sky3dparams_t::fog` (`fogparams_t`).
     pub fn fog(&self) -> super::fogparams_t {
         let field = &fields::FOG;
         super::fogparams_t::new(self.object().follow(field.class, field.field))
     }
 
-    /// `sky3dparams_t::m_nWorldGroupID`.
+    /// Accesses engine field `sky3dparams_t::m_nWorldGroupID` (`WorldGroupId_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_world_group_id` to handle errors.
     #[track_caller]
     pub fn world_group_id(&self) -> crate::schema::WorldGroupId {
         crate::schema::expect_access(self.try_world_group_id(), "sky3dparams_t::m_nWorldGroupID")
     }
 
+    /// Reads `world_group_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_world_group_id(&self) -> Result<crate::schema::WorldGroupId, crate::ApiError> {
         let field = &fields::N_WORLD_GROUP_ID;
         <crate::schema::WorldGroupId as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `world_group_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_world_group_id` to handle errors.
     #[track_caller]
     pub fn set_world_group_id(&self, value: crate::schema::WorldGroupId) {
         crate::schema::expect_access(self.try_set_world_group_id(value), "sky3dparams_t::m_nWorldGroupID");
     }
 
+    /// Writes `world_group_id` with network notification, returning access errors to the caller.
     pub fn try_set_world_group_id(&self, value: crate::schema::WorldGroupId) -> Result<(), crate::ApiError> {
         let field = &fields::N_WORLD_GROUP_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))

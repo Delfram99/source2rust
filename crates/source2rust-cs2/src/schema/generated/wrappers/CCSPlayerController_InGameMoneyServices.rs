@@ -2,6 +2,33 @@
 use super::super::classes::CCSPlayerController_InGameMoneyServices as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSPlayerController_InGameMoneyServices`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPlayerControllerComponent`](crate::schema::wrappers::CPlayerControllerComponent). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSPlayerController_InGameMoneyServices)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bReceivesMoneyNextRound` | `bool` | [`receives_money_next_round()`](Self::receives_money_next_round) → `bool` | [`set_receives_money_next_round()`](Self::set_receives_money_next_round) |
+/// | `m_iMoneyEarnedForNextRound` | `int32` | [`money_earned_for_next_round()`](Self::money_earned_for_next_round) → `i32` | [`set_money_earned_for_next_round()`](Self::set_money_earned_for_next_round) |
+/// | `m_iAccount` | `int32` | [`account()`](Self::account) → `i32` | [`set_account()`](Self::set_account) |
+/// | `m_iStartAccount` | `int32` | [`start_account()`](Self::start_account) → `i32` | [`set_start_account()`](Self::set_start_account) |
+/// | `m_iTotalCashSpent` | `int32` | [`total_cash_spent()`](Self::total_cash_spent) → `i32` | [`set_total_cash_spent()`](Self::set_total_cash_spent) |
+/// | `m_iCashSpentThisRound` | `int32` | [`cash_spent_this_round()`](Self::cash_spent_this_round) → `i32` | [`set_cash_spent_this_round()`](Self::set_cash_spent_this_round) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSPlayerController_InGameMoneyServices(pub(crate) super::CPlayerControllerComponent);
 
@@ -15,144 +42,190 @@ impl CCSPlayerController_InGameMoneyServices {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSPlayerController_InGameMoneyServices")
     }
 
-    /// `CCSPlayerController_InGameMoneyServices::m_bReceivesMoneyNextRound`.
+    /// Accesses engine field `CCSPlayerController_InGameMoneyServices::m_bReceivesMoneyNextRound` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_receives_money_next_round` to handle errors.
     #[track_caller]
     pub fn receives_money_next_round(&self) -> bool {
         crate::schema::expect_access(self.try_receives_money_next_round(), "CCSPlayerController_InGameMoneyServices::m_bReceivesMoneyNextRound")
     }
 
+    /// Reads `receives_money_next_round`, returning an error for an invalid object or incompatible schema.
     pub fn try_receives_money_next_round(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RECEIVES_MONEY_NEXT_ROUND;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `receives_money_next_round` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_receives_money_next_round` to handle errors.
     #[track_caller]
     pub fn set_receives_money_next_round(&self, value: bool) {
         crate::schema::expect_access(self.try_set_receives_money_next_round(value), "CCSPlayerController_InGameMoneyServices::m_bReceivesMoneyNextRound");
     }
 
+    /// Writes `receives_money_next_round` with network notification, returning access errors to the caller.
     pub fn try_set_receives_money_next_round(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RECEIVES_MONEY_NEXT_ROUND;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerController_InGameMoneyServices::m_iMoneyEarnedForNextRound`.
+    /// Accesses engine field `CCSPlayerController_InGameMoneyServices::m_iMoneyEarnedForNextRound` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_money_earned_for_next_round` to handle errors.
     #[track_caller]
     pub fn money_earned_for_next_round(&self) -> i32 {
         crate::schema::expect_access(self.try_money_earned_for_next_round(), "CCSPlayerController_InGameMoneyServices::m_iMoneyEarnedForNextRound")
     }
 
+    /// Reads `money_earned_for_next_round`, returning an error for an invalid object or incompatible schema.
     pub fn try_money_earned_for_next_round(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_MONEY_EARNED_FOR_NEXT_ROUND;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `money_earned_for_next_round` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_money_earned_for_next_round` to handle errors.
     #[track_caller]
     pub fn set_money_earned_for_next_round(&self, value: i32) {
         crate::schema::expect_access(self.try_set_money_earned_for_next_round(value), "CCSPlayerController_InGameMoneyServices::m_iMoneyEarnedForNextRound");
     }
 
+    /// Writes `money_earned_for_next_round` with network notification, returning access errors to the caller.
     pub fn try_set_money_earned_for_next_round(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_MONEY_EARNED_FOR_NEXT_ROUND;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerController_InGameMoneyServices::m_iAccount`.
+    /// Accesses engine field `CCSPlayerController_InGameMoneyServices::m_iAccount` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_account` to handle errors.
     #[track_caller]
     pub fn account(&self) -> i32 {
         crate::schema::expect_access(self.try_account(), "CCSPlayerController_InGameMoneyServices::m_iAccount")
     }
 
+    /// Reads `account`, returning an error for an invalid object or incompatible schema.
     pub fn try_account(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_ACCOUNT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `account` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_account` to handle errors.
     #[track_caller]
     pub fn set_account(&self, value: i32) {
         crate::schema::expect_access(self.try_set_account(value), "CCSPlayerController_InGameMoneyServices::m_iAccount");
     }
 
+    /// Writes `account` with network notification, returning access errors to the caller.
     pub fn try_set_account(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ACCOUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerController_InGameMoneyServices::m_iStartAccount`.
+    /// Accesses engine field `CCSPlayerController_InGameMoneyServices::m_iStartAccount` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_account` to handle errors.
     #[track_caller]
     pub fn start_account(&self) -> i32 {
         crate::schema::expect_access(self.try_start_account(), "CCSPlayerController_InGameMoneyServices::m_iStartAccount")
     }
 
+    /// Reads `start_account`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_account(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_START_ACCOUNT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `start_account` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_account` to handle errors.
     #[track_caller]
     pub fn set_start_account(&self, value: i32) {
         crate::schema::expect_access(self.try_set_start_account(value), "CCSPlayerController_InGameMoneyServices::m_iStartAccount");
     }
 
+    /// Writes `start_account` with network notification, returning access errors to the caller.
     pub fn try_set_start_account(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_START_ACCOUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerController_InGameMoneyServices::m_iTotalCashSpent`.
+    /// Accesses engine field `CCSPlayerController_InGameMoneyServices::m_iTotalCashSpent` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_total_cash_spent` to handle errors.
     #[track_caller]
     pub fn total_cash_spent(&self) -> i32 {
         crate::schema::expect_access(self.try_total_cash_spent(), "CCSPlayerController_InGameMoneyServices::m_iTotalCashSpent")
     }
 
+    /// Reads `total_cash_spent`, returning an error for an invalid object or incompatible schema.
     pub fn try_total_cash_spent(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_TOTAL_CASH_SPENT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `total_cash_spent` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_total_cash_spent` to handle errors.
     #[track_caller]
     pub fn set_total_cash_spent(&self, value: i32) {
         crate::schema::expect_access(self.try_set_total_cash_spent(value), "CCSPlayerController_InGameMoneyServices::m_iTotalCashSpent");
     }
 
+    /// Writes `total_cash_spent` with network notification, returning access errors to the caller.
     pub fn try_set_total_cash_spent(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_TOTAL_CASH_SPENT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerController_InGameMoneyServices::m_iCashSpentThisRound`.
+    /// Accesses engine field `CCSPlayerController_InGameMoneyServices::m_iCashSpentThisRound` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cash_spent_this_round` to handle errors.
     #[track_caller]
     pub fn cash_spent_this_round(&self) -> i32 {
         crate::schema::expect_access(self.try_cash_spent_this_round(), "CCSPlayerController_InGameMoneyServices::m_iCashSpentThisRound")
     }
 
+    /// Reads `cash_spent_this_round`, returning an error for an invalid object or incompatible schema.
     pub fn try_cash_spent_this_round(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_CASH_SPENT_THIS_ROUND;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `cash_spent_this_round` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cash_spent_this_round` to handle errors.
     #[track_caller]
     pub fn set_cash_spent_this_round(&self, value: i32) {
         crate::schema::expect_access(self.try_set_cash_spent_this_round(value), "CCSPlayerController_InGameMoneyServices::m_iCashSpentThisRound");
     }
 
+    /// Writes `cash_spent_this_round` with network notification, returning access errors to the caller.
     pub fn try_set_cash_spent_this_round(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_CASH_SPENT_THIS_ROUND;
         self.object().set_int(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CPlayerControllerComponent` base class.
     pub fn parent(&self) -> super::CPlayerControllerComponent {
         self.0.clone()
     }

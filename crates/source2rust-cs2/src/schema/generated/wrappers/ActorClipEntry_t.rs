@@ -2,6 +2,25 @@
 use super::super::classes::ActorClipEntry_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `ActorClipEntry_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::ActorClipEntry_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_sClipName` | `CUtlString` | [`s_clip_name()`](Self::s_clip_name) → `String` | [`set_s_clip_name()`](Self::set_s_clip_name) |
+/// | `m_bLooping` | `bool` | [`looping()`](Self::looping) → `bool` | [`set_looping()`](Self::set_looping) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ActorClipEntry_t(pub(crate) SchemaObject);
 
@@ -15,55 +34,72 @@ impl ActorClipEntry_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"ActorClipEntry_t")
     }
 
-    /// `ActorClipEntry_t::m_sClipName`.
+    /// Accesses engine field `ActorClipEntry_t::m_sClipName` (`CUtlString`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_clip_name` to handle errors.
     #[track_caller]
     pub fn s_clip_name(&self) -> String {
         crate::schema::expect_access(self.try_s_clip_name(), "ActorClipEntry_t::m_sClipName")
     }
 
+    /// Reads `s_clip_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_clip_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_CLIP_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_clip_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_clip_name` to handle errors.
     #[track_caller]
     pub fn set_s_clip_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_clip_name(value), "ActorClipEntry_t::m_sClipName");
     }
 
+    /// Writes `s_clip_name` with network notification, returning access errors to the caller.
     pub fn try_set_s_clip_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_CLIP_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `ActorClipEntry_t::m_bLooping`.
+    /// Accesses engine field `ActorClipEntry_t::m_bLooping` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_looping` to handle errors.
     #[track_caller]
     pub fn looping(&self) -> bool {
         crate::schema::expect_access(self.try_looping(), "ActorClipEntry_t::m_bLooping")
     }
 
+    /// Reads `looping`, returning an error for an invalid object or incompatible schema.
     pub fn try_looping(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LOOPING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `looping` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_looping` to handle errors.
     #[track_caller]
     pub fn set_looping(&self, value: bool) {
         crate::schema::expect_access(self.try_set_looping(value), "ActorClipEntry_t::m_bLooping");
     }
 
+    /// Writes `looping` with network notification, returning access errors to the caller.
     pub fn try_set_looping(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LOOPING;
         self.object().set_bool(field.class, field.field, value, true)

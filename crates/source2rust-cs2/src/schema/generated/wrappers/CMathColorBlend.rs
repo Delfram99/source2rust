@@ -2,6 +2,31 @@
 use super::super::classes::CMathColorBlend as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CMathColorBlend`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CMathColorBlend)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flInMin` | `float32` | [`in_min()`](Self::in_min) → `f32` | [`set_in_min()`](Self::set_in_min) |
+/// | `m_flInMax` | `float32` | [`in_max()`](Self::in_max) → `f32` | [`set_in_max()`](Self::set_in_max) |
+/// | `m_OutColor1` | `Color` | [`out_color1()`](Self::out_color1) → `Color` | [`set_out_color1()`](Self::set_out_color1) |
+/// | `m_OutColor2` | `Color` | [`out_color2()`](Self::out_color2) → `Color` | [`set_out_color2()`](Self::set_out_color2) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CMathColorBlend(pub(crate) super::CLogicalEntity);
 
@@ -15,107 +40,140 @@ impl CMathColorBlend {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CMathColorBlend")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CMathColorBlend::m_flInMin`.
+    /// Accesses engine field `CMathColorBlend::m_flInMin` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_in_min` to handle errors.
     #[track_caller]
     pub fn in_min(&self) -> f32 {
         crate::schema::expect_access(self.try_in_min(), "CMathColorBlend::m_flInMin")
     }
 
+    /// Reads `in_min`, returning an error for an invalid object or incompatible schema.
     pub fn try_in_min(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_IN_MIN;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `in_min` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_in_min` to handle errors.
     #[track_caller]
     pub fn set_in_min(&self, value: f32) {
         crate::schema::expect_access(self.try_set_in_min(value), "CMathColorBlend::m_flInMin");
     }
 
+    /// Writes `in_min` with network notification, returning access errors to the caller.
     pub fn try_set_in_min(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_IN_MIN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CMathColorBlend::m_flInMax`.
+    /// Accesses engine field `CMathColorBlend::m_flInMax` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_in_max` to handle errors.
     #[track_caller]
     pub fn in_max(&self) -> f32 {
         crate::schema::expect_access(self.try_in_max(), "CMathColorBlend::m_flInMax")
     }
 
+    /// Reads `in_max`, returning an error for an invalid object or incompatible schema.
     pub fn try_in_max(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_IN_MAX;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `in_max` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_in_max` to handle errors.
     #[track_caller]
     pub fn set_in_max(&self, value: f32) {
         crate::schema::expect_access(self.try_set_in_max(value), "CMathColorBlend::m_flInMax");
     }
 
+    /// Writes `in_max` with network notification, returning access errors to the caller.
     pub fn try_set_in_max(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_IN_MAX;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CMathColorBlend::m_OutColor1`.
+    /// Accesses engine field `CMathColorBlend::m_OutColor1` (`Color`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_out_color1` to handle errors.
     #[track_caller]
     pub fn out_color1(&self) -> crate::schema::Color {
         crate::schema::expect_access(self.try_out_color1(), "CMathColorBlend::m_OutColor1")
     }
 
+    /// Reads `out_color1`, returning an error for an invalid object or incompatible schema.
     pub fn try_out_color1(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::OUT_COLOR1;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `out_color1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_out_color1` to handle errors.
     #[track_caller]
     pub fn set_out_color1(&self, value: crate::schema::Color) {
         crate::schema::expect_access(self.try_set_out_color1(value), "CMathColorBlend::m_OutColor1");
     }
 
+    /// Writes `out_color1` with network notification, returning access errors to the caller.
     pub fn try_set_out_color1(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::OUT_COLOR1;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CMathColorBlend::m_OutColor2`.
+    /// Accesses engine field `CMathColorBlend::m_OutColor2` (`Color`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_out_color2` to handle errors.
     #[track_caller]
     pub fn out_color2(&self) -> crate::schema::Color {
         crate::schema::expect_access(self.try_out_color2(), "CMathColorBlend::m_OutColor2")
     }
 
+    /// Reads `out_color2`, returning an error for an invalid object or incompatible schema.
     pub fn try_out_color2(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::OUT_COLOR2;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `out_color2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_out_color2` to handle errors.
     #[track_caller]
     pub fn set_out_color2(&self, value: crate::schema::Color) {
         crate::schema::expect_access(self.try_set_out_color2(value), "CMathColorBlend::m_OutColor2");
     }
 
+    /// Writes `out_color2` with network notification, returning access errors to the caller.
     pub fn try_set_out_color2(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::OUT_COLOR2;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

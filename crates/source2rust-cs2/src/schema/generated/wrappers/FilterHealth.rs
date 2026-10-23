@@ -2,6 +2,30 @@
 use super::super::classes::FilterHealth as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `FilterHealth`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseFilter`](crate::schema::wrappers::CBaseFilter). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::FilterHealth)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bAdrenalineActive` | `bool` | [`adrenaline_active()`](Self::adrenaline_active) → `bool` | [`set_adrenaline_active()`](Self::set_adrenaline_active) |
+/// | `m_iHealthMin` | `int32` | [`health_min()`](Self::health_min) → `i32` | [`set_health_min()`](Self::set_health_min) |
+/// | `m_iHealthMax` | `int32` | [`health_max()`](Self::health_max) → `i32` | [`set_health_max()`](Self::set_health_max) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct FilterHealth(pub(crate) super::CBaseFilter);
 
@@ -15,86 +39,112 @@ impl FilterHealth {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"FilterHealth")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `FilterHealth::m_bAdrenalineActive`.
+    /// Accesses engine field `FilterHealth::m_bAdrenalineActive` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_adrenaline_active` to handle errors.
     #[track_caller]
     pub fn adrenaline_active(&self) -> bool {
         crate::schema::expect_access(self.try_adrenaline_active(), "FilterHealth::m_bAdrenalineActive")
     }
 
+    /// Reads `adrenaline_active`, returning an error for an invalid object or incompatible schema.
     pub fn try_adrenaline_active(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ADRENALINE_ACTIVE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `adrenaline_active` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_adrenaline_active` to handle errors.
     #[track_caller]
     pub fn set_adrenaline_active(&self, value: bool) {
         crate::schema::expect_access(self.try_set_adrenaline_active(value), "FilterHealth::m_bAdrenalineActive");
     }
 
+    /// Writes `adrenaline_active` with network notification, returning access errors to the caller.
     pub fn try_set_adrenaline_active(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ADRENALINE_ACTIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `FilterHealth::m_iHealthMin`.
+    /// Accesses engine field `FilterHealth::m_iHealthMin` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_health_min` to handle errors.
     #[track_caller]
     pub fn health_min(&self) -> i32 {
         crate::schema::expect_access(self.try_health_min(), "FilterHealth::m_iHealthMin")
     }
 
+    /// Reads `health_min`, returning an error for an invalid object or incompatible schema.
     pub fn try_health_min(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_HEALTH_MIN;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `health_min` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_health_min` to handle errors.
     #[track_caller]
     pub fn set_health_min(&self, value: i32) {
         crate::schema::expect_access(self.try_set_health_min(value), "FilterHealth::m_iHealthMin");
     }
 
+    /// Writes `health_min` with network notification, returning access errors to the caller.
     pub fn try_set_health_min(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_HEALTH_MIN;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `FilterHealth::m_iHealthMax`.
+    /// Accesses engine field `FilterHealth::m_iHealthMax` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_health_max` to handle errors.
     #[track_caller]
     pub fn health_max(&self) -> i32 {
         crate::schema::expect_access(self.try_health_max(), "FilterHealth::m_iHealthMax")
     }
 
+    /// Reads `health_max`, returning an error for an invalid object or incompatible schema.
     pub fn try_health_max(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_HEALTH_MAX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `health_max` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_health_max` to handle errors.
     #[track_caller]
     pub fn set_health_max(&self, value: i32) {
         crate::schema::expect_access(self.try_set_health_max(value), "FilterHealth::m_iHealthMax");
     }
 
+    /// Writes `health_max` with network notification, returning access errors to the caller.
     pub fn try_set_health_max(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_HEALTH_MAX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseFilter` base class.
     pub fn parent(&self) -> super::CBaseFilter {
         self.0.clone()
     }

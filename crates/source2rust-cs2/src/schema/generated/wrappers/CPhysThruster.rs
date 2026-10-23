@@ -2,6 +2,28 @@
 use super::super::classes::CPhysThruster as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPhysThruster`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPhysForce`](crate::schema::wrappers::CPhysForce). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPhysThruster)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_localOrigin` | `Vector` | [`local_origin()`](Self::local_origin) → `Vector` | [`set_local_origin()`](Self::set_local_origin) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPhysThruster(pub(crate) super::CPhysForce);
 
@@ -15,44 +37,56 @@ impl CPhysThruster {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPhysThruster")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPhysThruster::m_localOrigin`.
+    /// Accesses engine field `CPhysThruster::m_localOrigin` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_local_origin` to handle errors.
     #[track_caller]
     pub fn local_origin(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_local_origin(), "CPhysThruster::m_localOrigin")
     }
 
+    /// Reads `local_origin`, returning an error for an invalid object or incompatible schema.
     pub fn try_local_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::LOCAL_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `local_origin` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_local_origin` to handle errors.
     #[track_caller]
     pub fn set_local_origin(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_local_origin(value), "CPhysThruster::m_localOrigin");
     }
 
+    /// Writes `local_origin` with network notification, returning access errors to the caller.
     pub fn try_set_local_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::LOCAL_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CPhysForce` base class.
     pub fn parent(&self) -> super::CPhysForce {
         self.0.clone()
     }

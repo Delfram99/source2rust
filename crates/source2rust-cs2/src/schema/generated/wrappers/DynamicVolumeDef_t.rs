@@ -2,6 +2,31 @@
 use super::super::classes::DynamicVolumeDef_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `DynamicVolumeDef_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::DynamicVolumeDef_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_source` | `CHandle< CBaseEntity >` | [`source()`](Self::source) → `wrappers::CBaseEntity` | [`set_source(i32)`](Self::set_source) (full handle) |
+/// | `m_target` | `CHandle< CBaseEntity >` | [`target()`](Self::target) → `wrappers::CBaseEntity` | [`set_target(i32)`](Self::set_target) (full handle) |
+/// | `m_nHullIdx` | `int32` | [`hull_idx()`](Self::hull_idx) → `i32` | [`set_hull_idx()`](Self::set_hull_idx) |
+/// | `m_vSourceAnchorPos` | `Vector` | [`source_anchor_pos()`](Self::source_anchor_pos) → `Vector` | [`set_source_anchor_pos()`](Self::set_source_anchor_pos) |
+/// | `m_vTargetAnchorPos` | `Vector` | [`target_anchor_pos()`](Self::target_anchor_pos) → `Vector` | [`set_target_anchor_pos()`](Self::set_target_anchor_pos) |
+/// | `m_nAreaSrc` | `uint32` | [`area_src()`](Self::area_src) → `u32` | [`set_area_src()`](Self::set_area_src) |
+/// | `m_nAreaDst` | `uint32` | [`area_dst()`](Self::area_dst) → `u32` | [`set_area_dst()`](Self::set_area_dst) |
+/// | `m_bAttached` | `bool` | [`attached()`](Self::attached) → `bool` | [`set_attached()`](Self::set_attached) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct DynamicVolumeDef_t(pub(crate) SchemaObject);
 
@@ -15,171 +40,224 @@ impl DynamicVolumeDef_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"DynamicVolumeDef_t")
     }
 
-    /// `DynamicVolumeDef_t::m_source`.
+    /// Accesses engine field `DynamicVolumeDef_t::m_source` (`CHandle< CBaseEntity >`).
     pub fn source(&self) -> super::CBaseEntity {
         let field = &fields::SOURCE;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `source` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_source` to handle errors.
     #[track_caller]
     pub fn set_source(&self, value: i32) {
         crate::schema::expect_access(self.try_set_source(value), "DynamicVolumeDef_t::m_source");
     }
 
+    /// Writes `source` with network notification, returning access errors to the caller.
     pub fn try_set_source(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SOURCE;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `DynamicVolumeDef_t::m_target`.
+    /// Accesses engine field `DynamicVolumeDef_t::m_target` (`CHandle< CBaseEntity >`).
     pub fn target(&self) -> super::CBaseEntity {
         let field = &fields::TARGET;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `target` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target` to handle errors.
     #[track_caller]
     pub fn set_target(&self, value: i32) {
         crate::schema::expect_access(self.try_set_target(value), "DynamicVolumeDef_t::m_target");
     }
 
+    /// Writes `target` with network notification, returning access errors to the caller.
     pub fn try_set_target(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::TARGET;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `DynamicVolumeDef_t::m_nHullIdx`.
+    /// Accesses engine field `DynamicVolumeDef_t::m_nHullIdx` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hull_idx` to handle errors.
     #[track_caller]
     pub fn hull_idx(&self) -> i32 {
         crate::schema::expect_access(self.try_hull_idx(), "DynamicVolumeDef_t::m_nHullIdx")
     }
 
+    /// Reads `hull_idx`, returning an error for an invalid object or incompatible schema.
     pub fn try_hull_idx(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_HULL_IDX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `hull_idx` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hull_idx` to handle errors.
     #[track_caller]
     pub fn set_hull_idx(&self, value: i32) {
         crate::schema::expect_access(self.try_set_hull_idx(value), "DynamicVolumeDef_t::m_nHullIdx");
     }
 
+    /// Writes `hull_idx` with network notification, returning access errors to the caller.
     pub fn try_set_hull_idx(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_HULL_IDX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `DynamicVolumeDef_t::m_vSourceAnchorPos`.
+    /// Accesses engine field `DynamicVolumeDef_t::m_vSourceAnchorPos` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_source_anchor_pos` to handle errors.
     #[track_caller]
     pub fn source_anchor_pos(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_source_anchor_pos(), "DynamicVolumeDef_t::m_vSourceAnchorPos")
     }
 
+    /// Reads `source_anchor_pos`, returning an error for an invalid object or incompatible schema.
     pub fn try_source_anchor_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_SOURCE_ANCHOR_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `source_anchor_pos` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_source_anchor_pos` to handle errors.
     #[track_caller]
     pub fn set_source_anchor_pos(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_source_anchor_pos(value), "DynamicVolumeDef_t::m_vSourceAnchorPos");
     }
 
+    /// Writes `source_anchor_pos` with network notification, returning access errors to the caller.
     pub fn try_set_source_anchor_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_SOURCE_ANCHOR_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `DynamicVolumeDef_t::m_vTargetAnchorPos`.
+    /// Accesses engine field `DynamicVolumeDef_t::m_vTargetAnchorPos` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_target_anchor_pos` to handle errors.
     #[track_caller]
     pub fn target_anchor_pos(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_target_anchor_pos(), "DynamicVolumeDef_t::m_vTargetAnchorPos")
     }
 
+    /// Reads `target_anchor_pos`, returning an error for an invalid object or incompatible schema.
     pub fn try_target_anchor_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_TARGET_ANCHOR_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `target_anchor_pos` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target_anchor_pos` to handle errors.
     #[track_caller]
     pub fn set_target_anchor_pos(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_target_anchor_pos(value), "DynamicVolumeDef_t::m_vTargetAnchorPos");
     }
 
+    /// Writes `target_anchor_pos` with network notification, returning access errors to the caller.
     pub fn try_set_target_anchor_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_TARGET_ANCHOR_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `DynamicVolumeDef_t::m_nAreaSrc`.
+    /// Accesses engine field `DynamicVolumeDef_t::m_nAreaSrc` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_area_src` to handle errors.
     #[track_caller]
     pub fn area_src(&self) -> u32 {
         crate::schema::expect_access(self.try_area_src(), "DynamicVolumeDef_t::m_nAreaSrc")
     }
 
+    /// Reads `area_src`, returning an error for an invalid object or incompatible schema.
     pub fn try_area_src(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_AREA_SRC;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `area_src` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_area_src` to handle errors.
     #[track_caller]
     pub fn set_area_src(&self, value: u32) {
         crate::schema::expect_access(self.try_set_area_src(value), "DynamicVolumeDef_t::m_nAreaSrc");
     }
 
+    /// Writes `area_src` with network notification, returning access errors to the caller.
     pub fn try_set_area_src(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_AREA_SRC;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `DynamicVolumeDef_t::m_nAreaDst`.
+    /// Accesses engine field `DynamicVolumeDef_t::m_nAreaDst` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_area_dst` to handle errors.
     #[track_caller]
     pub fn area_dst(&self) -> u32 {
         crate::schema::expect_access(self.try_area_dst(), "DynamicVolumeDef_t::m_nAreaDst")
     }
 
+    /// Reads `area_dst`, returning an error for an invalid object or incompatible schema.
     pub fn try_area_dst(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_AREA_DST;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `area_dst` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_area_dst` to handle errors.
     #[track_caller]
     pub fn set_area_dst(&self, value: u32) {
         crate::schema::expect_access(self.try_set_area_dst(value), "DynamicVolumeDef_t::m_nAreaDst");
     }
 
+    /// Writes `area_dst` with network notification, returning access errors to the caller.
     pub fn try_set_area_dst(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_AREA_DST;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `DynamicVolumeDef_t::m_bAttached`.
+    /// Accesses engine field `DynamicVolumeDef_t::m_bAttached` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_attached` to handle errors.
     #[track_caller]
     pub fn attached(&self) -> bool {
         crate::schema::expect_access(self.try_attached(), "DynamicVolumeDef_t::m_bAttached")
     }
 
+    /// Reads `attached`, returning an error for an invalid object or incompatible schema.
     pub fn try_attached(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ATTACHED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `attached` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_attached` to handle errors.
     #[track_caller]
     pub fn set_attached(&self, value: bool) {
         crate::schema::expect_access(self.try_set_attached(value), "DynamicVolumeDef_t::m_bAttached");
     }
 
+    /// Writes `attached` with network notification, returning access errors to the caller.
     pub fn try_set_attached(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ATTACHED;
         self.object().set_bool(field.class, field.field, value, true)

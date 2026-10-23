@@ -2,6 +2,33 @@
 use super::super::classes::ConstraintSoundInfo as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `ConstraintSoundInfo`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::ConstraintSoundInfo)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_vSampler` | `VelocitySampler` | [`sampler()`](Self::sampler) → `wrappers::VelocitySampler` | Through the returned object |
+/// | `m_soundProfile` | `SimpleConstraintSoundProfile` | [`sound_profile()`](Self::sound_profile) → `wrappers::SimpleConstraintSoundProfile` | Through the returned object |
+/// | `m_forwardAxis` | `Vector` | [`forward_axis()`](Self::forward_axis) → `Vector` | [`set_forward_axis()`](Self::set_forward_axis) |
+/// | `m_iszTravelSoundFwd` | `CUtlSymbolLarge` | [`travel_sound_fwd()`](Self::travel_sound_fwd) → `String` | [`set_travel_sound_fwd()`](Self::set_travel_sound_fwd) |
+/// | `m_iszTravelSoundBack` | `CUtlSymbolLarge` | [`travel_sound_back()`](Self::travel_sound_back) → `String` | [`set_travel_sound_back()`](Self::set_travel_sound_back) |
+/// | `m_iszReversalSoundSmall` | `CUtlSymbolLarge` | [`reversal_sound_small()`](Self::reversal_sound_small) → `String` | [`set_reversal_sound_small()`](Self::set_reversal_sound_small) |
+/// | `m_iszReversalSoundMedium` | `CUtlSymbolLarge` | [`reversal_sound_medium()`](Self::reversal_sound_medium) → `String` | [`set_reversal_sound_medium()`](Self::set_reversal_sound_medium) |
+/// | `m_iszReversalSoundLarge` | `CUtlSymbolLarge` | [`reversal_sound_large()`](Self::reversal_sound_large) → `String` | [`set_reversal_sound_large()`](Self::set_reversal_sound_large) |
+/// | `m_bPlayTravelSound` | `bool` | [`play_travel_sound()`](Self::play_travel_sound) → `bool` | [`set_play_travel_sound()`](Self::set_play_travel_sound) |
+/// | `m_bPlayReversalSound` | `bool` | [`play_reversal_sound()`](Self::play_reversal_sound) → `bool` | [`set_play_reversal_sound()`](Self::set_play_reversal_sound) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ConstraintSoundInfo(pub(crate) SchemaObject);
 
@@ -15,193 +42,252 @@ impl ConstraintSoundInfo {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"ConstraintSoundInfo")
     }
 
-    /// `ConstraintSoundInfo::m_vSampler`.
+    /// Accesses engine field `ConstraintSoundInfo::m_vSampler` (`VelocitySampler`).
     pub fn sampler(&self) -> super::VelocitySampler {
         let field = &fields::V_SAMPLER;
         super::VelocitySampler::new(self.object().follow(field.class, field.field))
     }
 
-    /// `ConstraintSoundInfo::m_soundProfile`.
+    /// Accesses engine field `ConstraintSoundInfo::m_soundProfile` (`SimpleConstraintSoundProfile`).
     pub fn sound_profile(&self) -> super::SimpleConstraintSoundProfile {
         let field = &fields::SOUND_PROFILE;
         super::SimpleConstraintSoundProfile::new(self.object().follow(field.class, field.field))
     }
 
-    /// `ConstraintSoundInfo::m_forwardAxis`.
+    /// Accesses engine field `ConstraintSoundInfo::m_forwardAxis` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_forward_axis` to handle errors.
     #[track_caller]
     pub fn forward_axis(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_forward_axis(), "ConstraintSoundInfo::m_forwardAxis")
     }
 
+    /// Reads `forward_axis`, returning an error for an invalid object or incompatible schema.
     pub fn try_forward_axis(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::FORWARD_AXIS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `forward_axis` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_forward_axis` to handle errors.
     #[track_caller]
     pub fn set_forward_axis(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_forward_axis(value), "ConstraintSoundInfo::m_forwardAxis");
     }
 
+    /// Writes `forward_axis` with network notification, returning access errors to the caller.
     pub fn try_set_forward_axis(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::FORWARD_AXIS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `ConstraintSoundInfo::m_iszTravelSoundFwd`.
+    /// Accesses engine field `ConstraintSoundInfo::m_iszTravelSoundFwd` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_travel_sound_fwd` to handle errors.
     #[track_caller]
     pub fn travel_sound_fwd(&self) -> String {
         crate::schema::expect_access(self.try_travel_sound_fwd(), "ConstraintSoundInfo::m_iszTravelSoundFwd")
     }
 
+    /// Reads `travel_sound_fwd`, returning an error for an invalid object or incompatible schema.
     pub fn try_travel_sound_fwd(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_TRAVEL_SOUND_FWD;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `travel_sound_fwd` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_travel_sound_fwd` to handle errors.
     #[track_caller]
     pub fn set_travel_sound_fwd(&self, value: &str) {
         crate::schema::expect_access(self.try_set_travel_sound_fwd(value), "ConstraintSoundInfo::m_iszTravelSoundFwd");
     }
 
+    /// Writes `travel_sound_fwd` with network notification, returning access errors to the caller.
     pub fn try_set_travel_sound_fwd(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_TRAVEL_SOUND_FWD;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `ConstraintSoundInfo::m_iszTravelSoundBack`.
+    /// Accesses engine field `ConstraintSoundInfo::m_iszTravelSoundBack` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_travel_sound_back` to handle errors.
     #[track_caller]
     pub fn travel_sound_back(&self) -> String {
         crate::schema::expect_access(self.try_travel_sound_back(), "ConstraintSoundInfo::m_iszTravelSoundBack")
     }
 
+    /// Reads `travel_sound_back`, returning an error for an invalid object or incompatible schema.
     pub fn try_travel_sound_back(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_TRAVEL_SOUND_BACK;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `travel_sound_back` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_travel_sound_back` to handle errors.
     #[track_caller]
     pub fn set_travel_sound_back(&self, value: &str) {
         crate::schema::expect_access(self.try_set_travel_sound_back(value), "ConstraintSoundInfo::m_iszTravelSoundBack");
     }
 
+    /// Writes `travel_sound_back` with network notification, returning access errors to the caller.
     pub fn try_set_travel_sound_back(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_TRAVEL_SOUND_BACK;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `ConstraintSoundInfo::m_iszReversalSoundSmall`.
+    /// Accesses engine field `ConstraintSoundInfo::m_iszReversalSoundSmall` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_reversal_sound_small` to handle errors.
     #[track_caller]
     pub fn reversal_sound_small(&self) -> String {
         crate::schema::expect_access(self.try_reversal_sound_small(), "ConstraintSoundInfo::m_iszReversalSoundSmall")
     }
 
+    /// Reads `reversal_sound_small`, returning an error for an invalid object or incompatible schema.
     pub fn try_reversal_sound_small(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_REVERSAL_SOUND_SMALL;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `reversal_sound_small` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_reversal_sound_small` to handle errors.
     #[track_caller]
     pub fn set_reversal_sound_small(&self, value: &str) {
         crate::schema::expect_access(self.try_set_reversal_sound_small(value), "ConstraintSoundInfo::m_iszReversalSoundSmall");
     }
 
+    /// Writes `reversal_sound_small` with network notification, returning access errors to the caller.
     pub fn try_set_reversal_sound_small(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_REVERSAL_SOUND_SMALL;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `ConstraintSoundInfo::m_iszReversalSoundMedium`.
+    /// Accesses engine field `ConstraintSoundInfo::m_iszReversalSoundMedium` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_reversal_sound_medium` to handle errors.
     #[track_caller]
     pub fn reversal_sound_medium(&self) -> String {
         crate::schema::expect_access(self.try_reversal_sound_medium(), "ConstraintSoundInfo::m_iszReversalSoundMedium")
     }
 
+    /// Reads `reversal_sound_medium`, returning an error for an invalid object or incompatible schema.
     pub fn try_reversal_sound_medium(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_REVERSAL_SOUND_MEDIUM;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `reversal_sound_medium` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_reversal_sound_medium` to handle errors.
     #[track_caller]
     pub fn set_reversal_sound_medium(&self, value: &str) {
         crate::schema::expect_access(self.try_set_reversal_sound_medium(value), "ConstraintSoundInfo::m_iszReversalSoundMedium");
     }
 
+    /// Writes `reversal_sound_medium` with network notification, returning access errors to the caller.
     pub fn try_set_reversal_sound_medium(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_REVERSAL_SOUND_MEDIUM;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `ConstraintSoundInfo::m_iszReversalSoundLarge`.
+    /// Accesses engine field `ConstraintSoundInfo::m_iszReversalSoundLarge` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_reversal_sound_large` to handle errors.
     #[track_caller]
     pub fn reversal_sound_large(&self) -> String {
         crate::schema::expect_access(self.try_reversal_sound_large(), "ConstraintSoundInfo::m_iszReversalSoundLarge")
     }
 
+    /// Reads `reversal_sound_large`, returning an error for an invalid object or incompatible schema.
     pub fn try_reversal_sound_large(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_REVERSAL_SOUND_LARGE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `reversal_sound_large` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_reversal_sound_large` to handle errors.
     #[track_caller]
     pub fn set_reversal_sound_large(&self, value: &str) {
         crate::schema::expect_access(self.try_set_reversal_sound_large(value), "ConstraintSoundInfo::m_iszReversalSoundLarge");
     }
 
+    /// Writes `reversal_sound_large` with network notification, returning access errors to the caller.
     pub fn try_set_reversal_sound_large(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_REVERSAL_SOUND_LARGE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `ConstraintSoundInfo::m_bPlayTravelSound`.
+    /// Accesses engine field `ConstraintSoundInfo::m_bPlayTravelSound` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_play_travel_sound` to handle errors.
     #[track_caller]
     pub fn play_travel_sound(&self) -> bool {
         crate::schema::expect_access(self.try_play_travel_sound(), "ConstraintSoundInfo::m_bPlayTravelSound")
     }
 
+    /// Reads `play_travel_sound`, returning an error for an invalid object or incompatible schema.
     pub fn try_play_travel_sound(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PLAY_TRAVEL_SOUND;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `play_travel_sound` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_play_travel_sound` to handle errors.
     #[track_caller]
     pub fn set_play_travel_sound(&self, value: bool) {
         crate::schema::expect_access(self.try_set_play_travel_sound(value), "ConstraintSoundInfo::m_bPlayTravelSound");
     }
 
+    /// Writes `play_travel_sound` with network notification, returning access errors to the caller.
     pub fn try_set_play_travel_sound(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PLAY_TRAVEL_SOUND;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `ConstraintSoundInfo::m_bPlayReversalSound`.
+    /// Accesses engine field `ConstraintSoundInfo::m_bPlayReversalSound` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_play_reversal_sound` to handle errors.
     #[track_caller]
     pub fn play_reversal_sound(&self) -> bool {
         crate::schema::expect_access(self.try_play_reversal_sound(), "ConstraintSoundInfo::m_bPlayReversalSound")
     }
 
+    /// Reads `play_reversal_sound`, returning an error for an invalid object or incompatible schema.
     pub fn try_play_reversal_sound(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PLAY_REVERSAL_SOUND;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `play_reversal_sound` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_play_reversal_sound` to handle errors.
     #[track_caller]
     pub fn set_play_reversal_sound(&self, value: bool) {
         crate::schema::expect_access(self.try_set_play_reversal_sound(value), "ConstraintSoundInfo::m_bPlayReversalSound");
     }
 
+    /// Writes `play_reversal_sound` with network notification, returning access errors to the caller.
     pub fn try_set_play_reversal_sound(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PLAY_REVERSAL_SOUND;
         self.object().set_bool(field.class, field.field, value, true)

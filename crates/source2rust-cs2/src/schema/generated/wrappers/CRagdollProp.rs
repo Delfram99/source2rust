@@ -2,6 +2,61 @@
 use super::super::classes::CRagdollProp as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CRagdollProp`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseAnimGraph`](crate::schema::wrappers::CBaseAnimGraph). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CRagdollProp)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_CPropDataComponent` | `CPropDataComponent` | [`c_prop_data_component()`](Self::c_prop_data_component) → `wrappers::CPropDataComponent` | Through the returned object |
+/// | `m_ragdoll` | `ragdoll_t` | [`ragdoll()`](Self::ragdoll) → `wrappers::ragdoll_t` | Through the returned object |
+/// | `m_bStartDisabled` | `bool` | [`start_disabled()`](Self::start_disabled) → `bool` | [`set_start_disabled()`](Self::set_start_disabled) |
+/// | `m_massScale` | `float32` | [`mass_scale()`](Self::mass_scale) → `f32` | [`set_mass_scale()`](Self::set_mass_scale) |
+/// | `m_buoyancyScale` | `float32` | [`buoyancy_scale()`](Self::buoyancy_scale) → `f32` | [`set_buoyancy_scale()`](Self::set_buoyancy_scale) |
+/// | `m_ragEnabled` | `CNetworkUtlVectorBase< bool >` | [`rag_enabled()`](Self::rag_enabled) → `SchemaVector<bool>` | Through supported collection operations |
+/// | `m_ragPos` | `CNetworkUtlVectorBase< Vector >` | [`rag_pos()`](Self::rag_pos) → `SchemaVector<Vector>` | Through supported collection operations |
+/// | `m_ragAngles` | `CNetworkUtlVectorBase< QAngle >` | [`rag_angles()`](Self::rag_angles) → `SchemaVector<QAngle>` | Through supported collection operations |
+/// | `m_lastUpdateTickCount` | `uint32` | [`last_update_tick_count()`](Self::last_update_tick_count) → `u32` | [`set_last_update_tick_count()`](Self::set_last_update_tick_count) |
+/// | `m_allAsleep` | `bool` | [`all_asleep()`](Self::all_asleep) → `bool` | [`set_all_asleep()`](Self::set_all_asleep) |
+/// | `m_bFirstCollisionAfterLaunch` | `bool` | [`first_collision_after_launch()`](Self::first_collision_after_launch) → `bool` | [`set_first_collision_after_launch()`](Self::set_first_collision_after_launch) |
+/// | `m_nNavObstacleType` | `INavObstacle::NavObstacleType_t` | [`nav_obstacle_type()`](Self::nav_obstacle_type) → `enums::INavObstacleNavObstacleType_t` | [`set_nav_obstacle_type()`](Self::set_nav_obstacle_type) |
+/// | `m_bUpdateNavWhenMoving` | `bool` | [`update_nav_when_moving()`](Self::update_nav_when_moving) → `bool` | [`set_update_nav_when_moving()`](Self::set_update_nav_when_moving) |
+/// | `m_bForceNavObstacleCut` | `bool` | [`force_nav_obstacle_cut()`](Self::force_nav_obstacle_cut) → `bool` | [`set_force_nav_obstacle_cut()`](Self::set_force_nav_obstacle_cut) |
+/// | `m_bAttachedToReferenceFrame` | `bool` | [`attached_to_reference_frame()`](Self::attached_to_reference_frame) → `bool` | [`set_attached_to_reference_frame()`](Self::set_attached_to_reference_frame) |
+/// | `m_hDamageEntity` | `CHandle< CBaseEntity >` | [`damage_entity()`](Self::damage_entity) → `wrappers::CBaseEntity` | [`set_damage_entity(i32)`](Self::set_damage_entity) (full handle) |
+/// | `m_hKiller` | `CHandle< CBaseEntity >` | [`killer()`](Self::killer) → `wrappers::CBaseEntity` | [`set_killer(i32)`](Self::set_killer) (full handle) |
+/// | `m_hPhysicsAttacker` | `CHandle< CBasePlayerPawn >` | [`physics_attacker()`](Self::physics_attacker) → `wrappers::CBasePlayerPawn` | [`set_physics_attacker(i32)`](Self::set_physics_attacker) (full handle) |
+/// | `m_flLastPhysicsInfluenceTime` | `float32` | [`last_physics_influence_time()`](Self::last_physics_influence_time) → `f32` | [`set_last_physics_influence_time()`](Self::set_last_physics_influence_time) |
+/// | `m_flFadeOutStartTime` | `float32` | [`fade_out_start_time()`](Self::fade_out_start_time) → `f32` | [`set_fade_out_start_time()`](Self::set_fade_out_start_time) |
+/// | `m_flFadeTime` | `float32` | [`fade_time()`](Self::fade_time) → `f32` | [`set_fade_time()`](Self::set_fade_time) |
+/// | `m_vecLastOrigin` | `Vector` | [`last_origin()`](Self::last_origin) → `Vector` | [`set_last_origin()`](Self::set_last_origin) |
+/// | `m_flAwakeTime` | `float32` | [`awake_time()`](Self::awake_time) → `f32` | [`set_awake_time()`](Self::set_awake_time) |
+/// | `m_flLastOriginChangeTime` | `float32` | [`last_origin_change_time()`](Self::last_origin_change_time) → `f32` | [`set_last_origin_change_time()`](Self::set_last_origin_change_time) |
+/// | `m_strOriginClassName` | `CUtlSymbolLarge` | [`origin_class_name()`](Self::origin_class_name) → `String` | [`set_origin_class_name()`](Self::set_origin_class_name) |
+/// | `m_strSourceClassName` | `CUtlSymbolLarge` | [`source_class_name()`](Self::source_class_name) → `String` | [`set_source_class_name()`](Self::set_source_class_name) |
+/// | `m_bHasBeenPhysgunned` | `bool` | [`has_been_physgunned()`](Self::has_been_physgunned) → `bool` | [`set_has_been_physgunned()`](Self::set_has_been_physgunned) |
+/// | `m_bAllowStretch` | `bool` | [`allow_stretch()`](Self::allow_stretch) → `bool` | [`set_allow_stretch()`](Self::set_allow_stretch) |
+/// | `m_flBlendWeight` | `float32` | [`blend_weight()`](Self::blend_weight) → `f32` | [`set_blend_weight()`](Self::set_blend_weight) |
+/// | `m_flDefaultFadeScale` | `float32` | [`default_fade_scale()`](Self::default_fade_scale) → `f32` | [`set_default_fade_scale()`](Self::set_default_fade_scale) |
+/// | `m_ragdollMins` | `CUtlVector< Vector >` | [`ragdoll_mins()`](Self::ragdoll_mins) → `SchemaVector<Vector>` | Through supported collection operations |
+/// | `m_ragdollMaxs` | `CUtlVector< Vector >` | [`ragdoll_maxs()`](Self::ragdoll_maxs) → `SchemaVector<Vector>` | Through supported collection operations |
+/// | `m_bShouldDeleteActivationRecord` | `bool` | [`should_delete_activation_record()`](Self::should_delete_activation_record) → `bool` | [`set_should_delete_activation_record()`](Self::set_should_delete_activation_record) |
+/// | `m_vecNavObstacles` | `CUtlVector< INavObstacle* >` | [`nav_obstacles()`](Self::nav_obstacles) → `SchemaVector<wrappers::INavObstacle>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CRagdollProp(pub(crate) super::CBaseAnimGraph);
 
@@ -15,602 +70,780 @@ impl CRagdollProp {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CRagdollProp")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CRagdollProp::m_CPropDataComponent`.
+    /// Accesses engine field `CRagdollProp::m_CPropDataComponent` (`CPropDataComponent`).
     pub fn c_prop_data_component(&self) -> super::CPropDataComponent {
         let field = &fields::C_PROP_DATA_COMPONENT;
         super::CPropDataComponent::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CRagdollProp::m_ragdoll`.
+    /// Accesses engine field `CRagdollProp::m_ragdoll` (`ragdoll_t`).
     pub fn ragdoll(&self) -> super::ragdoll_t {
         let field = &fields::RAGDOLL;
         super::ragdoll_t::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CRagdollProp::m_bStartDisabled`.
+    /// Accesses engine field `CRagdollProp::m_bStartDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_disabled` to handle errors.
     #[track_caller]
     pub fn start_disabled(&self) -> bool {
         crate::schema::expect_access(self.try_start_disabled(), "CRagdollProp::m_bStartDisabled")
     }
 
+    /// Reads `start_disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `start_disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_disabled` to handle errors.
     #[track_caller]
     pub fn set_start_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_start_disabled(value), "CRagdollProp::m_bStartDisabled");
     }
 
+    /// Writes `start_disabled` with network notification, returning access errors to the caller.
     pub fn try_set_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CRagdollProp::m_massScale`.
+    /// Accesses engine field `CRagdollProp::m_massScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_mass_scale` to handle errors.
     #[track_caller]
     pub fn mass_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_mass_scale(), "CRagdollProp::m_massScale")
     }
 
+    /// Reads `mass_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_mass_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::MASS_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `mass_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_mass_scale` to handle errors.
     #[track_caller]
     pub fn set_mass_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_mass_scale(value), "CRagdollProp::m_massScale");
     }
 
+    /// Writes `mass_scale` with network notification, returning access errors to the caller.
     pub fn try_set_mass_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::MASS_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CRagdollProp::m_buoyancyScale`.
+    /// Accesses engine field `CRagdollProp::m_buoyancyScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_buoyancy_scale` to handle errors.
     #[track_caller]
     pub fn buoyancy_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_buoyancy_scale(), "CRagdollProp::m_buoyancyScale")
     }
 
+    /// Reads `buoyancy_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_buoyancy_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::BUOYANCY_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `buoyancy_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_buoyancy_scale` to handle errors.
     #[track_caller]
     pub fn set_buoyancy_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_buoyancy_scale(value), "CRagdollProp::m_buoyancyScale");
     }
 
+    /// Writes `buoyancy_scale` with network notification, returning access errors to the caller.
     pub fn try_set_buoyancy_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::BUOYANCY_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CRagdollProp::m_ragEnabled`.
+    /// Accesses engine field `CRagdollProp::m_ragEnabled` (`CNetworkUtlVectorBase< bool >`).
     pub fn rag_enabled(&self) -> crate::schema::SchemaVector<bool> {
         let field = &fields::RAG_ENABLED;
         <crate::schema::SchemaVector<bool>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CRagdollProp::m_ragPos`.
+    /// Accesses engine field `CRagdollProp::m_ragPos` (`CNetworkUtlVectorBase< Vector >`).
     pub fn rag_pos(&self) -> crate::schema::SchemaVector<crate::schema::Vector> {
         let field = &fields::RAG_POS;
         <crate::schema::SchemaVector<crate::schema::Vector>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CRagdollProp::m_ragAngles`.
+    /// Accesses engine field `CRagdollProp::m_ragAngles` (`CNetworkUtlVectorBase< QAngle >`).
     pub fn rag_angles(&self) -> crate::schema::SchemaVector<crate::schema::QAngle> {
         let field = &fields::RAG_ANGLES;
         <crate::schema::SchemaVector<crate::schema::QAngle>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CRagdollProp::m_lastUpdateTickCount`.
+    /// Accesses engine field `CRagdollProp::m_lastUpdateTickCount` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_update_tick_count` to handle errors.
     #[track_caller]
     pub fn last_update_tick_count(&self) -> u32 {
         crate::schema::expect_access(self.try_last_update_tick_count(), "CRagdollProp::m_lastUpdateTickCount")
     }
 
+    /// Reads `last_update_tick_count`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_update_tick_count(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::LAST_UPDATE_TICK_COUNT;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `last_update_tick_count` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_update_tick_count` to handle errors.
     #[track_caller]
     pub fn set_last_update_tick_count(&self, value: u32) {
         crate::schema::expect_access(self.try_set_last_update_tick_count(value), "CRagdollProp::m_lastUpdateTickCount");
     }
 
+    /// Writes `last_update_tick_count` with network notification, returning access errors to the caller.
     pub fn try_set_last_update_tick_count(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::LAST_UPDATE_TICK_COUNT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CRagdollProp::m_allAsleep`.
+    /// Accesses engine field `CRagdollProp::m_allAsleep` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_all_asleep` to handle errors.
     #[track_caller]
     pub fn all_asleep(&self) -> bool {
         crate::schema::expect_access(self.try_all_asleep(), "CRagdollProp::m_allAsleep")
     }
 
+    /// Reads `all_asleep`, returning an error for an invalid object or incompatible schema.
     pub fn try_all_asleep(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ALL_ASLEEP;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `all_asleep` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_all_asleep` to handle errors.
     #[track_caller]
     pub fn set_all_asleep(&self, value: bool) {
         crate::schema::expect_access(self.try_set_all_asleep(value), "CRagdollProp::m_allAsleep");
     }
 
+    /// Writes `all_asleep` with network notification, returning access errors to the caller.
     pub fn try_set_all_asleep(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ALL_ASLEEP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CRagdollProp::m_bFirstCollisionAfterLaunch`.
+    /// Accesses engine field `CRagdollProp::m_bFirstCollisionAfterLaunch` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_first_collision_after_launch` to handle errors.
     #[track_caller]
     pub fn first_collision_after_launch(&self) -> bool {
         crate::schema::expect_access(self.try_first_collision_after_launch(), "CRagdollProp::m_bFirstCollisionAfterLaunch")
     }
 
+    /// Reads `first_collision_after_launch`, returning an error for an invalid object or incompatible schema.
     pub fn try_first_collision_after_launch(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FIRST_COLLISION_AFTER_LAUNCH;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `first_collision_after_launch` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_first_collision_after_launch` to handle errors.
     #[track_caller]
     pub fn set_first_collision_after_launch(&self, value: bool) {
         crate::schema::expect_access(self.try_set_first_collision_after_launch(value), "CRagdollProp::m_bFirstCollisionAfterLaunch");
     }
 
+    /// Writes `first_collision_after_launch` with network notification, returning access errors to the caller.
     pub fn try_set_first_collision_after_launch(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FIRST_COLLISION_AFTER_LAUNCH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CRagdollProp::m_nNavObstacleType`.
+    /// Accesses engine field `CRagdollProp::m_nNavObstacleType` (`INavObstacle::NavObstacleType_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_nav_obstacle_type` to handle errors.
     #[track_caller]
     pub fn nav_obstacle_type(&self) -> crate::schema::enums::INavObstacleNavObstacleType_t {
         crate::schema::expect_access(self.try_nav_obstacle_type(), "CRagdollProp::m_nNavObstacleType")
     }
 
+    /// Reads `nav_obstacle_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_nav_obstacle_type(&self) -> Result<crate::schema::enums::INavObstacleNavObstacleType_t, crate::ApiError> {
         let field = &fields::N_NAV_OBSTACLE_TYPE;
         <crate::schema::enums::INavObstacleNavObstacleType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `nav_obstacle_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_nav_obstacle_type` to handle errors.
     #[track_caller]
     pub fn set_nav_obstacle_type(&self, value: crate::schema::enums::INavObstacleNavObstacleType_t) {
         crate::schema::expect_access(self.try_set_nav_obstacle_type(value), "CRagdollProp::m_nNavObstacleType");
     }
 
+    /// Writes `nav_obstacle_type` with network notification, returning access errors to the caller.
     pub fn try_set_nav_obstacle_type(&self, value: crate::schema::enums::INavObstacleNavObstacleType_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_NAV_OBSTACLE_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CRagdollProp::m_bUpdateNavWhenMoving`.
+    /// Accesses engine field `CRagdollProp::m_bUpdateNavWhenMoving` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_update_nav_when_moving` to handle errors.
     #[track_caller]
     pub fn update_nav_when_moving(&self) -> bool {
         crate::schema::expect_access(self.try_update_nav_when_moving(), "CRagdollProp::m_bUpdateNavWhenMoving")
     }
 
+    /// Reads `update_nav_when_moving`, returning an error for an invalid object or incompatible schema.
     pub fn try_update_nav_when_moving(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_UPDATE_NAV_WHEN_MOVING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `update_nav_when_moving` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_update_nav_when_moving` to handle errors.
     #[track_caller]
     pub fn set_update_nav_when_moving(&self, value: bool) {
         crate::schema::expect_access(self.try_set_update_nav_when_moving(value), "CRagdollProp::m_bUpdateNavWhenMoving");
     }
 
+    /// Writes `update_nav_when_moving` with network notification, returning access errors to the caller.
     pub fn try_set_update_nav_when_moving(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_UPDATE_NAV_WHEN_MOVING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CRagdollProp::m_bForceNavObstacleCut`.
+    /// Accesses engine field `CRagdollProp::m_bForceNavObstacleCut` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force_nav_obstacle_cut` to handle errors.
     #[track_caller]
     pub fn force_nav_obstacle_cut(&self) -> bool {
         crate::schema::expect_access(self.try_force_nav_obstacle_cut(), "CRagdollProp::m_bForceNavObstacleCut")
     }
 
+    /// Reads `force_nav_obstacle_cut`, returning an error for an invalid object or incompatible schema.
     pub fn try_force_nav_obstacle_cut(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FORCE_NAV_OBSTACLE_CUT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `force_nav_obstacle_cut` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force_nav_obstacle_cut` to handle errors.
     #[track_caller]
     pub fn set_force_nav_obstacle_cut(&self, value: bool) {
         crate::schema::expect_access(self.try_set_force_nav_obstacle_cut(value), "CRagdollProp::m_bForceNavObstacleCut");
     }
 
+    /// Writes `force_nav_obstacle_cut` with network notification, returning access errors to the caller.
     pub fn try_set_force_nav_obstacle_cut(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FORCE_NAV_OBSTACLE_CUT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CRagdollProp::m_bAttachedToReferenceFrame`.
+    /// Accesses engine field `CRagdollProp::m_bAttachedToReferenceFrame` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_attached_to_reference_frame` to handle errors.
     #[track_caller]
     pub fn attached_to_reference_frame(&self) -> bool {
         crate::schema::expect_access(self.try_attached_to_reference_frame(), "CRagdollProp::m_bAttachedToReferenceFrame")
     }
 
+    /// Reads `attached_to_reference_frame`, returning an error for an invalid object or incompatible schema.
     pub fn try_attached_to_reference_frame(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ATTACHED_TO_REFERENCE_FRAME;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `attached_to_reference_frame` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_attached_to_reference_frame` to handle errors.
     #[track_caller]
     pub fn set_attached_to_reference_frame(&self, value: bool) {
         crate::schema::expect_access(self.try_set_attached_to_reference_frame(value), "CRagdollProp::m_bAttachedToReferenceFrame");
     }
 
+    /// Writes `attached_to_reference_frame` with network notification, returning access errors to the caller.
     pub fn try_set_attached_to_reference_frame(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ATTACHED_TO_REFERENCE_FRAME;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CRagdollProp::m_hDamageEntity`.
+    /// Accesses engine field `CRagdollProp::m_hDamageEntity` (`CHandle< CBaseEntity >`).
     pub fn damage_entity(&self) -> super::CBaseEntity {
         let field = &fields::H_DAMAGE_ENTITY;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `damage_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damage_entity` to handle errors.
     #[track_caller]
     pub fn set_damage_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_damage_entity(value), "CRagdollProp::m_hDamageEntity");
     }
 
+    /// Writes `damage_entity` with network notification, returning access errors to the caller.
     pub fn try_set_damage_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_DAMAGE_ENTITY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CRagdollProp::m_hKiller`.
+    /// Accesses engine field `CRagdollProp::m_hKiller` (`CHandle< CBaseEntity >`).
     pub fn killer(&self) -> super::CBaseEntity {
         let field = &fields::H_KILLER;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `killer` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_killer` to handle errors.
     #[track_caller]
     pub fn set_killer(&self, value: i32) {
         crate::schema::expect_access(self.try_set_killer(value), "CRagdollProp::m_hKiller");
     }
 
+    /// Writes `killer` with network notification, returning access errors to the caller.
     pub fn try_set_killer(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_KILLER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CRagdollProp::m_hPhysicsAttacker`.
+    /// Accesses engine field `CRagdollProp::m_hPhysicsAttacker` (`CHandle< CBasePlayerPawn >`).
     pub fn physics_attacker(&self) -> super::CBasePlayerPawn {
         let field = &fields::H_PHYSICS_ATTACKER;
         super::CBasePlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `physics_attacker` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_physics_attacker` to handle errors.
     #[track_caller]
     pub fn set_physics_attacker(&self, value: i32) {
         crate::schema::expect_access(self.try_set_physics_attacker(value), "CRagdollProp::m_hPhysicsAttacker");
     }
 
+    /// Writes `physics_attacker` with network notification, returning access errors to the caller.
     pub fn try_set_physics_attacker(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PHYSICS_ATTACKER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CRagdollProp::m_flLastPhysicsInfluenceTime`.
+    /// Accesses engine field `CRagdollProp::m_flLastPhysicsInfluenceTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_physics_influence_time` to handle errors.
     #[track_caller]
     pub fn last_physics_influence_time(&self) -> f32 {
         crate::schema::expect_access(self.try_last_physics_influence_time(), "CRagdollProp::m_flLastPhysicsInfluenceTime")
     }
 
+    /// Reads `last_physics_influence_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_physics_influence_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_PHYSICS_INFLUENCE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_physics_influence_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_physics_influence_time` to handle errors.
     #[track_caller]
     pub fn set_last_physics_influence_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_physics_influence_time(value), "CRagdollProp::m_flLastPhysicsInfluenceTime");
     }
 
+    /// Writes `last_physics_influence_time` with network notification, returning access errors to the caller.
     pub fn try_set_last_physics_influence_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_PHYSICS_INFLUENCE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CRagdollProp::m_flFadeOutStartTime`.
+    /// Accesses engine field `CRagdollProp::m_flFadeOutStartTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fade_out_start_time` to handle errors.
     #[track_caller]
     pub fn fade_out_start_time(&self) -> f32 {
         crate::schema::expect_access(self.try_fade_out_start_time(), "CRagdollProp::m_flFadeOutStartTime")
     }
 
+    /// Reads `fade_out_start_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_fade_out_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_OUT_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fade_out_start_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fade_out_start_time` to handle errors.
     #[track_caller]
     pub fn set_fade_out_start_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fade_out_start_time(value), "CRagdollProp::m_flFadeOutStartTime");
     }
 
+    /// Writes `fade_out_start_time` with network notification, returning access errors to the caller.
     pub fn try_set_fade_out_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_OUT_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CRagdollProp::m_flFadeTime`.
+    /// Accesses engine field `CRagdollProp::m_flFadeTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fade_time` to handle errors.
     #[track_caller]
     pub fn fade_time(&self) -> f32 {
         crate::schema::expect_access(self.try_fade_time(), "CRagdollProp::m_flFadeTime")
     }
 
+    /// Reads `fade_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_fade_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FADE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fade_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fade_time` to handle errors.
     #[track_caller]
     pub fn set_fade_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fade_time(value), "CRagdollProp::m_flFadeTime");
     }
 
+    /// Writes `fade_time` with network notification, returning access errors to the caller.
     pub fn try_set_fade_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FADE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CRagdollProp::m_vecLastOrigin`.
+    /// Accesses engine field `CRagdollProp::m_vecLastOrigin` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_origin` to handle errors.
     #[track_caller]
     pub fn last_origin(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_last_origin(), "CRagdollProp::m_vecLastOrigin")
     }
 
+    /// Reads `last_origin`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_LAST_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `last_origin` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_origin` to handle errors.
     #[track_caller]
     pub fn set_last_origin(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_last_origin(value), "CRagdollProp::m_vecLastOrigin");
     }
 
+    /// Writes `last_origin` with network notification, returning access errors to the caller.
     pub fn try_set_last_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_LAST_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CRagdollProp::m_flAwakeTime`.
+    /// Accesses engine field `CRagdollProp::m_flAwakeTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_awake_time` to handle errors.
     #[track_caller]
     pub fn awake_time(&self) -> f32 {
         crate::schema::expect_access(self.try_awake_time(), "CRagdollProp::m_flAwakeTime")
     }
 
+    /// Reads `awake_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_awake_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_AWAKE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `awake_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_awake_time` to handle errors.
     #[track_caller]
     pub fn set_awake_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_awake_time(value), "CRagdollProp::m_flAwakeTime");
     }
 
+    /// Writes `awake_time` with network notification, returning access errors to the caller.
     pub fn try_set_awake_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_AWAKE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CRagdollProp::m_flLastOriginChangeTime`.
+    /// Accesses engine field `CRagdollProp::m_flLastOriginChangeTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_origin_change_time` to handle errors.
     #[track_caller]
     pub fn last_origin_change_time(&self) -> f32 {
         crate::schema::expect_access(self.try_last_origin_change_time(), "CRagdollProp::m_flLastOriginChangeTime")
     }
 
+    /// Reads `last_origin_change_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_origin_change_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_ORIGIN_CHANGE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_origin_change_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_origin_change_time` to handle errors.
     #[track_caller]
     pub fn set_last_origin_change_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_origin_change_time(value), "CRagdollProp::m_flLastOriginChangeTime");
     }
 
+    /// Writes `last_origin_change_time` with network notification, returning access errors to the caller.
     pub fn try_set_last_origin_change_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_ORIGIN_CHANGE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CRagdollProp::m_strOriginClassName`.
+    /// Accesses engine field `CRagdollProp::m_strOriginClassName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_origin_class_name` to handle errors.
     #[track_caller]
     pub fn origin_class_name(&self) -> String {
         crate::schema::expect_access(self.try_origin_class_name(), "CRagdollProp::m_strOriginClassName")
     }
 
+    /// Reads `origin_class_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_origin_class_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_ORIGIN_CLASS_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `origin_class_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_origin_class_name` to handle errors.
     #[track_caller]
     pub fn set_origin_class_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_origin_class_name(value), "CRagdollProp::m_strOriginClassName");
     }
 
+    /// Writes `origin_class_name` with network notification, returning access errors to the caller.
     pub fn try_set_origin_class_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_ORIGIN_CLASS_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CRagdollProp::m_strSourceClassName`.
+    /// Accesses engine field `CRagdollProp::m_strSourceClassName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_source_class_name` to handle errors.
     #[track_caller]
     pub fn source_class_name(&self) -> String {
         crate::schema::expect_access(self.try_source_class_name(), "CRagdollProp::m_strSourceClassName")
     }
 
+    /// Reads `source_class_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_source_class_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_SOURCE_CLASS_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `source_class_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_source_class_name` to handle errors.
     #[track_caller]
     pub fn set_source_class_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_source_class_name(value), "CRagdollProp::m_strSourceClassName");
     }
 
+    /// Writes `source_class_name` with network notification, returning access errors to the caller.
     pub fn try_set_source_class_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_SOURCE_CLASS_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CRagdollProp::m_bHasBeenPhysgunned`.
+    /// Accesses engine field `CRagdollProp::m_bHasBeenPhysgunned` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_has_been_physgunned` to handle errors.
     #[track_caller]
     pub fn has_been_physgunned(&self) -> bool {
         crate::schema::expect_access(self.try_has_been_physgunned(), "CRagdollProp::m_bHasBeenPhysgunned")
     }
 
+    /// Reads `has_been_physgunned`, returning an error for an invalid object or incompatible schema.
     pub fn try_has_been_physgunned(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_BEEN_PHYSGUNNED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `has_been_physgunned` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_has_been_physgunned` to handle errors.
     #[track_caller]
     pub fn set_has_been_physgunned(&self, value: bool) {
         crate::schema::expect_access(self.try_set_has_been_physgunned(value), "CRagdollProp::m_bHasBeenPhysgunned");
     }
 
+    /// Writes `has_been_physgunned` with network notification, returning access errors to the caller.
     pub fn try_set_has_been_physgunned(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_BEEN_PHYSGUNNED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CRagdollProp::m_bAllowStretch`.
+    /// Accesses engine field `CRagdollProp::m_bAllowStretch` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_allow_stretch` to handle errors.
     #[track_caller]
     pub fn allow_stretch(&self) -> bool {
         crate::schema::expect_access(self.try_allow_stretch(), "CRagdollProp::m_bAllowStretch")
     }
 
+    /// Reads `allow_stretch`, returning an error for an invalid object or incompatible schema.
     pub fn try_allow_stretch(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALLOW_STRETCH;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `allow_stretch` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_allow_stretch` to handle errors.
     #[track_caller]
     pub fn set_allow_stretch(&self, value: bool) {
         crate::schema::expect_access(self.try_set_allow_stretch(value), "CRagdollProp::m_bAllowStretch");
     }
 
+    /// Writes `allow_stretch` with network notification, returning access errors to the caller.
     pub fn try_set_allow_stretch(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALLOW_STRETCH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CRagdollProp::m_flBlendWeight`.
+    /// Accesses engine field `CRagdollProp::m_flBlendWeight` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_blend_weight` to handle errors.
     #[track_caller]
     pub fn blend_weight(&self) -> f32 {
         crate::schema::expect_access(self.try_blend_weight(), "CRagdollProp::m_flBlendWeight")
     }
 
+    /// Reads `blend_weight`, returning an error for an invalid object or incompatible schema.
     pub fn try_blend_weight(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BLEND_WEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `blend_weight` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_blend_weight` to handle errors.
     #[track_caller]
     pub fn set_blend_weight(&self, value: f32) {
         crate::schema::expect_access(self.try_set_blend_weight(value), "CRagdollProp::m_flBlendWeight");
     }
 
+    /// Writes `blend_weight` with network notification, returning access errors to the caller.
     pub fn try_set_blend_weight(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BLEND_WEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CRagdollProp::m_flDefaultFadeScale`.
+    /// Accesses engine field `CRagdollProp::m_flDefaultFadeScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_default_fade_scale` to handle errors.
     #[track_caller]
     pub fn default_fade_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_default_fade_scale(), "CRagdollProp::m_flDefaultFadeScale")
     }
 
+    /// Reads `default_fade_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_default_fade_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DEFAULT_FADE_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `default_fade_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_default_fade_scale` to handle errors.
     #[track_caller]
     pub fn set_default_fade_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_default_fade_scale(value), "CRagdollProp::m_flDefaultFadeScale");
     }
 
+    /// Writes `default_fade_scale` with network notification, returning access errors to the caller.
     pub fn try_set_default_fade_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DEFAULT_FADE_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CRagdollProp::m_ragdollMins`.
+    /// Accesses engine field `CRagdollProp::m_ragdollMins` (`CUtlVector< Vector >`).
     pub fn ragdoll_mins(&self) -> crate::schema::SchemaVector<crate::schema::Vector> {
         let field = &fields::RAGDOLL_MINS;
         <crate::schema::SchemaVector<crate::schema::Vector>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CRagdollProp::m_ragdollMaxs`.
+    /// Accesses engine field `CRagdollProp::m_ragdollMaxs` (`CUtlVector< Vector >`).
     pub fn ragdoll_maxs(&self) -> crate::schema::SchemaVector<crate::schema::Vector> {
         let field = &fields::RAGDOLL_MAXS;
         <crate::schema::SchemaVector<crate::schema::Vector>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CRagdollProp::m_bShouldDeleteActivationRecord`.
+    /// Accesses engine field `CRagdollProp::m_bShouldDeleteActivationRecord` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_should_delete_activation_record` to handle errors.
     #[track_caller]
     pub fn should_delete_activation_record(&self) -> bool {
         crate::schema::expect_access(self.try_should_delete_activation_record(), "CRagdollProp::m_bShouldDeleteActivationRecord")
     }
 
+    /// Reads `should_delete_activation_record`, returning an error for an invalid object or incompatible schema.
     pub fn try_should_delete_activation_record(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SHOULD_DELETE_ACTIVATION_RECORD;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `should_delete_activation_record` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_should_delete_activation_record` to handle errors.
     #[track_caller]
     pub fn set_should_delete_activation_record(&self, value: bool) {
         crate::schema::expect_access(self.try_set_should_delete_activation_record(value), "CRagdollProp::m_bShouldDeleteActivationRecord");
     }
 
+    /// Writes `should_delete_activation_record` with network notification, returning access errors to the caller.
     pub fn try_set_should_delete_activation_record(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SHOULD_DELETE_ACTIVATION_RECORD;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CRagdollProp::m_vecNavObstacles`.
+    /// Accesses engine field `CRagdollProp::m_vecNavObstacles` (`CUtlVector< INavObstacle* >`).
     pub fn nav_obstacles(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::INavObstacle> {
         let field = &fields::VEC_NAV_OBSTACLES;
         <crate::schema::SchemaVector<crate::schema::wrappers::INavObstacle>>::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseAnimGraph` base class.
     pub fn parent(&self) -> super::CBaseAnimGraph {
         self.0.clone()
     }

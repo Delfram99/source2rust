@@ -1,5 +1,48 @@
 //! Native entity operations.
 //!
+//! # Find the operation
+//!
+//! This module supplies free functions for lookup and creation, plus methods on
+//! schema wrappers. Open the corresponding type to see those methods:
+//!
+//! | Type / module | Operations |
+//! | --- | --- |
+//! | [`CEntityInstance`] | Identity, classname, spawn, removal and entity inputs |
+//! | [`CBaseEntity`] | Damage, teleport, ownership, movement, touch, sounds and particles |
+//! | [`CBaseModelEntity`] | Model changes |
+//! | [`CBaseTrigger`] | Trigger filter checks |
+//! | [`CBasePlayerWeapon`], [`CCSWeaponBase`] | Typed shared weapon VData |
+//! | [`crate::players`] | Teams, respawn, inventory and player-specific operations |
+//!
+//! # Find and create entities
+//!
+//! [`iter`] walks live entities without allocating a snapshot. Handles include
+//! serial numbers; an entity index alone does not identify the same entity later.
+//!
+//! ```no_run
+//! use source2rust_cs2::prelude::*;
+//!
+//! for entity in entities::iter() {
+//!     if entity.classname_matches("prop_*") {
+//!         info!("{}: handle {}", entity.classname(), entity.handle());
+//!     }
+//! }
+//!
+//! let mut keys = EntityKeyValues::new();
+//! keys.set_string("targetname", "my_plugin_marker");
+//! keys.set_vector("origin", Vector::new(0.0, 0.0, 64.0));
+//! if let Some(entity) = entities::create_entity_by_name("info_target") {
+//!     entity.dispatch_spawn(Some(&keys));
+//!     // Store its full handle if needed; dropping the wrapper does not remove it.
+//!     entity.remove(); // Remove this illustrative entity when finished with it.
+//! }
+//! ```
+//!
+//! Creation and spawning are separate operations. Spawn parameters are copied by
+//! the engine; the caller still owns the [`crate::entity_keyvalues::EntityKeyValues`].
+//!
+//! # Inputs and touch callbacks
+//!
 //! ```no_run
 //! use source2rust_cs2::prelude::*;
 //! use schema::{QAngle, wrappers::{CBasePlayerWeapon, CBaseTrigger}};
@@ -22,6 +65,14 @@
 //! }
 //! ```
 //!
+//! Calling touch methods invokes engine callbacks; it does not create a physical
+//! overlap. Input names and value types depend on the target entity class.
+//! [`CEntityInstance::queue_input`] uses the engine I/O queue, including for a zero delay.
+//!
+//! # Model and gameplay changes
+//!
+//! Precache a model from the plugin's load/resource-manifest callback before using it:
+//!
 //! ```no_run
 //! use source2rust_cs2::CCSPlayerController;
 //!
@@ -29,7 +80,6 @@
 //!     player.pawn().set_model(model);
 //! }
 //! ```
-//!
 //!
 //! ```no_run
 //! use source2rust_cs2::CCSPlayerController;
@@ -44,6 +94,18 @@
 //!     player.change_team(3);
 //! }
 //! ```
+//!
+//! For damage with an attacker and impact data, see [`crate::builders::Damage`]
+//! and [`CBaseEntity::take_damage`]. A schema setter changes a field; engine methods
+//! such as [`CBaseEntity::set_entity_move_type`] also perform the associated engine work.
+//!
+//! # Lifetime and errors
+//!
+//! Wrappers are checked paths, not owners. Dropping one or unloading a plugin does
+//! not remove its created entities. Remove plugin-owned entities when appropriate
+//! and discard map-scoped state on map end. Engine operations require the game thread;
+//! invalid objects and host failures panic in SDK wrappers. Do not retain raw pointers
+//! across callbacks or mutate unrelated entities while traversing their live list.
 
 use crate::{
     expect_api,
@@ -59,21 +121,25 @@ use crate::{
 use source2rust_host::entities as host;
 use std::{ffi::c_void, ptr::NonNull};
 
+/// Resolves a current entity index to a full handle, or `None` if no entity exists.
 #[track_caller]
 pub fn ent_index_to_handle(entity_index: i32) -> Option<i32> {
     expect_api(host::ent_index_to_handle(entity_index), "entities::ent_index_to_handle")
 }
 
+/// Extracts the entity index from a full handle; this does not keep the entity alive.
 #[track_caller]
 pub fn ent_handle_to_index(entity_handle: i32) -> i32 {
     expect_api(host::ent_handle_to_index(entity_handle), "entities::ent_handle_to_index")
 }
 
+/// Checks whether the full handle currently resolves to an entity.
 #[track_caller]
 pub fn is_valid_entity(entity_handle: i32) -> bool {
     expect_api(host::is_valid_entity(entity_handle), "entities::is_valid_entity")
 }
 
+/// Finds the next entity of a class after `start_handle`; `None` starts the search.
 #[track_caller]
 pub fn find_entity_by_classname(start_handle: Option<i32>, classname: &str) -> Option<CEntityInstance> {
     expect_api(
@@ -83,18 +149,21 @@ pub fn find_entity_by_classname(start_handle: Option<i32>, classname: &str) -> O
     .map(|handle| CEntityInstance::new(SchemaObject::from_entity(handle)))
 }
 
+/// Finds the next entity by engine target name after `start_handle`; `None` starts the search.
 #[track_caller]
 pub fn find_entity_by_name(start_handle: Option<i32>, name: &str) -> Option<CEntityInstance> {
     expect_api(host::find_entity_by_name(start_handle, name), "entities::find_entity_by_name")
         .map(|handle| CEntityInstance::new(SchemaObject::from_entity(handle)))
 }
 
+/// Returns the first active entity for engine-order traversal.
 #[track_caller]
 pub fn get_first_active_entity() -> Option<CEntityInstance> {
     expect_api(host::get_first_active_entity(), "entities::get_first_active_entity")
         .map(|handle| CEntityInstance::new(SchemaObject::from_entity(handle)))
 }
 
+/// Returns the next active entity after a full handle. Do not remove the current entity before advancing.
 #[track_caller]
 pub fn get_next_active_entity(entity_handle: i32) -> Option<CEntityInstance> {
     expect_api(host::get_next_active_entity(entity_handle), "entities::get_next_active_entity")
@@ -111,6 +180,7 @@ pub fn iter() -> impl Iterator<Item = CEntityInstance> {
     .map(|handle| CEntityInstance::new(SchemaObject::from_entity(handle)))
 }
 
+/// Creates an unspawned entity of this class, or `None` if creation fails. Spawn it after setting parameters.
 #[track_caller]
 pub fn create_entity_by_name(classname: &str) -> Option<CEntityInstance> {
     expect_api(host::create_entity_by_name(classname), "entities::create_entity_by_name")
@@ -130,16 +200,19 @@ impl CEntityInstance {
         expect_api(host::get_entity_handle(self.schema()), "entity::handle")
     }
 
+    /// Returns the entity index for this checked object.
     #[track_caller]
     pub fn index(&self) -> i32 {
         ent_handle_to_index(self.handle())
     }
 
+    /// Copies the entity's engine class name.
     #[track_caller]
     pub fn classname(&self) -> String {
         expect_api(host::get_entity_classname(self.schema()), "entity::classname")
     }
 
+    /// Copies the entity's target name.
     #[track_caller]
     pub fn entity_name(&self) -> String {
         expect_api(host::get_entity_name(self.schema()), "entity::entity_name")
@@ -204,6 +277,7 @@ impl CEntityInstance {
         );
     }
 
+    /// Whether the engine identifies this entity as a weapon.
     #[track_caller]
     pub fn is_weapon(&self) -> bool {
         expect_api(host::is_entity_weapon(self.schema()), "entity::is_weapon")
@@ -217,6 +291,7 @@ impl CEntityInstance {
 }
 
 impl CBaseTrigger {
+    /// Asks this trigger's engine filters whether `other` is eligible.
     #[track_caller]
     pub fn passes_trigger_filters(&self, other: &CBaseEntity) -> bool {
         expect_api(
@@ -313,6 +388,7 @@ impl CBaseEntity {
         expect_api(host::end_touch_entity(self.schema(), other.schema()), "entity::end_touch");
     }
 
+    /// Dispatches a configured particle from this entity.
     #[track_caller]
     pub fn dispatch_particle(&self, particle: &crate::builders::Particle<'_>) {
         crate::engine::dispatch_particle(self, particle);
@@ -324,6 +400,7 @@ impl CBaseEntity {
         expect_api(host::set_collision_group(self.schema(), group), "CBaseEntity::SetCollisionGroup");
     }
 
+    /// Notifies the engine after collision-rule changes that require recalculation.
     #[track_caller]
     pub fn collision_rules_changed(&self) {
         expect_api(host::collision_rules_changed(self.schema()), "CBaseEntity::CollisionRulesChanged");
@@ -355,16 +432,19 @@ impl CBaseEntity {
         );
     }
 
+    /// Stops a named sound event emitted by this entity.
     #[track_caller]
     pub fn stop_sound(&self, sound: &str) {
         crate::engine::stop_sound(self, sound);
     }
 
+    /// Whether the engine identifies this entity as a player pawn.
     #[track_caller]
     pub fn is_player_pawn(&self) -> bool {
         expect_api(host::is_player_pawn(self.schema()), "CBaseEntity::IsPlayerPawn")
     }
 
+    /// Whether the engine identifies this entity as a player controller.
     #[track_caller]
     pub fn is_player_controller(&self) -> bool {
         expect_api(host::is_player_controller(self.schema()), "CBaseEntity::IsPlayerController")
@@ -393,6 +473,7 @@ impl CBaseEntity {
 }
 
 impl CGameSceneNode {
+    /// Resolves the entity's skeleton instance, if available.
     pub fn get_skeleton_instance(&self) -> Option<CSkeletonInstance> {
         let skeleton = CSkeletonInstance::new(self.schema().skeleton_instance());
         skeleton.is_valid().then_some(skeleton)
@@ -400,6 +481,7 @@ impl CGameSceneNode {
 }
 
 impl CBaseModelEntity {
+    /// Sets the model through the engine. Precache the model resource before use.
     #[track_caller]
     pub fn set_model(&self, model: &str) {
         expect_api(host::set_model(self.schema(), model), "CBaseModelEntity::SetModel");
@@ -407,26 +489,31 @@ impl CBaseModelEntity {
 }
 
 impl CBasePlayerWeapon {
+    /// Resolves the weapon's typed static VData, if available.
     pub fn v_data(&self) -> Option<CBasePlayerWeaponVData> {
         self.get_v_data()
     }
 }
 
 impl CCSWeaponBase {
+    /// Resolves the weapon's typed static VData, if available.
     pub fn v_data(&self) -> Option<CCSWeaponBaseVData> {
         self.get_v_data()
     }
 
+    /// Reads the CS2 weapon type from its VData.
     #[track_caller]
     pub fn weapon_type(&self) -> CSWeaponType {
         CSWeaponType(expect_api(host::get_weapon_type(self.schema()), "weapon::weapon_type") as u32)
     }
 
+    /// Reads the CS2 weapon category from its VData.
     #[track_caller]
     pub fn weapon_category(&self) -> CSWeaponCategory {
         CSWeaponCategory(expect_api(host::get_weapon_category(self.schema()), "weapon::weapon_category") as u32)
     }
 
+    /// Reads the inventory gear slot from weapon VData.
     #[track_caller]
     pub fn gear_slot(&self) -> gear_slot_t {
         gear_slot_t(expect_api(host::get_weapon_gear_slot(self.schema()), "weapon::gear_slot") as u32)

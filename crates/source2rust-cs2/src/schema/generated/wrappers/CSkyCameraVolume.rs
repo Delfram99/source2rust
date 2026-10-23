@@ -2,6 +2,38 @@
 use super::super::classes::CSkyCameraVolume as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CSkyCameraVolume`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CSkyCameraVolume)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_vBoxMins` | `Vector` | [`box_mins()`](Self::box_mins) → `Vector` | [`set_box_mins()`](Self::set_box_mins) |
+/// | `m_vBoxMaxs` | `Vector` | [`box_maxs()`](Self::box_maxs) → `Vector` | [`set_box_maxs()`](Self::set_box_maxs) |
+/// | `m_hTarget` | `CHandle< CSkyCameraVolumeTarget >` | [`target()`](Self::target) → `wrappers::CSkyCameraVolumeTarget` | [`set_target(i32)`](Self::set_target) (full handle) |
+/// | `m_nPriority` | `int32` | [`priority()`](Self::priority) → `i32` | [`set_priority()`](Self::set_priority) |
+/// | `m_bIsEnabled` | `bool` | [`is_enabled()`](Self::is_enabled) → `bool` | [`set_is_enabled()`](Self::set_is_enabled) |
+/// | `m_bSkyboxBlurEffect` | `bool` | [`skybox_blur_effect()`](Self::skybox_blur_effect) → `bool` | [`set_skybox_blur_effect()`](Self::set_skybox_blur_effect) |
+/// | `m_vBlurOrigin` | `Vector` | [`blur_origin()`](Self::blur_origin) → `Vector` | [`set_blur_origin()`](Self::set_blur_origin) |
+/// | `m_bSkyboxReceivesWorldCsm` | `bool` | [`skybox_receives_world_csm()`](Self::skybox_receives_world_csm) → `bool` | [`set_skybox_receives_world_csm()`](Self::set_skybox_receives_world_csm) |
+/// | `m_bWorldReceivesSkyboxCsm` | `bool` | [`world_receives_skybox_csm()`](Self::world_receives_skybox_csm) → `bool` | [`set_world_receives_skybox_csm()`](Self::set_world_receives_skybox_csm) |
+/// | `m_bStartDisabled` | `bool` | [`start_disabled()`](Self::start_disabled) → `bool` | [`set_start_disabled()`](Self::set_start_disabled) |
+/// | `m_iszTargetName` | `CUtlSymbolLarge` | [`target_name()`](Self::target_name) → `String` | [`set_target_name()`](Self::set_target_name) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CSkyCameraVolume(pub(crate) super::CBaseEntity);
 
@@ -15,249 +47,328 @@ impl CSkyCameraVolume {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CSkyCameraVolume")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CSkyCameraVolume::m_vBoxMins`.
+    /// Accesses engine field `CSkyCameraVolume::m_vBoxMins` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_box_mins` to handle errors.
     #[track_caller]
     pub fn box_mins(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_box_mins(), "CSkyCameraVolume::m_vBoxMins")
     }
 
+    /// Reads `box_mins`, returning an error for an invalid object or incompatible schema.
     pub fn try_box_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_BOX_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `box_mins` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_box_mins` to handle errors.
     #[track_caller]
     pub fn set_box_mins(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_box_mins(value), "CSkyCameraVolume::m_vBoxMins");
     }
 
+    /// Writes `box_mins` with network notification, returning access errors to the caller.
     pub fn try_set_box_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_BOX_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSkyCameraVolume::m_vBoxMaxs`.
+    /// Accesses engine field `CSkyCameraVolume::m_vBoxMaxs` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_box_maxs` to handle errors.
     #[track_caller]
     pub fn box_maxs(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_box_maxs(), "CSkyCameraVolume::m_vBoxMaxs")
     }
 
+    /// Reads `box_maxs`, returning an error for an invalid object or incompatible schema.
     pub fn try_box_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_BOX_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `box_maxs` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_box_maxs` to handle errors.
     #[track_caller]
     pub fn set_box_maxs(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_box_maxs(value), "CSkyCameraVolume::m_vBoxMaxs");
     }
 
+    /// Writes `box_maxs` with network notification, returning access errors to the caller.
     pub fn try_set_box_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_BOX_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSkyCameraVolume::m_hTarget`.
+    /// Accesses engine field `CSkyCameraVolume::m_hTarget` (`CHandle< CSkyCameraVolumeTarget >`).
     pub fn target(&self) -> super::CSkyCameraVolumeTarget {
         let field = &fields::H_TARGET;
         super::CSkyCameraVolumeTarget::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `target` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target` to handle errors.
     #[track_caller]
     pub fn set_target(&self, value: i32) {
         crate::schema::expect_access(self.try_set_target(value), "CSkyCameraVolume::m_hTarget");
     }
 
+    /// Writes `target` with network notification, returning access errors to the caller.
     pub fn try_set_target(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TARGET;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CSkyCameraVolume::m_nPriority`.
+    /// Accesses engine field `CSkyCameraVolume::m_nPriority` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_priority` to handle errors.
     #[track_caller]
     pub fn priority(&self) -> i32 {
         crate::schema::expect_access(self.try_priority(), "CSkyCameraVolume::m_nPriority")
     }
 
+    /// Reads `priority`, returning an error for an invalid object or incompatible schema.
     pub fn try_priority(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PRIORITY;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `priority` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_priority` to handle errors.
     #[track_caller]
     pub fn set_priority(&self, value: i32) {
         crate::schema::expect_access(self.try_set_priority(value), "CSkyCameraVolume::m_nPriority");
     }
 
+    /// Writes `priority` with network notification, returning access errors to the caller.
     pub fn try_set_priority(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PRIORITY;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSkyCameraVolume::m_bIsEnabled`.
+    /// Accesses engine field `CSkyCameraVolume::m_bIsEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_enabled` to handle errors.
     #[track_caller]
     pub fn is_enabled(&self) -> bool {
         crate::schema::expect_access(self.try_is_enabled(), "CSkyCameraVolume::m_bIsEnabled")
     }
 
+    /// Reads `is_enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_enabled` to handle errors.
     #[track_caller]
     pub fn set_is_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_enabled(value), "CSkyCameraVolume::m_bIsEnabled");
     }
 
+    /// Writes `is_enabled` with network notification, returning access errors to the caller.
     pub fn try_set_is_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CSkyCameraVolume::m_bSkyboxBlurEffect`.
+    /// Accesses engine field `CSkyCameraVolume::m_bSkyboxBlurEffect` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_skybox_blur_effect` to handle errors.
     #[track_caller]
     pub fn skybox_blur_effect(&self) -> bool {
         crate::schema::expect_access(self.try_skybox_blur_effect(), "CSkyCameraVolume::m_bSkyboxBlurEffect")
     }
 
+    /// Reads `skybox_blur_effect`, returning an error for an invalid object or incompatible schema.
     pub fn try_skybox_blur_effect(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SKYBOX_BLUR_EFFECT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `skybox_blur_effect` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_skybox_blur_effect` to handle errors.
     #[track_caller]
     pub fn set_skybox_blur_effect(&self, value: bool) {
         crate::schema::expect_access(self.try_set_skybox_blur_effect(value), "CSkyCameraVolume::m_bSkyboxBlurEffect");
     }
 
+    /// Writes `skybox_blur_effect` with network notification, returning access errors to the caller.
     pub fn try_set_skybox_blur_effect(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SKYBOX_BLUR_EFFECT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CSkyCameraVolume::m_vBlurOrigin`.
+    /// Accesses engine field `CSkyCameraVolume::m_vBlurOrigin` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_blur_origin` to handle errors.
     #[track_caller]
     pub fn blur_origin(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_blur_origin(), "CSkyCameraVolume::m_vBlurOrigin")
     }
 
+    /// Reads `blur_origin`, returning an error for an invalid object or incompatible schema.
     pub fn try_blur_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_BLUR_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `blur_origin` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_blur_origin` to handle errors.
     #[track_caller]
     pub fn set_blur_origin(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_blur_origin(value), "CSkyCameraVolume::m_vBlurOrigin");
     }
 
+    /// Writes `blur_origin` with network notification, returning access errors to the caller.
     pub fn try_set_blur_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_BLUR_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSkyCameraVolume::m_bSkyboxReceivesWorldCsm`.
+    /// Accesses engine field `CSkyCameraVolume::m_bSkyboxReceivesWorldCsm` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_skybox_receives_world_csm` to handle errors.
     #[track_caller]
     pub fn skybox_receives_world_csm(&self) -> bool {
         crate::schema::expect_access(self.try_skybox_receives_world_csm(), "CSkyCameraVolume::m_bSkyboxReceivesWorldCsm")
     }
 
+    /// Reads `skybox_receives_world_csm`, returning an error for an invalid object or incompatible schema.
     pub fn try_skybox_receives_world_csm(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SKYBOX_RECEIVES_WORLD_CSM;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `skybox_receives_world_csm` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_skybox_receives_world_csm` to handle errors.
     #[track_caller]
     pub fn set_skybox_receives_world_csm(&self, value: bool) {
         crate::schema::expect_access(self.try_set_skybox_receives_world_csm(value), "CSkyCameraVolume::m_bSkyboxReceivesWorldCsm");
     }
 
+    /// Writes `skybox_receives_world_csm` with network notification, returning access errors to the caller.
     pub fn try_set_skybox_receives_world_csm(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SKYBOX_RECEIVES_WORLD_CSM;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CSkyCameraVolume::m_bWorldReceivesSkyboxCsm`.
+    /// Accesses engine field `CSkyCameraVolume::m_bWorldReceivesSkyboxCsm` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_world_receives_skybox_csm` to handle errors.
     #[track_caller]
     pub fn world_receives_skybox_csm(&self) -> bool {
         crate::schema::expect_access(self.try_world_receives_skybox_csm(), "CSkyCameraVolume::m_bWorldReceivesSkyboxCsm")
     }
 
+    /// Reads `world_receives_skybox_csm`, returning an error for an invalid object or incompatible schema.
     pub fn try_world_receives_skybox_csm(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_WORLD_RECEIVES_SKYBOX_CSM;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `world_receives_skybox_csm` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_world_receives_skybox_csm` to handle errors.
     #[track_caller]
     pub fn set_world_receives_skybox_csm(&self, value: bool) {
         crate::schema::expect_access(self.try_set_world_receives_skybox_csm(value), "CSkyCameraVolume::m_bWorldReceivesSkyboxCsm");
     }
 
+    /// Writes `world_receives_skybox_csm` with network notification, returning access errors to the caller.
     pub fn try_set_world_receives_skybox_csm(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_WORLD_RECEIVES_SKYBOX_CSM;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CSkyCameraVolume::m_bStartDisabled`.
+    /// Accesses engine field `CSkyCameraVolume::m_bStartDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_disabled` to handle errors.
     #[track_caller]
     pub fn start_disabled(&self) -> bool {
         crate::schema::expect_access(self.try_start_disabled(), "CSkyCameraVolume::m_bStartDisabled")
     }
 
+    /// Reads `start_disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `start_disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_disabled` to handle errors.
     #[track_caller]
     pub fn set_start_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_start_disabled(value), "CSkyCameraVolume::m_bStartDisabled");
     }
 
+    /// Writes `start_disabled` with network notification, returning access errors to the caller.
     pub fn try_set_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CSkyCameraVolume::m_iszTargetName`.
+    /// Accesses engine field `CSkyCameraVolume::m_iszTargetName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_target_name` to handle errors.
     #[track_caller]
     pub fn target_name(&self) -> String {
         crate::schema::expect_access(self.try_target_name(), "CSkyCameraVolume::m_iszTargetName")
     }
 
+    /// Reads `target_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_target_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_TARGET_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `target_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target_name` to handle errors.
     #[track_caller]
     pub fn set_target_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_target_name(value), "CSkyCameraVolume::m_iszTargetName");
     }
 
+    /// Writes `target_name` with network notification, returning access errors to the caller.
     pub fn try_set_target_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_TARGET_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

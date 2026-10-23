@@ -2,6 +2,34 @@
 use super::super::classes::CPlayer_MovementServices_Humanoid as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPlayer_MovementServices_Humanoid`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPlayer_MovementServices`](crate::schema::wrappers::CPlayer_MovementServices). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPlayer_MovementServices_Humanoid)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flStepSoundTime` | `float32` | [`step_sound_time()`](Self::step_sound_time) → `f32` | [`set_step_sound_time()`](Self::set_step_sound_time) |
+/// | `m_flFallVelocity` | `float32` | [`fall_velocity()`](Self::fall_velocity) → `f32` | [`set_fall_velocity()`](Self::set_fall_velocity) |
+/// | `m_groundNormal` | `Vector` | [`ground_normal()`](Self::ground_normal) → `Vector` | [`set_ground_normal()`](Self::set_ground_normal) |
+/// | `m_flSurfaceFriction` | `float32` | [`surface_friction()`](Self::surface_friction) → `f32` | [`set_surface_friction()`](Self::set_surface_friction) |
+/// | `m_surfaceProps` | `CUtlStringToken` | [`surface_props()`](Self::surface_props) → `StringToken` | [`set_surface_props()`](Self::set_surface_props) |
+/// | `m_nStepside` | `int32` | [`stepside()`](Self::stepside) → `i32` | [`set_stepside()`](Self::set_stepside) |
+/// | `m_vecSmoothedVelocity` | `Vector` | [`smoothed_velocity()`](Self::smoothed_velocity) → `Vector` | [`set_smoothed_velocity()`](Self::set_smoothed_velocity) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPlayer_MovementServices_Humanoid(pub(crate) super::CPlayer_MovementServices);
 
@@ -15,165 +43,218 @@ impl CPlayer_MovementServices_Humanoid {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPlayer_MovementServices_Humanoid")
     }
 
-    /// `CPlayer_MovementServices_Humanoid::m_flStepSoundTime`.
+    /// Accesses engine field `CPlayer_MovementServices_Humanoid::m_flStepSoundTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_step_sound_time` to handle errors.
     #[track_caller]
     pub fn step_sound_time(&self) -> f32 {
         crate::schema::expect_access(self.try_step_sound_time(), "CPlayer_MovementServices_Humanoid::m_flStepSoundTime")
     }
 
+    /// Reads `step_sound_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_step_sound_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_STEP_SOUND_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `step_sound_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_step_sound_time` to handle errors.
     #[track_caller]
     pub fn set_step_sound_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_step_sound_time(value), "CPlayer_MovementServices_Humanoid::m_flStepSoundTime");
     }
 
+    /// Writes `step_sound_time` with network notification, returning access errors to the caller.
     pub fn try_set_step_sound_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_STEP_SOUND_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPlayer_MovementServices_Humanoid::m_flFallVelocity`.
+    /// Accesses engine field `CPlayer_MovementServices_Humanoid::m_flFallVelocity` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fall_velocity` to handle errors.
     #[track_caller]
     pub fn fall_velocity(&self) -> f32 {
         crate::schema::expect_access(self.try_fall_velocity(), "CPlayer_MovementServices_Humanoid::m_flFallVelocity")
     }
 
+    /// Reads `fall_velocity`, returning an error for an invalid object or incompatible schema.
     pub fn try_fall_velocity(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FALL_VELOCITY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fall_velocity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fall_velocity` to handle errors.
     #[track_caller]
     pub fn set_fall_velocity(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fall_velocity(value), "CPlayer_MovementServices_Humanoid::m_flFallVelocity");
     }
 
+    /// Writes `fall_velocity` with network notification, returning access errors to the caller.
     pub fn try_set_fall_velocity(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FALL_VELOCITY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPlayer_MovementServices_Humanoid::m_groundNormal`.
+    /// Accesses engine field `CPlayer_MovementServices_Humanoid::m_groundNormal` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ground_normal` to handle errors.
     #[track_caller]
     pub fn ground_normal(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_ground_normal(), "CPlayer_MovementServices_Humanoid::m_groundNormal")
     }
 
+    /// Reads `ground_normal`, returning an error for an invalid object or incompatible schema.
     pub fn try_ground_normal(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::GROUND_NORMAL;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `ground_normal` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ground_normal` to handle errors.
     #[track_caller]
     pub fn set_ground_normal(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_ground_normal(value), "CPlayer_MovementServices_Humanoid::m_groundNormal");
     }
 
+    /// Writes `ground_normal` with network notification, returning access errors to the caller.
     pub fn try_set_ground_normal(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::GROUND_NORMAL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPlayer_MovementServices_Humanoid::m_flSurfaceFriction`.
+    /// Accesses engine field `CPlayer_MovementServices_Humanoid::m_flSurfaceFriction` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_surface_friction` to handle errors.
     #[track_caller]
     pub fn surface_friction(&self) -> f32 {
         crate::schema::expect_access(self.try_surface_friction(), "CPlayer_MovementServices_Humanoid::m_flSurfaceFriction")
     }
 
+    /// Reads `surface_friction`, returning an error for an invalid object or incompatible schema.
     pub fn try_surface_friction(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SURFACE_FRICTION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `surface_friction` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_surface_friction` to handle errors.
     #[track_caller]
     pub fn set_surface_friction(&self, value: f32) {
         crate::schema::expect_access(self.try_set_surface_friction(value), "CPlayer_MovementServices_Humanoid::m_flSurfaceFriction");
     }
 
+    /// Writes `surface_friction` with network notification, returning access errors to the caller.
     pub fn try_set_surface_friction(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SURFACE_FRICTION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPlayer_MovementServices_Humanoid::m_surfaceProps`.
+    /// Accesses engine field `CPlayer_MovementServices_Humanoid::m_surfaceProps` (`CUtlStringToken`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_surface_props` to handle errors.
     #[track_caller]
     pub fn surface_props(&self) -> crate::schema::StringToken {
         crate::schema::expect_access(self.try_surface_props(), "CPlayer_MovementServices_Humanoid::m_surfaceProps")
     }
 
+    /// Reads `surface_props`, returning an error for an invalid object or incompatible schema.
     pub fn try_surface_props(&self) -> Result<crate::schema::StringToken, crate::ApiError> {
         let field = &fields::SURFACE_PROPS;
         <crate::schema::StringToken as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `surface_props` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_surface_props` to handle errors.
     #[track_caller]
     pub fn set_surface_props(&self, value: crate::schema::StringToken) {
         crate::schema::expect_access(self.try_set_surface_props(value), "CPlayer_MovementServices_Humanoid::m_surfaceProps");
     }
 
+    /// Writes `surface_props` with network notification, returning access errors to the caller.
     pub fn try_set_surface_props(&self, value: crate::schema::StringToken) -> Result<(), crate::ApiError> {
         let field = &fields::SURFACE_PROPS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPlayer_MovementServices_Humanoid::m_nStepside`.
+    /// Accesses engine field `CPlayer_MovementServices_Humanoid::m_nStepside` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_stepside` to handle errors.
     #[track_caller]
     pub fn stepside(&self) -> i32 {
         crate::schema::expect_access(self.try_stepside(), "CPlayer_MovementServices_Humanoid::m_nStepside")
     }
 
+    /// Reads `stepside`, returning an error for an invalid object or incompatible schema.
     pub fn try_stepside(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_STEPSIDE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `stepside` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_stepside` to handle errors.
     #[track_caller]
     pub fn set_stepside(&self, value: i32) {
         crate::schema::expect_access(self.try_set_stepside(value), "CPlayer_MovementServices_Humanoid::m_nStepside");
     }
 
+    /// Writes `stepside` with network notification, returning access errors to the caller.
     pub fn try_set_stepside(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_STEPSIDE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPlayer_MovementServices_Humanoid::m_vecSmoothedVelocity`.
+    /// Accesses engine field `CPlayer_MovementServices_Humanoid::m_vecSmoothedVelocity` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_smoothed_velocity` to handle errors.
     #[track_caller]
     pub fn smoothed_velocity(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_smoothed_velocity(), "CPlayer_MovementServices_Humanoid::m_vecSmoothedVelocity")
     }
 
+    /// Reads `smoothed_velocity`, returning an error for an invalid object or incompatible schema.
     pub fn try_smoothed_velocity(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_SMOOTHED_VELOCITY;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `smoothed_velocity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_smoothed_velocity` to handle errors.
     #[track_caller]
     pub fn set_smoothed_velocity(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_smoothed_velocity(value), "CPlayer_MovementServices_Humanoid::m_vecSmoothedVelocity");
     }
 
+    /// Writes `smoothed_velocity` with network notification, returning access errors to the caller.
     pub fn try_set_smoothed_velocity(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_SMOOTHED_VELOCITY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CPlayer_MovementServices` base class.
     pub fn parent(&self) -> super::CPlayer_MovementServices {
         self.0.clone()
     }

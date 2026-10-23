@@ -2,6 +2,66 @@
 use super::super::classes::CHostage as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CHostage`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CHostageExpresserShim`](crate::schema::wrappers::CHostageExpresserShim). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CHostage)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_OnHostageBeginGrab` | `CEntityIOOutput` | [`on_hostage_begin_grab()`](Self::on_hostage_begin_grab) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnFirstPickedUp` | `CEntityIOOutput` | [`on_first_picked_up()`](Self::on_first_picked_up) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnDroppedNotRescued` | `CEntityIOOutput` | [`on_dropped_not_rescued()`](Self::on_dropped_not_rescued) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnRescued` | `CEntityIOOutput` | [`on_rescued()`](Self::on_rescued) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_entitySpottedState` | `EntitySpottedState_t` | [`entity_spotted_state()`](Self::entity_spotted_state) → `wrappers::EntitySpottedState_t` | Through the returned object |
+/// | `m_nSpotRules` | `int32` | [`spot_rules()`](Self::spot_rules) → `i32` | [`set_spot_rules()`](Self::set_spot_rules) |
+/// | `m_uiHostageSpawnExclusionGroupMask` | `uint32` | [`hostage_spawn_exclusion_group_mask()`](Self::hostage_spawn_exclusion_group_mask) → `u32` | [`set_hostage_spawn_exclusion_group_mask()`](Self::set_hostage_spawn_exclusion_group_mask) |
+/// | `m_nHostageSpawnRandomFactor` | `uint32` | [`hostage_spawn_random_factor()`](Self::hostage_spawn_random_factor) → `u32` | [`set_hostage_spawn_random_factor()`](Self::set_hostage_spawn_random_factor) |
+/// | `m_bRemove` | `bool` | [`remove()`](Self::remove) → `bool` | [`set_remove()`](Self::set_remove) |
+/// | `m_vel` | `Vector` | [`vel()`](Self::vel) → `Vector` | [`set_vel()`](Self::set_vel) |
+/// | `m_isRescued` | `bool` | [`is_rescued()`](Self::is_rescued) → `bool` | [`set_is_rescued()`](Self::set_is_rescued) |
+/// | `m_jumpedThisFrame` | `bool` | [`jumped_this_frame()`](Self::jumped_this_frame) → `bool` | [`set_jumped_this_frame()`](Self::set_jumped_this_frame) |
+/// | `m_nHostageState` | `int32` | [`hostage_state()`](Self::hostage_state) → `i32` | [`set_hostage_state()`](Self::set_hostage_state) |
+/// | `m_leader` | `CHandle< CBaseEntity >` | [`leader()`](Self::leader) → `wrappers::CBaseEntity` | [`set_leader(i32)`](Self::set_leader) (full handle) |
+/// | `m_lastLeader` | `CHandle< CCSPlayerPawnBase >` | [`last_leader()`](Self::last_leader) → `wrappers::CCSPlayerPawnBase` | [`set_last_leader(i32)`](Self::set_last_leader) (full handle) |
+/// | `m_reuseTimer` | `CountdownTimer` | [`reuse_timer()`](Self::reuse_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_hasBeenUsed` | `bool` | [`has_been_used()`](Self::has_been_used) → `bool` | [`set_has_been_used()`](Self::set_has_been_used) |
+/// | `m_accel` | `Vector` | [`accel()`](Self::accel) → `Vector` | [`set_accel()`](Self::set_accel) |
+/// | `m_isRunning` | `bool` | [`is_running()`](Self::is_running) → `bool` | [`set_is_running()`](Self::set_is_running) |
+/// | `m_isCrouching` | `bool` | [`is_crouching()`](Self::is_crouching) → `bool` | [`set_is_crouching()`](Self::set_is_crouching) |
+/// | `m_jumpTimer` | `CountdownTimer` | [`jump_timer()`](Self::jump_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_isWaitingForLeader` | `bool` | [`is_waiting_for_leader()`](Self::is_waiting_for_leader) → `bool` | [`set_is_waiting_for_leader()`](Self::set_is_waiting_for_leader) |
+/// | `m_repathTimer` | `CountdownTimer` | [`repath_timer()`](Self::repath_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_inhibitDoorTimer` | `CountdownTimer` | [`inhibit_door_timer()`](Self::inhibit_door_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_inhibitObstacleAvoidanceTimer` | `CountdownTimer` | [`inhibit_obstacle_avoidance_timer()`](Self::inhibit_obstacle_avoidance_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_wiggleTimer` | `CountdownTimer` | [`wiggle_timer()`](Self::wiggle_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_isAdjusted` | `bool` | [`is_adjusted()`](Self::is_adjusted) → `bool` | [`set_is_adjusted()`](Self::set_is_adjusted) |
+/// | `m_bHandsHaveBeenCut` | `bool` | [`hands_have_been_cut()`](Self::hands_have_been_cut) → `bool` | [`set_hands_have_been_cut()`](Self::set_hands_have_been_cut) |
+/// | `m_hHostageGrabber` | `CHandle< CCSPlayerPawn >` | [`hostage_grabber()`](Self::hostage_grabber) → `wrappers::CCSPlayerPawn` | [`set_hostage_grabber(i32)`](Self::set_hostage_grabber) (full handle) |
+/// | `m_fLastGrabTime` | `float32` | [`last_grab_time()`](Self::last_grab_time) → `f32` | [`set_last_grab_time()`](Self::set_last_grab_time) |
+/// | `m_vecPositionWhenStartedDroppingToGround` | `Vector` | [`position_when_started_dropping_to_ground()`](Self::position_when_started_dropping_to_ground) → `Vector` | [`set_position_when_started_dropping_to_ground()`](Self::set_position_when_started_dropping_to_ground) |
+/// | `m_vecGrabbedPos` | `Vector` | [`grabbed_pos()`](Self::grabbed_pos) → `Vector` | [`set_grabbed_pos()`](Self::set_grabbed_pos) |
+/// | `m_flRescueStartTime` | `float32` | [`rescue_start_time()`](Self::rescue_start_time) → `f32` | [`set_rescue_start_time()`](Self::set_rescue_start_time) |
+/// | `m_flGrabSuccessTime` | `float32` | [`grab_success_time()`](Self::grab_success_time) → `f32` | [`set_grab_success_time()`](Self::set_grab_success_time) |
+/// | `m_flDropStartTime` | `float32` | [`drop_start_time()`](Self::drop_start_time) → `f32` | [`set_drop_start_time()`](Self::set_drop_start_time) |
+/// | `m_nApproachRewardPayouts` | `int32` | [`approach_reward_payouts()`](Self::approach_reward_payouts) → `i32` | [`set_approach_reward_payouts()`](Self::set_approach_reward_payouts) |
+/// | `m_nPickupEventCount` | `int32` | [`pickup_event_count()`](Self::pickup_event_count) → `i32` | [`set_pickup_event_count()`](Self::set_pickup_event_count) |
+/// | `m_vecSpawnGroundPos` | `Vector` | [`spawn_ground_pos()`](Self::spawn_ground_pos) → `Vector` | [`set_spawn_ground_pos()`](Self::set_spawn_ground_pos) |
+/// | `m_vecHostageResetPosition` | `Vector` | [`hostage_reset_position()`](Self::hostage_reset_position) → `Vector` | [`set_hostage_reset_position()`](Self::set_hostage_reset_position) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CHostage(pub(crate) super::CHostageExpresserShim);
 
@@ -15,662 +75,854 @@ impl CHostage {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CHostage")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CHostage::m_OnHostageBeginGrab`.
+    /// Accesses engine field `CHostage::m_OnHostageBeginGrab` (`CEntityIOOutput`).
     pub fn on_hostage_begin_grab(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_HOSTAGE_BEGIN_GRAB;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CHostage::m_OnFirstPickedUp`.
+    /// Accesses engine field `CHostage::m_OnFirstPickedUp` (`CEntityIOOutput`).
     pub fn on_first_picked_up(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_FIRST_PICKED_UP;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CHostage::m_OnDroppedNotRescued`.
+    /// Accesses engine field `CHostage::m_OnDroppedNotRescued` (`CEntityIOOutput`).
     pub fn on_dropped_not_rescued(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_DROPPED_NOT_RESCUED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CHostage::m_OnRescued`.
+    /// Accesses engine field `CHostage::m_OnRescued` (`CEntityIOOutput`).
     pub fn on_rescued(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_RESCUED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CHostage::m_entitySpottedState`.
+    /// Accesses engine field `CHostage::m_entitySpottedState` (`EntitySpottedState_t`).
     pub fn entity_spotted_state(&self) -> super::EntitySpottedState_t {
         let field = &fields::ENTITY_SPOTTED_STATE;
         super::EntitySpottedState_t::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CHostage::m_nSpotRules`.
+    /// Accesses engine field `CHostage::m_nSpotRules` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spot_rules` to handle errors.
     #[track_caller]
     pub fn spot_rules(&self) -> i32 {
         crate::schema::expect_access(self.try_spot_rules(), "CHostage::m_nSpotRules")
     }
 
+    /// Reads `spot_rules`, returning an error for an invalid object or incompatible schema.
     pub fn try_spot_rules(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SPOT_RULES;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `spot_rules` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spot_rules` to handle errors.
     #[track_caller]
     pub fn set_spot_rules(&self, value: i32) {
         crate::schema::expect_access(self.try_set_spot_rules(value), "CHostage::m_nSpotRules");
     }
 
+    /// Writes `spot_rules` with network notification, returning access errors to the caller.
     pub fn try_set_spot_rules(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SPOT_RULES;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CHostage::m_uiHostageSpawnExclusionGroupMask`.
+    /// Accesses engine field `CHostage::m_uiHostageSpawnExclusionGroupMask` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hostage_spawn_exclusion_group_mask` to handle errors.
     #[track_caller]
     pub fn hostage_spawn_exclusion_group_mask(&self) -> u32 {
         crate::schema::expect_access(self.try_hostage_spawn_exclusion_group_mask(), "CHostage::m_uiHostageSpawnExclusionGroupMask")
     }
 
+    /// Reads `hostage_spawn_exclusion_group_mask`, returning an error for an invalid object or incompatible schema.
     pub fn try_hostage_spawn_exclusion_group_mask(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::UI_HOSTAGE_SPAWN_EXCLUSION_GROUP_MASK;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `hostage_spawn_exclusion_group_mask` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hostage_spawn_exclusion_group_mask` to handle errors.
     #[track_caller]
     pub fn set_hostage_spawn_exclusion_group_mask(&self, value: u32) {
         crate::schema::expect_access(self.try_set_hostage_spawn_exclusion_group_mask(value), "CHostage::m_uiHostageSpawnExclusionGroupMask");
     }
 
+    /// Writes `hostage_spawn_exclusion_group_mask` with network notification, returning access errors to the caller.
     pub fn try_set_hostage_spawn_exclusion_group_mask(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::UI_HOSTAGE_SPAWN_EXCLUSION_GROUP_MASK;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CHostage::m_nHostageSpawnRandomFactor`.
+    /// Accesses engine field `CHostage::m_nHostageSpawnRandomFactor` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hostage_spawn_random_factor` to handle errors.
     #[track_caller]
     pub fn hostage_spawn_random_factor(&self) -> u32 {
         crate::schema::expect_access(self.try_hostage_spawn_random_factor(), "CHostage::m_nHostageSpawnRandomFactor")
     }
 
+    /// Reads `hostage_spawn_random_factor`, returning an error for an invalid object or incompatible schema.
     pub fn try_hostage_spawn_random_factor(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_HOSTAGE_SPAWN_RANDOM_FACTOR;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `hostage_spawn_random_factor` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hostage_spawn_random_factor` to handle errors.
     #[track_caller]
     pub fn set_hostage_spawn_random_factor(&self, value: u32) {
         crate::schema::expect_access(self.try_set_hostage_spawn_random_factor(value), "CHostage::m_nHostageSpawnRandomFactor");
     }
 
+    /// Writes `hostage_spawn_random_factor` with network notification, returning access errors to the caller.
     pub fn try_set_hostage_spawn_random_factor(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_HOSTAGE_SPAWN_RANDOM_FACTOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CHostage::m_bRemove`.
+    /// Accesses engine field `CHostage::m_bRemove` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_remove` to handle errors.
     #[track_caller]
     pub fn remove(&self) -> bool {
         crate::schema::expect_access(self.try_remove(), "CHostage::m_bRemove")
     }
 
+    /// Reads `remove`, returning an error for an invalid object or incompatible schema.
     pub fn try_remove(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_REMOVE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `remove` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_remove` to handle errors.
     #[track_caller]
     pub fn set_remove(&self, value: bool) {
         crate::schema::expect_access(self.try_set_remove(value), "CHostage::m_bRemove");
     }
 
+    /// Writes `remove` with network notification, returning access errors to the caller.
     pub fn try_set_remove(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_REMOVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CHostage::m_vel`.
+    /// Accesses engine field `CHostage::m_vel` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_vel` to handle errors.
     #[track_caller]
     pub fn vel(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_vel(), "CHostage::m_vel")
     }
 
+    /// Reads `vel`, returning an error for an invalid object or incompatible schema.
     pub fn try_vel(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEL;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `vel` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_vel` to handle errors.
     #[track_caller]
     pub fn set_vel(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_vel(value), "CHostage::m_vel");
     }
 
+    /// Writes `vel` with network notification, returning access errors to the caller.
     pub fn try_set_vel(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CHostage::m_isRescued`.
+    /// Accesses engine field `CHostage::m_isRescued` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_rescued` to handle errors.
     #[track_caller]
     pub fn is_rescued(&self) -> bool {
         crate::schema::expect_access(self.try_is_rescued(), "CHostage::m_isRescued")
     }
 
+    /// Reads `is_rescued`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_rescued(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_RESCUED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_rescued` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_rescued` to handle errors.
     #[track_caller]
     pub fn set_is_rescued(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_rescued(value), "CHostage::m_isRescued");
     }
 
+    /// Writes `is_rescued` with network notification, returning access errors to the caller.
     pub fn try_set_is_rescued(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_RESCUED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CHostage::m_jumpedThisFrame`.
+    /// Accesses engine field `CHostage::m_jumpedThisFrame` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_jumped_this_frame` to handle errors.
     #[track_caller]
     pub fn jumped_this_frame(&self) -> bool {
         crate::schema::expect_access(self.try_jumped_this_frame(), "CHostage::m_jumpedThisFrame")
     }
 
+    /// Reads `jumped_this_frame`, returning an error for an invalid object or incompatible schema.
     pub fn try_jumped_this_frame(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::JUMPED_THIS_FRAME;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `jumped_this_frame` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_jumped_this_frame` to handle errors.
     #[track_caller]
     pub fn set_jumped_this_frame(&self, value: bool) {
         crate::schema::expect_access(self.try_set_jumped_this_frame(value), "CHostage::m_jumpedThisFrame");
     }
 
+    /// Writes `jumped_this_frame` with network notification, returning access errors to the caller.
     pub fn try_set_jumped_this_frame(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::JUMPED_THIS_FRAME;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CHostage::m_nHostageState`.
+    /// Accesses engine field `CHostage::m_nHostageState` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hostage_state` to handle errors.
     #[track_caller]
     pub fn hostage_state(&self) -> i32 {
         crate::schema::expect_access(self.try_hostage_state(), "CHostage::m_nHostageState")
     }
 
+    /// Reads `hostage_state`, returning an error for an invalid object or incompatible schema.
     pub fn try_hostage_state(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_HOSTAGE_STATE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `hostage_state` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hostage_state` to handle errors.
     #[track_caller]
     pub fn set_hostage_state(&self, value: i32) {
         crate::schema::expect_access(self.try_set_hostage_state(value), "CHostage::m_nHostageState");
     }
 
+    /// Writes `hostage_state` with network notification, returning access errors to the caller.
     pub fn try_set_hostage_state(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_HOSTAGE_STATE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CHostage::m_leader`.
+    /// Accesses engine field `CHostage::m_leader` (`CHandle< CBaseEntity >`).
     pub fn leader(&self) -> super::CBaseEntity {
         let field = &fields::LEADER;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `leader` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_leader` to handle errors.
     #[track_caller]
     pub fn set_leader(&self, value: i32) {
         crate::schema::expect_access(self.try_set_leader(value), "CHostage::m_leader");
     }
 
+    /// Writes `leader` with network notification, returning access errors to the caller.
     pub fn try_set_leader(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::LEADER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CHostage::m_lastLeader`.
+    /// Accesses engine field `CHostage::m_lastLeader` (`CHandle< CCSPlayerPawnBase >`).
     pub fn last_leader(&self) -> super::CCSPlayerPawnBase {
         let field = &fields::LAST_LEADER;
         super::CCSPlayerPawnBase::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `last_leader` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_leader` to handle errors.
     #[track_caller]
     pub fn set_last_leader(&self, value: i32) {
         crate::schema::expect_access(self.try_set_last_leader(value), "CHostage::m_lastLeader");
     }
 
+    /// Writes `last_leader` with network notification, returning access errors to the caller.
     pub fn try_set_last_leader(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::LAST_LEADER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CHostage::m_reuseTimer`.
+    /// Accesses engine field `CHostage::m_reuseTimer` (`CountdownTimer`).
     pub fn reuse_timer(&self) -> super::CountdownTimer {
         let field = &fields::REUSE_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CHostage::m_hasBeenUsed`.
+    /// Accesses engine field `CHostage::m_hasBeenUsed` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_has_been_used` to handle errors.
     #[track_caller]
     pub fn has_been_used(&self) -> bool {
         crate::schema::expect_access(self.try_has_been_used(), "CHostage::m_hasBeenUsed")
     }
 
+    /// Reads `has_been_used`, returning an error for an invalid object or incompatible schema.
     pub fn try_has_been_used(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::HAS_BEEN_USED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `has_been_used` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_has_been_used` to handle errors.
     #[track_caller]
     pub fn set_has_been_used(&self, value: bool) {
         crate::schema::expect_access(self.try_set_has_been_used(value), "CHostage::m_hasBeenUsed");
     }
 
+    /// Writes `has_been_used` with network notification, returning access errors to the caller.
     pub fn try_set_has_been_used(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::HAS_BEEN_USED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CHostage::m_accel`.
+    /// Accesses engine field `CHostage::m_accel` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_accel` to handle errors.
     #[track_caller]
     pub fn accel(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_accel(), "CHostage::m_accel")
     }
 
+    /// Reads `accel`, returning an error for an invalid object or incompatible schema.
     pub fn try_accel(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::ACCEL;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `accel` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_accel` to handle errors.
     #[track_caller]
     pub fn set_accel(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_accel(value), "CHostage::m_accel");
     }
 
+    /// Writes `accel` with network notification, returning access errors to the caller.
     pub fn try_set_accel(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::ACCEL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CHostage::m_isRunning`.
+    /// Accesses engine field `CHostage::m_isRunning` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_running` to handle errors.
     #[track_caller]
     pub fn is_running(&self) -> bool {
         crate::schema::expect_access(self.try_is_running(), "CHostage::m_isRunning")
     }
 
+    /// Reads `is_running`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_running(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_RUNNING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_running` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_running` to handle errors.
     #[track_caller]
     pub fn set_is_running(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_running(value), "CHostage::m_isRunning");
     }
 
+    /// Writes `is_running` with network notification, returning access errors to the caller.
     pub fn try_set_is_running(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_RUNNING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CHostage::m_isCrouching`.
+    /// Accesses engine field `CHostage::m_isCrouching` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_crouching` to handle errors.
     #[track_caller]
     pub fn is_crouching(&self) -> bool {
         crate::schema::expect_access(self.try_is_crouching(), "CHostage::m_isCrouching")
     }
 
+    /// Reads `is_crouching`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_crouching(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_CROUCHING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_crouching` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_crouching` to handle errors.
     #[track_caller]
     pub fn set_is_crouching(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_crouching(value), "CHostage::m_isCrouching");
     }
 
+    /// Writes `is_crouching` with network notification, returning access errors to the caller.
     pub fn try_set_is_crouching(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_CROUCHING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CHostage::m_jumpTimer`.
+    /// Accesses engine field `CHostage::m_jumpTimer` (`CountdownTimer`).
     pub fn jump_timer(&self) -> super::CountdownTimer {
         let field = &fields::JUMP_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CHostage::m_isWaitingForLeader`.
+    /// Accesses engine field `CHostage::m_isWaitingForLeader` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_waiting_for_leader` to handle errors.
     #[track_caller]
     pub fn is_waiting_for_leader(&self) -> bool {
         crate::schema::expect_access(self.try_is_waiting_for_leader(), "CHostage::m_isWaitingForLeader")
     }
 
+    /// Reads `is_waiting_for_leader`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_waiting_for_leader(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_WAITING_FOR_LEADER;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_waiting_for_leader` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_waiting_for_leader` to handle errors.
     #[track_caller]
     pub fn set_is_waiting_for_leader(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_waiting_for_leader(value), "CHostage::m_isWaitingForLeader");
     }
 
+    /// Writes `is_waiting_for_leader` with network notification, returning access errors to the caller.
     pub fn try_set_is_waiting_for_leader(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_WAITING_FOR_LEADER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CHostage::m_repathTimer`.
+    /// Accesses engine field `CHostage::m_repathTimer` (`CountdownTimer`).
     pub fn repath_timer(&self) -> super::CountdownTimer {
         let field = &fields::REPATH_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CHostage::m_inhibitDoorTimer`.
+    /// Accesses engine field `CHostage::m_inhibitDoorTimer` (`CountdownTimer`).
     pub fn inhibit_door_timer(&self) -> super::CountdownTimer {
         let field = &fields::INHIBIT_DOOR_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CHostage::m_inhibitObstacleAvoidanceTimer`.
+    /// Accesses engine field `CHostage::m_inhibitObstacleAvoidanceTimer` (`CountdownTimer`).
     pub fn inhibit_obstacle_avoidance_timer(&self) -> super::CountdownTimer {
         let field = &fields::INHIBIT_OBSTACLE_AVOIDANCE_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CHostage::m_wiggleTimer`.
+    /// Accesses engine field `CHostage::m_wiggleTimer` (`CountdownTimer`).
     pub fn wiggle_timer(&self) -> super::CountdownTimer {
         let field = &fields::WIGGLE_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CHostage::m_isAdjusted`.
+    /// Accesses engine field `CHostage::m_isAdjusted` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_adjusted` to handle errors.
     #[track_caller]
     pub fn is_adjusted(&self) -> bool {
         crate::schema::expect_access(self.try_is_adjusted(), "CHostage::m_isAdjusted")
     }
 
+    /// Reads `is_adjusted`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_adjusted(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_ADJUSTED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_adjusted` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_adjusted` to handle errors.
     #[track_caller]
     pub fn set_is_adjusted(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_adjusted(value), "CHostage::m_isAdjusted");
     }
 
+    /// Writes `is_adjusted` with network notification, returning access errors to the caller.
     pub fn try_set_is_adjusted(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_ADJUSTED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CHostage::m_bHandsHaveBeenCut`.
+    /// Accesses engine field `CHostage::m_bHandsHaveBeenCut` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hands_have_been_cut` to handle errors.
     #[track_caller]
     pub fn hands_have_been_cut(&self) -> bool {
         crate::schema::expect_access(self.try_hands_have_been_cut(), "CHostage::m_bHandsHaveBeenCut")
     }
 
+    /// Reads `hands_have_been_cut`, returning an error for an invalid object or incompatible schema.
     pub fn try_hands_have_been_cut(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HANDS_HAVE_BEEN_CUT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `hands_have_been_cut` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hands_have_been_cut` to handle errors.
     #[track_caller]
     pub fn set_hands_have_been_cut(&self, value: bool) {
         crate::schema::expect_access(self.try_set_hands_have_been_cut(value), "CHostage::m_bHandsHaveBeenCut");
     }
 
+    /// Writes `hands_have_been_cut` with network notification, returning access errors to the caller.
     pub fn try_set_hands_have_been_cut(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HANDS_HAVE_BEEN_CUT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CHostage::m_hHostageGrabber`.
+    /// Accesses engine field `CHostage::m_hHostageGrabber` (`CHandle< CCSPlayerPawn >`).
     pub fn hostage_grabber(&self) -> super::CCSPlayerPawn {
         let field = &fields::H_HOSTAGE_GRABBER;
         super::CCSPlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `hostage_grabber` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hostage_grabber` to handle errors.
     #[track_caller]
     pub fn set_hostage_grabber(&self, value: i32) {
         crate::schema::expect_access(self.try_set_hostage_grabber(value), "CHostage::m_hHostageGrabber");
     }
 
+    /// Writes `hostage_grabber` with network notification, returning access errors to the caller.
     pub fn try_set_hostage_grabber(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_HOSTAGE_GRABBER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CHostage::m_fLastGrabTime`.
+    /// Accesses engine field `CHostage::m_fLastGrabTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_grab_time` to handle errors.
     #[track_caller]
     pub fn last_grab_time(&self) -> f32 {
         crate::schema::expect_access(self.try_last_grab_time(), "CHostage::m_fLastGrabTime")
     }
 
+    /// Reads `last_grab_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_grab_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_LAST_GRAB_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_grab_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_grab_time` to handle errors.
     #[track_caller]
     pub fn set_last_grab_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_grab_time(value), "CHostage::m_fLastGrabTime");
     }
 
+    /// Writes `last_grab_time` with network notification, returning access errors to the caller.
     pub fn try_set_last_grab_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_LAST_GRAB_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CHostage::m_vecPositionWhenStartedDroppingToGround`.
+    /// Accesses engine field `CHostage::m_vecPositionWhenStartedDroppingToGround` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_position_when_started_dropping_to_ground` to handle errors.
     #[track_caller]
     pub fn position_when_started_dropping_to_ground(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_position_when_started_dropping_to_ground(), "CHostage::m_vecPositionWhenStartedDroppingToGround")
     }
 
+    /// Reads `position_when_started_dropping_to_ground`, returning an error for an invalid object or incompatible schema.
     pub fn try_position_when_started_dropping_to_ground(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_POSITION_WHEN_STARTED_DROPPING_TO_GROUND;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `position_when_started_dropping_to_ground` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_position_when_started_dropping_to_ground` to handle errors.
     #[track_caller]
     pub fn set_position_when_started_dropping_to_ground(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_position_when_started_dropping_to_ground(value), "CHostage::m_vecPositionWhenStartedDroppingToGround");
     }
 
+    /// Writes `position_when_started_dropping_to_ground` with network notification, returning access errors to the caller.
     pub fn try_set_position_when_started_dropping_to_ground(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_POSITION_WHEN_STARTED_DROPPING_TO_GROUND;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CHostage::m_vecGrabbedPos`.
+    /// Accesses engine field `CHostage::m_vecGrabbedPos` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_grabbed_pos` to handle errors.
     #[track_caller]
     pub fn grabbed_pos(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_grabbed_pos(), "CHostage::m_vecGrabbedPos")
     }
 
+    /// Reads `grabbed_pos`, returning an error for an invalid object or incompatible schema.
     pub fn try_grabbed_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_GRABBED_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `grabbed_pos` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_grabbed_pos` to handle errors.
     #[track_caller]
     pub fn set_grabbed_pos(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_grabbed_pos(value), "CHostage::m_vecGrabbedPos");
     }
 
+    /// Writes `grabbed_pos` with network notification, returning access errors to the caller.
     pub fn try_set_grabbed_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_GRABBED_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CHostage::m_flRescueStartTime`.
+    /// Accesses engine field `CHostage::m_flRescueStartTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_rescue_start_time` to handle errors.
     #[track_caller]
     pub fn rescue_start_time(&self) -> f32 {
         crate::schema::expect_access(self.try_rescue_start_time(), "CHostage::m_flRescueStartTime")
     }
 
+    /// Reads `rescue_start_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_rescue_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RESCUE_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `rescue_start_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_rescue_start_time` to handle errors.
     #[track_caller]
     pub fn set_rescue_start_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_rescue_start_time(value), "CHostage::m_flRescueStartTime");
     }
 
+    /// Writes `rescue_start_time` with network notification, returning access errors to the caller.
     pub fn try_set_rescue_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RESCUE_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CHostage::m_flGrabSuccessTime`.
+    /// Accesses engine field `CHostage::m_flGrabSuccessTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_grab_success_time` to handle errors.
     #[track_caller]
     pub fn grab_success_time(&self) -> f32 {
         crate::schema::expect_access(self.try_grab_success_time(), "CHostage::m_flGrabSuccessTime")
     }
 
+    /// Reads `grab_success_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_grab_success_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_GRAB_SUCCESS_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `grab_success_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_grab_success_time` to handle errors.
     #[track_caller]
     pub fn set_grab_success_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_grab_success_time(value), "CHostage::m_flGrabSuccessTime");
     }
 
+    /// Writes `grab_success_time` with network notification, returning access errors to the caller.
     pub fn try_set_grab_success_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_GRAB_SUCCESS_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CHostage::m_flDropStartTime`.
+    /// Accesses engine field `CHostage::m_flDropStartTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_drop_start_time` to handle errors.
     #[track_caller]
     pub fn drop_start_time(&self) -> f32 {
         crate::schema::expect_access(self.try_drop_start_time(), "CHostage::m_flDropStartTime")
     }
 
+    /// Reads `drop_start_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_drop_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DROP_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `drop_start_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_drop_start_time` to handle errors.
     #[track_caller]
     pub fn set_drop_start_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_drop_start_time(value), "CHostage::m_flDropStartTime");
     }
 
+    /// Writes `drop_start_time` with network notification, returning access errors to the caller.
     pub fn try_set_drop_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DROP_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CHostage::m_nApproachRewardPayouts`.
+    /// Accesses engine field `CHostage::m_nApproachRewardPayouts` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_approach_reward_payouts` to handle errors.
     #[track_caller]
     pub fn approach_reward_payouts(&self) -> i32 {
         crate::schema::expect_access(self.try_approach_reward_payouts(), "CHostage::m_nApproachRewardPayouts")
     }
 
+    /// Reads `approach_reward_payouts`, returning an error for an invalid object or incompatible schema.
     pub fn try_approach_reward_payouts(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_APPROACH_REWARD_PAYOUTS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `approach_reward_payouts` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_approach_reward_payouts` to handle errors.
     #[track_caller]
     pub fn set_approach_reward_payouts(&self, value: i32) {
         crate::schema::expect_access(self.try_set_approach_reward_payouts(value), "CHostage::m_nApproachRewardPayouts");
     }
 
+    /// Writes `approach_reward_payouts` with network notification, returning access errors to the caller.
     pub fn try_set_approach_reward_payouts(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_APPROACH_REWARD_PAYOUTS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CHostage::m_nPickupEventCount`.
+    /// Accesses engine field `CHostage::m_nPickupEventCount` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pickup_event_count` to handle errors.
     #[track_caller]
     pub fn pickup_event_count(&self) -> i32 {
         crate::schema::expect_access(self.try_pickup_event_count(), "CHostage::m_nPickupEventCount")
     }
 
+    /// Reads `pickup_event_count`, returning an error for an invalid object or incompatible schema.
     pub fn try_pickup_event_count(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PICKUP_EVENT_COUNT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `pickup_event_count` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pickup_event_count` to handle errors.
     #[track_caller]
     pub fn set_pickup_event_count(&self, value: i32) {
         crate::schema::expect_access(self.try_set_pickup_event_count(value), "CHostage::m_nPickupEventCount");
     }
 
+    /// Writes `pickup_event_count` with network notification, returning access errors to the caller.
     pub fn try_set_pickup_event_count(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PICKUP_EVENT_COUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CHostage::m_vecSpawnGroundPos`.
+    /// Accesses engine field `CHostage::m_vecSpawnGroundPos` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spawn_ground_pos` to handle errors.
     #[track_caller]
     pub fn spawn_ground_pos(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_spawn_ground_pos(), "CHostage::m_vecSpawnGroundPos")
     }
 
+    /// Reads `spawn_ground_pos`, returning an error for an invalid object or incompatible schema.
     pub fn try_spawn_ground_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_SPAWN_GROUND_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `spawn_ground_pos` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spawn_ground_pos` to handle errors.
     #[track_caller]
     pub fn set_spawn_ground_pos(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_spawn_ground_pos(value), "CHostage::m_vecSpawnGroundPos");
     }
 
+    /// Writes `spawn_ground_pos` with network notification, returning access errors to the caller.
     pub fn try_set_spawn_ground_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_SPAWN_GROUND_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CHostage::m_vecHostageResetPosition`.
+    /// Accesses engine field `CHostage::m_vecHostageResetPosition` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hostage_reset_position` to handle errors.
     #[track_caller]
     pub fn hostage_reset_position(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_hostage_reset_position(), "CHostage::m_vecHostageResetPosition")
     }
 
+    /// Reads `hostage_reset_position`, returning an error for an invalid object or incompatible schema.
     pub fn try_hostage_reset_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_HOSTAGE_RESET_POSITION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `hostage_reset_position` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hostage_reset_position` to handle errors.
     #[track_caller]
     pub fn set_hostage_reset_position(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_hostage_reset_position(value), "CHostage::m_vecHostageResetPosition");
     }
 
+    /// Writes `hostage_reset_position` with network notification, returning access errors to the caller.
     pub fn try_set_hostage_reset_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_HOSTAGE_RESET_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CHostageExpresserShim` base class.
     pub fn parent(&self) -> super::CHostageExpresserShim {
         self.0.clone()
     }

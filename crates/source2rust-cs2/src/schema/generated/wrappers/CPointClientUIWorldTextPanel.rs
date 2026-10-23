@@ -2,6 +2,28 @@
 use super::super::classes::CPointClientUIWorldTextPanel as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPointClientUIWorldTextPanel`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPointClientUIWorldPanel`](crate::schema::wrappers::CPointClientUIWorldPanel). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPointClientUIWorldTextPanel)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_messageText` | `char[512]` | [`message_text()`](Self::message_text) → `String` | [`set_message_text()`](Self::set_message_text) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPointClientUIWorldTextPanel(pub(crate) super::CPointClientUIWorldPanel);
 
@@ -15,44 +37,56 @@ impl CPointClientUIWorldTextPanel {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPointClientUIWorldTextPanel")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPointClientUIWorldTextPanel::m_messageText`.
+    /// Accesses engine field `CPointClientUIWorldTextPanel::m_messageText` (`char[512]`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_message_text` to handle errors.
     #[track_caller]
     pub fn message_text(&self) -> String {
         crate::schema::expect_access(self.try_message_text(), "CPointClientUIWorldTextPanel::m_messageText")
     }
 
+    /// Reads `message_text`, returning an error for an invalid object or incompatible schema.
     pub fn try_message_text(&self) -> Result<String, crate::ApiError> {
         let field = &fields::MESSAGE_TEXT;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `message_text` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_message_text` to handle errors.
     #[track_caller]
     pub fn set_message_text(&self, value: &str) {
         crate::schema::expect_access(self.try_set_message_text(value), "CPointClientUIWorldTextPanel::m_messageText");
     }
 
+    /// Writes `message_text` with network notification, returning access errors to the caller.
     pub fn try_set_message_text(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::MESSAGE_TEXT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
+    /// Views the same checked path as its `CPointClientUIWorldPanel` base class.
     pub fn parent(&self) -> super::CPointClientUIWorldPanel {
         self.0.clone()
     }

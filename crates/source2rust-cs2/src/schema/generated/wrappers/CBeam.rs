@@ -2,6 +2,50 @@
 use super::super::classes::CBeam as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CBeam`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseModelEntity`](crate::schema::wrappers::CBaseModelEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CBeam)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flFrameRate` | `float32` | [`frame_rate()`](Self::frame_rate) → `f32` | [`set_frame_rate()`](Self::set_frame_rate) |
+/// | `m_flHDRColorScale` | `float32` | [`hdr_color_scale()`](Self::hdr_color_scale) → `f32` | [`set_hdr_color_scale()`](Self::set_hdr_color_scale) |
+/// | `m_flFireTime` | `float32` | [`fire_time()`](Self::fire_time) → `f32` | [`set_fire_time()`](Self::set_fire_time) |
+/// | `m_flDamage` | `float32` | [`damage()`](Self::damage) → `f32` | [`set_damage()`](Self::set_damage) |
+/// | `m_nNumBeamEnts` | `uint8` | [`num_beam_ents()`](Self::num_beam_ents) → `u8` | [`set_num_beam_ents()`](Self::set_num_beam_ents) |
+/// | `m_hBaseMaterial` | `CStrongHandle< InfoForResourceTypeIMaterial2 >` | [`base_material()`](Self::base_material) → `ResourceHandle` | Read only |
+/// | `m_nHaloIndex` | `CStrongHandle< InfoForResourceTypeIMaterial2 >` | [`halo_index()`](Self::halo_index) → `ResourceHandle` | Read only |
+/// | `m_nBeamType` | `BeamType_t` | [`beam_type()`](Self::beam_type) → `enums::BeamType_t` | [`set_beam_type()`](Self::set_beam_type) |
+/// | `m_nBeamFlags` | `uint32` | [`beam_flags()`](Self::beam_flags) → `u32` | [`set_beam_flags()`](Self::set_beam_flags) |
+/// | `m_hAttachEntity` | `CHandle< CBaseEntity >[10]` | [`attach_entity()`](Self::attach_entity) → `SchemaArray<EntityHandle<wrappers::CBaseEntity>>` | Through supported collection operations |
+/// | `m_nAttachIndex` | `int8[10]` | [`attach_index()`](Self::attach_index) → `SchemaArray<i8>` | Through supported collection operations |
+/// | `m_fWidth` | `float32` | [`width()`](Self::width) → `f32` | [`set_width()`](Self::set_width) |
+/// | `m_fEndWidth` | `float32` | [`end_width()`](Self::end_width) → `f32` | [`set_end_width()`](Self::set_end_width) |
+/// | `m_fFadeLength` | `float32` | [`fade_length()`](Self::fade_length) → `f32` | [`set_fade_length()`](Self::set_fade_length) |
+/// | `m_fHaloScale` | `float32` | [`halo_scale()`](Self::halo_scale) → `f32` | [`set_halo_scale()`](Self::set_halo_scale) |
+/// | `m_fAmplitude` | `float32` | [`amplitude()`](Self::amplitude) → `f32` | [`set_amplitude()`](Self::set_amplitude) |
+/// | `m_fStartFrame` | `float32` | [`start_frame()`](Self::start_frame) → `f32` | [`set_start_frame()`](Self::set_start_frame) |
+/// | `m_fSpeed` | `float32` | [`speed()`](Self::speed) → `f32` | [`set_speed()`](Self::set_speed) |
+/// | `m_flFrame` | `float32` | [`frame()`](Self::frame) → `f32` | [`set_frame()`](Self::set_frame) |
+/// | `m_bTurnedOff` | `bool` | [`turned_off()`](Self::turned_off) → `bool` | [`set_turned_off()`](Self::set_turned_off) |
+/// | `m_vecEndPos` | `Vector` | [`end_pos()`](Self::end_pos) → `Vector` | [`set_end_pos()`](Self::set_end_pos) |
+/// | `m_hEndEntity` | `CHandle< CBaseEntity >` | [`end_entity()`](Self::end_entity) → `wrappers::CBaseEntity` | [`set_end_entity(i32)`](Self::set_end_entity) (full handle) |
+/// | `m_nDissolveType` | `int32` | [`dissolve_type()`](Self::dissolve_type) → `i32` | [`set_dissolve_type()`](Self::set_dissolve_type) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CBeam(pub(crate) super::CBaseModelEntity);
 
@@ -15,451 +59,592 @@ impl CBeam {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CBeam")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CBeam::m_flFrameRate`.
+    /// Accesses engine field `CBeam::m_flFrameRate` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_frame_rate` to handle errors.
     #[track_caller]
     pub fn frame_rate(&self) -> f32 {
         crate::schema::expect_access(self.try_frame_rate(), "CBeam::m_flFrameRate")
     }
 
+    /// Reads `frame_rate`, returning an error for an invalid object or incompatible schema.
     pub fn try_frame_rate(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FRAME_RATE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `frame_rate` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_frame_rate` to handle errors.
     #[track_caller]
     pub fn set_frame_rate(&self, value: f32) {
         crate::schema::expect_access(self.try_set_frame_rate(value), "CBeam::m_flFrameRate");
     }
 
+    /// Writes `frame_rate` with network notification, returning access errors to the caller.
     pub fn try_set_frame_rate(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FRAME_RATE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBeam::m_flHDRColorScale`.
+    /// Accesses engine field `CBeam::m_flHDRColorScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hdr_color_scale` to handle errors.
     #[track_caller]
     pub fn hdr_color_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_hdr_color_scale(), "CBeam::m_flHDRColorScale")
     }
 
+    /// Reads `hdr_color_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_hdr_color_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_HDR_COLOR_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `hdr_color_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hdr_color_scale` to handle errors.
     #[track_caller]
     pub fn set_hdr_color_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_hdr_color_scale(value), "CBeam::m_flHDRColorScale");
     }
 
+    /// Writes `hdr_color_scale` with network notification, returning access errors to the caller.
     pub fn try_set_hdr_color_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_HDR_COLOR_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBeam::m_flFireTime`.
+    /// Accesses engine field `CBeam::m_flFireTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fire_time` to handle errors.
     #[track_caller]
     pub fn fire_time(&self) -> f32 {
         crate::schema::expect_access(self.try_fire_time(), "CBeam::m_flFireTime")
     }
 
+    /// Reads `fire_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_fire_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FIRE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fire_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fire_time` to handle errors.
     #[track_caller]
     pub fn set_fire_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fire_time(value), "CBeam::m_flFireTime");
     }
 
+    /// Writes `fire_time` with network notification, returning access errors to the caller.
     pub fn try_set_fire_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FIRE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBeam::m_flDamage`.
+    /// Accesses engine field `CBeam::m_flDamage` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damage` to handle errors.
     #[track_caller]
     pub fn damage(&self) -> f32 {
         crate::schema::expect_access(self.try_damage(), "CBeam::m_flDamage")
     }
 
+    /// Reads `damage`, returning an error for an invalid object or incompatible schema.
     pub fn try_damage(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DAMAGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `damage` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damage` to handle errors.
     #[track_caller]
     pub fn set_damage(&self, value: f32) {
         crate::schema::expect_access(self.try_set_damage(value), "CBeam::m_flDamage");
     }
 
+    /// Writes `damage` with network notification, returning access errors to the caller.
     pub fn try_set_damage(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DAMAGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBeam::m_nNumBeamEnts`.
+    /// Accesses engine field `CBeam::m_nNumBeamEnts` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_num_beam_ents` to handle errors.
     #[track_caller]
     pub fn num_beam_ents(&self) -> u8 {
         crate::schema::expect_access(self.try_num_beam_ents(), "CBeam::m_nNumBeamEnts")
     }
 
+    /// Reads `num_beam_ents`, returning an error for an invalid object or incompatible schema.
     pub fn try_num_beam_ents(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_NUM_BEAM_ENTS;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `num_beam_ents` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_num_beam_ents` to handle errors.
     #[track_caller]
     pub fn set_num_beam_ents(&self, value: u8) {
         crate::schema::expect_access(self.try_set_num_beam_ents(value), "CBeam::m_nNumBeamEnts");
     }
 
+    /// Writes `num_beam_ents` with network notification, returning access errors to the caller.
     pub fn try_set_num_beam_ents(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_NUM_BEAM_ENTS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBeam::m_hBaseMaterial`.
+    /// Accesses engine field `CBeam::m_hBaseMaterial` (`CStrongHandle< InfoForResourceTypeIMaterial2 >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_base_material` to handle errors.
     #[track_caller]
     pub fn base_material(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_base_material(), "CBeam::m_hBaseMaterial")
     }
 
+    /// Reads `base_material`, returning an error for an invalid object or incompatible schema.
     pub fn try_base_material(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_BASE_MATERIAL;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CBeam::m_nHaloIndex`.
+    /// Accesses engine field `CBeam::m_nHaloIndex` (`CStrongHandle< InfoForResourceTypeIMaterial2 >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_halo_index` to handle errors.
     #[track_caller]
     pub fn halo_index(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_halo_index(), "CBeam::m_nHaloIndex")
     }
 
+    /// Reads `halo_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_halo_index(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::N_HALO_INDEX;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CBeam::m_nBeamType`.
+    /// Accesses engine field `CBeam::m_nBeamType` (`BeamType_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_beam_type` to handle errors.
     #[track_caller]
     pub fn beam_type(&self) -> crate::schema::enums::BeamType_t {
         crate::schema::expect_access(self.try_beam_type(), "CBeam::m_nBeamType")
     }
 
+    /// Reads `beam_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_beam_type(&self) -> Result<crate::schema::enums::BeamType_t, crate::ApiError> {
         let field = &fields::N_BEAM_TYPE;
         <crate::schema::enums::BeamType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `beam_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_beam_type` to handle errors.
     #[track_caller]
     pub fn set_beam_type(&self, value: crate::schema::enums::BeamType_t) {
         crate::schema::expect_access(self.try_set_beam_type(value), "CBeam::m_nBeamType");
     }
 
+    /// Writes `beam_type` with network notification, returning access errors to the caller.
     pub fn try_set_beam_type(&self, value: crate::schema::enums::BeamType_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_BEAM_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBeam::m_nBeamFlags`.
+    /// Accesses engine field `CBeam::m_nBeamFlags` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_beam_flags` to handle errors.
     #[track_caller]
     pub fn beam_flags(&self) -> u32 {
         crate::schema::expect_access(self.try_beam_flags(), "CBeam::m_nBeamFlags")
     }
 
+    /// Reads `beam_flags`, returning an error for an invalid object or incompatible schema.
     pub fn try_beam_flags(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_BEAM_FLAGS;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `beam_flags` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_beam_flags` to handle errors.
     #[track_caller]
     pub fn set_beam_flags(&self, value: u32) {
         crate::schema::expect_access(self.try_set_beam_flags(value), "CBeam::m_nBeamFlags");
     }
 
+    /// Writes `beam_flags` with network notification, returning access errors to the caller.
     pub fn try_set_beam_flags(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_BEAM_FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBeam::m_hAttachEntity`.
+    /// Accesses engine field `CBeam::m_hAttachEntity` (`CHandle< CBaseEntity >[10]`).
     pub fn attach_entity(&self) -> crate::schema::SchemaArray<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>> {
         let field = &fields::H_ATTACH_ENTITY;
         <crate::schema::SchemaArray<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBeam::m_nAttachIndex`.
+    /// Accesses engine field `CBeam::m_nAttachIndex` (`int8[10]`).
     pub fn attach_index(&self) -> crate::schema::SchemaArray<i8> {
         let field = &fields::N_ATTACH_INDEX;
         <crate::schema::SchemaArray<i8>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBeam::m_fWidth`.
+    /// Accesses engine field `CBeam::m_fWidth` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_width` to handle errors.
     #[track_caller]
     pub fn width(&self) -> f32 {
         crate::schema::expect_access(self.try_width(), "CBeam::m_fWidth")
     }
 
+    /// Reads `width`, returning an error for an invalid object or incompatible schema.
     pub fn try_width(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_WIDTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `width` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_width` to handle errors.
     #[track_caller]
     pub fn set_width(&self, value: f32) {
         crate::schema::expect_access(self.try_set_width(value), "CBeam::m_fWidth");
     }
 
+    /// Writes `width` with network notification, returning access errors to the caller.
     pub fn try_set_width(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_WIDTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBeam::m_fEndWidth`.
+    /// Accesses engine field `CBeam::m_fEndWidth` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_end_width` to handle errors.
     #[track_caller]
     pub fn end_width(&self) -> f32 {
         crate::schema::expect_access(self.try_end_width(), "CBeam::m_fEndWidth")
     }
 
+    /// Reads `end_width`, returning an error for an invalid object or incompatible schema.
     pub fn try_end_width(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_END_WIDTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `end_width` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_end_width` to handle errors.
     #[track_caller]
     pub fn set_end_width(&self, value: f32) {
         crate::schema::expect_access(self.try_set_end_width(value), "CBeam::m_fEndWidth");
     }
 
+    /// Writes `end_width` with network notification, returning access errors to the caller.
     pub fn try_set_end_width(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_END_WIDTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBeam::m_fFadeLength`.
+    /// Accesses engine field `CBeam::m_fFadeLength` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fade_length` to handle errors.
     #[track_caller]
     pub fn fade_length(&self) -> f32 {
         crate::schema::expect_access(self.try_fade_length(), "CBeam::m_fFadeLength")
     }
 
+    /// Reads `fade_length`, returning an error for an invalid object or incompatible schema.
     pub fn try_fade_length(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_FADE_LENGTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fade_length` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fade_length` to handle errors.
     #[track_caller]
     pub fn set_fade_length(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fade_length(value), "CBeam::m_fFadeLength");
     }
 
+    /// Writes `fade_length` with network notification, returning access errors to the caller.
     pub fn try_set_fade_length(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_FADE_LENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBeam::m_fHaloScale`.
+    /// Accesses engine field `CBeam::m_fHaloScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_halo_scale` to handle errors.
     #[track_caller]
     pub fn halo_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_halo_scale(), "CBeam::m_fHaloScale")
     }
 
+    /// Reads `halo_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_halo_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_HALO_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `halo_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_halo_scale` to handle errors.
     #[track_caller]
     pub fn set_halo_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_halo_scale(value), "CBeam::m_fHaloScale");
     }
 
+    /// Writes `halo_scale` with network notification, returning access errors to the caller.
     pub fn try_set_halo_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_HALO_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBeam::m_fAmplitude`.
+    /// Accesses engine field `CBeam::m_fAmplitude` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_amplitude` to handle errors.
     #[track_caller]
     pub fn amplitude(&self) -> f32 {
         crate::schema::expect_access(self.try_amplitude(), "CBeam::m_fAmplitude")
     }
 
+    /// Reads `amplitude`, returning an error for an invalid object or incompatible schema.
     pub fn try_amplitude(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_AMPLITUDE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `amplitude` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_amplitude` to handle errors.
     #[track_caller]
     pub fn set_amplitude(&self, value: f32) {
         crate::schema::expect_access(self.try_set_amplitude(value), "CBeam::m_fAmplitude");
     }
 
+    /// Writes `amplitude` with network notification, returning access errors to the caller.
     pub fn try_set_amplitude(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_AMPLITUDE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBeam::m_fStartFrame`.
+    /// Accesses engine field `CBeam::m_fStartFrame` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_frame` to handle errors.
     #[track_caller]
     pub fn start_frame(&self) -> f32 {
         crate::schema::expect_access(self.try_start_frame(), "CBeam::m_fStartFrame")
     }
 
+    /// Reads `start_frame`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_frame(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_START_FRAME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `start_frame` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_frame` to handle errors.
     #[track_caller]
     pub fn set_start_frame(&self, value: f32) {
         crate::schema::expect_access(self.try_set_start_frame(value), "CBeam::m_fStartFrame");
     }
 
+    /// Writes `start_frame` with network notification, returning access errors to the caller.
     pub fn try_set_start_frame(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_START_FRAME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBeam::m_fSpeed`.
+    /// Accesses engine field `CBeam::m_fSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_speed` to handle errors.
     #[track_caller]
     pub fn speed(&self) -> f32 {
         crate::schema::expect_access(self.try_speed(), "CBeam::m_fSpeed")
     }
 
+    /// Reads `speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_speed` to handle errors.
     #[track_caller]
     pub fn set_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_speed(value), "CBeam::m_fSpeed");
     }
 
+    /// Writes `speed` with network notification, returning access errors to the caller.
     pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBeam::m_flFrame`.
+    /// Accesses engine field `CBeam::m_flFrame` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_frame` to handle errors.
     #[track_caller]
     pub fn frame(&self) -> f32 {
         crate::schema::expect_access(self.try_frame(), "CBeam::m_flFrame")
     }
 
+    /// Reads `frame`, returning an error for an invalid object or incompatible schema.
     pub fn try_frame(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FRAME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `frame` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_frame` to handle errors.
     #[track_caller]
     pub fn set_frame(&self, value: f32) {
         crate::schema::expect_access(self.try_set_frame(value), "CBeam::m_flFrame");
     }
 
+    /// Writes `frame` with network notification, returning access errors to the caller.
     pub fn try_set_frame(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FRAME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBeam::m_bTurnedOff`.
+    /// Accesses engine field `CBeam::m_bTurnedOff` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_turned_off` to handle errors.
     #[track_caller]
     pub fn turned_off(&self) -> bool {
         crate::schema::expect_access(self.try_turned_off(), "CBeam::m_bTurnedOff")
     }
 
+    /// Reads `turned_off`, returning an error for an invalid object or incompatible schema.
     pub fn try_turned_off(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TURNED_OFF;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `turned_off` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_turned_off` to handle errors.
     #[track_caller]
     pub fn set_turned_off(&self, value: bool) {
         crate::schema::expect_access(self.try_set_turned_off(value), "CBeam::m_bTurnedOff");
     }
 
+    /// Writes `turned_off` with network notification, returning access errors to the caller.
     pub fn try_set_turned_off(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TURNED_OFF;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBeam::m_vecEndPos`.
+    /// Accesses engine field `CBeam::m_vecEndPos` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_end_pos` to handle errors.
     #[track_caller]
     pub fn end_pos(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_end_pos(), "CBeam::m_vecEndPos")
     }
 
+    /// Reads `end_pos`, returning an error for an invalid object or incompatible schema.
     pub fn try_end_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_END_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `end_pos` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_end_pos` to handle errors.
     #[track_caller]
     pub fn set_end_pos(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_end_pos(value), "CBeam::m_vecEndPos");
     }
 
+    /// Writes `end_pos` with network notification, returning access errors to the caller.
     pub fn try_set_end_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_END_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBeam::m_hEndEntity`.
+    /// Accesses engine field `CBeam::m_hEndEntity` (`CHandle< CBaseEntity >`).
     pub fn end_entity(&self) -> super::CBaseEntity {
         let field = &fields::H_END_ENTITY;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `end_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_end_entity` to handle errors.
     #[track_caller]
     pub fn set_end_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_end_entity(value), "CBeam::m_hEndEntity");
     }
 
+    /// Writes `end_entity` with network notification, returning access errors to the caller.
     pub fn try_set_end_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_END_ENTITY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CBeam::m_nDissolveType`.
+    /// Accesses engine field `CBeam::m_nDissolveType` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dissolve_type` to handle errors.
     #[track_caller]
     pub fn dissolve_type(&self) -> i32 {
         crate::schema::expect_access(self.try_dissolve_type(), "CBeam::m_nDissolveType")
     }
 
+    /// Reads `dissolve_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_dissolve_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DISSOLVE_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `dissolve_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dissolve_type` to handle errors.
     #[track_caller]
     pub fn set_dissolve_type(&self, value: i32) {
         crate::schema::expect_access(self.try_set_dissolve_type(value), "CBeam::m_nDissolveType");
     }
 
+    /// Writes `dissolve_type` with network notification, returning access errors to the caller.
     pub fn try_set_dissolve_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DISSOLVE_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseModelEntity` base class.
     pub fn parent(&self) -> super::CBaseModelEntity {
         self.0.clone()
     }

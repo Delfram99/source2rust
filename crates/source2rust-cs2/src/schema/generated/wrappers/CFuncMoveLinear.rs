@@ -2,6 +2,41 @@
 use super::super::classes::CFuncMoveLinear as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CFuncMoveLinear`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseToggle`](crate::schema::wrappers::CBaseToggle). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CFuncMoveLinear)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_authoredPosition` | `MoveLinearAuthoredPos_t` | [`authored_position()`](Self::authored_position) → `enums::MoveLinearAuthoredPos_t` | [`set_authored_position()`](Self::set_authored_position) |
+/// | `m_angMoveEntitySpace` | `QAngle` | [`move_entity_space()`](Self::move_entity_space) → `QAngle` | [`set_move_entity_space()`](Self::set_move_entity_space) |
+/// | `m_vecMoveDirParentSpace` | `Vector` | [`move_dir_parent_space()`](Self::move_dir_parent_space) → `Vector` | [`set_move_dir_parent_space()`](Self::set_move_dir_parent_space) |
+/// | `m_soundStart` | `CGameSoundEventName` | [`sound_start()`](Self::sound_start) → `String` | [`set_sound_start()`](Self::set_sound_start) |
+/// | `m_soundStop` | `CGameSoundEventName` | [`sound_stop()`](Self::sound_stop) → `String` | [`set_sound_stop()`](Self::set_sound_stop) |
+/// | `m_currentSound` | `CUtlSymbolLarge` | [`current_sound()`](Self::current_sound) → `String` | [`set_current_sound()`](Self::set_current_sound) |
+/// | `m_flBlockDamage` | `float32` | [`block_damage()`](Self::block_damage) → `f32` | [`set_block_damage()`](Self::set_block_damage) |
+/// | `m_flStartPosition` | `float32` | [`start_position()`](Self::start_position) → `f32` | [`set_start_position()`](Self::set_start_position) |
+/// | `m_OnFullyOpen` | `CEntityIOOutput` | [`on_fully_open()`](Self::on_fully_open) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnFullyClosed` | `CEntityIOOutput` | [`on_fully_closed()`](Self::on_fully_closed) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_flSpeed` | `float32` | [`speed()`](Self::speed) → `f32` | [`set_speed()`](Self::set_speed) |
+/// | `m_bCreateMovableNavMesh` | `bool` | [`create_movable_nav_mesh()`](Self::create_movable_nav_mesh) → `bool` | [`set_create_movable_nav_mesh()`](Self::set_create_movable_nav_mesh) |
+/// | `m_bAllowMovableNavMeshDockingOnEntireEntity` | `bool` | [`allow_movable_nav_mesh_docking_on_entire_entity()`](Self::allow_movable_nav_mesh_docking_on_entire_entity) → `bool` | [`set_allow_movable_nav_mesh_docking_on_entire_entity()`](Self::set_allow_movable_nav_mesh_docking_on_entire_entity) |
+/// | `m_bCreateNavObstacle` | `bool` | [`create_nav_obstacle()`](Self::create_nav_obstacle) → `bool` | [`set_create_nav_obstacle()`](Self::set_create_nav_obstacle) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CFuncMoveLinear(pub(crate) super::CBaseToggle);
 
@@ -15,287 +50,376 @@ impl CFuncMoveLinear {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CFuncMoveLinear")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CFuncMoveLinear::m_authoredPosition`.
+    /// Accesses engine field `CFuncMoveLinear::m_authoredPosition` (`MoveLinearAuthoredPos_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_authored_position` to handle errors.
     #[track_caller]
     pub fn authored_position(&self) -> crate::schema::enums::MoveLinearAuthoredPos_t {
         crate::schema::expect_access(self.try_authored_position(), "CFuncMoveLinear::m_authoredPosition")
     }
 
+    /// Reads `authored_position`, returning an error for an invalid object or incompatible schema.
     pub fn try_authored_position(&self) -> Result<crate::schema::enums::MoveLinearAuthoredPos_t, crate::ApiError> {
         let field = &fields::AUTHORED_POSITION;
         <crate::schema::enums::MoveLinearAuthoredPos_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `authored_position` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_authored_position` to handle errors.
     #[track_caller]
     pub fn set_authored_position(&self, value: crate::schema::enums::MoveLinearAuthoredPos_t) {
         crate::schema::expect_access(self.try_set_authored_position(value), "CFuncMoveLinear::m_authoredPosition");
     }
 
+    /// Writes `authored_position` with network notification, returning access errors to the caller.
     pub fn try_set_authored_position(&self, value: crate::schema::enums::MoveLinearAuthoredPos_t) -> Result<(), crate::ApiError> {
         let field = &fields::AUTHORED_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncMoveLinear::m_angMoveEntitySpace`.
+    /// Accesses engine field `CFuncMoveLinear::m_angMoveEntitySpace` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_move_entity_space` to handle errors.
     #[track_caller]
     pub fn move_entity_space(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_move_entity_space(), "CFuncMoveLinear::m_angMoveEntitySpace")
     }
 
+    /// Reads `move_entity_space`, returning an error for an invalid object or incompatible schema.
     pub fn try_move_entity_space(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANG_MOVE_ENTITY_SPACE;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `move_entity_space` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_move_entity_space` to handle errors.
     #[track_caller]
     pub fn set_move_entity_space(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_move_entity_space(value), "CFuncMoveLinear::m_angMoveEntitySpace");
     }
 
+    /// Writes `move_entity_space` with network notification, returning access errors to the caller.
     pub fn try_set_move_entity_space(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANG_MOVE_ENTITY_SPACE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncMoveLinear::m_vecMoveDirParentSpace`.
+    /// Accesses engine field `CFuncMoveLinear::m_vecMoveDirParentSpace` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_move_dir_parent_space` to handle errors.
     #[track_caller]
     pub fn move_dir_parent_space(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_move_dir_parent_space(), "CFuncMoveLinear::m_vecMoveDirParentSpace")
     }
 
+    /// Reads `move_dir_parent_space`, returning an error for an invalid object or incompatible schema.
     pub fn try_move_dir_parent_space(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_MOVE_DIR_PARENT_SPACE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `move_dir_parent_space` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_move_dir_parent_space` to handle errors.
     #[track_caller]
     pub fn set_move_dir_parent_space(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_move_dir_parent_space(value), "CFuncMoveLinear::m_vecMoveDirParentSpace");
     }
 
+    /// Writes `move_dir_parent_space` with network notification, returning access errors to the caller.
     pub fn try_set_move_dir_parent_space(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_MOVE_DIR_PARENT_SPACE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncMoveLinear::m_soundStart`.
+    /// Accesses engine field `CFuncMoveLinear::m_soundStart` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sound_start` to handle errors.
     #[track_caller]
     pub fn sound_start(&self) -> String {
         crate::schema::expect_access(self.try_sound_start(), "CFuncMoveLinear::m_soundStart")
     }
 
+    /// Reads `sound_start`, returning an error for an invalid object or incompatible schema.
     pub fn try_sound_start(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SOUND_START;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `sound_start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sound_start` to handle errors.
     #[track_caller]
     pub fn set_sound_start(&self, value: &str) {
         crate::schema::expect_access(self.try_set_sound_start(value), "CFuncMoveLinear::m_soundStart");
     }
 
+    /// Writes `sound_start` with network notification, returning access errors to the caller.
     pub fn try_set_sound_start(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SOUND_START;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncMoveLinear::m_soundStop`.
+    /// Accesses engine field `CFuncMoveLinear::m_soundStop` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_sound_stop` to handle errors.
     #[track_caller]
     pub fn sound_stop(&self) -> String {
         crate::schema::expect_access(self.try_sound_stop(), "CFuncMoveLinear::m_soundStop")
     }
 
+    /// Reads `sound_stop`, returning an error for an invalid object or incompatible schema.
     pub fn try_sound_stop(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SOUND_STOP;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `sound_stop` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_sound_stop` to handle errors.
     #[track_caller]
     pub fn set_sound_stop(&self, value: &str) {
         crate::schema::expect_access(self.try_set_sound_stop(value), "CFuncMoveLinear::m_soundStop");
     }
 
+    /// Writes `sound_stop` with network notification, returning access errors to the caller.
     pub fn try_set_sound_stop(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SOUND_STOP;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncMoveLinear::m_currentSound`.
+    /// Accesses engine field `CFuncMoveLinear::m_currentSound` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_current_sound` to handle errors.
     #[track_caller]
     pub fn current_sound(&self) -> String {
         crate::schema::expect_access(self.try_current_sound(), "CFuncMoveLinear::m_currentSound")
     }
 
+    /// Reads `current_sound`, returning an error for an invalid object or incompatible schema.
     pub fn try_current_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::CURRENT_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `current_sound` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_current_sound` to handle errors.
     #[track_caller]
     pub fn set_current_sound(&self, value: &str) {
         crate::schema::expect_access(self.try_set_current_sound(value), "CFuncMoveLinear::m_currentSound");
     }
 
+    /// Writes `current_sound` with network notification, returning access errors to the caller.
     pub fn try_set_current_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::CURRENT_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncMoveLinear::m_flBlockDamage`.
+    /// Accesses engine field `CFuncMoveLinear::m_flBlockDamage` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_block_damage` to handle errors.
     #[track_caller]
     pub fn block_damage(&self) -> f32 {
         crate::schema::expect_access(self.try_block_damage(), "CFuncMoveLinear::m_flBlockDamage")
     }
 
+    /// Reads `block_damage`, returning an error for an invalid object or incompatible schema.
     pub fn try_block_damage(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BLOCK_DAMAGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `block_damage` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_block_damage` to handle errors.
     #[track_caller]
     pub fn set_block_damage(&self, value: f32) {
         crate::schema::expect_access(self.try_set_block_damage(value), "CFuncMoveLinear::m_flBlockDamage");
     }
 
+    /// Writes `block_damage` with network notification, returning access errors to the caller.
     pub fn try_set_block_damage(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BLOCK_DAMAGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMoveLinear::m_flStartPosition`.
+    /// Accesses engine field `CFuncMoveLinear::m_flStartPosition` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_position` to handle errors.
     #[track_caller]
     pub fn start_position(&self) -> f32 {
         crate::schema::expect_access(self.try_start_position(), "CFuncMoveLinear::m_flStartPosition")
     }
 
+    /// Reads `start_position`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_position(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_POSITION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `start_position` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_position` to handle errors.
     #[track_caller]
     pub fn set_start_position(&self, value: f32) {
         crate::schema::expect_access(self.try_set_start_position(value), "CFuncMoveLinear::m_flStartPosition");
     }
 
+    /// Writes `start_position` with network notification, returning access errors to the caller.
     pub fn try_set_start_position(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_POSITION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMoveLinear::m_OnFullyOpen`.
+    /// Accesses engine field `CFuncMoveLinear::m_OnFullyOpen` (`CEntityIOOutput`).
     pub fn on_fully_open(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_FULLY_OPEN;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncMoveLinear::m_OnFullyClosed`.
+    /// Accesses engine field `CFuncMoveLinear::m_OnFullyClosed` (`CEntityIOOutput`).
     pub fn on_fully_closed(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_FULLY_CLOSED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncMoveLinear::m_flSpeed`.
+    /// Accesses engine field `CFuncMoveLinear::m_flSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_speed` to handle errors.
     #[track_caller]
     pub fn speed(&self) -> f32 {
         crate::schema::expect_access(self.try_speed(), "CFuncMoveLinear::m_flSpeed")
     }
 
+    /// Reads `speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_speed` to handle errors.
     #[track_caller]
     pub fn set_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_speed(value), "CFuncMoveLinear::m_flSpeed");
     }
 
+    /// Writes `speed` with network notification, returning access errors to the caller.
     pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMoveLinear::m_bCreateMovableNavMesh`.
+    /// Accesses engine field `CFuncMoveLinear::m_bCreateMovableNavMesh` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_create_movable_nav_mesh` to handle errors.
     #[track_caller]
     pub fn create_movable_nav_mesh(&self) -> bool {
         crate::schema::expect_access(self.try_create_movable_nav_mesh(), "CFuncMoveLinear::m_bCreateMovableNavMesh")
     }
 
+    /// Reads `create_movable_nav_mesh`, returning an error for an invalid object or incompatible schema.
     pub fn try_create_movable_nav_mesh(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CREATE_MOVABLE_NAV_MESH;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `create_movable_nav_mesh` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_create_movable_nav_mesh` to handle errors.
     #[track_caller]
     pub fn set_create_movable_nav_mesh(&self, value: bool) {
         crate::schema::expect_access(self.try_set_create_movable_nav_mesh(value), "CFuncMoveLinear::m_bCreateMovableNavMesh");
     }
 
+    /// Writes `create_movable_nav_mesh` with network notification, returning access errors to the caller.
     pub fn try_set_create_movable_nav_mesh(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CREATE_MOVABLE_NAV_MESH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncMoveLinear::m_bAllowMovableNavMeshDockingOnEntireEntity`.
+    /// Accesses engine field `CFuncMoveLinear::m_bAllowMovableNavMeshDockingOnEntireEntity` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_allow_movable_nav_mesh_docking_on_entire_entity` to handle errors.
     #[track_caller]
     pub fn allow_movable_nav_mesh_docking_on_entire_entity(&self) -> bool {
         crate::schema::expect_access(self.try_allow_movable_nav_mesh_docking_on_entire_entity(), "CFuncMoveLinear::m_bAllowMovableNavMeshDockingOnEntireEntity")
     }
 
+    /// Reads `allow_movable_nav_mesh_docking_on_entire_entity`, returning an error for an invalid object or incompatible schema.
     pub fn try_allow_movable_nav_mesh_docking_on_entire_entity(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALLOW_MOVABLE_NAV_MESH_DOCKING_ON_ENTIRE_ENTITY;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `allow_movable_nav_mesh_docking_on_entire_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_allow_movable_nav_mesh_docking_on_entire_entity` to handle errors.
     #[track_caller]
     pub fn set_allow_movable_nav_mesh_docking_on_entire_entity(&self, value: bool) {
         crate::schema::expect_access(self.try_set_allow_movable_nav_mesh_docking_on_entire_entity(value), "CFuncMoveLinear::m_bAllowMovableNavMeshDockingOnEntireEntity");
     }
 
+    /// Writes `allow_movable_nav_mesh_docking_on_entire_entity` with network notification, returning access errors to the caller.
     pub fn try_set_allow_movable_nav_mesh_docking_on_entire_entity(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALLOW_MOVABLE_NAV_MESH_DOCKING_ON_ENTIRE_ENTITY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncMoveLinear::m_bCreateNavObstacle`.
+    /// Accesses engine field `CFuncMoveLinear::m_bCreateNavObstacle` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_create_nav_obstacle` to handle errors.
     #[track_caller]
     pub fn create_nav_obstacle(&self) -> bool {
         crate::schema::expect_access(self.try_create_nav_obstacle(), "CFuncMoveLinear::m_bCreateNavObstacle")
     }
 
+    /// Reads `create_nav_obstacle`, returning an error for an invalid object or incompatible schema.
     pub fn try_create_nav_obstacle(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CREATE_NAV_OBSTACLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `create_nav_obstacle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_create_nav_obstacle` to handle errors.
     #[track_caller]
     pub fn set_create_nav_obstacle(&self, value: bool) {
         crate::schema::expect_access(self.try_set_create_nav_obstacle(value), "CFuncMoveLinear::m_bCreateNavObstacle");
     }
 
+    /// Writes `create_nav_obstacle` with network notification, returning access errors to the caller.
     pub fn try_set_create_nav_obstacle(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CREATE_NAV_OBSTACLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseToggle` base class.
     pub fn parent(&self) -> super::CBaseToggle {
         self.0.clone()
     }

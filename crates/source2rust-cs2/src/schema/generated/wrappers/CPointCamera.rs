@@ -2,6 +2,53 @@
 use super::super::classes::CPointCamera as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPointCamera`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPointCamera)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_FOV` | `float32` | [`fov()`](Self::fov) → `f32` | [`set_fov()`](Self::set_fov) |
+/// | `m_Resolution` | `float32` | [`resolution()`](Self::resolution) → `f32` | [`set_resolution()`](Self::set_resolution) |
+/// | `m_bFogEnable` | `bool` | [`fog_enable()`](Self::fog_enable) → `bool` | [`set_fog_enable()`](Self::set_fog_enable) |
+/// | `m_FogColor` | `Color` | [`fog_color()`](Self::fog_color) → `Color` | [`set_fog_color()`](Self::set_fog_color) |
+/// | `m_flFogStart` | `float32` | [`fog_start()`](Self::fog_start) → `f32` | [`set_fog_start()`](Self::set_fog_start) |
+/// | `m_flFogEnd` | `float32` | [`fog_end()`](Self::fog_end) → `f32` | [`set_fog_end()`](Self::set_fog_end) |
+/// | `m_flFogMaxDensity` | `float32` | [`fog_max_density()`](Self::fog_max_density) → `f32` | [`set_fog_max_density()`](Self::set_fog_max_density) |
+/// | `m_bActive` | `bool` | [`active()`](Self::active) → `bool` | [`set_active()`](Self::set_active) |
+/// | `m_bUseScreenAspectRatio` | `bool` | [`use_screen_aspect_ratio()`](Self::use_screen_aspect_ratio) → `bool` | [`set_use_screen_aspect_ratio()`](Self::set_use_screen_aspect_ratio) |
+/// | `m_flAspectRatio` | `float32` | [`aspect_ratio()`](Self::aspect_ratio) → `f32` | [`set_aspect_ratio()`](Self::set_aspect_ratio) |
+/// | `m_bNoSky` | `bool` | [`no_sky()`](Self::no_sky) → `bool` | [`set_no_sky()`](Self::set_no_sky) |
+/// | `m_fBrightness` | `float32` | [`brightness()`](Self::brightness) → `f32` | [`set_brightness()`](Self::set_brightness) |
+/// | `m_flZFar` | `float32` | [`z_far()`](Self::z_far) → `f32` | [`set_z_far()`](Self::set_z_far) |
+/// | `m_flZNear` | `float32` | [`z_near()`](Self::z_near) → `f32` | [`set_z_near()`](Self::set_z_near) |
+/// | `m_bCanHLTVUse` | `bool` | [`can_hltv_use()`](Self::can_hltv_use) → `bool` | [`set_can_hltv_use()`](Self::set_can_hltv_use) |
+/// | `m_bAlignWithParent` | `bool` | [`align_with_parent()`](Self::align_with_parent) → `bool` | [`set_align_with_parent()`](Self::set_align_with_parent) |
+/// | `m_bDofEnabled` | `bool` | [`dof_enabled()`](Self::dof_enabled) → `bool` | [`set_dof_enabled()`](Self::set_dof_enabled) |
+/// | `m_flDofNearBlurry` | `float32` | [`dof_near_blurry()`](Self::dof_near_blurry) → `f32` | [`set_dof_near_blurry()`](Self::set_dof_near_blurry) |
+/// | `m_flDofNearCrisp` | `float32` | [`dof_near_crisp()`](Self::dof_near_crisp) → `f32` | [`set_dof_near_crisp()`](Self::set_dof_near_crisp) |
+/// | `m_flDofFarCrisp` | `float32` | [`dof_far_crisp()`](Self::dof_far_crisp) → `f32` | [`set_dof_far_crisp()`](Self::set_dof_far_crisp) |
+/// | `m_flDofFarBlurry` | `float32` | [`dof_far_blurry()`](Self::dof_far_blurry) → `f32` | [`set_dof_far_blurry()`](Self::set_dof_far_blurry) |
+/// | `m_flDofTiltToGround` | `float32` | [`dof_tilt_to_ground()`](Self::dof_tilt_to_ground) → `f32` | [`set_dof_tilt_to_ground()`](Self::set_dof_tilt_to_ground) |
+/// | `m_TargetFOV` | `float32` | [`target_fov()`](Self::target_fov) → `f32` | [`set_target_fov()`](Self::set_target_fov) |
+/// | `m_DegreesPerSecond` | `float32` | [`degrees_per_second()`](Self::degrees_per_second) → `f32` | [`set_degrees_per_second()`](Self::set_degrees_per_second) |
+/// | `m_bIsOn` | `bool` | [`is_on()`](Self::is_on) → `bool` | [`set_is_on()`](Self::set_is_on) |
+/// | `m_pNext` | `CPointCamera*` | [`next()`](Self::next) → `wrappers::CPointCamera` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPointCamera(pub(crate) super::CBaseEntity);
 
@@ -15,554 +62,734 @@ impl CPointCamera {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPointCamera")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPointCamera::m_FOV`.
+    /// Accesses engine field `CPointCamera::m_FOV` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fov` to handle errors.
     #[track_caller]
     pub fn fov(&self) -> f32 {
         crate::schema::expect_access(self.try_fov(), "CPointCamera::m_FOV")
     }
 
+    /// Reads `fov`, returning an error for an invalid object or incompatible schema.
     pub fn try_fov(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FOV;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fov` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fov` to handle errors.
     #[track_caller]
     pub fn set_fov(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fov(value), "CPointCamera::m_FOV");
     }
 
+    /// Writes `fov` with network notification, returning access errors to the caller.
     pub fn try_set_fov(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FOV;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointCamera::m_Resolution`.
+    /// Accesses engine field `CPointCamera::m_Resolution` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_resolution` to handle errors.
     #[track_caller]
     pub fn resolution(&self) -> f32 {
         crate::schema::expect_access(self.try_resolution(), "CPointCamera::m_Resolution")
     }
 
+    /// Reads `resolution`, returning an error for an invalid object or incompatible schema.
     pub fn try_resolution(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::RESOLUTION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `resolution` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_resolution` to handle errors.
     #[track_caller]
     pub fn set_resolution(&self, value: f32) {
         crate::schema::expect_access(self.try_set_resolution(value), "CPointCamera::m_Resolution");
     }
 
+    /// Writes `resolution` with network notification, returning access errors to the caller.
     pub fn try_set_resolution(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::RESOLUTION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointCamera::m_bFogEnable`.
+    /// Accesses engine field `CPointCamera::m_bFogEnable` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_enable` to handle errors.
     #[track_caller]
     pub fn fog_enable(&self) -> bool {
         crate::schema::expect_access(self.try_fog_enable(), "CPointCamera::m_bFogEnable")
     }
 
+    /// Reads `fog_enable`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_enable(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FOG_ENABLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `fog_enable` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_enable` to handle errors.
     #[track_caller]
     pub fn set_fog_enable(&self, value: bool) {
         crate::schema::expect_access(self.try_set_fog_enable(value), "CPointCamera::m_bFogEnable");
     }
 
+    /// Writes `fog_enable` with network notification, returning access errors to the caller.
     pub fn try_set_fog_enable(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FOG_ENABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointCamera::m_FogColor`.
+    /// Accesses engine field `CPointCamera::m_FogColor` (`Color`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_color` to handle errors.
     #[track_caller]
     pub fn fog_color(&self) -> crate::schema::Color {
         crate::schema::expect_access(self.try_fog_color(), "CPointCamera::m_FogColor")
     }
 
+    /// Reads `fog_color`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::FOG_COLOR;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `fog_color` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_color` to handle errors.
     #[track_caller]
     pub fn set_fog_color(&self, value: crate::schema::Color) {
         crate::schema::expect_access(self.try_set_fog_color(value), "CPointCamera::m_FogColor");
     }
 
+    /// Writes `fog_color` with network notification, returning access errors to the caller.
     pub fn try_set_fog_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::FOG_COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPointCamera::m_flFogStart`.
+    /// Accesses engine field `CPointCamera::m_flFogStart` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_start` to handle errors.
     #[track_caller]
     pub fn fog_start(&self) -> f32 {
         crate::schema::expect_access(self.try_fog_start(), "CPointCamera::m_flFogStart")
     }
 
+    /// Reads `fog_start`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_START;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fog_start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_start` to handle errors.
     #[track_caller]
     pub fn set_fog_start(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fog_start(value), "CPointCamera::m_flFogStart");
     }
 
+    /// Writes `fog_start` with network notification, returning access errors to the caller.
     pub fn try_set_fog_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointCamera::m_flFogEnd`.
+    /// Accesses engine field `CPointCamera::m_flFogEnd` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_end` to handle errors.
     #[track_caller]
     pub fn fog_end(&self) -> f32 {
         crate::schema::expect_access(self.try_fog_end(), "CPointCamera::m_flFogEnd")
     }
 
+    /// Reads `fog_end`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_end(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_END;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fog_end` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_end` to handle errors.
     #[track_caller]
     pub fn set_fog_end(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fog_end(value), "CPointCamera::m_flFogEnd");
     }
 
+    /// Writes `fog_end` with network notification, returning access errors to the caller.
     pub fn try_set_fog_end(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_END;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointCamera::m_flFogMaxDensity`.
+    /// Accesses engine field `CPointCamera::m_flFogMaxDensity` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fog_max_density` to handle errors.
     #[track_caller]
     pub fn fog_max_density(&self) -> f32 {
         crate::schema::expect_access(self.try_fog_max_density(), "CPointCamera::m_flFogMaxDensity")
     }
 
+    /// Reads `fog_max_density`, returning an error for an invalid object or incompatible schema.
     pub fn try_fog_max_density(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOG_MAX_DENSITY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fog_max_density` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fog_max_density` to handle errors.
     #[track_caller]
     pub fn set_fog_max_density(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fog_max_density(value), "CPointCamera::m_flFogMaxDensity");
     }
 
+    /// Writes `fog_max_density` with network notification, returning access errors to the caller.
     pub fn try_set_fog_max_density(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOG_MAX_DENSITY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointCamera::m_bActive`.
+    /// Accesses engine field `CPointCamera::m_bActive` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_active` to handle errors.
     #[track_caller]
     pub fn active(&self) -> bool {
         crate::schema::expect_access(self.try_active(), "CPointCamera::m_bActive")
     }
 
+    /// Reads `active`, returning an error for an invalid object or incompatible schema.
     pub fn try_active(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `active` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_active` to handle errors.
     #[track_caller]
     pub fn set_active(&self, value: bool) {
         crate::schema::expect_access(self.try_set_active(value), "CPointCamera::m_bActive");
     }
 
+    /// Writes `active` with network notification, returning access errors to the caller.
     pub fn try_set_active(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointCamera::m_bUseScreenAspectRatio`.
+    /// Accesses engine field `CPointCamera::m_bUseScreenAspectRatio` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_use_screen_aspect_ratio` to handle errors.
     #[track_caller]
     pub fn use_screen_aspect_ratio(&self) -> bool {
         crate::schema::expect_access(self.try_use_screen_aspect_ratio(), "CPointCamera::m_bUseScreenAspectRatio")
     }
 
+    /// Reads `use_screen_aspect_ratio`, returning an error for an invalid object or incompatible schema.
     pub fn try_use_screen_aspect_ratio(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_SCREEN_ASPECT_RATIO;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `use_screen_aspect_ratio` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_use_screen_aspect_ratio` to handle errors.
     #[track_caller]
     pub fn set_use_screen_aspect_ratio(&self, value: bool) {
         crate::schema::expect_access(self.try_set_use_screen_aspect_ratio(value), "CPointCamera::m_bUseScreenAspectRatio");
     }
 
+    /// Writes `use_screen_aspect_ratio` with network notification, returning access errors to the caller.
     pub fn try_set_use_screen_aspect_ratio(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_SCREEN_ASPECT_RATIO;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointCamera::m_flAspectRatio`.
+    /// Accesses engine field `CPointCamera::m_flAspectRatio` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_aspect_ratio` to handle errors.
     #[track_caller]
     pub fn aspect_ratio(&self) -> f32 {
         crate::schema::expect_access(self.try_aspect_ratio(), "CPointCamera::m_flAspectRatio")
     }
 
+    /// Reads `aspect_ratio`, returning an error for an invalid object or incompatible schema.
     pub fn try_aspect_ratio(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ASPECT_RATIO;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `aspect_ratio` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_aspect_ratio` to handle errors.
     #[track_caller]
     pub fn set_aspect_ratio(&self, value: f32) {
         crate::schema::expect_access(self.try_set_aspect_ratio(value), "CPointCamera::m_flAspectRatio");
     }
 
+    /// Writes `aspect_ratio` with network notification, returning access errors to the caller.
     pub fn try_set_aspect_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ASPECT_RATIO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointCamera::m_bNoSky`.
+    /// Accesses engine field `CPointCamera::m_bNoSky` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_no_sky` to handle errors.
     #[track_caller]
     pub fn no_sky(&self) -> bool {
         crate::schema::expect_access(self.try_no_sky(), "CPointCamera::m_bNoSky")
     }
 
+    /// Reads `no_sky`, returning an error for an invalid object or incompatible schema.
     pub fn try_no_sky(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NO_SKY;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `no_sky` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_no_sky` to handle errors.
     #[track_caller]
     pub fn set_no_sky(&self, value: bool) {
         crate::schema::expect_access(self.try_set_no_sky(value), "CPointCamera::m_bNoSky");
     }
 
+    /// Writes `no_sky` with network notification, returning access errors to the caller.
     pub fn try_set_no_sky(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NO_SKY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointCamera::m_fBrightness`.
+    /// Accesses engine field `CPointCamera::m_fBrightness` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_brightness` to handle errors.
     #[track_caller]
     pub fn brightness(&self) -> f32 {
         crate::schema::expect_access(self.try_brightness(), "CPointCamera::m_fBrightness")
     }
 
+    /// Reads `brightness`, returning an error for an invalid object or incompatible schema.
     pub fn try_brightness(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_BRIGHTNESS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `brightness` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_brightness` to handle errors.
     #[track_caller]
     pub fn set_brightness(&self, value: f32) {
         crate::schema::expect_access(self.try_set_brightness(value), "CPointCamera::m_fBrightness");
     }
 
+    /// Writes `brightness` with network notification, returning access errors to the caller.
     pub fn try_set_brightness(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_BRIGHTNESS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointCamera::m_flZFar`.
+    /// Accesses engine field `CPointCamera::m_flZFar` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_z_far` to handle errors.
     #[track_caller]
     pub fn z_far(&self) -> f32 {
         crate::schema::expect_access(self.try_z_far(), "CPointCamera::m_flZFar")
     }
 
+    /// Reads `z_far`, returning an error for an invalid object or incompatible schema.
     pub fn try_z_far(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_Z_FAR;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `z_far` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_z_far` to handle errors.
     #[track_caller]
     pub fn set_z_far(&self, value: f32) {
         crate::schema::expect_access(self.try_set_z_far(value), "CPointCamera::m_flZFar");
     }
 
+    /// Writes `z_far` with network notification, returning access errors to the caller.
     pub fn try_set_z_far(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_Z_FAR;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointCamera::m_flZNear`.
+    /// Accesses engine field `CPointCamera::m_flZNear` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_z_near` to handle errors.
     #[track_caller]
     pub fn z_near(&self) -> f32 {
         crate::schema::expect_access(self.try_z_near(), "CPointCamera::m_flZNear")
     }
 
+    /// Reads `z_near`, returning an error for an invalid object or incompatible schema.
     pub fn try_z_near(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_Z_NEAR;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `z_near` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_z_near` to handle errors.
     #[track_caller]
     pub fn set_z_near(&self, value: f32) {
         crate::schema::expect_access(self.try_set_z_near(value), "CPointCamera::m_flZNear");
     }
 
+    /// Writes `z_near` with network notification, returning access errors to the caller.
     pub fn try_set_z_near(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_Z_NEAR;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointCamera::m_bCanHLTVUse`.
+    /// Accesses engine field `CPointCamera::m_bCanHLTVUse` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_can_hltv_use` to handle errors.
     #[track_caller]
     pub fn can_hltv_use(&self) -> bool {
         crate::schema::expect_access(self.try_can_hltv_use(), "CPointCamera::m_bCanHLTVUse")
     }
 
+    /// Reads `can_hltv_use`, returning an error for an invalid object or incompatible schema.
     pub fn try_can_hltv_use(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CAN_HLTV_USE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `can_hltv_use` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_can_hltv_use` to handle errors.
     #[track_caller]
     pub fn set_can_hltv_use(&self, value: bool) {
         crate::schema::expect_access(self.try_set_can_hltv_use(value), "CPointCamera::m_bCanHLTVUse");
     }
 
+    /// Writes `can_hltv_use` with network notification, returning access errors to the caller.
     pub fn try_set_can_hltv_use(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CAN_HLTV_USE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointCamera::m_bAlignWithParent`.
+    /// Accesses engine field `CPointCamera::m_bAlignWithParent` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_align_with_parent` to handle errors.
     #[track_caller]
     pub fn align_with_parent(&self) -> bool {
         crate::schema::expect_access(self.try_align_with_parent(), "CPointCamera::m_bAlignWithParent")
     }
 
+    /// Reads `align_with_parent`, returning an error for an invalid object or incompatible schema.
     pub fn try_align_with_parent(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALIGN_WITH_PARENT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `align_with_parent` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_align_with_parent` to handle errors.
     #[track_caller]
     pub fn set_align_with_parent(&self, value: bool) {
         crate::schema::expect_access(self.try_set_align_with_parent(value), "CPointCamera::m_bAlignWithParent");
     }
 
+    /// Writes `align_with_parent` with network notification, returning access errors to the caller.
     pub fn try_set_align_with_parent(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALIGN_WITH_PARENT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointCamera::m_bDofEnabled`.
+    /// Accesses engine field `CPointCamera::m_bDofEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dof_enabled` to handle errors.
     #[track_caller]
     pub fn dof_enabled(&self) -> bool {
         crate::schema::expect_access(self.try_dof_enabled(), "CPointCamera::m_bDofEnabled")
     }
 
+    /// Reads `dof_enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_dof_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DOF_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `dof_enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dof_enabled` to handle errors.
     #[track_caller]
     pub fn set_dof_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_dof_enabled(value), "CPointCamera::m_bDofEnabled");
     }
 
+    /// Writes `dof_enabled` with network notification, returning access errors to the caller.
     pub fn try_set_dof_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DOF_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointCamera::m_flDofNearBlurry`.
+    /// Accesses engine field `CPointCamera::m_flDofNearBlurry` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dof_near_blurry` to handle errors.
     #[track_caller]
     pub fn dof_near_blurry(&self) -> f32 {
         crate::schema::expect_access(self.try_dof_near_blurry(), "CPointCamera::m_flDofNearBlurry")
     }
 
+    /// Reads `dof_near_blurry`, returning an error for an invalid object or incompatible schema.
     pub fn try_dof_near_blurry(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DOF_NEAR_BLURRY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `dof_near_blurry` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dof_near_blurry` to handle errors.
     #[track_caller]
     pub fn set_dof_near_blurry(&self, value: f32) {
         crate::schema::expect_access(self.try_set_dof_near_blurry(value), "CPointCamera::m_flDofNearBlurry");
     }
 
+    /// Writes `dof_near_blurry` with network notification, returning access errors to the caller.
     pub fn try_set_dof_near_blurry(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DOF_NEAR_BLURRY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointCamera::m_flDofNearCrisp`.
+    /// Accesses engine field `CPointCamera::m_flDofNearCrisp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dof_near_crisp` to handle errors.
     #[track_caller]
     pub fn dof_near_crisp(&self) -> f32 {
         crate::schema::expect_access(self.try_dof_near_crisp(), "CPointCamera::m_flDofNearCrisp")
     }
 
+    /// Reads `dof_near_crisp`, returning an error for an invalid object or incompatible schema.
     pub fn try_dof_near_crisp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DOF_NEAR_CRISP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `dof_near_crisp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dof_near_crisp` to handle errors.
     #[track_caller]
     pub fn set_dof_near_crisp(&self, value: f32) {
         crate::schema::expect_access(self.try_set_dof_near_crisp(value), "CPointCamera::m_flDofNearCrisp");
     }
 
+    /// Writes `dof_near_crisp` with network notification, returning access errors to the caller.
     pub fn try_set_dof_near_crisp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DOF_NEAR_CRISP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointCamera::m_flDofFarCrisp`.
+    /// Accesses engine field `CPointCamera::m_flDofFarCrisp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dof_far_crisp` to handle errors.
     #[track_caller]
     pub fn dof_far_crisp(&self) -> f32 {
         crate::schema::expect_access(self.try_dof_far_crisp(), "CPointCamera::m_flDofFarCrisp")
     }
 
+    /// Reads `dof_far_crisp`, returning an error for an invalid object or incompatible schema.
     pub fn try_dof_far_crisp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DOF_FAR_CRISP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `dof_far_crisp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dof_far_crisp` to handle errors.
     #[track_caller]
     pub fn set_dof_far_crisp(&self, value: f32) {
         crate::schema::expect_access(self.try_set_dof_far_crisp(value), "CPointCamera::m_flDofFarCrisp");
     }
 
+    /// Writes `dof_far_crisp` with network notification, returning access errors to the caller.
     pub fn try_set_dof_far_crisp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DOF_FAR_CRISP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointCamera::m_flDofFarBlurry`.
+    /// Accesses engine field `CPointCamera::m_flDofFarBlurry` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dof_far_blurry` to handle errors.
     #[track_caller]
     pub fn dof_far_blurry(&self) -> f32 {
         crate::schema::expect_access(self.try_dof_far_blurry(), "CPointCamera::m_flDofFarBlurry")
     }
 
+    /// Reads `dof_far_blurry`, returning an error for an invalid object or incompatible schema.
     pub fn try_dof_far_blurry(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DOF_FAR_BLURRY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `dof_far_blurry` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dof_far_blurry` to handle errors.
     #[track_caller]
     pub fn set_dof_far_blurry(&self, value: f32) {
         crate::schema::expect_access(self.try_set_dof_far_blurry(value), "CPointCamera::m_flDofFarBlurry");
     }
 
+    /// Writes `dof_far_blurry` with network notification, returning access errors to the caller.
     pub fn try_set_dof_far_blurry(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DOF_FAR_BLURRY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointCamera::m_flDofTiltToGround`.
+    /// Accesses engine field `CPointCamera::m_flDofTiltToGround` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dof_tilt_to_ground` to handle errors.
     #[track_caller]
     pub fn dof_tilt_to_ground(&self) -> f32 {
         crate::schema::expect_access(self.try_dof_tilt_to_ground(), "CPointCamera::m_flDofTiltToGround")
     }
 
+    /// Reads `dof_tilt_to_ground`, returning an error for an invalid object or incompatible schema.
     pub fn try_dof_tilt_to_ground(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DOF_TILT_TO_GROUND;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `dof_tilt_to_ground` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dof_tilt_to_ground` to handle errors.
     #[track_caller]
     pub fn set_dof_tilt_to_ground(&self, value: f32) {
         crate::schema::expect_access(self.try_set_dof_tilt_to_ground(value), "CPointCamera::m_flDofTiltToGround");
     }
 
+    /// Writes `dof_tilt_to_ground` with network notification, returning access errors to the caller.
     pub fn try_set_dof_tilt_to_ground(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DOF_TILT_TO_GROUND;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointCamera::m_TargetFOV`.
+    /// Accesses engine field `CPointCamera::m_TargetFOV` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_target_fov` to handle errors.
     #[track_caller]
     pub fn target_fov(&self) -> f32 {
         crate::schema::expect_access(self.try_target_fov(), "CPointCamera::m_TargetFOV")
     }
 
+    /// Reads `target_fov`, returning an error for an invalid object or incompatible schema.
     pub fn try_target_fov(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::TARGET_FOV;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `target_fov` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target_fov` to handle errors.
     #[track_caller]
     pub fn set_target_fov(&self, value: f32) {
         crate::schema::expect_access(self.try_set_target_fov(value), "CPointCamera::m_TargetFOV");
     }
 
+    /// Writes `target_fov` with network notification, returning access errors to the caller.
     pub fn try_set_target_fov(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::TARGET_FOV;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointCamera::m_DegreesPerSecond`.
+    /// Accesses engine field `CPointCamera::m_DegreesPerSecond` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_degrees_per_second` to handle errors.
     #[track_caller]
     pub fn degrees_per_second(&self) -> f32 {
         crate::schema::expect_access(self.try_degrees_per_second(), "CPointCamera::m_DegreesPerSecond")
     }
 
+    /// Reads `degrees_per_second`, returning an error for an invalid object or incompatible schema.
     pub fn try_degrees_per_second(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::DEGREES_PER_SECOND;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `degrees_per_second` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_degrees_per_second` to handle errors.
     #[track_caller]
     pub fn set_degrees_per_second(&self, value: f32) {
         crate::schema::expect_access(self.try_set_degrees_per_second(value), "CPointCamera::m_DegreesPerSecond");
     }
 
+    /// Writes `degrees_per_second` with network notification, returning access errors to the caller.
     pub fn try_set_degrees_per_second(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::DEGREES_PER_SECOND;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointCamera::m_bIsOn`.
+    /// Accesses engine field `CPointCamera::m_bIsOn` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_on` to handle errors.
     #[track_caller]
     pub fn is_on(&self) -> bool {
         crate::schema::expect_access(self.try_is_on(), "CPointCamera::m_bIsOn")
     }
 
+    /// Reads `is_on`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_on(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_ON;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_on` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_on` to handle errors.
     #[track_caller]
     pub fn set_is_on(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_on(value), "CPointCamera::m_bIsOn");
     }
 
+    /// Writes `is_on` with network notification, returning access errors to the caller.
     pub fn try_set_is_on(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_ON;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointCamera::m_pNext`.
+    /// Accesses engine field `CPointCamera::m_pNext` (`CPointCamera*`).
     pub fn next(&self) -> super::CPointCamera {
         let field = &fields::P_NEXT;
         super::CPointCamera::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

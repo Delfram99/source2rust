@@ -9,7 +9,9 @@ use futures_util::FutureExt;
 use source2rust_host::ApiError;
 use tokio::runtime::{Builder, Handle, Runtime};
 use tokio::sync::oneshot;
+#[doc(no_inline)]
 pub use tokio::task::{JoinError, JoinHandle};
+#[doc(no_inline)]
 pub use tokio::time::{sleep, timeout};
 
 type Callback = Box<dyn FnOnce() + Send>;
@@ -73,6 +75,11 @@ fn runtime_handle() -> Handle {
     runtime(&mut state()).handle().clone()
 }
 
+/// Starts a Send future on the plugin's async executor.
+///
+/// Initialize from a plugin callback. The returned Tokio handle can be awaited or
+/// aborted; dropping it alone does not cancel the task. Unload cancels pending async
+/// work. Engine access must go through a game-thread callback.
 pub fn run<F>(future: F) -> JoinHandle<F::Output>
 where
     F: Future + Send + 'static,
@@ -89,6 +96,10 @@ where
     })
 }
 
+/// Runs blocking work on Tokio's blocking pool.
+///
+/// Running work cannot be forcibly canceled: plugin unload waits for it. Use bounded
+/// operations and cooperative shutdown; never block waiting for a game callback.
 pub fn run_blocking<F, T>(callback: F) -> JoinHandle<T>
 where
     F: FnOnce() -> T + Send + 'static,
@@ -111,6 +122,9 @@ fn enqueue(world_update: bool, callback: Callback) {
     PENDING[index].store(true, Ordering::Release);
 }
 
+/// Queues a Send closure and awaits its result on a game frame or pre-world update.
+///
+/// After the closure, the task resumes on its executor. Prefer the SDK engine helpers.
 pub async fn on_game_thread<F, T>(world_update: bool, callback: F) -> T
 where
     F: FnOnce() -> T + Send + 'static,

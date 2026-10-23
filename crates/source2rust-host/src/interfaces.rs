@@ -12,6 +12,7 @@ use source2rust_abi::{LOG_ERROR, S2RInterfaceBuffer, S2RInterfaceCall, S2RInterf
 
 use crate::{ApiError, expect_api, host};
 
+/// Cached ID for a specific shared contract. Calls validate the provider; copying does not keep it loaded.
 #[derive(Clone, Copy, Debug)]
 pub struct InterfaceHandle {
     id: usize,

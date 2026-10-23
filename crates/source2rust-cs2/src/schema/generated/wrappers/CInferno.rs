@@ -2,6 +2,51 @@
 use super::super::classes::CInferno as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CInferno`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseModelEntity`](crate::schema::wrappers::CBaseModelEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CInferno)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_firePositions` | `Vector[64]` | [`fire_positions()`](Self::fire_positions) → `SchemaArray<Vector>` | Through supported collection operations |
+/// | `m_fireParentPositions` | `Vector[64]` | [`fire_parent_positions()`](Self::fire_parent_positions) → `SchemaArray<Vector>` | Through supported collection operations |
+/// | `m_bFireIsBurning` | `bool[64]` | [`fire_is_burning()`](Self::fire_is_burning) → `SchemaArray<bool>` | Through supported collection operations |
+/// | `m_BurnNormal` | `Vector[64]` | [`burn_normal()`](Self::burn_normal) → `SchemaArray<Vector>` | Through supported collection operations |
+/// | `m_fireCount` | `int32` | [`fire_count()`](Self::fire_count) → `i32` | [`set_fire_count()`](Self::set_fire_count) |
+/// | `m_nInfernoType` | `int32` | [`inferno_type()`](Self::inferno_type) → `i32` | [`set_inferno_type()`](Self::set_inferno_type) |
+/// | `m_nFireEffectTickBegin` | `int32` | [`fire_effect_tick_begin()`](Self::fire_effect_tick_begin) → `i32` | [`set_fire_effect_tick_begin()`](Self::set_fire_effect_tick_begin) |
+/// | `m_nFireLifetime` | `float32` | [`fire_lifetime()`](Self::fire_lifetime) → `f32` | [`set_fire_lifetime()`](Self::set_fire_lifetime) |
+/// | `m_bInPostEffectTime` | `bool` | [`in_post_effect_time()`](Self::in_post_effect_time) → `bool` | [`set_in_post_effect_time()`](Self::set_in_post_effect_time) |
+/// | `m_bWasCreatedInSmoke` | `bool` | [`was_created_in_smoke()`](Self::was_created_in_smoke) → `bool` | [`set_was_created_in_smoke()`](Self::set_was_created_in_smoke) |
+/// | `m_extent` | `Extent` | [`extent()`](Self::extent) → `wrappers::Extent` | Through the returned object |
+/// | `m_damageTimer` | `CountdownTimer` | [`damage_timer()`](Self::damage_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_damageRampTimer` | `CountdownTimer` | [`damage_ramp_timer()`](Self::damage_ramp_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_splashVelocity` | `Vector` | [`splash_velocity()`](Self::splash_velocity) → `Vector` | [`set_splash_velocity()`](Self::set_splash_velocity) |
+/// | `m_InitialSplashVelocity` | `Vector` | [`initial_splash_velocity()`](Self::initial_splash_velocity) → `Vector` | [`set_initial_splash_velocity()`](Self::set_initial_splash_velocity) |
+/// | `m_startPos` | `Vector` | [`start_pos()`](Self::start_pos) → `Vector` | [`set_start_pos()`](Self::set_start_pos) |
+/// | `m_vecOriginalSpawnLocation` | `Vector` | [`original_spawn_location()`](Self::original_spawn_location) → `Vector` | [`set_original_spawn_location()`](Self::set_original_spawn_location) |
+/// | `m_activeTimer` | `IntervalTimer` | [`active_timer()`](Self::active_timer) → `wrappers::IntervalTimer` | Through the returned object |
+/// | `m_fireSpawnOffset` | `int32` | [`fire_spawn_offset()`](Self::fire_spawn_offset) → `i32` | [`set_fire_spawn_offset()`](Self::set_fire_spawn_offset) |
+/// | `m_nMaxFlames` | `int32` | [`max_flames()`](Self::max_flames) → `i32` | [`set_max_flames()`](Self::set_max_flames) |
+/// | `m_nSpreadCount` | `int32` | [`spread_count()`](Self::spread_count) → `i32` | [`set_spread_count()`](Self::set_spread_count) |
+/// | `m_BookkeepingTimer` | `CountdownTimer` | [`bookkeeping_timer()`](Self::bookkeeping_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_NextSpreadTimer` | `CountdownTimer` | [`next_spread_timer()`](Self::next_spread_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_nSourceItemDefIndex` | `uint16` | [`source_item_def_index()`](Self::source_item_def_index) → `u16` | [`set_source_item_def_index()`](Self::set_source_item_def_index) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CInferno(pub(crate) super::CBaseModelEntity);
 
@@ -15,377 +60,480 @@ impl CInferno {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CInferno")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CInferno::m_firePositions`.
+    /// Accesses engine field `CInferno::m_firePositions` (`Vector[64]`).
     pub fn fire_positions(&self) -> crate::schema::SchemaArray<crate::schema::Vector> {
         let field = &fields::FIRE_POSITIONS;
         <crate::schema::SchemaArray<crate::schema::Vector>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CInferno::m_fireParentPositions`.
+    /// Accesses engine field `CInferno::m_fireParentPositions` (`Vector[64]`).
     pub fn fire_parent_positions(&self) -> crate::schema::SchemaArray<crate::schema::Vector> {
         let field = &fields::FIRE_PARENT_POSITIONS;
         <crate::schema::SchemaArray<crate::schema::Vector>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CInferno::m_bFireIsBurning`.
+    /// Accesses engine field `CInferno::m_bFireIsBurning` (`bool[64]`).
     pub fn fire_is_burning(&self) -> crate::schema::SchemaArray<bool> {
         let field = &fields::B_FIRE_IS_BURNING;
         <crate::schema::SchemaArray<bool>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CInferno::m_BurnNormal`.
+    /// Accesses engine field `CInferno::m_BurnNormal` (`Vector[64]`).
     pub fn burn_normal(&self) -> crate::schema::SchemaArray<crate::schema::Vector> {
         let field = &fields::BURN_NORMAL;
         <crate::schema::SchemaArray<crate::schema::Vector>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CInferno::m_fireCount`.
+    /// Accesses engine field `CInferno::m_fireCount` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fire_count` to handle errors.
     #[track_caller]
     pub fn fire_count(&self) -> i32 {
         crate::schema::expect_access(self.try_fire_count(), "CInferno::m_fireCount")
     }
 
+    /// Reads `fire_count`, returning an error for an invalid object or incompatible schema.
     pub fn try_fire_count(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::FIRE_COUNT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `fire_count` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fire_count` to handle errors.
     #[track_caller]
     pub fn set_fire_count(&self, value: i32) {
         crate::schema::expect_access(self.try_set_fire_count(value), "CInferno::m_fireCount");
     }
 
+    /// Writes `fire_count` with network notification, returning access errors to the caller.
     pub fn try_set_fire_count(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::FIRE_COUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CInferno::m_nInfernoType`.
+    /// Accesses engine field `CInferno::m_nInfernoType` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_inferno_type` to handle errors.
     #[track_caller]
     pub fn inferno_type(&self) -> i32 {
         crate::schema::expect_access(self.try_inferno_type(), "CInferno::m_nInfernoType")
     }
 
+    /// Reads `inferno_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_inferno_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_INFERNO_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `inferno_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_inferno_type` to handle errors.
     #[track_caller]
     pub fn set_inferno_type(&self, value: i32) {
         crate::schema::expect_access(self.try_set_inferno_type(value), "CInferno::m_nInfernoType");
     }
 
+    /// Writes `inferno_type` with network notification, returning access errors to the caller.
     pub fn try_set_inferno_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_INFERNO_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CInferno::m_nFireEffectTickBegin`.
+    /// Accesses engine field `CInferno::m_nFireEffectTickBegin` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fire_effect_tick_begin` to handle errors.
     #[track_caller]
     pub fn fire_effect_tick_begin(&self) -> i32 {
         crate::schema::expect_access(self.try_fire_effect_tick_begin(), "CInferno::m_nFireEffectTickBegin")
     }
 
+    /// Reads `fire_effect_tick_begin`, returning an error for an invalid object or incompatible schema.
     pub fn try_fire_effect_tick_begin(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_FIRE_EFFECT_TICK_BEGIN;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `fire_effect_tick_begin` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fire_effect_tick_begin` to handle errors.
     #[track_caller]
     pub fn set_fire_effect_tick_begin(&self, value: i32) {
         crate::schema::expect_access(self.try_set_fire_effect_tick_begin(value), "CInferno::m_nFireEffectTickBegin");
     }
 
+    /// Writes `fire_effect_tick_begin` with network notification, returning access errors to the caller.
     pub fn try_set_fire_effect_tick_begin(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_FIRE_EFFECT_TICK_BEGIN;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CInferno::m_nFireLifetime`.
+    /// Accesses engine field `CInferno::m_nFireLifetime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fire_lifetime` to handle errors.
     #[track_caller]
     pub fn fire_lifetime(&self) -> f32 {
         crate::schema::expect_access(self.try_fire_lifetime(), "CInferno::m_nFireLifetime")
     }
 
+    /// Reads `fire_lifetime`, returning an error for an invalid object or incompatible schema.
     pub fn try_fire_lifetime(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::N_FIRE_LIFETIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fire_lifetime` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fire_lifetime` to handle errors.
     #[track_caller]
     pub fn set_fire_lifetime(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fire_lifetime(value), "CInferno::m_nFireLifetime");
     }
 
+    /// Writes `fire_lifetime` with network notification, returning access errors to the caller.
     pub fn try_set_fire_lifetime(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::N_FIRE_LIFETIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CInferno::m_bInPostEffectTime`.
+    /// Accesses engine field `CInferno::m_bInPostEffectTime` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_in_post_effect_time` to handle errors.
     #[track_caller]
     pub fn in_post_effect_time(&self) -> bool {
         crate::schema::expect_access(self.try_in_post_effect_time(), "CInferno::m_bInPostEffectTime")
     }
 
+    /// Reads `in_post_effect_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_in_post_effect_time(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IN_POST_EFFECT_TIME;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `in_post_effect_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_in_post_effect_time` to handle errors.
     #[track_caller]
     pub fn set_in_post_effect_time(&self, value: bool) {
         crate::schema::expect_access(self.try_set_in_post_effect_time(value), "CInferno::m_bInPostEffectTime");
     }
 
+    /// Writes `in_post_effect_time` with network notification, returning access errors to the caller.
     pub fn try_set_in_post_effect_time(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IN_POST_EFFECT_TIME;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CInferno::m_bWasCreatedInSmoke`.
+    /// Accesses engine field `CInferno::m_bWasCreatedInSmoke` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_was_created_in_smoke` to handle errors.
     #[track_caller]
     pub fn was_created_in_smoke(&self) -> bool {
         crate::schema::expect_access(self.try_was_created_in_smoke(), "CInferno::m_bWasCreatedInSmoke")
     }
 
+    /// Reads `was_created_in_smoke`, returning an error for an invalid object or incompatible schema.
     pub fn try_was_created_in_smoke(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_WAS_CREATED_IN_SMOKE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `was_created_in_smoke` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_was_created_in_smoke` to handle errors.
     #[track_caller]
     pub fn set_was_created_in_smoke(&self, value: bool) {
         crate::schema::expect_access(self.try_set_was_created_in_smoke(value), "CInferno::m_bWasCreatedInSmoke");
     }
 
+    /// Writes `was_created_in_smoke` with network notification, returning access errors to the caller.
     pub fn try_set_was_created_in_smoke(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_WAS_CREATED_IN_SMOKE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CInferno::m_extent`.
+    /// Accesses engine field `CInferno::m_extent` (`Extent`).
     pub fn extent(&self) -> super::Extent {
         let field = &fields::EXTENT;
         super::Extent::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CInferno::m_damageTimer`.
+    /// Accesses engine field `CInferno::m_damageTimer` (`CountdownTimer`).
     pub fn damage_timer(&self) -> super::CountdownTimer {
         let field = &fields::DAMAGE_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CInferno::m_damageRampTimer`.
+    /// Accesses engine field `CInferno::m_damageRampTimer` (`CountdownTimer`).
     pub fn damage_ramp_timer(&self) -> super::CountdownTimer {
         let field = &fields::DAMAGE_RAMP_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CInferno::m_splashVelocity`.
+    /// Accesses engine field `CInferno::m_splashVelocity` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_splash_velocity` to handle errors.
     #[track_caller]
     pub fn splash_velocity(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_splash_velocity(), "CInferno::m_splashVelocity")
     }
 
+    /// Reads `splash_velocity`, returning an error for an invalid object or incompatible schema.
     pub fn try_splash_velocity(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::SPLASH_VELOCITY;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `splash_velocity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_splash_velocity` to handle errors.
     #[track_caller]
     pub fn set_splash_velocity(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_splash_velocity(value), "CInferno::m_splashVelocity");
     }
 
+    /// Writes `splash_velocity` with network notification, returning access errors to the caller.
     pub fn try_set_splash_velocity(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::SPLASH_VELOCITY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CInferno::m_InitialSplashVelocity`.
+    /// Accesses engine field `CInferno::m_InitialSplashVelocity` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_initial_splash_velocity` to handle errors.
     #[track_caller]
     pub fn initial_splash_velocity(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_initial_splash_velocity(), "CInferno::m_InitialSplashVelocity")
     }
 
+    /// Reads `initial_splash_velocity`, returning an error for an invalid object or incompatible schema.
     pub fn try_initial_splash_velocity(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::INITIAL_SPLASH_VELOCITY;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `initial_splash_velocity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_initial_splash_velocity` to handle errors.
     #[track_caller]
     pub fn set_initial_splash_velocity(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_initial_splash_velocity(value), "CInferno::m_InitialSplashVelocity");
     }
 
+    /// Writes `initial_splash_velocity` with network notification, returning access errors to the caller.
     pub fn try_set_initial_splash_velocity(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::INITIAL_SPLASH_VELOCITY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CInferno::m_startPos`.
+    /// Accesses engine field `CInferno::m_startPos` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_pos` to handle errors.
     #[track_caller]
     pub fn start_pos(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_start_pos(), "CInferno::m_startPos")
     }
 
+    /// Reads `start_pos`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::START_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `start_pos` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_pos` to handle errors.
     #[track_caller]
     pub fn set_start_pos(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_start_pos(value), "CInferno::m_startPos");
     }
 
+    /// Writes `start_pos` with network notification, returning access errors to the caller.
     pub fn try_set_start_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::START_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CInferno::m_vecOriginalSpawnLocation`.
+    /// Accesses engine field `CInferno::m_vecOriginalSpawnLocation` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_original_spawn_location` to handle errors.
     #[track_caller]
     pub fn original_spawn_location(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_original_spawn_location(), "CInferno::m_vecOriginalSpawnLocation")
     }
 
+    /// Reads `original_spawn_location`, returning an error for an invalid object or incompatible schema.
     pub fn try_original_spawn_location(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_ORIGINAL_SPAWN_LOCATION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `original_spawn_location` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_original_spawn_location` to handle errors.
     #[track_caller]
     pub fn set_original_spawn_location(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_original_spawn_location(value), "CInferno::m_vecOriginalSpawnLocation");
     }
 
+    /// Writes `original_spawn_location` with network notification, returning access errors to the caller.
     pub fn try_set_original_spawn_location(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_ORIGINAL_SPAWN_LOCATION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CInferno::m_activeTimer`.
+    /// Accesses engine field `CInferno::m_activeTimer` (`IntervalTimer`).
     pub fn active_timer(&self) -> super::IntervalTimer {
         let field = &fields::ACTIVE_TIMER;
         super::IntervalTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CInferno::m_fireSpawnOffset`.
+    /// Accesses engine field `CInferno::m_fireSpawnOffset` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fire_spawn_offset` to handle errors.
     #[track_caller]
     pub fn fire_spawn_offset(&self) -> i32 {
         crate::schema::expect_access(self.try_fire_spawn_offset(), "CInferno::m_fireSpawnOffset")
     }
 
+    /// Reads `fire_spawn_offset`, returning an error for an invalid object or incompatible schema.
     pub fn try_fire_spawn_offset(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::FIRE_SPAWN_OFFSET;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `fire_spawn_offset` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fire_spawn_offset` to handle errors.
     #[track_caller]
     pub fn set_fire_spawn_offset(&self, value: i32) {
         crate::schema::expect_access(self.try_set_fire_spawn_offset(value), "CInferno::m_fireSpawnOffset");
     }
 
+    /// Writes `fire_spawn_offset` with network notification, returning access errors to the caller.
     pub fn try_set_fire_spawn_offset(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::FIRE_SPAWN_OFFSET;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CInferno::m_nMaxFlames`.
+    /// Accesses engine field `CInferno::m_nMaxFlames` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_flames` to handle errors.
     #[track_caller]
     pub fn max_flames(&self) -> i32 {
         crate::schema::expect_access(self.try_max_flames(), "CInferno::m_nMaxFlames")
     }
 
+    /// Reads `max_flames`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_flames(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MAX_FLAMES;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `max_flames` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_flames` to handle errors.
     #[track_caller]
     pub fn set_max_flames(&self, value: i32) {
         crate::schema::expect_access(self.try_set_max_flames(value), "CInferno::m_nMaxFlames");
     }
 
+    /// Writes `max_flames` with network notification, returning access errors to the caller.
     pub fn try_set_max_flames(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MAX_FLAMES;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CInferno::m_nSpreadCount`.
+    /// Accesses engine field `CInferno::m_nSpreadCount` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spread_count` to handle errors.
     #[track_caller]
     pub fn spread_count(&self) -> i32 {
         crate::schema::expect_access(self.try_spread_count(), "CInferno::m_nSpreadCount")
     }
 
+    /// Reads `spread_count`, returning an error for an invalid object or incompatible schema.
     pub fn try_spread_count(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SPREAD_COUNT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `spread_count` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spread_count` to handle errors.
     #[track_caller]
     pub fn set_spread_count(&self, value: i32) {
         crate::schema::expect_access(self.try_set_spread_count(value), "CInferno::m_nSpreadCount");
     }
 
+    /// Writes `spread_count` with network notification, returning access errors to the caller.
     pub fn try_set_spread_count(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SPREAD_COUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CInferno::m_BookkeepingTimer`.
+    /// Accesses engine field `CInferno::m_BookkeepingTimer` (`CountdownTimer`).
     pub fn bookkeeping_timer(&self) -> super::CountdownTimer {
         let field = &fields::BOOKKEEPING_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CInferno::m_NextSpreadTimer`.
+    /// Accesses engine field `CInferno::m_NextSpreadTimer` (`CountdownTimer`).
     pub fn next_spread_timer(&self) -> super::CountdownTimer {
         let field = &fields::NEXT_SPREAD_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CInferno::m_nSourceItemDefIndex`.
+    /// Accesses engine field `CInferno::m_nSourceItemDefIndex` (`uint16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_source_item_def_index` to handle errors.
     #[track_caller]
     pub fn source_item_def_index(&self) -> u16 {
         crate::schema::expect_access(self.try_source_item_def_index(), "CInferno::m_nSourceItemDefIndex")
     }
 
+    /// Reads `source_item_def_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_source_item_def_index(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::N_SOURCE_ITEM_DEF_INDEX;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `source_item_def_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_source_item_def_index` to handle errors.
     #[track_caller]
     pub fn set_source_item_def_index(&self, value: u16) {
         crate::schema::expect_access(self.try_set_source_item_def_index(value), "CInferno::m_nSourceItemDefIndex");
     }
 
+    /// Writes `source_item_def_index` with network notification, returning access errors to the caller.
     pub fn try_set_source_item_def_index(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::N_SOURCE_ITEM_DEF_INDEX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseModelEntity` base class.
     pub fn parent(&self) -> super::CBaseModelEntity {
         self.0.clone()
     }

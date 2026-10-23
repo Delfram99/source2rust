@@ -2,6 +2,28 @@
 use super::super::classes::CRotDoor as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CRotDoor`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseDoor`](crate::schema::wrappers::CBaseDoor). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CRotDoor)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bSolidBsp` | `bool` | [`solid_bsp()`](Self::solid_bsp) → `bool` | [`set_solid_bsp()`](Self::set_solid_bsp) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CRotDoor(pub(crate) super::CBaseDoor);
 
@@ -15,44 +37,56 @@ impl CRotDoor {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CRotDoor")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CRotDoor::m_bSolidBsp`.
+    /// Accesses engine field `CRotDoor::m_bSolidBsp` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_solid_bsp` to handle errors.
     #[track_caller]
     pub fn solid_bsp(&self) -> bool {
         crate::schema::expect_access(self.try_solid_bsp(), "CRotDoor::m_bSolidBsp")
     }
 
+    /// Reads `solid_bsp`, returning an error for an invalid object or incompatible schema.
     pub fn try_solid_bsp(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SOLID_BSP;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `solid_bsp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_solid_bsp` to handle errors.
     #[track_caller]
     pub fn set_solid_bsp(&self, value: bool) {
         crate::schema::expect_access(self.try_set_solid_bsp(value), "CRotDoor::m_bSolidBsp");
     }
 
+    /// Writes `solid_bsp` with network notification, returning access errors to the caller.
     pub fn try_set_solid_bsp(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SOLID_BSP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseDoor` base class.
     pub fn parent(&self) -> super::CBaseDoor {
         self.0.clone()
     }

@@ -2,6 +2,31 @@
 use super::super::classes::CPhysicsEntitySolver as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPhysicsEntitySolver`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPhysicsEntitySolver)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hMovingEntity` | `CHandle< CBaseEntity >` | [`moving_entity()`](Self::moving_entity) → `wrappers::CBaseEntity` | [`set_moving_entity(i32)`](Self::set_moving_entity) (full handle) |
+/// | `m_hPhysicsBlocker` | `CHandle< CBaseEntity >` | [`physics_blocker()`](Self::physics_blocker) → `wrappers::CBaseEntity` | [`set_physics_blocker(i32)`](Self::set_physics_blocker) (full handle) |
+/// | `m_separationDuration` | `float32` | [`separation_duration()`](Self::separation_duration) → `f32` | [`set_separation_duration()`](Self::set_separation_duration) |
+/// | `m_cancelTime` | `float32` | [`cancel_time()`](Self::cancel_time) → `f32` | [`set_cancel_time()`](Self::set_cancel_time) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPhysicsEntitySolver(pub(crate) super::CLogicalEntity);
 
@@ -15,97 +40,124 @@ impl CPhysicsEntitySolver {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPhysicsEntitySolver")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPhysicsEntitySolver::m_hMovingEntity`.
+    /// Accesses engine field `CPhysicsEntitySolver::m_hMovingEntity` (`CHandle< CBaseEntity >`).
     pub fn moving_entity(&self) -> super::CBaseEntity {
         let field = &fields::H_MOVING_ENTITY;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `moving_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_moving_entity` to handle errors.
     #[track_caller]
     pub fn set_moving_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_moving_entity(value), "CPhysicsEntitySolver::m_hMovingEntity");
     }
 
+    /// Writes `moving_entity` with network notification, returning access errors to the caller.
     pub fn try_set_moving_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_MOVING_ENTITY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsEntitySolver::m_hPhysicsBlocker`.
+    /// Accesses engine field `CPhysicsEntitySolver::m_hPhysicsBlocker` (`CHandle< CBaseEntity >`).
     pub fn physics_blocker(&self) -> super::CBaseEntity {
         let field = &fields::H_PHYSICS_BLOCKER;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `physics_blocker` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_physics_blocker` to handle errors.
     #[track_caller]
     pub fn set_physics_blocker(&self, value: i32) {
         crate::schema::expect_access(self.try_set_physics_blocker(value), "CPhysicsEntitySolver::m_hPhysicsBlocker");
     }
 
+    /// Writes `physics_blocker` with network notification, returning access errors to the caller.
     pub fn try_set_physics_blocker(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PHYSICS_BLOCKER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsEntitySolver::m_separationDuration`.
+    /// Accesses engine field `CPhysicsEntitySolver::m_separationDuration` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_separation_duration` to handle errors.
     #[track_caller]
     pub fn separation_duration(&self) -> f32 {
         crate::schema::expect_access(self.try_separation_duration(), "CPhysicsEntitySolver::m_separationDuration")
     }
 
+    /// Reads `separation_duration`, returning an error for an invalid object or incompatible schema.
     pub fn try_separation_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::SEPARATION_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `separation_duration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_separation_duration` to handle errors.
     #[track_caller]
     pub fn set_separation_duration(&self, value: f32) {
         crate::schema::expect_access(self.try_set_separation_duration(value), "CPhysicsEntitySolver::m_separationDuration");
     }
 
+    /// Writes `separation_duration` with network notification, returning access errors to the caller.
     pub fn try_set_separation_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::SEPARATION_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysicsEntitySolver::m_cancelTime`.
+    /// Accesses engine field `CPhysicsEntitySolver::m_cancelTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cancel_time` to handle errors.
     #[track_caller]
     pub fn cancel_time(&self) -> f32 {
         crate::schema::expect_access(self.try_cancel_time(), "CPhysicsEntitySolver::m_cancelTime")
     }
 
+    /// Reads `cancel_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_cancel_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::CANCEL_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `cancel_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cancel_time` to handle errors.
     #[track_caller]
     pub fn set_cancel_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_cancel_time(value), "CPhysicsEntitySolver::m_cancelTime");
     }
 
+    /// Writes `cancel_time` with network notification, returning access errors to the caller.
     pub fn try_set_cancel_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::CANCEL_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

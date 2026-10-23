@@ -2,6 +2,37 @@
 use super::super::classes::CEntityFlame as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CEntityFlame`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CEntityFlame)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hEntAttached` | `CHandle< CBaseEntity >` | [`ent_attached()`](Self::ent_attached) → `wrappers::CBaseEntity` | [`set_ent_attached(i32)`](Self::set_ent_attached) (full handle) |
+/// | `m_bCheapEffect` | `bool` | [`cheap_effect()`](Self::cheap_effect) → `bool` | [`set_cheap_effect()`](Self::set_cheap_effect) |
+/// | `m_flSize` | `float32` | [`size()`](Self::size) → `f32` | [`set_size()`](Self::set_size) |
+/// | `m_bUseHitboxes` | `bool` | [`use_hitboxes()`](Self::use_hitboxes) → `bool` | [`set_use_hitboxes()`](Self::set_use_hitboxes) |
+/// | `m_iNumHitboxFires` | `int32` | [`num_hitbox_fires()`](Self::num_hitbox_fires) → `i32` | [`set_num_hitbox_fires()`](Self::set_num_hitbox_fires) |
+/// | `m_flHitboxFireScale` | `float32` | [`hitbox_fire_scale()`](Self::hitbox_fire_scale) → `f32` | [`set_hitbox_fire_scale()`](Self::set_hitbox_fire_scale) |
+/// | `m_flLifetime` | `float32` | [`lifetime()`](Self::lifetime) → `f32` | [`set_lifetime()`](Self::set_lifetime) |
+/// | `m_hAttacker` | `CHandle< CBaseEntity >` | [`attacker()`](Self::attacker) → `wrappers::CBaseEntity` | [`set_attacker(i32)`](Self::set_attacker) (full handle) |
+/// | `m_flDirectDamagePerSecond` | `float32` | [`direct_damage_per_second()`](Self::direct_damage_per_second) → `f32` | [`set_direct_damage_per_second()`](Self::set_direct_damage_per_second) |
+/// | `m_iCustomDamageType` | `int32` | [`custom_damage_type()`](Self::custom_damage_type) → `i32` | [`set_custom_damage_type()`](Self::set_custom_damage_type) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CEntityFlame(pub(crate) super::CBaseEntity);
 
@@ -15,223 +46,292 @@ impl CEntityFlame {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CEntityFlame")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CEntityFlame::m_hEntAttached`.
+    /// Accesses engine field `CEntityFlame::m_hEntAttached` (`CHandle< CBaseEntity >`).
     pub fn ent_attached(&self) -> super::CBaseEntity {
         let field = &fields::H_ENT_ATTACHED;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `ent_attached` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ent_attached` to handle errors.
     #[track_caller]
     pub fn set_ent_attached(&self, value: i32) {
         crate::schema::expect_access(self.try_set_ent_attached(value), "CEntityFlame::m_hEntAttached");
     }
 
+    /// Writes `ent_attached` with network notification, returning access errors to the caller.
     pub fn try_set_ent_attached(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ENT_ATTACHED;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CEntityFlame::m_bCheapEffect`.
+    /// Accesses engine field `CEntityFlame::m_bCheapEffect` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cheap_effect` to handle errors.
     #[track_caller]
     pub fn cheap_effect(&self) -> bool {
         crate::schema::expect_access(self.try_cheap_effect(), "CEntityFlame::m_bCheapEffect")
     }
 
+    /// Reads `cheap_effect`, returning an error for an invalid object or incompatible schema.
     pub fn try_cheap_effect(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CHEAP_EFFECT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `cheap_effect` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cheap_effect` to handle errors.
     #[track_caller]
     pub fn set_cheap_effect(&self, value: bool) {
         crate::schema::expect_access(self.try_set_cheap_effect(value), "CEntityFlame::m_bCheapEffect");
     }
 
+    /// Writes `cheap_effect` with network notification, returning access errors to the caller.
     pub fn try_set_cheap_effect(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CHEAP_EFFECT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEntityFlame::m_flSize`.
+    /// Accesses engine field `CEntityFlame::m_flSize` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_size` to handle errors.
     #[track_caller]
     pub fn size(&self) -> f32 {
         crate::schema::expect_access(self.try_size(), "CEntityFlame::m_flSize")
     }
 
+    /// Reads `size`, returning an error for an invalid object or incompatible schema.
     pub fn try_size(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SIZE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `size` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_size` to handle errors.
     #[track_caller]
     pub fn set_size(&self, value: f32) {
         crate::schema::expect_access(self.try_set_size(value), "CEntityFlame::m_flSize");
     }
 
+    /// Writes `size` with network notification, returning access errors to the caller.
     pub fn try_set_size(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SIZE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEntityFlame::m_bUseHitboxes`.
+    /// Accesses engine field `CEntityFlame::m_bUseHitboxes` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_use_hitboxes` to handle errors.
     #[track_caller]
     pub fn use_hitboxes(&self) -> bool {
         crate::schema::expect_access(self.try_use_hitboxes(), "CEntityFlame::m_bUseHitboxes")
     }
 
+    /// Reads `use_hitboxes`, returning an error for an invalid object or incompatible schema.
     pub fn try_use_hitboxes(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_HITBOXES;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `use_hitboxes` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_use_hitboxes` to handle errors.
     #[track_caller]
     pub fn set_use_hitboxes(&self, value: bool) {
         crate::schema::expect_access(self.try_set_use_hitboxes(value), "CEntityFlame::m_bUseHitboxes");
     }
 
+    /// Writes `use_hitboxes` with network notification, returning access errors to the caller.
     pub fn try_set_use_hitboxes(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_HITBOXES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEntityFlame::m_iNumHitboxFires`.
+    /// Accesses engine field `CEntityFlame::m_iNumHitboxFires` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_num_hitbox_fires` to handle errors.
     #[track_caller]
     pub fn num_hitbox_fires(&self) -> i32 {
         crate::schema::expect_access(self.try_num_hitbox_fires(), "CEntityFlame::m_iNumHitboxFires")
     }
 
+    /// Reads `num_hitbox_fires`, returning an error for an invalid object or incompatible schema.
     pub fn try_num_hitbox_fires(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_NUM_HITBOX_FIRES;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `num_hitbox_fires` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_num_hitbox_fires` to handle errors.
     #[track_caller]
     pub fn set_num_hitbox_fires(&self, value: i32) {
         crate::schema::expect_access(self.try_set_num_hitbox_fires(value), "CEntityFlame::m_iNumHitboxFires");
     }
 
+    /// Writes `num_hitbox_fires` with network notification, returning access errors to the caller.
     pub fn try_set_num_hitbox_fires(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_NUM_HITBOX_FIRES;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEntityFlame::m_flHitboxFireScale`.
+    /// Accesses engine field `CEntityFlame::m_flHitboxFireScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hitbox_fire_scale` to handle errors.
     #[track_caller]
     pub fn hitbox_fire_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_hitbox_fire_scale(), "CEntityFlame::m_flHitboxFireScale")
     }
 
+    /// Reads `hitbox_fire_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_hitbox_fire_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_HITBOX_FIRE_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `hitbox_fire_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hitbox_fire_scale` to handle errors.
     #[track_caller]
     pub fn set_hitbox_fire_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_hitbox_fire_scale(value), "CEntityFlame::m_flHitboxFireScale");
     }
 
+    /// Writes `hitbox_fire_scale` with network notification, returning access errors to the caller.
     pub fn try_set_hitbox_fire_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_HITBOX_FIRE_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEntityFlame::m_flLifetime`.
+    /// Accesses engine field `CEntityFlame::m_flLifetime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_lifetime` to handle errors.
     #[track_caller]
     pub fn lifetime(&self) -> f32 {
         crate::schema::expect_access(self.try_lifetime(), "CEntityFlame::m_flLifetime")
     }
 
+    /// Reads `lifetime`, returning an error for an invalid object or incompatible schema.
     pub fn try_lifetime(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LIFETIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `lifetime` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_lifetime` to handle errors.
     #[track_caller]
     pub fn set_lifetime(&self, value: f32) {
         crate::schema::expect_access(self.try_set_lifetime(value), "CEntityFlame::m_flLifetime");
     }
 
+    /// Writes `lifetime` with network notification, returning access errors to the caller.
     pub fn try_set_lifetime(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LIFETIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEntityFlame::m_hAttacker`.
+    /// Accesses engine field `CEntityFlame::m_hAttacker` (`CHandle< CBaseEntity >`).
     pub fn attacker(&self) -> super::CBaseEntity {
         let field = &fields::H_ATTACKER;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `attacker` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_attacker` to handle errors.
     #[track_caller]
     pub fn set_attacker(&self, value: i32) {
         crate::schema::expect_access(self.try_set_attacker(value), "CEntityFlame::m_hAttacker");
     }
 
+    /// Writes `attacker` with network notification, returning access errors to the caller.
     pub fn try_set_attacker(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ATTACKER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CEntityFlame::m_flDirectDamagePerSecond`.
+    /// Accesses engine field `CEntityFlame::m_flDirectDamagePerSecond` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_direct_damage_per_second` to handle errors.
     #[track_caller]
     pub fn direct_damage_per_second(&self) -> f32 {
         crate::schema::expect_access(self.try_direct_damage_per_second(), "CEntityFlame::m_flDirectDamagePerSecond")
     }
 
+    /// Reads `direct_damage_per_second`, returning an error for an invalid object or incompatible schema.
     pub fn try_direct_damage_per_second(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DIRECT_DAMAGE_PER_SECOND;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `direct_damage_per_second` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_direct_damage_per_second` to handle errors.
     #[track_caller]
     pub fn set_direct_damage_per_second(&self, value: f32) {
         crate::schema::expect_access(self.try_set_direct_damage_per_second(value), "CEntityFlame::m_flDirectDamagePerSecond");
     }
 
+    /// Writes `direct_damage_per_second` with network notification, returning access errors to the caller.
     pub fn try_set_direct_damage_per_second(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DIRECT_DAMAGE_PER_SECOND;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEntityFlame::m_iCustomDamageType`.
+    /// Accesses engine field `CEntityFlame::m_iCustomDamageType` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_custom_damage_type` to handle errors.
     #[track_caller]
     pub fn custom_damage_type(&self) -> i32 {
         crate::schema::expect_access(self.try_custom_damage_type(), "CEntityFlame::m_iCustomDamageType")
     }
 
+    /// Reads `custom_damage_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_custom_damage_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_CUSTOM_DAMAGE_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `custom_damage_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_custom_damage_type` to handle errors.
     #[track_caller]
     pub fn set_custom_damage_type(&self, value: i32) {
         crate::schema::expect_access(self.try_set_custom_damage_type(value), "CEntityFlame::m_iCustomDamageType");
     }
 
+    /// Writes `custom_damage_type` with network notification, returning access errors to the caller.
     pub fn try_set_custom_damage_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_CUSTOM_DAMAGE_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

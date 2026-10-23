@@ -2,6 +2,32 @@
 use super::super::classes::CBasePlatTrain as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CBasePlatTrain`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseToggle`](crate::schema::wrappers::CBaseToggle). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CBasePlatTrain)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_NoiseMoving` | `CGameSoundEventName` | [`noise_moving()`](Self::noise_moving) → `String` | [`set_noise_moving()`](Self::set_noise_moving) |
+/// | `m_NoiseArrived` | `CGameSoundEventName` | [`noise_arrived()`](Self::noise_arrived) → `String` | [`set_noise_arrived()`](Self::set_noise_arrived) |
+/// | `m_volume` | `float32` | [`volume()`](Self::volume) → `f32` | [`set_volume()`](Self::set_volume) |
+/// | `m_flTWidth` | `float32` | [`t_width()`](Self::t_width) → `f32` | [`set_t_width()`](Self::set_t_width) |
+/// | `m_flTLength` | `float32` | [`t_length()`](Self::t_length) → `f32` | [`set_t_length()`](Self::set_t_length) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CBasePlatTrain(pub(crate) super::CBaseToggle);
 
@@ -15,128 +41,168 @@ impl CBasePlatTrain {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CBasePlatTrain")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CBasePlatTrain::m_NoiseMoving`.
+    /// Accesses engine field `CBasePlatTrain::m_NoiseMoving` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_noise_moving` to handle errors.
     #[track_caller]
     pub fn noise_moving(&self) -> String {
         crate::schema::expect_access(self.try_noise_moving(), "CBasePlatTrain::m_NoiseMoving")
     }
 
+    /// Reads `noise_moving`, returning an error for an invalid object or incompatible schema.
     pub fn try_noise_moving(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NOISE_MOVING;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `noise_moving` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_noise_moving` to handle errors.
     #[track_caller]
     pub fn set_noise_moving(&self, value: &str) {
         crate::schema::expect_access(self.try_set_noise_moving(value), "CBasePlatTrain::m_NoiseMoving");
     }
 
+    /// Writes `noise_moving` with network notification, returning access errors to the caller.
     pub fn try_set_noise_moving(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NOISE_MOVING;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBasePlatTrain::m_NoiseArrived`.
+    /// Accesses engine field `CBasePlatTrain::m_NoiseArrived` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_noise_arrived` to handle errors.
     #[track_caller]
     pub fn noise_arrived(&self) -> String {
         crate::schema::expect_access(self.try_noise_arrived(), "CBasePlatTrain::m_NoiseArrived")
     }
 
+    /// Reads `noise_arrived`, returning an error for an invalid object or incompatible schema.
     pub fn try_noise_arrived(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NOISE_ARRIVED;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `noise_arrived` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_noise_arrived` to handle errors.
     #[track_caller]
     pub fn set_noise_arrived(&self, value: &str) {
         crate::schema::expect_access(self.try_set_noise_arrived(value), "CBasePlatTrain::m_NoiseArrived");
     }
 
+    /// Writes `noise_arrived` with network notification, returning access errors to the caller.
     pub fn try_set_noise_arrived(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NOISE_ARRIVED;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBasePlatTrain::m_volume`.
+    /// Accesses engine field `CBasePlatTrain::m_volume` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_volume` to handle errors.
     #[track_caller]
     pub fn volume(&self) -> f32 {
         crate::schema::expect_access(self.try_volume(), "CBasePlatTrain::m_volume")
     }
 
+    /// Reads `volume`, returning an error for an invalid object or incompatible schema.
     pub fn try_volume(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::VOLUME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `volume` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_volume` to handle errors.
     #[track_caller]
     pub fn set_volume(&self, value: f32) {
         crate::schema::expect_access(self.try_set_volume(value), "CBasePlatTrain::m_volume");
     }
 
+    /// Writes `volume` with network notification, returning access errors to the caller.
     pub fn try_set_volume(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::VOLUME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBasePlatTrain::m_flTWidth`.
+    /// Accesses engine field `CBasePlatTrain::m_flTWidth` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_t_width` to handle errors.
     #[track_caller]
     pub fn t_width(&self) -> f32 {
         crate::schema::expect_access(self.try_t_width(), "CBasePlatTrain::m_flTWidth")
     }
 
+    /// Reads `t_width`, returning an error for an invalid object or incompatible schema.
     pub fn try_t_width(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_T_WIDTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `t_width` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_t_width` to handle errors.
     #[track_caller]
     pub fn set_t_width(&self, value: f32) {
         crate::schema::expect_access(self.try_set_t_width(value), "CBasePlatTrain::m_flTWidth");
     }
 
+    /// Writes `t_width` with network notification, returning access errors to the caller.
     pub fn try_set_t_width(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_T_WIDTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBasePlatTrain::m_flTLength`.
+    /// Accesses engine field `CBasePlatTrain::m_flTLength` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_t_length` to handle errors.
     #[track_caller]
     pub fn t_length(&self) -> f32 {
         crate::schema::expect_access(self.try_t_length(), "CBasePlatTrain::m_flTLength")
     }
 
+    /// Reads `t_length`, returning an error for an invalid object or incompatible schema.
     pub fn try_t_length(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_T_LENGTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `t_length` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_t_length` to handle errors.
     #[track_caller]
     pub fn set_t_length(&self, value: f32) {
         crate::schema::expect_access(self.try_set_t_length(value), "CBasePlatTrain::m_flTLength");
     }
 
+    /// Writes `t_length` with network notification, returning access errors to the caller.
     pub fn try_set_t_length(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_T_LENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseToggle` base class.
     pub fn parent(&self) -> super::CBaseToggle {
         self.0.clone()
     }

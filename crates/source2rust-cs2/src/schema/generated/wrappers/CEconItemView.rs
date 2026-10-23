@@ -2,6 +2,42 @@
 use super::super::classes::CEconItemView as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CEconItemView`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`IEconItemInterface`](crate::schema::wrappers::IEconItemInterface). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CEconItemView)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iItemDefinitionIndex` | `uint16` | [`item_definition_index()`](Self::item_definition_index) → `u16` | [`set_item_definition_index()`](Self::set_item_definition_index) |
+/// | `m_iEntityQuality` | `int32` | [`entity_quality()`](Self::entity_quality) → `i32` | [`set_entity_quality()`](Self::set_entity_quality) |
+/// | `m_iEntityLevel` | `uint32` | [`entity_level()`](Self::entity_level) → `u32` | [`set_entity_level()`](Self::set_entity_level) |
+/// | `m_iItemID` | `uint64` | [`item_id()`](Self::item_id) → `u64` | [`set_item_id()`](Self::set_item_id) |
+/// | `m_iItemIDHigh` | `uint32` | [`item_id_high()`](Self::item_id_high) → `u32` | [`set_item_id_high()`](Self::set_item_id_high) |
+/// | `m_iItemIDLow` | `uint32` | [`item_id_low()`](Self::item_id_low) → `u32` | [`set_item_id_low()`](Self::set_item_id_low) |
+/// | `m_iAccountID` | `uint32` | [`account_id()`](Self::account_id) → `u32` | [`set_account_id()`](Self::set_account_id) |
+/// | `m_iInventoryPosition` | `uint32` | [`inventory_position()`](Self::inventory_position) → `u32` | [`set_inventory_position()`](Self::set_inventory_position) |
+/// | `m_bInitialized` | `bool` | [`initialized()`](Self::initialized) → `bool` | [`set_initialized()`](Self::set_initialized) |
+/// | `m_AttributeList` | `CAttributeList` | [`attribute_list()`](Self::attribute_list) → `wrappers::CAttributeList` | Through the returned object |
+/// | `m_NetworkedDynamicAttributes` | `CAttributeList` | [`networked_dynamic_attributes()`](Self::networked_dynamic_attributes) → `wrappers::CAttributeList` | Through the returned object |
+/// | `m_szCustomName` | `char[161]` | [`custom_name()`](Self::custom_name) → `String` | [`set_custom_name()`](Self::set_custom_name) |
+/// | `m_szCustomNameOverride` | `char[161]` | [`custom_name_override()`](Self::custom_name_override) → `String` | [`set_custom_name_override()`](Self::set_custom_name_override) |
+/// | `m_szCustomNameOverride2` | `char[161]` | [`custom_name_override2()`](Self::custom_name_override2) → `String` | [`set_custom_name_override2()`](Self::set_custom_name_override2) |
+/// | `m_szCustomNameOverride3` | `char[161]` | [`custom_name_override3()`](Self::custom_name_override3) → `String` | [`set_custom_name_override3()`](Self::set_custom_name_override3) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CEconItemView(pub(crate) super::IEconItemInterface);
 
@@ -15,303 +51,398 @@ impl CEconItemView {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CEconItemView")
     }
 
-    /// `CEconItemView::m_iItemDefinitionIndex`.
+    /// Accesses engine field `CEconItemView::m_iItemDefinitionIndex` (`uint16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_item_definition_index` to handle errors.
     #[track_caller]
     pub fn item_definition_index(&self) -> u16 {
         crate::schema::expect_access(self.try_item_definition_index(), "CEconItemView::m_iItemDefinitionIndex")
     }
 
+    /// Reads `item_definition_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_item_definition_index(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::I_ITEM_DEFINITION_INDEX;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `item_definition_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_item_definition_index` to handle errors.
     #[track_caller]
     pub fn set_item_definition_index(&self, value: u16) {
         crate::schema::expect_access(self.try_set_item_definition_index(value), "CEconItemView::m_iItemDefinitionIndex");
     }
 
+    /// Writes `item_definition_index` with network notification, returning access errors to the caller.
     pub fn try_set_item_definition_index(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::I_ITEM_DEFINITION_INDEX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEconItemView::m_iEntityQuality`.
+    /// Accesses engine field `CEconItemView::m_iEntityQuality` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_quality` to handle errors.
     #[track_caller]
     pub fn entity_quality(&self) -> i32 {
         crate::schema::expect_access(self.try_entity_quality(), "CEconItemView::m_iEntityQuality")
     }
 
+    /// Reads `entity_quality`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_quality(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_ENTITY_QUALITY;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `entity_quality` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_quality` to handle errors.
     #[track_caller]
     pub fn set_entity_quality(&self, value: i32) {
         crate::schema::expect_access(self.try_set_entity_quality(value), "CEconItemView::m_iEntityQuality");
     }
 
+    /// Writes `entity_quality` with network notification, returning access errors to the caller.
     pub fn try_set_entity_quality(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ENTITY_QUALITY;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEconItemView::m_iEntityLevel`.
+    /// Accesses engine field `CEconItemView::m_iEntityLevel` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_level` to handle errors.
     #[track_caller]
     pub fn entity_level(&self) -> u32 {
         crate::schema::expect_access(self.try_entity_level(), "CEconItemView::m_iEntityLevel")
     }
 
+    /// Reads `entity_level`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_level(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::I_ENTITY_LEVEL;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `entity_level` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_level` to handle errors.
     #[track_caller]
     pub fn set_entity_level(&self, value: u32) {
         crate::schema::expect_access(self.try_set_entity_level(value), "CEconItemView::m_iEntityLevel");
     }
 
+    /// Writes `entity_level` with network notification, returning access errors to the caller.
     pub fn try_set_entity_level(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ENTITY_LEVEL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEconItemView::m_iItemID`.
+    /// Accesses engine field `CEconItemView::m_iItemID` (`uint64`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_item_id` to handle errors.
     #[track_caller]
     pub fn item_id(&self) -> u64 {
         crate::schema::expect_access(self.try_item_id(), "CEconItemView::m_iItemID")
     }
 
+    /// Reads `item_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_item_id(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::I_ITEM_ID;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `item_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_item_id` to handle errors.
     #[track_caller]
     pub fn set_item_id(&self, value: u64) {
         crate::schema::expect_access(self.try_set_item_id(value), "CEconItemView::m_iItemID");
     }
 
+    /// Writes `item_id` with network notification, returning access errors to the caller.
     pub fn try_set_item_id(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::I_ITEM_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEconItemView::m_iItemIDHigh`.
+    /// Accesses engine field `CEconItemView::m_iItemIDHigh` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_item_id_high` to handle errors.
     #[track_caller]
     pub fn item_id_high(&self) -> u32 {
         crate::schema::expect_access(self.try_item_id_high(), "CEconItemView::m_iItemIDHigh")
     }
 
+    /// Reads `item_id_high`, returning an error for an invalid object or incompatible schema.
     pub fn try_item_id_high(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::I_ITEM_ID_HIGH;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `item_id_high` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_item_id_high` to handle errors.
     #[track_caller]
     pub fn set_item_id_high(&self, value: u32) {
         crate::schema::expect_access(self.try_set_item_id_high(value), "CEconItemView::m_iItemIDHigh");
     }
 
+    /// Writes `item_id_high` with network notification, returning access errors to the caller.
     pub fn try_set_item_id_high(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ITEM_ID_HIGH;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEconItemView::m_iItemIDLow`.
+    /// Accesses engine field `CEconItemView::m_iItemIDLow` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_item_id_low` to handle errors.
     #[track_caller]
     pub fn item_id_low(&self) -> u32 {
         crate::schema::expect_access(self.try_item_id_low(), "CEconItemView::m_iItemIDLow")
     }
 
+    /// Reads `item_id_low`, returning an error for an invalid object or incompatible schema.
     pub fn try_item_id_low(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::I_ITEM_ID_LOW;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `item_id_low` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_item_id_low` to handle errors.
     #[track_caller]
     pub fn set_item_id_low(&self, value: u32) {
         crate::schema::expect_access(self.try_set_item_id_low(value), "CEconItemView::m_iItemIDLow");
     }
 
+    /// Writes `item_id_low` with network notification, returning access errors to the caller.
     pub fn try_set_item_id_low(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ITEM_ID_LOW;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEconItemView::m_iAccountID`.
+    /// Accesses engine field `CEconItemView::m_iAccountID` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_account_id` to handle errors.
     #[track_caller]
     pub fn account_id(&self) -> u32 {
         crate::schema::expect_access(self.try_account_id(), "CEconItemView::m_iAccountID")
     }
 
+    /// Reads `account_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_account_id(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::I_ACCOUNT_ID;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `account_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_account_id` to handle errors.
     #[track_caller]
     pub fn set_account_id(&self, value: u32) {
         crate::schema::expect_access(self.try_set_account_id(value), "CEconItemView::m_iAccountID");
     }
 
+    /// Writes `account_id` with network notification, returning access errors to the caller.
     pub fn try_set_account_id(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ACCOUNT_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEconItemView::m_iInventoryPosition`.
+    /// Accesses engine field `CEconItemView::m_iInventoryPosition` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_inventory_position` to handle errors.
     #[track_caller]
     pub fn inventory_position(&self) -> u32 {
         crate::schema::expect_access(self.try_inventory_position(), "CEconItemView::m_iInventoryPosition")
     }
 
+    /// Reads `inventory_position`, returning an error for an invalid object or incompatible schema.
     pub fn try_inventory_position(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::I_INVENTORY_POSITION;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `inventory_position` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_inventory_position` to handle errors.
     #[track_caller]
     pub fn set_inventory_position(&self, value: u32) {
         crate::schema::expect_access(self.try_set_inventory_position(value), "CEconItemView::m_iInventoryPosition");
     }
 
+    /// Writes `inventory_position` with network notification, returning access errors to the caller.
     pub fn try_set_inventory_position(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::I_INVENTORY_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEconItemView::m_bInitialized`.
+    /// Accesses engine field `CEconItemView::m_bInitialized` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_initialized` to handle errors.
     #[track_caller]
     pub fn initialized(&self) -> bool {
         crate::schema::expect_access(self.try_initialized(), "CEconItemView::m_bInitialized")
     }
 
+    /// Reads `initialized`, returning an error for an invalid object or incompatible schema.
     pub fn try_initialized(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_INITIALIZED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `initialized` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_initialized` to handle errors.
     #[track_caller]
     pub fn set_initialized(&self, value: bool) {
         crate::schema::expect_access(self.try_set_initialized(value), "CEconItemView::m_bInitialized");
     }
 
+    /// Writes `initialized` with network notification, returning access errors to the caller.
     pub fn try_set_initialized(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_INITIALIZED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEconItemView::m_AttributeList`.
+    /// Accesses engine field `CEconItemView::m_AttributeList` (`CAttributeList`).
     pub fn attribute_list(&self) -> super::CAttributeList {
         let field = &fields::ATTRIBUTE_LIST;
         super::CAttributeList::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CEconItemView::m_NetworkedDynamicAttributes`.
+    /// Accesses engine field `CEconItemView::m_NetworkedDynamicAttributes` (`CAttributeList`).
     pub fn networked_dynamic_attributes(&self) -> super::CAttributeList {
         let field = &fields::NETWORKED_DYNAMIC_ATTRIBUTES;
         super::CAttributeList::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CEconItemView::m_szCustomName`.
+    /// Accesses engine field `CEconItemView::m_szCustomName` (`char[161]`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_custom_name` to handle errors.
     #[track_caller]
     pub fn custom_name(&self) -> String {
         crate::schema::expect_access(self.try_custom_name(), "CEconItemView::m_szCustomName")
     }
 
+    /// Reads `custom_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_custom_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_CUSTOM_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `custom_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_custom_name` to handle errors.
     #[track_caller]
     pub fn set_custom_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_custom_name(value), "CEconItemView::m_szCustomName");
     }
 
+    /// Writes `custom_name` with network notification, returning access errors to the caller.
     pub fn try_set_custom_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_CUSTOM_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEconItemView::m_szCustomNameOverride`.
+    /// Accesses engine field `CEconItemView::m_szCustomNameOverride` (`char[161]`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_custom_name_override` to handle errors.
     #[track_caller]
     pub fn custom_name_override(&self) -> String {
         crate::schema::expect_access(self.try_custom_name_override(), "CEconItemView::m_szCustomNameOverride")
     }
 
+    /// Reads `custom_name_override`, returning an error for an invalid object or incompatible schema.
     pub fn try_custom_name_override(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_CUSTOM_NAME_OVERRIDE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `custom_name_override` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_custom_name_override` to handle errors.
     #[track_caller]
     pub fn set_custom_name_override(&self, value: &str) {
         crate::schema::expect_access(self.try_set_custom_name_override(value), "CEconItemView::m_szCustomNameOverride");
     }
 
+    /// Writes `custom_name_override` with network notification, returning access errors to the caller.
     pub fn try_set_custom_name_override(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_CUSTOM_NAME_OVERRIDE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEconItemView::m_szCustomNameOverride2`.
+    /// Accesses engine field `CEconItemView::m_szCustomNameOverride2` (`char[161]`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_custom_name_override2` to handle errors.
     #[track_caller]
     pub fn custom_name_override2(&self) -> String {
         crate::schema::expect_access(self.try_custom_name_override2(), "CEconItemView::m_szCustomNameOverride2")
     }
 
+    /// Reads `custom_name_override2`, returning an error for an invalid object or incompatible schema.
     pub fn try_custom_name_override2(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_CUSTOM_NAME_OVERRIDE2;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `custom_name_override2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_custom_name_override2` to handle errors.
     #[track_caller]
     pub fn set_custom_name_override2(&self, value: &str) {
         crate::schema::expect_access(self.try_set_custom_name_override2(value), "CEconItemView::m_szCustomNameOverride2");
     }
 
+    /// Writes `custom_name_override2` with network notification, returning access errors to the caller.
     pub fn try_set_custom_name_override2(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_CUSTOM_NAME_OVERRIDE2;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEconItemView::m_szCustomNameOverride3`.
+    /// Accesses engine field `CEconItemView::m_szCustomNameOverride3` (`char[161]`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_custom_name_override3` to handle errors.
     #[track_caller]
     pub fn custom_name_override3(&self) -> String {
         crate::schema::expect_access(self.try_custom_name_override3(), "CEconItemView::m_szCustomNameOverride3")
     }
 
+    /// Reads `custom_name_override3`, returning an error for an invalid object or incompatible schema.
     pub fn try_custom_name_override3(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_CUSTOM_NAME_OVERRIDE3;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `custom_name_override3` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_custom_name_override3` to handle errors.
     #[track_caller]
     pub fn set_custom_name_override3(&self, value: &str) {
         crate::schema::expect_access(self.try_set_custom_name_override3(value), "CEconItemView::m_szCustomNameOverride3");
     }
 
+    /// Writes `custom_name_override3` with network notification, returning access errors to the caller.
     pub fn try_set_custom_name_override3(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_CUSTOM_NAME_OVERRIDE3;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
+    /// Views the same checked path as its `IEconItemInterface` base class.
     pub fn parent(&self) -> super::IEconItemInterface {
         self.0.clone()
     }

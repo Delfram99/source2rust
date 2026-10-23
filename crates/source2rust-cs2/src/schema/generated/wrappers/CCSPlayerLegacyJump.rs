@@ -2,6 +2,25 @@
 use super::super::classes::CCSPlayerLegacyJump as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSPlayerLegacyJump`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSPlayerLegacyJump)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bOldJumpPressed` | `bool` | [`old_jump_pressed()`](Self::old_jump_pressed) → `bool` | [`set_old_jump_pressed()`](Self::set_old_jump_pressed) |
+/// | `m_flJumpPressedTime` | `float32` | [`jump_pressed_time()`](Self::jump_pressed_time) → `f32` | [`set_jump_pressed_time()`](Self::set_jump_pressed_time) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSPlayerLegacyJump(pub(crate) SchemaObject);
 
@@ -15,55 +34,72 @@ impl CCSPlayerLegacyJump {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSPlayerLegacyJump")
     }
 
-    /// `CCSPlayerLegacyJump::m_bOldJumpPressed`.
+    /// Accesses engine field `CCSPlayerLegacyJump::m_bOldJumpPressed` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_old_jump_pressed` to handle errors.
     #[track_caller]
     pub fn old_jump_pressed(&self) -> bool {
         crate::schema::expect_access(self.try_old_jump_pressed(), "CCSPlayerLegacyJump::m_bOldJumpPressed")
     }
 
+    /// Reads `old_jump_pressed`, returning an error for an invalid object or incompatible schema.
     pub fn try_old_jump_pressed(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_OLD_JUMP_PRESSED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `old_jump_pressed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_old_jump_pressed` to handle errors.
     #[track_caller]
     pub fn set_old_jump_pressed(&self, value: bool) {
         crate::schema::expect_access(self.try_set_old_jump_pressed(value), "CCSPlayerLegacyJump::m_bOldJumpPressed");
     }
 
+    /// Writes `old_jump_pressed` with network notification, returning access errors to the caller.
     pub fn try_set_old_jump_pressed(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_OLD_JUMP_PRESSED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerLegacyJump::m_flJumpPressedTime`.
+    /// Accesses engine field `CCSPlayerLegacyJump::m_flJumpPressedTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_jump_pressed_time` to handle errors.
     #[track_caller]
     pub fn jump_pressed_time(&self) -> f32 {
         crate::schema::expect_access(self.try_jump_pressed_time(), "CCSPlayerLegacyJump::m_flJumpPressedTime")
     }
 
+    /// Reads `jump_pressed_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_jump_pressed_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_JUMP_PRESSED_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `jump_pressed_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_jump_pressed_time` to handle errors.
     #[track_caller]
     pub fn set_jump_pressed_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_jump_pressed_time(value), "CCSPlayerLegacyJump::m_flJumpPressedTime");
     }
 
+    /// Writes `jump_pressed_time` with network notification, returning access errors to the caller.
     pub fn try_set_jump_pressed_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_JUMP_PRESSED_TIME;
         self.object().set_float(field.class, field.field, value, true)

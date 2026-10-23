@@ -2,6 +2,42 @@
 use super::super::classes::CCSPlayerPawnBase as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSPlayerPawnBase`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBasePlayerPawn`](crate::schema::wrappers::CBasePlayerPawn). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSPlayerPawnBase)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_CTouchExpansionComponent` | `CTouchExpansionComponent` | [`c_touch_expansion_component()`](Self::c_touch_expansion_component) → `wrappers::CTouchExpansionComponent` | Through the returned object |
+/// | `m_pPingServices` | `CCSPlayer_PingServices*` | [`ping_services()`](Self::ping_services) → `wrappers::CCSPlayer_PingServices` | Through the returned object |
+/// | `m_blindUntilTime` | `float32` | [`blind_until_time()`](Self::blind_until_time) → `f32` | [`set_blind_until_time()`](Self::set_blind_until_time) |
+/// | `m_blindStartTime` | `float32` | [`blind_start_time()`](Self::blind_start_time) → `f32` | [`set_blind_start_time()`](Self::set_blind_start_time) |
+/// | `m_iPlayerState` | `CSPlayerState` | [`player_state()`](Self::player_state) → `enums::CSPlayerState` | [`set_player_state()`](Self::set_player_state) |
+/// | `m_bRespawning` | `bool` | [`respawning()`](Self::respawning) → `bool` | [`set_respawning()`](Self::set_respawning) |
+/// | `m_bHasMovedSinceSpawn` | `bool` | [`has_moved_since_spawn()`](Self::has_moved_since_spawn) → `bool` | [`set_has_moved_since_spawn()`](Self::set_has_moved_since_spawn) |
+/// | `m_iNumSpawns` | `int32` | [`num_spawns()`](Self::num_spawns) → `i32` | [`set_num_spawns()`](Self::set_num_spawns) |
+/// | `m_flIdleTimeSinceLastAction` | `float32` | [`idle_time_since_last_action()`](Self::idle_time_since_last_action) → `f32` | [`set_idle_time_since_last_action()`](Self::set_idle_time_since_last_action) |
+/// | `m_fNextRadarUpdateTime` | `float32` | [`next_radar_update_time()`](Self::next_radar_update_time) → `f32` | [`set_next_radar_update_time()`](Self::set_next_radar_update_time) |
+/// | `m_flFlashDuration` | `float32` | [`flash_duration()`](Self::flash_duration) → `f32` | [`set_flash_duration()`](Self::set_flash_duration) |
+/// | `m_flFlashMaxAlpha` | `float32` | [`flash_max_alpha()`](Self::flash_max_alpha) → `f32` | [`set_flash_max_alpha()`](Self::set_flash_max_alpha) |
+/// | `m_flProgressBarStartTime` | `float32` | [`progress_bar_start_time()`](Self::progress_bar_start_time) → `f32` | [`set_progress_bar_start_time()`](Self::set_progress_bar_start_time) |
+/// | `m_iProgressBarDuration` | `int32` | [`progress_bar_duration()`](Self::progress_bar_duration) → `i32` | [`set_progress_bar_duration()`](Self::set_progress_bar_duration) |
+/// | `m_hOriginalController` | `CHandle< CCSPlayerController >` | [`original_controller()`](Self::original_controller) → `wrappers::CCSPlayerController` | [`set_original_controller(i32)`](Self::set_original_controller) (full handle) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSPlayerPawnBase(pub(crate) super::CBasePlayerPawn);
 
@@ -15,303 +51,396 @@ impl CCSPlayerPawnBase {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSPlayerPawnBase")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CCSPlayerPawnBase::m_CTouchExpansionComponent`.
+    /// Accesses engine field `CCSPlayerPawnBase::m_CTouchExpansionComponent` (`CTouchExpansionComponent`).
     pub fn c_touch_expansion_component(&self) -> super::CTouchExpansionComponent {
         let field = &fields::C_TOUCH_EXPANSION_COMPONENT;
         super::CTouchExpansionComponent::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayerPawnBase::m_pPingServices`.
+    /// Accesses engine field `CCSPlayerPawnBase::m_pPingServices` (`CCSPlayer_PingServices*`).
     pub fn ping_services(&self) -> super::CCSPlayer_PingServices {
         let field = &fields::P_PING_SERVICES;
         super::CCSPlayer_PingServices::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayerPawnBase::m_blindUntilTime`.
+    /// Accesses engine field `CCSPlayerPawnBase::m_blindUntilTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_blind_until_time` to handle errors.
     #[track_caller]
     pub fn blind_until_time(&self) -> f32 {
         crate::schema::expect_access(self.try_blind_until_time(), "CCSPlayerPawnBase::m_blindUntilTime")
     }
 
+    /// Reads `blind_until_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_blind_until_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::BLIND_UNTIL_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `blind_until_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_blind_until_time` to handle errors.
     #[track_caller]
     pub fn set_blind_until_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_blind_until_time(value), "CCSPlayerPawnBase::m_blindUntilTime");
     }
 
+    /// Writes `blind_until_time` with network notification, returning access errors to the caller.
     pub fn try_set_blind_until_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::BLIND_UNTIL_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerPawnBase::m_blindStartTime`.
+    /// Accesses engine field `CCSPlayerPawnBase::m_blindStartTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_blind_start_time` to handle errors.
     #[track_caller]
     pub fn blind_start_time(&self) -> f32 {
         crate::schema::expect_access(self.try_blind_start_time(), "CCSPlayerPawnBase::m_blindStartTime")
     }
 
+    /// Reads `blind_start_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_blind_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::BLIND_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `blind_start_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_blind_start_time` to handle errors.
     #[track_caller]
     pub fn set_blind_start_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_blind_start_time(value), "CCSPlayerPawnBase::m_blindStartTime");
     }
 
+    /// Writes `blind_start_time` with network notification, returning access errors to the caller.
     pub fn try_set_blind_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::BLIND_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerPawnBase::m_iPlayerState`.
+    /// Accesses engine field `CCSPlayerPawnBase::m_iPlayerState` (`CSPlayerState`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_player_state` to handle errors.
     #[track_caller]
     pub fn player_state(&self) -> crate::schema::enums::CSPlayerState {
         crate::schema::expect_access(self.try_player_state(), "CCSPlayerPawnBase::m_iPlayerState")
     }
 
+    /// Reads `player_state`, returning an error for an invalid object or incompatible schema.
     pub fn try_player_state(&self) -> Result<crate::schema::enums::CSPlayerState, crate::ApiError> {
         let field = &fields::I_PLAYER_STATE;
         <crate::schema::enums::CSPlayerState as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `player_state` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_player_state` to handle errors.
     #[track_caller]
     pub fn set_player_state(&self, value: crate::schema::enums::CSPlayerState) {
         crate::schema::expect_access(self.try_set_player_state(value), "CCSPlayerPawnBase::m_iPlayerState");
     }
 
+    /// Writes `player_state` with network notification, returning access errors to the caller.
     pub fn try_set_player_state(&self, value: crate::schema::enums::CSPlayerState) -> Result<(), crate::ApiError> {
         let field = &fields::I_PLAYER_STATE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayerPawnBase::m_bRespawning`.
+    /// Accesses engine field `CCSPlayerPawnBase::m_bRespawning` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_respawning` to handle errors.
     #[track_caller]
     pub fn respawning(&self) -> bool {
         crate::schema::expect_access(self.try_respawning(), "CCSPlayerPawnBase::m_bRespawning")
     }
 
+    /// Reads `respawning`, returning an error for an invalid object or incompatible schema.
     pub fn try_respawning(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RESPAWNING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `respawning` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_respawning` to handle errors.
     #[track_caller]
     pub fn set_respawning(&self, value: bool) {
         crate::schema::expect_access(self.try_set_respawning(value), "CCSPlayerPawnBase::m_bRespawning");
     }
 
+    /// Writes `respawning` with network notification, returning access errors to the caller.
     pub fn try_set_respawning(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RESPAWNING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerPawnBase::m_bHasMovedSinceSpawn`.
+    /// Accesses engine field `CCSPlayerPawnBase::m_bHasMovedSinceSpawn` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_has_moved_since_spawn` to handle errors.
     #[track_caller]
     pub fn has_moved_since_spawn(&self) -> bool {
         crate::schema::expect_access(self.try_has_moved_since_spawn(), "CCSPlayerPawnBase::m_bHasMovedSinceSpawn")
     }
 
+    /// Reads `has_moved_since_spawn`, returning an error for an invalid object or incompatible schema.
     pub fn try_has_moved_since_spawn(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_MOVED_SINCE_SPAWN;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `has_moved_since_spawn` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_has_moved_since_spawn` to handle errors.
     #[track_caller]
     pub fn set_has_moved_since_spawn(&self, value: bool) {
         crate::schema::expect_access(self.try_set_has_moved_since_spawn(value), "CCSPlayerPawnBase::m_bHasMovedSinceSpawn");
     }
 
+    /// Writes `has_moved_since_spawn` with network notification, returning access errors to the caller.
     pub fn try_set_has_moved_since_spawn(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_MOVED_SINCE_SPAWN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerPawnBase::m_iNumSpawns`.
+    /// Accesses engine field `CCSPlayerPawnBase::m_iNumSpawns` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_num_spawns` to handle errors.
     #[track_caller]
     pub fn num_spawns(&self) -> i32 {
         crate::schema::expect_access(self.try_num_spawns(), "CCSPlayerPawnBase::m_iNumSpawns")
     }
 
+    /// Reads `num_spawns`, returning an error for an invalid object or incompatible schema.
     pub fn try_num_spawns(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_NUM_SPAWNS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `num_spawns` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_num_spawns` to handle errors.
     #[track_caller]
     pub fn set_num_spawns(&self, value: i32) {
         crate::schema::expect_access(self.try_set_num_spawns(value), "CCSPlayerPawnBase::m_iNumSpawns");
     }
 
+    /// Writes `num_spawns` with network notification, returning access errors to the caller.
     pub fn try_set_num_spawns(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_NUM_SPAWNS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerPawnBase::m_flIdleTimeSinceLastAction`.
+    /// Accesses engine field `CCSPlayerPawnBase::m_flIdleTimeSinceLastAction` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_idle_time_since_last_action` to handle errors.
     #[track_caller]
     pub fn idle_time_since_last_action(&self) -> f32 {
         crate::schema::expect_access(self.try_idle_time_since_last_action(), "CCSPlayerPawnBase::m_flIdleTimeSinceLastAction")
     }
 
+    /// Reads `idle_time_since_last_action`, returning an error for an invalid object or incompatible schema.
     pub fn try_idle_time_since_last_action(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_IDLE_TIME_SINCE_LAST_ACTION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `idle_time_since_last_action` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_idle_time_since_last_action` to handle errors.
     #[track_caller]
     pub fn set_idle_time_since_last_action(&self, value: f32) {
         crate::schema::expect_access(self.try_set_idle_time_since_last_action(value), "CCSPlayerPawnBase::m_flIdleTimeSinceLastAction");
     }
 
+    /// Writes `idle_time_since_last_action` with network notification, returning access errors to the caller.
     pub fn try_set_idle_time_since_last_action(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_IDLE_TIME_SINCE_LAST_ACTION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerPawnBase::m_fNextRadarUpdateTime`.
+    /// Accesses engine field `CCSPlayerPawnBase::m_fNextRadarUpdateTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_next_radar_update_time` to handle errors.
     #[track_caller]
     pub fn next_radar_update_time(&self) -> f32 {
         crate::schema::expect_access(self.try_next_radar_update_time(), "CCSPlayerPawnBase::m_fNextRadarUpdateTime")
     }
 
+    /// Reads `next_radar_update_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_next_radar_update_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_NEXT_RADAR_UPDATE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `next_radar_update_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_next_radar_update_time` to handle errors.
     #[track_caller]
     pub fn set_next_radar_update_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_next_radar_update_time(value), "CCSPlayerPawnBase::m_fNextRadarUpdateTime");
     }
 
+    /// Writes `next_radar_update_time` with network notification, returning access errors to the caller.
     pub fn try_set_next_radar_update_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_NEXT_RADAR_UPDATE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerPawnBase::m_flFlashDuration`.
+    /// Accesses engine field `CCSPlayerPawnBase::m_flFlashDuration` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_flash_duration` to handle errors.
     #[track_caller]
     pub fn flash_duration(&self) -> f32 {
         crate::schema::expect_access(self.try_flash_duration(), "CCSPlayerPawnBase::m_flFlashDuration")
     }
 
+    /// Reads `flash_duration`, returning an error for an invalid object or incompatible schema.
     pub fn try_flash_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FLASH_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `flash_duration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_flash_duration` to handle errors.
     #[track_caller]
     pub fn set_flash_duration(&self, value: f32) {
         crate::schema::expect_access(self.try_set_flash_duration(value), "CCSPlayerPawnBase::m_flFlashDuration");
     }
 
+    /// Writes `flash_duration` with network notification, returning access errors to the caller.
     pub fn try_set_flash_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FLASH_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerPawnBase::m_flFlashMaxAlpha`.
+    /// Accesses engine field `CCSPlayerPawnBase::m_flFlashMaxAlpha` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_flash_max_alpha` to handle errors.
     #[track_caller]
     pub fn flash_max_alpha(&self) -> f32 {
         crate::schema::expect_access(self.try_flash_max_alpha(), "CCSPlayerPawnBase::m_flFlashMaxAlpha")
     }
 
+    /// Reads `flash_max_alpha`, returning an error for an invalid object or incompatible schema.
     pub fn try_flash_max_alpha(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FLASH_MAX_ALPHA;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `flash_max_alpha` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_flash_max_alpha` to handle errors.
     #[track_caller]
     pub fn set_flash_max_alpha(&self, value: f32) {
         crate::schema::expect_access(self.try_set_flash_max_alpha(value), "CCSPlayerPawnBase::m_flFlashMaxAlpha");
     }
 
+    /// Writes `flash_max_alpha` with network notification, returning access errors to the caller.
     pub fn try_set_flash_max_alpha(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FLASH_MAX_ALPHA;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerPawnBase::m_flProgressBarStartTime`.
+    /// Accesses engine field `CCSPlayerPawnBase::m_flProgressBarStartTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_progress_bar_start_time` to handle errors.
     #[track_caller]
     pub fn progress_bar_start_time(&self) -> f32 {
         crate::schema::expect_access(self.try_progress_bar_start_time(), "CCSPlayerPawnBase::m_flProgressBarStartTime")
     }
 
+    /// Reads `progress_bar_start_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_progress_bar_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PROGRESS_BAR_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `progress_bar_start_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_progress_bar_start_time` to handle errors.
     #[track_caller]
     pub fn set_progress_bar_start_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_progress_bar_start_time(value), "CCSPlayerPawnBase::m_flProgressBarStartTime");
     }
 
+    /// Writes `progress_bar_start_time` with network notification, returning access errors to the caller.
     pub fn try_set_progress_bar_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PROGRESS_BAR_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerPawnBase::m_iProgressBarDuration`.
+    /// Accesses engine field `CCSPlayerPawnBase::m_iProgressBarDuration` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_progress_bar_duration` to handle errors.
     #[track_caller]
     pub fn progress_bar_duration(&self) -> i32 {
         crate::schema::expect_access(self.try_progress_bar_duration(), "CCSPlayerPawnBase::m_iProgressBarDuration")
     }
 
+    /// Reads `progress_bar_duration`, returning an error for an invalid object or incompatible schema.
     pub fn try_progress_bar_duration(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_PROGRESS_BAR_DURATION;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `progress_bar_duration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_progress_bar_duration` to handle errors.
     #[track_caller]
     pub fn set_progress_bar_duration(&self, value: i32) {
         crate::schema::expect_access(self.try_set_progress_bar_duration(value), "CCSPlayerPawnBase::m_iProgressBarDuration");
     }
 
+    /// Writes `progress_bar_duration` with network notification, returning access errors to the caller.
     pub fn try_set_progress_bar_duration(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_PROGRESS_BAR_DURATION;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerPawnBase::m_hOriginalController`.
+    /// Accesses engine field `CCSPlayerPawnBase::m_hOriginalController` (`CHandle< CCSPlayerController >`).
     pub fn original_controller(&self) -> super::CCSPlayerController {
         let field = &fields::H_ORIGINAL_CONTROLLER;
         super::CCSPlayerController::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `original_controller` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_original_controller` to handle errors.
     #[track_caller]
     pub fn set_original_controller(&self, value: i32) {
         crate::schema::expect_access(self.try_set_original_controller(value), "CCSPlayerPawnBase::m_hOriginalController");
     }
 
+    /// Writes `original_controller` with network notification, returning access errors to the caller.
     pub fn try_set_original_controller(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ORIGINAL_CONTROLLER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBasePlayerPawn` base class.
     pub fn parent(&self) -> super::CBasePlayerPawn {
         self.0.clone()
     }

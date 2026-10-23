@@ -2,6 +2,37 @@
 use super::super::classes::CCSWeaponBaseGun as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSWeaponBaseGun`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CCSWeaponBase`](crate::schema::wrappers::CCSWeaponBase). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSWeaponBaseGun)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_zoomLevel` | `int32` | [`zoom_level()`](Self::zoom_level) → `i32` | [`set_zoom_level()`](Self::set_zoom_level) |
+/// | `m_iBurstShotsRemaining` | `int32` | [`burst_shots_remaining()`](Self::burst_shots_remaining) → `i32` | [`set_burst_shots_remaining()`](Self::set_burst_shots_remaining) |
+/// | `m_silencedModelIndex` | `int32` | [`silenced_model_index()`](Self::silenced_model_index) → `i32` | [`set_silenced_model_index()`](Self::set_silenced_model_index) |
+/// | `m_inPrecache` | `bool` | [`in_precache()`](Self::in_precache) → `bool` | [`set_in_precache()`](Self::set_in_precache) |
+/// | `m_bNeedsBoltAction` | `bool` | [`needs_bolt_action()`](Self::needs_bolt_action) → `bool` | [`set_needs_bolt_action()`](Self::set_needs_bolt_action) |
+/// | `m_nRevolverCylinderIdx` | `int32` | [`revolver_cylinder_idx()`](Self::revolver_cylinder_idx) → `i32` | [`set_revolver_cylinder_idx()`](Self::set_revolver_cylinder_idx) |
+/// | `m_bSkillReloadAvailable` | `bool` | [`skill_reload_available()`](Self::skill_reload_available) → `bool` | [`set_skill_reload_available()`](Self::set_skill_reload_available) |
+/// | `m_bSkillReloadLiftedReloadKey` | `bool` | [`skill_reload_lifted_reload_key()`](Self::skill_reload_lifted_reload_key) → `bool` | [`set_skill_reload_lifted_reload_key()`](Self::set_skill_reload_lifted_reload_key) |
+/// | `m_bSkillBoltInterruptAvailable` | `bool` | [`skill_bolt_interrupt_available()`](Self::skill_bolt_interrupt_available) → `bool` | [`set_skill_bolt_interrupt_available()`](Self::set_skill_bolt_interrupt_available) |
+/// | `m_bSkillBoltLiftedFireKey` | `bool` | [`skill_bolt_lifted_fire_key()`](Self::skill_bolt_lifted_fire_key) → `bool` | [`set_skill_bolt_lifted_fire_key()`](Self::set_skill_bolt_lifted_fire_key) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSWeaponBaseGun(pub(crate) super::CCSWeaponBase);
 
@@ -15,233 +46,308 @@ impl CCSWeaponBaseGun {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSWeaponBaseGun")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CCSWeaponBaseGun::m_zoomLevel`.
+    /// Accesses engine field `CCSWeaponBaseGun::m_zoomLevel` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_zoom_level` to handle errors.
     #[track_caller]
     pub fn zoom_level(&self) -> i32 {
         crate::schema::expect_access(self.try_zoom_level(), "CCSWeaponBaseGun::m_zoomLevel")
     }
 
+    /// Reads `zoom_level`, returning an error for an invalid object or incompatible schema.
     pub fn try_zoom_level(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::ZOOM_LEVEL;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `zoom_level` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_zoom_level` to handle errors.
     #[track_caller]
     pub fn set_zoom_level(&self, value: i32) {
         crate::schema::expect_access(self.try_set_zoom_level(value), "CCSWeaponBaseGun::m_zoomLevel");
     }
 
+    /// Writes `zoom_level` with network notification, returning access errors to the caller.
     pub fn try_set_zoom_level(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ZOOM_LEVEL;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseGun::m_iBurstShotsRemaining`.
+    /// Accesses engine field `CCSWeaponBaseGun::m_iBurstShotsRemaining` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_burst_shots_remaining` to handle errors.
     #[track_caller]
     pub fn burst_shots_remaining(&self) -> i32 {
         crate::schema::expect_access(self.try_burst_shots_remaining(), "CCSWeaponBaseGun::m_iBurstShotsRemaining")
     }
 
+    /// Reads `burst_shots_remaining`, returning an error for an invalid object or incompatible schema.
     pub fn try_burst_shots_remaining(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_BURST_SHOTS_REMAINING;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `burst_shots_remaining` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_burst_shots_remaining` to handle errors.
     #[track_caller]
     pub fn set_burst_shots_remaining(&self, value: i32) {
         crate::schema::expect_access(self.try_set_burst_shots_remaining(value), "CCSWeaponBaseGun::m_iBurstShotsRemaining");
     }
 
+    /// Writes `burst_shots_remaining` with network notification, returning access errors to the caller.
     pub fn try_set_burst_shots_remaining(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_BURST_SHOTS_REMAINING;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseGun::m_silencedModelIndex`.
+    /// Accesses engine field `CCSWeaponBaseGun::m_silencedModelIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_silenced_model_index` to handle errors.
     #[track_caller]
     pub fn silenced_model_index(&self) -> i32 {
         crate::schema::expect_access(self.try_silenced_model_index(), "CCSWeaponBaseGun::m_silencedModelIndex")
     }
 
+    /// Reads `silenced_model_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_silenced_model_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::SILENCED_MODEL_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `silenced_model_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_silenced_model_index` to handle errors.
     #[track_caller]
     pub fn set_silenced_model_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_silenced_model_index(value), "CCSWeaponBaseGun::m_silencedModelIndex");
     }
 
+    /// Writes `silenced_model_index` with network notification, returning access errors to the caller.
     pub fn try_set_silenced_model_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::SILENCED_MODEL_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseGun::m_inPrecache`.
+    /// Accesses engine field `CCSWeaponBaseGun::m_inPrecache` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_in_precache` to handle errors.
     #[track_caller]
     pub fn in_precache(&self) -> bool {
         crate::schema::expect_access(self.try_in_precache(), "CCSWeaponBaseGun::m_inPrecache")
     }
 
+    /// Reads `in_precache`, returning an error for an invalid object or incompatible schema.
     pub fn try_in_precache(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IN_PRECACHE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `in_precache` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_in_precache` to handle errors.
     #[track_caller]
     pub fn set_in_precache(&self, value: bool) {
         crate::schema::expect_access(self.try_set_in_precache(value), "CCSWeaponBaseGun::m_inPrecache");
     }
 
+    /// Writes `in_precache` with network notification, returning access errors to the caller.
     pub fn try_set_in_precache(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IN_PRECACHE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseGun::m_bNeedsBoltAction`.
+    /// Accesses engine field `CCSWeaponBaseGun::m_bNeedsBoltAction` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_needs_bolt_action` to handle errors.
     #[track_caller]
     pub fn needs_bolt_action(&self) -> bool {
         crate::schema::expect_access(self.try_needs_bolt_action(), "CCSWeaponBaseGun::m_bNeedsBoltAction")
     }
 
+    /// Reads `needs_bolt_action`, returning an error for an invalid object or incompatible schema.
     pub fn try_needs_bolt_action(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NEEDS_BOLT_ACTION;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `needs_bolt_action` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_needs_bolt_action` to handle errors.
     #[track_caller]
     pub fn set_needs_bolt_action(&self, value: bool) {
         crate::schema::expect_access(self.try_set_needs_bolt_action(value), "CCSWeaponBaseGun::m_bNeedsBoltAction");
     }
 
+    /// Writes `needs_bolt_action` with network notification, returning access errors to the caller.
     pub fn try_set_needs_bolt_action(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NEEDS_BOLT_ACTION;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseGun::m_nRevolverCylinderIdx`.
+    /// Accesses engine field `CCSWeaponBaseGun::m_nRevolverCylinderIdx` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_revolver_cylinder_idx` to handle errors.
     #[track_caller]
     pub fn revolver_cylinder_idx(&self) -> i32 {
         crate::schema::expect_access(self.try_revolver_cylinder_idx(), "CCSWeaponBaseGun::m_nRevolverCylinderIdx")
     }
 
+    /// Reads `revolver_cylinder_idx`, returning an error for an invalid object or incompatible schema.
     pub fn try_revolver_cylinder_idx(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_REVOLVER_CYLINDER_IDX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `revolver_cylinder_idx` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_revolver_cylinder_idx` to handle errors.
     #[track_caller]
     pub fn set_revolver_cylinder_idx(&self, value: i32) {
         crate::schema::expect_access(self.try_set_revolver_cylinder_idx(value), "CCSWeaponBaseGun::m_nRevolverCylinderIdx");
     }
 
+    /// Writes `revolver_cylinder_idx` with network notification, returning access errors to the caller.
     pub fn try_set_revolver_cylinder_idx(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_REVOLVER_CYLINDER_IDX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseGun::m_bSkillReloadAvailable`.
+    /// Accesses engine field `CCSWeaponBaseGun::m_bSkillReloadAvailable` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_skill_reload_available` to handle errors.
     #[track_caller]
     pub fn skill_reload_available(&self) -> bool {
         crate::schema::expect_access(self.try_skill_reload_available(), "CCSWeaponBaseGun::m_bSkillReloadAvailable")
     }
 
+    /// Reads `skill_reload_available`, returning an error for an invalid object or incompatible schema.
     pub fn try_skill_reload_available(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SKILL_RELOAD_AVAILABLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `skill_reload_available` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_skill_reload_available` to handle errors.
     #[track_caller]
     pub fn set_skill_reload_available(&self, value: bool) {
         crate::schema::expect_access(self.try_set_skill_reload_available(value), "CCSWeaponBaseGun::m_bSkillReloadAvailable");
     }
 
+    /// Writes `skill_reload_available` with network notification, returning access errors to the caller.
     pub fn try_set_skill_reload_available(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SKILL_RELOAD_AVAILABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseGun::m_bSkillReloadLiftedReloadKey`.
+    /// Accesses engine field `CCSWeaponBaseGun::m_bSkillReloadLiftedReloadKey` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_skill_reload_lifted_reload_key` to handle errors.
     #[track_caller]
     pub fn skill_reload_lifted_reload_key(&self) -> bool {
         crate::schema::expect_access(self.try_skill_reload_lifted_reload_key(), "CCSWeaponBaseGun::m_bSkillReloadLiftedReloadKey")
     }
 
+    /// Reads `skill_reload_lifted_reload_key`, returning an error for an invalid object or incompatible schema.
     pub fn try_skill_reload_lifted_reload_key(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SKILL_RELOAD_LIFTED_RELOAD_KEY;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `skill_reload_lifted_reload_key` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_skill_reload_lifted_reload_key` to handle errors.
     #[track_caller]
     pub fn set_skill_reload_lifted_reload_key(&self, value: bool) {
         crate::schema::expect_access(self.try_set_skill_reload_lifted_reload_key(value), "CCSWeaponBaseGun::m_bSkillReloadLiftedReloadKey");
     }
 
+    /// Writes `skill_reload_lifted_reload_key` with network notification, returning access errors to the caller.
     pub fn try_set_skill_reload_lifted_reload_key(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SKILL_RELOAD_LIFTED_RELOAD_KEY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseGun::m_bSkillBoltInterruptAvailable`.
+    /// Accesses engine field `CCSWeaponBaseGun::m_bSkillBoltInterruptAvailable` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_skill_bolt_interrupt_available` to handle errors.
     #[track_caller]
     pub fn skill_bolt_interrupt_available(&self) -> bool {
         crate::schema::expect_access(self.try_skill_bolt_interrupt_available(), "CCSWeaponBaseGun::m_bSkillBoltInterruptAvailable")
     }
 
+    /// Reads `skill_bolt_interrupt_available`, returning an error for an invalid object or incompatible schema.
     pub fn try_skill_bolt_interrupt_available(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SKILL_BOLT_INTERRUPT_AVAILABLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `skill_bolt_interrupt_available` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_skill_bolt_interrupt_available` to handle errors.
     #[track_caller]
     pub fn set_skill_bolt_interrupt_available(&self, value: bool) {
         crate::schema::expect_access(self.try_set_skill_bolt_interrupt_available(value), "CCSWeaponBaseGun::m_bSkillBoltInterruptAvailable");
     }
 
+    /// Writes `skill_bolt_interrupt_available` with network notification, returning access errors to the caller.
     pub fn try_set_skill_bolt_interrupt_available(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SKILL_BOLT_INTERRUPT_AVAILABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSWeaponBaseGun::m_bSkillBoltLiftedFireKey`.
+    /// Accesses engine field `CCSWeaponBaseGun::m_bSkillBoltLiftedFireKey` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_skill_bolt_lifted_fire_key` to handle errors.
     #[track_caller]
     pub fn skill_bolt_lifted_fire_key(&self) -> bool {
         crate::schema::expect_access(self.try_skill_bolt_lifted_fire_key(), "CCSWeaponBaseGun::m_bSkillBoltLiftedFireKey")
     }
 
+    /// Reads `skill_bolt_lifted_fire_key`, returning an error for an invalid object or incompatible schema.
     pub fn try_skill_bolt_lifted_fire_key(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SKILL_BOLT_LIFTED_FIRE_KEY;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `skill_bolt_lifted_fire_key` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_skill_bolt_lifted_fire_key` to handle errors.
     #[track_caller]
     pub fn set_skill_bolt_lifted_fire_key(&self, value: bool) {
         crate::schema::expect_access(self.try_set_skill_bolt_lifted_fire_key(value), "CCSWeaponBaseGun::m_bSkillBoltLiftedFireKey");
     }
 
+    /// Writes `skill_bolt_lifted_fire_key` with network notification, returning access errors to the caller.
     pub fn try_set_skill_bolt_lifted_fire_key(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SKILL_BOLT_LIFTED_FIRE_KEY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CCSWeaponBase` base class.
     pub fn parent(&self) -> super::CCSWeaponBase {
         self.0.clone()
     }

@@ -2,6 +2,40 @@
 use super::super::classes::CSmokeGrenadeProjectile as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CSmokeGrenadeProjectile`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseCSGrenadeProjectile`](crate::schema::wrappers::CBaseCSGrenadeProjectile). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CSmokeGrenadeProjectile)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nSmokeEffectTickBegin` | `int32` | [`smoke_effect_tick_begin()`](Self::smoke_effect_tick_begin) → `i32` | [`set_smoke_effect_tick_begin()`](Self::set_smoke_effect_tick_begin) |
+/// | `m_bDidSmokeEffect` | `bool` | [`did_smoke_effect()`](Self::did_smoke_effect) → `bool` | [`set_did_smoke_effect()`](Self::set_did_smoke_effect) |
+/// | `m_nRandomSeed` | `int32` | [`random_seed()`](Self::random_seed) → `i32` | [`set_random_seed()`](Self::set_random_seed) |
+/// | `m_vSmokeColor` | `Vector` | [`smoke_color()`](Self::smoke_color) → `Vector` | [`set_smoke_color()`](Self::set_smoke_color) |
+/// | `m_vSmokeDetonationPos` | `Vector` | [`smoke_detonation_pos()`](Self::smoke_detonation_pos) → `Vector` | [`set_smoke_detonation_pos()`](Self::set_smoke_detonation_pos) |
+/// | `m_VoxelFrameData` | `CNetworkUtlVectorBase< uint8 >` | [`voxel_frame_data()`](Self::voxel_frame_data) → `SchemaVector<u8>` | Through supported collection operations |
+/// | `m_nVoxelFrameDataSize` | `int32` | [`voxel_frame_data_size()`](Self::voxel_frame_data_size) → `i32` | [`set_voxel_frame_data_size()`](Self::set_voxel_frame_data_size) |
+/// | `m_nVoxelUpdate` | `int32` | [`voxel_update()`](Self::voxel_update) → `i32` | [`set_voxel_update()`](Self::set_voxel_update) |
+/// | `m_nSmokeLightProbeRegen` | `uint8` | [`smoke_light_probe_regen()`](Self::smoke_light_probe_regen) → `u8` | [`set_smoke_light_probe_regen()`](Self::set_smoke_light_probe_regen) |
+/// | `m_flLastBounce` | `float32` | [`last_bounce()`](Self::last_bounce) → `f32` | [`set_last_bounce()`](Self::set_last_bounce) |
+/// | `m_fllastSimulationTime` | `float32` | [`fllast_simulation_time()`](Self::fllast_simulation_time) → `f32` | [`set_fllast_simulation_time()`](Self::set_fllast_simulation_time) |
+/// | `m_bExplodeFromInferno` | `bool` | [`explode_from_inferno()`](Self::explode_from_inferno) → `bool` | [`set_explode_from_inferno()`](Self::set_explode_from_inferno) |
+/// | `m_bDidGroundScorch` | `bool` | [`did_ground_scorch()`](Self::did_ground_scorch) → `bool` | [`set_did_ground_scorch()`](Self::set_did_ground_scorch) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CSmokeGrenadeProjectile(pub(crate) super::CBaseCSGrenadeProjectile);
 
@@ -15,281 +49,370 @@ impl CSmokeGrenadeProjectile {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CSmokeGrenadeProjectile")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CSmokeGrenadeProjectile::m_nSmokeEffectTickBegin`.
+    /// Accesses engine field `CSmokeGrenadeProjectile::m_nSmokeEffectTickBegin` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_smoke_effect_tick_begin` to handle errors.
     #[track_caller]
     pub fn smoke_effect_tick_begin(&self) -> i32 {
         crate::schema::expect_access(self.try_smoke_effect_tick_begin(), "CSmokeGrenadeProjectile::m_nSmokeEffectTickBegin")
     }
 
+    /// Reads `smoke_effect_tick_begin`, returning an error for an invalid object or incompatible schema.
     pub fn try_smoke_effect_tick_begin(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SMOKE_EFFECT_TICK_BEGIN;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `smoke_effect_tick_begin` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_smoke_effect_tick_begin` to handle errors.
     #[track_caller]
     pub fn set_smoke_effect_tick_begin(&self, value: i32) {
         crate::schema::expect_access(self.try_set_smoke_effect_tick_begin(value), "CSmokeGrenadeProjectile::m_nSmokeEffectTickBegin");
     }
 
+    /// Writes `smoke_effect_tick_begin` with network notification, returning access errors to the caller.
     pub fn try_set_smoke_effect_tick_begin(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SMOKE_EFFECT_TICK_BEGIN;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSmokeGrenadeProjectile::m_bDidSmokeEffect`.
+    /// Accesses engine field `CSmokeGrenadeProjectile::m_bDidSmokeEffect` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_did_smoke_effect` to handle errors.
     #[track_caller]
     pub fn did_smoke_effect(&self) -> bool {
         crate::schema::expect_access(self.try_did_smoke_effect(), "CSmokeGrenadeProjectile::m_bDidSmokeEffect")
     }
 
+    /// Reads `did_smoke_effect`, returning an error for an invalid object or incompatible schema.
     pub fn try_did_smoke_effect(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DID_SMOKE_EFFECT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `did_smoke_effect` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_did_smoke_effect` to handle errors.
     #[track_caller]
     pub fn set_did_smoke_effect(&self, value: bool) {
         crate::schema::expect_access(self.try_set_did_smoke_effect(value), "CSmokeGrenadeProjectile::m_bDidSmokeEffect");
     }
 
+    /// Writes `did_smoke_effect` with network notification, returning access errors to the caller.
     pub fn try_set_did_smoke_effect(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DID_SMOKE_EFFECT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CSmokeGrenadeProjectile::m_nRandomSeed`.
+    /// Accesses engine field `CSmokeGrenadeProjectile::m_nRandomSeed` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_random_seed` to handle errors.
     #[track_caller]
     pub fn random_seed(&self) -> i32 {
         crate::schema::expect_access(self.try_random_seed(), "CSmokeGrenadeProjectile::m_nRandomSeed")
     }
 
+    /// Reads `random_seed`, returning an error for an invalid object or incompatible schema.
     pub fn try_random_seed(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_RANDOM_SEED;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `random_seed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_random_seed` to handle errors.
     #[track_caller]
     pub fn set_random_seed(&self, value: i32) {
         crate::schema::expect_access(self.try_set_random_seed(value), "CSmokeGrenadeProjectile::m_nRandomSeed");
     }
 
+    /// Writes `random_seed` with network notification, returning access errors to the caller.
     pub fn try_set_random_seed(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_RANDOM_SEED;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSmokeGrenadeProjectile::m_vSmokeColor`.
+    /// Accesses engine field `CSmokeGrenadeProjectile::m_vSmokeColor` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_smoke_color` to handle errors.
     #[track_caller]
     pub fn smoke_color(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_smoke_color(), "CSmokeGrenadeProjectile::m_vSmokeColor")
     }
 
+    /// Reads `smoke_color`, returning an error for an invalid object or incompatible schema.
     pub fn try_smoke_color(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_SMOKE_COLOR;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `smoke_color` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_smoke_color` to handle errors.
     #[track_caller]
     pub fn set_smoke_color(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_smoke_color(value), "CSmokeGrenadeProjectile::m_vSmokeColor");
     }
 
+    /// Writes `smoke_color` with network notification, returning access errors to the caller.
     pub fn try_set_smoke_color(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_SMOKE_COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSmokeGrenadeProjectile::m_vSmokeDetonationPos`.
+    /// Accesses engine field `CSmokeGrenadeProjectile::m_vSmokeDetonationPos` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_smoke_detonation_pos` to handle errors.
     #[track_caller]
     pub fn smoke_detonation_pos(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_smoke_detonation_pos(), "CSmokeGrenadeProjectile::m_vSmokeDetonationPos")
     }
 
+    /// Reads `smoke_detonation_pos`, returning an error for an invalid object or incompatible schema.
     pub fn try_smoke_detonation_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_SMOKE_DETONATION_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `smoke_detonation_pos` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_smoke_detonation_pos` to handle errors.
     #[track_caller]
     pub fn set_smoke_detonation_pos(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_smoke_detonation_pos(value), "CSmokeGrenadeProjectile::m_vSmokeDetonationPos");
     }
 
+    /// Writes `smoke_detonation_pos` with network notification, returning access errors to the caller.
     pub fn try_set_smoke_detonation_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_SMOKE_DETONATION_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSmokeGrenadeProjectile::m_VoxelFrameData`.
+    /// Accesses engine field `CSmokeGrenadeProjectile::m_VoxelFrameData` (`CNetworkUtlVectorBase< uint8 >`).
     pub fn voxel_frame_data(&self) -> crate::schema::SchemaVector<u8> {
         let field = &fields::VOXEL_FRAME_DATA;
         <crate::schema::SchemaVector<u8>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CSmokeGrenadeProjectile::m_nVoxelFrameDataSize`.
+    /// Accesses engine field `CSmokeGrenadeProjectile::m_nVoxelFrameDataSize` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_voxel_frame_data_size` to handle errors.
     #[track_caller]
     pub fn voxel_frame_data_size(&self) -> i32 {
         crate::schema::expect_access(self.try_voxel_frame_data_size(), "CSmokeGrenadeProjectile::m_nVoxelFrameDataSize")
     }
 
+    /// Reads `voxel_frame_data_size`, returning an error for an invalid object or incompatible schema.
     pub fn try_voxel_frame_data_size(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_VOXEL_FRAME_DATA_SIZE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `voxel_frame_data_size` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_voxel_frame_data_size` to handle errors.
     #[track_caller]
     pub fn set_voxel_frame_data_size(&self, value: i32) {
         crate::schema::expect_access(self.try_set_voxel_frame_data_size(value), "CSmokeGrenadeProjectile::m_nVoxelFrameDataSize");
     }
 
+    /// Writes `voxel_frame_data_size` with network notification, returning access errors to the caller.
     pub fn try_set_voxel_frame_data_size(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_VOXEL_FRAME_DATA_SIZE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSmokeGrenadeProjectile::m_nVoxelUpdate`.
+    /// Accesses engine field `CSmokeGrenadeProjectile::m_nVoxelUpdate` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_voxel_update` to handle errors.
     #[track_caller]
     pub fn voxel_update(&self) -> i32 {
         crate::schema::expect_access(self.try_voxel_update(), "CSmokeGrenadeProjectile::m_nVoxelUpdate")
     }
 
+    /// Reads `voxel_update`, returning an error for an invalid object or incompatible schema.
     pub fn try_voxel_update(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_VOXEL_UPDATE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `voxel_update` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_voxel_update` to handle errors.
     #[track_caller]
     pub fn set_voxel_update(&self, value: i32) {
         crate::schema::expect_access(self.try_set_voxel_update(value), "CSmokeGrenadeProjectile::m_nVoxelUpdate");
     }
 
+    /// Writes `voxel_update` with network notification, returning access errors to the caller.
     pub fn try_set_voxel_update(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_VOXEL_UPDATE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSmokeGrenadeProjectile::m_nSmokeLightProbeRegen`.
+    /// Accesses engine field `CSmokeGrenadeProjectile::m_nSmokeLightProbeRegen` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_smoke_light_probe_regen` to handle errors.
     #[track_caller]
     pub fn smoke_light_probe_regen(&self) -> u8 {
         crate::schema::expect_access(self.try_smoke_light_probe_regen(), "CSmokeGrenadeProjectile::m_nSmokeLightProbeRegen")
     }
 
+    /// Reads `smoke_light_probe_regen`, returning an error for an invalid object or incompatible schema.
     pub fn try_smoke_light_probe_regen(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_SMOKE_LIGHT_PROBE_REGEN;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `smoke_light_probe_regen` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_smoke_light_probe_regen` to handle errors.
     #[track_caller]
     pub fn set_smoke_light_probe_regen(&self, value: u8) {
         crate::schema::expect_access(self.try_set_smoke_light_probe_regen(value), "CSmokeGrenadeProjectile::m_nSmokeLightProbeRegen");
     }
 
+    /// Writes `smoke_light_probe_regen` with network notification, returning access errors to the caller.
     pub fn try_set_smoke_light_probe_regen(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_SMOKE_LIGHT_PROBE_REGEN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSmokeGrenadeProjectile::m_flLastBounce`.
+    /// Accesses engine field `CSmokeGrenadeProjectile::m_flLastBounce` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_bounce` to handle errors.
     #[track_caller]
     pub fn last_bounce(&self) -> f32 {
         crate::schema::expect_access(self.try_last_bounce(), "CSmokeGrenadeProjectile::m_flLastBounce")
     }
 
+    /// Reads `last_bounce`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_bounce(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_BOUNCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_bounce` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_bounce` to handle errors.
     #[track_caller]
     pub fn set_last_bounce(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_bounce(value), "CSmokeGrenadeProjectile::m_flLastBounce");
     }
 
+    /// Writes `last_bounce` with network notification, returning access errors to the caller.
     pub fn try_set_last_bounce(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_BOUNCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSmokeGrenadeProjectile::m_fllastSimulationTime`.
+    /// Accesses engine field `CSmokeGrenadeProjectile::m_fllastSimulationTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fllast_simulation_time` to handle errors.
     #[track_caller]
     pub fn fllast_simulation_time(&self) -> f32 {
         crate::schema::expect_access(self.try_fllast_simulation_time(), "CSmokeGrenadeProjectile::m_fllastSimulationTime")
     }
 
+    /// Reads `fllast_simulation_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_fllast_simulation_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FLLAST_SIMULATION_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fllast_simulation_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fllast_simulation_time` to handle errors.
     #[track_caller]
     pub fn set_fllast_simulation_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fllast_simulation_time(value), "CSmokeGrenadeProjectile::m_fllastSimulationTime");
     }
 
+    /// Writes `fllast_simulation_time` with network notification, returning access errors to the caller.
     pub fn try_set_fllast_simulation_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FLLAST_SIMULATION_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSmokeGrenadeProjectile::m_bExplodeFromInferno`.
+    /// Accesses engine field `CSmokeGrenadeProjectile::m_bExplodeFromInferno` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_explode_from_inferno` to handle errors.
     #[track_caller]
     pub fn explode_from_inferno(&self) -> bool {
         crate::schema::expect_access(self.try_explode_from_inferno(), "CSmokeGrenadeProjectile::m_bExplodeFromInferno")
     }
 
+    /// Reads `explode_from_inferno`, returning an error for an invalid object or incompatible schema.
     pub fn try_explode_from_inferno(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_EXPLODE_FROM_INFERNO;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `explode_from_inferno` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_explode_from_inferno` to handle errors.
     #[track_caller]
     pub fn set_explode_from_inferno(&self, value: bool) {
         crate::schema::expect_access(self.try_set_explode_from_inferno(value), "CSmokeGrenadeProjectile::m_bExplodeFromInferno");
     }
 
+    /// Writes `explode_from_inferno` with network notification, returning access errors to the caller.
     pub fn try_set_explode_from_inferno(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_EXPLODE_FROM_INFERNO;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CSmokeGrenadeProjectile::m_bDidGroundScorch`.
+    /// Accesses engine field `CSmokeGrenadeProjectile::m_bDidGroundScorch` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_did_ground_scorch` to handle errors.
     #[track_caller]
     pub fn did_ground_scorch(&self) -> bool {
         crate::schema::expect_access(self.try_did_ground_scorch(), "CSmokeGrenadeProjectile::m_bDidGroundScorch")
     }
 
+    /// Reads `did_ground_scorch`, returning an error for an invalid object or incompatible schema.
     pub fn try_did_ground_scorch(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DID_GROUND_SCORCH;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `did_ground_scorch` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_did_ground_scorch` to handle errors.
     #[track_caller]
     pub fn set_did_ground_scorch(&self, value: bool) {
         crate::schema::expect_access(self.try_set_did_ground_scorch(value), "CSmokeGrenadeProjectile::m_bDidGroundScorch");
     }
 
+    /// Writes `did_ground_scorch` with network notification, returning access errors to the caller.
     pub fn try_set_did_ground_scorch(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DID_GROUND_SCORCH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseCSGrenadeProjectile` base class.
     pub fn parent(&self) -> super::CBaseCSGrenadeProjectile {
         self.0.clone()
     }

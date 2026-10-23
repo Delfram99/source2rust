@@ -2,6 +2,35 @@
 use super::super::classes::CSkeletonInstance as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CSkeletonInstance`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CGameSceneNode`](crate::schema::wrappers::CGameSceneNode). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CSkeletonInstance)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_modelState` | `CModelState` | [`model_state()`](Self::model_state) → `wrappers::CModelState` | Through the returned object |
+/// | `m_bUseParentRenderBounds` | `bool` | [`use_parent_render_bounds()`](Self::use_parent_render_bounds) → `bool` | [`set_use_parent_render_bounds()`](Self::set_use_parent_render_bounds) |
+/// | `m_bDisableSolidCollisionsForHierarchy` | `bool` | [`disable_solid_collisions_for_hierarchy()`](Self::disable_solid_collisions_for_hierarchy) → `bool` | [`set_disable_solid_collisions_for_hierarchy()`](Self::set_disable_solid_collisions_for_hierarchy) |
+/// | `m_bDirtyMotionType` | `bool` | [`dirty_motion_type()`](Self::dirty_motion_type) → `bool` | [`set_dirty_motion_type()`](Self::set_dirty_motion_type) |
+/// | `m_bIsGeneratingLatchedParentSpaceState` | `bool` | [`is_generating_latched_parent_space_state()`](Self::is_generating_latched_parent_space_state) → `bool` | [`set_is_generating_latched_parent_space_state()`](Self::set_is_generating_latched_parent_space_state) |
+/// | `m_materialGroup` | `CUtlStringToken` | [`material_group()`](Self::material_group) → `StringToken` | [`set_material_group()`](Self::set_material_group) |
+/// | `m_nHitboxSet` | `uint8` | [`hitbox_set()`](Self::hitbox_set) → `u8` | [`set_hitbox_set()`](Self::set_hitbox_set) |
+/// | `m_bForceServerConstraintsEnabled` | `bool` | [`force_server_constraints_enabled()`](Self::force_server_constraints_enabled) → `bool` | [`set_force_server_constraints_enabled()`](Self::set_force_server_constraints_enabled) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CSkeletonInstance(pub(crate) super::CGameSceneNode);
 
@@ -15,171 +44,224 @@ impl CSkeletonInstance {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CSkeletonInstance")
     }
 
-    /// `CSkeletonInstance::m_modelState`.
+    /// Accesses engine field `CSkeletonInstance::m_modelState` (`CModelState`).
     pub fn model_state(&self) -> super::CModelState {
         let field = &fields::MODEL_STATE;
         super::CModelState::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CSkeletonInstance::m_bUseParentRenderBounds`.
+    /// Accesses engine field `CSkeletonInstance::m_bUseParentRenderBounds` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_use_parent_render_bounds` to handle errors.
     #[track_caller]
     pub fn use_parent_render_bounds(&self) -> bool {
         crate::schema::expect_access(self.try_use_parent_render_bounds(), "CSkeletonInstance::m_bUseParentRenderBounds")
     }
 
+    /// Reads `use_parent_render_bounds`, returning an error for an invalid object or incompatible schema.
     pub fn try_use_parent_render_bounds(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_PARENT_RENDER_BOUNDS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `use_parent_render_bounds` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_use_parent_render_bounds` to handle errors.
     #[track_caller]
     pub fn set_use_parent_render_bounds(&self, value: bool) {
         crate::schema::expect_access(self.try_set_use_parent_render_bounds(value), "CSkeletonInstance::m_bUseParentRenderBounds");
     }
 
+    /// Writes `use_parent_render_bounds` with network notification, returning access errors to the caller.
     pub fn try_set_use_parent_render_bounds(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_PARENT_RENDER_BOUNDS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CSkeletonInstance::m_bDisableSolidCollisionsForHierarchy`.
+    /// Accesses engine field `CSkeletonInstance::m_bDisableSolidCollisionsForHierarchy` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disable_solid_collisions_for_hierarchy` to handle errors.
     #[track_caller]
     pub fn disable_solid_collisions_for_hierarchy(&self) -> bool {
         crate::schema::expect_access(self.try_disable_solid_collisions_for_hierarchy(), "CSkeletonInstance::m_bDisableSolidCollisionsForHierarchy")
     }
 
+    /// Reads `disable_solid_collisions_for_hierarchy`, returning an error for an invalid object or incompatible schema.
     pub fn try_disable_solid_collisions_for_hierarchy(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLE_SOLID_COLLISIONS_FOR_HIERARCHY;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `disable_solid_collisions_for_hierarchy` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disable_solid_collisions_for_hierarchy` to handle errors.
     #[track_caller]
     pub fn set_disable_solid_collisions_for_hierarchy(&self, value: bool) {
         crate::schema::expect_access(self.try_set_disable_solid_collisions_for_hierarchy(value), "CSkeletonInstance::m_bDisableSolidCollisionsForHierarchy");
     }
 
+    /// Writes `disable_solid_collisions_for_hierarchy` with network notification, returning access errors to the caller.
     pub fn try_set_disable_solid_collisions_for_hierarchy(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLE_SOLID_COLLISIONS_FOR_HIERARCHY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CSkeletonInstance::m_bDirtyMotionType`.
+    /// Accesses engine field `CSkeletonInstance::m_bDirtyMotionType` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dirty_motion_type` to handle errors.
     #[track_caller]
     pub fn dirty_motion_type(&self) -> bool {
         crate::schema::expect_access(self.try_dirty_motion_type(), "CSkeletonInstance::m_bDirtyMotionType")
     }
 
+    /// Reads `dirty_motion_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_dirty_motion_type(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DIRTY_MOTION_TYPE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `dirty_motion_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dirty_motion_type` to handle errors.
     #[track_caller]
     pub fn set_dirty_motion_type(&self, value: bool) {
         crate::schema::expect_access(self.try_set_dirty_motion_type(value), "CSkeletonInstance::m_bDirtyMotionType");
     }
 
+    /// Writes `dirty_motion_type` with network notification, returning access errors to the caller.
     pub fn try_set_dirty_motion_type(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DIRTY_MOTION_TYPE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CSkeletonInstance::m_bIsGeneratingLatchedParentSpaceState`.
+    /// Accesses engine field `CSkeletonInstance::m_bIsGeneratingLatchedParentSpaceState` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_generating_latched_parent_space_state` to handle errors.
     #[track_caller]
     pub fn is_generating_latched_parent_space_state(&self) -> bool {
         crate::schema::expect_access(self.try_is_generating_latched_parent_space_state(), "CSkeletonInstance::m_bIsGeneratingLatchedParentSpaceState")
     }
 
+    /// Reads `is_generating_latched_parent_space_state`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_generating_latched_parent_space_state(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_GENERATING_LATCHED_PARENT_SPACE_STATE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_generating_latched_parent_space_state` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_generating_latched_parent_space_state` to handle errors.
     #[track_caller]
     pub fn set_is_generating_latched_parent_space_state(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_generating_latched_parent_space_state(value), "CSkeletonInstance::m_bIsGeneratingLatchedParentSpaceState");
     }
 
+    /// Writes `is_generating_latched_parent_space_state` with network notification, returning access errors to the caller.
     pub fn try_set_is_generating_latched_parent_space_state(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_GENERATING_LATCHED_PARENT_SPACE_STATE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CSkeletonInstance::m_materialGroup`.
+    /// Accesses engine field `CSkeletonInstance::m_materialGroup` (`CUtlStringToken`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_material_group` to handle errors.
     #[track_caller]
     pub fn material_group(&self) -> crate::schema::StringToken {
         crate::schema::expect_access(self.try_material_group(), "CSkeletonInstance::m_materialGroup")
     }
 
+    /// Reads `material_group`, returning an error for an invalid object or incompatible schema.
     pub fn try_material_group(&self) -> Result<crate::schema::StringToken, crate::ApiError> {
         let field = &fields::MATERIAL_GROUP;
         <crate::schema::StringToken as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `material_group` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_material_group` to handle errors.
     #[track_caller]
     pub fn set_material_group(&self, value: crate::schema::StringToken) {
         crate::schema::expect_access(self.try_set_material_group(value), "CSkeletonInstance::m_materialGroup");
     }
 
+    /// Writes `material_group` with network notification, returning access errors to the caller.
     pub fn try_set_material_group(&self, value: crate::schema::StringToken) -> Result<(), crate::ApiError> {
         let field = &fields::MATERIAL_GROUP;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSkeletonInstance::m_nHitboxSet`.
+    /// Accesses engine field `CSkeletonInstance::m_nHitboxSet` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hitbox_set` to handle errors.
     #[track_caller]
     pub fn hitbox_set(&self) -> u8 {
         crate::schema::expect_access(self.try_hitbox_set(), "CSkeletonInstance::m_nHitboxSet")
     }
 
+    /// Reads `hitbox_set`, returning an error for an invalid object or incompatible schema.
     pub fn try_hitbox_set(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_HITBOX_SET;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `hitbox_set` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hitbox_set` to handle errors.
     #[track_caller]
     pub fn set_hitbox_set(&self, value: u8) {
         crate::schema::expect_access(self.try_set_hitbox_set(value), "CSkeletonInstance::m_nHitboxSet");
     }
 
+    /// Writes `hitbox_set` with network notification, returning access errors to the caller.
     pub fn try_set_hitbox_set(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_HITBOX_SET;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSkeletonInstance::m_bForceServerConstraintsEnabled`.
+    /// Accesses engine field `CSkeletonInstance::m_bForceServerConstraintsEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force_server_constraints_enabled` to handle errors.
     #[track_caller]
     pub fn force_server_constraints_enabled(&self) -> bool {
         crate::schema::expect_access(self.try_force_server_constraints_enabled(), "CSkeletonInstance::m_bForceServerConstraintsEnabled")
     }
 
+    /// Reads `force_server_constraints_enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_force_server_constraints_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FORCE_SERVER_CONSTRAINTS_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `force_server_constraints_enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force_server_constraints_enabled` to handle errors.
     #[track_caller]
     pub fn set_force_server_constraints_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_force_server_constraints_enabled(value), "CSkeletonInstance::m_bForceServerConstraintsEnabled");
     }
 
+    /// Writes `force_server_constraints_enabled` with network notification, returning access errors to the caller.
     pub fn try_set_force_server_constraints_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FORCE_SERVER_CONSTRAINTS_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CGameSceneNode` base class.
     pub fn parent(&self) -> super::CGameSceneNode {
         self.0.clone()
     }

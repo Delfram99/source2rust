@@ -2,6 +2,31 @@
 use super::super::classes::CEnvTilt as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CEnvTilt`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPointEntity`](crate::schema::wrappers::CPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CEnvTilt)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_Duration` | `float32` | [`duration()`](Self::duration) → `f32` | [`set_duration()`](Self::set_duration) |
+/// | `m_Radius` | `float32` | [`radius()`](Self::radius) → `f32` | [`set_radius()`](Self::set_radius) |
+/// | `m_TiltTime` | `float32` | [`tilt_time()`](Self::tilt_time) → `f32` | [`set_tilt_time()`](Self::set_tilt_time) |
+/// | `m_stopTime` | `float32` | [`stop_time()`](Self::stop_time) → `f32` | [`set_stop_time()`](Self::set_stop_time) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CEnvTilt(pub(crate) super::CPointEntity);
 
@@ -15,107 +40,140 @@ impl CEnvTilt {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CEnvTilt")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CEnvTilt::m_Duration`.
+    /// Accesses engine field `CEnvTilt::m_Duration` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_duration` to handle errors.
     #[track_caller]
     pub fn duration(&self) -> f32 {
         crate::schema::expect_access(self.try_duration(), "CEnvTilt::m_Duration")
     }
 
+    /// Reads `duration`, returning an error for an invalid object or incompatible schema.
     pub fn try_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::DURATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `duration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_duration` to handle errors.
     #[track_caller]
     pub fn set_duration(&self, value: f32) {
         crate::schema::expect_access(self.try_set_duration(value), "CEnvTilt::m_Duration");
     }
 
+    /// Writes `duration` with network notification, returning access errors to the caller.
     pub fn try_set_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvTilt::m_Radius`.
+    /// Accesses engine field `CEnvTilt::m_Radius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_radius` to handle errors.
     #[track_caller]
     pub fn radius(&self) -> f32 {
         crate::schema::expect_access(self.try_radius(), "CEnvTilt::m_Radius")
     }
 
+    /// Reads `radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_radius` to handle errors.
     #[track_caller]
     pub fn set_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_radius(value), "CEnvTilt::m_Radius");
     }
 
+    /// Writes `radius` with network notification, returning access errors to the caller.
     pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvTilt::m_TiltTime`.
+    /// Accesses engine field `CEnvTilt::m_TiltTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_tilt_time` to handle errors.
     #[track_caller]
     pub fn tilt_time(&self) -> f32 {
         crate::schema::expect_access(self.try_tilt_time(), "CEnvTilt::m_TiltTime")
     }
 
+    /// Reads `tilt_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_tilt_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::TILT_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `tilt_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_tilt_time` to handle errors.
     #[track_caller]
     pub fn set_tilt_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_tilt_time(value), "CEnvTilt::m_TiltTime");
     }
 
+    /// Writes `tilt_time` with network notification, returning access errors to the caller.
     pub fn try_set_tilt_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::TILT_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvTilt::m_stopTime`.
+    /// Accesses engine field `CEnvTilt::m_stopTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_stop_time` to handle errors.
     #[track_caller]
     pub fn stop_time(&self) -> f32 {
         crate::schema::expect_access(self.try_stop_time(), "CEnvTilt::m_stopTime")
     }
 
+    /// Reads `stop_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_stop_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::STOP_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `stop_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_stop_time` to handle errors.
     #[track_caller]
     pub fn set_stop_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_stop_time(value), "CEnvTilt::m_stopTime");
     }
 
+    /// Writes `stop_time` with network notification, returning access errors to the caller.
     pub fn try_set_stop_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::STOP_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CPointEntity` base class.
     pub fn parent(&self) -> super::CPointEntity {
         self.0.clone()
     }

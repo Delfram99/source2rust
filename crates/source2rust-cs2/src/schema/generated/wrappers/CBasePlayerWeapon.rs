@@ -2,6 +2,35 @@
 use super::super::classes::CBasePlayerWeapon as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CBasePlayerWeapon`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CEconEntity`](crate::schema::wrappers::CEconEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CBasePlayerWeapon)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nNextPrimaryAttackTick` | `int32` | [`next_primary_attack_tick()`](Self::next_primary_attack_tick) → `i32` | [`set_next_primary_attack_tick()`](Self::set_next_primary_attack_tick) |
+/// | `m_flNextPrimaryAttackTickRatio` | `float32` | [`next_primary_attack_tick_ratio()`](Self::next_primary_attack_tick_ratio) → `f32` | [`set_next_primary_attack_tick_ratio()`](Self::set_next_primary_attack_tick_ratio) |
+/// | `m_nNextSecondaryAttackTick` | `int32` | [`next_secondary_attack_tick()`](Self::next_secondary_attack_tick) → `i32` | [`set_next_secondary_attack_tick()`](Self::set_next_secondary_attack_tick) |
+/// | `m_flNextSecondaryAttackTickRatio` | `float32` | [`next_secondary_attack_tick_ratio()`](Self::next_secondary_attack_tick_ratio) → `f32` | [`set_next_secondary_attack_tick_ratio()`](Self::set_next_secondary_attack_tick_ratio) |
+/// | `m_iClip1` | `int32` | [`clip1()`](Self::clip1) → `i32` | [`set_clip1()`](Self::set_clip1) |
+/// | `m_iClip2` | `int32` | [`clip2()`](Self::clip2) → `i32` | [`set_clip2()`](Self::set_clip2) |
+/// | `m_pReserveAmmo` | `int32[2]` | [`reserve_ammo()`](Self::reserve_ammo) → `SchemaArray<i32>` | Through supported collection operations |
+/// | `m_OnPlayerUse` | `CEntityIOOutput` | [`on_player_use()`](Self::on_player_use) → `wrappers::CEntityIOOutput` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CBasePlayerWeapon(pub(crate) super::CEconEntity);
 
@@ -15,161 +44,208 @@ impl CBasePlayerWeapon {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CBasePlayerWeapon")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CBasePlayerWeapon::m_nNextPrimaryAttackTick`.
+    /// Accesses engine field `CBasePlayerWeapon::m_nNextPrimaryAttackTick` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_next_primary_attack_tick` to handle errors.
     #[track_caller]
     pub fn next_primary_attack_tick(&self) -> i32 {
         crate::schema::expect_access(self.try_next_primary_attack_tick(), "CBasePlayerWeapon::m_nNextPrimaryAttackTick")
     }
 
+    /// Reads `next_primary_attack_tick`, returning an error for an invalid object or incompatible schema.
     pub fn try_next_primary_attack_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_NEXT_PRIMARY_ATTACK_TICK;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `next_primary_attack_tick` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_next_primary_attack_tick` to handle errors.
     #[track_caller]
     pub fn set_next_primary_attack_tick(&self, value: i32) {
         crate::schema::expect_access(self.try_set_next_primary_attack_tick(value), "CBasePlayerWeapon::m_nNextPrimaryAttackTick");
     }
 
+    /// Writes `next_primary_attack_tick` with network notification, returning access errors to the caller.
     pub fn try_set_next_primary_attack_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_NEXT_PRIMARY_ATTACK_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerWeapon::m_flNextPrimaryAttackTickRatio`.
+    /// Accesses engine field `CBasePlayerWeapon::m_flNextPrimaryAttackTickRatio` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_next_primary_attack_tick_ratio` to handle errors.
     #[track_caller]
     pub fn next_primary_attack_tick_ratio(&self) -> f32 {
         crate::schema::expect_access(self.try_next_primary_attack_tick_ratio(), "CBasePlayerWeapon::m_flNextPrimaryAttackTickRatio")
     }
 
+    /// Reads `next_primary_attack_tick_ratio`, returning an error for an invalid object or incompatible schema.
     pub fn try_next_primary_attack_tick_ratio(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEXT_PRIMARY_ATTACK_TICK_RATIO;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `next_primary_attack_tick_ratio` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_next_primary_attack_tick_ratio` to handle errors.
     #[track_caller]
     pub fn set_next_primary_attack_tick_ratio(&self, value: f32) {
         crate::schema::expect_access(self.try_set_next_primary_attack_tick_ratio(value), "CBasePlayerWeapon::m_flNextPrimaryAttackTickRatio");
     }
 
+    /// Writes `next_primary_attack_tick_ratio` with network notification, returning access errors to the caller.
     pub fn try_set_next_primary_attack_tick_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEXT_PRIMARY_ATTACK_TICK_RATIO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerWeapon::m_nNextSecondaryAttackTick`.
+    /// Accesses engine field `CBasePlayerWeapon::m_nNextSecondaryAttackTick` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_next_secondary_attack_tick` to handle errors.
     #[track_caller]
     pub fn next_secondary_attack_tick(&self) -> i32 {
         crate::schema::expect_access(self.try_next_secondary_attack_tick(), "CBasePlayerWeapon::m_nNextSecondaryAttackTick")
     }
 
+    /// Reads `next_secondary_attack_tick`, returning an error for an invalid object or incompatible schema.
     pub fn try_next_secondary_attack_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_NEXT_SECONDARY_ATTACK_TICK;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `next_secondary_attack_tick` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_next_secondary_attack_tick` to handle errors.
     #[track_caller]
     pub fn set_next_secondary_attack_tick(&self, value: i32) {
         crate::schema::expect_access(self.try_set_next_secondary_attack_tick(value), "CBasePlayerWeapon::m_nNextSecondaryAttackTick");
     }
 
+    /// Writes `next_secondary_attack_tick` with network notification, returning access errors to the caller.
     pub fn try_set_next_secondary_attack_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_NEXT_SECONDARY_ATTACK_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerWeapon::m_flNextSecondaryAttackTickRatio`.
+    /// Accesses engine field `CBasePlayerWeapon::m_flNextSecondaryAttackTickRatio` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_next_secondary_attack_tick_ratio` to handle errors.
     #[track_caller]
     pub fn next_secondary_attack_tick_ratio(&self) -> f32 {
         crate::schema::expect_access(self.try_next_secondary_attack_tick_ratio(), "CBasePlayerWeapon::m_flNextSecondaryAttackTickRatio")
     }
 
+    /// Reads `next_secondary_attack_tick_ratio`, returning an error for an invalid object or incompatible schema.
     pub fn try_next_secondary_attack_tick_ratio(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEXT_SECONDARY_ATTACK_TICK_RATIO;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `next_secondary_attack_tick_ratio` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_next_secondary_attack_tick_ratio` to handle errors.
     #[track_caller]
     pub fn set_next_secondary_attack_tick_ratio(&self, value: f32) {
         crate::schema::expect_access(self.try_set_next_secondary_attack_tick_ratio(value), "CBasePlayerWeapon::m_flNextSecondaryAttackTickRatio");
     }
 
+    /// Writes `next_secondary_attack_tick_ratio` with network notification, returning access errors to the caller.
     pub fn try_set_next_secondary_attack_tick_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEXT_SECONDARY_ATTACK_TICK_RATIO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerWeapon::m_iClip1`.
+    /// Accesses engine field `CBasePlayerWeapon::m_iClip1` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_clip1` to handle errors.
     #[track_caller]
     pub fn clip1(&self) -> i32 {
         crate::schema::expect_access(self.try_clip1(), "CBasePlayerWeapon::m_iClip1")
     }
 
+    /// Reads `clip1`, returning an error for an invalid object or incompatible schema.
     pub fn try_clip1(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_CLIP1;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `clip1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_clip1` to handle errors.
     #[track_caller]
     pub fn set_clip1(&self, value: i32) {
         crate::schema::expect_access(self.try_set_clip1(value), "CBasePlayerWeapon::m_iClip1");
     }
 
+    /// Writes `clip1` with network notification, returning access errors to the caller.
     pub fn try_set_clip1(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_CLIP1;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerWeapon::m_iClip2`.
+    /// Accesses engine field `CBasePlayerWeapon::m_iClip2` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_clip2` to handle errors.
     #[track_caller]
     pub fn clip2(&self) -> i32 {
         crate::schema::expect_access(self.try_clip2(), "CBasePlayerWeapon::m_iClip2")
     }
 
+    /// Reads `clip2`, returning an error for an invalid object or incompatible schema.
     pub fn try_clip2(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_CLIP2;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `clip2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_clip2` to handle errors.
     #[track_caller]
     pub fn set_clip2(&self, value: i32) {
         crate::schema::expect_access(self.try_set_clip2(value), "CBasePlayerWeapon::m_iClip2");
     }
 
+    /// Writes `clip2` with network notification, returning access errors to the caller.
     pub fn try_set_clip2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_CLIP2;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerWeapon::m_pReserveAmmo`.
+    /// Accesses engine field `CBasePlayerWeapon::m_pReserveAmmo` (`int32[2]`).
     pub fn reserve_ammo(&self) -> crate::schema::SchemaArray<i32> {
         let field = &fields::P_RESERVE_AMMO;
         <crate::schema::SchemaArray<i32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerWeapon::m_OnPlayerUse`.
+    /// Accesses engine field `CBasePlayerWeapon::m_OnPlayerUse` (`CEntityIOOutput`).
     pub fn on_player_use(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_PLAYER_USE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CEconEntity` base class.
     pub fn parent(&self) -> super::CEconEntity {
         self.0.clone()
     }

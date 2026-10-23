@@ -2,15 +2,20 @@ use source2rust_host::schema::{SchemaObject, ValueType};
 
 use crate::ApiError;
 
+/// Reads a Rust value from a checked engine schema path.
 pub trait SchemaRead: Sized {
+    /// Validates and reads the path, returning an error for invalid objects or incompatible types.
     fn read_schema(object: SchemaObject) -> Result<Self, ApiError>;
 }
 
+/// Writes a supported Rust value through a checked engine schema path.
 pub trait SchemaWrite: SchemaRead {
+    /// Writes the value and requests network notification where applicable.
     fn write_schema(&self, object: &SchemaObject) -> Result<(), ApiError> {
         self.write_schema_with_state(object, true)
     }
 
+    /// Writes with explicit control over network notification.
     fn write_schema_with_state(&self, object: &SchemaObject, change_state: bool) -> Result<(), ApiError>;
 }
 
@@ -77,8 +82,12 @@ impl SchemaWrite for String {
 
 macro_rules! scalar_wrapper {
     ($name:ident, $inner:ty, $kind:ident, $size:expr) => {
+        #[doc = concat!("Engine scalar `", stringify!($name), "` stored as `", stringify!($inner), "`.")]
         #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
-        pub struct $name(pub $inner);
+        pub struct $name(
+            /// Raw engine value.
+            pub $inner,
+        );
 
         impl SchemaRead for $name {
             fn read_schema(object: SchemaObject) -> Result<Self, ApiError> {
@@ -99,8 +108,8 @@ scalar_wrapper!(StringToken, u32, StringToken, 4);
 scalar_wrapper!(EntityIndex, i32, EntityIndex, 4);
 scalar_wrapper!(WorldGroupId, u32, WorldGroupId, 4);
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 /// An opaque resource binding, exposed for reading like CounterStrikeSharp's CStrongHandle.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct ResourceHandle(pub u64);
 
 impl SchemaRead for ResourceHandle {
@@ -110,10 +119,12 @@ impl SchemaRead for ResourceHandle {
 }
 
 macro_rules! float_components {
-    ($name:ident, $kind:ident, $size:expr, $( $field:ident : $offset:expr ),+) => {
+    ($description:literal, $name:ident, $kind:ident, $size:expr, $( $field:ident : $offset:expr ),+) => {
+        #[doc = $description]
         #[derive(Debug, Clone, Copy, Default, PartialEq)]
         pub struct $name {
-            $(pub $field: f32),+
+            $(#[doc = concat!("The `", stringify!($field), "` component.")]
+            pub $field: f32),+
         }
 
         impl SchemaRead for $name {
@@ -133,17 +144,22 @@ macro_rules! float_components {
     };
 }
 
-float_components!(Vector2D, Vector2D, 8, x: 0, y: 4);
-float_components!(Vector, Vector, 12, x: 0, y: 4, z: 8);
-float_components!(Vector4D, Vector4D, 16, x: 0, y: 4, z: 8, w: 12);
-float_components!(QAngle, QAngle, 12, x: 0, y: 4, z: 8);
-float_components!(Quaternion, Quaternion, 16, x: 0, y: 4, z: 8, w: 12);
+float_components!("Two-dimensional vector. See crate::math for arithmetic and normalization.", Vector2D, Vector2D, 8, x: 0, y: 4);
+float_components!("Three-dimensional vector in Source coordinates: X forward, Y left, Z up at zero angles.", Vector, Vector, 12, x: 0, y: 4, z: 8);
+float_components!("Four-component vector; the meaning of w depends on the engine field.", Vector4D, Vector4D, 16, x: 0, y: 4, z: 8, w: 12);
+float_components!("Euler angles in degrees: x is pitch, y is yaw, z is roll. See crate::math for direction conversion.", QAngle, QAngle, 12, x: 0, y: 4, z: 8);
+float_components!("Rotation quaternion with x, y, z and w components. A default zero quaternion is not the identity rotation.", Quaternion, Quaternion, 16, x: 0, y: 4, z: 8, w: 12);
 
+/// RGBA color with each channel in `0..=255`.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
 pub struct Color {
+    /// Red channel.
     pub r: u8,
+    /// Green channel.
     pub g: u8,
+    /// Blue channel.
     pub b: u8,
+    /// Alpha channel: zero is transparent, 255 opaque.
     pub a: u8,
 }
 
@@ -160,9 +176,12 @@ impl SchemaWrite for Color {
     }
 }
 
+/// Engine transform containing translation and quaternion rotation.
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
 pub struct Transform {
+    /// Translation vector.
     pub position: Vector,
+    /// Rotation quaternion.
     pub orientation: Quaternion,
 }
 
@@ -208,8 +227,12 @@ impl SchemaWrite for Transform {
     }
 }
 
+/// Three-row affine transform matrix in engine component order.
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
-pub struct Matrix3x4(pub [[f32; 4]; 3]);
+pub struct Matrix3x4(
+    /// Matrix rows, each containing four components.
+    pub [[f32; 4]; 3],
+);
 
 impl SchemaRead for Matrix3x4 {
     fn read_schema(object: SchemaObject) -> Result<Self, ApiError> {

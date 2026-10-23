@@ -2,6 +2,167 @@
 use super::super::classes::CCSBot as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSBot`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBot`](crate::schema::wrappers::CBot). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSBot)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_eyePosition` | `Vector` | [`eye_position()`](Self::eye_position) → `Vector` | [`set_eye_position()`](Self::set_eye_position) |
+/// | `m_name` | `char[64]` | [`name()`](Self::name) → `String` | [`set_name()`](Self::set_name) |
+/// | `m_combatRange` | `float32` | [`combat_range()`](Self::combat_range) → `f32` | [`set_combat_range()`](Self::set_combat_range) |
+/// | `m_isRogue` | `bool` | [`is_rogue()`](Self::is_rogue) → `bool` | [`set_is_rogue()`](Self::set_is_rogue) |
+/// | `m_rogueTimer` | `CountdownTimer` | [`rogue_timer()`](Self::rogue_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_diedLastRound` | `bool` | [`died_last_round()`](Self::died_last_round) → `bool` | [`set_died_last_round()`](Self::set_died_last_round) |
+/// | `m_safeTime` | `float32` | [`safe_time()`](Self::safe_time) → `f32` | [`set_safe_time()`](Self::set_safe_time) |
+/// | `m_wasSafe` | `bool` | [`was_safe()`](Self::was_safe) → `bool` | [`set_was_safe()`](Self::set_was_safe) |
+/// | `m_blindFire` | `bool` | [`blind_fire()`](Self::blind_fire) → `bool` | [`set_blind_fire()`](Self::set_blind_fire) |
+/// | `m_surpriseTimer` | `CountdownTimer` | [`surprise_timer()`](Self::surprise_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_bAllowActive` | `bool` | [`allow_active()`](Self::allow_active) → `bool` | [`set_allow_active()`](Self::set_allow_active) |
+/// | `m_isFollowing` | `bool` | [`is_following()`](Self::is_following) → `bool` | [`set_is_following()`](Self::set_is_following) |
+/// | `m_leader` | `CHandle< CCSPlayerPawn >` | [`leader()`](Self::leader) → `wrappers::CCSPlayerPawn` | [`set_leader(i32)`](Self::set_leader) (full handle) |
+/// | `m_followTimestamp` | `float32` | [`follow_timestamp()`](Self::follow_timestamp) → `f32` | [`set_follow_timestamp()`](Self::set_follow_timestamp) |
+/// | `m_allowAutoFollowTime` | `float32` | [`allow_auto_follow_time()`](Self::allow_auto_follow_time) → `f32` | [`set_allow_auto_follow_time()`](Self::set_allow_auto_follow_time) |
+/// | `m_hurryTimer` | `CountdownTimer` | [`hurry_timer()`](Self::hurry_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_alertTimer` | `CountdownTimer` | [`alert_timer()`](Self::alert_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_sneakTimer` | `CountdownTimer` | [`sneak_timer()`](Self::sneak_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_panicTimer` | `CountdownTimer` | [`panic_timer()`](Self::panic_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_stateTimestamp` | `float32` | [`state_timestamp()`](Self::state_timestamp) → `f32` | [`set_state_timestamp()`](Self::set_state_timestamp) |
+/// | `m_isAttacking` | `bool` | [`is_attacking()`](Self::is_attacking) → `bool` | [`set_is_attacking()`](Self::set_is_attacking) |
+/// | `m_isOpeningDoor` | `bool` | [`is_opening_door()`](Self::is_opening_door) → `bool` | [`set_is_opening_door()`](Self::set_is_opening_door) |
+/// | `m_taskEntity` | `CHandle< CBaseEntity >` | [`task_entity()`](Self::task_entity) → `wrappers::CBaseEntity` | [`set_task_entity(i32)`](Self::set_task_entity) (full handle) |
+/// | `m_goalPosition` | `Vector` | [`goal_position()`](Self::goal_position) → `Vector` | [`set_goal_position()`](Self::set_goal_position) |
+/// | `m_goalEntity` | `CHandle< CBaseEntity >` | [`goal_entity()`](Self::goal_entity) → `wrappers::CBaseEntity` | [`set_goal_entity(i32)`](Self::set_goal_entity) (full handle) |
+/// | `m_avoid` | `CHandle< CBaseEntity >` | [`avoid()`](Self::avoid) → `wrappers::CBaseEntity` | [`set_avoid(i32)`](Self::set_avoid) (full handle) |
+/// | `m_avoidTimestamp` | `float32` | [`avoid_timestamp()`](Self::avoid_timestamp) → `f32` | [`set_avoid_timestamp()`](Self::set_avoid_timestamp) |
+/// | `m_isStopping` | `bool` | [`is_stopping()`](Self::is_stopping) → `bool` | [`set_is_stopping()`](Self::set_is_stopping) |
+/// | `m_hasVisitedEnemySpawn` | `bool` | [`has_visited_enemy_spawn()`](Self::has_visited_enemy_spawn) → `bool` | [`set_has_visited_enemy_spawn()`](Self::set_has_visited_enemy_spawn) |
+/// | `m_stillTimer` | `IntervalTimer` | [`still_timer()`](Self::still_timer) → `wrappers::IntervalTimer` | Through the returned object |
+/// | `m_bEyeAnglesUnderPathFinderControl` | `bool` | [`eye_angles_under_path_finder_control()`](Self::eye_angles_under_path_finder_control) → `bool` | [`set_eye_angles_under_path_finder_control()`](Self::set_eye_angles_under_path_finder_control) |
+/// | `m_pathIndex` | `int32` | [`path_index()`](Self::path_index) → `i32` | [`set_path_index()`](Self::set_path_index) |
+/// | `m_areaEnteredTimestamp` | `float32` | [`area_entered_timestamp()`](Self::area_entered_timestamp) → `f32` | [`set_area_entered_timestamp()`](Self::set_area_entered_timestamp) |
+/// | `m_repathTimer` | `CountdownTimer` | [`repath_timer()`](Self::repath_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_avoidFriendTimer` | `CountdownTimer` | [`avoid_friend_timer()`](Self::avoid_friend_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_isFriendInTheWay` | `bool` | [`is_friend_in_the_way()`](Self::is_friend_in_the_way) → `bool` | [`set_is_friend_in_the_way()`](Self::set_is_friend_in_the_way) |
+/// | `m_politeTimer` | `CountdownTimer` | [`polite_timer()`](Self::polite_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_isWaitingBehindFriend` | `bool` | [`is_waiting_behind_friend()`](Self::is_waiting_behind_friend) → `bool` | [`set_is_waiting_behind_friend()`](Self::set_is_waiting_behind_friend) |
+/// | `m_pathLadderEnd` | `float32` | [`path_ladder_end()`](Self::path_ladder_end) → `f32` | [`set_path_ladder_end()`](Self::set_path_ladder_end) |
+/// | `m_mustRunTimer` | `CountdownTimer` | [`must_run_timer()`](Self::must_run_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_waitTimer` | `CountdownTimer` | [`wait_timer()`](Self::wait_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_updateTravelDistanceTimer` | `CountdownTimer` | [`update_travel_distance_timer()`](Self::update_travel_distance_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_playerTravelDistance` | `float32[64]` | [`player_travel_distance()`](Self::player_travel_distance) → `SchemaArray<f32>` | Through supported collection operations |
+/// | `m_travelDistancePhase` | `uint8` | [`travel_distance_phase()`](Self::travel_distance_phase) → `u8` | [`set_travel_distance_phase()`](Self::set_travel_distance_phase) |
+/// | `m_hostageEscortCount` | `uint8` | [`hostage_escort_count()`](Self::hostage_escort_count) → `u8` | [`set_hostage_escort_count()`](Self::set_hostage_escort_count) |
+/// | `m_hostageEscortCountTimestamp` | `float32` | [`hostage_escort_count_timestamp()`](Self::hostage_escort_count_timestamp) → `f32` | [`set_hostage_escort_count_timestamp()`](Self::set_hostage_escort_count_timestamp) |
+/// | `m_desiredTeam` | `int32` | [`desired_team()`](Self::desired_team) → `i32` | [`set_desired_team()`](Self::set_desired_team) |
+/// | `m_hasJoined` | `bool` | [`has_joined()`](Self::has_joined) → `bool` | [`set_has_joined()`](Self::set_has_joined) |
+/// | `m_isWaitingForHostage` | `bool` | [`is_waiting_for_hostage()`](Self::is_waiting_for_hostage) → `bool` | [`set_is_waiting_for_hostage()`](Self::set_is_waiting_for_hostage) |
+/// | `m_inhibitWaitingForHostageTimer` | `CountdownTimer` | [`inhibit_waiting_for_hostage_timer()`](Self::inhibit_waiting_for_hostage_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_waitForHostageTimer` | `CountdownTimer` | [`wait_for_hostage_timer()`](Self::wait_for_hostage_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_noisePosition` | `Vector` | [`noise_position()`](Self::noise_position) → `Vector` | [`set_noise_position()`](Self::set_noise_position) |
+/// | `m_noiseTravelDistance` | `float32` | [`noise_travel_distance()`](Self::noise_travel_distance) → `f32` | [`set_noise_travel_distance()`](Self::set_noise_travel_distance) |
+/// | `m_noiseTimestamp` | `float32` | [`noise_timestamp()`](Self::noise_timestamp) → `f32` | [`set_noise_timestamp()`](Self::set_noise_timestamp) |
+/// | `m_noiseSource` | `CCSPlayerPawn*` | [`noise_source()`](Self::noise_source) → `wrappers::CCSPlayerPawn` | Through the returned object |
+/// | `m_noiseBendTimer` | `CountdownTimer` | [`noise_bend_timer()`](Self::noise_bend_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_bentNoisePosition` | `Vector` | [`bent_noise_position()`](Self::bent_noise_position) → `Vector` | [`set_bent_noise_position()`](Self::set_bent_noise_position) |
+/// | `m_bendNoisePositionValid` | `bool` | [`bend_noise_position_valid()`](Self::bend_noise_position_valid) → `bool` | [`set_bend_noise_position_valid()`](Self::set_bend_noise_position_valid) |
+/// | `m_lookAroundStateTimestamp` | `float32` | [`look_around_state_timestamp()`](Self::look_around_state_timestamp) → `f32` | [`set_look_around_state_timestamp()`](Self::set_look_around_state_timestamp) |
+/// | `m_lookAheadAngle` | `float32` | [`look_ahead_angle()`](Self::look_ahead_angle) → `f32` | [`set_look_ahead_angle()`](Self::set_look_ahead_angle) |
+/// | `m_lookUpAngle` | `float32` | [`look_up_angle()`](Self::look_up_angle) → `f32` | [`set_look_up_angle()`](Self::set_look_up_angle) |
+/// | `m_forwardAngle` | `float32` | [`forward_angle()`](Self::forward_angle) → `f32` | [`set_forward_angle()`](Self::set_forward_angle) |
+/// | `m_inhibitLookAroundTimestamp` | `float32` | [`inhibit_look_around_timestamp()`](Self::inhibit_look_around_timestamp) → `f32` | [`set_inhibit_look_around_timestamp()`](Self::set_inhibit_look_around_timestamp) |
+/// | `m_lookAtSpot` | `Vector` | [`look_at_spot()`](Self::look_at_spot) → `Vector` | [`set_look_at_spot()`](Self::set_look_at_spot) |
+/// | `m_lookAtSpotDuration` | `float32` | [`look_at_spot_duration()`](Self::look_at_spot_duration) → `f32` | [`set_look_at_spot_duration()`](Self::set_look_at_spot_duration) |
+/// | `m_lookAtSpotTimestamp` | `float32` | [`look_at_spot_timestamp()`](Self::look_at_spot_timestamp) → `f32` | [`set_look_at_spot_timestamp()`](Self::set_look_at_spot_timestamp) |
+/// | `m_lookAtSpotAngleTolerance` | `float32` | [`look_at_spot_angle_tolerance()`](Self::look_at_spot_angle_tolerance) → `f32` | [`set_look_at_spot_angle_tolerance()`](Self::set_look_at_spot_angle_tolerance) |
+/// | `m_lookAtSpotClearIfClose` | `bool` | [`look_at_spot_clear_if_close()`](Self::look_at_spot_clear_if_close) → `bool` | [`set_look_at_spot_clear_if_close()`](Self::set_look_at_spot_clear_if_close) |
+/// | `m_lookAtSpotAttack` | `bool` | [`look_at_spot_attack()`](Self::look_at_spot_attack) → `bool` | [`set_look_at_spot_attack()`](Self::set_look_at_spot_attack) |
+/// | `m_lookAtDesc` | `char*` | [`look_at_desc()`](Self::look_at_desc) → `String` | Read only |
+/// | `m_peripheralTimestamp` | `float32` | [`peripheral_timestamp()`](Self::peripheral_timestamp) → `f32` | [`set_peripheral_timestamp()`](Self::set_peripheral_timestamp) |
+/// | `m_approachPointCount` | `uint8` | [`approach_point_count()`](Self::approach_point_count) → `u8` | [`set_approach_point_count()`](Self::set_approach_point_count) |
+/// | `m_approachPointViewPosition` | `Vector` | [`approach_point_view_position()`](Self::approach_point_view_position) → `Vector` | [`set_approach_point_view_position()`](Self::set_approach_point_view_position) |
+/// | `m_viewSteadyTimer` | `IntervalTimer` | [`view_steady_timer()`](Self::view_steady_timer) → `wrappers::IntervalTimer` | Through the returned object |
+/// | `m_tossGrenadeTimer` | `CountdownTimer` | [`toss_grenade_timer()`](Self::toss_grenade_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_isAvoidingGrenade` | `CountdownTimer` | [`is_avoiding_grenade()`](Self::is_avoiding_grenade) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_spotCheckTimestamp` | `float32` | [`spot_check_timestamp()`](Self::spot_check_timestamp) → `f32` | [`set_spot_check_timestamp()`](Self::set_spot_check_timestamp) |
+/// | `m_checkedHidingSpotCount` | `int32` | [`checked_hiding_spot_count()`](Self::checked_hiding_spot_count) → `i32` | [`set_checked_hiding_spot_count()`](Self::set_checked_hiding_spot_count) |
+/// | `m_lookPitch` | `float32` | [`look_pitch()`](Self::look_pitch) → `f32` | [`set_look_pitch()`](Self::set_look_pitch) |
+/// | `m_lookPitchVel` | `float32` | [`look_pitch_vel()`](Self::look_pitch_vel) → `f32` | [`set_look_pitch_vel()`](Self::set_look_pitch_vel) |
+/// | `m_lookYaw` | `float32` | [`look_yaw()`](Self::look_yaw) → `f32` | [`set_look_yaw()`](Self::set_look_yaw) |
+/// | `m_lookYawVel` | `float32` | [`look_yaw_vel()`](Self::look_yaw_vel) → `f32` | [`set_look_yaw_vel()`](Self::set_look_yaw_vel) |
+/// | `m_targetSpot` | `Vector` | [`target_spot()`](Self::target_spot) → `Vector` | [`set_target_spot()`](Self::set_target_spot) |
+/// | `m_targetSpotVelocity` | `Vector` | [`target_spot_velocity()`](Self::target_spot_velocity) → `Vector` | [`set_target_spot_velocity()`](Self::set_target_spot_velocity) |
+/// | `m_targetSpotPredicted` | `Vector` | [`target_spot_predicted()`](Self::target_spot_predicted) → `Vector` | [`set_target_spot_predicted()`](Self::set_target_spot_predicted) |
+/// | `m_aimError` | `QAngle` | [`aim_error()`](Self::aim_error) → `QAngle` | [`set_aim_error()`](Self::set_aim_error) |
+/// | `m_aimGoal` | `QAngle` | [`aim_goal()`](Self::aim_goal) → `QAngle` | [`set_aim_goal()`](Self::set_aim_goal) |
+/// | `m_targetSpotTime` | `float32` | [`target_spot_time()`](Self::target_spot_time) → `f32` | [`set_target_spot_time()`](Self::set_target_spot_time) |
+/// | `m_aimFocus` | `float32` | [`aim_focus()`](Self::aim_focus) → `f32` | [`set_aim_focus()`](Self::set_aim_focus) |
+/// | `m_aimFocusInterval` | `float32` | [`aim_focus_interval()`](Self::aim_focus_interval) → `f32` | [`set_aim_focus_interval()`](Self::set_aim_focus_interval) |
+/// | `m_aimFocusNextUpdate` | `float32` | [`aim_focus_next_update()`](Self::aim_focus_next_update) → `f32` | [`set_aim_focus_next_update()`](Self::set_aim_focus_next_update) |
+/// | `m_ignoreEnemiesTimer` | `CountdownTimer` | [`ignore_enemies_timer()`](Self::ignore_enemies_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_enemy` | `CHandle< CCSPlayerPawn >` | [`enemy()`](Self::enemy) → `wrappers::CCSPlayerPawn` | [`set_enemy(i32)`](Self::set_enemy) (full handle) |
+/// | `m_isEnemyVisible` | `bool` | [`is_enemy_visible()`](Self::is_enemy_visible) → `bool` | [`set_is_enemy_visible()`](Self::set_is_enemy_visible) |
+/// | `m_visibleEnemyParts` | `uint8` | [`visible_enemy_parts()`](Self::visible_enemy_parts) → `u8` | [`set_visible_enemy_parts()`](Self::set_visible_enemy_parts) |
+/// | `m_lastEnemyPosition` | `Vector` | [`last_enemy_position()`](Self::last_enemy_position) → `Vector` | [`set_last_enemy_position()`](Self::set_last_enemy_position) |
+/// | `m_lastSawEnemyTimestamp` | `float32` | [`last_saw_enemy_timestamp()`](Self::last_saw_enemy_timestamp) → `f32` | [`set_last_saw_enemy_timestamp()`](Self::set_last_saw_enemy_timestamp) |
+/// | `m_firstSawEnemyTimestamp` | `float32` | [`first_saw_enemy_timestamp()`](Self::first_saw_enemy_timestamp) → `f32` | [`set_first_saw_enemy_timestamp()`](Self::set_first_saw_enemy_timestamp) |
+/// | `m_currentEnemyAcquireTimestamp` | `float32` | [`current_enemy_acquire_timestamp()`](Self::current_enemy_acquire_timestamp) → `f32` | [`set_current_enemy_acquire_timestamp()`](Self::set_current_enemy_acquire_timestamp) |
+/// | `m_enemyDeathTimestamp` | `float32` | [`enemy_death_timestamp()`](Self::enemy_death_timestamp) → `f32` | [`set_enemy_death_timestamp()`](Self::set_enemy_death_timestamp) |
+/// | `m_friendDeathTimestamp` | `float32` | [`friend_death_timestamp()`](Self::friend_death_timestamp) → `f32` | [`set_friend_death_timestamp()`](Self::set_friend_death_timestamp) |
+/// | `m_isLastEnemyDead` | `bool` | [`is_last_enemy_dead()`](Self::is_last_enemy_dead) → `bool` | [`set_is_last_enemy_dead()`](Self::set_is_last_enemy_dead) |
+/// | `m_nearbyEnemyCount` | `int32` | [`nearby_enemy_count()`](Self::nearby_enemy_count) → `i32` | [`set_nearby_enemy_count()`](Self::set_nearby_enemy_count) |
+/// | `m_bomber` | `CHandle< CCSPlayerPawn >` | [`bomber()`](Self::bomber) → `wrappers::CCSPlayerPawn` | [`set_bomber(i32)`](Self::set_bomber) (full handle) |
+/// | `m_nearbyFriendCount` | `int32` | [`nearby_friend_count()`](Self::nearby_friend_count) → `i32` | [`set_nearby_friend_count()`](Self::set_nearby_friend_count) |
+/// | `m_closestVisibleFriend` | `CHandle< CCSPlayerPawn >` | [`closest_visible_friend()`](Self::closest_visible_friend) → `wrappers::CCSPlayerPawn` | [`set_closest_visible_friend(i32)`](Self::set_closest_visible_friend) (full handle) |
+/// | `m_closestVisibleHumanFriend` | `CHandle< CCSPlayerPawn >` | [`closest_visible_human_friend()`](Self::closest_visible_human_friend) → `wrappers::CCSPlayerPawn` | [`set_closest_visible_human_friend(i32)`](Self::set_closest_visible_human_friend) (full handle) |
+/// | `m_attentionInterval` | `IntervalTimer` | [`attention_interval()`](Self::attention_interval) → `wrappers::IntervalTimer` | Through the returned object |
+/// | `m_attacker` | `CHandle< CCSPlayerPawn >` | [`attacker()`](Self::attacker) → `wrappers::CCSPlayerPawn` | [`set_attacker(i32)`](Self::set_attacker) (full handle) |
+/// | `m_attackedTimestamp` | `float32` | [`attacked_timestamp()`](Self::attacked_timestamp) → `f32` | [`set_attacked_timestamp()`](Self::set_attacked_timestamp) |
+/// | `m_burnedByFlamesTimer` | `IntervalTimer` | [`burned_by_flames_timer()`](Self::burned_by_flames_timer) → `wrappers::IntervalTimer` | Through the returned object |
+/// | `m_lastVictimID` | `int32` | [`last_victim_id()`](Self::last_victim_id) → `i32` | [`set_last_victim_id()`](Self::set_last_victim_id) |
+/// | `m_isAimingAtEnemy` | `bool` | [`is_aiming_at_enemy()`](Self::is_aiming_at_enemy) → `bool` | [`set_is_aiming_at_enemy()`](Self::set_is_aiming_at_enemy) |
+/// | `m_isRapidFiring` | `bool` | [`is_rapid_firing()`](Self::is_rapid_firing) → `bool` | [`set_is_rapid_firing()`](Self::set_is_rapid_firing) |
+/// | `m_equipTimer` | `IntervalTimer` | [`equip_timer()`](Self::equip_timer) → `wrappers::IntervalTimer` | Through the returned object |
+/// | `m_zoomTimer` | `CountdownTimer` | [`zoom_timer()`](Self::zoom_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_fireWeaponTimestamp` | `float32` | [`fire_weapon_timestamp()`](Self::fire_weapon_timestamp) → `f32` | [`set_fire_weapon_timestamp()`](Self::set_fire_weapon_timestamp) |
+/// | `m_lookForWeaponsOnGroundTimer` | `CountdownTimer` | [`look_for_weapons_on_ground_timer()`](Self::look_for_weapons_on_ground_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_bIsSleeping` | `bool` | [`is_sleeping()`](Self::is_sleeping) → `bool` | [`set_is_sleeping()`](Self::set_is_sleeping) |
+/// | `m_isEnemySniperVisible` | `bool` | [`is_enemy_sniper_visible()`](Self::is_enemy_sniper_visible) → `bool` | [`set_is_enemy_sniper_visible()`](Self::set_is_enemy_sniper_visible) |
+/// | `m_sawEnemySniperTimer` | `CountdownTimer` | [`saw_enemy_sniper_timer()`](Self::saw_enemy_sniper_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_enemyQueueIndex` | `uint8` | [`enemy_queue_index()`](Self::enemy_queue_index) → `u8` | [`set_enemy_queue_index()`](Self::set_enemy_queue_index) |
+/// | `m_enemyQueueCount` | `uint8` | [`enemy_queue_count()`](Self::enemy_queue_count) → `u8` | [`set_enemy_queue_count()`](Self::set_enemy_queue_count) |
+/// | `m_enemyQueueAttendIndex` | `uint8` | [`enemy_queue_attend_index()`](Self::enemy_queue_attend_index) → `u8` | [`set_enemy_queue_attend_index()`](Self::set_enemy_queue_attend_index) |
+/// | `m_isStuck` | `bool` | [`is_stuck()`](Self::is_stuck) → `bool` | [`set_is_stuck()`](Self::set_is_stuck) |
+/// | `m_stuckTimestamp` | `float32` | [`stuck_timestamp()`](Self::stuck_timestamp) → `f32` | [`set_stuck_timestamp()`](Self::set_stuck_timestamp) |
+/// | `m_stuckSpot` | `Vector` | [`stuck_spot()`](Self::stuck_spot) → `Vector` | [`set_stuck_spot()`](Self::set_stuck_spot) |
+/// | `m_wiggleTimer` | `CountdownTimer` | [`wiggle_timer()`](Self::wiggle_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_stuckJumpTimer` | `CountdownTimer` | [`stuck_jump_timer()`](Self::stuck_jump_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_nextCleanupCheckTimestamp` | `float32` | [`next_cleanup_check_timestamp()`](Self::next_cleanup_check_timestamp) → `f32` | [`set_next_cleanup_check_timestamp()`](Self::set_next_cleanup_check_timestamp) |
+/// | `m_avgVel` | `float32[10]` | [`avg_vel()`](Self::avg_vel) → `SchemaArray<f32>` | Through supported collection operations |
+/// | `m_avgVelIndex` | `int32` | [`avg_vel_index()`](Self::avg_vel_index) → `i32` | [`set_avg_vel_index()`](Self::set_avg_vel_index) |
+/// | `m_avgVelCount` | `int32` | [`avg_vel_count()`](Self::avg_vel_count) → `i32` | [`set_avg_vel_count()`](Self::set_avg_vel_count) |
+/// | `m_lastOrigin` | `Vector` | [`last_origin()`](Self::last_origin) → `Vector` | [`set_last_origin()`](Self::set_last_origin) |
+/// | `m_lastRadioRecievedTimestamp` | `float32` | [`last_radio_recieved_timestamp()`](Self::last_radio_recieved_timestamp) → `f32` | [`set_last_radio_recieved_timestamp()`](Self::set_last_radio_recieved_timestamp) |
+/// | `m_lastRadioSentTimestamp` | `float32` | [`last_radio_sent_timestamp()`](Self::last_radio_sent_timestamp) → `f32` | [`set_last_radio_sent_timestamp()`](Self::set_last_radio_sent_timestamp) |
+/// | `m_radioSubject` | `CHandle< CCSPlayerPawn >` | [`radio_subject()`](Self::radio_subject) → `wrappers::CCSPlayerPawn` | [`set_radio_subject(i32)`](Self::set_radio_subject) (full handle) |
+/// | `m_radioPosition` | `Vector` | [`radio_position()`](Self::radio_position) → `Vector` | [`set_radio_position()`](Self::set_radio_position) |
+/// | `m_voiceEndTimestamp` | `float32` | [`voice_end_timestamp()`](Self::voice_end_timestamp) → `f32` | [`set_voice_end_timestamp()`](Self::set_voice_end_timestamp) |
+/// | `m_lastValidReactionQueueFrame` | `int32` | [`last_valid_reaction_queue_frame()`](Self::last_valid_reaction_queue_frame) → `i32` | [`set_last_valid_reaction_queue_frame()`](Self::set_last_valid_reaction_queue_frame) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSBot(pub(crate) super::CBot);
 
@@ -15,2433 +176,3166 @@ impl CCSBot {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSBot")
     }
 
-    /// `CCSBot::m_eyePosition`.
+    /// Accesses engine field `CCSBot::m_eyePosition` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_eye_position` to handle errors.
     #[track_caller]
     pub fn eye_position(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_eye_position(), "CCSBot::m_eyePosition")
     }
 
+    /// Reads `eye_position`, returning an error for an invalid object or incompatible schema.
     pub fn try_eye_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::EYE_POSITION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `eye_position` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_eye_position` to handle errors.
     #[track_caller]
     pub fn set_eye_position(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_eye_position(value), "CCSBot::m_eyePosition");
     }
 
+    /// Writes `eye_position` with network notification, returning access errors to the caller.
     pub fn try_set_eye_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::EYE_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_name`.
+    /// Accesses engine field `CCSBot::m_name` (`char[64]`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_name` to handle errors.
     #[track_caller]
     pub fn name(&self) -> String {
         crate::schema::expect_access(self.try_name(), "CCSBot::m_name")
     }
 
+    /// Reads `name`, returning an error for an invalid object or incompatible schema.
     pub fn try_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_name` to handle errors.
     #[track_caller]
     pub fn set_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_name(value), "CCSBot::m_name");
     }
 
+    /// Writes `name` with network notification, returning access errors to the caller.
     pub fn try_set_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CCSBot::m_combatRange`.
+    /// Accesses engine field `CCSBot::m_combatRange` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_combat_range` to handle errors.
     #[track_caller]
     pub fn combat_range(&self) -> f32 {
         crate::schema::expect_access(self.try_combat_range(), "CCSBot::m_combatRange")
     }
 
+    /// Reads `combat_range`, returning an error for an invalid object or incompatible schema.
     pub fn try_combat_range(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::COMBAT_RANGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `combat_range` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_combat_range` to handle errors.
     #[track_caller]
     pub fn set_combat_range(&self, value: f32) {
         crate::schema::expect_access(self.try_set_combat_range(value), "CCSBot::m_combatRange");
     }
 
+    /// Writes `combat_range` with network notification, returning access errors to the caller.
     pub fn try_set_combat_range(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::COMBAT_RANGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_isRogue`.
+    /// Accesses engine field `CCSBot::m_isRogue` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_rogue` to handle errors.
     #[track_caller]
     pub fn is_rogue(&self) -> bool {
         crate::schema::expect_access(self.try_is_rogue(), "CCSBot::m_isRogue")
     }
 
+    /// Reads `is_rogue`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_rogue(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_ROGUE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_rogue` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_rogue` to handle errors.
     #[track_caller]
     pub fn set_is_rogue(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_rogue(value), "CCSBot::m_isRogue");
     }
 
+    /// Writes `is_rogue` with network notification, returning access errors to the caller.
     pub fn try_set_is_rogue(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_ROGUE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_rogueTimer`.
+    /// Accesses engine field `CCSBot::m_rogueTimer` (`CountdownTimer`).
     pub fn rogue_timer(&self) -> super::CountdownTimer {
         let field = &fields::ROGUE_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_diedLastRound`.
+    /// Accesses engine field `CCSBot::m_diedLastRound` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_died_last_round` to handle errors.
     #[track_caller]
     pub fn died_last_round(&self) -> bool {
         crate::schema::expect_access(self.try_died_last_round(), "CCSBot::m_diedLastRound")
     }
 
+    /// Reads `died_last_round`, returning an error for an invalid object or incompatible schema.
     pub fn try_died_last_round(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::DIED_LAST_ROUND;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `died_last_round` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_died_last_round` to handle errors.
     #[track_caller]
     pub fn set_died_last_round(&self, value: bool) {
         crate::schema::expect_access(self.try_set_died_last_round(value), "CCSBot::m_diedLastRound");
     }
 
+    /// Writes `died_last_round` with network notification, returning access errors to the caller.
     pub fn try_set_died_last_round(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::DIED_LAST_ROUND;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_safeTime`.
+    /// Accesses engine field `CCSBot::m_safeTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_safe_time` to handle errors.
     #[track_caller]
     pub fn safe_time(&self) -> f32 {
         crate::schema::expect_access(self.try_safe_time(), "CCSBot::m_safeTime")
     }
 
+    /// Reads `safe_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_safe_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::SAFE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `safe_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_safe_time` to handle errors.
     #[track_caller]
     pub fn set_safe_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_safe_time(value), "CCSBot::m_safeTime");
     }
 
+    /// Writes `safe_time` with network notification, returning access errors to the caller.
     pub fn try_set_safe_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::SAFE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_wasSafe`.
+    /// Accesses engine field `CCSBot::m_wasSafe` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_was_safe` to handle errors.
     #[track_caller]
     pub fn was_safe(&self) -> bool {
         crate::schema::expect_access(self.try_was_safe(), "CCSBot::m_wasSafe")
     }
 
+    /// Reads `was_safe`, returning an error for an invalid object or incompatible schema.
     pub fn try_was_safe(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::WAS_SAFE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `was_safe` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_was_safe` to handle errors.
     #[track_caller]
     pub fn set_was_safe(&self, value: bool) {
         crate::schema::expect_access(self.try_set_was_safe(value), "CCSBot::m_wasSafe");
     }
 
+    /// Writes `was_safe` with network notification, returning access errors to the caller.
     pub fn try_set_was_safe(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::WAS_SAFE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_blindFire`.
+    /// Accesses engine field `CCSBot::m_blindFire` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_blind_fire` to handle errors.
     #[track_caller]
     pub fn blind_fire(&self) -> bool {
         crate::schema::expect_access(self.try_blind_fire(), "CCSBot::m_blindFire")
     }
 
+    /// Reads `blind_fire`, returning an error for an invalid object or incompatible schema.
     pub fn try_blind_fire(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::BLIND_FIRE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `blind_fire` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_blind_fire` to handle errors.
     #[track_caller]
     pub fn set_blind_fire(&self, value: bool) {
         crate::schema::expect_access(self.try_set_blind_fire(value), "CCSBot::m_blindFire");
     }
 
+    /// Writes `blind_fire` with network notification, returning access errors to the caller.
     pub fn try_set_blind_fire(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::BLIND_FIRE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_surpriseTimer`.
+    /// Accesses engine field `CCSBot::m_surpriseTimer` (`CountdownTimer`).
     pub fn surprise_timer(&self) -> super::CountdownTimer {
         let field = &fields::SURPRISE_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_bAllowActive`.
+    /// Accesses engine field `CCSBot::m_bAllowActive` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_allow_active` to handle errors.
     #[track_caller]
     pub fn allow_active(&self) -> bool {
         crate::schema::expect_access(self.try_allow_active(), "CCSBot::m_bAllowActive")
     }
 
+    /// Reads `allow_active`, returning an error for an invalid object or incompatible schema.
     pub fn try_allow_active(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALLOW_ACTIVE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `allow_active` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_allow_active` to handle errors.
     #[track_caller]
     pub fn set_allow_active(&self, value: bool) {
         crate::schema::expect_access(self.try_set_allow_active(value), "CCSBot::m_bAllowActive");
     }
 
+    /// Writes `allow_active` with network notification, returning access errors to the caller.
     pub fn try_set_allow_active(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALLOW_ACTIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_isFollowing`.
+    /// Accesses engine field `CCSBot::m_isFollowing` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_following` to handle errors.
     #[track_caller]
     pub fn is_following(&self) -> bool {
         crate::schema::expect_access(self.try_is_following(), "CCSBot::m_isFollowing")
     }
 
+    /// Reads `is_following`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_following(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_FOLLOWING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_following` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_following` to handle errors.
     #[track_caller]
     pub fn set_is_following(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_following(value), "CCSBot::m_isFollowing");
     }
 
+    /// Writes `is_following` with network notification, returning access errors to the caller.
     pub fn try_set_is_following(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_FOLLOWING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_leader`.
+    /// Accesses engine field `CCSBot::m_leader` (`CHandle< CCSPlayerPawn >`).
     pub fn leader(&self) -> super::CCSPlayerPawn {
         let field = &fields::LEADER;
         super::CCSPlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `leader` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_leader` to handle errors.
     #[track_caller]
     pub fn set_leader(&self, value: i32) {
         crate::schema::expect_access(self.try_set_leader(value), "CCSBot::m_leader");
     }
 
+    /// Writes `leader` with network notification, returning access errors to the caller.
     pub fn try_set_leader(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::LEADER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_followTimestamp`.
+    /// Accesses engine field `CCSBot::m_followTimestamp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_follow_timestamp` to handle errors.
     #[track_caller]
     pub fn follow_timestamp(&self) -> f32 {
         crate::schema::expect_access(self.try_follow_timestamp(), "CCSBot::m_followTimestamp")
     }
 
+    /// Reads `follow_timestamp`, returning an error for an invalid object or incompatible schema.
     pub fn try_follow_timestamp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FOLLOW_TIMESTAMP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `follow_timestamp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_follow_timestamp` to handle errors.
     #[track_caller]
     pub fn set_follow_timestamp(&self, value: f32) {
         crate::schema::expect_access(self.try_set_follow_timestamp(value), "CCSBot::m_followTimestamp");
     }
 
+    /// Writes `follow_timestamp` with network notification, returning access errors to the caller.
     pub fn try_set_follow_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FOLLOW_TIMESTAMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_allowAutoFollowTime`.
+    /// Accesses engine field `CCSBot::m_allowAutoFollowTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_allow_auto_follow_time` to handle errors.
     #[track_caller]
     pub fn allow_auto_follow_time(&self) -> f32 {
         crate::schema::expect_access(self.try_allow_auto_follow_time(), "CCSBot::m_allowAutoFollowTime")
     }
 
+    /// Reads `allow_auto_follow_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_allow_auto_follow_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ALLOW_AUTO_FOLLOW_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `allow_auto_follow_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_allow_auto_follow_time` to handle errors.
     #[track_caller]
     pub fn set_allow_auto_follow_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_allow_auto_follow_time(value), "CCSBot::m_allowAutoFollowTime");
     }
 
+    /// Writes `allow_auto_follow_time` with network notification, returning access errors to the caller.
     pub fn try_set_allow_auto_follow_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ALLOW_AUTO_FOLLOW_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_hurryTimer`.
+    /// Accesses engine field `CCSBot::m_hurryTimer` (`CountdownTimer`).
     pub fn hurry_timer(&self) -> super::CountdownTimer {
         let field = &fields::HURRY_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_alertTimer`.
+    /// Accesses engine field `CCSBot::m_alertTimer` (`CountdownTimer`).
     pub fn alert_timer(&self) -> super::CountdownTimer {
         let field = &fields::ALERT_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_sneakTimer`.
+    /// Accesses engine field `CCSBot::m_sneakTimer` (`CountdownTimer`).
     pub fn sneak_timer(&self) -> super::CountdownTimer {
         let field = &fields::SNEAK_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_panicTimer`.
+    /// Accesses engine field `CCSBot::m_panicTimer` (`CountdownTimer`).
     pub fn panic_timer(&self) -> super::CountdownTimer {
         let field = &fields::PANIC_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_stateTimestamp`.
+    /// Accesses engine field `CCSBot::m_stateTimestamp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_state_timestamp` to handle errors.
     #[track_caller]
     pub fn state_timestamp(&self) -> f32 {
         crate::schema::expect_access(self.try_state_timestamp(), "CCSBot::m_stateTimestamp")
     }
 
+    /// Reads `state_timestamp`, returning an error for an invalid object or incompatible schema.
     pub fn try_state_timestamp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::STATE_TIMESTAMP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `state_timestamp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_state_timestamp` to handle errors.
     #[track_caller]
     pub fn set_state_timestamp(&self, value: f32) {
         crate::schema::expect_access(self.try_set_state_timestamp(value), "CCSBot::m_stateTimestamp");
     }
 
+    /// Writes `state_timestamp` with network notification, returning access errors to the caller.
     pub fn try_set_state_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::STATE_TIMESTAMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_isAttacking`.
+    /// Accesses engine field `CCSBot::m_isAttacking` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_attacking` to handle errors.
     #[track_caller]
     pub fn is_attacking(&self) -> bool {
         crate::schema::expect_access(self.try_is_attacking(), "CCSBot::m_isAttacking")
     }
 
+    /// Reads `is_attacking`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_attacking(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_ATTACKING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_attacking` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_attacking` to handle errors.
     #[track_caller]
     pub fn set_is_attacking(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_attacking(value), "CCSBot::m_isAttacking");
     }
 
+    /// Writes `is_attacking` with network notification, returning access errors to the caller.
     pub fn try_set_is_attacking(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_ATTACKING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_isOpeningDoor`.
+    /// Accesses engine field `CCSBot::m_isOpeningDoor` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_opening_door` to handle errors.
     #[track_caller]
     pub fn is_opening_door(&self) -> bool {
         crate::schema::expect_access(self.try_is_opening_door(), "CCSBot::m_isOpeningDoor")
     }
 
+    /// Reads `is_opening_door`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_opening_door(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_OPENING_DOOR;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_opening_door` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_opening_door` to handle errors.
     #[track_caller]
     pub fn set_is_opening_door(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_opening_door(value), "CCSBot::m_isOpeningDoor");
     }
 
+    /// Writes `is_opening_door` with network notification, returning access errors to the caller.
     pub fn try_set_is_opening_door(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_OPENING_DOOR;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_taskEntity`.
+    /// Accesses engine field `CCSBot::m_taskEntity` (`CHandle< CBaseEntity >`).
     pub fn task_entity(&self) -> super::CBaseEntity {
         let field = &fields::TASK_ENTITY;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `task_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_task_entity` to handle errors.
     #[track_caller]
     pub fn set_task_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_task_entity(value), "CCSBot::m_taskEntity");
     }
 
+    /// Writes `task_entity` with network notification, returning access errors to the caller.
     pub fn try_set_task_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::TASK_ENTITY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_goalPosition`.
+    /// Accesses engine field `CCSBot::m_goalPosition` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_goal_position` to handle errors.
     #[track_caller]
     pub fn goal_position(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_goal_position(), "CCSBot::m_goalPosition")
     }
 
+    /// Reads `goal_position`, returning an error for an invalid object or incompatible schema.
     pub fn try_goal_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::GOAL_POSITION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `goal_position` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_goal_position` to handle errors.
     #[track_caller]
     pub fn set_goal_position(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_goal_position(value), "CCSBot::m_goalPosition");
     }
 
+    /// Writes `goal_position` with network notification, returning access errors to the caller.
     pub fn try_set_goal_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::GOAL_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_goalEntity`.
+    /// Accesses engine field `CCSBot::m_goalEntity` (`CHandle< CBaseEntity >`).
     pub fn goal_entity(&self) -> super::CBaseEntity {
         let field = &fields::GOAL_ENTITY;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `goal_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_goal_entity` to handle errors.
     #[track_caller]
     pub fn set_goal_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_goal_entity(value), "CCSBot::m_goalEntity");
     }
 
+    /// Writes `goal_entity` with network notification, returning access errors to the caller.
     pub fn try_set_goal_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::GOAL_ENTITY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_avoid`.
+    /// Accesses engine field `CCSBot::m_avoid` (`CHandle< CBaseEntity >`).
     pub fn avoid(&self) -> super::CBaseEntity {
         let field = &fields::AVOID;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `avoid` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_avoid` to handle errors.
     #[track_caller]
     pub fn set_avoid(&self, value: i32) {
         crate::schema::expect_access(self.try_set_avoid(value), "CCSBot::m_avoid");
     }
 
+    /// Writes `avoid` with network notification, returning access errors to the caller.
     pub fn try_set_avoid(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::AVOID;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_avoidTimestamp`.
+    /// Accesses engine field `CCSBot::m_avoidTimestamp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_avoid_timestamp` to handle errors.
     #[track_caller]
     pub fn avoid_timestamp(&self) -> f32 {
         crate::schema::expect_access(self.try_avoid_timestamp(), "CCSBot::m_avoidTimestamp")
     }
 
+    /// Reads `avoid_timestamp`, returning an error for an invalid object or incompatible schema.
     pub fn try_avoid_timestamp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::AVOID_TIMESTAMP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `avoid_timestamp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_avoid_timestamp` to handle errors.
     #[track_caller]
     pub fn set_avoid_timestamp(&self, value: f32) {
         crate::schema::expect_access(self.try_set_avoid_timestamp(value), "CCSBot::m_avoidTimestamp");
     }
 
+    /// Writes `avoid_timestamp` with network notification, returning access errors to the caller.
     pub fn try_set_avoid_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::AVOID_TIMESTAMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_isStopping`.
+    /// Accesses engine field `CCSBot::m_isStopping` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_stopping` to handle errors.
     #[track_caller]
     pub fn is_stopping(&self) -> bool {
         crate::schema::expect_access(self.try_is_stopping(), "CCSBot::m_isStopping")
     }
 
+    /// Reads `is_stopping`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_stopping(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_STOPPING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_stopping` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_stopping` to handle errors.
     #[track_caller]
     pub fn set_is_stopping(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_stopping(value), "CCSBot::m_isStopping");
     }
 
+    /// Writes `is_stopping` with network notification, returning access errors to the caller.
     pub fn try_set_is_stopping(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_STOPPING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_hasVisitedEnemySpawn`.
+    /// Accesses engine field `CCSBot::m_hasVisitedEnemySpawn` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_has_visited_enemy_spawn` to handle errors.
     #[track_caller]
     pub fn has_visited_enemy_spawn(&self) -> bool {
         crate::schema::expect_access(self.try_has_visited_enemy_spawn(), "CCSBot::m_hasVisitedEnemySpawn")
     }
 
+    /// Reads `has_visited_enemy_spawn`, returning an error for an invalid object or incompatible schema.
     pub fn try_has_visited_enemy_spawn(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::HAS_VISITED_ENEMY_SPAWN;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `has_visited_enemy_spawn` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_has_visited_enemy_spawn` to handle errors.
     #[track_caller]
     pub fn set_has_visited_enemy_spawn(&self, value: bool) {
         crate::schema::expect_access(self.try_set_has_visited_enemy_spawn(value), "CCSBot::m_hasVisitedEnemySpawn");
     }
 
+    /// Writes `has_visited_enemy_spawn` with network notification, returning access errors to the caller.
     pub fn try_set_has_visited_enemy_spawn(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::HAS_VISITED_ENEMY_SPAWN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_stillTimer`.
+    /// Accesses engine field `CCSBot::m_stillTimer` (`IntervalTimer`).
     pub fn still_timer(&self) -> super::IntervalTimer {
         let field = &fields::STILL_TIMER;
         super::IntervalTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_bEyeAnglesUnderPathFinderControl`.
+    /// Accesses engine field `CCSBot::m_bEyeAnglesUnderPathFinderControl` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_eye_angles_under_path_finder_control` to handle errors.
     #[track_caller]
     pub fn eye_angles_under_path_finder_control(&self) -> bool {
         crate::schema::expect_access(self.try_eye_angles_under_path_finder_control(), "CCSBot::m_bEyeAnglesUnderPathFinderControl")
     }
 
+    /// Reads `eye_angles_under_path_finder_control`, returning an error for an invalid object or incompatible schema.
     pub fn try_eye_angles_under_path_finder_control(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_EYE_ANGLES_UNDER_PATH_FINDER_CONTROL;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `eye_angles_under_path_finder_control` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_eye_angles_under_path_finder_control` to handle errors.
     #[track_caller]
     pub fn set_eye_angles_under_path_finder_control(&self, value: bool) {
         crate::schema::expect_access(self.try_set_eye_angles_under_path_finder_control(value), "CCSBot::m_bEyeAnglesUnderPathFinderControl");
     }
 
+    /// Writes `eye_angles_under_path_finder_control` with network notification, returning access errors to the caller.
     pub fn try_set_eye_angles_under_path_finder_control(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_EYE_ANGLES_UNDER_PATH_FINDER_CONTROL;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_pathIndex`.
+    /// Accesses engine field `CCSBot::m_pathIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_path_index` to handle errors.
     #[track_caller]
     pub fn path_index(&self) -> i32 {
         crate::schema::expect_access(self.try_path_index(), "CCSBot::m_pathIndex")
     }
 
+    /// Reads `path_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_path_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::PATH_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `path_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_path_index` to handle errors.
     #[track_caller]
     pub fn set_path_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_path_index(value), "CCSBot::m_pathIndex");
     }
 
+    /// Writes `path_index` with network notification, returning access errors to the caller.
     pub fn try_set_path_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PATH_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_areaEnteredTimestamp`.
+    /// Accesses engine field `CCSBot::m_areaEnteredTimestamp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_area_entered_timestamp` to handle errors.
     #[track_caller]
     pub fn area_entered_timestamp(&self) -> f32 {
         crate::schema::expect_access(self.try_area_entered_timestamp(), "CCSBot::m_areaEnteredTimestamp")
     }
 
+    /// Reads `area_entered_timestamp`, returning an error for an invalid object or incompatible schema.
     pub fn try_area_entered_timestamp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::AREA_ENTERED_TIMESTAMP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `area_entered_timestamp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_area_entered_timestamp` to handle errors.
     #[track_caller]
     pub fn set_area_entered_timestamp(&self, value: f32) {
         crate::schema::expect_access(self.try_set_area_entered_timestamp(value), "CCSBot::m_areaEnteredTimestamp");
     }
 
+    /// Writes `area_entered_timestamp` with network notification, returning access errors to the caller.
     pub fn try_set_area_entered_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::AREA_ENTERED_TIMESTAMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_repathTimer`.
+    /// Accesses engine field `CCSBot::m_repathTimer` (`CountdownTimer`).
     pub fn repath_timer(&self) -> super::CountdownTimer {
         let field = &fields::REPATH_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_avoidFriendTimer`.
+    /// Accesses engine field `CCSBot::m_avoidFriendTimer` (`CountdownTimer`).
     pub fn avoid_friend_timer(&self) -> super::CountdownTimer {
         let field = &fields::AVOID_FRIEND_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_isFriendInTheWay`.
+    /// Accesses engine field `CCSBot::m_isFriendInTheWay` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_friend_in_the_way` to handle errors.
     #[track_caller]
     pub fn is_friend_in_the_way(&self) -> bool {
         crate::schema::expect_access(self.try_is_friend_in_the_way(), "CCSBot::m_isFriendInTheWay")
     }
 
+    /// Reads `is_friend_in_the_way`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_friend_in_the_way(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_FRIEND_IN_THE_WAY;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_friend_in_the_way` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_friend_in_the_way` to handle errors.
     #[track_caller]
     pub fn set_is_friend_in_the_way(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_friend_in_the_way(value), "CCSBot::m_isFriendInTheWay");
     }
 
+    /// Writes `is_friend_in_the_way` with network notification, returning access errors to the caller.
     pub fn try_set_is_friend_in_the_way(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_FRIEND_IN_THE_WAY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_politeTimer`.
+    /// Accesses engine field `CCSBot::m_politeTimer` (`CountdownTimer`).
     pub fn polite_timer(&self) -> super::CountdownTimer {
         let field = &fields::POLITE_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_isWaitingBehindFriend`.
+    /// Accesses engine field `CCSBot::m_isWaitingBehindFriend` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_waiting_behind_friend` to handle errors.
     #[track_caller]
     pub fn is_waiting_behind_friend(&self) -> bool {
         crate::schema::expect_access(self.try_is_waiting_behind_friend(), "CCSBot::m_isWaitingBehindFriend")
     }
 
+    /// Reads `is_waiting_behind_friend`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_waiting_behind_friend(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_WAITING_BEHIND_FRIEND;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_waiting_behind_friend` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_waiting_behind_friend` to handle errors.
     #[track_caller]
     pub fn set_is_waiting_behind_friend(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_waiting_behind_friend(value), "CCSBot::m_isWaitingBehindFriend");
     }
 
+    /// Writes `is_waiting_behind_friend` with network notification, returning access errors to the caller.
     pub fn try_set_is_waiting_behind_friend(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_WAITING_BEHIND_FRIEND;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_pathLadderEnd`.
+    /// Accesses engine field `CCSBot::m_pathLadderEnd` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_path_ladder_end` to handle errors.
     #[track_caller]
     pub fn path_ladder_end(&self) -> f32 {
         crate::schema::expect_access(self.try_path_ladder_end(), "CCSBot::m_pathLadderEnd")
     }
 
+    /// Reads `path_ladder_end`, returning an error for an invalid object or incompatible schema.
     pub fn try_path_ladder_end(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::PATH_LADDER_END;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `path_ladder_end` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_path_ladder_end` to handle errors.
     #[track_caller]
     pub fn set_path_ladder_end(&self, value: f32) {
         crate::schema::expect_access(self.try_set_path_ladder_end(value), "CCSBot::m_pathLadderEnd");
     }
 
+    /// Writes `path_ladder_end` with network notification, returning access errors to the caller.
     pub fn try_set_path_ladder_end(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::PATH_LADDER_END;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_mustRunTimer`.
+    /// Accesses engine field `CCSBot::m_mustRunTimer` (`CountdownTimer`).
     pub fn must_run_timer(&self) -> super::CountdownTimer {
         let field = &fields::MUST_RUN_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_waitTimer`.
+    /// Accesses engine field `CCSBot::m_waitTimer` (`CountdownTimer`).
     pub fn wait_timer(&self) -> super::CountdownTimer {
         let field = &fields::WAIT_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_updateTravelDistanceTimer`.
+    /// Accesses engine field `CCSBot::m_updateTravelDistanceTimer` (`CountdownTimer`).
     pub fn update_travel_distance_timer(&self) -> super::CountdownTimer {
         let field = &fields::UPDATE_TRAVEL_DISTANCE_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_playerTravelDistance`.
+    /// Accesses engine field `CCSBot::m_playerTravelDistance` (`float32[64]`).
     pub fn player_travel_distance(&self) -> crate::schema::SchemaArray<f32> {
         let field = &fields::PLAYER_TRAVEL_DISTANCE;
         <crate::schema::SchemaArray<f32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_travelDistancePhase`.
+    /// Accesses engine field `CCSBot::m_travelDistancePhase` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_travel_distance_phase` to handle errors.
     #[track_caller]
     pub fn travel_distance_phase(&self) -> u8 {
         crate::schema::expect_access(self.try_travel_distance_phase(), "CCSBot::m_travelDistancePhase")
     }
 
+    /// Reads `travel_distance_phase`, returning an error for an invalid object or incompatible schema.
     pub fn try_travel_distance_phase(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::TRAVEL_DISTANCE_PHASE;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `travel_distance_phase` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_travel_distance_phase` to handle errors.
     #[track_caller]
     pub fn set_travel_distance_phase(&self, value: u8) {
         crate::schema::expect_access(self.try_set_travel_distance_phase(value), "CCSBot::m_travelDistancePhase");
     }
 
+    /// Writes `travel_distance_phase` with network notification, returning access errors to the caller.
     pub fn try_set_travel_distance_phase(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::TRAVEL_DISTANCE_PHASE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_hostageEscortCount`.
+    /// Accesses engine field `CCSBot::m_hostageEscortCount` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hostage_escort_count` to handle errors.
     #[track_caller]
     pub fn hostage_escort_count(&self) -> u8 {
         crate::schema::expect_access(self.try_hostage_escort_count(), "CCSBot::m_hostageEscortCount")
     }
 
+    /// Reads `hostage_escort_count`, returning an error for an invalid object or incompatible schema.
     pub fn try_hostage_escort_count(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::HOSTAGE_ESCORT_COUNT;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `hostage_escort_count` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hostage_escort_count` to handle errors.
     #[track_caller]
     pub fn set_hostage_escort_count(&self, value: u8) {
         crate::schema::expect_access(self.try_set_hostage_escort_count(value), "CCSBot::m_hostageEscortCount");
     }
 
+    /// Writes `hostage_escort_count` with network notification, returning access errors to the caller.
     pub fn try_set_hostage_escort_count(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::HOSTAGE_ESCORT_COUNT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_hostageEscortCountTimestamp`.
+    /// Accesses engine field `CCSBot::m_hostageEscortCountTimestamp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hostage_escort_count_timestamp` to handle errors.
     #[track_caller]
     pub fn hostage_escort_count_timestamp(&self) -> f32 {
         crate::schema::expect_access(self.try_hostage_escort_count_timestamp(), "CCSBot::m_hostageEscortCountTimestamp")
     }
 
+    /// Reads `hostage_escort_count_timestamp`, returning an error for an invalid object or incompatible schema.
     pub fn try_hostage_escort_count_timestamp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::HOSTAGE_ESCORT_COUNT_TIMESTAMP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `hostage_escort_count_timestamp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hostage_escort_count_timestamp` to handle errors.
     #[track_caller]
     pub fn set_hostage_escort_count_timestamp(&self, value: f32) {
         crate::schema::expect_access(self.try_set_hostage_escort_count_timestamp(value), "CCSBot::m_hostageEscortCountTimestamp");
     }
 
+    /// Writes `hostage_escort_count_timestamp` with network notification, returning access errors to the caller.
     pub fn try_set_hostage_escort_count_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::HOSTAGE_ESCORT_COUNT_TIMESTAMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_desiredTeam`.
+    /// Accesses engine field `CCSBot::m_desiredTeam` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_desired_team` to handle errors.
     #[track_caller]
     pub fn desired_team(&self) -> i32 {
         crate::schema::expect_access(self.try_desired_team(), "CCSBot::m_desiredTeam")
     }
 
+    /// Reads `desired_team`, returning an error for an invalid object or incompatible schema.
     pub fn try_desired_team(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::DESIRED_TEAM;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `desired_team` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_desired_team` to handle errors.
     #[track_caller]
     pub fn set_desired_team(&self, value: i32) {
         crate::schema::expect_access(self.try_set_desired_team(value), "CCSBot::m_desiredTeam");
     }
 
+    /// Writes `desired_team` with network notification, returning access errors to the caller.
     pub fn try_set_desired_team(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::DESIRED_TEAM;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_hasJoined`.
+    /// Accesses engine field `CCSBot::m_hasJoined` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_has_joined` to handle errors.
     #[track_caller]
     pub fn has_joined(&self) -> bool {
         crate::schema::expect_access(self.try_has_joined(), "CCSBot::m_hasJoined")
     }
 
+    /// Reads `has_joined`, returning an error for an invalid object or incompatible schema.
     pub fn try_has_joined(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::HAS_JOINED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `has_joined` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_has_joined` to handle errors.
     #[track_caller]
     pub fn set_has_joined(&self, value: bool) {
         crate::schema::expect_access(self.try_set_has_joined(value), "CCSBot::m_hasJoined");
     }
 
+    /// Writes `has_joined` with network notification, returning access errors to the caller.
     pub fn try_set_has_joined(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::HAS_JOINED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_isWaitingForHostage`.
+    /// Accesses engine field `CCSBot::m_isWaitingForHostage` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_waiting_for_hostage` to handle errors.
     #[track_caller]
     pub fn is_waiting_for_hostage(&self) -> bool {
         crate::schema::expect_access(self.try_is_waiting_for_hostage(), "CCSBot::m_isWaitingForHostage")
     }
 
+    /// Reads `is_waiting_for_hostage`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_waiting_for_hostage(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_WAITING_FOR_HOSTAGE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_waiting_for_hostage` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_waiting_for_hostage` to handle errors.
     #[track_caller]
     pub fn set_is_waiting_for_hostage(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_waiting_for_hostage(value), "CCSBot::m_isWaitingForHostage");
     }
 
+    /// Writes `is_waiting_for_hostage` with network notification, returning access errors to the caller.
     pub fn try_set_is_waiting_for_hostage(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_WAITING_FOR_HOSTAGE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_inhibitWaitingForHostageTimer`.
+    /// Accesses engine field `CCSBot::m_inhibitWaitingForHostageTimer` (`CountdownTimer`).
     pub fn inhibit_waiting_for_hostage_timer(&self) -> super::CountdownTimer {
         let field = &fields::INHIBIT_WAITING_FOR_HOSTAGE_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_waitForHostageTimer`.
+    /// Accesses engine field `CCSBot::m_waitForHostageTimer` (`CountdownTimer`).
     pub fn wait_for_hostage_timer(&self) -> super::CountdownTimer {
         let field = &fields::WAIT_FOR_HOSTAGE_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_noisePosition`.
+    /// Accesses engine field `CCSBot::m_noisePosition` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_noise_position` to handle errors.
     #[track_caller]
     pub fn noise_position(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_noise_position(), "CCSBot::m_noisePosition")
     }
 
+    /// Reads `noise_position`, returning an error for an invalid object or incompatible schema.
     pub fn try_noise_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::NOISE_POSITION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `noise_position` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_noise_position` to handle errors.
     #[track_caller]
     pub fn set_noise_position(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_noise_position(value), "CCSBot::m_noisePosition");
     }
 
+    /// Writes `noise_position` with network notification, returning access errors to the caller.
     pub fn try_set_noise_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::NOISE_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_noiseTravelDistance`.
+    /// Accesses engine field `CCSBot::m_noiseTravelDistance` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_noise_travel_distance` to handle errors.
     #[track_caller]
     pub fn noise_travel_distance(&self) -> f32 {
         crate::schema::expect_access(self.try_noise_travel_distance(), "CCSBot::m_noiseTravelDistance")
     }
 
+    /// Reads `noise_travel_distance`, returning an error for an invalid object or incompatible schema.
     pub fn try_noise_travel_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::NOISE_TRAVEL_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `noise_travel_distance` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_noise_travel_distance` to handle errors.
     #[track_caller]
     pub fn set_noise_travel_distance(&self, value: f32) {
         crate::schema::expect_access(self.try_set_noise_travel_distance(value), "CCSBot::m_noiseTravelDistance");
     }
 
+    /// Writes `noise_travel_distance` with network notification, returning access errors to the caller.
     pub fn try_set_noise_travel_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::NOISE_TRAVEL_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_noiseTimestamp`.
+    /// Accesses engine field `CCSBot::m_noiseTimestamp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_noise_timestamp` to handle errors.
     #[track_caller]
     pub fn noise_timestamp(&self) -> f32 {
         crate::schema::expect_access(self.try_noise_timestamp(), "CCSBot::m_noiseTimestamp")
     }
 
+    /// Reads `noise_timestamp`, returning an error for an invalid object or incompatible schema.
     pub fn try_noise_timestamp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::NOISE_TIMESTAMP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `noise_timestamp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_noise_timestamp` to handle errors.
     #[track_caller]
     pub fn set_noise_timestamp(&self, value: f32) {
         crate::schema::expect_access(self.try_set_noise_timestamp(value), "CCSBot::m_noiseTimestamp");
     }
 
+    /// Writes `noise_timestamp` with network notification, returning access errors to the caller.
     pub fn try_set_noise_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::NOISE_TIMESTAMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_noiseSource`.
+    /// Accesses engine field `CCSBot::m_noiseSource` (`CCSPlayerPawn*`).
     pub fn noise_source(&self) -> super::CCSPlayerPawn {
         let field = &fields::NOISE_SOURCE;
         super::CCSPlayerPawn::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_noiseBendTimer`.
+    /// Accesses engine field `CCSBot::m_noiseBendTimer` (`CountdownTimer`).
     pub fn noise_bend_timer(&self) -> super::CountdownTimer {
         let field = &fields::NOISE_BEND_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_bentNoisePosition`.
+    /// Accesses engine field `CCSBot::m_bentNoisePosition` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bent_noise_position` to handle errors.
     #[track_caller]
     pub fn bent_noise_position(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_bent_noise_position(), "CCSBot::m_bentNoisePosition")
     }
 
+    /// Reads `bent_noise_position`, returning an error for an invalid object or incompatible schema.
     pub fn try_bent_noise_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::BENT_NOISE_POSITION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `bent_noise_position` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bent_noise_position` to handle errors.
     #[track_caller]
     pub fn set_bent_noise_position(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_bent_noise_position(value), "CCSBot::m_bentNoisePosition");
     }
 
+    /// Writes `bent_noise_position` with network notification, returning access errors to the caller.
     pub fn try_set_bent_noise_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::BENT_NOISE_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_bendNoisePositionValid`.
+    /// Accesses engine field `CCSBot::m_bendNoisePositionValid` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bend_noise_position_valid` to handle errors.
     #[track_caller]
     pub fn bend_noise_position_valid(&self) -> bool {
         crate::schema::expect_access(self.try_bend_noise_position_valid(), "CCSBot::m_bendNoisePositionValid")
     }
 
+    /// Reads `bend_noise_position_valid`, returning an error for an invalid object or incompatible schema.
     pub fn try_bend_noise_position_valid(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::BEND_NOISE_POSITION_VALID;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `bend_noise_position_valid` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bend_noise_position_valid` to handle errors.
     #[track_caller]
     pub fn set_bend_noise_position_valid(&self, value: bool) {
         crate::schema::expect_access(self.try_set_bend_noise_position_valid(value), "CCSBot::m_bendNoisePositionValid");
     }
 
+    /// Writes `bend_noise_position_valid` with network notification, returning access errors to the caller.
     pub fn try_set_bend_noise_position_valid(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::BEND_NOISE_POSITION_VALID;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_lookAroundStateTimestamp`.
+    /// Accesses engine field `CCSBot::m_lookAroundStateTimestamp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_look_around_state_timestamp` to handle errors.
     #[track_caller]
     pub fn look_around_state_timestamp(&self) -> f32 {
         crate::schema::expect_access(self.try_look_around_state_timestamp(), "CCSBot::m_lookAroundStateTimestamp")
     }
 
+    /// Reads `look_around_state_timestamp`, returning an error for an invalid object or incompatible schema.
     pub fn try_look_around_state_timestamp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LOOK_AROUND_STATE_TIMESTAMP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `look_around_state_timestamp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_look_around_state_timestamp` to handle errors.
     #[track_caller]
     pub fn set_look_around_state_timestamp(&self, value: f32) {
         crate::schema::expect_access(self.try_set_look_around_state_timestamp(value), "CCSBot::m_lookAroundStateTimestamp");
     }
 
+    /// Writes `look_around_state_timestamp` with network notification, returning access errors to the caller.
     pub fn try_set_look_around_state_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LOOK_AROUND_STATE_TIMESTAMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_lookAheadAngle`.
+    /// Accesses engine field `CCSBot::m_lookAheadAngle` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_look_ahead_angle` to handle errors.
     #[track_caller]
     pub fn look_ahead_angle(&self) -> f32 {
         crate::schema::expect_access(self.try_look_ahead_angle(), "CCSBot::m_lookAheadAngle")
     }
 
+    /// Reads `look_ahead_angle`, returning an error for an invalid object or incompatible schema.
     pub fn try_look_ahead_angle(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LOOK_AHEAD_ANGLE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `look_ahead_angle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_look_ahead_angle` to handle errors.
     #[track_caller]
     pub fn set_look_ahead_angle(&self, value: f32) {
         crate::schema::expect_access(self.try_set_look_ahead_angle(value), "CCSBot::m_lookAheadAngle");
     }
 
+    /// Writes `look_ahead_angle` with network notification, returning access errors to the caller.
     pub fn try_set_look_ahead_angle(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LOOK_AHEAD_ANGLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_lookUpAngle`.
+    /// Accesses engine field `CCSBot::m_lookUpAngle` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_look_up_angle` to handle errors.
     #[track_caller]
     pub fn look_up_angle(&self) -> f32 {
         crate::schema::expect_access(self.try_look_up_angle(), "CCSBot::m_lookUpAngle")
     }
 
+    /// Reads `look_up_angle`, returning an error for an invalid object or incompatible schema.
     pub fn try_look_up_angle(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LOOK_UP_ANGLE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `look_up_angle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_look_up_angle` to handle errors.
     #[track_caller]
     pub fn set_look_up_angle(&self, value: f32) {
         crate::schema::expect_access(self.try_set_look_up_angle(value), "CCSBot::m_lookUpAngle");
     }
 
+    /// Writes `look_up_angle` with network notification, returning access errors to the caller.
     pub fn try_set_look_up_angle(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LOOK_UP_ANGLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_forwardAngle`.
+    /// Accesses engine field `CCSBot::m_forwardAngle` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_forward_angle` to handle errors.
     #[track_caller]
     pub fn forward_angle(&self) -> f32 {
         crate::schema::expect_access(self.try_forward_angle(), "CCSBot::m_forwardAngle")
     }
 
+    /// Reads `forward_angle`, returning an error for an invalid object or incompatible schema.
     pub fn try_forward_angle(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FORWARD_ANGLE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `forward_angle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_forward_angle` to handle errors.
     #[track_caller]
     pub fn set_forward_angle(&self, value: f32) {
         crate::schema::expect_access(self.try_set_forward_angle(value), "CCSBot::m_forwardAngle");
     }
 
+    /// Writes `forward_angle` with network notification, returning access errors to the caller.
     pub fn try_set_forward_angle(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FORWARD_ANGLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_inhibitLookAroundTimestamp`.
+    /// Accesses engine field `CCSBot::m_inhibitLookAroundTimestamp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_inhibit_look_around_timestamp` to handle errors.
     #[track_caller]
     pub fn inhibit_look_around_timestamp(&self) -> f32 {
         crate::schema::expect_access(self.try_inhibit_look_around_timestamp(), "CCSBot::m_inhibitLookAroundTimestamp")
     }
 
+    /// Reads `inhibit_look_around_timestamp`, returning an error for an invalid object or incompatible schema.
     pub fn try_inhibit_look_around_timestamp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::INHIBIT_LOOK_AROUND_TIMESTAMP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `inhibit_look_around_timestamp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_inhibit_look_around_timestamp` to handle errors.
     #[track_caller]
     pub fn set_inhibit_look_around_timestamp(&self, value: f32) {
         crate::schema::expect_access(self.try_set_inhibit_look_around_timestamp(value), "CCSBot::m_inhibitLookAroundTimestamp");
     }
 
+    /// Writes `inhibit_look_around_timestamp` with network notification, returning access errors to the caller.
     pub fn try_set_inhibit_look_around_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::INHIBIT_LOOK_AROUND_TIMESTAMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_lookAtSpot`.
+    /// Accesses engine field `CCSBot::m_lookAtSpot` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_look_at_spot` to handle errors.
     #[track_caller]
     pub fn look_at_spot(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_look_at_spot(), "CCSBot::m_lookAtSpot")
     }
 
+    /// Reads `look_at_spot`, returning an error for an invalid object or incompatible schema.
     pub fn try_look_at_spot(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::LOOK_AT_SPOT;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `look_at_spot` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_look_at_spot` to handle errors.
     #[track_caller]
     pub fn set_look_at_spot(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_look_at_spot(value), "CCSBot::m_lookAtSpot");
     }
 
+    /// Writes `look_at_spot` with network notification, returning access errors to the caller.
     pub fn try_set_look_at_spot(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::LOOK_AT_SPOT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_lookAtSpotDuration`.
+    /// Accesses engine field `CCSBot::m_lookAtSpotDuration` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_look_at_spot_duration` to handle errors.
     #[track_caller]
     pub fn look_at_spot_duration(&self) -> f32 {
         crate::schema::expect_access(self.try_look_at_spot_duration(), "CCSBot::m_lookAtSpotDuration")
     }
 
+    /// Reads `look_at_spot_duration`, returning an error for an invalid object or incompatible schema.
     pub fn try_look_at_spot_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LOOK_AT_SPOT_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `look_at_spot_duration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_look_at_spot_duration` to handle errors.
     #[track_caller]
     pub fn set_look_at_spot_duration(&self, value: f32) {
         crate::schema::expect_access(self.try_set_look_at_spot_duration(value), "CCSBot::m_lookAtSpotDuration");
     }
 
+    /// Writes `look_at_spot_duration` with network notification, returning access errors to the caller.
     pub fn try_set_look_at_spot_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LOOK_AT_SPOT_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_lookAtSpotTimestamp`.
+    /// Accesses engine field `CCSBot::m_lookAtSpotTimestamp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_look_at_spot_timestamp` to handle errors.
     #[track_caller]
     pub fn look_at_spot_timestamp(&self) -> f32 {
         crate::schema::expect_access(self.try_look_at_spot_timestamp(), "CCSBot::m_lookAtSpotTimestamp")
     }
 
+    /// Reads `look_at_spot_timestamp`, returning an error for an invalid object or incompatible schema.
     pub fn try_look_at_spot_timestamp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LOOK_AT_SPOT_TIMESTAMP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `look_at_spot_timestamp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_look_at_spot_timestamp` to handle errors.
     #[track_caller]
     pub fn set_look_at_spot_timestamp(&self, value: f32) {
         crate::schema::expect_access(self.try_set_look_at_spot_timestamp(value), "CCSBot::m_lookAtSpotTimestamp");
     }
 
+    /// Writes `look_at_spot_timestamp` with network notification, returning access errors to the caller.
     pub fn try_set_look_at_spot_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LOOK_AT_SPOT_TIMESTAMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_lookAtSpotAngleTolerance`.
+    /// Accesses engine field `CCSBot::m_lookAtSpotAngleTolerance` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_look_at_spot_angle_tolerance` to handle errors.
     #[track_caller]
     pub fn look_at_spot_angle_tolerance(&self) -> f32 {
         crate::schema::expect_access(self.try_look_at_spot_angle_tolerance(), "CCSBot::m_lookAtSpotAngleTolerance")
     }
 
+    /// Reads `look_at_spot_angle_tolerance`, returning an error for an invalid object or incompatible schema.
     pub fn try_look_at_spot_angle_tolerance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LOOK_AT_SPOT_ANGLE_TOLERANCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `look_at_spot_angle_tolerance` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_look_at_spot_angle_tolerance` to handle errors.
     #[track_caller]
     pub fn set_look_at_spot_angle_tolerance(&self, value: f32) {
         crate::schema::expect_access(self.try_set_look_at_spot_angle_tolerance(value), "CCSBot::m_lookAtSpotAngleTolerance");
     }
 
+    /// Writes `look_at_spot_angle_tolerance` with network notification, returning access errors to the caller.
     pub fn try_set_look_at_spot_angle_tolerance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LOOK_AT_SPOT_ANGLE_TOLERANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_lookAtSpotClearIfClose`.
+    /// Accesses engine field `CCSBot::m_lookAtSpotClearIfClose` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_look_at_spot_clear_if_close` to handle errors.
     #[track_caller]
     pub fn look_at_spot_clear_if_close(&self) -> bool {
         crate::schema::expect_access(self.try_look_at_spot_clear_if_close(), "CCSBot::m_lookAtSpotClearIfClose")
     }
 
+    /// Reads `look_at_spot_clear_if_close`, returning an error for an invalid object or incompatible schema.
     pub fn try_look_at_spot_clear_if_close(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::LOOK_AT_SPOT_CLEAR_IF_CLOSE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `look_at_spot_clear_if_close` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_look_at_spot_clear_if_close` to handle errors.
     #[track_caller]
     pub fn set_look_at_spot_clear_if_close(&self, value: bool) {
         crate::schema::expect_access(self.try_set_look_at_spot_clear_if_close(value), "CCSBot::m_lookAtSpotClearIfClose");
     }
 
+    /// Writes `look_at_spot_clear_if_close` with network notification, returning access errors to the caller.
     pub fn try_set_look_at_spot_clear_if_close(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::LOOK_AT_SPOT_CLEAR_IF_CLOSE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_lookAtSpotAttack`.
+    /// Accesses engine field `CCSBot::m_lookAtSpotAttack` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_look_at_spot_attack` to handle errors.
     #[track_caller]
     pub fn look_at_spot_attack(&self) -> bool {
         crate::schema::expect_access(self.try_look_at_spot_attack(), "CCSBot::m_lookAtSpotAttack")
     }
 
+    /// Reads `look_at_spot_attack`, returning an error for an invalid object or incompatible schema.
     pub fn try_look_at_spot_attack(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::LOOK_AT_SPOT_ATTACK;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `look_at_spot_attack` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_look_at_spot_attack` to handle errors.
     #[track_caller]
     pub fn set_look_at_spot_attack(&self, value: bool) {
         crate::schema::expect_access(self.try_set_look_at_spot_attack(value), "CCSBot::m_lookAtSpotAttack");
     }
 
+    /// Writes `look_at_spot_attack` with network notification, returning access errors to the caller.
     pub fn try_set_look_at_spot_attack(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::LOOK_AT_SPOT_ATTACK;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_lookAtDesc`.
+    /// Accesses engine field `CCSBot::m_lookAtDesc` (`char*`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_look_at_desc` to handle errors.
     #[track_caller]
     pub fn look_at_desc(&self) -> String {
         crate::schema::expect_access(self.try_look_at_desc(), "CCSBot::m_lookAtDesc")
     }
 
+    /// Reads `look_at_desc`, returning an error for an invalid object or incompatible schema.
     pub fn try_look_at_desc(&self) -> Result<String, crate::ApiError> {
         let field = &fields::LOOK_AT_DESC;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    /// `CCSBot::m_peripheralTimestamp`.
+    /// Accesses engine field `CCSBot::m_peripheralTimestamp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_peripheral_timestamp` to handle errors.
     #[track_caller]
     pub fn peripheral_timestamp(&self) -> f32 {
         crate::schema::expect_access(self.try_peripheral_timestamp(), "CCSBot::m_peripheralTimestamp")
     }
 
+    /// Reads `peripheral_timestamp`, returning an error for an invalid object or incompatible schema.
     pub fn try_peripheral_timestamp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::PERIPHERAL_TIMESTAMP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `peripheral_timestamp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_peripheral_timestamp` to handle errors.
     #[track_caller]
     pub fn set_peripheral_timestamp(&self, value: f32) {
         crate::schema::expect_access(self.try_set_peripheral_timestamp(value), "CCSBot::m_peripheralTimestamp");
     }
 
+    /// Writes `peripheral_timestamp` with network notification, returning access errors to the caller.
     pub fn try_set_peripheral_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::PERIPHERAL_TIMESTAMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_approachPointCount`.
+    /// Accesses engine field `CCSBot::m_approachPointCount` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_approach_point_count` to handle errors.
     #[track_caller]
     pub fn approach_point_count(&self) -> u8 {
         crate::schema::expect_access(self.try_approach_point_count(), "CCSBot::m_approachPointCount")
     }
 
+    /// Reads `approach_point_count`, returning an error for an invalid object or incompatible schema.
     pub fn try_approach_point_count(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::APPROACH_POINT_COUNT;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `approach_point_count` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_approach_point_count` to handle errors.
     #[track_caller]
     pub fn set_approach_point_count(&self, value: u8) {
         crate::schema::expect_access(self.try_set_approach_point_count(value), "CCSBot::m_approachPointCount");
     }
 
+    /// Writes `approach_point_count` with network notification, returning access errors to the caller.
     pub fn try_set_approach_point_count(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::APPROACH_POINT_COUNT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_approachPointViewPosition`.
+    /// Accesses engine field `CCSBot::m_approachPointViewPosition` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_approach_point_view_position` to handle errors.
     #[track_caller]
     pub fn approach_point_view_position(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_approach_point_view_position(), "CCSBot::m_approachPointViewPosition")
     }
 
+    /// Reads `approach_point_view_position`, returning an error for an invalid object or incompatible schema.
     pub fn try_approach_point_view_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::APPROACH_POINT_VIEW_POSITION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `approach_point_view_position` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_approach_point_view_position` to handle errors.
     #[track_caller]
     pub fn set_approach_point_view_position(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_approach_point_view_position(value), "CCSBot::m_approachPointViewPosition");
     }
 
+    /// Writes `approach_point_view_position` with network notification, returning access errors to the caller.
     pub fn try_set_approach_point_view_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::APPROACH_POINT_VIEW_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_viewSteadyTimer`.
+    /// Accesses engine field `CCSBot::m_viewSteadyTimer` (`IntervalTimer`).
     pub fn view_steady_timer(&self) -> super::IntervalTimer {
         let field = &fields::VIEW_STEADY_TIMER;
         super::IntervalTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_tossGrenadeTimer`.
+    /// Accesses engine field `CCSBot::m_tossGrenadeTimer` (`CountdownTimer`).
     pub fn toss_grenade_timer(&self) -> super::CountdownTimer {
         let field = &fields::TOSS_GRENADE_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_isAvoidingGrenade`.
+    /// Accesses engine field `CCSBot::m_isAvoidingGrenade` (`CountdownTimer`).
     pub fn is_avoiding_grenade(&self) -> super::CountdownTimer {
         let field = &fields::IS_AVOIDING_GRENADE;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_spotCheckTimestamp`.
+    /// Accesses engine field `CCSBot::m_spotCheckTimestamp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spot_check_timestamp` to handle errors.
     #[track_caller]
     pub fn spot_check_timestamp(&self) -> f32 {
         crate::schema::expect_access(self.try_spot_check_timestamp(), "CCSBot::m_spotCheckTimestamp")
     }
 
+    /// Reads `spot_check_timestamp`, returning an error for an invalid object or incompatible schema.
     pub fn try_spot_check_timestamp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::SPOT_CHECK_TIMESTAMP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `spot_check_timestamp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spot_check_timestamp` to handle errors.
     #[track_caller]
     pub fn set_spot_check_timestamp(&self, value: f32) {
         crate::schema::expect_access(self.try_set_spot_check_timestamp(value), "CCSBot::m_spotCheckTimestamp");
     }
 
+    /// Writes `spot_check_timestamp` with network notification, returning access errors to the caller.
     pub fn try_set_spot_check_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::SPOT_CHECK_TIMESTAMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_checkedHidingSpotCount`.
+    /// Accesses engine field `CCSBot::m_checkedHidingSpotCount` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_checked_hiding_spot_count` to handle errors.
     #[track_caller]
     pub fn checked_hiding_spot_count(&self) -> i32 {
         crate::schema::expect_access(self.try_checked_hiding_spot_count(), "CCSBot::m_checkedHidingSpotCount")
     }
 
+    /// Reads `checked_hiding_spot_count`, returning an error for an invalid object or incompatible schema.
     pub fn try_checked_hiding_spot_count(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::CHECKED_HIDING_SPOT_COUNT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `checked_hiding_spot_count` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_checked_hiding_spot_count` to handle errors.
     #[track_caller]
     pub fn set_checked_hiding_spot_count(&self, value: i32) {
         crate::schema::expect_access(self.try_set_checked_hiding_spot_count(value), "CCSBot::m_checkedHidingSpotCount");
     }
 
+    /// Writes `checked_hiding_spot_count` with network notification, returning access errors to the caller.
     pub fn try_set_checked_hiding_spot_count(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::CHECKED_HIDING_SPOT_COUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_lookPitch`.
+    /// Accesses engine field `CCSBot::m_lookPitch` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_look_pitch` to handle errors.
     #[track_caller]
     pub fn look_pitch(&self) -> f32 {
         crate::schema::expect_access(self.try_look_pitch(), "CCSBot::m_lookPitch")
     }
 
+    /// Reads `look_pitch`, returning an error for an invalid object or incompatible schema.
     pub fn try_look_pitch(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LOOK_PITCH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `look_pitch` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_look_pitch` to handle errors.
     #[track_caller]
     pub fn set_look_pitch(&self, value: f32) {
         crate::schema::expect_access(self.try_set_look_pitch(value), "CCSBot::m_lookPitch");
     }
 
+    /// Writes `look_pitch` with network notification, returning access errors to the caller.
     pub fn try_set_look_pitch(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LOOK_PITCH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_lookPitchVel`.
+    /// Accesses engine field `CCSBot::m_lookPitchVel` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_look_pitch_vel` to handle errors.
     #[track_caller]
     pub fn look_pitch_vel(&self) -> f32 {
         crate::schema::expect_access(self.try_look_pitch_vel(), "CCSBot::m_lookPitchVel")
     }
 
+    /// Reads `look_pitch_vel`, returning an error for an invalid object or incompatible schema.
     pub fn try_look_pitch_vel(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LOOK_PITCH_VEL;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `look_pitch_vel` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_look_pitch_vel` to handle errors.
     #[track_caller]
     pub fn set_look_pitch_vel(&self, value: f32) {
         crate::schema::expect_access(self.try_set_look_pitch_vel(value), "CCSBot::m_lookPitchVel");
     }
 
+    /// Writes `look_pitch_vel` with network notification, returning access errors to the caller.
     pub fn try_set_look_pitch_vel(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LOOK_PITCH_VEL;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_lookYaw`.
+    /// Accesses engine field `CCSBot::m_lookYaw` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_look_yaw` to handle errors.
     #[track_caller]
     pub fn look_yaw(&self) -> f32 {
         crate::schema::expect_access(self.try_look_yaw(), "CCSBot::m_lookYaw")
     }
 
+    /// Reads `look_yaw`, returning an error for an invalid object or incompatible schema.
     pub fn try_look_yaw(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LOOK_YAW;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `look_yaw` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_look_yaw` to handle errors.
     #[track_caller]
     pub fn set_look_yaw(&self, value: f32) {
         crate::schema::expect_access(self.try_set_look_yaw(value), "CCSBot::m_lookYaw");
     }
 
+    /// Writes `look_yaw` with network notification, returning access errors to the caller.
     pub fn try_set_look_yaw(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LOOK_YAW;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_lookYawVel`.
+    /// Accesses engine field `CCSBot::m_lookYawVel` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_look_yaw_vel` to handle errors.
     #[track_caller]
     pub fn look_yaw_vel(&self) -> f32 {
         crate::schema::expect_access(self.try_look_yaw_vel(), "CCSBot::m_lookYawVel")
     }
 
+    /// Reads `look_yaw_vel`, returning an error for an invalid object or incompatible schema.
     pub fn try_look_yaw_vel(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LOOK_YAW_VEL;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `look_yaw_vel` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_look_yaw_vel` to handle errors.
     #[track_caller]
     pub fn set_look_yaw_vel(&self, value: f32) {
         crate::schema::expect_access(self.try_set_look_yaw_vel(value), "CCSBot::m_lookYawVel");
     }
 
+    /// Writes `look_yaw_vel` with network notification, returning access errors to the caller.
     pub fn try_set_look_yaw_vel(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LOOK_YAW_VEL;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_targetSpot`.
+    /// Accesses engine field `CCSBot::m_targetSpot` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_target_spot` to handle errors.
     #[track_caller]
     pub fn target_spot(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_target_spot(), "CCSBot::m_targetSpot")
     }
 
+    /// Reads `target_spot`, returning an error for an invalid object or incompatible schema.
     pub fn try_target_spot(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::TARGET_SPOT;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `target_spot` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target_spot` to handle errors.
     #[track_caller]
     pub fn set_target_spot(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_target_spot(value), "CCSBot::m_targetSpot");
     }
 
+    /// Writes `target_spot` with network notification, returning access errors to the caller.
     pub fn try_set_target_spot(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::TARGET_SPOT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_targetSpotVelocity`.
+    /// Accesses engine field `CCSBot::m_targetSpotVelocity` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_target_spot_velocity` to handle errors.
     #[track_caller]
     pub fn target_spot_velocity(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_target_spot_velocity(), "CCSBot::m_targetSpotVelocity")
     }
 
+    /// Reads `target_spot_velocity`, returning an error for an invalid object or incompatible schema.
     pub fn try_target_spot_velocity(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::TARGET_SPOT_VELOCITY;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `target_spot_velocity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target_spot_velocity` to handle errors.
     #[track_caller]
     pub fn set_target_spot_velocity(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_target_spot_velocity(value), "CCSBot::m_targetSpotVelocity");
     }
 
+    /// Writes `target_spot_velocity` with network notification, returning access errors to the caller.
     pub fn try_set_target_spot_velocity(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::TARGET_SPOT_VELOCITY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_targetSpotPredicted`.
+    /// Accesses engine field `CCSBot::m_targetSpotPredicted` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_target_spot_predicted` to handle errors.
     #[track_caller]
     pub fn target_spot_predicted(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_target_spot_predicted(), "CCSBot::m_targetSpotPredicted")
     }
 
+    /// Reads `target_spot_predicted`, returning an error for an invalid object or incompatible schema.
     pub fn try_target_spot_predicted(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::TARGET_SPOT_PREDICTED;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `target_spot_predicted` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target_spot_predicted` to handle errors.
     #[track_caller]
     pub fn set_target_spot_predicted(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_target_spot_predicted(value), "CCSBot::m_targetSpotPredicted");
     }
 
+    /// Writes `target_spot_predicted` with network notification, returning access errors to the caller.
     pub fn try_set_target_spot_predicted(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::TARGET_SPOT_PREDICTED;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_aimError`.
+    /// Accesses engine field `CCSBot::m_aimError` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_aim_error` to handle errors.
     #[track_caller]
     pub fn aim_error(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_aim_error(), "CCSBot::m_aimError")
     }
 
+    /// Reads `aim_error`, returning an error for an invalid object or incompatible schema.
     pub fn try_aim_error(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::AIM_ERROR;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `aim_error` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_aim_error` to handle errors.
     #[track_caller]
     pub fn set_aim_error(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_aim_error(value), "CCSBot::m_aimError");
     }
 
+    /// Writes `aim_error` with network notification, returning access errors to the caller.
     pub fn try_set_aim_error(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::AIM_ERROR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_aimGoal`.
+    /// Accesses engine field `CCSBot::m_aimGoal` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_aim_goal` to handle errors.
     #[track_caller]
     pub fn aim_goal(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_aim_goal(), "CCSBot::m_aimGoal")
     }
 
+    /// Reads `aim_goal`, returning an error for an invalid object or incompatible schema.
     pub fn try_aim_goal(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::AIM_GOAL;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `aim_goal` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_aim_goal` to handle errors.
     #[track_caller]
     pub fn set_aim_goal(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_aim_goal(value), "CCSBot::m_aimGoal");
     }
 
+    /// Writes `aim_goal` with network notification, returning access errors to the caller.
     pub fn try_set_aim_goal(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::AIM_GOAL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_targetSpotTime`.
+    /// Accesses engine field `CCSBot::m_targetSpotTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_target_spot_time` to handle errors.
     #[track_caller]
     pub fn target_spot_time(&self) -> f32 {
         crate::schema::expect_access(self.try_target_spot_time(), "CCSBot::m_targetSpotTime")
     }
 
+    /// Reads `target_spot_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_target_spot_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::TARGET_SPOT_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `target_spot_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target_spot_time` to handle errors.
     #[track_caller]
     pub fn set_target_spot_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_target_spot_time(value), "CCSBot::m_targetSpotTime");
     }
 
+    /// Writes `target_spot_time` with network notification, returning access errors to the caller.
     pub fn try_set_target_spot_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::TARGET_SPOT_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_aimFocus`.
+    /// Accesses engine field `CCSBot::m_aimFocus` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_aim_focus` to handle errors.
     #[track_caller]
     pub fn aim_focus(&self) -> f32 {
         crate::schema::expect_access(self.try_aim_focus(), "CCSBot::m_aimFocus")
     }
 
+    /// Reads `aim_focus`, returning an error for an invalid object or incompatible schema.
     pub fn try_aim_focus(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::AIM_FOCUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `aim_focus` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_aim_focus` to handle errors.
     #[track_caller]
     pub fn set_aim_focus(&self, value: f32) {
         crate::schema::expect_access(self.try_set_aim_focus(value), "CCSBot::m_aimFocus");
     }
 
+    /// Writes `aim_focus` with network notification, returning access errors to the caller.
     pub fn try_set_aim_focus(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::AIM_FOCUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_aimFocusInterval`.
+    /// Accesses engine field `CCSBot::m_aimFocusInterval` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_aim_focus_interval` to handle errors.
     #[track_caller]
     pub fn aim_focus_interval(&self) -> f32 {
         crate::schema::expect_access(self.try_aim_focus_interval(), "CCSBot::m_aimFocusInterval")
     }
 
+    /// Reads `aim_focus_interval`, returning an error for an invalid object or incompatible schema.
     pub fn try_aim_focus_interval(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::AIM_FOCUS_INTERVAL;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `aim_focus_interval` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_aim_focus_interval` to handle errors.
     #[track_caller]
     pub fn set_aim_focus_interval(&self, value: f32) {
         crate::schema::expect_access(self.try_set_aim_focus_interval(value), "CCSBot::m_aimFocusInterval");
     }
 
+    /// Writes `aim_focus_interval` with network notification, returning access errors to the caller.
     pub fn try_set_aim_focus_interval(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::AIM_FOCUS_INTERVAL;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_aimFocusNextUpdate`.
+    /// Accesses engine field `CCSBot::m_aimFocusNextUpdate` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_aim_focus_next_update` to handle errors.
     #[track_caller]
     pub fn aim_focus_next_update(&self) -> f32 {
         crate::schema::expect_access(self.try_aim_focus_next_update(), "CCSBot::m_aimFocusNextUpdate")
     }
 
+    /// Reads `aim_focus_next_update`, returning an error for an invalid object or incompatible schema.
     pub fn try_aim_focus_next_update(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::AIM_FOCUS_NEXT_UPDATE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `aim_focus_next_update` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_aim_focus_next_update` to handle errors.
     #[track_caller]
     pub fn set_aim_focus_next_update(&self, value: f32) {
         crate::schema::expect_access(self.try_set_aim_focus_next_update(value), "CCSBot::m_aimFocusNextUpdate");
     }
 
+    /// Writes `aim_focus_next_update` with network notification, returning access errors to the caller.
     pub fn try_set_aim_focus_next_update(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::AIM_FOCUS_NEXT_UPDATE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_ignoreEnemiesTimer`.
+    /// Accesses engine field `CCSBot::m_ignoreEnemiesTimer` (`CountdownTimer`).
     pub fn ignore_enemies_timer(&self) -> super::CountdownTimer {
         let field = &fields::IGNORE_ENEMIES_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_enemy`.
+    /// Accesses engine field `CCSBot::m_enemy` (`CHandle< CCSPlayerPawn >`).
     pub fn enemy(&self) -> super::CCSPlayerPawn {
         let field = &fields::ENEMY;
         super::CCSPlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `enemy` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enemy` to handle errors.
     #[track_caller]
     pub fn set_enemy(&self, value: i32) {
         crate::schema::expect_access(self.try_set_enemy(value), "CCSBot::m_enemy");
     }
 
+    /// Writes `enemy` with network notification, returning access errors to the caller.
     pub fn try_set_enemy(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ENEMY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_isEnemyVisible`.
+    /// Accesses engine field `CCSBot::m_isEnemyVisible` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_enemy_visible` to handle errors.
     #[track_caller]
     pub fn is_enemy_visible(&self) -> bool {
         crate::schema::expect_access(self.try_is_enemy_visible(), "CCSBot::m_isEnemyVisible")
     }
 
+    /// Reads `is_enemy_visible`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_enemy_visible(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_ENEMY_VISIBLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_enemy_visible` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_enemy_visible` to handle errors.
     #[track_caller]
     pub fn set_is_enemy_visible(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_enemy_visible(value), "CCSBot::m_isEnemyVisible");
     }
 
+    /// Writes `is_enemy_visible` with network notification, returning access errors to the caller.
     pub fn try_set_is_enemy_visible(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_ENEMY_VISIBLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_visibleEnemyParts`.
+    /// Accesses engine field `CCSBot::m_visibleEnemyParts` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_visible_enemy_parts` to handle errors.
     #[track_caller]
     pub fn visible_enemy_parts(&self) -> u8 {
         crate::schema::expect_access(self.try_visible_enemy_parts(), "CCSBot::m_visibleEnemyParts")
     }
 
+    /// Reads `visible_enemy_parts`, returning an error for an invalid object or incompatible schema.
     pub fn try_visible_enemy_parts(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::VISIBLE_ENEMY_PARTS;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `visible_enemy_parts` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_visible_enemy_parts` to handle errors.
     #[track_caller]
     pub fn set_visible_enemy_parts(&self, value: u8) {
         crate::schema::expect_access(self.try_set_visible_enemy_parts(value), "CCSBot::m_visibleEnemyParts");
     }
 
+    /// Writes `visible_enemy_parts` with network notification, returning access errors to the caller.
     pub fn try_set_visible_enemy_parts(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::VISIBLE_ENEMY_PARTS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_lastEnemyPosition`.
+    /// Accesses engine field `CCSBot::m_lastEnemyPosition` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_enemy_position` to handle errors.
     #[track_caller]
     pub fn last_enemy_position(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_last_enemy_position(), "CCSBot::m_lastEnemyPosition")
     }
 
+    /// Reads `last_enemy_position`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_enemy_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::LAST_ENEMY_POSITION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `last_enemy_position` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_enemy_position` to handle errors.
     #[track_caller]
     pub fn set_last_enemy_position(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_last_enemy_position(value), "CCSBot::m_lastEnemyPosition");
     }
 
+    /// Writes `last_enemy_position` with network notification, returning access errors to the caller.
     pub fn try_set_last_enemy_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::LAST_ENEMY_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_lastSawEnemyTimestamp`.
+    /// Accesses engine field `CCSBot::m_lastSawEnemyTimestamp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_saw_enemy_timestamp` to handle errors.
     #[track_caller]
     pub fn last_saw_enemy_timestamp(&self) -> f32 {
         crate::schema::expect_access(self.try_last_saw_enemy_timestamp(), "CCSBot::m_lastSawEnemyTimestamp")
     }
 
+    /// Reads `last_saw_enemy_timestamp`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_saw_enemy_timestamp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LAST_SAW_ENEMY_TIMESTAMP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_saw_enemy_timestamp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_saw_enemy_timestamp` to handle errors.
     #[track_caller]
     pub fn set_last_saw_enemy_timestamp(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_saw_enemy_timestamp(value), "CCSBot::m_lastSawEnemyTimestamp");
     }
 
+    /// Writes `last_saw_enemy_timestamp` with network notification, returning access errors to the caller.
     pub fn try_set_last_saw_enemy_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LAST_SAW_ENEMY_TIMESTAMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_firstSawEnemyTimestamp`.
+    /// Accesses engine field `CCSBot::m_firstSawEnemyTimestamp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_first_saw_enemy_timestamp` to handle errors.
     #[track_caller]
     pub fn first_saw_enemy_timestamp(&self) -> f32 {
         crate::schema::expect_access(self.try_first_saw_enemy_timestamp(), "CCSBot::m_firstSawEnemyTimestamp")
     }
 
+    /// Reads `first_saw_enemy_timestamp`, returning an error for an invalid object or incompatible schema.
     pub fn try_first_saw_enemy_timestamp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FIRST_SAW_ENEMY_TIMESTAMP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `first_saw_enemy_timestamp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_first_saw_enemy_timestamp` to handle errors.
     #[track_caller]
     pub fn set_first_saw_enemy_timestamp(&self, value: f32) {
         crate::schema::expect_access(self.try_set_first_saw_enemy_timestamp(value), "CCSBot::m_firstSawEnemyTimestamp");
     }
 
+    /// Writes `first_saw_enemy_timestamp` with network notification, returning access errors to the caller.
     pub fn try_set_first_saw_enemy_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FIRST_SAW_ENEMY_TIMESTAMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_currentEnemyAcquireTimestamp`.
+    /// Accesses engine field `CCSBot::m_currentEnemyAcquireTimestamp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_current_enemy_acquire_timestamp` to handle errors.
     #[track_caller]
     pub fn current_enemy_acquire_timestamp(&self) -> f32 {
         crate::schema::expect_access(self.try_current_enemy_acquire_timestamp(), "CCSBot::m_currentEnemyAcquireTimestamp")
     }
 
+    /// Reads `current_enemy_acquire_timestamp`, returning an error for an invalid object or incompatible schema.
     pub fn try_current_enemy_acquire_timestamp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::CURRENT_ENEMY_ACQUIRE_TIMESTAMP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `current_enemy_acquire_timestamp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_current_enemy_acquire_timestamp` to handle errors.
     #[track_caller]
     pub fn set_current_enemy_acquire_timestamp(&self, value: f32) {
         crate::schema::expect_access(self.try_set_current_enemy_acquire_timestamp(value), "CCSBot::m_currentEnemyAcquireTimestamp");
     }
 
+    /// Writes `current_enemy_acquire_timestamp` with network notification, returning access errors to the caller.
     pub fn try_set_current_enemy_acquire_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::CURRENT_ENEMY_ACQUIRE_TIMESTAMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_enemyDeathTimestamp`.
+    /// Accesses engine field `CCSBot::m_enemyDeathTimestamp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enemy_death_timestamp` to handle errors.
     #[track_caller]
     pub fn enemy_death_timestamp(&self) -> f32 {
         crate::schema::expect_access(self.try_enemy_death_timestamp(), "CCSBot::m_enemyDeathTimestamp")
     }
 
+    /// Reads `enemy_death_timestamp`, returning an error for an invalid object or incompatible schema.
     pub fn try_enemy_death_timestamp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ENEMY_DEATH_TIMESTAMP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `enemy_death_timestamp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enemy_death_timestamp` to handle errors.
     #[track_caller]
     pub fn set_enemy_death_timestamp(&self, value: f32) {
         crate::schema::expect_access(self.try_set_enemy_death_timestamp(value), "CCSBot::m_enemyDeathTimestamp");
     }
 
+    /// Writes `enemy_death_timestamp` with network notification, returning access errors to the caller.
     pub fn try_set_enemy_death_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ENEMY_DEATH_TIMESTAMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_friendDeathTimestamp`.
+    /// Accesses engine field `CCSBot::m_friendDeathTimestamp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_friend_death_timestamp` to handle errors.
     #[track_caller]
     pub fn friend_death_timestamp(&self) -> f32 {
         crate::schema::expect_access(self.try_friend_death_timestamp(), "CCSBot::m_friendDeathTimestamp")
     }
 
+    /// Reads `friend_death_timestamp`, returning an error for an invalid object or incompatible schema.
     pub fn try_friend_death_timestamp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FRIEND_DEATH_TIMESTAMP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `friend_death_timestamp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_friend_death_timestamp` to handle errors.
     #[track_caller]
     pub fn set_friend_death_timestamp(&self, value: f32) {
         crate::schema::expect_access(self.try_set_friend_death_timestamp(value), "CCSBot::m_friendDeathTimestamp");
     }
 
+    /// Writes `friend_death_timestamp` with network notification, returning access errors to the caller.
     pub fn try_set_friend_death_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FRIEND_DEATH_TIMESTAMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_isLastEnemyDead`.
+    /// Accesses engine field `CCSBot::m_isLastEnemyDead` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_last_enemy_dead` to handle errors.
     #[track_caller]
     pub fn is_last_enemy_dead(&self) -> bool {
         crate::schema::expect_access(self.try_is_last_enemy_dead(), "CCSBot::m_isLastEnemyDead")
     }
 
+    /// Reads `is_last_enemy_dead`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_last_enemy_dead(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_LAST_ENEMY_DEAD;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_last_enemy_dead` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_last_enemy_dead` to handle errors.
     #[track_caller]
     pub fn set_is_last_enemy_dead(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_last_enemy_dead(value), "CCSBot::m_isLastEnemyDead");
     }
 
+    /// Writes `is_last_enemy_dead` with network notification, returning access errors to the caller.
     pub fn try_set_is_last_enemy_dead(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_LAST_ENEMY_DEAD;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_nearbyEnemyCount`.
+    /// Accesses engine field `CCSBot::m_nearbyEnemyCount` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_nearby_enemy_count` to handle errors.
     #[track_caller]
     pub fn nearby_enemy_count(&self) -> i32 {
         crate::schema::expect_access(self.try_nearby_enemy_count(), "CCSBot::m_nearbyEnemyCount")
     }
 
+    /// Reads `nearby_enemy_count`, returning an error for an invalid object or incompatible schema.
     pub fn try_nearby_enemy_count(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::NEARBY_ENEMY_COUNT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `nearby_enemy_count` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_nearby_enemy_count` to handle errors.
     #[track_caller]
     pub fn set_nearby_enemy_count(&self, value: i32) {
         crate::schema::expect_access(self.try_set_nearby_enemy_count(value), "CCSBot::m_nearbyEnemyCount");
     }
 
+    /// Writes `nearby_enemy_count` with network notification, returning access errors to the caller.
     pub fn try_set_nearby_enemy_count(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::NEARBY_ENEMY_COUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_bomber`.
+    /// Accesses engine field `CCSBot::m_bomber` (`CHandle< CCSPlayerPawn >`).
     pub fn bomber(&self) -> super::CCSPlayerPawn {
         let field = &fields::BOMBER;
         super::CCSPlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `bomber` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bomber` to handle errors.
     #[track_caller]
     pub fn set_bomber(&self, value: i32) {
         crate::schema::expect_access(self.try_set_bomber(value), "CCSBot::m_bomber");
     }
 
+    /// Writes `bomber` with network notification, returning access errors to the caller.
     pub fn try_set_bomber(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::BOMBER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_nearbyFriendCount`.
+    /// Accesses engine field `CCSBot::m_nearbyFriendCount` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_nearby_friend_count` to handle errors.
     #[track_caller]
     pub fn nearby_friend_count(&self) -> i32 {
         crate::schema::expect_access(self.try_nearby_friend_count(), "CCSBot::m_nearbyFriendCount")
     }
 
+    /// Reads `nearby_friend_count`, returning an error for an invalid object or incompatible schema.
     pub fn try_nearby_friend_count(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::NEARBY_FRIEND_COUNT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `nearby_friend_count` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_nearby_friend_count` to handle errors.
     #[track_caller]
     pub fn set_nearby_friend_count(&self, value: i32) {
         crate::schema::expect_access(self.try_set_nearby_friend_count(value), "CCSBot::m_nearbyFriendCount");
     }
 
+    /// Writes `nearby_friend_count` with network notification, returning access errors to the caller.
     pub fn try_set_nearby_friend_count(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::NEARBY_FRIEND_COUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_closestVisibleFriend`.
+    /// Accesses engine field `CCSBot::m_closestVisibleFriend` (`CHandle< CCSPlayerPawn >`).
     pub fn closest_visible_friend(&self) -> super::CCSPlayerPawn {
         let field = &fields::CLOSEST_VISIBLE_FRIEND;
         super::CCSPlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `closest_visible_friend` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_closest_visible_friend` to handle errors.
     #[track_caller]
     pub fn set_closest_visible_friend(&self, value: i32) {
         crate::schema::expect_access(self.try_set_closest_visible_friend(value), "CCSBot::m_closestVisibleFriend");
     }
 
+    /// Writes `closest_visible_friend` with network notification, returning access errors to the caller.
     pub fn try_set_closest_visible_friend(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::CLOSEST_VISIBLE_FRIEND;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_closestVisibleHumanFriend`.
+    /// Accesses engine field `CCSBot::m_closestVisibleHumanFriend` (`CHandle< CCSPlayerPawn >`).
     pub fn closest_visible_human_friend(&self) -> super::CCSPlayerPawn {
         let field = &fields::CLOSEST_VISIBLE_HUMAN_FRIEND;
         super::CCSPlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `closest_visible_human_friend` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_closest_visible_human_friend` to handle errors.
     #[track_caller]
     pub fn set_closest_visible_human_friend(&self, value: i32) {
         crate::schema::expect_access(self.try_set_closest_visible_human_friend(value), "CCSBot::m_closestVisibleHumanFriend");
     }
 
+    /// Writes `closest_visible_human_friend` with network notification, returning access errors to the caller.
     pub fn try_set_closest_visible_human_friend(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::CLOSEST_VISIBLE_HUMAN_FRIEND;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_attentionInterval`.
+    /// Accesses engine field `CCSBot::m_attentionInterval` (`IntervalTimer`).
     pub fn attention_interval(&self) -> super::IntervalTimer {
         let field = &fields::ATTENTION_INTERVAL;
         super::IntervalTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_attacker`.
+    /// Accesses engine field `CCSBot::m_attacker` (`CHandle< CCSPlayerPawn >`).
     pub fn attacker(&self) -> super::CCSPlayerPawn {
         let field = &fields::ATTACKER;
         super::CCSPlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `attacker` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_attacker` to handle errors.
     #[track_caller]
     pub fn set_attacker(&self, value: i32) {
         crate::schema::expect_access(self.try_set_attacker(value), "CCSBot::m_attacker");
     }
 
+    /// Writes `attacker` with network notification, returning access errors to the caller.
     pub fn try_set_attacker(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ATTACKER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_attackedTimestamp`.
+    /// Accesses engine field `CCSBot::m_attackedTimestamp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_attacked_timestamp` to handle errors.
     #[track_caller]
     pub fn attacked_timestamp(&self) -> f32 {
         crate::schema::expect_access(self.try_attacked_timestamp(), "CCSBot::m_attackedTimestamp")
     }
 
+    /// Reads `attacked_timestamp`, returning an error for an invalid object or incompatible schema.
     pub fn try_attacked_timestamp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ATTACKED_TIMESTAMP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `attacked_timestamp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_attacked_timestamp` to handle errors.
     #[track_caller]
     pub fn set_attacked_timestamp(&self, value: f32) {
         crate::schema::expect_access(self.try_set_attacked_timestamp(value), "CCSBot::m_attackedTimestamp");
     }
 
+    /// Writes `attacked_timestamp` with network notification, returning access errors to the caller.
     pub fn try_set_attacked_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ATTACKED_TIMESTAMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_burnedByFlamesTimer`.
+    /// Accesses engine field `CCSBot::m_burnedByFlamesTimer` (`IntervalTimer`).
     pub fn burned_by_flames_timer(&self) -> super::IntervalTimer {
         let field = &fields::BURNED_BY_FLAMES_TIMER;
         super::IntervalTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_lastVictimID`.
+    /// Accesses engine field `CCSBot::m_lastVictimID` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_victim_id` to handle errors.
     #[track_caller]
     pub fn last_victim_id(&self) -> i32 {
         crate::schema::expect_access(self.try_last_victim_id(), "CCSBot::m_lastVictimID")
     }
 
+    /// Reads `last_victim_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_victim_id(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::LAST_VICTIM_ID;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `last_victim_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_victim_id` to handle errors.
     #[track_caller]
     pub fn set_last_victim_id(&self, value: i32) {
         crate::schema::expect_access(self.try_set_last_victim_id(value), "CCSBot::m_lastVictimID");
     }
 
+    /// Writes `last_victim_id` with network notification, returning access errors to the caller.
     pub fn try_set_last_victim_id(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::LAST_VICTIM_ID;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_isAimingAtEnemy`.
+    /// Accesses engine field `CCSBot::m_isAimingAtEnemy` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_aiming_at_enemy` to handle errors.
     #[track_caller]
     pub fn is_aiming_at_enemy(&self) -> bool {
         crate::schema::expect_access(self.try_is_aiming_at_enemy(), "CCSBot::m_isAimingAtEnemy")
     }
 
+    /// Reads `is_aiming_at_enemy`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_aiming_at_enemy(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_AIMING_AT_ENEMY;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_aiming_at_enemy` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_aiming_at_enemy` to handle errors.
     #[track_caller]
     pub fn set_is_aiming_at_enemy(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_aiming_at_enemy(value), "CCSBot::m_isAimingAtEnemy");
     }
 
+    /// Writes `is_aiming_at_enemy` with network notification, returning access errors to the caller.
     pub fn try_set_is_aiming_at_enemy(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_AIMING_AT_ENEMY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_isRapidFiring`.
+    /// Accesses engine field `CCSBot::m_isRapidFiring` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_rapid_firing` to handle errors.
     #[track_caller]
     pub fn is_rapid_firing(&self) -> bool {
         crate::schema::expect_access(self.try_is_rapid_firing(), "CCSBot::m_isRapidFiring")
     }
 
+    /// Reads `is_rapid_firing`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_rapid_firing(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_RAPID_FIRING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_rapid_firing` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_rapid_firing` to handle errors.
     #[track_caller]
     pub fn set_is_rapid_firing(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_rapid_firing(value), "CCSBot::m_isRapidFiring");
     }
 
+    /// Writes `is_rapid_firing` with network notification, returning access errors to the caller.
     pub fn try_set_is_rapid_firing(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_RAPID_FIRING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_equipTimer`.
+    /// Accesses engine field `CCSBot::m_equipTimer` (`IntervalTimer`).
     pub fn equip_timer(&self) -> super::IntervalTimer {
         let field = &fields::EQUIP_TIMER;
         super::IntervalTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_zoomTimer`.
+    /// Accesses engine field `CCSBot::m_zoomTimer` (`CountdownTimer`).
     pub fn zoom_timer(&self) -> super::CountdownTimer {
         let field = &fields::ZOOM_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_fireWeaponTimestamp`.
+    /// Accesses engine field `CCSBot::m_fireWeaponTimestamp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fire_weapon_timestamp` to handle errors.
     #[track_caller]
     pub fn fire_weapon_timestamp(&self) -> f32 {
         crate::schema::expect_access(self.try_fire_weapon_timestamp(), "CCSBot::m_fireWeaponTimestamp")
     }
 
+    /// Reads `fire_weapon_timestamp`, returning an error for an invalid object or incompatible schema.
     pub fn try_fire_weapon_timestamp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FIRE_WEAPON_TIMESTAMP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fire_weapon_timestamp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fire_weapon_timestamp` to handle errors.
     #[track_caller]
     pub fn set_fire_weapon_timestamp(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fire_weapon_timestamp(value), "CCSBot::m_fireWeaponTimestamp");
     }
 
+    /// Writes `fire_weapon_timestamp` with network notification, returning access errors to the caller.
     pub fn try_set_fire_weapon_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FIRE_WEAPON_TIMESTAMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_lookForWeaponsOnGroundTimer`.
+    /// Accesses engine field `CCSBot::m_lookForWeaponsOnGroundTimer` (`CountdownTimer`).
     pub fn look_for_weapons_on_ground_timer(&self) -> super::CountdownTimer {
         let field = &fields::LOOK_FOR_WEAPONS_ON_GROUND_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_bIsSleeping`.
+    /// Accesses engine field `CCSBot::m_bIsSleeping` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_sleeping` to handle errors.
     #[track_caller]
     pub fn is_sleeping(&self) -> bool {
         crate::schema::expect_access(self.try_is_sleeping(), "CCSBot::m_bIsSleeping")
     }
 
+    /// Reads `is_sleeping`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_sleeping(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_SLEEPING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_sleeping` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_sleeping` to handle errors.
     #[track_caller]
     pub fn set_is_sleeping(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_sleeping(value), "CCSBot::m_bIsSleeping");
     }
 
+    /// Writes `is_sleeping` with network notification, returning access errors to the caller.
     pub fn try_set_is_sleeping(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_SLEEPING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_isEnemySniperVisible`.
+    /// Accesses engine field `CCSBot::m_isEnemySniperVisible` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_enemy_sniper_visible` to handle errors.
     #[track_caller]
     pub fn is_enemy_sniper_visible(&self) -> bool {
         crate::schema::expect_access(self.try_is_enemy_sniper_visible(), "CCSBot::m_isEnemySniperVisible")
     }
 
+    /// Reads `is_enemy_sniper_visible`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_enemy_sniper_visible(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_ENEMY_SNIPER_VISIBLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_enemy_sniper_visible` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_enemy_sniper_visible` to handle errors.
     #[track_caller]
     pub fn set_is_enemy_sniper_visible(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_enemy_sniper_visible(value), "CCSBot::m_isEnemySniperVisible");
     }
 
+    /// Writes `is_enemy_sniper_visible` with network notification, returning access errors to the caller.
     pub fn try_set_is_enemy_sniper_visible(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_ENEMY_SNIPER_VISIBLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_sawEnemySniperTimer`.
+    /// Accesses engine field `CCSBot::m_sawEnemySniperTimer` (`CountdownTimer`).
     pub fn saw_enemy_sniper_timer(&self) -> super::CountdownTimer {
         let field = &fields::SAW_ENEMY_SNIPER_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_enemyQueueIndex`.
+    /// Accesses engine field `CCSBot::m_enemyQueueIndex` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enemy_queue_index` to handle errors.
     #[track_caller]
     pub fn enemy_queue_index(&self) -> u8 {
         crate::schema::expect_access(self.try_enemy_queue_index(), "CCSBot::m_enemyQueueIndex")
     }
 
+    /// Reads `enemy_queue_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_enemy_queue_index(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::ENEMY_QUEUE_INDEX;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `enemy_queue_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enemy_queue_index` to handle errors.
     #[track_caller]
     pub fn set_enemy_queue_index(&self, value: u8) {
         crate::schema::expect_access(self.try_set_enemy_queue_index(value), "CCSBot::m_enemyQueueIndex");
     }
 
+    /// Writes `enemy_queue_index` with network notification, returning access errors to the caller.
     pub fn try_set_enemy_queue_index(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::ENEMY_QUEUE_INDEX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_enemyQueueCount`.
+    /// Accesses engine field `CCSBot::m_enemyQueueCount` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enemy_queue_count` to handle errors.
     #[track_caller]
     pub fn enemy_queue_count(&self) -> u8 {
         crate::schema::expect_access(self.try_enemy_queue_count(), "CCSBot::m_enemyQueueCount")
     }
 
+    /// Reads `enemy_queue_count`, returning an error for an invalid object or incompatible schema.
     pub fn try_enemy_queue_count(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::ENEMY_QUEUE_COUNT;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `enemy_queue_count` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enemy_queue_count` to handle errors.
     #[track_caller]
     pub fn set_enemy_queue_count(&self, value: u8) {
         crate::schema::expect_access(self.try_set_enemy_queue_count(value), "CCSBot::m_enemyQueueCount");
     }
 
+    /// Writes `enemy_queue_count` with network notification, returning access errors to the caller.
     pub fn try_set_enemy_queue_count(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::ENEMY_QUEUE_COUNT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_enemyQueueAttendIndex`.
+    /// Accesses engine field `CCSBot::m_enemyQueueAttendIndex` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enemy_queue_attend_index` to handle errors.
     #[track_caller]
     pub fn enemy_queue_attend_index(&self) -> u8 {
         crate::schema::expect_access(self.try_enemy_queue_attend_index(), "CCSBot::m_enemyQueueAttendIndex")
     }
 
+    /// Reads `enemy_queue_attend_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_enemy_queue_attend_index(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::ENEMY_QUEUE_ATTEND_INDEX;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `enemy_queue_attend_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enemy_queue_attend_index` to handle errors.
     #[track_caller]
     pub fn set_enemy_queue_attend_index(&self, value: u8) {
         crate::schema::expect_access(self.try_set_enemy_queue_attend_index(value), "CCSBot::m_enemyQueueAttendIndex");
     }
 
+    /// Writes `enemy_queue_attend_index` with network notification, returning access errors to the caller.
     pub fn try_set_enemy_queue_attend_index(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::ENEMY_QUEUE_ATTEND_INDEX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_isStuck`.
+    /// Accesses engine field `CCSBot::m_isStuck` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_stuck` to handle errors.
     #[track_caller]
     pub fn is_stuck(&self) -> bool {
         crate::schema::expect_access(self.try_is_stuck(), "CCSBot::m_isStuck")
     }
 
+    /// Reads `is_stuck`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_stuck(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_STUCK;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_stuck` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_stuck` to handle errors.
     #[track_caller]
     pub fn set_is_stuck(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_stuck(value), "CCSBot::m_isStuck");
     }
 
+    /// Writes `is_stuck` with network notification, returning access errors to the caller.
     pub fn try_set_is_stuck(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_STUCK;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_stuckTimestamp`.
+    /// Accesses engine field `CCSBot::m_stuckTimestamp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_stuck_timestamp` to handle errors.
     #[track_caller]
     pub fn stuck_timestamp(&self) -> f32 {
         crate::schema::expect_access(self.try_stuck_timestamp(), "CCSBot::m_stuckTimestamp")
     }
 
+    /// Reads `stuck_timestamp`, returning an error for an invalid object or incompatible schema.
     pub fn try_stuck_timestamp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::STUCK_TIMESTAMP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `stuck_timestamp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_stuck_timestamp` to handle errors.
     #[track_caller]
     pub fn set_stuck_timestamp(&self, value: f32) {
         crate::schema::expect_access(self.try_set_stuck_timestamp(value), "CCSBot::m_stuckTimestamp");
     }
 
+    /// Writes `stuck_timestamp` with network notification, returning access errors to the caller.
     pub fn try_set_stuck_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::STUCK_TIMESTAMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_stuckSpot`.
+    /// Accesses engine field `CCSBot::m_stuckSpot` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_stuck_spot` to handle errors.
     #[track_caller]
     pub fn stuck_spot(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_stuck_spot(), "CCSBot::m_stuckSpot")
     }
 
+    /// Reads `stuck_spot`, returning an error for an invalid object or incompatible schema.
     pub fn try_stuck_spot(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::STUCK_SPOT;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `stuck_spot` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_stuck_spot` to handle errors.
     #[track_caller]
     pub fn set_stuck_spot(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_stuck_spot(value), "CCSBot::m_stuckSpot");
     }
 
+    /// Writes `stuck_spot` with network notification, returning access errors to the caller.
     pub fn try_set_stuck_spot(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::STUCK_SPOT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_wiggleTimer`.
+    /// Accesses engine field `CCSBot::m_wiggleTimer` (`CountdownTimer`).
     pub fn wiggle_timer(&self) -> super::CountdownTimer {
         let field = &fields::WIGGLE_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_stuckJumpTimer`.
+    /// Accesses engine field `CCSBot::m_stuckJumpTimer` (`CountdownTimer`).
     pub fn stuck_jump_timer(&self) -> super::CountdownTimer {
         let field = &fields::STUCK_JUMP_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_nextCleanupCheckTimestamp`.
+    /// Accesses engine field `CCSBot::m_nextCleanupCheckTimestamp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_next_cleanup_check_timestamp` to handle errors.
     #[track_caller]
     pub fn next_cleanup_check_timestamp(&self) -> f32 {
         crate::schema::expect_access(self.try_next_cleanup_check_timestamp(), "CCSBot::m_nextCleanupCheckTimestamp")
     }
 
+    /// Reads `next_cleanup_check_timestamp`, returning an error for an invalid object or incompatible schema.
     pub fn try_next_cleanup_check_timestamp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::NEXT_CLEANUP_CHECK_TIMESTAMP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `next_cleanup_check_timestamp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_next_cleanup_check_timestamp` to handle errors.
     #[track_caller]
     pub fn set_next_cleanup_check_timestamp(&self, value: f32) {
         crate::schema::expect_access(self.try_set_next_cleanup_check_timestamp(value), "CCSBot::m_nextCleanupCheckTimestamp");
     }
 
+    /// Writes `next_cleanup_check_timestamp` with network notification, returning access errors to the caller.
     pub fn try_set_next_cleanup_check_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::NEXT_CLEANUP_CHECK_TIMESTAMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_avgVel`.
+    /// Accesses engine field `CCSBot::m_avgVel` (`float32[10]`).
     pub fn avg_vel(&self) -> crate::schema::SchemaArray<f32> {
         let field = &fields::AVG_VEL;
         <crate::schema::SchemaArray<f32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_avgVelIndex`.
+    /// Accesses engine field `CCSBot::m_avgVelIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_avg_vel_index` to handle errors.
     #[track_caller]
     pub fn avg_vel_index(&self) -> i32 {
         crate::schema::expect_access(self.try_avg_vel_index(), "CCSBot::m_avgVelIndex")
     }
 
+    /// Reads `avg_vel_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_avg_vel_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::AVG_VEL_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `avg_vel_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_avg_vel_index` to handle errors.
     #[track_caller]
     pub fn set_avg_vel_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_avg_vel_index(value), "CCSBot::m_avgVelIndex");
     }
 
+    /// Writes `avg_vel_index` with network notification, returning access errors to the caller.
     pub fn try_set_avg_vel_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::AVG_VEL_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_avgVelCount`.
+    /// Accesses engine field `CCSBot::m_avgVelCount` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_avg_vel_count` to handle errors.
     #[track_caller]
     pub fn avg_vel_count(&self) -> i32 {
         crate::schema::expect_access(self.try_avg_vel_count(), "CCSBot::m_avgVelCount")
     }
 
+    /// Reads `avg_vel_count`, returning an error for an invalid object or incompatible schema.
     pub fn try_avg_vel_count(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::AVG_VEL_COUNT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `avg_vel_count` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_avg_vel_count` to handle errors.
     #[track_caller]
     pub fn set_avg_vel_count(&self, value: i32) {
         crate::schema::expect_access(self.try_set_avg_vel_count(value), "CCSBot::m_avgVelCount");
     }
 
+    /// Writes `avg_vel_count` with network notification, returning access errors to the caller.
     pub fn try_set_avg_vel_count(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::AVG_VEL_COUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_lastOrigin`.
+    /// Accesses engine field `CCSBot::m_lastOrigin` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_origin` to handle errors.
     #[track_caller]
     pub fn last_origin(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_last_origin(), "CCSBot::m_lastOrigin")
     }
 
+    /// Reads `last_origin`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_origin(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::LAST_ORIGIN;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `last_origin` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_origin` to handle errors.
     #[track_caller]
     pub fn set_last_origin(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_last_origin(value), "CCSBot::m_lastOrigin");
     }
 
+    /// Writes `last_origin` with network notification, returning access errors to the caller.
     pub fn try_set_last_origin(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::LAST_ORIGIN;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_lastRadioRecievedTimestamp`.
+    /// Accesses engine field `CCSBot::m_lastRadioRecievedTimestamp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_radio_recieved_timestamp` to handle errors.
     #[track_caller]
     pub fn last_radio_recieved_timestamp(&self) -> f32 {
         crate::schema::expect_access(self.try_last_radio_recieved_timestamp(), "CCSBot::m_lastRadioRecievedTimestamp")
     }
 
+    /// Reads `last_radio_recieved_timestamp`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_radio_recieved_timestamp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LAST_RADIO_RECIEVED_TIMESTAMP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_radio_recieved_timestamp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_radio_recieved_timestamp` to handle errors.
     #[track_caller]
     pub fn set_last_radio_recieved_timestamp(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_radio_recieved_timestamp(value), "CCSBot::m_lastRadioRecievedTimestamp");
     }
 
+    /// Writes `last_radio_recieved_timestamp` with network notification, returning access errors to the caller.
     pub fn try_set_last_radio_recieved_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LAST_RADIO_RECIEVED_TIMESTAMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_lastRadioSentTimestamp`.
+    /// Accesses engine field `CCSBot::m_lastRadioSentTimestamp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_radio_sent_timestamp` to handle errors.
     #[track_caller]
     pub fn last_radio_sent_timestamp(&self) -> f32 {
         crate::schema::expect_access(self.try_last_radio_sent_timestamp(), "CCSBot::m_lastRadioSentTimestamp")
     }
 
+    /// Reads `last_radio_sent_timestamp`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_radio_sent_timestamp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LAST_RADIO_SENT_TIMESTAMP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_radio_sent_timestamp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_radio_sent_timestamp` to handle errors.
     #[track_caller]
     pub fn set_last_radio_sent_timestamp(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_radio_sent_timestamp(value), "CCSBot::m_lastRadioSentTimestamp");
     }
 
+    /// Writes `last_radio_sent_timestamp` with network notification, returning access errors to the caller.
     pub fn try_set_last_radio_sent_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LAST_RADIO_SENT_TIMESTAMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_radioSubject`.
+    /// Accesses engine field `CCSBot::m_radioSubject` (`CHandle< CCSPlayerPawn >`).
     pub fn radio_subject(&self) -> super::CCSPlayerPawn {
         let field = &fields::RADIO_SUBJECT;
         super::CCSPlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `radio_subject` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_radio_subject` to handle errors.
     #[track_caller]
     pub fn set_radio_subject(&self, value: i32) {
         crate::schema::expect_access(self.try_set_radio_subject(value), "CCSBot::m_radioSubject");
     }
 
+    /// Writes `radio_subject` with network notification, returning access errors to the caller.
     pub fn try_set_radio_subject(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::RADIO_SUBJECT;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_radioPosition`.
+    /// Accesses engine field `CCSBot::m_radioPosition` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_radio_position` to handle errors.
     #[track_caller]
     pub fn radio_position(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_radio_position(), "CCSBot::m_radioPosition")
     }
 
+    /// Reads `radio_position`, returning an error for an invalid object or incompatible schema.
     pub fn try_radio_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::RADIO_POSITION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `radio_position` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_radio_position` to handle errors.
     #[track_caller]
     pub fn set_radio_position(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_radio_position(value), "CCSBot::m_radioPosition");
     }
 
+    /// Writes `radio_position` with network notification, returning access errors to the caller.
     pub fn try_set_radio_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::RADIO_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSBot::m_voiceEndTimestamp`.
+    /// Accesses engine field `CCSBot::m_voiceEndTimestamp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_voice_end_timestamp` to handle errors.
     #[track_caller]
     pub fn voice_end_timestamp(&self) -> f32 {
         crate::schema::expect_access(self.try_voice_end_timestamp(), "CCSBot::m_voiceEndTimestamp")
     }
 
+    /// Reads `voice_end_timestamp`, returning an error for an invalid object or incompatible schema.
     pub fn try_voice_end_timestamp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::VOICE_END_TIMESTAMP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `voice_end_timestamp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_voice_end_timestamp` to handle errors.
     #[track_caller]
     pub fn set_voice_end_timestamp(&self, value: f32) {
         crate::schema::expect_access(self.try_set_voice_end_timestamp(value), "CCSBot::m_voiceEndTimestamp");
     }
 
+    /// Writes `voice_end_timestamp` with network notification, returning access errors to the caller.
     pub fn try_set_voice_end_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::VOICE_END_TIMESTAMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSBot::m_lastValidReactionQueueFrame`.
+    /// Accesses engine field `CCSBot::m_lastValidReactionQueueFrame` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_valid_reaction_queue_frame` to handle errors.
     #[track_caller]
     pub fn last_valid_reaction_queue_frame(&self) -> i32 {
         crate::schema::expect_access(self.try_last_valid_reaction_queue_frame(), "CCSBot::m_lastValidReactionQueueFrame")
     }
 
+    /// Reads `last_valid_reaction_queue_frame`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_valid_reaction_queue_frame(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::LAST_VALID_REACTION_QUEUE_FRAME;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `last_valid_reaction_queue_frame` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_valid_reaction_queue_frame` to handle errors.
     #[track_caller]
     pub fn set_last_valid_reaction_queue_frame(&self, value: i32) {
         crate::schema::expect_access(self.try_set_last_valid_reaction_queue_frame(value), "CCSBot::m_lastValidReactionQueueFrame");
     }
 
+    /// Writes `last_valid_reaction_queue_frame` with network notification, returning access errors to the caller.
     pub fn try_set_last_valid_reaction_queue_frame(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::LAST_VALID_REACTION_QUEUE_FRAME;
         self.object().set_int(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBot` base class.
     pub fn parent(&self) -> super::CBot {
         self.0.clone()
     }

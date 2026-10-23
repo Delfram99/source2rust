@@ -2,6 +2,31 @@
 use super::super::classes::CCSObservableElement as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSObservableElement`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSObservableElement)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iszObservableModelEntity` | `CUtlSymbolLarge` | [`observable_model_entity()`](Self::observable_model_entity) → `String` | [`set_observable_model_entity()`](Self::set_observable_model_entity) |
+/// | `m_hObservableModelEntity` | `CHandle< CBaseEntity >` | [`observable_model_entity_2()`](Self::observable_model_entity_2) → `wrappers::CBaseEntity` | [`set_observable_model_entity_2(i32)`](Self::set_observable_model_entity_2) (full handle) |
+/// | `m_hObservableModelEntity2` | `CHandle< CBaseEntity >` | [`observable_model_entity2()`](Self::observable_model_entity2) → `wrappers::CBaseEntity` | [`set_observable_model_entity2(i32)`](Self::set_observable_model_entity2) (full handle) |
+/// | `m_nTeamFilter` | `uint32` | [`team_filter()`](Self::team_filter) → `u32` | [`set_team_filter()`](Self::set_team_filter) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSObservableElement(pub(crate) super::CBaseEntity);
 
@@ -15,97 +40,124 @@ impl CCSObservableElement {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSObservableElement")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CCSObservableElement::m_iszObservableModelEntity`.
+    /// Accesses engine field `CCSObservableElement::m_iszObservableModelEntity` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_observable_model_entity` to handle errors.
     #[track_caller]
     pub fn observable_model_entity(&self) -> String {
         crate::schema::expect_access(self.try_observable_model_entity(), "CCSObservableElement::m_iszObservableModelEntity")
     }
 
+    /// Reads `observable_model_entity`, returning an error for an invalid object or incompatible schema.
     pub fn try_observable_model_entity(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_OBSERVABLE_MODEL_ENTITY;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `observable_model_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_observable_model_entity` to handle errors.
     #[track_caller]
     pub fn set_observable_model_entity(&self, value: &str) {
         crate::schema::expect_access(self.try_set_observable_model_entity(value), "CCSObservableElement::m_iszObservableModelEntity");
     }
 
+    /// Writes `observable_model_entity` with network notification, returning access errors to the caller.
     pub fn try_set_observable_model_entity(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_OBSERVABLE_MODEL_ENTITY;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CCSObservableElement::m_hObservableModelEntity`.
+    /// Accesses engine field `CCSObservableElement::m_hObservableModelEntity` (`CHandle< CBaseEntity >`).
     pub fn observable_model_entity_2(&self) -> super::CBaseEntity {
         let field = &fields::H_OBSERVABLE_MODEL_ENTITY;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `observable_model_entity_2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_observable_model_entity_2` to handle errors.
     #[track_caller]
     pub fn set_observable_model_entity_2(&self, value: i32) {
         crate::schema::expect_access(self.try_set_observable_model_entity_2(value), "CCSObservableElement::m_hObservableModelEntity");
     }
 
+    /// Writes `observable_model_entity_2` with network notification, returning access errors to the caller.
     pub fn try_set_observable_model_entity_2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_OBSERVABLE_MODEL_ENTITY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CCSObservableElement::m_hObservableModelEntity2`.
+    /// Accesses engine field `CCSObservableElement::m_hObservableModelEntity2` (`CHandle< CBaseEntity >`).
     pub fn observable_model_entity2(&self) -> super::CBaseEntity {
         let field = &fields::H_OBSERVABLE_MODEL_ENTITY2;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `observable_model_entity2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_observable_model_entity2` to handle errors.
     #[track_caller]
     pub fn set_observable_model_entity2(&self, value: i32) {
         crate::schema::expect_access(self.try_set_observable_model_entity2(value), "CCSObservableElement::m_hObservableModelEntity2");
     }
 
+    /// Writes `observable_model_entity2` with network notification, returning access errors to the caller.
     pub fn try_set_observable_model_entity2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_OBSERVABLE_MODEL_ENTITY2;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CCSObservableElement::m_nTeamFilter`.
+    /// Accesses engine field `CCSObservableElement::m_nTeamFilter` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_team_filter` to handle errors.
     #[track_caller]
     pub fn team_filter(&self) -> u32 {
         crate::schema::expect_access(self.try_team_filter(), "CCSObservableElement::m_nTeamFilter")
     }
 
+    /// Reads `team_filter`, returning an error for an invalid object or incompatible schema.
     pub fn try_team_filter(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_TEAM_FILTER;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `team_filter` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_team_filter` to handle errors.
     #[track_caller]
     pub fn set_team_filter(&self, value: u32) {
         crate::schema::expect_access(self.try_set_team_filter(value), "CCSObservableElement::m_nTeamFilter");
     }
 
+    /// Writes `team_filter` with network notification, returning access errors to the caller.
     pub fn try_set_team_filter(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TEAM_FILTER;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

@@ -2,6 +2,31 @@
 use super::super::classes::CBaseClientUIEntity as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CBaseClientUIEntity`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseModelEntity`](crate::schema::wrappers::CBaseModelEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CBaseClientUIEntity)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bEnabled` | `bool` | [`enabled()`](Self::enabled) → `bool` | [`set_enabled()`](Self::set_enabled) |
+/// | `m_DialogXMLName` | `CUtlSymbolLarge` | [`dialog_xml_name()`](Self::dialog_xml_name) → `String` | [`set_dialog_xml_name()`](Self::set_dialog_xml_name) |
+/// | `m_PanelClassName` | `CUtlSymbolLarge` | [`panel_class_name()`](Self::panel_class_name) → `String` | [`set_panel_class_name()`](Self::set_panel_class_name) |
+/// | `m_PanelID` | `CUtlSymbolLarge` | [`panel_id()`](Self::panel_id) → `String` | [`set_panel_id()`](Self::set_panel_id) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CBaseClientUIEntity(pub(crate) super::CBaseModelEntity);
 
@@ -15,107 +40,140 @@ impl CBaseClientUIEntity {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CBaseClientUIEntity")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CBaseClientUIEntity::m_bEnabled`.
+    /// Accesses engine field `CBaseClientUIEntity::m_bEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enabled` to handle errors.
     #[track_caller]
     pub fn enabled(&self) -> bool {
         crate::schema::expect_access(self.try_enabled(), "CBaseClientUIEntity::m_bEnabled")
     }
 
+    /// Reads `enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enabled` to handle errors.
     #[track_caller]
     pub fn set_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enabled(value), "CBaseClientUIEntity::m_bEnabled");
     }
 
+    /// Writes `enabled` with network notification, returning access errors to the caller.
     pub fn try_set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseClientUIEntity::m_DialogXMLName`.
+    /// Accesses engine field `CBaseClientUIEntity::m_DialogXMLName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dialog_xml_name` to handle errors.
     #[track_caller]
     pub fn dialog_xml_name(&self) -> String {
         crate::schema::expect_access(self.try_dialog_xml_name(), "CBaseClientUIEntity::m_DialogXMLName")
     }
 
+    /// Reads `dialog_xml_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_dialog_xml_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::DIALOG_XML_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `dialog_xml_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dialog_xml_name` to handle errors.
     #[track_caller]
     pub fn set_dialog_xml_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_dialog_xml_name(value), "CBaseClientUIEntity::m_DialogXMLName");
     }
 
+    /// Writes `dialog_xml_name` with network notification, returning access errors to the caller.
     pub fn try_set_dialog_xml_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::DIALOG_XML_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBaseClientUIEntity::m_PanelClassName`.
+    /// Accesses engine field `CBaseClientUIEntity::m_PanelClassName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_panel_class_name` to handle errors.
     #[track_caller]
     pub fn panel_class_name(&self) -> String {
         crate::schema::expect_access(self.try_panel_class_name(), "CBaseClientUIEntity::m_PanelClassName")
     }
 
+    /// Reads `panel_class_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_panel_class_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::PANEL_CLASS_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `panel_class_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_panel_class_name` to handle errors.
     #[track_caller]
     pub fn set_panel_class_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_panel_class_name(value), "CBaseClientUIEntity::m_PanelClassName");
     }
 
+    /// Writes `panel_class_name` with network notification, returning access errors to the caller.
     pub fn try_set_panel_class_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::PANEL_CLASS_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBaseClientUIEntity::m_PanelID`.
+    /// Accesses engine field `CBaseClientUIEntity::m_PanelID` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_panel_id` to handle errors.
     #[track_caller]
     pub fn panel_id(&self) -> String {
         crate::schema::expect_access(self.try_panel_id(), "CBaseClientUIEntity::m_PanelID")
     }
 
+    /// Reads `panel_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_panel_id(&self) -> Result<String, crate::ApiError> {
         let field = &fields::PANEL_ID;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `panel_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_panel_id` to handle errors.
     #[track_caller]
     pub fn set_panel_id(&self, value: &str) {
         crate::schema::expect_access(self.try_set_panel_id(value), "CBaseClientUIEntity::m_PanelID");
     }
 
+    /// Writes `panel_id` with network notification, returning access errors to the caller.
     pub fn try_set_panel_id(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::PANEL_ID;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
+    /// Views the same checked path as its `CBaseModelEntity` base class.
     pub fn parent(&self) -> super::CBaseModelEntity {
         self.0.clone()
     }

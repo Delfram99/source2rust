@@ -2,6 +2,25 @@
 use super::super::classes::WeaponPurchaseCount_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `WeaponPurchaseCount_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::WeaponPurchaseCount_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nItemDefIndex` | `uint16` | [`item_def_index()`](Self::item_def_index) → `u16` | [`set_item_def_index()`](Self::set_item_def_index) |
+/// | `m_nCount` | `uint16` | [`count()`](Self::count) → `u16` | [`set_count()`](Self::set_count) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct WeaponPurchaseCount_t(pub(crate) SchemaObject);
 
@@ -15,55 +34,72 @@ impl WeaponPurchaseCount_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"WeaponPurchaseCount_t")
     }
 
-    /// `WeaponPurchaseCount_t::m_nItemDefIndex`.
+    /// Accesses engine field `WeaponPurchaseCount_t::m_nItemDefIndex` (`uint16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_item_def_index` to handle errors.
     #[track_caller]
     pub fn item_def_index(&self) -> u16 {
         crate::schema::expect_access(self.try_item_def_index(), "WeaponPurchaseCount_t::m_nItemDefIndex")
     }
 
+    /// Reads `item_def_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_item_def_index(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::N_ITEM_DEF_INDEX;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `item_def_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_item_def_index` to handle errors.
     #[track_caller]
     pub fn set_item_def_index(&self, value: u16) {
         crate::schema::expect_access(self.try_set_item_def_index(value), "WeaponPurchaseCount_t::m_nItemDefIndex");
     }
 
+    /// Writes `item_def_index` with network notification, returning access errors to the caller.
     pub fn try_set_item_def_index(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::N_ITEM_DEF_INDEX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `WeaponPurchaseCount_t::m_nCount`.
+    /// Accesses engine field `WeaponPurchaseCount_t::m_nCount` (`uint16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_count` to handle errors.
     #[track_caller]
     pub fn count(&self) -> u16 {
         crate::schema::expect_access(self.try_count(), "WeaponPurchaseCount_t::m_nCount")
     }
 
+    /// Reads `count`, returning an error for an invalid object or incompatible schema.
     pub fn try_count(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::N_COUNT;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `count` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_count` to handle errors.
     #[track_caller]
     pub fn set_count(&self, value: u16) {
         crate::schema::expect_access(self.try_set_count(value), "WeaponPurchaseCount_t::m_nCount");
     }
 
+    /// Writes `count` with network notification, returning access errors to the caller.
     pub fn try_set_count(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::N_COUNT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))

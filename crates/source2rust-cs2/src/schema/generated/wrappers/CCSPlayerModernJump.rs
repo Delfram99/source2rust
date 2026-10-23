@@ -2,6 +2,32 @@
 use super::super::classes::CCSPlayerModernJump as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSPlayerModernJump`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSPlayerModernJump)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nLastActualJumpPressTick` | `int32` | [`last_actual_jump_press_tick()`](Self::last_actual_jump_press_tick) → `i32` | [`set_last_actual_jump_press_tick()`](Self::set_last_actual_jump_press_tick) |
+/// | `m_flLastActualJumpPressFrac` | `float32` | [`last_actual_jump_press_frac()`](Self::last_actual_jump_press_frac) → `f32` | [`set_last_actual_jump_press_frac()`](Self::set_last_actual_jump_press_frac) |
+/// | `m_nLastUsableJumpPressTick` | `int32` | [`last_usable_jump_press_tick()`](Self::last_usable_jump_press_tick) → `i32` | [`set_last_usable_jump_press_tick()`](Self::set_last_usable_jump_press_tick) |
+/// | `m_flLastUsableJumpPressFrac` | `float32` | [`last_usable_jump_press_frac()`](Self::last_usable_jump_press_frac) → `f32` | [`set_last_usable_jump_press_frac()`](Self::set_last_usable_jump_press_frac) |
+/// | `m_nLastLandedTick` | `int32` | [`last_landed_tick()`](Self::last_landed_tick) → `i32` | [`set_last_landed_tick()`](Self::set_last_landed_tick) |
+/// | `m_flLastLandedFrac` | `float32` | [`last_landed_frac()`](Self::last_landed_frac) → `f32` | [`set_last_landed_frac()`](Self::set_last_landed_frac) |
+/// | `m_flLastLandedVelocityX` | `float32` | [`last_landed_velocity_x()`](Self::last_landed_velocity_x) → `f32` | [`set_last_landed_velocity_x()`](Self::set_last_landed_velocity_x) |
+/// | `m_flLastLandedVelocityY` | `float32` | [`last_landed_velocity_y()`](Self::last_landed_velocity_y) → `f32` | [`set_last_landed_velocity_y()`](Self::set_last_landed_velocity_y) |
+/// | `m_flLastLandedVelocityZ` | `float32` | [`last_landed_velocity_z()`](Self::last_landed_velocity_z) → `f32` | [`set_last_landed_velocity_z()`](Self::set_last_landed_velocity_z) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSPlayerModernJump(pub(crate) SchemaObject);
 
@@ -15,202 +41,268 @@ impl CCSPlayerModernJump {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSPlayerModernJump")
     }
 
-    /// `CCSPlayerModernJump::m_nLastActualJumpPressTick`.
+    /// Accesses engine field `CCSPlayerModernJump::m_nLastActualJumpPressTick` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_actual_jump_press_tick` to handle errors.
     #[track_caller]
     pub fn last_actual_jump_press_tick(&self) -> i32 {
         crate::schema::expect_access(self.try_last_actual_jump_press_tick(), "CCSPlayerModernJump::m_nLastActualJumpPressTick")
     }
 
+    /// Reads `last_actual_jump_press_tick`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_actual_jump_press_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_LAST_ACTUAL_JUMP_PRESS_TICK;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `last_actual_jump_press_tick` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_actual_jump_press_tick` to handle errors.
     #[track_caller]
     pub fn set_last_actual_jump_press_tick(&self, value: i32) {
         crate::schema::expect_access(self.try_set_last_actual_jump_press_tick(value), "CCSPlayerModernJump::m_nLastActualJumpPressTick");
     }
 
+    /// Writes `last_actual_jump_press_tick` with network notification, returning access errors to the caller.
     pub fn try_set_last_actual_jump_press_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LAST_ACTUAL_JUMP_PRESS_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerModernJump::m_flLastActualJumpPressFrac`.
+    /// Accesses engine field `CCSPlayerModernJump::m_flLastActualJumpPressFrac` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_actual_jump_press_frac` to handle errors.
     #[track_caller]
     pub fn last_actual_jump_press_frac(&self) -> f32 {
         crate::schema::expect_access(self.try_last_actual_jump_press_frac(), "CCSPlayerModernJump::m_flLastActualJumpPressFrac")
     }
 
+    /// Reads `last_actual_jump_press_frac`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_actual_jump_press_frac(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_ACTUAL_JUMP_PRESS_FRAC;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_actual_jump_press_frac` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_actual_jump_press_frac` to handle errors.
     #[track_caller]
     pub fn set_last_actual_jump_press_frac(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_actual_jump_press_frac(value), "CCSPlayerModernJump::m_flLastActualJumpPressFrac");
     }
 
+    /// Writes `last_actual_jump_press_frac` with network notification, returning access errors to the caller.
     pub fn try_set_last_actual_jump_press_frac(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_ACTUAL_JUMP_PRESS_FRAC;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerModernJump::m_nLastUsableJumpPressTick`.
+    /// Accesses engine field `CCSPlayerModernJump::m_nLastUsableJumpPressTick` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_usable_jump_press_tick` to handle errors.
     #[track_caller]
     pub fn last_usable_jump_press_tick(&self) -> i32 {
         crate::schema::expect_access(self.try_last_usable_jump_press_tick(), "CCSPlayerModernJump::m_nLastUsableJumpPressTick")
     }
 
+    /// Reads `last_usable_jump_press_tick`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_usable_jump_press_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_LAST_USABLE_JUMP_PRESS_TICK;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `last_usable_jump_press_tick` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_usable_jump_press_tick` to handle errors.
     #[track_caller]
     pub fn set_last_usable_jump_press_tick(&self, value: i32) {
         crate::schema::expect_access(self.try_set_last_usable_jump_press_tick(value), "CCSPlayerModernJump::m_nLastUsableJumpPressTick");
     }
 
+    /// Writes `last_usable_jump_press_tick` with network notification, returning access errors to the caller.
     pub fn try_set_last_usable_jump_press_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LAST_USABLE_JUMP_PRESS_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerModernJump::m_flLastUsableJumpPressFrac`.
+    /// Accesses engine field `CCSPlayerModernJump::m_flLastUsableJumpPressFrac` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_usable_jump_press_frac` to handle errors.
     #[track_caller]
     pub fn last_usable_jump_press_frac(&self) -> f32 {
         crate::schema::expect_access(self.try_last_usable_jump_press_frac(), "CCSPlayerModernJump::m_flLastUsableJumpPressFrac")
     }
 
+    /// Reads `last_usable_jump_press_frac`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_usable_jump_press_frac(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_USABLE_JUMP_PRESS_FRAC;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_usable_jump_press_frac` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_usable_jump_press_frac` to handle errors.
     #[track_caller]
     pub fn set_last_usable_jump_press_frac(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_usable_jump_press_frac(value), "CCSPlayerModernJump::m_flLastUsableJumpPressFrac");
     }
 
+    /// Writes `last_usable_jump_press_frac` with network notification, returning access errors to the caller.
     pub fn try_set_last_usable_jump_press_frac(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_USABLE_JUMP_PRESS_FRAC;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerModernJump::m_nLastLandedTick`.
+    /// Accesses engine field `CCSPlayerModernJump::m_nLastLandedTick` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_landed_tick` to handle errors.
     #[track_caller]
     pub fn last_landed_tick(&self) -> i32 {
         crate::schema::expect_access(self.try_last_landed_tick(), "CCSPlayerModernJump::m_nLastLandedTick")
     }
 
+    /// Reads `last_landed_tick`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_landed_tick(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_LAST_LANDED_TICK;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `last_landed_tick` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_landed_tick` to handle errors.
     #[track_caller]
     pub fn set_last_landed_tick(&self, value: i32) {
         crate::schema::expect_access(self.try_set_last_landed_tick(value), "CCSPlayerModernJump::m_nLastLandedTick");
     }
 
+    /// Writes `last_landed_tick` with network notification, returning access errors to the caller.
     pub fn try_set_last_landed_tick(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LAST_LANDED_TICK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerModernJump::m_flLastLandedFrac`.
+    /// Accesses engine field `CCSPlayerModernJump::m_flLastLandedFrac` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_landed_frac` to handle errors.
     #[track_caller]
     pub fn last_landed_frac(&self) -> f32 {
         crate::schema::expect_access(self.try_last_landed_frac(), "CCSPlayerModernJump::m_flLastLandedFrac")
     }
 
+    /// Reads `last_landed_frac`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_landed_frac(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_LANDED_FRAC;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_landed_frac` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_landed_frac` to handle errors.
     #[track_caller]
     pub fn set_last_landed_frac(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_landed_frac(value), "CCSPlayerModernJump::m_flLastLandedFrac");
     }
 
+    /// Writes `last_landed_frac` with network notification, returning access errors to the caller.
     pub fn try_set_last_landed_frac(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_LANDED_FRAC;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerModernJump::m_flLastLandedVelocityX`.
+    /// Accesses engine field `CCSPlayerModernJump::m_flLastLandedVelocityX` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_landed_velocity_x` to handle errors.
     #[track_caller]
     pub fn last_landed_velocity_x(&self) -> f32 {
         crate::schema::expect_access(self.try_last_landed_velocity_x(), "CCSPlayerModernJump::m_flLastLandedVelocityX")
     }
 
+    /// Reads `last_landed_velocity_x`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_landed_velocity_x(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_LANDED_VELOCITY_X;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_landed_velocity_x` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_landed_velocity_x` to handle errors.
     #[track_caller]
     pub fn set_last_landed_velocity_x(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_landed_velocity_x(value), "CCSPlayerModernJump::m_flLastLandedVelocityX");
     }
 
+    /// Writes `last_landed_velocity_x` with network notification, returning access errors to the caller.
     pub fn try_set_last_landed_velocity_x(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_LANDED_VELOCITY_X;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerModernJump::m_flLastLandedVelocityY`.
+    /// Accesses engine field `CCSPlayerModernJump::m_flLastLandedVelocityY` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_landed_velocity_y` to handle errors.
     #[track_caller]
     pub fn last_landed_velocity_y(&self) -> f32 {
         crate::schema::expect_access(self.try_last_landed_velocity_y(), "CCSPlayerModernJump::m_flLastLandedVelocityY")
     }
 
+    /// Reads `last_landed_velocity_y`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_landed_velocity_y(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_LANDED_VELOCITY_Y;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_landed_velocity_y` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_landed_velocity_y` to handle errors.
     #[track_caller]
     pub fn set_last_landed_velocity_y(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_landed_velocity_y(value), "CCSPlayerModernJump::m_flLastLandedVelocityY");
     }
 
+    /// Writes `last_landed_velocity_y` with network notification, returning access errors to the caller.
     pub fn try_set_last_landed_velocity_y(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_LANDED_VELOCITY_Y;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerModernJump::m_flLastLandedVelocityZ`.
+    /// Accesses engine field `CCSPlayerModernJump::m_flLastLandedVelocityZ` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_landed_velocity_z` to handle errors.
     #[track_caller]
     pub fn last_landed_velocity_z(&self) -> f32 {
         crate::schema::expect_access(self.try_last_landed_velocity_z(), "CCSPlayerModernJump::m_flLastLandedVelocityZ")
     }
 
+    /// Reads `last_landed_velocity_z`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_landed_velocity_z(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_LANDED_VELOCITY_Z;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_landed_velocity_z` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_landed_velocity_z` to handle errors.
     #[track_caller]
     pub fn set_last_landed_velocity_z(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_landed_velocity_z(value), "CCSPlayerModernJump::m_flLastLandedVelocityZ");
     }
 
+    /// Writes `last_landed_velocity_z` with network notification, returning access errors to the caller.
     pub fn try_set_last_landed_velocity_z(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_LANDED_VELOCITY_Z;
         self.object().set_float(field.class, field.field, value, true)

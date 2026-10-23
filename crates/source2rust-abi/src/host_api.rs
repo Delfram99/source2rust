@@ -282,9 +282,9 @@ pub struct S2REventContext {
 pub type S2REventCallback = unsafe extern "C" fn(event: *mut c_void, context: *mut S2REventContext) -> i32;
 
 #[repr(C)]
-#[derive(Clone, Copy, Default)]
 /// Event pointers are borrowed except those returned by `create_event`.
 /// `fire_event` and `cancel_event` consume created events. Returned strings are borrowed until the next mutation.
+#[derive(Clone, Copy, Default)]
 pub struct S2REventApi {
     pub hook_event: Option<unsafe extern "C" fn(name: *const c_char, mode: i32, callback: S2REventCallback) -> bool>,
     pub unhook_event: Option<unsafe extern "C" fn(name: *const c_char, mode: i32, callback: S2REventCallback) -> bool>,
@@ -354,8 +354,11 @@ pub struct S2RCommandApi {
 #[repr(u32)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum S2RAdminCachePart {
+    /// Global command and command-group flag overrides.
     Overrides = 0,
+    /// Group records; clearing this part also invalidates admin records.
     Groups = 1,
+    /// Individual admin records and player assignments.
     Admins = 2,
 }
 

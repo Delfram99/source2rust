@@ -2,6 +2,28 @@
 use super::super::classes::CCSGameModeRules_ArmsRace as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSGameModeRules_ArmsRace`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CCSGameModeRules`](crate::schema::wrappers::CCSGameModeRules). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSGameModeRules_ArmsRace)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_WeaponSequence` | `CNetworkUtlVectorBase< CUtlString >` | [`weapon_sequence()`](Self::weapon_sequence) → `SchemaVector<String>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSGameModeRules_ArmsRace(pub(crate) super::CCSGameModeRules);
 
@@ -15,24 +37,28 @@ impl CCSGameModeRules_ArmsRace {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSGameModeRules_ArmsRace")
     }
 
-    /// `CCSGameModeRules_ArmsRace::m_WeaponSequence`.
+    /// Accesses engine field `CCSGameModeRules_ArmsRace::m_WeaponSequence` (`CNetworkUtlVectorBase< CUtlString >`).
     pub fn weapon_sequence(&self) -> crate::schema::SchemaVector<String> {
         let field = &fields::WEAPON_SEQUENCE;
         <crate::schema::SchemaVector<String>>::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CCSGameModeRules` base class.
     pub fn parent(&self) -> super::CCSGameModeRules {
         self.0.clone()
     }

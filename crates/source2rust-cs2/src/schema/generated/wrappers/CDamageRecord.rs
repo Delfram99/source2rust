@@ -2,6 +2,38 @@
 use super::super::classes::CDamageRecord as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CDamageRecord`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CDamageRecord)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_PlayerDamager` | `CHandle< CCSPlayerPawn >` | [`player_damager()`](Self::player_damager) → `wrappers::CCSPlayerPawn` | [`set_player_damager(i32)`](Self::set_player_damager) (full handle) |
+/// | `m_PlayerRecipient` | `CHandle< CCSPlayerPawn >` | [`player_recipient()`](Self::player_recipient) → `wrappers::CCSPlayerPawn` | [`set_player_recipient(i32)`](Self::set_player_recipient) (full handle) |
+/// | `m_hPlayerControllerDamager` | `CHandle< CCSPlayerController >` | [`player_controller_damager()`](Self::player_controller_damager) → `wrappers::CCSPlayerController` | [`set_player_controller_damager(i32)`](Self::set_player_controller_damager) (full handle) |
+/// | `m_hPlayerControllerRecipient` | `CHandle< CCSPlayerController >` | [`player_controller_recipient()`](Self::player_controller_recipient) → `wrappers::CCSPlayerController` | [`set_player_controller_recipient(i32)`](Self::set_player_controller_recipient) (full handle) |
+/// | `m_szPlayerDamagerName` | `CUtlString` | [`player_damager_name()`](Self::player_damager_name) → `String` | [`set_player_damager_name()`](Self::set_player_damager_name) |
+/// | `m_szPlayerRecipientName` | `CUtlString` | [`player_recipient_name()`](Self::player_recipient_name) → `String` | [`set_player_recipient_name()`](Self::set_player_recipient_name) |
+/// | `m_DamagerXuid` | `uint64` | [`damager_xuid()`](Self::damager_xuid) → `u64` | [`set_damager_xuid()`](Self::set_damager_xuid) |
+/// | `m_RecipientXuid` | `uint64` | [`recipient_xuid()`](Self::recipient_xuid) → `u64` | [`set_recipient_xuid()`](Self::set_recipient_xuid) |
+/// | `m_flBulletsDamage` | `float32` | [`bullets_damage()`](Self::bullets_damage) → `f32` | [`set_bullets_damage()`](Self::set_bullets_damage) |
+/// | `m_flDamage` | `float32` | [`damage()`](Self::damage) → `f32` | [`set_damage()`](Self::set_damage) |
+/// | `m_flActualHealthRemoved` | `float32` | [`actual_health_removed()`](Self::actual_health_removed) → `f32` | [`set_actual_health_removed()`](Self::set_actual_health_removed) |
+/// | `m_iNumHits` | `int32` | [`num_hits()`](Self::num_hits) → `i32` | [`set_num_hits()`](Self::set_num_hits) |
+/// | `m_iLastBulletUpdate` | `int32` | [`last_bullet_update()`](Self::last_bullet_update) → `i32` | [`set_last_bullet_update()`](Self::set_last_bullet_update) |
+/// | `m_bIsOtherEnemy` | `bool` | [`is_other_enemy()`](Self::is_other_enemy) → `bool` | [`set_is_other_enemy()`](Self::set_is_other_enemy) |
+/// | `m_killType` | `EKillTypes_t` | [`kill_type()`](Self::kill_type) → `enums::EKillTypes_t` | [`set_kill_type()`](Self::set_kill_type) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CDamageRecord(pub(crate) SchemaObject);
 
@@ -15,308 +47,404 @@ impl CDamageRecord {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CDamageRecord")
     }
 
-    /// `CDamageRecord::m_PlayerDamager`.
+    /// Accesses engine field `CDamageRecord::m_PlayerDamager` (`CHandle< CCSPlayerPawn >`).
     pub fn player_damager(&self) -> super::CCSPlayerPawn {
         let field = &fields::PLAYER_DAMAGER;
         super::CCSPlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `player_damager` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_player_damager` to handle errors.
     #[track_caller]
     pub fn set_player_damager(&self, value: i32) {
         crate::schema::expect_access(self.try_set_player_damager(value), "CDamageRecord::m_PlayerDamager");
     }
 
+    /// Writes `player_damager` with network notification, returning access errors to the caller.
     pub fn try_set_player_damager(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PLAYER_DAMAGER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CDamageRecord::m_PlayerRecipient`.
+    /// Accesses engine field `CDamageRecord::m_PlayerRecipient` (`CHandle< CCSPlayerPawn >`).
     pub fn player_recipient(&self) -> super::CCSPlayerPawn {
         let field = &fields::PLAYER_RECIPIENT;
         super::CCSPlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `player_recipient` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_player_recipient` to handle errors.
     #[track_caller]
     pub fn set_player_recipient(&self, value: i32) {
         crate::schema::expect_access(self.try_set_player_recipient(value), "CDamageRecord::m_PlayerRecipient");
     }
 
+    /// Writes `player_recipient` with network notification, returning access errors to the caller.
     pub fn try_set_player_recipient(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PLAYER_RECIPIENT;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CDamageRecord::m_hPlayerControllerDamager`.
+    /// Accesses engine field `CDamageRecord::m_hPlayerControllerDamager` (`CHandle< CCSPlayerController >`).
     pub fn player_controller_damager(&self) -> super::CCSPlayerController {
         let field = &fields::H_PLAYER_CONTROLLER_DAMAGER;
         super::CCSPlayerController::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `player_controller_damager` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_player_controller_damager` to handle errors.
     #[track_caller]
     pub fn set_player_controller_damager(&self, value: i32) {
         crate::schema::expect_access(self.try_set_player_controller_damager(value), "CDamageRecord::m_hPlayerControllerDamager");
     }
 
+    /// Writes `player_controller_damager` with network notification, returning access errors to the caller.
     pub fn try_set_player_controller_damager(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PLAYER_CONTROLLER_DAMAGER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CDamageRecord::m_hPlayerControllerRecipient`.
+    /// Accesses engine field `CDamageRecord::m_hPlayerControllerRecipient` (`CHandle< CCSPlayerController >`).
     pub fn player_controller_recipient(&self) -> super::CCSPlayerController {
         let field = &fields::H_PLAYER_CONTROLLER_RECIPIENT;
         super::CCSPlayerController::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `player_controller_recipient` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_player_controller_recipient` to handle errors.
     #[track_caller]
     pub fn set_player_controller_recipient(&self, value: i32) {
         crate::schema::expect_access(self.try_set_player_controller_recipient(value), "CDamageRecord::m_hPlayerControllerRecipient");
     }
 
+    /// Writes `player_controller_recipient` with network notification, returning access errors to the caller.
     pub fn try_set_player_controller_recipient(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PLAYER_CONTROLLER_RECIPIENT;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CDamageRecord::m_szPlayerDamagerName`.
+    /// Accesses engine field `CDamageRecord::m_szPlayerDamagerName` (`CUtlString`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_player_damager_name` to handle errors.
     #[track_caller]
     pub fn player_damager_name(&self) -> String {
         crate::schema::expect_access(self.try_player_damager_name(), "CDamageRecord::m_szPlayerDamagerName")
     }
 
+    /// Reads `player_damager_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_player_damager_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_PLAYER_DAMAGER_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `player_damager_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_player_damager_name` to handle errors.
     #[track_caller]
     pub fn set_player_damager_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_player_damager_name(value), "CDamageRecord::m_szPlayerDamagerName");
     }
 
+    /// Writes `player_damager_name` with network notification, returning access errors to the caller.
     pub fn try_set_player_damager_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_PLAYER_DAMAGER_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CDamageRecord::m_szPlayerRecipientName`.
+    /// Accesses engine field `CDamageRecord::m_szPlayerRecipientName` (`CUtlString`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_player_recipient_name` to handle errors.
     #[track_caller]
     pub fn player_recipient_name(&self) -> String {
         crate::schema::expect_access(self.try_player_recipient_name(), "CDamageRecord::m_szPlayerRecipientName")
     }
 
+    /// Reads `player_recipient_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_player_recipient_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_PLAYER_RECIPIENT_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `player_recipient_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_player_recipient_name` to handle errors.
     #[track_caller]
     pub fn set_player_recipient_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_player_recipient_name(value), "CDamageRecord::m_szPlayerRecipientName");
     }
 
+    /// Writes `player_recipient_name` with network notification, returning access errors to the caller.
     pub fn try_set_player_recipient_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_PLAYER_RECIPIENT_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CDamageRecord::m_DamagerXuid`.
+    /// Accesses engine field `CDamageRecord::m_DamagerXuid` (`uint64`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damager_xuid` to handle errors.
     #[track_caller]
     pub fn damager_xuid(&self) -> u64 {
         crate::schema::expect_access(self.try_damager_xuid(), "CDamageRecord::m_DamagerXuid")
     }
 
+    /// Reads `damager_xuid`, returning an error for an invalid object or incompatible schema.
     pub fn try_damager_xuid(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::DAMAGER_XUID;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `damager_xuid` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damager_xuid` to handle errors.
     #[track_caller]
     pub fn set_damager_xuid(&self, value: u64) {
         crate::schema::expect_access(self.try_set_damager_xuid(value), "CDamageRecord::m_DamagerXuid");
     }
 
+    /// Writes `damager_xuid` with network notification, returning access errors to the caller.
     pub fn try_set_damager_xuid(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::DAMAGER_XUID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CDamageRecord::m_RecipientXuid`.
+    /// Accesses engine field `CDamageRecord::m_RecipientXuid` (`uint64`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_recipient_xuid` to handle errors.
     #[track_caller]
     pub fn recipient_xuid(&self) -> u64 {
         crate::schema::expect_access(self.try_recipient_xuid(), "CDamageRecord::m_RecipientXuid")
     }
 
+    /// Reads `recipient_xuid`, returning an error for an invalid object or incompatible schema.
     pub fn try_recipient_xuid(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::RECIPIENT_XUID;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `recipient_xuid` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_recipient_xuid` to handle errors.
     #[track_caller]
     pub fn set_recipient_xuid(&self, value: u64) {
         crate::schema::expect_access(self.try_set_recipient_xuid(value), "CDamageRecord::m_RecipientXuid");
     }
 
+    /// Writes `recipient_xuid` with network notification, returning access errors to the caller.
     pub fn try_set_recipient_xuid(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::RECIPIENT_XUID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CDamageRecord::m_flBulletsDamage`.
+    /// Accesses engine field `CDamageRecord::m_flBulletsDamage` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bullets_damage` to handle errors.
     #[track_caller]
     pub fn bullets_damage(&self) -> f32 {
         crate::schema::expect_access(self.try_bullets_damage(), "CDamageRecord::m_flBulletsDamage")
     }
 
+    /// Reads `bullets_damage`, returning an error for an invalid object or incompatible schema.
     pub fn try_bullets_damage(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BULLETS_DAMAGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `bullets_damage` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bullets_damage` to handle errors.
     #[track_caller]
     pub fn set_bullets_damage(&self, value: f32) {
         crate::schema::expect_access(self.try_set_bullets_damage(value), "CDamageRecord::m_flBulletsDamage");
     }
 
+    /// Writes `bullets_damage` with network notification, returning access errors to the caller.
     pub fn try_set_bullets_damage(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BULLETS_DAMAGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CDamageRecord::m_flDamage`.
+    /// Accesses engine field `CDamageRecord::m_flDamage` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damage` to handle errors.
     #[track_caller]
     pub fn damage(&self) -> f32 {
         crate::schema::expect_access(self.try_damage(), "CDamageRecord::m_flDamage")
     }
 
+    /// Reads `damage`, returning an error for an invalid object or incompatible schema.
     pub fn try_damage(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DAMAGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `damage` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damage` to handle errors.
     #[track_caller]
     pub fn set_damage(&self, value: f32) {
         crate::schema::expect_access(self.try_set_damage(value), "CDamageRecord::m_flDamage");
     }
 
+    /// Writes `damage` with network notification, returning access errors to the caller.
     pub fn try_set_damage(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DAMAGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CDamageRecord::m_flActualHealthRemoved`.
+    /// Accesses engine field `CDamageRecord::m_flActualHealthRemoved` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_actual_health_removed` to handle errors.
     #[track_caller]
     pub fn actual_health_removed(&self) -> f32 {
         crate::schema::expect_access(self.try_actual_health_removed(), "CDamageRecord::m_flActualHealthRemoved")
     }
 
+    /// Reads `actual_health_removed`, returning an error for an invalid object or incompatible schema.
     pub fn try_actual_health_removed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ACTUAL_HEALTH_REMOVED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `actual_health_removed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_actual_health_removed` to handle errors.
     #[track_caller]
     pub fn set_actual_health_removed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_actual_health_removed(value), "CDamageRecord::m_flActualHealthRemoved");
     }
 
+    /// Writes `actual_health_removed` with network notification, returning access errors to the caller.
     pub fn try_set_actual_health_removed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ACTUAL_HEALTH_REMOVED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CDamageRecord::m_iNumHits`.
+    /// Accesses engine field `CDamageRecord::m_iNumHits` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_num_hits` to handle errors.
     #[track_caller]
     pub fn num_hits(&self) -> i32 {
         crate::schema::expect_access(self.try_num_hits(), "CDamageRecord::m_iNumHits")
     }
 
+    /// Reads `num_hits`, returning an error for an invalid object or incompatible schema.
     pub fn try_num_hits(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_NUM_HITS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `num_hits` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_num_hits` to handle errors.
     #[track_caller]
     pub fn set_num_hits(&self, value: i32) {
         crate::schema::expect_access(self.try_set_num_hits(value), "CDamageRecord::m_iNumHits");
     }
 
+    /// Writes `num_hits` with network notification, returning access errors to the caller.
     pub fn try_set_num_hits(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_NUM_HITS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CDamageRecord::m_iLastBulletUpdate`.
+    /// Accesses engine field `CDamageRecord::m_iLastBulletUpdate` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_bullet_update` to handle errors.
     #[track_caller]
     pub fn last_bullet_update(&self) -> i32 {
         crate::schema::expect_access(self.try_last_bullet_update(), "CDamageRecord::m_iLastBulletUpdate")
     }
 
+    /// Reads `last_bullet_update`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_bullet_update(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_LAST_BULLET_UPDATE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `last_bullet_update` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_bullet_update` to handle errors.
     #[track_caller]
     pub fn set_last_bullet_update(&self, value: i32) {
         crate::schema::expect_access(self.try_set_last_bullet_update(value), "CDamageRecord::m_iLastBulletUpdate");
     }
 
+    /// Writes `last_bullet_update` with network notification, returning access errors to the caller.
     pub fn try_set_last_bullet_update(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_LAST_BULLET_UPDATE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CDamageRecord::m_bIsOtherEnemy`.
+    /// Accesses engine field `CDamageRecord::m_bIsOtherEnemy` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_other_enemy` to handle errors.
     #[track_caller]
     pub fn is_other_enemy(&self) -> bool {
         crate::schema::expect_access(self.try_is_other_enemy(), "CDamageRecord::m_bIsOtherEnemy")
     }
 
+    /// Reads `is_other_enemy`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_other_enemy(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_OTHER_ENEMY;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_other_enemy` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_other_enemy` to handle errors.
     #[track_caller]
     pub fn set_is_other_enemy(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_other_enemy(value), "CDamageRecord::m_bIsOtherEnemy");
     }
 
+    /// Writes `is_other_enemy` with network notification, returning access errors to the caller.
     pub fn try_set_is_other_enemy(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_OTHER_ENEMY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CDamageRecord::m_killType`.
+    /// Accesses engine field `CDamageRecord::m_killType` (`EKillTypes_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_kill_type` to handle errors.
     #[track_caller]
     pub fn kill_type(&self) -> crate::schema::enums::EKillTypes_t {
         crate::schema::expect_access(self.try_kill_type(), "CDamageRecord::m_killType")
     }
 
+    /// Reads `kill_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_kill_type(&self) -> Result<crate::schema::enums::EKillTypes_t, crate::ApiError> {
         let field = &fields::KILL_TYPE;
         <crate::schema::enums::EKillTypes_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `kill_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_kill_type` to handle errors.
     #[track_caller]
     pub fn set_kill_type(&self, value: crate::schema::enums::EKillTypes_t) {
         crate::schema::expect_access(self.try_set_kill_type(value), "CDamageRecord::m_killType");
     }
 
+    /// Writes `kill_type` with network notification, returning access errors to the caller.
     pub fn try_set_kill_type(&self, value: crate::schema::enums::EKillTypes_t) -> Result<(), crate::ApiError> {
         let field = &fields::KILL_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))

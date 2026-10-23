@@ -2,6 +2,67 @@
 use super::super::classes::CLogicNPCCounter as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CLogicNPCCounter`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CLogicNPCCounter)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_OnMinCountAll` | `CEntityIOOutput` | [`on_min_count_all()`](Self::on_min_count_all) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnMaxCountAll` | `CEntityIOOutput` | [`on_max_count_all()`](Self::on_max_count_all) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnMinCount_1` | `CEntityIOOutput` | [`on_min_count_1()`](Self::on_min_count_1) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnMaxCount_1` | `CEntityIOOutput` | [`on_max_count_1()`](Self::on_max_count_1) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnMinCount_2` | `CEntityIOOutput` | [`on_min_count_2()`](Self::on_min_count_2) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnMaxCount_2` | `CEntityIOOutput` | [`on_max_count_2()`](Self::on_max_count_2) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnMinCount_3` | `CEntityIOOutput` | [`on_min_count_3()`](Self::on_min_count_3) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnMaxCount_3` | `CEntityIOOutput` | [`on_max_count_3()`](Self::on_max_count_3) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_hSource` | `CEntityHandle` | [`source()`](Self::source) → `EntityHandle<wrappers::CEntityInstance>` | [`set_source()`](Self::set_source) |
+/// | `m_iszSourceEntityName` | `CUtlSymbolLarge` | [`source_entity_name()`](Self::source_entity_name) → `String` | [`set_source_entity_name()`](Self::set_source_entity_name) |
+/// | `m_flDistanceMax` | `float32` | [`distance_max()`](Self::distance_max) → `f32` | [`set_distance_max()`](Self::set_distance_max) |
+/// | `m_bDisabled` | `bool` | [`disabled()`](Self::disabled) → `bool` | [`set_disabled()`](Self::set_disabled) |
+/// | `m_nMinCountAll` | `int32` | [`min_count_all()`](Self::min_count_all) → `i32` | [`set_min_count_all()`](Self::set_min_count_all) |
+/// | `m_nMaxCountAll` | `int32` | [`max_count_all()`](Self::max_count_all) → `i32` | [`set_max_count_all()`](Self::set_max_count_all) |
+/// | `m_nMinFactorAll` | `int32` | [`min_factor_all()`](Self::min_factor_all) → `i32` | [`set_min_factor_all()`](Self::set_min_factor_all) |
+/// | `m_nMaxFactorAll` | `int32` | [`max_factor_all()`](Self::max_factor_all) → `i32` | [`set_max_factor_all()`](Self::set_max_factor_all) |
+/// | `m_iszNPCClassname_1` | `CUtlSymbolLarge` | [`npc_classname_1()`](Self::npc_classname_1) → `String` | [`set_npc_classname_1()`](Self::set_npc_classname_1) |
+/// | `m_nNPCState_1` | `int32` | [`npc_state_1()`](Self::npc_state_1) → `i32` | [`set_npc_state_1()`](Self::set_npc_state_1) |
+/// | `m_bInvertState_1` | `bool` | [`invert_state_1()`](Self::invert_state_1) → `bool` | [`set_invert_state_1()`](Self::set_invert_state_1) |
+/// | `m_nMinCount_1` | `int32` | [`min_count_1()`](Self::min_count_1) → `i32` | [`set_min_count_1()`](Self::set_min_count_1) |
+/// | `m_nMaxCount_1` | `int32` | [`max_count_1()`](Self::max_count_1) → `i32` | [`set_max_count_1()`](Self::set_max_count_1) |
+/// | `m_nMinFactor_1` | `int32` | [`min_factor_1()`](Self::min_factor_1) → `i32` | [`set_min_factor_1()`](Self::set_min_factor_1) |
+/// | `m_nMaxFactor_1` | `int32` | [`max_factor_1()`](Self::max_factor_1) → `i32` | [`set_max_factor_1()`](Self::set_max_factor_1) |
+/// | `m_flDefaultDist_1` | `float32` | [`default_dist_1()`](Self::default_dist_1) → `f32` | [`set_default_dist_1()`](Self::set_default_dist_1) |
+/// | `m_iszNPCClassname_2` | `CUtlSymbolLarge` | [`npc_classname_2()`](Self::npc_classname_2) → `String` | [`set_npc_classname_2()`](Self::set_npc_classname_2) |
+/// | `m_nNPCState_2` | `int32` | [`npc_state_2()`](Self::npc_state_2) → `i32` | [`set_npc_state_2()`](Self::set_npc_state_2) |
+/// | `m_bInvertState_2` | `bool` | [`invert_state_2()`](Self::invert_state_2) → `bool` | [`set_invert_state_2()`](Self::set_invert_state_2) |
+/// | `m_nMinCount_2` | `int32` | [`min_count_2()`](Self::min_count_2) → `i32` | [`set_min_count_2()`](Self::set_min_count_2) |
+/// | `m_nMaxCount_2` | `int32` | [`max_count_2()`](Self::max_count_2) → `i32` | [`set_max_count_2()`](Self::set_max_count_2) |
+/// | `m_nMinFactor_2` | `int32` | [`min_factor_2()`](Self::min_factor_2) → `i32` | [`set_min_factor_2()`](Self::set_min_factor_2) |
+/// | `m_nMaxFactor_2` | `int32` | [`max_factor_2()`](Self::max_factor_2) → `i32` | [`set_max_factor_2()`](Self::set_max_factor_2) |
+/// | `m_flDefaultDist_2` | `float32` | [`default_dist_2()`](Self::default_dist_2) → `f32` | [`set_default_dist_2()`](Self::set_default_dist_2) |
+/// | `m_iszNPCClassname_3` | `CUtlSymbolLarge` | [`npc_classname_3()`](Self::npc_classname_3) → `String` | [`set_npc_classname_3()`](Self::set_npc_classname_3) |
+/// | `m_nNPCState_3` | `int32` | [`npc_state_3()`](Self::npc_state_3) → `i32` | [`set_npc_state_3()`](Self::set_npc_state_3) |
+/// | `m_bInvertState_3` | `bool` | [`invert_state_3()`](Self::invert_state_3) → `bool` | [`set_invert_state_3()`](Self::set_invert_state_3) |
+/// | `m_nMinCount_3` | `int32` | [`min_count_3()`](Self::min_count_3) → `i32` | [`set_min_count_3()`](Self::set_min_count_3) |
+/// | `m_nMaxCount_3` | `int32` | [`max_count_3()`](Self::max_count_3) → `i32` | [`set_max_count_3()`](Self::set_max_count_3) |
+/// | `m_nMinFactor_3` | `int32` | [`min_factor_3()`](Self::min_factor_3) → `i32` | [`set_min_factor_3()`](Self::set_min_factor_3) |
+/// | `m_nMaxFactor_3` | `int32` | [`max_factor_3()`](Self::max_factor_3) → `i32` | [`set_max_factor_3()`](Self::set_max_factor_3) |
+/// | `m_flDefaultDist_3` | `float32` | [`default_dist_3()`](Self::default_dist_3) → `f32` | [`set_default_dist_3()`](Self::set_default_dist_3) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CLogicNPCCounter(pub(crate) super::CBaseEntity);
 
@@ -15,743 +76,972 @@ impl CLogicNPCCounter {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CLogicNPCCounter")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CLogicNPCCounter::m_OnMinCountAll`.
+    /// Accesses engine field `CLogicNPCCounter::m_OnMinCountAll` (`CEntityIOOutput`).
     pub fn on_min_count_all(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_MIN_COUNT_ALL;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicNPCCounter::m_OnMaxCountAll`.
+    /// Accesses engine field `CLogicNPCCounter::m_OnMaxCountAll` (`CEntityIOOutput`).
     pub fn on_max_count_all(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_MAX_COUNT_ALL;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicNPCCounter::m_OnMinCount_1`.
+    /// Accesses engine field `CLogicNPCCounter::m_OnMinCount_1` (`CEntityIOOutput`).
     pub fn on_min_count_1(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_MIN_COUNT_1;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicNPCCounter::m_OnMaxCount_1`.
+    /// Accesses engine field `CLogicNPCCounter::m_OnMaxCount_1` (`CEntityIOOutput`).
     pub fn on_max_count_1(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_MAX_COUNT_1;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicNPCCounter::m_OnMinCount_2`.
+    /// Accesses engine field `CLogicNPCCounter::m_OnMinCount_2` (`CEntityIOOutput`).
     pub fn on_min_count_2(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_MIN_COUNT_2;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicNPCCounter::m_OnMaxCount_2`.
+    /// Accesses engine field `CLogicNPCCounter::m_OnMaxCount_2` (`CEntityIOOutput`).
     pub fn on_max_count_2(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_MAX_COUNT_2;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicNPCCounter::m_OnMinCount_3`.
+    /// Accesses engine field `CLogicNPCCounter::m_OnMinCount_3` (`CEntityIOOutput`).
     pub fn on_min_count_3(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_MIN_COUNT_3;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicNPCCounter::m_OnMaxCount_3`.
+    /// Accesses engine field `CLogicNPCCounter::m_OnMaxCount_3` (`CEntityIOOutput`).
     pub fn on_max_count_3(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_MAX_COUNT_3;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicNPCCounter::m_hSource`.
+    /// Accesses engine field `CLogicNPCCounter::m_hSource` (`CEntityHandle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_source` to handle errors.
     #[track_caller]
     pub fn source(&self) -> crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> {
         crate::schema::expect_access(self.try_source(), "CLogicNPCCounter::m_hSource")
     }
 
+    /// Reads `source`, returning an error for an invalid object or incompatible schema.
     pub fn try_source(&self) -> Result<crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>, crate::ApiError> {
         let field = &fields::H_SOURCE;
         <crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `source` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_source` to handle errors.
     #[track_caller]
     pub fn set_source(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) {
         crate::schema::expect_access(self.try_set_source(value), "CLogicNPCCounter::m_hSource");
     }
 
+    /// Writes `source` with network notification, returning access errors to the caller.
     pub fn try_set_source(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) -> Result<(), crate::ApiError> {
         let field = &fields::H_SOURCE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicNPCCounter::m_iszSourceEntityName`.
+    /// Accesses engine field `CLogicNPCCounter::m_iszSourceEntityName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_source_entity_name` to handle errors.
     #[track_caller]
     pub fn source_entity_name(&self) -> String {
         crate::schema::expect_access(self.try_source_entity_name(), "CLogicNPCCounter::m_iszSourceEntityName")
     }
 
+    /// Reads `source_entity_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_source_entity_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SOURCE_ENTITY_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `source_entity_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_source_entity_name` to handle errors.
     #[track_caller]
     pub fn set_source_entity_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_source_entity_name(value), "CLogicNPCCounter::m_iszSourceEntityName");
     }
 
+    /// Writes `source_entity_name` with network notification, returning access errors to the caller.
     pub fn try_set_source_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SOURCE_ENTITY_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CLogicNPCCounter::m_flDistanceMax`.
+    /// Accesses engine field `CLogicNPCCounter::m_flDistanceMax` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_distance_max` to handle errors.
     #[track_caller]
     pub fn distance_max(&self) -> f32 {
         crate::schema::expect_access(self.try_distance_max(), "CLogicNPCCounter::m_flDistanceMax")
     }
 
+    /// Reads `distance_max`, returning an error for an invalid object or incompatible schema.
     pub fn try_distance_max(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DISTANCE_MAX;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `distance_max` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_distance_max` to handle errors.
     #[track_caller]
     pub fn set_distance_max(&self, value: f32) {
         crate::schema::expect_access(self.try_set_distance_max(value), "CLogicNPCCounter::m_flDistanceMax");
     }
 
+    /// Writes `distance_max` with network notification, returning access errors to the caller.
     pub fn try_set_distance_max(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DISTANCE_MAX;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLogicNPCCounter::m_bDisabled`.
+    /// Accesses engine field `CLogicNPCCounter::m_bDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disabled` to handle errors.
     #[track_caller]
     pub fn disabled(&self) -> bool {
         crate::schema::expect_access(self.try_disabled(), "CLogicNPCCounter::m_bDisabled")
     }
 
+    /// Reads `disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disabled` to handle errors.
     #[track_caller]
     pub fn set_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_disabled(value), "CLogicNPCCounter::m_bDisabled");
     }
 
+    /// Writes `disabled` with network notification, returning access errors to the caller.
     pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CLogicNPCCounter::m_nMinCountAll`.
+    /// Accesses engine field `CLogicNPCCounter::m_nMinCountAll` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_min_count_all` to handle errors.
     #[track_caller]
     pub fn min_count_all(&self) -> i32 {
         crate::schema::expect_access(self.try_min_count_all(), "CLogicNPCCounter::m_nMinCountAll")
     }
 
+    /// Reads `min_count_all`, returning an error for an invalid object or incompatible schema.
     pub fn try_min_count_all(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MIN_COUNT_ALL;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `min_count_all` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_min_count_all` to handle errors.
     #[track_caller]
     pub fn set_min_count_all(&self, value: i32) {
         crate::schema::expect_access(self.try_set_min_count_all(value), "CLogicNPCCounter::m_nMinCountAll");
     }
 
+    /// Writes `min_count_all` with network notification, returning access errors to the caller.
     pub fn try_set_min_count_all(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MIN_COUNT_ALL;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLogicNPCCounter::m_nMaxCountAll`.
+    /// Accesses engine field `CLogicNPCCounter::m_nMaxCountAll` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_count_all` to handle errors.
     #[track_caller]
     pub fn max_count_all(&self) -> i32 {
         crate::schema::expect_access(self.try_max_count_all(), "CLogicNPCCounter::m_nMaxCountAll")
     }
 
+    /// Reads `max_count_all`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_count_all(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MAX_COUNT_ALL;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `max_count_all` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_count_all` to handle errors.
     #[track_caller]
     pub fn set_max_count_all(&self, value: i32) {
         crate::schema::expect_access(self.try_set_max_count_all(value), "CLogicNPCCounter::m_nMaxCountAll");
     }
 
+    /// Writes `max_count_all` with network notification, returning access errors to the caller.
     pub fn try_set_max_count_all(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MAX_COUNT_ALL;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLogicNPCCounter::m_nMinFactorAll`.
+    /// Accesses engine field `CLogicNPCCounter::m_nMinFactorAll` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_min_factor_all` to handle errors.
     #[track_caller]
     pub fn min_factor_all(&self) -> i32 {
         crate::schema::expect_access(self.try_min_factor_all(), "CLogicNPCCounter::m_nMinFactorAll")
     }
 
+    /// Reads `min_factor_all`, returning an error for an invalid object or incompatible schema.
     pub fn try_min_factor_all(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MIN_FACTOR_ALL;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `min_factor_all` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_min_factor_all` to handle errors.
     #[track_caller]
     pub fn set_min_factor_all(&self, value: i32) {
         crate::schema::expect_access(self.try_set_min_factor_all(value), "CLogicNPCCounter::m_nMinFactorAll");
     }
 
+    /// Writes `min_factor_all` with network notification, returning access errors to the caller.
     pub fn try_set_min_factor_all(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MIN_FACTOR_ALL;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLogicNPCCounter::m_nMaxFactorAll`.
+    /// Accesses engine field `CLogicNPCCounter::m_nMaxFactorAll` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_factor_all` to handle errors.
     #[track_caller]
     pub fn max_factor_all(&self) -> i32 {
         crate::schema::expect_access(self.try_max_factor_all(), "CLogicNPCCounter::m_nMaxFactorAll")
     }
 
+    /// Reads `max_factor_all`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_factor_all(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MAX_FACTOR_ALL;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `max_factor_all` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_factor_all` to handle errors.
     #[track_caller]
     pub fn set_max_factor_all(&self, value: i32) {
         crate::schema::expect_access(self.try_set_max_factor_all(value), "CLogicNPCCounter::m_nMaxFactorAll");
     }
 
+    /// Writes `max_factor_all` with network notification, returning access errors to the caller.
     pub fn try_set_max_factor_all(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MAX_FACTOR_ALL;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLogicNPCCounter::m_iszNPCClassname_1`.
+    /// Accesses engine field `CLogicNPCCounter::m_iszNPCClassname_1` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_npc_classname_1` to handle errors.
     #[track_caller]
     pub fn npc_classname_1(&self) -> String {
         crate::schema::expect_access(self.try_npc_classname_1(), "CLogicNPCCounter::m_iszNPCClassname_1")
     }
 
+    /// Reads `npc_classname_1`, returning an error for an invalid object or incompatible schema.
     pub fn try_npc_classname_1(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_NPC_CLASSNAME_1;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `npc_classname_1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_npc_classname_1` to handle errors.
     #[track_caller]
     pub fn set_npc_classname_1(&self, value: &str) {
         crate::schema::expect_access(self.try_set_npc_classname_1(value), "CLogicNPCCounter::m_iszNPCClassname_1");
     }
 
+    /// Writes `npc_classname_1` with network notification, returning access errors to the caller.
     pub fn try_set_npc_classname_1(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_NPC_CLASSNAME_1;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CLogicNPCCounter::m_nNPCState_1`.
+    /// Accesses engine field `CLogicNPCCounter::m_nNPCState_1` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_npc_state_1` to handle errors.
     #[track_caller]
     pub fn npc_state_1(&self) -> i32 {
         crate::schema::expect_access(self.try_npc_state_1(), "CLogicNPCCounter::m_nNPCState_1")
     }
 
+    /// Reads `npc_state_1`, returning an error for an invalid object or incompatible schema.
     pub fn try_npc_state_1(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_NPC_STATE_1;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `npc_state_1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_npc_state_1` to handle errors.
     #[track_caller]
     pub fn set_npc_state_1(&self, value: i32) {
         crate::schema::expect_access(self.try_set_npc_state_1(value), "CLogicNPCCounter::m_nNPCState_1");
     }
 
+    /// Writes `npc_state_1` with network notification, returning access errors to the caller.
     pub fn try_set_npc_state_1(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_NPC_STATE_1;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLogicNPCCounter::m_bInvertState_1`.
+    /// Accesses engine field `CLogicNPCCounter::m_bInvertState_1` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_invert_state_1` to handle errors.
     #[track_caller]
     pub fn invert_state_1(&self) -> bool {
         crate::schema::expect_access(self.try_invert_state_1(), "CLogicNPCCounter::m_bInvertState_1")
     }
 
+    /// Reads `invert_state_1`, returning an error for an invalid object or incompatible schema.
     pub fn try_invert_state_1(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_INVERT_STATE_1;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `invert_state_1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_invert_state_1` to handle errors.
     #[track_caller]
     pub fn set_invert_state_1(&self, value: bool) {
         crate::schema::expect_access(self.try_set_invert_state_1(value), "CLogicNPCCounter::m_bInvertState_1");
     }
 
+    /// Writes `invert_state_1` with network notification, returning access errors to the caller.
     pub fn try_set_invert_state_1(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_INVERT_STATE_1;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CLogicNPCCounter::m_nMinCount_1`.
+    /// Accesses engine field `CLogicNPCCounter::m_nMinCount_1` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_min_count_1` to handle errors.
     #[track_caller]
     pub fn min_count_1(&self) -> i32 {
         crate::schema::expect_access(self.try_min_count_1(), "CLogicNPCCounter::m_nMinCount_1")
     }
 
+    /// Reads `min_count_1`, returning an error for an invalid object or incompatible schema.
     pub fn try_min_count_1(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MIN_COUNT_1;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `min_count_1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_min_count_1` to handle errors.
     #[track_caller]
     pub fn set_min_count_1(&self, value: i32) {
         crate::schema::expect_access(self.try_set_min_count_1(value), "CLogicNPCCounter::m_nMinCount_1");
     }
 
+    /// Writes `min_count_1` with network notification, returning access errors to the caller.
     pub fn try_set_min_count_1(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MIN_COUNT_1;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLogicNPCCounter::m_nMaxCount_1`.
+    /// Accesses engine field `CLogicNPCCounter::m_nMaxCount_1` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_count_1` to handle errors.
     #[track_caller]
     pub fn max_count_1(&self) -> i32 {
         crate::schema::expect_access(self.try_max_count_1(), "CLogicNPCCounter::m_nMaxCount_1")
     }
 
+    /// Reads `max_count_1`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_count_1(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MAX_COUNT_1;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `max_count_1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_count_1` to handle errors.
     #[track_caller]
     pub fn set_max_count_1(&self, value: i32) {
         crate::schema::expect_access(self.try_set_max_count_1(value), "CLogicNPCCounter::m_nMaxCount_1");
     }
 
+    /// Writes `max_count_1` with network notification, returning access errors to the caller.
     pub fn try_set_max_count_1(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MAX_COUNT_1;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLogicNPCCounter::m_nMinFactor_1`.
+    /// Accesses engine field `CLogicNPCCounter::m_nMinFactor_1` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_min_factor_1` to handle errors.
     #[track_caller]
     pub fn min_factor_1(&self) -> i32 {
         crate::schema::expect_access(self.try_min_factor_1(), "CLogicNPCCounter::m_nMinFactor_1")
     }
 
+    /// Reads `min_factor_1`, returning an error for an invalid object or incompatible schema.
     pub fn try_min_factor_1(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MIN_FACTOR_1;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `min_factor_1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_min_factor_1` to handle errors.
     #[track_caller]
     pub fn set_min_factor_1(&self, value: i32) {
         crate::schema::expect_access(self.try_set_min_factor_1(value), "CLogicNPCCounter::m_nMinFactor_1");
     }
 
+    /// Writes `min_factor_1` with network notification, returning access errors to the caller.
     pub fn try_set_min_factor_1(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MIN_FACTOR_1;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLogicNPCCounter::m_nMaxFactor_1`.
+    /// Accesses engine field `CLogicNPCCounter::m_nMaxFactor_1` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_factor_1` to handle errors.
     #[track_caller]
     pub fn max_factor_1(&self) -> i32 {
         crate::schema::expect_access(self.try_max_factor_1(), "CLogicNPCCounter::m_nMaxFactor_1")
     }
 
+    /// Reads `max_factor_1`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_factor_1(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MAX_FACTOR_1;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `max_factor_1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_factor_1` to handle errors.
     #[track_caller]
     pub fn set_max_factor_1(&self, value: i32) {
         crate::schema::expect_access(self.try_set_max_factor_1(value), "CLogicNPCCounter::m_nMaxFactor_1");
     }
 
+    /// Writes `max_factor_1` with network notification, returning access errors to the caller.
     pub fn try_set_max_factor_1(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MAX_FACTOR_1;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLogicNPCCounter::m_flDefaultDist_1`.
+    /// Accesses engine field `CLogicNPCCounter::m_flDefaultDist_1` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_default_dist_1` to handle errors.
     #[track_caller]
     pub fn default_dist_1(&self) -> f32 {
         crate::schema::expect_access(self.try_default_dist_1(), "CLogicNPCCounter::m_flDefaultDist_1")
     }
 
+    /// Reads `default_dist_1`, returning an error for an invalid object or incompatible schema.
     pub fn try_default_dist_1(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DEFAULT_DIST_1;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `default_dist_1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_default_dist_1` to handle errors.
     #[track_caller]
     pub fn set_default_dist_1(&self, value: f32) {
         crate::schema::expect_access(self.try_set_default_dist_1(value), "CLogicNPCCounter::m_flDefaultDist_1");
     }
 
+    /// Writes `default_dist_1` with network notification, returning access errors to the caller.
     pub fn try_set_default_dist_1(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DEFAULT_DIST_1;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLogicNPCCounter::m_iszNPCClassname_2`.
+    /// Accesses engine field `CLogicNPCCounter::m_iszNPCClassname_2` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_npc_classname_2` to handle errors.
     #[track_caller]
     pub fn npc_classname_2(&self) -> String {
         crate::schema::expect_access(self.try_npc_classname_2(), "CLogicNPCCounter::m_iszNPCClassname_2")
     }
 
+    /// Reads `npc_classname_2`, returning an error for an invalid object or incompatible schema.
     pub fn try_npc_classname_2(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_NPC_CLASSNAME_2;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `npc_classname_2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_npc_classname_2` to handle errors.
     #[track_caller]
     pub fn set_npc_classname_2(&self, value: &str) {
         crate::schema::expect_access(self.try_set_npc_classname_2(value), "CLogicNPCCounter::m_iszNPCClassname_2");
     }
 
+    /// Writes `npc_classname_2` with network notification, returning access errors to the caller.
     pub fn try_set_npc_classname_2(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_NPC_CLASSNAME_2;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CLogicNPCCounter::m_nNPCState_2`.
+    /// Accesses engine field `CLogicNPCCounter::m_nNPCState_2` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_npc_state_2` to handle errors.
     #[track_caller]
     pub fn npc_state_2(&self) -> i32 {
         crate::schema::expect_access(self.try_npc_state_2(), "CLogicNPCCounter::m_nNPCState_2")
     }
 
+    /// Reads `npc_state_2`, returning an error for an invalid object or incompatible schema.
     pub fn try_npc_state_2(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_NPC_STATE_2;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `npc_state_2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_npc_state_2` to handle errors.
     #[track_caller]
     pub fn set_npc_state_2(&self, value: i32) {
         crate::schema::expect_access(self.try_set_npc_state_2(value), "CLogicNPCCounter::m_nNPCState_2");
     }
 
+    /// Writes `npc_state_2` with network notification, returning access errors to the caller.
     pub fn try_set_npc_state_2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_NPC_STATE_2;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLogicNPCCounter::m_bInvertState_2`.
+    /// Accesses engine field `CLogicNPCCounter::m_bInvertState_2` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_invert_state_2` to handle errors.
     #[track_caller]
     pub fn invert_state_2(&self) -> bool {
         crate::schema::expect_access(self.try_invert_state_2(), "CLogicNPCCounter::m_bInvertState_2")
     }
 
+    /// Reads `invert_state_2`, returning an error for an invalid object or incompatible schema.
     pub fn try_invert_state_2(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_INVERT_STATE_2;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `invert_state_2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_invert_state_2` to handle errors.
     #[track_caller]
     pub fn set_invert_state_2(&self, value: bool) {
         crate::schema::expect_access(self.try_set_invert_state_2(value), "CLogicNPCCounter::m_bInvertState_2");
     }
 
+    /// Writes `invert_state_2` with network notification, returning access errors to the caller.
     pub fn try_set_invert_state_2(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_INVERT_STATE_2;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CLogicNPCCounter::m_nMinCount_2`.
+    /// Accesses engine field `CLogicNPCCounter::m_nMinCount_2` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_min_count_2` to handle errors.
     #[track_caller]
     pub fn min_count_2(&self) -> i32 {
         crate::schema::expect_access(self.try_min_count_2(), "CLogicNPCCounter::m_nMinCount_2")
     }
 
+    /// Reads `min_count_2`, returning an error for an invalid object or incompatible schema.
     pub fn try_min_count_2(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MIN_COUNT_2;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `min_count_2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_min_count_2` to handle errors.
     #[track_caller]
     pub fn set_min_count_2(&self, value: i32) {
         crate::schema::expect_access(self.try_set_min_count_2(value), "CLogicNPCCounter::m_nMinCount_2");
     }
 
+    /// Writes `min_count_2` with network notification, returning access errors to the caller.
     pub fn try_set_min_count_2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MIN_COUNT_2;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLogicNPCCounter::m_nMaxCount_2`.
+    /// Accesses engine field `CLogicNPCCounter::m_nMaxCount_2` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_count_2` to handle errors.
     #[track_caller]
     pub fn max_count_2(&self) -> i32 {
         crate::schema::expect_access(self.try_max_count_2(), "CLogicNPCCounter::m_nMaxCount_2")
     }
 
+    /// Reads `max_count_2`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_count_2(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MAX_COUNT_2;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `max_count_2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_count_2` to handle errors.
     #[track_caller]
     pub fn set_max_count_2(&self, value: i32) {
         crate::schema::expect_access(self.try_set_max_count_2(value), "CLogicNPCCounter::m_nMaxCount_2");
     }
 
+    /// Writes `max_count_2` with network notification, returning access errors to the caller.
     pub fn try_set_max_count_2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MAX_COUNT_2;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLogicNPCCounter::m_nMinFactor_2`.
+    /// Accesses engine field `CLogicNPCCounter::m_nMinFactor_2` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_min_factor_2` to handle errors.
     #[track_caller]
     pub fn min_factor_2(&self) -> i32 {
         crate::schema::expect_access(self.try_min_factor_2(), "CLogicNPCCounter::m_nMinFactor_2")
     }
 
+    /// Reads `min_factor_2`, returning an error for an invalid object or incompatible schema.
     pub fn try_min_factor_2(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MIN_FACTOR_2;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `min_factor_2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_min_factor_2` to handle errors.
     #[track_caller]
     pub fn set_min_factor_2(&self, value: i32) {
         crate::schema::expect_access(self.try_set_min_factor_2(value), "CLogicNPCCounter::m_nMinFactor_2");
     }
 
+    /// Writes `min_factor_2` with network notification, returning access errors to the caller.
     pub fn try_set_min_factor_2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MIN_FACTOR_2;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLogicNPCCounter::m_nMaxFactor_2`.
+    /// Accesses engine field `CLogicNPCCounter::m_nMaxFactor_2` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_factor_2` to handle errors.
     #[track_caller]
     pub fn max_factor_2(&self) -> i32 {
         crate::schema::expect_access(self.try_max_factor_2(), "CLogicNPCCounter::m_nMaxFactor_2")
     }
 
+    /// Reads `max_factor_2`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_factor_2(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MAX_FACTOR_2;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `max_factor_2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_factor_2` to handle errors.
     #[track_caller]
     pub fn set_max_factor_2(&self, value: i32) {
         crate::schema::expect_access(self.try_set_max_factor_2(value), "CLogicNPCCounter::m_nMaxFactor_2");
     }
 
+    /// Writes `max_factor_2` with network notification, returning access errors to the caller.
     pub fn try_set_max_factor_2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MAX_FACTOR_2;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLogicNPCCounter::m_flDefaultDist_2`.
+    /// Accesses engine field `CLogicNPCCounter::m_flDefaultDist_2` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_default_dist_2` to handle errors.
     #[track_caller]
     pub fn default_dist_2(&self) -> f32 {
         crate::schema::expect_access(self.try_default_dist_2(), "CLogicNPCCounter::m_flDefaultDist_2")
     }
 
+    /// Reads `default_dist_2`, returning an error for an invalid object or incompatible schema.
     pub fn try_default_dist_2(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DEFAULT_DIST_2;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `default_dist_2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_default_dist_2` to handle errors.
     #[track_caller]
     pub fn set_default_dist_2(&self, value: f32) {
         crate::schema::expect_access(self.try_set_default_dist_2(value), "CLogicNPCCounter::m_flDefaultDist_2");
     }
 
+    /// Writes `default_dist_2` with network notification, returning access errors to the caller.
     pub fn try_set_default_dist_2(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DEFAULT_DIST_2;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CLogicNPCCounter::m_iszNPCClassname_3`.
+    /// Accesses engine field `CLogicNPCCounter::m_iszNPCClassname_3` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_npc_classname_3` to handle errors.
     #[track_caller]
     pub fn npc_classname_3(&self) -> String {
         crate::schema::expect_access(self.try_npc_classname_3(), "CLogicNPCCounter::m_iszNPCClassname_3")
     }
 
+    /// Reads `npc_classname_3`, returning an error for an invalid object or incompatible schema.
     pub fn try_npc_classname_3(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_NPC_CLASSNAME_3;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `npc_classname_3` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_npc_classname_3` to handle errors.
     #[track_caller]
     pub fn set_npc_classname_3(&self, value: &str) {
         crate::schema::expect_access(self.try_set_npc_classname_3(value), "CLogicNPCCounter::m_iszNPCClassname_3");
     }
 
+    /// Writes `npc_classname_3` with network notification, returning access errors to the caller.
     pub fn try_set_npc_classname_3(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_NPC_CLASSNAME_3;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CLogicNPCCounter::m_nNPCState_3`.
+    /// Accesses engine field `CLogicNPCCounter::m_nNPCState_3` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_npc_state_3` to handle errors.
     #[track_caller]
     pub fn npc_state_3(&self) -> i32 {
         crate::schema::expect_access(self.try_npc_state_3(), "CLogicNPCCounter::m_nNPCState_3")
     }
 
+    /// Reads `npc_state_3`, returning an error for an invalid object or incompatible schema.
     pub fn try_npc_state_3(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_NPC_STATE_3;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `npc_state_3` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_npc_state_3` to handle errors.
     #[track_caller]
     pub fn set_npc_state_3(&self, value: i32) {
         crate::schema::expect_access(self.try_set_npc_state_3(value), "CLogicNPCCounter::m_nNPCState_3");
     }
 
+    /// Writes `npc_state_3` with network notification, returning access errors to the caller.
     pub fn try_set_npc_state_3(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_NPC_STATE_3;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLogicNPCCounter::m_bInvertState_3`.
+    /// Accesses engine field `CLogicNPCCounter::m_bInvertState_3` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_invert_state_3` to handle errors.
     #[track_caller]
     pub fn invert_state_3(&self) -> bool {
         crate::schema::expect_access(self.try_invert_state_3(), "CLogicNPCCounter::m_bInvertState_3")
     }
 
+    /// Reads `invert_state_3`, returning an error for an invalid object or incompatible schema.
     pub fn try_invert_state_3(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_INVERT_STATE_3;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `invert_state_3` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_invert_state_3` to handle errors.
     #[track_caller]
     pub fn set_invert_state_3(&self, value: bool) {
         crate::schema::expect_access(self.try_set_invert_state_3(value), "CLogicNPCCounter::m_bInvertState_3");
     }
 
+    /// Writes `invert_state_3` with network notification, returning access errors to the caller.
     pub fn try_set_invert_state_3(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_INVERT_STATE_3;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CLogicNPCCounter::m_nMinCount_3`.
+    /// Accesses engine field `CLogicNPCCounter::m_nMinCount_3` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_min_count_3` to handle errors.
     #[track_caller]
     pub fn min_count_3(&self) -> i32 {
         crate::schema::expect_access(self.try_min_count_3(), "CLogicNPCCounter::m_nMinCount_3")
     }
 
+    /// Reads `min_count_3`, returning an error for an invalid object or incompatible schema.
     pub fn try_min_count_3(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MIN_COUNT_3;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `min_count_3` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_min_count_3` to handle errors.
     #[track_caller]
     pub fn set_min_count_3(&self, value: i32) {
         crate::schema::expect_access(self.try_set_min_count_3(value), "CLogicNPCCounter::m_nMinCount_3");
     }
 
+    /// Writes `min_count_3` with network notification, returning access errors to the caller.
     pub fn try_set_min_count_3(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MIN_COUNT_3;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLogicNPCCounter::m_nMaxCount_3`.
+    /// Accesses engine field `CLogicNPCCounter::m_nMaxCount_3` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_count_3` to handle errors.
     #[track_caller]
     pub fn max_count_3(&self) -> i32 {
         crate::schema::expect_access(self.try_max_count_3(), "CLogicNPCCounter::m_nMaxCount_3")
     }
 
+    /// Reads `max_count_3`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_count_3(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MAX_COUNT_3;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `max_count_3` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_count_3` to handle errors.
     #[track_caller]
     pub fn set_max_count_3(&self, value: i32) {
         crate::schema::expect_access(self.try_set_max_count_3(value), "CLogicNPCCounter::m_nMaxCount_3");
     }
 
+    /// Writes `max_count_3` with network notification, returning access errors to the caller.
     pub fn try_set_max_count_3(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MAX_COUNT_3;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLogicNPCCounter::m_nMinFactor_3`.
+    /// Accesses engine field `CLogicNPCCounter::m_nMinFactor_3` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_min_factor_3` to handle errors.
     #[track_caller]
     pub fn min_factor_3(&self) -> i32 {
         crate::schema::expect_access(self.try_min_factor_3(), "CLogicNPCCounter::m_nMinFactor_3")
     }
 
+    /// Reads `min_factor_3`, returning an error for an invalid object or incompatible schema.
     pub fn try_min_factor_3(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MIN_FACTOR_3;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `min_factor_3` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_min_factor_3` to handle errors.
     #[track_caller]
     pub fn set_min_factor_3(&self, value: i32) {
         crate::schema::expect_access(self.try_set_min_factor_3(value), "CLogicNPCCounter::m_nMinFactor_3");
     }
 
+    /// Writes `min_factor_3` with network notification, returning access errors to the caller.
     pub fn try_set_min_factor_3(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MIN_FACTOR_3;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLogicNPCCounter::m_nMaxFactor_3`.
+    /// Accesses engine field `CLogicNPCCounter::m_nMaxFactor_3` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_factor_3` to handle errors.
     #[track_caller]
     pub fn max_factor_3(&self) -> i32 {
         crate::schema::expect_access(self.try_max_factor_3(), "CLogicNPCCounter::m_nMaxFactor_3")
     }
 
+    /// Reads `max_factor_3`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_factor_3(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MAX_FACTOR_3;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `max_factor_3` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_factor_3` to handle errors.
     #[track_caller]
     pub fn set_max_factor_3(&self, value: i32) {
         crate::schema::expect_access(self.try_set_max_factor_3(value), "CLogicNPCCounter::m_nMaxFactor_3");
     }
 
+    /// Writes `max_factor_3` with network notification, returning access errors to the caller.
     pub fn try_set_max_factor_3(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MAX_FACTOR_3;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLogicNPCCounter::m_flDefaultDist_3`.
+    /// Accesses engine field `CLogicNPCCounter::m_flDefaultDist_3` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_default_dist_3` to handle errors.
     #[track_caller]
     pub fn default_dist_3(&self) -> f32 {
         crate::schema::expect_access(self.try_default_dist_3(), "CLogicNPCCounter::m_flDefaultDist_3")
     }
 
+    /// Reads `default_dist_3`, returning an error for an invalid object or incompatible schema.
     pub fn try_default_dist_3(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DEFAULT_DIST_3;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `default_dist_3` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_default_dist_3` to handle errors.
     #[track_caller]
     pub fn set_default_dist_3(&self, value: f32) {
         crate::schema::expect_access(self.try_set_default_dist_3(value), "CLogicNPCCounter::m_flDefaultDist_3");
     }
 
+    /// Writes `default_dist_3` with network notification, returning access errors to the caller.
     pub fn try_set_default_dist_3(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DEFAULT_DIST_3;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

@@ -1,11 +1,6 @@
 #![forbid(unsafe_code)]
+#![warn(missing_docs)]
 #![doc = include_str!("../README.md")]
-
-//! Shared Source 2 SDK: lifecycle, client identity, schema access and plugin services.
-//! Game-specific entities, events and presentation live in the corresponding game crate.
-//!
-//! SDK operations return values directly. API failures end the current plugin callback;
-//! the callback boundary catches and logs the error. Earlier operations are not rolled back.
 
 extern crate self as source2rust_sdk;
 
@@ -48,6 +43,7 @@ pub use source2rust_host as __host;
 #[doc(hidden)]
 pub use source2rust_runtime as __runtime;
 
+/// Common imports for plugin code, including registration macros and SDK types.
 pub mod prelude {
     pub use crate::admin::{self, AdminFlags};
     pub use crate::commands::{CommandArgs, CommandCallingContext, CommandInfo, CommandUsage};

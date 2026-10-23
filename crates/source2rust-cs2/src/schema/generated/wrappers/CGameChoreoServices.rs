@@ -2,6 +2,30 @@
 use super::super::classes::CGameChoreoServices as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CGameChoreoServices`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`IChoreoServices`](crate::schema::wrappers::IChoreoServices). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CGameChoreoServices)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hOwner` | `CHandle< CBaseModelEntity >` | [`owner()`](Self::owner) → `wrappers::CBaseModelEntity` | [`set_owner(i32)`](Self::set_owner) (full handle) |
+/// | `m_hScriptedSequence` | `CHandle< CScriptedSequence >` | [`scripted_sequence()`](Self::scripted_sequence) → `wrappers::CScriptedSequence` | [`set_scripted_sequence(i32)`](Self::set_scripted_sequence) (full handle) |
+/// | `m_flTimeStartedState` | `float32` | [`time_started_state()`](Self::time_started_state) → `f32` | [`set_time_started_state()`](Self::set_time_started_state) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CGameChoreoServices(pub(crate) super::IChoreoServices);
 
@@ -15,71 +39,90 @@ impl CGameChoreoServices {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CGameChoreoServices")
     }
 
-    /// `CGameChoreoServices::m_hOwner`.
+    /// Accesses engine field `CGameChoreoServices::m_hOwner` (`CHandle< CBaseModelEntity >`).
     pub fn owner(&self) -> super::CBaseModelEntity {
         let field = &fields::H_OWNER;
         super::CBaseModelEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `owner` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_owner` to handle errors.
     #[track_caller]
     pub fn set_owner(&self, value: i32) {
         crate::schema::expect_access(self.try_set_owner(value), "CGameChoreoServices::m_hOwner");
     }
 
+    /// Writes `owner` with network notification, returning access errors to the caller.
     pub fn try_set_owner(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_OWNER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CGameChoreoServices::m_hScriptedSequence`.
+    /// Accesses engine field `CGameChoreoServices::m_hScriptedSequence` (`CHandle< CScriptedSequence >`).
     pub fn scripted_sequence(&self) -> super::CScriptedSequence {
         let field = &fields::H_SCRIPTED_SEQUENCE;
         super::CScriptedSequence::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `scripted_sequence` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_scripted_sequence` to handle errors.
     #[track_caller]
     pub fn set_scripted_sequence(&self, value: i32) {
         crate::schema::expect_access(self.try_set_scripted_sequence(value), "CGameChoreoServices::m_hScriptedSequence");
     }
 
+    /// Writes `scripted_sequence` with network notification, returning access errors to the caller.
     pub fn try_set_scripted_sequence(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_SCRIPTED_SEQUENCE;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CGameChoreoServices::m_flTimeStartedState`.
+    /// Accesses engine field `CGameChoreoServices::m_flTimeStartedState` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_time_started_state` to handle errors.
     #[track_caller]
     pub fn time_started_state(&self) -> f32 {
         crate::schema::expect_access(self.try_time_started_state(), "CGameChoreoServices::m_flTimeStartedState")
     }
 
+    /// Reads `time_started_state`, returning an error for an invalid object or incompatible schema.
     pub fn try_time_started_state(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TIME_STARTED_STATE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `time_started_state` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_time_started_state` to handle errors.
     #[track_caller]
     pub fn set_time_started_state(&self, value: f32) {
         crate::schema::expect_access(self.try_set_time_started_state(value), "CGameChoreoServices::m_flTimeStartedState");
     }
 
+    /// Writes `time_started_state` with network notification, returning access errors to the caller.
     pub fn try_set_time_started_state(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TIME_STARTED_STATE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `IChoreoServices` base class.
     pub fn parent(&self) -> super::IChoreoServices {
         self.0.clone()
     }

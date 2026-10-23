@@ -2,6 +2,43 @@
 use super::super::classes::CBaseToggle as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CBaseToggle`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseModelEntity`](crate::schema::wrappers::CBaseModelEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CBaseToggle)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_toggle_state` | `TOGGLE_STATE` | [`toggle_state()`](Self::toggle_state) → `enums::TOGGLE_STATE` | [`set_toggle_state()`](Self::set_toggle_state) |
+/// | `m_flMoveDistance` | `float32` | [`move_distance()`](Self::move_distance) → `f32` | [`set_move_distance()`](Self::set_move_distance) |
+/// | `m_flWait` | `float32` | [`wait()`](Self::wait) → `f32` | [`set_wait()`](Self::set_wait) |
+/// | `m_flLip` | `float32` | [`lip()`](Self::lip) → `f32` | [`set_lip()`](Self::set_lip) |
+/// | `m_bAlwaysFireBlockedOutputs` | `bool` | [`always_fire_blocked_outputs()`](Self::always_fire_blocked_outputs) → `bool` | [`set_always_fire_blocked_outputs()`](Self::set_always_fire_blocked_outputs) |
+/// | `m_vecPosition1` | `Vector` | [`position1()`](Self::position1) → `Vector` | [`set_position1()`](Self::set_position1) |
+/// | `m_vecPosition2` | `Vector` | [`position2()`](Self::position2) → `Vector` | [`set_position2()`](Self::set_position2) |
+/// | `m_vecMoveAng` | `QAngle` | [`move_ang()`](Self::move_ang) → `QAngle` | [`set_move_ang()`](Self::set_move_ang) |
+/// | `m_vecAngle1` | `QAngle` | [`angle1()`](Self::angle1) → `QAngle` | [`set_angle1()`](Self::set_angle1) |
+/// | `m_vecAngle2` | `QAngle` | [`angle2()`](Self::angle2) → `QAngle` | [`set_angle2()`](Self::set_angle2) |
+/// | `m_flHeight` | `float32` | [`height()`](Self::height) → `f32` | [`set_height()`](Self::set_height) |
+/// | `m_hActivator` | `CHandle< CBaseEntity >` | [`activator()`](Self::activator) → `wrappers::CBaseEntity` | [`set_activator(i32)`](Self::set_activator) (full handle) |
+/// | `m_vecFinalDest` | `Vector` | [`final_dest()`](Self::final_dest) → `Vector` | [`set_final_dest()`](Self::set_final_dest) |
+/// | `m_vecFinalAngle` | `QAngle` | [`final_angle()`](Self::final_angle) → `QAngle` | [`set_final_angle()`](Self::set_final_angle) |
+/// | `m_movementType` | `int32` | [`movement_type()`](Self::movement_type) → `i32` | [`set_movement_type()`](Self::set_movement_type) |
+/// | `m_sMaster` | `CUtlSymbolLarge` | [`s_master()`](Self::s_master) → `String` | [`set_s_master()`](Self::set_s_master) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CBaseToggle(pub(crate) super::CBaseModelEntity);
 
@@ -15,354 +52,468 @@ impl CBaseToggle {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CBaseToggle")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CBaseToggle::m_toggle_state`.
+    /// Accesses engine field `CBaseToggle::m_toggle_state` (`TOGGLE_STATE`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_toggle_state` to handle errors.
     #[track_caller]
     pub fn toggle_state(&self) -> crate::schema::enums::TOGGLE_STATE {
         crate::schema::expect_access(self.try_toggle_state(), "CBaseToggle::m_toggle_state")
     }
 
+    /// Reads `toggle_state`, returning an error for an invalid object or incompatible schema.
     pub fn try_toggle_state(&self) -> Result<crate::schema::enums::TOGGLE_STATE, crate::ApiError> {
         let field = &fields::TOGGLE_STATE;
         <crate::schema::enums::TOGGLE_STATE as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `toggle_state` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_toggle_state` to handle errors.
     #[track_caller]
     pub fn set_toggle_state(&self, value: crate::schema::enums::TOGGLE_STATE) {
         crate::schema::expect_access(self.try_set_toggle_state(value), "CBaseToggle::m_toggle_state");
     }
 
+    /// Writes `toggle_state` with network notification, returning access errors to the caller.
     pub fn try_set_toggle_state(&self, value: crate::schema::enums::TOGGLE_STATE) -> Result<(), crate::ApiError> {
         let field = &fields::TOGGLE_STATE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseToggle::m_flMoveDistance`.
+    /// Accesses engine field `CBaseToggle::m_flMoveDistance` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_move_distance` to handle errors.
     #[track_caller]
     pub fn move_distance(&self) -> f32 {
         crate::schema::expect_access(self.try_move_distance(), "CBaseToggle::m_flMoveDistance")
     }
 
+    /// Reads `move_distance`, returning an error for an invalid object or incompatible schema.
     pub fn try_move_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MOVE_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `move_distance` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_move_distance` to handle errors.
     #[track_caller]
     pub fn set_move_distance(&self, value: f32) {
         crate::schema::expect_access(self.try_set_move_distance(value), "CBaseToggle::m_flMoveDistance");
     }
 
+    /// Writes `move_distance` with network notification, returning access errors to the caller.
     pub fn try_set_move_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MOVE_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseToggle::m_flWait`.
+    /// Accesses engine field `CBaseToggle::m_flWait` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_wait` to handle errors.
     #[track_caller]
     pub fn wait(&self) -> f32 {
         crate::schema::expect_access(self.try_wait(), "CBaseToggle::m_flWait")
     }
 
+    /// Reads `wait`, returning an error for an invalid object or incompatible schema.
     pub fn try_wait(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_WAIT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `wait` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_wait` to handle errors.
     #[track_caller]
     pub fn set_wait(&self, value: f32) {
         crate::schema::expect_access(self.try_set_wait(value), "CBaseToggle::m_flWait");
     }
 
+    /// Writes `wait` with network notification, returning access errors to the caller.
     pub fn try_set_wait(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_WAIT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseToggle::m_flLip`.
+    /// Accesses engine field `CBaseToggle::m_flLip` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_lip` to handle errors.
     #[track_caller]
     pub fn lip(&self) -> f32 {
         crate::schema::expect_access(self.try_lip(), "CBaseToggle::m_flLip")
     }
 
+    /// Reads `lip`, returning an error for an invalid object or incompatible schema.
     pub fn try_lip(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LIP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `lip` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_lip` to handle errors.
     #[track_caller]
     pub fn set_lip(&self, value: f32) {
         crate::schema::expect_access(self.try_set_lip(value), "CBaseToggle::m_flLip");
     }
 
+    /// Writes `lip` with network notification, returning access errors to the caller.
     pub fn try_set_lip(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LIP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseToggle::m_bAlwaysFireBlockedOutputs`.
+    /// Accesses engine field `CBaseToggle::m_bAlwaysFireBlockedOutputs` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_always_fire_blocked_outputs` to handle errors.
     #[track_caller]
     pub fn always_fire_blocked_outputs(&self) -> bool {
         crate::schema::expect_access(self.try_always_fire_blocked_outputs(), "CBaseToggle::m_bAlwaysFireBlockedOutputs")
     }
 
+    /// Reads `always_fire_blocked_outputs`, returning an error for an invalid object or incompatible schema.
     pub fn try_always_fire_blocked_outputs(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALWAYS_FIRE_BLOCKED_OUTPUTS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `always_fire_blocked_outputs` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_always_fire_blocked_outputs` to handle errors.
     #[track_caller]
     pub fn set_always_fire_blocked_outputs(&self, value: bool) {
         crate::schema::expect_access(self.try_set_always_fire_blocked_outputs(value), "CBaseToggle::m_bAlwaysFireBlockedOutputs");
     }
 
+    /// Writes `always_fire_blocked_outputs` with network notification, returning access errors to the caller.
     pub fn try_set_always_fire_blocked_outputs(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALWAYS_FIRE_BLOCKED_OUTPUTS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseToggle::m_vecPosition1`.
+    /// Accesses engine field `CBaseToggle::m_vecPosition1` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_position1` to handle errors.
     #[track_caller]
     pub fn position1(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_position1(), "CBaseToggle::m_vecPosition1")
     }
 
+    /// Reads `position1`, returning an error for an invalid object or incompatible schema.
     pub fn try_position1(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_POSITION1;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `position1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_position1` to handle errors.
     #[track_caller]
     pub fn set_position1(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_position1(value), "CBaseToggle::m_vecPosition1");
     }
 
+    /// Writes `position1` with network notification, returning access errors to the caller.
     pub fn try_set_position1(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_POSITION1;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseToggle::m_vecPosition2`.
+    /// Accesses engine field `CBaseToggle::m_vecPosition2` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_position2` to handle errors.
     #[track_caller]
     pub fn position2(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_position2(), "CBaseToggle::m_vecPosition2")
     }
 
+    /// Reads `position2`, returning an error for an invalid object or incompatible schema.
     pub fn try_position2(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_POSITION2;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `position2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_position2` to handle errors.
     #[track_caller]
     pub fn set_position2(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_position2(value), "CBaseToggle::m_vecPosition2");
     }
 
+    /// Writes `position2` with network notification, returning access errors to the caller.
     pub fn try_set_position2(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_POSITION2;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseToggle::m_vecMoveAng`.
+    /// Accesses engine field `CBaseToggle::m_vecMoveAng` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_move_ang` to handle errors.
     #[track_caller]
     pub fn move_ang(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_move_ang(), "CBaseToggle::m_vecMoveAng")
     }
 
+    /// Reads `move_ang`, returning an error for an invalid object or incompatible schema.
     pub fn try_move_ang(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::VEC_MOVE_ANG;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `move_ang` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_move_ang` to handle errors.
     #[track_caller]
     pub fn set_move_ang(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_move_ang(value), "CBaseToggle::m_vecMoveAng");
     }
 
+    /// Writes `move_ang` with network notification, returning access errors to the caller.
     pub fn try_set_move_ang(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_MOVE_ANG;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseToggle::m_vecAngle1`.
+    /// Accesses engine field `CBaseToggle::m_vecAngle1` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_angle1` to handle errors.
     #[track_caller]
     pub fn angle1(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_angle1(), "CBaseToggle::m_vecAngle1")
     }
 
+    /// Reads `angle1`, returning an error for an invalid object or incompatible schema.
     pub fn try_angle1(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::VEC_ANGLE1;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `angle1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_angle1` to handle errors.
     #[track_caller]
     pub fn set_angle1(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_angle1(value), "CBaseToggle::m_vecAngle1");
     }
 
+    /// Writes `angle1` with network notification, returning access errors to the caller.
     pub fn try_set_angle1(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_ANGLE1;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseToggle::m_vecAngle2`.
+    /// Accesses engine field `CBaseToggle::m_vecAngle2` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_angle2` to handle errors.
     #[track_caller]
     pub fn angle2(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_angle2(), "CBaseToggle::m_vecAngle2")
     }
 
+    /// Reads `angle2`, returning an error for an invalid object or incompatible schema.
     pub fn try_angle2(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::VEC_ANGLE2;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `angle2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_angle2` to handle errors.
     #[track_caller]
     pub fn set_angle2(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_angle2(value), "CBaseToggle::m_vecAngle2");
     }
 
+    /// Writes `angle2` with network notification, returning access errors to the caller.
     pub fn try_set_angle2(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_ANGLE2;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseToggle::m_flHeight`.
+    /// Accesses engine field `CBaseToggle::m_flHeight` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_height` to handle errors.
     #[track_caller]
     pub fn height(&self) -> f32 {
         crate::schema::expect_access(self.try_height(), "CBaseToggle::m_flHeight")
     }
 
+    /// Reads `height`, returning an error for an invalid object or incompatible schema.
     pub fn try_height(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_HEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `height` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_height` to handle errors.
     #[track_caller]
     pub fn set_height(&self, value: f32) {
         crate::schema::expect_access(self.try_set_height(value), "CBaseToggle::m_flHeight");
     }
 
+    /// Writes `height` with network notification, returning access errors to the caller.
     pub fn try_set_height(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_HEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseToggle::m_hActivator`.
+    /// Accesses engine field `CBaseToggle::m_hActivator` (`CHandle< CBaseEntity >`).
     pub fn activator(&self) -> super::CBaseEntity {
         let field = &fields::H_ACTIVATOR;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `activator` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_activator` to handle errors.
     #[track_caller]
     pub fn set_activator(&self, value: i32) {
         crate::schema::expect_access(self.try_set_activator(value), "CBaseToggle::m_hActivator");
     }
 
+    /// Writes `activator` with network notification, returning access errors to the caller.
     pub fn try_set_activator(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ACTIVATOR;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CBaseToggle::m_vecFinalDest`.
+    /// Accesses engine field `CBaseToggle::m_vecFinalDest` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_final_dest` to handle errors.
     #[track_caller]
     pub fn final_dest(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_final_dest(), "CBaseToggle::m_vecFinalDest")
     }
 
+    /// Reads `final_dest`, returning an error for an invalid object or incompatible schema.
     pub fn try_final_dest(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_FINAL_DEST;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `final_dest` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_final_dest` to handle errors.
     #[track_caller]
     pub fn set_final_dest(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_final_dest(value), "CBaseToggle::m_vecFinalDest");
     }
 
+    /// Writes `final_dest` with network notification, returning access errors to the caller.
     pub fn try_set_final_dest(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_FINAL_DEST;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseToggle::m_vecFinalAngle`.
+    /// Accesses engine field `CBaseToggle::m_vecFinalAngle` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_final_angle` to handle errors.
     #[track_caller]
     pub fn final_angle(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_final_angle(), "CBaseToggle::m_vecFinalAngle")
     }
 
+    /// Reads `final_angle`, returning an error for an invalid object or incompatible schema.
     pub fn try_final_angle(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::VEC_FINAL_ANGLE;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `final_angle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_final_angle` to handle errors.
     #[track_caller]
     pub fn set_final_angle(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_final_angle(value), "CBaseToggle::m_vecFinalAngle");
     }
 
+    /// Writes `final_angle` with network notification, returning access errors to the caller.
     pub fn try_set_final_angle(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_FINAL_ANGLE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseToggle::m_movementType`.
+    /// Accesses engine field `CBaseToggle::m_movementType` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_movement_type` to handle errors.
     #[track_caller]
     pub fn movement_type(&self) -> i32 {
         crate::schema::expect_access(self.try_movement_type(), "CBaseToggle::m_movementType")
     }
 
+    /// Reads `movement_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_movement_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::MOVEMENT_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `movement_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_movement_type` to handle errors.
     #[track_caller]
     pub fn set_movement_type(&self, value: i32) {
         crate::schema::expect_access(self.try_set_movement_type(value), "CBaseToggle::m_movementType");
     }
 
+    /// Writes `movement_type` with network notification, returning access errors to the caller.
     pub fn try_set_movement_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::MOVEMENT_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseToggle::m_sMaster`.
+    /// Accesses engine field `CBaseToggle::m_sMaster` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_master` to handle errors.
     #[track_caller]
     pub fn s_master(&self) -> String {
         crate::schema::expect_access(self.try_s_master(), "CBaseToggle::m_sMaster")
     }
 
+    /// Reads `s_master`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_master(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_MASTER;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_master` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_master` to handle errors.
     #[track_caller]
     pub fn set_s_master(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_master(value), "CBaseToggle::m_sMaster");
     }
 
+    /// Writes `s_master` with network notification, returning access errors to the caller.
     pub fn try_set_s_master(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_MASTER;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
+    /// Views the same checked path as its `CBaseModelEntity` base class.
     pub fn parent(&self) -> super::CBaseModelEntity {
         self.0.clone()
     }

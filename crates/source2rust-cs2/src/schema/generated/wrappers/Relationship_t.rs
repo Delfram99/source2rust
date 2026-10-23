@@ -2,6 +2,25 @@
 use super::super::classes::Relationship_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `Relationship_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::Relationship_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `disposition` | `Disposition_t` | [`disposition()`](Self::disposition) → `enums::Disposition_t` | [`set_disposition()`](Self::set_disposition) |
+/// | `priority` | `int32` | [`priority()`](Self::priority) → `i32` | [`set_priority()`](Self::set_priority) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Relationship_t(pub(crate) SchemaObject);
 
@@ -15,55 +34,72 @@ impl Relationship_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"Relationship_t")
     }
 
-    /// `Relationship_t::disposition`.
+    /// Accesses engine field `Relationship_t::disposition` (`Disposition_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disposition` to handle errors.
     #[track_caller]
     pub fn disposition(&self) -> crate::schema::enums::Disposition_t {
         crate::schema::expect_access(self.try_disposition(), "Relationship_t::disposition")
     }
 
+    /// Reads `disposition`, returning an error for an invalid object or incompatible schema.
     pub fn try_disposition(&self) -> Result<crate::schema::enums::Disposition_t, crate::ApiError> {
         let field = &fields::DISPOSITION;
         <crate::schema::enums::Disposition_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `disposition` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disposition` to handle errors.
     #[track_caller]
     pub fn set_disposition(&self, value: crate::schema::enums::Disposition_t) {
         crate::schema::expect_access(self.try_set_disposition(value), "Relationship_t::disposition");
     }
 
+    /// Writes `disposition` with network notification, returning access errors to the caller.
     pub fn try_set_disposition(&self, value: crate::schema::enums::Disposition_t) -> Result<(), crate::ApiError> {
         let field = &fields::DISPOSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `Relationship_t::priority`.
+    /// Accesses engine field `Relationship_t::priority` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_priority` to handle errors.
     #[track_caller]
     pub fn priority(&self) -> i32 {
         crate::schema::expect_access(self.try_priority(), "Relationship_t::priority")
     }
 
+    /// Reads `priority`, returning an error for an invalid object or incompatible schema.
     pub fn try_priority(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::PRIORITY;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `priority` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_priority` to handle errors.
     #[track_caller]
     pub fn set_priority(&self, value: i32) {
         crate::schema::expect_access(self.try_set_priority(value), "Relationship_t::priority");
     }
 
+    /// Writes `priority` with network notification, returning access errors to the caller.
     pub fn try_set_priority(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PRIORITY;
         self.object().set_int(field.class, field.field, value, true)

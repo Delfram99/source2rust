@@ -2,6 +2,54 @@
 use super::super::classes::CPlantedC4 as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPlantedC4`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseAnimGraph`](crate::schema::wrappers::CBaseAnimGraph). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPlantedC4)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bBombTicking` | `bool` | [`bomb_ticking()`](Self::bomb_ticking) → `bool` | [`set_bomb_ticking()`](Self::set_bomb_ticking) |
+/// | `m_flC4Blow` | `float32` | [`c4_blow()`](Self::c4_blow) → `f32` | [`set_c4_blow()`](Self::set_c4_blow) |
+/// | `m_nBombSite` | `int32` | [`bomb_site()`](Self::bomb_site) → `i32` | [`set_bomb_site()`](Self::set_bomb_site) |
+/// | `m_nSourceSoundscapeHash` | `int32` | [`source_soundscape_hash()`](Self::source_soundscape_hash) → `i32` | [`set_source_soundscape_hash()`](Self::set_source_soundscape_hash) |
+/// | `m_bAbortDetonationBecauseWorldIsFrozen` | `bool` | [`abort_detonation_because_world_is_frozen()`](Self::abort_detonation_because_world_is_frozen) → `bool` | [`set_abort_detonation_because_world_is_frozen()`](Self::set_abort_detonation_because_world_is_frozen) |
+/// | `m_AttributeManager` | `CAttributeContainer` | [`attribute_manager()`](Self::attribute_manager) → `wrappers::CAttributeContainer` | Through the returned object |
+/// | `m_OnBombDefused` | `CEntityIOOutput` | [`on_bomb_defused()`](Self::on_bomb_defused) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnBombBeginDefuse` | `CEntityIOOutput` | [`on_bomb_begin_defuse()`](Self::on_bomb_begin_defuse) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnBombDefuseAborted` | `CEntityIOOutput` | [`on_bomb_defuse_aborted()`](Self::on_bomb_defuse_aborted) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_bCannotBeDefused` | `bool` | [`cannot_be_defused()`](Self::cannot_be_defused) → `bool` | [`set_cannot_be_defused()`](Self::set_cannot_be_defused) |
+/// | `m_entitySpottedState` | `EntitySpottedState_t` | [`entity_spotted_state()`](Self::entity_spotted_state) → `wrappers::EntitySpottedState_t` | Through the returned object |
+/// | `m_nSpotRules` | `int32` | [`spot_rules()`](Self::spot_rules) → `i32` | [`set_spot_rules()`](Self::set_spot_rules) |
+/// | `m_bHasExploded` | `bool` | [`has_exploded()`](Self::has_exploded) → `bool` | [`set_has_exploded()`](Self::set_has_exploded) |
+/// | `m_bBombDefused` | `bool` | [`bomb_defused()`](Self::bomb_defused) → `bool` | [`set_bomb_defused()`](Self::set_bomb_defused) |
+/// | `m_bTrainingPlacedByPlayer` | `bool` | [`training_placed_by_player()`](Self::training_placed_by_player) → `bool` | [`set_training_placed_by_player()`](Self::set_training_placed_by_player) |
+/// | `m_flTimerLength` | `float32` | [`timer_length()`](Self::timer_length) → `f32` | [`set_timer_length()`](Self::set_timer_length) |
+/// | `m_bBeingDefused` | `bool` | [`being_defused()`](Self::being_defused) → `bool` | [`set_being_defused()`](Self::set_being_defused) |
+/// | `m_fLastDefuseTime` | `float32` | [`last_defuse_time()`](Self::last_defuse_time) → `f32` | [`set_last_defuse_time()`](Self::set_last_defuse_time) |
+/// | `m_flDefuseLength` | `float32` | [`defuse_length()`](Self::defuse_length) → `f32` | [`set_defuse_length()`](Self::set_defuse_length) |
+/// | `m_flDefuseCountDown` | `float32` | [`defuse_count_down()`](Self::defuse_count_down) → `f32` | [`set_defuse_count_down()`](Self::set_defuse_count_down) |
+/// | `m_hBombDefuser` | `CHandle< CCSPlayerPawn >` | [`bomb_defuser()`](Self::bomb_defuser) → `wrappers::CCSPlayerPawn` | [`set_bomb_defuser(i32)`](Self::set_bomb_defuser) (full handle) |
+/// | `m_iProgressBarTime` | `int32` | [`progress_bar_time()`](Self::progress_bar_time) → `i32` | [`set_progress_bar_time()`](Self::set_progress_bar_time) |
+/// | `m_bVoiceAlertFired` | `bool` | [`voice_alert_fired()`](Self::voice_alert_fired) → `bool` | [`set_voice_alert_fired()`](Self::set_voice_alert_fired) |
+/// | `m_bVoiceAlertPlayed` | `bool[4]` | [`voice_alert_played()`](Self::voice_alert_played) → `SchemaArray<bool>` | Through supported collection operations |
+/// | `m_flNextBotBeepTime` | `float32` | [`next_bot_beep_time()`](Self::next_bot_beep_time) → `f32` | [`set_next_bot_beep_time()`](Self::set_next_bot_beep_time) |
+/// | `m_angCatchUpToPlayerEye` | `QAngle` | [`catch_up_to_player_eye()`](Self::catch_up_to_player_eye) → `QAngle` | [`set_catch_up_to_player_eye()`](Self::set_catch_up_to_player_eye) |
+/// | `m_flLastSpinDetectionTime` | `float32` | [`last_spin_detection_time()`](Self::last_spin_detection_time) → `f32` | [`set_last_spin_detection_time()`](Self::set_last_spin_detection_time) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPlantedC4(pub(crate) super::CBaseAnimGraph);
 
@@ -15,495 +63,644 @@ impl CPlantedC4 {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPlantedC4")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPlantedC4::m_bBombTicking`.
+    /// Accesses engine field `CPlantedC4::m_bBombTicking` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bomb_ticking` to handle errors.
     #[track_caller]
     pub fn bomb_ticking(&self) -> bool {
         crate::schema::expect_access(self.try_bomb_ticking(), "CPlantedC4::m_bBombTicking")
     }
 
+    /// Reads `bomb_ticking`, returning an error for an invalid object or incompatible schema.
     pub fn try_bomb_ticking(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_BOMB_TICKING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `bomb_ticking` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bomb_ticking` to handle errors.
     #[track_caller]
     pub fn set_bomb_ticking(&self, value: bool) {
         crate::schema::expect_access(self.try_set_bomb_ticking(value), "CPlantedC4::m_bBombTicking");
     }
 
+    /// Writes `bomb_ticking` with network notification, returning access errors to the caller.
     pub fn try_set_bomb_ticking(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_BOMB_TICKING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPlantedC4::m_flC4Blow`.
+    /// Accesses engine field `CPlantedC4::m_flC4Blow` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_c4_blow` to handle errors.
     #[track_caller]
     pub fn c4_blow(&self) -> f32 {
         crate::schema::expect_access(self.try_c4_blow(), "CPlantedC4::m_flC4Blow")
     }
 
+    /// Reads `c4_blow`, returning an error for an invalid object or incompatible schema.
     pub fn try_c4_blow(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_C4_BLOW;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `c4_blow` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_c4_blow` to handle errors.
     #[track_caller]
     pub fn set_c4_blow(&self, value: f32) {
         crate::schema::expect_access(self.try_set_c4_blow(value), "CPlantedC4::m_flC4Blow");
     }
 
+    /// Writes `c4_blow` with network notification, returning access errors to the caller.
     pub fn try_set_c4_blow(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_C4_BLOW;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPlantedC4::m_nBombSite`.
+    /// Accesses engine field `CPlantedC4::m_nBombSite` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bomb_site` to handle errors.
     #[track_caller]
     pub fn bomb_site(&self) -> i32 {
         crate::schema::expect_access(self.try_bomb_site(), "CPlantedC4::m_nBombSite")
     }
 
+    /// Reads `bomb_site`, returning an error for an invalid object or incompatible schema.
     pub fn try_bomb_site(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_BOMB_SITE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `bomb_site` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bomb_site` to handle errors.
     #[track_caller]
     pub fn set_bomb_site(&self, value: i32) {
         crate::schema::expect_access(self.try_set_bomb_site(value), "CPlantedC4::m_nBombSite");
     }
 
+    /// Writes `bomb_site` with network notification, returning access errors to the caller.
     pub fn try_set_bomb_site(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_BOMB_SITE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPlantedC4::m_nSourceSoundscapeHash`.
+    /// Accesses engine field `CPlantedC4::m_nSourceSoundscapeHash` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_source_soundscape_hash` to handle errors.
     #[track_caller]
     pub fn source_soundscape_hash(&self) -> i32 {
         crate::schema::expect_access(self.try_source_soundscape_hash(), "CPlantedC4::m_nSourceSoundscapeHash")
     }
 
+    /// Reads `source_soundscape_hash`, returning an error for an invalid object or incompatible schema.
     pub fn try_source_soundscape_hash(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SOURCE_SOUNDSCAPE_HASH;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `source_soundscape_hash` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_source_soundscape_hash` to handle errors.
     #[track_caller]
     pub fn set_source_soundscape_hash(&self, value: i32) {
         crate::schema::expect_access(self.try_set_source_soundscape_hash(value), "CPlantedC4::m_nSourceSoundscapeHash");
     }
 
+    /// Writes `source_soundscape_hash` with network notification, returning access errors to the caller.
     pub fn try_set_source_soundscape_hash(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SOURCE_SOUNDSCAPE_HASH;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPlantedC4::m_bAbortDetonationBecauseWorldIsFrozen`.
+    /// Accesses engine field `CPlantedC4::m_bAbortDetonationBecauseWorldIsFrozen` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_abort_detonation_because_world_is_frozen` to handle errors.
     #[track_caller]
     pub fn abort_detonation_because_world_is_frozen(&self) -> bool {
         crate::schema::expect_access(self.try_abort_detonation_because_world_is_frozen(), "CPlantedC4::m_bAbortDetonationBecauseWorldIsFrozen")
     }
 
+    /// Reads `abort_detonation_because_world_is_frozen`, returning an error for an invalid object or incompatible schema.
     pub fn try_abort_detonation_because_world_is_frozen(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ABORT_DETONATION_BECAUSE_WORLD_IS_FROZEN;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `abort_detonation_because_world_is_frozen` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_abort_detonation_because_world_is_frozen` to handle errors.
     #[track_caller]
     pub fn set_abort_detonation_because_world_is_frozen(&self, value: bool) {
         crate::schema::expect_access(self.try_set_abort_detonation_because_world_is_frozen(value), "CPlantedC4::m_bAbortDetonationBecauseWorldIsFrozen");
     }
 
+    /// Writes `abort_detonation_because_world_is_frozen` with network notification, returning access errors to the caller.
     pub fn try_set_abort_detonation_because_world_is_frozen(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ABORT_DETONATION_BECAUSE_WORLD_IS_FROZEN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPlantedC4::m_AttributeManager`.
+    /// Accesses engine field `CPlantedC4::m_AttributeManager` (`CAttributeContainer`).
     pub fn attribute_manager(&self) -> super::CAttributeContainer {
         let field = &fields::ATTRIBUTE_MANAGER;
         super::CAttributeContainer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPlantedC4::m_OnBombDefused`.
+    /// Accesses engine field `CPlantedC4::m_OnBombDefused` (`CEntityIOOutput`).
     pub fn on_bomb_defused(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_BOMB_DEFUSED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPlantedC4::m_OnBombBeginDefuse`.
+    /// Accesses engine field `CPlantedC4::m_OnBombBeginDefuse` (`CEntityIOOutput`).
     pub fn on_bomb_begin_defuse(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_BOMB_BEGIN_DEFUSE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPlantedC4::m_OnBombDefuseAborted`.
+    /// Accesses engine field `CPlantedC4::m_OnBombDefuseAborted` (`CEntityIOOutput`).
     pub fn on_bomb_defuse_aborted(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_BOMB_DEFUSE_ABORTED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPlantedC4::m_bCannotBeDefused`.
+    /// Accesses engine field `CPlantedC4::m_bCannotBeDefused` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cannot_be_defused` to handle errors.
     #[track_caller]
     pub fn cannot_be_defused(&self) -> bool {
         crate::schema::expect_access(self.try_cannot_be_defused(), "CPlantedC4::m_bCannotBeDefused")
     }
 
+    /// Reads `cannot_be_defused`, returning an error for an invalid object or incompatible schema.
     pub fn try_cannot_be_defused(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CANNOT_BE_DEFUSED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `cannot_be_defused` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cannot_be_defused` to handle errors.
     #[track_caller]
     pub fn set_cannot_be_defused(&self, value: bool) {
         crate::schema::expect_access(self.try_set_cannot_be_defused(value), "CPlantedC4::m_bCannotBeDefused");
     }
 
+    /// Writes `cannot_be_defused` with network notification, returning access errors to the caller.
     pub fn try_set_cannot_be_defused(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CANNOT_BE_DEFUSED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPlantedC4::m_entitySpottedState`.
+    /// Accesses engine field `CPlantedC4::m_entitySpottedState` (`EntitySpottedState_t`).
     pub fn entity_spotted_state(&self) -> super::EntitySpottedState_t {
         let field = &fields::ENTITY_SPOTTED_STATE;
         super::EntitySpottedState_t::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPlantedC4::m_nSpotRules`.
+    /// Accesses engine field `CPlantedC4::m_nSpotRules` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spot_rules` to handle errors.
     #[track_caller]
     pub fn spot_rules(&self) -> i32 {
         crate::schema::expect_access(self.try_spot_rules(), "CPlantedC4::m_nSpotRules")
     }
 
+    /// Reads `spot_rules`, returning an error for an invalid object or incompatible schema.
     pub fn try_spot_rules(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SPOT_RULES;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `spot_rules` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spot_rules` to handle errors.
     #[track_caller]
     pub fn set_spot_rules(&self, value: i32) {
         crate::schema::expect_access(self.try_set_spot_rules(value), "CPlantedC4::m_nSpotRules");
     }
 
+    /// Writes `spot_rules` with network notification, returning access errors to the caller.
     pub fn try_set_spot_rules(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SPOT_RULES;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPlantedC4::m_bHasExploded`.
+    /// Accesses engine field `CPlantedC4::m_bHasExploded` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_has_exploded` to handle errors.
     #[track_caller]
     pub fn has_exploded(&self) -> bool {
         crate::schema::expect_access(self.try_has_exploded(), "CPlantedC4::m_bHasExploded")
     }
 
+    /// Reads `has_exploded`, returning an error for an invalid object or incompatible schema.
     pub fn try_has_exploded(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_EXPLODED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `has_exploded` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_has_exploded` to handle errors.
     #[track_caller]
     pub fn set_has_exploded(&self, value: bool) {
         crate::schema::expect_access(self.try_set_has_exploded(value), "CPlantedC4::m_bHasExploded");
     }
 
+    /// Writes `has_exploded` with network notification, returning access errors to the caller.
     pub fn try_set_has_exploded(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_EXPLODED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPlantedC4::m_bBombDefused`.
+    /// Accesses engine field `CPlantedC4::m_bBombDefused` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bomb_defused` to handle errors.
     #[track_caller]
     pub fn bomb_defused(&self) -> bool {
         crate::schema::expect_access(self.try_bomb_defused(), "CPlantedC4::m_bBombDefused")
     }
 
+    /// Reads `bomb_defused`, returning an error for an invalid object or incompatible schema.
     pub fn try_bomb_defused(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_BOMB_DEFUSED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `bomb_defused` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bomb_defused` to handle errors.
     #[track_caller]
     pub fn set_bomb_defused(&self, value: bool) {
         crate::schema::expect_access(self.try_set_bomb_defused(value), "CPlantedC4::m_bBombDefused");
     }
 
+    /// Writes `bomb_defused` with network notification, returning access errors to the caller.
     pub fn try_set_bomb_defused(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_BOMB_DEFUSED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPlantedC4::m_bTrainingPlacedByPlayer`.
+    /// Accesses engine field `CPlantedC4::m_bTrainingPlacedByPlayer` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_training_placed_by_player` to handle errors.
     #[track_caller]
     pub fn training_placed_by_player(&self) -> bool {
         crate::schema::expect_access(self.try_training_placed_by_player(), "CPlantedC4::m_bTrainingPlacedByPlayer")
     }
 
+    /// Reads `training_placed_by_player`, returning an error for an invalid object or incompatible schema.
     pub fn try_training_placed_by_player(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TRAINING_PLACED_BY_PLAYER;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `training_placed_by_player` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_training_placed_by_player` to handle errors.
     #[track_caller]
     pub fn set_training_placed_by_player(&self, value: bool) {
         crate::schema::expect_access(self.try_set_training_placed_by_player(value), "CPlantedC4::m_bTrainingPlacedByPlayer");
     }
 
+    /// Writes `training_placed_by_player` with network notification, returning access errors to the caller.
     pub fn try_set_training_placed_by_player(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TRAINING_PLACED_BY_PLAYER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPlantedC4::m_flTimerLength`.
+    /// Accesses engine field `CPlantedC4::m_flTimerLength` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_timer_length` to handle errors.
     #[track_caller]
     pub fn timer_length(&self) -> f32 {
         crate::schema::expect_access(self.try_timer_length(), "CPlantedC4::m_flTimerLength")
     }
 
+    /// Reads `timer_length`, returning an error for an invalid object or incompatible schema.
     pub fn try_timer_length(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TIMER_LENGTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `timer_length` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_timer_length` to handle errors.
     #[track_caller]
     pub fn set_timer_length(&self, value: f32) {
         crate::schema::expect_access(self.try_set_timer_length(value), "CPlantedC4::m_flTimerLength");
     }
 
+    /// Writes `timer_length` with network notification, returning access errors to the caller.
     pub fn try_set_timer_length(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TIMER_LENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPlantedC4::m_bBeingDefused`.
+    /// Accesses engine field `CPlantedC4::m_bBeingDefused` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_being_defused` to handle errors.
     #[track_caller]
     pub fn being_defused(&self) -> bool {
         crate::schema::expect_access(self.try_being_defused(), "CPlantedC4::m_bBeingDefused")
     }
 
+    /// Reads `being_defused`, returning an error for an invalid object or incompatible schema.
     pub fn try_being_defused(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_BEING_DEFUSED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `being_defused` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_being_defused` to handle errors.
     #[track_caller]
     pub fn set_being_defused(&self, value: bool) {
         crate::schema::expect_access(self.try_set_being_defused(value), "CPlantedC4::m_bBeingDefused");
     }
 
+    /// Writes `being_defused` with network notification, returning access errors to the caller.
     pub fn try_set_being_defused(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_BEING_DEFUSED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPlantedC4::m_fLastDefuseTime`.
+    /// Accesses engine field `CPlantedC4::m_fLastDefuseTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_defuse_time` to handle errors.
     #[track_caller]
     pub fn last_defuse_time(&self) -> f32 {
         crate::schema::expect_access(self.try_last_defuse_time(), "CPlantedC4::m_fLastDefuseTime")
     }
 
+    /// Reads `last_defuse_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_defuse_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_LAST_DEFUSE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_defuse_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_defuse_time` to handle errors.
     #[track_caller]
     pub fn set_last_defuse_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_defuse_time(value), "CPlantedC4::m_fLastDefuseTime");
     }
 
+    /// Writes `last_defuse_time` with network notification, returning access errors to the caller.
     pub fn try_set_last_defuse_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_LAST_DEFUSE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPlantedC4::m_flDefuseLength`.
+    /// Accesses engine field `CPlantedC4::m_flDefuseLength` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_defuse_length` to handle errors.
     #[track_caller]
     pub fn defuse_length(&self) -> f32 {
         crate::schema::expect_access(self.try_defuse_length(), "CPlantedC4::m_flDefuseLength")
     }
 
+    /// Reads `defuse_length`, returning an error for an invalid object or incompatible schema.
     pub fn try_defuse_length(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DEFUSE_LENGTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `defuse_length` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_defuse_length` to handle errors.
     #[track_caller]
     pub fn set_defuse_length(&self, value: f32) {
         crate::schema::expect_access(self.try_set_defuse_length(value), "CPlantedC4::m_flDefuseLength");
     }
 
+    /// Writes `defuse_length` with network notification, returning access errors to the caller.
     pub fn try_set_defuse_length(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DEFUSE_LENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPlantedC4::m_flDefuseCountDown`.
+    /// Accesses engine field `CPlantedC4::m_flDefuseCountDown` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_defuse_count_down` to handle errors.
     #[track_caller]
     pub fn defuse_count_down(&self) -> f32 {
         crate::schema::expect_access(self.try_defuse_count_down(), "CPlantedC4::m_flDefuseCountDown")
     }
 
+    /// Reads `defuse_count_down`, returning an error for an invalid object or incompatible schema.
     pub fn try_defuse_count_down(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DEFUSE_COUNT_DOWN;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `defuse_count_down` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_defuse_count_down` to handle errors.
     #[track_caller]
     pub fn set_defuse_count_down(&self, value: f32) {
         crate::schema::expect_access(self.try_set_defuse_count_down(value), "CPlantedC4::m_flDefuseCountDown");
     }
 
+    /// Writes `defuse_count_down` with network notification, returning access errors to the caller.
     pub fn try_set_defuse_count_down(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DEFUSE_COUNT_DOWN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPlantedC4::m_hBombDefuser`.
+    /// Accesses engine field `CPlantedC4::m_hBombDefuser` (`CHandle< CCSPlayerPawn >`).
     pub fn bomb_defuser(&self) -> super::CCSPlayerPawn {
         let field = &fields::H_BOMB_DEFUSER;
         super::CCSPlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `bomb_defuser` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bomb_defuser` to handle errors.
     #[track_caller]
     pub fn set_bomb_defuser(&self, value: i32) {
         crate::schema::expect_access(self.try_set_bomb_defuser(value), "CPlantedC4::m_hBombDefuser");
     }
 
+    /// Writes `bomb_defuser` with network notification, returning access errors to the caller.
     pub fn try_set_bomb_defuser(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_BOMB_DEFUSER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPlantedC4::m_iProgressBarTime`.
+    /// Accesses engine field `CPlantedC4::m_iProgressBarTime` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_progress_bar_time` to handle errors.
     #[track_caller]
     pub fn progress_bar_time(&self) -> i32 {
         crate::schema::expect_access(self.try_progress_bar_time(), "CPlantedC4::m_iProgressBarTime")
     }
 
+    /// Reads `progress_bar_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_progress_bar_time(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_PROGRESS_BAR_TIME;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `progress_bar_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_progress_bar_time` to handle errors.
     #[track_caller]
     pub fn set_progress_bar_time(&self, value: i32) {
         crate::schema::expect_access(self.try_set_progress_bar_time(value), "CPlantedC4::m_iProgressBarTime");
     }
 
+    /// Writes `progress_bar_time` with network notification, returning access errors to the caller.
     pub fn try_set_progress_bar_time(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_PROGRESS_BAR_TIME;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPlantedC4::m_bVoiceAlertFired`.
+    /// Accesses engine field `CPlantedC4::m_bVoiceAlertFired` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_voice_alert_fired` to handle errors.
     #[track_caller]
     pub fn voice_alert_fired(&self) -> bool {
         crate::schema::expect_access(self.try_voice_alert_fired(), "CPlantedC4::m_bVoiceAlertFired")
     }
 
+    /// Reads `voice_alert_fired`, returning an error for an invalid object or incompatible schema.
     pub fn try_voice_alert_fired(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_VOICE_ALERT_FIRED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `voice_alert_fired` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_voice_alert_fired` to handle errors.
     #[track_caller]
     pub fn set_voice_alert_fired(&self, value: bool) {
         crate::schema::expect_access(self.try_set_voice_alert_fired(value), "CPlantedC4::m_bVoiceAlertFired");
     }
 
+    /// Writes `voice_alert_fired` with network notification, returning access errors to the caller.
     pub fn try_set_voice_alert_fired(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_VOICE_ALERT_FIRED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPlantedC4::m_bVoiceAlertPlayed`.
+    /// Accesses engine field `CPlantedC4::m_bVoiceAlertPlayed` (`bool[4]`).
     pub fn voice_alert_played(&self) -> crate::schema::SchemaArray<bool> {
         let field = &fields::B_VOICE_ALERT_PLAYED;
         <crate::schema::SchemaArray<bool>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPlantedC4::m_flNextBotBeepTime`.
+    /// Accesses engine field `CPlantedC4::m_flNextBotBeepTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_next_bot_beep_time` to handle errors.
     #[track_caller]
     pub fn next_bot_beep_time(&self) -> f32 {
         crate::schema::expect_access(self.try_next_bot_beep_time(), "CPlantedC4::m_flNextBotBeepTime")
     }
 
+    /// Reads `next_bot_beep_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_next_bot_beep_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEXT_BOT_BEEP_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `next_bot_beep_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_next_bot_beep_time` to handle errors.
     #[track_caller]
     pub fn set_next_bot_beep_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_next_bot_beep_time(value), "CPlantedC4::m_flNextBotBeepTime");
     }
 
+    /// Writes `next_bot_beep_time` with network notification, returning access errors to the caller.
     pub fn try_set_next_bot_beep_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEXT_BOT_BEEP_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPlantedC4::m_angCatchUpToPlayerEye`.
+    /// Accesses engine field `CPlantedC4::m_angCatchUpToPlayerEye` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_catch_up_to_player_eye` to handle errors.
     #[track_caller]
     pub fn catch_up_to_player_eye(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_catch_up_to_player_eye(), "CPlantedC4::m_angCatchUpToPlayerEye")
     }
 
+    /// Reads `catch_up_to_player_eye`, returning an error for an invalid object or incompatible schema.
     pub fn try_catch_up_to_player_eye(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANG_CATCH_UP_TO_PLAYER_EYE;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `catch_up_to_player_eye` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_catch_up_to_player_eye` to handle errors.
     #[track_caller]
     pub fn set_catch_up_to_player_eye(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_catch_up_to_player_eye(value), "CPlantedC4::m_angCatchUpToPlayerEye");
     }
 
+    /// Writes `catch_up_to_player_eye` with network notification, returning access errors to the caller.
     pub fn try_set_catch_up_to_player_eye(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANG_CATCH_UP_TO_PLAYER_EYE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPlantedC4::m_flLastSpinDetectionTime`.
+    /// Accesses engine field `CPlantedC4::m_flLastSpinDetectionTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_spin_detection_time` to handle errors.
     #[track_caller]
     pub fn last_spin_detection_time(&self) -> f32 {
         crate::schema::expect_access(self.try_last_spin_detection_time(), "CPlantedC4::m_flLastSpinDetectionTime")
     }
 
+    /// Reads `last_spin_detection_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_spin_detection_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_SPIN_DETECTION_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_spin_detection_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_spin_detection_time` to handle errors.
     #[track_caller]
     pub fn set_last_spin_detection_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_spin_detection_time(value), "CPlantedC4::m_flLastSpinDetectionTime");
     }
 
+    /// Writes `last_spin_detection_time` with network notification, returning access errors to the caller.
     pub fn try_set_last_spin_detection_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_SPIN_DETECTION_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseAnimGraph` base class.
     pub fn parent(&self) -> super::CBaseAnimGraph {
         self.0.clone()
     }

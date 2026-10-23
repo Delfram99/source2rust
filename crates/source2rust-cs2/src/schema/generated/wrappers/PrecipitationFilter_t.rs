@@ -2,6 +2,24 @@
 use super::super::classes::PrecipitationFilter_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `PrecipitationFilter_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::PrecipitationFilter_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flMaxRadius` | `float32` | [`max_radius()`](Self::max_radius) → `f32` | [`set_max_radius()`](Self::set_max_radius) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct PrecipitationFilter_t(pub(crate) SchemaObject);
 
@@ -15,34 +33,44 @@ impl PrecipitationFilter_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"PrecipitationFilter_t")
     }
 
-    /// `PrecipitationFilter_t::m_flMaxRadius`.
+    /// Accesses engine field `PrecipitationFilter_t::m_flMaxRadius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_radius` to handle errors.
     #[track_caller]
     pub fn max_radius(&self) -> f32 {
         crate::schema::expect_access(self.try_max_radius(), "PrecipitationFilter_t::m_flMaxRadius")
     }
 
+    /// Reads `max_radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `max_radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_radius` to handle errors.
     #[track_caller]
     pub fn set_max_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_max_radius(value), "PrecipitationFilter_t::m_flMaxRadius");
     }
 
+    /// Writes `max_radius` with network notification, returning access errors to the caller.
     pub fn try_set_max_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_RADIUS;
         self.object().set_float(field.class, field.field, value, true)

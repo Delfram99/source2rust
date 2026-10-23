@@ -1,0 +1,13 @@
+{
+  "title": "Documentation",
+  "pages": [
+    "---Introduction---",
+    "index",
+    "what-is-source2rust",
+    "---Server---",
+    "server-setup",
+    "---Development---",
+    "build",
+    "first-plugin"
+  ]
+}

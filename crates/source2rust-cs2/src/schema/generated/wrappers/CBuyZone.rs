@@ -2,6 +2,28 @@
 use super::super::classes::CBuyZone as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CBuyZone`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseTrigger`](crate::schema::wrappers::CBaseTrigger). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CBuyZone)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_LegacyTeamNum` | `int32` | [`legacy_team_num()`](Self::legacy_team_num) → `i32` | [`set_legacy_team_num()`](Self::set_legacy_team_num) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CBuyZone(pub(crate) super::CBaseTrigger);
 
@@ -15,44 +37,56 @@ impl CBuyZone {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CBuyZone")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CBuyZone::m_LegacyTeamNum`.
+    /// Accesses engine field `CBuyZone::m_LegacyTeamNum` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_legacy_team_num` to handle errors.
     #[track_caller]
     pub fn legacy_team_num(&self) -> i32 {
         crate::schema::expect_access(self.try_legacy_team_num(), "CBuyZone::m_LegacyTeamNum")
     }
 
+    /// Reads `legacy_team_num`, returning an error for an invalid object or incompatible schema.
     pub fn try_legacy_team_num(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::LEGACY_TEAM_NUM;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `legacy_team_num` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_legacy_team_num` to handle errors.
     #[track_caller]
     pub fn set_legacy_team_num(&self, value: i32) {
         crate::schema::expect_access(self.try_set_legacy_team_num(value), "CBuyZone::m_LegacyTeamNum");
     }
 
+    /// Writes `legacy_team_num` with network notification, returning access errors to the caller.
     pub fn try_set_legacy_team_num(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::LEGACY_TEAM_NUM;
         self.object().set_int(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseTrigger` base class.
     pub fn parent(&self) -> super::CBaseTrigger {
         self.0.clone()
     }

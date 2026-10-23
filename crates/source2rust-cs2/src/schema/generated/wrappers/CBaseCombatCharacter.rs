@@ -2,6 +2,37 @@
 use super::super::classes::CBaseCombatCharacter as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CBaseCombatCharacter`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseAnimGraph`](crate::schema::wrappers::CBaseAnimGraph). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CBaseCombatCharacter)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bForceServerRagdoll` | `bool` | [`force_server_ragdoll()`](Self::force_server_ragdoll) → `bool` | [`set_force_server_ragdoll()`](Self::set_force_server_ragdoll) |
+/// | `m_hMyWearables` | `CNetworkUtlVectorBase< CHandle< CEconWearable > >` | [`my_wearables()`](Self::my_wearables) → `SchemaVector<EntityHandle<wrappers::CEconWearable>>` | Through supported collection operations |
+/// | `m_impactEnergyScale` | `float32` | [`impact_energy_scale()`](Self::impact_energy_scale) → `f32` | [`set_impact_energy_scale()`](Self::set_impact_energy_scale) |
+/// | `m_bApplyStressDamage` | `bool` | [`apply_stress_damage()`](Self::apply_stress_damage) → `bool` | [`set_apply_stress_damage()`](Self::set_apply_stress_damage) |
+/// | `m_bDeathEventsDispatched` | `bool` | [`death_events_dispatched()`](Self::death_events_dispatched) → `bool` | [`set_death_events_dispatched()`](Self::set_death_events_dispatched) |
+/// | `m_vecRelationships` | `CUtlVector< RelationshipOverride_t >` | [`relationships()`](Self::relationships) → `SchemaVector<wrappers::RelationshipOverride_t>` | Through supported collection operations |
+/// | `m_strRelationships` | `CUtlSymbolLarge` | [`relationships_2()`](Self::relationships_2) → `String` | [`set_relationships_2()`](Self::set_relationships_2) |
+/// | `m_eHull` | `Hull_t` | [`hull()`](Self::hull) → `enums::Hull_t` | [`set_hull()`](Self::set_hull) |
+/// | `m_nNavHullIdx` | `uint32` | [`nav_hull_idx()`](Self::nav_hull_idx) → `u32` | [`set_nav_hull_idx()`](Self::set_nav_hull_idx) |
+/// | `m_movementStats` | `CMovementStatsProperty` | [`movement_stats()`](Self::movement_stats) → `wrappers::CMovementStatsProperty` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CBaseCombatCharacter(pub(crate) super::CBaseAnimGraph);
 
@@ -15,188 +46,242 @@ impl CBaseCombatCharacter {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CBaseCombatCharacter")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CBaseCombatCharacter::m_bForceServerRagdoll`.
+    /// Accesses engine field `CBaseCombatCharacter::m_bForceServerRagdoll` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force_server_ragdoll` to handle errors.
     #[track_caller]
     pub fn force_server_ragdoll(&self) -> bool {
         crate::schema::expect_access(self.try_force_server_ragdoll(), "CBaseCombatCharacter::m_bForceServerRagdoll")
     }
 
+    /// Reads `force_server_ragdoll`, returning an error for an invalid object or incompatible schema.
     pub fn try_force_server_ragdoll(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FORCE_SERVER_RAGDOLL;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `force_server_ragdoll` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force_server_ragdoll` to handle errors.
     #[track_caller]
     pub fn set_force_server_ragdoll(&self, value: bool) {
         crate::schema::expect_access(self.try_set_force_server_ragdoll(value), "CBaseCombatCharacter::m_bForceServerRagdoll");
     }
 
+    /// Writes `force_server_ragdoll` with network notification, returning access errors to the caller.
     pub fn try_set_force_server_ragdoll(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FORCE_SERVER_RAGDOLL;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseCombatCharacter::m_hMyWearables`.
+    /// Accesses engine field `CBaseCombatCharacter::m_hMyWearables` (`CNetworkUtlVectorBase< CHandle< CEconWearable > >`).
     pub fn my_wearables(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CEconWearable>> {
         let field = &fields::H_MY_WEARABLES;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CEconWearable>>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseCombatCharacter::m_impactEnergyScale`.
+    /// Accesses engine field `CBaseCombatCharacter::m_impactEnergyScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_impact_energy_scale` to handle errors.
     #[track_caller]
     pub fn impact_energy_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_impact_energy_scale(), "CBaseCombatCharacter::m_impactEnergyScale")
     }
 
+    /// Reads `impact_energy_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_impact_energy_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::IMPACT_ENERGY_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `impact_energy_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_impact_energy_scale` to handle errors.
     #[track_caller]
     pub fn set_impact_energy_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_impact_energy_scale(value), "CBaseCombatCharacter::m_impactEnergyScale");
     }
 
+    /// Writes `impact_energy_scale` with network notification, returning access errors to the caller.
     pub fn try_set_impact_energy_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::IMPACT_ENERGY_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseCombatCharacter::m_bApplyStressDamage`.
+    /// Accesses engine field `CBaseCombatCharacter::m_bApplyStressDamage` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_apply_stress_damage` to handle errors.
     #[track_caller]
     pub fn apply_stress_damage(&self) -> bool {
         crate::schema::expect_access(self.try_apply_stress_damage(), "CBaseCombatCharacter::m_bApplyStressDamage")
     }
 
+    /// Reads `apply_stress_damage`, returning an error for an invalid object or incompatible schema.
     pub fn try_apply_stress_damage(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_APPLY_STRESS_DAMAGE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `apply_stress_damage` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_apply_stress_damage` to handle errors.
     #[track_caller]
     pub fn set_apply_stress_damage(&self, value: bool) {
         crate::schema::expect_access(self.try_set_apply_stress_damage(value), "CBaseCombatCharacter::m_bApplyStressDamage");
     }
 
+    /// Writes `apply_stress_damage` with network notification, returning access errors to the caller.
     pub fn try_set_apply_stress_damage(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_APPLY_STRESS_DAMAGE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseCombatCharacter::m_bDeathEventsDispatched`.
+    /// Accesses engine field `CBaseCombatCharacter::m_bDeathEventsDispatched` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_death_events_dispatched` to handle errors.
     #[track_caller]
     pub fn death_events_dispatched(&self) -> bool {
         crate::schema::expect_access(self.try_death_events_dispatched(), "CBaseCombatCharacter::m_bDeathEventsDispatched")
     }
 
+    /// Reads `death_events_dispatched`, returning an error for an invalid object or incompatible schema.
     pub fn try_death_events_dispatched(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DEATH_EVENTS_DISPATCHED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `death_events_dispatched` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_death_events_dispatched` to handle errors.
     #[track_caller]
     pub fn set_death_events_dispatched(&self, value: bool) {
         crate::schema::expect_access(self.try_set_death_events_dispatched(value), "CBaseCombatCharacter::m_bDeathEventsDispatched");
     }
 
+    /// Writes `death_events_dispatched` with network notification, returning access errors to the caller.
     pub fn try_set_death_events_dispatched(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DEATH_EVENTS_DISPATCHED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseCombatCharacter::m_vecRelationships`.
+    /// Accesses engine field `CBaseCombatCharacter::m_vecRelationships` (`CUtlVector< RelationshipOverride_t >`).
     pub fn relationships(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::RelationshipOverride_t> {
         let field = &fields::VEC_RELATIONSHIPS;
         <crate::schema::SchemaVector<crate::schema::wrappers::RelationshipOverride_t>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseCombatCharacter::m_strRelationships`.
+    /// Accesses engine field `CBaseCombatCharacter::m_strRelationships` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_relationships_2` to handle errors.
     #[track_caller]
     pub fn relationships_2(&self) -> String {
         crate::schema::expect_access(self.try_relationships_2(), "CBaseCombatCharacter::m_strRelationships")
     }
 
+    /// Reads `relationships_2`, returning an error for an invalid object or incompatible schema.
     pub fn try_relationships_2(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_RELATIONSHIPS;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `relationships_2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_relationships_2` to handle errors.
     #[track_caller]
     pub fn set_relationships_2(&self, value: &str) {
         crate::schema::expect_access(self.try_set_relationships_2(value), "CBaseCombatCharacter::m_strRelationships");
     }
 
+    /// Writes `relationships_2` with network notification, returning access errors to the caller.
     pub fn try_set_relationships_2(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_RELATIONSHIPS;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBaseCombatCharacter::m_eHull`.
+    /// Accesses engine field `CBaseCombatCharacter::m_eHull` (`Hull_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hull` to handle errors.
     #[track_caller]
     pub fn hull(&self) -> crate::schema::enums::Hull_t {
         crate::schema::expect_access(self.try_hull(), "CBaseCombatCharacter::m_eHull")
     }
 
+    /// Reads `hull`, returning an error for an invalid object or incompatible schema.
     pub fn try_hull(&self) -> Result<crate::schema::enums::Hull_t, crate::ApiError> {
         let field = &fields::E_HULL;
         <crate::schema::enums::Hull_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `hull` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hull` to handle errors.
     #[track_caller]
     pub fn set_hull(&self, value: crate::schema::enums::Hull_t) {
         crate::schema::expect_access(self.try_set_hull(value), "CBaseCombatCharacter::m_eHull");
     }
 
+    /// Writes `hull` with network notification, returning access errors to the caller.
     pub fn try_set_hull(&self, value: crate::schema::enums::Hull_t) -> Result<(), crate::ApiError> {
         let field = &fields::E_HULL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseCombatCharacter::m_nNavHullIdx`.
+    /// Accesses engine field `CBaseCombatCharacter::m_nNavHullIdx` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_nav_hull_idx` to handle errors.
     #[track_caller]
     pub fn nav_hull_idx(&self) -> u32 {
         crate::schema::expect_access(self.try_nav_hull_idx(), "CBaseCombatCharacter::m_nNavHullIdx")
     }
 
+    /// Reads `nav_hull_idx`, returning an error for an invalid object or incompatible schema.
     pub fn try_nav_hull_idx(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_NAV_HULL_IDX;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `nav_hull_idx` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_nav_hull_idx` to handle errors.
     #[track_caller]
     pub fn set_nav_hull_idx(&self, value: u32) {
         crate::schema::expect_access(self.try_set_nav_hull_idx(value), "CBaseCombatCharacter::m_nNavHullIdx");
     }
 
+    /// Writes `nav_hull_idx` with network notification, returning access errors to the caller.
     pub fn try_set_nav_hull_idx(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_NAV_HULL_IDX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseCombatCharacter::m_movementStats`.
+    /// Accesses engine field `CBaseCombatCharacter::m_movementStats` (`CMovementStatsProperty`).
     pub fn movement_stats(&self) -> super::CMovementStatsProperty {
         let field = &fields::MOVEMENT_STATS;
         super::CMovementStatsProperty::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseAnimGraph` base class.
     pub fn parent(&self) -> super::CBaseAnimGraph {
         self.0.clone()
     }

@@ -2,6 +2,36 @@
 use super::super::classes::CEconEntity as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CEconEntity`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseAnimGraph`](crate::schema::wrappers::CBaseAnimGraph). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CEconEntity)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_AttributeManager` | `CAttributeContainer` | [`attribute_manager()`](Self::attribute_manager) → `wrappers::CAttributeContainer` | Through the returned object |
+/// | `m_OriginalOwnerXuidLow` | `uint32` | [`original_owner_xuid_low()`](Self::original_owner_xuid_low) → `u32` | [`set_original_owner_xuid_low()`](Self::set_original_owner_xuid_low) |
+/// | `m_OriginalOwnerXuidHigh` | `uint32` | [`original_owner_xuid_high()`](Self::original_owner_xuid_high) → `u32` | [`set_original_owner_xuid_high()`](Self::set_original_owner_xuid_high) |
+/// | `m_nFallbackPaintKit` | `int32` | [`fallback_paint_kit()`](Self::fallback_paint_kit) → `i32` | [`set_fallback_paint_kit()`](Self::set_fallback_paint_kit) |
+/// | `m_nFallbackSeed` | `int32` | [`fallback_seed()`](Self::fallback_seed) → `i32` | [`set_fallback_seed()`](Self::set_fallback_seed) |
+/// | `m_flFallbackWear` | `float32` | [`fallback_wear()`](Self::fallback_wear) → `f32` | [`set_fallback_wear()`](Self::set_fallback_wear) |
+/// | `m_nFallbackStatTrak` | `int32` | [`fallback_stat_trak()`](Self::fallback_stat_trak) → `i32` | [`set_fallback_stat_trak()`](Self::set_fallback_stat_trak) |
+/// | `m_hOldProvidee` | `CHandle< CBaseEntity >` | [`old_providee()`](Self::old_providee) → `wrappers::CBaseEntity` | [`set_old_providee(i32)`](Self::set_old_providee) (full handle) |
+/// | `m_iOldOwnerClass` | `int32` | [`old_owner_class()`](Self::old_owner_class) → `i32` | [`set_old_owner_class()`](Self::set_old_owner_class) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CEconEntity(pub(crate) super::CBaseAnimGraph);
 
@@ -15,192 +45,250 @@ impl CEconEntity {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CEconEntity")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CEconEntity::m_AttributeManager`.
+    /// Accesses engine field `CEconEntity::m_AttributeManager` (`CAttributeContainer`).
     pub fn attribute_manager(&self) -> super::CAttributeContainer {
         let field = &fields::ATTRIBUTE_MANAGER;
         super::CAttributeContainer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CEconEntity::m_OriginalOwnerXuidLow`.
+    /// Accesses engine field `CEconEntity::m_OriginalOwnerXuidLow` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_original_owner_xuid_low` to handle errors.
     #[track_caller]
     pub fn original_owner_xuid_low(&self) -> u32 {
         crate::schema::expect_access(self.try_original_owner_xuid_low(), "CEconEntity::m_OriginalOwnerXuidLow")
     }
 
+    /// Reads `original_owner_xuid_low`, returning an error for an invalid object or incompatible schema.
     pub fn try_original_owner_xuid_low(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::ORIGINAL_OWNER_XUID_LOW;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `original_owner_xuid_low` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_original_owner_xuid_low` to handle errors.
     #[track_caller]
     pub fn set_original_owner_xuid_low(&self, value: u32) {
         crate::schema::expect_access(self.try_set_original_owner_xuid_low(value), "CEconEntity::m_OriginalOwnerXuidLow");
     }
 
+    /// Writes `original_owner_xuid_low` with network notification, returning access errors to the caller.
     pub fn try_set_original_owner_xuid_low(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::ORIGINAL_OWNER_XUID_LOW;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEconEntity::m_OriginalOwnerXuidHigh`.
+    /// Accesses engine field `CEconEntity::m_OriginalOwnerXuidHigh` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_original_owner_xuid_high` to handle errors.
     #[track_caller]
     pub fn original_owner_xuid_high(&self) -> u32 {
         crate::schema::expect_access(self.try_original_owner_xuid_high(), "CEconEntity::m_OriginalOwnerXuidHigh")
     }
 
+    /// Reads `original_owner_xuid_high`, returning an error for an invalid object or incompatible schema.
     pub fn try_original_owner_xuid_high(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::ORIGINAL_OWNER_XUID_HIGH;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `original_owner_xuid_high` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_original_owner_xuid_high` to handle errors.
     #[track_caller]
     pub fn set_original_owner_xuid_high(&self, value: u32) {
         crate::schema::expect_access(self.try_set_original_owner_xuid_high(value), "CEconEntity::m_OriginalOwnerXuidHigh");
     }
 
+    /// Writes `original_owner_xuid_high` with network notification, returning access errors to the caller.
     pub fn try_set_original_owner_xuid_high(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::ORIGINAL_OWNER_XUID_HIGH;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEconEntity::m_nFallbackPaintKit`.
+    /// Accesses engine field `CEconEntity::m_nFallbackPaintKit` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fallback_paint_kit` to handle errors.
     #[track_caller]
     pub fn fallback_paint_kit(&self) -> i32 {
         crate::schema::expect_access(self.try_fallback_paint_kit(), "CEconEntity::m_nFallbackPaintKit")
     }
 
+    /// Reads `fallback_paint_kit`, returning an error for an invalid object or incompatible schema.
     pub fn try_fallback_paint_kit(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_FALLBACK_PAINT_KIT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `fallback_paint_kit` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fallback_paint_kit` to handle errors.
     #[track_caller]
     pub fn set_fallback_paint_kit(&self, value: i32) {
         crate::schema::expect_access(self.try_set_fallback_paint_kit(value), "CEconEntity::m_nFallbackPaintKit");
     }
 
+    /// Writes `fallback_paint_kit` with network notification, returning access errors to the caller.
     pub fn try_set_fallback_paint_kit(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_FALLBACK_PAINT_KIT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEconEntity::m_nFallbackSeed`.
+    /// Accesses engine field `CEconEntity::m_nFallbackSeed` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fallback_seed` to handle errors.
     #[track_caller]
     pub fn fallback_seed(&self) -> i32 {
         crate::schema::expect_access(self.try_fallback_seed(), "CEconEntity::m_nFallbackSeed")
     }
 
+    /// Reads `fallback_seed`, returning an error for an invalid object or incompatible schema.
     pub fn try_fallback_seed(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_FALLBACK_SEED;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `fallback_seed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fallback_seed` to handle errors.
     #[track_caller]
     pub fn set_fallback_seed(&self, value: i32) {
         crate::schema::expect_access(self.try_set_fallback_seed(value), "CEconEntity::m_nFallbackSeed");
     }
 
+    /// Writes `fallback_seed` with network notification, returning access errors to the caller.
     pub fn try_set_fallback_seed(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_FALLBACK_SEED;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEconEntity::m_flFallbackWear`.
+    /// Accesses engine field `CEconEntity::m_flFallbackWear` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fallback_wear` to handle errors.
     #[track_caller]
     pub fn fallback_wear(&self) -> f32 {
         crate::schema::expect_access(self.try_fallback_wear(), "CEconEntity::m_flFallbackWear")
     }
 
+    /// Reads `fallback_wear`, returning an error for an invalid object or incompatible schema.
     pub fn try_fallback_wear(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FALLBACK_WEAR;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fallback_wear` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fallback_wear` to handle errors.
     #[track_caller]
     pub fn set_fallback_wear(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fallback_wear(value), "CEconEntity::m_flFallbackWear");
     }
 
+    /// Writes `fallback_wear` with network notification, returning access errors to the caller.
     pub fn try_set_fallback_wear(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FALLBACK_WEAR;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEconEntity::m_nFallbackStatTrak`.
+    /// Accesses engine field `CEconEntity::m_nFallbackStatTrak` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fallback_stat_trak` to handle errors.
     #[track_caller]
     pub fn fallback_stat_trak(&self) -> i32 {
         crate::schema::expect_access(self.try_fallback_stat_trak(), "CEconEntity::m_nFallbackStatTrak")
     }
 
+    /// Reads `fallback_stat_trak`, returning an error for an invalid object or incompatible schema.
     pub fn try_fallback_stat_trak(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_FALLBACK_STAT_TRAK;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `fallback_stat_trak` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fallback_stat_trak` to handle errors.
     #[track_caller]
     pub fn set_fallback_stat_trak(&self, value: i32) {
         crate::schema::expect_access(self.try_set_fallback_stat_trak(value), "CEconEntity::m_nFallbackStatTrak");
     }
 
+    /// Writes `fallback_stat_trak` with network notification, returning access errors to the caller.
     pub fn try_set_fallback_stat_trak(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_FALLBACK_STAT_TRAK;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEconEntity::m_hOldProvidee`.
+    /// Accesses engine field `CEconEntity::m_hOldProvidee` (`CHandle< CBaseEntity >`).
     pub fn old_providee(&self) -> super::CBaseEntity {
         let field = &fields::H_OLD_PROVIDEE;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `old_providee` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_old_providee` to handle errors.
     #[track_caller]
     pub fn set_old_providee(&self, value: i32) {
         crate::schema::expect_access(self.try_set_old_providee(value), "CEconEntity::m_hOldProvidee");
     }
 
+    /// Writes `old_providee` with network notification, returning access errors to the caller.
     pub fn try_set_old_providee(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_OLD_PROVIDEE;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CEconEntity::m_iOldOwnerClass`.
+    /// Accesses engine field `CEconEntity::m_iOldOwnerClass` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_old_owner_class` to handle errors.
     #[track_caller]
     pub fn old_owner_class(&self) -> i32 {
         crate::schema::expect_access(self.try_old_owner_class(), "CEconEntity::m_iOldOwnerClass")
     }
 
+    /// Reads `old_owner_class`, returning an error for an invalid object or incompatible schema.
     pub fn try_old_owner_class(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_OLD_OWNER_CLASS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `old_owner_class` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_old_owner_class` to handle errors.
     #[track_caller]
     pub fn set_old_owner_class(&self, value: i32) {
         crate::schema::expect_access(self.try_set_old_owner_class(value), "CEconEntity::m_iOldOwnerClass");
     }
 
+    /// Writes `old_owner_class` with network notification, returning access errors to the caller.
     pub fn try_set_old_owner_class(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_OLD_OWNER_CLASS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseAnimGraph` base class.
     pub fn parent(&self) -> super::CBaseAnimGraph {
         self.0.clone()
     }

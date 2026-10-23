@@ -2,6 +2,215 @@
 use super::super::classes::CCSGameRules as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSGameRules`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CTeamplayRules`](crate::schema::wrappers::CTeamplayRules). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSGameRules)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bFreezePeriod` | `bool` | [`freeze_period()`](Self::freeze_period) → `bool` | [`set_freeze_period()`](Self::set_freeze_period) |
+/// | `m_bWarmupPeriod` | `bool` | [`warmup_period()`](Self::warmup_period) → `bool` | [`set_warmup_period()`](Self::set_warmup_period) |
+/// | `m_fWarmupPeriodEnd` | `float32` | [`warmup_period_end()`](Self::warmup_period_end) → `f32` | [`set_warmup_period_end()`](Self::set_warmup_period_end) |
+/// | `m_fWarmupPeriodStart` | `float32` | [`warmup_period_start()`](Self::warmup_period_start) → `f32` | [`set_warmup_period_start()`](Self::set_warmup_period_start) |
+/// | `m_bTerroristTimeOutActive` | `bool` | [`terrorist_time_out_active()`](Self::terrorist_time_out_active) → `bool` | [`set_terrorist_time_out_active()`](Self::set_terrorist_time_out_active) |
+/// | `m_bCTTimeOutActive` | `bool` | [`ct_time_out_active()`](Self::ct_time_out_active) → `bool` | [`set_ct_time_out_active()`](Self::set_ct_time_out_active) |
+/// | `m_flTerroristTimeOutRemaining` | `float32` | [`terrorist_time_out_remaining()`](Self::terrorist_time_out_remaining) → `f32` | [`set_terrorist_time_out_remaining()`](Self::set_terrorist_time_out_remaining) |
+/// | `m_flCTTimeOutRemaining` | `float32` | [`ct_time_out_remaining()`](Self::ct_time_out_remaining) → `f32` | [`set_ct_time_out_remaining()`](Self::set_ct_time_out_remaining) |
+/// | `m_nTerroristTimeOuts` | `int32` | [`terrorist_time_outs()`](Self::terrorist_time_outs) → `i32` | [`set_terrorist_time_outs()`](Self::set_terrorist_time_outs) |
+/// | `m_nCTTimeOuts` | `int32` | [`ct_time_outs()`](Self::ct_time_outs) → `i32` | [`set_ct_time_outs()`](Self::set_ct_time_outs) |
+/// | `m_bTechnicalTimeOut` | `bool` | [`technical_time_out()`](Self::technical_time_out) → `bool` | [`set_technical_time_out()`](Self::set_technical_time_out) |
+/// | `m_bMatchWaitingForResume` | `bool` | [`match_waiting_for_resume()`](Self::match_waiting_for_resume) → `bool` | [`set_match_waiting_for_resume()`](Self::set_match_waiting_for_resume) |
+/// | `m_iFreezeTime` | `int32` | [`freeze_time()`](Self::freeze_time) → `i32` | [`set_freeze_time()`](Self::set_freeze_time) |
+/// | `m_iRoundTime` | `int32` | [`round_time()`](Self::round_time) → `i32` | [`set_round_time()`](Self::set_round_time) |
+/// | `m_fMatchStartTime` | `float32` | [`match_start_time()`](Self::match_start_time) → `f32` | [`set_match_start_time()`](Self::set_match_start_time) |
+/// | `m_fRoundStartTime` | `float32` | [`round_start_time()`](Self::round_start_time) → `f32` | [`set_round_start_time()`](Self::set_round_start_time) |
+/// | `m_flRestartRoundTime` | `float32` | [`restart_round_time()`](Self::restart_round_time) → `f32` | [`set_restart_round_time()`](Self::set_restart_round_time) |
+/// | `m_bGameRestart` | `bool` | [`game_restart()`](Self::game_restart) → `bool` | [`set_game_restart()`](Self::set_game_restart) |
+/// | `m_flGameStartTime` | `float32` | [`game_start_time()`](Self::game_start_time) → `f32` | [`set_game_start_time()`](Self::set_game_start_time) |
+/// | `m_timeUntilNextPhaseStarts` | `float32` | [`time_until_next_phase_starts()`](Self::time_until_next_phase_starts) → `f32` | [`set_time_until_next_phase_starts()`](Self::set_time_until_next_phase_starts) |
+/// | `m_gamePhase` | `int32` | [`game_phase()`](Self::game_phase) → `i32` | [`set_game_phase()`](Self::set_game_phase) |
+/// | `m_totalRoundsPlayed` | `int32` | [`total_rounds_played()`](Self::total_rounds_played) → `i32` | [`set_total_rounds_played()`](Self::set_total_rounds_played) |
+/// | `m_nRoundsPlayedThisPhase` | `int32` | [`rounds_played_this_phase()`](Self::rounds_played_this_phase) → `i32` | [`set_rounds_played_this_phase()`](Self::set_rounds_played_this_phase) |
+/// | `m_nOvertimePlaying` | `int32` | [`overtime_playing()`](Self::overtime_playing) → `i32` | [`set_overtime_playing()`](Self::set_overtime_playing) |
+/// | `m_iHostagesRemaining` | `int32` | [`hostages_remaining()`](Self::hostages_remaining) → `i32` | [`set_hostages_remaining()`](Self::set_hostages_remaining) |
+/// | `m_bAnyHostageReached` | `bool` | [`any_hostage_reached()`](Self::any_hostage_reached) → `bool` | [`set_any_hostage_reached()`](Self::set_any_hostage_reached) |
+/// | `m_bMapHasBombTarget` | `bool` | [`map_has_bomb_target()`](Self::map_has_bomb_target) → `bool` | [`set_map_has_bomb_target()`](Self::set_map_has_bomb_target) |
+/// | `m_bMapHasRescueZone` | `bool` | [`map_has_rescue_zone()`](Self::map_has_rescue_zone) → `bool` | [`set_map_has_rescue_zone()`](Self::set_map_has_rescue_zone) |
+/// | `m_bMapHasBuyZone` | `bool` | [`map_has_buy_zone()`](Self::map_has_buy_zone) → `bool` | [`set_map_has_buy_zone()`](Self::set_map_has_buy_zone) |
+/// | `m_bIsQueuedMatchmaking` | `bool` | [`is_queued_matchmaking()`](Self::is_queued_matchmaking) → `bool` | [`set_is_queued_matchmaking()`](Self::set_is_queued_matchmaking) |
+/// | `m_nQueuedMatchmakingMode` | `int32` | [`queued_matchmaking_mode()`](Self::queued_matchmaking_mode) → `i32` | [`set_queued_matchmaking_mode()`](Self::set_queued_matchmaking_mode) |
+/// | `m_bIsValveDS` | `bool` | [`is_valve_ds()`](Self::is_valve_ds) → `bool` | [`set_is_valve_ds()`](Self::set_is_valve_ds) |
+/// | `m_bLogoMap` | `bool` | [`logo_map()`](Self::logo_map) → `bool` | [`set_logo_map()`](Self::set_logo_map) |
+/// | `m_bPlayAllStepSoundsOnServer` | `bool` | [`play_all_step_sounds_on_server()`](Self::play_all_step_sounds_on_server) → `bool` | [`set_play_all_step_sounds_on_server()`](Self::set_play_all_step_sounds_on_server) |
+/// | `m_iSpectatorSlotCount` | `int32` | [`spectator_slot_count()`](Self::spectator_slot_count) → `i32` | [`set_spectator_slot_count()`](Self::set_spectator_slot_count) |
+/// | `m_MatchDevice` | `int32` | [`match_device()`](Self::match_device) → `i32` | [`set_match_device()`](Self::set_match_device) |
+/// | `m_bHasMatchStarted` | `bool` | [`has_match_started()`](Self::has_match_started) → `bool` | [`set_has_match_started()`](Self::set_has_match_started) |
+/// | `m_nNextMapInMapgroup` | `int32` | [`next_map_in_mapgroup()`](Self::next_map_in_mapgroup) → `i32` | [`set_next_map_in_mapgroup()`](Self::set_next_map_in_mapgroup) |
+/// | `m_szTournamentEventName` | `char[512]` | [`tournament_event_name()`](Self::tournament_event_name) → `String` | [`set_tournament_event_name()`](Self::set_tournament_event_name) |
+/// | `m_szTournamentEventStage` | `char[512]` | [`tournament_event_stage()`](Self::tournament_event_stage) → `String` | [`set_tournament_event_stage()`](Self::set_tournament_event_stage) |
+/// | `m_szMatchStatTxt` | `char[512]` | [`match_stat_txt()`](Self::match_stat_txt) → `String` | [`set_match_stat_txt()`](Self::set_match_stat_txt) |
+/// | `m_szTournamentPredictionsTxt` | `char[512]` | [`tournament_predictions_txt()`](Self::tournament_predictions_txt) → `String` | [`set_tournament_predictions_txt()`](Self::set_tournament_predictions_txt) |
+/// | `m_nTournamentPredictionsPct` | `int32` | [`tournament_predictions_pct()`](Self::tournament_predictions_pct) → `i32` | [`set_tournament_predictions_pct()`](Self::set_tournament_predictions_pct) |
+/// | `m_flCMMItemDropRevealStartTime` | `float32` | [`cmm_item_drop_reveal_start_time()`](Self::cmm_item_drop_reveal_start_time) → `f32` | [`set_cmm_item_drop_reveal_start_time()`](Self::set_cmm_item_drop_reveal_start_time) |
+/// | `m_flCMMItemDropRevealEndTime` | `float32` | [`cmm_item_drop_reveal_end_time()`](Self::cmm_item_drop_reveal_end_time) → `f32` | [`set_cmm_item_drop_reveal_end_time()`](Self::set_cmm_item_drop_reveal_end_time) |
+/// | `m_bIsDroppingItems` | `bool` | [`is_dropping_items()`](Self::is_dropping_items) → `bool` | [`set_is_dropping_items()`](Self::set_is_dropping_items) |
+/// | `m_bIsQuestEligible` | `bool` | [`is_quest_eligible()`](Self::is_quest_eligible) → `bool` | [`set_is_quest_eligible()`](Self::set_is_quest_eligible) |
+/// | `m_bIsHltvActive` | `bool` | [`is_hltv_active()`](Self::is_hltv_active) → `bool` | [`set_is_hltv_active()`](Self::set_is_hltv_active) |
+/// | `m_bBombPlanted` | `bool` | [`bomb_planted()`](Self::bomb_planted) → `bool` | [`set_bomb_planted()`](Self::set_bomb_planted) |
+/// | `m_arrProhibitedItemIndices` | `uint16[100]` | [`prohibited_item_indices()`](Self::prohibited_item_indices) → `SchemaArray<u16>` | Through supported collection operations |
+/// | `m_arrTournamentActiveCasterAccounts` | `uint32[4]` | [`tournament_active_caster_accounts()`](Self::tournament_active_caster_accounts) → `SchemaArray<u32>` | Through supported collection operations |
+/// | `m_numBestOfMaps` | `int32` | [`num_best_of_maps()`](Self::num_best_of_maps) → `i32` | [`set_num_best_of_maps()`](Self::set_num_best_of_maps) |
+/// | `m_nHalloweenMaskListSeed` | `int32` | [`halloween_mask_list_seed()`](Self::halloween_mask_list_seed) → `i32` | [`set_halloween_mask_list_seed()`](Self::set_halloween_mask_list_seed) |
+/// | `m_bBombDropped` | `bool` | [`bomb_dropped()`](Self::bomb_dropped) → `bool` | [`set_bomb_dropped()`](Self::set_bomb_dropped) |
+/// | `m_iRoundWinStatus` | `int32` | [`round_win_status()`](Self::round_win_status) → `i32` | [`set_round_win_status()`](Self::set_round_win_status) |
+/// | `m_eRoundWinReason` | `int32` | [`round_win_reason()`](Self::round_win_reason) → `i32` | [`set_round_win_reason()`](Self::set_round_win_reason) |
+/// | `m_bTCantBuy` | `bool` | [`t_cant_buy()`](Self::t_cant_buy) → `bool` | [`set_t_cant_buy()`](Self::set_t_cant_buy) |
+/// | `m_bCTCantBuy` | `bool` | [`ct_cant_buy()`](Self::ct_cant_buy) → `bool` | [`set_ct_cant_buy()`](Self::set_ct_cant_buy) |
+/// | `m_iMatchStats_RoundResults` | `int32[30]` | [`match_stats_round_results()`](Self::match_stats_round_results) → `SchemaArray<i32>` | Through supported collection operations |
+/// | `m_iMatchStats_PlayersAlive_CT` | `int32[30]` | [`match_stats_players_alive_ct()`](Self::match_stats_players_alive_ct) → `SchemaArray<i32>` | Through supported collection operations |
+/// | `m_iMatchStats_PlayersAlive_T` | `int32[30]` | [`match_stats_players_alive_t()`](Self::match_stats_players_alive_t) → `SchemaArray<i32>` | Through supported collection operations |
+/// | `m_TeamRespawnWaveTimes` | `float32[32]` | [`team_respawn_wave_times()`](Self::team_respawn_wave_times) → `SchemaArray<f32>` | Through supported collection operations |
+/// | `m_flNextRespawnWave` | `float32[32]` | [`next_respawn_wave()`](Self::next_respawn_wave) → `SchemaArray<f32>` | Through supported collection operations |
+/// | `m_vMinimapMins` | `Vector` | [`minimap_mins()`](Self::minimap_mins) → `Vector` | [`set_minimap_mins()`](Self::set_minimap_mins) |
+/// | `m_vMinimapMaxs` | `Vector` | [`minimap_maxs()`](Self::minimap_maxs) → `Vector` | [`set_minimap_maxs()`](Self::set_minimap_maxs) |
+/// | `m_MinimapVerticalSectionHeights` | `float32[8]` | [`minimap_vertical_section_heights()`](Self::minimap_vertical_section_heights) → `SchemaArray<f32>` | Through supported collection operations |
+/// | `m_ullLocalMatchID` | `uint64` | [`ull_local_match_id()`](Self::ull_local_match_id) → `u64` | [`set_ull_local_match_id()`](Self::set_ull_local_match_id) |
+/// | `m_nEndMatchMapGroupVoteTypes` | `int32[10]` | [`end_match_map_group_vote_types()`](Self::end_match_map_group_vote_types) → `SchemaArray<i32>` | Through supported collection operations |
+/// | `m_nEndMatchMapGroupVoteOptions` | `int32[10]` | [`end_match_map_group_vote_options()`](Self::end_match_map_group_vote_options) → `SchemaArray<i32>` | Through supported collection operations |
+/// | `m_nEndMatchMapVoteWinner` | `int32` | [`end_match_map_vote_winner()`](Self::end_match_map_vote_winner) → `i32` | [`set_end_match_map_vote_winner()`](Self::set_end_match_map_vote_winner) |
+/// | `m_iNumConsecutiveCTLoses` | `int32` | [`num_consecutive_ct_loses()`](Self::num_consecutive_ct_loses) → `i32` | [`set_num_consecutive_ct_loses()`](Self::set_num_consecutive_ct_loses) |
+/// | `m_iNumConsecutiveTerroristLoses` | `int32` | [`num_consecutive_terrorist_loses()`](Self::num_consecutive_terrorist_loses) → `i32` | [`set_num_consecutive_terrorist_loses()`](Self::set_num_consecutive_terrorist_loses) |
+/// | `m_bHasHostageBeenTouched` | `bool` | [`has_hostage_been_touched()`](Self::has_hostage_been_touched) → `bool` | [`set_has_hostage_been_touched()`](Self::set_has_hostage_been_touched) |
+/// | `m_flIntermissionStartTime` | `float32` | [`intermission_start_time()`](Self::intermission_start_time) → `f32` | [`set_intermission_start_time()`](Self::set_intermission_start_time) |
+/// | `m_flIntermissionEndTime` | `float32` | [`intermission_end_time()`](Self::intermission_end_time) → `f32` | [`set_intermission_end_time()`](Self::set_intermission_end_time) |
+/// | `m_bLevelInitialized` | `bool` | [`level_initialized()`](Self::level_initialized) → `bool` | [`set_level_initialized()`](Self::set_level_initialized) |
+/// | `m_iTotalRoundsPlayed` | `int32` | [`total_rounds_played_2()`](Self::total_rounds_played_2) → `i32` | [`set_total_rounds_played_2()`](Self::set_total_rounds_played_2) |
+/// | `m_iUnBalancedRounds` | `int32` | [`un_balanced_rounds()`](Self::un_balanced_rounds) → `i32` | [`set_un_balanced_rounds()`](Self::set_un_balanced_rounds) |
+/// | `m_endMatchOnRoundReset` | `bool` | [`end_match_on_round_reset()`](Self::end_match_on_round_reset) → `bool` | [`set_end_match_on_round_reset()`](Self::set_end_match_on_round_reset) |
+/// | `m_endMatchOnThink` | `bool` | [`end_match_on_think()`](Self::end_match_on_think) → `bool` | [`set_end_match_on_think()`](Self::set_end_match_on_think) |
+/// | `m_iNumTerrorist` | `int32` | [`num_terrorist()`](Self::num_terrorist) → `i32` | [`set_num_terrorist()`](Self::set_num_terrorist) |
+/// | `m_iNumCT` | `int32` | [`num_ct()`](Self::num_ct) → `i32` | [`set_num_ct()`](Self::set_num_ct) |
+/// | `m_iNumSpawnableTerrorist` | `int32` | [`num_spawnable_terrorist()`](Self::num_spawnable_terrorist) → `i32` | [`set_num_spawnable_terrorist()`](Self::set_num_spawnable_terrorist) |
+/// | `m_iNumSpawnableCT` | `int32` | [`num_spawnable_ct()`](Self::num_spawnable_ct) → `i32` | [`set_num_spawnable_ct()`](Self::set_num_spawnable_ct) |
+/// | `m_arrSelectedHostageSpawnIndices` | `CUtlVector< int32 >` | [`selected_hostage_spawn_indices()`](Self::selected_hostage_spawn_indices) → `SchemaVector<i32>` | Through supported collection operations |
+/// | `m_nSpawnPointsRandomSeed` | `int32` | [`spawn_points_random_seed()`](Self::spawn_points_random_seed) → `i32` | [`set_spawn_points_random_seed()`](Self::set_spawn_points_random_seed) |
+/// | `m_bFirstConnected` | `bool` | [`first_connected()`](Self::first_connected) → `bool` | [`set_first_connected()`](Self::set_first_connected) |
+/// | `m_bCompleteReset` | `bool` | [`complete_reset()`](Self::complete_reset) → `bool` | [`set_complete_reset()`](Self::set_complete_reset) |
+/// | `m_bPickNewTeamsOnReset` | `bool` | [`pick_new_teams_on_reset()`](Self::pick_new_teams_on_reset) → `bool` | [`set_pick_new_teams_on_reset()`](Self::set_pick_new_teams_on_reset) |
+/// | `m_bScrambleTeamsOnRestart` | `bool` | [`scramble_teams_on_restart()`](Self::scramble_teams_on_restart) → `bool` | [`set_scramble_teams_on_restart()`](Self::set_scramble_teams_on_restart) |
+/// | `m_bSwapTeamsOnRestart` | `bool` | [`swap_teams_on_restart()`](Self::swap_teams_on_restart) → `bool` | [`set_swap_teams_on_restart()`](Self::set_swap_teams_on_restart) |
+/// | `m_nEndMatchTiedVotes` | `CUtlVector< int32 >` | [`end_match_tied_votes()`](Self::end_match_tied_votes) → `SchemaVector<i32>` | Through supported collection operations |
+/// | `m_bNeedToAskPlayersForContinueVote` | `bool` | [`need_to_ask_players_for_continue_vote()`](Self::need_to_ask_players_for_continue_vote) → `bool` | [`set_need_to_ask_players_for_continue_vote()`](Self::set_need_to_ask_players_for_continue_vote) |
+/// | `m_numQueuedMatchmakingAccounts` | `uint32` | [`num_queued_matchmaking_accounts()`](Self::num_queued_matchmaking_accounts) → `u32` | [`set_num_queued_matchmaking_accounts()`](Self::set_num_queued_matchmaking_accounts) |
+/// | `m_fAvgPlayerRank` | `float32` | [`avg_player_rank()`](Self::avg_player_rank) → `f32` | [`set_avg_player_rank()`](Self::set_avg_player_rank) |
+/// | `m_pQueuedMatchmakingReservationString` | `char*` | [`queued_matchmaking_reservation_string()`](Self::queued_matchmaking_reservation_string) → `String` | Read only |
+/// | `m_numTotalTournamentDrops` | `uint32` | [`num_total_tournament_drops()`](Self::num_total_tournament_drops) → `u32` | [`set_num_total_tournament_drops()`](Self::set_num_total_tournament_drops) |
+/// | `m_numSpectatorsCountMax` | `uint32` | [`num_spectators_count_max()`](Self::num_spectators_count_max) → `u32` | [`set_num_spectators_count_max()`](Self::set_num_spectators_count_max) |
+/// | `m_numSpectatorsCountMaxTV` | `uint32` | [`num_spectators_count_max_tv()`](Self::num_spectators_count_max_tv) → `u32` | [`set_num_spectators_count_max_tv()`](Self::set_num_spectators_count_max_tv) |
+/// | `m_numSpectatorsCountMaxLnk` | `uint32` | [`num_spectators_count_max_lnk()`](Self::num_spectators_count_max_lnk) → `u32` | [`set_num_spectators_count_max_lnk()`](Self::set_num_spectators_count_max_lnk) |
+/// | `m_nCTsAliveAtFreezetimeEnd` | `int32` | [`c_ts_alive_at_freezetime_end()`](Self::c_ts_alive_at_freezetime_end) → `i32` | [`set_c_ts_alive_at_freezetime_end()`](Self::set_c_ts_alive_at_freezetime_end) |
+/// | `m_nTerroristsAliveAtFreezetimeEnd` | `int32` | [`terrorists_alive_at_freezetime_end()`](Self::terrorists_alive_at_freezetime_end) → `i32` | [`set_terrorists_alive_at_freezetime_end()`](Self::set_terrorists_alive_at_freezetime_end) |
+/// | `m_bForceTeamChangeSilent` | `bool` | [`force_team_change_silent()`](Self::force_team_change_silent) → `bool` | [`set_force_team_change_silent()`](Self::set_force_team_change_silent) |
+/// | `m_bLoadingRoundBackupData` | `bool` | [`loading_round_backup_data()`](Self::loading_round_backup_data) → `bool` | [`set_loading_round_backup_data()`](Self::set_loading_round_backup_data) |
+/// | `m_nMatchInfoShowType` | `int32` | [`match_info_show_type()`](Self::match_info_show_type) → `i32` | [`set_match_info_show_type()`](Self::set_match_info_show_type) |
+/// | `m_flMatchInfoDecidedTime` | `float32` | [`match_info_decided_time()`](Self::match_info_decided_time) → `f32` | [`set_match_info_decided_time()`](Self::set_match_info_decided_time) |
+/// | `mTeamDMLastWinningTeamNumber` | `int32` | [`m_team_dm_last_winning_team_number()`](Self::m_team_dm_last_winning_team_number) → `i32` | [`set_m_team_dm_last_winning_team_number()`](Self::set_m_team_dm_last_winning_team_number) |
+/// | `mTeamDMLastThinkTime` | `float32` | [`m_team_dm_last_think_time()`](Self::m_team_dm_last_think_time) → `f32` | [`set_m_team_dm_last_think_time()`](Self::set_m_team_dm_last_think_time) |
+/// | `m_flTeamDMLastAnnouncementTime` | `float32` | [`team_dm_last_announcement_time()`](Self::team_dm_last_announcement_time) → `f32` | [`set_team_dm_last_announcement_time()`](Self::set_team_dm_last_announcement_time) |
+/// | `m_iAccountTerrorist` | `int32` | [`account_terrorist()`](Self::account_terrorist) → `i32` | [`set_account_terrorist()`](Self::set_account_terrorist) |
+/// | `m_iAccountCT` | `int32` | [`account_ct()`](Self::account_ct) → `i32` | [`set_account_ct()`](Self::set_account_ct) |
+/// | `m_iSpawnPointCount_Terrorist` | `int32` | [`spawn_point_count_terrorist()`](Self::spawn_point_count_terrorist) → `i32` | [`set_spawn_point_count_terrorist()`](Self::set_spawn_point_count_terrorist) |
+/// | `m_iSpawnPointCount_CT` | `int32` | [`spawn_point_count_ct()`](Self::spawn_point_count_ct) → `i32` | [`set_spawn_point_count_ct()`](Self::set_spawn_point_count_ct) |
+/// | `m_iMaxNumTerrorists` | `int32` | [`max_num_terrorists()`](Self::max_num_terrorists) → `i32` | [`set_max_num_terrorists()`](Self::set_max_num_terrorists) |
+/// | `m_iMaxNumCTs` | `int32` | [`max_num_c_ts()`](Self::max_num_c_ts) → `i32` | [`set_max_num_c_ts()`](Self::set_max_num_c_ts) |
+/// | `m_iLoserBonusMostRecentTeam` | `int32` | [`loser_bonus_most_recent_team()`](Self::loser_bonus_most_recent_team) → `i32` | [`set_loser_bonus_most_recent_team()`](Self::set_loser_bonus_most_recent_team) |
+/// | `m_tmNextPeriodicThink` | `float32` | [`tm_next_periodic_think()`](Self::tm_next_periodic_think) → `f32` | [`set_tm_next_periodic_think()`](Self::set_tm_next_periodic_think) |
+/// | `m_bVoiceWonMatchBragFired` | `bool` | [`voice_won_match_brag_fired()`](Self::voice_won_match_brag_fired) → `bool` | [`set_voice_won_match_brag_fired()`](Self::set_voice_won_match_brag_fired) |
+/// | `m_fWarmupNextChatNoticeTime` | `float32` | [`warmup_next_chat_notice_time()`](Self::warmup_next_chat_notice_time) → `f32` | [`set_warmup_next_chat_notice_time()`](Self::set_warmup_next_chat_notice_time) |
+/// | `m_iHostagesRescued` | `int32` | [`hostages_rescued()`](Self::hostages_rescued) → `i32` | [`set_hostages_rescued()`](Self::set_hostages_rescued) |
+/// | `m_iHostagesTouched` | `int32` | [`hostages_touched()`](Self::hostages_touched) → `i32` | [`set_hostages_touched()`](Self::set_hostages_touched) |
+/// | `m_flNextHostageAnnouncement` | `float32` | [`next_hostage_announcement()`](Self::next_hostage_announcement) → `f32` | [`set_next_hostage_announcement()`](Self::set_next_hostage_announcement) |
+/// | `m_bNoTerroristsKilled` | `bool` | [`no_terrorists_killed()`](Self::no_terrorists_killed) → `bool` | [`set_no_terrorists_killed()`](Self::set_no_terrorists_killed) |
+/// | `m_bNoCTsKilled` | `bool` | [`no_c_ts_killed()`](Self::no_c_ts_killed) → `bool` | [`set_no_c_ts_killed()`](Self::set_no_c_ts_killed) |
+/// | `m_bNoEnemiesKilled` | `bool` | [`no_enemies_killed()`](Self::no_enemies_killed) → `bool` | [`set_no_enemies_killed()`](Self::set_no_enemies_killed) |
+/// | `m_bCanDonateWeapons` | `bool` | [`can_donate_weapons()`](Self::can_donate_weapons) → `bool` | [`set_can_donate_weapons()`](Self::set_can_donate_weapons) |
+/// | `m_firstKillTime` | `float32` | [`first_kill_time()`](Self::first_kill_time) → `f32` | [`set_first_kill_time()`](Self::set_first_kill_time) |
+/// | `m_firstBloodTime` | `float32` | [`first_blood_time()`](Self::first_blood_time) → `f32` | [`set_first_blood_time()`](Self::set_first_blood_time) |
+/// | `m_hostageWasInjured` | `bool` | [`hostage_was_injured()`](Self::hostage_was_injured) → `bool` | [`set_hostage_was_injured()`](Self::set_hostage_was_injured) |
+/// | `m_hostageWasKilled` | `bool` | [`hostage_was_killed()`](Self::hostage_was_killed) → `bool` | [`set_hostage_was_killed()`](Self::set_hostage_was_killed) |
+/// | `m_bVoteCalled` | `bool` | [`vote_called()`](Self::vote_called) → `bool` | [`set_vote_called()`](Self::set_vote_called) |
+/// | `m_bServerVoteOnReset` | `bool` | [`server_vote_on_reset()`](Self::server_vote_on_reset) → `bool` | [`set_server_vote_on_reset()`](Self::set_server_vote_on_reset) |
+/// | `m_flVoteCheckThrottle` | `float32` | [`vote_check_throttle()`](Self::vote_check_throttle) → `f32` | [`set_vote_check_throttle()`](Self::set_vote_check_throttle) |
+/// | `m_bBuyTimeEnded` | `bool` | [`buy_time_ended()`](Self::buy_time_ended) → `bool` | [`set_buy_time_ended()`](Self::set_buy_time_ended) |
+/// | `m_nLastFreezeEndBeep` | `int32` | [`last_freeze_end_beep()`](Self::last_freeze_end_beep) → `i32` | [`set_last_freeze_end_beep()`](Self::set_last_freeze_end_beep) |
+/// | `m_bTargetBombed` | `bool` | [`target_bombed()`](Self::target_bombed) → `bool` | [`set_target_bombed()`](Self::set_target_bombed) |
+/// | `m_bBombDefused` | `bool` | [`bomb_defused()`](Self::bomb_defused) → `bool` | [`set_bomb_defused()`](Self::set_bomb_defused) |
+/// | `m_bMapHasBombZone` | `bool` | [`map_has_bomb_zone()`](Self::map_has_bomb_zone) → `bool` | [`set_map_has_bomb_zone()`](Self::set_map_has_bomb_zone) |
+/// | `m_vecMainCTSpawnPos` | `Vector` | [`main_ct_spawn_pos()`](Self::main_ct_spawn_pos) → `Vector` | [`set_main_ct_spawn_pos()`](Self::set_main_ct_spawn_pos) |
+/// | `m_CTSpawnPointsMasterList` | `CUtlVector< CHandle< SpawnPoint > >` | [`ct_spawn_points_master_list()`](Self::ct_spawn_points_master_list) → `SchemaVector<EntityHandle<wrappers::SpawnPoint>>` | Through supported collection operations |
+/// | `m_TerroristSpawnPointsMasterList` | `CUtlVector< CHandle< SpawnPoint > >` | [`terrorist_spawn_points_master_list()`](Self::terrorist_spawn_points_master_list) → `SchemaVector<EntityHandle<wrappers::SpawnPoint>>` | Through supported collection operations |
+/// | `m_bRespawningAllRespawnablePlayers` | `bool` | [`respawning_all_respawnable_players()`](Self::respawning_all_respawnable_players) → `bool` | [`set_respawning_all_respawnable_players()`](Self::set_respawning_all_respawnable_players) |
+/// | `m_iNextCTSpawnPoint` | `int32` | [`next_ct_spawn_point()`](Self::next_ct_spawn_point) → `i32` | [`set_next_ct_spawn_point()`](Self::set_next_ct_spawn_point) |
+/// | `m_flCTSpawnPointUsedTime` | `float32` | [`ct_spawn_point_used_time()`](Self::ct_spawn_point_used_time) → `f32` | [`set_ct_spawn_point_used_time()`](Self::set_ct_spawn_point_used_time) |
+/// | `m_iNextTerroristSpawnPoint` | `int32` | [`next_terrorist_spawn_point()`](Self::next_terrorist_spawn_point) → `i32` | [`set_next_terrorist_spawn_point()`](Self::set_next_terrorist_spawn_point) |
+/// | `m_flTerroristSpawnPointUsedTime` | `float32` | [`terrorist_spawn_point_used_time()`](Self::terrorist_spawn_point_used_time) → `f32` | [`set_terrorist_spawn_point_used_time()`](Self::set_terrorist_spawn_point_used_time) |
+/// | `m_CTSpawnPoints` | `CUtlVector< CHandle< SpawnPoint > >` | [`ct_spawn_points()`](Self::ct_spawn_points) → `SchemaVector<EntityHandle<wrappers::SpawnPoint>>` | Through supported collection operations |
+/// | `m_TerroristSpawnPoints` | `CUtlVector< CHandle< SpawnPoint > >` | [`terrorist_spawn_points()`](Self::terrorist_spawn_points) → `SchemaVector<EntityHandle<wrappers::SpawnPoint>>` | Through supported collection operations |
+/// | `m_bIsUnreservedGameServer` | `bool` | [`is_unreserved_game_server()`](Self::is_unreserved_game_server) → `bool` | [`set_is_unreserved_game_server()`](Self::set_is_unreserved_game_server) |
+/// | `m_fAutobalanceDisplayTime` | `float32` | [`autobalance_display_time()`](Self::autobalance_display_time) → `f32` | [`set_autobalance_display_time()`](Self::set_autobalance_display_time) |
+/// | `m_bAllowWeaponSwitch` | `bool` | [`allow_weapon_switch()`](Self::allow_weapon_switch) → `bool` | [`set_allow_weapon_switch()`](Self::set_allow_weapon_switch) |
+/// | `m_bRoundTimeWarningTriggered` | `bool` | [`round_time_warning_triggered()`](Self::round_time_warning_triggered) → `bool` | [`set_round_time_warning_triggered()`](Self::set_round_time_warning_triggered) |
+/// | `m_phaseChangeAnnouncementTime` | `float32` | [`phase_change_announcement_time()`](Self::phase_change_announcement_time) → `f32` | [`set_phase_change_announcement_time()`](Self::set_phase_change_announcement_time) |
+/// | `m_fNextUpdateTeamClanNamesTime` | `float32` | [`next_update_team_clan_names_time()`](Self::next_update_team_clan_names_time) → `f32` | [`set_next_update_team_clan_names_time()`](Self::set_next_update_team_clan_names_time) |
+/// | `m_flLastThinkTime` | `float32` | [`last_think_time()`](Self::last_think_time) → `f32` | [`set_last_think_time()`](Self::set_last_think_time) |
+/// | `m_fAccumulatedRoundOffDamage` | `float32` | [`accumulated_round_off_damage()`](Self::accumulated_round_off_damage) → `f32` | [`set_accumulated_round_off_damage()`](Self::set_accumulated_round_off_damage) |
+/// | `m_nShorthandedBonusLastEvalRound` | `int32` | [`shorthanded_bonus_last_eval_round()`](Self::shorthanded_bonus_last_eval_round) → `i32` | [`set_shorthanded_bonus_last_eval_round()`](Self::set_shorthanded_bonus_last_eval_round) |
+/// | `m_nMatchAbortedEarlyReason` | `int32` | [`match_aborted_early_reason()`](Self::match_aborted_early_reason) → `i32` | [`set_match_aborted_early_reason()`](Self::set_match_aborted_early_reason) |
+/// | `m_bHasTriggeredRoundStartMusic` | `bool` | [`has_triggered_round_start_music()`](Self::has_triggered_round_start_music) → `bool` | [`set_has_triggered_round_start_music()`](Self::set_has_triggered_round_start_music) |
+/// | `m_bSwitchingTeamsAtRoundReset` | `bool` | [`switching_teams_at_round_reset()`](Self::switching_teams_at_round_reset) → `bool` | [`set_switching_teams_at_round_reset()`](Self::set_switching_teams_at_round_reset) |
+/// | `m_pGameModeRules` | `CCSGameModeRules*` | [`game_mode_rules()`](Self::game_mode_rules) → `wrappers::CCSGameModeRules` | Through the returned object |
+/// | `m_hPlayerResource` | `CHandle< CBaseEntity >` | [`player_resource()`](Self::player_resource) → `wrappers::CBaseEntity` | [`set_player_resource(i32)`](Self::set_player_resource) (full handle) |
+/// | `m_RetakeRules` | `CRetakeGameRules` | [`retake_rules()`](Self::retake_rules) → `wrappers::CRetakeGameRules` | Through the returned object |
+/// | `m_arrTeamUniqueKillWeaponsMatch` | `CUtlVector< int32 >[4]` | [`team_unique_kill_weapons_match()`](Self::team_unique_kill_weapons_match) → `SchemaArray<SchemaVector<i32>>` | Through supported collection operations |
+/// | `m_bTeamLastKillUsedUniqueWeaponMatch` | `bool[4]` | [`team_last_kill_used_unique_weapon_match()`](Self::team_last_kill_used_unique_weapon_match) → `SchemaArray<bool>` | Through supported collection operations |
+/// | `m_nMatchEndCount` | `uint8` | [`match_end_count()`](Self::match_end_count) → `u8` | [`set_match_end_count()`](Self::set_match_end_count) |
+/// | `m_nTTeamIntroVariant` | `int32` | [`t_team_intro_variant()`](Self::t_team_intro_variant) → `i32` | [`set_t_team_intro_variant()`](Self::set_t_team_intro_variant) |
+/// | `m_nCTTeamIntroVariant` | `int32` | [`ct_team_intro_variant()`](Self::ct_team_intro_variant) → `i32` | [`set_ct_team_intro_variant()`](Self::set_ct_team_intro_variant) |
+/// | `m_bTeamIntroPeriod` | `bool` | [`team_intro_period()`](Self::team_intro_period) → `bool` | [`set_team_intro_period()`](Self::set_team_intro_period) |
+/// | `m_fTeamIntroPeriodEnd` | `float32` | [`team_intro_period_end()`](Self::team_intro_period_end) → `f32` | [`set_team_intro_period_end()`](Self::set_team_intro_period_end) |
+/// | `m_bPlayedTeamIntroVO` | `bool` | [`played_team_intro_vo()`](Self::played_team_intro_vo) → `bool` | [`set_played_team_intro_vo()`](Self::set_played_team_intro_vo) |
+/// | `m_iRoundEndWinnerTeam` | `int32` | [`round_end_winner_team()`](Self::round_end_winner_team) → `i32` | [`set_round_end_winner_team()`](Self::set_round_end_winner_team) |
+/// | `m_eRoundEndReason` | `int32` | [`round_end_reason()`](Self::round_end_reason) → `i32` | [`set_round_end_reason()`](Self::set_round_end_reason) |
+/// | `m_bRoundEndShowTimerDefend` | `bool` | [`round_end_show_timer_defend()`](Self::round_end_show_timer_defend) → `bool` | [`set_round_end_show_timer_defend()`](Self::set_round_end_show_timer_defend) |
+/// | `m_iRoundEndTimerTime` | `int32` | [`round_end_timer_time()`](Self::round_end_timer_time) → `i32` | [`set_round_end_timer_time()`](Self::set_round_end_timer_time) |
+/// | `m_sRoundEndFunFactToken` | `CUtlString` | [`s_round_end_fun_fact_token()`](Self::s_round_end_fun_fact_token) → `String` | [`set_s_round_end_fun_fact_token()`](Self::set_s_round_end_fun_fact_token) |
+/// | `m_iRoundEndFunFactPlayerSlot` | `int32` | [`round_end_fun_fact_player_slot()`](Self::round_end_fun_fact_player_slot) → `i32` | [`set_round_end_fun_fact_player_slot()`](Self::set_round_end_fun_fact_player_slot) |
+/// | `m_iRoundEndFunFactData1` | `int32` | [`round_end_fun_fact_data1()`](Self::round_end_fun_fact_data1) → `i32` | [`set_round_end_fun_fact_data1()`](Self::set_round_end_fun_fact_data1) |
+/// | `m_iRoundEndFunFactData2` | `int32` | [`round_end_fun_fact_data2()`](Self::round_end_fun_fact_data2) → `i32` | [`set_round_end_fun_fact_data2()`](Self::set_round_end_fun_fact_data2) |
+/// | `m_iRoundEndFunFactData3` | `int32` | [`round_end_fun_fact_data3()`](Self::round_end_fun_fact_data3) → `i32` | [`set_round_end_fun_fact_data3()`](Self::set_round_end_fun_fact_data3) |
+/// | `m_sRoundEndMessage` | `CUtlString` | [`s_round_end_message()`](Self::s_round_end_message) → `String` | [`set_s_round_end_message()`](Self::set_s_round_end_message) |
+/// | `m_iRoundEndPlayerCount` | `int32` | [`round_end_player_count()`](Self::round_end_player_count) → `i32` | [`set_round_end_player_count()`](Self::set_round_end_player_count) |
+/// | `m_bRoundEndNoMusic` | `bool` | [`round_end_no_music()`](Self::round_end_no_music) → `bool` | [`set_round_end_no_music()`](Self::set_round_end_no_music) |
+/// | `m_iRoundEndLegacy` | `int32` | [`round_end_legacy()`](Self::round_end_legacy) → `i32` | [`set_round_end_legacy()`](Self::set_round_end_legacy) |
+/// | `m_nRoundEndCount` | `uint8` | [`round_end_count()`](Self::round_end_count) → `u8` | [`set_round_end_count()`](Self::set_round_end_count) |
+/// | `m_iRoundStartRoundNumber` | `int32` | [`round_start_round_number()`](Self::round_start_round_number) → `i32` | [`set_round_start_round_number()`](Self::set_round_start_round_number) |
+/// | `m_nRoundStartCount` | `uint8` | [`round_start_count()`](Self::round_start_count) → `u8` | [`set_round_start_count()`](Self::set_round_start_count) |
+/// | `m_flLastPerfSampleTime` | `float64` | [`last_perf_sample_time()`](Self::last_perf_sample_time) → `f64` | [`set_last_perf_sample_time()`](Self::set_last_perf_sample_time) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSGameRules(pub(crate) super::CTeamplayRules);
 
@@ -15,3651 +224,4824 @@ impl CCSGameRules {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSGameRules")
     }
 
-    /// `CCSGameRules::m_bFreezePeriod`.
+    /// Accesses engine field `CCSGameRules::m_bFreezePeriod` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_freeze_period` to handle errors.
     #[track_caller]
     pub fn freeze_period(&self) -> bool {
         crate::schema::expect_access(self.try_freeze_period(), "CCSGameRules::m_bFreezePeriod")
     }
 
+    /// Reads `freeze_period`, returning an error for an invalid object or incompatible schema.
     pub fn try_freeze_period(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FREEZE_PERIOD;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `freeze_period` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_freeze_period` to handle errors.
     #[track_caller]
     pub fn set_freeze_period(&self, value: bool) {
         crate::schema::expect_access(self.try_set_freeze_period(value), "CCSGameRules::m_bFreezePeriod");
     }
 
+    /// Writes `freeze_period` with network notification, returning access errors to the caller.
     pub fn try_set_freeze_period(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FREEZE_PERIOD;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bWarmupPeriod`.
+    /// Accesses engine field `CCSGameRules::m_bWarmupPeriod` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_warmup_period` to handle errors.
     #[track_caller]
     pub fn warmup_period(&self) -> bool {
         crate::schema::expect_access(self.try_warmup_period(), "CCSGameRules::m_bWarmupPeriod")
     }
 
+    /// Reads `warmup_period`, returning an error for an invalid object or incompatible schema.
     pub fn try_warmup_period(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_WARMUP_PERIOD;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `warmup_period` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_warmup_period` to handle errors.
     #[track_caller]
     pub fn set_warmup_period(&self, value: bool) {
         crate::schema::expect_access(self.try_set_warmup_period(value), "CCSGameRules::m_bWarmupPeriod");
     }
 
+    /// Writes `warmup_period` with network notification, returning access errors to the caller.
     pub fn try_set_warmup_period(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_WARMUP_PERIOD;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_fWarmupPeriodEnd`.
+    /// Accesses engine field `CCSGameRules::m_fWarmupPeriodEnd` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_warmup_period_end` to handle errors.
     #[track_caller]
     pub fn warmup_period_end(&self) -> f32 {
         crate::schema::expect_access(self.try_warmup_period_end(), "CCSGameRules::m_fWarmupPeriodEnd")
     }
 
+    /// Reads `warmup_period_end`, returning an error for an invalid object or incompatible schema.
     pub fn try_warmup_period_end(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_WARMUP_PERIOD_END;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `warmup_period_end` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_warmup_period_end` to handle errors.
     #[track_caller]
     pub fn set_warmup_period_end(&self, value: f32) {
         crate::schema::expect_access(self.try_set_warmup_period_end(value), "CCSGameRules::m_fWarmupPeriodEnd");
     }
 
+    /// Writes `warmup_period_end` with network notification, returning access errors to the caller.
     pub fn try_set_warmup_period_end(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_WARMUP_PERIOD_END;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_fWarmupPeriodStart`.
+    /// Accesses engine field `CCSGameRules::m_fWarmupPeriodStart` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_warmup_period_start` to handle errors.
     #[track_caller]
     pub fn warmup_period_start(&self) -> f32 {
         crate::schema::expect_access(self.try_warmup_period_start(), "CCSGameRules::m_fWarmupPeriodStart")
     }
 
+    /// Reads `warmup_period_start`, returning an error for an invalid object or incompatible schema.
     pub fn try_warmup_period_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_WARMUP_PERIOD_START;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `warmup_period_start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_warmup_period_start` to handle errors.
     #[track_caller]
     pub fn set_warmup_period_start(&self, value: f32) {
         crate::schema::expect_access(self.try_set_warmup_period_start(value), "CCSGameRules::m_fWarmupPeriodStart");
     }
 
+    /// Writes `warmup_period_start` with network notification, returning access errors to the caller.
     pub fn try_set_warmup_period_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_WARMUP_PERIOD_START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bTerroristTimeOutActive`.
+    /// Accesses engine field `CCSGameRules::m_bTerroristTimeOutActive` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_terrorist_time_out_active` to handle errors.
     #[track_caller]
     pub fn terrorist_time_out_active(&self) -> bool {
         crate::schema::expect_access(self.try_terrorist_time_out_active(), "CCSGameRules::m_bTerroristTimeOutActive")
     }
 
+    /// Reads `terrorist_time_out_active`, returning an error for an invalid object or incompatible schema.
     pub fn try_terrorist_time_out_active(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TERRORIST_TIME_OUT_ACTIVE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `terrorist_time_out_active` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_terrorist_time_out_active` to handle errors.
     #[track_caller]
     pub fn set_terrorist_time_out_active(&self, value: bool) {
         crate::schema::expect_access(self.try_set_terrorist_time_out_active(value), "CCSGameRules::m_bTerroristTimeOutActive");
     }
 
+    /// Writes `terrorist_time_out_active` with network notification, returning access errors to the caller.
     pub fn try_set_terrorist_time_out_active(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TERRORIST_TIME_OUT_ACTIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bCTTimeOutActive`.
+    /// Accesses engine field `CCSGameRules::m_bCTTimeOutActive` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ct_time_out_active` to handle errors.
     #[track_caller]
     pub fn ct_time_out_active(&self) -> bool {
         crate::schema::expect_access(self.try_ct_time_out_active(), "CCSGameRules::m_bCTTimeOutActive")
     }
 
+    /// Reads `ct_time_out_active`, returning an error for an invalid object or incompatible schema.
     pub fn try_ct_time_out_active(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CT_TIME_OUT_ACTIVE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `ct_time_out_active` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ct_time_out_active` to handle errors.
     #[track_caller]
     pub fn set_ct_time_out_active(&self, value: bool) {
         crate::schema::expect_access(self.try_set_ct_time_out_active(value), "CCSGameRules::m_bCTTimeOutActive");
     }
 
+    /// Writes `ct_time_out_active` with network notification, returning access errors to the caller.
     pub fn try_set_ct_time_out_active(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CT_TIME_OUT_ACTIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_flTerroristTimeOutRemaining`.
+    /// Accesses engine field `CCSGameRules::m_flTerroristTimeOutRemaining` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_terrorist_time_out_remaining` to handle errors.
     #[track_caller]
     pub fn terrorist_time_out_remaining(&self) -> f32 {
         crate::schema::expect_access(self.try_terrorist_time_out_remaining(), "CCSGameRules::m_flTerroristTimeOutRemaining")
     }
 
+    /// Reads `terrorist_time_out_remaining`, returning an error for an invalid object or incompatible schema.
     pub fn try_terrorist_time_out_remaining(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TERRORIST_TIME_OUT_REMAINING;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `terrorist_time_out_remaining` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_terrorist_time_out_remaining` to handle errors.
     #[track_caller]
     pub fn set_terrorist_time_out_remaining(&self, value: f32) {
         crate::schema::expect_access(self.try_set_terrorist_time_out_remaining(value), "CCSGameRules::m_flTerroristTimeOutRemaining");
     }
 
+    /// Writes `terrorist_time_out_remaining` with network notification, returning access errors to the caller.
     pub fn try_set_terrorist_time_out_remaining(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TERRORIST_TIME_OUT_REMAINING;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_flCTTimeOutRemaining`.
+    /// Accesses engine field `CCSGameRules::m_flCTTimeOutRemaining` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ct_time_out_remaining` to handle errors.
     #[track_caller]
     pub fn ct_time_out_remaining(&self) -> f32 {
         crate::schema::expect_access(self.try_ct_time_out_remaining(), "CCSGameRules::m_flCTTimeOutRemaining")
     }
 
+    /// Reads `ct_time_out_remaining`, returning an error for an invalid object or incompatible schema.
     pub fn try_ct_time_out_remaining(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CT_TIME_OUT_REMAINING;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `ct_time_out_remaining` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ct_time_out_remaining` to handle errors.
     #[track_caller]
     pub fn set_ct_time_out_remaining(&self, value: f32) {
         crate::schema::expect_access(self.try_set_ct_time_out_remaining(value), "CCSGameRules::m_flCTTimeOutRemaining");
     }
 
+    /// Writes `ct_time_out_remaining` with network notification, returning access errors to the caller.
     pub fn try_set_ct_time_out_remaining(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CT_TIME_OUT_REMAINING;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_nTerroristTimeOuts`.
+    /// Accesses engine field `CCSGameRules::m_nTerroristTimeOuts` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_terrorist_time_outs` to handle errors.
     #[track_caller]
     pub fn terrorist_time_outs(&self) -> i32 {
         crate::schema::expect_access(self.try_terrorist_time_outs(), "CCSGameRules::m_nTerroristTimeOuts")
     }
 
+    /// Reads `terrorist_time_outs`, returning an error for an invalid object or incompatible schema.
     pub fn try_terrorist_time_outs(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TERRORIST_TIME_OUTS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `terrorist_time_outs` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_terrorist_time_outs` to handle errors.
     #[track_caller]
     pub fn set_terrorist_time_outs(&self, value: i32) {
         crate::schema::expect_access(self.try_set_terrorist_time_outs(value), "CCSGameRules::m_nTerroristTimeOuts");
     }
 
+    /// Writes `terrorist_time_outs` with network notification, returning access errors to the caller.
     pub fn try_set_terrorist_time_outs(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TERRORIST_TIME_OUTS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_nCTTimeOuts`.
+    /// Accesses engine field `CCSGameRules::m_nCTTimeOuts` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ct_time_outs` to handle errors.
     #[track_caller]
     pub fn ct_time_outs(&self) -> i32 {
         crate::schema::expect_access(self.try_ct_time_outs(), "CCSGameRules::m_nCTTimeOuts")
     }
 
+    /// Reads `ct_time_outs`, returning an error for an invalid object or incompatible schema.
     pub fn try_ct_time_outs(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_CT_TIME_OUTS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `ct_time_outs` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ct_time_outs` to handle errors.
     #[track_caller]
     pub fn set_ct_time_outs(&self, value: i32) {
         crate::schema::expect_access(self.try_set_ct_time_outs(value), "CCSGameRules::m_nCTTimeOuts");
     }
 
+    /// Writes `ct_time_outs` with network notification, returning access errors to the caller.
     pub fn try_set_ct_time_outs(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_CT_TIME_OUTS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bTechnicalTimeOut`.
+    /// Accesses engine field `CCSGameRules::m_bTechnicalTimeOut` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_technical_time_out` to handle errors.
     #[track_caller]
     pub fn technical_time_out(&self) -> bool {
         crate::schema::expect_access(self.try_technical_time_out(), "CCSGameRules::m_bTechnicalTimeOut")
     }
 
+    /// Reads `technical_time_out`, returning an error for an invalid object or incompatible schema.
     pub fn try_technical_time_out(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TECHNICAL_TIME_OUT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `technical_time_out` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_technical_time_out` to handle errors.
     #[track_caller]
     pub fn set_technical_time_out(&self, value: bool) {
         crate::schema::expect_access(self.try_set_technical_time_out(value), "CCSGameRules::m_bTechnicalTimeOut");
     }
 
+    /// Writes `technical_time_out` with network notification, returning access errors to the caller.
     pub fn try_set_technical_time_out(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TECHNICAL_TIME_OUT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bMatchWaitingForResume`.
+    /// Accesses engine field `CCSGameRules::m_bMatchWaitingForResume` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_match_waiting_for_resume` to handle errors.
     #[track_caller]
     pub fn match_waiting_for_resume(&self) -> bool {
         crate::schema::expect_access(self.try_match_waiting_for_resume(), "CCSGameRules::m_bMatchWaitingForResume")
     }
 
+    /// Reads `match_waiting_for_resume`, returning an error for an invalid object or incompatible schema.
     pub fn try_match_waiting_for_resume(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_MATCH_WAITING_FOR_RESUME;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `match_waiting_for_resume` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_match_waiting_for_resume` to handle errors.
     #[track_caller]
     pub fn set_match_waiting_for_resume(&self, value: bool) {
         crate::schema::expect_access(self.try_set_match_waiting_for_resume(value), "CCSGameRules::m_bMatchWaitingForResume");
     }
 
+    /// Writes `match_waiting_for_resume` with network notification, returning access errors to the caller.
     pub fn try_set_match_waiting_for_resume(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_MATCH_WAITING_FOR_RESUME;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_iFreezeTime`.
+    /// Accesses engine field `CCSGameRules::m_iFreezeTime` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_freeze_time` to handle errors.
     #[track_caller]
     pub fn freeze_time(&self) -> i32 {
         crate::schema::expect_access(self.try_freeze_time(), "CCSGameRules::m_iFreezeTime")
     }
 
+    /// Reads `freeze_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_freeze_time(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_FREEZE_TIME;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `freeze_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_freeze_time` to handle errors.
     #[track_caller]
     pub fn set_freeze_time(&self, value: i32) {
         crate::schema::expect_access(self.try_set_freeze_time(value), "CCSGameRules::m_iFreezeTime");
     }
 
+    /// Writes `freeze_time` with network notification, returning access errors to the caller.
     pub fn try_set_freeze_time(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_FREEZE_TIME;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_iRoundTime`.
+    /// Accesses engine field `CCSGameRules::m_iRoundTime` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_round_time` to handle errors.
     #[track_caller]
     pub fn round_time(&self) -> i32 {
         crate::schema::expect_access(self.try_round_time(), "CCSGameRules::m_iRoundTime")
     }
 
+    /// Reads `round_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_round_time(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_ROUND_TIME;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `round_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_round_time` to handle errors.
     #[track_caller]
     pub fn set_round_time(&self, value: i32) {
         crate::schema::expect_access(self.try_set_round_time(value), "CCSGameRules::m_iRoundTime");
     }
 
+    /// Writes `round_time` with network notification, returning access errors to the caller.
     pub fn try_set_round_time(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ROUND_TIME;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_fMatchStartTime`.
+    /// Accesses engine field `CCSGameRules::m_fMatchStartTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_match_start_time` to handle errors.
     #[track_caller]
     pub fn match_start_time(&self) -> f32 {
         crate::schema::expect_access(self.try_match_start_time(), "CCSGameRules::m_fMatchStartTime")
     }
 
+    /// Reads `match_start_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_match_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_MATCH_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `match_start_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_match_start_time` to handle errors.
     #[track_caller]
     pub fn set_match_start_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_match_start_time(value), "CCSGameRules::m_fMatchStartTime");
     }
 
+    /// Writes `match_start_time` with network notification, returning access errors to the caller.
     pub fn try_set_match_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_MATCH_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_fRoundStartTime`.
+    /// Accesses engine field `CCSGameRules::m_fRoundStartTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_round_start_time` to handle errors.
     #[track_caller]
     pub fn round_start_time(&self) -> f32 {
         crate::schema::expect_access(self.try_round_start_time(), "CCSGameRules::m_fRoundStartTime")
     }
 
+    /// Reads `round_start_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_round_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_ROUND_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `round_start_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_round_start_time` to handle errors.
     #[track_caller]
     pub fn set_round_start_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_round_start_time(value), "CCSGameRules::m_fRoundStartTime");
     }
 
+    /// Writes `round_start_time` with network notification, returning access errors to the caller.
     pub fn try_set_round_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_ROUND_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_flRestartRoundTime`.
+    /// Accesses engine field `CCSGameRules::m_flRestartRoundTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_restart_round_time` to handle errors.
     #[track_caller]
     pub fn restart_round_time(&self) -> f32 {
         crate::schema::expect_access(self.try_restart_round_time(), "CCSGameRules::m_flRestartRoundTime")
     }
 
+    /// Reads `restart_round_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_restart_round_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RESTART_ROUND_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `restart_round_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_restart_round_time` to handle errors.
     #[track_caller]
     pub fn set_restart_round_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_restart_round_time(value), "CCSGameRules::m_flRestartRoundTime");
     }
 
+    /// Writes `restart_round_time` with network notification, returning access errors to the caller.
     pub fn try_set_restart_round_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RESTART_ROUND_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bGameRestart`.
+    /// Accesses engine field `CCSGameRules::m_bGameRestart` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_game_restart` to handle errors.
     #[track_caller]
     pub fn game_restart(&self) -> bool {
         crate::schema::expect_access(self.try_game_restart(), "CCSGameRules::m_bGameRestart")
     }
 
+    /// Reads `game_restart`, returning an error for an invalid object or incompatible schema.
     pub fn try_game_restart(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_GAME_RESTART;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `game_restart` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_game_restart` to handle errors.
     #[track_caller]
     pub fn set_game_restart(&self, value: bool) {
         crate::schema::expect_access(self.try_set_game_restart(value), "CCSGameRules::m_bGameRestart");
     }
 
+    /// Writes `game_restart` with network notification, returning access errors to the caller.
     pub fn try_set_game_restart(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_GAME_RESTART;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_flGameStartTime`.
+    /// Accesses engine field `CCSGameRules::m_flGameStartTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_game_start_time` to handle errors.
     #[track_caller]
     pub fn game_start_time(&self) -> f32 {
         crate::schema::expect_access(self.try_game_start_time(), "CCSGameRules::m_flGameStartTime")
     }
 
+    /// Reads `game_start_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_game_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_GAME_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `game_start_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_game_start_time` to handle errors.
     #[track_caller]
     pub fn set_game_start_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_game_start_time(value), "CCSGameRules::m_flGameStartTime");
     }
 
+    /// Writes `game_start_time` with network notification, returning access errors to the caller.
     pub fn try_set_game_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_GAME_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_timeUntilNextPhaseStarts`.
+    /// Accesses engine field `CCSGameRules::m_timeUntilNextPhaseStarts` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_time_until_next_phase_starts` to handle errors.
     #[track_caller]
     pub fn time_until_next_phase_starts(&self) -> f32 {
         crate::schema::expect_access(self.try_time_until_next_phase_starts(), "CCSGameRules::m_timeUntilNextPhaseStarts")
     }
 
+    /// Reads `time_until_next_phase_starts`, returning an error for an invalid object or incompatible schema.
     pub fn try_time_until_next_phase_starts(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::TIME_UNTIL_NEXT_PHASE_STARTS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `time_until_next_phase_starts` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_time_until_next_phase_starts` to handle errors.
     #[track_caller]
     pub fn set_time_until_next_phase_starts(&self, value: f32) {
         crate::schema::expect_access(self.try_set_time_until_next_phase_starts(value), "CCSGameRules::m_timeUntilNextPhaseStarts");
     }
 
+    /// Writes `time_until_next_phase_starts` with network notification, returning access errors to the caller.
     pub fn try_set_time_until_next_phase_starts(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::TIME_UNTIL_NEXT_PHASE_STARTS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_gamePhase`.
+    /// Accesses engine field `CCSGameRules::m_gamePhase` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_game_phase` to handle errors.
     #[track_caller]
     pub fn game_phase(&self) -> i32 {
         crate::schema::expect_access(self.try_game_phase(), "CCSGameRules::m_gamePhase")
     }
 
+    /// Reads `game_phase`, returning an error for an invalid object or incompatible schema.
     pub fn try_game_phase(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::GAME_PHASE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `game_phase` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_game_phase` to handle errors.
     #[track_caller]
     pub fn set_game_phase(&self, value: i32) {
         crate::schema::expect_access(self.try_set_game_phase(value), "CCSGameRules::m_gamePhase");
     }
 
+    /// Writes `game_phase` with network notification, returning access errors to the caller.
     pub fn try_set_game_phase(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::GAME_PHASE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_totalRoundsPlayed`.
+    /// Accesses engine field `CCSGameRules::m_totalRoundsPlayed` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_total_rounds_played` to handle errors.
     #[track_caller]
     pub fn total_rounds_played(&self) -> i32 {
         crate::schema::expect_access(self.try_total_rounds_played(), "CCSGameRules::m_totalRoundsPlayed")
     }
 
+    /// Reads `total_rounds_played`, returning an error for an invalid object or incompatible schema.
     pub fn try_total_rounds_played(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::TOTAL_ROUNDS_PLAYED;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `total_rounds_played` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_total_rounds_played` to handle errors.
     #[track_caller]
     pub fn set_total_rounds_played(&self, value: i32) {
         crate::schema::expect_access(self.try_set_total_rounds_played(value), "CCSGameRules::m_totalRoundsPlayed");
     }
 
+    /// Writes `total_rounds_played` with network notification, returning access errors to the caller.
     pub fn try_set_total_rounds_played(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::TOTAL_ROUNDS_PLAYED;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_nRoundsPlayedThisPhase`.
+    /// Accesses engine field `CCSGameRules::m_nRoundsPlayedThisPhase` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_rounds_played_this_phase` to handle errors.
     #[track_caller]
     pub fn rounds_played_this_phase(&self) -> i32 {
         crate::schema::expect_access(self.try_rounds_played_this_phase(), "CCSGameRules::m_nRoundsPlayedThisPhase")
     }
 
+    /// Reads `rounds_played_this_phase`, returning an error for an invalid object or incompatible schema.
     pub fn try_rounds_played_this_phase(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_ROUNDS_PLAYED_THIS_PHASE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `rounds_played_this_phase` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_rounds_played_this_phase` to handle errors.
     #[track_caller]
     pub fn set_rounds_played_this_phase(&self, value: i32) {
         crate::schema::expect_access(self.try_set_rounds_played_this_phase(value), "CCSGameRules::m_nRoundsPlayedThisPhase");
     }
 
+    /// Writes `rounds_played_this_phase` with network notification, returning access errors to the caller.
     pub fn try_set_rounds_played_this_phase(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_ROUNDS_PLAYED_THIS_PHASE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_nOvertimePlaying`.
+    /// Accesses engine field `CCSGameRules::m_nOvertimePlaying` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_overtime_playing` to handle errors.
     #[track_caller]
     pub fn overtime_playing(&self) -> i32 {
         crate::schema::expect_access(self.try_overtime_playing(), "CCSGameRules::m_nOvertimePlaying")
     }
 
+    /// Reads `overtime_playing`, returning an error for an invalid object or incompatible schema.
     pub fn try_overtime_playing(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_OVERTIME_PLAYING;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `overtime_playing` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_overtime_playing` to handle errors.
     #[track_caller]
     pub fn set_overtime_playing(&self, value: i32) {
         crate::schema::expect_access(self.try_set_overtime_playing(value), "CCSGameRules::m_nOvertimePlaying");
     }
 
+    /// Writes `overtime_playing` with network notification, returning access errors to the caller.
     pub fn try_set_overtime_playing(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_OVERTIME_PLAYING;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_iHostagesRemaining`.
+    /// Accesses engine field `CCSGameRules::m_iHostagesRemaining` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hostages_remaining` to handle errors.
     #[track_caller]
     pub fn hostages_remaining(&self) -> i32 {
         crate::schema::expect_access(self.try_hostages_remaining(), "CCSGameRules::m_iHostagesRemaining")
     }
 
+    /// Reads `hostages_remaining`, returning an error for an invalid object or incompatible schema.
     pub fn try_hostages_remaining(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_HOSTAGES_REMAINING;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `hostages_remaining` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hostages_remaining` to handle errors.
     #[track_caller]
     pub fn set_hostages_remaining(&self, value: i32) {
         crate::schema::expect_access(self.try_set_hostages_remaining(value), "CCSGameRules::m_iHostagesRemaining");
     }
 
+    /// Writes `hostages_remaining` with network notification, returning access errors to the caller.
     pub fn try_set_hostages_remaining(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_HOSTAGES_REMAINING;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bAnyHostageReached`.
+    /// Accesses engine field `CCSGameRules::m_bAnyHostageReached` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_any_hostage_reached` to handle errors.
     #[track_caller]
     pub fn any_hostage_reached(&self) -> bool {
         crate::schema::expect_access(self.try_any_hostage_reached(), "CCSGameRules::m_bAnyHostageReached")
     }
 
+    /// Reads `any_hostage_reached`, returning an error for an invalid object or incompatible schema.
     pub fn try_any_hostage_reached(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ANY_HOSTAGE_REACHED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `any_hostage_reached` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_any_hostage_reached` to handle errors.
     #[track_caller]
     pub fn set_any_hostage_reached(&self, value: bool) {
         crate::schema::expect_access(self.try_set_any_hostage_reached(value), "CCSGameRules::m_bAnyHostageReached");
     }
 
+    /// Writes `any_hostage_reached` with network notification, returning access errors to the caller.
     pub fn try_set_any_hostage_reached(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ANY_HOSTAGE_REACHED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bMapHasBombTarget`.
+    /// Accesses engine field `CCSGameRules::m_bMapHasBombTarget` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_map_has_bomb_target` to handle errors.
     #[track_caller]
     pub fn map_has_bomb_target(&self) -> bool {
         crate::schema::expect_access(self.try_map_has_bomb_target(), "CCSGameRules::m_bMapHasBombTarget")
     }
 
+    /// Reads `map_has_bomb_target`, returning an error for an invalid object or incompatible schema.
     pub fn try_map_has_bomb_target(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_MAP_HAS_BOMB_TARGET;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `map_has_bomb_target` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_map_has_bomb_target` to handle errors.
     #[track_caller]
     pub fn set_map_has_bomb_target(&self, value: bool) {
         crate::schema::expect_access(self.try_set_map_has_bomb_target(value), "CCSGameRules::m_bMapHasBombTarget");
     }
 
+    /// Writes `map_has_bomb_target` with network notification, returning access errors to the caller.
     pub fn try_set_map_has_bomb_target(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_MAP_HAS_BOMB_TARGET;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bMapHasRescueZone`.
+    /// Accesses engine field `CCSGameRules::m_bMapHasRescueZone` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_map_has_rescue_zone` to handle errors.
     #[track_caller]
     pub fn map_has_rescue_zone(&self) -> bool {
         crate::schema::expect_access(self.try_map_has_rescue_zone(), "CCSGameRules::m_bMapHasRescueZone")
     }
 
+    /// Reads `map_has_rescue_zone`, returning an error for an invalid object or incompatible schema.
     pub fn try_map_has_rescue_zone(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_MAP_HAS_RESCUE_ZONE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `map_has_rescue_zone` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_map_has_rescue_zone` to handle errors.
     #[track_caller]
     pub fn set_map_has_rescue_zone(&self, value: bool) {
         crate::schema::expect_access(self.try_set_map_has_rescue_zone(value), "CCSGameRules::m_bMapHasRescueZone");
     }
 
+    /// Writes `map_has_rescue_zone` with network notification, returning access errors to the caller.
     pub fn try_set_map_has_rescue_zone(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_MAP_HAS_RESCUE_ZONE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bMapHasBuyZone`.
+    /// Accesses engine field `CCSGameRules::m_bMapHasBuyZone` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_map_has_buy_zone` to handle errors.
     #[track_caller]
     pub fn map_has_buy_zone(&self) -> bool {
         crate::schema::expect_access(self.try_map_has_buy_zone(), "CCSGameRules::m_bMapHasBuyZone")
     }
 
+    /// Reads `map_has_buy_zone`, returning an error for an invalid object or incompatible schema.
     pub fn try_map_has_buy_zone(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_MAP_HAS_BUY_ZONE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `map_has_buy_zone` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_map_has_buy_zone` to handle errors.
     #[track_caller]
     pub fn set_map_has_buy_zone(&self, value: bool) {
         crate::schema::expect_access(self.try_set_map_has_buy_zone(value), "CCSGameRules::m_bMapHasBuyZone");
     }
 
+    /// Writes `map_has_buy_zone` with network notification, returning access errors to the caller.
     pub fn try_set_map_has_buy_zone(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_MAP_HAS_BUY_ZONE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bIsQueuedMatchmaking`.
+    /// Accesses engine field `CCSGameRules::m_bIsQueuedMatchmaking` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_queued_matchmaking` to handle errors.
     #[track_caller]
     pub fn is_queued_matchmaking(&self) -> bool {
         crate::schema::expect_access(self.try_is_queued_matchmaking(), "CCSGameRules::m_bIsQueuedMatchmaking")
     }
 
+    /// Reads `is_queued_matchmaking`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_queued_matchmaking(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_QUEUED_MATCHMAKING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_queued_matchmaking` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_queued_matchmaking` to handle errors.
     #[track_caller]
     pub fn set_is_queued_matchmaking(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_queued_matchmaking(value), "CCSGameRules::m_bIsQueuedMatchmaking");
     }
 
+    /// Writes `is_queued_matchmaking` with network notification, returning access errors to the caller.
     pub fn try_set_is_queued_matchmaking(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_QUEUED_MATCHMAKING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_nQueuedMatchmakingMode`.
+    /// Accesses engine field `CCSGameRules::m_nQueuedMatchmakingMode` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_queued_matchmaking_mode` to handle errors.
     #[track_caller]
     pub fn queued_matchmaking_mode(&self) -> i32 {
         crate::schema::expect_access(self.try_queued_matchmaking_mode(), "CCSGameRules::m_nQueuedMatchmakingMode")
     }
 
+    /// Reads `queued_matchmaking_mode`, returning an error for an invalid object or incompatible schema.
     pub fn try_queued_matchmaking_mode(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_QUEUED_MATCHMAKING_MODE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `queued_matchmaking_mode` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_queued_matchmaking_mode` to handle errors.
     #[track_caller]
     pub fn set_queued_matchmaking_mode(&self, value: i32) {
         crate::schema::expect_access(self.try_set_queued_matchmaking_mode(value), "CCSGameRules::m_nQueuedMatchmakingMode");
     }
 
+    /// Writes `queued_matchmaking_mode` with network notification, returning access errors to the caller.
     pub fn try_set_queued_matchmaking_mode(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_QUEUED_MATCHMAKING_MODE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bIsValveDS`.
+    /// Accesses engine field `CCSGameRules::m_bIsValveDS` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_valve_ds` to handle errors.
     #[track_caller]
     pub fn is_valve_ds(&self) -> bool {
         crate::schema::expect_access(self.try_is_valve_ds(), "CCSGameRules::m_bIsValveDS")
     }
 
+    /// Reads `is_valve_ds`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_valve_ds(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_VALVE_DS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_valve_ds` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_valve_ds` to handle errors.
     #[track_caller]
     pub fn set_is_valve_ds(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_valve_ds(value), "CCSGameRules::m_bIsValveDS");
     }
 
+    /// Writes `is_valve_ds` with network notification, returning access errors to the caller.
     pub fn try_set_is_valve_ds(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_VALVE_DS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bLogoMap`.
+    /// Accesses engine field `CCSGameRules::m_bLogoMap` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_logo_map` to handle errors.
     #[track_caller]
     pub fn logo_map(&self) -> bool {
         crate::schema::expect_access(self.try_logo_map(), "CCSGameRules::m_bLogoMap")
     }
 
+    /// Reads `logo_map`, returning an error for an invalid object or incompatible schema.
     pub fn try_logo_map(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LOGO_MAP;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `logo_map` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_logo_map` to handle errors.
     #[track_caller]
     pub fn set_logo_map(&self, value: bool) {
         crate::schema::expect_access(self.try_set_logo_map(value), "CCSGameRules::m_bLogoMap");
     }
 
+    /// Writes `logo_map` with network notification, returning access errors to the caller.
     pub fn try_set_logo_map(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LOGO_MAP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bPlayAllStepSoundsOnServer`.
+    /// Accesses engine field `CCSGameRules::m_bPlayAllStepSoundsOnServer` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_play_all_step_sounds_on_server` to handle errors.
     #[track_caller]
     pub fn play_all_step_sounds_on_server(&self) -> bool {
         crate::schema::expect_access(self.try_play_all_step_sounds_on_server(), "CCSGameRules::m_bPlayAllStepSoundsOnServer")
     }
 
+    /// Reads `play_all_step_sounds_on_server`, returning an error for an invalid object or incompatible schema.
     pub fn try_play_all_step_sounds_on_server(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PLAY_ALL_STEP_SOUNDS_ON_SERVER;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `play_all_step_sounds_on_server` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_play_all_step_sounds_on_server` to handle errors.
     #[track_caller]
     pub fn set_play_all_step_sounds_on_server(&self, value: bool) {
         crate::schema::expect_access(self.try_set_play_all_step_sounds_on_server(value), "CCSGameRules::m_bPlayAllStepSoundsOnServer");
     }
 
+    /// Writes `play_all_step_sounds_on_server` with network notification, returning access errors to the caller.
     pub fn try_set_play_all_step_sounds_on_server(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PLAY_ALL_STEP_SOUNDS_ON_SERVER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_iSpectatorSlotCount`.
+    /// Accesses engine field `CCSGameRules::m_iSpectatorSlotCount` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spectator_slot_count` to handle errors.
     #[track_caller]
     pub fn spectator_slot_count(&self) -> i32 {
         crate::schema::expect_access(self.try_spectator_slot_count(), "CCSGameRules::m_iSpectatorSlotCount")
     }
 
+    /// Reads `spectator_slot_count`, returning an error for an invalid object or incompatible schema.
     pub fn try_spectator_slot_count(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_SPECTATOR_SLOT_COUNT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `spectator_slot_count` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spectator_slot_count` to handle errors.
     #[track_caller]
     pub fn set_spectator_slot_count(&self, value: i32) {
         crate::schema::expect_access(self.try_set_spectator_slot_count(value), "CCSGameRules::m_iSpectatorSlotCount");
     }
 
+    /// Writes `spectator_slot_count` with network notification, returning access errors to the caller.
     pub fn try_set_spectator_slot_count(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_SPECTATOR_SLOT_COUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_MatchDevice`.
+    /// Accesses engine field `CCSGameRules::m_MatchDevice` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_match_device` to handle errors.
     #[track_caller]
     pub fn match_device(&self) -> i32 {
         crate::schema::expect_access(self.try_match_device(), "CCSGameRules::m_MatchDevice")
     }
 
+    /// Reads `match_device`, returning an error for an invalid object or incompatible schema.
     pub fn try_match_device(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::MATCH_DEVICE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `match_device` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_match_device` to handle errors.
     #[track_caller]
     pub fn set_match_device(&self, value: i32) {
         crate::schema::expect_access(self.try_set_match_device(value), "CCSGameRules::m_MatchDevice");
     }
 
+    /// Writes `match_device` with network notification, returning access errors to the caller.
     pub fn try_set_match_device(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::MATCH_DEVICE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bHasMatchStarted`.
+    /// Accesses engine field `CCSGameRules::m_bHasMatchStarted` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_has_match_started` to handle errors.
     #[track_caller]
     pub fn has_match_started(&self) -> bool {
         crate::schema::expect_access(self.try_has_match_started(), "CCSGameRules::m_bHasMatchStarted")
     }
 
+    /// Reads `has_match_started`, returning an error for an invalid object or incompatible schema.
     pub fn try_has_match_started(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_MATCH_STARTED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `has_match_started` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_has_match_started` to handle errors.
     #[track_caller]
     pub fn set_has_match_started(&self, value: bool) {
         crate::schema::expect_access(self.try_set_has_match_started(value), "CCSGameRules::m_bHasMatchStarted");
     }
 
+    /// Writes `has_match_started` with network notification, returning access errors to the caller.
     pub fn try_set_has_match_started(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_MATCH_STARTED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_nNextMapInMapgroup`.
+    /// Accesses engine field `CCSGameRules::m_nNextMapInMapgroup` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_next_map_in_mapgroup` to handle errors.
     #[track_caller]
     pub fn next_map_in_mapgroup(&self) -> i32 {
         crate::schema::expect_access(self.try_next_map_in_mapgroup(), "CCSGameRules::m_nNextMapInMapgroup")
     }
 
+    /// Reads `next_map_in_mapgroup`, returning an error for an invalid object or incompatible schema.
     pub fn try_next_map_in_mapgroup(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_NEXT_MAP_IN_MAPGROUP;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `next_map_in_mapgroup` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_next_map_in_mapgroup` to handle errors.
     #[track_caller]
     pub fn set_next_map_in_mapgroup(&self, value: i32) {
         crate::schema::expect_access(self.try_set_next_map_in_mapgroup(value), "CCSGameRules::m_nNextMapInMapgroup");
     }
 
+    /// Writes `next_map_in_mapgroup` with network notification, returning access errors to the caller.
     pub fn try_set_next_map_in_mapgroup(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_NEXT_MAP_IN_MAPGROUP;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_szTournamentEventName`.
+    /// Accesses engine field `CCSGameRules::m_szTournamentEventName` (`char[512]`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_tournament_event_name` to handle errors.
     #[track_caller]
     pub fn tournament_event_name(&self) -> String {
         crate::schema::expect_access(self.try_tournament_event_name(), "CCSGameRules::m_szTournamentEventName")
     }
 
+    /// Reads `tournament_event_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_tournament_event_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_TOURNAMENT_EVENT_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `tournament_event_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_tournament_event_name` to handle errors.
     #[track_caller]
     pub fn set_tournament_event_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_tournament_event_name(value), "CCSGameRules::m_szTournamentEventName");
     }
 
+    /// Writes `tournament_event_name` with network notification, returning access errors to the caller.
     pub fn try_set_tournament_event_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_TOURNAMENT_EVENT_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CCSGameRules::m_szTournamentEventStage`.
+    /// Accesses engine field `CCSGameRules::m_szTournamentEventStage` (`char[512]`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_tournament_event_stage` to handle errors.
     #[track_caller]
     pub fn tournament_event_stage(&self) -> String {
         crate::schema::expect_access(self.try_tournament_event_stage(), "CCSGameRules::m_szTournamentEventStage")
     }
 
+    /// Reads `tournament_event_stage`, returning an error for an invalid object or incompatible schema.
     pub fn try_tournament_event_stage(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_TOURNAMENT_EVENT_STAGE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `tournament_event_stage` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_tournament_event_stage` to handle errors.
     #[track_caller]
     pub fn set_tournament_event_stage(&self, value: &str) {
         crate::schema::expect_access(self.try_set_tournament_event_stage(value), "CCSGameRules::m_szTournamentEventStage");
     }
 
+    /// Writes `tournament_event_stage` with network notification, returning access errors to the caller.
     pub fn try_set_tournament_event_stage(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_TOURNAMENT_EVENT_STAGE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CCSGameRules::m_szMatchStatTxt`.
+    /// Accesses engine field `CCSGameRules::m_szMatchStatTxt` (`char[512]`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_match_stat_txt` to handle errors.
     #[track_caller]
     pub fn match_stat_txt(&self) -> String {
         crate::schema::expect_access(self.try_match_stat_txt(), "CCSGameRules::m_szMatchStatTxt")
     }
 
+    /// Reads `match_stat_txt`, returning an error for an invalid object or incompatible schema.
     pub fn try_match_stat_txt(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_MATCH_STAT_TXT;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `match_stat_txt` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_match_stat_txt` to handle errors.
     #[track_caller]
     pub fn set_match_stat_txt(&self, value: &str) {
         crate::schema::expect_access(self.try_set_match_stat_txt(value), "CCSGameRules::m_szMatchStatTxt");
     }
 
+    /// Writes `match_stat_txt` with network notification, returning access errors to the caller.
     pub fn try_set_match_stat_txt(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_MATCH_STAT_TXT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CCSGameRules::m_szTournamentPredictionsTxt`.
+    /// Accesses engine field `CCSGameRules::m_szTournamentPredictionsTxt` (`char[512]`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_tournament_predictions_txt` to handle errors.
     #[track_caller]
     pub fn tournament_predictions_txt(&self) -> String {
         crate::schema::expect_access(self.try_tournament_predictions_txt(), "CCSGameRules::m_szTournamentPredictionsTxt")
     }
 
+    /// Reads `tournament_predictions_txt`, returning an error for an invalid object or incompatible schema.
     pub fn try_tournament_predictions_txt(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_TOURNAMENT_PREDICTIONS_TXT;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `tournament_predictions_txt` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_tournament_predictions_txt` to handle errors.
     #[track_caller]
     pub fn set_tournament_predictions_txt(&self, value: &str) {
         crate::schema::expect_access(self.try_set_tournament_predictions_txt(value), "CCSGameRules::m_szTournamentPredictionsTxt");
     }
 
+    /// Writes `tournament_predictions_txt` with network notification, returning access errors to the caller.
     pub fn try_set_tournament_predictions_txt(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_TOURNAMENT_PREDICTIONS_TXT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CCSGameRules::m_nTournamentPredictionsPct`.
+    /// Accesses engine field `CCSGameRules::m_nTournamentPredictionsPct` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_tournament_predictions_pct` to handle errors.
     #[track_caller]
     pub fn tournament_predictions_pct(&self) -> i32 {
         crate::schema::expect_access(self.try_tournament_predictions_pct(), "CCSGameRules::m_nTournamentPredictionsPct")
     }
 
+    /// Reads `tournament_predictions_pct`, returning an error for an invalid object or incompatible schema.
     pub fn try_tournament_predictions_pct(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TOURNAMENT_PREDICTIONS_PCT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `tournament_predictions_pct` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_tournament_predictions_pct` to handle errors.
     #[track_caller]
     pub fn set_tournament_predictions_pct(&self, value: i32) {
         crate::schema::expect_access(self.try_set_tournament_predictions_pct(value), "CCSGameRules::m_nTournamentPredictionsPct");
     }
 
+    /// Writes `tournament_predictions_pct` with network notification, returning access errors to the caller.
     pub fn try_set_tournament_predictions_pct(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TOURNAMENT_PREDICTIONS_PCT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_flCMMItemDropRevealStartTime`.
+    /// Accesses engine field `CCSGameRules::m_flCMMItemDropRevealStartTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cmm_item_drop_reveal_start_time` to handle errors.
     #[track_caller]
     pub fn cmm_item_drop_reveal_start_time(&self) -> f32 {
         crate::schema::expect_access(self.try_cmm_item_drop_reveal_start_time(), "CCSGameRules::m_flCMMItemDropRevealStartTime")
     }
 
+    /// Reads `cmm_item_drop_reveal_start_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_cmm_item_drop_reveal_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CMM_ITEM_DROP_REVEAL_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `cmm_item_drop_reveal_start_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cmm_item_drop_reveal_start_time` to handle errors.
     #[track_caller]
     pub fn set_cmm_item_drop_reveal_start_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_cmm_item_drop_reveal_start_time(value), "CCSGameRules::m_flCMMItemDropRevealStartTime");
     }
 
+    /// Writes `cmm_item_drop_reveal_start_time` with network notification, returning access errors to the caller.
     pub fn try_set_cmm_item_drop_reveal_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CMM_ITEM_DROP_REVEAL_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_flCMMItemDropRevealEndTime`.
+    /// Accesses engine field `CCSGameRules::m_flCMMItemDropRevealEndTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cmm_item_drop_reveal_end_time` to handle errors.
     #[track_caller]
     pub fn cmm_item_drop_reveal_end_time(&self) -> f32 {
         crate::schema::expect_access(self.try_cmm_item_drop_reveal_end_time(), "CCSGameRules::m_flCMMItemDropRevealEndTime")
     }
 
+    /// Reads `cmm_item_drop_reveal_end_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_cmm_item_drop_reveal_end_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CMM_ITEM_DROP_REVEAL_END_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `cmm_item_drop_reveal_end_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cmm_item_drop_reveal_end_time` to handle errors.
     #[track_caller]
     pub fn set_cmm_item_drop_reveal_end_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_cmm_item_drop_reveal_end_time(value), "CCSGameRules::m_flCMMItemDropRevealEndTime");
     }
 
+    /// Writes `cmm_item_drop_reveal_end_time` with network notification, returning access errors to the caller.
     pub fn try_set_cmm_item_drop_reveal_end_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CMM_ITEM_DROP_REVEAL_END_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bIsDroppingItems`.
+    /// Accesses engine field `CCSGameRules::m_bIsDroppingItems` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_dropping_items` to handle errors.
     #[track_caller]
     pub fn is_dropping_items(&self) -> bool {
         crate::schema::expect_access(self.try_is_dropping_items(), "CCSGameRules::m_bIsDroppingItems")
     }
 
+    /// Reads `is_dropping_items`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_dropping_items(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_DROPPING_ITEMS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_dropping_items` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_dropping_items` to handle errors.
     #[track_caller]
     pub fn set_is_dropping_items(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_dropping_items(value), "CCSGameRules::m_bIsDroppingItems");
     }
 
+    /// Writes `is_dropping_items` with network notification, returning access errors to the caller.
     pub fn try_set_is_dropping_items(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_DROPPING_ITEMS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bIsQuestEligible`.
+    /// Accesses engine field `CCSGameRules::m_bIsQuestEligible` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_quest_eligible` to handle errors.
     #[track_caller]
     pub fn is_quest_eligible(&self) -> bool {
         crate::schema::expect_access(self.try_is_quest_eligible(), "CCSGameRules::m_bIsQuestEligible")
     }
 
+    /// Reads `is_quest_eligible`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_quest_eligible(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_QUEST_ELIGIBLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_quest_eligible` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_quest_eligible` to handle errors.
     #[track_caller]
     pub fn set_is_quest_eligible(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_quest_eligible(value), "CCSGameRules::m_bIsQuestEligible");
     }
 
+    /// Writes `is_quest_eligible` with network notification, returning access errors to the caller.
     pub fn try_set_is_quest_eligible(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_QUEST_ELIGIBLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bIsHltvActive`.
+    /// Accesses engine field `CCSGameRules::m_bIsHltvActive` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_hltv_active` to handle errors.
     #[track_caller]
     pub fn is_hltv_active(&self) -> bool {
         crate::schema::expect_access(self.try_is_hltv_active(), "CCSGameRules::m_bIsHltvActive")
     }
 
+    /// Reads `is_hltv_active`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_hltv_active(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_HLTV_ACTIVE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_hltv_active` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_hltv_active` to handle errors.
     #[track_caller]
     pub fn set_is_hltv_active(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_hltv_active(value), "CCSGameRules::m_bIsHltvActive");
     }
 
+    /// Writes `is_hltv_active` with network notification, returning access errors to the caller.
     pub fn try_set_is_hltv_active(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_HLTV_ACTIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bBombPlanted`.
+    /// Accesses engine field `CCSGameRules::m_bBombPlanted` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bomb_planted` to handle errors.
     #[track_caller]
     pub fn bomb_planted(&self) -> bool {
         crate::schema::expect_access(self.try_bomb_planted(), "CCSGameRules::m_bBombPlanted")
     }
 
+    /// Reads `bomb_planted`, returning an error for an invalid object or incompatible schema.
     pub fn try_bomb_planted(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_BOMB_PLANTED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `bomb_planted` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bomb_planted` to handle errors.
     #[track_caller]
     pub fn set_bomb_planted(&self, value: bool) {
         crate::schema::expect_access(self.try_set_bomb_planted(value), "CCSGameRules::m_bBombPlanted");
     }
 
+    /// Writes `bomb_planted` with network notification, returning access errors to the caller.
     pub fn try_set_bomb_planted(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_BOMB_PLANTED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_arrProhibitedItemIndices`.
+    /// Accesses engine field `CCSGameRules::m_arrProhibitedItemIndices` (`uint16[100]`).
     pub fn prohibited_item_indices(&self) -> crate::schema::SchemaArray<u16> {
         let field = &fields::ARR_PROHIBITED_ITEM_INDICES;
         <crate::schema::SchemaArray<u16>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_arrTournamentActiveCasterAccounts`.
+    /// Accesses engine field `CCSGameRules::m_arrTournamentActiveCasterAccounts` (`uint32[4]`).
     pub fn tournament_active_caster_accounts(&self) -> crate::schema::SchemaArray<u32> {
         let field = &fields::ARR_TOURNAMENT_ACTIVE_CASTER_ACCOUNTS;
         <crate::schema::SchemaArray<u32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_numBestOfMaps`.
+    /// Accesses engine field `CCSGameRules::m_numBestOfMaps` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_num_best_of_maps` to handle errors.
     #[track_caller]
     pub fn num_best_of_maps(&self) -> i32 {
         crate::schema::expect_access(self.try_num_best_of_maps(), "CCSGameRules::m_numBestOfMaps")
     }
 
+    /// Reads `num_best_of_maps`, returning an error for an invalid object or incompatible schema.
     pub fn try_num_best_of_maps(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::NUM_BEST_OF_MAPS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `num_best_of_maps` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_num_best_of_maps` to handle errors.
     #[track_caller]
     pub fn set_num_best_of_maps(&self, value: i32) {
         crate::schema::expect_access(self.try_set_num_best_of_maps(value), "CCSGameRules::m_numBestOfMaps");
     }
 
+    /// Writes `num_best_of_maps` with network notification, returning access errors to the caller.
     pub fn try_set_num_best_of_maps(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::NUM_BEST_OF_MAPS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_nHalloweenMaskListSeed`.
+    /// Accesses engine field `CCSGameRules::m_nHalloweenMaskListSeed` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_halloween_mask_list_seed` to handle errors.
     #[track_caller]
     pub fn halloween_mask_list_seed(&self) -> i32 {
         crate::schema::expect_access(self.try_halloween_mask_list_seed(), "CCSGameRules::m_nHalloweenMaskListSeed")
     }
 
+    /// Reads `halloween_mask_list_seed`, returning an error for an invalid object or incompatible schema.
     pub fn try_halloween_mask_list_seed(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_HALLOWEEN_MASK_LIST_SEED;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `halloween_mask_list_seed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_halloween_mask_list_seed` to handle errors.
     #[track_caller]
     pub fn set_halloween_mask_list_seed(&self, value: i32) {
         crate::schema::expect_access(self.try_set_halloween_mask_list_seed(value), "CCSGameRules::m_nHalloweenMaskListSeed");
     }
 
+    /// Writes `halloween_mask_list_seed` with network notification, returning access errors to the caller.
     pub fn try_set_halloween_mask_list_seed(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_HALLOWEEN_MASK_LIST_SEED;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bBombDropped`.
+    /// Accesses engine field `CCSGameRules::m_bBombDropped` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bomb_dropped` to handle errors.
     #[track_caller]
     pub fn bomb_dropped(&self) -> bool {
         crate::schema::expect_access(self.try_bomb_dropped(), "CCSGameRules::m_bBombDropped")
     }
 
+    /// Reads `bomb_dropped`, returning an error for an invalid object or incompatible schema.
     pub fn try_bomb_dropped(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_BOMB_DROPPED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `bomb_dropped` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bomb_dropped` to handle errors.
     #[track_caller]
     pub fn set_bomb_dropped(&self, value: bool) {
         crate::schema::expect_access(self.try_set_bomb_dropped(value), "CCSGameRules::m_bBombDropped");
     }
 
+    /// Writes `bomb_dropped` with network notification, returning access errors to the caller.
     pub fn try_set_bomb_dropped(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_BOMB_DROPPED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_iRoundWinStatus`.
+    /// Accesses engine field `CCSGameRules::m_iRoundWinStatus` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_round_win_status` to handle errors.
     #[track_caller]
     pub fn round_win_status(&self) -> i32 {
         crate::schema::expect_access(self.try_round_win_status(), "CCSGameRules::m_iRoundWinStatus")
     }
 
+    /// Reads `round_win_status`, returning an error for an invalid object or incompatible schema.
     pub fn try_round_win_status(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_ROUND_WIN_STATUS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `round_win_status` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_round_win_status` to handle errors.
     #[track_caller]
     pub fn set_round_win_status(&self, value: i32) {
         crate::schema::expect_access(self.try_set_round_win_status(value), "CCSGameRules::m_iRoundWinStatus");
     }
 
+    /// Writes `round_win_status` with network notification, returning access errors to the caller.
     pub fn try_set_round_win_status(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ROUND_WIN_STATUS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_eRoundWinReason`.
+    /// Accesses engine field `CCSGameRules::m_eRoundWinReason` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_round_win_reason` to handle errors.
     #[track_caller]
     pub fn round_win_reason(&self) -> i32 {
         crate::schema::expect_access(self.try_round_win_reason(), "CCSGameRules::m_eRoundWinReason")
     }
 
+    /// Reads `round_win_reason`, returning an error for an invalid object or incompatible schema.
     pub fn try_round_win_reason(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::E_ROUND_WIN_REASON;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `round_win_reason` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_round_win_reason` to handle errors.
     #[track_caller]
     pub fn set_round_win_reason(&self, value: i32) {
         crate::schema::expect_access(self.try_set_round_win_reason(value), "CCSGameRules::m_eRoundWinReason");
     }
 
+    /// Writes `round_win_reason` with network notification, returning access errors to the caller.
     pub fn try_set_round_win_reason(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::E_ROUND_WIN_REASON;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bTCantBuy`.
+    /// Accesses engine field `CCSGameRules::m_bTCantBuy` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_t_cant_buy` to handle errors.
     #[track_caller]
     pub fn t_cant_buy(&self) -> bool {
         crate::schema::expect_access(self.try_t_cant_buy(), "CCSGameRules::m_bTCantBuy")
     }
 
+    /// Reads `t_cant_buy`, returning an error for an invalid object or incompatible schema.
     pub fn try_t_cant_buy(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_T_CANT_BUY;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `t_cant_buy` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_t_cant_buy` to handle errors.
     #[track_caller]
     pub fn set_t_cant_buy(&self, value: bool) {
         crate::schema::expect_access(self.try_set_t_cant_buy(value), "CCSGameRules::m_bTCantBuy");
     }
 
+    /// Writes `t_cant_buy` with network notification, returning access errors to the caller.
     pub fn try_set_t_cant_buy(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_T_CANT_BUY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bCTCantBuy`.
+    /// Accesses engine field `CCSGameRules::m_bCTCantBuy` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ct_cant_buy` to handle errors.
     #[track_caller]
     pub fn ct_cant_buy(&self) -> bool {
         crate::schema::expect_access(self.try_ct_cant_buy(), "CCSGameRules::m_bCTCantBuy")
     }
 
+    /// Reads `ct_cant_buy`, returning an error for an invalid object or incompatible schema.
     pub fn try_ct_cant_buy(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CT_CANT_BUY;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `ct_cant_buy` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ct_cant_buy` to handle errors.
     #[track_caller]
     pub fn set_ct_cant_buy(&self, value: bool) {
         crate::schema::expect_access(self.try_set_ct_cant_buy(value), "CCSGameRules::m_bCTCantBuy");
     }
 
+    /// Writes `ct_cant_buy` with network notification, returning access errors to the caller.
     pub fn try_set_ct_cant_buy(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CT_CANT_BUY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_iMatchStats_RoundResults`.
+    /// Accesses engine field `CCSGameRules::m_iMatchStats_RoundResults` (`int32[30]`).
     pub fn match_stats_round_results(&self) -> crate::schema::SchemaArray<i32> {
         let field = &fields::I_MATCH_STATS_ROUND_RESULTS;
         <crate::schema::SchemaArray<i32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_iMatchStats_PlayersAlive_CT`.
+    /// Accesses engine field `CCSGameRules::m_iMatchStats_PlayersAlive_CT` (`int32[30]`).
     pub fn match_stats_players_alive_ct(&self) -> crate::schema::SchemaArray<i32> {
         let field = &fields::I_MATCH_STATS_PLAYERS_ALIVE_CT;
         <crate::schema::SchemaArray<i32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_iMatchStats_PlayersAlive_T`.
+    /// Accesses engine field `CCSGameRules::m_iMatchStats_PlayersAlive_T` (`int32[30]`).
     pub fn match_stats_players_alive_t(&self) -> crate::schema::SchemaArray<i32> {
         let field = &fields::I_MATCH_STATS_PLAYERS_ALIVE_T;
         <crate::schema::SchemaArray<i32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_TeamRespawnWaveTimes`.
+    /// Accesses engine field `CCSGameRules::m_TeamRespawnWaveTimes` (`float32[32]`).
     pub fn team_respawn_wave_times(&self) -> crate::schema::SchemaArray<f32> {
         let field = &fields::TEAM_RESPAWN_WAVE_TIMES;
         <crate::schema::SchemaArray<f32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_flNextRespawnWave`.
+    /// Accesses engine field `CCSGameRules::m_flNextRespawnWave` (`float32[32]`).
     pub fn next_respawn_wave(&self) -> crate::schema::SchemaArray<f32> {
         let field = &fields::FL_NEXT_RESPAWN_WAVE;
         <crate::schema::SchemaArray<f32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_vMinimapMins`.
+    /// Accesses engine field `CCSGameRules::m_vMinimapMins` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_minimap_mins` to handle errors.
     #[track_caller]
     pub fn minimap_mins(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_minimap_mins(), "CCSGameRules::m_vMinimapMins")
     }
 
+    /// Reads `minimap_mins`, returning an error for an invalid object or incompatible schema.
     pub fn try_minimap_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_MINIMAP_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `minimap_mins` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_minimap_mins` to handle errors.
     #[track_caller]
     pub fn set_minimap_mins(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_minimap_mins(value), "CCSGameRules::m_vMinimapMins");
     }
 
+    /// Writes `minimap_mins` with network notification, returning access errors to the caller.
     pub fn try_set_minimap_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_MINIMAP_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_vMinimapMaxs`.
+    /// Accesses engine field `CCSGameRules::m_vMinimapMaxs` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_minimap_maxs` to handle errors.
     #[track_caller]
     pub fn minimap_maxs(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_minimap_maxs(), "CCSGameRules::m_vMinimapMaxs")
     }
 
+    /// Reads `minimap_maxs`, returning an error for an invalid object or incompatible schema.
     pub fn try_minimap_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_MINIMAP_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `minimap_maxs` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_minimap_maxs` to handle errors.
     #[track_caller]
     pub fn set_minimap_maxs(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_minimap_maxs(value), "CCSGameRules::m_vMinimapMaxs");
     }
 
+    /// Writes `minimap_maxs` with network notification, returning access errors to the caller.
     pub fn try_set_minimap_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_MINIMAP_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_MinimapVerticalSectionHeights`.
+    /// Accesses engine field `CCSGameRules::m_MinimapVerticalSectionHeights` (`float32[8]`).
     pub fn minimap_vertical_section_heights(&self) -> crate::schema::SchemaArray<f32> {
         let field = &fields::MINIMAP_VERTICAL_SECTION_HEIGHTS;
         <crate::schema::SchemaArray<f32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_ullLocalMatchID`.
+    /// Accesses engine field `CCSGameRules::m_ullLocalMatchID` (`uint64`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ull_local_match_id` to handle errors.
     #[track_caller]
     pub fn ull_local_match_id(&self) -> u64 {
         crate::schema::expect_access(self.try_ull_local_match_id(), "CCSGameRules::m_ullLocalMatchID")
     }
 
+    /// Reads `ull_local_match_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_ull_local_match_id(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::ULL_LOCAL_MATCH_ID;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `ull_local_match_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ull_local_match_id` to handle errors.
     #[track_caller]
     pub fn set_ull_local_match_id(&self, value: u64) {
         crate::schema::expect_access(self.try_set_ull_local_match_id(value), "CCSGameRules::m_ullLocalMatchID");
     }
 
+    /// Writes `ull_local_match_id` with network notification, returning access errors to the caller.
     pub fn try_set_ull_local_match_id(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::ULL_LOCAL_MATCH_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_nEndMatchMapGroupVoteTypes`.
+    /// Accesses engine field `CCSGameRules::m_nEndMatchMapGroupVoteTypes` (`int32[10]`).
     pub fn end_match_map_group_vote_types(&self) -> crate::schema::SchemaArray<i32> {
         let field = &fields::N_END_MATCH_MAP_GROUP_VOTE_TYPES;
         <crate::schema::SchemaArray<i32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_nEndMatchMapGroupVoteOptions`.
+    /// Accesses engine field `CCSGameRules::m_nEndMatchMapGroupVoteOptions` (`int32[10]`).
     pub fn end_match_map_group_vote_options(&self) -> crate::schema::SchemaArray<i32> {
         let field = &fields::N_END_MATCH_MAP_GROUP_VOTE_OPTIONS;
         <crate::schema::SchemaArray<i32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_nEndMatchMapVoteWinner`.
+    /// Accesses engine field `CCSGameRules::m_nEndMatchMapVoteWinner` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_end_match_map_vote_winner` to handle errors.
     #[track_caller]
     pub fn end_match_map_vote_winner(&self) -> i32 {
         crate::schema::expect_access(self.try_end_match_map_vote_winner(), "CCSGameRules::m_nEndMatchMapVoteWinner")
     }
 
+    /// Reads `end_match_map_vote_winner`, returning an error for an invalid object or incompatible schema.
     pub fn try_end_match_map_vote_winner(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_END_MATCH_MAP_VOTE_WINNER;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `end_match_map_vote_winner` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_end_match_map_vote_winner` to handle errors.
     #[track_caller]
     pub fn set_end_match_map_vote_winner(&self, value: i32) {
         crate::schema::expect_access(self.try_set_end_match_map_vote_winner(value), "CCSGameRules::m_nEndMatchMapVoteWinner");
     }
 
+    /// Writes `end_match_map_vote_winner` with network notification, returning access errors to the caller.
     pub fn try_set_end_match_map_vote_winner(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_END_MATCH_MAP_VOTE_WINNER;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_iNumConsecutiveCTLoses`.
+    /// Accesses engine field `CCSGameRules::m_iNumConsecutiveCTLoses` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_num_consecutive_ct_loses` to handle errors.
     #[track_caller]
     pub fn num_consecutive_ct_loses(&self) -> i32 {
         crate::schema::expect_access(self.try_num_consecutive_ct_loses(), "CCSGameRules::m_iNumConsecutiveCTLoses")
     }
 
+    /// Reads `num_consecutive_ct_loses`, returning an error for an invalid object or incompatible schema.
     pub fn try_num_consecutive_ct_loses(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_NUM_CONSECUTIVE_CT_LOSES;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `num_consecutive_ct_loses` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_num_consecutive_ct_loses` to handle errors.
     #[track_caller]
     pub fn set_num_consecutive_ct_loses(&self, value: i32) {
         crate::schema::expect_access(self.try_set_num_consecutive_ct_loses(value), "CCSGameRules::m_iNumConsecutiveCTLoses");
     }
 
+    /// Writes `num_consecutive_ct_loses` with network notification, returning access errors to the caller.
     pub fn try_set_num_consecutive_ct_loses(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_NUM_CONSECUTIVE_CT_LOSES;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_iNumConsecutiveTerroristLoses`.
+    /// Accesses engine field `CCSGameRules::m_iNumConsecutiveTerroristLoses` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_num_consecutive_terrorist_loses` to handle errors.
     #[track_caller]
     pub fn num_consecutive_terrorist_loses(&self) -> i32 {
         crate::schema::expect_access(self.try_num_consecutive_terrorist_loses(), "CCSGameRules::m_iNumConsecutiveTerroristLoses")
     }
 
+    /// Reads `num_consecutive_terrorist_loses`, returning an error for an invalid object or incompatible schema.
     pub fn try_num_consecutive_terrorist_loses(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_NUM_CONSECUTIVE_TERRORIST_LOSES;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `num_consecutive_terrorist_loses` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_num_consecutive_terrorist_loses` to handle errors.
     #[track_caller]
     pub fn set_num_consecutive_terrorist_loses(&self, value: i32) {
         crate::schema::expect_access(self.try_set_num_consecutive_terrorist_loses(value), "CCSGameRules::m_iNumConsecutiveTerroristLoses");
     }
 
+    /// Writes `num_consecutive_terrorist_loses` with network notification, returning access errors to the caller.
     pub fn try_set_num_consecutive_terrorist_loses(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_NUM_CONSECUTIVE_TERRORIST_LOSES;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bHasHostageBeenTouched`.
+    /// Accesses engine field `CCSGameRules::m_bHasHostageBeenTouched` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_has_hostage_been_touched` to handle errors.
     #[track_caller]
     pub fn has_hostage_been_touched(&self) -> bool {
         crate::schema::expect_access(self.try_has_hostage_been_touched(), "CCSGameRules::m_bHasHostageBeenTouched")
     }
 
+    /// Reads `has_hostage_been_touched`, returning an error for an invalid object or incompatible schema.
     pub fn try_has_hostage_been_touched(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_HOSTAGE_BEEN_TOUCHED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `has_hostage_been_touched` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_has_hostage_been_touched` to handle errors.
     #[track_caller]
     pub fn set_has_hostage_been_touched(&self, value: bool) {
         crate::schema::expect_access(self.try_set_has_hostage_been_touched(value), "CCSGameRules::m_bHasHostageBeenTouched");
     }
 
+    /// Writes `has_hostage_been_touched` with network notification, returning access errors to the caller.
     pub fn try_set_has_hostage_been_touched(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_HOSTAGE_BEEN_TOUCHED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_flIntermissionStartTime`.
+    /// Accesses engine field `CCSGameRules::m_flIntermissionStartTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_intermission_start_time` to handle errors.
     #[track_caller]
     pub fn intermission_start_time(&self) -> f32 {
         crate::schema::expect_access(self.try_intermission_start_time(), "CCSGameRules::m_flIntermissionStartTime")
     }
 
+    /// Reads `intermission_start_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_intermission_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_INTERMISSION_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `intermission_start_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_intermission_start_time` to handle errors.
     #[track_caller]
     pub fn set_intermission_start_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_intermission_start_time(value), "CCSGameRules::m_flIntermissionStartTime");
     }
 
+    /// Writes `intermission_start_time` with network notification, returning access errors to the caller.
     pub fn try_set_intermission_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_INTERMISSION_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_flIntermissionEndTime`.
+    /// Accesses engine field `CCSGameRules::m_flIntermissionEndTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_intermission_end_time` to handle errors.
     #[track_caller]
     pub fn intermission_end_time(&self) -> f32 {
         crate::schema::expect_access(self.try_intermission_end_time(), "CCSGameRules::m_flIntermissionEndTime")
     }
 
+    /// Reads `intermission_end_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_intermission_end_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_INTERMISSION_END_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `intermission_end_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_intermission_end_time` to handle errors.
     #[track_caller]
     pub fn set_intermission_end_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_intermission_end_time(value), "CCSGameRules::m_flIntermissionEndTime");
     }
 
+    /// Writes `intermission_end_time` with network notification, returning access errors to the caller.
     pub fn try_set_intermission_end_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_INTERMISSION_END_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bLevelInitialized`.
+    /// Accesses engine field `CCSGameRules::m_bLevelInitialized` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_level_initialized` to handle errors.
     #[track_caller]
     pub fn level_initialized(&self) -> bool {
         crate::schema::expect_access(self.try_level_initialized(), "CCSGameRules::m_bLevelInitialized")
     }
 
+    /// Reads `level_initialized`, returning an error for an invalid object or incompatible schema.
     pub fn try_level_initialized(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LEVEL_INITIALIZED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `level_initialized` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_level_initialized` to handle errors.
     #[track_caller]
     pub fn set_level_initialized(&self, value: bool) {
         crate::schema::expect_access(self.try_set_level_initialized(value), "CCSGameRules::m_bLevelInitialized");
     }
 
+    /// Writes `level_initialized` with network notification, returning access errors to the caller.
     pub fn try_set_level_initialized(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LEVEL_INITIALIZED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_iTotalRoundsPlayed`.
+    /// Accesses engine field `CCSGameRules::m_iTotalRoundsPlayed` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_total_rounds_played_2` to handle errors.
     #[track_caller]
     pub fn total_rounds_played_2(&self) -> i32 {
         crate::schema::expect_access(self.try_total_rounds_played_2(), "CCSGameRules::m_iTotalRoundsPlayed")
     }
 
+    /// Reads `total_rounds_played_2`, returning an error for an invalid object or incompatible schema.
     pub fn try_total_rounds_played_2(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_TOTAL_ROUNDS_PLAYED;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `total_rounds_played_2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_total_rounds_played_2` to handle errors.
     #[track_caller]
     pub fn set_total_rounds_played_2(&self, value: i32) {
         crate::schema::expect_access(self.try_set_total_rounds_played_2(value), "CCSGameRules::m_iTotalRoundsPlayed");
     }
 
+    /// Writes `total_rounds_played_2` with network notification, returning access errors to the caller.
     pub fn try_set_total_rounds_played_2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_TOTAL_ROUNDS_PLAYED;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_iUnBalancedRounds`.
+    /// Accesses engine field `CCSGameRules::m_iUnBalancedRounds` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_un_balanced_rounds` to handle errors.
     #[track_caller]
     pub fn un_balanced_rounds(&self) -> i32 {
         crate::schema::expect_access(self.try_un_balanced_rounds(), "CCSGameRules::m_iUnBalancedRounds")
     }
 
+    /// Reads `un_balanced_rounds`, returning an error for an invalid object or incompatible schema.
     pub fn try_un_balanced_rounds(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_UN_BALANCED_ROUNDS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `un_balanced_rounds` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_un_balanced_rounds` to handle errors.
     #[track_caller]
     pub fn set_un_balanced_rounds(&self, value: i32) {
         crate::schema::expect_access(self.try_set_un_balanced_rounds(value), "CCSGameRules::m_iUnBalancedRounds");
     }
 
+    /// Writes `un_balanced_rounds` with network notification, returning access errors to the caller.
     pub fn try_set_un_balanced_rounds(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_UN_BALANCED_ROUNDS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_endMatchOnRoundReset`.
+    /// Accesses engine field `CCSGameRules::m_endMatchOnRoundReset` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_end_match_on_round_reset` to handle errors.
     #[track_caller]
     pub fn end_match_on_round_reset(&self) -> bool {
         crate::schema::expect_access(self.try_end_match_on_round_reset(), "CCSGameRules::m_endMatchOnRoundReset")
     }
 
+    /// Reads `end_match_on_round_reset`, returning an error for an invalid object or incompatible schema.
     pub fn try_end_match_on_round_reset(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::END_MATCH_ON_ROUND_RESET;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `end_match_on_round_reset` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_end_match_on_round_reset` to handle errors.
     #[track_caller]
     pub fn set_end_match_on_round_reset(&self, value: bool) {
         crate::schema::expect_access(self.try_set_end_match_on_round_reset(value), "CCSGameRules::m_endMatchOnRoundReset");
     }
 
+    /// Writes `end_match_on_round_reset` with network notification, returning access errors to the caller.
     pub fn try_set_end_match_on_round_reset(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::END_MATCH_ON_ROUND_RESET;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_endMatchOnThink`.
+    /// Accesses engine field `CCSGameRules::m_endMatchOnThink` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_end_match_on_think` to handle errors.
     #[track_caller]
     pub fn end_match_on_think(&self) -> bool {
         crate::schema::expect_access(self.try_end_match_on_think(), "CCSGameRules::m_endMatchOnThink")
     }
 
+    /// Reads `end_match_on_think`, returning an error for an invalid object or incompatible schema.
     pub fn try_end_match_on_think(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::END_MATCH_ON_THINK;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `end_match_on_think` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_end_match_on_think` to handle errors.
     #[track_caller]
     pub fn set_end_match_on_think(&self, value: bool) {
         crate::schema::expect_access(self.try_set_end_match_on_think(value), "CCSGameRules::m_endMatchOnThink");
     }
 
+    /// Writes `end_match_on_think` with network notification, returning access errors to the caller.
     pub fn try_set_end_match_on_think(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::END_MATCH_ON_THINK;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_iNumTerrorist`.
+    /// Accesses engine field `CCSGameRules::m_iNumTerrorist` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_num_terrorist` to handle errors.
     #[track_caller]
     pub fn num_terrorist(&self) -> i32 {
         crate::schema::expect_access(self.try_num_terrorist(), "CCSGameRules::m_iNumTerrorist")
     }
 
+    /// Reads `num_terrorist`, returning an error for an invalid object or incompatible schema.
     pub fn try_num_terrorist(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_NUM_TERRORIST;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `num_terrorist` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_num_terrorist` to handle errors.
     #[track_caller]
     pub fn set_num_terrorist(&self, value: i32) {
         crate::schema::expect_access(self.try_set_num_terrorist(value), "CCSGameRules::m_iNumTerrorist");
     }
 
+    /// Writes `num_terrorist` with network notification, returning access errors to the caller.
     pub fn try_set_num_terrorist(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_NUM_TERRORIST;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_iNumCT`.
+    /// Accesses engine field `CCSGameRules::m_iNumCT` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_num_ct` to handle errors.
     #[track_caller]
     pub fn num_ct(&self) -> i32 {
         crate::schema::expect_access(self.try_num_ct(), "CCSGameRules::m_iNumCT")
     }
 
+    /// Reads `num_ct`, returning an error for an invalid object or incompatible schema.
     pub fn try_num_ct(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_NUM_CT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `num_ct` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_num_ct` to handle errors.
     #[track_caller]
     pub fn set_num_ct(&self, value: i32) {
         crate::schema::expect_access(self.try_set_num_ct(value), "CCSGameRules::m_iNumCT");
     }
 
+    /// Writes `num_ct` with network notification, returning access errors to the caller.
     pub fn try_set_num_ct(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_NUM_CT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_iNumSpawnableTerrorist`.
+    /// Accesses engine field `CCSGameRules::m_iNumSpawnableTerrorist` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_num_spawnable_terrorist` to handle errors.
     #[track_caller]
     pub fn num_spawnable_terrorist(&self) -> i32 {
         crate::schema::expect_access(self.try_num_spawnable_terrorist(), "CCSGameRules::m_iNumSpawnableTerrorist")
     }
 
+    /// Reads `num_spawnable_terrorist`, returning an error for an invalid object or incompatible schema.
     pub fn try_num_spawnable_terrorist(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_NUM_SPAWNABLE_TERRORIST;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `num_spawnable_terrorist` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_num_spawnable_terrorist` to handle errors.
     #[track_caller]
     pub fn set_num_spawnable_terrorist(&self, value: i32) {
         crate::schema::expect_access(self.try_set_num_spawnable_terrorist(value), "CCSGameRules::m_iNumSpawnableTerrorist");
     }
 
+    /// Writes `num_spawnable_terrorist` with network notification, returning access errors to the caller.
     pub fn try_set_num_spawnable_terrorist(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_NUM_SPAWNABLE_TERRORIST;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_iNumSpawnableCT`.
+    /// Accesses engine field `CCSGameRules::m_iNumSpawnableCT` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_num_spawnable_ct` to handle errors.
     #[track_caller]
     pub fn num_spawnable_ct(&self) -> i32 {
         crate::schema::expect_access(self.try_num_spawnable_ct(), "CCSGameRules::m_iNumSpawnableCT")
     }
 
+    /// Reads `num_spawnable_ct`, returning an error for an invalid object or incompatible schema.
     pub fn try_num_spawnable_ct(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_NUM_SPAWNABLE_CT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `num_spawnable_ct` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_num_spawnable_ct` to handle errors.
     #[track_caller]
     pub fn set_num_spawnable_ct(&self, value: i32) {
         crate::schema::expect_access(self.try_set_num_spawnable_ct(value), "CCSGameRules::m_iNumSpawnableCT");
     }
 
+    /// Writes `num_spawnable_ct` with network notification, returning access errors to the caller.
     pub fn try_set_num_spawnable_ct(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_NUM_SPAWNABLE_CT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_arrSelectedHostageSpawnIndices`.
+    /// Accesses engine field `CCSGameRules::m_arrSelectedHostageSpawnIndices` (`CUtlVector< int32 >`).
     pub fn selected_hostage_spawn_indices(&self) -> crate::schema::SchemaVector<i32> {
         let field = &fields::ARR_SELECTED_HOSTAGE_SPAWN_INDICES;
         <crate::schema::SchemaVector<i32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_nSpawnPointsRandomSeed`.
+    /// Accesses engine field `CCSGameRules::m_nSpawnPointsRandomSeed` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spawn_points_random_seed` to handle errors.
     #[track_caller]
     pub fn spawn_points_random_seed(&self) -> i32 {
         crate::schema::expect_access(self.try_spawn_points_random_seed(), "CCSGameRules::m_nSpawnPointsRandomSeed")
     }
 
+    /// Reads `spawn_points_random_seed`, returning an error for an invalid object or incompatible schema.
     pub fn try_spawn_points_random_seed(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SPAWN_POINTS_RANDOM_SEED;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `spawn_points_random_seed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spawn_points_random_seed` to handle errors.
     #[track_caller]
     pub fn set_spawn_points_random_seed(&self, value: i32) {
         crate::schema::expect_access(self.try_set_spawn_points_random_seed(value), "CCSGameRules::m_nSpawnPointsRandomSeed");
     }
 
+    /// Writes `spawn_points_random_seed` with network notification, returning access errors to the caller.
     pub fn try_set_spawn_points_random_seed(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SPAWN_POINTS_RANDOM_SEED;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bFirstConnected`.
+    /// Accesses engine field `CCSGameRules::m_bFirstConnected` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_first_connected` to handle errors.
     #[track_caller]
     pub fn first_connected(&self) -> bool {
         crate::schema::expect_access(self.try_first_connected(), "CCSGameRules::m_bFirstConnected")
     }
 
+    /// Reads `first_connected`, returning an error for an invalid object or incompatible schema.
     pub fn try_first_connected(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FIRST_CONNECTED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `first_connected` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_first_connected` to handle errors.
     #[track_caller]
     pub fn set_first_connected(&self, value: bool) {
         crate::schema::expect_access(self.try_set_first_connected(value), "CCSGameRules::m_bFirstConnected");
     }
 
+    /// Writes `first_connected` with network notification, returning access errors to the caller.
     pub fn try_set_first_connected(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FIRST_CONNECTED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bCompleteReset`.
+    /// Accesses engine field `CCSGameRules::m_bCompleteReset` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_complete_reset` to handle errors.
     #[track_caller]
     pub fn complete_reset(&self) -> bool {
         crate::schema::expect_access(self.try_complete_reset(), "CCSGameRules::m_bCompleteReset")
     }
 
+    /// Reads `complete_reset`, returning an error for an invalid object or incompatible schema.
     pub fn try_complete_reset(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_COMPLETE_RESET;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `complete_reset` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_complete_reset` to handle errors.
     #[track_caller]
     pub fn set_complete_reset(&self, value: bool) {
         crate::schema::expect_access(self.try_set_complete_reset(value), "CCSGameRules::m_bCompleteReset");
     }
 
+    /// Writes `complete_reset` with network notification, returning access errors to the caller.
     pub fn try_set_complete_reset(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_COMPLETE_RESET;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bPickNewTeamsOnReset`.
+    /// Accesses engine field `CCSGameRules::m_bPickNewTeamsOnReset` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pick_new_teams_on_reset` to handle errors.
     #[track_caller]
     pub fn pick_new_teams_on_reset(&self) -> bool {
         crate::schema::expect_access(self.try_pick_new_teams_on_reset(), "CCSGameRules::m_bPickNewTeamsOnReset")
     }
 
+    /// Reads `pick_new_teams_on_reset`, returning an error for an invalid object or incompatible schema.
     pub fn try_pick_new_teams_on_reset(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PICK_NEW_TEAMS_ON_RESET;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `pick_new_teams_on_reset` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pick_new_teams_on_reset` to handle errors.
     #[track_caller]
     pub fn set_pick_new_teams_on_reset(&self, value: bool) {
         crate::schema::expect_access(self.try_set_pick_new_teams_on_reset(value), "CCSGameRules::m_bPickNewTeamsOnReset");
     }
 
+    /// Writes `pick_new_teams_on_reset` with network notification, returning access errors to the caller.
     pub fn try_set_pick_new_teams_on_reset(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PICK_NEW_TEAMS_ON_RESET;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bScrambleTeamsOnRestart`.
+    /// Accesses engine field `CCSGameRules::m_bScrambleTeamsOnRestart` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_scramble_teams_on_restart` to handle errors.
     #[track_caller]
     pub fn scramble_teams_on_restart(&self) -> bool {
         crate::schema::expect_access(self.try_scramble_teams_on_restart(), "CCSGameRules::m_bScrambleTeamsOnRestart")
     }
 
+    /// Reads `scramble_teams_on_restart`, returning an error for an invalid object or incompatible schema.
     pub fn try_scramble_teams_on_restart(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SCRAMBLE_TEAMS_ON_RESTART;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `scramble_teams_on_restart` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_scramble_teams_on_restart` to handle errors.
     #[track_caller]
     pub fn set_scramble_teams_on_restart(&self, value: bool) {
         crate::schema::expect_access(self.try_set_scramble_teams_on_restart(value), "CCSGameRules::m_bScrambleTeamsOnRestart");
     }
 
+    /// Writes `scramble_teams_on_restart` with network notification, returning access errors to the caller.
     pub fn try_set_scramble_teams_on_restart(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SCRAMBLE_TEAMS_ON_RESTART;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bSwapTeamsOnRestart`.
+    /// Accesses engine field `CCSGameRules::m_bSwapTeamsOnRestart` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_swap_teams_on_restart` to handle errors.
     #[track_caller]
     pub fn swap_teams_on_restart(&self) -> bool {
         crate::schema::expect_access(self.try_swap_teams_on_restart(), "CCSGameRules::m_bSwapTeamsOnRestart")
     }
 
+    /// Reads `swap_teams_on_restart`, returning an error for an invalid object or incompatible schema.
     pub fn try_swap_teams_on_restart(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SWAP_TEAMS_ON_RESTART;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `swap_teams_on_restart` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_swap_teams_on_restart` to handle errors.
     #[track_caller]
     pub fn set_swap_teams_on_restart(&self, value: bool) {
         crate::schema::expect_access(self.try_set_swap_teams_on_restart(value), "CCSGameRules::m_bSwapTeamsOnRestart");
     }
 
+    /// Writes `swap_teams_on_restart` with network notification, returning access errors to the caller.
     pub fn try_set_swap_teams_on_restart(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SWAP_TEAMS_ON_RESTART;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_nEndMatchTiedVotes`.
+    /// Accesses engine field `CCSGameRules::m_nEndMatchTiedVotes` (`CUtlVector< int32 >`).
     pub fn end_match_tied_votes(&self) -> crate::schema::SchemaVector<i32> {
         let field = &fields::N_END_MATCH_TIED_VOTES;
         <crate::schema::SchemaVector<i32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_bNeedToAskPlayersForContinueVote`.
+    /// Accesses engine field `CCSGameRules::m_bNeedToAskPlayersForContinueVote` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_need_to_ask_players_for_continue_vote` to handle errors.
     #[track_caller]
     pub fn need_to_ask_players_for_continue_vote(&self) -> bool {
         crate::schema::expect_access(self.try_need_to_ask_players_for_continue_vote(), "CCSGameRules::m_bNeedToAskPlayersForContinueVote")
     }
 
+    /// Reads `need_to_ask_players_for_continue_vote`, returning an error for an invalid object or incompatible schema.
     pub fn try_need_to_ask_players_for_continue_vote(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NEED_TO_ASK_PLAYERS_FOR_CONTINUE_VOTE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `need_to_ask_players_for_continue_vote` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_need_to_ask_players_for_continue_vote` to handle errors.
     #[track_caller]
     pub fn set_need_to_ask_players_for_continue_vote(&self, value: bool) {
         crate::schema::expect_access(self.try_set_need_to_ask_players_for_continue_vote(value), "CCSGameRules::m_bNeedToAskPlayersForContinueVote");
     }
 
+    /// Writes `need_to_ask_players_for_continue_vote` with network notification, returning access errors to the caller.
     pub fn try_set_need_to_ask_players_for_continue_vote(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NEED_TO_ASK_PLAYERS_FOR_CONTINUE_VOTE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_numQueuedMatchmakingAccounts`.
+    /// Accesses engine field `CCSGameRules::m_numQueuedMatchmakingAccounts` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_num_queued_matchmaking_accounts` to handle errors.
     #[track_caller]
     pub fn num_queued_matchmaking_accounts(&self) -> u32 {
         crate::schema::expect_access(self.try_num_queued_matchmaking_accounts(), "CCSGameRules::m_numQueuedMatchmakingAccounts")
     }
 
+    /// Reads `num_queued_matchmaking_accounts`, returning an error for an invalid object or incompatible schema.
     pub fn try_num_queued_matchmaking_accounts(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::NUM_QUEUED_MATCHMAKING_ACCOUNTS;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `num_queued_matchmaking_accounts` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_num_queued_matchmaking_accounts` to handle errors.
     #[track_caller]
     pub fn set_num_queued_matchmaking_accounts(&self, value: u32) {
         crate::schema::expect_access(self.try_set_num_queued_matchmaking_accounts(value), "CCSGameRules::m_numQueuedMatchmakingAccounts");
     }
 
+    /// Writes `num_queued_matchmaking_accounts` with network notification, returning access errors to the caller.
     pub fn try_set_num_queued_matchmaking_accounts(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::NUM_QUEUED_MATCHMAKING_ACCOUNTS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_fAvgPlayerRank`.
+    /// Accesses engine field `CCSGameRules::m_fAvgPlayerRank` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_avg_player_rank` to handle errors.
     #[track_caller]
     pub fn avg_player_rank(&self) -> f32 {
         crate::schema::expect_access(self.try_avg_player_rank(), "CCSGameRules::m_fAvgPlayerRank")
     }
 
+    /// Reads `avg_player_rank`, returning an error for an invalid object or incompatible schema.
     pub fn try_avg_player_rank(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_AVG_PLAYER_RANK;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `avg_player_rank` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_avg_player_rank` to handle errors.
     #[track_caller]
     pub fn set_avg_player_rank(&self, value: f32) {
         crate::schema::expect_access(self.try_set_avg_player_rank(value), "CCSGameRules::m_fAvgPlayerRank");
     }
 
+    /// Writes `avg_player_rank` with network notification, returning access errors to the caller.
     pub fn try_set_avg_player_rank(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_AVG_PLAYER_RANK;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_pQueuedMatchmakingReservationString`.
+    /// Accesses engine field `CCSGameRules::m_pQueuedMatchmakingReservationString` (`char*`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_queued_matchmaking_reservation_string` to handle errors.
     #[track_caller]
     pub fn queued_matchmaking_reservation_string(&self) -> String {
         crate::schema::expect_access(self.try_queued_matchmaking_reservation_string(), "CCSGameRules::m_pQueuedMatchmakingReservationString")
     }
 
+    /// Reads `queued_matchmaking_reservation_string`, returning an error for an invalid object or incompatible schema.
     pub fn try_queued_matchmaking_reservation_string(&self) -> Result<String, crate::ApiError> {
         let field = &fields::P_QUEUED_MATCHMAKING_RESERVATION_STRING;
         self.object().follow(field.class, field.field).read_string()
     }
 
-    /// `CCSGameRules::m_numTotalTournamentDrops`.
+    /// Accesses engine field `CCSGameRules::m_numTotalTournamentDrops` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_num_total_tournament_drops` to handle errors.
     #[track_caller]
     pub fn num_total_tournament_drops(&self) -> u32 {
         crate::schema::expect_access(self.try_num_total_tournament_drops(), "CCSGameRules::m_numTotalTournamentDrops")
     }
 
+    /// Reads `num_total_tournament_drops`, returning an error for an invalid object or incompatible schema.
     pub fn try_num_total_tournament_drops(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::NUM_TOTAL_TOURNAMENT_DROPS;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `num_total_tournament_drops` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_num_total_tournament_drops` to handle errors.
     #[track_caller]
     pub fn set_num_total_tournament_drops(&self, value: u32) {
         crate::schema::expect_access(self.try_set_num_total_tournament_drops(value), "CCSGameRules::m_numTotalTournamentDrops");
     }
 
+    /// Writes `num_total_tournament_drops` with network notification, returning access errors to the caller.
     pub fn try_set_num_total_tournament_drops(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::NUM_TOTAL_TOURNAMENT_DROPS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_numSpectatorsCountMax`.
+    /// Accesses engine field `CCSGameRules::m_numSpectatorsCountMax` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_num_spectators_count_max` to handle errors.
     #[track_caller]
     pub fn num_spectators_count_max(&self) -> u32 {
         crate::schema::expect_access(self.try_num_spectators_count_max(), "CCSGameRules::m_numSpectatorsCountMax")
     }
 
+    /// Reads `num_spectators_count_max`, returning an error for an invalid object or incompatible schema.
     pub fn try_num_spectators_count_max(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::NUM_SPECTATORS_COUNT_MAX;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `num_spectators_count_max` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_num_spectators_count_max` to handle errors.
     #[track_caller]
     pub fn set_num_spectators_count_max(&self, value: u32) {
         crate::schema::expect_access(self.try_set_num_spectators_count_max(value), "CCSGameRules::m_numSpectatorsCountMax");
     }
 
+    /// Writes `num_spectators_count_max` with network notification, returning access errors to the caller.
     pub fn try_set_num_spectators_count_max(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::NUM_SPECTATORS_COUNT_MAX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_numSpectatorsCountMaxTV`.
+    /// Accesses engine field `CCSGameRules::m_numSpectatorsCountMaxTV` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_num_spectators_count_max_tv` to handle errors.
     #[track_caller]
     pub fn num_spectators_count_max_tv(&self) -> u32 {
         crate::schema::expect_access(self.try_num_spectators_count_max_tv(), "CCSGameRules::m_numSpectatorsCountMaxTV")
     }
 
+    /// Reads `num_spectators_count_max_tv`, returning an error for an invalid object or incompatible schema.
     pub fn try_num_spectators_count_max_tv(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::NUM_SPECTATORS_COUNT_MAX_TV;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `num_spectators_count_max_tv` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_num_spectators_count_max_tv` to handle errors.
     #[track_caller]
     pub fn set_num_spectators_count_max_tv(&self, value: u32) {
         crate::schema::expect_access(self.try_set_num_spectators_count_max_tv(value), "CCSGameRules::m_numSpectatorsCountMaxTV");
     }
 
+    /// Writes `num_spectators_count_max_tv` with network notification, returning access errors to the caller.
     pub fn try_set_num_spectators_count_max_tv(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::NUM_SPECTATORS_COUNT_MAX_TV;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_numSpectatorsCountMaxLnk`.
+    /// Accesses engine field `CCSGameRules::m_numSpectatorsCountMaxLnk` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_num_spectators_count_max_lnk` to handle errors.
     #[track_caller]
     pub fn num_spectators_count_max_lnk(&self) -> u32 {
         crate::schema::expect_access(self.try_num_spectators_count_max_lnk(), "CCSGameRules::m_numSpectatorsCountMaxLnk")
     }
 
+    /// Reads `num_spectators_count_max_lnk`, returning an error for an invalid object or incompatible schema.
     pub fn try_num_spectators_count_max_lnk(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::NUM_SPECTATORS_COUNT_MAX_LNK;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `num_spectators_count_max_lnk` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_num_spectators_count_max_lnk` to handle errors.
     #[track_caller]
     pub fn set_num_spectators_count_max_lnk(&self, value: u32) {
         crate::schema::expect_access(self.try_set_num_spectators_count_max_lnk(value), "CCSGameRules::m_numSpectatorsCountMaxLnk");
     }
 
+    /// Writes `num_spectators_count_max_lnk` with network notification, returning access errors to the caller.
     pub fn try_set_num_spectators_count_max_lnk(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::NUM_SPECTATORS_COUNT_MAX_LNK;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_nCTsAliveAtFreezetimeEnd`.
+    /// Accesses engine field `CCSGameRules::m_nCTsAliveAtFreezetimeEnd` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_c_ts_alive_at_freezetime_end` to handle errors.
     #[track_caller]
     pub fn c_ts_alive_at_freezetime_end(&self) -> i32 {
         crate::schema::expect_access(self.try_c_ts_alive_at_freezetime_end(), "CCSGameRules::m_nCTsAliveAtFreezetimeEnd")
     }
 
+    /// Reads `c_ts_alive_at_freezetime_end`, returning an error for an invalid object or incompatible schema.
     pub fn try_c_ts_alive_at_freezetime_end(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_C_TS_ALIVE_AT_FREEZETIME_END;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `c_ts_alive_at_freezetime_end` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_c_ts_alive_at_freezetime_end` to handle errors.
     #[track_caller]
     pub fn set_c_ts_alive_at_freezetime_end(&self, value: i32) {
         crate::schema::expect_access(self.try_set_c_ts_alive_at_freezetime_end(value), "CCSGameRules::m_nCTsAliveAtFreezetimeEnd");
     }
 
+    /// Writes `c_ts_alive_at_freezetime_end` with network notification, returning access errors to the caller.
     pub fn try_set_c_ts_alive_at_freezetime_end(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_C_TS_ALIVE_AT_FREEZETIME_END;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_nTerroristsAliveAtFreezetimeEnd`.
+    /// Accesses engine field `CCSGameRules::m_nTerroristsAliveAtFreezetimeEnd` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_terrorists_alive_at_freezetime_end` to handle errors.
     #[track_caller]
     pub fn terrorists_alive_at_freezetime_end(&self) -> i32 {
         crate::schema::expect_access(self.try_terrorists_alive_at_freezetime_end(), "CCSGameRules::m_nTerroristsAliveAtFreezetimeEnd")
     }
 
+    /// Reads `terrorists_alive_at_freezetime_end`, returning an error for an invalid object or incompatible schema.
     pub fn try_terrorists_alive_at_freezetime_end(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TERRORISTS_ALIVE_AT_FREEZETIME_END;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `terrorists_alive_at_freezetime_end` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_terrorists_alive_at_freezetime_end` to handle errors.
     #[track_caller]
     pub fn set_terrorists_alive_at_freezetime_end(&self, value: i32) {
         crate::schema::expect_access(self.try_set_terrorists_alive_at_freezetime_end(value), "CCSGameRules::m_nTerroristsAliveAtFreezetimeEnd");
     }
 
+    /// Writes `terrorists_alive_at_freezetime_end` with network notification, returning access errors to the caller.
     pub fn try_set_terrorists_alive_at_freezetime_end(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TERRORISTS_ALIVE_AT_FREEZETIME_END;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bForceTeamChangeSilent`.
+    /// Accesses engine field `CCSGameRules::m_bForceTeamChangeSilent` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force_team_change_silent` to handle errors.
     #[track_caller]
     pub fn force_team_change_silent(&self) -> bool {
         crate::schema::expect_access(self.try_force_team_change_silent(), "CCSGameRules::m_bForceTeamChangeSilent")
     }
 
+    /// Reads `force_team_change_silent`, returning an error for an invalid object or incompatible schema.
     pub fn try_force_team_change_silent(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FORCE_TEAM_CHANGE_SILENT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `force_team_change_silent` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force_team_change_silent` to handle errors.
     #[track_caller]
     pub fn set_force_team_change_silent(&self, value: bool) {
         crate::schema::expect_access(self.try_set_force_team_change_silent(value), "CCSGameRules::m_bForceTeamChangeSilent");
     }
 
+    /// Writes `force_team_change_silent` with network notification, returning access errors to the caller.
     pub fn try_set_force_team_change_silent(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FORCE_TEAM_CHANGE_SILENT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bLoadingRoundBackupData`.
+    /// Accesses engine field `CCSGameRules::m_bLoadingRoundBackupData` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_loading_round_backup_data` to handle errors.
     #[track_caller]
     pub fn loading_round_backup_data(&self) -> bool {
         crate::schema::expect_access(self.try_loading_round_backup_data(), "CCSGameRules::m_bLoadingRoundBackupData")
     }
 
+    /// Reads `loading_round_backup_data`, returning an error for an invalid object or incompatible schema.
     pub fn try_loading_round_backup_data(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LOADING_ROUND_BACKUP_DATA;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `loading_round_backup_data` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_loading_round_backup_data` to handle errors.
     #[track_caller]
     pub fn set_loading_round_backup_data(&self, value: bool) {
         crate::schema::expect_access(self.try_set_loading_round_backup_data(value), "CCSGameRules::m_bLoadingRoundBackupData");
     }
 
+    /// Writes `loading_round_backup_data` with network notification, returning access errors to the caller.
     pub fn try_set_loading_round_backup_data(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LOADING_ROUND_BACKUP_DATA;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_nMatchInfoShowType`.
+    /// Accesses engine field `CCSGameRules::m_nMatchInfoShowType` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_match_info_show_type` to handle errors.
     #[track_caller]
     pub fn match_info_show_type(&self) -> i32 {
         crate::schema::expect_access(self.try_match_info_show_type(), "CCSGameRules::m_nMatchInfoShowType")
     }
 
+    /// Reads `match_info_show_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_match_info_show_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MATCH_INFO_SHOW_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `match_info_show_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_match_info_show_type` to handle errors.
     #[track_caller]
     pub fn set_match_info_show_type(&self, value: i32) {
         crate::schema::expect_access(self.try_set_match_info_show_type(value), "CCSGameRules::m_nMatchInfoShowType");
     }
 
+    /// Writes `match_info_show_type` with network notification, returning access errors to the caller.
     pub fn try_set_match_info_show_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MATCH_INFO_SHOW_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_flMatchInfoDecidedTime`.
+    /// Accesses engine field `CCSGameRules::m_flMatchInfoDecidedTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_match_info_decided_time` to handle errors.
     #[track_caller]
     pub fn match_info_decided_time(&self) -> f32 {
         crate::schema::expect_access(self.try_match_info_decided_time(), "CCSGameRules::m_flMatchInfoDecidedTime")
     }
 
+    /// Reads `match_info_decided_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_match_info_decided_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MATCH_INFO_DECIDED_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `match_info_decided_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_match_info_decided_time` to handle errors.
     #[track_caller]
     pub fn set_match_info_decided_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_match_info_decided_time(value), "CCSGameRules::m_flMatchInfoDecidedTime");
     }
 
+    /// Writes `match_info_decided_time` with network notification, returning access errors to the caller.
     pub fn try_set_match_info_decided_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MATCH_INFO_DECIDED_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::mTeamDMLastWinningTeamNumber`.
+    /// Accesses engine field `CCSGameRules::mTeamDMLastWinningTeamNumber` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_m_team_dm_last_winning_team_number` to handle errors.
     #[track_caller]
     pub fn m_team_dm_last_winning_team_number(&self) -> i32 {
         crate::schema::expect_access(self.try_m_team_dm_last_winning_team_number(), "CCSGameRules::mTeamDMLastWinningTeamNumber")
     }
 
+    /// Reads `m_team_dm_last_winning_team_number`, returning an error for an invalid object or incompatible schema.
     pub fn try_m_team_dm_last_winning_team_number(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::M_TEAM_DM_LAST_WINNING_TEAM_NUMBER;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `m_team_dm_last_winning_team_number` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_m_team_dm_last_winning_team_number` to handle errors.
     #[track_caller]
     pub fn set_m_team_dm_last_winning_team_number(&self, value: i32) {
         crate::schema::expect_access(self.try_set_m_team_dm_last_winning_team_number(value), "CCSGameRules::mTeamDMLastWinningTeamNumber");
     }
 
+    /// Writes `m_team_dm_last_winning_team_number` with network notification, returning access errors to the caller.
     pub fn try_set_m_team_dm_last_winning_team_number(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::M_TEAM_DM_LAST_WINNING_TEAM_NUMBER;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::mTeamDMLastThinkTime`.
+    /// Accesses engine field `CCSGameRules::mTeamDMLastThinkTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_m_team_dm_last_think_time` to handle errors.
     #[track_caller]
     pub fn m_team_dm_last_think_time(&self) -> f32 {
         crate::schema::expect_access(self.try_m_team_dm_last_think_time(), "CCSGameRules::mTeamDMLastThinkTime")
     }
 
+    /// Reads `m_team_dm_last_think_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_m_team_dm_last_think_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::M_TEAM_DM_LAST_THINK_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `m_team_dm_last_think_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_m_team_dm_last_think_time` to handle errors.
     #[track_caller]
     pub fn set_m_team_dm_last_think_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_m_team_dm_last_think_time(value), "CCSGameRules::mTeamDMLastThinkTime");
     }
 
+    /// Writes `m_team_dm_last_think_time` with network notification, returning access errors to the caller.
     pub fn try_set_m_team_dm_last_think_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::M_TEAM_DM_LAST_THINK_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_flTeamDMLastAnnouncementTime`.
+    /// Accesses engine field `CCSGameRules::m_flTeamDMLastAnnouncementTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_team_dm_last_announcement_time` to handle errors.
     #[track_caller]
     pub fn team_dm_last_announcement_time(&self) -> f32 {
         crate::schema::expect_access(self.try_team_dm_last_announcement_time(), "CCSGameRules::m_flTeamDMLastAnnouncementTime")
     }
 
+    /// Reads `team_dm_last_announcement_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_team_dm_last_announcement_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TEAM_DM_LAST_ANNOUNCEMENT_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `team_dm_last_announcement_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_team_dm_last_announcement_time` to handle errors.
     #[track_caller]
     pub fn set_team_dm_last_announcement_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_team_dm_last_announcement_time(value), "CCSGameRules::m_flTeamDMLastAnnouncementTime");
     }
 
+    /// Writes `team_dm_last_announcement_time` with network notification, returning access errors to the caller.
     pub fn try_set_team_dm_last_announcement_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TEAM_DM_LAST_ANNOUNCEMENT_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_iAccountTerrorist`.
+    /// Accesses engine field `CCSGameRules::m_iAccountTerrorist` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_account_terrorist` to handle errors.
     #[track_caller]
     pub fn account_terrorist(&self) -> i32 {
         crate::schema::expect_access(self.try_account_terrorist(), "CCSGameRules::m_iAccountTerrorist")
     }
 
+    /// Reads `account_terrorist`, returning an error for an invalid object or incompatible schema.
     pub fn try_account_terrorist(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_ACCOUNT_TERRORIST;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `account_terrorist` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_account_terrorist` to handle errors.
     #[track_caller]
     pub fn set_account_terrorist(&self, value: i32) {
         crate::schema::expect_access(self.try_set_account_terrorist(value), "CCSGameRules::m_iAccountTerrorist");
     }
 
+    /// Writes `account_terrorist` with network notification, returning access errors to the caller.
     pub fn try_set_account_terrorist(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ACCOUNT_TERRORIST;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_iAccountCT`.
+    /// Accesses engine field `CCSGameRules::m_iAccountCT` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_account_ct` to handle errors.
     #[track_caller]
     pub fn account_ct(&self) -> i32 {
         crate::schema::expect_access(self.try_account_ct(), "CCSGameRules::m_iAccountCT")
     }
 
+    /// Reads `account_ct`, returning an error for an invalid object or incompatible schema.
     pub fn try_account_ct(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_ACCOUNT_CT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `account_ct` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_account_ct` to handle errors.
     #[track_caller]
     pub fn set_account_ct(&self, value: i32) {
         crate::schema::expect_access(self.try_set_account_ct(value), "CCSGameRules::m_iAccountCT");
     }
 
+    /// Writes `account_ct` with network notification, returning access errors to the caller.
     pub fn try_set_account_ct(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ACCOUNT_CT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_iSpawnPointCount_Terrorist`.
+    /// Accesses engine field `CCSGameRules::m_iSpawnPointCount_Terrorist` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spawn_point_count_terrorist` to handle errors.
     #[track_caller]
     pub fn spawn_point_count_terrorist(&self) -> i32 {
         crate::schema::expect_access(self.try_spawn_point_count_terrorist(), "CCSGameRules::m_iSpawnPointCount_Terrorist")
     }
 
+    /// Reads `spawn_point_count_terrorist`, returning an error for an invalid object or incompatible schema.
     pub fn try_spawn_point_count_terrorist(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_SPAWN_POINT_COUNT_TERRORIST;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `spawn_point_count_terrorist` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spawn_point_count_terrorist` to handle errors.
     #[track_caller]
     pub fn set_spawn_point_count_terrorist(&self, value: i32) {
         crate::schema::expect_access(self.try_set_spawn_point_count_terrorist(value), "CCSGameRules::m_iSpawnPointCount_Terrorist");
     }
 
+    /// Writes `spawn_point_count_terrorist` with network notification, returning access errors to the caller.
     pub fn try_set_spawn_point_count_terrorist(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_SPAWN_POINT_COUNT_TERRORIST;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_iSpawnPointCount_CT`.
+    /// Accesses engine field `CCSGameRules::m_iSpawnPointCount_CT` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spawn_point_count_ct` to handle errors.
     #[track_caller]
     pub fn spawn_point_count_ct(&self) -> i32 {
         crate::schema::expect_access(self.try_spawn_point_count_ct(), "CCSGameRules::m_iSpawnPointCount_CT")
     }
 
+    /// Reads `spawn_point_count_ct`, returning an error for an invalid object or incompatible schema.
     pub fn try_spawn_point_count_ct(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_SPAWN_POINT_COUNT_CT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `spawn_point_count_ct` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spawn_point_count_ct` to handle errors.
     #[track_caller]
     pub fn set_spawn_point_count_ct(&self, value: i32) {
         crate::schema::expect_access(self.try_set_spawn_point_count_ct(value), "CCSGameRules::m_iSpawnPointCount_CT");
     }
 
+    /// Writes `spawn_point_count_ct` with network notification, returning access errors to the caller.
     pub fn try_set_spawn_point_count_ct(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_SPAWN_POINT_COUNT_CT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_iMaxNumTerrorists`.
+    /// Accesses engine field `CCSGameRules::m_iMaxNumTerrorists` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_num_terrorists` to handle errors.
     #[track_caller]
     pub fn max_num_terrorists(&self) -> i32 {
         crate::schema::expect_access(self.try_max_num_terrorists(), "CCSGameRules::m_iMaxNumTerrorists")
     }
 
+    /// Reads `max_num_terrorists`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_num_terrorists(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_MAX_NUM_TERRORISTS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `max_num_terrorists` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_num_terrorists` to handle errors.
     #[track_caller]
     pub fn set_max_num_terrorists(&self, value: i32) {
         crate::schema::expect_access(self.try_set_max_num_terrorists(value), "CCSGameRules::m_iMaxNumTerrorists");
     }
 
+    /// Writes `max_num_terrorists` with network notification, returning access errors to the caller.
     pub fn try_set_max_num_terrorists(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_MAX_NUM_TERRORISTS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_iMaxNumCTs`.
+    /// Accesses engine field `CCSGameRules::m_iMaxNumCTs` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_num_c_ts` to handle errors.
     #[track_caller]
     pub fn max_num_c_ts(&self) -> i32 {
         crate::schema::expect_access(self.try_max_num_c_ts(), "CCSGameRules::m_iMaxNumCTs")
     }
 
+    /// Reads `max_num_c_ts`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_num_c_ts(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_MAX_NUM_C_TS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `max_num_c_ts` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_num_c_ts` to handle errors.
     #[track_caller]
     pub fn set_max_num_c_ts(&self, value: i32) {
         crate::schema::expect_access(self.try_set_max_num_c_ts(value), "CCSGameRules::m_iMaxNumCTs");
     }
 
+    /// Writes `max_num_c_ts` with network notification, returning access errors to the caller.
     pub fn try_set_max_num_c_ts(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_MAX_NUM_C_TS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_iLoserBonusMostRecentTeam`.
+    /// Accesses engine field `CCSGameRules::m_iLoserBonusMostRecentTeam` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_loser_bonus_most_recent_team` to handle errors.
     #[track_caller]
     pub fn loser_bonus_most_recent_team(&self) -> i32 {
         crate::schema::expect_access(self.try_loser_bonus_most_recent_team(), "CCSGameRules::m_iLoserBonusMostRecentTeam")
     }
 
+    /// Reads `loser_bonus_most_recent_team`, returning an error for an invalid object or incompatible schema.
     pub fn try_loser_bonus_most_recent_team(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_LOSER_BONUS_MOST_RECENT_TEAM;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `loser_bonus_most_recent_team` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_loser_bonus_most_recent_team` to handle errors.
     #[track_caller]
     pub fn set_loser_bonus_most_recent_team(&self, value: i32) {
         crate::schema::expect_access(self.try_set_loser_bonus_most_recent_team(value), "CCSGameRules::m_iLoserBonusMostRecentTeam");
     }
 
+    /// Writes `loser_bonus_most_recent_team` with network notification, returning access errors to the caller.
     pub fn try_set_loser_bonus_most_recent_team(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_LOSER_BONUS_MOST_RECENT_TEAM;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_tmNextPeriodicThink`.
+    /// Accesses engine field `CCSGameRules::m_tmNextPeriodicThink` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_tm_next_periodic_think` to handle errors.
     #[track_caller]
     pub fn tm_next_periodic_think(&self) -> f32 {
         crate::schema::expect_access(self.try_tm_next_periodic_think(), "CCSGameRules::m_tmNextPeriodicThink")
     }
 
+    /// Reads `tm_next_periodic_think`, returning an error for an invalid object or incompatible schema.
     pub fn try_tm_next_periodic_think(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::TM_NEXT_PERIODIC_THINK;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `tm_next_periodic_think` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_tm_next_periodic_think` to handle errors.
     #[track_caller]
     pub fn set_tm_next_periodic_think(&self, value: f32) {
         crate::schema::expect_access(self.try_set_tm_next_periodic_think(value), "CCSGameRules::m_tmNextPeriodicThink");
     }
 
+    /// Writes `tm_next_periodic_think` with network notification, returning access errors to the caller.
     pub fn try_set_tm_next_periodic_think(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::TM_NEXT_PERIODIC_THINK;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bVoiceWonMatchBragFired`.
+    /// Accesses engine field `CCSGameRules::m_bVoiceWonMatchBragFired` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_voice_won_match_brag_fired` to handle errors.
     #[track_caller]
     pub fn voice_won_match_brag_fired(&self) -> bool {
         crate::schema::expect_access(self.try_voice_won_match_brag_fired(), "CCSGameRules::m_bVoiceWonMatchBragFired")
     }
 
+    /// Reads `voice_won_match_brag_fired`, returning an error for an invalid object or incompatible schema.
     pub fn try_voice_won_match_brag_fired(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_VOICE_WON_MATCH_BRAG_FIRED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `voice_won_match_brag_fired` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_voice_won_match_brag_fired` to handle errors.
     #[track_caller]
     pub fn set_voice_won_match_brag_fired(&self, value: bool) {
         crate::schema::expect_access(self.try_set_voice_won_match_brag_fired(value), "CCSGameRules::m_bVoiceWonMatchBragFired");
     }
 
+    /// Writes `voice_won_match_brag_fired` with network notification, returning access errors to the caller.
     pub fn try_set_voice_won_match_brag_fired(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_VOICE_WON_MATCH_BRAG_FIRED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_fWarmupNextChatNoticeTime`.
+    /// Accesses engine field `CCSGameRules::m_fWarmupNextChatNoticeTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_warmup_next_chat_notice_time` to handle errors.
     #[track_caller]
     pub fn warmup_next_chat_notice_time(&self) -> f32 {
         crate::schema::expect_access(self.try_warmup_next_chat_notice_time(), "CCSGameRules::m_fWarmupNextChatNoticeTime")
     }
 
+    /// Reads `warmup_next_chat_notice_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_warmup_next_chat_notice_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_WARMUP_NEXT_CHAT_NOTICE_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `warmup_next_chat_notice_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_warmup_next_chat_notice_time` to handle errors.
     #[track_caller]
     pub fn set_warmup_next_chat_notice_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_warmup_next_chat_notice_time(value), "CCSGameRules::m_fWarmupNextChatNoticeTime");
     }
 
+    /// Writes `warmup_next_chat_notice_time` with network notification, returning access errors to the caller.
     pub fn try_set_warmup_next_chat_notice_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_WARMUP_NEXT_CHAT_NOTICE_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_iHostagesRescued`.
+    /// Accesses engine field `CCSGameRules::m_iHostagesRescued` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hostages_rescued` to handle errors.
     #[track_caller]
     pub fn hostages_rescued(&self) -> i32 {
         crate::schema::expect_access(self.try_hostages_rescued(), "CCSGameRules::m_iHostagesRescued")
     }
 
+    /// Reads `hostages_rescued`, returning an error for an invalid object or incompatible schema.
     pub fn try_hostages_rescued(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_HOSTAGES_RESCUED;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `hostages_rescued` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hostages_rescued` to handle errors.
     #[track_caller]
     pub fn set_hostages_rescued(&self, value: i32) {
         crate::schema::expect_access(self.try_set_hostages_rescued(value), "CCSGameRules::m_iHostagesRescued");
     }
 
+    /// Writes `hostages_rescued` with network notification, returning access errors to the caller.
     pub fn try_set_hostages_rescued(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_HOSTAGES_RESCUED;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_iHostagesTouched`.
+    /// Accesses engine field `CCSGameRules::m_iHostagesTouched` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hostages_touched` to handle errors.
     #[track_caller]
     pub fn hostages_touched(&self) -> i32 {
         crate::schema::expect_access(self.try_hostages_touched(), "CCSGameRules::m_iHostagesTouched")
     }
 
+    /// Reads `hostages_touched`, returning an error for an invalid object or incompatible schema.
     pub fn try_hostages_touched(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_HOSTAGES_TOUCHED;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `hostages_touched` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hostages_touched` to handle errors.
     #[track_caller]
     pub fn set_hostages_touched(&self, value: i32) {
         crate::schema::expect_access(self.try_set_hostages_touched(value), "CCSGameRules::m_iHostagesTouched");
     }
 
+    /// Writes `hostages_touched` with network notification, returning access errors to the caller.
     pub fn try_set_hostages_touched(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_HOSTAGES_TOUCHED;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_flNextHostageAnnouncement`.
+    /// Accesses engine field `CCSGameRules::m_flNextHostageAnnouncement` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_next_hostage_announcement` to handle errors.
     #[track_caller]
     pub fn next_hostage_announcement(&self) -> f32 {
         crate::schema::expect_access(self.try_next_hostage_announcement(), "CCSGameRules::m_flNextHostageAnnouncement")
     }
 
+    /// Reads `next_hostage_announcement`, returning an error for an invalid object or incompatible schema.
     pub fn try_next_hostage_announcement(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEXT_HOSTAGE_ANNOUNCEMENT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `next_hostage_announcement` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_next_hostage_announcement` to handle errors.
     #[track_caller]
     pub fn set_next_hostage_announcement(&self, value: f32) {
         crate::schema::expect_access(self.try_set_next_hostage_announcement(value), "CCSGameRules::m_flNextHostageAnnouncement");
     }
 
+    /// Writes `next_hostage_announcement` with network notification, returning access errors to the caller.
     pub fn try_set_next_hostage_announcement(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEXT_HOSTAGE_ANNOUNCEMENT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bNoTerroristsKilled`.
+    /// Accesses engine field `CCSGameRules::m_bNoTerroristsKilled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_no_terrorists_killed` to handle errors.
     #[track_caller]
     pub fn no_terrorists_killed(&self) -> bool {
         crate::schema::expect_access(self.try_no_terrorists_killed(), "CCSGameRules::m_bNoTerroristsKilled")
     }
 
+    /// Reads `no_terrorists_killed`, returning an error for an invalid object or incompatible schema.
     pub fn try_no_terrorists_killed(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NO_TERRORISTS_KILLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `no_terrorists_killed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_no_terrorists_killed` to handle errors.
     #[track_caller]
     pub fn set_no_terrorists_killed(&self, value: bool) {
         crate::schema::expect_access(self.try_set_no_terrorists_killed(value), "CCSGameRules::m_bNoTerroristsKilled");
     }
 
+    /// Writes `no_terrorists_killed` with network notification, returning access errors to the caller.
     pub fn try_set_no_terrorists_killed(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NO_TERRORISTS_KILLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bNoCTsKilled`.
+    /// Accesses engine field `CCSGameRules::m_bNoCTsKilled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_no_c_ts_killed` to handle errors.
     #[track_caller]
     pub fn no_c_ts_killed(&self) -> bool {
         crate::schema::expect_access(self.try_no_c_ts_killed(), "CCSGameRules::m_bNoCTsKilled")
     }
 
+    /// Reads `no_c_ts_killed`, returning an error for an invalid object or incompatible schema.
     pub fn try_no_c_ts_killed(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NO_C_TS_KILLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `no_c_ts_killed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_no_c_ts_killed` to handle errors.
     #[track_caller]
     pub fn set_no_c_ts_killed(&self, value: bool) {
         crate::schema::expect_access(self.try_set_no_c_ts_killed(value), "CCSGameRules::m_bNoCTsKilled");
     }
 
+    /// Writes `no_c_ts_killed` with network notification, returning access errors to the caller.
     pub fn try_set_no_c_ts_killed(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NO_C_TS_KILLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bNoEnemiesKilled`.
+    /// Accesses engine field `CCSGameRules::m_bNoEnemiesKilled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_no_enemies_killed` to handle errors.
     #[track_caller]
     pub fn no_enemies_killed(&self) -> bool {
         crate::schema::expect_access(self.try_no_enemies_killed(), "CCSGameRules::m_bNoEnemiesKilled")
     }
 
+    /// Reads `no_enemies_killed`, returning an error for an invalid object or incompatible schema.
     pub fn try_no_enemies_killed(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NO_ENEMIES_KILLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `no_enemies_killed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_no_enemies_killed` to handle errors.
     #[track_caller]
     pub fn set_no_enemies_killed(&self, value: bool) {
         crate::schema::expect_access(self.try_set_no_enemies_killed(value), "CCSGameRules::m_bNoEnemiesKilled");
     }
 
+    /// Writes `no_enemies_killed` with network notification, returning access errors to the caller.
     pub fn try_set_no_enemies_killed(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NO_ENEMIES_KILLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bCanDonateWeapons`.
+    /// Accesses engine field `CCSGameRules::m_bCanDonateWeapons` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_can_donate_weapons` to handle errors.
     #[track_caller]
     pub fn can_donate_weapons(&self) -> bool {
         crate::schema::expect_access(self.try_can_donate_weapons(), "CCSGameRules::m_bCanDonateWeapons")
     }
 
+    /// Reads `can_donate_weapons`, returning an error for an invalid object or incompatible schema.
     pub fn try_can_donate_weapons(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CAN_DONATE_WEAPONS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `can_donate_weapons` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_can_donate_weapons` to handle errors.
     #[track_caller]
     pub fn set_can_donate_weapons(&self, value: bool) {
         crate::schema::expect_access(self.try_set_can_donate_weapons(value), "CCSGameRules::m_bCanDonateWeapons");
     }
 
+    /// Writes `can_donate_weapons` with network notification, returning access errors to the caller.
     pub fn try_set_can_donate_weapons(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CAN_DONATE_WEAPONS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_firstKillTime`.
+    /// Accesses engine field `CCSGameRules::m_firstKillTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_first_kill_time` to handle errors.
     #[track_caller]
     pub fn first_kill_time(&self) -> f32 {
         crate::schema::expect_access(self.try_first_kill_time(), "CCSGameRules::m_firstKillTime")
     }
 
+    /// Reads `first_kill_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_first_kill_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FIRST_KILL_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `first_kill_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_first_kill_time` to handle errors.
     #[track_caller]
     pub fn set_first_kill_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_first_kill_time(value), "CCSGameRules::m_firstKillTime");
     }
 
+    /// Writes `first_kill_time` with network notification, returning access errors to the caller.
     pub fn try_set_first_kill_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FIRST_KILL_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_firstBloodTime`.
+    /// Accesses engine field `CCSGameRules::m_firstBloodTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_first_blood_time` to handle errors.
     #[track_caller]
     pub fn first_blood_time(&self) -> f32 {
         crate::schema::expect_access(self.try_first_blood_time(), "CCSGameRules::m_firstBloodTime")
     }
 
+    /// Reads `first_blood_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_first_blood_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FIRST_BLOOD_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `first_blood_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_first_blood_time` to handle errors.
     #[track_caller]
     pub fn set_first_blood_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_first_blood_time(value), "CCSGameRules::m_firstBloodTime");
     }
 
+    /// Writes `first_blood_time` with network notification, returning access errors to the caller.
     pub fn try_set_first_blood_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FIRST_BLOOD_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_hostageWasInjured`.
+    /// Accesses engine field `CCSGameRules::m_hostageWasInjured` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hostage_was_injured` to handle errors.
     #[track_caller]
     pub fn hostage_was_injured(&self) -> bool {
         crate::schema::expect_access(self.try_hostage_was_injured(), "CCSGameRules::m_hostageWasInjured")
     }
 
+    /// Reads `hostage_was_injured`, returning an error for an invalid object or incompatible schema.
     pub fn try_hostage_was_injured(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::HOSTAGE_WAS_INJURED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `hostage_was_injured` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hostage_was_injured` to handle errors.
     #[track_caller]
     pub fn set_hostage_was_injured(&self, value: bool) {
         crate::schema::expect_access(self.try_set_hostage_was_injured(value), "CCSGameRules::m_hostageWasInjured");
     }
 
+    /// Writes `hostage_was_injured` with network notification, returning access errors to the caller.
     pub fn try_set_hostage_was_injured(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::HOSTAGE_WAS_INJURED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_hostageWasKilled`.
+    /// Accesses engine field `CCSGameRules::m_hostageWasKilled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hostage_was_killed` to handle errors.
     #[track_caller]
     pub fn hostage_was_killed(&self) -> bool {
         crate::schema::expect_access(self.try_hostage_was_killed(), "CCSGameRules::m_hostageWasKilled")
     }
 
+    /// Reads `hostage_was_killed`, returning an error for an invalid object or incompatible schema.
     pub fn try_hostage_was_killed(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::HOSTAGE_WAS_KILLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `hostage_was_killed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hostage_was_killed` to handle errors.
     #[track_caller]
     pub fn set_hostage_was_killed(&self, value: bool) {
         crate::schema::expect_access(self.try_set_hostage_was_killed(value), "CCSGameRules::m_hostageWasKilled");
     }
 
+    /// Writes `hostage_was_killed` with network notification, returning access errors to the caller.
     pub fn try_set_hostage_was_killed(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::HOSTAGE_WAS_KILLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bVoteCalled`.
+    /// Accesses engine field `CCSGameRules::m_bVoteCalled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_vote_called` to handle errors.
     #[track_caller]
     pub fn vote_called(&self) -> bool {
         crate::schema::expect_access(self.try_vote_called(), "CCSGameRules::m_bVoteCalled")
     }
 
+    /// Reads `vote_called`, returning an error for an invalid object or incompatible schema.
     pub fn try_vote_called(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_VOTE_CALLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `vote_called` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_vote_called` to handle errors.
     #[track_caller]
     pub fn set_vote_called(&self, value: bool) {
         crate::schema::expect_access(self.try_set_vote_called(value), "CCSGameRules::m_bVoteCalled");
     }
 
+    /// Writes `vote_called` with network notification, returning access errors to the caller.
     pub fn try_set_vote_called(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_VOTE_CALLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bServerVoteOnReset`.
+    /// Accesses engine field `CCSGameRules::m_bServerVoteOnReset` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_server_vote_on_reset` to handle errors.
     #[track_caller]
     pub fn server_vote_on_reset(&self) -> bool {
         crate::schema::expect_access(self.try_server_vote_on_reset(), "CCSGameRules::m_bServerVoteOnReset")
     }
 
+    /// Reads `server_vote_on_reset`, returning an error for an invalid object or incompatible schema.
     pub fn try_server_vote_on_reset(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SERVER_VOTE_ON_RESET;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `server_vote_on_reset` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_server_vote_on_reset` to handle errors.
     #[track_caller]
     pub fn set_server_vote_on_reset(&self, value: bool) {
         crate::schema::expect_access(self.try_set_server_vote_on_reset(value), "CCSGameRules::m_bServerVoteOnReset");
     }
 
+    /// Writes `server_vote_on_reset` with network notification, returning access errors to the caller.
     pub fn try_set_server_vote_on_reset(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SERVER_VOTE_ON_RESET;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_flVoteCheckThrottle`.
+    /// Accesses engine field `CCSGameRules::m_flVoteCheckThrottle` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_vote_check_throttle` to handle errors.
     #[track_caller]
     pub fn vote_check_throttle(&self) -> f32 {
         crate::schema::expect_access(self.try_vote_check_throttle(), "CCSGameRules::m_flVoteCheckThrottle")
     }
 
+    /// Reads `vote_check_throttle`, returning an error for an invalid object or incompatible schema.
     pub fn try_vote_check_throttle(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_VOTE_CHECK_THROTTLE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `vote_check_throttle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_vote_check_throttle` to handle errors.
     #[track_caller]
     pub fn set_vote_check_throttle(&self, value: f32) {
         crate::schema::expect_access(self.try_set_vote_check_throttle(value), "CCSGameRules::m_flVoteCheckThrottle");
     }
 
+    /// Writes `vote_check_throttle` with network notification, returning access errors to the caller.
     pub fn try_set_vote_check_throttle(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_VOTE_CHECK_THROTTLE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bBuyTimeEnded`.
+    /// Accesses engine field `CCSGameRules::m_bBuyTimeEnded` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_buy_time_ended` to handle errors.
     #[track_caller]
     pub fn buy_time_ended(&self) -> bool {
         crate::schema::expect_access(self.try_buy_time_ended(), "CCSGameRules::m_bBuyTimeEnded")
     }
 
+    /// Reads `buy_time_ended`, returning an error for an invalid object or incompatible schema.
     pub fn try_buy_time_ended(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_BUY_TIME_ENDED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `buy_time_ended` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_buy_time_ended` to handle errors.
     #[track_caller]
     pub fn set_buy_time_ended(&self, value: bool) {
         crate::schema::expect_access(self.try_set_buy_time_ended(value), "CCSGameRules::m_bBuyTimeEnded");
     }
 
+    /// Writes `buy_time_ended` with network notification, returning access errors to the caller.
     pub fn try_set_buy_time_ended(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_BUY_TIME_ENDED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_nLastFreezeEndBeep`.
+    /// Accesses engine field `CCSGameRules::m_nLastFreezeEndBeep` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_freeze_end_beep` to handle errors.
     #[track_caller]
     pub fn last_freeze_end_beep(&self) -> i32 {
         crate::schema::expect_access(self.try_last_freeze_end_beep(), "CCSGameRules::m_nLastFreezeEndBeep")
     }
 
+    /// Reads `last_freeze_end_beep`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_freeze_end_beep(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_LAST_FREEZE_END_BEEP;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `last_freeze_end_beep` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_freeze_end_beep` to handle errors.
     #[track_caller]
     pub fn set_last_freeze_end_beep(&self, value: i32) {
         crate::schema::expect_access(self.try_set_last_freeze_end_beep(value), "CCSGameRules::m_nLastFreezeEndBeep");
     }
 
+    /// Writes `last_freeze_end_beep` with network notification, returning access errors to the caller.
     pub fn try_set_last_freeze_end_beep(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LAST_FREEZE_END_BEEP;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bTargetBombed`.
+    /// Accesses engine field `CCSGameRules::m_bTargetBombed` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_target_bombed` to handle errors.
     #[track_caller]
     pub fn target_bombed(&self) -> bool {
         crate::schema::expect_access(self.try_target_bombed(), "CCSGameRules::m_bTargetBombed")
     }
 
+    /// Reads `target_bombed`, returning an error for an invalid object or incompatible schema.
     pub fn try_target_bombed(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TARGET_BOMBED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `target_bombed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target_bombed` to handle errors.
     #[track_caller]
     pub fn set_target_bombed(&self, value: bool) {
         crate::schema::expect_access(self.try_set_target_bombed(value), "CCSGameRules::m_bTargetBombed");
     }
 
+    /// Writes `target_bombed` with network notification, returning access errors to the caller.
     pub fn try_set_target_bombed(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TARGET_BOMBED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bBombDefused`.
+    /// Accesses engine field `CCSGameRules::m_bBombDefused` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bomb_defused` to handle errors.
     #[track_caller]
     pub fn bomb_defused(&self) -> bool {
         crate::schema::expect_access(self.try_bomb_defused(), "CCSGameRules::m_bBombDefused")
     }
 
+    /// Reads `bomb_defused`, returning an error for an invalid object or incompatible schema.
     pub fn try_bomb_defused(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_BOMB_DEFUSED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `bomb_defused` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bomb_defused` to handle errors.
     #[track_caller]
     pub fn set_bomb_defused(&self, value: bool) {
         crate::schema::expect_access(self.try_set_bomb_defused(value), "CCSGameRules::m_bBombDefused");
     }
 
+    /// Writes `bomb_defused` with network notification, returning access errors to the caller.
     pub fn try_set_bomb_defused(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_BOMB_DEFUSED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bMapHasBombZone`.
+    /// Accesses engine field `CCSGameRules::m_bMapHasBombZone` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_map_has_bomb_zone` to handle errors.
     #[track_caller]
     pub fn map_has_bomb_zone(&self) -> bool {
         crate::schema::expect_access(self.try_map_has_bomb_zone(), "CCSGameRules::m_bMapHasBombZone")
     }
 
+    /// Reads `map_has_bomb_zone`, returning an error for an invalid object or incompatible schema.
     pub fn try_map_has_bomb_zone(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_MAP_HAS_BOMB_ZONE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `map_has_bomb_zone` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_map_has_bomb_zone` to handle errors.
     #[track_caller]
     pub fn set_map_has_bomb_zone(&self, value: bool) {
         crate::schema::expect_access(self.try_set_map_has_bomb_zone(value), "CCSGameRules::m_bMapHasBombZone");
     }
 
+    /// Writes `map_has_bomb_zone` with network notification, returning access errors to the caller.
     pub fn try_set_map_has_bomb_zone(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_MAP_HAS_BOMB_ZONE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_vecMainCTSpawnPos`.
+    /// Accesses engine field `CCSGameRules::m_vecMainCTSpawnPos` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_main_ct_spawn_pos` to handle errors.
     #[track_caller]
     pub fn main_ct_spawn_pos(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_main_ct_spawn_pos(), "CCSGameRules::m_vecMainCTSpawnPos")
     }
 
+    /// Reads `main_ct_spawn_pos`, returning an error for an invalid object or incompatible schema.
     pub fn try_main_ct_spawn_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_MAIN_CT_SPAWN_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `main_ct_spawn_pos` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_main_ct_spawn_pos` to handle errors.
     #[track_caller]
     pub fn set_main_ct_spawn_pos(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_main_ct_spawn_pos(value), "CCSGameRules::m_vecMainCTSpawnPos");
     }
 
+    /// Writes `main_ct_spawn_pos` with network notification, returning access errors to the caller.
     pub fn try_set_main_ct_spawn_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_MAIN_CT_SPAWN_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_CTSpawnPointsMasterList`.
+    /// Accesses engine field `CCSGameRules::m_CTSpawnPointsMasterList` (`CUtlVector< CHandle< SpawnPoint > >`).
     pub fn ct_spawn_points_master_list(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::SpawnPoint>> {
         let field = &fields::CT_SPAWN_POINTS_MASTER_LIST;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::SpawnPoint>>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_TerroristSpawnPointsMasterList`.
+    /// Accesses engine field `CCSGameRules::m_TerroristSpawnPointsMasterList` (`CUtlVector< CHandle< SpawnPoint > >`).
     pub fn terrorist_spawn_points_master_list(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::SpawnPoint>> {
         let field = &fields::TERRORIST_SPAWN_POINTS_MASTER_LIST;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::SpawnPoint>>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_bRespawningAllRespawnablePlayers`.
+    /// Accesses engine field `CCSGameRules::m_bRespawningAllRespawnablePlayers` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_respawning_all_respawnable_players` to handle errors.
     #[track_caller]
     pub fn respawning_all_respawnable_players(&self) -> bool {
         crate::schema::expect_access(self.try_respawning_all_respawnable_players(), "CCSGameRules::m_bRespawningAllRespawnablePlayers")
     }
 
+    /// Reads `respawning_all_respawnable_players`, returning an error for an invalid object or incompatible schema.
     pub fn try_respawning_all_respawnable_players(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RESPAWNING_ALL_RESPAWNABLE_PLAYERS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `respawning_all_respawnable_players` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_respawning_all_respawnable_players` to handle errors.
     #[track_caller]
     pub fn set_respawning_all_respawnable_players(&self, value: bool) {
         crate::schema::expect_access(self.try_set_respawning_all_respawnable_players(value), "CCSGameRules::m_bRespawningAllRespawnablePlayers");
     }
 
+    /// Writes `respawning_all_respawnable_players` with network notification, returning access errors to the caller.
     pub fn try_set_respawning_all_respawnable_players(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RESPAWNING_ALL_RESPAWNABLE_PLAYERS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_iNextCTSpawnPoint`.
+    /// Accesses engine field `CCSGameRules::m_iNextCTSpawnPoint` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_next_ct_spawn_point` to handle errors.
     #[track_caller]
     pub fn next_ct_spawn_point(&self) -> i32 {
         crate::schema::expect_access(self.try_next_ct_spawn_point(), "CCSGameRules::m_iNextCTSpawnPoint")
     }
 
+    /// Reads `next_ct_spawn_point`, returning an error for an invalid object or incompatible schema.
     pub fn try_next_ct_spawn_point(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_NEXT_CT_SPAWN_POINT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `next_ct_spawn_point` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_next_ct_spawn_point` to handle errors.
     #[track_caller]
     pub fn set_next_ct_spawn_point(&self, value: i32) {
         crate::schema::expect_access(self.try_set_next_ct_spawn_point(value), "CCSGameRules::m_iNextCTSpawnPoint");
     }
 
+    /// Writes `next_ct_spawn_point` with network notification, returning access errors to the caller.
     pub fn try_set_next_ct_spawn_point(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_NEXT_CT_SPAWN_POINT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_flCTSpawnPointUsedTime`.
+    /// Accesses engine field `CCSGameRules::m_flCTSpawnPointUsedTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ct_spawn_point_used_time` to handle errors.
     #[track_caller]
     pub fn ct_spawn_point_used_time(&self) -> f32 {
         crate::schema::expect_access(self.try_ct_spawn_point_used_time(), "CCSGameRules::m_flCTSpawnPointUsedTime")
     }
 
+    /// Reads `ct_spawn_point_used_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_ct_spawn_point_used_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CT_SPAWN_POINT_USED_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `ct_spawn_point_used_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ct_spawn_point_used_time` to handle errors.
     #[track_caller]
     pub fn set_ct_spawn_point_used_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_ct_spawn_point_used_time(value), "CCSGameRules::m_flCTSpawnPointUsedTime");
     }
 
+    /// Writes `ct_spawn_point_used_time` with network notification, returning access errors to the caller.
     pub fn try_set_ct_spawn_point_used_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CT_SPAWN_POINT_USED_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_iNextTerroristSpawnPoint`.
+    /// Accesses engine field `CCSGameRules::m_iNextTerroristSpawnPoint` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_next_terrorist_spawn_point` to handle errors.
     #[track_caller]
     pub fn next_terrorist_spawn_point(&self) -> i32 {
         crate::schema::expect_access(self.try_next_terrorist_spawn_point(), "CCSGameRules::m_iNextTerroristSpawnPoint")
     }
 
+    /// Reads `next_terrorist_spawn_point`, returning an error for an invalid object or incompatible schema.
     pub fn try_next_terrorist_spawn_point(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_NEXT_TERRORIST_SPAWN_POINT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `next_terrorist_spawn_point` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_next_terrorist_spawn_point` to handle errors.
     #[track_caller]
     pub fn set_next_terrorist_spawn_point(&self, value: i32) {
         crate::schema::expect_access(self.try_set_next_terrorist_spawn_point(value), "CCSGameRules::m_iNextTerroristSpawnPoint");
     }
 
+    /// Writes `next_terrorist_spawn_point` with network notification, returning access errors to the caller.
     pub fn try_set_next_terrorist_spawn_point(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_NEXT_TERRORIST_SPAWN_POINT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_flTerroristSpawnPointUsedTime`.
+    /// Accesses engine field `CCSGameRules::m_flTerroristSpawnPointUsedTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_terrorist_spawn_point_used_time` to handle errors.
     #[track_caller]
     pub fn terrorist_spawn_point_used_time(&self) -> f32 {
         crate::schema::expect_access(self.try_terrorist_spawn_point_used_time(), "CCSGameRules::m_flTerroristSpawnPointUsedTime")
     }
 
+    /// Reads `terrorist_spawn_point_used_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_terrorist_spawn_point_used_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TERRORIST_SPAWN_POINT_USED_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `terrorist_spawn_point_used_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_terrorist_spawn_point_used_time` to handle errors.
     #[track_caller]
     pub fn set_terrorist_spawn_point_used_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_terrorist_spawn_point_used_time(value), "CCSGameRules::m_flTerroristSpawnPointUsedTime");
     }
 
+    /// Writes `terrorist_spawn_point_used_time` with network notification, returning access errors to the caller.
     pub fn try_set_terrorist_spawn_point_used_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TERRORIST_SPAWN_POINT_USED_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_CTSpawnPoints`.
+    /// Accesses engine field `CCSGameRules::m_CTSpawnPoints` (`CUtlVector< CHandle< SpawnPoint > >`).
     pub fn ct_spawn_points(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::SpawnPoint>> {
         let field = &fields::CT_SPAWN_POINTS;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::SpawnPoint>>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_TerroristSpawnPoints`.
+    /// Accesses engine field `CCSGameRules::m_TerroristSpawnPoints` (`CUtlVector< CHandle< SpawnPoint > >`).
     pub fn terrorist_spawn_points(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::SpawnPoint>> {
         let field = &fields::TERRORIST_SPAWN_POINTS;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::SpawnPoint>>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_bIsUnreservedGameServer`.
+    /// Accesses engine field `CCSGameRules::m_bIsUnreservedGameServer` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_unreserved_game_server` to handle errors.
     #[track_caller]
     pub fn is_unreserved_game_server(&self) -> bool {
         crate::schema::expect_access(self.try_is_unreserved_game_server(), "CCSGameRules::m_bIsUnreservedGameServer")
     }
 
+    /// Reads `is_unreserved_game_server`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_unreserved_game_server(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_UNRESERVED_GAME_SERVER;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_unreserved_game_server` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_unreserved_game_server` to handle errors.
     #[track_caller]
     pub fn set_is_unreserved_game_server(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_unreserved_game_server(value), "CCSGameRules::m_bIsUnreservedGameServer");
     }
 
+    /// Writes `is_unreserved_game_server` with network notification, returning access errors to the caller.
     pub fn try_set_is_unreserved_game_server(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_UNRESERVED_GAME_SERVER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_fAutobalanceDisplayTime`.
+    /// Accesses engine field `CCSGameRules::m_fAutobalanceDisplayTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_autobalance_display_time` to handle errors.
     #[track_caller]
     pub fn autobalance_display_time(&self) -> f32 {
         crate::schema::expect_access(self.try_autobalance_display_time(), "CCSGameRules::m_fAutobalanceDisplayTime")
     }
 
+    /// Reads `autobalance_display_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_autobalance_display_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_AUTOBALANCE_DISPLAY_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `autobalance_display_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_autobalance_display_time` to handle errors.
     #[track_caller]
     pub fn set_autobalance_display_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_autobalance_display_time(value), "CCSGameRules::m_fAutobalanceDisplayTime");
     }
 
+    /// Writes `autobalance_display_time` with network notification, returning access errors to the caller.
     pub fn try_set_autobalance_display_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_AUTOBALANCE_DISPLAY_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bAllowWeaponSwitch`.
+    /// Accesses engine field `CCSGameRules::m_bAllowWeaponSwitch` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_allow_weapon_switch` to handle errors.
     #[track_caller]
     pub fn allow_weapon_switch(&self) -> bool {
         crate::schema::expect_access(self.try_allow_weapon_switch(), "CCSGameRules::m_bAllowWeaponSwitch")
     }
 
+    /// Reads `allow_weapon_switch`, returning an error for an invalid object or incompatible schema.
     pub fn try_allow_weapon_switch(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALLOW_WEAPON_SWITCH;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `allow_weapon_switch` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_allow_weapon_switch` to handle errors.
     #[track_caller]
     pub fn set_allow_weapon_switch(&self, value: bool) {
         crate::schema::expect_access(self.try_set_allow_weapon_switch(value), "CCSGameRules::m_bAllowWeaponSwitch");
     }
 
+    /// Writes `allow_weapon_switch` with network notification, returning access errors to the caller.
     pub fn try_set_allow_weapon_switch(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALLOW_WEAPON_SWITCH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bRoundTimeWarningTriggered`.
+    /// Accesses engine field `CCSGameRules::m_bRoundTimeWarningTriggered` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_round_time_warning_triggered` to handle errors.
     #[track_caller]
     pub fn round_time_warning_triggered(&self) -> bool {
         crate::schema::expect_access(self.try_round_time_warning_triggered(), "CCSGameRules::m_bRoundTimeWarningTriggered")
     }
 
+    /// Reads `round_time_warning_triggered`, returning an error for an invalid object or incompatible schema.
     pub fn try_round_time_warning_triggered(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ROUND_TIME_WARNING_TRIGGERED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `round_time_warning_triggered` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_round_time_warning_triggered` to handle errors.
     #[track_caller]
     pub fn set_round_time_warning_triggered(&self, value: bool) {
         crate::schema::expect_access(self.try_set_round_time_warning_triggered(value), "CCSGameRules::m_bRoundTimeWarningTriggered");
     }
 
+    /// Writes `round_time_warning_triggered` with network notification, returning access errors to the caller.
     pub fn try_set_round_time_warning_triggered(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ROUND_TIME_WARNING_TRIGGERED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_phaseChangeAnnouncementTime`.
+    /// Accesses engine field `CCSGameRules::m_phaseChangeAnnouncementTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_phase_change_announcement_time` to handle errors.
     #[track_caller]
     pub fn phase_change_announcement_time(&self) -> f32 {
         crate::schema::expect_access(self.try_phase_change_announcement_time(), "CCSGameRules::m_phaseChangeAnnouncementTime")
     }
 
+    /// Reads `phase_change_announcement_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_phase_change_announcement_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::PHASE_CHANGE_ANNOUNCEMENT_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `phase_change_announcement_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_phase_change_announcement_time` to handle errors.
     #[track_caller]
     pub fn set_phase_change_announcement_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_phase_change_announcement_time(value), "CCSGameRules::m_phaseChangeAnnouncementTime");
     }
 
+    /// Writes `phase_change_announcement_time` with network notification, returning access errors to the caller.
     pub fn try_set_phase_change_announcement_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::PHASE_CHANGE_ANNOUNCEMENT_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_fNextUpdateTeamClanNamesTime`.
+    /// Accesses engine field `CCSGameRules::m_fNextUpdateTeamClanNamesTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_next_update_team_clan_names_time` to handle errors.
     #[track_caller]
     pub fn next_update_team_clan_names_time(&self) -> f32 {
         crate::schema::expect_access(self.try_next_update_team_clan_names_time(), "CCSGameRules::m_fNextUpdateTeamClanNamesTime")
     }
 
+    /// Reads `next_update_team_clan_names_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_next_update_team_clan_names_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_NEXT_UPDATE_TEAM_CLAN_NAMES_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `next_update_team_clan_names_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_next_update_team_clan_names_time` to handle errors.
     #[track_caller]
     pub fn set_next_update_team_clan_names_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_next_update_team_clan_names_time(value), "CCSGameRules::m_fNextUpdateTeamClanNamesTime");
     }
 
+    /// Writes `next_update_team_clan_names_time` with network notification, returning access errors to the caller.
     pub fn try_set_next_update_team_clan_names_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_NEXT_UPDATE_TEAM_CLAN_NAMES_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_flLastThinkTime`.
+    /// Accesses engine field `CCSGameRules::m_flLastThinkTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_think_time` to handle errors.
     #[track_caller]
     pub fn last_think_time(&self) -> f32 {
         crate::schema::expect_access(self.try_last_think_time(), "CCSGameRules::m_flLastThinkTime")
     }
 
+    /// Reads `last_think_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_think_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_THINK_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_think_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_think_time` to handle errors.
     #[track_caller]
     pub fn set_last_think_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_think_time(value), "CCSGameRules::m_flLastThinkTime");
     }
 
+    /// Writes `last_think_time` with network notification, returning access errors to the caller.
     pub fn try_set_last_think_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_THINK_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_fAccumulatedRoundOffDamage`.
+    /// Accesses engine field `CCSGameRules::m_fAccumulatedRoundOffDamage` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_accumulated_round_off_damage` to handle errors.
     #[track_caller]
     pub fn accumulated_round_off_damage(&self) -> f32 {
         crate::schema::expect_access(self.try_accumulated_round_off_damage(), "CCSGameRules::m_fAccumulatedRoundOffDamage")
     }
 
+    /// Reads `accumulated_round_off_damage`, returning an error for an invalid object or incompatible schema.
     pub fn try_accumulated_round_off_damage(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_ACCUMULATED_ROUND_OFF_DAMAGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `accumulated_round_off_damage` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_accumulated_round_off_damage` to handle errors.
     #[track_caller]
     pub fn set_accumulated_round_off_damage(&self, value: f32) {
         crate::schema::expect_access(self.try_set_accumulated_round_off_damage(value), "CCSGameRules::m_fAccumulatedRoundOffDamage");
     }
 
+    /// Writes `accumulated_round_off_damage` with network notification, returning access errors to the caller.
     pub fn try_set_accumulated_round_off_damage(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_ACCUMULATED_ROUND_OFF_DAMAGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_nShorthandedBonusLastEvalRound`.
+    /// Accesses engine field `CCSGameRules::m_nShorthandedBonusLastEvalRound` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_shorthanded_bonus_last_eval_round` to handle errors.
     #[track_caller]
     pub fn shorthanded_bonus_last_eval_round(&self) -> i32 {
         crate::schema::expect_access(self.try_shorthanded_bonus_last_eval_round(), "CCSGameRules::m_nShorthandedBonusLastEvalRound")
     }
 
+    /// Reads `shorthanded_bonus_last_eval_round`, returning an error for an invalid object or incompatible schema.
     pub fn try_shorthanded_bonus_last_eval_round(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SHORTHANDED_BONUS_LAST_EVAL_ROUND;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `shorthanded_bonus_last_eval_round` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_shorthanded_bonus_last_eval_round` to handle errors.
     #[track_caller]
     pub fn set_shorthanded_bonus_last_eval_round(&self, value: i32) {
         crate::schema::expect_access(self.try_set_shorthanded_bonus_last_eval_round(value), "CCSGameRules::m_nShorthandedBonusLastEvalRound");
     }
 
+    /// Writes `shorthanded_bonus_last_eval_round` with network notification, returning access errors to the caller.
     pub fn try_set_shorthanded_bonus_last_eval_round(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SHORTHANDED_BONUS_LAST_EVAL_ROUND;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_nMatchAbortedEarlyReason`.
+    /// Accesses engine field `CCSGameRules::m_nMatchAbortedEarlyReason` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_match_aborted_early_reason` to handle errors.
     #[track_caller]
     pub fn match_aborted_early_reason(&self) -> i32 {
         crate::schema::expect_access(self.try_match_aborted_early_reason(), "CCSGameRules::m_nMatchAbortedEarlyReason")
     }
 
+    /// Reads `match_aborted_early_reason`, returning an error for an invalid object or incompatible schema.
     pub fn try_match_aborted_early_reason(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MATCH_ABORTED_EARLY_REASON;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `match_aborted_early_reason` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_match_aborted_early_reason` to handle errors.
     #[track_caller]
     pub fn set_match_aborted_early_reason(&self, value: i32) {
         crate::schema::expect_access(self.try_set_match_aborted_early_reason(value), "CCSGameRules::m_nMatchAbortedEarlyReason");
     }
 
+    /// Writes `match_aborted_early_reason` with network notification, returning access errors to the caller.
     pub fn try_set_match_aborted_early_reason(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MATCH_ABORTED_EARLY_REASON;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bHasTriggeredRoundStartMusic`.
+    /// Accesses engine field `CCSGameRules::m_bHasTriggeredRoundStartMusic` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_has_triggered_round_start_music` to handle errors.
     #[track_caller]
     pub fn has_triggered_round_start_music(&self) -> bool {
         crate::schema::expect_access(self.try_has_triggered_round_start_music(), "CCSGameRules::m_bHasTriggeredRoundStartMusic")
     }
 
+    /// Reads `has_triggered_round_start_music`, returning an error for an invalid object or incompatible schema.
     pub fn try_has_triggered_round_start_music(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_TRIGGERED_ROUND_START_MUSIC;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `has_triggered_round_start_music` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_has_triggered_round_start_music` to handle errors.
     #[track_caller]
     pub fn set_has_triggered_round_start_music(&self, value: bool) {
         crate::schema::expect_access(self.try_set_has_triggered_round_start_music(value), "CCSGameRules::m_bHasTriggeredRoundStartMusic");
     }
 
+    /// Writes `has_triggered_round_start_music` with network notification, returning access errors to the caller.
     pub fn try_set_has_triggered_round_start_music(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_TRIGGERED_ROUND_START_MUSIC;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bSwitchingTeamsAtRoundReset`.
+    /// Accesses engine field `CCSGameRules::m_bSwitchingTeamsAtRoundReset` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_switching_teams_at_round_reset` to handle errors.
     #[track_caller]
     pub fn switching_teams_at_round_reset(&self) -> bool {
         crate::schema::expect_access(self.try_switching_teams_at_round_reset(), "CCSGameRules::m_bSwitchingTeamsAtRoundReset")
     }
 
+    /// Reads `switching_teams_at_round_reset`, returning an error for an invalid object or incompatible schema.
     pub fn try_switching_teams_at_round_reset(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SWITCHING_TEAMS_AT_ROUND_RESET;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `switching_teams_at_round_reset` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_switching_teams_at_round_reset` to handle errors.
     #[track_caller]
     pub fn set_switching_teams_at_round_reset(&self, value: bool) {
         crate::schema::expect_access(self.try_set_switching_teams_at_round_reset(value), "CCSGameRules::m_bSwitchingTeamsAtRoundReset");
     }
 
+    /// Writes `switching_teams_at_round_reset` with network notification, returning access errors to the caller.
     pub fn try_set_switching_teams_at_round_reset(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SWITCHING_TEAMS_AT_ROUND_RESET;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_pGameModeRules`.
+    /// Accesses engine field `CCSGameRules::m_pGameModeRules` (`CCSGameModeRules*`).
     pub fn game_mode_rules(&self) -> super::CCSGameModeRules {
         let field = &fields::P_GAME_MODE_RULES;
         super::CCSGameModeRules::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_hPlayerResource`.
+    /// Accesses engine field `CCSGameRules::m_hPlayerResource` (`CHandle< CBaseEntity >`).
     pub fn player_resource(&self) -> super::CBaseEntity {
         let field = &fields::H_PLAYER_RESOURCE;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `player_resource` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_player_resource` to handle errors.
     #[track_caller]
     pub fn set_player_resource(&self, value: i32) {
         crate::schema::expect_access(self.try_set_player_resource(value), "CCSGameRules::m_hPlayerResource");
     }
 
+    /// Writes `player_resource` with network notification, returning access errors to the caller.
     pub fn try_set_player_resource(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PLAYER_RESOURCE;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_RetakeRules`.
+    /// Accesses engine field `CCSGameRules::m_RetakeRules` (`CRetakeGameRules`).
     pub fn retake_rules(&self) -> super::CRetakeGameRules {
         let field = &fields::RETAKE_RULES;
         super::CRetakeGameRules::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_arrTeamUniqueKillWeaponsMatch`.
+    /// Accesses engine field `CCSGameRules::m_arrTeamUniqueKillWeaponsMatch` (`CUtlVector< int32 >[4]`).
     pub fn team_unique_kill_weapons_match(&self) -> crate::schema::SchemaArray<crate::schema::SchemaVector<i32>> {
         let field = &fields::ARR_TEAM_UNIQUE_KILL_WEAPONS_MATCH;
         <crate::schema::SchemaArray<crate::schema::SchemaVector<i32>>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_bTeamLastKillUsedUniqueWeaponMatch`.
+    /// Accesses engine field `CCSGameRules::m_bTeamLastKillUsedUniqueWeaponMatch` (`bool[4]`).
     pub fn team_last_kill_used_unique_weapon_match(&self) -> crate::schema::SchemaArray<bool> {
         let field = &fields::B_TEAM_LAST_KILL_USED_UNIQUE_WEAPON_MATCH;
         <crate::schema::SchemaArray<bool>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_nMatchEndCount`.
+    /// Accesses engine field `CCSGameRules::m_nMatchEndCount` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_match_end_count` to handle errors.
     #[track_caller]
     pub fn match_end_count(&self) -> u8 {
         crate::schema::expect_access(self.try_match_end_count(), "CCSGameRules::m_nMatchEndCount")
     }
 
+    /// Reads `match_end_count`, returning an error for an invalid object or incompatible schema.
     pub fn try_match_end_count(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_MATCH_END_COUNT;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `match_end_count` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_match_end_count` to handle errors.
     #[track_caller]
     pub fn set_match_end_count(&self, value: u8) {
         crate::schema::expect_access(self.try_set_match_end_count(value), "CCSGameRules::m_nMatchEndCount");
     }
 
+    /// Writes `match_end_count` with network notification, returning access errors to the caller.
     pub fn try_set_match_end_count(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_MATCH_END_COUNT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_nTTeamIntroVariant`.
+    /// Accesses engine field `CCSGameRules::m_nTTeamIntroVariant` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_t_team_intro_variant` to handle errors.
     #[track_caller]
     pub fn t_team_intro_variant(&self) -> i32 {
         crate::schema::expect_access(self.try_t_team_intro_variant(), "CCSGameRules::m_nTTeamIntroVariant")
     }
 
+    /// Reads `t_team_intro_variant`, returning an error for an invalid object or incompatible schema.
     pub fn try_t_team_intro_variant(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_T_TEAM_INTRO_VARIANT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `t_team_intro_variant` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_t_team_intro_variant` to handle errors.
     #[track_caller]
     pub fn set_t_team_intro_variant(&self, value: i32) {
         crate::schema::expect_access(self.try_set_t_team_intro_variant(value), "CCSGameRules::m_nTTeamIntroVariant");
     }
 
+    /// Writes `t_team_intro_variant` with network notification, returning access errors to the caller.
     pub fn try_set_t_team_intro_variant(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_T_TEAM_INTRO_VARIANT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_nCTTeamIntroVariant`.
+    /// Accesses engine field `CCSGameRules::m_nCTTeamIntroVariant` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ct_team_intro_variant` to handle errors.
     #[track_caller]
     pub fn ct_team_intro_variant(&self) -> i32 {
         crate::schema::expect_access(self.try_ct_team_intro_variant(), "CCSGameRules::m_nCTTeamIntroVariant")
     }
 
+    /// Reads `ct_team_intro_variant`, returning an error for an invalid object or incompatible schema.
     pub fn try_ct_team_intro_variant(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_CT_TEAM_INTRO_VARIANT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `ct_team_intro_variant` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ct_team_intro_variant` to handle errors.
     #[track_caller]
     pub fn set_ct_team_intro_variant(&self, value: i32) {
         crate::schema::expect_access(self.try_set_ct_team_intro_variant(value), "CCSGameRules::m_nCTTeamIntroVariant");
     }
 
+    /// Writes `ct_team_intro_variant` with network notification, returning access errors to the caller.
     pub fn try_set_ct_team_intro_variant(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_CT_TEAM_INTRO_VARIANT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bTeamIntroPeriod`.
+    /// Accesses engine field `CCSGameRules::m_bTeamIntroPeriod` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_team_intro_period` to handle errors.
     #[track_caller]
     pub fn team_intro_period(&self) -> bool {
         crate::schema::expect_access(self.try_team_intro_period(), "CCSGameRules::m_bTeamIntroPeriod")
     }
 
+    /// Reads `team_intro_period`, returning an error for an invalid object or incompatible schema.
     pub fn try_team_intro_period(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TEAM_INTRO_PERIOD;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `team_intro_period` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_team_intro_period` to handle errors.
     #[track_caller]
     pub fn set_team_intro_period(&self, value: bool) {
         crate::schema::expect_access(self.try_set_team_intro_period(value), "CCSGameRules::m_bTeamIntroPeriod");
     }
 
+    /// Writes `team_intro_period` with network notification, returning access errors to the caller.
     pub fn try_set_team_intro_period(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TEAM_INTRO_PERIOD;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_fTeamIntroPeriodEnd`.
+    /// Accesses engine field `CCSGameRules::m_fTeamIntroPeriodEnd` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_team_intro_period_end` to handle errors.
     #[track_caller]
     pub fn team_intro_period_end(&self) -> f32 {
         crate::schema::expect_access(self.try_team_intro_period_end(), "CCSGameRules::m_fTeamIntroPeriodEnd")
     }
 
+    /// Reads `team_intro_period_end`, returning an error for an invalid object or incompatible schema.
     pub fn try_team_intro_period_end(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_TEAM_INTRO_PERIOD_END;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `team_intro_period_end` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_team_intro_period_end` to handle errors.
     #[track_caller]
     pub fn set_team_intro_period_end(&self, value: f32) {
         crate::schema::expect_access(self.try_set_team_intro_period_end(value), "CCSGameRules::m_fTeamIntroPeriodEnd");
     }
 
+    /// Writes `team_intro_period_end` with network notification, returning access errors to the caller.
     pub fn try_set_team_intro_period_end(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_TEAM_INTRO_PERIOD_END;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bPlayedTeamIntroVO`.
+    /// Accesses engine field `CCSGameRules::m_bPlayedTeamIntroVO` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_played_team_intro_vo` to handle errors.
     #[track_caller]
     pub fn played_team_intro_vo(&self) -> bool {
         crate::schema::expect_access(self.try_played_team_intro_vo(), "CCSGameRules::m_bPlayedTeamIntroVO")
     }
 
+    /// Reads `played_team_intro_vo`, returning an error for an invalid object or incompatible schema.
     pub fn try_played_team_intro_vo(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PLAYED_TEAM_INTRO_VO;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `played_team_intro_vo` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_played_team_intro_vo` to handle errors.
     #[track_caller]
     pub fn set_played_team_intro_vo(&self, value: bool) {
         crate::schema::expect_access(self.try_set_played_team_intro_vo(value), "CCSGameRules::m_bPlayedTeamIntroVO");
     }
 
+    /// Writes `played_team_intro_vo` with network notification, returning access errors to the caller.
     pub fn try_set_played_team_intro_vo(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PLAYED_TEAM_INTRO_VO;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_iRoundEndWinnerTeam`.
+    /// Accesses engine field `CCSGameRules::m_iRoundEndWinnerTeam` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_round_end_winner_team` to handle errors.
     #[track_caller]
     pub fn round_end_winner_team(&self) -> i32 {
         crate::schema::expect_access(self.try_round_end_winner_team(), "CCSGameRules::m_iRoundEndWinnerTeam")
     }
 
+    /// Reads `round_end_winner_team`, returning an error for an invalid object or incompatible schema.
     pub fn try_round_end_winner_team(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_ROUND_END_WINNER_TEAM;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `round_end_winner_team` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_round_end_winner_team` to handle errors.
     #[track_caller]
     pub fn set_round_end_winner_team(&self, value: i32) {
         crate::schema::expect_access(self.try_set_round_end_winner_team(value), "CCSGameRules::m_iRoundEndWinnerTeam");
     }
 
+    /// Writes `round_end_winner_team` with network notification, returning access errors to the caller.
     pub fn try_set_round_end_winner_team(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ROUND_END_WINNER_TEAM;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_eRoundEndReason`.
+    /// Accesses engine field `CCSGameRules::m_eRoundEndReason` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_round_end_reason` to handle errors.
     #[track_caller]
     pub fn round_end_reason(&self) -> i32 {
         crate::schema::expect_access(self.try_round_end_reason(), "CCSGameRules::m_eRoundEndReason")
     }
 
+    /// Reads `round_end_reason`, returning an error for an invalid object or incompatible schema.
     pub fn try_round_end_reason(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::E_ROUND_END_REASON;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `round_end_reason` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_round_end_reason` to handle errors.
     #[track_caller]
     pub fn set_round_end_reason(&self, value: i32) {
         crate::schema::expect_access(self.try_set_round_end_reason(value), "CCSGameRules::m_eRoundEndReason");
     }
 
+    /// Writes `round_end_reason` with network notification, returning access errors to the caller.
     pub fn try_set_round_end_reason(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::E_ROUND_END_REASON;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bRoundEndShowTimerDefend`.
+    /// Accesses engine field `CCSGameRules::m_bRoundEndShowTimerDefend` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_round_end_show_timer_defend` to handle errors.
     #[track_caller]
     pub fn round_end_show_timer_defend(&self) -> bool {
         crate::schema::expect_access(self.try_round_end_show_timer_defend(), "CCSGameRules::m_bRoundEndShowTimerDefend")
     }
 
+    /// Reads `round_end_show_timer_defend`, returning an error for an invalid object or incompatible schema.
     pub fn try_round_end_show_timer_defend(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ROUND_END_SHOW_TIMER_DEFEND;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `round_end_show_timer_defend` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_round_end_show_timer_defend` to handle errors.
     #[track_caller]
     pub fn set_round_end_show_timer_defend(&self, value: bool) {
         crate::schema::expect_access(self.try_set_round_end_show_timer_defend(value), "CCSGameRules::m_bRoundEndShowTimerDefend");
     }
 
+    /// Writes `round_end_show_timer_defend` with network notification, returning access errors to the caller.
     pub fn try_set_round_end_show_timer_defend(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ROUND_END_SHOW_TIMER_DEFEND;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_iRoundEndTimerTime`.
+    /// Accesses engine field `CCSGameRules::m_iRoundEndTimerTime` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_round_end_timer_time` to handle errors.
     #[track_caller]
     pub fn round_end_timer_time(&self) -> i32 {
         crate::schema::expect_access(self.try_round_end_timer_time(), "CCSGameRules::m_iRoundEndTimerTime")
     }
 
+    /// Reads `round_end_timer_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_round_end_timer_time(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_ROUND_END_TIMER_TIME;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `round_end_timer_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_round_end_timer_time` to handle errors.
     #[track_caller]
     pub fn set_round_end_timer_time(&self, value: i32) {
         crate::schema::expect_access(self.try_set_round_end_timer_time(value), "CCSGameRules::m_iRoundEndTimerTime");
     }
 
+    /// Writes `round_end_timer_time` with network notification, returning access errors to the caller.
     pub fn try_set_round_end_timer_time(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ROUND_END_TIMER_TIME;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_sRoundEndFunFactToken`.
+    /// Accesses engine field `CCSGameRules::m_sRoundEndFunFactToken` (`CUtlString`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_round_end_fun_fact_token` to handle errors.
     #[track_caller]
     pub fn s_round_end_fun_fact_token(&self) -> String {
         crate::schema::expect_access(self.try_s_round_end_fun_fact_token(), "CCSGameRules::m_sRoundEndFunFactToken")
     }
 
+    /// Reads `s_round_end_fun_fact_token`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_round_end_fun_fact_token(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_ROUND_END_FUN_FACT_TOKEN;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_round_end_fun_fact_token` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_round_end_fun_fact_token` to handle errors.
     #[track_caller]
     pub fn set_s_round_end_fun_fact_token(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_round_end_fun_fact_token(value), "CCSGameRules::m_sRoundEndFunFactToken");
     }
 
+    /// Writes `s_round_end_fun_fact_token` with network notification, returning access errors to the caller.
     pub fn try_set_s_round_end_fun_fact_token(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_ROUND_END_FUN_FACT_TOKEN;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CCSGameRules::m_iRoundEndFunFactPlayerSlot`.
+    /// Accesses engine field `CCSGameRules::m_iRoundEndFunFactPlayerSlot` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_round_end_fun_fact_player_slot` to handle errors.
     #[track_caller]
     pub fn round_end_fun_fact_player_slot(&self) -> i32 {
         crate::schema::expect_access(self.try_round_end_fun_fact_player_slot(), "CCSGameRules::m_iRoundEndFunFactPlayerSlot")
     }
 
+    /// Reads `round_end_fun_fact_player_slot`, returning an error for an invalid object or incompatible schema.
     pub fn try_round_end_fun_fact_player_slot(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_ROUND_END_FUN_FACT_PLAYER_SLOT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `round_end_fun_fact_player_slot` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_round_end_fun_fact_player_slot` to handle errors.
     #[track_caller]
     pub fn set_round_end_fun_fact_player_slot(&self, value: i32) {
         crate::schema::expect_access(self.try_set_round_end_fun_fact_player_slot(value), "CCSGameRules::m_iRoundEndFunFactPlayerSlot");
     }
 
+    /// Writes `round_end_fun_fact_player_slot` with network notification, returning access errors to the caller.
     pub fn try_set_round_end_fun_fact_player_slot(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ROUND_END_FUN_FACT_PLAYER_SLOT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_iRoundEndFunFactData1`.
+    /// Accesses engine field `CCSGameRules::m_iRoundEndFunFactData1` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_round_end_fun_fact_data1` to handle errors.
     #[track_caller]
     pub fn round_end_fun_fact_data1(&self) -> i32 {
         crate::schema::expect_access(self.try_round_end_fun_fact_data1(), "CCSGameRules::m_iRoundEndFunFactData1")
     }
 
+    /// Reads `round_end_fun_fact_data1`, returning an error for an invalid object or incompatible schema.
     pub fn try_round_end_fun_fact_data1(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_ROUND_END_FUN_FACT_DATA1;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `round_end_fun_fact_data1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_round_end_fun_fact_data1` to handle errors.
     #[track_caller]
     pub fn set_round_end_fun_fact_data1(&self, value: i32) {
         crate::schema::expect_access(self.try_set_round_end_fun_fact_data1(value), "CCSGameRules::m_iRoundEndFunFactData1");
     }
 
+    /// Writes `round_end_fun_fact_data1` with network notification, returning access errors to the caller.
     pub fn try_set_round_end_fun_fact_data1(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ROUND_END_FUN_FACT_DATA1;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_iRoundEndFunFactData2`.
+    /// Accesses engine field `CCSGameRules::m_iRoundEndFunFactData2` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_round_end_fun_fact_data2` to handle errors.
     #[track_caller]
     pub fn round_end_fun_fact_data2(&self) -> i32 {
         crate::schema::expect_access(self.try_round_end_fun_fact_data2(), "CCSGameRules::m_iRoundEndFunFactData2")
     }
 
+    /// Reads `round_end_fun_fact_data2`, returning an error for an invalid object or incompatible schema.
     pub fn try_round_end_fun_fact_data2(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_ROUND_END_FUN_FACT_DATA2;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `round_end_fun_fact_data2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_round_end_fun_fact_data2` to handle errors.
     #[track_caller]
     pub fn set_round_end_fun_fact_data2(&self, value: i32) {
         crate::schema::expect_access(self.try_set_round_end_fun_fact_data2(value), "CCSGameRules::m_iRoundEndFunFactData2");
     }
 
+    /// Writes `round_end_fun_fact_data2` with network notification, returning access errors to the caller.
     pub fn try_set_round_end_fun_fact_data2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ROUND_END_FUN_FACT_DATA2;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_iRoundEndFunFactData3`.
+    /// Accesses engine field `CCSGameRules::m_iRoundEndFunFactData3` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_round_end_fun_fact_data3` to handle errors.
     #[track_caller]
     pub fn round_end_fun_fact_data3(&self) -> i32 {
         crate::schema::expect_access(self.try_round_end_fun_fact_data3(), "CCSGameRules::m_iRoundEndFunFactData3")
     }
 
+    /// Reads `round_end_fun_fact_data3`, returning an error for an invalid object or incompatible schema.
     pub fn try_round_end_fun_fact_data3(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_ROUND_END_FUN_FACT_DATA3;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `round_end_fun_fact_data3` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_round_end_fun_fact_data3` to handle errors.
     #[track_caller]
     pub fn set_round_end_fun_fact_data3(&self, value: i32) {
         crate::schema::expect_access(self.try_set_round_end_fun_fact_data3(value), "CCSGameRules::m_iRoundEndFunFactData3");
     }
 
+    /// Writes `round_end_fun_fact_data3` with network notification, returning access errors to the caller.
     pub fn try_set_round_end_fun_fact_data3(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ROUND_END_FUN_FACT_DATA3;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_sRoundEndMessage`.
+    /// Accesses engine field `CCSGameRules::m_sRoundEndMessage` (`CUtlString`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_round_end_message` to handle errors.
     #[track_caller]
     pub fn s_round_end_message(&self) -> String {
         crate::schema::expect_access(self.try_s_round_end_message(), "CCSGameRules::m_sRoundEndMessage")
     }
 
+    /// Reads `s_round_end_message`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_round_end_message(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_ROUND_END_MESSAGE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_round_end_message` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_round_end_message` to handle errors.
     #[track_caller]
     pub fn set_s_round_end_message(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_round_end_message(value), "CCSGameRules::m_sRoundEndMessage");
     }
 
+    /// Writes `s_round_end_message` with network notification, returning access errors to the caller.
     pub fn try_set_s_round_end_message(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_ROUND_END_MESSAGE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CCSGameRules::m_iRoundEndPlayerCount`.
+    /// Accesses engine field `CCSGameRules::m_iRoundEndPlayerCount` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_round_end_player_count` to handle errors.
     #[track_caller]
     pub fn round_end_player_count(&self) -> i32 {
         crate::schema::expect_access(self.try_round_end_player_count(), "CCSGameRules::m_iRoundEndPlayerCount")
     }
 
+    /// Reads `round_end_player_count`, returning an error for an invalid object or incompatible schema.
     pub fn try_round_end_player_count(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_ROUND_END_PLAYER_COUNT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `round_end_player_count` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_round_end_player_count` to handle errors.
     #[track_caller]
     pub fn set_round_end_player_count(&self, value: i32) {
         crate::schema::expect_access(self.try_set_round_end_player_count(value), "CCSGameRules::m_iRoundEndPlayerCount");
     }
 
+    /// Writes `round_end_player_count` with network notification, returning access errors to the caller.
     pub fn try_set_round_end_player_count(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ROUND_END_PLAYER_COUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_bRoundEndNoMusic`.
+    /// Accesses engine field `CCSGameRules::m_bRoundEndNoMusic` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_round_end_no_music` to handle errors.
     #[track_caller]
     pub fn round_end_no_music(&self) -> bool {
         crate::schema::expect_access(self.try_round_end_no_music(), "CCSGameRules::m_bRoundEndNoMusic")
     }
 
+    /// Reads `round_end_no_music`, returning an error for an invalid object or incompatible schema.
     pub fn try_round_end_no_music(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ROUND_END_NO_MUSIC;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `round_end_no_music` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_round_end_no_music` to handle errors.
     #[track_caller]
     pub fn set_round_end_no_music(&self, value: bool) {
         crate::schema::expect_access(self.try_set_round_end_no_music(value), "CCSGameRules::m_bRoundEndNoMusic");
     }
 
+    /// Writes `round_end_no_music` with network notification, returning access errors to the caller.
     pub fn try_set_round_end_no_music(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ROUND_END_NO_MUSIC;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_iRoundEndLegacy`.
+    /// Accesses engine field `CCSGameRules::m_iRoundEndLegacy` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_round_end_legacy` to handle errors.
     #[track_caller]
     pub fn round_end_legacy(&self) -> i32 {
         crate::schema::expect_access(self.try_round_end_legacy(), "CCSGameRules::m_iRoundEndLegacy")
     }
 
+    /// Reads `round_end_legacy`, returning an error for an invalid object or incompatible schema.
     pub fn try_round_end_legacy(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_ROUND_END_LEGACY;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `round_end_legacy` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_round_end_legacy` to handle errors.
     #[track_caller]
     pub fn set_round_end_legacy(&self, value: i32) {
         crate::schema::expect_access(self.try_set_round_end_legacy(value), "CCSGameRules::m_iRoundEndLegacy");
     }
 
+    /// Writes `round_end_legacy` with network notification, returning access errors to the caller.
     pub fn try_set_round_end_legacy(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ROUND_END_LEGACY;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_nRoundEndCount`.
+    /// Accesses engine field `CCSGameRules::m_nRoundEndCount` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_round_end_count` to handle errors.
     #[track_caller]
     pub fn round_end_count(&self) -> u8 {
         crate::schema::expect_access(self.try_round_end_count(), "CCSGameRules::m_nRoundEndCount")
     }
 
+    /// Reads `round_end_count`, returning an error for an invalid object or incompatible schema.
     pub fn try_round_end_count(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_ROUND_END_COUNT;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `round_end_count` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_round_end_count` to handle errors.
     #[track_caller]
     pub fn set_round_end_count(&self, value: u8) {
         crate::schema::expect_access(self.try_set_round_end_count(value), "CCSGameRules::m_nRoundEndCount");
     }
 
+    /// Writes `round_end_count` with network notification, returning access errors to the caller.
     pub fn try_set_round_end_count(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_ROUND_END_COUNT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_iRoundStartRoundNumber`.
+    /// Accesses engine field `CCSGameRules::m_iRoundStartRoundNumber` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_round_start_round_number` to handle errors.
     #[track_caller]
     pub fn round_start_round_number(&self) -> i32 {
         crate::schema::expect_access(self.try_round_start_round_number(), "CCSGameRules::m_iRoundStartRoundNumber")
     }
 
+    /// Reads `round_start_round_number`, returning an error for an invalid object or incompatible schema.
     pub fn try_round_start_round_number(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_ROUND_START_ROUND_NUMBER;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `round_start_round_number` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_round_start_round_number` to handle errors.
     #[track_caller]
     pub fn set_round_start_round_number(&self, value: i32) {
         crate::schema::expect_access(self.try_set_round_start_round_number(value), "CCSGameRules::m_iRoundStartRoundNumber");
     }
 
+    /// Writes `round_start_round_number` with network notification, returning access errors to the caller.
     pub fn try_set_round_start_round_number(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ROUND_START_ROUND_NUMBER;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGameRules::m_nRoundStartCount`.
+    /// Accesses engine field `CCSGameRules::m_nRoundStartCount` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_round_start_count` to handle errors.
     #[track_caller]
     pub fn round_start_count(&self) -> u8 {
         crate::schema::expect_access(self.try_round_start_count(), "CCSGameRules::m_nRoundStartCount")
     }
 
+    /// Reads `round_start_count`, returning an error for an invalid object or incompatible schema.
     pub fn try_round_start_count(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_ROUND_START_COUNT;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `round_start_count` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_round_start_count` to handle errors.
     #[track_caller]
     pub fn set_round_start_count(&self, value: u8) {
         crate::schema::expect_access(self.try_set_round_start_count(value), "CCSGameRules::m_nRoundStartCount");
     }
 
+    /// Writes `round_start_count` with network notification, returning access errors to the caller.
     pub fn try_set_round_start_count(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_ROUND_START_COUNT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGameRules::m_flLastPerfSampleTime`.
+    /// Accesses engine field `CCSGameRules::m_flLastPerfSampleTime` (`float64`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_perf_sample_time` to handle errors.
     #[track_caller]
     pub fn last_perf_sample_time(&self) -> f64 {
         crate::schema::expect_access(self.try_last_perf_sample_time(), "CCSGameRules::m_flLastPerfSampleTime")
     }
 
+    /// Reads `last_perf_sample_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_perf_sample_time(&self) -> Result<f64, crate::ApiError> {
         let field = &fields::FL_LAST_PERF_SAMPLE_TIME;
         <f64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `last_perf_sample_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_perf_sample_time` to handle errors.
     #[track_caller]
     pub fn set_last_perf_sample_time(&self, value: f64) {
         crate::schema::expect_access(self.try_set_last_perf_sample_time(value), "CCSGameRules::m_flLastPerfSampleTime");
     }
 
+    /// Writes `last_perf_sample_time` with network notification, returning access errors to the caller.
     pub fn try_set_last_perf_sample_time(&self, value: f64) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_PERF_SAMPLE_TIME;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CTeamplayRules` base class.
     pub fn parent(&self) -> super::CTeamplayRules {
         self.0.clone()
     }

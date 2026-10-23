@@ -1,4 +1,30 @@
-//! Plain text transport. Game SDKs add their own chat formatting and HUD presentation.
+//! Text output to the server console and client HUD destinations.
+//!
+//! # Output and localization
+//!
+//! ```no_run
+//! use source2rust_sdk::{console, players::Player, translations::Localizer};
+//!
+//! fn welcome(player: &impl Player) {
+//!     console::print_to_console(player, "Plugin ready.\n");
+//!     let lang = Localizer::new("my_plugin");
+//!     console::print_to_chat(player, lang.message("welcome", &[&"player"]));
+//! }
+//! ```
+//!
+//! [`Message`] accepts borrowed text, owned strings or deferred translations.
+//! Translations select the recipient's cached language at output time. The shared
+//! SDK transports plain text. Use the game SDK's console helpers for game-specific
+//! chat tags and formatting.
+//!
+//! # Destination and lifetime
+//!
+//! Player calls validate the full identity before sending. These functions require
+//! the game thread. Host failures panic and are caught at SDK callback boundaries.
+//! Output is subject to the destination's engine limits; it is not a general-purpose
+//! transport for arbitrarily large documents. Command handlers should normally use
+//! their context's `reply` method to respect chat versus console invocation.
+
 use std::borrow::Cow;
 
 use crate::{expect_api, players::Player, translations::Translation};
@@ -6,7 +32,9 @@ use source2rust_host::console as host;
 
 /// Plain text or a phrase whose language is selected when it is sent.
 pub enum Message<'a> {
+    /// Plain borrowed or owned text.
     Text(Cow<'a, str>),
+    /// A deferred translation formatted for each destination language.
     Translation(Translation<'a>),
 }
 
@@ -57,20 +85,28 @@ impl Message<'_> {
 }
 
 #[repr(i32)]
+/// Engine text-message destinations. Presentation depends on the game client.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum HudDestination {
+    /// Notification area.
     Notify = 1,
+    /// Client developer console.
     Console = 2,
+    /// Chat message area.
     Chat = 3,
+    /// Center-screen text.
     Center = 4,
+    /// Alert text area.
     Alert = 6,
 }
 
+/// Writes text to the server console; translations use the server language.
 #[track_caller]
 pub fn print_to_server<'a>(message: impl Into<Message<'a>>) {
     expect_api(message.into().with_text(-1, host::print_to_server), "print_to_server")
 }
 
+/// Sends text to one player at the selected engine HUD destination.
 #[track_caller]
 pub fn print_to_client<'a>(player: &impl Player, destination: HudDestination, message: impl Into<Message<'a>>) {
     expect_api(
@@ -83,31 +119,37 @@ pub fn print_to_client<'a>(player: &impl Player, destination: HudDestination, me
     )
 }
 
+/// Sends text to one player's chat.
 #[track_caller]
 pub fn print_to_chat<'a>(player: &impl Player, message: impl Into<Message<'a>>) {
     print_to_client(player, HudDestination::Chat, message);
 }
 
+/// Sends text to one player's console.
 #[track_caller]
 pub fn print_to_console<'a>(player: &impl Player, message: impl Into<Message<'a>>) {
     print_to_client(player, HudDestination::Console, message);
 }
 
+/// Sends text to one player's center-screen text area.
 #[track_caller]
 pub fn print_to_center<'a>(player: &impl Player, message: impl Into<Message<'a>>) {
     print_to_client(player, HudDestination::Center, message);
 }
 
+/// Sends text to one player's notification area.
 #[track_caller]
 pub fn print_to_notify<'a>(player: &impl Player, message: impl Into<Message<'a>>) {
     print_to_client(player, HudDestination::Notify, message);
 }
 
+/// Sends text to one player's alert area.
 #[track_caller]
 pub fn print_to_alert<'a>(player: &impl Player, message: impl Into<Message<'a>>) {
     print_to_client(player, HudDestination::Alert, message);
 }
 
+/// Sends text to all clients; deferred translations are formatted per language.
 #[track_caller]
 pub fn print_to_all_clients<'a>(destination: HudDestination, message: impl Into<Message<'a>>) {
     let result = match message.into() {
@@ -123,26 +165,31 @@ pub fn print_to_all_clients<'a>(destination: HudDestination, message: impl Into<
     expect_api(result, "print_to_all_clients")
 }
 
+/// Sends text to every client's chat.
 #[track_caller]
 pub fn print_to_chat_all<'a>(message: impl Into<Message<'a>>) {
     print_to_all_clients(HudDestination::Chat, message);
 }
 
+/// Sends text to every client's console.
 #[track_caller]
 pub fn print_to_console_all<'a>(message: impl Into<Message<'a>>) {
     print_to_all_clients(HudDestination::Console, message);
 }
 
+/// Sends text to every client's center-screen text area.
 #[track_caller]
 pub fn print_to_center_all<'a>(message: impl Into<Message<'a>>) {
     print_to_all_clients(HudDestination::Center, message);
 }
 
+/// Sends text to every client's notification area.
 #[track_caller]
 pub fn print_to_notify_all<'a>(message: impl Into<Message<'a>>) {
     print_to_all_clients(HudDestination::Notify, message);
 }
 
+/// Sends text to every client's alert area.
 #[track_caller]
 pub fn print_to_alert_all<'a>(message: impl Into<Message<'a>>) {
     print_to_all_clients(HudDestination::Alert, message);

@@ -2,6 +2,25 @@
 use super::super::classes::CTestPulseIOFloatStringArgs_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CTestPulseIO::FloatStringArgs_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CTestPulseIOFloatStringArgs_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `flOutFloat` | `float32` | [`out_float()`](Self::out_float) → `f32` | [`set_out_float()`](Self::set_out_float) |
+/// | `strOutString` | `CUtlSymbolLarge` | [`out_string()`](Self::out_string) → `String` | [`set_out_string()`](Self::set_out_string) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CTestPulseIOFloatStringArgs_t(pub(crate) SchemaObject);
 
@@ -15,55 +34,72 @@ impl CTestPulseIOFloatStringArgs_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CTestPulseIO::FloatStringArgs_t")
     }
 
-    /// `CTestPulseIO::FloatStringArgs_t::flOutFloat`.
+    /// Accesses engine field `CTestPulseIO::FloatStringArgs_t::flOutFloat` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_out_float` to handle errors.
     #[track_caller]
     pub fn out_float(&self) -> f32 {
         crate::schema::expect_access(self.try_out_float(), "CTestPulseIO::FloatStringArgs_t::flOutFloat")
     }
 
+    /// Reads `out_float`, returning an error for an invalid object or incompatible schema.
     pub fn try_out_float(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OUT_FLOAT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `out_float` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_out_float` to handle errors.
     #[track_caller]
     pub fn set_out_float(&self, value: f32) {
         crate::schema::expect_access(self.try_set_out_float(value), "CTestPulseIO::FloatStringArgs_t::flOutFloat");
     }
 
+    /// Writes `out_float` with network notification, returning access errors to the caller.
     pub fn try_set_out_float(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OUT_FLOAT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTestPulseIO::FloatStringArgs_t::strOutString`.
+    /// Accesses engine field `CTestPulseIO::FloatStringArgs_t::strOutString` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_out_string` to handle errors.
     #[track_caller]
     pub fn out_string(&self) -> String {
         crate::schema::expect_access(self.try_out_string(), "CTestPulseIO::FloatStringArgs_t::strOutString")
     }
 
+    /// Reads `out_string`, returning an error for an invalid object or incompatible schema.
     pub fn try_out_string(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_OUT_STRING;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `out_string` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_out_string` to handle errors.
     #[track_caller]
     pub fn set_out_string(&self, value: &str) {
         crate::schema::expect_access(self.try_set_out_string(value), "CTestPulseIO::FloatStringArgs_t::strOutString");
     }
 
+    /// Writes `out_string` with network notification, returning access errors to the caller.
     pub fn try_set_out_string(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_OUT_STRING;
         self.object().follow(field.class, field.field).write_string(value, true)

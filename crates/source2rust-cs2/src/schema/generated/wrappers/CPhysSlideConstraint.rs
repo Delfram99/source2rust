@@ -2,6 +2,37 @@
 use super::super::classes::CPhysSlideConstraint as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPhysSlideConstraint`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPhysConstraint`](crate::schema::wrappers::CPhysConstraint). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPhysSlideConstraint)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_axisEnd` | `Vector` | [`axis_end()`](Self::axis_end) → `Vector` | [`set_axis_end()`](Self::set_axis_end) |
+/// | `m_slideFriction` | `float32` | [`slide_friction()`](Self::slide_friction) → `f32` | [`set_slide_friction()`](Self::set_slide_friction) |
+/// | `m_systemLoadScale` | `float32` | [`system_load_scale()`](Self::system_load_scale) → `f32` | [`set_system_load_scale()`](Self::set_system_load_scale) |
+/// | `m_initialOffset` | `float32` | [`initial_offset()`](Self::initial_offset) → `f32` | [`set_initial_offset()`](Self::set_initial_offset) |
+/// | `m_bEnableLinearConstraint` | `bool` | [`enable_linear_constraint()`](Self::enable_linear_constraint) → `bool` | [`set_enable_linear_constraint()`](Self::set_enable_linear_constraint) |
+/// | `m_bEnableAngularConstraint` | `bool` | [`enable_angular_constraint()`](Self::enable_angular_constraint) → `bool` | [`set_enable_angular_constraint()`](Self::set_enable_angular_constraint) |
+/// | `m_flMotorFrequency` | `float32` | [`motor_frequency()`](Self::motor_frequency) → `f32` | [`set_motor_frequency()`](Self::set_motor_frequency) |
+/// | `m_flMotorDampingRatio` | `float32` | [`motor_damping_ratio()`](Self::motor_damping_ratio) → `f32` | [`set_motor_damping_ratio()`](Self::set_motor_damping_ratio) |
+/// | `m_bUseEntityPivot` | `bool` | [`use_entity_pivot()`](Self::use_entity_pivot) → `bool` | [`set_use_entity_pivot()`](Self::set_use_entity_pivot) |
+/// | `m_soundInfo` | `ConstraintSoundInfo` | [`sound_info()`](Self::sound_info) → `wrappers::ConstraintSoundInfo` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPhysSlideConstraint(pub(crate) super::CPhysConstraint);
 
@@ -15,218 +46,286 @@ impl CPhysSlideConstraint {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPhysSlideConstraint")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPhysSlideConstraint::m_axisEnd`.
+    /// Accesses engine field `CPhysSlideConstraint::m_axisEnd` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_axis_end` to handle errors.
     #[track_caller]
     pub fn axis_end(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_axis_end(), "CPhysSlideConstraint::m_axisEnd")
     }
 
+    /// Reads `axis_end`, returning an error for an invalid object or incompatible schema.
     pub fn try_axis_end(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::AXIS_END;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `axis_end` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_axis_end` to handle errors.
     #[track_caller]
     pub fn set_axis_end(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_axis_end(value), "CPhysSlideConstraint::m_axisEnd");
     }
 
+    /// Writes `axis_end` with network notification, returning access errors to the caller.
     pub fn try_set_axis_end(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::AXIS_END;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysSlideConstraint::m_slideFriction`.
+    /// Accesses engine field `CPhysSlideConstraint::m_slideFriction` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_slide_friction` to handle errors.
     #[track_caller]
     pub fn slide_friction(&self) -> f32 {
         crate::schema::expect_access(self.try_slide_friction(), "CPhysSlideConstraint::m_slideFriction")
     }
 
+    /// Reads `slide_friction`, returning an error for an invalid object or incompatible schema.
     pub fn try_slide_friction(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::SLIDE_FRICTION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `slide_friction` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_slide_friction` to handle errors.
     #[track_caller]
     pub fn set_slide_friction(&self, value: f32) {
         crate::schema::expect_access(self.try_set_slide_friction(value), "CPhysSlideConstraint::m_slideFriction");
     }
 
+    /// Writes `slide_friction` with network notification, returning access errors to the caller.
     pub fn try_set_slide_friction(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::SLIDE_FRICTION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysSlideConstraint::m_systemLoadScale`.
+    /// Accesses engine field `CPhysSlideConstraint::m_systemLoadScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_system_load_scale` to handle errors.
     #[track_caller]
     pub fn system_load_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_system_load_scale(), "CPhysSlideConstraint::m_systemLoadScale")
     }
 
+    /// Reads `system_load_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_system_load_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::SYSTEM_LOAD_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `system_load_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_system_load_scale` to handle errors.
     #[track_caller]
     pub fn set_system_load_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_system_load_scale(value), "CPhysSlideConstraint::m_systemLoadScale");
     }
 
+    /// Writes `system_load_scale` with network notification, returning access errors to the caller.
     pub fn try_set_system_load_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::SYSTEM_LOAD_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysSlideConstraint::m_initialOffset`.
+    /// Accesses engine field `CPhysSlideConstraint::m_initialOffset` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_initial_offset` to handle errors.
     #[track_caller]
     pub fn initial_offset(&self) -> f32 {
         crate::schema::expect_access(self.try_initial_offset(), "CPhysSlideConstraint::m_initialOffset")
     }
 
+    /// Reads `initial_offset`, returning an error for an invalid object or incompatible schema.
     pub fn try_initial_offset(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::INITIAL_OFFSET;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `initial_offset` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_initial_offset` to handle errors.
     #[track_caller]
     pub fn set_initial_offset(&self, value: f32) {
         crate::schema::expect_access(self.try_set_initial_offset(value), "CPhysSlideConstraint::m_initialOffset");
     }
 
+    /// Writes `initial_offset` with network notification, returning access errors to the caller.
     pub fn try_set_initial_offset(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::INITIAL_OFFSET;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysSlideConstraint::m_bEnableLinearConstraint`.
+    /// Accesses engine field `CPhysSlideConstraint::m_bEnableLinearConstraint` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enable_linear_constraint` to handle errors.
     #[track_caller]
     pub fn enable_linear_constraint(&self) -> bool {
         crate::schema::expect_access(self.try_enable_linear_constraint(), "CPhysSlideConstraint::m_bEnableLinearConstraint")
     }
 
+    /// Reads `enable_linear_constraint`, returning an error for an invalid object or incompatible schema.
     pub fn try_enable_linear_constraint(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLE_LINEAR_CONSTRAINT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enable_linear_constraint` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enable_linear_constraint` to handle errors.
     #[track_caller]
     pub fn set_enable_linear_constraint(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enable_linear_constraint(value), "CPhysSlideConstraint::m_bEnableLinearConstraint");
     }
 
+    /// Writes `enable_linear_constraint` with network notification, returning access errors to the caller.
     pub fn try_set_enable_linear_constraint(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLE_LINEAR_CONSTRAINT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysSlideConstraint::m_bEnableAngularConstraint`.
+    /// Accesses engine field `CPhysSlideConstraint::m_bEnableAngularConstraint` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enable_angular_constraint` to handle errors.
     #[track_caller]
     pub fn enable_angular_constraint(&self) -> bool {
         crate::schema::expect_access(self.try_enable_angular_constraint(), "CPhysSlideConstraint::m_bEnableAngularConstraint")
     }
 
+    /// Reads `enable_angular_constraint`, returning an error for an invalid object or incompatible schema.
     pub fn try_enable_angular_constraint(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLE_ANGULAR_CONSTRAINT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enable_angular_constraint` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enable_angular_constraint` to handle errors.
     #[track_caller]
     pub fn set_enable_angular_constraint(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enable_angular_constraint(value), "CPhysSlideConstraint::m_bEnableAngularConstraint");
     }
 
+    /// Writes `enable_angular_constraint` with network notification, returning access errors to the caller.
     pub fn try_set_enable_angular_constraint(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLE_ANGULAR_CONSTRAINT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysSlideConstraint::m_flMotorFrequency`.
+    /// Accesses engine field `CPhysSlideConstraint::m_flMotorFrequency` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_motor_frequency` to handle errors.
     #[track_caller]
     pub fn motor_frequency(&self) -> f32 {
         crate::schema::expect_access(self.try_motor_frequency(), "CPhysSlideConstraint::m_flMotorFrequency")
     }
 
+    /// Reads `motor_frequency`, returning an error for an invalid object or incompatible schema.
     pub fn try_motor_frequency(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MOTOR_FREQUENCY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `motor_frequency` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_motor_frequency` to handle errors.
     #[track_caller]
     pub fn set_motor_frequency(&self, value: f32) {
         crate::schema::expect_access(self.try_set_motor_frequency(value), "CPhysSlideConstraint::m_flMotorFrequency");
     }
 
+    /// Writes `motor_frequency` with network notification, returning access errors to the caller.
     pub fn try_set_motor_frequency(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MOTOR_FREQUENCY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysSlideConstraint::m_flMotorDampingRatio`.
+    /// Accesses engine field `CPhysSlideConstraint::m_flMotorDampingRatio` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_motor_damping_ratio` to handle errors.
     #[track_caller]
     pub fn motor_damping_ratio(&self) -> f32 {
         crate::schema::expect_access(self.try_motor_damping_ratio(), "CPhysSlideConstraint::m_flMotorDampingRatio")
     }
 
+    /// Reads `motor_damping_ratio`, returning an error for an invalid object or incompatible schema.
     pub fn try_motor_damping_ratio(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MOTOR_DAMPING_RATIO;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `motor_damping_ratio` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_motor_damping_ratio` to handle errors.
     #[track_caller]
     pub fn set_motor_damping_ratio(&self, value: f32) {
         crate::schema::expect_access(self.try_set_motor_damping_ratio(value), "CPhysSlideConstraint::m_flMotorDampingRatio");
     }
 
+    /// Writes `motor_damping_ratio` with network notification, returning access errors to the caller.
     pub fn try_set_motor_damping_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MOTOR_DAMPING_RATIO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysSlideConstraint::m_bUseEntityPivot`.
+    /// Accesses engine field `CPhysSlideConstraint::m_bUseEntityPivot` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_use_entity_pivot` to handle errors.
     #[track_caller]
     pub fn use_entity_pivot(&self) -> bool {
         crate::schema::expect_access(self.try_use_entity_pivot(), "CPhysSlideConstraint::m_bUseEntityPivot")
     }
 
+    /// Reads `use_entity_pivot`, returning an error for an invalid object or incompatible schema.
     pub fn try_use_entity_pivot(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_ENTITY_PIVOT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `use_entity_pivot` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_use_entity_pivot` to handle errors.
     #[track_caller]
     pub fn set_use_entity_pivot(&self, value: bool) {
         crate::schema::expect_access(self.try_set_use_entity_pivot(value), "CPhysSlideConstraint::m_bUseEntityPivot");
     }
 
+    /// Writes `use_entity_pivot` with network notification, returning access errors to the caller.
     pub fn try_set_use_entity_pivot(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_ENTITY_PIVOT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysSlideConstraint::m_soundInfo`.
+    /// Accesses engine field `CPhysSlideConstraint::m_soundInfo` (`ConstraintSoundInfo`).
     pub fn sound_info(&self) -> super::ConstraintSoundInfo {
         let field = &fields::SOUND_INFO;
         super::ConstraintSoundInfo::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CPhysConstraint` base class.
     pub fn parent(&self) -> super::CPhysConstraint {
         self.0.clone()
     }

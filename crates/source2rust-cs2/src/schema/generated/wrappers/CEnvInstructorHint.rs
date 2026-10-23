@@ -2,6 +2,51 @@
 use super::super::classes::CEnvInstructorHint as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CEnvInstructorHint`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPointEntity`](crate::schema::wrappers::CPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CEnvInstructorHint)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iszName` | `CUtlSymbolLarge` | [`name()`](Self::name) → `String` | [`set_name()`](Self::set_name) |
+/// | `m_iszReplace_Key` | `CUtlSymbolLarge` | [`replace_key()`](Self::replace_key) → `String` | [`set_replace_key()`](Self::set_replace_key) |
+/// | `m_iszHintTargetEntity` | `CUtlSymbolLarge` | [`hint_target_entity()`](Self::hint_target_entity) → `String` | [`set_hint_target_entity()`](Self::set_hint_target_entity) |
+/// | `m_iTimeout` | `int32` | [`timeout()`](Self::timeout) → `i32` | [`set_timeout()`](Self::set_timeout) |
+/// | `m_iDisplayLimit` | `int32` | [`display_limit()`](Self::display_limit) → `i32` | [`set_display_limit()`](Self::set_display_limit) |
+/// | `m_iszIcon_Onscreen` | `CUtlSymbolLarge` | [`icon_onscreen()`](Self::icon_onscreen) → `String` | [`set_icon_onscreen()`](Self::set_icon_onscreen) |
+/// | `m_iszIcon_Offscreen` | `CUtlSymbolLarge` | [`icon_offscreen()`](Self::icon_offscreen) → `String` | [`set_icon_offscreen()`](Self::set_icon_offscreen) |
+/// | `m_iszCaption` | `CUtlSymbolLarge` | [`caption()`](Self::caption) → `String` | [`set_caption()`](Self::set_caption) |
+/// | `m_iszActivatorCaption` | `CUtlSymbolLarge` | [`activator_caption()`](Self::activator_caption) → `String` | [`set_activator_caption()`](Self::set_activator_caption) |
+/// | `m_Color` | `Color` | [`color()`](Self::color) → `Color` | [`set_color()`](Self::set_color) |
+/// | `m_fIconOffset` | `float32` | [`icon_offset()`](Self::icon_offset) → `f32` | [`set_icon_offset()`](Self::set_icon_offset) |
+/// | `m_fRange` | `float32` | [`range()`](Self::range) → `f32` | [`set_range()`](Self::set_range) |
+/// | `m_iPulseOption` | `uint8` | [`pulse_option()`](Self::pulse_option) → `u8` | [`set_pulse_option()`](Self::set_pulse_option) |
+/// | `m_iAlphaOption` | `uint8` | [`alpha_option()`](Self::alpha_option) → `u8` | [`set_alpha_option()`](Self::set_alpha_option) |
+/// | `m_iShakeOption` | `uint8` | [`shake_option()`](Self::shake_option) → `u8` | [`set_shake_option()`](Self::set_shake_option) |
+/// | `m_bStatic` | `bool` | [`static_()`](Self::static_) → `bool` | [`set_static_()`](Self::set_static_) |
+/// | `m_bNoOffscreen` | `bool` | [`no_offscreen()`](Self::no_offscreen) → `bool` | [`set_no_offscreen()`](Self::set_no_offscreen) |
+/// | `m_bForceCaption` | `bool` | [`force_caption()`](Self::force_caption) → `bool` | [`set_force_caption()`](Self::set_force_caption) |
+/// | `m_iInstanceType` | `int32` | [`instance_type()`](Self::instance_type) → `i32` | [`set_instance_type()`](Self::set_instance_type) |
+/// | `m_bSuppressRest` | `bool` | [`suppress_rest()`](Self::suppress_rest) → `bool` | [`set_suppress_rest()`](Self::set_suppress_rest) |
+/// | `m_iszBinding` | `CUtlSymbolLarge` | [`binding()`](Self::binding) → `String` | [`set_binding()`](Self::set_binding) |
+/// | `m_bAllowNoDrawTarget` | `bool` | [`allow_no_draw_target()`](Self::allow_no_draw_target) → `bool` | [`set_allow_no_draw_target()`](Self::set_allow_no_draw_target) |
+/// | `m_bAutoStart` | `bool` | [`auto_start()`](Self::auto_start) → `bool` | [`set_auto_start()`](Self::set_auto_start) |
+/// | `m_bLocalPlayerOnly` | `bool` | [`local_player_only()`](Self::local_player_only) → `bool` | [`set_local_player_only()`](Self::set_local_player_only) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CEnvInstructorHint(pub(crate) super::CPointEntity);
 
@@ -15,527 +60,700 @@ impl CEnvInstructorHint {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CEnvInstructorHint")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CEnvInstructorHint::m_iszName`.
+    /// Accesses engine field `CEnvInstructorHint::m_iszName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_name` to handle errors.
     #[track_caller]
     pub fn name(&self) -> String {
         crate::schema::expect_access(self.try_name(), "CEnvInstructorHint::m_iszName")
     }
 
+    /// Reads `name`, returning an error for an invalid object or incompatible schema.
     pub fn try_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_name` to handle errors.
     #[track_caller]
     pub fn set_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_name(value), "CEnvInstructorHint::m_iszName");
     }
 
+    /// Writes `name` with network notification, returning access errors to the caller.
     pub fn try_set_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEnvInstructorHint::m_iszReplace_Key`.
+    /// Accesses engine field `CEnvInstructorHint::m_iszReplace_Key` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_replace_key` to handle errors.
     #[track_caller]
     pub fn replace_key(&self) -> String {
         crate::schema::expect_access(self.try_replace_key(), "CEnvInstructorHint::m_iszReplace_Key")
     }
 
+    /// Reads `replace_key`, returning an error for an invalid object or incompatible schema.
     pub fn try_replace_key(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_REPLACE_KEY;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `replace_key` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_replace_key` to handle errors.
     #[track_caller]
     pub fn set_replace_key(&self, value: &str) {
         crate::schema::expect_access(self.try_set_replace_key(value), "CEnvInstructorHint::m_iszReplace_Key");
     }
 
+    /// Writes `replace_key` with network notification, returning access errors to the caller.
     pub fn try_set_replace_key(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_REPLACE_KEY;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEnvInstructorHint::m_iszHintTargetEntity`.
+    /// Accesses engine field `CEnvInstructorHint::m_iszHintTargetEntity` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hint_target_entity` to handle errors.
     #[track_caller]
     pub fn hint_target_entity(&self) -> String {
         crate::schema::expect_access(self.try_hint_target_entity(), "CEnvInstructorHint::m_iszHintTargetEntity")
     }
 
+    /// Reads `hint_target_entity`, returning an error for an invalid object or incompatible schema.
     pub fn try_hint_target_entity(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_HINT_TARGET_ENTITY;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `hint_target_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hint_target_entity` to handle errors.
     #[track_caller]
     pub fn set_hint_target_entity(&self, value: &str) {
         crate::schema::expect_access(self.try_set_hint_target_entity(value), "CEnvInstructorHint::m_iszHintTargetEntity");
     }
 
+    /// Writes `hint_target_entity` with network notification, returning access errors to the caller.
     pub fn try_set_hint_target_entity(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_HINT_TARGET_ENTITY;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEnvInstructorHint::m_iTimeout`.
+    /// Accesses engine field `CEnvInstructorHint::m_iTimeout` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_timeout` to handle errors.
     #[track_caller]
     pub fn timeout(&self) -> i32 {
         crate::schema::expect_access(self.try_timeout(), "CEnvInstructorHint::m_iTimeout")
     }
 
+    /// Reads `timeout`, returning an error for an invalid object or incompatible schema.
     pub fn try_timeout(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_TIMEOUT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `timeout` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_timeout` to handle errors.
     #[track_caller]
     pub fn set_timeout(&self, value: i32) {
         crate::schema::expect_access(self.try_set_timeout(value), "CEnvInstructorHint::m_iTimeout");
     }
 
+    /// Writes `timeout` with network notification, returning access errors to the caller.
     pub fn try_set_timeout(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_TIMEOUT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvInstructorHint::m_iDisplayLimit`.
+    /// Accesses engine field `CEnvInstructorHint::m_iDisplayLimit` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_display_limit` to handle errors.
     #[track_caller]
     pub fn display_limit(&self) -> i32 {
         crate::schema::expect_access(self.try_display_limit(), "CEnvInstructorHint::m_iDisplayLimit")
     }
 
+    /// Reads `display_limit`, returning an error for an invalid object or incompatible schema.
     pub fn try_display_limit(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_DISPLAY_LIMIT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `display_limit` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_display_limit` to handle errors.
     #[track_caller]
     pub fn set_display_limit(&self, value: i32) {
         crate::schema::expect_access(self.try_set_display_limit(value), "CEnvInstructorHint::m_iDisplayLimit");
     }
 
+    /// Writes `display_limit` with network notification, returning access errors to the caller.
     pub fn try_set_display_limit(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_DISPLAY_LIMIT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvInstructorHint::m_iszIcon_Onscreen`.
+    /// Accesses engine field `CEnvInstructorHint::m_iszIcon_Onscreen` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_icon_onscreen` to handle errors.
     #[track_caller]
     pub fn icon_onscreen(&self) -> String {
         crate::schema::expect_access(self.try_icon_onscreen(), "CEnvInstructorHint::m_iszIcon_Onscreen")
     }
 
+    /// Reads `icon_onscreen`, returning an error for an invalid object or incompatible schema.
     pub fn try_icon_onscreen(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_ICON_ONSCREEN;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `icon_onscreen` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_icon_onscreen` to handle errors.
     #[track_caller]
     pub fn set_icon_onscreen(&self, value: &str) {
         crate::schema::expect_access(self.try_set_icon_onscreen(value), "CEnvInstructorHint::m_iszIcon_Onscreen");
     }
 
+    /// Writes `icon_onscreen` with network notification, returning access errors to the caller.
     pub fn try_set_icon_onscreen(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_ICON_ONSCREEN;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEnvInstructorHint::m_iszIcon_Offscreen`.
+    /// Accesses engine field `CEnvInstructorHint::m_iszIcon_Offscreen` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_icon_offscreen` to handle errors.
     #[track_caller]
     pub fn icon_offscreen(&self) -> String {
         crate::schema::expect_access(self.try_icon_offscreen(), "CEnvInstructorHint::m_iszIcon_Offscreen")
     }
 
+    /// Reads `icon_offscreen`, returning an error for an invalid object or incompatible schema.
     pub fn try_icon_offscreen(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_ICON_OFFSCREEN;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `icon_offscreen` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_icon_offscreen` to handle errors.
     #[track_caller]
     pub fn set_icon_offscreen(&self, value: &str) {
         crate::schema::expect_access(self.try_set_icon_offscreen(value), "CEnvInstructorHint::m_iszIcon_Offscreen");
     }
 
+    /// Writes `icon_offscreen` with network notification, returning access errors to the caller.
     pub fn try_set_icon_offscreen(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_ICON_OFFSCREEN;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEnvInstructorHint::m_iszCaption`.
+    /// Accesses engine field `CEnvInstructorHint::m_iszCaption` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_caption` to handle errors.
     #[track_caller]
     pub fn caption(&self) -> String {
         crate::schema::expect_access(self.try_caption(), "CEnvInstructorHint::m_iszCaption")
     }
 
+    /// Reads `caption`, returning an error for an invalid object or incompatible schema.
     pub fn try_caption(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_CAPTION;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `caption` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_caption` to handle errors.
     #[track_caller]
     pub fn set_caption(&self, value: &str) {
         crate::schema::expect_access(self.try_set_caption(value), "CEnvInstructorHint::m_iszCaption");
     }
 
+    /// Writes `caption` with network notification, returning access errors to the caller.
     pub fn try_set_caption(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_CAPTION;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEnvInstructorHint::m_iszActivatorCaption`.
+    /// Accesses engine field `CEnvInstructorHint::m_iszActivatorCaption` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_activator_caption` to handle errors.
     #[track_caller]
     pub fn activator_caption(&self) -> String {
         crate::schema::expect_access(self.try_activator_caption(), "CEnvInstructorHint::m_iszActivatorCaption")
     }
 
+    /// Reads `activator_caption`, returning an error for an invalid object or incompatible schema.
     pub fn try_activator_caption(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_ACTIVATOR_CAPTION;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `activator_caption` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_activator_caption` to handle errors.
     #[track_caller]
     pub fn set_activator_caption(&self, value: &str) {
         crate::schema::expect_access(self.try_set_activator_caption(value), "CEnvInstructorHint::m_iszActivatorCaption");
     }
 
+    /// Writes `activator_caption` with network notification, returning access errors to the caller.
     pub fn try_set_activator_caption(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_ACTIVATOR_CAPTION;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEnvInstructorHint::m_Color`.
+    /// Accesses engine field `CEnvInstructorHint::m_Color` (`Color`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_color` to handle errors.
     #[track_caller]
     pub fn color(&self) -> crate::schema::Color {
         crate::schema::expect_access(self.try_color(), "CEnvInstructorHint::m_Color")
     }
 
+    /// Reads `color`, returning an error for an invalid object or incompatible schema.
     pub fn try_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::COLOR;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `color` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_color` to handle errors.
     #[track_caller]
     pub fn set_color(&self, value: crate::schema::Color) {
         crate::schema::expect_access(self.try_set_color(value), "CEnvInstructorHint::m_Color");
     }
 
+    /// Writes `color` with network notification, returning access errors to the caller.
     pub fn try_set_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvInstructorHint::m_fIconOffset`.
+    /// Accesses engine field `CEnvInstructorHint::m_fIconOffset` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_icon_offset` to handle errors.
     #[track_caller]
     pub fn icon_offset(&self) -> f32 {
         crate::schema::expect_access(self.try_icon_offset(), "CEnvInstructorHint::m_fIconOffset")
     }
 
+    /// Reads `icon_offset`, returning an error for an invalid object or incompatible schema.
     pub fn try_icon_offset(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_ICON_OFFSET;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `icon_offset` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_icon_offset` to handle errors.
     #[track_caller]
     pub fn set_icon_offset(&self, value: f32) {
         crate::schema::expect_access(self.try_set_icon_offset(value), "CEnvInstructorHint::m_fIconOffset");
     }
 
+    /// Writes `icon_offset` with network notification, returning access errors to the caller.
     pub fn try_set_icon_offset(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_ICON_OFFSET;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvInstructorHint::m_fRange`.
+    /// Accesses engine field `CEnvInstructorHint::m_fRange` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_range` to handle errors.
     #[track_caller]
     pub fn range(&self) -> f32 {
         crate::schema::expect_access(self.try_range(), "CEnvInstructorHint::m_fRange")
     }
 
+    /// Reads `range`, returning an error for an invalid object or incompatible schema.
     pub fn try_range(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_RANGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `range` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_range` to handle errors.
     #[track_caller]
     pub fn set_range(&self, value: f32) {
         crate::schema::expect_access(self.try_set_range(value), "CEnvInstructorHint::m_fRange");
     }
 
+    /// Writes `range` with network notification, returning access errors to the caller.
     pub fn try_set_range(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_RANGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvInstructorHint::m_iPulseOption`.
+    /// Accesses engine field `CEnvInstructorHint::m_iPulseOption` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pulse_option` to handle errors.
     #[track_caller]
     pub fn pulse_option(&self) -> u8 {
         crate::schema::expect_access(self.try_pulse_option(), "CEnvInstructorHint::m_iPulseOption")
     }
 
+    /// Reads `pulse_option`, returning an error for an invalid object or incompatible schema.
     pub fn try_pulse_option(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::I_PULSE_OPTION;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `pulse_option` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pulse_option` to handle errors.
     #[track_caller]
     pub fn set_pulse_option(&self, value: u8) {
         crate::schema::expect_access(self.try_set_pulse_option(value), "CEnvInstructorHint::m_iPulseOption");
     }
 
+    /// Writes `pulse_option` with network notification, returning access errors to the caller.
     pub fn try_set_pulse_option(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::I_PULSE_OPTION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvInstructorHint::m_iAlphaOption`.
+    /// Accesses engine field `CEnvInstructorHint::m_iAlphaOption` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_alpha_option` to handle errors.
     #[track_caller]
     pub fn alpha_option(&self) -> u8 {
         crate::schema::expect_access(self.try_alpha_option(), "CEnvInstructorHint::m_iAlphaOption")
     }
 
+    /// Reads `alpha_option`, returning an error for an invalid object or incompatible schema.
     pub fn try_alpha_option(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::I_ALPHA_OPTION;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `alpha_option` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_alpha_option` to handle errors.
     #[track_caller]
     pub fn set_alpha_option(&self, value: u8) {
         crate::schema::expect_access(self.try_set_alpha_option(value), "CEnvInstructorHint::m_iAlphaOption");
     }
 
+    /// Writes `alpha_option` with network notification, returning access errors to the caller.
     pub fn try_set_alpha_option(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::I_ALPHA_OPTION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvInstructorHint::m_iShakeOption`.
+    /// Accesses engine field `CEnvInstructorHint::m_iShakeOption` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_shake_option` to handle errors.
     #[track_caller]
     pub fn shake_option(&self) -> u8 {
         crate::schema::expect_access(self.try_shake_option(), "CEnvInstructorHint::m_iShakeOption")
     }
 
+    /// Reads `shake_option`, returning an error for an invalid object or incompatible schema.
     pub fn try_shake_option(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::I_SHAKE_OPTION;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `shake_option` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_shake_option` to handle errors.
     #[track_caller]
     pub fn set_shake_option(&self, value: u8) {
         crate::schema::expect_access(self.try_set_shake_option(value), "CEnvInstructorHint::m_iShakeOption");
     }
 
+    /// Writes `shake_option` with network notification, returning access errors to the caller.
     pub fn try_set_shake_option(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::I_SHAKE_OPTION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvInstructorHint::m_bStatic`.
+    /// Accesses engine field `CEnvInstructorHint::m_bStatic` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_static_` to handle errors.
     #[track_caller]
     pub fn static_(&self) -> bool {
         crate::schema::expect_access(self.try_static_(), "CEnvInstructorHint::m_bStatic")
     }
 
+    /// Reads `static_`, returning an error for an invalid object or incompatible schema.
     pub fn try_static_(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_STATIC;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `static_` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_static_` to handle errors.
     #[track_caller]
     pub fn set_static_(&self, value: bool) {
         crate::schema::expect_access(self.try_set_static_(value), "CEnvInstructorHint::m_bStatic");
     }
 
+    /// Writes `static_` with network notification, returning access errors to the caller.
     pub fn try_set_static_(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_STATIC;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvInstructorHint::m_bNoOffscreen`.
+    /// Accesses engine field `CEnvInstructorHint::m_bNoOffscreen` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_no_offscreen` to handle errors.
     #[track_caller]
     pub fn no_offscreen(&self) -> bool {
         crate::schema::expect_access(self.try_no_offscreen(), "CEnvInstructorHint::m_bNoOffscreen")
     }
 
+    /// Reads `no_offscreen`, returning an error for an invalid object or incompatible schema.
     pub fn try_no_offscreen(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NO_OFFSCREEN;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `no_offscreen` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_no_offscreen` to handle errors.
     #[track_caller]
     pub fn set_no_offscreen(&self, value: bool) {
         crate::schema::expect_access(self.try_set_no_offscreen(value), "CEnvInstructorHint::m_bNoOffscreen");
     }
 
+    /// Writes `no_offscreen` with network notification, returning access errors to the caller.
     pub fn try_set_no_offscreen(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NO_OFFSCREEN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvInstructorHint::m_bForceCaption`.
+    /// Accesses engine field `CEnvInstructorHint::m_bForceCaption` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force_caption` to handle errors.
     #[track_caller]
     pub fn force_caption(&self) -> bool {
         crate::schema::expect_access(self.try_force_caption(), "CEnvInstructorHint::m_bForceCaption")
     }
 
+    /// Reads `force_caption`, returning an error for an invalid object or incompatible schema.
     pub fn try_force_caption(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FORCE_CAPTION;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `force_caption` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force_caption` to handle errors.
     #[track_caller]
     pub fn set_force_caption(&self, value: bool) {
         crate::schema::expect_access(self.try_set_force_caption(value), "CEnvInstructorHint::m_bForceCaption");
     }
 
+    /// Writes `force_caption` with network notification, returning access errors to the caller.
     pub fn try_set_force_caption(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FORCE_CAPTION;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvInstructorHint::m_iInstanceType`.
+    /// Accesses engine field `CEnvInstructorHint::m_iInstanceType` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_instance_type` to handle errors.
     #[track_caller]
     pub fn instance_type(&self) -> i32 {
         crate::schema::expect_access(self.try_instance_type(), "CEnvInstructorHint::m_iInstanceType")
     }
 
+    /// Reads `instance_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_instance_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_INSTANCE_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `instance_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_instance_type` to handle errors.
     #[track_caller]
     pub fn set_instance_type(&self, value: i32) {
         crate::schema::expect_access(self.try_set_instance_type(value), "CEnvInstructorHint::m_iInstanceType");
     }
 
+    /// Writes `instance_type` with network notification, returning access errors to the caller.
     pub fn try_set_instance_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_INSTANCE_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvInstructorHint::m_bSuppressRest`.
+    /// Accesses engine field `CEnvInstructorHint::m_bSuppressRest` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_suppress_rest` to handle errors.
     #[track_caller]
     pub fn suppress_rest(&self) -> bool {
         crate::schema::expect_access(self.try_suppress_rest(), "CEnvInstructorHint::m_bSuppressRest")
     }
 
+    /// Reads `suppress_rest`, returning an error for an invalid object or incompatible schema.
     pub fn try_suppress_rest(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SUPPRESS_REST;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `suppress_rest` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_suppress_rest` to handle errors.
     #[track_caller]
     pub fn set_suppress_rest(&self, value: bool) {
         crate::schema::expect_access(self.try_set_suppress_rest(value), "CEnvInstructorHint::m_bSuppressRest");
     }
 
+    /// Writes `suppress_rest` with network notification, returning access errors to the caller.
     pub fn try_set_suppress_rest(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SUPPRESS_REST;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvInstructorHint::m_iszBinding`.
+    /// Accesses engine field `CEnvInstructorHint::m_iszBinding` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_binding` to handle errors.
     #[track_caller]
     pub fn binding(&self) -> String {
         crate::schema::expect_access(self.try_binding(), "CEnvInstructorHint::m_iszBinding")
     }
 
+    /// Reads `binding`, returning an error for an invalid object or incompatible schema.
     pub fn try_binding(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_BINDING;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `binding` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_binding` to handle errors.
     #[track_caller]
     pub fn set_binding(&self, value: &str) {
         crate::schema::expect_access(self.try_set_binding(value), "CEnvInstructorHint::m_iszBinding");
     }
 
+    /// Writes `binding` with network notification, returning access errors to the caller.
     pub fn try_set_binding(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_BINDING;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEnvInstructorHint::m_bAllowNoDrawTarget`.
+    /// Accesses engine field `CEnvInstructorHint::m_bAllowNoDrawTarget` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_allow_no_draw_target` to handle errors.
     #[track_caller]
     pub fn allow_no_draw_target(&self) -> bool {
         crate::schema::expect_access(self.try_allow_no_draw_target(), "CEnvInstructorHint::m_bAllowNoDrawTarget")
     }
 
+    /// Reads `allow_no_draw_target`, returning an error for an invalid object or incompatible schema.
     pub fn try_allow_no_draw_target(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALLOW_NO_DRAW_TARGET;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `allow_no_draw_target` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_allow_no_draw_target` to handle errors.
     #[track_caller]
     pub fn set_allow_no_draw_target(&self, value: bool) {
         crate::schema::expect_access(self.try_set_allow_no_draw_target(value), "CEnvInstructorHint::m_bAllowNoDrawTarget");
     }
 
+    /// Writes `allow_no_draw_target` with network notification, returning access errors to the caller.
     pub fn try_set_allow_no_draw_target(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALLOW_NO_DRAW_TARGET;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvInstructorHint::m_bAutoStart`.
+    /// Accesses engine field `CEnvInstructorHint::m_bAutoStart` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_auto_start` to handle errors.
     #[track_caller]
     pub fn auto_start(&self) -> bool {
         crate::schema::expect_access(self.try_auto_start(), "CEnvInstructorHint::m_bAutoStart")
     }
 
+    /// Reads `auto_start`, returning an error for an invalid object or incompatible schema.
     pub fn try_auto_start(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_AUTO_START;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `auto_start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_auto_start` to handle errors.
     #[track_caller]
     pub fn set_auto_start(&self, value: bool) {
         crate::schema::expect_access(self.try_set_auto_start(value), "CEnvInstructorHint::m_bAutoStart");
     }
 
+    /// Writes `auto_start` with network notification, returning access errors to the caller.
     pub fn try_set_auto_start(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_AUTO_START;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvInstructorHint::m_bLocalPlayerOnly`.
+    /// Accesses engine field `CEnvInstructorHint::m_bLocalPlayerOnly` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_local_player_only` to handle errors.
     #[track_caller]
     pub fn local_player_only(&self) -> bool {
         crate::schema::expect_access(self.try_local_player_only(), "CEnvInstructorHint::m_bLocalPlayerOnly")
     }
 
+    /// Reads `local_player_only`, returning an error for an invalid object or incompatible schema.
     pub fn try_local_player_only(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LOCAL_PLAYER_ONLY;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `local_player_only` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_local_player_only` to handle errors.
     #[track_caller]
     pub fn set_local_player_only(&self, value: bool) {
         crate::schema::expect_access(self.try_set_local_player_only(value), "CEnvInstructorHint::m_bLocalPlayerOnly");
     }
 
+    /// Writes `local_player_only` with network notification, returning access errors to the caller.
     pub fn try_set_local_player_only(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LOCAL_PLAYER_ONLY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CPointEntity` base class.
     pub fn parent(&self) -> super::CPointEntity {
         self.0.clone()
     }

@@ -2,6 +2,34 @@
 use super::super::classes::CPointPush as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPointPush`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPointEntity`](crate::schema::wrappers::CPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPointPush)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bEnabled` | `bool` | [`enabled()`](Self::enabled) → `bool` | [`set_enabled()`](Self::set_enabled) |
+/// | `m_flMagnitude` | `float32` | [`magnitude()`](Self::magnitude) → `f32` | [`set_magnitude()`](Self::set_magnitude) |
+/// | `m_flRadius` | `float32` | [`radius()`](Self::radius) → `f32` | [`set_radius()`](Self::set_radius) |
+/// | `m_flInnerRadius` | `float32` | [`inner_radius()`](Self::inner_radius) → `f32` | [`set_inner_radius()`](Self::set_inner_radius) |
+/// | `m_flConeOfInfluence` | `float32` | [`cone_of_influence()`](Self::cone_of_influence) → `f32` | [`set_cone_of_influence()`](Self::set_cone_of_influence) |
+/// | `m_iszFilterName` | `CUtlSymbolLarge` | [`filter_name()`](Self::filter_name) → `String` | [`set_filter_name()`](Self::set_filter_name) |
+/// | `m_hFilter` | `CHandle< CBaseFilter >` | [`filter()`](Self::filter) → `wrappers::CBaseFilter` | [`set_filter(i32)`](Self::set_filter) (full handle) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPointPush(pub(crate) super::CPointEntity);
 
@@ -15,165 +43,216 @@ impl CPointPush {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPointPush")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPointPush::m_bEnabled`.
+    /// Accesses engine field `CPointPush::m_bEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enabled` to handle errors.
     #[track_caller]
     pub fn enabled(&self) -> bool {
         crate::schema::expect_access(self.try_enabled(), "CPointPush::m_bEnabled")
     }
 
+    /// Reads `enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enabled` to handle errors.
     #[track_caller]
     pub fn set_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enabled(value), "CPointPush::m_bEnabled");
     }
 
+    /// Writes `enabled` with network notification, returning access errors to the caller.
     pub fn try_set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointPush::m_flMagnitude`.
+    /// Accesses engine field `CPointPush::m_flMagnitude` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_magnitude` to handle errors.
     #[track_caller]
     pub fn magnitude(&self) -> f32 {
         crate::schema::expect_access(self.try_magnitude(), "CPointPush::m_flMagnitude")
     }
 
+    /// Reads `magnitude`, returning an error for an invalid object or incompatible schema.
     pub fn try_magnitude(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAGNITUDE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `magnitude` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_magnitude` to handle errors.
     #[track_caller]
     pub fn set_magnitude(&self, value: f32) {
         crate::schema::expect_access(self.try_set_magnitude(value), "CPointPush::m_flMagnitude");
     }
 
+    /// Writes `magnitude` with network notification, returning access errors to the caller.
     pub fn try_set_magnitude(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAGNITUDE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointPush::m_flRadius`.
+    /// Accesses engine field `CPointPush::m_flRadius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_radius` to handle errors.
     #[track_caller]
     pub fn radius(&self) -> f32 {
         crate::schema::expect_access(self.try_radius(), "CPointPush::m_flRadius")
     }
 
+    /// Reads `radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_radius` to handle errors.
     #[track_caller]
     pub fn set_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_radius(value), "CPointPush::m_flRadius");
     }
 
+    /// Writes `radius` with network notification, returning access errors to the caller.
     pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointPush::m_flInnerRadius`.
+    /// Accesses engine field `CPointPush::m_flInnerRadius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_inner_radius` to handle errors.
     #[track_caller]
     pub fn inner_radius(&self) -> f32 {
         crate::schema::expect_access(self.try_inner_radius(), "CPointPush::m_flInnerRadius")
     }
 
+    /// Reads `inner_radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_inner_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_INNER_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `inner_radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_inner_radius` to handle errors.
     #[track_caller]
     pub fn set_inner_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_inner_radius(value), "CPointPush::m_flInnerRadius");
     }
 
+    /// Writes `inner_radius` with network notification, returning access errors to the caller.
     pub fn try_set_inner_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_INNER_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointPush::m_flConeOfInfluence`.
+    /// Accesses engine field `CPointPush::m_flConeOfInfluence` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cone_of_influence` to handle errors.
     #[track_caller]
     pub fn cone_of_influence(&self) -> f32 {
         crate::schema::expect_access(self.try_cone_of_influence(), "CPointPush::m_flConeOfInfluence")
     }
 
+    /// Reads `cone_of_influence`, returning an error for an invalid object or incompatible schema.
     pub fn try_cone_of_influence(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CONE_OF_INFLUENCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `cone_of_influence` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cone_of_influence` to handle errors.
     #[track_caller]
     pub fn set_cone_of_influence(&self, value: f32) {
         crate::schema::expect_access(self.try_set_cone_of_influence(value), "CPointPush::m_flConeOfInfluence");
     }
 
+    /// Writes `cone_of_influence` with network notification, returning access errors to the caller.
     pub fn try_set_cone_of_influence(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CONE_OF_INFLUENCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointPush::m_iszFilterName`.
+    /// Accesses engine field `CPointPush::m_iszFilterName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_filter_name` to handle errors.
     #[track_caller]
     pub fn filter_name(&self) -> String {
         crate::schema::expect_access(self.try_filter_name(), "CPointPush::m_iszFilterName")
     }
 
+    /// Reads `filter_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_filter_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_FILTER_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `filter_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_filter_name` to handle errors.
     #[track_caller]
     pub fn set_filter_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_filter_name(value), "CPointPush::m_iszFilterName");
     }
 
+    /// Writes `filter_name` with network notification, returning access errors to the caller.
     pub fn try_set_filter_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_FILTER_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointPush::m_hFilter`.
+    /// Accesses engine field `CPointPush::m_hFilter` (`CHandle< CBaseFilter >`).
     pub fn filter(&self) -> super::CBaseFilter {
         let field = &fields::H_FILTER;
         super::CBaseFilter::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `filter` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_filter` to handle errors.
     #[track_caller]
     pub fn set_filter(&self, value: i32) {
         crate::schema::expect_access(self.try_set_filter(value), "CPointPush::m_hFilter");
     }
 
+    /// Writes `filter` with network notification, returning access errors to the caller.
     pub fn try_set_filter(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_FILTER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CPointEntity` base class.
     pub fn parent(&self) -> super::CPointEntity {
         self.0.clone()
     }

@@ -2,6 +2,29 @@
 use super::super::classes::CSoundEventBoxHelper as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CSoundEventBoxHelper`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CSoundEventBoxHelper)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_vMins` | `Vector` | [`mins()`](Self::mins) → `Vector` | [`set_mins()`](Self::set_mins) |
+/// | `m_vMaxs` | `Vector` | [`maxs()`](Self::maxs) → `Vector` | [`set_maxs()`](Self::set_maxs) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CSoundEventBoxHelper(pub(crate) super::CBaseEntity);
 
@@ -15,65 +38,84 @@ impl CSoundEventBoxHelper {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CSoundEventBoxHelper")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CSoundEventBoxHelper::m_vMins`.
+    /// Accesses engine field `CSoundEventBoxHelper::m_vMins` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_mins` to handle errors.
     #[track_caller]
     pub fn mins(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_mins(), "CSoundEventBoxHelper::m_vMins")
     }
 
+    /// Reads `mins`, returning an error for an invalid object or incompatible schema.
     pub fn try_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `mins` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_mins` to handle errors.
     #[track_caller]
     pub fn set_mins(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_mins(value), "CSoundEventBoxHelper::m_vMins");
     }
 
+    /// Writes `mins` with network notification, returning access errors to the caller.
     pub fn try_set_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundEventBoxHelper::m_vMaxs`.
+    /// Accesses engine field `CSoundEventBoxHelper::m_vMaxs` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_maxs` to handle errors.
     #[track_caller]
     pub fn maxs(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_maxs(), "CSoundEventBoxHelper::m_vMaxs")
     }
 
+    /// Reads `maxs`, returning an error for an invalid object or incompatible schema.
     pub fn try_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `maxs` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_maxs` to handle errors.
     #[track_caller]
     pub fn set_maxs(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_maxs(value), "CSoundEventBoxHelper::m_vMaxs");
     }
 
+    /// Writes `maxs` with network notification, returning access errors to the caller.
     pub fn try_set_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

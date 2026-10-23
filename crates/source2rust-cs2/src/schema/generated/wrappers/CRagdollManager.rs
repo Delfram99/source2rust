@@ -2,6 +2,31 @@
 use super::super::classes::CRagdollManager as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CRagdollManager`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CRagdollManager)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iCurrentMaxRagdollCount` | `int8` | [`current_max_ragdoll_count()`](Self::current_max_ragdoll_count) → `i8` | [`set_current_max_ragdoll_count()`](Self::set_current_max_ragdoll_count) |
+/// | `m_iMaxRagdollCount` | `int32` | [`max_ragdoll_count()`](Self::max_ragdoll_count) → `i32` | [`set_max_ragdoll_count()`](Self::set_max_ragdoll_count) |
+/// | `m_bSaveImportant` | `bool` | [`save_important()`](Self::save_important) → `bool` | [`set_save_important()`](Self::set_save_important) |
+/// | `m_bCanTakeDamage` | `bool` | [`can_take_damage()`](Self::can_take_damage) → `bool` | [`set_can_take_damage()`](Self::set_can_take_damage) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CRagdollManager(pub(crate) super::CBaseEntity);
 
@@ -15,107 +40,140 @@ impl CRagdollManager {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CRagdollManager")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CRagdollManager::m_iCurrentMaxRagdollCount`.
+    /// Accesses engine field `CRagdollManager::m_iCurrentMaxRagdollCount` (`int8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_current_max_ragdoll_count` to handle errors.
     #[track_caller]
     pub fn current_max_ragdoll_count(&self) -> i8 {
         crate::schema::expect_access(self.try_current_max_ragdoll_count(), "CRagdollManager::m_iCurrentMaxRagdollCount")
     }
 
+    /// Reads `current_max_ragdoll_count`, returning an error for an invalid object or incompatible schema.
     pub fn try_current_max_ragdoll_count(&self) -> Result<i8, crate::ApiError> {
         let field = &fields::I_CURRENT_MAX_RAGDOLL_COUNT;
         <i8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `current_max_ragdoll_count` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_current_max_ragdoll_count` to handle errors.
     #[track_caller]
     pub fn set_current_max_ragdoll_count(&self, value: i8) {
         crate::schema::expect_access(self.try_set_current_max_ragdoll_count(value), "CRagdollManager::m_iCurrentMaxRagdollCount");
     }
 
+    /// Writes `current_max_ragdoll_count` with network notification, returning access errors to the caller.
     pub fn try_set_current_max_ragdoll_count(&self, value: i8) -> Result<(), crate::ApiError> {
         let field = &fields::I_CURRENT_MAX_RAGDOLL_COUNT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CRagdollManager::m_iMaxRagdollCount`.
+    /// Accesses engine field `CRagdollManager::m_iMaxRagdollCount` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_ragdoll_count` to handle errors.
     #[track_caller]
     pub fn max_ragdoll_count(&self) -> i32 {
         crate::schema::expect_access(self.try_max_ragdoll_count(), "CRagdollManager::m_iMaxRagdollCount")
     }
 
+    /// Reads `max_ragdoll_count`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_ragdoll_count(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_MAX_RAGDOLL_COUNT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `max_ragdoll_count` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_ragdoll_count` to handle errors.
     #[track_caller]
     pub fn set_max_ragdoll_count(&self, value: i32) {
         crate::schema::expect_access(self.try_set_max_ragdoll_count(value), "CRagdollManager::m_iMaxRagdollCount");
     }
 
+    /// Writes `max_ragdoll_count` with network notification, returning access errors to the caller.
     pub fn try_set_max_ragdoll_count(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_MAX_RAGDOLL_COUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CRagdollManager::m_bSaveImportant`.
+    /// Accesses engine field `CRagdollManager::m_bSaveImportant` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_save_important` to handle errors.
     #[track_caller]
     pub fn save_important(&self) -> bool {
         crate::schema::expect_access(self.try_save_important(), "CRagdollManager::m_bSaveImportant")
     }
 
+    /// Reads `save_important`, returning an error for an invalid object or incompatible schema.
     pub fn try_save_important(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SAVE_IMPORTANT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `save_important` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_save_important` to handle errors.
     #[track_caller]
     pub fn set_save_important(&self, value: bool) {
         crate::schema::expect_access(self.try_set_save_important(value), "CRagdollManager::m_bSaveImportant");
     }
 
+    /// Writes `save_important` with network notification, returning access errors to the caller.
     pub fn try_set_save_important(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SAVE_IMPORTANT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CRagdollManager::m_bCanTakeDamage`.
+    /// Accesses engine field `CRagdollManager::m_bCanTakeDamage` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_can_take_damage` to handle errors.
     #[track_caller]
     pub fn can_take_damage(&self) -> bool {
         crate::schema::expect_access(self.try_can_take_damage(), "CRagdollManager::m_bCanTakeDamage")
     }
 
+    /// Reads `can_take_damage`, returning an error for an invalid object or incompatible schema.
     pub fn try_can_take_damage(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CAN_TAKE_DAMAGE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `can_take_damage` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_can_take_damage` to handle errors.
     #[track_caller]
     pub fn set_can_take_damage(&self, value: bool) {
         crate::schema::expect_access(self.try_set_can_take_damage(value), "CRagdollManager::m_bCanTakeDamage");
     }
 
+    /// Writes `can_take_damage` with network notification, returning access errors to the caller.
     pub fn try_set_can_take_damage(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CAN_TAKE_DAMAGE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

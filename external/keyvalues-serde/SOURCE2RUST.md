@@ -19,6 +19,7 @@ the native engine's KeyValues types or claim identical floating-point behavior.
 - Use an `f64` in the non-finite-float error to preserve diagnostic values.
 - Limit the manifest to the library and its source-level tests.
 - Include Serde's derive macros for the library documentation test.
+- Document compound serializer states with explicit Serde links instead of inherited broken rustdoc anchors.
 - Add standalone float regression tests under `tests/`.
 - Set the fork's minimum Rust version to the tested Source2Rust toolchain (1.99.1).
 

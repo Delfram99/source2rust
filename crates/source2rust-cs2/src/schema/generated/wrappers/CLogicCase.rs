@@ -2,6 +2,32 @@
 use super::super::classes::CLogicCase as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CLogicCase`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CLogicCase)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nCase` | `CUtlSymbolLarge[32]` | [`case()`](Self::case) → `SchemaArray<String>` | Through supported collection operations |
+/// | `m_nShuffleCases` | `int32` | [`shuffle_cases()`](Self::shuffle_cases) → `i32` | [`set_shuffle_cases()`](Self::set_shuffle_cases) |
+/// | `m_nLastShuffleCase` | `int32` | [`last_shuffle_case()`](Self::last_shuffle_case) → `i32` | [`set_last_shuffle_case()`](Self::set_last_shuffle_case) |
+/// | `m_uchShuffleCaseMap` | `uint8[32]` | [`shuffle_case_map()`](Self::shuffle_case_map) → `SchemaArray<u8>` | Through supported collection operations |
+/// | `m_OnCase` | `CEntityIOOutput[32]` | [`on_case()`](Self::on_case) → `SchemaArray<wrappers::CEntityIOOutput>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CLogicCase(pub(crate) super::CLogicalEntity);
 
@@ -15,83 +41,102 @@ impl CLogicCase {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CLogicCase")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CLogicCase::m_nCase`.
+    /// Accesses engine field `CLogicCase::m_nCase` (`CUtlSymbolLarge[32]`).
     pub fn case(&self) -> crate::schema::SchemaArray<String> {
         let field = &fields::N_CASE;
         <crate::schema::SchemaArray<String>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicCase::m_nShuffleCases`.
+    /// Accesses engine field `CLogicCase::m_nShuffleCases` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_shuffle_cases` to handle errors.
     #[track_caller]
     pub fn shuffle_cases(&self) -> i32 {
         crate::schema::expect_access(self.try_shuffle_cases(), "CLogicCase::m_nShuffleCases")
     }
 
+    /// Reads `shuffle_cases`, returning an error for an invalid object or incompatible schema.
     pub fn try_shuffle_cases(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SHUFFLE_CASES;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `shuffle_cases` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_shuffle_cases` to handle errors.
     #[track_caller]
     pub fn set_shuffle_cases(&self, value: i32) {
         crate::schema::expect_access(self.try_set_shuffle_cases(value), "CLogicCase::m_nShuffleCases");
     }
 
+    /// Writes `shuffle_cases` with network notification, returning access errors to the caller.
     pub fn try_set_shuffle_cases(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SHUFFLE_CASES;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLogicCase::m_nLastShuffleCase`.
+    /// Accesses engine field `CLogicCase::m_nLastShuffleCase` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_shuffle_case` to handle errors.
     #[track_caller]
     pub fn last_shuffle_case(&self) -> i32 {
         crate::schema::expect_access(self.try_last_shuffle_case(), "CLogicCase::m_nLastShuffleCase")
     }
 
+    /// Reads `last_shuffle_case`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_shuffle_case(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_LAST_SHUFFLE_CASE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `last_shuffle_case` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_shuffle_case` to handle errors.
     #[track_caller]
     pub fn set_last_shuffle_case(&self, value: i32) {
         crate::schema::expect_access(self.try_set_last_shuffle_case(value), "CLogicCase::m_nLastShuffleCase");
     }
 
+    /// Writes `last_shuffle_case` with network notification, returning access errors to the caller.
     pub fn try_set_last_shuffle_case(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LAST_SHUFFLE_CASE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CLogicCase::m_uchShuffleCaseMap`.
+    /// Accesses engine field `CLogicCase::m_uchShuffleCaseMap` (`uint8[32]`).
     pub fn shuffle_case_map(&self) -> crate::schema::SchemaArray<u8> {
         let field = &fields::UCH_SHUFFLE_CASE_MAP;
         <crate::schema::SchemaArray<u8>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicCase::m_OnCase`.
+    /// Accesses engine field `CLogicCase::m_OnCase` (`CEntityIOOutput[32]`).
     pub fn on_case(&self) -> crate::schema::SchemaArray<crate::schema::wrappers::CEntityIOOutput> {
         let field = &fields::ON_CASE;
         <crate::schema::SchemaArray<crate::schema::wrappers::CEntityIOOutput>>::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

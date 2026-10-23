@@ -2,6 +2,39 @@
 use super::super::classes::CPhysExplosion as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPhysExplosion`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPointEntity`](crate::schema::wrappers::CPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPhysExplosion)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bExplodeOnSpawn` | `bool` | [`explode_on_spawn()`](Self::explode_on_spawn) → `bool` | [`set_explode_on_spawn()`](Self::set_explode_on_spawn) |
+/// | `m_flMagnitude` | `float32` | [`magnitude()`](Self::magnitude) → `f32` | [`set_magnitude()`](Self::set_magnitude) |
+/// | `m_flDamage` | `float32` | [`damage()`](Self::damage) → `f32` | [`set_damage()`](Self::set_damage) |
+/// | `m_radius` | `float32` | [`radius()`](Self::radius) → `f32` | [`set_radius()`](Self::set_radius) |
+/// | `m_targetEntityName` | `CUtlSymbolLarge` | [`target_entity_name()`](Self::target_entity_name) → `String` | [`set_target_entity_name()`](Self::set_target_entity_name) |
+/// | `m_ignoreEntityName` | `CUtlSymbolLarge` | [`ignore_entity_name()`](Self::ignore_entity_name) → `String` | [`set_ignore_entity_name()`](Self::set_ignore_entity_name) |
+/// | `m_flInnerRadius` | `float32` | [`inner_radius()`](Self::inner_radius) → `f32` | [`set_inner_radius()`](Self::set_inner_radius) |
+/// | `m_flPushScale` | `float32` | [`push_scale()`](Self::push_scale) → `f32` | [`set_push_scale()`](Self::set_push_scale) |
+/// | `m_bConvertToDebrisWhenPossible` | `bool` | [`convert_to_debris_when_possible()`](Self::convert_to_debris_when_possible) → `bool` | [`set_convert_to_debris_when_possible()`](Self::set_convert_to_debris_when_possible) |
+/// | `m_bAffectInvulnerableEnts` | `bool` | [`affect_invulnerable_ents()`](Self::affect_invulnerable_ents) → `bool` | [`set_affect_invulnerable_ents()`](Self::set_affect_invulnerable_ents) |
+/// | `m_bDisablePushClamp` | `bool` | [`disable_push_clamp()`](Self::disable_push_clamp) → `bool` | [`set_disable_push_clamp()`](Self::set_disable_push_clamp) |
+/// | `m_OnPushedPlayer` | `CEntityIOOutput` | [`on_pushed_player()`](Self::on_pushed_player) → `wrappers::CEntityIOOutput` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPhysExplosion(pub(crate) super::CPointEntity);
 
@@ -15,260 +48,342 @@ impl CPhysExplosion {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPhysExplosion")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPhysExplosion::m_bExplodeOnSpawn`.
+    /// Accesses engine field `CPhysExplosion::m_bExplodeOnSpawn` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_explode_on_spawn` to handle errors.
     #[track_caller]
     pub fn explode_on_spawn(&self) -> bool {
         crate::schema::expect_access(self.try_explode_on_spawn(), "CPhysExplosion::m_bExplodeOnSpawn")
     }
 
+    /// Reads `explode_on_spawn`, returning an error for an invalid object or incompatible schema.
     pub fn try_explode_on_spawn(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_EXPLODE_ON_SPAWN;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `explode_on_spawn` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_explode_on_spawn` to handle errors.
     #[track_caller]
     pub fn set_explode_on_spawn(&self, value: bool) {
         crate::schema::expect_access(self.try_set_explode_on_spawn(value), "CPhysExplosion::m_bExplodeOnSpawn");
     }
 
+    /// Writes `explode_on_spawn` with network notification, returning access errors to the caller.
     pub fn try_set_explode_on_spawn(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_EXPLODE_ON_SPAWN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysExplosion::m_flMagnitude`.
+    /// Accesses engine field `CPhysExplosion::m_flMagnitude` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_magnitude` to handle errors.
     #[track_caller]
     pub fn magnitude(&self) -> f32 {
         crate::schema::expect_access(self.try_magnitude(), "CPhysExplosion::m_flMagnitude")
     }
 
+    /// Reads `magnitude`, returning an error for an invalid object or incompatible schema.
     pub fn try_magnitude(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAGNITUDE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `magnitude` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_magnitude` to handle errors.
     #[track_caller]
     pub fn set_magnitude(&self, value: f32) {
         crate::schema::expect_access(self.try_set_magnitude(value), "CPhysExplosion::m_flMagnitude");
     }
 
+    /// Writes `magnitude` with network notification, returning access errors to the caller.
     pub fn try_set_magnitude(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAGNITUDE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysExplosion::m_flDamage`.
+    /// Accesses engine field `CPhysExplosion::m_flDamage` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damage` to handle errors.
     #[track_caller]
     pub fn damage(&self) -> f32 {
         crate::schema::expect_access(self.try_damage(), "CPhysExplosion::m_flDamage")
     }
 
+    /// Reads `damage`, returning an error for an invalid object or incompatible schema.
     pub fn try_damage(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DAMAGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `damage` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damage` to handle errors.
     #[track_caller]
     pub fn set_damage(&self, value: f32) {
         crate::schema::expect_access(self.try_set_damage(value), "CPhysExplosion::m_flDamage");
     }
 
+    /// Writes `damage` with network notification, returning access errors to the caller.
     pub fn try_set_damage(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DAMAGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysExplosion::m_radius`.
+    /// Accesses engine field `CPhysExplosion::m_radius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_radius` to handle errors.
     #[track_caller]
     pub fn radius(&self) -> f32 {
         crate::schema::expect_access(self.try_radius(), "CPhysExplosion::m_radius")
     }
 
+    /// Reads `radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_radius` to handle errors.
     #[track_caller]
     pub fn set_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_radius(value), "CPhysExplosion::m_radius");
     }
 
+    /// Writes `radius` with network notification, returning access errors to the caller.
     pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysExplosion::m_targetEntityName`.
+    /// Accesses engine field `CPhysExplosion::m_targetEntityName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_target_entity_name` to handle errors.
     #[track_caller]
     pub fn target_entity_name(&self) -> String {
         crate::schema::expect_access(self.try_target_entity_name(), "CPhysExplosion::m_targetEntityName")
     }
 
+    /// Reads `target_entity_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_target_entity_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::TARGET_ENTITY_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `target_entity_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target_entity_name` to handle errors.
     #[track_caller]
     pub fn set_target_entity_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_target_entity_name(value), "CPhysExplosion::m_targetEntityName");
     }
 
+    /// Writes `target_entity_name` with network notification, returning access errors to the caller.
     pub fn try_set_target_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::TARGET_ENTITY_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPhysExplosion::m_ignoreEntityName`.
+    /// Accesses engine field `CPhysExplosion::m_ignoreEntityName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ignore_entity_name` to handle errors.
     #[track_caller]
     pub fn ignore_entity_name(&self) -> String {
         crate::schema::expect_access(self.try_ignore_entity_name(), "CPhysExplosion::m_ignoreEntityName")
     }
 
+    /// Reads `ignore_entity_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_ignore_entity_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::IGNORE_ENTITY_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `ignore_entity_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ignore_entity_name` to handle errors.
     #[track_caller]
     pub fn set_ignore_entity_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_ignore_entity_name(value), "CPhysExplosion::m_ignoreEntityName");
     }
 
+    /// Writes `ignore_entity_name` with network notification, returning access errors to the caller.
     pub fn try_set_ignore_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::IGNORE_ENTITY_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPhysExplosion::m_flInnerRadius`.
+    /// Accesses engine field `CPhysExplosion::m_flInnerRadius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_inner_radius` to handle errors.
     #[track_caller]
     pub fn inner_radius(&self) -> f32 {
         crate::schema::expect_access(self.try_inner_radius(), "CPhysExplosion::m_flInnerRadius")
     }
 
+    /// Reads `inner_radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_inner_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_INNER_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `inner_radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_inner_radius` to handle errors.
     #[track_caller]
     pub fn set_inner_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_inner_radius(value), "CPhysExplosion::m_flInnerRadius");
     }
 
+    /// Writes `inner_radius` with network notification, returning access errors to the caller.
     pub fn try_set_inner_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_INNER_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysExplosion::m_flPushScale`.
+    /// Accesses engine field `CPhysExplosion::m_flPushScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_push_scale` to handle errors.
     #[track_caller]
     pub fn push_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_push_scale(), "CPhysExplosion::m_flPushScale")
     }
 
+    /// Reads `push_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_push_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PUSH_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `push_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_push_scale` to handle errors.
     #[track_caller]
     pub fn set_push_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_push_scale(value), "CPhysExplosion::m_flPushScale");
     }
 
+    /// Writes `push_scale` with network notification, returning access errors to the caller.
     pub fn try_set_push_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PUSH_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysExplosion::m_bConvertToDebrisWhenPossible`.
+    /// Accesses engine field `CPhysExplosion::m_bConvertToDebrisWhenPossible` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_convert_to_debris_when_possible` to handle errors.
     #[track_caller]
     pub fn convert_to_debris_when_possible(&self) -> bool {
         crate::schema::expect_access(self.try_convert_to_debris_when_possible(), "CPhysExplosion::m_bConvertToDebrisWhenPossible")
     }
 
+    /// Reads `convert_to_debris_when_possible`, returning an error for an invalid object or incompatible schema.
     pub fn try_convert_to_debris_when_possible(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CONVERT_TO_DEBRIS_WHEN_POSSIBLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `convert_to_debris_when_possible` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_convert_to_debris_when_possible` to handle errors.
     #[track_caller]
     pub fn set_convert_to_debris_when_possible(&self, value: bool) {
         crate::schema::expect_access(self.try_set_convert_to_debris_when_possible(value), "CPhysExplosion::m_bConvertToDebrisWhenPossible");
     }
 
+    /// Writes `convert_to_debris_when_possible` with network notification, returning access errors to the caller.
     pub fn try_set_convert_to_debris_when_possible(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CONVERT_TO_DEBRIS_WHEN_POSSIBLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysExplosion::m_bAffectInvulnerableEnts`.
+    /// Accesses engine field `CPhysExplosion::m_bAffectInvulnerableEnts` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_affect_invulnerable_ents` to handle errors.
     #[track_caller]
     pub fn affect_invulnerable_ents(&self) -> bool {
         crate::schema::expect_access(self.try_affect_invulnerable_ents(), "CPhysExplosion::m_bAffectInvulnerableEnts")
     }
 
+    /// Reads `affect_invulnerable_ents`, returning an error for an invalid object or incompatible schema.
     pub fn try_affect_invulnerable_ents(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_AFFECT_INVULNERABLE_ENTS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `affect_invulnerable_ents` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_affect_invulnerable_ents` to handle errors.
     #[track_caller]
     pub fn set_affect_invulnerable_ents(&self, value: bool) {
         crate::schema::expect_access(self.try_set_affect_invulnerable_ents(value), "CPhysExplosion::m_bAffectInvulnerableEnts");
     }
 
+    /// Writes `affect_invulnerable_ents` with network notification, returning access errors to the caller.
     pub fn try_set_affect_invulnerable_ents(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_AFFECT_INVULNERABLE_ENTS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysExplosion::m_bDisablePushClamp`.
+    /// Accesses engine field `CPhysExplosion::m_bDisablePushClamp` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disable_push_clamp` to handle errors.
     #[track_caller]
     pub fn disable_push_clamp(&self) -> bool {
         crate::schema::expect_access(self.try_disable_push_clamp(), "CPhysExplosion::m_bDisablePushClamp")
     }
 
+    /// Reads `disable_push_clamp`, returning an error for an invalid object or incompatible schema.
     pub fn try_disable_push_clamp(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLE_PUSH_CLAMP;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `disable_push_clamp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disable_push_clamp` to handle errors.
     #[track_caller]
     pub fn set_disable_push_clamp(&self, value: bool) {
         crate::schema::expect_access(self.try_set_disable_push_clamp(value), "CPhysExplosion::m_bDisablePushClamp");
     }
 
+    /// Writes `disable_push_clamp` with network notification, returning access errors to the caller.
     pub fn try_set_disable_push_clamp(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLE_PUSH_CLAMP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysExplosion::m_OnPushedPlayer`.
+    /// Accesses engine field `CPhysExplosion::m_OnPushedPlayer` (`CEntityIOOutput`).
     pub fn on_pushed_player(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_PUSHED_PLAYER;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CPointEntity` base class.
     pub fn parent(&self) -> super::CPointEntity {
         self.0.clone()
     }

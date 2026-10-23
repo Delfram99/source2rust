@@ -2,6 +2,30 @@
 use super::super::classes::CFilterMultiple as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CFilterMultiple`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseFilter`](crate::schema::wrappers::CBaseFilter). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CFilterMultiple)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nFilterType` | `filter_t` | [`filter_type()`](Self::filter_type) → `enums::filter_t` | [`set_filter_type()`](Self::set_filter_type) |
+/// | `m_iFilterName` | `CUtlSymbolLarge[10]` | [`filter_name()`](Self::filter_name) → `SchemaArray<String>` | Through supported collection operations |
+/// | `m_hFilter` | `CHandle< CBaseEntity >[10]` | [`filter()`](Self::filter) → `SchemaArray<EntityHandle<wrappers::CBaseEntity>>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CFilterMultiple(pub(crate) super::CBaseFilter);
 
@@ -15,56 +39,68 @@ impl CFilterMultiple {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CFilterMultiple")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CFilterMultiple::m_nFilterType`.
+    /// Accesses engine field `CFilterMultiple::m_nFilterType` (`filter_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_filter_type` to handle errors.
     #[track_caller]
     pub fn filter_type(&self) -> crate::schema::enums::filter_t {
         crate::schema::expect_access(self.try_filter_type(), "CFilterMultiple::m_nFilterType")
     }
 
+    /// Reads `filter_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_filter_type(&self) -> Result<crate::schema::enums::filter_t, crate::ApiError> {
         let field = &fields::N_FILTER_TYPE;
         <crate::schema::enums::filter_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `filter_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_filter_type` to handle errors.
     #[track_caller]
     pub fn set_filter_type(&self, value: crate::schema::enums::filter_t) {
         crate::schema::expect_access(self.try_set_filter_type(value), "CFilterMultiple::m_nFilterType");
     }
 
+    /// Writes `filter_type` with network notification, returning access errors to the caller.
     pub fn try_set_filter_type(&self, value: crate::schema::enums::filter_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_FILTER_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFilterMultiple::m_iFilterName`.
+    /// Accesses engine field `CFilterMultiple::m_iFilterName` (`CUtlSymbolLarge[10]`).
     pub fn filter_name(&self) -> crate::schema::SchemaArray<String> {
         let field = &fields::I_FILTER_NAME;
         <crate::schema::SchemaArray<String>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFilterMultiple::m_hFilter`.
+    /// Accesses engine field `CFilterMultiple::m_hFilter` (`CHandle< CBaseEntity >[10]`).
     pub fn filter(&self) -> crate::schema::SchemaArray<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>> {
         let field = &fields::H_FILTER;
         <crate::schema::SchemaArray<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>>>::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseFilter` base class.
     pub fn parent(&self) -> super::CBaseFilter {
         self.0.clone()
     }

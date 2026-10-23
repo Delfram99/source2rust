@@ -2,6 +2,30 @@
 use super::super::classes::CRevertSaved as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CRevertSaved`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CModelPointEntity`](crate::schema::wrappers::CModelPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CRevertSaved)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_loadTime` | `float32` | [`load_time()`](Self::load_time) → `f32` | [`set_load_time()`](Self::set_load_time) |
+/// | `m_Duration` | `float32` | [`duration()`](Self::duration) → `f32` | [`set_duration()`](Self::set_duration) |
+/// | `m_HoldTime` | `float32` | [`hold_time()`](Self::hold_time) → `f32` | [`set_hold_time()`](Self::set_hold_time) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CRevertSaved(pub(crate) super::CModelPointEntity);
 
@@ -15,86 +39,112 @@ impl CRevertSaved {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CRevertSaved")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CRevertSaved::m_loadTime`.
+    /// Accesses engine field `CRevertSaved::m_loadTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_load_time` to handle errors.
     #[track_caller]
     pub fn load_time(&self) -> f32 {
         crate::schema::expect_access(self.try_load_time(), "CRevertSaved::m_loadTime")
     }
 
+    /// Reads `load_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_load_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LOAD_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `load_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_load_time` to handle errors.
     #[track_caller]
     pub fn set_load_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_load_time(value), "CRevertSaved::m_loadTime");
     }
 
+    /// Writes `load_time` with network notification, returning access errors to the caller.
     pub fn try_set_load_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LOAD_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CRevertSaved::m_Duration`.
+    /// Accesses engine field `CRevertSaved::m_Duration` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_duration` to handle errors.
     #[track_caller]
     pub fn duration(&self) -> f32 {
         crate::schema::expect_access(self.try_duration(), "CRevertSaved::m_Duration")
     }
 
+    /// Reads `duration`, returning an error for an invalid object or incompatible schema.
     pub fn try_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::DURATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `duration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_duration` to handle errors.
     #[track_caller]
     pub fn set_duration(&self, value: f32) {
         crate::schema::expect_access(self.try_set_duration(value), "CRevertSaved::m_Duration");
     }
 
+    /// Writes `duration` with network notification, returning access errors to the caller.
     pub fn try_set_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CRevertSaved::m_HoldTime`.
+    /// Accesses engine field `CRevertSaved::m_HoldTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hold_time` to handle errors.
     #[track_caller]
     pub fn hold_time(&self) -> f32 {
         crate::schema::expect_access(self.try_hold_time(), "CRevertSaved::m_HoldTime")
     }
 
+    /// Reads `hold_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_hold_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::HOLD_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `hold_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hold_time` to handle errors.
     #[track_caller]
     pub fn set_hold_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_hold_time(value), "CRevertSaved::m_HoldTime");
     }
 
+    /// Writes `hold_time` with network notification, returning access errors to the caller.
     pub fn try_set_hold_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::HOLD_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CModelPointEntity` base class.
     pub fn parent(&self) -> super::CModelPointEntity {
         self.0.clone()
     }

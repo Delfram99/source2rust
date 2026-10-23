@@ -2,6 +2,31 @@
 use super::super::classes::CPhysPulley as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPhysPulley`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPhysConstraint`](crate::schema::wrappers::CPhysConstraint). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPhysPulley)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_position2` | `Vector` | [`position2()`](Self::position2) → `Vector` | [`set_position2()`](Self::set_position2) |
+/// | `m_offset` | `Vector[2]` | [`offset()`](Self::offset) → `SchemaArray<Vector>` | Through supported collection operations |
+/// | `m_addLength` | `float32` | [`add_length()`](Self::add_length) → `f32` | [`set_add_length()`](Self::set_add_length) |
+/// | `m_gearRatio` | `float32` | [`gear_ratio()`](Self::gear_ratio) → `f32` | [`set_gear_ratio()`](Self::set_gear_ratio) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPhysPulley(pub(crate) super::CPhysConstraint);
 
@@ -15,92 +40,118 @@ impl CPhysPulley {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPhysPulley")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPhysPulley::m_position2`.
+    /// Accesses engine field `CPhysPulley::m_position2` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_position2` to handle errors.
     #[track_caller]
     pub fn position2(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_position2(), "CPhysPulley::m_position2")
     }
 
+    /// Reads `position2`, returning an error for an invalid object or incompatible schema.
     pub fn try_position2(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::POSITION2;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `position2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_position2` to handle errors.
     #[track_caller]
     pub fn set_position2(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_position2(value), "CPhysPulley::m_position2");
     }
 
+    /// Writes `position2` with network notification, returning access errors to the caller.
     pub fn try_set_position2(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::POSITION2;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysPulley::m_offset`.
+    /// Accesses engine field `CPhysPulley::m_offset` (`Vector[2]`).
     pub fn offset(&self) -> crate::schema::SchemaArray<crate::schema::Vector> {
         let field = &fields::OFFSET;
         <crate::schema::SchemaArray<crate::schema::Vector>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysPulley::m_addLength`.
+    /// Accesses engine field `CPhysPulley::m_addLength` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_add_length` to handle errors.
     #[track_caller]
     pub fn add_length(&self) -> f32 {
         crate::schema::expect_access(self.try_add_length(), "CPhysPulley::m_addLength")
     }
 
+    /// Reads `add_length`, returning an error for an invalid object or incompatible schema.
     pub fn try_add_length(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ADD_LENGTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `add_length` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_add_length` to handle errors.
     #[track_caller]
     pub fn set_add_length(&self, value: f32) {
         crate::schema::expect_access(self.try_set_add_length(value), "CPhysPulley::m_addLength");
     }
 
+    /// Writes `add_length` with network notification, returning access errors to the caller.
     pub fn try_set_add_length(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ADD_LENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysPulley::m_gearRatio`.
+    /// Accesses engine field `CPhysPulley::m_gearRatio` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_gear_ratio` to handle errors.
     #[track_caller]
     pub fn gear_ratio(&self) -> f32 {
         crate::schema::expect_access(self.try_gear_ratio(), "CPhysPulley::m_gearRatio")
     }
 
+    /// Reads `gear_ratio`, returning an error for an invalid object or incompatible schema.
     pub fn try_gear_ratio(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::GEAR_RATIO;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `gear_ratio` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_gear_ratio` to handle errors.
     #[track_caller]
     pub fn set_gear_ratio(&self, value: f32) {
         crate::schema::expect_access(self.try_set_gear_ratio(value), "CPhysPulley::m_gearRatio");
     }
 
+    /// Writes `gear_ratio` with network notification, returning access errors to the caller.
     pub fn try_set_gear_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::GEAR_RATIO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CPhysConstraint` base class.
     pub fn parent(&self) -> super::CPhysConstraint {
         self.0.clone()
     }

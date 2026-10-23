@@ -2,6 +2,37 @@
 use super::super::classes::CPathCorner as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPathCorner`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPointEntity`](crate::schema::wrappers::CPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPathCorner)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bTriggerLocomotionStop` | `bool` | [`trigger_locomotion_stop()`](Self::trigger_locomotion_stop) → `bool` | [`set_trigger_locomotion_stop()`](Self::set_trigger_locomotion_stop) |
+/// | `m_bSmoothArrival` | `bool` | [`smooth_arrival()`](Self::smooth_arrival) → `bool` | [`set_smooth_arrival()`](Self::set_smooth_arrival) |
+/// | `m_bExactPositioning` | `bool` | [`exact_positioning()`](Self::exact_positioning) → `bool` | [`set_exact_positioning()`](Self::set_exact_positioning) |
+/// | `m_flWait` | `float32` | [`wait()`](Self::wait) → `f32` | [`set_wait()`](Self::set_wait) |
+/// | `m_flRadius` | `float32` | [`radius()`](Self::radius) → `f32` | [`set_radius()`](Self::set_radius) |
+/// | `m_flWaypointSuccessRadiusWhenBlocked` | `float32` | [`waypoint_success_radius_when_blocked()`](Self::waypoint_success_radius_when_blocked) → `f32` | [`set_waypoint_success_radius_when_blocked()`](Self::set_waypoint_success_radius_when_blocked) |
+/// | `m_flWaypointSuccessRadius` | `float32` | [`waypoint_success_radius()`](Self::waypoint_success_radius) → `f32` | [`set_waypoint_success_radius()`](Self::set_waypoint_success_radius) |
+/// | `m_flPathEndDistanceFromGoal` | `float32` | [`path_end_distance_from_goal()`](Self::path_end_distance_from_goal) → `f32` | [`set_path_end_distance_from_goal()`](Self::set_path_end_distance_from_goal) |
+/// | `m_flSpeed` | `float32` | [`speed()`](Self::speed) → `f32` | [`set_speed()`](Self::set_speed) |
+/// | `m_OnPass` | `CEntityIOOutput` | [`on_pass()`](Self::on_pass) → `wrappers::CEntityIOOutput` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPathCorner(pub(crate) super::CPointEntity);
 
@@ -15,218 +46,286 @@ impl CPathCorner {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPathCorner")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPathCorner::m_bTriggerLocomotionStop`.
+    /// Accesses engine field `CPathCorner::m_bTriggerLocomotionStop` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_trigger_locomotion_stop` to handle errors.
     #[track_caller]
     pub fn trigger_locomotion_stop(&self) -> bool {
         crate::schema::expect_access(self.try_trigger_locomotion_stop(), "CPathCorner::m_bTriggerLocomotionStop")
     }
 
+    /// Reads `trigger_locomotion_stop`, returning an error for an invalid object or incompatible schema.
     pub fn try_trigger_locomotion_stop(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TRIGGER_LOCOMOTION_STOP;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `trigger_locomotion_stop` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_trigger_locomotion_stop` to handle errors.
     #[track_caller]
     pub fn set_trigger_locomotion_stop(&self, value: bool) {
         crate::schema::expect_access(self.try_set_trigger_locomotion_stop(value), "CPathCorner::m_bTriggerLocomotionStop");
     }
 
+    /// Writes `trigger_locomotion_stop` with network notification, returning access errors to the caller.
     pub fn try_set_trigger_locomotion_stop(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TRIGGER_LOCOMOTION_STOP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPathCorner::m_bSmoothArrival`.
+    /// Accesses engine field `CPathCorner::m_bSmoothArrival` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_smooth_arrival` to handle errors.
     #[track_caller]
     pub fn smooth_arrival(&self) -> bool {
         crate::schema::expect_access(self.try_smooth_arrival(), "CPathCorner::m_bSmoothArrival")
     }
 
+    /// Reads `smooth_arrival`, returning an error for an invalid object or incompatible schema.
     pub fn try_smooth_arrival(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SMOOTH_ARRIVAL;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `smooth_arrival` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_smooth_arrival` to handle errors.
     #[track_caller]
     pub fn set_smooth_arrival(&self, value: bool) {
         crate::schema::expect_access(self.try_set_smooth_arrival(value), "CPathCorner::m_bSmoothArrival");
     }
 
+    /// Writes `smooth_arrival` with network notification, returning access errors to the caller.
     pub fn try_set_smooth_arrival(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SMOOTH_ARRIVAL;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPathCorner::m_bExactPositioning`.
+    /// Accesses engine field `CPathCorner::m_bExactPositioning` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_exact_positioning` to handle errors.
     #[track_caller]
     pub fn exact_positioning(&self) -> bool {
         crate::schema::expect_access(self.try_exact_positioning(), "CPathCorner::m_bExactPositioning")
     }
 
+    /// Reads `exact_positioning`, returning an error for an invalid object or incompatible schema.
     pub fn try_exact_positioning(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_EXACT_POSITIONING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `exact_positioning` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_exact_positioning` to handle errors.
     #[track_caller]
     pub fn set_exact_positioning(&self, value: bool) {
         crate::schema::expect_access(self.try_set_exact_positioning(value), "CPathCorner::m_bExactPositioning");
     }
 
+    /// Writes `exact_positioning` with network notification, returning access errors to the caller.
     pub fn try_set_exact_positioning(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_EXACT_POSITIONING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPathCorner::m_flWait`.
+    /// Accesses engine field `CPathCorner::m_flWait` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_wait` to handle errors.
     #[track_caller]
     pub fn wait(&self) -> f32 {
         crate::schema::expect_access(self.try_wait(), "CPathCorner::m_flWait")
     }
 
+    /// Reads `wait`, returning an error for an invalid object or incompatible schema.
     pub fn try_wait(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_WAIT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `wait` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_wait` to handle errors.
     #[track_caller]
     pub fn set_wait(&self, value: f32) {
         crate::schema::expect_access(self.try_set_wait(value), "CPathCorner::m_flWait");
     }
 
+    /// Writes `wait` with network notification, returning access errors to the caller.
     pub fn try_set_wait(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_WAIT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPathCorner::m_flRadius`.
+    /// Accesses engine field `CPathCorner::m_flRadius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_radius` to handle errors.
     #[track_caller]
     pub fn radius(&self) -> f32 {
         crate::schema::expect_access(self.try_radius(), "CPathCorner::m_flRadius")
     }
 
+    /// Reads `radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_radius` to handle errors.
     #[track_caller]
     pub fn set_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_radius(value), "CPathCorner::m_flRadius");
     }
 
+    /// Writes `radius` with network notification, returning access errors to the caller.
     pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPathCorner::m_flWaypointSuccessRadiusWhenBlocked`.
+    /// Accesses engine field `CPathCorner::m_flWaypointSuccessRadiusWhenBlocked` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_waypoint_success_radius_when_blocked` to handle errors.
     #[track_caller]
     pub fn waypoint_success_radius_when_blocked(&self) -> f32 {
         crate::schema::expect_access(self.try_waypoint_success_radius_when_blocked(), "CPathCorner::m_flWaypointSuccessRadiusWhenBlocked")
     }
 
+    /// Reads `waypoint_success_radius_when_blocked`, returning an error for an invalid object or incompatible schema.
     pub fn try_waypoint_success_radius_when_blocked(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_WAYPOINT_SUCCESS_RADIUS_WHEN_BLOCKED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `waypoint_success_radius_when_blocked` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_waypoint_success_radius_when_blocked` to handle errors.
     #[track_caller]
     pub fn set_waypoint_success_radius_when_blocked(&self, value: f32) {
         crate::schema::expect_access(self.try_set_waypoint_success_radius_when_blocked(value), "CPathCorner::m_flWaypointSuccessRadiusWhenBlocked");
     }
 
+    /// Writes `waypoint_success_radius_when_blocked` with network notification, returning access errors to the caller.
     pub fn try_set_waypoint_success_radius_when_blocked(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_WAYPOINT_SUCCESS_RADIUS_WHEN_BLOCKED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPathCorner::m_flWaypointSuccessRadius`.
+    /// Accesses engine field `CPathCorner::m_flWaypointSuccessRadius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_waypoint_success_radius` to handle errors.
     #[track_caller]
     pub fn waypoint_success_radius(&self) -> f32 {
         crate::schema::expect_access(self.try_waypoint_success_radius(), "CPathCorner::m_flWaypointSuccessRadius")
     }
 
+    /// Reads `waypoint_success_radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_waypoint_success_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_WAYPOINT_SUCCESS_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `waypoint_success_radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_waypoint_success_radius` to handle errors.
     #[track_caller]
     pub fn set_waypoint_success_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_waypoint_success_radius(value), "CPathCorner::m_flWaypointSuccessRadius");
     }
 
+    /// Writes `waypoint_success_radius` with network notification, returning access errors to the caller.
     pub fn try_set_waypoint_success_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_WAYPOINT_SUCCESS_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPathCorner::m_flPathEndDistanceFromGoal`.
+    /// Accesses engine field `CPathCorner::m_flPathEndDistanceFromGoal` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_path_end_distance_from_goal` to handle errors.
     #[track_caller]
     pub fn path_end_distance_from_goal(&self) -> f32 {
         crate::schema::expect_access(self.try_path_end_distance_from_goal(), "CPathCorner::m_flPathEndDistanceFromGoal")
     }
 
+    /// Reads `path_end_distance_from_goal`, returning an error for an invalid object or incompatible schema.
     pub fn try_path_end_distance_from_goal(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PATH_END_DISTANCE_FROM_GOAL;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `path_end_distance_from_goal` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_path_end_distance_from_goal` to handle errors.
     #[track_caller]
     pub fn set_path_end_distance_from_goal(&self, value: f32) {
         crate::schema::expect_access(self.try_set_path_end_distance_from_goal(value), "CPathCorner::m_flPathEndDistanceFromGoal");
     }
 
+    /// Writes `path_end_distance_from_goal` with network notification, returning access errors to the caller.
     pub fn try_set_path_end_distance_from_goal(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PATH_END_DISTANCE_FROM_GOAL;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPathCorner::m_flSpeed`.
+    /// Accesses engine field `CPathCorner::m_flSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_speed` to handle errors.
     #[track_caller]
     pub fn speed(&self) -> f32 {
         crate::schema::expect_access(self.try_speed(), "CPathCorner::m_flSpeed")
     }
 
+    /// Reads `speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_speed` to handle errors.
     #[track_caller]
     pub fn set_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_speed(value), "CPathCorner::m_flSpeed");
     }
 
+    /// Writes `speed` with network notification, returning access errors to the caller.
     pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPathCorner::m_OnPass`.
+    /// Accesses engine field `CPathCorner::m_OnPass` (`CEntityIOOutput`).
     pub fn on_pass(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_PASS;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CPointEntity` base class.
     pub fn parent(&self) -> super::CPointEntity {
         self.0.clone()
     }

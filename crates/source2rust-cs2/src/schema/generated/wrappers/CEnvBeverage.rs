@@ -2,6 +2,29 @@
 use super::super::classes::CEnvBeverage as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CEnvBeverage`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CEnvBeverage)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_CanInDispenser` | `bool` | [`can_in_dispenser()`](Self::can_in_dispenser) → `bool` | [`set_can_in_dispenser()`](Self::set_can_in_dispenser) |
+/// | `m_nBeverageType` | `int32` | [`beverage_type()`](Self::beverage_type) → `i32` | [`set_beverage_type()`](Self::set_beverage_type) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CEnvBeverage(pub(crate) super::CBaseEntity);
 
@@ -15,65 +38,84 @@ impl CEnvBeverage {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CEnvBeverage")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CEnvBeverage::m_CanInDispenser`.
+    /// Accesses engine field `CEnvBeverage::m_CanInDispenser` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_can_in_dispenser` to handle errors.
     #[track_caller]
     pub fn can_in_dispenser(&self) -> bool {
         crate::schema::expect_access(self.try_can_in_dispenser(), "CEnvBeverage::m_CanInDispenser")
     }
 
+    /// Reads `can_in_dispenser`, returning an error for an invalid object or incompatible schema.
     pub fn try_can_in_dispenser(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::CAN_IN_DISPENSER;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `can_in_dispenser` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_can_in_dispenser` to handle errors.
     #[track_caller]
     pub fn set_can_in_dispenser(&self, value: bool) {
         crate::schema::expect_access(self.try_set_can_in_dispenser(value), "CEnvBeverage::m_CanInDispenser");
     }
 
+    /// Writes `can_in_dispenser` with network notification, returning access errors to the caller.
     pub fn try_set_can_in_dispenser(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::CAN_IN_DISPENSER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvBeverage::m_nBeverageType`.
+    /// Accesses engine field `CEnvBeverage::m_nBeverageType` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_beverage_type` to handle errors.
     #[track_caller]
     pub fn beverage_type(&self) -> i32 {
         crate::schema::expect_access(self.try_beverage_type(), "CEnvBeverage::m_nBeverageType")
     }
 
+    /// Reads `beverage_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_beverage_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_BEVERAGE_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `beverage_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_beverage_type` to handle errors.
     #[track_caller]
     pub fn set_beverage_type(&self, value: i32) {
         crate::schema::expect_access(self.try_set_beverage_type(value), "CEnvBeverage::m_nBeverageType");
     }
 
+    /// Writes `beverage_type` with network notification, returning access errors to the caller.
     pub fn try_set_beverage_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_BEVERAGE_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

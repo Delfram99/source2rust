@@ -2,6 +2,27 @@
 use super::super::classes::CountdownTimer as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CountdownTimer`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CountdownTimer)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_duration` | `float32` | [`duration()`](Self::duration) → `f32` | [`set_duration()`](Self::set_duration) |
+/// | `m_timestamp` | `float32` | [`timestamp()`](Self::timestamp) → `f32` | [`set_timestamp()`](Self::set_timestamp) |
+/// | `m_timescale` | `float32` | [`timescale()`](Self::timescale) → `f32` | [`set_timescale()`](Self::set_timescale) |
+/// | `m_nWorldGroupId` | `WorldGroupId_t` | [`world_group_id()`](Self::world_group_id) → `WorldGroupId` | [`set_world_group_id()`](Self::set_world_group_id) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CountdownTimer(pub(crate) SchemaObject);
 
@@ -15,97 +36,128 @@ impl CountdownTimer {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CountdownTimer")
     }
 
-    /// `CountdownTimer::m_duration`.
+    /// Accesses engine field `CountdownTimer::m_duration` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_duration` to handle errors.
     #[track_caller]
     pub fn duration(&self) -> f32 {
         crate::schema::expect_access(self.try_duration(), "CountdownTimer::m_duration")
     }
 
+    /// Reads `duration`, returning an error for an invalid object or incompatible schema.
     pub fn try_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::DURATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `duration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_duration` to handle errors.
     #[track_caller]
     pub fn set_duration(&self, value: f32) {
         crate::schema::expect_access(self.try_set_duration(value), "CountdownTimer::m_duration");
     }
 
+    /// Writes `duration` with network notification, returning access errors to the caller.
     pub fn try_set_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CountdownTimer::m_timestamp`.
+    /// Accesses engine field `CountdownTimer::m_timestamp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_timestamp` to handle errors.
     #[track_caller]
     pub fn timestamp(&self) -> f32 {
         crate::schema::expect_access(self.try_timestamp(), "CountdownTimer::m_timestamp")
     }
 
+    /// Reads `timestamp`, returning an error for an invalid object or incompatible schema.
     pub fn try_timestamp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::TIMESTAMP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `timestamp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_timestamp` to handle errors.
     #[track_caller]
     pub fn set_timestamp(&self, value: f32) {
         crate::schema::expect_access(self.try_set_timestamp(value), "CountdownTimer::m_timestamp");
     }
 
+    /// Writes `timestamp` with network notification, returning access errors to the caller.
     pub fn try_set_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::TIMESTAMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CountdownTimer::m_timescale`.
+    /// Accesses engine field `CountdownTimer::m_timescale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_timescale` to handle errors.
     #[track_caller]
     pub fn timescale(&self) -> f32 {
         crate::schema::expect_access(self.try_timescale(), "CountdownTimer::m_timescale")
     }
 
+    /// Reads `timescale`, returning an error for an invalid object or incompatible schema.
     pub fn try_timescale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::TIMESCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `timescale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_timescale` to handle errors.
     #[track_caller]
     pub fn set_timescale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_timescale(value), "CountdownTimer::m_timescale");
     }
 
+    /// Writes `timescale` with network notification, returning access errors to the caller.
     pub fn try_set_timescale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::TIMESCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CountdownTimer::m_nWorldGroupId`.
+    /// Accesses engine field `CountdownTimer::m_nWorldGroupId` (`WorldGroupId_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_world_group_id` to handle errors.
     #[track_caller]
     pub fn world_group_id(&self) -> crate::schema::WorldGroupId {
         crate::schema::expect_access(self.try_world_group_id(), "CountdownTimer::m_nWorldGroupId")
     }
 
+    /// Reads `world_group_id`, returning an error for an invalid object or incompatible schema.
     pub fn try_world_group_id(&self) -> Result<crate::schema::WorldGroupId, crate::ApiError> {
         let field = &fields::N_WORLD_GROUP_ID;
         <crate::schema::WorldGroupId as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `world_group_id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_world_group_id` to handle errors.
     #[track_caller]
     pub fn set_world_group_id(&self, value: crate::schema::WorldGroupId) {
         crate::schema::expect_access(self.try_set_world_group_id(value), "CountdownTimer::m_nWorldGroupId");
     }
 
+    /// Writes `world_group_id` with network notification, returning access errors to the caller.
     pub fn try_set_world_group_id(&self, value: crate::schema::WorldGroupId) -> Result<(), crate::ApiError> {
         let field = &fields::N_WORLD_GROUP_ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))

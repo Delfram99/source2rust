@@ -2,6 +2,28 @@
 use super::super::classes::SimpleConstraintSoundProfile as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `SimpleConstraintSoundProfile`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::SimpleConstraintSoundProfile)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flKeyPointMinSoundThreshold` | `float32` | [`key_point_min_sound_threshold()`](Self::key_point_min_sound_threshold) → `f32` | [`set_key_point_min_sound_threshold()`](Self::set_key_point_min_sound_threshold) |
+/// | `m_flKeyPointMaxSoundThreshold` | `float32` | [`key_point_max_sound_threshold()`](Self::key_point_max_sound_threshold) → `f32` | [`set_key_point_max_sound_threshold()`](Self::set_key_point_max_sound_threshold) |
+/// | `m_reversalSoundThresholdSmall` | `float32` | [`reversal_sound_threshold_small()`](Self::reversal_sound_threshold_small) → `f32` | [`set_reversal_sound_threshold_small()`](Self::set_reversal_sound_threshold_small) |
+/// | `m_reversalSoundThresholdMedium` | `float32` | [`reversal_sound_threshold_medium()`](Self::reversal_sound_threshold_medium) → `f32` | [`set_reversal_sound_threshold_medium()`](Self::set_reversal_sound_threshold_medium) |
+/// | `m_reversalSoundThresholdLarge` | `float32` | [`reversal_sound_threshold_large()`](Self::reversal_sound_threshold_large) → `f32` | [`set_reversal_sound_threshold_large()`](Self::set_reversal_sound_threshold_large) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct SimpleConstraintSoundProfile(pub(crate) SchemaObject);
 
@@ -15,118 +37,156 @@ impl SimpleConstraintSoundProfile {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"SimpleConstraintSoundProfile")
     }
 
-    /// `SimpleConstraintSoundProfile::m_flKeyPointMinSoundThreshold`.
+    /// Accesses engine field `SimpleConstraintSoundProfile::m_flKeyPointMinSoundThreshold` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_key_point_min_sound_threshold` to handle errors.
     #[track_caller]
     pub fn key_point_min_sound_threshold(&self) -> f32 {
         crate::schema::expect_access(self.try_key_point_min_sound_threshold(), "SimpleConstraintSoundProfile::m_flKeyPointMinSoundThreshold")
     }
 
+    /// Reads `key_point_min_sound_threshold`, returning an error for an invalid object or incompatible schema.
     pub fn try_key_point_min_sound_threshold(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_KEY_POINT_MIN_SOUND_THRESHOLD;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `key_point_min_sound_threshold` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_key_point_min_sound_threshold` to handle errors.
     #[track_caller]
     pub fn set_key_point_min_sound_threshold(&self, value: f32) {
         crate::schema::expect_access(self.try_set_key_point_min_sound_threshold(value), "SimpleConstraintSoundProfile::m_flKeyPointMinSoundThreshold");
     }
 
+    /// Writes `key_point_min_sound_threshold` with network notification, returning access errors to the caller.
     pub fn try_set_key_point_min_sound_threshold(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_KEY_POINT_MIN_SOUND_THRESHOLD;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `SimpleConstraintSoundProfile::m_flKeyPointMaxSoundThreshold`.
+    /// Accesses engine field `SimpleConstraintSoundProfile::m_flKeyPointMaxSoundThreshold` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_key_point_max_sound_threshold` to handle errors.
     #[track_caller]
     pub fn key_point_max_sound_threshold(&self) -> f32 {
         crate::schema::expect_access(self.try_key_point_max_sound_threshold(), "SimpleConstraintSoundProfile::m_flKeyPointMaxSoundThreshold")
     }
 
+    /// Reads `key_point_max_sound_threshold`, returning an error for an invalid object or incompatible schema.
     pub fn try_key_point_max_sound_threshold(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_KEY_POINT_MAX_SOUND_THRESHOLD;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `key_point_max_sound_threshold` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_key_point_max_sound_threshold` to handle errors.
     #[track_caller]
     pub fn set_key_point_max_sound_threshold(&self, value: f32) {
         crate::schema::expect_access(self.try_set_key_point_max_sound_threshold(value), "SimpleConstraintSoundProfile::m_flKeyPointMaxSoundThreshold");
     }
 
+    /// Writes `key_point_max_sound_threshold` with network notification, returning access errors to the caller.
     pub fn try_set_key_point_max_sound_threshold(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_KEY_POINT_MAX_SOUND_THRESHOLD;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `SimpleConstraintSoundProfile::m_reversalSoundThresholdSmall`.
+    /// Accesses engine field `SimpleConstraintSoundProfile::m_reversalSoundThresholdSmall` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_reversal_sound_threshold_small` to handle errors.
     #[track_caller]
     pub fn reversal_sound_threshold_small(&self) -> f32 {
         crate::schema::expect_access(self.try_reversal_sound_threshold_small(), "SimpleConstraintSoundProfile::m_reversalSoundThresholdSmall")
     }
 
+    /// Reads `reversal_sound_threshold_small`, returning an error for an invalid object or incompatible schema.
     pub fn try_reversal_sound_threshold_small(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::REVERSAL_SOUND_THRESHOLD_SMALL;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `reversal_sound_threshold_small` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_reversal_sound_threshold_small` to handle errors.
     #[track_caller]
     pub fn set_reversal_sound_threshold_small(&self, value: f32) {
         crate::schema::expect_access(self.try_set_reversal_sound_threshold_small(value), "SimpleConstraintSoundProfile::m_reversalSoundThresholdSmall");
     }
 
+    /// Writes `reversal_sound_threshold_small` with network notification, returning access errors to the caller.
     pub fn try_set_reversal_sound_threshold_small(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::REVERSAL_SOUND_THRESHOLD_SMALL;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `SimpleConstraintSoundProfile::m_reversalSoundThresholdMedium`.
+    /// Accesses engine field `SimpleConstraintSoundProfile::m_reversalSoundThresholdMedium` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_reversal_sound_threshold_medium` to handle errors.
     #[track_caller]
     pub fn reversal_sound_threshold_medium(&self) -> f32 {
         crate::schema::expect_access(self.try_reversal_sound_threshold_medium(), "SimpleConstraintSoundProfile::m_reversalSoundThresholdMedium")
     }
 
+    /// Reads `reversal_sound_threshold_medium`, returning an error for an invalid object or incompatible schema.
     pub fn try_reversal_sound_threshold_medium(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::REVERSAL_SOUND_THRESHOLD_MEDIUM;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `reversal_sound_threshold_medium` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_reversal_sound_threshold_medium` to handle errors.
     #[track_caller]
     pub fn set_reversal_sound_threshold_medium(&self, value: f32) {
         crate::schema::expect_access(self.try_set_reversal_sound_threshold_medium(value), "SimpleConstraintSoundProfile::m_reversalSoundThresholdMedium");
     }
 
+    /// Writes `reversal_sound_threshold_medium` with network notification, returning access errors to the caller.
     pub fn try_set_reversal_sound_threshold_medium(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::REVERSAL_SOUND_THRESHOLD_MEDIUM;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `SimpleConstraintSoundProfile::m_reversalSoundThresholdLarge`.
+    /// Accesses engine field `SimpleConstraintSoundProfile::m_reversalSoundThresholdLarge` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_reversal_sound_threshold_large` to handle errors.
     #[track_caller]
     pub fn reversal_sound_threshold_large(&self) -> f32 {
         crate::schema::expect_access(self.try_reversal_sound_threshold_large(), "SimpleConstraintSoundProfile::m_reversalSoundThresholdLarge")
     }
 
+    /// Reads `reversal_sound_threshold_large`, returning an error for an invalid object or incompatible schema.
     pub fn try_reversal_sound_threshold_large(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::REVERSAL_SOUND_THRESHOLD_LARGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `reversal_sound_threshold_large` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_reversal_sound_threshold_large` to handle errors.
     #[track_caller]
     pub fn set_reversal_sound_threshold_large(&self, value: f32) {
         crate::schema::expect_access(self.try_set_reversal_sound_threshold_large(value), "SimpleConstraintSoundProfile::m_reversalSoundThresholdLarge");
     }
 
+    /// Writes `reversal_sound_threshold_large` with network notification, returning access errors to the caller.
     pub fn try_set_reversal_sound_threshold_large(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::REVERSAL_SOUND_THRESHOLD_LARGE;
         self.object().set_float(field.class, field.field, value, true)

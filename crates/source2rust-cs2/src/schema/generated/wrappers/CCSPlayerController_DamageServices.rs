@@ -2,6 +2,29 @@
 use super::super::classes::CCSPlayerController_DamageServices as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSPlayerController_DamageServices`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPlayerControllerComponent`](crate::schema::wrappers::CPlayerControllerComponent). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSPlayerController_DamageServices)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nSendUpdate` | `int32` | [`send_update()`](Self::send_update) → `i32` | [`set_send_update()`](Self::set_send_update) |
+/// | `m_DamageList` | `CUtlVectorEmbeddedNetworkVar< CDamageRecord >` | [`damage_list()`](Self::damage_list) → `SchemaVector<wrappers::CDamageRecord>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSPlayerController_DamageServices(pub(crate) super::CPlayerControllerComponent);
 
@@ -15,45 +38,56 @@ impl CCSPlayerController_DamageServices {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSPlayerController_DamageServices")
     }
 
-    /// `CCSPlayerController_DamageServices::m_nSendUpdate`.
+    /// Accesses engine field `CCSPlayerController_DamageServices::m_nSendUpdate` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_send_update` to handle errors.
     #[track_caller]
     pub fn send_update(&self) -> i32 {
         crate::schema::expect_access(self.try_send_update(), "CCSPlayerController_DamageServices::m_nSendUpdate")
     }
 
+    /// Reads `send_update`, returning an error for an invalid object or incompatible schema.
     pub fn try_send_update(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SEND_UPDATE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `send_update` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_send_update` to handle errors.
     #[track_caller]
     pub fn set_send_update(&self, value: i32) {
         crate::schema::expect_access(self.try_set_send_update(value), "CCSPlayerController_DamageServices::m_nSendUpdate");
     }
 
+    /// Writes `send_update` with network notification, returning access errors to the caller.
     pub fn try_set_send_update(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SEND_UPDATE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerController_DamageServices::m_DamageList`.
+    /// Accesses engine field `CCSPlayerController_DamageServices::m_DamageList` (`CUtlVectorEmbeddedNetworkVar< CDamageRecord >`).
     pub fn damage_list(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::CDamageRecord> {
         let field = &fields::DAMAGE_LIST;
         <crate::schema::SchemaVector<crate::schema::wrappers::CDamageRecord>>::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CPlayerControllerComponent` base class.
     pub fn parent(&self) -> super::CPlayerControllerComponent {
         self.0.clone()
     }

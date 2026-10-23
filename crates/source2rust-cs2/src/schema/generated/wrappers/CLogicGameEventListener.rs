@@ -2,6 +2,32 @@
 use super::super::classes::CLogicGameEventListener as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CLogicGameEventListener`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CLogicGameEventListener)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_OnEventFired` | `CEntityIOOutput` | [`on_event_fired()`](Self::on_event_fired) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_iszGameEventName` | `CUtlSymbolLarge` | [`game_event_name()`](Self::game_event_name) → `String` | [`set_game_event_name()`](Self::set_game_event_name) |
+/// | `m_iszGameEventItem` | `CUtlSymbolLarge` | [`game_event_item()`](Self::game_event_item) → `String` | [`set_game_event_item()`](Self::set_game_event_item) |
+/// | `m_bEnabled` | `bool` | [`enabled()`](Self::enabled) → `bool` | [`set_enabled()`](Self::set_enabled) |
+/// | `m_bStartDisabled` | `bool` | [`start_disabled()`](Self::start_disabled) → `bool` | [`set_start_disabled()`](Self::set_start_disabled) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CLogicGameEventListener(pub(crate) super::CLogicalEntity);
 
@@ -15,113 +41,146 @@ impl CLogicGameEventListener {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CLogicGameEventListener")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CLogicGameEventListener::m_OnEventFired`.
+    /// Accesses engine field `CLogicGameEventListener::m_OnEventFired` (`CEntityIOOutput`).
     pub fn on_event_fired(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_EVENT_FIRED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicGameEventListener::m_iszGameEventName`.
+    /// Accesses engine field `CLogicGameEventListener::m_iszGameEventName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_game_event_name` to handle errors.
     #[track_caller]
     pub fn game_event_name(&self) -> String {
         crate::schema::expect_access(self.try_game_event_name(), "CLogicGameEventListener::m_iszGameEventName")
     }
 
+    /// Reads `game_event_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_game_event_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_GAME_EVENT_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `game_event_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_game_event_name` to handle errors.
     #[track_caller]
     pub fn set_game_event_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_game_event_name(value), "CLogicGameEventListener::m_iszGameEventName");
     }
 
+    /// Writes `game_event_name` with network notification, returning access errors to the caller.
     pub fn try_set_game_event_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_GAME_EVENT_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CLogicGameEventListener::m_iszGameEventItem`.
+    /// Accesses engine field `CLogicGameEventListener::m_iszGameEventItem` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_game_event_item` to handle errors.
     #[track_caller]
     pub fn game_event_item(&self) -> String {
         crate::schema::expect_access(self.try_game_event_item(), "CLogicGameEventListener::m_iszGameEventItem")
     }
 
+    /// Reads `game_event_item`, returning an error for an invalid object or incompatible schema.
     pub fn try_game_event_item(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_GAME_EVENT_ITEM;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `game_event_item` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_game_event_item` to handle errors.
     #[track_caller]
     pub fn set_game_event_item(&self, value: &str) {
         crate::schema::expect_access(self.try_set_game_event_item(value), "CLogicGameEventListener::m_iszGameEventItem");
     }
 
+    /// Writes `game_event_item` with network notification, returning access errors to the caller.
     pub fn try_set_game_event_item(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_GAME_EVENT_ITEM;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CLogicGameEventListener::m_bEnabled`.
+    /// Accesses engine field `CLogicGameEventListener::m_bEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enabled` to handle errors.
     #[track_caller]
     pub fn enabled(&self) -> bool {
         crate::schema::expect_access(self.try_enabled(), "CLogicGameEventListener::m_bEnabled")
     }
 
+    /// Reads `enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enabled` to handle errors.
     #[track_caller]
     pub fn set_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enabled(value), "CLogicGameEventListener::m_bEnabled");
     }
 
+    /// Writes `enabled` with network notification, returning access errors to the caller.
     pub fn try_set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CLogicGameEventListener::m_bStartDisabled`.
+    /// Accesses engine field `CLogicGameEventListener::m_bStartDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_disabled` to handle errors.
     #[track_caller]
     pub fn start_disabled(&self) -> bool {
         crate::schema::expect_access(self.try_start_disabled(), "CLogicGameEventListener::m_bStartDisabled")
     }
 
+    /// Reads `start_disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `start_disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_disabled` to handle errors.
     #[track_caller]
     pub fn set_start_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_start_disabled(value), "CLogicGameEventListener::m_bStartDisabled");
     }
 
+    /// Writes `start_disabled` with network notification, returning access errors to the caller.
     pub fn try_set_start_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

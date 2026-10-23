@@ -2,6 +2,35 @@
 use super::super::classes::CTriggerPush as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CTriggerPush`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseTrigger`](crate::schema::wrappers::CBaseTrigger). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CTriggerPush)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_angPushEntitySpace` | `QAngle` | [`push_entity_space()`](Self::push_entity_space) → `QAngle` | [`set_push_entity_space()`](Self::set_push_entity_space) |
+/// | `m_vecPushDirEntitySpace` | `Vector` | [`push_dir_entity_space()`](Self::push_dir_entity_space) → `Vector` | [`set_push_dir_entity_space()`](Self::set_push_dir_entity_space) |
+/// | `m_bTriggerOnStartTouch` | `bool` | [`trigger_on_start_touch()`](Self::trigger_on_start_touch) → `bool` | [`set_trigger_on_start_touch()`](Self::set_trigger_on_start_touch) |
+/// | `m_bUsePathSimple` | `bool` | [`use_path_simple()`](Self::use_path_simple) → `bool` | [`set_use_path_simple()`](Self::set_use_path_simple) |
+/// | `m_iszPathSimpleName` | `CUtlSymbolLarge` | [`path_simple_name()`](Self::path_simple_name) → `String` | [`set_path_simple_name()`](Self::set_path_simple_name) |
+/// | `m_PathSimple` | `CHandle< CPathSimple >` | [`path_simple()`](Self::path_simple) → `wrappers::CPathSimple` | [`set_path_simple(i32)`](Self::set_path_simple) (full handle) |
+/// | `m_splinePushType` | `uint32` | [`spline_push_type()`](Self::spline_push_type) → `u32` | [`set_spline_push_type()`](Self::set_spline_push_type) |
+/// | `m_flSpeed` | `float32` | [`speed()`](Self::speed) → `f32` | [`set_speed()`](Self::set_speed) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CTriggerPush(pub(crate) super::CBaseTrigger);
 
@@ -15,186 +44,244 @@ impl CTriggerPush {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CTriggerPush")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CTriggerPush::m_angPushEntitySpace`.
+    /// Accesses engine field `CTriggerPush::m_angPushEntitySpace` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_push_entity_space` to handle errors.
     #[track_caller]
     pub fn push_entity_space(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_push_entity_space(), "CTriggerPush::m_angPushEntitySpace")
     }
 
+    /// Reads `push_entity_space`, returning an error for an invalid object or incompatible schema.
     pub fn try_push_entity_space(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANG_PUSH_ENTITY_SPACE;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `push_entity_space` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_push_entity_space` to handle errors.
     #[track_caller]
     pub fn set_push_entity_space(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_push_entity_space(value), "CTriggerPush::m_angPushEntitySpace");
     }
 
+    /// Writes `push_entity_space` with network notification, returning access errors to the caller.
     pub fn try_set_push_entity_space(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANG_PUSH_ENTITY_SPACE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerPush::m_vecPushDirEntitySpace`.
+    /// Accesses engine field `CTriggerPush::m_vecPushDirEntitySpace` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_push_dir_entity_space` to handle errors.
     #[track_caller]
     pub fn push_dir_entity_space(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_push_dir_entity_space(), "CTriggerPush::m_vecPushDirEntitySpace")
     }
 
+    /// Reads `push_dir_entity_space`, returning an error for an invalid object or incompatible schema.
     pub fn try_push_dir_entity_space(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_PUSH_DIR_ENTITY_SPACE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `push_dir_entity_space` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_push_dir_entity_space` to handle errors.
     #[track_caller]
     pub fn set_push_dir_entity_space(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_push_dir_entity_space(value), "CTriggerPush::m_vecPushDirEntitySpace");
     }
 
+    /// Writes `push_dir_entity_space` with network notification, returning access errors to the caller.
     pub fn try_set_push_dir_entity_space(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_PUSH_DIR_ENTITY_SPACE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerPush::m_bTriggerOnStartTouch`.
+    /// Accesses engine field `CTriggerPush::m_bTriggerOnStartTouch` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_trigger_on_start_touch` to handle errors.
     #[track_caller]
     pub fn trigger_on_start_touch(&self) -> bool {
         crate::schema::expect_access(self.try_trigger_on_start_touch(), "CTriggerPush::m_bTriggerOnStartTouch")
     }
 
+    /// Reads `trigger_on_start_touch`, returning an error for an invalid object or incompatible schema.
     pub fn try_trigger_on_start_touch(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TRIGGER_ON_START_TOUCH;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `trigger_on_start_touch` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_trigger_on_start_touch` to handle errors.
     #[track_caller]
     pub fn set_trigger_on_start_touch(&self, value: bool) {
         crate::schema::expect_access(self.try_set_trigger_on_start_touch(value), "CTriggerPush::m_bTriggerOnStartTouch");
     }
 
+    /// Writes `trigger_on_start_touch` with network notification, returning access errors to the caller.
     pub fn try_set_trigger_on_start_touch(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TRIGGER_ON_START_TOUCH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTriggerPush::m_bUsePathSimple`.
+    /// Accesses engine field `CTriggerPush::m_bUsePathSimple` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_use_path_simple` to handle errors.
     #[track_caller]
     pub fn use_path_simple(&self) -> bool {
         crate::schema::expect_access(self.try_use_path_simple(), "CTriggerPush::m_bUsePathSimple")
     }
 
+    /// Reads `use_path_simple`, returning an error for an invalid object or incompatible schema.
     pub fn try_use_path_simple(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_PATH_SIMPLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `use_path_simple` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_use_path_simple` to handle errors.
     #[track_caller]
     pub fn set_use_path_simple(&self, value: bool) {
         crate::schema::expect_access(self.try_set_use_path_simple(value), "CTriggerPush::m_bUsePathSimple");
     }
 
+    /// Writes `use_path_simple` with network notification, returning access errors to the caller.
     pub fn try_set_use_path_simple(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_PATH_SIMPLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTriggerPush::m_iszPathSimpleName`.
+    /// Accesses engine field `CTriggerPush::m_iszPathSimpleName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_path_simple_name` to handle errors.
     #[track_caller]
     pub fn path_simple_name(&self) -> String {
         crate::schema::expect_access(self.try_path_simple_name(), "CTriggerPush::m_iszPathSimpleName")
     }
 
+    /// Reads `path_simple_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_path_simple_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_PATH_SIMPLE_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `path_simple_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_path_simple_name` to handle errors.
     #[track_caller]
     pub fn set_path_simple_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_path_simple_name(value), "CTriggerPush::m_iszPathSimpleName");
     }
 
+    /// Writes `path_simple_name` with network notification, returning access errors to the caller.
     pub fn try_set_path_simple_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_PATH_SIMPLE_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CTriggerPush::m_PathSimple`.
+    /// Accesses engine field `CTriggerPush::m_PathSimple` (`CHandle< CPathSimple >`).
     pub fn path_simple(&self) -> super::CPathSimple {
         let field = &fields::PATH_SIMPLE;
         super::CPathSimple::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `path_simple` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_path_simple` to handle errors.
     #[track_caller]
     pub fn set_path_simple(&self, value: i32) {
         crate::schema::expect_access(self.try_set_path_simple(value), "CTriggerPush::m_PathSimple");
     }
 
+    /// Writes `path_simple` with network notification, returning access errors to the caller.
     pub fn try_set_path_simple(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PATH_SIMPLE;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CTriggerPush::m_splinePushType`.
+    /// Accesses engine field `CTriggerPush::m_splinePushType` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spline_push_type` to handle errors.
     #[track_caller]
     pub fn spline_push_type(&self) -> u32 {
         crate::schema::expect_access(self.try_spline_push_type(), "CTriggerPush::m_splinePushType")
     }
 
+    /// Reads `spline_push_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_spline_push_type(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::SPLINE_PUSH_TYPE;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `spline_push_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spline_push_type` to handle errors.
     #[track_caller]
     pub fn set_spline_push_type(&self, value: u32) {
         crate::schema::expect_access(self.try_set_spline_push_type(value), "CTriggerPush::m_splinePushType");
     }
 
+    /// Writes `spline_push_type` with network notification, returning access errors to the caller.
     pub fn try_set_spline_push_type(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::SPLINE_PUSH_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerPush::m_flSpeed`.
+    /// Accesses engine field `CTriggerPush::m_flSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_speed` to handle errors.
     #[track_caller]
     pub fn speed(&self) -> f32 {
         crate::schema::expect_access(self.try_speed(), "CTriggerPush::m_flSpeed")
     }
 
+    /// Reads `speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_speed` to handle errors.
     #[track_caller]
     pub fn set_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_speed(value), "CTriggerPush::m_flSpeed");
     }
 
+    /// Writes `speed` with network notification, returning access errors to the caller.
     pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseTrigger` base class.
     pub fn parent(&self) -> super::CBaseTrigger {
         self.0.clone()
     }

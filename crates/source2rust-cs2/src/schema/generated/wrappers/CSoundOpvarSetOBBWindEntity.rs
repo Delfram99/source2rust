@@ -2,6 +2,35 @@
 use super::super::classes::CSoundOpvarSetOBBWindEntity as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CSoundOpvarSetOBBWindEntity`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CSoundOpvarSetPointBase`](crate::schema::wrappers::CSoundOpvarSetPointBase). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CSoundOpvarSetOBBWindEntity)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_vMins` | `Vector` | [`mins()`](Self::mins) → `Vector` | [`set_mins()`](Self::set_mins) |
+/// | `m_vMaxs` | `Vector` | [`maxs()`](Self::maxs) → `Vector` | [`set_maxs()`](Self::set_maxs) |
+/// | `m_vDistanceMins` | `Vector` | [`distance_mins()`](Self::distance_mins) → `Vector` | [`set_distance_mins()`](Self::set_distance_mins) |
+/// | `m_vDistanceMaxs` | `Vector` | [`distance_maxs()`](Self::distance_maxs) → `Vector` | [`set_distance_maxs()`](Self::set_distance_maxs) |
+/// | `m_flWindMin` | `float32` | [`wind_min()`](Self::wind_min) → `f32` | [`set_wind_min()`](Self::set_wind_min) |
+/// | `m_flWindMax` | `float32` | [`wind_max()`](Self::wind_max) → `f32` | [`set_wind_max()`](Self::set_wind_max) |
+/// | `m_flWindMapMin` | `float32` | [`wind_map_min()`](Self::wind_map_min) → `f32` | [`set_wind_map_min()`](Self::set_wind_map_min) |
+/// | `m_flWindMapMax` | `float32` | [`wind_map_max()`](Self::wind_map_max) → `f32` | [`set_wind_map_max()`](Self::set_wind_map_max) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CSoundOpvarSetOBBWindEntity(pub(crate) super::CSoundOpvarSetPointBase);
 
@@ -15,191 +44,252 @@ impl CSoundOpvarSetOBBWindEntity {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CSoundOpvarSetOBBWindEntity")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CSoundOpvarSetOBBWindEntity::m_vMins`.
+    /// Accesses engine field `CSoundOpvarSetOBBWindEntity::m_vMins` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_mins` to handle errors.
     #[track_caller]
     pub fn mins(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_mins(), "CSoundOpvarSetOBBWindEntity::m_vMins")
     }
 
+    /// Reads `mins`, returning an error for an invalid object or incompatible schema.
     pub fn try_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `mins` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_mins` to handle errors.
     #[track_caller]
     pub fn set_mins(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_mins(value), "CSoundOpvarSetOBBWindEntity::m_vMins");
     }
 
+    /// Writes `mins` with network notification, returning access errors to the caller.
     pub fn try_set_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetOBBWindEntity::m_vMaxs`.
+    /// Accesses engine field `CSoundOpvarSetOBBWindEntity::m_vMaxs` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_maxs` to handle errors.
     #[track_caller]
     pub fn maxs(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_maxs(), "CSoundOpvarSetOBBWindEntity::m_vMaxs")
     }
 
+    /// Reads `maxs`, returning an error for an invalid object or incompatible schema.
     pub fn try_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `maxs` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_maxs` to handle errors.
     #[track_caller]
     pub fn set_maxs(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_maxs(value), "CSoundOpvarSetOBBWindEntity::m_vMaxs");
     }
 
+    /// Writes `maxs` with network notification, returning access errors to the caller.
     pub fn try_set_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetOBBWindEntity::m_vDistanceMins`.
+    /// Accesses engine field `CSoundOpvarSetOBBWindEntity::m_vDistanceMins` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_distance_mins` to handle errors.
     #[track_caller]
     pub fn distance_mins(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_distance_mins(), "CSoundOpvarSetOBBWindEntity::m_vDistanceMins")
     }
 
+    /// Reads `distance_mins`, returning an error for an invalid object or incompatible schema.
     pub fn try_distance_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_DISTANCE_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `distance_mins` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_distance_mins` to handle errors.
     #[track_caller]
     pub fn set_distance_mins(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_distance_mins(value), "CSoundOpvarSetOBBWindEntity::m_vDistanceMins");
     }
 
+    /// Writes `distance_mins` with network notification, returning access errors to the caller.
     pub fn try_set_distance_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_DISTANCE_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetOBBWindEntity::m_vDistanceMaxs`.
+    /// Accesses engine field `CSoundOpvarSetOBBWindEntity::m_vDistanceMaxs` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_distance_maxs` to handle errors.
     #[track_caller]
     pub fn distance_maxs(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_distance_maxs(), "CSoundOpvarSetOBBWindEntity::m_vDistanceMaxs")
     }
 
+    /// Reads `distance_maxs`, returning an error for an invalid object or incompatible schema.
     pub fn try_distance_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_DISTANCE_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `distance_maxs` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_distance_maxs` to handle errors.
     #[track_caller]
     pub fn set_distance_maxs(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_distance_maxs(value), "CSoundOpvarSetOBBWindEntity::m_vDistanceMaxs");
     }
 
+    /// Writes `distance_maxs` with network notification, returning access errors to the caller.
     pub fn try_set_distance_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_DISTANCE_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetOBBWindEntity::m_flWindMin`.
+    /// Accesses engine field `CSoundOpvarSetOBBWindEntity::m_flWindMin` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_wind_min` to handle errors.
     #[track_caller]
     pub fn wind_min(&self) -> f32 {
         crate::schema::expect_access(self.try_wind_min(), "CSoundOpvarSetOBBWindEntity::m_flWindMin")
     }
 
+    /// Reads `wind_min`, returning an error for an invalid object or incompatible schema.
     pub fn try_wind_min(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_WIND_MIN;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `wind_min` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_wind_min` to handle errors.
     #[track_caller]
     pub fn set_wind_min(&self, value: f32) {
         crate::schema::expect_access(self.try_set_wind_min(value), "CSoundOpvarSetOBBWindEntity::m_flWindMin");
     }
 
+    /// Writes `wind_min` with network notification, returning access errors to the caller.
     pub fn try_set_wind_min(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_WIND_MIN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetOBBWindEntity::m_flWindMax`.
+    /// Accesses engine field `CSoundOpvarSetOBBWindEntity::m_flWindMax` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_wind_max` to handle errors.
     #[track_caller]
     pub fn wind_max(&self) -> f32 {
         crate::schema::expect_access(self.try_wind_max(), "CSoundOpvarSetOBBWindEntity::m_flWindMax")
     }
 
+    /// Reads `wind_max`, returning an error for an invalid object or incompatible schema.
     pub fn try_wind_max(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_WIND_MAX;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `wind_max` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_wind_max` to handle errors.
     #[track_caller]
     pub fn set_wind_max(&self, value: f32) {
         crate::schema::expect_access(self.try_set_wind_max(value), "CSoundOpvarSetOBBWindEntity::m_flWindMax");
     }
 
+    /// Writes `wind_max` with network notification, returning access errors to the caller.
     pub fn try_set_wind_max(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_WIND_MAX;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetOBBWindEntity::m_flWindMapMin`.
+    /// Accesses engine field `CSoundOpvarSetOBBWindEntity::m_flWindMapMin` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_wind_map_min` to handle errors.
     #[track_caller]
     pub fn wind_map_min(&self) -> f32 {
         crate::schema::expect_access(self.try_wind_map_min(), "CSoundOpvarSetOBBWindEntity::m_flWindMapMin")
     }
 
+    /// Reads `wind_map_min`, returning an error for an invalid object or incompatible schema.
     pub fn try_wind_map_min(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_WIND_MAP_MIN;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `wind_map_min` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_wind_map_min` to handle errors.
     #[track_caller]
     pub fn set_wind_map_min(&self, value: f32) {
         crate::schema::expect_access(self.try_set_wind_map_min(value), "CSoundOpvarSetOBBWindEntity::m_flWindMapMin");
     }
 
+    /// Writes `wind_map_min` with network notification, returning access errors to the caller.
     pub fn try_set_wind_map_min(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_WIND_MAP_MIN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetOBBWindEntity::m_flWindMapMax`.
+    /// Accesses engine field `CSoundOpvarSetOBBWindEntity::m_flWindMapMax` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_wind_map_max` to handle errors.
     #[track_caller]
     pub fn wind_map_max(&self) -> f32 {
         crate::schema::expect_access(self.try_wind_map_max(), "CSoundOpvarSetOBBWindEntity::m_flWindMapMax")
     }
 
+    /// Reads `wind_map_max`, returning an error for an invalid object or incompatible schema.
     pub fn try_wind_map_max(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_WIND_MAP_MAX;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `wind_map_max` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_wind_map_max` to handle errors.
     #[track_caller]
     pub fn set_wind_map_max(&self, value: f32) {
         crate::schema::expect_access(self.try_set_wind_map_max(value), "CSoundOpvarSetOBBWindEntity::m_flWindMapMax");
     }
 
+    /// Writes `wind_map_max` with network notification, returning access errors to the caller.
     pub fn try_set_wind_map_max(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_WIND_MAP_MAX;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CSoundOpvarSetPointBase` base class.
     pub fn parent(&self) -> super::CSoundOpvarSetPointBase {
         self.0.clone()
     }

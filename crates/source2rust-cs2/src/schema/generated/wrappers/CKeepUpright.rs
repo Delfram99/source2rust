@@ -2,6 +2,35 @@
 use super::super::classes::CKeepUpright as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CKeepUpright`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPointEntity`](crate::schema::wrappers::CPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CKeepUpright)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_worldGoalAxis` | `Vector` | [`world_goal_axis()`](Self::world_goal_axis) → `Vector` | [`set_world_goal_axis()`](Self::set_world_goal_axis) |
+/// | `m_localTestAxis` | `Vector` | [`local_test_axis()`](Self::local_test_axis) → `Vector` | [`set_local_test_axis()`](Self::set_local_test_axis) |
+/// | `m_pController` | `IPhysicsMotionController*` | [`controller()`](Self::controller) → `wrappers::IPhysicsMotionController` | Through the returned object |
+/// | `m_nameAttach` | `CUtlSymbolLarge` | [`name_attach()`](Self::name_attach) → `String` | [`set_name_attach()`](Self::set_name_attach) |
+/// | `m_attachedObject` | `CHandle< CBaseEntity >` | [`attached_object()`](Self::attached_object) → `wrappers::CBaseEntity` | [`set_attached_object(i32)`](Self::set_attached_object) (full handle) |
+/// | `m_angularLimit` | `float32` | [`angular_limit()`](Self::angular_limit) → `f32` | [`set_angular_limit()`](Self::set_angular_limit) |
+/// | `m_bActive` | `bool` | [`active()`](Self::active) → `bool` | [`set_active()`](Self::set_active) |
+/// | `m_bDampAllRotation` | `bool` | [`damp_all_rotation()`](Self::damp_all_rotation) → `bool` | [`set_damp_all_rotation()`](Self::set_damp_all_rotation) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CKeepUpright(pub(crate) super::CPointEntity);
 
@@ -15,171 +44,222 @@ impl CKeepUpright {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CKeepUpright")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CKeepUpright::m_worldGoalAxis`.
+    /// Accesses engine field `CKeepUpright::m_worldGoalAxis` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_world_goal_axis` to handle errors.
     #[track_caller]
     pub fn world_goal_axis(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_world_goal_axis(), "CKeepUpright::m_worldGoalAxis")
     }
 
+    /// Reads `world_goal_axis`, returning an error for an invalid object or incompatible schema.
     pub fn try_world_goal_axis(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::WORLD_GOAL_AXIS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `world_goal_axis` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_world_goal_axis` to handle errors.
     #[track_caller]
     pub fn set_world_goal_axis(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_world_goal_axis(value), "CKeepUpright::m_worldGoalAxis");
     }
 
+    /// Writes `world_goal_axis` with network notification, returning access errors to the caller.
     pub fn try_set_world_goal_axis(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::WORLD_GOAL_AXIS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CKeepUpright::m_localTestAxis`.
+    /// Accesses engine field `CKeepUpright::m_localTestAxis` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_local_test_axis` to handle errors.
     #[track_caller]
     pub fn local_test_axis(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_local_test_axis(), "CKeepUpright::m_localTestAxis")
     }
 
+    /// Reads `local_test_axis`, returning an error for an invalid object or incompatible schema.
     pub fn try_local_test_axis(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::LOCAL_TEST_AXIS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `local_test_axis` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_local_test_axis` to handle errors.
     #[track_caller]
     pub fn set_local_test_axis(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_local_test_axis(value), "CKeepUpright::m_localTestAxis");
     }
 
+    /// Writes `local_test_axis` with network notification, returning access errors to the caller.
     pub fn try_set_local_test_axis(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::LOCAL_TEST_AXIS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CKeepUpright::m_pController`.
+    /// Accesses engine field `CKeepUpright::m_pController` (`IPhysicsMotionController*`).
     pub fn controller(&self) -> super::IPhysicsMotionController {
         let field = &fields::P_CONTROLLER;
         super::IPhysicsMotionController::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CKeepUpright::m_nameAttach`.
+    /// Accesses engine field `CKeepUpright::m_nameAttach` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_name_attach` to handle errors.
     #[track_caller]
     pub fn name_attach(&self) -> String {
         crate::schema::expect_access(self.try_name_attach(), "CKeepUpright::m_nameAttach")
     }
 
+    /// Reads `name_attach`, returning an error for an invalid object or incompatible schema.
     pub fn try_name_attach(&self) -> Result<String, crate::ApiError> {
         let field = &fields::NAME_ATTACH;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `name_attach` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_name_attach` to handle errors.
     #[track_caller]
     pub fn set_name_attach(&self, value: &str) {
         crate::schema::expect_access(self.try_set_name_attach(value), "CKeepUpright::m_nameAttach");
     }
 
+    /// Writes `name_attach` with network notification, returning access errors to the caller.
     pub fn try_set_name_attach(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::NAME_ATTACH;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CKeepUpright::m_attachedObject`.
+    /// Accesses engine field `CKeepUpright::m_attachedObject` (`CHandle< CBaseEntity >`).
     pub fn attached_object(&self) -> super::CBaseEntity {
         let field = &fields::ATTACHED_OBJECT;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `attached_object` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_attached_object` to handle errors.
     #[track_caller]
     pub fn set_attached_object(&self, value: i32) {
         crate::schema::expect_access(self.try_set_attached_object(value), "CKeepUpright::m_attachedObject");
     }
 
+    /// Writes `attached_object` with network notification, returning access errors to the caller.
     pub fn try_set_attached_object(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::ATTACHED_OBJECT;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CKeepUpright::m_angularLimit`.
+    /// Accesses engine field `CKeepUpright::m_angularLimit` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_angular_limit` to handle errors.
     #[track_caller]
     pub fn angular_limit(&self) -> f32 {
         crate::schema::expect_access(self.try_angular_limit(), "CKeepUpright::m_angularLimit")
     }
 
+    /// Reads `angular_limit`, returning an error for an invalid object or incompatible schema.
     pub fn try_angular_limit(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ANGULAR_LIMIT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `angular_limit` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_angular_limit` to handle errors.
     #[track_caller]
     pub fn set_angular_limit(&self, value: f32) {
         crate::schema::expect_access(self.try_set_angular_limit(value), "CKeepUpright::m_angularLimit");
     }
 
+    /// Writes `angular_limit` with network notification, returning access errors to the caller.
     pub fn try_set_angular_limit(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ANGULAR_LIMIT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CKeepUpright::m_bActive`.
+    /// Accesses engine field `CKeepUpright::m_bActive` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_active` to handle errors.
     #[track_caller]
     pub fn active(&self) -> bool {
         crate::schema::expect_access(self.try_active(), "CKeepUpright::m_bActive")
     }
 
+    /// Reads `active`, returning an error for an invalid object or incompatible schema.
     pub fn try_active(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `active` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_active` to handle errors.
     #[track_caller]
     pub fn set_active(&self, value: bool) {
         crate::schema::expect_access(self.try_set_active(value), "CKeepUpright::m_bActive");
     }
 
+    /// Writes `active` with network notification, returning access errors to the caller.
     pub fn try_set_active(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ACTIVE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CKeepUpright::m_bDampAllRotation`.
+    /// Accesses engine field `CKeepUpright::m_bDampAllRotation` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damp_all_rotation` to handle errors.
     #[track_caller]
     pub fn damp_all_rotation(&self) -> bool {
         crate::schema::expect_access(self.try_damp_all_rotation(), "CKeepUpright::m_bDampAllRotation")
     }
 
+    /// Reads `damp_all_rotation`, returning an error for an invalid object or incompatible schema.
     pub fn try_damp_all_rotation(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DAMP_ALL_ROTATION;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `damp_all_rotation` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damp_all_rotation` to handle errors.
     #[track_caller]
     pub fn set_damp_all_rotation(&self, value: bool) {
         crate::schema::expect_access(self.try_set_damp_all_rotation(value), "CKeepUpright::m_bDampAllRotation");
     }
 
+    /// Writes `damp_all_rotation` with network notification, returning access errors to the caller.
     pub fn try_set_damp_all_rotation(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DAMP_ALL_ROTATION;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CPointEntity` base class.
     pub fn parent(&self) -> super::CPointEntity {
         self.0.clone()
     }

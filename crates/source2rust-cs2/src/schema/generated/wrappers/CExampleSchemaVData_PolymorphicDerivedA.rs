@@ -2,6 +2,28 @@
 use super::super::classes::CExampleSchemaVData_PolymorphicDerivedA as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CExampleSchemaVData_PolymorphicDerivedA`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CExampleSchemaVData_PolymorphicBase`](crate::schema::wrappers::CExampleSchemaVData_PolymorphicBase). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CExampleSchemaVData_PolymorphicDerivedA)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nDerivedA` | `int32` | [`derived_a()`](Self::derived_a) → `i32` | [`set_derived_a()`](Self::set_derived_a) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CExampleSchemaVData_PolymorphicDerivedA(pub(crate) super::CExampleSchemaVData_PolymorphicBase);
 
@@ -15,39 +37,50 @@ impl CExampleSchemaVData_PolymorphicDerivedA {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CExampleSchemaVData_PolymorphicDerivedA")
     }
 
-    /// `CExampleSchemaVData_PolymorphicDerivedA::m_nDerivedA`.
+    /// Accesses engine field `CExampleSchemaVData_PolymorphicDerivedA::m_nDerivedA` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_derived_a` to handle errors.
     #[track_caller]
     pub fn derived_a(&self) -> i32 {
         crate::schema::expect_access(self.try_derived_a(), "CExampleSchemaVData_PolymorphicDerivedA::m_nDerivedA")
     }
 
+    /// Reads `derived_a`, returning an error for an invalid object or incompatible schema.
     pub fn try_derived_a(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DERIVED_A;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `derived_a` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_derived_a` to handle errors.
     #[track_caller]
     pub fn set_derived_a(&self, value: i32) {
         crate::schema::expect_access(self.try_set_derived_a(value), "CExampleSchemaVData_PolymorphicDerivedA::m_nDerivedA");
     }
 
+    /// Writes `derived_a` with network notification, returning access errors to the caller.
     pub fn try_set_derived_a(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DERIVED_A;
         self.object().set_int(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CExampleSchemaVData_PolymorphicBase` base class.
     pub fn parent(&self) -> super::CExampleSchemaVData_PolymorphicBase {
         self.0.clone()
     }

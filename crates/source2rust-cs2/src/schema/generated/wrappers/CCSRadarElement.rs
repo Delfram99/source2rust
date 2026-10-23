@@ -2,6 +2,30 @@
 use super::super::classes::CCSRadarElement as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSRadarElement`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSRadarElement)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nElementType` | `uint32` | [`element_type()`](Self::element_type) → `u32` | [`set_element_type()`](Self::set_element_type) |
+/// | `m_nElementColor` | `uint32` | [`element_color()`](Self::element_color) → `u32` | [`set_element_color()`](Self::set_element_color) |
+/// | `m_nTeamFilter` | `uint32` | [`team_filter()`](Self::team_filter) → `u32` | [`set_team_filter()`](Self::set_team_filter) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSRadarElement(pub(crate) super::CBaseEntity);
 
@@ -15,86 +39,112 @@ impl CCSRadarElement {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSRadarElement")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CCSRadarElement::m_nElementType`.
+    /// Accesses engine field `CCSRadarElement::m_nElementType` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_element_type` to handle errors.
     #[track_caller]
     pub fn element_type(&self) -> u32 {
         crate::schema::expect_access(self.try_element_type(), "CCSRadarElement::m_nElementType")
     }
 
+    /// Reads `element_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_element_type(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_ELEMENT_TYPE;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `element_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_element_type` to handle errors.
     #[track_caller]
     pub fn set_element_type(&self, value: u32) {
         crate::schema::expect_access(self.try_set_element_type(value), "CCSRadarElement::m_nElementType");
     }
 
+    /// Writes `element_type` with network notification, returning access errors to the caller.
     pub fn try_set_element_type(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_ELEMENT_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSRadarElement::m_nElementColor`.
+    /// Accesses engine field `CCSRadarElement::m_nElementColor` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_element_color` to handle errors.
     #[track_caller]
     pub fn element_color(&self) -> u32 {
         crate::schema::expect_access(self.try_element_color(), "CCSRadarElement::m_nElementColor")
     }
 
+    /// Reads `element_color`, returning an error for an invalid object or incompatible schema.
     pub fn try_element_color(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_ELEMENT_COLOR;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `element_color` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_element_color` to handle errors.
     #[track_caller]
     pub fn set_element_color(&self, value: u32) {
         crate::schema::expect_access(self.try_set_element_color(value), "CCSRadarElement::m_nElementColor");
     }
 
+    /// Writes `element_color` with network notification, returning access errors to the caller.
     pub fn try_set_element_color(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_ELEMENT_COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSRadarElement::m_nTeamFilter`.
+    /// Accesses engine field `CCSRadarElement::m_nTeamFilter` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_team_filter` to handle errors.
     #[track_caller]
     pub fn team_filter(&self) -> u32 {
         crate::schema::expect_access(self.try_team_filter(), "CCSRadarElement::m_nTeamFilter")
     }
 
+    /// Reads `team_filter`, returning an error for an invalid object or incompatible schema.
     pub fn try_team_filter(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_TEAM_FILTER;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `team_filter` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_team_filter` to handle errors.
     #[track_caller]
     pub fn set_team_filter(&self, value: u32) {
         crate::schema::expect_access(self.try_set_team_filter(value), "CCSRadarElement::m_nTeamFilter");
     }
 
+    /// Writes `team_filter` with network notification, returning access errors to the caller.
     pub fn try_set_team_filter(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TEAM_FILTER;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

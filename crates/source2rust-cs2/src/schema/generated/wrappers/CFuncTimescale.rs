@@ -2,6 +2,32 @@
 use super::super::classes::CFuncTimescale as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CFuncTimescale`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CFuncTimescale)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flDesiredTimescale` | `float32` | [`desired_timescale()`](Self::desired_timescale) → `f32` | [`set_desired_timescale()`](Self::set_desired_timescale) |
+/// | `m_flAcceleration` | `float32` | [`acceleration()`](Self::acceleration) → `f32` | [`set_acceleration()`](Self::set_acceleration) |
+/// | `m_flMinBlendRate` | `float32` | [`min_blend_rate()`](Self::min_blend_rate) → `f32` | [`set_min_blend_rate()`](Self::set_min_blend_rate) |
+/// | `m_flBlendDeltaMultiplier` | `float32` | [`blend_delta_multiplier()`](Self::blend_delta_multiplier) → `f32` | [`set_blend_delta_multiplier()`](Self::set_blend_delta_multiplier) |
+/// | `m_isStarted` | `bool` | [`is_started()`](Self::is_started) → `bool` | [`set_is_started()`](Self::set_is_started) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CFuncTimescale(pub(crate) super::CBaseEntity);
 
@@ -15,128 +41,168 @@ impl CFuncTimescale {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CFuncTimescale")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CFuncTimescale::m_flDesiredTimescale`.
+    /// Accesses engine field `CFuncTimescale::m_flDesiredTimescale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_desired_timescale` to handle errors.
     #[track_caller]
     pub fn desired_timescale(&self) -> f32 {
         crate::schema::expect_access(self.try_desired_timescale(), "CFuncTimescale::m_flDesiredTimescale")
     }
 
+    /// Reads `desired_timescale`, returning an error for an invalid object or incompatible schema.
     pub fn try_desired_timescale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DESIRED_TIMESCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `desired_timescale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_desired_timescale` to handle errors.
     #[track_caller]
     pub fn set_desired_timescale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_desired_timescale(value), "CFuncTimescale::m_flDesiredTimescale");
     }
 
+    /// Writes `desired_timescale` with network notification, returning access errors to the caller.
     pub fn try_set_desired_timescale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DESIRED_TIMESCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncTimescale::m_flAcceleration`.
+    /// Accesses engine field `CFuncTimescale::m_flAcceleration` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_acceleration` to handle errors.
     #[track_caller]
     pub fn acceleration(&self) -> f32 {
         crate::schema::expect_access(self.try_acceleration(), "CFuncTimescale::m_flAcceleration")
     }
 
+    /// Reads `acceleration`, returning an error for an invalid object or incompatible schema.
     pub fn try_acceleration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ACCELERATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `acceleration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_acceleration` to handle errors.
     #[track_caller]
     pub fn set_acceleration(&self, value: f32) {
         crate::schema::expect_access(self.try_set_acceleration(value), "CFuncTimescale::m_flAcceleration");
     }
 
+    /// Writes `acceleration` with network notification, returning access errors to the caller.
     pub fn try_set_acceleration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ACCELERATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncTimescale::m_flMinBlendRate`.
+    /// Accesses engine field `CFuncTimescale::m_flMinBlendRate` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_min_blend_rate` to handle errors.
     #[track_caller]
     pub fn min_blend_rate(&self) -> f32 {
         crate::schema::expect_access(self.try_min_blend_rate(), "CFuncTimescale::m_flMinBlendRate")
     }
 
+    /// Reads `min_blend_rate`, returning an error for an invalid object or incompatible schema.
     pub fn try_min_blend_rate(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MIN_BLEND_RATE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `min_blend_rate` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_min_blend_rate` to handle errors.
     #[track_caller]
     pub fn set_min_blend_rate(&self, value: f32) {
         crate::schema::expect_access(self.try_set_min_blend_rate(value), "CFuncTimescale::m_flMinBlendRate");
     }
 
+    /// Writes `min_blend_rate` with network notification, returning access errors to the caller.
     pub fn try_set_min_blend_rate(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MIN_BLEND_RATE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncTimescale::m_flBlendDeltaMultiplier`.
+    /// Accesses engine field `CFuncTimescale::m_flBlendDeltaMultiplier` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_blend_delta_multiplier` to handle errors.
     #[track_caller]
     pub fn blend_delta_multiplier(&self) -> f32 {
         crate::schema::expect_access(self.try_blend_delta_multiplier(), "CFuncTimescale::m_flBlendDeltaMultiplier")
     }
 
+    /// Reads `blend_delta_multiplier`, returning an error for an invalid object or incompatible schema.
     pub fn try_blend_delta_multiplier(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BLEND_DELTA_MULTIPLIER;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `blend_delta_multiplier` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_blend_delta_multiplier` to handle errors.
     #[track_caller]
     pub fn set_blend_delta_multiplier(&self, value: f32) {
         crate::schema::expect_access(self.try_set_blend_delta_multiplier(value), "CFuncTimescale::m_flBlendDeltaMultiplier");
     }
 
+    /// Writes `blend_delta_multiplier` with network notification, returning access errors to the caller.
     pub fn try_set_blend_delta_multiplier(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BLEND_DELTA_MULTIPLIER;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncTimescale::m_isStarted`.
+    /// Accesses engine field `CFuncTimescale::m_isStarted` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_started` to handle errors.
     #[track_caller]
     pub fn is_started(&self) -> bool {
         crate::schema::expect_access(self.try_is_started(), "CFuncTimescale::m_isStarted")
     }
 
+    /// Reads `is_started`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_started(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_STARTED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_started` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_started` to handle errors.
     #[track_caller]
     pub fn set_is_started(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_started(value), "CFuncTimescale::m_isStarted");
     }
 
+    /// Writes `is_started` with network notification, returning access errors to the caller.
     pub fn try_set_is_started(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_STARTED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

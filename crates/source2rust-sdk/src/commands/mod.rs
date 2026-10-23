@@ -1,4 +1,42 @@
-//! Shared command registration, arguments and calling context.
+//! Command registration, arguments and replies shared by game SDKs.
+//!
+//! # Register a command
+//!
+//! ```no_run
+//! use source2rust_sdk::prelude::*;
+//!
+//! #[console_command("s2r_echo", "Print an argument")]
+//! fn echo(_player: Option<Client>, command: &CommandInfo) {
+//!     let text = command.arguments().get(0).unwrap_or("Hello!");
+//!     command.reply(text);
+//! }
+//! ```
+//!
+//! The `plugin!` entry point registers attributed commands on load. Argument index
+//! zero is the first argument **after** the command name. With the default chat
+//! triggers, `!echo hello` and `/echo hello` resolve to `s2r_echo`; `/` hides the
+//! original chat command. Trigger configuration belongs to the server.
+//!
+//! # Context and replies
+//!
+//! [`CommandInfo::caller`] returns `None` for the server console. Client console
+//! commands are still client calls: [`CommandInfo::is_console`] alone does not mean
+//! the caller is the server. Use `caller_slot() == -1` for that distinction.
+//!
+//! [`CommandInfo::reply`] selects server console, client console or chat from the
+//! invocation. The common SDK sends plain text; a game SDK may add chat formatting.
+//! Arguments borrow the callback's command data. Copy values you need to keep.
+//!
+//! # Permissions and listeners
+//!
+//! Use the command macro's admin requirements or [`register_admin_command`] to
+//! check permissions before the handler. See [`crate::admin`] for overrides and
+//! immunity; permission to run a command does not by itself permit targeting every
+//! player. Game-specific target parsing lives in the game SDK.
+//!
+//! Prefer the safe `#[command_listener]` and `hook_command_listener!` macros to
+//! the low-level callback functions below. Pre listeners can block dispatch;
+//! Post listeners observe it. Plugin unload removes registrations automatically.
 
 use crate::console;
 pub use crate::events::{Action, HookMode, IntoAction};
@@ -10,19 +48,27 @@ use core::marker::PhantomData;
 use source2rust_host::events::commands as host;
 pub use source2rust_host::events::commands::{CommandArgs, CommandCallback, CommandHook, CommandListenerCallback};
 
+/// The input channel that invoked a command.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum CommandCallingContext {
+    /// A server or client console invocation.
     Console,
+    /// An invocation through a configured chat trigger.
     Chat,
 }
 
+/// Which callers may enter a command handler.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum CommandUsage {
+    /// Require a connected client.
     ClientOnly,
+    /// Allow only the server console; client attempts are silently rejected.
     ServerOnly,
+    /// Accept either a client or the server console.
     ClientAndServer,
 }
 
+/// Borrowed command arguments and caller context specialized for a player type.
 #[derive(Debug)]
 pub struct TypedCommandInfo<'a, P: Player> {
     player: PhantomData<fn() -> P>,
@@ -46,42 +92,52 @@ impl<'a, P: Player> TypedCommandInfo<'a, P> {
         }
     }
 
+    /// Returns the client slot, or `-1` for the server console.
     pub fn caller_slot(&self) -> i32 {
         self.slot
     }
 
+    /// Resolves the caller as a player, or returns `None` for the server or unavailable identity.
     pub fn caller(&self) -> Option<P> {
         P::from_slot(self.slot)
     }
 
+    /// Returns whether input came through chat or a console.
     pub fn calling_context(&self) -> CommandCallingContext {
         self.context
     }
 
+    /// Whether this invocation originated from a chat trigger.
     pub fn is_chat(&self) -> bool {
         self.context == CommandCallingContext::Chat
     }
 
+    /// Whether this is a console invocation, including the client console.
     pub fn is_console(&self) -> bool {
         self.context == CommandCallingContext::Console
     }
 
+    /// Returns the registered command name, excluding arguments.
     pub fn command(&self) -> &str {
         self.arguments.command()
     }
 
+    /// Returns the raw argument string, excluding the command name.
     pub fn args(&self) -> &str {
         self.arguments.args_string()
     }
 
+    /// Borrows parsed arguments; index zero is the first argument after the command name.
     pub fn arguments(&self) -> &CommandArgs<'a> {
         &self.arguments
     }
 
+    /// Consumes the context and returns its borrowed argument view.
     pub fn into_arguments(self) -> CommandArgs<'a> {
         self.arguments
     }
 
+    /// Replies in the caller's language and input channel; console replies include a newline.
     #[track_caller]
     pub fn reply<'m>(&self, message: impl Into<console::Message<'m>>) {
         let result = message.into().with_text(self.slot, |text| {
@@ -125,6 +181,9 @@ impl<'a, P: Player> TypedCommandInfo<'a, P> {
     }
 }
 
+/// Sends a command to the client for execution, subject to engine restrictions.
+///
+/// Do not concatenate untrusted input into command text.
 #[track_caller]
 pub fn client_command(player: &impl Player, command: &str) {
     expect_api(
@@ -133,6 +192,9 @@ pub fn client_command(player: &impl Player, command: &str) {
     )
 }
 
+/// Executes a command on the server as if issued by this client.
+///
+/// This is not the same as asking the remote client to execute it.
 #[track_caller]
 pub fn fake_client_command(player: &impl Player, command: &str) {
     expect_api(
@@ -141,31 +203,39 @@ pub fn fake_client_command(player: &impl Player, command: &str) {
     )
 }
 
+/// Replies using the invocation context; equivalent to `info.reply(message)`.
 #[track_caller]
 pub fn reply_to_command<'a>(info: &TypedCommandInfo<'_, impl Player>, message: impl Into<console::Message<'a>>) {
     info.reply(message);
 }
 
+/// Registers a low-level command callback owned by the current plugin.
+///
+/// Prefer `#[console_command]` for a typed, panic-guarded handler.
 #[track_caller]
 pub fn register_command(name: &str, description: &str, callback: CommandCallback) {
     expect_api(host::register_command(name, description, callback), "register_command")
 }
 
+/// Registers a low-level Pre command listener and returns its removal handle.
 #[track_caller]
 pub fn add_listener(name: &str, callback: CommandListenerCallback) -> CommandHook {
     add_listener_with_mode(name, HookMode::Pre, callback)
 }
 
+/// Registers a low-level listener in the requested mode. Prefer the registration macros.
 #[track_caller]
 pub fn add_listener_with_mode(name: &str, mode: HookMode, callback: CommandListenerCallback) -> CommandHook {
     expect_api(host::add_listener(name, mode as i32, callback), "add_listener_with_mode")
 }
 
+/// Removes the matching low-level Pre command listener.
 #[track_caller]
 pub fn remove_listener(name: &str, callback: CommandListenerCallback) {
     remove_listener_with_mode(name, HookMode::Pre, callback);
 }
 
+/// Removes the matching callback, command name and hook mode.
 #[track_caller]
 pub fn remove_listener_with_mode(name: &str, mode: HookMode, callback: CommandListenerCallback) {
     expect_api(host::remove_listener(name, mode as i32, callback), "remove_listener_with_mode")

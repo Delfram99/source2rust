@@ -2,6 +2,33 @@
 use super::super::classes::CInstancedSceneEntity as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CInstancedSceneEntity`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CSceneEntity`](crate::schema::wrappers::CSceneEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CInstancedSceneEntity)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hOwner` | `CHandle< CBaseEntity >` | [`owner()`](Self::owner) → `wrappers::CBaseEntity` | [`set_owner(i32)`](Self::set_owner) (full handle) |
+/// | `m_bHadOwner` | `bool` | [`had_owner()`](Self::had_owner) → `bool` | [`set_had_owner()`](Self::set_had_owner) |
+/// | `m_flPostSpeakDelay` | `float32` | [`post_speak_delay()`](Self::post_speak_delay) → `f32` | [`set_post_speak_delay()`](Self::set_post_speak_delay) |
+/// | `m_flPreDelay` | `float32` | [`pre_delay()`](Self::pre_delay) → `f32` | [`set_pre_delay()`](Self::set_pre_delay) |
+/// | `m_bIsBackground` | `bool` | [`is_background()`](Self::is_background) → `bool` | [`set_is_background()`](Self::set_is_background) |
+/// | `m_hTarget` | `CHandle< CBaseEntity >` | [`target()`](Self::target) → `wrappers::CBaseEntity` | [`set_target(i32)`](Self::set_target) (full handle) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CInstancedSceneEntity(pub(crate) super::CSceneEntity);
 
@@ -15,139 +42,180 @@ impl CInstancedSceneEntity {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CInstancedSceneEntity")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CInstancedSceneEntity::m_hOwner`.
+    /// Accesses engine field `CInstancedSceneEntity::m_hOwner` (`CHandle< CBaseEntity >`).
     pub fn owner(&self) -> super::CBaseEntity {
         let field = &fields::H_OWNER;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `owner` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_owner` to handle errors.
     #[track_caller]
     pub fn set_owner(&self, value: i32) {
         crate::schema::expect_access(self.try_set_owner(value), "CInstancedSceneEntity::m_hOwner");
     }
 
+    /// Writes `owner` with network notification, returning access errors to the caller.
     pub fn try_set_owner(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_OWNER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CInstancedSceneEntity::m_bHadOwner`.
+    /// Accesses engine field `CInstancedSceneEntity::m_bHadOwner` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_had_owner` to handle errors.
     #[track_caller]
     pub fn had_owner(&self) -> bool {
         crate::schema::expect_access(self.try_had_owner(), "CInstancedSceneEntity::m_bHadOwner")
     }
 
+    /// Reads `had_owner`, returning an error for an invalid object or incompatible schema.
     pub fn try_had_owner(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAD_OWNER;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `had_owner` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_had_owner` to handle errors.
     #[track_caller]
     pub fn set_had_owner(&self, value: bool) {
         crate::schema::expect_access(self.try_set_had_owner(value), "CInstancedSceneEntity::m_bHadOwner");
     }
 
+    /// Writes `had_owner` with network notification, returning access errors to the caller.
     pub fn try_set_had_owner(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAD_OWNER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CInstancedSceneEntity::m_flPostSpeakDelay`.
+    /// Accesses engine field `CInstancedSceneEntity::m_flPostSpeakDelay` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_post_speak_delay` to handle errors.
     #[track_caller]
     pub fn post_speak_delay(&self) -> f32 {
         crate::schema::expect_access(self.try_post_speak_delay(), "CInstancedSceneEntity::m_flPostSpeakDelay")
     }
 
+    /// Reads `post_speak_delay`, returning an error for an invalid object or incompatible schema.
     pub fn try_post_speak_delay(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_POST_SPEAK_DELAY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `post_speak_delay` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_post_speak_delay` to handle errors.
     #[track_caller]
     pub fn set_post_speak_delay(&self, value: f32) {
         crate::schema::expect_access(self.try_set_post_speak_delay(value), "CInstancedSceneEntity::m_flPostSpeakDelay");
     }
 
+    /// Writes `post_speak_delay` with network notification, returning access errors to the caller.
     pub fn try_set_post_speak_delay(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_POST_SPEAK_DELAY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CInstancedSceneEntity::m_flPreDelay`.
+    /// Accesses engine field `CInstancedSceneEntity::m_flPreDelay` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pre_delay` to handle errors.
     #[track_caller]
     pub fn pre_delay(&self) -> f32 {
         crate::schema::expect_access(self.try_pre_delay(), "CInstancedSceneEntity::m_flPreDelay")
     }
 
+    /// Reads `pre_delay`, returning an error for an invalid object or incompatible schema.
     pub fn try_pre_delay(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PRE_DELAY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `pre_delay` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pre_delay` to handle errors.
     #[track_caller]
     pub fn set_pre_delay(&self, value: f32) {
         crate::schema::expect_access(self.try_set_pre_delay(value), "CInstancedSceneEntity::m_flPreDelay");
     }
 
+    /// Writes `pre_delay` with network notification, returning access errors to the caller.
     pub fn try_set_pre_delay(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PRE_DELAY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CInstancedSceneEntity::m_bIsBackground`.
+    /// Accesses engine field `CInstancedSceneEntity::m_bIsBackground` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_background` to handle errors.
     #[track_caller]
     pub fn is_background(&self) -> bool {
         crate::schema::expect_access(self.try_is_background(), "CInstancedSceneEntity::m_bIsBackground")
     }
 
+    /// Reads `is_background`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_background(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_BACKGROUND;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_background` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_background` to handle errors.
     #[track_caller]
     pub fn set_is_background(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_background(value), "CInstancedSceneEntity::m_bIsBackground");
     }
 
+    /// Writes `is_background` with network notification, returning access errors to the caller.
     pub fn try_set_is_background(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_BACKGROUND;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CInstancedSceneEntity::m_hTarget`.
+    /// Accesses engine field `CInstancedSceneEntity::m_hTarget` (`CHandle< CBaseEntity >`).
     pub fn target(&self) -> super::CBaseEntity {
         let field = &fields::H_TARGET;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `target` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_target` to handle errors.
     #[track_caller]
     pub fn set_target(&self, value: i32) {
         crate::schema::expect_access(self.try_set_target(value), "CInstancedSceneEntity::m_hTarget");
     }
 
+    /// Writes `target` with network notification, returning access errors to the caller.
     pub fn try_set_target(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TARGET;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CSceneEntity` base class.
     pub fn parent(&self) -> super::CSceneEntity {
         self.0.clone()
     }

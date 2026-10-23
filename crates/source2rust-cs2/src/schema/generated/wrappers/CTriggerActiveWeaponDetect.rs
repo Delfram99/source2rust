@@ -2,6 +2,29 @@
 use super::super::classes::CTriggerActiveWeaponDetect as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CTriggerActiveWeaponDetect`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseTrigger`](crate::schema::wrappers::CBaseTrigger). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CTriggerActiveWeaponDetect)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_OnTouchedActiveWeapon` | `CEntityIOOutput` | [`on_touched_active_weapon()`](Self::on_touched_active_weapon) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_iszWeaponClassName` | `CUtlSymbolLarge` | [`weapon_class_name()`](Self::weapon_class_name) → `String` | [`set_weapon_class_name()`](Self::set_weapon_class_name) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CTriggerActiveWeaponDetect(pub(crate) super::CBaseTrigger);
 
@@ -15,50 +38,62 @@ impl CTriggerActiveWeaponDetect {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CTriggerActiveWeaponDetect")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CTriggerActiveWeaponDetect::m_OnTouchedActiveWeapon`.
+    /// Accesses engine field `CTriggerActiveWeaponDetect::m_OnTouchedActiveWeapon` (`CEntityIOOutput`).
     pub fn on_touched_active_weapon(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_TOUCHED_ACTIVE_WEAPON;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerActiveWeaponDetect::m_iszWeaponClassName`.
+    /// Accesses engine field `CTriggerActiveWeaponDetect::m_iszWeaponClassName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_weapon_class_name` to handle errors.
     #[track_caller]
     pub fn weapon_class_name(&self) -> String {
         crate::schema::expect_access(self.try_weapon_class_name(), "CTriggerActiveWeaponDetect::m_iszWeaponClassName")
     }
 
+    /// Reads `weapon_class_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_weapon_class_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_WEAPON_CLASS_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `weapon_class_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_weapon_class_name` to handle errors.
     #[track_caller]
     pub fn set_weapon_class_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_weapon_class_name(value), "CTriggerActiveWeaponDetect::m_iszWeaponClassName");
     }
 
+    /// Writes `weapon_class_name` with network notification, returning access errors to the caller.
     pub fn try_set_weapon_class_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_WEAPON_CLASS_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
+    /// Views the same checked path as its `CBaseTrigger` base class.
     pub fn parent(&self) -> super::CBaseTrigger {
         self.0.clone()
     }

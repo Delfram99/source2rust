@@ -2,6 +2,32 @@
 use super::super::classes::CLogicBranchList as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CLogicBranchList`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CLogicBranchList)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nLogicBranchNames` | `CUtlSymbolLarge[16]` | [`logic_branch_names()`](Self::logic_branch_names) → `SchemaArray<String>` | Through supported collection operations |
+/// | `m_LogicBranchList` | `CUtlVector< CHandle< CBaseEntity > >` | [`logic_branch_list()`](Self::logic_branch_list) → `SchemaVector<EntityHandle<wrappers::CBaseEntity>>` | Through supported collection operations |
+/// | `m_OnAllTrue` | `CEntityIOOutput` | [`on_all_true()`](Self::on_all_true) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnAllFalse` | `CEntityIOOutput` | [`on_all_false()`](Self::on_all_false) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnMixed` | `CEntityIOOutput` | [`on_mixed()`](Self::on_mixed) → `wrappers::CEntityIOOutput` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CLogicBranchList(pub(crate) super::CLogicalEntity);
 
@@ -15,53 +41,58 @@ impl CLogicBranchList {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CLogicBranchList")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CLogicBranchList::m_nLogicBranchNames`.
+    /// Accesses engine field `CLogicBranchList::m_nLogicBranchNames` (`CUtlSymbolLarge[16]`).
     pub fn logic_branch_names(&self) -> crate::schema::SchemaArray<String> {
         let field = &fields::N_LOGIC_BRANCH_NAMES;
         <crate::schema::SchemaArray<String>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicBranchList::m_LogicBranchList`.
+    /// Accesses engine field `CLogicBranchList::m_LogicBranchList` (`CUtlVector< CHandle< CBaseEntity > >`).
     pub fn logic_branch_list(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>> {
         let field = &fields::LOGIC_BRANCH_LIST;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicBranchList::m_OnAllTrue`.
+    /// Accesses engine field `CLogicBranchList::m_OnAllTrue` (`CEntityIOOutput`).
     pub fn on_all_true(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_ALL_TRUE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicBranchList::m_OnAllFalse`.
+    /// Accesses engine field `CLogicBranchList::m_OnAllFalse` (`CEntityIOOutput`).
     pub fn on_all_false(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_ALL_FALSE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CLogicBranchList::m_OnMixed`.
+    /// Accesses engine field `CLogicBranchList::m_OnMixed` (`CEntityIOOutput`).
     pub fn on_mixed(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_MIXED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

@@ -2,6 +2,29 @@
 use super::super::classes::CTriggerVolume as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CTriggerVolume`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseModelEntity`](crate::schema::wrappers::CBaseModelEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CTriggerVolume)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iFilterName` | `CUtlSymbolLarge` | [`filter_name()`](Self::filter_name) → `String` | [`set_filter_name()`](Self::set_filter_name) |
+/// | `m_hFilter` | `CHandle< CBaseFilter >` | [`filter()`](Self::filter) → `wrappers::CBaseFilter` | [`set_filter(i32)`](Self::set_filter) (full handle) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CTriggerVolume(pub(crate) super::CBaseModelEntity);
 
@@ -15,60 +38,76 @@ impl CTriggerVolume {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CTriggerVolume")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CTriggerVolume::m_iFilterName`.
+    /// Accesses engine field `CTriggerVolume::m_iFilterName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_filter_name` to handle errors.
     #[track_caller]
     pub fn filter_name(&self) -> String {
         crate::schema::expect_access(self.try_filter_name(), "CTriggerVolume::m_iFilterName")
     }
 
+    /// Reads `filter_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_filter_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::I_FILTER_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `filter_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_filter_name` to handle errors.
     #[track_caller]
     pub fn set_filter_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_filter_name(value), "CTriggerVolume::m_iFilterName");
     }
 
+    /// Writes `filter_name` with network notification, returning access errors to the caller.
     pub fn try_set_filter_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::I_FILTER_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CTriggerVolume::m_hFilter`.
+    /// Accesses engine field `CTriggerVolume::m_hFilter` (`CHandle< CBaseFilter >`).
     pub fn filter(&self) -> super::CBaseFilter {
         let field = &fields::H_FILTER;
         super::CBaseFilter::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `filter` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_filter` to handle errors.
     #[track_caller]
     pub fn set_filter(&self, value: i32) {
         crate::schema::expect_access(self.try_set_filter(value), "CTriggerVolume::m_hFilter");
     }
 
+    /// Writes `filter` with network notification, returning access errors to the caller.
     pub fn try_set_filter(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_FILTER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseModelEntity` base class.
     pub fn parent(&self) -> super::CBaseModelEntity {
         self.0.clone()
     }

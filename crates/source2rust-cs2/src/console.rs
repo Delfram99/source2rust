@@ -1,5 +1,7 @@
 //! Text and HTML messages for players and the server console.
 //!
+//! # Chat and HTML output
+//!
 //! ```no_run
 //! use source2rust_cs2::{console::{self, ChatColor}, CCSPlayerController};
 //!
@@ -10,12 +12,16 @@
 //! }
 //! ```
 //!
+//! # Formatting and translation
+//!
 //! Chat destinations accept color tags and raw `ChatColor` codes. Other destinations
 //! pass text through unchanged. In `format!()`, escape tags as `{{green}}`.
 //! HTML output does not enable the global flicker workaround automatically.
 //! Call `enable_html_hud_fix()` explicitly if needed.
 //! Pass `localizer.message(key, args)` to select the recipient's language automatically.
 //! Translated broadcasts are localized separately for each recipient.
+//!
+//! # Message size limits
 //!
 //! Plain client text (chat, console, center, notify and alert) is limited to 255 UTF-8
 //! bytes after formatting and color conversion, including color codes. Longer messages
@@ -37,6 +43,7 @@ pub use source2rust_sdk::console::{
     print_to_console_all, print_to_notify, print_to_notify_all, print_to_server,
 };
 
+/// Sends text to one player; chat destinations apply CS2 color tags.
 #[track_caller]
 pub fn print_to_client<'a>(player: &CCSPlayerController, destination: HudDestination, message: impl Into<Message<'a>>) {
     expect_api(
@@ -53,11 +60,13 @@ pub fn print_to_client<'a>(player: &CCSPlayerController, destination: HudDestina
     )
 }
 
+/// Sends chat text with CS2 color tags and recipient-language translation.
 #[track_caller]
 pub fn print_to_chat<'a>(player: &CCSPlayerController, message: impl Into<Message<'a>>) {
     print_to_client(player, HudDestination::Chat, message);
 }
 
+/// Broadcasts to the selected HUD destination, formatting translations per language.
 #[track_caller]
 pub fn print_to_all_clients<'a>(destination: HudDestination, message: impl Into<Message<'a>>) {
     let result = match message.into() {
@@ -84,6 +93,7 @@ pub fn print_to_all_clients<'a>(destination: HudDestination, message: impl Into<
     expect_api(result, "print_to_all_clients")
 }
 
+/// Broadcasts chat text with CS2 color tags and each recipient's language.
 #[track_caller]
 pub fn print_to_chat_all<'a>(message: impl Into<Message<'a>>) {
     print_to_all_clients(HudDestination::Chat, message);

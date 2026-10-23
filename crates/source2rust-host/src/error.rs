@@ -1,26 +1,47 @@
 use core::fmt;
 
+/// Failure at the Rust/native host boundary. SDK convenience methods may turn these into callback panics.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum ApiError {
+    /// The host API is not initialized on this thread, commonly from background engine access.
     NotInitialized,
+    /// The native admin cache operation failed.
     AdminOperationFailed,
+    /// The host does not expose the requested function.
     FunctionNotAvailable,
+    /// A string cannot be passed through the C-string API, for example because it contains NUL.
     InvalidString,
+    /// The stored player identity no longer resolves to the current controller.
     InvalidPlayer,
+    /// A schema object, field, type or collection access could not be validated.
     SchemaAccessFailed,
+    /// The host rejected listener registration.
     ListenerRegistrationFailed,
+    /// The native game event operation failed.
     EventOperationFailed,
+    /// The native command operation failed.
     CommandOperationFailed,
+    /// The native timer operation failed.
     TimerOperationFailed,
+    /// The native ConVar operation failed.
     ConVarOperationFailed,
+    /// The native entity operation failed.
     EntityOperationFailed,
+    /// The native protobuf user message operation failed.
     UserMessageOperationFailed,
+    /// The native engine operation failed.
     EngineOperationFailed,
+    /// The native KeyValues operation failed.
     KeyValuesOperationFailed,
+    /// The native custom HUD operation failed.
     CustomHudOperationFailed,
+    /// Trace execution failed, for example without an active map or valid geometry.
     TraceFailed,
+    /// The area is unavailable or belongs to an earlier map.
     NavAreaUnavailable,
+    /// The shared-interface contract could not be registered.
     InterfaceRegistrationFailed,
+    /// A shared-interface call failed or its provider is unavailable.
     InterfaceCallFailed,
 }
 
@@ -53,6 +74,7 @@ impl fmt::Display for ApiError {
 
 impl std::error::Error for ApiError {}
 
+/// Unwraps a host result, adding operation context to the panic message on failure.
 #[track_caller]
 pub fn expect_api<T>(result: Result<T, ApiError>, context: &str) -> T {
     match result {
@@ -61,6 +83,7 @@ pub fn expect_api<T>(result: Result<T, ApiError>, context: &str) -> T {
     }
 }
 
+/// Borrows a readable string from a panic payload, with a fallback for non-string payloads.
 pub fn panic_message(payload: &(dyn std::any::Any + Send)) -> &str {
     payload
         .downcast_ref::<&str>()

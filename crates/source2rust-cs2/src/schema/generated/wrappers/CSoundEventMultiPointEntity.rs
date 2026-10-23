@@ -2,6 +2,32 @@
 use super::super::classes::CSoundEventMultiPointEntity as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CSoundEventMultiPointEntity`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CSoundEventEntity`](crate::schema::wrappers::CSoundEventEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CSoundEventMultiPointEntity)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iCountMax` | `int32` | [`count_max()`](Self::count_max) → `i32` | [`set_count_max()`](Self::set_count_max) |
+/// | `m_flDistanceMax` | `float32` | [`distance_max()`](Self::distance_max) → `f32` | [`set_distance_max()`](Self::set_distance_max) |
+/// | `m_flDistMaxSqr` | `float32` | [`dist_max_sqr()`](Self::dist_max_sqr) → `f32` | [`set_dist_max_sqr()`](Self::set_dist_max_sqr) |
+/// | `m_flDotProductMax` | `float32` | [`dot_product_max()`](Self::dot_product_max) → `f32` | [`set_dot_product_max()`](Self::set_dot_product_max) |
+/// | `m_bPlaying` | `bool` | [`playing()`](Self::playing) → `bool` | [`set_playing()`](Self::set_playing) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CSoundEventMultiPointEntity(pub(crate) super::CSoundEventEntity);
 
@@ -15,128 +41,168 @@ impl CSoundEventMultiPointEntity {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CSoundEventMultiPointEntity")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CSoundEventMultiPointEntity::m_iCountMax`.
+    /// Accesses engine field `CSoundEventMultiPointEntity::m_iCountMax` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_count_max` to handle errors.
     #[track_caller]
     pub fn count_max(&self) -> i32 {
         crate::schema::expect_access(self.try_count_max(), "CSoundEventMultiPointEntity::m_iCountMax")
     }
 
+    /// Reads `count_max`, returning an error for an invalid object or incompatible schema.
     pub fn try_count_max(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_COUNT_MAX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `count_max` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_count_max` to handle errors.
     #[track_caller]
     pub fn set_count_max(&self, value: i32) {
         crate::schema::expect_access(self.try_set_count_max(value), "CSoundEventMultiPointEntity::m_iCountMax");
     }
 
+    /// Writes `count_max` with network notification, returning access errors to the caller.
     pub fn try_set_count_max(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_COUNT_MAX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSoundEventMultiPointEntity::m_flDistanceMax`.
+    /// Accesses engine field `CSoundEventMultiPointEntity::m_flDistanceMax` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_distance_max` to handle errors.
     #[track_caller]
     pub fn distance_max(&self) -> f32 {
         crate::schema::expect_access(self.try_distance_max(), "CSoundEventMultiPointEntity::m_flDistanceMax")
     }
 
+    /// Reads `distance_max`, returning an error for an invalid object or incompatible schema.
     pub fn try_distance_max(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DISTANCE_MAX;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `distance_max` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_distance_max` to handle errors.
     #[track_caller]
     pub fn set_distance_max(&self, value: f32) {
         crate::schema::expect_access(self.try_set_distance_max(value), "CSoundEventMultiPointEntity::m_flDistanceMax");
     }
 
+    /// Writes `distance_max` with network notification, returning access errors to the caller.
     pub fn try_set_distance_max(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DISTANCE_MAX;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSoundEventMultiPointEntity::m_flDistMaxSqr`.
+    /// Accesses engine field `CSoundEventMultiPointEntity::m_flDistMaxSqr` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dist_max_sqr` to handle errors.
     #[track_caller]
     pub fn dist_max_sqr(&self) -> f32 {
         crate::schema::expect_access(self.try_dist_max_sqr(), "CSoundEventMultiPointEntity::m_flDistMaxSqr")
     }
 
+    /// Reads `dist_max_sqr`, returning an error for an invalid object or incompatible schema.
     pub fn try_dist_max_sqr(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DIST_MAX_SQR;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `dist_max_sqr` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dist_max_sqr` to handle errors.
     #[track_caller]
     pub fn set_dist_max_sqr(&self, value: f32) {
         crate::schema::expect_access(self.try_set_dist_max_sqr(value), "CSoundEventMultiPointEntity::m_flDistMaxSqr");
     }
 
+    /// Writes `dist_max_sqr` with network notification, returning access errors to the caller.
     pub fn try_set_dist_max_sqr(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DIST_MAX_SQR;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSoundEventMultiPointEntity::m_flDotProductMax`.
+    /// Accesses engine field `CSoundEventMultiPointEntity::m_flDotProductMax` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dot_product_max` to handle errors.
     #[track_caller]
     pub fn dot_product_max(&self) -> f32 {
         crate::schema::expect_access(self.try_dot_product_max(), "CSoundEventMultiPointEntity::m_flDotProductMax")
     }
 
+    /// Reads `dot_product_max`, returning an error for an invalid object or incompatible schema.
     pub fn try_dot_product_max(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DOT_PRODUCT_MAX;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `dot_product_max` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dot_product_max` to handle errors.
     #[track_caller]
     pub fn set_dot_product_max(&self, value: f32) {
         crate::schema::expect_access(self.try_set_dot_product_max(value), "CSoundEventMultiPointEntity::m_flDotProductMax");
     }
 
+    /// Writes `dot_product_max` with network notification, returning access errors to the caller.
     pub fn try_set_dot_product_max(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DOT_PRODUCT_MAX;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSoundEventMultiPointEntity::m_bPlaying`.
+    /// Accesses engine field `CSoundEventMultiPointEntity::m_bPlaying` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_playing` to handle errors.
     #[track_caller]
     pub fn playing(&self) -> bool {
         crate::schema::expect_access(self.try_playing(), "CSoundEventMultiPointEntity::m_bPlaying")
     }
 
+    /// Reads `playing`, returning an error for an invalid object or incompatible schema.
     pub fn try_playing(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PLAYING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `playing` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_playing` to handle errors.
     #[track_caller]
     pub fn set_playing(&self, value: bool) {
         crate::schema::expect_access(self.try_set_playing(value), "CSoundEventMultiPointEntity::m_bPlaying");
     }
 
+    /// Writes `playing` with network notification, returning access errors to the caller.
     pub fn try_set_playing(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PLAYING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CSoundEventEntity` base class.
     pub fn parent(&self) -> super::CSoundEventEntity {
         self.0.clone()
     }

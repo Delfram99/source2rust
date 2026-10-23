@@ -2,6 +2,26 @@
 use super::super::classes::ViewAngleServerChange_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `ViewAngleServerChange_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::ViewAngleServerChange_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `nType` | `FixAngleSet_t` | [`type_()`](Self::type_) → `enums::FixAngleSet_t` | [`set_type_()`](Self::set_type_) |
+/// | `qAngle` | `QAngle` | [`q_angle()`](Self::q_angle) → `QAngle` | [`set_q_angle()`](Self::set_q_angle) |
+/// | `nIndex` | `uint32` | [`index()`](Self::index) → `u32` | [`set_index()`](Self::set_index) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ViewAngleServerChange_t(pub(crate) SchemaObject);
 
@@ -15,76 +35,100 @@ impl ViewAngleServerChange_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"ViewAngleServerChange_t")
     }
 
-    /// `ViewAngleServerChange_t::nType`.
+    /// Accesses engine field `ViewAngleServerChange_t::nType` (`FixAngleSet_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_type_` to handle errors.
     #[track_caller]
     pub fn type_(&self) -> crate::schema::enums::FixAngleSet_t {
         crate::schema::expect_access(self.try_type_(), "ViewAngleServerChange_t::nType")
     }
 
+    /// Reads `type_`, returning an error for an invalid object or incompatible schema.
     pub fn try_type_(&self) -> Result<crate::schema::enums::FixAngleSet_t, crate::ApiError> {
         let field = &fields::N_TYPE;
         <crate::schema::enums::FixAngleSet_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `type_` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_type_` to handle errors.
     #[track_caller]
     pub fn set_type_(&self, value: crate::schema::enums::FixAngleSet_t) {
         crate::schema::expect_access(self.try_set_type_(value), "ViewAngleServerChange_t::nType");
     }
 
+    /// Writes `type_` with network notification, returning access errors to the caller.
     pub fn try_set_type_(&self, value: crate::schema::enums::FixAngleSet_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `ViewAngleServerChange_t::qAngle`.
+    /// Accesses engine field `ViewAngleServerChange_t::qAngle` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_q_angle` to handle errors.
     #[track_caller]
     pub fn q_angle(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_q_angle(), "ViewAngleServerChange_t::qAngle")
     }
 
+    /// Reads `q_angle`, returning an error for an invalid object or incompatible schema.
     pub fn try_q_angle(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::Q_ANGLE;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `q_angle` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_q_angle` to handle errors.
     #[track_caller]
     pub fn set_q_angle(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_q_angle(value), "ViewAngleServerChange_t::qAngle");
     }
 
+    /// Writes `q_angle` with network notification, returning access errors to the caller.
     pub fn try_set_q_angle(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::Q_ANGLE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `ViewAngleServerChange_t::nIndex`.
+    /// Accesses engine field `ViewAngleServerChange_t::nIndex` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_index` to handle errors.
     #[track_caller]
     pub fn index(&self) -> u32 {
         crate::schema::expect_access(self.try_index(), "ViewAngleServerChange_t::nIndex")
     }
 
+    /// Reads `index`, returning an error for an invalid object or incompatible schema.
     pub fn try_index(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_INDEX;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_index` to handle errors.
     #[track_caller]
     pub fn set_index(&self, value: u32) {
         crate::schema::expect_access(self.try_set_index(value), "ViewAngleServerChange_t::nIndex");
     }
 
+    /// Writes `index` with network notification, returning access errors to the caller.
     pub fn try_set_index(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_INDEX;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))

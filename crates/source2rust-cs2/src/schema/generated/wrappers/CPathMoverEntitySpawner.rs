@@ -2,6 +2,48 @@
 use super::super::classes::CPathMoverEntitySpawner as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPathMoverEntitySpawner`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPathMoverEntitySpawner)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_eTemplateChoiceStrategy` | `CPathMoverEntitySpawner::TemplateChoiceStrategy_t` | [`template_choice_strategy()`](Self::template_choice_strategy) → `enums::CPathMoverEntitySpawnerTemplateChoiceStrategy_t` | [`set_template_choice_strategy()`](Self::set_template_choice_strategy) |
+/// | `m_szSpawnTemplates` | `CUtlSymbolLarge[4]` | [`spawn_templates()`](Self::spawn_templates) → `SchemaArray<String>` | Through supported collection operations |
+/// | `m_szSpawnTemplateParams` | `int32[4]` | [`spawn_template_params()`](Self::spawn_template_params) → `SchemaArray<i32>` | Through supported collection operations |
+/// | `m_szSpawnTemplateCount` | `int32[4]` | [`spawn_template_count()`](Self::spawn_template_count) → `SchemaArray<i32>` | Through supported collection operations |
+/// | `m_nSpawnIndex` | `int32` | [`spawn_index()`](Self::spawn_index) → `i32` | [`set_spawn_index()`](Self::set_spawn_index) |
+/// | `m_hPathMover` | `CHandle< CPathMover >` | [`path_mover()`](Self::path_mover) → `wrappers::CPathMover` | [`set_path_mover(i32)`](Self::set_path_mover) (full handle) |
+/// | `m_flSpawnFrequencySeconds` | `float32` | [`spawn_frequency_seconds()`](Self::spawn_frequency_seconds) → `f32` | [`set_spawn_frequency_seconds()`](Self::set_spawn_frequency_seconds) |
+/// | `m_flSpawnFrequencyDistToNearestMover` | `float32` | [`spawn_frequency_dist_to_nearest_mover()`](Self::spawn_frequency_dist_to_nearest_mover) → `f32` | [`set_spawn_frequency_dist_to_nearest_mover()`](Self::set_spawn_frequency_dist_to_nearest_mover) |
+/// | `m_nMaxActive` | `int32` | [`max_active()`](Self::max_active) → `i32` | [`set_max_active()`](Self::set_max_active) |
+/// | `m_nSpawnNum` | `int32` | [`spawn_num()`](Self::spawn_num) → `i32` | [`set_spawn_num()`](Self::set_spawn_num) |
+/// | `m_flLastSpawnTime` | `float32` | [`last_spawn_time()`](Self::last_spawn_time) → `f32` | [`set_last_spawn_time()`](Self::set_last_spawn_time) |
+/// | `m_bEnabled` | `bool` | [`enabled()`](Self::enabled) → `bool` | [`set_enabled()`](Self::set_enabled) |
+/// | `m_bDestroyMoverOnArrivedAtEnd` | `bool` | [`destroy_mover_on_arrived_at_end()`](Self::destroy_mover_on_arrived_at_end) → `bool` | [`set_destroy_mover_on_arrived_at_end()`](Self::set_destroy_mover_on_arrived_at_end) |
+/// | `m_vecQueuedRemovals` | `CUtlVector< CHandle< CFuncMover > >` | [`queued_removals()`](Self::queued_removals) → `SchemaVector<EntityHandle<wrappers::CFuncMover>>` | Through supported collection operations |
+/// | `m_OnTemplateSpawned` | `CEntityIOOutput` | [`on_template_spawned()`](Self::on_template_spawned) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnTemplateGroupSpawned` | `CEntityIOOutput` | [`on_template_group_spawned()`](Self::on_template_group_spawned) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_iszPathMoverName` | `CUtlSymbolLarge` | [`path_mover_name()`](Self::path_mover_name) → `String` | [`set_path_mover_name()`](Self::set_path_mover_name) |
+/// | `m_bPrepopulateOnSpawn` | `bool` | [`prepopulate_on_spawn()`](Self::prepopulate_on_spawn) → `bool` | [`set_prepopulate_on_spawn()`](Self::set_prepopulate_on_spawn) |
+/// | `m_iszPathNodeStartName` | `CUtlSymbolLarge` | [`path_node_start_name()`](Self::path_node_start_name) → `String` | [`set_path_node_start_name()`](Self::set_path_node_start_name) |
+/// | `m_vMoverSpawnPos` | `Vector` | [`mover_spawn_pos()`](Self::mover_spawn_pos) → `Vector` | [`set_mover_spawn_pos()`](Self::set_mover_spawn_pos) |
+/// | `m_bRunningDebugThink` | `bool` | [`running_debug_think()`](Self::running_debug_think) → `bool` | [`set_running_debug_think()`](Self::set_running_debug_think) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPathMoverEntitySpawner(pub(crate) super::CLogicalEntity);
 
@@ -15,369 +57,476 @@ impl CPathMoverEntitySpawner {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPathMoverEntitySpawner")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPathMoverEntitySpawner::m_eTemplateChoiceStrategy`.
+    /// Accesses engine field `CPathMoverEntitySpawner::m_eTemplateChoiceStrategy` (`CPathMoverEntitySpawner::TemplateChoiceStrategy_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_template_choice_strategy` to handle errors.
     #[track_caller]
     pub fn template_choice_strategy(&self) -> crate::schema::enums::CPathMoverEntitySpawnerTemplateChoiceStrategy_t {
         crate::schema::expect_access(self.try_template_choice_strategy(), "CPathMoverEntitySpawner::m_eTemplateChoiceStrategy")
     }
 
+    /// Reads `template_choice_strategy`, returning an error for an invalid object or incompatible schema.
     pub fn try_template_choice_strategy(&self) -> Result<crate::schema::enums::CPathMoverEntitySpawnerTemplateChoiceStrategy_t, crate::ApiError> {
         let field = &fields::E_TEMPLATE_CHOICE_STRATEGY;
         <crate::schema::enums::CPathMoverEntitySpawnerTemplateChoiceStrategy_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `template_choice_strategy` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_template_choice_strategy` to handle errors.
     #[track_caller]
     pub fn set_template_choice_strategy(&self, value: crate::schema::enums::CPathMoverEntitySpawnerTemplateChoiceStrategy_t) {
         crate::schema::expect_access(self.try_set_template_choice_strategy(value), "CPathMoverEntitySpawner::m_eTemplateChoiceStrategy");
     }
 
+    /// Writes `template_choice_strategy` with network notification, returning access errors to the caller.
     pub fn try_set_template_choice_strategy(&self, value: crate::schema::enums::CPathMoverEntitySpawnerTemplateChoiceStrategy_t) -> Result<(), crate::ApiError> {
         let field = &fields::E_TEMPLATE_CHOICE_STRATEGY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPathMoverEntitySpawner::m_szSpawnTemplates`.
+    /// Accesses engine field `CPathMoverEntitySpawner::m_szSpawnTemplates` (`CUtlSymbolLarge[4]`).
     pub fn spawn_templates(&self) -> crate::schema::SchemaArray<String> {
         let field = &fields::SZ_SPAWN_TEMPLATES;
         <crate::schema::SchemaArray<String>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPathMoverEntitySpawner::m_szSpawnTemplateParams`.
+    /// Accesses engine field `CPathMoverEntitySpawner::m_szSpawnTemplateParams` (`int32[4]`).
     pub fn spawn_template_params(&self) -> crate::schema::SchemaArray<i32> {
         let field = &fields::SZ_SPAWN_TEMPLATE_PARAMS;
         <crate::schema::SchemaArray<i32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPathMoverEntitySpawner::m_szSpawnTemplateCount`.
+    /// Accesses engine field `CPathMoverEntitySpawner::m_szSpawnTemplateCount` (`int32[4]`).
     pub fn spawn_template_count(&self) -> crate::schema::SchemaArray<i32> {
         let field = &fields::SZ_SPAWN_TEMPLATE_COUNT;
         <crate::schema::SchemaArray<i32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPathMoverEntitySpawner::m_nSpawnIndex`.
+    /// Accesses engine field `CPathMoverEntitySpawner::m_nSpawnIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spawn_index` to handle errors.
     #[track_caller]
     pub fn spawn_index(&self) -> i32 {
         crate::schema::expect_access(self.try_spawn_index(), "CPathMoverEntitySpawner::m_nSpawnIndex")
     }
 
+    /// Reads `spawn_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_spawn_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SPAWN_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `spawn_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spawn_index` to handle errors.
     #[track_caller]
     pub fn set_spawn_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_spawn_index(value), "CPathMoverEntitySpawner::m_nSpawnIndex");
     }
 
+    /// Writes `spawn_index` with network notification, returning access errors to the caller.
     pub fn try_set_spawn_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SPAWN_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPathMoverEntitySpawner::m_hPathMover`.
+    /// Accesses engine field `CPathMoverEntitySpawner::m_hPathMover` (`CHandle< CPathMover >`).
     pub fn path_mover(&self) -> super::CPathMover {
         let field = &fields::H_PATH_MOVER;
         super::CPathMover::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `path_mover` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_path_mover` to handle errors.
     #[track_caller]
     pub fn set_path_mover(&self, value: i32) {
         crate::schema::expect_access(self.try_set_path_mover(value), "CPathMoverEntitySpawner::m_hPathMover");
     }
 
+    /// Writes `path_mover` with network notification, returning access errors to the caller.
     pub fn try_set_path_mover(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PATH_MOVER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPathMoverEntitySpawner::m_flSpawnFrequencySeconds`.
+    /// Accesses engine field `CPathMoverEntitySpawner::m_flSpawnFrequencySeconds` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spawn_frequency_seconds` to handle errors.
     #[track_caller]
     pub fn spawn_frequency_seconds(&self) -> f32 {
         crate::schema::expect_access(self.try_spawn_frequency_seconds(), "CPathMoverEntitySpawner::m_flSpawnFrequencySeconds")
     }
 
+    /// Reads `spawn_frequency_seconds`, returning an error for an invalid object or incompatible schema.
     pub fn try_spawn_frequency_seconds(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPAWN_FREQUENCY_SECONDS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `spawn_frequency_seconds` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spawn_frequency_seconds` to handle errors.
     #[track_caller]
     pub fn set_spawn_frequency_seconds(&self, value: f32) {
         crate::schema::expect_access(self.try_set_spawn_frequency_seconds(value), "CPathMoverEntitySpawner::m_flSpawnFrequencySeconds");
     }
 
+    /// Writes `spawn_frequency_seconds` with network notification, returning access errors to the caller.
     pub fn try_set_spawn_frequency_seconds(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPAWN_FREQUENCY_SECONDS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPathMoverEntitySpawner::m_flSpawnFrequencyDistToNearestMover`.
+    /// Accesses engine field `CPathMoverEntitySpawner::m_flSpawnFrequencyDistToNearestMover` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spawn_frequency_dist_to_nearest_mover` to handle errors.
     #[track_caller]
     pub fn spawn_frequency_dist_to_nearest_mover(&self) -> f32 {
         crate::schema::expect_access(self.try_spawn_frequency_dist_to_nearest_mover(), "CPathMoverEntitySpawner::m_flSpawnFrequencyDistToNearestMover")
     }
 
+    /// Reads `spawn_frequency_dist_to_nearest_mover`, returning an error for an invalid object or incompatible schema.
     pub fn try_spawn_frequency_dist_to_nearest_mover(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPAWN_FREQUENCY_DIST_TO_NEAREST_MOVER;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `spawn_frequency_dist_to_nearest_mover` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spawn_frequency_dist_to_nearest_mover` to handle errors.
     #[track_caller]
     pub fn set_spawn_frequency_dist_to_nearest_mover(&self, value: f32) {
         crate::schema::expect_access(self.try_set_spawn_frequency_dist_to_nearest_mover(value), "CPathMoverEntitySpawner::m_flSpawnFrequencyDistToNearestMover");
     }
 
+    /// Writes `spawn_frequency_dist_to_nearest_mover` with network notification, returning access errors to the caller.
     pub fn try_set_spawn_frequency_dist_to_nearest_mover(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPAWN_FREQUENCY_DIST_TO_NEAREST_MOVER;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPathMoverEntitySpawner::m_nMaxActive`.
+    /// Accesses engine field `CPathMoverEntitySpawner::m_nMaxActive` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_active` to handle errors.
     #[track_caller]
     pub fn max_active(&self) -> i32 {
         crate::schema::expect_access(self.try_max_active(), "CPathMoverEntitySpawner::m_nMaxActive")
     }
 
+    /// Reads `max_active`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_active(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MAX_ACTIVE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `max_active` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_active` to handle errors.
     #[track_caller]
     pub fn set_max_active(&self, value: i32) {
         crate::schema::expect_access(self.try_set_max_active(value), "CPathMoverEntitySpawner::m_nMaxActive");
     }
 
+    /// Writes `max_active` with network notification, returning access errors to the caller.
     pub fn try_set_max_active(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MAX_ACTIVE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPathMoverEntitySpawner::m_nSpawnNum`.
+    /// Accesses engine field `CPathMoverEntitySpawner::m_nSpawnNum` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spawn_num` to handle errors.
     #[track_caller]
     pub fn spawn_num(&self) -> i32 {
         crate::schema::expect_access(self.try_spawn_num(), "CPathMoverEntitySpawner::m_nSpawnNum")
     }
 
+    /// Reads `spawn_num`, returning an error for an invalid object or incompatible schema.
     pub fn try_spawn_num(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_SPAWN_NUM;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `spawn_num` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spawn_num` to handle errors.
     #[track_caller]
     pub fn set_spawn_num(&self, value: i32) {
         crate::schema::expect_access(self.try_set_spawn_num(value), "CPathMoverEntitySpawner::m_nSpawnNum");
     }
 
+    /// Writes `spawn_num` with network notification, returning access errors to the caller.
     pub fn try_set_spawn_num(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_SPAWN_NUM;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPathMoverEntitySpawner::m_flLastSpawnTime`.
+    /// Accesses engine field `CPathMoverEntitySpawner::m_flLastSpawnTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_spawn_time` to handle errors.
     #[track_caller]
     pub fn last_spawn_time(&self) -> f32 {
         crate::schema::expect_access(self.try_last_spawn_time(), "CPathMoverEntitySpawner::m_flLastSpawnTime")
     }
 
+    /// Reads `last_spawn_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_spawn_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_SPAWN_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_spawn_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_spawn_time` to handle errors.
     #[track_caller]
     pub fn set_last_spawn_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_spawn_time(value), "CPathMoverEntitySpawner::m_flLastSpawnTime");
     }
 
+    /// Writes `last_spawn_time` with network notification, returning access errors to the caller.
     pub fn try_set_last_spawn_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_SPAWN_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPathMoverEntitySpawner::m_bEnabled`.
+    /// Accesses engine field `CPathMoverEntitySpawner::m_bEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enabled` to handle errors.
     #[track_caller]
     pub fn enabled(&self) -> bool {
         crate::schema::expect_access(self.try_enabled(), "CPathMoverEntitySpawner::m_bEnabled")
     }
 
+    /// Reads `enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enabled` to handle errors.
     #[track_caller]
     pub fn set_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enabled(value), "CPathMoverEntitySpawner::m_bEnabled");
     }
 
+    /// Writes `enabled` with network notification, returning access errors to the caller.
     pub fn try_set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPathMoverEntitySpawner::m_bDestroyMoverOnArrivedAtEnd`.
+    /// Accesses engine field `CPathMoverEntitySpawner::m_bDestroyMoverOnArrivedAtEnd` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_destroy_mover_on_arrived_at_end` to handle errors.
     #[track_caller]
     pub fn destroy_mover_on_arrived_at_end(&self) -> bool {
         crate::schema::expect_access(self.try_destroy_mover_on_arrived_at_end(), "CPathMoverEntitySpawner::m_bDestroyMoverOnArrivedAtEnd")
     }
 
+    /// Reads `destroy_mover_on_arrived_at_end`, returning an error for an invalid object or incompatible schema.
     pub fn try_destroy_mover_on_arrived_at_end(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DESTROY_MOVER_ON_ARRIVED_AT_END;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `destroy_mover_on_arrived_at_end` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_destroy_mover_on_arrived_at_end` to handle errors.
     #[track_caller]
     pub fn set_destroy_mover_on_arrived_at_end(&self, value: bool) {
         crate::schema::expect_access(self.try_set_destroy_mover_on_arrived_at_end(value), "CPathMoverEntitySpawner::m_bDestroyMoverOnArrivedAtEnd");
     }
 
+    /// Writes `destroy_mover_on_arrived_at_end` with network notification, returning access errors to the caller.
     pub fn try_set_destroy_mover_on_arrived_at_end(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DESTROY_MOVER_ON_ARRIVED_AT_END;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPathMoverEntitySpawner::m_vecQueuedRemovals`.
+    /// Accesses engine field `CPathMoverEntitySpawner::m_vecQueuedRemovals` (`CUtlVector< CHandle< CFuncMover > >`).
     pub fn queued_removals(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CFuncMover>> {
         let field = &fields::VEC_QUEUED_REMOVALS;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CFuncMover>>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPathMoverEntitySpawner::m_OnTemplateSpawned`.
+    /// Accesses engine field `CPathMoverEntitySpawner::m_OnTemplateSpawned` (`CEntityIOOutput`).
     pub fn on_template_spawned(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_TEMPLATE_SPAWNED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPathMoverEntitySpawner::m_OnTemplateGroupSpawned`.
+    /// Accesses engine field `CPathMoverEntitySpawner::m_OnTemplateGroupSpawned` (`CEntityIOOutput`).
     pub fn on_template_group_spawned(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_TEMPLATE_GROUP_SPAWNED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPathMoverEntitySpawner::m_iszPathMoverName`.
+    /// Accesses engine field `CPathMoverEntitySpawner::m_iszPathMoverName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_path_mover_name` to handle errors.
     #[track_caller]
     pub fn path_mover_name(&self) -> String {
         crate::schema::expect_access(self.try_path_mover_name(), "CPathMoverEntitySpawner::m_iszPathMoverName")
     }
 
+    /// Reads `path_mover_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_path_mover_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_PATH_MOVER_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `path_mover_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_path_mover_name` to handle errors.
     #[track_caller]
     pub fn set_path_mover_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_path_mover_name(value), "CPathMoverEntitySpawner::m_iszPathMoverName");
     }
 
+    /// Writes `path_mover_name` with network notification, returning access errors to the caller.
     pub fn try_set_path_mover_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_PATH_MOVER_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPathMoverEntitySpawner::m_bPrepopulateOnSpawn`.
+    /// Accesses engine field `CPathMoverEntitySpawner::m_bPrepopulateOnSpawn` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_prepopulate_on_spawn` to handle errors.
     #[track_caller]
     pub fn prepopulate_on_spawn(&self) -> bool {
         crate::schema::expect_access(self.try_prepopulate_on_spawn(), "CPathMoverEntitySpawner::m_bPrepopulateOnSpawn")
     }
 
+    /// Reads `prepopulate_on_spawn`, returning an error for an invalid object or incompatible schema.
     pub fn try_prepopulate_on_spawn(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PREPOPULATE_ON_SPAWN;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `prepopulate_on_spawn` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_prepopulate_on_spawn` to handle errors.
     #[track_caller]
     pub fn set_prepopulate_on_spawn(&self, value: bool) {
         crate::schema::expect_access(self.try_set_prepopulate_on_spawn(value), "CPathMoverEntitySpawner::m_bPrepopulateOnSpawn");
     }
 
+    /// Writes `prepopulate_on_spawn` with network notification, returning access errors to the caller.
     pub fn try_set_prepopulate_on_spawn(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PREPOPULATE_ON_SPAWN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPathMoverEntitySpawner::m_iszPathNodeStartName`.
+    /// Accesses engine field `CPathMoverEntitySpawner::m_iszPathNodeStartName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_path_node_start_name` to handle errors.
     #[track_caller]
     pub fn path_node_start_name(&self) -> String {
         crate::schema::expect_access(self.try_path_node_start_name(), "CPathMoverEntitySpawner::m_iszPathNodeStartName")
     }
 
+    /// Reads `path_node_start_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_path_node_start_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_PATH_NODE_START_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `path_node_start_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_path_node_start_name` to handle errors.
     #[track_caller]
     pub fn set_path_node_start_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_path_node_start_name(value), "CPathMoverEntitySpawner::m_iszPathNodeStartName");
     }
 
+    /// Writes `path_node_start_name` with network notification, returning access errors to the caller.
     pub fn try_set_path_node_start_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_PATH_NODE_START_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPathMoverEntitySpawner::m_vMoverSpawnPos`.
+    /// Accesses engine field `CPathMoverEntitySpawner::m_vMoverSpawnPos` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_mover_spawn_pos` to handle errors.
     #[track_caller]
     pub fn mover_spawn_pos(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_mover_spawn_pos(), "CPathMoverEntitySpawner::m_vMoverSpawnPos")
     }
 
+    /// Reads `mover_spawn_pos`, returning an error for an invalid object or incompatible schema.
     pub fn try_mover_spawn_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_MOVER_SPAWN_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `mover_spawn_pos` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_mover_spawn_pos` to handle errors.
     #[track_caller]
     pub fn set_mover_spawn_pos(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_mover_spawn_pos(value), "CPathMoverEntitySpawner::m_vMoverSpawnPos");
     }
 
+    /// Writes `mover_spawn_pos` with network notification, returning access errors to the caller.
     pub fn try_set_mover_spawn_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_MOVER_SPAWN_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPathMoverEntitySpawner::m_bRunningDebugThink`.
+    /// Accesses engine field `CPathMoverEntitySpawner::m_bRunningDebugThink` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_running_debug_think` to handle errors.
     #[track_caller]
     pub fn running_debug_think(&self) -> bool {
         crate::schema::expect_access(self.try_running_debug_think(), "CPathMoverEntitySpawner::m_bRunningDebugThink")
     }
 
+    /// Reads `running_debug_think`, returning an error for an invalid object or incompatible schema.
     pub fn try_running_debug_think(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RUNNING_DEBUG_THINK;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `running_debug_think` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_running_debug_think` to handle errors.
     #[track_caller]
     pub fn set_running_debug_think(&self, value: bool) {
         crate::schema::expect_access(self.try_set_running_debug_think(value), "CPathMoverEntitySpawner::m_bRunningDebugThink");
     }
 
+    /// Writes `running_debug_think` with network notification, returning access errors to the caller.
     pub fn try_set_running_debug_think(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RUNNING_DEBUG_THINK;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

@@ -2,6 +2,27 @@
 use super::super::classes::CBaseModelEntityOnDamageLevelChangedArgs_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CBaseModelEntity::OnDamageLevelChangedArgs_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CBaseModelEntityOnDamageLevelChangedArgs_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `nHitGroup` | `HitGroup_t` | [`hit_group()`](Self::hit_group) → `enums::HitGroup_t` | [`set_hit_group()`](Self::set_hit_group) |
+/// | `nDamageLevel` | `int32` | [`damage_level()`](Self::damage_level) → `i32` | [`set_damage_level()`](Self::set_damage_level) |
+/// | `nDamageLevelsRemaining` | `int32` | [`damage_levels_remaining()`](Self::damage_levels_remaining) → `i32` | [`set_damage_levels_remaining()`](Self::set_damage_levels_remaining) |
+/// | `nPrevDamageLevel` | `int32` | [`prev_damage_level()`](Self::prev_damage_level) → `i32` | [`set_prev_damage_level()`](Self::set_prev_damage_level) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CBaseModelEntityOnDamageLevelChangedArgs_t(pub(crate) SchemaObject);
 
@@ -15,97 +36,128 @@ impl CBaseModelEntityOnDamageLevelChangedArgs_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CBaseModelEntity::OnDamageLevelChangedArgs_t")
     }
 
-    /// `CBaseModelEntity::OnDamageLevelChangedArgs_t::nHitGroup`.
+    /// Accesses engine field `CBaseModelEntity::OnDamageLevelChangedArgs_t::nHitGroup` (`HitGroup_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hit_group` to handle errors.
     #[track_caller]
     pub fn hit_group(&self) -> crate::schema::enums::HitGroup_t {
         crate::schema::expect_access(self.try_hit_group(), "CBaseModelEntity::OnDamageLevelChangedArgs_t::nHitGroup")
     }
 
+    /// Reads `hit_group`, returning an error for an invalid object or incompatible schema.
     pub fn try_hit_group(&self) -> Result<crate::schema::enums::HitGroup_t, crate::ApiError> {
         let field = &fields::N_HIT_GROUP;
         <crate::schema::enums::HitGroup_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `hit_group` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hit_group` to handle errors.
     #[track_caller]
     pub fn set_hit_group(&self, value: crate::schema::enums::HitGroup_t) {
         crate::schema::expect_access(self.try_set_hit_group(value), "CBaseModelEntity::OnDamageLevelChangedArgs_t::nHitGroup");
     }
 
+    /// Writes `hit_group` with network notification, returning access errors to the caller.
     pub fn try_set_hit_group(&self, value: crate::schema::enums::HitGroup_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_HIT_GROUP;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseModelEntity::OnDamageLevelChangedArgs_t::nDamageLevel`.
+    /// Accesses engine field `CBaseModelEntity::OnDamageLevelChangedArgs_t::nDamageLevel` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damage_level` to handle errors.
     #[track_caller]
     pub fn damage_level(&self) -> i32 {
         crate::schema::expect_access(self.try_damage_level(), "CBaseModelEntity::OnDamageLevelChangedArgs_t::nDamageLevel")
     }
 
+    /// Reads `damage_level`, returning an error for an invalid object or incompatible schema.
     pub fn try_damage_level(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DAMAGE_LEVEL;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `damage_level` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damage_level` to handle errors.
     #[track_caller]
     pub fn set_damage_level(&self, value: i32) {
         crate::schema::expect_access(self.try_set_damage_level(value), "CBaseModelEntity::OnDamageLevelChangedArgs_t::nDamageLevel");
     }
 
+    /// Writes `damage_level` with network notification, returning access errors to the caller.
     pub fn try_set_damage_level(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DAMAGE_LEVEL;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseModelEntity::OnDamageLevelChangedArgs_t::nDamageLevelsRemaining`.
+    /// Accesses engine field `CBaseModelEntity::OnDamageLevelChangedArgs_t::nDamageLevelsRemaining` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damage_levels_remaining` to handle errors.
     #[track_caller]
     pub fn damage_levels_remaining(&self) -> i32 {
         crate::schema::expect_access(self.try_damage_levels_remaining(), "CBaseModelEntity::OnDamageLevelChangedArgs_t::nDamageLevelsRemaining")
     }
 
+    /// Reads `damage_levels_remaining`, returning an error for an invalid object or incompatible schema.
     pub fn try_damage_levels_remaining(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DAMAGE_LEVELS_REMAINING;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `damage_levels_remaining` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damage_levels_remaining` to handle errors.
     #[track_caller]
     pub fn set_damage_levels_remaining(&self, value: i32) {
         crate::schema::expect_access(self.try_set_damage_levels_remaining(value), "CBaseModelEntity::OnDamageLevelChangedArgs_t::nDamageLevelsRemaining");
     }
 
+    /// Writes `damage_levels_remaining` with network notification, returning access errors to the caller.
     pub fn try_set_damage_levels_remaining(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DAMAGE_LEVELS_REMAINING;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseModelEntity::OnDamageLevelChangedArgs_t::nPrevDamageLevel`.
+    /// Accesses engine field `CBaseModelEntity::OnDamageLevelChangedArgs_t::nPrevDamageLevel` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_prev_damage_level` to handle errors.
     #[track_caller]
     pub fn prev_damage_level(&self) -> i32 {
         crate::schema::expect_access(self.try_prev_damage_level(), "CBaseModelEntity::OnDamageLevelChangedArgs_t::nPrevDamageLevel")
     }
 
+    /// Reads `prev_damage_level`, returning an error for an invalid object or incompatible schema.
     pub fn try_prev_damage_level(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PREV_DAMAGE_LEVEL;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `prev_damage_level` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_prev_damage_level` to handle errors.
     #[track_caller]
     pub fn set_prev_damage_level(&self, value: i32) {
         crate::schema::expect_access(self.try_set_prev_damage_level(value), "CBaseModelEntity::OnDamageLevelChangedArgs_t::nPrevDamageLevel");
     }
 
+    /// Writes `prev_damage_level` with network notification, returning access errors to the caller.
     pub fn try_set_prev_damage_level(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PREV_DAMAGE_LEVEL;
         self.object().set_int(field.class, field.field, value, true)

@@ -2,6 +2,29 @@
 use super::super::classes::CRetakeGameRules as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CRetakeGameRules`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CRetakeGameRules)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nMatchSeed` | `int32` | [`match_seed()`](Self::match_seed) → `i32` | [`set_match_seed()`](Self::set_match_seed) |
+/// | `m_bBlockersPresent` | `bool` | [`blockers_present()`](Self::blockers_present) → `bool` | [`set_blockers_present()`](Self::set_blockers_present) |
+/// | `m_bRoundInProgress` | `bool` | [`round_in_progress()`](Self::round_in_progress) → `bool` | [`set_round_in_progress()`](Self::set_round_in_progress) |
+/// | `m_iFirstSecondHalfRound` | `int32` | [`first_second_half_round()`](Self::first_second_half_round) → `i32` | [`set_first_second_half_round()`](Self::set_first_second_half_round) |
+/// | `m_iBombSite` | `int32` | [`bomb_site()`](Self::bomb_site) → `i32` | [`set_bomb_site()`](Self::set_bomb_site) |
+/// | `m_hBombPlanter` | `CHandle< CCSPlayerPawn >` | [`bomb_planter()`](Self::bomb_planter) → `wrappers::CCSPlayerPawn` | [`set_bomb_planter(i32)`](Self::set_bomb_planter) (full handle) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CRetakeGameRules(pub(crate) SchemaObject);
 
@@ -15,134 +38,176 @@ impl CRetakeGameRules {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CRetakeGameRules")
     }
 
-    /// `CRetakeGameRules::m_nMatchSeed`.
+    /// Accesses engine field `CRetakeGameRules::m_nMatchSeed` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_match_seed` to handle errors.
     #[track_caller]
     pub fn match_seed(&self) -> i32 {
         crate::schema::expect_access(self.try_match_seed(), "CRetakeGameRules::m_nMatchSeed")
     }
 
+    /// Reads `match_seed`, returning an error for an invalid object or incompatible schema.
     pub fn try_match_seed(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MATCH_SEED;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `match_seed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_match_seed` to handle errors.
     #[track_caller]
     pub fn set_match_seed(&self, value: i32) {
         crate::schema::expect_access(self.try_set_match_seed(value), "CRetakeGameRules::m_nMatchSeed");
     }
 
+    /// Writes `match_seed` with network notification, returning access errors to the caller.
     pub fn try_set_match_seed(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MATCH_SEED;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CRetakeGameRules::m_bBlockersPresent`.
+    /// Accesses engine field `CRetakeGameRules::m_bBlockersPresent` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_blockers_present` to handle errors.
     #[track_caller]
     pub fn blockers_present(&self) -> bool {
         crate::schema::expect_access(self.try_blockers_present(), "CRetakeGameRules::m_bBlockersPresent")
     }
 
+    /// Reads `blockers_present`, returning an error for an invalid object or incompatible schema.
     pub fn try_blockers_present(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_BLOCKERS_PRESENT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `blockers_present` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_blockers_present` to handle errors.
     #[track_caller]
     pub fn set_blockers_present(&self, value: bool) {
         crate::schema::expect_access(self.try_set_blockers_present(value), "CRetakeGameRules::m_bBlockersPresent");
     }
 
+    /// Writes `blockers_present` with network notification, returning access errors to the caller.
     pub fn try_set_blockers_present(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_BLOCKERS_PRESENT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CRetakeGameRules::m_bRoundInProgress`.
+    /// Accesses engine field `CRetakeGameRules::m_bRoundInProgress` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_round_in_progress` to handle errors.
     #[track_caller]
     pub fn round_in_progress(&self) -> bool {
         crate::schema::expect_access(self.try_round_in_progress(), "CRetakeGameRules::m_bRoundInProgress")
     }
 
+    /// Reads `round_in_progress`, returning an error for an invalid object or incompatible schema.
     pub fn try_round_in_progress(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ROUND_IN_PROGRESS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `round_in_progress` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_round_in_progress` to handle errors.
     #[track_caller]
     pub fn set_round_in_progress(&self, value: bool) {
         crate::schema::expect_access(self.try_set_round_in_progress(value), "CRetakeGameRules::m_bRoundInProgress");
     }
 
+    /// Writes `round_in_progress` with network notification, returning access errors to the caller.
     pub fn try_set_round_in_progress(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ROUND_IN_PROGRESS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CRetakeGameRules::m_iFirstSecondHalfRound`.
+    /// Accesses engine field `CRetakeGameRules::m_iFirstSecondHalfRound` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_first_second_half_round` to handle errors.
     #[track_caller]
     pub fn first_second_half_round(&self) -> i32 {
         crate::schema::expect_access(self.try_first_second_half_round(), "CRetakeGameRules::m_iFirstSecondHalfRound")
     }
 
+    /// Reads `first_second_half_round`, returning an error for an invalid object or incompatible schema.
     pub fn try_first_second_half_round(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_FIRST_SECOND_HALF_ROUND;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `first_second_half_round` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_first_second_half_round` to handle errors.
     #[track_caller]
     pub fn set_first_second_half_round(&self, value: i32) {
         crate::schema::expect_access(self.try_set_first_second_half_round(value), "CRetakeGameRules::m_iFirstSecondHalfRound");
     }
 
+    /// Writes `first_second_half_round` with network notification, returning access errors to the caller.
     pub fn try_set_first_second_half_round(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_FIRST_SECOND_HALF_ROUND;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CRetakeGameRules::m_iBombSite`.
+    /// Accesses engine field `CRetakeGameRules::m_iBombSite` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_bomb_site` to handle errors.
     #[track_caller]
     pub fn bomb_site(&self) -> i32 {
         crate::schema::expect_access(self.try_bomb_site(), "CRetakeGameRules::m_iBombSite")
     }
 
+    /// Reads `bomb_site`, returning an error for an invalid object or incompatible schema.
     pub fn try_bomb_site(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_BOMB_SITE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `bomb_site` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bomb_site` to handle errors.
     #[track_caller]
     pub fn set_bomb_site(&self, value: i32) {
         crate::schema::expect_access(self.try_set_bomb_site(value), "CRetakeGameRules::m_iBombSite");
     }
 
+    /// Writes `bomb_site` with network notification, returning access errors to the caller.
     pub fn try_set_bomb_site(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_BOMB_SITE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CRetakeGameRules::m_hBombPlanter`.
+    /// Accesses engine field `CRetakeGameRules::m_hBombPlanter` (`CHandle< CCSPlayerPawn >`).
     pub fn bomb_planter(&self) -> super::CCSPlayerPawn {
         let field = &fields::H_BOMB_PLANTER;
         super::CCSPlayerPawn::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `bomb_planter` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_bomb_planter` to handle errors.
     #[track_caller]
     pub fn set_bomb_planter(&self, value: i32) {
         crate::schema::expect_access(self.try_set_bomb_planter(value), "CRetakeGameRules::m_hBombPlanter");
     }
 
+    /// Writes `bomb_planter` with network notification, returning access errors to the caller.
     pub fn try_set_bomb_planter(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_BOMB_PLANTER;
         self.object().set_handle(field.class, field.field, value, true)

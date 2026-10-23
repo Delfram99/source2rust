@@ -2,6 +2,43 @@
 use super::super::classes::CEnvExplosion as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CEnvExplosion`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CModelPointEntity`](crate::schema::wrappers::CModelPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CEnvExplosion)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iMagnitude` | `int32` | [`magnitude()`](Self::magnitude) → `i32` | [`set_magnitude()`](Self::set_magnitude) |
+/// | `m_flPlayerDamage` | `float32` | [`player_damage()`](Self::player_damage) → `f32` | [`set_player_damage()`](Self::set_player_damage) |
+/// | `m_iRadiusOverride` | `int32` | [`radius_override()`](Self::radius_override) → `i32` | [`set_radius_override()`](Self::set_radius_override) |
+/// | `m_flInnerRadius` | `float32` | [`inner_radius()`](Self::inner_radius) → `f32` | [`set_inner_radius()`](Self::set_inner_radius) |
+/// | `m_flDamageForce` | `float32` | [`damage_force()`](Self::damage_force) → `f32` | [`set_damage_force()`](Self::set_damage_force) |
+/// | `m_hInflictor` | `CHandle< CBaseEntity >` | [`inflictor()`](Self::inflictor) → `wrappers::CBaseEntity` | [`set_inflictor(i32)`](Self::set_inflictor) (full handle) |
+/// | `m_iCustomDamageType` | `DamageTypes_t` | [`custom_damage_type()`](Self::custom_damage_type) → `enums::DamageTypes_t` | [`set_custom_damage_type()`](Self::set_custom_damage_type) |
+/// | `m_bHasCustomDamageType` | `bool` | [`has_custom_damage_type()`](Self::has_custom_damage_type) → `bool` | [`set_has_custom_damage_type()`](Self::set_has_custom_damage_type) |
+/// | `m_bCreateDebris` | `bool` | [`create_debris()`](Self::create_debris) → `bool` | [`set_create_debris()`](Self::set_create_debris) |
+/// | `m_iszCustomEffectName` | `CUtlSymbolLarge` | [`custom_effect_name()`](Self::custom_effect_name) → `String` | [`set_custom_effect_name()`](Self::set_custom_effect_name) |
+/// | `m_iszCustomSoundName` | `CUtlSymbolLarge` | [`custom_sound_name()`](Self::custom_sound_name) → `String` | [`set_custom_sound_name()`](Self::set_custom_sound_name) |
+/// | `m_bSuppressParticleImpulse` | `bool` | [`suppress_particle_impulse()`](Self::suppress_particle_impulse) → `bool` | [`set_suppress_particle_impulse()`](Self::set_suppress_particle_impulse) |
+/// | `m_iClassIgnore` | `Class_T` | [`class_ignore()`](Self::class_ignore) → `enums::Class_T` | [`set_class_ignore()`](Self::set_class_ignore) |
+/// | `m_iClassIgnore2` | `Class_T` | [`class_ignore2()`](Self::class_ignore2) → `enums::Class_T` | [`set_class_ignore2()`](Self::set_class_ignore2) |
+/// | `m_iszEntityIgnoreName` | `CUtlSymbolLarge` | [`entity_ignore_name()`](Self::entity_ignore_name) → `String` | [`set_entity_ignore_name()`](Self::set_entity_ignore_name) |
+/// | `m_hEntityIgnore` | `CHandle< CBaseEntity >` | [`entity_ignore()`](Self::entity_ignore) → `wrappers::CBaseEntity` | [`set_entity_ignore(i32)`](Self::set_entity_ignore) (full handle) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CEnvExplosion(pub(crate) super::CModelPointEntity);
 
@@ -15,349 +52,460 @@ impl CEnvExplosion {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CEnvExplosion")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CEnvExplosion::m_iMagnitude`.
+    /// Accesses engine field `CEnvExplosion::m_iMagnitude` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_magnitude` to handle errors.
     #[track_caller]
     pub fn magnitude(&self) -> i32 {
         crate::schema::expect_access(self.try_magnitude(), "CEnvExplosion::m_iMagnitude")
     }
 
+    /// Reads `magnitude`, returning an error for an invalid object or incompatible schema.
     pub fn try_magnitude(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_MAGNITUDE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `magnitude` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_magnitude` to handle errors.
     #[track_caller]
     pub fn set_magnitude(&self, value: i32) {
         crate::schema::expect_access(self.try_set_magnitude(value), "CEnvExplosion::m_iMagnitude");
     }
 
+    /// Writes `magnitude` with network notification, returning access errors to the caller.
     pub fn try_set_magnitude(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_MAGNITUDE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvExplosion::m_flPlayerDamage`.
+    /// Accesses engine field `CEnvExplosion::m_flPlayerDamage` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_player_damage` to handle errors.
     #[track_caller]
     pub fn player_damage(&self) -> f32 {
         crate::schema::expect_access(self.try_player_damage(), "CEnvExplosion::m_flPlayerDamage")
     }
 
+    /// Reads `player_damage`, returning an error for an invalid object or incompatible schema.
     pub fn try_player_damage(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PLAYER_DAMAGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `player_damage` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_player_damage` to handle errors.
     #[track_caller]
     pub fn set_player_damage(&self, value: f32) {
         crate::schema::expect_access(self.try_set_player_damage(value), "CEnvExplosion::m_flPlayerDamage");
     }
 
+    /// Writes `player_damage` with network notification, returning access errors to the caller.
     pub fn try_set_player_damage(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PLAYER_DAMAGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvExplosion::m_iRadiusOverride`.
+    /// Accesses engine field `CEnvExplosion::m_iRadiusOverride` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_radius_override` to handle errors.
     #[track_caller]
     pub fn radius_override(&self) -> i32 {
         crate::schema::expect_access(self.try_radius_override(), "CEnvExplosion::m_iRadiusOverride")
     }
 
+    /// Reads `radius_override`, returning an error for an invalid object or incompatible schema.
     pub fn try_radius_override(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_RADIUS_OVERRIDE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `radius_override` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_radius_override` to handle errors.
     #[track_caller]
     pub fn set_radius_override(&self, value: i32) {
         crate::schema::expect_access(self.try_set_radius_override(value), "CEnvExplosion::m_iRadiusOverride");
     }
 
+    /// Writes `radius_override` with network notification, returning access errors to the caller.
     pub fn try_set_radius_override(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_RADIUS_OVERRIDE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvExplosion::m_flInnerRadius`.
+    /// Accesses engine field `CEnvExplosion::m_flInnerRadius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_inner_radius` to handle errors.
     #[track_caller]
     pub fn inner_radius(&self) -> f32 {
         crate::schema::expect_access(self.try_inner_radius(), "CEnvExplosion::m_flInnerRadius")
     }
 
+    /// Reads `inner_radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_inner_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_INNER_RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `inner_radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_inner_radius` to handle errors.
     #[track_caller]
     pub fn set_inner_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_inner_radius(value), "CEnvExplosion::m_flInnerRadius");
     }
 
+    /// Writes `inner_radius` with network notification, returning access errors to the caller.
     pub fn try_set_inner_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_INNER_RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvExplosion::m_flDamageForce`.
+    /// Accesses engine field `CEnvExplosion::m_flDamageForce` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damage_force` to handle errors.
     #[track_caller]
     pub fn damage_force(&self) -> f32 {
         crate::schema::expect_access(self.try_damage_force(), "CEnvExplosion::m_flDamageForce")
     }
 
+    /// Reads `damage_force`, returning an error for an invalid object or incompatible schema.
     pub fn try_damage_force(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DAMAGE_FORCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `damage_force` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damage_force` to handle errors.
     #[track_caller]
     pub fn set_damage_force(&self, value: f32) {
         crate::schema::expect_access(self.try_set_damage_force(value), "CEnvExplosion::m_flDamageForce");
     }
 
+    /// Writes `damage_force` with network notification, returning access errors to the caller.
     pub fn try_set_damage_force(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DAMAGE_FORCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvExplosion::m_hInflictor`.
+    /// Accesses engine field `CEnvExplosion::m_hInflictor` (`CHandle< CBaseEntity >`).
     pub fn inflictor(&self) -> super::CBaseEntity {
         let field = &fields::H_INFLICTOR;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `inflictor` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_inflictor` to handle errors.
     #[track_caller]
     pub fn set_inflictor(&self, value: i32) {
         crate::schema::expect_access(self.try_set_inflictor(value), "CEnvExplosion::m_hInflictor");
     }
 
+    /// Writes `inflictor` with network notification, returning access errors to the caller.
     pub fn try_set_inflictor(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_INFLICTOR;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CEnvExplosion::m_iCustomDamageType`.
+    /// Accesses engine field `CEnvExplosion::m_iCustomDamageType` (`DamageTypes_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_custom_damage_type` to handle errors.
     #[track_caller]
     pub fn custom_damage_type(&self) -> crate::schema::enums::DamageTypes_t {
         crate::schema::expect_access(self.try_custom_damage_type(), "CEnvExplosion::m_iCustomDamageType")
     }
 
+    /// Reads `custom_damage_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_custom_damage_type(&self) -> Result<crate::schema::enums::DamageTypes_t, crate::ApiError> {
         let field = &fields::I_CUSTOM_DAMAGE_TYPE;
         <crate::schema::enums::DamageTypes_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `custom_damage_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_custom_damage_type` to handle errors.
     #[track_caller]
     pub fn set_custom_damage_type(&self, value: crate::schema::enums::DamageTypes_t) {
         crate::schema::expect_access(self.try_set_custom_damage_type(value), "CEnvExplosion::m_iCustomDamageType");
     }
 
+    /// Writes `custom_damage_type` with network notification, returning access errors to the caller.
     pub fn try_set_custom_damage_type(&self, value: crate::schema::enums::DamageTypes_t) -> Result<(), crate::ApiError> {
         let field = &fields::I_CUSTOM_DAMAGE_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvExplosion::m_bHasCustomDamageType`.
+    /// Accesses engine field `CEnvExplosion::m_bHasCustomDamageType` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_has_custom_damage_type` to handle errors.
     #[track_caller]
     pub fn has_custom_damage_type(&self) -> bool {
         crate::schema::expect_access(self.try_has_custom_damage_type(), "CEnvExplosion::m_bHasCustomDamageType")
     }
 
+    /// Reads `has_custom_damage_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_has_custom_damage_type(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_CUSTOM_DAMAGE_TYPE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `has_custom_damage_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_has_custom_damage_type` to handle errors.
     #[track_caller]
     pub fn set_has_custom_damage_type(&self, value: bool) {
         crate::schema::expect_access(self.try_set_has_custom_damage_type(value), "CEnvExplosion::m_bHasCustomDamageType");
     }
 
+    /// Writes `has_custom_damage_type` with network notification, returning access errors to the caller.
     pub fn try_set_has_custom_damage_type(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_CUSTOM_DAMAGE_TYPE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvExplosion::m_bCreateDebris`.
+    /// Accesses engine field `CEnvExplosion::m_bCreateDebris` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_create_debris` to handle errors.
     #[track_caller]
     pub fn create_debris(&self) -> bool {
         crate::schema::expect_access(self.try_create_debris(), "CEnvExplosion::m_bCreateDebris")
     }
 
+    /// Reads `create_debris`, returning an error for an invalid object or incompatible schema.
     pub fn try_create_debris(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CREATE_DEBRIS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `create_debris` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_create_debris` to handle errors.
     #[track_caller]
     pub fn set_create_debris(&self, value: bool) {
         crate::schema::expect_access(self.try_set_create_debris(value), "CEnvExplosion::m_bCreateDebris");
     }
 
+    /// Writes `create_debris` with network notification, returning access errors to the caller.
     pub fn try_set_create_debris(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CREATE_DEBRIS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvExplosion::m_iszCustomEffectName`.
+    /// Accesses engine field `CEnvExplosion::m_iszCustomEffectName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_custom_effect_name` to handle errors.
     #[track_caller]
     pub fn custom_effect_name(&self) -> String {
         crate::schema::expect_access(self.try_custom_effect_name(), "CEnvExplosion::m_iszCustomEffectName")
     }
 
+    /// Reads `custom_effect_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_custom_effect_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_CUSTOM_EFFECT_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `custom_effect_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_custom_effect_name` to handle errors.
     #[track_caller]
     pub fn set_custom_effect_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_custom_effect_name(value), "CEnvExplosion::m_iszCustomEffectName");
     }
 
+    /// Writes `custom_effect_name` with network notification, returning access errors to the caller.
     pub fn try_set_custom_effect_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_CUSTOM_EFFECT_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEnvExplosion::m_iszCustomSoundName`.
+    /// Accesses engine field `CEnvExplosion::m_iszCustomSoundName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_custom_sound_name` to handle errors.
     #[track_caller]
     pub fn custom_sound_name(&self) -> String {
         crate::schema::expect_access(self.try_custom_sound_name(), "CEnvExplosion::m_iszCustomSoundName")
     }
 
+    /// Reads `custom_sound_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_custom_sound_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_CUSTOM_SOUND_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `custom_sound_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_custom_sound_name` to handle errors.
     #[track_caller]
     pub fn set_custom_sound_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_custom_sound_name(value), "CEnvExplosion::m_iszCustomSoundName");
     }
 
+    /// Writes `custom_sound_name` with network notification, returning access errors to the caller.
     pub fn try_set_custom_sound_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_CUSTOM_SOUND_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEnvExplosion::m_bSuppressParticleImpulse`.
+    /// Accesses engine field `CEnvExplosion::m_bSuppressParticleImpulse` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_suppress_particle_impulse` to handle errors.
     #[track_caller]
     pub fn suppress_particle_impulse(&self) -> bool {
         crate::schema::expect_access(self.try_suppress_particle_impulse(), "CEnvExplosion::m_bSuppressParticleImpulse")
     }
 
+    /// Reads `suppress_particle_impulse`, returning an error for an invalid object or incompatible schema.
     pub fn try_suppress_particle_impulse(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SUPPRESS_PARTICLE_IMPULSE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `suppress_particle_impulse` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_suppress_particle_impulse` to handle errors.
     #[track_caller]
     pub fn set_suppress_particle_impulse(&self, value: bool) {
         crate::schema::expect_access(self.try_set_suppress_particle_impulse(value), "CEnvExplosion::m_bSuppressParticleImpulse");
     }
 
+    /// Writes `suppress_particle_impulse` with network notification, returning access errors to the caller.
     pub fn try_set_suppress_particle_impulse(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SUPPRESS_PARTICLE_IMPULSE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvExplosion::m_iClassIgnore`.
+    /// Accesses engine field `CEnvExplosion::m_iClassIgnore` (`Class_T`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_class_ignore` to handle errors.
     #[track_caller]
     pub fn class_ignore(&self) -> crate::schema::enums::Class_T {
         crate::schema::expect_access(self.try_class_ignore(), "CEnvExplosion::m_iClassIgnore")
     }
 
+    /// Reads `class_ignore`, returning an error for an invalid object or incompatible schema.
     pub fn try_class_ignore(&self) -> Result<crate::schema::enums::Class_T, crate::ApiError> {
         let field = &fields::I_CLASS_IGNORE;
         <crate::schema::enums::Class_T as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `class_ignore` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_class_ignore` to handle errors.
     #[track_caller]
     pub fn set_class_ignore(&self, value: crate::schema::enums::Class_T) {
         crate::schema::expect_access(self.try_set_class_ignore(value), "CEnvExplosion::m_iClassIgnore");
     }
 
+    /// Writes `class_ignore` with network notification, returning access errors to the caller.
     pub fn try_set_class_ignore(&self, value: crate::schema::enums::Class_T) -> Result<(), crate::ApiError> {
         let field = &fields::I_CLASS_IGNORE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvExplosion::m_iClassIgnore2`.
+    /// Accesses engine field `CEnvExplosion::m_iClassIgnore2` (`Class_T`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_class_ignore2` to handle errors.
     #[track_caller]
     pub fn class_ignore2(&self) -> crate::schema::enums::Class_T {
         crate::schema::expect_access(self.try_class_ignore2(), "CEnvExplosion::m_iClassIgnore2")
     }
 
+    /// Reads `class_ignore2`, returning an error for an invalid object or incompatible schema.
     pub fn try_class_ignore2(&self) -> Result<crate::schema::enums::Class_T, crate::ApiError> {
         let field = &fields::I_CLASS_IGNORE2;
         <crate::schema::enums::Class_T as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `class_ignore2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_class_ignore2` to handle errors.
     #[track_caller]
     pub fn set_class_ignore2(&self, value: crate::schema::enums::Class_T) {
         crate::schema::expect_access(self.try_set_class_ignore2(value), "CEnvExplosion::m_iClassIgnore2");
     }
 
+    /// Writes `class_ignore2` with network notification, returning access errors to the caller.
     pub fn try_set_class_ignore2(&self, value: crate::schema::enums::Class_T) -> Result<(), crate::ApiError> {
         let field = &fields::I_CLASS_IGNORE2;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvExplosion::m_iszEntityIgnoreName`.
+    /// Accesses engine field `CEnvExplosion::m_iszEntityIgnoreName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_ignore_name` to handle errors.
     #[track_caller]
     pub fn entity_ignore_name(&self) -> String {
         crate::schema::expect_access(self.try_entity_ignore_name(), "CEnvExplosion::m_iszEntityIgnoreName")
     }
 
+    /// Reads `entity_ignore_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_ignore_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_ENTITY_IGNORE_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `entity_ignore_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_ignore_name` to handle errors.
     #[track_caller]
     pub fn set_entity_ignore_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_entity_ignore_name(value), "CEnvExplosion::m_iszEntityIgnoreName");
     }
 
+    /// Writes `entity_ignore_name` with network notification, returning access errors to the caller.
     pub fn try_set_entity_ignore_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_ENTITY_IGNORE_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CEnvExplosion::m_hEntityIgnore`.
+    /// Accesses engine field `CEnvExplosion::m_hEntityIgnore` (`CHandle< CBaseEntity >`).
     pub fn entity_ignore(&self) -> super::CBaseEntity {
         let field = &fields::H_ENTITY_IGNORE;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `entity_ignore` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_ignore` to handle errors.
     #[track_caller]
     pub fn set_entity_ignore(&self, value: i32) {
         crate::schema::expect_access(self.try_set_entity_ignore(value), "CEnvExplosion::m_hEntityIgnore");
     }
 
+    /// Writes `entity_ignore` with network notification, returning access errors to the caller.
     pub fn try_set_entity_ignore(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ENTITY_IGNORE;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CModelPointEntity` base class.
     pub fn parent(&self) -> super::CModelPointEntity {
         self.0.clone()
     }

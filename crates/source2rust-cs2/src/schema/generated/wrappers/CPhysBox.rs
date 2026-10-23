@@ -2,6 +2,45 @@
 use super::super::classes::CPhysBox as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPhysBox`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBreakable`](crate::schema::wrappers::CBreakable). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPhysBox)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_damageType` | `int32` | [`damage_type()`](Self::damage_type) → `i32` | [`set_damage_type()`](Self::set_damage_type) |
+/// | `m_damageToEnableMotion` | `int32` | [`damage_to_enable_motion()`](Self::damage_to_enable_motion) → `i32` | [`set_damage_to_enable_motion()`](Self::set_damage_to_enable_motion) |
+/// | `m_flForceToEnableMotion` | `float32` | [`force_to_enable_motion()`](Self::force_to_enable_motion) → `f32` | [`set_force_to_enable_motion()`](Self::set_force_to_enable_motion) |
+/// | `m_vHoverPosePosition` | `Vector` | [`hover_pose_position()`](Self::hover_pose_position) → `Vector` | [`set_hover_pose_position()`](Self::set_hover_pose_position) |
+/// | `m_angHoverPoseAngles` | `QAngle` | [`hover_pose_angles()`](Self::hover_pose_angles) → `QAngle` | [`set_hover_pose_angles()`](Self::set_hover_pose_angles) |
+/// | `m_bNotSolidToWorld` | `bool` | [`not_solid_to_world()`](Self::not_solid_to_world) → `bool` | [`set_not_solid_to_world()`](Self::set_not_solid_to_world) |
+/// | `m_bEnableUseOutput` | `bool` | [`enable_use_output()`](Self::enable_use_output) → `bool` | [`set_enable_use_output()`](Self::set_enable_use_output) |
+/// | `m_nHoverPoseFlags` | `HoverPoseFlags_t` | [`hover_pose_flags()`](Self::hover_pose_flags) → `enums::HoverPoseFlags_t` | [`set_hover_pose_flags()`](Self::set_hover_pose_flags) |
+/// | `m_flTouchOutputPerEntityDelay` | `float32` | [`touch_output_per_entity_delay()`](Self::touch_output_per_entity_delay) → `f32` | [`set_touch_output_per_entity_delay()`](Self::set_touch_output_per_entity_delay) |
+/// | `m_iszCollisionGroup` | `CUtlSymbolLarge` | [`collision_group()`](Self::collision_group) → `String` | [`set_collision_group()`](Self::set_collision_group) |
+/// | `m_iszInteractsAs` | `CUtlSymbolLarge` | [`interacts_as()`](Self::interacts_as) → `String` | [`set_interacts_as()`](Self::set_interacts_as) |
+/// | `m_iszInteractsWith` | `CUtlSymbolLarge` | [`interacts_with()`](Self::interacts_with) → `String` | [`set_interacts_with()`](Self::set_interacts_with) |
+/// | `m_iszInteractsExclude` | `CUtlSymbolLarge` | [`interacts_exclude()`](Self::interacts_exclude) → `String` | [`set_interacts_exclude()`](Self::set_interacts_exclude) |
+/// | `m_OnDamaged` | `CEntityIOOutput` | [`on_damaged()`](Self::on_damaged) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnAwakened` | `CEntityIOOutput` | [`on_awakened()`](Self::on_awakened) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnMotionEnabled` | `CEntityIOOutput` | [`on_motion_enabled()`](Self::on_motion_enabled) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnPlayerUse` | `CEntityIOOutput` | [`on_player_use()`](Self::on_player_use) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnStartTouch` | `CEntityIOOutput` | [`on_start_touch()`](Self::on_start_touch) → `wrappers::CEntityIOOutput` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPhysBox(pub(crate) super::CBreakable);
 
@@ -15,326 +54,422 @@ impl CPhysBox {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPhysBox")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPhysBox::m_damageType`.
+    /// Accesses engine field `CPhysBox::m_damageType` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damage_type` to handle errors.
     #[track_caller]
     pub fn damage_type(&self) -> i32 {
         crate::schema::expect_access(self.try_damage_type(), "CPhysBox::m_damageType")
     }
 
+    /// Reads `damage_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_damage_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::DAMAGE_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `damage_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damage_type` to handle errors.
     #[track_caller]
     pub fn set_damage_type(&self, value: i32) {
         crate::schema::expect_access(self.try_set_damage_type(value), "CPhysBox::m_damageType");
     }
 
+    /// Writes `damage_type` with network notification, returning access errors to the caller.
     pub fn try_set_damage_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::DAMAGE_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPhysBox::m_damageToEnableMotion`.
+    /// Accesses engine field `CPhysBox::m_damageToEnableMotion` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damage_to_enable_motion` to handle errors.
     #[track_caller]
     pub fn damage_to_enable_motion(&self) -> i32 {
         crate::schema::expect_access(self.try_damage_to_enable_motion(), "CPhysBox::m_damageToEnableMotion")
     }
 
+    /// Reads `damage_to_enable_motion`, returning an error for an invalid object or incompatible schema.
     pub fn try_damage_to_enable_motion(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::DAMAGE_TO_ENABLE_MOTION;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `damage_to_enable_motion` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damage_to_enable_motion` to handle errors.
     #[track_caller]
     pub fn set_damage_to_enable_motion(&self, value: i32) {
         crate::schema::expect_access(self.try_set_damage_to_enable_motion(value), "CPhysBox::m_damageToEnableMotion");
     }
 
+    /// Writes `damage_to_enable_motion` with network notification, returning access errors to the caller.
     pub fn try_set_damage_to_enable_motion(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::DAMAGE_TO_ENABLE_MOTION;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPhysBox::m_flForceToEnableMotion`.
+    /// Accesses engine field `CPhysBox::m_flForceToEnableMotion` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force_to_enable_motion` to handle errors.
     #[track_caller]
     pub fn force_to_enable_motion(&self) -> f32 {
         crate::schema::expect_access(self.try_force_to_enable_motion(), "CPhysBox::m_flForceToEnableMotion")
     }
 
+    /// Reads `force_to_enable_motion`, returning an error for an invalid object or incompatible schema.
     pub fn try_force_to_enable_motion(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FORCE_TO_ENABLE_MOTION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `force_to_enable_motion` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force_to_enable_motion` to handle errors.
     #[track_caller]
     pub fn set_force_to_enable_motion(&self, value: f32) {
         crate::schema::expect_access(self.try_set_force_to_enable_motion(value), "CPhysBox::m_flForceToEnableMotion");
     }
 
+    /// Writes `force_to_enable_motion` with network notification, returning access errors to the caller.
     pub fn try_set_force_to_enable_motion(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FORCE_TO_ENABLE_MOTION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysBox::m_vHoverPosePosition`.
+    /// Accesses engine field `CPhysBox::m_vHoverPosePosition` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hover_pose_position` to handle errors.
     #[track_caller]
     pub fn hover_pose_position(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_hover_pose_position(), "CPhysBox::m_vHoverPosePosition")
     }
 
+    /// Reads `hover_pose_position`, returning an error for an invalid object or incompatible schema.
     pub fn try_hover_pose_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_HOVER_POSE_POSITION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `hover_pose_position` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hover_pose_position` to handle errors.
     #[track_caller]
     pub fn set_hover_pose_position(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_hover_pose_position(value), "CPhysBox::m_vHoverPosePosition");
     }
 
+    /// Writes `hover_pose_position` with network notification, returning access errors to the caller.
     pub fn try_set_hover_pose_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_HOVER_POSE_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysBox::m_angHoverPoseAngles`.
+    /// Accesses engine field `CPhysBox::m_angHoverPoseAngles` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hover_pose_angles` to handle errors.
     #[track_caller]
     pub fn hover_pose_angles(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_hover_pose_angles(), "CPhysBox::m_angHoverPoseAngles")
     }
 
+    /// Reads `hover_pose_angles`, returning an error for an invalid object or incompatible schema.
     pub fn try_hover_pose_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANG_HOVER_POSE_ANGLES;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `hover_pose_angles` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hover_pose_angles` to handle errors.
     #[track_caller]
     pub fn set_hover_pose_angles(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_hover_pose_angles(value), "CPhysBox::m_angHoverPoseAngles");
     }
 
+    /// Writes `hover_pose_angles` with network notification, returning access errors to the caller.
     pub fn try_set_hover_pose_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANG_HOVER_POSE_ANGLES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysBox::m_bNotSolidToWorld`.
+    /// Accesses engine field `CPhysBox::m_bNotSolidToWorld` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_not_solid_to_world` to handle errors.
     #[track_caller]
     pub fn not_solid_to_world(&self) -> bool {
         crate::schema::expect_access(self.try_not_solid_to_world(), "CPhysBox::m_bNotSolidToWorld")
     }
 
+    /// Reads `not_solid_to_world`, returning an error for an invalid object or incompatible schema.
     pub fn try_not_solid_to_world(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NOT_SOLID_TO_WORLD;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `not_solid_to_world` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_not_solid_to_world` to handle errors.
     #[track_caller]
     pub fn set_not_solid_to_world(&self, value: bool) {
         crate::schema::expect_access(self.try_set_not_solid_to_world(value), "CPhysBox::m_bNotSolidToWorld");
     }
 
+    /// Writes `not_solid_to_world` with network notification, returning access errors to the caller.
     pub fn try_set_not_solid_to_world(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NOT_SOLID_TO_WORLD;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysBox::m_bEnableUseOutput`.
+    /// Accesses engine field `CPhysBox::m_bEnableUseOutput` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enable_use_output` to handle errors.
     #[track_caller]
     pub fn enable_use_output(&self) -> bool {
         crate::schema::expect_access(self.try_enable_use_output(), "CPhysBox::m_bEnableUseOutput")
     }
 
+    /// Reads `enable_use_output`, returning an error for an invalid object or incompatible schema.
     pub fn try_enable_use_output(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLE_USE_OUTPUT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enable_use_output` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enable_use_output` to handle errors.
     #[track_caller]
     pub fn set_enable_use_output(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enable_use_output(value), "CPhysBox::m_bEnableUseOutput");
     }
 
+    /// Writes `enable_use_output` with network notification, returning access errors to the caller.
     pub fn try_set_enable_use_output(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLE_USE_OUTPUT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPhysBox::m_nHoverPoseFlags`.
+    /// Accesses engine field `CPhysBox::m_nHoverPoseFlags` (`HoverPoseFlags_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_hover_pose_flags` to handle errors.
     #[track_caller]
     pub fn hover_pose_flags(&self) -> crate::schema::enums::HoverPoseFlags_t {
         crate::schema::expect_access(self.try_hover_pose_flags(), "CPhysBox::m_nHoverPoseFlags")
     }
 
+    /// Reads `hover_pose_flags`, returning an error for an invalid object or incompatible schema.
     pub fn try_hover_pose_flags(&self) -> Result<crate::schema::enums::HoverPoseFlags_t, crate::ApiError> {
         let field = &fields::N_HOVER_POSE_FLAGS;
         <crate::schema::enums::HoverPoseFlags_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `hover_pose_flags` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_hover_pose_flags` to handle errors.
     #[track_caller]
     pub fn set_hover_pose_flags(&self, value: crate::schema::enums::HoverPoseFlags_t) {
         crate::schema::expect_access(self.try_set_hover_pose_flags(value), "CPhysBox::m_nHoverPoseFlags");
     }
 
+    /// Writes `hover_pose_flags` with network notification, returning access errors to the caller.
     pub fn try_set_hover_pose_flags(&self, value: crate::schema::enums::HoverPoseFlags_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_HOVER_POSE_FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysBox::m_flTouchOutputPerEntityDelay`.
+    /// Accesses engine field `CPhysBox::m_flTouchOutputPerEntityDelay` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_touch_output_per_entity_delay` to handle errors.
     #[track_caller]
     pub fn touch_output_per_entity_delay(&self) -> f32 {
         crate::schema::expect_access(self.try_touch_output_per_entity_delay(), "CPhysBox::m_flTouchOutputPerEntityDelay")
     }
 
+    /// Reads `touch_output_per_entity_delay`, returning an error for an invalid object or incompatible schema.
     pub fn try_touch_output_per_entity_delay(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TOUCH_OUTPUT_PER_ENTITY_DELAY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `touch_output_per_entity_delay` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_touch_output_per_entity_delay` to handle errors.
     #[track_caller]
     pub fn set_touch_output_per_entity_delay(&self, value: f32) {
         crate::schema::expect_access(self.try_set_touch_output_per_entity_delay(value), "CPhysBox::m_flTouchOutputPerEntityDelay");
     }
 
+    /// Writes `touch_output_per_entity_delay` with network notification, returning access errors to the caller.
     pub fn try_set_touch_output_per_entity_delay(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TOUCH_OUTPUT_PER_ENTITY_DELAY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPhysBox::m_iszCollisionGroup`.
+    /// Accesses engine field `CPhysBox::m_iszCollisionGroup` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_collision_group` to handle errors.
     #[track_caller]
     pub fn collision_group(&self) -> String {
         crate::schema::expect_access(self.try_collision_group(), "CPhysBox::m_iszCollisionGroup")
     }
 
+    /// Reads `collision_group`, returning an error for an invalid object or incompatible schema.
     pub fn try_collision_group(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_COLLISION_GROUP;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `collision_group` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_collision_group` to handle errors.
     #[track_caller]
     pub fn set_collision_group(&self, value: &str) {
         crate::schema::expect_access(self.try_set_collision_group(value), "CPhysBox::m_iszCollisionGroup");
     }
 
+    /// Writes `collision_group` with network notification, returning access errors to the caller.
     pub fn try_set_collision_group(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_COLLISION_GROUP;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPhysBox::m_iszInteractsAs`.
+    /// Accesses engine field `CPhysBox::m_iszInteractsAs` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_interacts_as` to handle errors.
     #[track_caller]
     pub fn interacts_as(&self) -> String {
         crate::schema::expect_access(self.try_interacts_as(), "CPhysBox::m_iszInteractsAs")
     }
 
+    /// Reads `interacts_as`, returning an error for an invalid object or incompatible schema.
     pub fn try_interacts_as(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_INTERACTS_AS;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `interacts_as` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_interacts_as` to handle errors.
     #[track_caller]
     pub fn set_interacts_as(&self, value: &str) {
         crate::schema::expect_access(self.try_set_interacts_as(value), "CPhysBox::m_iszInteractsAs");
     }
 
+    /// Writes `interacts_as` with network notification, returning access errors to the caller.
     pub fn try_set_interacts_as(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_INTERACTS_AS;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPhysBox::m_iszInteractsWith`.
+    /// Accesses engine field `CPhysBox::m_iszInteractsWith` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_interacts_with` to handle errors.
     #[track_caller]
     pub fn interacts_with(&self) -> String {
         crate::schema::expect_access(self.try_interacts_with(), "CPhysBox::m_iszInteractsWith")
     }
 
+    /// Reads `interacts_with`, returning an error for an invalid object or incompatible schema.
     pub fn try_interacts_with(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_INTERACTS_WITH;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `interacts_with` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_interacts_with` to handle errors.
     #[track_caller]
     pub fn set_interacts_with(&self, value: &str) {
         crate::schema::expect_access(self.try_set_interacts_with(value), "CPhysBox::m_iszInteractsWith");
     }
 
+    /// Writes `interacts_with` with network notification, returning access errors to the caller.
     pub fn try_set_interacts_with(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_INTERACTS_WITH;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPhysBox::m_iszInteractsExclude`.
+    /// Accesses engine field `CPhysBox::m_iszInteractsExclude` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_interacts_exclude` to handle errors.
     #[track_caller]
     pub fn interacts_exclude(&self) -> String {
         crate::schema::expect_access(self.try_interacts_exclude(), "CPhysBox::m_iszInteractsExclude")
     }
 
+    /// Reads `interacts_exclude`, returning an error for an invalid object or incompatible schema.
     pub fn try_interacts_exclude(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_INTERACTS_EXCLUDE;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `interacts_exclude` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_interacts_exclude` to handle errors.
     #[track_caller]
     pub fn set_interacts_exclude(&self, value: &str) {
         crate::schema::expect_access(self.try_set_interacts_exclude(value), "CPhysBox::m_iszInteractsExclude");
     }
 
+    /// Writes `interacts_exclude` with network notification, returning access errors to the caller.
     pub fn try_set_interacts_exclude(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_INTERACTS_EXCLUDE;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPhysBox::m_OnDamaged`.
+    /// Accesses engine field `CPhysBox::m_OnDamaged` (`CEntityIOOutput`).
     pub fn on_damaged(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_DAMAGED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysBox::m_OnAwakened`.
+    /// Accesses engine field `CPhysBox::m_OnAwakened` (`CEntityIOOutput`).
     pub fn on_awakened(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_AWAKENED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysBox::m_OnMotionEnabled`.
+    /// Accesses engine field `CPhysBox::m_OnMotionEnabled` (`CEntityIOOutput`).
     pub fn on_motion_enabled(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_MOTION_ENABLED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysBox::m_OnPlayerUse`.
+    /// Accesses engine field `CPhysBox::m_OnPlayerUse` (`CEntityIOOutput`).
     pub fn on_player_use(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_PLAYER_USE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPhysBox::m_OnStartTouch`.
+    /// Accesses engine field `CPhysBox::m_OnStartTouch` (`CEntityIOOutput`).
     pub fn on_start_touch(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_START_TOUCH;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBreakable` base class.
     pub fn parent(&self) -> super::CBreakable {
         self.0.clone()
     }

@@ -2,6 +2,8 @@
 // GPL-3.0-only; see LICENSE.
 //! Navigation areas from the current map. Saved areas become invalid on map change.
 //!
+//! # Example
+//!
 //! ```no_run
 //! use source2rust_cs2::prelude::*;
 //! use schema::Vector;
@@ -15,6 +17,7 @@ use crate::{expect_api, schema::Vector};
 use source2rust_abi::S2RNavAreaData;
 use source2rust_host::nav_mesh as host;
 
+/// A map-scoped navigation area handle; invalid after the map changes.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct CCSNavArea(host::NavArea);
 
@@ -46,32 +49,41 @@ impl CCSNavArea {
         expect_api(self.0.data(), "nav_area")
     }
 
+    /// Whether this area still belongs to the current loaded navigation mesh.
     pub fn is_valid(&self) -> bool {
         self.0.is_valid()
     }
+    /// Returns the engine area ID, scoped to this map.
     pub fn id(&self) -> u32 {
         self.data().id
     }
+    /// Returns the world-space area center.
     pub fn center(&self) -> Vector {
         vector(self.data().center)
     }
+    /// Returns the area plane normal.
     pub fn normal(&self) -> Vector {
         vector(self.data().normal)
     }
+    /// Returns the minimum world-space bounds.
     pub fn min(&self) -> Vector {
         vector(self.data().min)
     }
+    /// Returns the maximum world-space bounds.
     pub fn max(&self) -> Vector {
         vector(self.data().max)
     }
+    /// Returns X extent in world units.
     pub fn width(&self) -> f32 {
         let data = self.data();
         (data.max[0] - data.min[0]).abs()
     }
+    /// Returns Y extent in world units, not vertical Z height.
     pub fn height(&self) -> f32 {
         let data = self.data();
         (data.max[1] - data.min[1]).abs()
     }
+    /// Returns the area of the XY bounds in squared world units.
     pub fn area_2d(&self) -> f32 {
         let data = self.data();
         (data.max[0] - data.min[0]).abs() * (data.max[1] - data.min[1]).abs()
@@ -87,6 +99,9 @@ impl CCSNavArea {
             && (position.z - height_at(&data, position.x, position.y)).abs() <= z_tolerance
     }
 
+    /// Tests XY containment and the box bottom against the area plane at all four corners.
+    ///
+    /// `z_tolerance` is in world units; this is not a full polygon collision query.
     pub fn contains_box(&self, mins: &Vector, maxs: &Vector, z_tolerance: f32) -> bool {
         let data = self.data();
         let min_x = mins.x.min(maxs.x);
@@ -104,6 +119,9 @@ impl CCSNavArea {
             && (bottom_z - height_at(&data, max_x, max_y)).abs() <= z_tolerance
     }
 
+    /// Tests XY overlap and plane height near the clamped box center.
+    ///
+    /// This bounds/plane test is an approximation, not a full polygon collision query.
     pub fn intersects_box(&self, mins: &Vector, maxs: &Vector, z_tolerance: f32) -> bool {
         let data = self.data();
         let min_x = mins.x.min(maxs.x);
@@ -119,9 +137,11 @@ impl CCSNavArea {
         z >= mins.z.min(maxs.z) - z_tolerance && z <= mins.z.max(maxs.z) + z_tolerance
     }
 
+    /// Clamps XY to the area bounds and projects Z onto its plane.
     pub fn get_closest_point(&self, position: &Vector) -> Vector {
         closest_point(&self.data(), position)
     }
+    /// Returns Euclidean distance to the projected closest point.
     pub fn get_distance_to_point(&self, position: &Vector) -> f32 {
         let point = self.get_closest_point(position);
         ((position.x - point.x).powi(2) + (position.y - point.y).powi(2) + (position.z - point.z).powi(2)).sqrt()
@@ -132,6 +152,7 @@ impl CCSNavArea {
     pub fn get_closest_nav_area(position: &Vector, maximum_distance: f32) -> Option<Self> {
         Self::get_closest_nav_area_with_distance(position, maximum_distance).map(|(area, _)| area)
     }
+    /// Finds the closest area and distance in world units; a nonpositive limit disables the distance bound.
     #[track_caller]
     pub fn get_closest_nav_area_with_distance(position: &Vector, maximum_distance: f32) -> Option<(Self, f32)> {
         expect_api(
@@ -140,6 +161,7 @@ impl CCSNavArea {
         )
         .map(|(area, distance)| (Self(area), distance))
     }
+    /// Allocates a vector of current map area handles. Cache it per map rather than querying every frame.
     #[track_caller]
     pub fn get_all_nav_areas() -> Vec<Self> {
         expect_api(host::get_all_nav_areas(), "nav_mesh::get_all_nav_areas")

@@ -2,6 +2,32 @@
 use super::super::classes::CEnvParticleGlow as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CEnvParticleGlow`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CParticleSystem`](crate::schema::wrappers::CParticleSystem). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CEnvParticleGlow)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flAlphaScale` | `float32` | [`alpha_scale()`](Self::alpha_scale) → `f32` | [`set_alpha_scale()`](Self::set_alpha_scale) |
+/// | `m_flRadiusScale` | `float32` | [`radius_scale()`](Self::radius_scale) → `f32` | [`set_radius_scale()`](Self::set_radius_scale) |
+/// | `m_flSelfIllumScale` | `float32` | [`self_illum_scale()`](Self::self_illum_scale) → `f32` | [`set_self_illum_scale()`](Self::set_self_illum_scale) |
+/// | `m_ColorTint` | `Color` | [`color_tint()`](Self::color_tint) → `Color` | [`set_color_tint()`](Self::set_color_tint) |
+/// | `m_hTextureOverride` | `CStrongHandle< InfoForResourceTypeCTextureBase >` | [`texture_override()`](Self::texture_override) → `ResourceHandle` | Read only |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CEnvParticleGlow(pub(crate) super::CParticleSystem);
 
@@ -15,118 +41,154 @@ impl CEnvParticleGlow {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CEnvParticleGlow")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CEnvParticleGlow::m_flAlphaScale`.
+    /// Accesses engine field `CEnvParticleGlow::m_flAlphaScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_alpha_scale` to handle errors.
     #[track_caller]
     pub fn alpha_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_alpha_scale(), "CEnvParticleGlow::m_flAlphaScale")
     }
 
+    /// Reads `alpha_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_alpha_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ALPHA_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `alpha_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_alpha_scale` to handle errors.
     #[track_caller]
     pub fn set_alpha_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_alpha_scale(value), "CEnvParticleGlow::m_flAlphaScale");
     }
 
+    /// Writes `alpha_scale` with network notification, returning access errors to the caller.
     pub fn try_set_alpha_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ALPHA_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvParticleGlow::m_flRadiusScale`.
+    /// Accesses engine field `CEnvParticleGlow::m_flRadiusScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_radius_scale` to handle errors.
     #[track_caller]
     pub fn radius_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_radius_scale(), "CEnvParticleGlow::m_flRadiusScale")
     }
 
+    /// Reads `radius_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_radius_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RADIUS_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `radius_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_radius_scale` to handle errors.
     #[track_caller]
     pub fn set_radius_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_radius_scale(value), "CEnvParticleGlow::m_flRadiusScale");
     }
 
+    /// Writes `radius_scale` with network notification, returning access errors to the caller.
     pub fn try_set_radius_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RADIUS_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvParticleGlow::m_flSelfIllumScale`.
+    /// Accesses engine field `CEnvParticleGlow::m_flSelfIllumScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_self_illum_scale` to handle errors.
     #[track_caller]
     pub fn self_illum_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_self_illum_scale(), "CEnvParticleGlow::m_flSelfIllumScale")
     }
 
+    /// Reads `self_illum_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_self_illum_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SELF_ILLUM_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `self_illum_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_self_illum_scale` to handle errors.
     #[track_caller]
     pub fn set_self_illum_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_self_illum_scale(value), "CEnvParticleGlow::m_flSelfIllumScale");
     }
 
+    /// Writes `self_illum_scale` with network notification, returning access errors to the caller.
     pub fn try_set_self_illum_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SELF_ILLUM_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvParticleGlow::m_ColorTint`.
+    /// Accesses engine field `CEnvParticleGlow::m_ColorTint` (`Color`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_color_tint` to handle errors.
     #[track_caller]
     pub fn color_tint(&self) -> crate::schema::Color {
         crate::schema::expect_access(self.try_color_tint(), "CEnvParticleGlow::m_ColorTint")
     }
 
+    /// Reads `color_tint`, returning an error for an invalid object or incompatible schema.
     pub fn try_color_tint(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::COLOR_TINT;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `color_tint` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_color_tint` to handle errors.
     #[track_caller]
     pub fn set_color_tint(&self, value: crate::schema::Color) {
         crate::schema::expect_access(self.try_set_color_tint(value), "CEnvParticleGlow::m_ColorTint");
     }
 
+    /// Writes `color_tint` with network notification, returning access errors to the caller.
     pub fn try_set_color_tint(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::COLOR_TINT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvParticleGlow::m_hTextureOverride`.
+    /// Accesses engine field `CEnvParticleGlow::m_hTextureOverride` (`CStrongHandle< InfoForResourceTypeCTextureBase >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_texture_override` to handle errors.
     #[track_caller]
     pub fn texture_override(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_texture_override(), "CEnvParticleGlow::m_hTextureOverride")
     }
 
+    /// Reads `texture_override`, returning an error for an invalid object or incompatible schema.
     pub fn try_texture_override(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_TEXTURE_OVERRIDE;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CParticleSystem` base class.
     pub fn parent(&self) -> super::CParticleSystem {
         self.0.clone()
     }

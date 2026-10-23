@@ -2,6 +2,43 @@
 use super::super::classes::CPointWorldText as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPointWorldText`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CModelPointEntity`](crate::schema::wrappers::CModelPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPointWorldText)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_messageText` | `char[512]` | [`message_text()`](Self::message_text) → `String` | [`set_message_text()`](Self::set_message_text) |
+/// | `m_FontName` | `char[64]` | [`font_name()`](Self::font_name) → `String` | [`set_font_name()`](Self::set_font_name) |
+/// | `m_BackgroundMaterialName` | `char[64]` | [`background_material_name()`](Self::background_material_name) → `String` | [`set_background_material_name()`](Self::set_background_material_name) |
+/// | `m_bEnabled` | `bool` | [`enabled()`](Self::enabled) → `bool` | [`set_enabled()`](Self::set_enabled) |
+/// | `m_bFullbright` | `bool` | [`fullbright()`](Self::fullbright) → `bool` | [`set_fullbright()`](Self::set_fullbright) |
+/// | `m_flWorldUnitsPerPx` | `float32` | [`world_units_per_px()`](Self::world_units_per_px) → `f32` | [`set_world_units_per_px()`](Self::set_world_units_per_px) |
+/// | `m_flFontSize` | `float32` | [`font_size()`](Self::font_size) → `f32` | [`set_font_size()`](Self::set_font_size) |
+/// | `m_flDepthOffset` | `float32` | [`depth_offset()`](Self::depth_offset) → `f32` | [`set_depth_offset()`](Self::set_depth_offset) |
+/// | `m_bDrawBackground` | `bool` | [`draw_background()`](Self::draw_background) → `bool` | [`set_draw_background()`](Self::set_draw_background) |
+/// | `m_flBackgroundBorderWidth` | `float32` | [`background_border_width()`](Self::background_border_width) → `f32` | [`set_background_border_width()`](Self::set_background_border_width) |
+/// | `m_flBackgroundBorderHeight` | `float32` | [`background_border_height()`](Self::background_border_height) → `f32` | [`set_background_border_height()`](Self::set_background_border_height) |
+/// | `m_flBackgroundWorldToUV` | `float32` | [`background_world_to_uv()`](Self::background_world_to_uv) → `f32` | [`set_background_world_to_uv()`](Self::set_background_world_to_uv) |
+/// | `m_Color` | `Color` | [`color()`](Self::color) → `Color` | [`set_color()`](Self::set_color) |
+/// | `m_nJustifyHorizontal` | `PointWorldTextJustifyHorizontal_t` | [`justify_horizontal()`](Self::justify_horizontal) → `enums::PointWorldTextJustifyHorizontal_t` | [`set_justify_horizontal()`](Self::set_justify_horizontal) |
+/// | `m_nJustifyVertical` | `PointWorldTextJustifyVertical_t` | [`justify_vertical()`](Self::justify_vertical) → `enums::PointWorldTextJustifyVertical_t` | [`set_justify_vertical()`](Self::set_justify_vertical) |
+/// | `m_nReorientMode` | `PointWorldTextReorientMode_t` | [`reorient_mode()`](Self::reorient_mode) → `enums::PointWorldTextReorientMode_t` | [`set_reorient_mode()`](Self::set_reorient_mode) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPointWorldText(pub(crate) super::CModelPointEntity);
 
@@ -15,359 +52,476 @@ impl CPointWorldText {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPointWorldText")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPointWorldText::m_messageText`.
+    /// Accesses engine field `CPointWorldText::m_messageText` (`char[512]`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_message_text` to handle errors.
     #[track_caller]
     pub fn message_text(&self) -> String {
         crate::schema::expect_access(self.try_message_text(), "CPointWorldText::m_messageText")
     }
 
+    /// Reads `message_text`, returning an error for an invalid object or incompatible schema.
     pub fn try_message_text(&self) -> Result<String, crate::ApiError> {
         let field = &fields::MESSAGE_TEXT;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `message_text` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_message_text` to handle errors.
     #[track_caller]
     pub fn set_message_text(&self, value: &str) {
         crate::schema::expect_access(self.try_set_message_text(value), "CPointWorldText::m_messageText");
     }
 
+    /// Writes `message_text` with network notification, returning access errors to the caller.
     pub fn try_set_message_text(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::MESSAGE_TEXT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointWorldText::m_FontName`.
+    /// Accesses engine field `CPointWorldText::m_FontName` (`char[64]`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_font_name` to handle errors.
     #[track_caller]
     pub fn font_name(&self) -> String {
         crate::schema::expect_access(self.try_font_name(), "CPointWorldText::m_FontName")
     }
 
+    /// Reads `font_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_font_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::FONT_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `font_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_font_name` to handle errors.
     #[track_caller]
     pub fn set_font_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_font_name(value), "CPointWorldText::m_FontName");
     }
 
+    /// Writes `font_name` with network notification, returning access errors to the caller.
     pub fn try_set_font_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::FONT_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointWorldText::m_BackgroundMaterialName`.
+    /// Accesses engine field `CPointWorldText::m_BackgroundMaterialName` (`char[64]`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_background_material_name` to handle errors.
     #[track_caller]
     pub fn background_material_name(&self) -> String {
         crate::schema::expect_access(self.try_background_material_name(), "CPointWorldText::m_BackgroundMaterialName")
     }
 
+    /// Reads `background_material_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_background_material_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::BACKGROUND_MATERIAL_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `background_material_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_background_material_name` to handle errors.
     #[track_caller]
     pub fn set_background_material_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_background_material_name(value), "CPointWorldText::m_BackgroundMaterialName");
     }
 
+    /// Writes `background_material_name` with network notification, returning access errors to the caller.
     pub fn try_set_background_material_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::BACKGROUND_MATERIAL_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointWorldText::m_bEnabled`.
+    /// Accesses engine field `CPointWorldText::m_bEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enabled` to handle errors.
     #[track_caller]
     pub fn enabled(&self) -> bool {
         crate::schema::expect_access(self.try_enabled(), "CPointWorldText::m_bEnabled")
     }
 
+    /// Reads `enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enabled` to handle errors.
     #[track_caller]
     pub fn set_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enabled(value), "CPointWorldText::m_bEnabled");
     }
 
+    /// Writes `enabled` with network notification, returning access errors to the caller.
     pub fn try_set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointWorldText::m_bFullbright`.
+    /// Accesses engine field `CPointWorldText::m_bFullbright` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fullbright` to handle errors.
     #[track_caller]
     pub fn fullbright(&self) -> bool {
         crate::schema::expect_access(self.try_fullbright(), "CPointWorldText::m_bFullbright")
     }
 
+    /// Reads `fullbright`, returning an error for an invalid object or incompatible schema.
     pub fn try_fullbright(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FULLBRIGHT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `fullbright` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fullbright` to handle errors.
     #[track_caller]
     pub fn set_fullbright(&self, value: bool) {
         crate::schema::expect_access(self.try_set_fullbright(value), "CPointWorldText::m_bFullbright");
     }
 
+    /// Writes `fullbright` with network notification, returning access errors to the caller.
     pub fn try_set_fullbright(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FULLBRIGHT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointWorldText::m_flWorldUnitsPerPx`.
+    /// Accesses engine field `CPointWorldText::m_flWorldUnitsPerPx` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_world_units_per_px` to handle errors.
     #[track_caller]
     pub fn world_units_per_px(&self) -> f32 {
         crate::schema::expect_access(self.try_world_units_per_px(), "CPointWorldText::m_flWorldUnitsPerPx")
     }
 
+    /// Reads `world_units_per_px`, returning an error for an invalid object or incompatible schema.
     pub fn try_world_units_per_px(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_WORLD_UNITS_PER_PX;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `world_units_per_px` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_world_units_per_px` to handle errors.
     #[track_caller]
     pub fn set_world_units_per_px(&self, value: f32) {
         crate::schema::expect_access(self.try_set_world_units_per_px(value), "CPointWorldText::m_flWorldUnitsPerPx");
     }
 
+    /// Writes `world_units_per_px` with network notification, returning access errors to the caller.
     pub fn try_set_world_units_per_px(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_WORLD_UNITS_PER_PX;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointWorldText::m_flFontSize`.
+    /// Accesses engine field `CPointWorldText::m_flFontSize` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_font_size` to handle errors.
     #[track_caller]
     pub fn font_size(&self) -> f32 {
         crate::schema::expect_access(self.try_font_size(), "CPointWorldText::m_flFontSize")
     }
 
+    /// Reads `font_size`, returning an error for an invalid object or incompatible schema.
     pub fn try_font_size(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FONT_SIZE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `font_size` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_font_size` to handle errors.
     #[track_caller]
     pub fn set_font_size(&self, value: f32) {
         crate::schema::expect_access(self.try_set_font_size(value), "CPointWorldText::m_flFontSize");
     }
 
+    /// Writes `font_size` with network notification, returning access errors to the caller.
     pub fn try_set_font_size(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FONT_SIZE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointWorldText::m_flDepthOffset`.
+    /// Accesses engine field `CPointWorldText::m_flDepthOffset` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_depth_offset` to handle errors.
     #[track_caller]
     pub fn depth_offset(&self) -> f32 {
         crate::schema::expect_access(self.try_depth_offset(), "CPointWorldText::m_flDepthOffset")
     }
 
+    /// Reads `depth_offset`, returning an error for an invalid object or incompatible schema.
     pub fn try_depth_offset(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DEPTH_OFFSET;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `depth_offset` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_depth_offset` to handle errors.
     #[track_caller]
     pub fn set_depth_offset(&self, value: f32) {
         crate::schema::expect_access(self.try_set_depth_offset(value), "CPointWorldText::m_flDepthOffset");
     }
 
+    /// Writes `depth_offset` with network notification, returning access errors to the caller.
     pub fn try_set_depth_offset(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DEPTH_OFFSET;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointWorldText::m_bDrawBackground`.
+    /// Accesses engine field `CPointWorldText::m_bDrawBackground` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_draw_background` to handle errors.
     #[track_caller]
     pub fn draw_background(&self) -> bool {
         crate::schema::expect_access(self.try_draw_background(), "CPointWorldText::m_bDrawBackground")
     }
 
+    /// Reads `draw_background`, returning an error for an invalid object or incompatible schema.
     pub fn try_draw_background(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DRAW_BACKGROUND;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `draw_background` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_draw_background` to handle errors.
     #[track_caller]
     pub fn set_draw_background(&self, value: bool) {
         crate::schema::expect_access(self.try_set_draw_background(value), "CPointWorldText::m_bDrawBackground");
     }
 
+    /// Writes `draw_background` with network notification, returning access errors to the caller.
     pub fn try_set_draw_background(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DRAW_BACKGROUND;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointWorldText::m_flBackgroundBorderWidth`.
+    /// Accesses engine field `CPointWorldText::m_flBackgroundBorderWidth` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_background_border_width` to handle errors.
     #[track_caller]
     pub fn background_border_width(&self) -> f32 {
         crate::schema::expect_access(self.try_background_border_width(), "CPointWorldText::m_flBackgroundBorderWidth")
     }
 
+    /// Reads `background_border_width`, returning an error for an invalid object or incompatible schema.
     pub fn try_background_border_width(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BACKGROUND_BORDER_WIDTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `background_border_width` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_background_border_width` to handle errors.
     #[track_caller]
     pub fn set_background_border_width(&self, value: f32) {
         crate::schema::expect_access(self.try_set_background_border_width(value), "CPointWorldText::m_flBackgroundBorderWidth");
     }
 
+    /// Writes `background_border_width` with network notification, returning access errors to the caller.
     pub fn try_set_background_border_width(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BACKGROUND_BORDER_WIDTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointWorldText::m_flBackgroundBorderHeight`.
+    /// Accesses engine field `CPointWorldText::m_flBackgroundBorderHeight` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_background_border_height` to handle errors.
     #[track_caller]
     pub fn background_border_height(&self) -> f32 {
         crate::schema::expect_access(self.try_background_border_height(), "CPointWorldText::m_flBackgroundBorderHeight")
     }
 
+    /// Reads `background_border_height`, returning an error for an invalid object or incompatible schema.
     pub fn try_background_border_height(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BACKGROUND_BORDER_HEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `background_border_height` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_background_border_height` to handle errors.
     #[track_caller]
     pub fn set_background_border_height(&self, value: f32) {
         crate::schema::expect_access(self.try_set_background_border_height(value), "CPointWorldText::m_flBackgroundBorderHeight");
     }
 
+    /// Writes `background_border_height` with network notification, returning access errors to the caller.
     pub fn try_set_background_border_height(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BACKGROUND_BORDER_HEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointWorldText::m_flBackgroundWorldToUV`.
+    /// Accesses engine field `CPointWorldText::m_flBackgroundWorldToUV` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_background_world_to_uv` to handle errors.
     #[track_caller]
     pub fn background_world_to_uv(&self) -> f32 {
         crate::schema::expect_access(self.try_background_world_to_uv(), "CPointWorldText::m_flBackgroundWorldToUV")
     }
 
+    /// Reads `background_world_to_uv`, returning an error for an invalid object or incompatible schema.
     pub fn try_background_world_to_uv(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BACKGROUND_WORLD_TO_UV;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `background_world_to_uv` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_background_world_to_uv` to handle errors.
     #[track_caller]
     pub fn set_background_world_to_uv(&self, value: f32) {
         crate::schema::expect_access(self.try_set_background_world_to_uv(value), "CPointWorldText::m_flBackgroundWorldToUV");
     }
 
+    /// Writes `background_world_to_uv` with network notification, returning access errors to the caller.
     pub fn try_set_background_world_to_uv(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BACKGROUND_WORLD_TO_UV;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointWorldText::m_Color`.
+    /// Accesses engine field `CPointWorldText::m_Color` (`Color`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_color` to handle errors.
     #[track_caller]
     pub fn color(&self) -> crate::schema::Color {
         crate::schema::expect_access(self.try_color(), "CPointWorldText::m_Color")
     }
 
+    /// Reads `color`, returning an error for an invalid object or incompatible schema.
     pub fn try_color(&self) -> Result<crate::schema::Color, crate::ApiError> {
         let field = &fields::COLOR;
         <crate::schema::Color as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `color` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_color` to handle errors.
     #[track_caller]
     pub fn set_color(&self, value: crate::schema::Color) {
         crate::schema::expect_access(self.try_set_color(value), "CPointWorldText::m_Color");
     }
 
+    /// Writes `color` with network notification, returning access errors to the caller.
     pub fn try_set_color(&self, value: crate::schema::Color) -> Result<(), crate::ApiError> {
         let field = &fields::COLOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPointWorldText::m_nJustifyHorizontal`.
+    /// Accesses engine field `CPointWorldText::m_nJustifyHorizontal` (`PointWorldTextJustifyHorizontal_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_justify_horizontal` to handle errors.
     #[track_caller]
     pub fn justify_horizontal(&self) -> crate::schema::enums::PointWorldTextJustifyHorizontal_t {
         crate::schema::expect_access(self.try_justify_horizontal(), "CPointWorldText::m_nJustifyHorizontal")
     }
 
+    /// Reads `justify_horizontal`, returning an error for an invalid object or incompatible schema.
     pub fn try_justify_horizontal(&self) -> Result<crate::schema::enums::PointWorldTextJustifyHorizontal_t, crate::ApiError> {
         let field = &fields::N_JUSTIFY_HORIZONTAL;
         <crate::schema::enums::PointWorldTextJustifyHorizontal_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `justify_horizontal` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_justify_horizontal` to handle errors.
     #[track_caller]
     pub fn set_justify_horizontal(&self, value: crate::schema::enums::PointWorldTextJustifyHorizontal_t) {
         crate::schema::expect_access(self.try_set_justify_horizontal(value), "CPointWorldText::m_nJustifyHorizontal");
     }
 
+    /// Writes `justify_horizontal` with network notification, returning access errors to the caller.
     pub fn try_set_justify_horizontal(&self, value: crate::schema::enums::PointWorldTextJustifyHorizontal_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_JUSTIFY_HORIZONTAL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPointWorldText::m_nJustifyVertical`.
+    /// Accesses engine field `CPointWorldText::m_nJustifyVertical` (`PointWorldTextJustifyVertical_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_justify_vertical` to handle errors.
     #[track_caller]
     pub fn justify_vertical(&self) -> crate::schema::enums::PointWorldTextJustifyVertical_t {
         crate::schema::expect_access(self.try_justify_vertical(), "CPointWorldText::m_nJustifyVertical")
     }
 
+    /// Reads `justify_vertical`, returning an error for an invalid object or incompatible schema.
     pub fn try_justify_vertical(&self) -> Result<crate::schema::enums::PointWorldTextJustifyVertical_t, crate::ApiError> {
         let field = &fields::N_JUSTIFY_VERTICAL;
         <crate::schema::enums::PointWorldTextJustifyVertical_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `justify_vertical` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_justify_vertical` to handle errors.
     #[track_caller]
     pub fn set_justify_vertical(&self, value: crate::schema::enums::PointWorldTextJustifyVertical_t) {
         crate::schema::expect_access(self.try_set_justify_vertical(value), "CPointWorldText::m_nJustifyVertical");
     }
 
+    /// Writes `justify_vertical` with network notification, returning access errors to the caller.
     pub fn try_set_justify_vertical(&self, value: crate::schema::enums::PointWorldTextJustifyVertical_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_JUSTIFY_VERTICAL;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPointWorldText::m_nReorientMode`.
+    /// Accesses engine field `CPointWorldText::m_nReorientMode` (`PointWorldTextReorientMode_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_reorient_mode` to handle errors.
     #[track_caller]
     pub fn reorient_mode(&self) -> crate::schema::enums::PointWorldTextReorientMode_t {
         crate::schema::expect_access(self.try_reorient_mode(), "CPointWorldText::m_nReorientMode")
     }
 
+    /// Reads `reorient_mode`, returning an error for an invalid object or incompatible schema.
     pub fn try_reorient_mode(&self) -> Result<crate::schema::enums::PointWorldTextReorientMode_t, crate::ApiError> {
         let field = &fields::N_REORIENT_MODE;
         <crate::schema::enums::PointWorldTextReorientMode_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `reorient_mode` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_reorient_mode` to handle errors.
     #[track_caller]
     pub fn set_reorient_mode(&self, value: crate::schema::enums::PointWorldTextReorientMode_t) {
         crate::schema::expect_access(self.try_set_reorient_mode(value), "CPointWorldText::m_nReorientMode");
     }
 
+    /// Writes `reorient_mode` with network notification, returning access errors to the caller.
     pub fn try_set_reorient_mode(&self, value: crate::schema::enums::PointWorldTextReorientMode_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_REORIENT_MODE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CModelPointEntity` base class.
     pub fn parent(&self) -> super::CModelPointEntity {
         self.0.clone()
     }

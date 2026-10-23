@@ -2,6 +2,53 @@
 use super::super::classes::CBasePlayerWeaponVData as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CBasePlayerWeaponVData`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CEntitySubclassVDataBase`](crate::schema::wrappers::CEntitySubclassVDataBase). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CBasePlayerWeaponVData)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bBuiltRightHanded` | `bool` | [`built_right_handed()`](Self::built_right_handed) → `bool` | [`set_built_right_handed()`](Self::set_built_right_handed) |
+/// | `m_bAllowFlipping` | `bool` | [`allow_flipping()`](Self::allow_flipping) → `bool` | [`set_allow_flipping()`](Self::set_allow_flipping) |
+/// | `m_szMuzzleFlashParticleConfig` | `CUtlString` | [`muzzle_flash_particle_config()`](Self::muzzle_flash_particle_config) → `String` | [`set_muzzle_flash_particle_config()`](Self::set_muzzle_flash_particle_config) |
+/// | `m_nMuzzleSmokeShotThreshold` | `uint8` | [`muzzle_smoke_shot_threshold()`](Self::muzzle_smoke_shot_threshold) → `u8` | [`set_muzzle_smoke_shot_threshold()`](Self::set_muzzle_smoke_shot_threshold) |
+/// | `m_flMuzzleSmokeTimeout` | `float32` | [`muzzle_smoke_timeout()`](Self::muzzle_smoke_timeout) → `f32` | [`set_muzzle_smoke_timeout()`](Self::set_muzzle_smoke_timeout) |
+/// | `m_flMuzzleSmokeDecrementRate` | `float32` | [`muzzle_smoke_decrement_rate()`](Self::muzzle_smoke_decrement_rate) → `f32` | [`set_muzzle_smoke_decrement_rate()`](Self::set_muzzle_smoke_decrement_rate) |
+/// | `m_bGenerateMuzzleLight` | `bool` | [`generate_muzzle_light()`](Self::generate_muzzle_light) → `bool` | [`set_generate_muzzle_light()`](Self::set_generate_muzzle_light) |
+/// | `m_bShouldAnimateInWorld` | `bool` | [`should_animate_in_world()`](Self::should_animate_in_world) → `bool` | [`set_should_animate_in_world()`](Self::set_should_animate_in_world) |
+/// | `m_bLinkedCooldowns` | `bool` | [`linked_cooldowns()`](Self::linked_cooldowns) → `bool` | [`set_linked_cooldowns()`](Self::set_linked_cooldowns) |
+/// | `m_iFlags` | `ItemFlagTypes_t` | [`flags()`](Self::flags) → `enums::ItemFlagTypes_t` | [`set_flags()`](Self::set_flags) |
+/// | `m_iWeight` | `int32` | [`weight()`](Self::weight) → `i32` | [`set_weight()`](Self::set_weight) |
+/// | `m_bAutoSwitchTo` | `bool` | [`auto_switch_to()`](Self::auto_switch_to) → `bool` | [`set_auto_switch_to()`](Self::set_auto_switch_to) |
+/// | `m_bAutoSwitchFrom` | `bool` | [`auto_switch_from()`](Self::auto_switch_from) → `bool` | [`set_auto_switch_from()`](Self::set_auto_switch_from) |
+/// | `m_nPrimaryAmmoType` | `uint8` | [`primary_ammo_type()`](Self::primary_ammo_type) → `u8` | [`set_primary_ammo_type()`](Self::set_primary_ammo_type) |
+/// | `m_nSecondaryAmmoType` | `uint8` | [`secondary_ammo_type()`](Self::secondary_ammo_type) → `u8` | [`set_secondary_ammo_type()`](Self::set_secondary_ammo_type) |
+/// | `m_iMaxClip1` | `int32` | [`max_clip1()`](Self::max_clip1) → `i32` | [`set_max_clip1()`](Self::set_max_clip1) |
+/// | `m_iMaxClip2` | `int32` | [`max_clip2()`](Self::max_clip2) → `i32` | [`set_max_clip2()`](Self::set_max_clip2) |
+/// | `m_iDefaultClip1` | `int32` | [`default_clip1()`](Self::default_clip1) → `i32` | [`set_default_clip1()`](Self::set_default_clip1) |
+/// | `m_iDefaultClip2` | `int32` | [`default_clip2()`](Self::default_clip2) → `i32` | [`set_default_clip2()`](Self::set_default_clip2) |
+/// | `m_bReserveAmmoAsClips` | `bool` | [`reserve_ammo_as_clips()`](Self::reserve_ammo_as_clips) → `bool` | [`set_reserve_ammo_as_clips()`](Self::set_reserve_ammo_as_clips) |
+/// | `m_bTreatAsSingleClip` | `bool` | [`treat_as_single_clip()`](Self::treat_as_single_clip) → `bool` | [`set_treat_as_single_clip()`](Self::set_treat_as_single_clip) |
+/// | `m_bKeepLoadedAmmo` | `bool` | [`keep_loaded_ammo()`](Self::keep_loaded_ammo) → `bool` | [`set_keep_loaded_ammo()`](Self::set_keep_loaded_ammo) |
+/// | `m_iRumbleEffect` | `RumbleEffect_t` | [`rumble_effect()`](Self::rumble_effect) → `enums::RumbleEffect_t` | [`set_rumble_effect()`](Self::set_rumble_effect) |
+/// | `m_flDropSpeed` | `float32` | [`drop_speed()`](Self::drop_speed) → `f32` | [`set_drop_speed()`](Self::set_drop_speed) |
+/// | `m_iSlot` | `int32` | [`slot()`](Self::slot) → `i32` | [`set_slot()`](Self::set_slot) |
+/// | `m_iPosition` | `int32` | [`position()`](Self::position) → `i32` | [`set_position()`](Self::set_position) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CBasePlayerWeaponVData(pub(crate) super::CEntitySubclassVDataBase);
 
@@ -15,564 +62,750 @@ impl CBasePlayerWeaponVData {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CBasePlayerWeaponVData")
     }
 
-    /// `CBasePlayerWeaponVData::m_bBuiltRightHanded`.
+    /// Accesses engine field `CBasePlayerWeaponVData::m_bBuiltRightHanded` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_built_right_handed` to handle errors.
     #[track_caller]
     pub fn built_right_handed(&self) -> bool {
         crate::schema::expect_access(self.try_built_right_handed(), "CBasePlayerWeaponVData::m_bBuiltRightHanded")
     }
 
+    /// Reads `built_right_handed`, returning an error for an invalid object or incompatible schema.
     pub fn try_built_right_handed(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_BUILT_RIGHT_HANDED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `built_right_handed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_built_right_handed` to handle errors.
     #[track_caller]
     pub fn set_built_right_handed(&self, value: bool) {
         crate::schema::expect_access(self.try_set_built_right_handed(value), "CBasePlayerWeaponVData::m_bBuiltRightHanded");
     }
 
+    /// Writes `built_right_handed` with network notification, returning access errors to the caller.
     pub fn try_set_built_right_handed(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_BUILT_RIGHT_HANDED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerWeaponVData::m_bAllowFlipping`.
+    /// Accesses engine field `CBasePlayerWeaponVData::m_bAllowFlipping` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_allow_flipping` to handle errors.
     #[track_caller]
     pub fn allow_flipping(&self) -> bool {
         crate::schema::expect_access(self.try_allow_flipping(), "CBasePlayerWeaponVData::m_bAllowFlipping")
     }
 
+    /// Reads `allow_flipping`, returning an error for an invalid object or incompatible schema.
     pub fn try_allow_flipping(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALLOW_FLIPPING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `allow_flipping` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_allow_flipping` to handle errors.
     #[track_caller]
     pub fn set_allow_flipping(&self, value: bool) {
         crate::schema::expect_access(self.try_set_allow_flipping(value), "CBasePlayerWeaponVData::m_bAllowFlipping");
     }
 
+    /// Writes `allow_flipping` with network notification, returning access errors to the caller.
     pub fn try_set_allow_flipping(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALLOW_FLIPPING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerWeaponVData::m_szMuzzleFlashParticleConfig`.
+    /// Accesses engine field `CBasePlayerWeaponVData::m_szMuzzleFlashParticleConfig` (`CUtlString`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_muzzle_flash_particle_config` to handle errors.
     #[track_caller]
     pub fn muzzle_flash_particle_config(&self) -> String {
         crate::schema::expect_access(self.try_muzzle_flash_particle_config(), "CBasePlayerWeaponVData::m_szMuzzleFlashParticleConfig")
     }
 
+    /// Reads `muzzle_flash_particle_config`, returning an error for an invalid object or incompatible schema.
     pub fn try_muzzle_flash_particle_config(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_MUZZLE_FLASH_PARTICLE_CONFIG;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `muzzle_flash_particle_config` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_muzzle_flash_particle_config` to handle errors.
     #[track_caller]
     pub fn set_muzzle_flash_particle_config(&self, value: &str) {
         crate::schema::expect_access(self.try_set_muzzle_flash_particle_config(value), "CBasePlayerWeaponVData::m_szMuzzleFlashParticleConfig");
     }
 
+    /// Writes `muzzle_flash_particle_config` with network notification, returning access errors to the caller.
     pub fn try_set_muzzle_flash_particle_config(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_MUZZLE_FLASH_PARTICLE_CONFIG;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBasePlayerWeaponVData::m_nMuzzleSmokeShotThreshold`.
+    /// Accesses engine field `CBasePlayerWeaponVData::m_nMuzzleSmokeShotThreshold` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_muzzle_smoke_shot_threshold` to handle errors.
     #[track_caller]
     pub fn muzzle_smoke_shot_threshold(&self) -> u8 {
         crate::schema::expect_access(self.try_muzzle_smoke_shot_threshold(), "CBasePlayerWeaponVData::m_nMuzzleSmokeShotThreshold")
     }
 
+    /// Reads `muzzle_smoke_shot_threshold`, returning an error for an invalid object or incompatible schema.
     pub fn try_muzzle_smoke_shot_threshold(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_MUZZLE_SMOKE_SHOT_THRESHOLD;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `muzzle_smoke_shot_threshold` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_muzzle_smoke_shot_threshold` to handle errors.
     #[track_caller]
     pub fn set_muzzle_smoke_shot_threshold(&self, value: u8) {
         crate::schema::expect_access(self.try_set_muzzle_smoke_shot_threshold(value), "CBasePlayerWeaponVData::m_nMuzzleSmokeShotThreshold");
     }
 
+    /// Writes `muzzle_smoke_shot_threshold` with network notification, returning access errors to the caller.
     pub fn try_set_muzzle_smoke_shot_threshold(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_MUZZLE_SMOKE_SHOT_THRESHOLD;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerWeaponVData::m_flMuzzleSmokeTimeout`.
+    /// Accesses engine field `CBasePlayerWeaponVData::m_flMuzzleSmokeTimeout` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_muzzle_smoke_timeout` to handle errors.
     #[track_caller]
     pub fn muzzle_smoke_timeout(&self) -> f32 {
         crate::schema::expect_access(self.try_muzzle_smoke_timeout(), "CBasePlayerWeaponVData::m_flMuzzleSmokeTimeout")
     }
 
+    /// Reads `muzzle_smoke_timeout`, returning an error for an invalid object or incompatible schema.
     pub fn try_muzzle_smoke_timeout(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MUZZLE_SMOKE_TIMEOUT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `muzzle_smoke_timeout` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_muzzle_smoke_timeout` to handle errors.
     #[track_caller]
     pub fn set_muzzle_smoke_timeout(&self, value: f32) {
         crate::schema::expect_access(self.try_set_muzzle_smoke_timeout(value), "CBasePlayerWeaponVData::m_flMuzzleSmokeTimeout");
     }
 
+    /// Writes `muzzle_smoke_timeout` with network notification, returning access errors to the caller.
     pub fn try_set_muzzle_smoke_timeout(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MUZZLE_SMOKE_TIMEOUT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerWeaponVData::m_flMuzzleSmokeDecrementRate`.
+    /// Accesses engine field `CBasePlayerWeaponVData::m_flMuzzleSmokeDecrementRate` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_muzzle_smoke_decrement_rate` to handle errors.
     #[track_caller]
     pub fn muzzle_smoke_decrement_rate(&self) -> f32 {
         crate::schema::expect_access(self.try_muzzle_smoke_decrement_rate(), "CBasePlayerWeaponVData::m_flMuzzleSmokeDecrementRate")
     }
 
+    /// Reads `muzzle_smoke_decrement_rate`, returning an error for an invalid object or incompatible schema.
     pub fn try_muzzle_smoke_decrement_rate(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MUZZLE_SMOKE_DECREMENT_RATE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `muzzle_smoke_decrement_rate` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_muzzle_smoke_decrement_rate` to handle errors.
     #[track_caller]
     pub fn set_muzzle_smoke_decrement_rate(&self, value: f32) {
         crate::schema::expect_access(self.try_set_muzzle_smoke_decrement_rate(value), "CBasePlayerWeaponVData::m_flMuzzleSmokeDecrementRate");
     }
 
+    /// Writes `muzzle_smoke_decrement_rate` with network notification, returning access errors to the caller.
     pub fn try_set_muzzle_smoke_decrement_rate(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MUZZLE_SMOKE_DECREMENT_RATE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerWeaponVData::m_bGenerateMuzzleLight`.
+    /// Accesses engine field `CBasePlayerWeaponVData::m_bGenerateMuzzleLight` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_generate_muzzle_light` to handle errors.
     #[track_caller]
     pub fn generate_muzzle_light(&self) -> bool {
         crate::schema::expect_access(self.try_generate_muzzle_light(), "CBasePlayerWeaponVData::m_bGenerateMuzzleLight")
     }
 
+    /// Reads `generate_muzzle_light`, returning an error for an invalid object or incompatible schema.
     pub fn try_generate_muzzle_light(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_GENERATE_MUZZLE_LIGHT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `generate_muzzle_light` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_generate_muzzle_light` to handle errors.
     #[track_caller]
     pub fn set_generate_muzzle_light(&self, value: bool) {
         crate::schema::expect_access(self.try_set_generate_muzzle_light(value), "CBasePlayerWeaponVData::m_bGenerateMuzzleLight");
     }
 
+    /// Writes `generate_muzzle_light` with network notification, returning access errors to the caller.
     pub fn try_set_generate_muzzle_light(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_GENERATE_MUZZLE_LIGHT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerWeaponVData::m_bShouldAnimateInWorld`.
+    /// Accesses engine field `CBasePlayerWeaponVData::m_bShouldAnimateInWorld` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_should_animate_in_world` to handle errors.
     #[track_caller]
     pub fn should_animate_in_world(&self) -> bool {
         crate::schema::expect_access(self.try_should_animate_in_world(), "CBasePlayerWeaponVData::m_bShouldAnimateInWorld")
     }
 
+    /// Reads `should_animate_in_world`, returning an error for an invalid object or incompatible schema.
     pub fn try_should_animate_in_world(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SHOULD_ANIMATE_IN_WORLD;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `should_animate_in_world` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_should_animate_in_world` to handle errors.
     #[track_caller]
     pub fn set_should_animate_in_world(&self, value: bool) {
         crate::schema::expect_access(self.try_set_should_animate_in_world(value), "CBasePlayerWeaponVData::m_bShouldAnimateInWorld");
     }
 
+    /// Writes `should_animate_in_world` with network notification, returning access errors to the caller.
     pub fn try_set_should_animate_in_world(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SHOULD_ANIMATE_IN_WORLD;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerWeaponVData::m_bLinkedCooldowns`.
+    /// Accesses engine field `CBasePlayerWeaponVData::m_bLinkedCooldowns` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_linked_cooldowns` to handle errors.
     #[track_caller]
     pub fn linked_cooldowns(&self) -> bool {
         crate::schema::expect_access(self.try_linked_cooldowns(), "CBasePlayerWeaponVData::m_bLinkedCooldowns")
     }
 
+    /// Reads `linked_cooldowns`, returning an error for an invalid object or incompatible schema.
     pub fn try_linked_cooldowns(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LINKED_COOLDOWNS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `linked_cooldowns` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_linked_cooldowns` to handle errors.
     #[track_caller]
     pub fn set_linked_cooldowns(&self, value: bool) {
         crate::schema::expect_access(self.try_set_linked_cooldowns(value), "CBasePlayerWeaponVData::m_bLinkedCooldowns");
     }
 
+    /// Writes `linked_cooldowns` with network notification, returning access errors to the caller.
     pub fn try_set_linked_cooldowns(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LINKED_COOLDOWNS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerWeaponVData::m_iFlags`.
+    /// Accesses engine field `CBasePlayerWeaponVData::m_iFlags` (`ItemFlagTypes_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_flags` to handle errors.
     #[track_caller]
     pub fn flags(&self) -> crate::schema::enums::ItemFlagTypes_t {
         crate::schema::expect_access(self.try_flags(), "CBasePlayerWeaponVData::m_iFlags")
     }
 
+    /// Reads `flags`, returning an error for an invalid object or incompatible schema.
     pub fn try_flags(&self) -> Result<crate::schema::enums::ItemFlagTypes_t, crate::ApiError> {
         let field = &fields::I_FLAGS;
         <crate::schema::enums::ItemFlagTypes_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `flags` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_flags` to handle errors.
     #[track_caller]
     pub fn set_flags(&self, value: crate::schema::enums::ItemFlagTypes_t) {
         crate::schema::expect_access(self.try_set_flags(value), "CBasePlayerWeaponVData::m_iFlags");
     }
 
+    /// Writes `flags` with network notification, returning access errors to the caller.
     pub fn try_set_flags(&self, value: crate::schema::enums::ItemFlagTypes_t) -> Result<(), crate::ApiError> {
         let field = &fields::I_FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerWeaponVData::m_iWeight`.
+    /// Accesses engine field `CBasePlayerWeaponVData::m_iWeight` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_weight` to handle errors.
     #[track_caller]
     pub fn weight(&self) -> i32 {
         crate::schema::expect_access(self.try_weight(), "CBasePlayerWeaponVData::m_iWeight")
     }
 
+    /// Reads `weight`, returning an error for an invalid object or incompatible schema.
     pub fn try_weight(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_WEIGHT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `weight` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_weight` to handle errors.
     #[track_caller]
     pub fn set_weight(&self, value: i32) {
         crate::schema::expect_access(self.try_set_weight(value), "CBasePlayerWeaponVData::m_iWeight");
     }
 
+    /// Writes `weight` with network notification, returning access errors to the caller.
     pub fn try_set_weight(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_WEIGHT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerWeaponVData::m_bAutoSwitchTo`.
+    /// Accesses engine field `CBasePlayerWeaponVData::m_bAutoSwitchTo` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_auto_switch_to` to handle errors.
     #[track_caller]
     pub fn auto_switch_to(&self) -> bool {
         crate::schema::expect_access(self.try_auto_switch_to(), "CBasePlayerWeaponVData::m_bAutoSwitchTo")
     }
 
+    /// Reads `auto_switch_to`, returning an error for an invalid object or incompatible schema.
     pub fn try_auto_switch_to(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_AUTO_SWITCH_TO;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `auto_switch_to` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_auto_switch_to` to handle errors.
     #[track_caller]
     pub fn set_auto_switch_to(&self, value: bool) {
         crate::schema::expect_access(self.try_set_auto_switch_to(value), "CBasePlayerWeaponVData::m_bAutoSwitchTo");
     }
 
+    /// Writes `auto_switch_to` with network notification, returning access errors to the caller.
     pub fn try_set_auto_switch_to(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_AUTO_SWITCH_TO;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerWeaponVData::m_bAutoSwitchFrom`.
+    /// Accesses engine field `CBasePlayerWeaponVData::m_bAutoSwitchFrom` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_auto_switch_from` to handle errors.
     #[track_caller]
     pub fn auto_switch_from(&self) -> bool {
         crate::schema::expect_access(self.try_auto_switch_from(), "CBasePlayerWeaponVData::m_bAutoSwitchFrom")
     }
 
+    /// Reads `auto_switch_from`, returning an error for an invalid object or incompatible schema.
     pub fn try_auto_switch_from(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_AUTO_SWITCH_FROM;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `auto_switch_from` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_auto_switch_from` to handle errors.
     #[track_caller]
     pub fn set_auto_switch_from(&self, value: bool) {
         crate::schema::expect_access(self.try_set_auto_switch_from(value), "CBasePlayerWeaponVData::m_bAutoSwitchFrom");
     }
 
+    /// Writes `auto_switch_from` with network notification, returning access errors to the caller.
     pub fn try_set_auto_switch_from(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_AUTO_SWITCH_FROM;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerWeaponVData::m_nPrimaryAmmoType`.
+    /// Accesses engine field `CBasePlayerWeaponVData::m_nPrimaryAmmoType` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_primary_ammo_type` to handle errors.
     #[track_caller]
     pub fn primary_ammo_type(&self) -> u8 {
         crate::schema::expect_access(self.try_primary_ammo_type(), "CBasePlayerWeaponVData::m_nPrimaryAmmoType")
     }
 
+    /// Reads `primary_ammo_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_primary_ammo_type(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_PRIMARY_AMMO_TYPE;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `primary_ammo_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_primary_ammo_type` to handle errors.
     #[track_caller]
     pub fn set_primary_ammo_type(&self, value: u8) {
         crate::schema::expect_access(self.try_set_primary_ammo_type(value), "CBasePlayerWeaponVData::m_nPrimaryAmmoType");
     }
 
+    /// Writes `primary_ammo_type` with network notification, returning access errors to the caller.
     pub fn try_set_primary_ammo_type(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_PRIMARY_AMMO_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerWeaponVData::m_nSecondaryAmmoType`.
+    /// Accesses engine field `CBasePlayerWeaponVData::m_nSecondaryAmmoType` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_secondary_ammo_type` to handle errors.
     #[track_caller]
     pub fn secondary_ammo_type(&self) -> u8 {
         crate::schema::expect_access(self.try_secondary_ammo_type(), "CBasePlayerWeaponVData::m_nSecondaryAmmoType")
     }
 
+    /// Reads `secondary_ammo_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_secondary_ammo_type(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::N_SECONDARY_AMMO_TYPE;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `secondary_ammo_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_secondary_ammo_type` to handle errors.
     #[track_caller]
     pub fn set_secondary_ammo_type(&self, value: u8) {
         crate::schema::expect_access(self.try_set_secondary_ammo_type(value), "CBasePlayerWeaponVData::m_nSecondaryAmmoType");
     }
 
+    /// Writes `secondary_ammo_type` with network notification, returning access errors to the caller.
     pub fn try_set_secondary_ammo_type(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::N_SECONDARY_AMMO_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerWeaponVData::m_iMaxClip1`.
+    /// Accesses engine field `CBasePlayerWeaponVData::m_iMaxClip1` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_clip1` to handle errors.
     #[track_caller]
     pub fn max_clip1(&self) -> i32 {
         crate::schema::expect_access(self.try_max_clip1(), "CBasePlayerWeaponVData::m_iMaxClip1")
     }
 
+    /// Reads `max_clip1`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_clip1(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_MAX_CLIP1;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `max_clip1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_clip1` to handle errors.
     #[track_caller]
     pub fn set_max_clip1(&self, value: i32) {
         crate::schema::expect_access(self.try_set_max_clip1(value), "CBasePlayerWeaponVData::m_iMaxClip1");
     }
 
+    /// Writes `max_clip1` with network notification, returning access errors to the caller.
     pub fn try_set_max_clip1(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_MAX_CLIP1;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerWeaponVData::m_iMaxClip2`.
+    /// Accesses engine field `CBasePlayerWeaponVData::m_iMaxClip2` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_clip2` to handle errors.
     #[track_caller]
     pub fn max_clip2(&self) -> i32 {
         crate::schema::expect_access(self.try_max_clip2(), "CBasePlayerWeaponVData::m_iMaxClip2")
     }
 
+    /// Reads `max_clip2`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_clip2(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_MAX_CLIP2;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `max_clip2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_clip2` to handle errors.
     #[track_caller]
     pub fn set_max_clip2(&self, value: i32) {
         crate::schema::expect_access(self.try_set_max_clip2(value), "CBasePlayerWeaponVData::m_iMaxClip2");
     }
 
+    /// Writes `max_clip2` with network notification, returning access errors to the caller.
     pub fn try_set_max_clip2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_MAX_CLIP2;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerWeaponVData::m_iDefaultClip1`.
+    /// Accesses engine field `CBasePlayerWeaponVData::m_iDefaultClip1` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_default_clip1` to handle errors.
     #[track_caller]
     pub fn default_clip1(&self) -> i32 {
         crate::schema::expect_access(self.try_default_clip1(), "CBasePlayerWeaponVData::m_iDefaultClip1")
     }
 
+    /// Reads `default_clip1`, returning an error for an invalid object or incompatible schema.
     pub fn try_default_clip1(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_DEFAULT_CLIP1;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `default_clip1` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_default_clip1` to handle errors.
     #[track_caller]
     pub fn set_default_clip1(&self, value: i32) {
         crate::schema::expect_access(self.try_set_default_clip1(value), "CBasePlayerWeaponVData::m_iDefaultClip1");
     }
 
+    /// Writes `default_clip1` with network notification, returning access errors to the caller.
     pub fn try_set_default_clip1(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_DEFAULT_CLIP1;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerWeaponVData::m_iDefaultClip2`.
+    /// Accesses engine field `CBasePlayerWeaponVData::m_iDefaultClip2` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_default_clip2` to handle errors.
     #[track_caller]
     pub fn default_clip2(&self) -> i32 {
         crate::schema::expect_access(self.try_default_clip2(), "CBasePlayerWeaponVData::m_iDefaultClip2")
     }
 
+    /// Reads `default_clip2`, returning an error for an invalid object or incompatible schema.
     pub fn try_default_clip2(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_DEFAULT_CLIP2;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `default_clip2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_default_clip2` to handle errors.
     #[track_caller]
     pub fn set_default_clip2(&self, value: i32) {
         crate::schema::expect_access(self.try_set_default_clip2(value), "CBasePlayerWeaponVData::m_iDefaultClip2");
     }
 
+    /// Writes `default_clip2` with network notification, returning access errors to the caller.
     pub fn try_set_default_clip2(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_DEFAULT_CLIP2;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerWeaponVData::m_bReserveAmmoAsClips`.
+    /// Accesses engine field `CBasePlayerWeaponVData::m_bReserveAmmoAsClips` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_reserve_ammo_as_clips` to handle errors.
     #[track_caller]
     pub fn reserve_ammo_as_clips(&self) -> bool {
         crate::schema::expect_access(self.try_reserve_ammo_as_clips(), "CBasePlayerWeaponVData::m_bReserveAmmoAsClips")
     }
 
+    /// Reads `reserve_ammo_as_clips`, returning an error for an invalid object or incompatible schema.
     pub fn try_reserve_ammo_as_clips(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RESERVE_AMMO_AS_CLIPS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `reserve_ammo_as_clips` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_reserve_ammo_as_clips` to handle errors.
     #[track_caller]
     pub fn set_reserve_ammo_as_clips(&self, value: bool) {
         crate::schema::expect_access(self.try_set_reserve_ammo_as_clips(value), "CBasePlayerWeaponVData::m_bReserveAmmoAsClips");
     }
 
+    /// Writes `reserve_ammo_as_clips` with network notification, returning access errors to the caller.
     pub fn try_set_reserve_ammo_as_clips(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RESERVE_AMMO_AS_CLIPS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerWeaponVData::m_bTreatAsSingleClip`.
+    /// Accesses engine field `CBasePlayerWeaponVData::m_bTreatAsSingleClip` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_treat_as_single_clip` to handle errors.
     #[track_caller]
     pub fn treat_as_single_clip(&self) -> bool {
         crate::schema::expect_access(self.try_treat_as_single_clip(), "CBasePlayerWeaponVData::m_bTreatAsSingleClip")
     }
 
+    /// Reads `treat_as_single_clip`, returning an error for an invalid object or incompatible schema.
     pub fn try_treat_as_single_clip(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TREAT_AS_SINGLE_CLIP;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `treat_as_single_clip` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_treat_as_single_clip` to handle errors.
     #[track_caller]
     pub fn set_treat_as_single_clip(&self, value: bool) {
         crate::schema::expect_access(self.try_set_treat_as_single_clip(value), "CBasePlayerWeaponVData::m_bTreatAsSingleClip");
     }
 
+    /// Writes `treat_as_single_clip` with network notification, returning access errors to the caller.
     pub fn try_set_treat_as_single_clip(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TREAT_AS_SINGLE_CLIP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerWeaponVData::m_bKeepLoadedAmmo`.
+    /// Accesses engine field `CBasePlayerWeaponVData::m_bKeepLoadedAmmo` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_keep_loaded_ammo` to handle errors.
     #[track_caller]
     pub fn keep_loaded_ammo(&self) -> bool {
         crate::schema::expect_access(self.try_keep_loaded_ammo(), "CBasePlayerWeaponVData::m_bKeepLoadedAmmo")
     }
 
+    /// Reads `keep_loaded_ammo`, returning an error for an invalid object or incompatible schema.
     pub fn try_keep_loaded_ammo(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_KEEP_LOADED_AMMO;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `keep_loaded_ammo` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_keep_loaded_ammo` to handle errors.
     #[track_caller]
     pub fn set_keep_loaded_ammo(&self, value: bool) {
         crate::schema::expect_access(self.try_set_keep_loaded_ammo(value), "CBasePlayerWeaponVData::m_bKeepLoadedAmmo");
     }
 
+    /// Writes `keep_loaded_ammo` with network notification, returning access errors to the caller.
     pub fn try_set_keep_loaded_ammo(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_KEEP_LOADED_AMMO;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerWeaponVData::m_iRumbleEffect`.
+    /// Accesses engine field `CBasePlayerWeaponVData::m_iRumbleEffect` (`RumbleEffect_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_rumble_effect` to handle errors.
     #[track_caller]
     pub fn rumble_effect(&self) -> crate::schema::enums::RumbleEffect_t {
         crate::schema::expect_access(self.try_rumble_effect(), "CBasePlayerWeaponVData::m_iRumbleEffect")
     }
 
+    /// Reads `rumble_effect`, returning an error for an invalid object or incompatible schema.
     pub fn try_rumble_effect(&self) -> Result<crate::schema::enums::RumbleEffect_t, crate::ApiError> {
         let field = &fields::I_RUMBLE_EFFECT;
         <crate::schema::enums::RumbleEffect_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `rumble_effect` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_rumble_effect` to handle errors.
     #[track_caller]
     pub fn set_rumble_effect(&self, value: crate::schema::enums::RumbleEffect_t) {
         crate::schema::expect_access(self.try_set_rumble_effect(value), "CBasePlayerWeaponVData::m_iRumbleEffect");
     }
 
+    /// Writes `rumble_effect` with network notification, returning access errors to the caller.
     pub fn try_set_rumble_effect(&self, value: crate::schema::enums::RumbleEffect_t) -> Result<(), crate::ApiError> {
         let field = &fields::I_RUMBLE_EFFECT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBasePlayerWeaponVData::m_flDropSpeed`.
+    /// Accesses engine field `CBasePlayerWeaponVData::m_flDropSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_drop_speed` to handle errors.
     #[track_caller]
     pub fn drop_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_drop_speed(), "CBasePlayerWeaponVData::m_flDropSpeed")
     }
 
+    /// Reads `drop_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_drop_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DROP_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `drop_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_drop_speed` to handle errors.
     #[track_caller]
     pub fn set_drop_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_drop_speed(value), "CBasePlayerWeaponVData::m_flDropSpeed");
     }
 
+    /// Writes `drop_speed` with network notification, returning access errors to the caller.
     pub fn try_set_drop_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DROP_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerWeaponVData::m_iSlot`.
+    /// Accesses engine field `CBasePlayerWeaponVData::m_iSlot` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_slot` to handle errors.
     #[track_caller]
     pub fn slot(&self) -> i32 {
         crate::schema::expect_access(self.try_slot(), "CBasePlayerWeaponVData::m_iSlot")
     }
 
+    /// Reads `slot`, returning an error for an invalid object or incompatible schema.
     pub fn try_slot(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_SLOT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `slot` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_slot` to handle errors.
     #[track_caller]
     pub fn set_slot(&self, value: i32) {
         crate::schema::expect_access(self.try_set_slot(value), "CBasePlayerWeaponVData::m_iSlot");
     }
 
+    /// Writes `slot` with network notification, returning access errors to the caller.
     pub fn try_set_slot(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_SLOT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBasePlayerWeaponVData::m_iPosition`.
+    /// Accesses engine field `CBasePlayerWeaponVData::m_iPosition` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_position` to handle errors.
     #[track_caller]
     pub fn position(&self) -> i32 {
         crate::schema::expect_access(self.try_position(), "CBasePlayerWeaponVData::m_iPosition")
     }
 
+    /// Reads `position`, returning an error for an invalid object or incompatible schema.
     pub fn try_position(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_POSITION;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `position` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_position` to handle errors.
     #[track_caller]
     pub fn set_position(&self, value: i32) {
         crate::schema::expect_access(self.try_set_position(value), "CBasePlayerWeaponVData::m_iPosition");
     }
 
+    /// Writes `position` with network notification, returning access errors to the caller.
     pub fn try_set_position(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_POSITION;
         self.object().set_int(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CEntitySubclassVDataBase` base class.
     pub fn parent(&self) -> super::CEntitySubclassVDataBase {
         self.0.clone()
     }

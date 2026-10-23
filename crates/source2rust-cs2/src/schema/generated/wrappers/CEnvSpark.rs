@@ -2,6 +2,32 @@
 use super::super::classes::CEnvSpark as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CEnvSpark`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPointEntity`](crate::schema::wrappers::CPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CEnvSpark)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flDelay` | `float32` | [`delay()`](Self::delay) → `f32` | [`set_delay()`](Self::set_delay) |
+/// | `m_nMagnitude` | `int32` | [`magnitude()`](Self::magnitude) → `i32` | [`set_magnitude()`](Self::set_magnitude) |
+/// | `m_nTrailLength` | `int32` | [`trail_length()`](Self::trail_length) → `i32` | [`set_trail_length()`](Self::set_trail_length) |
+/// | `m_nType` | `int32` | [`type_()`](Self::type_) → `i32` | [`set_type_()`](Self::set_type_) |
+/// | `m_OnSpark` | `CEntityIOOutput` | [`on_spark()`](Self::on_spark) → `wrappers::CEntityIOOutput` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CEnvSpark(pub(crate) super::CPointEntity);
 
@@ -15,113 +41,146 @@ impl CEnvSpark {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CEnvSpark")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CEnvSpark::m_flDelay`.
+    /// Accesses engine field `CEnvSpark::m_flDelay` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_delay` to handle errors.
     #[track_caller]
     pub fn delay(&self) -> f32 {
         crate::schema::expect_access(self.try_delay(), "CEnvSpark::m_flDelay")
     }
 
+    /// Reads `delay`, returning an error for an invalid object or incompatible schema.
     pub fn try_delay(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DELAY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `delay` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_delay` to handle errors.
     #[track_caller]
     pub fn set_delay(&self, value: f32) {
         crate::schema::expect_access(self.try_set_delay(value), "CEnvSpark::m_flDelay");
     }
 
+    /// Writes `delay` with network notification, returning access errors to the caller.
     pub fn try_set_delay(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DELAY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvSpark::m_nMagnitude`.
+    /// Accesses engine field `CEnvSpark::m_nMagnitude` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_magnitude` to handle errors.
     #[track_caller]
     pub fn magnitude(&self) -> i32 {
         crate::schema::expect_access(self.try_magnitude(), "CEnvSpark::m_nMagnitude")
     }
 
+    /// Reads `magnitude`, returning an error for an invalid object or incompatible schema.
     pub fn try_magnitude(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MAGNITUDE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `magnitude` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_magnitude` to handle errors.
     #[track_caller]
     pub fn set_magnitude(&self, value: i32) {
         crate::schema::expect_access(self.try_set_magnitude(value), "CEnvSpark::m_nMagnitude");
     }
 
+    /// Writes `magnitude` with network notification, returning access errors to the caller.
     pub fn try_set_magnitude(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MAGNITUDE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvSpark::m_nTrailLength`.
+    /// Accesses engine field `CEnvSpark::m_nTrailLength` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_trail_length` to handle errors.
     #[track_caller]
     pub fn trail_length(&self) -> i32 {
         crate::schema::expect_access(self.try_trail_length(), "CEnvSpark::m_nTrailLength")
     }
 
+    /// Reads `trail_length`, returning an error for an invalid object or incompatible schema.
     pub fn try_trail_length(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TRAIL_LENGTH;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `trail_length` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_trail_length` to handle errors.
     #[track_caller]
     pub fn set_trail_length(&self, value: i32) {
         crate::schema::expect_access(self.try_set_trail_length(value), "CEnvSpark::m_nTrailLength");
     }
 
+    /// Writes `trail_length` with network notification, returning access errors to the caller.
     pub fn try_set_trail_length(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TRAIL_LENGTH;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvSpark::m_nType`.
+    /// Accesses engine field `CEnvSpark::m_nType` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_type_` to handle errors.
     #[track_caller]
     pub fn type_(&self) -> i32 {
         crate::schema::expect_access(self.try_type_(), "CEnvSpark::m_nType")
     }
 
+    /// Reads `type_`, returning an error for an invalid object or incompatible schema.
     pub fn try_type_(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `type_` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_type_` to handle errors.
     #[track_caller]
     pub fn set_type_(&self, value: i32) {
         crate::schema::expect_access(self.try_set_type_(value), "CEnvSpark::m_nType");
     }
 
+    /// Writes `type_` with network notification, returning access errors to the caller.
     pub fn try_set_type_(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvSpark::m_OnSpark`.
+    /// Accesses engine field `CEnvSpark::m_OnSpark` (`CEntityIOOutput`).
     pub fn on_spark(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_SPARK;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CPointEntity` base class.
     pub fn parent(&self) -> super::CPointEntity {
         self.0.clone()
     }

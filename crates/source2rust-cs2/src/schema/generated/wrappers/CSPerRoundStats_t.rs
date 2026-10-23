@@ -2,6 +2,36 @@
 use super::super::classes::CSPerRoundStats_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CSPerRoundStats_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CSPerRoundStats_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iKills` | `int32` | [`kills()`](Self::kills) → `i32` | [`set_kills()`](Self::set_kills) |
+/// | `m_iDeaths` | `int32` | [`deaths()`](Self::deaths) → `i32` | [`set_deaths()`](Self::set_deaths) |
+/// | `m_iAssists` | `int32` | [`assists()`](Self::assists) → `i32` | [`set_assists()`](Self::set_assists) |
+/// | `m_iDamage` | `int32` | [`damage()`](Self::damage) → `i32` | [`set_damage()`](Self::set_damage) |
+/// | `m_iEquipmentValue` | `int32` | [`equipment_value()`](Self::equipment_value) → `i32` | [`set_equipment_value()`](Self::set_equipment_value) |
+/// | `m_iMoneySaved` | `int32` | [`money_saved()`](Self::money_saved) → `i32` | [`set_money_saved()`](Self::set_money_saved) |
+/// | `m_iKillReward` | `int32` | [`kill_reward()`](Self::kill_reward) → `i32` | [`set_kill_reward()`](Self::set_kill_reward) |
+/// | `m_iLiveTime` | `int32` | [`live_time()`](Self::live_time) → `i32` | [`set_live_time()`](Self::set_live_time) |
+/// | `m_iHeadShotKills` | `int32` | [`head_shot_kills()`](Self::head_shot_kills) → `i32` | [`set_head_shot_kills()`](Self::set_head_shot_kills) |
+/// | `m_iObjective` | `int32` | [`objective()`](Self::objective) → `i32` | [`set_objective()`](Self::set_objective) |
+/// | `m_iCashEarned` | `int32` | [`cash_earned()`](Self::cash_earned) → `i32` | [`set_cash_earned()`](Self::set_cash_earned) |
+/// | `m_iUtilityDamage` | `int32` | [`utility_damage()`](Self::utility_damage) → `i32` | [`set_utility_damage()`](Self::set_utility_damage) |
+/// | `m_iEnemiesFlashed` | `int32` | [`enemies_flashed()`](Self::enemies_flashed) → `i32` | [`set_enemies_flashed()`](Self::set_enemies_flashed) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CSPerRoundStats_t(pub(crate) SchemaObject);
 
@@ -15,286 +45,380 @@ impl CSPerRoundStats_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CSPerRoundStats_t")
     }
 
-    /// `CSPerRoundStats_t::m_iKills`.
+    /// Accesses engine field `CSPerRoundStats_t::m_iKills` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_kills` to handle errors.
     #[track_caller]
     pub fn kills(&self) -> i32 {
         crate::schema::expect_access(self.try_kills(), "CSPerRoundStats_t::m_iKills")
     }
 
+    /// Reads `kills`, returning an error for an invalid object or incompatible schema.
     pub fn try_kills(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_KILLS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `kills` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_kills` to handle errors.
     #[track_caller]
     pub fn set_kills(&self, value: i32) {
         crate::schema::expect_access(self.try_set_kills(value), "CSPerRoundStats_t::m_iKills");
     }
 
+    /// Writes `kills` with network notification, returning access errors to the caller.
     pub fn try_set_kills(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_KILLS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSPerRoundStats_t::m_iDeaths`.
+    /// Accesses engine field `CSPerRoundStats_t::m_iDeaths` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_deaths` to handle errors.
     #[track_caller]
     pub fn deaths(&self) -> i32 {
         crate::schema::expect_access(self.try_deaths(), "CSPerRoundStats_t::m_iDeaths")
     }
 
+    /// Reads `deaths`, returning an error for an invalid object or incompatible schema.
     pub fn try_deaths(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_DEATHS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `deaths` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_deaths` to handle errors.
     #[track_caller]
     pub fn set_deaths(&self, value: i32) {
         crate::schema::expect_access(self.try_set_deaths(value), "CSPerRoundStats_t::m_iDeaths");
     }
 
+    /// Writes `deaths` with network notification, returning access errors to the caller.
     pub fn try_set_deaths(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_DEATHS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSPerRoundStats_t::m_iAssists`.
+    /// Accesses engine field `CSPerRoundStats_t::m_iAssists` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_assists` to handle errors.
     #[track_caller]
     pub fn assists(&self) -> i32 {
         crate::schema::expect_access(self.try_assists(), "CSPerRoundStats_t::m_iAssists")
     }
 
+    /// Reads `assists`, returning an error for an invalid object or incompatible schema.
     pub fn try_assists(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_ASSISTS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `assists` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_assists` to handle errors.
     #[track_caller]
     pub fn set_assists(&self, value: i32) {
         crate::schema::expect_access(self.try_set_assists(value), "CSPerRoundStats_t::m_iAssists");
     }
 
+    /// Writes `assists` with network notification, returning access errors to the caller.
     pub fn try_set_assists(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ASSISTS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSPerRoundStats_t::m_iDamage`.
+    /// Accesses engine field `CSPerRoundStats_t::m_iDamage` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damage` to handle errors.
     #[track_caller]
     pub fn damage(&self) -> i32 {
         crate::schema::expect_access(self.try_damage(), "CSPerRoundStats_t::m_iDamage")
     }
 
+    /// Reads `damage`, returning an error for an invalid object or incompatible schema.
     pub fn try_damage(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_DAMAGE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `damage` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damage` to handle errors.
     #[track_caller]
     pub fn set_damage(&self, value: i32) {
         crate::schema::expect_access(self.try_set_damage(value), "CSPerRoundStats_t::m_iDamage");
     }
 
+    /// Writes `damage` with network notification, returning access errors to the caller.
     pub fn try_set_damage(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_DAMAGE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSPerRoundStats_t::m_iEquipmentValue`.
+    /// Accesses engine field `CSPerRoundStats_t::m_iEquipmentValue` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_equipment_value` to handle errors.
     #[track_caller]
     pub fn equipment_value(&self) -> i32 {
         crate::schema::expect_access(self.try_equipment_value(), "CSPerRoundStats_t::m_iEquipmentValue")
     }
 
+    /// Reads `equipment_value`, returning an error for an invalid object or incompatible schema.
     pub fn try_equipment_value(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_EQUIPMENT_VALUE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `equipment_value` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_equipment_value` to handle errors.
     #[track_caller]
     pub fn set_equipment_value(&self, value: i32) {
         crate::schema::expect_access(self.try_set_equipment_value(value), "CSPerRoundStats_t::m_iEquipmentValue");
     }
 
+    /// Writes `equipment_value` with network notification, returning access errors to the caller.
     pub fn try_set_equipment_value(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_EQUIPMENT_VALUE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSPerRoundStats_t::m_iMoneySaved`.
+    /// Accesses engine field `CSPerRoundStats_t::m_iMoneySaved` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_money_saved` to handle errors.
     #[track_caller]
     pub fn money_saved(&self) -> i32 {
         crate::schema::expect_access(self.try_money_saved(), "CSPerRoundStats_t::m_iMoneySaved")
     }
 
+    /// Reads `money_saved`, returning an error for an invalid object or incompatible schema.
     pub fn try_money_saved(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_MONEY_SAVED;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `money_saved` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_money_saved` to handle errors.
     #[track_caller]
     pub fn set_money_saved(&self, value: i32) {
         crate::schema::expect_access(self.try_set_money_saved(value), "CSPerRoundStats_t::m_iMoneySaved");
     }
 
+    /// Writes `money_saved` with network notification, returning access errors to the caller.
     pub fn try_set_money_saved(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_MONEY_SAVED;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSPerRoundStats_t::m_iKillReward`.
+    /// Accesses engine field `CSPerRoundStats_t::m_iKillReward` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_kill_reward` to handle errors.
     #[track_caller]
     pub fn kill_reward(&self) -> i32 {
         crate::schema::expect_access(self.try_kill_reward(), "CSPerRoundStats_t::m_iKillReward")
     }
 
+    /// Reads `kill_reward`, returning an error for an invalid object or incompatible schema.
     pub fn try_kill_reward(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_KILL_REWARD;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `kill_reward` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_kill_reward` to handle errors.
     #[track_caller]
     pub fn set_kill_reward(&self, value: i32) {
         crate::schema::expect_access(self.try_set_kill_reward(value), "CSPerRoundStats_t::m_iKillReward");
     }
 
+    /// Writes `kill_reward` with network notification, returning access errors to the caller.
     pub fn try_set_kill_reward(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_KILL_REWARD;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSPerRoundStats_t::m_iLiveTime`.
+    /// Accesses engine field `CSPerRoundStats_t::m_iLiveTime` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_live_time` to handle errors.
     #[track_caller]
     pub fn live_time(&self) -> i32 {
         crate::schema::expect_access(self.try_live_time(), "CSPerRoundStats_t::m_iLiveTime")
     }
 
+    /// Reads `live_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_live_time(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_LIVE_TIME;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `live_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_live_time` to handle errors.
     #[track_caller]
     pub fn set_live_time(&self, value: i32) {
         crate::schema::expect_access(self.try_set_live_time(value), "CSPerRoundStats_t::m_iLiveTime");
     }
 
+    /// Writes `live_time` with network notification, returning access errors to the caller.
     pub fn try_set_live_time(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_LIVE_TIME;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSPerRoundStats_t::m_iHeadShotKills`.
+    /// Accesses engine field `CSPerRoundStats_t::m_iHeadShotKills` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_head_shot_kills` to handle errors.
     #[track_caller]
     pub fn head_shot_kills(&self) -> i32 {
         crate::schema::expect_access(self.try_head_shot_kills(), "CSPerRoundStats_t::m_iHeadShotKills")
     }
 
+    /// Reads `head_shot_kills`, returning an error for an invalid object or incompatible schema.
     pub fn try_head_shot_kills(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_HEAD_SHOT_KILLS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `head_shot_kills` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_head_shot_kills` to handle errors.
     #[track_caller]
     pub fn set_head_shot_kills(&self, value: i32) {
         crate::schema::expect_access(self.try_set_head_shot_kills(value), "CSPerRoundStats_t::m_iHeadShotKills");
     }
 
+    /// Writes `head_shot_kills` with network notification, returning access errors to the caller.
     pub fn try_set_head_shot_kills(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_HEAD_SHOT_KILLS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSPerRoundStats_t::m_iObjective`.
+    /// Accesses engine field `CSPerRoundStats_t::m_iObjective` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_objective` to handle errors.
     #[track_caller]
     pub fn objective(&self) -> i32 {
         crate::schema::expect_access(self.try_objective(), "CSPerRoundStats_t::m_iObjective")
     }
 
+    /// Reads `objective`, returning an error for an invalid object or incompatible schema.
     pub fn try_objective(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_OBJECTIVE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `objective` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_objective` to handle errors.
     #[track_caller]
     pub fn set_objective(&self, value: i32) {
         crate::schema::expect_access(self.try_set_objective(value), "CSPerRoundStats_t::m_iObjective");
     }
 
+    /// Writes `objective` with network notification, returning access errors to the caller.
     pub fn try_set_objective(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_OBJECTIVE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSPerRoundStats_t::m_iCashEarned`.
+    /// Accesses engine field `CSPerRoundStats_t::m_iCashEarned` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cash_earned` to handle errors.
     #[track_caller]
     pub fn cash_earned(&self) -> i32 {
         crate::schema::expect_access(self.try_cash_earned(), "CSPerRoundStats_t::m_iCashEarned")
     }
 
+    /// Reads `cash_earned`, returning an error for an invalid object or incompatible schema.
     pub fn try_cash_earned(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_CASH_EARNED;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `cash_earned` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cash_earned` to handle errors.
     #[track_caller]
     pub fn set_cash_earned(&self, value: i32) {
         crate::schema::expect_access(self.try_set_cash_earned(value), "CSPerRoundStats_t::m_iCashEarned");
     }
 
+    /// Writes `cash_earned` with network notification, returning access errors to the caller.
     pub fn try_set_cash_earned(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_CASH_EARNED;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSPerRoundStats_t::m_iUtilityDamage`.
+    /// Accesses engine field `CSPerRoundStats_t::m_iUtilityDamage` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_utility_damage` to handle errors.
     #[track_caller]
     pub fn utility_damage(&self) -> i32 {
         crate::schema::expect_access(self.try_utility_damage(), "CSPerRoundStats_t::m_iUtilityDamage")
     }
 
+    /// Reads `utility_damage`, returning an error for an invalid object or incompatible schema.
     pub fn try_utility_damage(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_UTILITY_DAMAGE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `utility_damage` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_utility_damage` to handle errors.
     #[track_caller]
     pub fn set_utility_damage(&self, value: i32) {
         crate::schema::expect_access(self.try_set_utility_damage(value), "CSPerRoundStats_t::m_iUtilityDamage");
     }
 
+    /// Writes `utility_damage` with network notification, returning access errors to the caller.
     pub fn try_set_utility_damage(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_UTILITY_DAMAGE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSPerRoundStats_t::m_iEnemiesFlashed`.
+    /// Accesses engine field `CSPerRoundStats_t::m_iEnemiesFlashed` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enemies_flashed` to handle errors.
     #[track_caller]
     pub fn enemies_flashed(&self) -> i32 {
         crate::schema::expect_access(self.try_enemies_flashed(), "CSPerRoundStats_t::m_iEnemiesFlashed")
     }
 
+    /// Reads `enemies_flashed`, returning an error for an invalid object or incompatible schema.
     pub fn try_enemies_flashed(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::I_ENEMIES_FLASHED;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `enemies_flashed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enemies_flashed` to handle errors.
     #[track_caller]
     pub fn set_enemies_flashed(&self, value: i32) {
         crate::schema::expect_access(self.try_set_enemies_flashed(value), "CSPerRoundStats_t::m_iEnemiesFlashed");
     }
 
+    /// Writes `enemies_flashed` with network notification, returning access errors to the caller.
     pub fn try_set_enemies_flashed(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::I_ENEMIES_FLASHED;
         self.object().set_int(field.class, field.field, value, true)

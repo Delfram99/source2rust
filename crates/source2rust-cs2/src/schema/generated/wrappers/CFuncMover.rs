@@ -2,6 +2,133 @@
 use super::super::classes::CFuncMover as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CFuncMover`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseModelEntity`](crate::schema::wrappers::CBaseModelEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CFuncMover)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iszPathName` | `CUtlSymbolLarge` | [`path_name()`](Self::path_name) → `String` | [`set_path_name()`](Self::set_path_name) |
+/// | `m_hPathMover` | `CHandle< CPathMover >` | [`path_mover()`](Self::path_mover) → `wrappers::CPathMover` | [`set_path_mover(i32)`](Self::set_path_mover) (full handle) |
+/// | `m_hPrevPathMover` | `CHandle< CPathMover >` | [`prev_path_mover()`](Self::prev_path_mover) → `wrappers::CPathMover` | [`set_prev_path_mover(i32)`](Self::set_prev_path_mover) (full handle) |
+/// | `m_iszPathNodeStart` | `CUtlSymbolLarge` | [`path_node_start()`](Self::path_node_start) → `String` | [`set_path_node_start()`](Self::set_path_node_start) |
+/// | `m_iszPathNodeEnd` | `CUtlSymbolLarge` | [`path_node_end()`](Self::path_node_end) → `String` | [`set_path_node_end()`](Self::set_path_node_end) |
+/// | `m_bIgnoreEndNode` | `bool` | [`ignore_end_node()`](Self::ignore_end_node) → `bool` | [`set_ignore_end_node()`](Self::set_ignore_end_node) |
+/// | `m_eMoveType` | `CFuncMover::Move_t` | [`move_type()`](Self::move_type) → `enums::CFuncMoverMove_t` | [`set_move_type()`](Self::set_move_type) |
+/// | `m_bIsReversing` | `bool` | [`is_reversing()`](Self::is_reversing) → `bool` | [`set_is_reversing()`](Self::set_is_reversing) |
+/// | `m_flStartSpeed` | `float32` | [`start_speed()`](Self::start_speed) → `f32` | [`set_start_speed()`](Self::set_start_speed) |
+/// | `m_flPathLocation` | `float32` | [`path_location()`](Self::path_location) → `f32` | [`set_path_location()`](Self::set_path_location) |
+/// | `m_flT` | `float32` | [`t()`](Self::t) → `f32` | [`set_t()`](Self::set_t) |
+/// | `m_nCurrentNodeIndex` | `int32` | [`current_node_index()`](Self::current_node_index) → `i32` | [`set_current_node_index()`](Self::set_current_node_index) |
+/// | `m_nPreviousNodeIndex` | `int32` | [`previous_node_index()`](Self::previous_node_index) → `i32` | [`set_previous_node_index()`](Self::set_previous_node_index) |
+/// | `m_eSolidType` | `SolidType_t` | [`solid_type()`](Self::solid_type) → `enums::SolidType_t` | [`set_solid_type()`](Self::set_solid_type) |
+/// | `m_bIsMoving` | `bool` | [`is_moving()`](Self::is_moving) → `bool` | [`set_is_moving()`](Self::set_is_moving) |
+/// | `m_flTimeToReachMaxSpeed` | `float32` | [`time_to_reach_max_speed()`](Self::time_to_reach_max_speed) → `f32` | [`set_time_to_reach_max_speed()`](Self::set_time_to_reach_max_speed) |
+/// | `m_flDistanceToReachMaxSpeed` | `float32` | [`distance_to_reach_max_speed()`](Self::distance_to_reach_max_speed) → `f32` | [`set_distance_to_reach_max_speed()`](Self::set_distance_to_reach_max_speed) |
+/// | `m_flTimeToReachZeroSpeed` | `float32` | [`time_to_reach_zero_speed()`](Self::time_to_reach_zero_speed) → `f32` | [`set_time_to_reach_zero_speed()`](Self::set_time_to_reach_zero_speed) |
+/// | `m_flComputedDistanceToReachMaxSpeed` | `float32` | [`computed_distance_to_reach_max_speed()`](Self::computed_distance_to_reach_max_speed) → `f32` | [`set_computed_distance_to_reach_max_speed()`](Self::set_computed_distance_to_reach_max_speed) |
+/// | `m_flComputedDistanceToReachZeroSpeed` | `float32` | [`computed_distance_to_reach_zero_speed()`](Self::computed_distance_to_reach_zero_speed) → `f32` | [`set_computed_distance_to_reach_zero_speed()`](Self::set_computed_distance_to_reach_zero_speed) |
+/// | `m_flStartCurveScale` | `float32` | [`start_curve_scale()`](Self::start_curve_scale) → `f32` | [`set_start_curve_scale()`](Self::set_start_curve_scale) |
+/// | `m_flStopCurveScale` | `float32` | [`stop_curve_scale()`](Self::stop_curve_scale) → `f32` | [`set_stop_curve_scale()`](Self::set_stop_curve_scale) |
+/// | `m_flDistanceToReachZeroSpeed` | `float32` | [`distance_to_reach_zero_speed()`](Self::distance_to_reach_zero_speed) → `f32` | [`set_distance_to_reach_zero_speed()`](Self::set_distance_to_reach_zero_speed) |
+/// | `m_flTimeMovementStart` | `float32` | [`time_movement_start()`](Self::time_movement_start) → `f32` | [`set_time_movement_start()`](Self::set_time_movement_start) |
+/// | `m_flTimeMovementStop` | `float32` | [`time_movement_stop()`](Self::time_movement_stop) → `f32` | [`set_time_movement_stop()`](Self::set_time_movement_stop) |
+/// | `m_hStopAtNode` | `CHandle< CMoverPathNode >` | [`stop_at_node()`](Self::stop_at_node) → `wrappers::CMoverPathNode` | [`set_stop_at_node(i32)`](Self::set_stop_at_node) (full handle) |
+/// | `m_flPathLocationToBeginStop` | `float32` | [`path_location_to_begin_stop()`](Self::path_location_to_begin_stop) → `f32` | [`set_path_location_to_begin_stop()`](Self::set_path_location_to_begin_stop) |
+/// | `m_flPathLocationStart` | `float32` | [`path_location_start()`](Self::path_location_start) → `f32` | [`set_path_location_start()`](Self::set_path_location_start) |
+/// | `m_flBeginStopT` | `float32` | [`begin_stop_t()`](Self::begin_stop_t) → `f32` | [`set_begin_stop_t()`](Self::set_begin_stop_t) |
+/// | `m_iszStartForwardSound` | `CGameSoundEventName` | [`start_forward_sound()`](Self::start_forward_sound) → `String` | [`set_start_forward_sound()`](Self::set_start_forward_sound) |
+/// | `m_iszLoopForwardSound` | `CGameSoundEventName` | [`loop_forward_sound()`](Self::loop_forward_sound) → `String` | [`set_loop_forward_sound()`](Self::set_loop_forward_sound) |
+/// | `m_iszStopForwardSound` | `CGameSoundEventName` | [`stop_forward_sound()`](Self::stop_forward_sound) → `String` | [`set_stop_forward_sound()`](Self::set_stop_forward_sound) |
+/// | `m_iszStartReverseSound` | `CGameSoundEventName` | [`start_reverse_sound()`](Self::start_reverse_sound) → `String` | [`set_start_reverse_sound()`](Self::set_start_reverse_sound) |
+/// | `m_iszLoopReverseSound` | `CGameSoundEventName` | [`loop_reverse_sound()`](Self::loop_reverse_sound) → `String` | [`set_loop_reverse_sound()`](Self::set_loop_reverse_sound) |
+/// | `m_iszStopReverseSound` | `CGameSoundEventName` | [`stop_reverse_sound()`](Self::stop_reverse_sound) → `String` | [`set_stop_reverse_sound()`](Self::set_stop_reverse_sound) |
+/// | `m_iszArriveAtDestinationSound` | `CGameSoundEventName` | [`arrive_at_destination_sound()`](Self::arrive_at_destination_sound) → `String` | [`set_arrive_at_destination_sound()`](Self::set_arrive_at_destination_sound) |
+/// | `m_OnMovementEnd` | `CEntityIOOutput` | [`on_movement_end()`](Self::on_movement_end) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_bStartAtClosestPoint` | `bool` | [`start_at_closest_point()`](Self::start_at_closest_point) → `bool` | [`set_start_at_closest_point()`](Self::set_start_at_closest_point) |
+/// | `m_bStartAtEnd` | `bool` | [`start_at_end()`](Self::start_at_end) → `bool` | [`set_start_at_end()`](Self::set_start_at_end) |
+/// | `m_bStartFollowingClosestMover` | `bool` | [`start_following_closest_mover()`](Self::start_following_closest_mover) → `bool` | [`set_start_following_closest_mover()`](Self::set_start_following_closest_mover) |
+/// | `m_flStartFollowingClosestMoverWhenWithinDistance` | `float32` | [`start_following_closest_mover_when_within_distance()`](Self::start_following_closest_mover_when_within_distance) → `f32` | [`set_start_following_closest_mover_when_within_distance()`](Self::set_start_following_closest_mover_when_within_distance) |
+/// | `m_flStartFollowingClosestMoverWhenOutsideDistance` | `float32` | [`start_following_closest_mover_when_outside_distance()`](Self::start_following_closest_mover_when_outside_distance) → `f32` | [`set_start_following_closest_mover_when_outside_distance()`](Self::set_start_following_closest_mover_when_outside_distance) |
+/// | `m_eOrientationUpdate` | `CFuncMover::OrientationUpdate_t` | [`orientation_update()`](Self::orientation_update) → `enums::CFuncMoverOrientationUpdate_t` | [`set_orientation_update()`](Self::set_orientation_update) |
+/// | `m_flTimeStartOrientationChange` | `float32` | [`time_start_orientation_change()`](Self::time_start_orientation_change) → `f32` | [`set_time_start_orientation_change()`](Self::set_time_start_orientation_change) |
+/// | `m_flTimeToBlendToNewOrientation` | `float32` | [`time_to_blend_to_new_orientation()`](Self::time_to_blend_to_new_orientation) → `f32` | [`set_time_to_blend_to_new_orientation()`](Self::set_time_to_blend_to_new_orientation) |
+/// | `m_flDurationBlendToNewOrientationRan` | `float32` | [`duration_blend_to_new_orientation_ran()`](Self::duration_blend_to_new_orientation_ran) → `f32` | [`set_duration_blend_to_new_orientation_ran()`](Self::set_duration_blend_to_new_orientation_ran) |
+/// | `m_bCreateMovableNavMesh` | `bool` | [`create_movable_nav_mesh()`](Self::create_movable_nav_mesh) → `bool` | [`set_create_movable_nav_mesh()`](Self::set_create_movable_nav_mesh) |
+/// | `m_bCreateMovableSurfaceGraph` | `bool` | [`create_movable_surface_graph()`](Self::create_movable_surface_graph) → `bool` | [`set_create_movable_surface_graph()`](Self::set_create_movable_surface_graph) |
+/// | `m_bAllowMovableNavMeshDockingOnEntireEntity` | `bool` | [`allow_movable_nav_mesh_docking_on_entire_entity()`](Self::allow_movable_nav_mesh_docking_on_entire_entity) → `bool` | [`set_allow_movable_nav_mesh_docking_on_entire_entity()`](Self::set_allow_movable_nav_mesh_docking_on_entire_entity) |
+/// | `m_iszOrientationMatchEntityName` | `CUtlSymbolLarge` | [`orientation_match_entity_name()`](Self::orientation_match_entity_name) → `String` | [`set_orientation_match_entity_name()`](Self::set_orientation_match_entity_name) |
+/// | `m_hOrientationMatchEntity` | `CHandle< CBaseEntity >` | [`orientation_match_entity()`](Self::orientation_match_entity) → `wrappers::CBaseEntity` | [`set_orientation_match_entity(i32)`](Self::set_orientation_match_entity) (full handle) |
+/// | `m_vLerpToNewPosStartWS` | `Vector` | [`lerp_to_new_pos_start_ws()`](Self::lerp_to_new_pos_start_ws) → `Vector` | [`set_lerp_to_new_pos_start_ws()`](Self::set_lerp_to_new_pos_start_ws) |
+/// | `m_flLerpToPositionTargetT` | `float32` | [`lerp_to_position_target_t()`](Self::lerp_to_position_target_t) → `f32` | [`set_lerp_to_position_target_t()`](Self::set_lerp_to_position_target_t) |
+/// | `m_flLerpToPositionT` | `float32` | [`lerp_to_position_t()`](Self::lerp_to_position_t) → `f32` | [`set_lerp_to_position_t()`](Self::set_lerp_to_position_t) |
+/// | `m_flLerpToPositionDeltaT` | `float32` | [`lerp_to_position_delta_t()`](Self::lerp_to_position_delta_t) → `f32` | [`set_lerp_to_position_delta_t()`](Self::set_lerp_to_position_delta_t) |
+/// | `m_hTransitionSourcePath` | `CHandle< CPathMover >` | [`transition_source_path()`](Self::transition_source_path) → `wrappers::CPathMover` | [`set_transition_source_path(i32)`](Self::set_transition_source_path) (full handle) |
+/// | `m_flTransitionSourceT` | `float32` | [`transition_source_t()`](Self::transition_source_t) → `f32` | [`set_transition_source_t()`](Self::set_transition_source_t) |
+/// | `m_flTransitionSourcePathLocation` | `float32` | [`transition_source_path_location()`](Self::transition_source_path_location) → `f32` | [`set_transition_source_path_location()`](Self::set_transition_source_path_location) |
+/// | `m_iszTransitionSourcePathNodeStart` | `CUtlSymbolLarge` | [`transition_source_path_node_start()`](Self::transition_source_path_node_start) → `String` | [`set_transition_source_path_node_start()`](Self::set_transition_source_path_node_start) |
+/// | `m_bStoppedDuringTransition` | `bool` | [`stopped_during_transition()`](Self::stopped_during_transition) → `bool` | [`set_stopped_during_transition()`](Self::set_stopped_during_transition) |
+/// | `m_OnLerpToPositionComplete` | `CEntityIOOutput` | [`on_lerp_to_position_complete()`](Self::on_lerp_to_position_complete) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_bIsPaused` | `bool` | [`is_paused()`](Self::is_paused) → `bool` | [`set_is_paused()`](Self::set_is_paused) |
+/// | `m_eTransitionedToPathNodeAction` | `CFuncMover::TransitionToPathNodeAction_t` | [`transitioned_to_path_node_action()`](Self::transitioned_to_path_node_action) → `enums::CFuncMoverTransitionToPathNodeAction_t` | [`set_transitioned_to_path_node_action()`](Self::set_transitioned_to_path_node_action) |
+/// | `m_qTransitionSourceOrientation` | `Quaternion` | [`q_transition_source_orientation()`](Self::q_transition_source_orientation) → `Quaternion` | [`set_q_transition_source_orientation()`](Self::set_q_transition_source_orientation) |
+/// | `m_nDelayedTeleportToNode` | `int32` | [`delayed_teleport_to_node()`](Self::delayed_teleport_to_node) → `i32` | [`set_delayed_teleport_to_node()`](Self::set_delayed_teleport_to_node) |
+/// | `m_bIsImGuiLogging` | `bool` | [`is_im_gui_logging()`](Self::is_im_gui_logging) → `bool` | [`set_is_im_gui_logging()`](Self::set_is_im_gui_logging) |
+/// | `m_bIsImGuiEntTextLogging` | `bool` | [`is_im_gui_ent_text_logging()`](Self::is_im_gui_ent_text_logging) → `bool` | [`set_is_im_gui_ent_text_logging()`](Self::set_is_im_gui_ent_text_logging) |
+/// | `m_flSpeed` | `float32` | [`speed()`](Self::speed) → `f32` | [`set_speed()`](Self::set_speed) |
+/// | `m_hFollowEntity` | `CHandle< CBaseEntity >` | [`follow_entity()`](Self::follow_entity) → `wrappers::CBaseEntity` | [`set_follow_entity(i32)`](Self::set_follow_entity) (full handle) |
+/// | `m_flFollowDistance` | `float32` | [`follow_distance()`](Self::follow_distance) → `f32` | [`set_follow_distance()`](Self::set_follow_distance) |
+/// | `m_flFollowMinimumSpeed` | `float32` | [`follow_minimum_speed()`](Self::follow_minimum_speed) → `f32` | [`set_follow_minimum_speed()`](Self::set_follow_minimum_speed) |
+/// | `m_flCurFollowEntityT` | `float32` | [`cur_follow_entity_t()`](Self::cur_follow_entity_t) → `f32` | [`set_cur_follow_entity_t()`](Self::set_cur_follow_entity_t) |
+/// | `m_flCurFollowSpeed` | `float32` | [`cur_follow_speed()`](Self::cur_follow_speed) → `f32` | [`set_cur_follow_speed()`](Self::set_cur_follow_speed) |
+/// | `m_strOrientationFaceEntityName` | `CUtlSymbolLarge` | [`orientation_face_entity_name()`](Self::orientation_face_entity_name) → `String` | [`set_orientation_face_entity_name()`](Self::set_orientation_face_entity_name) |
+/// | `m_hOrientationFaceEntity` | `CHandle< CBaseEntity >` | [`orientation_face_entity()`](Self::orientation_face_entity) → `wrappers::CBaseEntity` | [`set_orientation_face_entity(i32)`](Self::set_orientation_face_entity) (full handle) |
+/// | `m_OnStart` | `CEntityIOOutput` | [`on_start()`](Self::on_start) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnStartForward` | `CEntityIOOutput` | [`on_start_forward()`](Self::on_start_forward) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnStartReverse` | `CEntityIOOutput` | [`on_start_reverse()`](Self::on_start_reverse) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnStop` | `CEntityIOOutput` | [`on_stop()`](Self::on_stop) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnStopped` | `CEntityIOOutput` | [`on_stopped()`](Self::on_stopped) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_bNextNodeReturnsCurrent` | `bool` | [`next_node_returns_current()`](Self::next_node_returns_current) → `bool` | [`set_next_node_returns_current()`](Self::set_next_node_returns_current) |
+/// | `m_bStartedMoving` | `bool` | [`started_moving()`](Self::started_moving) → `bool` | [`set_started_moving()`](Self::set_started_moving) |
+/// | `m_eFollowEntityDirection` | `CFuncMover::FollowEntityDirection_t` | [`follow_entity_direction()`](Self::follow_entity_direction) → `enums::CFuncMoverFollowEntityDirection_t` | [`set_follow_entity_direction()`](Self::set_follow_entity_direction) |
+/// | `m_hFollowMover` | `CHandle< CFuncMover >` | [`follow_mover()`](Self::follow_mover) → `wrappers::CFuncMover` | [`set_follow_mover(i32)`](Self::set_follow_mover) (full handle) |
+/// | `m_iszFollowEntityName` | `CUtlSymbolLarge` | [`follow_entity_name()`](Self::follow_entity_name) → `String` | [`set_follow_entity_name()`](Self::set_follow_entity_name) |
+/// | `m_iszFollowMoverEntityName` | `CUtlSymbolLarge` | [`follow_mover_entity_name()`](Self::follow_mover_entity_name) → `String` | [`set_follow_mover_entity_name()`](Self::set_follow_mover_entity_name) |
+/// | `m_flFollowMoverDistance` | `float32` | [`follow_mover_distance()`](Self::follow_mover_distance) → `f32` | [`set_follow_mover_distance()`](Self::set_follow_mover_distance) |
+/// | `m_flFollowMoverRatio` | `float32` | [`follow_mover_ratio()`](Self::follow_mover_ratio) → `f32` | [`set_follow_mover_ratio()`](Self::set_follow_mover_ratio) |
+/// | `m_flFollowMoverCalculatedDistance` | `float32` | [`follow_mover_calculated_distance()`](Self::follow_mover_calculated_distance) → `f32` | [`set_follow_mover_calculated_distance()`](Self::set_follow_mover_calculated_distance) |
+/// | `m_flFollowMoverSpringStrength` | `float32` | [`follow_mover_spring_strength()`](Self::follow_mover_spring_strength) → `f32` | [`set_follow_mover_spring_strength()`](Self::set_follow_mover_spring_strength) |
+/// | `m_nFollowMoverConstraintPriority` | `int32` | [`follow_mover_constraint_priority()`](Self::follow_mover_constraint_priority) → `i32` | [`set_follow_mover_constraint_priority()`](Self::set_follow_mover_constraint_priority) |
+/// | `m_vecFollowMoverCouplerRange` | `Vector2D` | [`follow_mover_coupler_range()`](Self::follow_mover_coupler_range) → `Vector2D` | [`set_follow_mover_coupler_range()`](Self::set_follow_mover_coupler_range) |
+/// | `m_bFollowConstraintsInitialized` | `bool` | [`follow_constraints_initialized()`](Self::follow_constraints_initialized) → `bool` | [`set_follow_constraints_initialized()`](Self::set_follow_constraints_initialized) |
+/// | `m_eFollowConstraint` | `CFuncMover::FollowConstraint_t` | [`follow_constraint()`](Self::follow_constraint) → `enums::CFuncMoverFollowConstraint_t` | [`set_follow_constraint()`](Self::set_follow_constraint) |
+/// | `m_flFollowMoverSpeed` | `float32` | [`follow_mover_speed()`](Self::follow_mover_speed) → `f32` | [`set_follow_mover_speed()`](Self::set_follow_mover_speed) |
+/// | `m_flFollowMoverVelocity` | `float32` | [`follow_mover_velocity()`](Self::follow_mover_velocity) → `f32` | [`set_follow_mover_velocity()`](Self::set_follow_mover_velocity) |
+/// | `m_nTickMovementRan` | `int32` | [`tick_movement_ran()`](Self::tick_movement_ran) → `i32` | [`set_tick_movement_ran()`](Self::set_tick_movement_ran) |
+/// | `m_movementSummary` | `FuncMoverMovementSummary_t` | [`movement_summary()`](Self::movement_summary) → `wrappers::FuncMoverMovementSummary_t` | Through the returned object |
+/// | `m_bStopFromBeginStopTarget` | `bool` | [`stop_from_begin_stop_target()`](Self::stop_from_begin_stop_target) → `bool` | [`set_stop_from_begin_stop_target()`](Self::set_stop_from_begin_stop_target) |
+/// | `m_bQueueStop` | `bool` | [`queue_stop()`](Self::queue_stop) → `bool` | [`set_queue_stop()`](Self::set_queue_stop) |
+/// | `m_bQueueStopMoving` | `bool` | [`queue_stop_moving()`](Self::queue_stop_moving) → `bool` | [`set_queue_stop_moving()`](Self::set_queue_stop_moving) |
+/// | `m_bQueueSetupPathMover` | `bool` | [`queue_setup_path_mover()`](Self::queue_setup_path_mover) → `bool` | [`set_queue_setup_path_mover()`](Self::set_queue_setup_path_mover) |
+/// | `m_ePathRebuildStrategy` | `CFuncMover::PathRebuildStrategy_t` | [`path_rebuild_strategy()`](Self::path_rebuild_strategy) → `enums::CFuncMoverPathRebuildStrategy_t` | [`set_path_rebuild_strategy()`](Self::set_path_rebuild_strategy) |
+/// | `m_eFindFollowMoverStrategy` | `CFuncMover::FindFollowMoverStrategy_t` | [`find_follow_mover_strategy()`](Self::find_follow_mover_strategy) → `enums::CFuncMoverFindFollowMoverStrategy_t` | [`set_find_follow_mover_strategy()`](Self::set_find_follow_mover_strategy) |
+/// | `m_bDisableDecelerationToStop` | `bool` | [`disable_deceleration_to_stop()`](Self::disable_deceleration_to_stop) → `bool` | [`set_disable_deceleration_to_stop()`](Self::set_disable_deceleration_to_stop) |
+/// | `m_vOffsetFromPath` | `Vector` | [`offset_from_path()`](Self::offset_from_path) → `Vector` | [`set_offset_from_path()`](Self::set_offset_from_path) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CFuncMover(pub(crate) super::CBaseModelEntity);
 
@@ -15,2089 +142,2756 @@ impl CFuncMover {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CFuncMover")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CFuncMover::m_iszPathName`.
+    /// Accesses engine field `CFuncMover::m_iszPathName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_path_name` to handle errors.
     #[track_caller]
     pub fn path_name(&self) -> String {
         crate::schema::expect_access(self.try_path_name(), "CFuncMover::m_iszPathName")
     }
 
+    /// Reads `path_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_path_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_PATH_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `path_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_path_name` to handle errors.
     #[track_caller]
     pub fn set_path_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_path_name(value), "CFuncMover::m_iszPathName");
     }
 
+    /// Writes `path_name` with network notification, returning access errors to the caller.
     pub fn try_set_path_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_PATH_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncMover::m_hPathMover`.
+    /// Accesses engine field `CFuncMover::m_hPathMover` (`CHandle< CPathMover >`).
     pub fn path_mover(&self) -> super::CPathMover {
         let field = &fields::H_PATH_MOVER;
         super::CPathMover::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `path_mover` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_path_mover` to handle errors.
     #[track_caller]
     pub fn set_path_mover(&self, value: i32) {
         crate::schema::expect_access(self.try_set_path_mover(value), "CFuncMover::m_hPathMover");
     }
 
+    /// Writes `path_mover` with network notification, returning access errors to the caller.
     pub fn try_set_path_mover(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PATH_MOVER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_hPrevPathMover`.
+    /// Accesses engine field `CFuncMover::m_hPrevPathMover` (`CHandle< CPathMover >`).
     pub fn prev_path_mover(&self) -> super::CPathMover {
         let field = &fields::H_PREV_PATH_MOVER;
         super::CPathMover::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `prev_path_mover` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_prev_path_mover` to handle errors.
     #[track_caller]
     pub fn set_prev_path_mover(&self, value: i32) {
         crate::schema::expect_access(self.try_set_prev_path_mover(value), "CFuncMover::m_hPrevPathMover");
     }
 
+    /// Writes `prev_path_mover` with network notification, returning access errors to the caller.
     pub fn try_set_prev_path_mover(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_PREV_PATH_MOVER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_iszPathNodeStart`.
+    /// Accesses engine field `CFuncMover::m_iszPathNodeStart` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_path_node_start` to handle errors.
     #[track_caller]
     pub fn path_node_start(&self) -> String {
         crate::schema::expect_access(self.try_path_node_start(), "CFuncMover::m_iszPathNodeStart")
     }
 
+    /// Reads `path_node_start`, returning an error for an invalid object or incompatible schema.
     pub fn try_path_node_start(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_PATH_NODE_START;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `path_node_start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_path_node_start` to handle errors.
     #[track_caller]
     pub fn set_path_node_start(&self, value: &str) {
         crate::schema::expect_access(self.try_set_path_node_start(value), "CFuncMover::m_iszPathNodeStart");
     }
 
+    /// Writes `path_node_start` with network notification, returning access errors to the caller.
     pub fn try_set_path_node_start(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_PATH_NODE_START;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncMover::m_iszPathNodeEnd`.
+    /// Accesses engine field `CFuncMover::m_iszPathNodeEnd` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_path_node_end` to handle errors.
     #[track_caller]
     pub fn path_node_end(&self) -> String {
         crate::schema::expect_access(self.try_path_node_end(), "CFuncMover::m_iszPathNodeEnd")
     }
 
+    /// Reads `path_node_end`, returning an error for an invalid object or incompatible schema.
     pub fn try_path_node_end(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_PATH_NODE_END;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `path_node_end` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_path_node_end` to handle errors.
     #[track_caller]
     pub fn set_path_node_end(&self, value: &str) {
         crate::schema::expect_access(self.try_set_path_node_end(value), "CFuncMover::m_iszPathNodeEnd");
     }
 
+    /// Writes `path_node_end` with network notification, returning access errors to the caller.
     pub fn try_set_path_node_end(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_PATH_NODE_END;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncMover::m_bIgnoreEndNode`.
+    /// Accesses engine field `CFuncMover::m_bIgnoreEndNode` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ignore_end_node` to handle errors.
     #[track_caller]
     pub fn ignore_end_node(&self) -> bool {
         crate::schema::expect_access(self.try_ignore_end_node(), "CFuncMover::m_bIgnoreEndNode")
     }
 
+    /// Reads `ignore_end_node`, returning an error for an invalid object or incompatible schema.
     pub fn try_ignore_end_node(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IGNORE_END_NODE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `ignore_end_node` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ignore_end_node` to handle errors.
     #[track_caller]
     pub fn set_ignore_end_node(&self, value: bool) {
         crate::schema::expect_access(self.try_set_ignore_end_node(value), "CFuncMover::m_bIgnoreEndNode");
     }
 
+    /// Writes `ignore_end_node` with network notification, returning access errors to the caller.
     pub fn try_set_ignore_end_node(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IGNORE_END_NODE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_eMoveType`.
+    /// Accesses engine field `CFuncMover::m_eMoveType` (`CFuncMover::Move_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_move_type` to handle errors.
     #[track_caller]
     pub fn move_type(&self) -> crate::schema::enums::CFuncMoverMove_t {
         crate::schema::expect_access(self.try_move_type(), "CFuncMover::m_eMoveType")
     }
 
+    /// Reads `move_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_move_type(&self) -> Result<crate::schema::enums::CFuncMoverMove_t, crate::ApiError> {
         let field = &fields::E_MOVE_TYPE;
         <crate::schema::enums::CFuncMoverMove_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `move_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_move_type` to handle errors.
     #[track_caller]
     pub fn set_move_type(&self, value: crate::schema::enums::CFuncMoverMove_t) {
         crate::schema::expect_access(self.try_set_move_type(value), "CFuncMover::m_eMoveType");
     }
 
+    /// Writes `move_type` with network notification, returning access errors to the caller.
     pub fn try_set_move_type(&self, value: crate::schema::enums::CFuncMoverMove_t) -> Result<(), crate::ApiError> {
         let field = &fields::E_MOVE_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncMover::m_bIsReversing`.
+    /// Accesses engine field `CFuncMover::m_bIsReversing` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_reversing` to handle errors.
     #[track_caller]
     pub fn is_reversing(&self) -> bool {
         crate::schema::expect_access(self.try_is_reversing(), "CFuncMover::m_bIsReversing")
     }
 
+    /// Reads `is_reversing`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_reversing(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_REVERSING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_reversing` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_reversing` to handle errors.
     #[track_caller]
     pub fn set_is_reversing(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_reversing(value), "CFuncMover::m_bIsReversing");
     }
 
+    /// Writes `is_reversing` with network notification, returning access errors to the caller.
     pub fn try_set_is_reversing(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_REVERSING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flStartSpeed`.
+    /// Accesses engine field `CFuncMover::m_flStartSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_speed` to handle errors.
     #[track_caller]
     pub fn start_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_start_speed(), "CFuncMover::m_flStartSpeed")
     }
 
+    /// Reads `start_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `start_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_speed` to handle errors.
     #[track_caller]
     pub fn set_start_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_start_speed(value), "CFuncMover::m_flStartSpeed");
     }
 
+    /// Writes `start_speed` with network notification, returning access errors to the caller.
     pub fn try_set_start_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flPathLocation`.
+    /// Accesses engine field `CFuncMover::m_flPathLocation` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_path_location` to handle errors.
     #[track_caller]
     pub fn path_location(&self) -> f32 {
         crate::schema::expect_access(self.try_path_location(), "CFuncMover::m_flPathLocation")
     }
 
+    /// Reads `path_location`, returning an error for an invalid object or incompatible schema.
     pub fn try_path_location(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PATH_LOCATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `path_location` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_path_location` to handle errors.
     #[track_caller]
     pub fn set_path_location(&self, value: f32) {
         crate::schema::expect_access(self.try_set_path_location(value), "CFuncMover::m_flPathLocation");
     }
 
+    /// Writes `path_location` with network notification, returning access errors to the caller.
     pub fn try_set_path_location(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PATH_LOCATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flT`.
+    /// Accesses engine field `CFuncMover::m_flT` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_t` to handle errors.
     #[track_caller]
     pub fn t(&self) -> f32 {
         crate::schema::expect_access(self.try_t(), "CFuncMover::m_flT")
     }
 
+    /// Reads `t`, returning an error for an invalid object or incompatible schema.
     pub fn try_t(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_T;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `t` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_t` to handle errors.
     #[track_caller]
     pub fn set_t(&self, value: f32) {
         crate::schema::expect_access(self.try_set_t(value), "CFuncMover::m_flT");
     }
 
+    /// Writes `t` with network notification, returning access errors to the caller.
     pub fn try_set_t(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_T;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_nCurrentNodeIndex`.
+    /// Accesses engine field `CFuncMover::m_nCurrentNodeIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_current_node_index` to handle errors.
     #[track_caller]
     pub fn current_node_index(&self) -> i32 {
         crate::schema::expect_access(self.try_current_node_index(), "CFuncMover::m_nCurrentNodeIndex")
     }
 
+    /// Reads `current_node_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_current_node_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_CURRENT_NODE_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `current_node_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_current_node_index` to handle errors.
     #[track_caller]
     pub fn set_current_node_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_current_node_index(value), "CFuncMover::m_nCurrentNodeIndex");
     }
 
+    /// Writes `current_node_index` with network notification, returning access errors to the caller.
     pub fn try_set_current_node_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_CURRENT_NODE_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_nPreviousNodeIndex`.
+    /// Accesses engine field `CFuncMover::m_nPreviousNodeIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_previous_node_index` to handle errors.
     #[track_caller]
     pub fn previous_node_index(&self) -> i32 {
         crate::schema::expect_access(self.try_previous_node_index(), "CFuncMover::m_nPreviousNodeIndex")
     }
 
+    /// Reads `previous_node_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_previous_node_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_PREVIOUS_NODE_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `previous_node_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_previous_node_index` to handle errors.
     #[track_caller]
     pub fn set_previous_node_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_previous_node_index(value), "CFuncMover::m_nPreviousNodeIndex");
     }
 
+    /// Writes `previous_node_index` with network notification, returning access errors to the caller.
     pub fn try_set_previous_node_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_PREVIOUS_NODE_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_eSolidType`.
+    /// Accesses engine field `CFuncMover::m_eSolidType` (`SolidType_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_solid_type` to handle errors.
     #[track_caller]
     pub fn solid_type(&self) -> crate::schema::enums::SolidType_t {
         crate::schema::expect_access(self.try_solid_type(), "CFuncMover::m_eSolidType")
     }
 
+    /// Reads `solid_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_solid_type(&self) -> Result<crate::schema::enums::SolidType_t, crate::ApiError> {
         let field = &fields::E_SOLID_TYPE;
         <crate::schema::enums::SolidType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `solid_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_solid_type` to handle errors.
     #[track_caller]
     pub fn set_solid_type(&self, value: crate::schema::enums::SolidType_t) {
         crate::schema::expect_access(self.try_set_solid_type(value), "CFuncMover::m_eSolidType");
     }
 
+    /// Writes `solid_type` with network notification, returning access errors to the caller.
     pub fn try_set_solid_type(&self, value: crate::schema::enums::SolidType_t) -> Result<(), crate::ApiError> {
         let field = &fields::E_SOLID_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncMover::m_bIsMoving`.
+    /// Accesses engine field `CFuncMover::m_bIsMoving` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_moving` to handle errors.
     #[track_caller]
     pub fn is_moving(&self) -> bool {
         crate::schema::expect_access(self.try_is_moving(), "CFuncMover::m_bIsMoving")
     }
 
+    /// Reads `is_moving`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_moving(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_MOVING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_moving` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_moving` to handle errors.
     #[track_caller]
     pub fn set_is_moving(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_moving(value), "CFuncMover::m_bIsMoving");
     }
 
+    /// Writes `is_moving` with network notification, returning access errors to the caller.
     pub fn try_set_is_moving(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_MOVING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flTimeToReachMaxSpeed`.
+    /// Accesses engine field `CFuncMover::m_flTimeToReachMaxSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_time_to_reach_max_speed` to handle errors.
     #[track_caller]
     pub fn time_to_reach_max_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_time_to_reach_max_speed(), "CFuncMover::m_flTimeToReachMaxSpeed")
     }
 
+    /// Reads `time_to_reach_max_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_time_to_reach_max_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TIME_TO_REACH_MAX_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `time_to_reach_max_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_time_to_reach_max_speed` to handle errors.
     #[track_caller]
     pub fn set_time_to_reach_max_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_time_to_reach_max_speed(value), "CFuncMover::m_flTimeToReachMaxSpeed");
     }
 
+    /// Writes `time_to_reach_max_speed` with network notification, returning access errors to the caller.
     pub fn try_set_time_to_reach_max_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TIME_TO_REACH_MAX_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flDistanceToReachMaxSpeed`.
+    /// Accesses engine field `CFuncMover::m_flDistanceToReachMaxSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_distance_to_reach_max_speed` to handle errors.
     #[track_caller]
     pub fn distance_to_reach_max_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_distance_to_reach_max_speed(), "CFuncMover::m_flDistanceToReachMaxSpeed")
     }
 
+    /// Reads `distance_to_reach_max_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_distance_to_reach_max_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DISTANCE_TO_REACH_MAX_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `distance_to_reach_max_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_distance_to_reach_max_speed` to handle errors.
     #[track_caller]
     pub fn set_distance_to_reach_max_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_distance_to_reach_max_speed(value), "CFuncMover::m_flDistanceToReachMaxSpeed");
     }
 
+    /// Writes `distance_to_reach_max_speed` with network notification, returning access errors to the caller.
     pub fn try_set_distance_to_reach_max_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DISTANCE_TO_REACH_MAX_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flTimeToReachZeroSpeed`.
+    /// Accesses engine field `CFuncMover::m_flTimeToReachZeroSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_time_to_reach_zero_speed` to handle errors.
     #[track_caller]
     pub fn time_to_reach_zero_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_time_to_reach_zero_speed(), "CFuncMover::m_flTimeToReachZeroSpeed")
     }
 
+    /// Reads `time_to_reach_zero_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_time_to_reach_zero_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TIME_TO_REACH_ZERO_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `time_to_reach_zero_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_time_to_reach_zero_speed` to handle errors.
     #[track_caller]
     pub fn set_time_to_reach_zero_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_time_to_reach_zero_speed(value), "CFuncMover::m_flTimeToReachZeroSpeed");
     }
 
+    /// Writes `time_to_reach_zero_speed` with network notification, returning access errors to the caller.
     pub fn try_set_time_to_reach_zero_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TIME_TO_REACH_ZERO_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flComputedDistanceToReachMaxSpeed`.
+    /// Accesses engine field `CFuncMover::m_flComputedDistanceToReachMaxSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_computed_distance_to_reach_max_speed` to handle errors.
     #[track_caller]
     pub fn computed_distance_to_reach_max_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_computed_distance_to_reach_max_speed(), "CFuncMover::m_flComputedDistanceToReachMaxSpeed")
     }
 
+    /// Reads `computed_distance_to_reach_max_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_computed_distance_to_reach_max_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_COMPUTED_DISTANCE_TO_REACH_MAX_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `computed_distance_to_reach_max_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_computed_distance_to_reach_max_speed` to handle errors.
     #[track_caller]
     pub fn set_computed_distance_to_reach_max_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_computed_distance_to_reach_max_speed(value), "CFuncMover::m_flComputedDistanceToReachMaxSpeed");
     }
 
+    /// Writes `computed_distance_to_reach_max_speed` with network notification, returning access errors to the caller.
     pub fn try_set_computed_distance_to_reach_max_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_COMPUTED_DISTANCE_TO_REACH_MAX_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flComputedDistanceToReachZeroSpeed`.
+    /// Accesses engine field `CFuncMover::m_flComputedDistanceToReachZeroSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_computed_distance_to_reach_zero_speed` to handle errors.
     #[track_caller]
     pub fn computed_distance_to_reach_zero_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_computed_distance_to_reach_zero_speed(), "CFuncMover::m_flComputedDistanceToReachZeroSpeed")
     }
 
+    /// Reads `computed_distance_to_reach_zero_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_computed_distance_to_reach_zero_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_COMPUTED_DISTANCE_TO_REACH_ZERO_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `computed_distance_to_reach_zero_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_computed_distance_to_reach_zero_speed` to handle errors.
     #[track_caller]
     pub fn set_computed_distance_to_reach_zero_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_computed_distance_to_reach_zero_speed(value), "CFuncMover::m_flComputedDistanceToReachZeroSpeed");
     }
 
+    /// Writes `computed_distance_to_reach_zero_speed` with network notification, returning access errors to the caller.
     pub fn try_set_computed_distance_to_reach_zero_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_COMPUTED_DISTANCE_TO_REACH_ZERO_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flStartCurveScale`.
+    /// Accesses engine field `CFuncMover::m_flStartCurveScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_curve_scale` to handle errors.
     #[track_caller]
     pub fn start_curve_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_start_curve_scale(), "CFuncMover::m_flStartCurveScale")
     }
 
+    /// Reads `start_curve_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_curve_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_CURVE_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `start_curve_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_curve_scale` to handle errors.
     #[track_caller]
     pub fn set_start_curve_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_start_curve_scale(value), "CFuncMover::m_flStartCurveScale");
     }
 
+    /// Writes `start_curve_scale` with network notification, returning access errors to the caller.
     pub fn try_set_start_curve_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_CURVE_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flStopCurveScale`.
+    /// Accesses engine field `CFuncMover::m_flStopCurveScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_stop_curve_scale` to handle errors.
     #[track_caller]
     pub fn stop_curve_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_stop_curve_scale(), "CFuncMover::m_flStopCurveScale")
     }
 
+    /// Reads `stop_curve_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_stop_curve_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_STOP_CURVE_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `stop_curve_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_stop_curve_scale` to handle errors.
     #[track_caller]
     pub fn set_stop_curve_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_stop_curve_scale(value), "CFuncMover::m_flStopCurveScale");
     }
 
+    /// Writes `stop_curve_scale` with network notification, returning access errors to the caller.
     pub fn try_set_stop_curve_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_STOP_CURVE_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flDistanceToReachZeroSpeed`.
+    /// Accesses engine field `CFuncMover::m_flDistanceToReachZeroSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_distance_to_reach_zero_speed` to handle errors.
     #[track_caller]
     pub fn distance_to_reach_zero_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_distance_to_reach_zero_speed(), "CFuncMover::m_flDistanceToReachZeroSpeed")
     }
 
+    /// Reads `distance_to_reach_zero_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_distance_to_reach_zero_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DISTANCE_TO_REACH_ZERO_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `distance_to_reach_zero_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_distance_to_reach_zero_speed` to handle errors.
     #[track_caller]
     pub fn set_distance_to_reach_zero_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_distance_to_reach_zero_speed(value), "CFuncMover::m_flDistanceToReachZeroSpeed");
     }
 
+    /// Writes `distance_to_reach_zero_speed` with network notification, returning access errors to the caller.
     pub fn try_set_distance_to_reach_zero_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DISTANCE_TO_REACH_ZERO_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flTimeMovementStart`.
+    /// Accesses engine field `CFuncMover::m_flTimeMovementStart` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_time_movement_start` to handle errors.
     #[track_caller]
     pub fn time_movement_start(&self) -> f32 {
         crate::schema::expect_access(self.try_time_movement_start(), "CFuncMover::m_flTimeMovementStart")
     }
 
+    /// Reads `time_movement_start`, returning an error for an invalid object or incompatible schema.
     pub fn try_time_movement_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TIME_MOVEMENT_START;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `time_movement_start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_time_movement_start` to handle errors.
     #[track_caller]
     pub fn set_time_movement_start(&self, value: f32) {
         crate::schema::expect_access(self.try_set_time_movement_start(value), "CFuncMover::m_flTimeMovementStart");
     }
 
+    /// Writes `time_movement_start` with network notification, returning access errors to the caller.
     pub fn try_set_time_movement_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TIME_MOVEMENT_START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flTimeMovementStop`.
+    /// Accesses engine field `CFuncMover::m_flTimeMovementStop` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_time_movement_stop` to handle errors.
     #[track_caller]
     pub fn time_movement_stop(&self) -> f32 {
         crate::schema::expect_access(self.try_time_movement_stop(), "CFuncMover::m_flTimeMovementStop")
     }
 
+    /// Reads `time_movement_stop`, returning an error for an invalid object or incompatible schema.
     pub fn try_time_movement_stop(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TIME_MOVEMENT_STOP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `time_movement_stop` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_time_movement_stop` to handle errors.
     #[track_caller]
     pub fn set_time_movement_stop(&self, value: f32) {
         crate::schema::expect_access(self.try_set_time_movement_stop(value), "CFuncMover::m_flTimeMovementStop");
     }
 
+    /// Writes `time_movement_stop` with network notification, returning access errors to the caller.
     pub fn try_set_time_movement_stop(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TIME_MOVEMENT_STOP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_hStopAtNode`.
+    /// Accesses engine field `CFuncMover::m_hStopAtNode` (`CHandle< CMoverPathNode >`).
     pub fn stop_at_node(&self) -> super::CMoverPathNode {
         let field = &fields::H_STOP_AT_NODE;
         super::CMoverPathNode::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `stop_at_node` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_stop_at_node` to handle errors.
     #[track_caller]
     pub fn set_stop_at_node(&self, value: i32) {
         crate::schema::expect_access(self.try_set_stop_at_node(value), "CFuncMover::m_hStopAtNode");
     }
 
+    /// Writes `stop_at_node` with network notification, returning access errors to the caller.
     pub fn try_set_stop_at_node(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_STOP_AT_NODE;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flPathLocationToBeginStop`.
+    /// Accesses engine field `CFuncMover::m_flPathLocationToBeginStop` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_path_location_to_begin_stop` to handle errors.
     #[track_caller]
     pub fn path_location_to_begin_stop(&self) -> f32 {
         crate::schema::expect_access(self.try_path_location_to_begin_stop(), "CFuncMover::m_flPathLocationToBeginStop")
     }
 
+    /// Reads `path_location_to_begin_stop`, returning an error for an invalid object or incompatible schema.
     pub fn try_path_location_to_begin_stop(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PATH_LOCATION_TO_BEGIN_STOP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `path_location_to_begin_stop` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_path_location_to_begin_stop` to handle errors.
     #[track_caller]
     pub fn set_path_location_to_begin_stop(&self, value: f32) {
         crate::schema::expect_access(self.try_set_path_location_to_begin_stop(value), "CFuncMover::m_flPathLocationToBeginStop");
     }
 
+    /// Writes `path_location_to_begin_stop` with network notification, returning access errors to the caller.
     pub fn try_set_path_location_to_begin_stop(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PATH_LOCATION_TO_BEGIN_STOP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flPathLocationStart`.
+    /// Accesses engine field `CFuncMover::m_flPathLocationStart` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_path_location_start` to handle errors.
     #[track_caller]
     pub fn path_location_start(&self) -> f32 {
         crate::schema::expect_access(self.try_path_location_start(), "CFuncMover::m_flPathLocationStart")
     }
 
+    /// Reads `path_location_start`, returning an error for an invalid object or incompatible schema.
     pub fn try_path_location_start(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PATH_LOCATION_START;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `path_location_start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_path_location_start` to handle errors.
     #[track_caller]
     pub fn set_path_location_start(&self, value: f32) {
         crate::schema::expect_access(self.try_set_path_location_start(value), "CFuncMover::m_flPathLocationStart");
     }
 
+    /// Writes `path_location_start` with network notification, returning access errors to the caller.
     pub fn try_set_path_location_start(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PATH_LOCATION_START;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flBeginStopT`.
+    /// Accesses engine field `CFuncMover::m_flBeginStopT` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_begin_stop_t` to handle errors.
     #[track_caller]
     pub fn begin_stop_t(&self) -> f32 {
         crate::schema::expect_access(self.try_begin_stop_t(), "CFuncMover::m_flBeginStopT")
     }
 
+    /// Reads `begin_stop_t`, returning an error for an invalid object or incompatible schema.
     pub fn try_begin_stop_t(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BEGIN_STOP_T;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `begin_stop_t` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_begin_stop_t` to handle errors.
     #[track_caller]
     pub fn set_begin_stop_t(&self, value: f32) {
         crate::schema::expect_access(self.try_set_begin_stop_t(value), "CFuncMover::m_flBeginStopT");
     }
 
+    /// Writes `begin_stop_t` with network notification, returning access errors to the caller.
     pub fn try_set_begin_stop_t(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BEGIN_STOP_T;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_iszStartForwardSound`.
+    /// Accesses engine field `CFuncMover::m_iszStartForwardSound` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_forward_sound` to handle errors.
     #[track_caller]
     pub fn start_forward_sound(&self) -> String {
         crate::schema::expect_access(self.try_start_forward_sound(), "CFuncMover::m_iszStartForwardSound")
     }
 
+    /// Reads `start_forward_sound`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_forward_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_START_FORWARD_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `start_forward_sound` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_forward_sound` to handle errors.
     #[track_caller]
     pub fn set_start_forward_sound(&self, value: &str) {
         crate::schema::expect_access(self.try_set_start_forward_sound(value), "CFuncMover::m_iszStartForwardSound");
     }
 
+    /// Writes `start_forward_sound` with network notification, returning access errors to the caller.
     pub fn try_set_start_forward_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_START_FORWARD_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncMover::m_iszLoopForwardSound`.
+    /// Accesses engine field `CFuncMover::m_iszLoopForwardSound` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_loop_forward_sound` to handle errors.
     #[track_caller]
     pub fn loop_forward_sound(&self) -> String {
         crate::schema::expect_access(self.try_loop_forward_sound(), "CFuncMover::m_iszLoopForwardSound")
     }
 
+    /// Reads `loop_forward_sound`, returning an error for an invalid object or incompatible schema.
     pub fn try_loop_forward_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_LOOP_FORWARD_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `loop_forward_sound` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_loop_forward_sound` to handle errors.
     #[track_caller]
     pub fn set_loop_forward_sound(&self, value: &str) {
         crate::schema::expect_access(self.try_set_loop_forward_sound(value), "CFuncMover::m_iszLoopForwardSound");
     }
 
+    /// Writes `loop_forward_sound` with network notification, returning access errors to the caller.
     pub fn try_set_loop_forward_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_LOOP_FORWARD_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncMover::m_iszStopForwardSound`.
+    /// Accesses engine field `CFuncMover::m_iszStopForwardSound` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_stop_forward_sound` to handle errors.
     #[track_caller]
     pub fn stop_forward_sound(&self) -> String {
         crate::schema::expect_access(self.try_stop_forward_sound(), "CFuncMover::m_iszStopForwardSound")
     }
 
+    /// Reads `stop_forward_sound`, returning an error for an invalid object or incompatible schema.
     pub fn try_stop_forward_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_STOP_FORWARD_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `stop_forward_sound` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_stop_forward_sound` to handle errors.
     #[track_caller]
     pub fn set_stop_forward_sound(&self, value: &str) {
         crate::schema::expect_access(self.try_set_stop_forward_sound(value), "CFuncMover::m_iszStopForwardSound");
     }
 
+    /// Writes `stop_forward_sound` with network notification, returning access errors to the caller.
     pub fn try_set_stop_forward_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_STOP_FORWARD_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncMover::m_iszStartReverseSound`.
+    /// Accesses engine field `CFuncMover::m_iszStartReverseSound` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_reverse_sound` to handle errors.
     #[track_caller]
     pub fn start_reverse_sound(&self) -> String {
         crate::schema::expect_access(self.try_start_reverse_sound(), "CFuncMover::m_iszStartReverseSound")
     }
 
+    /// Reads `start_reverse_sound`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_reverse_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_START_REVERSE_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `start_reverse_sound` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_reverse_sound` to handle errors.
     #[track_caller]
     pub fn set_start_reverse_sound(&self, value: &str) {
         crate::schema::expect_access(self.try_set_start_reverse_sound(value), "CFuncMover::m_iszStartReverseSound");
     }
 
+    /// Writes `start_reverse_sound` with network notification, returning access errors to the caller.
     pub fn try_set_start_reverse_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_START_REVERSE_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncMover::m_iszLoopReverseSound`.
+    /// Accesses engine field `CFuncMover::m_iszLoopReverseSound` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_loop_reverse_sound` to handle errors.
     #[track_caller]
     pub fn loop_reverse_sound(&self) -> String {
         crate::schema::expect_access(self.try_loop_reverse_sound(), "CFuncMover::m_iszLoopReverseSound")
     }
 
+    /// Reads `loop_reverse_sound`, returning an error for an invalid object or incompatible schema.
     pub fn try_loop_reverse_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_LOOP_REVERSE_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `loop_reverse_sound` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_loop_reverse_sound` to handle errors.
     #[track_caller]
     pub fn set_loop_reverse_sound(&self, value: &str) {
         crate::schema::expect_access(self.try_set_loop_reverse_sound(value), "CFuncMover::m_iszLoopReverseSound");
     }
 
+    /// Writes `loop_reverse_sound` with network notification, returning access errors to the caller.
     pub fn try_set_loop_reverse_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_LOOP_REVERSE_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncMover::m_iszStopReverseSound`.
+    /// Accesses engine field `CFuncMover::m_iszStopReverseSound` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_stop_reverse_sound` to handle errors.
     #[track_caller]
     pub fn stop_reverse_sound(&self) -> String {
         crate::schema::expect_access(self.try_stop_reverse_sound(), "CFuncMover::m_iszStopReverseSound")
     }
 
+    /// Reads `stop_reverse_sound`, returning an error for an invalid object or incompatible schema.
     pub fn try_stop_reverse_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_STOP_REVERSE_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `stop_reverse_sound` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_stop_reverse_sound` to handle errors.
     #[track_caller]
     pub fn set_stop_reverse_sound(&self, value: &str) {
         crate::schema::expect_access(self.try_set_stop_reverse_sound(value), "CFuncMover::m_iszStopReverseSound");
     }
 
+    /// Writes `stop_reverse_sound` with network notification, returning access errors to the caller.
     pub fn try_set_stop_reverse_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_STOP_REVERSE_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncMover::m_iszArriveAtDestinationSound`.
+    /// Accesses engine field `CFuncMover::m_iszArriveAtDestinationSound` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_arrive_at_destination_sound` to handle errors.
     #[track_caller]
     pub fn arrive_at_destination_sound(&self) -> String {
         crate::schema::expect_access(self.try_arrive_at_destination_sound(), "CFuncMover::m_iszArriveAtDestinationSound")
     }
 
+    /// Reads `arrive_at_destination_sound`, returning an error for an invalid object or incompatible schema.
     pub fn try_arrive_at_destination_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_ARRIVE_AT_DESTINATION_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `arrive_at_destination_sound` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_arrive_at_destination_sound` to handle errors.
     #[track_caller]
     pub fn set_arrive_at_destination_sound(&self, value: &str) {
         crate::schema::expect_access(self.try_set_arrive_at_destination_sound(value), "CFuncMover::m_iszArriveAtDestinationSound");
     }
 
+    /// Writes `arrive_at_destination_sound` with network notification, returning access errors to the caller.
     pub fn try_set_arrive_at_destination_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_ARRIVE_AT_DESTINATION_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncMover::m_OnMovementEnd`.
+    /// Accesses engine field `CFuncMover::m_OnMovementEnd` (`CEntityIOOutput`).
     pub fn on_movement_end(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_MOVEMENT_END;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncMover::m_bStartAtClosestPoint`.
+    /// Accesses engine field `CFuncMover::m_bStartAtClosestPoint` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_at_closest_point` to handle errors.
     #[track_caller]
     pub fn start_at_closest_point(&self) -> bool {
         crate::schema::expect_access(self.try_start_at_closest_point(), "CFuncMover::m_bStartAtClosestPoint")
     }
 
+    /// Reads `start_at_closest_point`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_at_closest_point(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_AT_CLOSEST_POINT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `start_at_closest_point` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_at_closest_point` to handle errors.
     #[track_caller]
     pub fn set_start_at_closest_point(&self, value: bool) {
         crate::schema::expect_access(self.try_set_start_at_closest_point(value), "CFuncMover::m_bStartAtClosestPoint");
     }
 
+    /// Writes `start_at_closest_point` with network notification, returning access errors to the caller.
     pub fn try_set_start_at_closest_point(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_AT_CLOSEST_POINT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_bStartAtEnd`.
+    /// Accesses engine field `CFuncMover::m_bStartAtEnd` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_at_end` to handle errors.
     #[track_caller]
     pub fn start_at_end(&self) -> bool {
         crate::schema::expect_access(self.try_start_at_end(), "CFuncMover::m_bStartAtEnd")
     }
 
+    /// Reads `start_at_end`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_at_end(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_AT_END;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `start_at_end` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_at_end` to handle errors.
     #[track_caller]
     pub fn set_start_at_end(&self, value: bool) {
         crate::schema::expect_access(self.try_set_start_at_end(value), "CFuncMover::m_bStartAtEnd");
     }
 
+    /// Writes `start_at_end` with network notification, returning access errors to the caller.
     pub fn try_set_start_at_end(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_AT_END;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_bStartFollowingClosestMover`.
+    /// Accesses engine field `CFuncMover::m_bStartFollowingClosestMover` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_following_closest_mover` to handle errors.
     #[track_caller]
     pub fn start_following_closest_mover(&self) -> bool {
         crate::schema::expect_access(self.try_start_following_closest_mover(), "CFuncMover::m_bStartFollowingClosestMover")
     }
 
+    /// Reads `start_following_closest_mover`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_following_closest_mover(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_FOLLOWING_CLOSEST_MOVER;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `start_following_closest_mover` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_following_closest_mover` to handle errors.
     #[track_caller]
     pub fn set_start_following_closest_mover(&self, value: bool) {
         crate::schema::expect_access(self.try_set_start_following_closest_mover(value), "CFuncMover::m_bStartFollowingClosestMover");
     }
 
+    /// Writes `start_following_closest_mover` with network notification, returning access errors to the caller.
     pub fn try_set_start_following_closest_mover(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_FOLLOWING_CLOSEST_MOVER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flStartFollowingClosestMoverWhenWithinDistance`.
+    /// Accesses engine field `CFuncMover::m_flStartFollowingClosestMoverWhenWithinDistance` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_following_closest_mover_when_within_distance` to handle errors.
     #[track_caller]
     pub fn start_following_closest_mover_when_within_distance(&self) -> f32 {
         crate::schema::expect_access(self.try_start_following_closest_mover_when_within_distance(), "CFuncMover::m_flStartFollowingClosestMoverWhenWithinDistance")
     }
 
+    /// Reads `start_following_closest_mover_when_within_distance`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_following_closest_mover_when_within_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_FOLLOWING_CLOSEST_MOVER_WHEN_WITHIN_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `start_following_closest_mover_when_within_distance` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_following_closest_mover_when_within_distance` to handle errors.
     #[track_caller]
     pub fn set_start_following_closest_mover_when_within_distance(&self, value: f32) {
         crate::schema::expect_access(self.try_set_start_following_closest_mover_when_within_distance(value), "CFuncMover::m_flStartFollowingClosestMoverWhenWithinDistance");
     }
 
+    /// Writes `start_following_closest_mover_when_within_distance` with network notification, returning access errors to the caller.
     pub fn try_set_start_following_closest_mover_when_within_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_FOLLOWING_CLOSEST_MOVER_WHEN_WITHIN_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flStartFollowingClosestMoverWhenOutsideDistance`.
+    /// Accesses engine field `CFuncMover::m_flStartFollowingClosestMoverWhenOutsideDistance` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_following_closest_mover_when_outside_distance` to handle errors.
     #[track_caller]
     pub fn start_following_closest_mover_when_outside_distance(&self) -> f32 {
         crate::schema::expect_access(self.try_start_following_closest_mover_when_outside_distance(), "CFuncMover::m_flStartFollowingClosestMoverWhenOutsideDistance")
     }
 
+    /// Reads `start_following_closest_mover_when_outside_distance`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_following_closest_mover_when_outside_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_FOLLOWING_CLOSEST_MOVER_WHEN_OUTSIDE_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `start_following_closest_mover_when_outside_distance` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_following_closest_mover_when_outside_distance` to handle errors.
     #[track_caller]
     pub fn set_start_following_closest_mover_when_outside_distance(&self, value: f32) {
         crate::schema::expect_access(self.try_set_start_following_closest_mover_when_outside_distance(value), "CFuncMover::m_flStartFollowingClosestMoverWhenOutsideDistance");
     }
 
+    /// Writes `start_following_closest_mover_when_outside_distance` with network notification, returning access errors to the caller.
     pub fn try_set_start_following_closest_mover_when_outside_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_FOLLOWING_CLOSEST_MOVER_WHEN_OUTSIDE_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_eOrientationUpdate`.
+    /// Accesses engine field `CFuncMover::m_eOrientationUpdate` (`CFuncMover::OrientationUpdate_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_orientation_update` to handle errors.
     #[track_caller]
     pub fn orientation_update(&self) -> crate::schema::enums::CFuncMoverOrientationUpdate_t {
         crate::schema::expect_access(self.try_orientation_update(), "CFuncMover::m_eOrientationUpdate")
     }
 
+    /// Reads `orientation_update`, returning an error for an invalid object or incompatible schema.
     pub fn try_orientation_update(&self) -> Result<crate::schema::enums::CFuncMoverOrientationUpdate_t, crate::ApiError> {
         let field = &fields::E_ORIENTATION_UPDATE;
         <crate::schema::enums::CFuncMoverOrientationUpdate_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `orientation_update` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_orientation_update` to handle errors.
     #[track_caller]
     pub fn set_orientation_update(&self, value: crate::schema::enums::CFuncMoverOrientationUpdate_t) {
         crate::schema::expect_access(self.try_set_orientation_update(value), "CFuncMover::m_eOrientationUpdate");
     }
 
+    /// Writes `orientation_update` with network notification, returning access errors to the caller.
     pub fn try_set_orientation_update(&self, value: crate::schema::enums::CFuncMoverOrientationUpdate_t) -> Result<(), crate::ApiError> {
         let field = &fields::E_ORIENTATION_UPDATE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncMover::m_flTimeStartOrientationChange`.
+    /// Accesses engine field `CFuncMover::m_flTimeStartOrientationChange` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_time_start_orientation_change` to handle errors.
     #[track_caller]
     pub fn time_start_orientation_change(&self) -> f32 {
         crate::schema::expect_access(self.try_time_start_orientation_change(), "CFuncMover::m_flTimeStartOrientationChange")
     }
 
+    /// Reads `time_start_orientation_change`, returning an error for an invalid object or incompatible schema.
     pub fn try_time_start_orientation_change(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TIME_START_ORIENTATION_CHANGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `time_start_orientation_change` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_time_start_orientation_change` to handle errors.
     #[track_caller]
     pub fn set_time_start_orientation_change(&self, value: f32) {
         crate::schema::expect_access(self.try_set_time_start_orientation_change(value), "CFuncMover::m_flTimeStartOrientationChange");
     }
 
+    /// Writes `time_start_orientation_change` with network notification, returning access errors to the caller.
     pub fn try_set_time_start_orientation_change(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TIME_START_ORIENTATION_CHANGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flTimeToBlendToNewOrientation`.
+    /// Accesses engine field `CFuncMover::m_flTimeToBlendToNewOrientation` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_time_to_blend_to_new_orientation` to handle errors.
     #[track_caller]
     pub fn time_to_blend_to_new_orientation(&self) -> f32 {
         crate::schema::expect_access(self.try_time_to_blend_to_new_orientation(), "CFuncMover::m_flTimeToBlendToNewOrientation")
     }
 
+    /// Reads `time_to_blend_to_new_orientation`, returning an error for an invalid object or incompatible schema.
     pub fn try_time_to_blend_to_new_orientation(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TIME_TO_BLEND_TO_NEW_ORIENTATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `time_to_blend_to_new_orientation` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_time_to_blend_to_new_orientation` to handle errors.
     #[track_caller]
     pub fn set_time_to_blend_to_new_orientation(&self, value: f32) {
         crate::schema::expect_access(self.try_set_time_to_blend_to_new_orientation(value), "CFuncMover::m_flTimeToBlendToNewOrientation");
     }
 
+    /// Writes `time_to_blend_to_new_orientation` with network notification, returning access errors to the caller.
     pub fn try_set_time_to_blend_to_new_orientation(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TIME_TO_BLEND_TO_NEW_ORIENTATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flDurationBlendToNewOrientationRan`.
+    /// Accesses engine field `CFuncMover::m_flDurationBlendToNewOrientationRan` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_duration_blend_to_new_orientation_ran` to handle errors.
     #[track_caller]
     pub fn duration_blend_to_new_orientation_ran(&self) -> f32 {
         crate::schema::expect_access(self.try_duration_blend_to_new_orientation_ran(), "CFuncMover::m_flDurationBlendToNewOrientationRan")
     }
 
+    /// Reads `duration_blend_to_new_orientation_ran`, returning an error for an invalid object or incompatible schema.
     pub fn try_duration_blend_to_new_orientation_ran(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DURATION_BLEND_TO_NEW_ORIENTATION_RAN;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `duration_blend_to_new_orientation_ran` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_duration_blend_to_new_orientation_ran` to handle errors.
     #[track_caller]
     pub fn set_duration_blend_to_new_orientation_ran(&self, value: f32) {
         crate::schema::expect_access(self.try_set_duration_blend_to_new_orientation_ran(value), "CFuncMover::m_flDurationBlendToNewOrientationRan");
     }
 
+    /// Writes `duration_blend_to_new_orientation_ran` with network notification, returning access errors to the caller.
     pub fn try_set_duration_blend_to_new_orientation_ran(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DURATION_BLEND_TO_NEW_ORIENTATION_RAN;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_bCreateMovableNavMesh`.
+    /// Accesses engine field `CFuncMover::m_bCreateMovableNavMesh` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_create_movable_nav_mesh` to handle errors.
     #[track_caller]
     pub fn create_movable_nav_mesh(&self) -> bool {
         crate::schema::expect_access(self.try_create_movable_nav_mesh(), "CFuncMover::m_bCreateMovableNavMesh")
     }
 
+    /// Reads `create_movable_nav_mesh`, returning an error for an invalid object or incompatible schema.
     pub fn try_create_movable_nav_mesh(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CREATE_MOVABLE_NAV_MESH;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `create_movable_nav_mesh` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_create_movable_nav_mesh` to handle errors.
     #[track_caller]
     pub fn set_create_movable_nav_mesh(&self, value: bool) {
         crate::schema::expect_access(self.try_set_create_movable_nav_mesh(value), "CFuncMover::m_bCreateMovableNavMesh");
     }
 
+    /// Writes `create_movable_nav_mesh` with network notification, returning access errors to the caller.
     pub fn try_set_create_movable_nav_mesh(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CREATE_MOVABLE_NAV_MESH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_bCreateMovableSurfaceGraph`.
+    /// Accesses engine field `CFuncMover::m_bCreateMovableSurfaceGraph` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_create_movable_surface_graph` to handle errors.
     #[track_caller]
     pub fn create_movable_surface_graph(&self) -> bool {
         crate::schema::expect_access(self.try_create_movable_surface_graph(), "CFuncMover::m_bCreateMovableSurfaceGraph")
     }
 
+    /// Reads `create_movable_surface_graph`, returning an error for an invalid object or incompatible schema.
     pub fn try_create_movable_surface_graph(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CREATE_MOVABLE_SURFACE_GRAPH;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `create_movable_surface_graph` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_create_movable_surface_graph` to handle errors.
     #[track_caller]
     pub fn set_create_movable_surface_graph(&self, value: bool) {
         crate::schema::expect_access(self.try_set_create_movable_surface_graph(value), "CFuncMover::m_bCreateMovableSurfaceGraph");
     }
 
+    /// Writes `create_movable_surface_graph` with network notification, returning access errors to the caller.
     pub fn try_set_create_movable_surface_graph(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CREATE_MOVABLE_SURFACE_GRAPH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_bAllowMovableNavMeshDockingOnEntireEntity`.
+    /// Accesses engine field `CFuncMover::m_bAllowMovableNavMeshDockingOnEntireEntity` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_allow_movable_nav_mesh_docking_on_entire_entity` to handle errors.
     #[track_caller]
     pub fn allow_movable_nav_mesh_docking_on_entire_entity(&self) -> bool {
         crate::schema::expect_access(self.try_allow_movable_nav_mesh_docking_on_entire_entity(), "CFuncMover::m_bAllowMovableNavMeshDockingOnEntireEntity")
     }
 
+    /// Reads `allow_movable_nav_mesh_docking_on_entire_entity`, returning an error for an invalid object or incompatible schema.
     pub fn try_allow_movable_nav_mesh_docking_on_entire_entity(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ALLOW_MOVABLE_NAV_MESH_DOCKING_ON_ENTIRE_ENTITY;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `allow_movable_nav_mesh_docking_on_entire_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_allow_movable_nav_mesh_docking_on_entire_entity` to handle errors.
     #[track_caller]
     pub fn set_allow_movable_nav_mesh_docking_on_entire_entity(&self, value: bool) {
         crate::schema::expect_access(self.try_set_allow_movable_nav_mesh_docking_on_entire_entity(value), "CFuncMover::m_bAllowMovableNavMeshDockingOnEntireEntity");
     }
 
+    /// Writes `allow_movable_nav_mesh_docking_on_entire_entity` with network notification, returning access errors to the caller.
     pub fn try_set_allow_movable_nav_mesh_docking_on_entire_entity(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ALLOW_MOVABLE_NAV_MESH_DOCKING_ON_ENTIRE_ENTITY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_iszOrientationMatchEntityName`.
+    /// Accesses engine field `CFuncMover::m_iszOrientationMatchEntityName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_orientation_match_entity_name` to handle errors.
     #[track_caller]
     pub fn orientation_match_entity_name(&self) -> String {
         crate::schema::expect_access(self.try_orientation_match_entity_name(), "CFuncMover::m_iszOrientationMatchEntityName")
     }
 
+    /// Reads `orientation_match_entity_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_orientation_match_entity_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_ORIENTATION_MATCH_ENTITY_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `orientation_match_entity_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_orientation_match_entity_name` to handle errors.
     #[track_caller]
     pub fn set_orientation_match_entity_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_orientation_match_entity_name(value), "CFuncMover::m_iszOrientationMatchEntityName");
     }
 
+    /// Writes `orientation_match_entity_name` with network notification, returning access errors to the caller.
     pub fn try_set_orientation_match_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_ORIENTATION_MATCH_ENTITY_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncMover::m_hOrientationMatchEntity`.
+    /// Accesses engine field `CFuncMover::m_hOrientationMatchEntity` (`CHandle< CBaseEntity >`).
     pub fn orientation_match_entity(&self) -> super::CBaseEntity {
         let field = &fields::H_ORIENTATION_MATCH_ENTITY;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `orientation_match_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_orientation_match_entity` to handle errors.
     #[track_caller]
     pub fn set_orientation_match_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_orientation_match_entity(value), "CFuncMover::m_hOrientationMatchEntity");
     }
 
+    /// Writes `orientation_match_entity` with network notification, returning access errors to the caller.
     pub fn try_set_orientation_match_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ORIENTATION_MATCH_ENTITY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_vLerpToNewPosStartWS`.
+    /// Accesses engine field `CFuncMover::m_vLerpToNewPosStartWS` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_lerp_to_new_pos_start_ws` to handle errors.
     #[track_caller]
     pub fn lerp_to_new_pos_start_ws(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_lerp_to_new_pos_start_ws(), "CFuncMover::m_vLerpToNewPosStartWS")
     }
 
+    /// Reads `lerp_to_new_pos_start_ws`, returning an error for an invalid object or incompatible schema.
     pub fn try_lerp_to_new_pos_start_ws(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_LERP_TO_NEW_POS_START_WS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `lerp_to_new_pos_start_ws` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_lerp_to_new_pos_start_ws` to handle errors.
     #[track_caller]
     pub fn set_lerp_to_new_pos_start_ws(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_lerp_to_new_pos_start_ws(value), "CFuncMover::m_vLerpToNewPosStartWS");
     }
 
+    /// Writes `lerp_to_new_pos_start_ws` with network notification, returning access errors to the caller.
     pub fn try_set_lerp_to_new_pos_start_ws(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_LERP_TO_NEW_POS_START_WS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncMover::m_flLerpToPositionTargetT`.
+    /// Accesses engine field `CFuncMover::m_flLerpToPositionTargetT` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_lerp_to_position_target_t` to handle errors.
     #[track_caller]
     pub fn lerp_to_position_target_t(&self) -> f32 {
         crate::schema::expect_access(self.try_lerp_to_position_target_t(), "CFuncMover::m_flLerpToPositionTargetT")
     }
 
+    /// Reads `lerp_to_position_target_t`, returning an error for an invalid object or incompatible schema.
     pub fn try_lerp_to_position_target_t(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LERP_TO_POSITION_TARGET_T;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `lerp_to_position_target_t` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_lerp_to_position_target_t` to handle errors.
     #[track_caller]
     pub fn set_lerp_to_position_target_t(&self, value: f32) {
         crate::schema::expect_access(self.try_set_lerp_to_position_target_t(value), "CFuncMover::m_flLerpToPositionTargetT");
     }
 
+    /// Writes `lerp_to_position_target_t` with network notification, returning access errors to the caller.
     pub fn try_set_lerp_to_position_target_t(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LERP_TO_POSITION_TARGET_T;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flLerpToPositionT`.
+    /// Accesses engine field `CFuncMover::m_flLerpToPositionT` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_lerp_to_position_t` to handle errors.
     #[track_caller]
     pub fn lerp_to_position_t(&self) -> f32 {
         crate::schema::expect_access(self.try_lerp_to_position_t(), "CFuncMover::m_flLerpToPositionT")
     }
 
+    /// Reads `lerp_to_position_t`, returning an error for an invalid object or incompatible schema.
     pub fn try_lerp_to_position_t(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LERP_TO_POSITION_T;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `lerp_to_position_t` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_lerp_to_position_t` to handle errors.
     #[track_caller]
     pub fn set_lerp_to_position_t(&self, value: f32) {
         crate::schema::expect_access(self.try_set_lerp_to_position_t(value), "CFuncMover::m_flLerpToPositionT");
     }
 
+    /// Writes `lerp_to_position_t` with network notification, returning access errors to the caller.
     pub fn try_set_lerp_to_position_t(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LERP_TO_POSITION_T;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flLerpToPositionDeltaT`.
+    /// Accesses engine field `CFuncMover::m_flLerpToPositionDeltaT` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_lerp_to_position_delta_t` to handle errors.
     #[track_caller]
     pub fn lerp_to_position_delta_t(&self) -> f32 {
         crate::schema::expect_access(self.try_lerp_to_position_delta_t(), "CFuncMover::m_flLerpToPositionDeltaT")
     }
 
+    /// Reads `lerp_to_position_delta_t`, returning an error for an invalid object or incompatible schema.
     pub fn try_lerp_to_position_delta_t(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LERP_TO_POSITION_DELTA_T;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `lerp_to_position_delta_t` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_lerp_to_position_delta_t` to handle errors.
     #[track_caller]
     pub fn set_lerp_to_position_delta_t(&self, value: f32) {
         crate::schema::expect_access(self.try_set_lerp_to_position_delta_t(value), "CFuncMover::m_flLerpToPositionDeltaT");
     }
 
+    /// Writes `lerp_to_position_delta_t` with network notification, returning access errors to the caller.
     pub fn try_set_lerp_to_position_delta_t(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LERP_TO_POSITION_DELTA_T;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_hTransitionSourcePath`.
+    /// Accesses engine field `CFuncMover::m_hTransitionSourcePath` (`CHandle< CPathMover >`).
     pub fn transition_source_path(&self) -> super::CPathMover {
         let field = &fields::H_TRANSITION_SOURCE_PATH;
         super::CPathMover::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `transition_source_path` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_transition_source_path` to handle errors.
     #[track_caller]
     pub fn set_transition_source_path(&self, value: i32) {
         crate::schema::expect_access(self.try_set_transition_source_path(value), "CFuncMover::m_hTransitionSourcePath");
     }
 
+    /// Writes `transition_source_path` with network notification, returning access errors to the caller.
     pub fn try_set_transition_source_path(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_TRANSITION_SOURCE_PATH;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flTransitionSourceT`.
+    /// Accesses engine field `CFuncMover::m_flTransitionSourceT` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_transition_source_t` to handle errors.
     #[track_caller]
     pub fn transition_source_t(&self) -> f32 {
         crate::schema::expect_access(self.try_transition_source_t(), "CFuncMover::m_flTransitionSourceT")
     }
 
+    /// Reads `transition_source_t`, returning an error for an invalid object or incompatible schema.
     pub fn try_transition_source_t(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TRANSITION_SOURCE_T;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `transition_source_t` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_transition_source_t` to handle errors.
     #[track_caller]
     pub fn set_transition_source_t(&self, value: f32) {
         crate::schema::expect_access(self.try_set_transition_source_t(value), "CFuncMover::m_flTransitionSourceT");
     }
 
+    /// Writes `transition_source_t` with network notification, returning access errors to the caller.
     pub fn try_set_transition_source_t(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TRANSITION_SOURCE_T;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flTransitionSourcePathLocation`.
+    /// Accesses engine field `CFuncMover::m_flTransitionSourcePathLocation` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_transition_source_path_location` to handle errors.
     #[track_caller]
     pub fn transition_source_path_location(&self) -> f32 {
         crate::schema::expect_access(self.try_transition_source_path_location(), "CFuncMover::m_flTransitionSourcePathLocation")
     }
 
+    /// Reads `transition_source_path_location`, returning an error for an invalid object or incompatible schema.
     pub fn try_transition_source_path_location(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TRANSITION_SOURCE_PATH_LOCATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `transition_source_path_location` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_transition_source_path_location` to handle errors.
     #[track_caller]
     pub fn set_transition_source_path_location(&self, value: f32) {
         crate::schema::expect_access(self.try_set_transition_source_path_location(value), "CFuncMover::m_flTransitionSourcePathLocation");
     }
 
+    /// Writes `transition_source_path_location` with network notification, returning access errors to the caller.
     pub fn try_set_transition_source_path_location(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TRANSITION_SOURCE_PATH_LOCATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_iszTransitionSourcePathNodeStart`.
+    /// Accesses engine field `CFuncMover::m_iszTransitionSourcePathNodeStart` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_transition_source_path_node_start` to handle errors.
     #[track_caller]
     pub fn transition_source_path_node_start(&self) -> String {
         crate::schema::expect_access(self.try_transition_source_path_node_start(), "CFuncMover::m_iszTransitionSourcePathNodeStart")
     }
 
+    /// Reads `transition_source_path_node_start`, returning an error for an invalid object or incompatible schema.
     pub fn try_transition_source_path_node_start(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_TRANSITION_SOURCE_PATH_NODE_START;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `transition_source_path_node_start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_transition_source_path_node_start` to handle errors.
     #[track_caller]
     pub fn set_transition_source_path_node_start(&self, value: &str) {
         crate::schema::expect_access(self.try_set_transition_source_path_node_start(value), "CFuncMover::m_iszTransitionSourcePathNodeStart");
     }
 
+    /// Writes `transition_source_path_node_start` with network notification, returning access errors to the caller.
     pub fn try_set_transition_source_path_node_start(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_TRANSITION_SOURCE_PATH_NODE_START;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncMover::m_bStoppedDuringTransition`.
+    /// Accesses engine field `CFuncMover::m_bStoppedDuringTransition` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_stopped_during_transition` to handle errors.
     #[track_caller]
     pub fn stopped_during_transition(&self) -> bool {
         crate::schema::expect_access(self.try_stopped_during_transition(), "CFuncMover::m_bStoppedDuringTransition")
     }
 
+    /// Reads `stopped_during_transition`, returning an error for an invalid object or incompatible schema.
     pub fn try_stopped_during_transition(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_STOPPED_DURING_TRANSITION;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `stopped_during_transition` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_stopped_during_transition` to handle errors.
     #[track_caller]
     pub fn set_stopped_during_transition(&self, value: bool) {
         crate::schema::expect_access(self.try_set_stopped_during_transition(value), "CFuncMover::m_bStoppedDuringTransition");
     }
 
+    /// Writes `stopped_during_transition` with network notification, returning access errors to the caller.
     pub fn try_set_stopped_during_transition(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_STOPPED_DURING_TRANSITION;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_OnLerpToPositionComplete`.
+    /// Accesses engine field `CFuncMover::m_OnLerpToPositionComplete` (`CEntityIOOutput`).
     pub fn on_lerp_to_position_complete(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_LERP_TO_POSITION_COMPLETE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncMover::m_bIsPaused`.
+    /// Accesses engine field `CFuncMover::m_bIsPaused` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_paused` to handle errors.
     #[track_caller]
     pub fn is_paused(&self) -> bool {
         crate::schema::expect_access(self.try_is_paused(), "CFuncMover::m_bIsPaused")
     }
 
+    /// Reads `is_paused`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_paused(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_PAUSED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_paused` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_paused` to handle errors.
     #[track_caller]
     pub fn set_is_paused(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_paused(value), "CFuncMover::m_bIsPaused");
     }
 
+    /// Writes `is_paused` with network notification, returning access errors to the caller.
     pub fn try_set_is_paused(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_PAUSED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_eTransitionedToPathNodeAction`.
+    /// Accesses engine field `CFuncMover::m_eTransitionedToPathNodeAction` (`CFuncMover::TransitionToPathNodeAction_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_transitioned_to_path_node_action` to handle errors.
     #[track_caller]
     pub fn transitioned_to_path_node_action(&self) -> crate::schema::enums::CFuncMoverTransitionToPathNodeAction_t {
         crate::schema::expect_access(self.try_transitioned_to_path_node_action(), "CFuncMover::m_eTransitionedToPathNodeAction")
     }
 
+    /// Reads `transitioned_to_path_node_action`, returning an error for an invalid object or incompatible schema.
     pub fn try_transitioned_to_path_node_action(&self) -> Result<crate::schema::enums::CFuncMoverTransitionToPathNodeAction_t, crate::ApiError> {
         let field = &fields::E_TRANSITIONED_TO_PATH_NODE_ACTION;
         <crate::schema::enums::CFuncMoverTransitionToPathNodeAction_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `transitioned_to_path_node_action` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_transitioned_to_path_node_action` to handle errors.
     #[track_caller]
     pub fn set_transitioned_to_path_node_action(&self, value: crate::schema::enums::CFuncMoverTransitionToPathNodeAction_t) {
         crate::schema::expect_access(self.try_set_transitioned_to_path_node_action(value), "CFuncMover::m_eTransitionedToPathNodeAction");
     }
 
+    /// Writes `transitioned_to_path_node_action` with network notification, returning access errors to the caller.
     pub fn try_set_transitioned_to_path_node_action(&self, value: crate::schema::enums::CFuncMoverTransitionToPathNodeAction_t) -> Result<(), crate::ApiError> {
         let field = &fields::E_TRANSITIONED_TO_PATH_NODE_ACTION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncMover::m_qTransitionSourceOrientation`.
+    /// Accesses engine field `CFuncMover::m_qTransitionSourceOrientation` (`Quaternion`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_q_transition_source_orientation` to handle errors.
     #[track_caller]
     pub fn q_transition_source_orientation(&self) -> crate::schema::Quaternion {
         crate::schema::expect_access(self.try_q_transition_source_orientation(), "CFuncMover::m_qTransitionSourceOrientation")
     }
 
+    /// Reads `q_transition_source_orientation`, returning an error for an invalid object or incompatible schema.
     pub fn try_q_transition_source_orientation(&self) -> Result<crate::schema::Quaternion, crate::ApiError> {
         let field = &fields::Q_TRANSITION_SOURCE_ORIENTATION;
         <crate::schema::Quaternion as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `q_transition_source_orientation` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_q_transition_source_orientation` to handle errors.
     #[track_caller]
     pub fn set_q_transition_source_orientation(&self, value: crate::schema::Quaternion) {
         crate::schema::expect_access(self.try_set_q_transition_source_orientation(value), "CFuncMover::m_qTransitionSourceOrientation");
     }
 
+    /// Writes `q_transition_source_orientation` with network notification, returning access errors to the caller.
     pub fn try_set_q_transition_source_orientation(&self, value: crate::schema::Quaternion) -> Result<(), crate::ApiError> {
         let field = &fields::Q_TRANSITION_SOURCE_ORIENTATION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncMover::m_nDelayedTeleportToNode`.
+    /// Accesses engine field `CFuncMover::m_nDelayedTeleportToNode` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_delayed_teleport_to_node` to handle errors.
     #[track_caller]
     pub fn delayed_teleport_to_node(&self) -> i32 {
         crate::schema::expect_access(self.try_delayed_teleport_to_node(), "CFuncMover::m_nDelayedTeleportToNode")
     }
 
+    /// Reads `delayed_teleport_to_node`, returning an error for an invalid object or incompatible schema.
     pub fn try_delayed_teleport_to_node(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_DELAYED_TELEPORT_TO_NODE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `delayed_teleport_to_node` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_delayed_teleport_to_node` to handle errors.
     #[track_caller]
     pub fn set_delayed_teleport_to_node(&self, value: i32) {
         crate::schema::expect_access(self.try_set_delayed_teleport_to_node(value), "CFuncMover::m_nDelayedTeleportToNode");
     }
 
+    /// Writes `delayed_teleport_to_node` with network notification, returning access errors to the caller.
     pub fn try_set_delayed_teleport_to_node(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_DELAYED_TELEPORT_TO_NODE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_bIsImGuiLogging`.
+    /// Accesses engine field `CFuncMover::m_bIsImGuiLogging` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_im_gui_logging` to handle errors.
     #[track_caller]
     pub fn is_im_gui_logging(&self) -> bool {
         crate::schema::expect_access(self.try_is_im_gui_logging(), "CFuncMover::m_bIsImGuiLogging")
     }
 
+    /// Reads `is_im_gui_logging`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_im_gui_logging(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_IM_GUI_LOGGING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_im_gui_logging` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_im_gui_logging` to handle errors.
     #[track_caller]
     pub fn set_is_im_gui_logging(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_im_gui_logging(value), "CFuncMover::m_bIsImGuiLogging");
     }
 
+    /// Writes `is_im_gui_logging` with network notification, returning access errors to the caller.
     pub fn try_set_is_im_gui_logging(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_IM_GUI_LOGGING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_bIsImGuiEntTextLogging`.
+    /// Accesses engine field `CFuncMover::m_bIsImGuiEntTextLogging` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_im_gui_ent_text_logging` to handle errors.
     #[track_caller]
     pub fn is_im_gui_ent_text_logging(&self) -> bool {
         crate::schema::expect_access(self.try_is_im_gui_ent_text_logging(), "CFuncMover::m_bIsImGuiEntTextLogging")
     }
 
+    /// Reads `is_im_gui_ent_text_logging`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_im_gui_ent_text_logging(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_IM_GUI_ENT_TEXT_LOGGING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_im_gui_ent_text_logging` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_im_gui_ent_text_logging` to handle errors.
     #[track_caller]
     pub fn set_is_im_gui_ent_text_logging(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_im_gui_ent_text_logging(value), "CFuncMover::m_bIsImGuiEntTextLogging");
     }
 
+    /// Writes `is_im_gui_ent_text_logging` with network notification, returning access errors to the caller.
     pub fn try_set_is_im_gui_ent_text_logging(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_IM_GUI_ENT_TEXT_LOGGING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flSpeed`.
+    /// Accesses engine field `CFuncMover::m_flSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_speed` to handle errors.
     #[track_caller]
     pub fn speed(&self) -> f32 {
         crate::schema::expect_access(self.try_speed(), "CFuncMover::m_flSpeed")
     }
 
+    /// Reads `speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_speed` to handle errors.
     #[track_caller]
     pub fn set_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_speed(value), "CFuncMover::m_flSpeed");
     }
 
+    /// Writes `speed` with network notification, returning access errors to the caller.
     pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_hFollowEntity`.
+    /// Accesses engine field `CFuncMover::m_hFollowEntity` (`CHandle< CBaseEntity >`).
     pub fn follow_entity(&self) -> super::CBaseEntity {
         let field = &fields::H_FOLLOW_ENTITY;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `follow_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_follow_entity` to handle errors.
     #[track_caller]
     pub fn set_follow_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_follow_entity(value), "CFuncMover::m_hFollowEntity");
     }
 
+    /// Writes `follow_entity` with network notification, returning access errors to the caller.
     pub fn try_set_follow_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_FOLLOW_ENTITY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flFollowDistance`.
+    /// Accesses engine field `CFuncMover::m_flFollowDistance` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_follow_distance` to handle errors.
     #[track_caller]
     pub fn follow_distance(&self) -> f32 {
         crate::schema::expect_access(self.try_follow_distance(), "CFuncMover::m_flFollowDistance")
     }
 
+    /// Reads `follow_distance`, returning an error for an invalid object or incompatible schema.
     pub fn try_follow_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOLLOW_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `follow_distance` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_follow_distance` to handle errors.
     #[track_caller]
     pub fn set_follow_distance(&self, value: f32) {
         crate::schema::expect_access(self.try_set_follow_distance(value), "CFuncMover::m_flFollowDistance");
     }
 
+    /// Writes `follow_distance` with network notification, returning access errors to the caller.
     pub fn try_set_follow_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOLLOW_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flFollowMinimumSpeed`.
+    /// Accesses engine field `CFuncMover::m_flFollowMinimumSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_follow_minimum_speed` to handle errors.
     #[track_caller]
     pub fn follow_minimum_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_follow_minimum_speed(), "CFuncMover::m_flFollowMinimumSpeed")
     }
 
+    /// Reads `follow_minimum_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_follow_minimum_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOLLOW_MINIMUM_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `follow_minimum_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_follow_minimum_speed` to handle errors.
     #[track_caller]
     pub fn set_follow_minimum_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_follow_minimum_speed(value), "CFuncMover::m_flFollowMinimumSpeed");
     }
 
+    /// Writes `follow_minimum_speed` with network notification, returning access errors to the caller.
     pub fn try_set_follow_minimum_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOLLOW_MINIMUM_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flCurFollowEntityT`.
+    /// Accesses engine field `CFuncMover::m_flCurFollowEntityT` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cur_follow_entity_t` to handle errors.
     #[track_caller]
     pub fn cur_follow_entity_t(&self) -> f32 {
         crate::schema::expect_access(self.try_cur_follow_entity_t(), "CFuncMover::m_flCurFollowEntityT")
     }
 
+    /// Reads `cur_follow_entity_t`, returning an error for an invalid object or incompatible schema.
     pub fn try_cur_follow_entity_t(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CUR_FOLLOW_ENTITY_T;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `cur_follow_entity_t` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cur_follow_entity_t` to handle errors.
     #[track_caller]
     pub fn set_cur_follow_entity_t(&self, value: f32) {
         crate::schema::expect_access(self.try_set_cur_follow_entity_t(value), "CFuncMover::m_flCurFollowEntityT");
     }
 
+    /// Writes `cur_follow_entity_t` with network notification, returning access errors to the caller.
     pub fn try_set_cur_follow_entity_t(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CUR_FOLLOW_ENTITY_T;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flCurFollowSpeed`.
+    /// Accesses engine field `CFuncMover::m_flCurFollowSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cur_follow_speed` to handle errors.
     #[track_caller]
     pub fn cur_follow_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_cur_follow_speed(), "CFuncMover::m_flCurFollowSpeed")
     }
 
+    /// Reads `cur_follow_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_cur_follow_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CUR_FOLLOW_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `cur_follow_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cur_follow_speed` to handle errors.
     #[track_caller]
     pub fn set_cur_follow_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_cur_follow_speed(value), "CFuncMover::m_flCurFollowSpeed");
     }
 
+    /// Writes `cur_follow_speed` with network notification, returning access errors to the caller.
     pub fn try_set_cur_follow_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CUR_FOLLOW_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_strOrientationFaceEntityName`.
+    /// Accesses engine field `CFuncMover::m_strOrientationFaceEntityName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_orientation_face_entity_name` to handle errors.
     #[track_caller]
     pub fn orientation_face_entity_name(&self) -> String {
         crate::schema::expect_access(self.try_orientation_face_entity_name(), "CFuncMover::m_strOrientationFaceEntityName")
     }
 
+    /// Reads `orientation_face_entity_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_orientation_face_entity_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::STR_ORIENTATION_FACE_ENTITY_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `orientation_face_entity_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_orientation_face_entity_name` to handle errors.
     #[track_caller]
     pub fn set_orientation_face_entity_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_orientation_face_entity_name(value), "CFuncMover::m_strOrientationFaceEntityName");
     }
 
+    /// Writes `orientation_face_entity_name` with network notification, returning access errors to the caller.
     pub fn try_set_orientation_face_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::STR_ORIENTATION_FACE_ENTITY_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncMover::m_hOrientationFaceEntity`.
+    /// Accesses engine field `CFuncMover::m_hOrientationFaceEntity` (`CHandle< CBaseEntity >`).
     pub fn orientation_face_entity(&self) -> super::CBaseEntity {
         let field = &fields::H_ORIENTATION_FACE_ENTITY;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `orientation_face_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_orientation_face_entity` to handle errors.
     #[track_caller]
     pub fn set_orientation_face_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_orientation_face_entity(value), "CFuncMover::m_hOrientationFaceEntity");
     }
 
+    /// Writes `orientation_face_entity` with network notification, returning access errors to the caller.
     pub fn try_set_orientation_face_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ORIENTATION_FACE_ENTITY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_OnStart`.
+    /// Accesses engine field `CFuncMover::m_OnStart` (`CEntityIOOutput`).
     pub fn on_start(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_START;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncMover::m_OnStartForward`.
+    /// Accesses engine field `CFuncMover::m_OnStartForward` (`CEntityIOOutput`).
     pub fn on_start_forward(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_START_FORWARD;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncMover::m_OnStartReverse`.
+    /// Accesses engine field `CFuncMover::m_OnStartReverse` (`CEntityIOOutput`).
     pub fn on_start_reverse(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_START_REVERSE;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncMover::m_OnStop`.
+    /// Accesses engine field `CFuncMover::m_OnStop` (`CEntityIOOutput`).
     pub fn on_stop(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_STOP;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncMover::m_OnStopped`.
+    /// Accesses engine field `CFuncMover::m_OnStopped` (`CEntityIOOutput`).
     pub fn on_stopped(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_STOPPED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncMover::m_bNextNodeReturnsCurrent`.
+    /// Accesses engine field `CFuncMover::m_bNextNodeReturnsCurrent` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_next_node_returns_current` to handle errors.
     #[track_caller]
     pub fn next_node_returns_current(&self) -> bool {
         crate::schema::expect_access(self.try_next_node_returns_current(), "CFuncMover::m_bNextNodeReturnsCurrent")
     }
 
+    /// Reads `next_node_returns_current`, returning an error for an invalid object or incompatible schema.
     pub fn try_next_node_returns_current(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NEXT_NODE_RETURNS_CURRENT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `next_node_returns_current` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_next_node_returns_current` to handle errors.
     #[track_caller]
     pub fn set_next_node_returns_current(&self, value: bool) {
         crate::schema::expect_access(self.try_set_next_node_returns_current(value), "CFuncMover::m_bNextNodeReturnsCurrent");
     }
 
+    /// Writes `next_node_returns_current` with network notification, returning access errors to the caller.
     pub fn try_set_next_node_returns_current(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NEXT_NODE_RETURNS_CURRENT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_bStartedMoving`.
+    /// Accesses engine field `CFuncMover::m_bStartedMoving` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_started_moving` to handle errors.
     #[track_caller]
     pub fn started_moving(&self) -> bool {
         crate::schema::expect_access(self.try_started_moving(), "CFuncMover::m_bStartedMoving")
     }
 
+    /// Reads `started_moving`, returning an error for an invalid object or incompatible schema.
     pub fn try_started_moving(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_STARTED_MOVING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `started_moving` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_started_moving` to handle errors.
     #[track_caller]
     pub fn set_started_moving(&self, value: bool) {
         crate::schema::expect_access(self.try_set_started_moving(value), "CFuncMover::m_bStartedMoving");
     }
 
+    /// Writes `started_moving` with network notification, returning access errors to the caller.
     pub fn try_set_started_moving(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_STARTED_MOVING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_eFollowEntityDirection`.
+    /// Accesses engine field `CFuncMover::m_eFollowEntityDirection` (`CFuncMover::FollowEntityDirection_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_follow_entity_direction` to handle errors.
     #[track_caller]
     pub fn follow_entity_direction(&self) -> crate::schema::enums::CFuncMoverFollowEntityDirection_t {
         crate::schema::expect_access(self.try_follow_entity_direction(), "CFuncMover::m_eFollowEntityDirection")
     }
 
+    /// Reads `follow_entity_direction`, returning an error for an invalid object or incompatible schema.
     pub fn try_follow_entity_direction(&self) -> Result<crate::schema::enums::CFuncMoverFollowEntityDirection_t, crate::ApiError> {
         let field = &fields::E_FOLLOW_ENTITY_DIRECTION;
         <crate::schema::enums::CFuncMoverFollowEntityDirection_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `follow_entity_direction` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_follow_entity_direction` to handle errors.
     #[track_caller]
     pub fn set_follow_entity_direction(&self, value: crate::schema::enums::CFuncMoverFollowEntityDirection_t) {
         crate::schema::expect_access(self.try_set_follow_entity_direction(value), "CFuncMover::m_eFollowEntityDirection");
     }
 
+    /// Writes `follow_entity_direction` with network notification, returning access errors to the caller.
     pub fn try_set_follow_entity_direction(&self, value: crate::schema::enums::CFuncMoverFollowEntityDirection_t) -> Result<(), crate::ApiError> {
         let field = &fields::E_FOLLOW_ENTITY_DIRECTION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncMover::m_hFollowMover`.
+    /// Accesses engine field `CFuncMover::m_hFollowMover` (`CHandle< CFuncMover >`).
     pub fn follow_mover(&self) -> super::CFuncMover {
         let field = &fields::H_FOLLOW_MOVER;
         super::CFuncMover::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `follow_mover` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_follow_mover` to handle errors.
     #[track_caller]
     pub fn set_follow_mover(&self, value: i32) {
         crate::schema::expect_access(self.try_set_follow_mover(value), "CFuncMover::m_hFollowMover");
     }
 
+    /// Writes `follow_mover` with network notification, returning access errors to the caller.
     pub fn try_set_follow_mover(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_FOLLOW_MOVER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_iszFollowEntityName`.
+    /// Accesses engine field `CFuncMover::m_iszFollowEntityName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_follow_entity_name` to handle errors.
     #[track_caller]
     pub fn follow_entity_name(&self) -> String {
         crate::schema::expect_access(self.try_follow_entity_name(), "CFuncMover::m_iszFollowEntityName")
     }
 
+    /// Reads `follow_entity_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_follow_entity_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_FOLLOW_ENTITY_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `follow_entity_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_follow_entity_name` to handle errors.
     #[track_caller]
     pub fn set_follow_entity_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_follow_entity_name(value), "CFuncMover::m_iszFollowEntityName");
     }
 
+    /// Writes `follow_entity_name` with network notification, returning access errors to the caller.
     pub fn try_set_follow_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_FOLLOW_ENTITY_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncMover::m_iszFollowMoverEntityName`.
+    /// Accesses engine field `CFuncMover::m_iszFollowMoverEntityName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_follow_mover_entity_name` to handle errors.
     #[track_caller]
     pub fn follow_mover_entity_name(&self) -> String {
         crate::schema::expect_access(self.try_follow_mover_entity_name(), "CFuncMover::m_iszFollowMoverEntityName")
     }
 
+    /// Reads `follow_mover_entity_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_follow_mover_entity_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_FOLLOW_MOVER_ENTITY_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `follow_mover_entity_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_follow_mover_entity_name` to handle errors.
     #[track_caller]
     pub fn set_follow_mover_entity_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_follow_mover_entity_name(value), "CFuncMover::m_iszFollowMoverEntityName");
     }
 
+    /// Writes `follow_mover_entity_name` with network notification, returning access errors to the caller.
     pub fn try_set_follow_mover_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_FOLLOW_MOVER_ENTITY_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncMover::m_flFollowMoverDistance`.
+    /// Accesses engine field `CFuncMover::m_flFollowMoverDistance` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_follow_mover_distance` to handle errors.
     #[track_caller]
     pub fn follow_mover_distance(&self) -> f32 {
         crate::schema::expect_access(self.try_follow_mover_distance(), "CFuncMover::m_flFollowMoverDistance")
     }
 
+    /// Reads `follow_mover_distance`, returning an error for an invalid object or incompatible schema.
     pub fn try_follow_mover_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOLLOW_MOVER_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `follow_mover_distance` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_follow_mover_distance` to handle errors.
     #[track_caller]
     pub fn set_follow_mover_distance(&self, value: f32) {
         crate::schema::expect_access(self.try_set_follow_mover_distance(value), "CFuncMover::m_flFollowMoverDistance");
     }
 
+    /// Writes `follow_mover_distance` with network notification, returning access errors to the caller.
     pub fn try_set_follow_mover_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOLLOW_MOVER_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flFollowMoverRatio`.
+    /// Accesses engine field `CFuncMover::m_flFollowMoverRatio` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_follow_mover_ratio` to handle errors.
     #[track_caller]
     pub fn follow_mover_ratio(&self) -> f32 {
         crate::schema::expect_access(self.try_follow_mover_ratio(), "CFuncMover::m_flFollowMoverRatio")
     }
 
+    /// Reads `follow_mover_ratio`, returning an error for an invalid object or incompatible schema.
     pub fn try_follow_mover_ratio(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOLLOW_MOVER_RATIO;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `follow_mover_ratio` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_follow_mover_ratio` to handle errors.
     #[track_caller]
     pub fn set_follow_mover_ratio(&self, value: f32) {
         crate::schema::expect_access(self.try_set_follow_mover_ratio(value), "CFuncMover::m_flFollowMoverRatio");
     }
 
+    /// Writes `follow_mover_ratio` with network notification, returning access errors to the caller.
     pub fn try_set_follow_mover_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOLLOW_MOVER_RATIO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flFollowMoverCalculatedDistance`.
+    /// Accesses engine field `CFuncMover::m_flFollowMoverCalculatedDistance` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_follow_mover_calculated_distance` to handle errors.
     #[track_caller]
     pub fn follow_mover_calculated_distance(&self) -> f32 {
         crate::schema::expect_access(self.try_follow_mover_calculated_distance(), "CFuncMover::m_flFollowMoverCalculatedDistance")
     }
 
+    /// Reads `follow_mover_calculated_distance`, returning an error for an invalid object or incompatible schema.
     pub fn try_follow_mover_calculated_distance(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOLLOW_MOVER_CALCULATED_DISTANCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `follow_mover_calculated_distance` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_follow_mover_calculated_distance` to handle errors.
     #[track_caller]
     pub fn set_follow_mover_calculated_distance(&self, value: f32) {
         crate::schema::expect_access(self.try_set_follow_mover_calculated_distance(value), "CFuncMover::m_flFollowMoverCalculatedDistance");
     }
 
+    /// Writes `follow_mover_calculated_distance` with network notification, returning access errors to the caller.
     pub fn try_set_follow_mover_calculated_distance(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOLLOW_MOVER_CALCULATED_DISTANCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flFollowMoverSpringStrength`.
+    /// Accesses engine field `CFuncMover::m_flFollowMoverSpringStrength` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_follow_mover_spring_strength` to handle errors.
     #[track_caller]
     pub fn follow_mover_spring_strength(&self) -> f32 {
         crate::schema::expect_access(self.try_follow_mover_spring_strength(), "CFuncMover::m_flFollowMoverSpringStrength")
     }
 
+    /// Reads `follow_mover_spring_strength`, returning an error for an invalid object or incompatible schema.
     pub fn try_follow_mover_spring_strength(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOLLOW_MOVER_SPRING_STRENGTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `follow_mover_spring_strength` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_follow_mover_spring_strength` to handle errors.
     #[track_caller]
     pub fn set_follow_mover_spring_strength(&self, value: f32) {
         crate::schema::expect_access(self.try_set_follow_mover_spring_strength(value), "CFuncMover::m_flFollowMoverSpringStrength");
     }
 
+    /// Writes `follow_mover_spring_strength` with network notification, returning access errors to the caller.
     pub fn try_set_follow_mover_spring_strength(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOLLOW_MOVER_SPRING_STRENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_nFollowMoverConstraintPriority`.
+    /// Accesses engine field `CFuncMover::m_nFollowMoverConstraintPriority` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_follow_mover_constraint_priority` to handle errors.
     #[track_caller]
     pub fn follow_mover_constraint_priority(&self) -> i32 {
         crate::schema::expect_access(self.try_follow_mover_constraint_priority(), "CFuncMover::m_nFollowMoverConstraintPriority")
     }
 
+    /// Reads `follow_mover_constraint_priority`, returning an error for an invalid object or incompatible schema.
     pub fn try_follow_mover_constraint_priority(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_FOLLOW_MOVER_CONSTRAINT_PRIORITY;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `follow_mover_constraint_priority` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_follow_mover_constraint_priority` to handle errors.
     #[track_caller]
     pub fn set_follow_mover_constraint_priority(&self, value: i32) {
         crate::schema::expect_access(self.try_set_follow_mover_constraint_priority(value), "CFuncMover::m_nFollowMoverConstraintPriority");
     }
 
+    /// Writes `follow_mover_constraint_priority` with network notification, returning access errors to the caller.
     pub fn try_set_follow_mover_constraint_priority(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_FOLLOW_MOVER_CONSTRAINT_PRIORITY;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_vecFollowMoverCouplerRange`.
+    /// Accesses engine field `CFuncMover::m_vecFollowMoverCouplerRange` (`Vector2D`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_follow_mover_coupler_range` to handle errors.
     #[track_caller]
     pub fn follow_mover_coupler_range(&self) -> crate::schema::Vector2D {
         crate::schema::expect_access(self.try_follow_mover_coupler_range(), "CFuncMover::m_vecFollowMoverCouplerRange")
     }
 
+    /// Reads `follow_mover_coupler_range`, returning an error for an invalid object or incompatible schema.
     pub fn try_follow_mover_coupler_range(&self) -> Result<crate::schema::Vector2D, crate::ApiError> {
         let field = &fields::VEC_FOLLOW_MOVER_COUPLER_RANGE;
         <crate::schema::Vector2D as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `follow_mover_coupler_range` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_follow_mover_coupler_range` to handle errors.
     #[track_caller]
     pub fn set_follow_mover_coupler_range(&self, value: crate::schema::Vector2D) {
         crate::schema::expect_access(self.try_set_follow_mover_coupler_range(value), "CFuncMover::m_vecFollowMoverCouplerRange");
     }
 
+    /// Writes `follow_mover_coupler_range` with network notification, returning access errors to the caller.
     pub fn try_set_follow_mover_coupler_range(&self, value: crate::schema::Vector2D) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_FOLLOW_MOVER_COUPLER_RANGE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncMover::m_bFollowConstraintsInitialized`.
+    /// Accesses engine field `CFuncMover::m_bFollowConstraintsInitialized` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_follow_constraints_initialized` to handle errors.
     #[track_caller]
     pub fn follow_constraints_initialized(&self) -> bool {
         crate::schema::expect_access(self.try_follow_constraints_initialized(), "CFuncMover::m_bFollowConstraintsInitialized")
     }
 
+    /// Reads `follow_constraints_initialized`, returning an error for an invalid object or incompatible schema.
     pub fn try_follow_constraints_initialized(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FOLLOW_CONSTRAINTS_INITIALIZED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `follow_constraints_initialized` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_follow_constraints_initialized` to handle errors.
     #[track_caller]
     pub fn set_follow_constraints_initialized(&self, value: bool) {
         crate::schema::expect_access(self.try_set_follow_constraints_initialized(value), "CFuncMover::m_bFollowConstraintsInitialized");
     }
 
+    /// Writes `follow_constraints_initialized` with network notification, returning access errors to the caller.
     pub fn try_set_follow_constraints_initialized(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FOLLOW_CONSTRAINTS_INITIALIZED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_eFollowConstraint`.
+    /// Accesses engine field `CFuncMover::m_eFollowConstraint` (`CFuncMover::FollowConstraint_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_follow_constraint` to handle errors.
     #[track_caller]
     pub fn follow_constraint(&self) -> crate::schema::enums::CFuncMoverFollowConstraint_t {
         crate::schema::expect_access(self.try_follow_constraint(), "CFuncMover::m_eFollowConstraint")
     }
 
+    /// Reads `follow_constraint`, returning an error for an invalid object or incompatible schema.
     pub fn try_follow_constraint(&self) -> Result<crate::schema::enums::CFuncMoverFollowConstraint_t, crate::ApiError> {
         let field = &fields::E_FOLLOW_CONSTRAINT;
         <crate::schema::enums::CFuncMoverFollowConstraint_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `follow_constraint` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_follow_constraint` to handle errors.
     #[track_caller]
     pub fn set_follow_constraint(&self, value: crate::schema::enums::CFuncMoverFollowConstraint_t) {
         crate::schema::expect_access(self.try_set_follow_constraint(value), "CFuncMover::m_eFollowConstraint");
     }
 
+    /// Writes `follow_constraint` with network notification, returning access errors to the caller.
     pub fn try_set_follow_constraint(&self, value: crate::schema::enums::CFuncMoverFollowConstraint_t) -> Result<(), crate::ApiError> {
         let field = &fields::E_FOLLOW_CONSTRAINT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncMover::m_flFollowMoverSpeed`.
+    /// Accesses engine field `CFuncMover::m_flFollowMoverSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_follow_mover_speed` to handle errors.
     #[track_caller]
     pub fn follow_mover_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_follow_mover_speed(), "CFuncMover::m_flFollowMoverSpeed")
     }
 
+    /// Reads `follow_mover_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_follow_mover_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOLLOW_MOVER_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `follow_mover_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_follow_mover_speed` to handle errors.
     #[track_caller]
     pub fn set_follow_mover_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_follow_mover_speed(value), "CFuncMover::m_flFollowMoverSpeed");
     }
 
+    /// Writes `follow_mover_speed` with network notification, returning access errors to the caller.
     pub fn try_set_follow_mover_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOLLOW_MOVER_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_flFollowMoverVelocity`.
+    /// Accesses engine field `CFuncMover::m_flFollowMoverVelocity` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_follow_mover_velocity` to handle errors.
     #[track_caller]
     pub fn follow_mover_velocity(&self) -> f32 {
         crate::schema::expect_access(self.try_follow_mover_velocity(), "CFuncMover::m_flFollowMoverVelocity")
     }
 
+    /// Reads `follow_mover_velocity`, returning an error for an invalid object or incompatible schema.
     pub fn try_follow_mover_velocity(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOLLOW_MOVER_VELOCITY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `follow_mover_velocity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_follow_mover_velocity` to handle errors.
     #[track_caller]
     pub fn set_follow_mover_velocity(&self, value: f32) {
         crate::schema::expect_access(self.try_set_follow_mover_velocity(value), "CFuncMover::m_flFollowMoverVelocity");
     }
 
+    /// Writes `follow_mover_velocity` with network notification, returning access errors to the caller.
     pub fn try_set_follow_mover_velocity(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOLLOW_MOVER_VELOCITY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_nTickMovementRan`.
+    /// Accesses engine field `CFuncMover::m_nTickMovementRan` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_tick_movement_ran` to handle errors.
     #[track_caller]
     pub fn tick_movement_ran(&self) -> i32 {
         crate::schema::expect_access(self.try_tick_movement_ran(), "CFuncMover::m_nTickMovementRan")
     }
 
+    /// Reads `tick_movement_ran`, returning an error for an invalid object or incompatible schema.
     pub fn try_tick_movement_ran(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TICK_MOVEMENT_RAN;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `tick_movement_ran` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_tick_movement_ran` to handle errors.
     #[track_caller]
     pub fn set_tick_movement_ran(&self, value: i32) {
         crate::schema::expect_access(self.try_set_tick_movement_ran(value), "CFuncMover::m_nTickMovementRan");
     }
 
+    /// Writes `tick_movement_ran` with network notification, returning access errors to the caller.
     pub fn try_set_tick_movement_ran(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TICK_MOVEMENT_RAN;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_movementSummary`.
+    /// Accesses engine field `CFuncMover::m_movementSummary` (`FuncMoverMovementSummary_t`).
     pub fn movement_summary(&self) -> super::FuncMoverMovementSummary_t {
         let field = &fields::MOVEMENT_SUMMARY;
         super::FuncMoverMovementSummary_t::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncMover::m_bStopFromBeginStopTarget`.
+    /// Accesses engine field `CFuncMover::m_bStopFromBeginStopTarget` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_stop_from_begin_stop_target` to handle errors.
     #[track_caller]
     pub fn stop_from_begin_stop_target(&self) -> bool {
         crate::schema::expect_access(self.try_stop_from_begin_stop_target(), "CFuncMover::m_bStopFromBeginStopTarget")
     }
 
+    /// Reads `stop_from_begin_stop_target`, returning an error for an invalid object or incompatible schema.
     pub fn try_stop_from_begin_stop_target(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_STOP_FROM_BEGIN_STOP_TARGET;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `stop_from_begin_stop_target` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_stop_from_begin_stop_target` to handle errors.
     #[track_caller]
     pub fn set_stop_from_begin_stop_target(&self, value: bool) {
         crate::schema::expect_access(self.try_set_stop_from_begin_stop_target(value), "CFuncMover::m_bStopFromBeginStopTarget");
     }
 
+    /// Writes `stop_from_begin_stop_target` with network notification, returning access errors to the caller.
     pub fn try_set_stop_from_begin_stop_target(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_STOP_FROM_BEGIN_STOP_TARGET;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_bQueueStop`.
+    /// Accesses engine field `CFuncMover::m_bQueueStop` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_queue_stop` to handle errors.
     #[track_caller]
     pub fn queue_stop(&self) -> bool {
         crate::schema::expect_access(self.try_queue_stop(), "CFuncMover::m_bQueueStop")
     }
 
+    /// Reads `queue_stop`, returning an error for an invalid object or incompatible schema.
     pub fn try_queue_stop(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_QUEUE_STOP;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `queue_stop` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_queue_stop` to handle errors.
     #[track_caller]
     pub fn set_queue_stop(&self, value: bool) {
         crate::schema::expect_access(self.try_set_queue_stop(value), "CFuncMover::m_bQueueStop");
     }
 
+    /// Writes `queue_stop` with network notification, returning access errors to the caller.
     pub fn try_set_queue_stop(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_QUEUE_STOP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_bQueueStopMoving`.
+    /// Accesses engine field `CFuncMover::m_bQueueStopMoving` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_queue_stop_moving` to handle errors.
     #[track_caller]
     pub fn queue_stop_moving(&self) -> bool {
         crate::schema::expect_access(self.try_queue_stop_moving(), "CFuncMover::m_bQueueStopMoving")
     }
 
+    /// Reads `queue_stop_moving`, returning an error for an invalid object or incompatible schema.
     pub fn try_queue_stop_moving(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_QUEUE_STOP_MOVING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `queue_stop_moving` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_queue_stop_moving` to handle errors.
     #[track_caller]
     pub fn set_queue_stop_moving(&self, value: bool) {
         crate::schema::expect_access(self.try_set_queue_stop_moving(value), "CFuncMover::m_bQueueStopMoving");
     }
 
+    /// Writes `queue_stop_moving` with network notification, returning access errors to the caller.
     pub fn try_set_queue_stop_moving(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_QUEUE_STOP_MOVING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_bQueueSetupPathMover`.
+    /// Accesses engine field `CFuncMover::m_bQueueSetupPathMover` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_queue_setup_path_mover` to handle errors.
     #[track_caller]
     pub fn queue_setup_path_mover(&self) -> bool {
         crate::schema::expect_access(self.try_queue_setup_path_mover(), "CFuncMover::m_bQueueSetupPathMover")
     }
 
+    /// Reads `queue_setup_path_mover`, returning an error for an invalid object or incompatible schema.
     pub fn try_queue_setup_path_mover(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_QUEUE_SETUP_PATH_MOVER;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `queue_setup_path_mover` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_queue_setup_path_mover` to handle errors.
     #[track_caller]
     pub fn set_queue_setup_path_mover(&self, value: bool) {
         crate::schema::expect_access(self.try_set_queue_setup_path_mover(value), "CFuncMover::m_bQueueSetupPathMover");
     }
 
+    /// Writes `queue_setup_path_mover` with network notification, returning access errors to the caller.
     pub fn try_set_queue_setup_path_mover(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_QUEUE_SETUP_PATH_MOVER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_ePathRebuildStrategy`.
+    /// Accesses engine field `CFuncMover::m_ePathRebuildStrategy` (`CFuncMover::PathRebuildStrategy_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_path_rebuild_strategy` to handle errors.
     #[track_caller]
     pub fn path_rebuild_strategy(&self) -> crate::schema::enums::CFuncMoverPathRebuildStrategy_t {
         crate::schema::expect_access(self.try_path_rebuild_strategy(), "CFuncMover::m_ePathRebuildStrategy")
     }
 
+    /// Reads `path_rebuild_strategy`, returning an error for an invalid object or incompatible schema.
     pub fn try_path_rebuild_strategy(&self) -> Result<crate::schema::enums::CFuncMoverPathRebuildStrategy_t, crate::ApiError> {
         let field = &fields::E_PATH_REBUILD_STRATEGY;
         <crate::schema::enums::CFuncMoverPathRebuildStrategy_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `path_rebuild_strategy` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_path_rebuild_strategy` to handle errors.
     #[track_caller]
     pub fn set_path_rebuild_strategy(&self, value: crate::schema::enums::CFuncMoverPathRebuildStrategy_t) {
         crate::schema::expect_access(self.try_set_path_rebuild_strategy(value), "CFuncMover::m_ePathRebuildStrategy");
     }
 
+    /// Writes `path_rebuild_strategy` with network notification, returning access errors to the caller.
     pub fn try_set_path_rebuild_strategy(&self, value: crate::schema::enums::CFuncMoverPathRebuildStrategy_t) -> Result<(), crate::ApiError> {
         let field = &fields::E_PATH_REBUILD_STRATEGY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncMover::m_eFindFollowMoverStrategy`.
+    /// Accesses engine field `CFuncMover::m_eFindFollowMoverStrategy` (`CFuncMover::FindFollowMoverStrategy_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_find_follow_mover_strategy` to handle errors.
     #[track_caller]
     pub fn find_follow_mover_strategy(&self) -> crate::schema::enums::CFuncMoverFindFollowMoverStrategy_t {
         crate::schema::expect_access(self.try_find_follow_mover_strategy(), "CFuncMover::m_eFindFollowMoverStrategy")
     }
 
+    /// Reads `find_follow_mover_strategy`, returning an error for an invalid object or incompatible schema.
     pub fn try_find_follow_mover_strategy(&self) -> Result<crate::schema::enums::CFuncMoverFindFollowMoverStrategy_t, crate::ApiError> {
         let field = &fields::E_FIND_FOLLOW_MOVER_STRATEGY;
         <crate::schema::enums::CFuncMoverFindFollowMoverStrategy_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `find_follow_mover_strategy` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_find_follow_mover_strategy` to handle errors.
     #[track_caller]
     pub fn set_find_follow_mover_strategy(&self, value: crate::schema::enums::CFuncMoverFindFollowMoverStrategy_t) {
         crate::schema::expect_access(self.try_set_find_follow_mover_strategy(value), "CFuncMover::m_eFindFollowMoverStrategy");
     }
 
+    /// Writes `find_follow_mover_strategy` with network notification, returning access errors to the caller.
     pub fn try_set_find_follow_mover_strategy(&self, value: crate::schema::enums::CFuncMoverFindFollowMoverStrategy_t) -> Result<(), crate::ApiError> {
         let field = &fields::E_FIND_FOLLOW_MOVER_STRATEGY;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncMover::m_bDisableDecelerationToStop`.
+    /// Accesses engine field `CFuncMover::m_bDisableDecelerationToStop` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disable_deceleration_to_stop` to handle errors.
     #[track_caller]
     pub fn disable_deceleration_to_stop(&self) -> bool {
         crate::schema::expect_access(self.try_disable_deceleration_to_stop(), "CFuncMover::m_bDisableDecelerationToStop")
     }
 
+    /// Reads `disable_deceleration_to_stop`, returning an error for an invalid object or incompatible schema.
     pub fn try_disable_deceleration_to_stop(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLE_DECELERATION_TO_STOP;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `disable_deceleration_to_stop` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disable_deceleration_to_stop` to handle errors.
     #[track_caller]
     pub fn set_disable_deceleration_to_stop(&self, value: bool) {
         crate::schema::expect_access(self.try_set_disable_deceleration_to_stop(value), "CFuncMover::m_bDisableDecelerationToStop");
     }
 
+    /// Writes `disable_deceleration_to_stop` with network notification, returning access errors to the caller.
     pub fn try_set_disable_deceleration_to_stop(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLE_DECELERATION_TO_STOP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncMover::m_vOffsetFromPath`.
+    /// Accesses engine field `CFuncMover::m_vOffsetFromPath` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_offset_from_path` to handle errors.
     #[track_caller]
     pub fn offset_from_path(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_offset_from_path(), "CFuncMover::m_vOffsetFromPath")
     }
 
+    /// Reads `offset_from_path`, returning an error for an invalid object or incompatible schema.
     pub fn try_offset_from_path(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_OFFSET_FROM_PATH;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `offset_from_path` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_offset_from_path` to handle errors.
     #[track_caller]
     pub fn set_offset_from_path(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_offset_from_path(value), "CFuncMover::m_vOffsetFromPath");
     }
 
+    /// Writes `offset_from_path` with network notification, returning access errors to the caller.
     pub fn try_set_offset_from_path(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_OFFSET_FROM_PATH;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseModelEntity` base class.
     pub fn parent(&self) -> super::CBaseModelEntity {
         self.0.clone()
     }

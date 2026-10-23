@@ -29,6 +29,8 @@
 
 //! Player targeting for commands, using SourceMod filtering and immunity rules.
 //!
+//! # Supported selectors
+//!
 //! Patterns: a case-insensitive partial name, `#userid`, `#exact name`,
 //! `#SteamID64`, `#STEAM_1:1:123`, `#[U:1:247]`, `@me`, `@aim`, `@all`, `@!me`,
 //! `@ct`/`@cts`, `@t`/`@ts`, `@spec`, `@alive`, `@dead`, `@bots`, `@humans`/`@human`.
@@ -37,11 +39,15 @@
 //! Duplicate names are ambiguous,
 //! even if immunity or other filters would leave only one eligible player.
 //!
+//! # Filters and immunity
+//!
 //! By default targets must be in game and pass admin immunity. `NO_IMMUNITY` skips
 //! immunity explicitly, for example for a public command. HLTV is never selected.
 //! `NO_MULTI` rejects group selectors even when only one player would match.
 //! `CONNECTED` permits loading clients that already have a controller.
 //! Steam IDs match authenticated players; `#userid` also works before authentication.
+//!
+//! # Command example
 //!
 //! ```no_run
 //! use source2rust_cs2::prelude::*;
@@ -70,11 +76,17 @@ bitflags::bitflags! {
     /// Bit positions match SourceMod COMMAND_FILTER_* flags.
     #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
     pub struct TargetFlags: u32 {
+        /// Require a living player pawn.
         const ALIVE = 1 << 0;
+        /// Require a dead player.
         const DEAD = 1 << 1;
+        /// Allow connected/loading clients with a controller instead of requiring in-game state.
         const CONNECTED = 1 << 2;
+        /// Explicitly skip admin immunity checks.
         const NO_IMMUNITY = 1 << 3;
+        /// Reject group selectors, even when they match only one player.
         const NO_MULTI = 1 << 4;
+        /// Exclude fake clients/bots.
         const NO_BOTS = 1 << 5;
     }
 }
@@ -82,15 +94,24 @@ bitflags::bitflags! {
 /// One target fits inline; group results grow as needed. Handles remain checked on use.
 pub type Targets = SmallVec<[CCSPlayerController; 1]>;
 
+/// Why a command target could not be selected.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TargetError {
+    /// No player matches the supplied identity or name.
     NoMatch,
+    /// The selector or group filter has no eligible players.
     EmptyFilter,
+    /// The name matches more than one player; use a user ID or exact name.
     Ambiguous,
+    /// The selected player fails the alive filter.
     NotAlive,
+    /// The selected player fails the dead filter.
     NotDead,
+    /// The selected client has not entered the game.
     NotInGame,
+    /// The caller cannot target this player under the immunity rules.
     Immune,
+    /// The human-only filter rejected a bot.
     NotHuman,
 }
 
@@ -100,6 +121,7 @@ impl TargetError {
         command.reply(crate::translations::CORE.message(self.translation_key(), &[]));
     }
 
+    /// Returns the core catalog key used to report this error to a command caller.
     pub const fn translation_key(self) -> &'static str {
         match self {
             Self::NoMatch => "target.no_match",

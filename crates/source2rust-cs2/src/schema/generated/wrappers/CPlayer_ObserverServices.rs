@@ -2,6 +2,31 @@
 use super::super::classes::CPlayer_ObserverServices as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPlayer_ObserverServices`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPlayerPawnComponent`](crate::schema::wrappers::CPlayerPawnComponent). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPlayer_ObserverServices)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iObserverMode` | `uint8` | [`observer_mode()`](Self::observer_mode) → `u8` | [`set_observer_mode()`](Self::set_observer_mode) |
+/// | `m_hObserverTarget` | `CHandle< CBaseEntity >` | [`observer_target()`](Self::observer_target) → `wrappers::CBaseEntity` | [`set_observer_target(i32)`](Self::set_observer_target) (full handle) |
+/// | `m_iObserverLastMode` | `ObserverMode_t` | [`observer_last_mode()`](Self::observer_last_mode) → `enums::ObserverMode_t` | [`set_observer_last_mode()`](Self::set_observer_last_mode) |
+/// | `m_bForcedObserverMode` | `bool` | [`forced_observer_mode()`](Self::forced_observer_mode) → `bool` | [`set_forced_observer_mode()`](Self::set_forced_observer_mode) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPlayer_ObserverServices(pub(crate) super::CPlayerPawnComponent);
 
@@ -15,97 +40,126 @@ impl CPlayer_ObserverServices {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPlayer_ObserverServices")
     }
 
-    /// `CPlayer_ObserverServices::m_iObserverMode`.
+    /// Accesses engine field `CPlayer_ObserverServices::m_iObserverMode` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_observer_mode` to handle errors.
     #[track_caller]
     pub fn observer_mode(&self) -> u8 {
         crate::schema::expect_access(self.try_observer_mode(), "CPlayer_ObserverServices::m_iObserverMode")
     }
 
+    /// Reads `observer_mode`, returning an error for an invalid object or incompatible schema.
     pub fn try_observer_mode(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::I_OBSERVER_MODE;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `observer_mode` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_observer_mode` to handle errors.
     #[track_caller]
     pub fn set_observer_mode(&self, value: u8) {
         crate::schema::expect_access(self.try_set_observer_mode(value), "CPlayer_ObserverServices::m_iObserverMode");
     }
 
+    /// Writes `observer_mode` with network notification, returning access errors to the caller.
     pub fn try_set_observer_mode(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::I_OBSERVER_MODE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPlayer_ObserverServices::m_hObserverTarget`.
+    /// Accesses engine field `CPlayer_ObserverServices::m_hObserverTarget` (`CHandle< CBaseEntity >`).
     pub fn observer_target(&self) -> super::CBaseEntity {
         let field = &fields::H_OBSERVER_TARGET;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `observer_target` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_observer_target` to handle errors.
     #[track_caller]
     pub fn set_observer_target(&self, value: i32) {
         crate::schema::expect_access(self.try_set_observer_target(value), "CPlayer_ObserverServices::m_hObserverTarget");
     }
 
+    /// Writes `observer_target` with network notification, returning access errors to the caller.
     pub fn try_set_observer_target(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_OBSERVER_TARGET;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CPlayer_ObserverServices::m_iObserverLastMode`.
+    /// Accesses engine field `CPlayer_ObserverServices::m_iObserverLastMode` (`ObserverMode_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_observer_last_mode` to handle errors.
     #[track_caller]
     pub fn observer_last_mode(&self) -> crate::schema::enums::ObserverMode_t {
         crate::schema::expect_access(self.try_observer_last_mode(), "CPlayer_ObserverServices::m_iObserverLastMode")
     }
 
+    /// Reads `observer_last_mode`, returning an error for an invalid object or incompatible schema.
     pub fn try_observer_last_mode(&self) -> Result<crate::schema::enums::ObserverMode_t, crate::ApiError> {
         let field = &fields::I_OBSERVER_LAST_MODE;
         <crate::schema::enums::ObserverMode_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `observer_last_mode` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_observer_last_mode` to handle errors.
     #[track_caller]
     pub fn set_observer_last_mode(&self, value: crate::schema::enums::ObserverMode_t) {
         crate::schema::expect_access(self.try_set_observer_last_mode(value), "CPlayer_ObserverServices::m_iObserverLastMode");
     }
 
+    /// Writes `observer_last_mode` with network notification, returning access errors to the caller.
     pub fn try_set_observer_last_mode(&self, value: crate::schema::enums::ObserverMode_t) -> Result<(), crate::ApiError> {
         let field = &fields::I_OBSERVER_LAST_MODE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPlayer_ObserverServices::m_bForcedObserverMode`.
+    /// Accesses engine field `CPlayer_ObserverServices::m_bForcedObserverMode` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_forced_observer_mode` to handle errors.
     #[track_caller]
     pub fn forced_observer_mode(&self) -> bool {
         crate::schema::expect_access(self.try_forced_observer_mode(), "CPlayer_ObserverServices::m_bForcedObserverMode")
     }
 
+    /// Reads `forced_observer_mode`, returning an error for an invalid object or incompatible schema.
     pub fn try_forced_observer_mode(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FORCED_OBSERVER_MODE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `forced_observer_mode` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_forced_observer_mode` to handle errors.
     #[track_caller]
     pub fn set_forced_observer_mode(&self, value: bool) {
         crate::schema::expect_access(self.try_set_forced_observer_mode(value), "CPlayer_ObserverServices::m_bForcedObserverMode");
     }
 
+    /// Writes `forced_observer_mode` with network notification, returning access errors to the caller.
     pub fn try_set_forced_observer_mode(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FORCED_OBSERVER_MODE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CPlayerPawnComponent` base class.
     pub fn parent(&self) -> super::CPlayerPawnComponent {
         self.0.clone()
     }

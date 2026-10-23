@@ -2,6 +2,40 @@
 use super::super::classes::CEnvWindShared as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CEnvWindShared`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CEnvWindShared)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_flStartTime` | `float32` | [`start_time()`](Self::start_time) → `f32` | [`set_start_time()`](Self::set_start_time) |
+/// | `m_iWindSeed` | `uint32` | [`wind_seed()`](Self::wind_seed) → `u32` | [`set_wind_seed()`](Self::set_wind_seed) |
+/// | `m_iMinWind` | `uint16` | [`min_wind()`](Self::min_wind) → `u16` | [`set_min_wind()`](Self::set_min_wind) |
+/// | `m_iMaxWind` | `uint16` | [`max_wind()`](Self::max_wind) → `u16` | [`set_max_wind()`](Self::set_max_wind) |
+/// | `m_windRadius` | `int32` | [`wind_radius()`](Self::wind_radius) → `i32` | [`set_wind_radius()`](Self::set_wind_radius) |
+/// | `m_iMinGust` | `uint16` | [`min_gust()`](Self::min_gust) → `u16` | [`set_min_gust()`](Self::set_min_gust) |
+/// | `m_iMaxGust` | `uint16` | [`max_gust()`](Self::max_gust) → `u16` | [`set_max_gust()`](Self::set_max_gust) |
+/// | `m_flMinGustDelay` | `float32` | [`min_gust_delay()`](Self::min_gust_delay) → `f32` | [`set_min_gust_delay()`](Self::set_min_gust_delay) |
+/// | `m_flMaxGustDelay` | `float32` | [`max_gust_delay()`](Self::max_gust_delay) → `f32` | [`set_max_gust_delay()`](Self::set_max_gust_delay) |
+/// | `m_flGustDuration` | `float32` | [`gust_duration()`](Self::gust_duration) → `f32` | [`set_gust_duration()`](Self::set_gust_duration) |
+/// | `m_iGustDirChange` | `uint16` | [`gust_dir_change()`](Self::gust_dir_change) → `u16` | [`set_gust_dir_change()`](Self::set_gust_dir_change) |
+/// | `m_iInitialWindDir` | `uint16` | [`initial_wind_dir()`](Self::initial_wind_dir) → `u16` | [`set_initial_wind_dir()`](Self::set_initial_wind_dir) |
+/// | `m_flInitialWindSpeed` | `float32` | [`initial_wind_speed()`](Self::initial_wind_speed) → `f32` | [`set_initial_wind_speed()`](Self::set_initial_wind_speed) |
+/// | `m_location` | `Vector` | [`location()`](Self::location) → `Vector` | [`set_location()`](Self::set_location) |
+/// | `m_OnGustStart` | `CEntityIOOutput` | [`on_gust_start()`](Self::on_gust_start) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnGustEnd` | `CEntityIOOutput` | [`on_gust_end()`](Self::on_gust_end) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_hEntOwner` | `CHandle< CBaseEntity >` | [`ent_owner()`](Self::ent_owner) → `wrappers::CBaseEntity` | [`set_ent_owner(i32)`](Self::set_ent_owner) (full handle) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CEnvWindShared(pub(crate) SchemaObject);
 
@@ -15,335 +49,440 @@ impl CEnvWindShared {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CEnvWindShared")
     }
 
-    /// `CEnvWindShared::m_flStartTime`.
+    /// Accesses engine field `CEnvWindShared::m_flStartTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_time` to handle errors.
     #[track_caller]
     pub fn start_time(&self) -> f32 {
         crate::schema::expect_access(self.try_start_time(), "CEnvWindShared::m_flStartTime")
     }
 
+    /// Reads `start_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `start_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_time` to handle errors.
     #[track_caller]
     pub fn set_start_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_start_time(value), "CEnvWindShared::m_flStartTime");
     }
 
+    /// Writes `start_time` with network notification, returning access errors to the caller.
     pub fn try_set_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvWindShared::m_iWindSeed`.
+    /// Accesses engine field `CEnvWindShared::m_iWindSeed` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_wind_seed` to handle errors.
     #[track_caller]
     pub fn wind_seed(&self) -> u32 {
         crate::schema::expect_access(self.try_wind_seed(), "CEnvWindShared::m_iWindSeed")
     }
 
+    /// Reads `wind_seed`, returning an error for an invalid object or incompatible schema.
     pub fn try_wind_seed(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::I_WIND_SEED;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `wind_seed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_wind_seed` to handle errors.
     #[track_caller]
     pub fn set_wind_seed(&self, value: u32) {
         crate::schema::expect_access(self.try_set_wind_seed(value), "CEnvWindShared::m_iWindSeed");
     }
 
+    /// Writes `wind_seed` with network notification, returning access errors to the caller.
     pub fn try_set_wind_seed(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::I_WIND_SEED;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvWindShared::m_iMinWind`.
+    /// Accesses engine field `CEnvWindShared::m_iMinWind` (`uint16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_min_wind` to handle errors.
     #[track_caller]
     pub fn min_wind(&self) -> u16 {
         crate::schema::expect_access(self.try_min_wind(), "CEnvWindShared::m_iMinWind")
     }
 
+    /// Reads `min_wind`, returning an error for an invalid object or incompatible schema.
     pub fn try_min_wind(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::I_MIN_WIND;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `min_wind` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_min_wind` to handle errors.
     #[track_caller]
     pub fn set_min_wind(&self, value: u16) {
         crate::schema::expect_access(self.try_set_min_wind(value), "CEnvWindShared::m_iMinWind");
     }
 
+    /// Writes `min_wind` with network notification, returning access errors to the caller.
     pub fn try_set_min_wind(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::I_MIN_WIND;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvWindShared::m_iMaxWind`.
+    /// Accesses engine field `CEnvWindShared::m_iMaxWind` (`uint16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_wind` to handle errors.
     #[track_caller]
     pub fn max_wind(&self) -> u16 {
         crate::schema::expect_access(self.try_max_wind(), "CEnvWindShared::m_iMaxWind")
     }
 
+    /// Reads `max_wind`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_wind(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::I_MAX_WIND;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `max_wind` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_wind` to handle errors.
     #[track_caller]
     pub fn set_max_wind(&self, value: u16) {
         crate::schema::expect_access(self.try_set_max_wind(value), "CEnvWindShared::m_iMaxWind");
     }
 
+    /// Writes `max_wind` with network notification, returning access errors to the caller.
     pub fn try_set_max_wind(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::I_MAX_WIND;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvWindShared::m_windRadius`.
+    /// Accesses engine field `CEnvWindShared::m_windRadius` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_wind_radius` to handle errors.
     #[track_caller]
     pub fn wind_radius(&self) -> i32 {
         crate::schema::expect_access(self.try_wind_radius(), "CEnvWindShared::m_windRadius")
     }
 
+    /// Reads `wind_radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_wind_radius(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::WIND_RADIUS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `wind_radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_wind_radius` to handle errors.
     #[track_caller]
     pub fn set_wind_radius(&self, value: i32) {
         crate::schema::expect_access(self.try_set_wind_radius(value), "CEnvWindShared::m_windRadius");
     }
 
+    /// Writes `wind_radius` with network notification, returning access errors to the caller.
     pub fn try_set_wind_radius(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::WIND_RADIUS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CEnvWindShared::m_iMinGust`.
+    /// Accesses engine field `CEnvWindShared::m_iMinGust` (`uint16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_min_gust` to handle errors.
     #[track_caller]
     pub fn min_gust(&self) -> u16 {
         crate::schema::expect_access(self.try_min_gust(), "CEnvWindShared::m_iMinGust")
     }
 
+    /// Reads `min_gust`, returning an error for an invalid object or incompatible schema.
     pub fn try_min_gust(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::I_MIN_GUST;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `min_gust` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_min_gust` to handle errors.
     #[track_caller]
     pub fn set_min_gust(&self, value: u16) {
         crate::schema::expect_access(self.try_set_min_gust(value), "CEnvWindShared::m_iMinGust");
     }
 
+    /// Writes `min_gust` with network notification, returning access errors to the caller.
     pub fn try_set_min_gust(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::I_MIN_GUST;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvWindShared::m_iMaxGust`.
+    /// Accesses engine field `CEnvWindShared::m_iMaxGust` (`uint16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_gust` to handle errors.
     #[track_caller]
     pub fn max_gust(&self) -> u16 {
         crate::schema::expect_access(self.try_max_gust(), "CEnvWindShared::m_iMaxGust")
     }
 
+    /// Reads `max_gust`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_gust(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::I_MAX_GUST;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `max_gust` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_gust` to handle errors.
     #[track_caller]
     pub fn set_max_gust(&self, value: u16) {
         crate::schema::expect_access(self.try_set_max_gust(value), "CEnvWindShared::m_iMaxGust");
     }
 
+    /// Writes `max_gust` with network notification, returning access errors to the caller.
     pub fn try_set_max_gust(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::I_MAX_GUST;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvWindShared::m_flMinGustDelay`.
+    /// Accesses engine field `CEnvWindShared::m_flMinGustDelay` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_min_gust_delay` to handle errors.
     #[track_caller]
     pub fn min_gust_delay(&self) -> f32 {
         crate::schema::expect_access(self.try_min_gust_delay(), "CEnvWindShared::m_flMinGustDelay")
     }
 
+    /// Reads `min_gust_delay`, returning an error for an invalid object or incompatible schema.
     pub fn try_min_gust_delay(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MIN_GUST_DELAY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `min_gust_delay` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_min_gust_delay` to handle errors.
     #[track_caller]
     pub fn set_min_gust_delay(&self, value: f32) {
         crate::schema::expect_access(self.try_set_min_gust_delay(value), "CEnvWindShared::m_flMinGustDelay");
     }
 
+    /// Writes `min_gust_delay` with network notification, returning access errors to the caller.
     pub fn try_set_min_gust_delay(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MIN_GUST_DELAY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvWindShared::m_flMaxGustDelay`.
+    /// Accesses engine field `CEnvWindShared::m_flMaxGustDelay` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_gust_delay` to handle errors.
     #[track_caller]
     pub fn max_gust_delay(&self) -> f32 {
         crate::schema::expect_access(self.try_max_gust_delay(), "CEnvWindShared::m_flMaxGustDelay")
     }
 
+    /// Reads `max_gust_delay`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_gust_delay(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAX_GUST_DELAY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `max_gust_delay` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_gust_delay` to handle errors.
     #[track_caller]
     pub fn set_max_gust_delay(&self, value: f32) {
         crate::schema::expect_access(self.try_set_max_gust_delay(value), "CEnvWindShared::m_flMaxGustDelay");
     }
 
+    /// Writes `max_gust_delay` with network notification, returning access errors to the caller.
     pub fn try_set_max_gust_delay(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAX_GUST_DELAY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvWindShared::m_flGustDuration`.
+    /// Accesses engine field `CEnvWindShared::m_flGustDuration` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_gust_duration` to handle errors.
     #[track_caller]
     pub fn gust_duration(&self) -> f32 {
         crate::schema::expect_access(self.try_gust_duration(), "CEnvWindShared::m_flGustDuration")
     }
 
+    /// Reads `gust_duration`, returning an error for an invalid object or incompatible schema.
     pub fn try_gust_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_GUST_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `gust_duration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_gust_duration` to handle errors.
     #[track_caller]
     pub fn set_gust_duration(&self, value: f32) {
         crate::schema::expect_access(self.try_set_gust_duration(value), "CEnvWindShared::m_flGustDuration");
     }
 
+    /// Writes `gust_duration` with network notification, returning access errors to the caller.
     pub fn try_set_gust_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_GUST_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvWindShared::m_iGustDirChange`.
+    /// Accesses engine field `CEnvWindShared::m_iGustDirChange` (`uint16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_gust_dir_change` to handle errors.
     #[track_caller]
     pub fn gust_dir_change(&self) -> u16 {
         crate::schema::expect_access(self.try_gust_dir_change(), "CEnvWindShared::m_iGustDirChange")
     }
 
+    /// Reads `gust_dir_change`, returning an error for an invalid object or incompatible schema.
     pub fn try_gust_dir_change(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::I_GUST_DIR_CHANGE;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `gust_dir_change` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_gust_dir_change` to handle errors.
     #[track_caller]
     pub fn set_gust_dir_change(&self, value: u16) {
         crate::schema::expect_access(self.try_set_gust_dir_change(value), "CEnvWindShared::m_iGustDirChange");
     }
 
+    /// Writes `gust_dir_change` with network notification, returning access errors to the caller.
     pub fn try_set_gust_dir_change(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::I_GUST_DIR_CHANGE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvWindShared::m_iInitialWindDir`.
+    /// Accesses engine field `CEnvWindShared::m_iInitialWindDir` (`uint16`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_initial_wind_dir` to handle errors.
     #[track_caller]
     pub fn initial_wind_dir(&self) -> u16 {
         crate::schema::expect_access(self.try_initial_wind_dir(), "CEnvWindShared::m_iInitialWindDir")
     }
 
+    /// Reads `initial_wind_dir`, returning an error for an invalid object or incompatible schema.
     pub fn try_initial_wind_dir(&self) -> Result<u16, crate::ApiError> {
         let field = &fields::I_INITIAL_WIND_DIR;
         <u16 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `initial_wind_dir` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_initial_wind_dir` to handle errors.
     #[track_caller]
     pub fn set_initial_wind_dir(&self, value: u16) {
         crate::schema::expect_access(self.try_set_initial_wind_dir(value), "CEnvWindShared::m_iInitialWindDir");
     }
 
+    /// Writes `initial_wind_dir` with network notification, returning access errors to the caller.
     pub fn try_set_initial_wind_dir(&self, value: u16) -> Result<(), crate::ApiError> {
         let field = &fields::I_INITIAL_WIND_DIR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvWindShared::m_flInitialWindSpeed`.
+    /// Accesses engine field `CEnvWindShared::m_flInitialWindSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_initial_wind_speed` to handle errors.
     #[track_caller]
     pub fn initial_wind_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_initial_wind_speed(), "CEnvWindShared::m_flInitialWindSpeed")
     }
 
+    /// Reads `initial_wind_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_initial_wind_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_INITIAL_WIND_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `initial_wind_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_initial_wind_speed` to handle errors.
     #[track_caller]
     pub fn set_initial_wind_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_initial_wind_speed(value), "CEnvWindShared::m_flInitialWindSpeed");
     }
 
+    /// Writes `initial_wind_speed` with network notification, returning access errors to the caller.
     pub fn try_set_initial_wind_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_INITIAL_WIND_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvWindShared::m_location`.
+    /// Accesses engine field `CEnvWindShared::m_location` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_location` to handle errors.
     #[track_caller]
     pub fn location(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_location(), "CEnvWindShared::m_location")
     }
 
+    /// Reads `location`, returning an error for an invalid object or incompatible schema.
     pub fn try_location(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::LOCATION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `location` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_location` to handle errors.
     #[track_caller]
     pub fn set_location(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_location(value), "CEnvWindShared::m_location");
     }
 
+    /// Writes `location` with network notification, returning access errors to the caller.
     pub fn try_set_location(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::LOCATION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvWindShared::m_OnGustStart`.
+    /// Accesses engine field `CEnvWindShared::m_OnGustStart` (`CEntityIOOutput`).
     pub fn on_gust_start(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_GUST_START;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvWindShared::m_OnGustEnd`.
+    /// Accesses engine field `CEnvWindShared::m_OnGustEnd` (`CEntityIOOutput`).
     pub fn on_gust_end(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_GUST_END;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvWindShared::m_hEntOwner`.
+    /// Accesses engine field `CEnvWindShared::m_hEntOwner` (`CHandle< CBaseEntity >`).
     pub fn ent_owner(&self) -> super::CBaseEntity {
         let field = &fields::H_ENT_OWNER;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `ent_owner` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ent_owner` to handle errors.
     #[track_caller]
     pub fn set_ent_owner(&self, value: i32) {
         crate::schema::expect_access(self.try_set_ent_owner(value), "CEnvWindShared::m_hEntOwner");
     }
 
+    /// Writes `ent_owner` with network notification, returning access errors to the caller.
     pub fn try_set_ent_owner(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ENT_OWNER;
         self.object().set_handle(field.class, field.field, value, true)

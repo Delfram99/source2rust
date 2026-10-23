@@ -2,6 +2,42 @@
 use super::super::classes::CSplineConstraint as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CSplineConstraint`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPhysConstraint`](crate::schema::wrappers::CPhysConstraint). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CSplineConstraint)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_vAnchorOffsetRestore` | `Vector` | [`anchor_offset_restore()`](Self::anchor_offset_restore) → `Vector` | [`set_anchor_offset_restore()`](Self::set_anchor_offset_restore) |
+/// | `m_hSplineEntity` | `CHandle< CBaseEntity >` | [`spline_entity()`](Self::spline_entity) → `wrappers::CBaseEntity` | [`set_spline_entity(i32)`](Self::set_spline_entity) (full handle) |
+/// | `m_pSplineBody` | `IPhysicsBody*` | [`spline_body()`](Self::spline_body) → `wrappers::IPhysicsBody` | Through the returned object |
+/// | `m_bEnableLateralConstraint` | `bool` | [`enable_lateral_constraint()`](Self::enable_lateral_constraint) → `bool` | [`set_enable_lateral_constraint()`](Self::set_enable_lateral_constraint) |
+/// | `m_bEnableVerticalConstraint` | `bool` | [`enable_vertical_constraint()`](Self::enable_vertical_constraint) → `bool` | [`set_enable_vertical_constraint()`](Self::set_enable_vertical_constraint) |
+/// | `m_bEnableAngularConstraint` | `bool` | [`enable_angular_constraint()`](Self::enable_angular_constraint) → `bool` | [`set_enable_angular_constraint()`](Self::set_enable_angular_constraint) |
+/// | `m_bEnableLimit` | `bool` | [`enable_limit()`](Self::enable_limit) → `bool` | [`set_enable_limit()`](Self::set_enable_limit) |
+/// | `m_bFireEventsOnPath` | `bool` | [`fire_events_on_path()`](Self::fire_events_on_path) → `bool` | [`set_fire_events_on_path()`](Self::set_fire_events_on_path) |
+/// | `m_flLinearFrequency` | `float32` | [`linear_frequency()`](Self::linear_frequency) → `f32` | [`set_linear_frequency()`](Self::set_linear_frequency) |
+/// | `m_flLinarDampingRatio` | `float32` | [`linar_damping_ratio()`](Self::linar_damping_ratio) → `f32` | [`set_linar_damping_ratio()`](Self::set_linar_damping_ratio) |
+/// | `m_flJointFriction` | `float32` | [`joint_friction()`](Self::joint_friction) → `f32` | [`set_joint_friction()`](Self::set_joint_friction) |
+/// | `m_flTransitionTime` | `float32` | [`transition_time()`](Self::transition_time) → `f32` | [`set_transition_time()`](Self::set_transition_time) |
+/// | `m_vPreSolveAnchorPos` | `Vector` | [`pre_solve_anchor_pos()`](Self::pre_solve_anchor_pos) → `Vector` | [`set_pre_solve_anchor_pos()`](Self::set_pre_solve_anchor_pos) |
+/// | `m_StartTransitionTime` | `float32` | [`start_transition_time()`](Self::start_transition_time) → `f32` | [`set_start_transition_time()`](Self::set_start_transition_time) |
+/// | `m_vTangentSpaceAnchorAtTransitionStart` | `Vector` | [`tangent_space_anchor_at_transition_start()`](Self::tangent_space_anchor_at_transition_start) → `Vector` | [`set_tangent_space_anchor_at_transition_start()`](Self::set_tangent_space_anchor_at_transition_start) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CSplineConstraint(pub(crate) super::CPhysConstraint);
 
@@ -15,318 +51,418 @@ impl CSplineConstraint {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CSplineConstraint")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CSplineConstraint::m_vAnchorOffsetRestore`.
+    /// Accesses engine field `CSplineConstraint::m_vAnchorOffsetRestore` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_anchor_offset_restore` to handle errors.
     #[track_caller]
     pub fn anchor_offset_restore(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_anchor_offset_restore(), "CSplineConstraint::m_vAnchorOffsetRestore")
     }
 
+    /// Reads `anchor_offset_restore`, returning an error for an invalid object or incompatible schema.
     pub fn try_anchor_offset_restore(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_ANCHOR_OFFSET_RESTORE;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `anchor_offset_restore` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_anchor_offset_restore` to handle errors.
     #[track_caller]
     pub fn set_anchor_offset_restore(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_anchor_offset_restore(value), "CSplineConstraint::m_vAnchorOffsetRestore");
     }
 
+    /// Writes `anchor_offset_restore` with network notification, returning access errors to the caller.
     pub fn try_set_anchor_offset_restore(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_ANCHOR_OFFSET_RESTORE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSplineConstraint::m_hSplineEntity`.
+    /// Accesses engine field `CSplineConstraint::m_hSplineEntity` (`CHandle< CBaseEntity >`).
     pub fn spline_entity(&self) -> super::CBaseEntity {
         let field = &fields::H_SPLINE_ENTITY;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `spline_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spline_entity` to handle errors.
     #[track_caller]
     pub fn set_spline_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_spline_entity(value), "CSplineConstraint::m_hSplineEntity");
     }
 
+    /// Writes `spline_entity` with network notification, returning access errors to the caller.
     pub fn try_set_spline_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_SPLINE_ENTITY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CSplineConstraint::m_pSplineBody`.
+    /// Accesses engine field `CSplineConstraint::m_pSplineBody` (`IPhysicsBody*`).
     pub fn spline_body(&self) -> super::IPhysicsBody {
         let field = &fields::P_SPLINE_BODY;
         super::IPhysicsBody::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CSplineConstraint::m_bEnableLateralConstraint`.
+    /// Accesses engine field `CSplineConstraint::m_bEnableLateralConstraint` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enable_lateral_constraint` to handle errors.
     #[track_caller]
     pub fn enable_lateral_constraint(&self) -> bool {
         crate::schema::expect_access(self.try_enable_lateral_constraint(), "CSplineConstraint::m_bEnableLateralConstraint")
     }
 
+    /// Reads `enable_lateral_constraint`, returning an error for an invalid object or incompatible schema.
     pub fn try_enable_lateral_constraint(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLE_LATERAL_CONSTRAINT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enable_lateral_constraint` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enable_lateral_constraint` to handle errors.
     #[track_caller]
     pub fn set_enable_lateral_constraint(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enable_lateral_constraint(value), "CSplineConstraint::m_bEnableLateralConstraint");
     }
 
+    /// Writes `enable_lateral_constraint` with network notification, returning access errors to the caller.
     pub fn try_set_enable_lateral_constraint(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLE_LATERAL_CONSTRAINT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CSplineConstraint::m_bEnableVerticalConstraint`.
+    /// Accesses engine field `CSplineConstraint::m_bEnableVerticalConstraint` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enable_vertical_constraint` to handle errors.
     #[track_caller]
     pub fn enable_vertical_constraint(&self) -> bool {
         crate::schema::expect_access(self.try_enable_vertical_constraint(), "CSplineConstraint::m_bEnableVerticalConstraint")
     }
 
+    /// Reads `enable_vertical_constraint`, returning an error for an invalid object or incompatible schema.
     pub fn try_enable_vertical_constraint(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLE_VERTICAL_CONSTRAINT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enable_vertical_constraint` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enable_vertical_constraint` to handle errors.
     #[track_caller]
     pub fn set_enable_vertical_constraint(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enable_vertical_constraint(value), "CSplineConstraint::m_bEnableVerticalConstraint");
     }
 
+    /// Writes `enable_vertical_constraint` with network notification, returning access errors to the caller.
     pub fn try_set_enable_vertical_constraint(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLE_VERTICAL_CONSTRAINT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CSplineConstraint::m_bEnableAngularConstraint`.
+    /// Accesses engine field `CSplineConstraint::m_bEnableAngularConstraint` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enable_angular_constraint` to handle errors.
     #[track_caller]
     pub fn enable_angular_constraint(&self) -> bool {
         crate::schema::expect_access(self.try_enable_angular_constraint(), "CSplineConstraint::m_bEnableAngularConstraint")
     }
 
+    /// Reads `enable_angular_constraint`, returning an error for an invalid object or incompatible schema.
     pub fn try_enable_angular_constraint(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLE_ANGULAR_CONSTRAINT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enable_angular_constraint` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enable_angular_constraint` to handle errors.
     #[track_caller]
     pub fn set_enable_angular_constraint(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enable_angular_constraint(value), "CSplineConstraint::m_bEnableAngularConstraint");
     }
 
+    /// Writes `enable_angular_constraint` with network notification, returning access errors to the caller.
     pub fn try_set_enable_angular_constraint(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLE_ANGULAR_CONSTRAINT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CSplineConstraint::m_bEnableLimit`.
+    /// Accesses engine field `CSplineConstraint::m_bEnableLimit` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enable_limit` to handle errors.
     #[track_caller]
     pub fn enable_limit(&self) -> bool {
         crate::schema::expect_access(self.try_enable_limit(), "CSplineConstraint::m_bEnableLimit")
     }
 
+    /// Reads `enable_limit`, returning an error for an invalid object or incompatible schema.
     pub fn try_enable_limit(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLE_LIMIT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enable_limit` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enable_limit` to handle errors.
     #[track_caller]
     pub fn set_enable_limit(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enable_limit(value), "CSplineConstraint::m_bEnableLimit");
     }
 
+    /// Writes `enable_limit` with network notification, returning access errors to the caller.
     pub fn try_set_enable_limit(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLE_LIMIT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CSplineConstraint::m_bFireEventsOnPath`.
+    /// Accesses engine field `CSplineConstraint::m_bFireEventsOnPath` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fire_events_on_path` to handle errors.
     #[track_caller]
     pub fn fire_events_on_path(&self) -> bool {
         crate::schema::expect_access(self.try_fire_events_on_path(), "CSplineConstraint::m_bFireEventsOnPath")
     }
 
+    /// Reads `fire_events_on_path`, returning an error for an invalid object or incompatible schema.
     pub fn try_fire_events_on_path(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FIRE_EVENTS_ON_PATH;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `fire_events_on_path` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fire_events_on_path` to handle errors.
     #[track_caller]
     pub fn set_fire_events_on_path(&self, value: bool) {
         crate::schema::expect_access(self.try_set_fire_events_on_path(value), "CSplineConstraint::m_bFireEventsOnPath");
     }
 
+    /// Writes `fire_events_on_path` with network notification, returning access errors to the caller.
     pub fn try_set_fire_events_on_path(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FIRE_EVENTS_ON_PATH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CSplineConstraint::m_flLinearFrequency`.
+    /// Accesses engine field `CSplineConstraint::m_flLinearFrequency` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_linear_frequency` to handle errors.
     #[track_caller]
     pub fn linear_frequency(&self) -> f32 {
         crate::schema::expect_access(self.try_linear_frequency(), "CSplineConstraint::m_flLinearFrequency")
     }
 
+    /// Reads `linear_frequency`, returning an error for an invalid object or incompatible schema.
     pub fn try_linear_frequency(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LINEAR_FREQUENCY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `linear_frequency` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_linear_frequency` to handle errors.
     #[track_caller]
     pub fn set_linear_frequency(&self, value: f32) {
         crate::schema::expect_access(self.try_set_linear_frequency(value), "CSplineConstraint::m_flLinearFrequency");
     }
 
+    /// Writes `linear_frequency` with network notification, returning access errors to the caller.
     pub fn try_set_linear_frequency(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LINEAR_FREQUENCY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSplineConstraint::m_flLinarDampingRatio`.
+    /// Accesses engine field `CSplineConstraint::m_flLinarDampingRatio` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_linar_damping_ratio` to handle errors.
     #[track_caller]
     pub fn linar_damping_ratio(&self) -> f32 {
         crate::schema::expect_access(self.try_linar_damping_ratio(), "CSplineConstraint::m_flLinarDampingRatio")
     }
 
+    /// Reads `linar_damping_ratio`, returning an error for an invalid object or incompatible schema.
     pub fn try_linar_damping_ratio(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LINAR_DAMPING_RATIO;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `linar_damping_ratio` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_linar_damping_ratio` to handle errors.
     #[track_caller]
     pub fn set_linar_damping_ratio(&self, value: f32) {
         crate::schema::expect_access(self.try_set_linar_damping_ratio(value), "CSplineConstraint::m_flLinarDampingRatio");
     }
 
+    /// Writes `linar_damping_ratio` with network notification, returning access errors to the caller.
     pub fn try_set_linar_damping_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LINAR_DAMPING_RATIO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSplineConstraint::m_flJointFriction`.
+    /// Accesses engine field `CSplineConstraint::m_flJointFriction` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_joint_friction` to handle errors.
     #[track_caller]
     pub fn joint_friction(&self) -> f32 {
         crate::schema::expect_access(self.try_joint_friction(), "CSplineConstraint::m_flJointFriction")
     }
 
+    /// Reads `joint_friction`, returning an error for an invalid object or incompatible schema.
     pub fn try_joint_friction(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_JOINT_FRICTION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `joint_friction` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_joint_friction` to handle errors.
     #[track_caller]
     pub fn set_joint_friction(&self, value: f32) {
         crate::schema::expect_access(self.try_set_joint_friction(value), "CSplineConstraint::m_flJointFriction");
     }
 
+    /// Writes `joint_friction` with network notification, returning access errors to the caller.
     pub fn try_set_joint_friction(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_JOINT_FRICTION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSplineConstraint::m_flTransitionTime`.
+    /// Accesses engine field `CSplineConstraint::m_flTransitionTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_transition_time` to handle errors.
     #[track_caller]
     pub fn transition_time(&self) -> f32 {
         crate::schema::expect_access(self.try_transition_time(), "CSplineConstraint::m_flTransitionTime")
     }
 
+    /// Reads `transition_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_transition_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TRANSITION_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `transition_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_transition_time` to handle errors.
     #[track_caller]
     pub fn set_transition_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_transition_time(value), "CSplineConstraint::m_flTransitionTime");
     }
 
+    /// Writes `transition_time` with network notification, returning access errors to the caller.
     pub fn try_set_transition_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TRANSITION_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSplineConstraint::m_vPreSolveAnchorPos`.
+    /// Accesses engine field `CSplineConstraint::m_vPreSolveAnchorPos` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pre_solve_anchor_pos` to handle errors.
     #[track_caller]
     pub fn pre_solve_anchor_pos(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_pre_solve_anchor_pos(), "CSplineConstraint::m_vPreSolveAnchorPos")
     }
 
+    /// Reads `pre_solve_anchor_pos`, returning an error for an invalid object or incompatible schema.
     pub fn try_pre_solve_anchor_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_PRE_SOLVE_ANCHOR_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `pre_solve_anchor_pos` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pre_solve_anchor_pos` to handle errors.
     #[track_caller]
     pub fn set_pre_solve_anchor_pos(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_pre_solve_anchor_pos(value), "CSplineConstraint::m_vPreSolveAnchorPos");
     }
 
+    /// Writes `pre_solve_anchor_pos` with network notification, returning access errors to the caller.
     pub fn try_set_pre_solve_anchor_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_PRE_SOLVE_ANCHOR_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSplineConstraint::m_StartTransitionTime`.
+    /// Accesses engine field `CSplineConstraint::m_StartTransitionTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_transition_time` to handle errors.
     #[track_caller]
     pub fn start_transition_time(&self) -> f32 {
         crate::schema::expect_access(self.try_start_transition_time(), "CSplineConstraint::m_StartTransitionTime")
     }
 
+    /// Reads `start_transition_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_transition_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::START_TRANSITION_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `start_transition_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_transition_time` to handle errors.
     #[track_caller]
     pub fn set_start_transition_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_start_transition_time(value), "CSplineConstraint::m_StartTransitionTime");
     }
 
+    /// Writes `start_transition_time` with network notification, returning access errors to the caller.
     pub fn try_set_start_transition_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::START_TRANSITION_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSplineConstraint::m_vTangentSpaceAnchorAtTransitionStart`.
+    /// Accesses engine field `CSplineConstraint::m_vTangentSpaceAnchorAtTransitionStart` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_tangent_space_anchor_at_transition_start` to handle errors.
     #[track_caller]
     pub fn tangent_space_anchor_at_transition_start(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_tangent_space_anchor_at_transition_start(), "CSplineConstraint::m_vTangentSpaceAnchorAtTransitionStart")
     }
 
+    /// Reads `tangent_space_anchor_at_transition_start`, returning an error for an invalid object or incompatible schema.
     pub fn try_tangent_space_anchor_at_transition_start(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_TANGENT_SPACE_ANCHOR_AT_TRANSITION_START;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `tangent_space_anchor_at_transition_start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_tangent_space_anchor_at_transition_start` to handle errors.
     #[track_caller]
     pub fn set_tangent_space_anchor_at_transition_start(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_tangent_space_anchor_at_transition_start(value), "CSplineConstraint::m_vTangentSpaceAnchorAtTransitionStart");
     }
 
+    /// Writes `tangent_space_anchor_at_transition_start` with network notification, returning access errors to the caller.
     pub fn try_set_tangent_space_anchor_at_transition_start(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_TANGENT_SPACE_ANCHOR_AT_TRANSITION_START;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CPhysConstraint` base class.
     pub fn parent(&self) -> super::CPhysConstraint {
         self.0.clone()
     }

@@ -2,6 +2,45 @@
 use super::super::classes::CPlayer_MovementServices as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPlayer_MovementServices`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPlayerPawnComponent`](crate::schema::wrappers::CPlayerPawnComponent). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPlayer_MovementServices)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nImpulse` | `int32` | [`impulse()`](Self::impulse) → `i32` | [`set_impulse()`](Self::set_impulse) |
+/// | `m_nButtons` | `CInButtonState` | [`buttons()`](Self::buttons) → `wrappers::CInButtonState` | Through the returned object |
+/// | `m_nQueuedButtonDownMask` | `uint64` | [`queued_button_down_mask()`](Self::queued_button_down_mask) → `u64` | [`set_queued_button_down_mask()`](Self::set_queued_button_down_mask) |
+/// | `m_nQueuedButtonChangeMask` | `uint64` | [`queued_button_change_mask()`](Self::queued_button_change_mask) → `u64` | [`set_queued_button_change_mask()`](Self::set_queued_button_change_mask) |
+/// | `m_nButtonDoublePressed` | `uint64` | [`button_double_pressed()`](Self::button_double_pressed) → `u64` | [`set_button_double_pressed()`](Self::set_button_double_pressed) |
+/// | `m_pButtonPressedCmdNumber` | `uint32[64]` | [`button_pressed_cmd_number()`](Self::button_pressed_cmd_number) → `SchemaArray<u32>` | Through supported collection operations |
+/// | `m_nLastCommandNumberProcessed` | `uint32` | [`last_command_number_processed()`](Self::last_command_number_processed) → `u32` | [`set_last_command_number_processed()`](Self::set_last_command_number_processed) |
+/// | `m_nToggleButtonDownMask` | `uint64` | [`toggle_button_down_mask()`](Self::toggle_button_down_mask) → `u64` | [`set_toggle_button_down_mask()`](Self::set_toggle_button_down_mask) |
+/// | `m_flCmdForwardMove` | `float32` | [`cmd_forward_move()`](Self::cmd_forward_move) → `f32` | [`set_cmd_forward_move()`](Self::set_cmd_forward_move) |
+/// | `m_flCmdLeftMove` | `float32` | [`cmd_left_move()`](Self::cmd_left_move) → `f32` | [`set_cmd_left_move()`](Self::set_cmd_left_move) |
+/// | `m_flCmdUpMove` | `float32` | [`cmd_up_move()`](Self::cmd_up_move) → `f32` | [`set_cmd_up_move()`](Self::set_cmd_up_move) |
+/// | `m_flMaxspeed` | `float32` | [`maxspeed()`](Self::maxspeed) → `f32` | [`set_maxspeed()`](Self::set_maxspeed) |
+/// | `m_arrForceSubtickMoveWhen` | `float32[4]` | [`force_subtick_move_when()`](Self::force_subtick_move_when) → `SchemaArray<f32>` | Through supported collection operations |
+/// | `m_flForwardMove` | `float32` | [`forward_move()`](Self::forward_move) → `f32` | [`set_forward_move()`](Self::set_forward_move) |
+/// | `m_flLeftMove` | `float32` | [`left_move()`](Self::left_move) → `f32` | [`set_left_move()`](Self::set_left_move) |
+/// | `m_flUpMove` | `float32` | [`up_move()`](Self::up_move) → `f32` | [`set_up_move()`](Self::set_up_move) |
+/// | `m_vecLastMovementImpulses` | `Vector` | [`last_movement_impulses()`](Self::last_movement_impulses) → `Vector` | [`set_last_movement_impulses()`](Self::set_last_movement_impulses) |
+/// | `m_vecOldViewAngles` | `QAngle` | [`old_view_angles()`](Self::old_view_angles) → `QAngle` | [`set_old_view_angles()`](Self::set_old_view_angles) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPlayer_MovementServices(pub(crate) super::CPlayerPawnComponent);
 
@@ -15,351 +54,460 @@ impl CPlayer_MovementServices {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPlayer_MovementServices")
     }
 
-    /// `CPlayer_MovementServices::m_nImpulse`.
+    /// Accesses engine field `CPlayer_MovementServices::m_nImpulse` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_impulse` to handle errors.
     #[track_caller]
     pub fn impulse(&self) -> i32 {
         crate::schema::expect_access(self.try_impulse(), "CPlayer_MovementServices::m_nImpulse")
     }
 
+    /// Reads `impulse`, returning an error for an invalid object or incompatible schema.
     pub fn try_impulse(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_IMPULSE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `impulse` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_impulse` to handle errors.
     #[track_caller]
     pub fn set_impulse(&self, value: i32) {
         crate::schema::expect_access(self.try_set_impulse(value), "CPlayer_MovementServices::m_nImpulse");
     }
 
+    /// Writes `impulse` with network notification, returning access errors to the caller.
     pub fn try_set_impulse(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_IMPULSE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CPlayer_MovementServices::m_nButtons`.
+    /// Accesses engine field `CPlayer_MovementServices::m_nButtons` (`CInButtonState`).
     pub fn buttons(&self) -> super::CInButtonState {
         let field = &fields::N_BUTTONS;
         super::CInButtonState::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPlayer_MovementServices::m_nQueuedButtonDownMask`.
+    /// Accesses engine field `CPlayer_MovementServices::m_nQueuedButtonDownMask` (`uint64`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_queued_button_down_mask` to handle errors.
     #[track_caller]
     pub fn queued_button_down_mask(&self) -> u64 {
         crate::schema::expect_access(self.try_queued_button_down_mask(), "CPlayer_MovementServices::m_nQueuedButtonDownMask")
     }
 
+    /// Reads `queued_button_down_mask`, returning an error for an invalid object or incompatible schema.
     pub fn try_queued_button_down_mask(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::N_QUEUED_BUTTON_DOWN_MASK;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `queued_button_down_mask` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_queued_button_down_mask` to handle errors.
     #[track_caller]
     pub fn set_queued_button_down_mask(&self, value: u64) {
         crate::schema::expect_access(self.try_set_queued_button_down_mask(value), "CPlayer_MovementServices::m_nQueuedButtonDownMask");
     }
 
+    /// Writes `queued_button_down_mask` with network notification, returning access errors to the caller.
     pub fn try_set_queued_button_down_mask(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::N_QUEUED_BUTTON_DOWN_MASK;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPlayer_MovementServices::m_nQueuedButtonChangeMask`.
+    /// Accesses engine field `CPlayer_MovementServices::m_nQueuedButtonChangeMask` (`uint64`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_queued_button_change_mask` to handle errors.
     #[track_caller]
     pub fn queued_button_change_mask(&self) -> u64 {
         crate::schema::expect_access(self.try_queued_button_change_mask(), "CPlayer_MovementServices::m_nQueuedButtonChangeMask")
     }
 
+    /// Reads `queued_button_change_mask`, returning an error for an invalid object or incompatible schema.
     pub fn try_queued_button_change_mask(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::N_QUEUED_BUTTON_CHANGE_MASK;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `queued_button_change_mask` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_queued_button_change_mask` to handle errors.
     #[track_caller]
     pub fn set_queued_button_change_mask(&self, value: u64) {
         crate::schema::expect_access(self.try_set_queued_button_change_mask(value), "CPlayer_MovementServices::m_nQueuedButtonChangeMask");
     }
 
+    /// Writes `queued_button_change_mask` with network notification, returning access errors to the caller.
     pub fn try_set_queued_button_change_mask(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::N_QUEUED_BUTTON_CHANGE_MASK;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPlayer_MovementServices::m_nButtonDoublePressed`.
+    /// Accesses engine field `CPlayer_MovementServices::m_nButtonDoublePressed` (`uint64`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_button_double_pressed` to handle errors.
     #[track_caller]
     pub fn button_double_pressed(&self) -> u64 {
         crate::schema::expect_access(self.try_button_double_pressed(), "CPlayer_MovementServices::m_nButtonDoublePressed")
     }
 
+    /// Reads `button_double_pressed`, returning an error for an invalid object or incompatible schema.
     pub fn try_button_double_pressed(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::N_BUTTON_DOUBLE_PRESSED;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `button_double_pressed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_button_double_pressed` to handle errors.
     #[track_caller]
     pub fn set_button_double_pressed(&self, value: u64) {
         crate::schema::expect_access(self.try_set_button_double_pressed(value), "CPlayer_MovementServices::m_nButtonDoublePressed");
     }
 
+    /// Writes `button_double_pressed` with network notification, returning access errors to the caller.
     pub fn try_set_button_double_pressed(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::N_BUTTON_DOUBLE_PRESSED;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPlayer_MovementServices::m_pButtonPressedCmdNumber`.
+    /// Accesses engine field `CPlayer_MovementServices::m_pButtonPressedCmdNumber` (`uint32[64]`).
     pub fn button_pressed_cmd_number(&self) -> crate::schema::SchemaArray<u32> {
         let field = &fields::P_BUTTON_PRESSED_CMD_NUMBER;
         <crate::schema::SchemaArray<u32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPlayer_MovementServices::m_nLastCommandNumberProcessed`.
+    /// Accesses engine field `CPlayer_MovementServices::m_nLastCommandNumberProcessed` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_command_number_processed` to handle errors.
     #[track_caller]
     pub fn last_command_number_processed(&self) -> u32 {
         crate::schema::expect_access(self.try_last_command_number_processed(), "CPlayer_MovementServices::m_nLastCommandNumberProcessed")
     }
 
+    /// Reads `last_command_number_processed`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_command_number_processed(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_LAST_COMMAND_NUMBER_PROCESSED;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `last_command_number_processed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_command_number_processed` to handle errors.
     #[track_caller]
     pub fn set_last_command_number_processed(&self, value: u32) {
         crate::schema::expect_access(self.try_set_last_command_number_processed(value), "CPlayer_MovementServices::m_nLastCommandNumberProcessed");
     }
 
+    /// Writes `last_command_number_processed` with network notification, returning access errors to the caller.
     pub fn try_set_last_command_number_processed(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_LAST_COMMAND_NUMBER_PROCESSED;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPlayer_MovementServices::m_nToggleButtonDownMask`.
+    /// Accesses engine field `CPlayer_MovementServices::m_nToggleButtonDownMask` (`uint64`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_toggle_button_down_mask` to handle errors.
     #[track_caller]
     pub fn toggle_button_down_mask(&self) -> u64 {
         crate::schema::expect_access(self.try_toggle_button_down_mask(), "CPlayer_MovementServices::m_nToggleButtonDownMask")
     }
 
+    /// Reads `toggle_button_down_mask`, returning an error for an invalid object or incompatible schema.
     pub fn try_toggle_button_down_mask(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::N_TOGGLE_BUTTON_DOWN_MASK;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `toggle_button_down_mask` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_toggle_button_down_mask` to handle errors.
     #[track_caller]
     pub fn set_toggle_button_down_mask(&self, value: u64) {
         crate::schema::expect_access(self.try_set_toggle_button_down_mask(value), "CPlayer_MovementServices::m_nToggleButtonDownMask");
     }
 
+    /// Writes `toggle_button_down_mask` with network notification, returning access errors to the caller.
     pub fn try_set_toggle_button_down_mask(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::N_TOGGLE_BUTTON_DOWN_MASK;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPlayer_MovementServices::m_flCmdForwardMove`.
+    /// Accesses engine field `CPlayer_MovementServices::m_flCmdForwardMove` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cmd_forward_move` to handle errors.
     #[track_caller]
     pub fn cmd_forward_move(&self) -> f32 {
         crate::schema::expect_access(self.try_cmd_forward_move(), "CPlayer_MovementServices::m_flCmdForwardMove")
     }
 
+    /// Reads `cmd_forward_move`, returning an error for an invalid object or incompatible schema.
     pub fn try_cmd_forward_move(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CMD_FORWARD_MOVE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `cmd_forward_move` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cmd_forward_move` to handle errors.
     #[track_caller]
     pub fn set_cmd_forward_move(&self, value: f32) {
         crate::schema::expect_access(self.try_set_cmd_forward_move(value), "CPlayer_MovementServices::m_flCmdForwardMove");
     }
 
+    /// Writes `cmd_forward_move` with network notification, returning access errors to the caller.
     pub fn try_set_cmd_forward_move(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CMD_FORWARD_MOVE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPlayer_MovementServices::m_flCmdLeftMove`.
+    /// Accesses engine field `CPlayer_MovementServices::m_flCmdLeftMove` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cmd_left_move` to handle errors.
     #[track_caller]
     pub fn cmd_left_move(&self) -> f32 {
         crate::schema::expect_access(self.try_cmd_left_move(), "CPlayer_MovementServices::m_flCmdLeftMove")
     }
 
+    /// Reads `cmd_left_move`, returning an error for an invalid object or incompatible schema.
     pub fn try_cmd_left_move(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CMD_LEFT_MOVE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `cmd_left_move` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cmd_left_move` to handle errors.
     #[track_caller]
     pub fn set_cmd_left_move(&self, value: f32) {
         crate::schema::expect_access(self.try_set_cmd_left_move(value), "CPlayer_MovementServices::m_flCmdLeftMove");
     }
 
+    /// Writes `cmd_left_move` with network notification, returning access errors to the caller.
     pub fn try_set_cmd_left_move(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CMD_LEFT_MOVE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPlayer_MovementServices::m_flCmdUpMove`.
+    /// Accesses engine field `CPlayer_MovementServices::m_flCmdUpMove` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_cmd_up_move` to handle errors.
     #[track_caller]
     pub fn cmd_up_move(&self) -> f32 {
         crate::schema::expect_access(self.try_cmd_up_move(), "CPlayer_MovementServices::m_flCmdUpMove")
     }
 
+    /// Reads `cmd_up_move`, returning an error for an invalid object or incompatible schema.
     pub fn try_cmd_up_move(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_CMD_UP_MOVE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `cmd_up_move` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_cmd_up_move` to handle errors.
     #[track_caller]
     pub fn set_cmd_up_move(&self, value: f32) {
         crate::schema::expect_access(self.try_set_cmd_up_move(value), "CPlayer_MovementServices::m_flCmdUpMove");
     }
 
+    /// Writes `cmd_up_move` with network notification, returning access errors to the caller.
     pub fn try_set_cmd_up_move(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_CMD_UP_MOVE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPlayer_MovementServices::m_flMaxspeed`.
+    /// Accesses engine field `CPlayer_MovementServices::m_flMaxspeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_maxspeed` to handle errors.
     #[track_caller]
     pub fn maxspeed(&self) -> f32 {
         crate::schema::expect_access(self.try_maxspeed(), "CPlayer_MovementServices::m_flMaxspeed")
     }
 
+    /// Reads `maxspeed`, returning an error for an invalid object or incompatible schema.
     pub fn try_maxspeed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_MAXSPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `maxspeed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_maxspeed` to handle errors.
     #[track_caller]
     pub fn set_maxspeed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_maxspeed(value), "CPlayer_MovementServices::m_flMaxspeed");
     }
 
+    /// Writes `maxspeed` with network notification, returning access errors to the caller.
     pub fn try_set_maxspeed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_MAXSPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPlayer_MovementServices::m_arrForceSubtickMoveWhen`.
+    /// Accesses engine field `CPlayer_MovementServices::m_arrForceSubtickMoveWhen` (`float32[4]`).
     pub fn force_subtick_move_when(&self) -> crate::schema::SchemaArray<f32> {
         let field = &fields::ARR_FORCE_SUBTICK_MOVE_WHEN;
         <crate::schema::SchemaArray<f32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPlayer_MovementServices::m_flForwardMove`.
+    /// Accesses engine field `CPlayer_MovementServices::m_flForwardMove` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_forward_move` to handle errors.
     #[track_caller]
     pub fn forward_move(&self) -> f32 {
         crate::schema::expect_access(self.try_forward_move(), "CPlayer_MovementServices::m_flForwardMove")
     }
 
+    /// Reads `forward_move`, returning an error for an invalid object or incompatible schema.
     pub fn try_forward_move(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FORWARD_MOVE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `forward_move` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_forward_move` to handle errors.
     #[track_caller]
     pub fn set_forward_move(&self, value: f32) {
         crate::schema::expect_access(self.try_set_forward_move(value), "CPlayer_MovementServices::m_flForwardMove");
     }
 
+    /// Writes `forward_move` with network notification, returning access errors to the caller.
     pub fn try_set_forward_move(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FORWARD_MOVE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPlayer_MovementServices::m_flLeftMove`.
+    /// Accesses engine field `CPlayer_MovementServices::m_flLeftMove` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_left_move` to handle errors.
     #[track_caller]
     pub fn left_move(&self) -> f32 {
         crate::schema::expect_access(self.try_left_move(), "CPlayer_MovementServices::m_flLeftMove")
     }
 
+    /// Reads `left_move`, returning an error for an invalid object or incompatible schema.
     pub fn try_left_move(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LEFT_MOVE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `left_move` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_left_move` to handle errors.
     #[track_caller]
     pub fn set_left_move(&self, value: f32) {
         crate::schema::expect_access(self.try_set_left_move(value), "CPlayer_MovementServices::m_flLeftMove");
     }
 
+    /// Writes `left_move` with network notification, returning access errors to the caller.
     pub fn try_set_left_move(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LEFT_MOVE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPlayer_MovementServices::m_flUpMove`.
+    /// Accesses engine field `CPlayer_MovementServices::m_flUpMove` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_up_move` to handle errors.
     #[track_caller]
     pub fn up_move(&self) -> f32 {
         crate::schema::expect_access(self.try_up_move(), "CPlayer_MovementServices::m_flUpMove")
     }
 
+    /// Reads `up_move`, returning an error for an invalid object or incompatible schema.
     pub fn try_up_move(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_UP_MOVE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `up_move` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_up_move` to handle errors.
     #[track_caller]
     pub fn set_up_move(&self, value: f32) {
         crate::schema::expect_access(self.try_set_up_move(value), "CPlayer_MovementServices::m_flUpMove");
     }
 
+    /// Writes `up_move` with network notification, returning access errors to the caller.
     pub fn try_set_up_move(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_UP_MOVE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPlayer_MovementServices::m_vecLastMovementImpulses`.
+    /// Accesses engine field `CPlayer_MovementServices::m_vecLastMovementImpulses` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_movement_impulses` to handle errors.
     #[track_caller]
     pub fn last_movement_impulses(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_last_movement_impulses(), "CPlayer_MovementServices::m_vecLastMovementImpulses")
     }
 
+    /// Reads `last_movement_impulses`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_movement_impulses(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_LAST_MOVEMENT_IMPULSES;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `last_movement_impulses` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_movement_impulses` to handle errors.
     #[track_caller]
     pub fn set_last_movement_impulses(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_last_movement_impulses(value), "CPlayer_MovementServices::m_vecLastMovementImpulses");
     }
 
+    /// Writes `last_movement_impulses` with network notification, returning access errors to the caller.
     pub fn try_set_last_movement_impulses(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_LAST_MOVEMENT_IMPULSES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPlayer_MovementServices::m_vecOldViewAngles`.
+    /// Accesses engine field `CPlayer_MovementServices::m_vecOldViewAngles` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_old_view_angles` to handle errors.
     #[track_caller]
     pub fn old_view_angles(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_old_view_angles(), "CPlayer_MovementServices::m_vecOldViewAngles")
     }
 
+    /// Reads `old_view_angles`, returning an error for an invalid object or incompatible schema.
     pub fn try_old_view_angles(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::VEC_OLD_VIEW_ANGLES;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `old_view_angles` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_old_view_angles` to handle errors.
     #[track_caller]
     pub fn set_old_view_angles(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_old_view_angles(value), "CPlayer_MovementServices::m_vecOldViewAngles");
     }
 
+    /// Writes `old_view_angles` with network notification, returning access errors to the caller.
     pub fn try_set_old_view_angles(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_OLD_VIEW_ANGLES;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CPlayerPawnComponent` base class.
     pub fn parent(&self) -> super::CPlayerPawnComponent {
         self.0.clone()
     }

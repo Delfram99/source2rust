@@ -2,6 +2,24 @@
 use super::super::classes::CAnimGraphControllerBase as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CAnimGraphControllerBase`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CAnimGraphControllerBase)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hExternalGraph` | `ExternalAnimGraphHandle_t` | [`external_graph()`](Self::external_graph) → `wrappers::ExternalAnimGraphHandle_t` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CAnimGraphControllerBase(pub(crate) SchemaObject);
 
@@ -15,19 +33,22 @@ impl CAnimGraphControllerBase {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CAnimGraphControllerBase")
     }
 
-    /// `CAnimGraphControllerBase::m_hExternalGraph`.
+    /// Accesses engine field `CAnimGraphControllerBase::m_hExternalGraph` (`ExternalAnimGraphHandle_t`).
     pub fn external_graph(&self) -> super::ExternalAnimGraphHandle_t {
         let field = &fields::H_EXTERNAL_GRAPH;
         super::ExternalAnimGraphHandle_t::new(self.object().follow(field.class, field.field))

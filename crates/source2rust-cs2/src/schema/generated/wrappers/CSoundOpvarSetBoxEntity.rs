@@ -2,6 +2,36 @@
 use super::super::classes::CSoundOpvarSetBoxEntity as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CSoundOpvarSetBoxEntity`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CSoundOpvarSetPointEntity`](crate::schema::wrappers::CSoundOpvarSetPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CSoundOpvarSetBoxEntity)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_vDistanceInnerMins` | `Vector` | [`distance_inner_mins()`](Self::distance_inner_mins) → `Vector` | [`set_distance_inner_mins()`](Self::set_distance_inner_mins) |
+/// | `m_vDistanceInnerMaxs` | `Vector` | [`distance_inner_maxs()`](Self::distance_inner_maxs) → `Vector` | [`set_distance_inner_maxs()`](Self::set_distance_inner_maxs) |
+/// | `m_vDistanceOuterMins` | `Vector` | [`distance_outer_mins()`](Self::distance_outer_mins) → `Vector` | [`set_distance_outer_mins()`](Self::set_distance_outer_mins) |
+/// | `m_vDistanceOuterMaxs` | `Vector` | [`distance_outer_maxs()`](Self::distance_outer_maxs) → `Vector` | [`set_distance_outer_maxs()`](Self::set_distance_outer_maxs) |
+/// | `m_nBoxDirection` | `int32` | [`box_direction()`](Self::box_direction) → `i32` | [`set_box_direction()`](Self::set_box_direction) |
+/// | `m_vInnerMins` | `Vector` | [`inner_mins()`](Self::inner_mins) → `Vector` | [`set_inner_mins()`](Self::set_inner_mins) |
+/// | `m_vInnerMaxs` | `Vector` | [`inner_maxs()`](Self::inner_maxs) → `Vector` | [`set_inner_maxs()`](Self::set_inner_maxs) |
+/// | `m_vOuterMins` | `Vector` | [`outer_mins()`](Self::outer_mins) → `Vector` | [`set_outer_mins()`](Self::set_outer_mins) |
+/// | `m_vOuterMaxs` | `Vector` | [`outer_maxs()`](Self::outer_maxs) → `Vector` | [`set_outer_maxs()`](Self::set_outer_maxs) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CSoundOpvarSetBoxEntity(pub(crate) super::CSoundOpvarSetPointEntity);
 
@@ -15,212 +45,280 @@ impl CSoundOpvarSetBoxEntity {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CSoundOpvarSetBoxEntity")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CSoundOpvarSetBoxEntity::m_vDistanceInnerMins`.
+    /// Accesses engine field `CSoundOpvarSetBoxEntity::m_vDistanceInnerMins` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_distance_inner_mins` to handle errors.
     #[track_caller]
     pub fn distance_inner_mins(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_distance_inner_mins(), "CSoundOpvarSetBoxEntity::m_vDistanceInnerMins")
     }
 
+    /// Reads `distance_inner_mins`, returning an error for an invalid object or incompatible schema.
     pub fn try_distance_inner_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_DISTANCE_INNER_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `distance_inner_mins` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_distance_inner_mins` to handle errors.
     #[track_caller]
     pub fn set_distance_inner_mins(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_distance_inner_mins(value), "CSoundOpvarSetBoxEntity::m_vDistanceInnerMins");
     }
 
+    /// Writes `distance_inner_mins` with network notification, returning access errors to the caller.
     pub fn try_set_distance_inner_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_DISTANCE_INNER_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetBoxEntity::m_vDistanceInnerMaxs`.
+    /// Accesses engine field `CSoundOpvarSetBoxEntity::m_vDistanceInnerMaxs` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_distance_inner_maxs` to handle errors.
     #[track_caller]
     pub fn distance_inner_maxs(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_distance_inner_maxs(), "CSoundOpvarSetBoxEntity::m_vDistanceInnerMaxs")
     }
 
+    /// Reads `distance_inner_maxs`, returning an error for an invalid object or incompatible schema.
     pub fn try_distance_inner_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_DISTANCE_INNER_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `distance_inner_maxs` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_distance_inner_maxs` to handle errors.
     #[track_caller]
     pub fn set_distance_inner_maxs(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_distance_inner_maxs(value), "CSoundOpvarSetBoxEntity::m_vDistanceInnerMaxs");
     }
 
+    /// Writes `distance_inner_maxs` with network notification, returning access errors to the caller.
     pub fn try_set_distance_inner_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_DISTANCE_INNER_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetBoxEntity::m_vDistanceOuterMins`.
+    /// Accesses engine field `CSoundOpvarSetBoxEntity::m_vDistanceOuterMins` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_distance_outer_mins` to handle errors.
     #[track_caller]
     pub fn distance_outer_mins(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_distance_outer_mins(), "CSoundOpvarSetBoxEntity::m_vDistanceOuterMins")
     }
 
+    /// Reads `distance_outer_mins`, returning an error for an invalid object or incompatible schema.
     pub fn try_distance_outer_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_DISTANCE_OUTER_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `distance_outer_mins` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_distance_outer_mins` to handle errors.
     #[track_caller]
     pub fn set_distance_outer_mins(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_distance_outer_mins(value), "CSoundOpvarSetBoxEntity::m_vDistanceOuterMins");
     }
 
+    /// Writes `distance_outer_mins` with network notification, returning access errors to the caller.
     pub fn try_set_distance_outer_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_DISTANCE_OUTER_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetBoxEntity::m_vDistanceOuterMaxs`.
+    /// Accesses engine field `CSoundOpvarSetBoxEntity::m_vDistanceOuterMaxs` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_distance_outer_maxs` to handle errors.
     #[track_caller]
     pub fn distance_outer_maxs(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_distance_outer_maxs(), "CSoundOpvarSetBoxEntity::m_vDistanceOuterMaxs")
     }
 
+    /// Reads `distance_outer_maxs`, returning an error for an invalid object or incompatible schema.
     pub fn try_distance_outer_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_DISTANCE_OUTER_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `distance_outer_maxs` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_distance_outer_maxs` to handle errors.
     #[track_caller]
     pub fn set_distance_outer_maxs(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_distance_outer_maxs(value), "CSoundOpvarSetBoxEntity::m_vDistanceOuterMaxs");
     }
 
+    /// Writes `distance_outer_maxs` with network notification, returning access errors to the caller.
     pub fn try_set_distance_outer_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_DISTANCE_OUTER_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetBoxEntity::m_nBoxDirection`.
+    /// Accesses engine field `CSoundOpvarSetBoxEntity::m_nBoxDirection` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_box_direction` to handle errors.
     #[track_caller]
     pub fn box_direction(&self) -> i32 {
         crate::schema::expect_access(self.try_box_direction(), "CSoundOpvarSetBoxEntity::m_nBoxDirection")
     }
 
+    /// Reads `box_direction`, returning an error for an invalid object or incompatible schema.
     pub fn try_box_direction(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_BOX_DIRECTION;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `box_direction` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_box_direction` to handle errors.
     #[track_caller]
     pub fn set_box_direction(&self, value: i32) {
         crate::schema::expect_access(self.try_set_box_direction(value), "CSoundOpvarSetBoxEntity::m_nBoxDirection");
     }
 
+    /// Writes `box_direction` with network notification, returning access errors to the caller.
     pub fn try_set_box_direction(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_BOX_DIRECTION;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetBoxEntity::m_vInnerMins`.
+    /// Accesses engine field `CSoundOpvarSetBoxEntity::m_vInnerMins` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_inner_mins` to handle errors.
     #[track_caller]
     pub fn inner_mins(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_inner_mins(), "CSoundOpvarSetBoxEntity::m_vInnerMins")
     }
 
+    /// Reads `inner_mins`, returning an error for an invalid object or incompatible schema.
     pub fn try_inner_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_INNER_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `inner_mins` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_inner_mins` to handle errors.
     #[track_caller]
     pub fn set_inner_mins(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_inner_mins(value), "CSoundOpvarSetBoxEntity::m_vInnerMins");
     }
 
+    /// Writes `inner_mins` with network notification, returning access errors to the caller.
     pub fn try_set_inner_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_INNER_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetBoxEntity::m_vInnerMaxs`.
+    /// Accesses engine field `CSoundOpvarSetBoxEntity::m_vInnerMaxs` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_inner_maxs` to handle errors.
     #[track_caller]
     pub fn inner_maxs(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_inner_maxs(), "CSoundOpvarSetBoxEntity::m_vInnerMaxs")
     }
 
+    /// Reads `inner_maxs`, returning an error for an invalid object or incompatible schema.
     pub fn try_inner_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_INNER_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `inner_maxs` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_inner_maxs` to handle errors.
     #[track_caller]
     pub fn set_inner_maxs(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_inner_maxs(value), "CSoundOpvarSetBoxEntity::m_vInnerMaxs");
     }
 
+    /// Writes `inner_maxs` with network notification, returning access errors to the caller.
     pub fn try_set_inner_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_INNER_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetBoxEntity::m_vOuterMins`.
+    /// Accesses engine field `CSoundOpvarSetBoxEntity::m_vOuterMins` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_outer_mins` to handle errors.
     #[track_caller]
     pub fn outer_mins(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_outer_mins(), "CSoundOpvarSetBoxEntity::m_vOuterMins")
     }
 
+    /// Reads `outer_mins`, returning an error for an invalid object or incompatible schema.
     pub fn try_outer_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_OUTER_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `outer_mins` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_outer_mins` to handle errors.
     #[track_caller]
     pub fn set_outer_mins(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_outer_mins(value), "CSoundOpvarSetBoxEntity::m_vOuterMins");
     }
 
+    /// Writes `outer_mins` with network notification, returning access errors to the caller.
     pub fn try_set_outer_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_OUTER_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CSoundOpvarSetBoxEntity::m_vOuterMaxs`.
+    /// Accesses engine field `CSoundOpvarSetBoxEntity::m_vOuterMaxs` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_outer_maxs` to handle errors.
     #[track_caller]
     pub fn outer_maxs(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_outer_maxs(), "CSoundOpvarSetBoxEntity::m_vOuterMaxs")
     }
 
+    /// Reads `outer_maxs`, returning an error for an invalid object or incompatible schema.
     pub fn try_outer_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_OUTER_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `outer_maxs` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_outer_maxs` to handle errors.
     #[track_caller]
     pub fn set_outer_maxs(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_outer_maxs(value), "CSoundOpvarSetBoxEntity::m_vOuterMaxs");
     }
 
+    /// Writes `outer_maxs` with network notification, returning access errors to the caller.
     pub fn try_set_outer_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_OUTER_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CSoundOpvarSetPointEntity` base class.
     pub fn parent(&self) -> super::CSoundOpvarSetPointEntity {
         self.0.clone()
     }

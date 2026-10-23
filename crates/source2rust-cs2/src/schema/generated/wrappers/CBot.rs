@@ -2,6 +2,36 @@
 use super::super::classes::CBot as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CBot`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CBot)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_pController` | `CCSPlayerController*` | [`controller()`](Self::controller) → `wrappers::CCSPlayerController` | Through the returned object |
+/// | `m_pPlayer` | `CCSPlayerPawn*` | [`player()`](Self::player) → `wrappers::CCSPlayerPawn` | Through the returned object |
+/// | `m_bHasSpawned` | `bool` | [`has_spawned()`](Self::has_spawned) → `bool` | [`set_has_spawned()`](Self::set_has_spawned) |
+/// | `m_id` | `uint32` | [`id()`](Self::id) → `u32` | [`set_id()`](Self::set_id) |
+/// | `m_isRunning` | `bool` | [`is_running()`](Self::is_running) → `bool` | [`set_is_running()`](Self::set_is_running) |
+/// | `m_isCrouching` | `bool` | [`is_crouching()`](Self::is_crouching) → `bool` | [`set_is_crouching()`](Self::set_is_crouching) |
+/// | `m_forwardSpeed` | `float32` | [`forward_speed()`](Self::forward_speed) → `f32` | [`set_forward_speed()`](Self::set_forward_speed) |
+/// | `m_leftSpeed` | `float32` | [`left_speed()`](Self::left_speed) → `f32` | [`set_left_speed()`](Self::set_left_speed) |
+/// | `m_verticalSpeed` | `float32` | [`vertical_speed()`](Self::vertical_speed) → `f32` | [`set_vertical_speed()`](Self::set_vertical_speed) |
+/// | `m_buttonFlags` | `uint64` | [`button_flags()`](Self::button_flags) → `u64` | [`set_button_flags()`](Self::set_button_flags) |
+/// | `m_jumpTimestamp` | `float32` | [`jump_timestamp()`](Self::jump_timestamp) → `f32` | [`set_jump_timestamp()`](Self::set_jump_timestamp) |
+/// | `m_viewForward` | `Vector` | [`view_forward()`](Self::view_forward) → `Vector` | [`set_view_forward()`](Self::set_view_forward) |
+/// | `m_postureStackIndex` | `int32` | [`posture_stack_index()`](Self::posture_stack_index) → `i32` | [`set_posture_stack_index()`](Self::set_posture_stack_index) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CBot(pub(crate) SchemaObject);
 
@@ -15,256 +45,336 @@ impl CBot {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CBot")
     }
 
-    /// `CBot::m_pController`.
+    /// Accesses engine field `CBot::m_pController` (`CCSPlayerController*`).
     pub fn controller(&self) -> super::CCSPlayerController {
         let field = &fields::P_CONTROLLER;
         super::CCSPlayerController::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBot::m_pPlayer`.
+    /// Accesses engine field `CBot::m_pPlayer` (`CCSPlayerPawn*`).
     pub fn player(&self) -> super::CCSPlayerPawn {
         let field = &fields::P_PLAYER;
         super::CCSPlayerPawn::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBot::m_bHasSpawned`.
+    /// Accesses engine field `CBot::m_bHasSpawned` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_has_spawned` to handle errors.
     #[track_caller]
     pub fn has_spawned(&self) -> bool {
         crate::schema::expect_access(self.try_has_spawned(), "CBot::m_bHasSpawned")
     }
 
+    /// Reads `has_spawned`, returning an error for an invalid object or incompatible schema.
     pub fn try_has_spawned(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_SPAWNED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `has_spawned` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_has_spawned` to handle errors.
     #[track_caller]
     pub fn set_has_spawned(&self, value: bool) {
         crate::schema::expect_access(self.try_set_has_spawned(value), "CBot::m_bHasSpawned");
     }
 
+    /// Writes `has_spawned` with network notification, returning access errors to the caller.
     pub fn try_set_has_spawned(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_SPAWNED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBot::m_id`.
+    /// Accesses engine field `CBot::m_id` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_id` to handle errors.
     #[track_caller]
     pub fn id(&self) -> u32 {
         crate::schema::expect_access(self.try_id(), "CBot::m_id")
     }
 
+    /// Reads `id`, returning an error for an invalid object or incompatible schema.
     pub fn try_id(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::ID;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `id` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_id` to handle errors.
     #[track_caller]
     pub fn set_id(&self, value: u32) {
         crate::schema::expect_access(self.try_set_id(value), "CBot::m_id");
     }
 
+    /// Writes `id` with network notification, returning access errors to the caller.
     pub fn try_set_id(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::ID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBot::m_isRunning`.
+    /// Accesses engine field `CBot::m_isRunning` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_running` to handle errors.
     #[track_caller]
     pub fn is_running(&self) -> bool {
         crate::schema::expect_access(self.try_is_running(), "CBot::m_isRunning")
     }
 
+    /// Reads `is_running`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_running(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_RUNNING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_running` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_running` to handle errors.
     #[track_caller]
     pub fn set_is_running(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_running(value), "CBot::m_isRunning");
     }
 
+    /// Writes `is_running` with network notification, returning access errors to the caller.
     pub fn try_set_is_running(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_RUNNING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBot::m_isCrouching`.
+    /// Accesses engine field `CBot::m_isCrouching` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_crouching` to handle errors.
     #[track_caller]
     pub fn is_crouching(&self) -> bool {
         crate::schema::expect_access(self.try_is_crouching(), "CBot::m_isCrouching")
     }
 
+    /// Reads `is_crouching`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_crouching(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_CROUCHING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_crouching` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_crouching` to handle errors.
     #[track_caller]
     pub fn set_is_crouching(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_crouching(value), "CBot::m_isCrouching");
     }
 
+    /// Writes `is_crouching` with network notification, returning access errors to the caller.
     pub fn try_set_is_crouching(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_CROUCHING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBot::m_forwardSpeed`.
+    /// Accesses engine field `CBot::m_forwardSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_forward_speed` to handle errors.
     #[track_caller]
     pub fn forward_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_forward_speed(), "CBot::m_forwardSpeed")
     }
 
+    /// Reads `forward_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_forward_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FORWARD_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `forward_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_forward_speed` to handle errors.
     #[track_caller]
     pub fn set_forward_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_forward_speed(value), "CBot::m_forwardSpeed");
     }
 
+    /// Writes `forward_speed` with network notification, returning access errors to the caller.
     pub fn try_set_forward_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FORWARD_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBot::m_leftSpeed`.
+    /// Accesses engine field `CBot::m_leftSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_left_speed` to handle errors.
     #[track_caller]
     pub fn left_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_left_speed(), "CBot::m_leftSpeed")
     }
 
+    /// Reads `left_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_left_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LEFT_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `left_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_left_speed` to handle errors.
     #[track_caller]
     pub fn set_left_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_left_speed(value), "CBot::m_leftSpeed");
     }
 
+    /// Writes `left_speed` with network notification, returning access errors to the caller.
     pub fn try_set_left_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LEFT_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBot::m_verticalSpeed`.
+    /// Accesses engine field `CBot::m_verticalSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_vertical_speed` to handle errors.
     #[track_caller]
     pub fn vertical_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_vertical_speed(), "CBot::m_verticalSpeed")
     }
 
+    /// Reads `vertical_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_vertical_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::VERTICAL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `vertical_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_vertical_speed` to handle errors.
     #[track_caller]
     pub fn set_vertical_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_vertical_speed(value), "CBot::m_verticalSpeed");
     }
 
+    /// Writes `vertical_speed` with network notification, returning access errors to the caller.
     pub fn try_set_vertical_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::VERTICAL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBot::m_buttonFlags`.
+    /// Accesses engine field `CBot::m_buttonFlags` (`uint64`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_button_flags` to handle errors.
     #[track_caller]
     pub fn button_flags(&self) -> u64 {
         crate::schema::expect_access(self.try_button_flags(), "CBot::m_buttonFlags")
     }
 
+    /// Reads `button_flags`, returning an error for an invalid object or incompatible schema.
     pub fn try_button_flags(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::BUTTON_FLAGS;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `button_flags` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_button_flags` to handle errors.
     #[track_caller]
     pub fn set_button_flags(&self, value: u64) {
         crate::schema::expect_access(self.try_set_button_flags(value), "CBot::m_buttonFlags");
     }
 
+    /// Writes `button_flags` with network notification, returning access errors to the caller.
     pub fn try_set_button_flags(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::BUTTON_FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBot::m_jumpTimestamp`.
+    /// Accesses engine field `CBot::m_jumpTimestamp` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_jump_timestamp` to handle errors.
     #[track_caller]
     pub fn jump_timestamp(&self) -> f32 {
         crate::schema::expect_access(self.try_jump_timestamp(), "CBot::m_jumpTimestamp")
     }
 
+    /// Reads `jump_timestamp`, returning an error for an invalid object or incompatible schema.
     pub fn try_jump_timestamp(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::JUMP_TIMESTAMP;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `jump_timestamp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_jump_timestamp` to handle errors.
     #[track_caller]
     pub fn set_jump_timestamp(&self, value: f32) {
         crate::schema::expect_access(self.try_set_jump_timestamp(value), "CBot::m_jumpTimestamp");
     }
 
+    /// Writes `jump_timestamp` with network notification, returning access errors to the caller.
     pub fn try_set_jump_timestamp(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::JUMP_TIMESTAMP;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBot::m_viewForward`.
+    /// Accesses engine field `CBot::m_viewForward` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_view_forward` to handle errors.
     #[track_caller]
     pub fn view_forward(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_view_forward(), "CBot::m_viewForward")
     }
 
+    /// Reads `view_forward`, returning an error for an invalid object or incompatible schema.
     pub fn try_view_forward(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VIEW_FORWARD;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `view_forward` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_view_forward` to handle errors.
     #[track_caller]
     pub fn set_view_forward(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_view_forward(value), "CBot::m_viewForward");
     }
 
+    /// Writes `view_forward` with network notification, returning access errors to the caller.
     pub fn try_set_view_forward(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VIEW_FORWARD;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBot::m_postureStackIndex`.
+    /// Accesses engine field `CBot::m_postureStackIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_posture_stack_index` to handle errors.
     #[track_caller]
     pub fn posture_stack_index(&self) -> i32 {
         crate::schema::expect_access(self.try_posture_stack_index(), "CBot::m_postureStackIndex")
     }
 
+    /// Reads `posture_stack_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_posture_stack_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::POSTURE_STACK_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `posture_stack_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_posture_stack_index` to handle errors.
     #[track_caller]
     pub fn set_posture_stack_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_posture_stack_index(value), "CBot::m_postureStackIndex");
     }
 
+    /// Writes `posture_stack_index` with network notification, returning access errors to the caller.
     pub fn try_set_posture_stack_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::POSTURE_STACK_INDEX;
         self.object().set_int(field.class, field.field, value, true)

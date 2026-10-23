@@ -2,6 +2,53 @@
 use super::super::classes::CFuncShatterglass as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CFuncShatterglass`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseModelEntity`](crate::schema::wrappers::CBaseModelEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CFuncShatterglass)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_matPanelTransform` | `matrix3x4_t` | [`mat_panel_transform()`](Self::mat_panel_transform) → `Matrix3x4` | [`set_mat_panel_transform()`](Self::set_mat_panel_transform) |
+/// | `m_matPanelTransformWsTemp` | `matrix3x4_t` | [`mat_panel_transform_ws_temp()`](Self::mat_panel_transform_ws_temp) → `Matrix3x4` | [`set_mat_panel_transform_ws_temp()`](Self::set_mat_panel_transform_ws_temp) |
+/// | `m_vecShatterGlassShards` | `CUtlVector< uint32 >` | [`shatter_glass_shards()`](Self::shatter_glass_shards) → `SchemaVector<u32>` | Through supported collection operations |
+/// | `m_PanelSize` | `Vector2D` | [`panel_size()`](Self::panel_size) → `Vector2D` | [`set_panel_size()`](Self::set_panel_size) |
+/// | `m_flLastShatterSoundEmitTime` | `float32` | [`last_shatter_sound_emit_time()`](Self::last_shatter_sound_emit_time) → `f32` | [`set_last_shatter_sound_emit_time()`](Self::set_last_shatter_sound_emit_time) |
+/// | `m_flLastCleanupTime` | `float32` | [`last_cleanup_time()`](Self::last_cleanup_time) → `f32` | [`set_last_cleanup_time()`](Self::set_last_cleanup_time) |
+/// | `m_flInitAtTime` | `float32` | [`init_at_time()`](Self::init_at_time) → `f32` | [`set_init_at_time()`](Self::set_init_at_time) |
+/// | `m_flGlassThickness` | `float32` | [`glass_thickness()`](Self::glass_thickness) → `f32` | [`set_glass_thickness()`](Self::set_glass_thickness) |
+/// | `m_flSpawnInvulnerability` | `float32` | [`spawn_invulnerability()`](Self::spawn_invulnerability) → `f32` | [`set_spawn_invulnerability()`](Self::set_spawn_invulnerability) |
+/// | `m_bBreakSilent` | `bool` | [`break_silent()`](Self::break_silent) → `bool` | [`set_break_silent()`](Self::set_break_silent) |
+/// | `m_bBreakShardless` | `bool` | [`break_shardless()`](Self::break_shardless) → `bool` | [`set_break_shardless()`](Self::set_break_shardless) |
+/// | `m_bBroken` | `bool` | [`broken()`](Self::broken) → `bool` | [`set_broken()`](Self::set_broken) |
+/// | `m_bGlassNavIgnore` | `bool` | [`glass_nav_ignore()`](Self::glass_nav_ignore) → `bool` | [`set_glass_nav_ignore()`](Self::set_glass_nav_ignore) |
+/// | `m_bGlassInFrame` | `bool` | [`glass_in_frame()`](Self::glass_in_frame) → `bool` | [`set_glass_in_frame()`](Self::set_glass_in_frame) |
+/// | `m_bStartBroken` | `bool` | [`start_broken()`](Self::start_broken) → `bool` | [`set_start_broken()`](Self::set_start_broken) |
+/// | `m_iInitialDamageType` | `uint8` | [`initial_damage_type()`](Self::initial_damage_type) → `u8` | [`set_initial_damage_type()`](Self::set_initial_damage_type) |
+/// | `m_szDamagePositioningEntityName01` | `CUtlSymbolLarge` | [`damage_positioning_entity_name01()`](Self::damage_positioning_entity_name01) → `String` | [`set_damage_positioning_entity_name01()`](Self::set_damage_positioning_entity_name01) |
+/// | `m_szDamagePositioningEntityName02` | `CUtlSymbolLarge` | [`damage_positioning_entity_name02()`](Self::damage_positioning_entity_name02) → `String` | [`set_damage_positioning_entity_name02()`](Self::set_damage_positioning_entity_name02) |
+/// | `m_szDamagePositioningEntityName03` | `CUtlSymbolLarge` | [`damage_positioning_entity_name03()`](Self::damage_positioning_entity_name03) → `String` | [`set_damage_positioning_entity_name03()`](Self::set_damage_positioning_entity_name03) |
+/// | `m_szDamagePositioningEntityName04` | `CUtlSymbolLarge` | [`damage_positioning_entity_name04()`](Self::damage_positioning_entity_name04) → `String` | [`set_damage_positioning_entity_name04()`](Self::set_damage_positioning_entity_name04) |
+/// | `m_vInitialDamagePositions` | `CUtlVector< VectorWS >` | [`initial_damage_positions()`](Self::initial_damage_positions) → `SchemaVector<Vector>` | Through supported collection operations |
+/// | `m_vExtraDamagePositions` | `CUtlVector< VectorWS >` | [`extra_damage_positions()`](Self::extra_damage_positions) → `SchemaVector<Vector>` | Through supported collection operations |
+/// | `m_vInitialPanelVertices` | `CUtlVector< Vector4D >` | [`initial_panel_vertices()`](Self::initial_panel_vertices) → `SchemaVector<Vector4D>` | Through supported collection operations |
+/// | `m_OnBroken` | `CEntityIOOutput` | [`on_broken()`](Self::on_broken) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_iSurfaceType` | `uint8` | [`surface_type()`](Self::surface_type) → `u8` | [`set_surface_type()`](Self::set_surface_type) |
+/// | `m_hMaterialDamageBase` | `CStrongHandle< InfoForResourceTypeIMaterial2 >` | [`material_damage_base()`](Self::material_damage_base) → `ResourceHandle` | Read only |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CFuncShatterglass(pub(crate) super::CBaseModelEntity);
 
@@ -15,484 +62,632 @@ impl CFuncShatterglass {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CFuncShatterglass")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CFuncShatterglass::m_matPanelTransform`.
+    /// Accesses engine field `CFuncShatterglass::m_matPanelTransform` (`matrix3x4_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_mat_panel_transform` to handle errors.
     #[track_caller]
     pub fn mat_panel_transform(&self) -> crate::schema::Matrix3x4 {
         crate::schema::expect_access(self.try_mat_panel_transform(), "CFuncShatterglass::m_matPanelTransform")
     }
 
+    /// Reads `mat_panel_transform`, returning an error for an invalid object or incompatible schema.
     pub fn try_mat_panel_transform(&self) -> Result<crate::schema::Matrix3x4, crate::ApiError> {
         let field = &fields::MAT_PANEL_TRANSFORM;
         <crate::schema::Matrix3x4 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `mat_panel_transform` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_mat_panel_transform` to handle errors.
     #[track_caller]
     pub fn set_mat_panel_transform(&self, value: crate::schema::Matrix3x4) {
         crate::schema::expect_access(self.try_set_mat_panel_transform(value), "CFuncShatterglass::m_matPanelTransform");
     }
 
+    /// Writes `mat_panel_transform` with network notification, returning access errors to the caller.
     pub fn try_set_mat_panel_transform(&self, value: crate::schema::Matrix3x4) -> Result<(), crate::ApiError> {
         let field = &fields::MAT_PANEL_TRANSFORM;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncShatterglass::m_matPanelTransformWsTemp`.
+    /// Accesses engine field `CFuncShatterglass::m_matPanelTransformWsTemp` (`matrix3x4_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_mat_panel_transform_ws_temp` to handle errors.
     #[track_caller]
     pub fn mat_panel_transform_ws_temp(&self) -> crate::schema::Matrix3x4 {
         crate::schema::expect_access(self.try_mat_panel_transform_ws_temp(), "CFuncShatterglass::m_matPanelTransformWsTemp")
     }
 
+    /// Reads `mat_panel_transform_ws_temp`, returning an error for an invalid object or incompatible schema.
     pub fn try_mat_panel_transform_ws_temp(&self) -> Result<crate::schema::Matrix3x4, crate::ApiError> {
         let field = &fields::MAT_PANEL_TRANSFORM_WS_TEMP;
         <crate::schema::Matrix3x4 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `mat_panel_transform_ws_temp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_mat_panel_transform_ws_temp` to handle errors.
     #[track_caller]
     pub fn set_mat_panel_transform_ws_temp(&self, value: crate::schema::Matrix3x4) {
         crate::schema::expect_access(self.try_set_mat_panel_transform_ws_temp(value), "CFuncShatterglass::m_matPanelTransformWsTemp");
     }
 
+    /// Writes `mat_panel_transform_ws_temp` with network notification, returning access errors to the caller.
     pub fn try_set_mat_panel_transform_ws_temp(&self, value: crate::schema::Matrix3x4) -> Result<(), crate::ApiError> {
         let field = &fields::MAT_PANEL_TRANSFORM_WS_TEMP;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncShatterglass::m_vecShatterGlassShards`.
+    /// Accesses engine field `CFuncShatterglass::m_vecShatterGlassShards` (`CUtlVector< uint32 >`).
     pub fn shatter_glass_shards(&self) -> crate::schema::SchemaVector<u32> {
         let field = &fields::VEC_SHATTER_GLASS_SHARDS;
         <crate::schema::SchemaVector<u32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncShatterglass::m_PanelSize`.
+    /// Accesses engine field `CFuncShatterglass::m_PanelSize` (`Vector2D`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_panel_size` to handle errors.
     #[track_caller]
     pub fn panel_size(&self) -> crate::schema::Vector2D {
         crate::schema::expect_access(self.try_panel_size(), "CFuncShatterglass::m_PanelSize")
     }
 
+    /// Reads `panel_size`, returning an error for an invalid object or incompatible schema.
     pub fn try_panel_size(&self) -> Result<crate::schema::Vector2D, crate::ApiError> {
         let field = &fields::PANEL_SIZE;
         <crate::schema::Vector2D as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `panel_size` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_panel_size` to handle errors.
     #[track_caller]
     pub fn set_panel_size(&self, value: crate::schema::Vector2D) {
         crate::schema::expect_access(self.try_set_panel_size(value), "CFuncShatterglass::m_PanelSize");
     }
 
+    /// Writes `panel_size` with network notification, returning access errors to the caller.
     pub fn try_set_panel_size(&self, value: crate::schema::Vector2D) -> Result<(), crate::ApiError> {
         let field = &fields::PANEL_SIZE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncShatterglass::m_flLastShatterSoundEmitTime`.
+    /// Accesses engine field `CFuncShatterglass::m_flLastShatterSoundEmitTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_shatter_sound_emit_time` to handle errors.
     #[track_caller]
     pub fn last_shatter_sound_emit_time(&self) -> f32 {
         crate::schema::expect_access(self.try_last_shatter_sound_emit_time(), "CFuncShatterglass::m_flLastShatterSoundEmitTime")
     }
 
+    /// Reads `last_shatter_sound_emit_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_shatter_sound_emit_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_SHATTER_SOUND_EMIT_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_shatter_sound_emit_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_shatter_sound_emit_time` to handle errors.
     #[track_caller]
     pub fn set_last_shatter_sound_emit_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_shatter_sound_emit_time(value), "CFuncShatterglass::m_flLastShatterSoundEmitTime");
     }
 
+    /// Writes `last_shatter_sound_emit_time` with network notification, returning access errors to the caller.
     pub fn try_set_last_shatter_sound_emit_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_SHATTER_SOUND_EMIT_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncShatterglass::m_flLastCleanupTime`.
+    /// Accesses engine field `CFuncShatterglass::m_flLastCleanupTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_cleanup_time` to handle errors.
     #[track_caller]
     pub fn last_cleanup_time(&self) -> f32 {
         crate::schema::expect_access(self.try_last_cleanup_time(), "CFuncShatterglass::m_flLastCleanupTime")
     }
 
+    /// Reads `last_cleanup_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_cleanup_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LAST_CLEANUP_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_cleanup_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_cleanup_time` to handle errors.
     #[track_caller]
     pub fn set_last_cleanup_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_cleanup_time(value), "CFuncShatterglass::m_flLastCleanupTime");
     }
 
+    /// Writes `last_cleanup_time` with network notification, returning access errors to the caller.
     pub fn try_set_last_cleanup_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LAST_CLEANUP_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncShatterglass::m_flInitAtTime`.
+    /// Accesses engine field `CFuncShatterglass::m_flInitAtTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_init_at_time` to handle errors.
     #[track_caller]
     pub fn init_at_time(&self) -> f32 {
         crate::schema::expect_access(self.try_init_at_time(), "CFuncShatterglass::m_flInitAtTime")
     }
 
+    /// Reads `init_at_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_init_at_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_INIT_AT_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `init_at_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_init_at_time` to handle errors.
     #[track_caller]
     pub fn set_init_at_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_init_at_time(value), "CFuncShatterglass::m_flInitAtTime");
     }
 
+    /// Writes `init_at_time` with network notification, returning access errors to the caller.
     pub fn try_set_init_at_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_INIT_AT_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncShatterglass::m_flGlassThickness`.
+    /// Accesses engine field `CFuncShatterglass::m_flGlassThickness` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_glass_thickness` to handle errors.
     #[track_caller]
     pub fn glass_thickness(&self) -> f32 {
         crate::schema::expect_access(self.try_glass_thickness(), "CFuncShatterglass::m_flGlassThickness")
     }
 
+    /// Reads `glass_thickness`, returning an error for an invalid object or incompatible schema.
     pub fn try_glass_thickness(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_GLASS_THICKNESS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `glass_thickness` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_glass_thickness` to handle errors.
     #[track_caller]
     pub fn set_glass_thickness(&self, value: f32) {
         crate::schema::expect_access(self.try_set_glass_thickness(value), "CFuncShatterglass::m_flGlassThickness");
     }
 
+    /// Writes `glass_thickness` with network notification, returning access errors to the caller.
     pub fn try_set_glass_thickness(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_GLASS_THICKNESS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncShatterglass::m_flSpawnInvulnerability`.
+    /// Accesses engine field `CFuncShatterglass::m_flSpawnInvulnerability` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_spawn_invulnerability` to handle errors.
     #[track_caller]
     pub fn spawn_invulnerability(&self) -> f32 {
         crate::schema::expect_access(self.try_spawn_invulnerability(), "CFuncShatterglass::m_flSpawnInvulnerability")
     }
 
+    /// Reads `spawn_invulnerability`, returning an error for an invalid object or incompatible schema.
     pub fn try_spawn_invulnerability(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPAWN_INVULNERABILITY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `spawn_invulnerability` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_spawn_invulnerability` to handle errors.
     #[track_caller]
     pub fn set_spawn_invulnerability(&self, value: f32) {
         crate::schema::expect_access(self.try_set_spawn_invulnerability(value), "CFuncShatterglass::m_flSpawnInvulnerability");
     }
 
+    /// Writes `spawn_invulnerability` with network notification, returning access errors to the caller.
     pub fn try_set_spawn_invulnerability(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPAWN_INVULNERABILITY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncShatterglass::m_bBreakSilent`.
+    /// Accesses engine field `CFuncShatterglass::m_bBreakSilent` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_break_silent` to handle errors.
     #[track_caller]
     pub fn break_silent(&self) -> bool {
         crate::schema::expect_access(self.try_break_silent(), "CFuncShatterglass::m_bBreakSilent")
     }
 
+    /// Reads `break_silent`, returning an error for an invalid object or incompatible schema.
     pub fn try_break_silent(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_BREAK_SILENT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `break_silent` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_break_silent` to handle errors.
     #[track_caller]
     pub fn set_break_silent(&self, value: bool) {
         crate::schema::expect_access(self.try_set_break_silent(value), "CFuncShatterglass::m_bBreakSilent");
     }
 
+    /// Writes `break_silent` with network notification, returning access errors to the caller.
     pub fn try_set_break_silent(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_BREAK_SILENT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncShatterglass::m_bBreakShardless`.
+    /// Accesses engine field `CFuncShatterglass::m_bBreakShardless` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_break_shardless` to handle errors.
     #[track_caller]
     pub fn break_shardless(&self) -> bool {
         crate::schema::expect_access(self.try_break_shardless(), "CFuncShatterglass::m_bBreakShardless")
     }
 
+    /// Reads `break_shardless`, returning an error for an invalid object or incompatible schema.
     pub fn try_break_shardless(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_BREAK_SHARDLESS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `break_shardless` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_break_shardless` to handle errors.
     #[track_caller]
     pub fn set_break_shardless(&self, value: bool) {
         crate::schema::expect_access(self.try_set_break_shardless(value), "CFuncShatterglass::m_bBreakShardless");
     }
 
+    /// Writes `break_shardless` with network notification, returning access errors to the caller.
     pub fn try_set_break_shardless(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_BREAK_SHARDLESS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncShatterglass::m_bBroken`.
+    /// Accesses engine field `CFuncShatterglass::m_bBroken` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_broken` to handle errors.
     #[track_caller]
     pub fn broken(&self) -> bool {
         crate::schema::expect_access(self.try_broken(), "CFuncShatterglass::m_bBroken")
     }
 
+    /// Reads `broken`, returning an error for an invalid object or incompatible schema.
     pub fn try_broken(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_BROKEN;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `broken` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_broken` to handle errors.
     #[track_caller]
     pub fn set_broken(&self, value: bool) {
         crate::schema::expect_access(self.try_set_broken(value), "CFuncShatterglass::m_bBroken");
     }
 
+    /// Writes `broken` with network notification, returning access errors to the caller.
     pub fn try_set_broken(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_BROKEN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncShatterglass::m_bGlassNavIgnore`.
+    /// Accesses engine field `CFuncShatterglass::m_bGlassNavIgnore` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_glass_nav_ignore` to handle errors.
     #[track_caller]
     pub fn glass_nav_ignore(&self) -> bool {
         crate::schema::expect_access(self.try_glass_nav_ignore(), "CFuncShatterglass::m_bGlassNavIgnore")
     }
 
+    /// Reads `glass_nav_ignore`, returning an error for an invalid object or incompatible schema.
     pub fn try_glass_nav_ignore(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_GLASS_NAV_IGNORE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `glass_nav_ignore` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_glass_nav_ignore` to handle errors.
     #[track_caller]
     pub fn set_glass_nav_ignore(&self, value: bool) {
         crate::schema::expect_access(self.try_set_glass_nav_ignore(value), "CFuncShatterglass::m_bGlassNavIgnore");
     }
 
+    /// Writes `glass_nav_ignore` with network notification, returning access errors to the caller.
     pub fn try_set_glass_nav_ignore(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_GLASS_NAV_IGNORE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncShatterglass::m_bGlassInFrame`.
+    /// Accesses engine field `CFuncShatterglass::m_bGlassInFrame` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_glass_in_frame` to handle errors.
     #[track_caller]
     pub fn glass_in_frame(&self) -> bool {
         crate::schema::expect_access(self.try_glass_in_frame(), "CFuncShatterglass::m_bGlassInFrame")
     }
 
+    /// Reads `glass_in_frame`, returning an error for an invalid object or incompatible schema.
     pub fn try_glass_in_frame(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_GLASS_IN_FRAME;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `glass_in_frame` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_glass_in_frame` to handle errors.
     #[track_caller]
     pub fn set_glass_in_frame(&self, value: bool) {
         crate::schema::expect_access(self.try_set_glass_in_frame(value), "CFuncShatterglass::m_bGlassInFrame");
     }
 
+    /// Writes `glass_in_frame` with network notification, returning access errors to the caller.
     pub fn try_set_glass_in_frame(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_GLASS_IN_FRAME;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncShatterglass::m_bStartBroken`.
+    /// Accesses engine field `CFuncShatterglass::m_bStartBroken` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_start_broken` to handle errors.
     #[track_caller]
     pub fn start_broken(&self) -> bool {
         crate::schema::expect_access(self.try_start_broken(), "CFuncShatterglass::m_bStartBroken")
     }
 
+    /// Reads `start_broken`, returning an error for an invalid object or incompatible schema.
     pub fn try_start_broken(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_START_BROKEN;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `start_broken` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_start_broken` to handle errors.
     #[track_caller]
     pub fn set_start_broken(&self, value: bool) {
         crate::schema::expect_access(self.try_set_start_broken(value), "CFuncShatterglass::m_bStartBroken");
     }
 
+    /// Writes `start_broken` with network notification, returning access errors to the caller.
     pub fn try_set_start_broken(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_START_BROKEN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncShatterglass::m_iInitialDamageType`.
+    /// Accesses engine field `CFuncShatterglass::m_iInitialDamageType` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_initial_damage_type` to handle errors.
     #[track_caller]
     pub fn initial_damage_type(&self) -> u8 {
         crate::schema::expect_access(self.try_initial_damage_type(), "CFuncShatterglass::m_iInitialDamageType")
     }
 
+    /// Reads `initial_damage_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_initial_damage_type(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::I_INITIAL_DAMAGE_TYPE;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `initial_damage_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_initial_damage_type` to handle errors.
     #[track_caller]
     pub fn set_initial_damage_type(&self, value: u8) {
         crate::schema::expect_access(self.try_set_initial_damage_type(value), "CFuncShatterglass::m_iInitialDamageType");
     }
 
+    /// Writes `initial_damage_type` with network notification, returning access errors to the caller.
     pub fn try_set_initial_damage_type(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::I_INITIAL_DAMAGE_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncShatterglass::m_szDamagePositioningEntityName01`.
+    /// Accesses engine field `CFuncShatterglass::m_szDamagePositioningEntityName01` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damage_positioning_entity_name01` to handle errors.
     #[track_caller]
     pub fn damage_positioning_entity_name01(&self) -> String {
         crate::schema::expect_access(self.try_damage_positioning_entity_name01(), "CFuncShatterglass::m_szDamagePositioningEntityName01")
     }
 
+    /// Reads `damage_positioning_entity_name01`, returning an error for an invalid object or incompatible schema.
     pub fn try_damage_positioning_entity_name01(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_DAMAGE_POSITIONING_ENTITY_NAME01;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `damage_positioning_entity_name01` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damage_positioning_entity_name01` to handle errors.
     #[track_caller]
     pub fn set_damage_positioning_entity_name01(&self, value: &str) {
         crate::schema::expect_access(self.try_set_damage_positioning_entity_name01(value), "CFuncShatterglass::m_szDamagePositioningEntityName01");
     }
 
+    /// Writes `damage_positioning_entity_name01` with network notification, returning access errors to the caller.
     pub fn try_set_damage_positioning_entity_name01(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_DAMAGE_POSITIONING_ENTITY_NAME01;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncShatterglass::m_szDamagePositioningEntityName02`.
+    /// Accesses engine field `CFuncShatterglass::m_szDamagePositioningEntityName02` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damage_positioning_entity_name02` to handle errors.
     #[track_caller]
     pub fn damage_positioning_entity_name02(&self) -> String {
         crate::schema::expect_access(self.try_damage_positioning_entity_name02(), "CFuncShatterglass::m_szDamagePositioningEntityName02")
     }
 
+    /// Reads `damage_positioning_entity_name02`, returning an error for an invalid object or incompatible schema.
     pub fn try_damage_positioning_entity_name02(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_DAMAGE_POSITIONING_ENTITY_NAME02;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `damage_positioning_entity_name02` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damage_positioning_entity_name02` to handle errors.
     #[track_caller]
     pub fn set_damage_positioning_entity_name02(&self, value: &str) {
         crate::schema::expect_access(self.try_set_damage_positioning_entity_name02(value), "CFuncShatterglass::m_szDamagePositioningEntityName02");
     }
 
+    /// Writes `damage_positioning_entity_name02` with network notification, returning access errors to the caller.
     pub fn try_set_damage_positioning_entity_name02(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_DAMAGE_POSITIONING_ENTITY_NAME02;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncShatterglass::m_szDamagePositioningEntityName03`.
+    /// Accesses engine field `CFuncShatterglass::m_szDamagePositioningEntityName03` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damage_positioning_entity_name03` to handle errors.
     #[track_caller]
     pub fn damage_positioning_entity_name03(&self) -> String {
         crate::schema::expect_access(self.try_damage_positioning_entity_name03(), "CFuncShatterglass::m_szDamagePositioningEntityName03")
     }
 
+    /// Reads `damage_positioning_entity_name03`, returning an error for an invalid object or incompatible schema.
     pub fn try_damage_positioning_entity_name03(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_DAMAGE_POSITIONING_ENTITY_NAME03;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `damage_positioning_entity_name03` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damage_positioning_entity_name03` to handle errors.
     #[track_caller]
     pub fn set_damage_positioning_entity_name03(&self, value: &str) {
         crate::schema::expect_access(self.try_set_damage_positioning_entity_name03(value), "CFuncShatterglass::m_szDamagePositioningEntityName03");
     }
 
+    /// Writes `damage_positioning_entity_name03` with network notification, returning access errors to the caller.
     pub fn try_set_damage_positioning_entity_name03(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_DAMAGE_POSITIONING_ENTITY_NAME03;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncShatterglass::m_szDamagePositioningEntityName04`.
+    /// Accesses engine field `CFuncShatterglass::m_szDamagePositioningEntityName04` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damage_positioning_entity_name04` to handle errors.
     #[track_caller]
     pub fn damage_positioning_entity_name04(&self) -> String {
         crate::schema::expect_access(self.try_damage_positioning_entity_name04(), "CFuncShatterglass::m_szDamagePositioningEntityName04")
     }
 
+    /// Reads `damage_positioning_entity_name04`, returning an error for an invalid object or incompatible schema.
     pub fn try_damage_positioning_entity_name04(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_DAMAGE_POSITIONING_ENTITY_NAME04;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `damage_positioning_entity_name04` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damage_positioning_entity_name04` to handle errors.
     #[track_caller]
     pub fn set_damage_positioning_entity_name04(&self, value: &str) {
         crate::schema::expect_access(self.try_set_damage_positioning_entity_name04(value), "CFuncShatterglass::m_szDamagePositioningEntityName04");
     }
 
+    /// Writes `damage_positioning_entity_name04` with network notification, returning access errors to the caller.
     pub fn try_set_damage_positioning_entity_name04(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_DAMAGE_POSITIONING_ENTITY_NAME04;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncShatterglass::m_vInitialDamagePositions`.
+    /// Accesses engine field `CFuncShatterglass::m_vInitialDamagePositions` (`CUtlVector< VectorWS >`).
     pub fn initial_damage_positions(&self) -> crate::schema::SchemaVector<crate::schema::Vector> {
         let field = &fields::V_INITIAL_DAMAGE_POSITIONS;
         <crate::schema::SchemaVector<crate::schema::Vector>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncShatterglass::m_vExtraDamagePositions`.
+    /// Accesses engine field `CFuncShatterglass::m_vExtraDamagePositions` (`CUtlVector< VectorWS >`).
     pub fn extra_damage_positions(&self) -> crate::schema::SchemaVector<crate::schema::Vector> {
         let field = &fields::V_EXTRA_DAMAGE_POSITIONS;
         <crate::schema::SchemaVector<crate::schema::Vector>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncShatterglass::m_vInitialPanelVertices`.
+    /// Accesses engine field `CFuncShatterglass::m_vInitialPanelVertices` (`CUtlVector< Vector4D >`).
     pub fn initial_panel_vertices(&self) -> crate::schema::SchemaVector<crate::schema::Vector4D> {
         let field = &fields::V_INITIAL_PANEL_VERTICES;
         <crate::schema::SchemaVector<crate::schema::Vector4D>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncShatterglass::m_OnBroken`.
+    /// Accesses engine field `CFuncShatterglass::m_OnBroken` (`CEntityIOOutput`).
     pub fn on_broken(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_BROKEN;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncShatterglass::m_iSurfaceType`.
+    /// Accesses engine field `CFuncShatterglass::m_iSurfaceType` (`uint8`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_surface_type` to handle errors.
     #[track_caller]
     pub fn surface_type(&self) -> u8 {
         crate::schema::expect_access(self.try_surface_type(), "CFuncShatterglass::m_iSurfaceType")
     }
 
+    /// Reads `surface_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_surface_type(&self) -> Result<u8, crate::ApiError> {
         let field = &fields::I_SURFACE_TYPE;
         <u8 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `surface_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_surface_type` to handle errors.
     #[track_caller]
     pub fn set_surface_type(&self, value: u8) {
         crate::schema::expect_access(self.try_set_surface_type(value), "CFuncShatterglass::m_iSurfaceType");
     }
 
+    /// Writes `surface_type` with network notification, returning access errors to the caller.
     pub fn try_set_surface_type(&self, value: u8) -> Result<(), crate::ApiError> {
         let field = &fields::I_SURFACE_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CFuncShatterglass::m_hMaterialDamageBase`.
+    /// Accesses engine field `CFuncShatterglass::m_hMaterialDamageBase` (`CStrongHandle< InfoForResourceTypeIMaterial2 >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_material_damage_base` to handle errors.
     #[track_caller]
     pub fn material_damage_base(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_material_damage_base(), "CFuncShatterglass::m_hMaterialDamageBase")
     }
 
+    /// Reads `material_damage_base`, returning an error for an invalid object or incompatible schema.
     pub fn try_material_damage_base(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_MATERIAL_DAMAGE_BASE;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseModelEntity` base class.
     pub fn parent(&self) -> super::CBaseModelEntity {
         self.0.clone()
     }

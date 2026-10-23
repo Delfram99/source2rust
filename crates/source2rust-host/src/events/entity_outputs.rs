@@ -97,6 +97,7 @@ mod sealed {
     pub trait Sealed {}
 }
 
+/// Sealed conversion for output variants; supported types are i32, u32, f32, bool and String.
 pub trait VariantValue: sealed::Sealed + Sized {
     #[doc(hidden)]
     fn read(value: &Variant<'_>) -> Result<Self, ApiError>;
@@ -161,6 +162,7 @@ impl VariantValue for String {
     }
 }
 
+/// Explicit removal handle for an entity output hook; dropping it does not unregister.
 pub struct EntityOutputHook {
     classname: CString,
     output: CString,
@@ -170,6 +172,7 @@ pub struct EntityOutputHook {
 }
 
 impl EntityOutputHook {
+    /// Removes this output hook before plugin unload.
     #[track_caller]
     pub fn unregister(self) {
         let result = entity_api().and_then(|api| {

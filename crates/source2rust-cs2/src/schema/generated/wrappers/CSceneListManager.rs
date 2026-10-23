@@ -2,6 +2,30 @@
 use super::super::classes::CSceneListManager as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CSceneListManager`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CSceneListManager)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hListManagers` | `CUtlVector< CHandle< CSceneListManager > >` | [`list_managers()`](Self::list_managers) → `SchemaVector<EntityHandle<wrappers::CSceneListManager>>` | Through supported collection operations |
+/// | `m_iszScenes` | `CUtlSymbolLarge[16]` | [`scenes()`](Self::scenes) → `SchemaArray<String>` | Through supported collection operations |
+/// | `m_hScenes` | `CHandle< CBaseEntity >[16]` | [`scenes_2()`](Self::scenes_2) → `SchemaArray<EntityHandle<wrappers::CBaseEntity>>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CSceneListManager(pub(crate) super::CLogicalEntity);
 
@@ -15,41 +39,46 @@ impl CSceneListManager {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CSceneListManager")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CSceneListManager::m_hListManagers`.
+    /// Accesses engine field `CSceneListManager::m_hListManagers` (`CUtlVector< CHandle< CSceneListManager > >`).
     pub fn list_managers(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CSceneListManager>> {
         let field = &fields::H_LIST_MANAGERS;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CSceneListManager>>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CSceneListManager::m_iszScenes`.
+    /// Accesses engine field `CSceneListManager::m_iszScenes` (`CUtlSymbolLarge[16]`).
     pub fn scenes(&self) -> crate::schema::SchemaArray<String> {
         let field = &fields::ISZ_SCENES;
         <crate::schema::SchemaArray<String>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CSceneListManager::m_hScenes`.
+    /// Accesses engine field `CSceneListManager::m_hScenes` (`CHandle< CBaseEntity >[16]`).
     pub fn scenes_2(&self) -> crate::schema::SchemaArray<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>> {
         let field = &fields::H_SCENES;
         <crate::schema::SchemaArray<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>>>::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

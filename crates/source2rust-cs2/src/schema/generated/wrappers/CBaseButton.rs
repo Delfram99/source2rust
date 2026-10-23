@@ -2,6 +2,53 @@
 use super::super::classes::CBaseButton as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CBaseButton`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseToggle`](crate::schema::wrappers::CBaseToggle). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CBaseButton)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_angMoveEntitySpace` | `QAngle` | [`move_entity_space()`](Self::move_entity_space) → `QAngle` | [`set_move_entity_space()`](Self::set_move_entity_space) |
+/// | `m_fStayPushed` | `bool` | [`stay_pushed()`](Self::stay_pushed) → `bool` | [`set_stay_pushed()`](Self::set_stay_pushed) |
+/// | `m_fRotating` | `bool` | [`rotating()`](Self::rotating) → `bool` | [`set_rotating()`](Self::set_rotating) |
+/// | `m_ls` | `locksound_t` | [`ls()`](Self::ls) → `wrappers::locksound_t` | Through the returned object |
+/// | `m_sUseSound` | `CGameSoundEventName` | [`s_use_sound()`](Self::s_use_sound) → `String` | [`set_s_use_sound()`](Self::set_s_use_sound) |
+/// | `m_sLockedSound` | `CGameSoundEventName` | [`s_locked_sound()`](Self::s_locked_sound) → `String` | [`set_s_locked_sound()`](Self::set_s_locked_sound) |
+/// | `m_sUnlockedSound` | `CGameSoundEventName` | [`s_unlocked_sound()`](Self::s_unlocked_sound) → `String` | [`set_s_unlocked_sound()`](Self::set_s_unlocked_sound) |
+/// | `m_sOverrideAnticipationName` | `CUtlSymbolLarge` | [`s_override_anticipation_name()`](Self::s_override_anticipation_name) → `String` | [`set_s_override_anticipation_name()`](Self::set_s_override_anticipation_name) |
+/// | `m_bLocked` | `bool` | [`locked()`](Self::locked) → `bool` | [`set_locked()`](Self::set_locked) |
+/// | `m_bDisabled` | `bool` | [`disabled()`](Self::disabled) → `bool` | [`set_disabled()`](Self::set_disabled) |
+/// | `m_flSpeed` | `float32` | [`speed()`](Self::speed) → `f32` | [`set_speed()`](Self::set_speed) |
+/// | `m_flUseLockedTime` | `float32` | [`use_locked_time()`](Self::use_locked_time) → `f32` | [`set_use_locked_time()`](Self::set_use_locked_time) |
+/// | `m_bSolidBsp` | `bool` | [`solid_bsp()`](Self::solid_bsp) → `bool` | [`set_solid_bsp()`](Self::set_solid_bsp) |
+/// | `m_OnDamaged` | `CEntityIOOutput` | [`on_damaged()`](Self::on_damaged) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnPressed` | `CEntityIOOutput` | [`on_pressed()`](Self::on_pressed) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnUseLocked` | `CEntityIOOutput` | [`on_use_locked()`](Self::on_use_locked) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnIn` | `CEntityIOOutput` | [`on_in()`](Self::on_in) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnOut` | `CEntityIOOutput` | [`on_out()`](Self::on_out) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_nState` | `int32` | [`state()`](Self::state) → `i32` | [`set_state()`](Self::set_state) |
+/// | `m_hConstraint` | `CEntityHandle` | [`constraint()`](Self::constraint) → `EntityHandle<wrappers::CEntityInstance>` | [`set_constraint()`](Self::set_constraint) |
+/// | `m_hConstraintParent` | `CEntityHandle` | [`constraint_parent()`](Self::constraint_parent) → `EntityHandle<wrappers::CEntityInstance>` | [`set_constraint_parent()`](Self::set_constraint_parent) |
+/// | `m_bForceNpcExclude` | `bool` | [`force_npc_exclude()`](Self::force_npc_exclude) → `bool` | [`set_force_npc_exclude()`](Self::set_force_npc_exclude) |
+/// | `m_sGlowEntity` | `CUtlSymbolLarge` | [`s_glow_entity()`](Self::s_glow_entity) → `String` | [`set_s_glow_entity()`](Self::set_s_glow_entity) |
+/// | `m_glowEntity` | `CHandle< CBaseModelEntity >` | [`glow_entity()`](Self::glow_entity) → `wrappers::CBaseModelEntity` | [`set_glow_entity(i32)`](Self::set_glow_entity) (full handle) |
+/// | `m_usable` | `bool` | [`usable()`](Self::usable) → `bool` | [`set_usable()`](Self::set_usable) |
+/// | `m_szDisplayText` | `CUtlSymbolLarge` | [`display_text()`](Self::display_text) → `String` | [`set_display_text()`](Self::set_display_text) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CBaseButton(pub(crate) super::CBaseToggle);
 
@@ -15,474 +62,616 @@ impl CBaseButton {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CBaseButton")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CBaseButton::m_angMoveEntitySpace`.
+    /// Accesses engine field `CBaseButton::m_angMoveEntitySpace` (`QAngle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_move_entity_space` to handle errors.
     #[track_caller]
     pub fn move_entity_space(&self) -> crate::schema::QAngle {
         crate::schema::expect_access(self.try_move_entity_space(), "CBaseButton::m_angMoveEntitySpace")
     }
 
+    /// Reads `move_entity_space`, returning an error for an invalid object or incompatible schema.
     pub fn try_move_entity_space(&self) -> Result<crate::schema::QAngle, crate::ApiError> {
         let field = &fields::ANG_MOVE_ENTITY_SPACE;
         <crate::schema::QAngle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `move_entity_space` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_move_entity_space` to handle errors.
     #[track_caller]
     pub fn set_move_entity_space(&self, value: crate::schema::QAngle) {
         crate::schema::expect_access(self.try_set_move_entity_space(value), "CBaseButton::m_angMoveEntitySpace");
     }
 
+    /// Writes `move_entity_space` with network notification, returning access errors to the caller.
     pub fn try_set_move_entity_space(&self, value: crate::schema::QAngle) -> Result<(), crate::ApiError> {
         let field = &fields::ANG_MOVE_ENTITY_SPACE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseButton::m_fStayPushed`.
+    /// Accesses engine field `CBaseButton::m_fStayPushed` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_stay_pushed` to handle errors.
     #[track_caller]
     pub fn stay_pushed(&self) -> bool {
         crate::schema::expect_access(self.try_stay_pushed(), "CBaseButton::m_fStayPushed")
     }
 
+    /// Reads `stay_pushed`, returning an error for an invalid object or incompatible schema.
     pub fn try_stay_pushed(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::F_STAY_PUSHED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `stay_pushed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_stay_pushed` to handle errors.
     #[track_caller]
     pub fn set_stay_pushed(&self, value: bool) {
         crate::schema::expect_access(self.try_set_stay_pushed(value), "CBaseButton::m_fStayPushed");
     }
 
+    /// Writes `stay_pushed` with network notification, returning access errors to the caller.
     pub fn try_set_stay_pushed(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::F_STAY_PUSHED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseButton::m_fRotating`.
+    /// Accesses engine field `CBaseButton::m_fRotating` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_rotating` to handle errors.
     #[track_caller]
     pub fn rotating(&self) -> bool {
         crate::schema::expect_access(self.try_rotating(), "CBaseButton::m_fRotating")
     }
 
+    /// Reads `rotating`, returning an error for an invalid object or incompatible schema.
     pub fn try_rotating(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::F_ROTATING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `rotating` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_rotating` to handle errors.
     #[track_caller]
     pub fn set_rotating(&self, value: bool) {
         crate::schema::expect_access(self.try_set_rotating(value), "CBaseButton::m_fRotating");
     }
 
+    /// Writes `rotating` with network notification, returning access errors to the caller.
     pub fn try_set_rotating(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::F_ROTATING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseButton::m_ls`.
+    /// Accesses engine field `CBaseButton::m_ls` (`locksound_t`).
     pub fn ls(&self) -> super::locksound_t {
         let field = &fields::LS;
         super::locksound_t::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseButton::m_sUseSound`.
+    /// Accesses engine field `CBaseButton::m_sUseSound` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_use_sound` to handle errors.
     #[track_caller]
     pub fn s_use_sound(&self) -> String {
         crate::schema::expect_access(self.try_s_use_sound(), "CBaseButton::m_sUseSound")
     }
 
+    /// Reads `s_use_sound`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_use_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_USE_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_use_sound` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_use_sound` to handle errors.
     #[track_caller]
     pub fn set_s_use_sound(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_use_sound(value), "CBaseButton::m_sUseSound");
     }
 
+    /// Writes `s_use_sound` with network notification, returning access errors to the caller.
     pub fn try_set_s_use_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_USE_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBaseButton::m_sLockedSound`.
+    /// Accesses engine field `CBaseButton::m_sLockedSound` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_locked_sound` to handle errors.
     #[track_caller]
     pub fn s_locked_sound(&self) -> String {
         crate::schema::expect_access(self.try_s_locked_sound(), "CBaseButton::m_sLockedSound")
     }
 
+    /// Reads `s_locked_sound`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_locked_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_LOCKED_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_locked_sound` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_locked_sound` to handle errors.
     #[track_caller]
     pub fn set_s_locked_sound(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_locked_sound(value), "CBaseButton::m_sLockedSound");
     }
 
+    /// Writes `s_locked_sound` with network notification, returning access errors to the caller.
     pub fn try_set_s_locked_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_LOCKED_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBaseButton::m_sUnlockedSound`.
+    /// Accesses engine field `CBaseButton::m_sUnlockedSound` (`CGameSoundEventName`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_unlocked_sound` to handle errors.
     #[track_caller]
     pub fn s_unlocked_sound(&self) -> String {
         crate::schema::expect_access(self.try_s_unlocked_sound(), "CBaseButton::m_sUnlockedSound")
     }
 
+    /// Reads `s_unlocked_sound`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_unlocked_sound(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_UNLOCKED_SOUND;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_unlocked_sound` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_unlocked_sound` to handle errors.
     #[track_caller]
     pub fn set_s_unlocked_sound(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_unlocked_sound(value), "CBaseButton::m_sUnlockedSound");
     }
 
+    /// Writes `s_unlocked_sound` with network notification, returning access errors to the caller.
     pub fn try_set_s_unlocked_sound(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_UNLOCKED_SOUND;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBaseButton::m_sOverrideAnticipationName`.
+    /// Accesses engine field `CBaseButton::m_sOverrideAnticipationName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_override_anticipation_name` to handle errors.
     #[track_caller]
     pub fn s_override_anticipation_name(&self) -> String {
         crate::schema::expect_access(self.try_s_override_anticipation_name(), "CBaseButton::m_sOverrideAnticipationName")
     }
 
+    /// Reads `s_override_anticipation_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_override_anticipation_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_OVERRIDE_ANTICIPATION_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_override_anticipation_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_override_anticipation_name` to handle errors.
     #[track_caller]
     pub fn set_s_override_anticipation_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_override_anticipation_name(value), "CBaseButton::m_sOverrideAnticipationName");
     }
 
+    /// Writes `s_override_anticipation_name` with network notification, returning access errors to the caller.
     pub fn try_set_s_override_anticipation_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_OVERRIDE_ANTICIPATION_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBaseButton::m_bLocked`.
+    /// Accesses engine field `CBaseButton::m_bLocked` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_locked` to handle errors.
     #[track_caller]
     pub fn locked(&self) -> bool {
         crate::schema::expect_access(self.try_locked(), "CBaseButton::m_bLocked")
     }
 
+    /// Reads `locked`, returning an error for an invalid object or incompatible schema.
     pub fn try_locked(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_LOCKED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `locked` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_locked` to handle errors.
     #[track_caller]
     pub fn set_locked(&self, value: bool) {
         crate::schema::expect_access(self.try_set_locked(value), "CBaseButton::m_bLocked");
     }
 
+    /// Writes `locked` with network notification, returning access errors to the caller.
     pub fn try_set_locked(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_LOCKED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseButton::m_bDisabled`.
+    /// Accesses engine field `CBaseButton::m_bDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disabled` to handle errors.
     #[track_caller]
     pub fn disabled(&self) -> bool {
         crate::schema::expect_access(self.try_disabled(), "CBaseButton::m_bDisabled")
     }
 
+    /// Reads `disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disabled` to handle errors.
     #[track_caller]
     pub fn set_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_disabled(value), "CBaseButton::m_bDisabled");
     }
 
+    /// Writes `disabled` with network notification, returning access errors to the caller.
     pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseButton::m_flSpeed`.
+    /// Accesses engine field `CBaseButton::m_flSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_speed` to handle errors.
     #[track_caller]
     pub fn speed(&self) -> f32 {
         crate::schema::expect_access(self.try_speed(), "CBaseButton::m_flSpeed")
     }
 
+    /// Reads `speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_speed` to handle errors.
     #[track_caller]
     pub fn set_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_speed(value), "CBaseButton::m_flSpeed");
     }
 
+    /// Writes `speed` with network notification, returning access errors to the caller.
     pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseButton::m_flUseLockedTime`.
+    /// Accesses engine field `CBaseButton::m_flUseLockedTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_use_locked_time` to handle errors.
     #[track_caller]
     pub fn use_locked_time(&self) -> f32 {
         crate::schema::expect_access(self.try_use_locked_time(), "CBaseButton::m_flUseLockedTime")
     }
 
+    /// Reads `use_locked_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_use_locked_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_USE_LOCKED_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `use_locked_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_use_locked_time` to handle errors.
     #[track_caller]
     pub fn set_use_locked_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_use_locked_time(value), "CBaseButton::m_flUseLockedTime");
     }
 
+    /// Writes `use_locked_time` with network notification, returning access errors to the caller.
     pub fn try_set_use_locked_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_USE_LOCKED_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CBaseButton::m_bSolidBsp`.
+    /// Accesses engine field `CBaseButton::m_bSolidBsp` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_solid_bsp` to handle errors.
     #[track_caller]
     pub fn solid_bsp(&self) -> bool {
         crate::schema::expect_access(self.try_solid_bsp(), "CBaseButton::m_bSolidBsp")
     }
 
+    /// Reads `solid_bsp`, returning an error for an invalid object or incompatible schema.
     pub fn try_solid_bsp(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SOLID_BSP;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `solid_bsp` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_solid_bsp` to handle errors.
     #[track_caller]
     pub fn set_solid_bsp(&self, value: bool) {
         crate::schema::expect_access(self.try_set_solid_bsp(value), "CBaseButton::m_bSolidBsp");
     }
 
+    /// Writes `solid_bsp` with network notification, returning access errors to the caller.
     pub fn try_set_solid_bsp(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SOLID_BSP;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseButton::m_OnDamaged`.
+    /// Accesses engine field `CBaseButton::m_OnDamaged` (`CEntityIOOutput`).
     pub fn on_damaged(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_DAMAGED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseButton::m_OnPressed`.
+    /// Accesses engine field `CBaseButton::m_OnPressed` (`CEntityIOOutput`).
     pub fn on_pressed(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_PRESSED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseButton::m_OnUseLocked`.
+    /// Accesses engine field `CBaseButton::m_OnUseLocked` (`CEntityIOOutput`).
     pub fn on_use_locked(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_USE_LOCKED;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseButton::m_OnIn`.
+    /// Accesses engine field `CBaseButton::m_OnIn` (`CEntityIOOutput`).
     pub fn on_in(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_IN;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseButton::m_OnOut`.
+    /// Accesses engine field `CBaseButton::m_OnOut` (`CEntityIOOutput`).
     pub fn on_out(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_OUT;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseButton::m_nState`.
+    /// Accesses engine field `CBaseButton::m_nState` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_state` to handle errors.
     #[track_caller]
     pub fn state(&self) -> i32 {
         crate::schema::expect_access(self.try_state(), "CBaseButton::m_nState")
     }
 
+    /// Reads `state`, returning an error for an invalid object or incompatible schema.
     pub fn try_state(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_STATE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `state` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_state` to handle errors.
     #[track_caller]
     pub fn set_state(&self, value: i32) {
         crate::schema::expect_access(self.try_set_state(value), "CBaseButton::m_nState");
     }
 
+    /// Writes `state` with network notification, returning access errors to the caller.
     pub fn try_set_state(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_STATE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CBaseButton::m_hConstraint`.
+    /// Accesses engine field `CBaseButton::m_hConstraint` (`CEntityHandle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_constraint` to handle errors.
     #[track_caller]
     pub fn constraint(&self) -> crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> {
         crate::schema::expect_access(self.try_constraint(), "CBaseButton::m_hConstraint")
     }
 
+    /// Reads `constraint`, returning an error for an invalid object or incompatible schema.
     pub fn try_constraint(&self) -> Result<crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>, crate::ApiError> {
         let field = &fields::H_CONSTRAINT;
         <crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `constraint` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_constraint` to handle errors.
     #[track_caller]
     pub fn set_constraint(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) {
         crate::schema::expect_access(self.try_set_constraint(value), "CBaseButton::m_hConstraint");
     }
 
+    /// Writes `constraint` with network notification, returning access errors to the caller.
     pub fn try_set_constraint(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) -> Result<(), crate::ApiError> {
         let field = &fields::H_CONSTRAINT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseButton::m_hConstraintParent`.
+    /// Accesses engine field `CBaseButton::m_hConstraintParent` (`CEntityHandle`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_constraint_parent` to handle errors.
     #[track_caller]
     pub fn constraint_parent(&self) -> crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> {
         crate::schema::expect_access(self.try_constraint_parent(), "CBaseButton::m_hConstraintParent")
     }
 
+    /// Reads `constraint_parent`, returning an error for an invalid object or incompatible schema.
     pub fn try_constraint_parent(&self) -> Result<crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>, crate::ApiError> {
         let field = &fields::H_CONSTRAINT_PARENT;
         <crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance> as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `constraint_parent` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_constraint_parent` to handle errors.
     #[track_caller]
     pub fn set_constraint_parent(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) {
         crate::schema::expect_access(self.try_set_constraint_parent(value), "CBaseButton::m_hConstraintParent");
     }
 
+    /// Writes `constraint_parent` with network notification, returning access errors to the caller.
     pub fn try_set_constraint_parent(&self, value: crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>) -> Result<(), crate::ApiError> {
         let field = &fields::H_CONSTRAINT_PARENT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseButton::m_bForceNpcExclude`.
+    /// Accesses engine field `CBaseButton::m_bForceNpcExclude` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force_npc_exclude` to handle errors.
     #[track_caller]
     pub fn force_npc_exclude(&self) -> bool {
         crate::schema::expect_access(self.try_force_npc_exclude(), "CBaseButton::m_bForceNpcExclude")
     }
 
+    /// Reads `force_npc_exclude`, returning an error for an invalid object or incompatible schema.
     pub fn try_force_npc_exclude(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FORCE_NPC_EXCLUDE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `force_npc_exclude` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force_npc_exclude` to handle errors.
     #[track_caller]
     pub fn set_force_npc_exclude(&self, value: bool) {
         crate::schema::expect_access(self.try_set_force_npc_exclude(value), "CBaseButton::m_bForceNpcExclude");
     }
 
+    /// Writes `force_npc_exclude` with network notification, returning access errors to the caller.
     pub fn try_set_force_npc_exclude(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FORCE_NPC_EXCLUDE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseButton::m_sGlowEntity`.
+    /// Accesses engine field `CBaseButton::m_sGlowEntity` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_glow_entity` to handle errors.
     #[track_caller]
     pub fn s_glow_entity(&self) -> String {
         crate::schema::expect_access(self.try_s_glow_entity(), "CBaseButton::m_sGlowEntity")
     }
 
+    /// Reads `s_glow_entity`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_glow_entity(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_GLOW_ENTITY;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_glow_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_glow_entity` to handle errors.
     #[track_caller]
     pub fn set_s_glow_entity(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_glow_entity(value), "CBaseButton::m_sGlowEntity");
     }
 
+    /// Writes `s_glow_entity` with network notification, returning access errors to the caller.
     pub fn try_set_s_glow_entity(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_GLOW_ENTITY;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CBaseButton::m_glowEntity`.
+    /// Accesses engine field `CBaseButton::m_glowEntity` (`CHandle< CBaseModelEntity >`).
     pub fn glow_entity(&self) -> super::CBaseModelEntity {
         let field = &fields::GLOW_ENTITY;
         super::CBaseModelEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `glow_entity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_glow_entity` to handle errors.
     #[track_caller]
     pub fn set_glow_entity(&self, value: i32) {
         crate::schema::expect_access(self.try_set_glow_entity(value), "CBaseButton::m_glowEntity");
     }
 
+    /// Writes `glow_entity` with network notification, returning access errors to the caller.
     pub fn try_set_glow_entity(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::GLOW_ENTITY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CBaseButton::m_usable`.
+    /// Accesses engine field `CBaseButton::m_usable` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_usable` to handle errors.
     #[track_caller]
     pub fn usable(&self) -> bool {
         crate::schema::expect_access(self.try_usable(), "CBaseButton::m_usable")
     }
 
+    /// Reads `usable`, returning an error for an invalid object or incompatible schema.
     pub fn try_usable(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::USABLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `usable` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_usable` to handle errors.
     #[track_caller]
     pub fn set_usable(&self, value: bool) {
         crate::schema::expect_access(self.try_set_usable(value), "CBaseButton::m_usable");
     }
 
+    /// Writes `usable` with network notification, returning access errors to the caller.
     pub fn try_set_usable(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::USABLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseButton::m_szDisplayText`.
+    /// Accesses engine field `CBaseButton::m_szDisplayText` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_display_text` to handle errors.
     #[track_caller]
     pub fn display_text(&self) -> String {
         crate::schema::expect_access(self.try_display_text(), "CBaseButton::m_szDisplayText")
     }
 
+    /// Reads `display_text`, returning an error for an invalid object or incompatible schema.
     pub fn try_display_text(&self) -> Result<String, crate::ApiError> {
         let field = &fields::SZ_DISPLAY_TEXT;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `display_text` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_display_text` to handle errors.
     #[track_caller]
     pub fn set_display_text(&self, value: &str) {
         crate::schema::expect_access(self.try_set_display_text(value), "CBaseButton::m_szDisplayText");
     }
 
+    /// Writes `display_text` with network notification, returning access errors to the caller.
     pub fn try_set_display_text(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::SZ_DISPLAY_TEXT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
+    /// Views the same checked path as its `CBaseToggle` base class.
     pub fn parent(&self) -> super::CBaseToggle {
         self.0.clone()
     }

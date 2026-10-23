@@ -2,6 +2,32 @@
 use super::super::classes::CCSPlayer_ActionTrackingServices as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSPlayer_ActionTrackingServices`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPlayerPawnComponent`](crate::schema::wrappers::CPlayerPawnComponent). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSPlayer_ActionTrackingServices)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hLastWeaponBeforeC4AutoSwitch` | `CHandle< CBasePlayerWeapon >` | [`last_weapon_before_c4_auto_switch()`](Self::last_weapon_before_c4_auto_switch) → `wrappers::CBasePlayerWeapon` | [`set_last_weapon_before_c4_auto_switch(i32)`](Self::set_last_weapon_before_c4_auto_switch) (full handle) |
+/// | `m_bIsRescuing` | `bool` | [`is_rescuing()`](Self::is_rescuing) → `bool` | [`set_is_rescuing()`](Self::set_is_rescuing) |
+/// | `m_weaponPurchasesThisMatch` | `WeaponPurchaseTracker_t` | [`weapon_purchases_this_match()`](Self::weapon_purchases_this_match) → `wrappers::WeaponPurchaseTracker_t` | Through the returned object |
+/// | `m_weaponPurchasesThisRound` | `WeaponPurchaseTracker_t` | [`weapon_purchases_this_round()`](Self::weapon_purchases_this_round) → `wrappers::WeaponPurchaseTracker_t` | Through the returned object |
+/// | `m_weaponCarryOverIntoThisRound` | `WeaponPurchaseTracker_t` | [`weapon_carry_over_into_this_round()`](Self::weapon_carry_over_into_this_round) → `wrappers::WeaponPurchaseTracker_t` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSPlayer_ActionTrackingServices(pub(crate) super::CPlayerPawnComponent);
 
@@ -15,73 +41,88 @@ impl CCSPlayer_ActionTrackingServices {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSPlayer_ActionTrackingServices")
     }
 
-    /// `CCSPlayer_ActionTrackingServices::m_hLastWeaponBeforeC4AutoSwitch`.
+    /// Accesses engine field `CCSPlayer_ActionTrackingServices::m_hLastWeaponBeforeC4AutoSwitch` (`CHandle< CBasePlayerWeapon >`).
     pub fn last_weapon_before_c4_auto_switch(&self) -> super::CBasePlayerWeapon {
         let field = &fields::H_LAST_WEAPON_BEFORE_C4_AUTO_SWITCH;
         super::CBasePlayerWeapon::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `last_weapon_before_c4_auto_switch` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_weapon_before_c4_auto_switch` to handle errors.
     #[track_caller]
     pub fn set_last_weapon_before_c4_auto_switch(&self, value: i32) {
         crate::schema::expect_access(self.try_set_last_weapon_before_c4_auto_switch(value), "CCSPlayer_ActionTrackingServices::m_hLastWeaponBeforeC4AutoSwitch");
     }
 
+    /// Writes `last_weapon_before_c4_auto_switch` with network notification, returning access errors to the caller.
     pub fn try_set_last_weapon_before_c4_auto_switch(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_LAST_WEAPON_BEFORE_C4_AUTO_SWITCH;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayer_ActionTrackingServices::m_bIsRescuing`.
+    /// Accesses engine field `CCSPlayer_ActionTrackingServices::m_bIsRescuing` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_rescuing` to handle errors.
     #[track_caller]
     pub fn is_rescuing(&self) -> bool {
         crate::schema::expect_access(self.try_is_rescuing(), "CCSPlayer_ActionTrackingServices::m_bIsRescuing")
     }
 
+    /// Reads `is_rescuing`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_rescuing(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_RESCUING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_rescuing` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_rescuing` to handle errors.
     #[track_caller]
     pub fn set_is_rescuing(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_rescuing(value), "CCSPlayer_ActionTrackingServices::m_bIsRescuing");
     }
 
+    /// Writes `is_rescuing` with network notification, returning access errors to the caller.
     pub fn try_set_is_rescuing(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_RESCUING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayer_ActionTrackingServices::m_weaponPurchasesThisMatch`.
+    /// Accesses engine field `CCSPlayer_ActionTrackingServices::m_weaponPurchasesThisMatch` (`WeaponPurchaseTracker_t`).
     pub fn weapon_purchases_this_match(&self) -> super::WeaponPurchaseTracker_t {
         let field = &fields::WEAPON_PURCHASES_THIS_MATCH;
         super::WeaponPurchaseTracker_t::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayer_ActionTrackingServices::m_weaponPurchasesThisRound`.
+    /// Accesses engine field `CCSPlayer_ActionTrackingServices::m_weaponPurchasesThisRound` (`WeaponPurchaseTracker_t`).
     pub fn weapon_purchases_this_round(&self) -> super::WeaponPurchaseTracker_t {
         let field = &fields::WEAPON_PURCHASES_THIS_ROUND;
         super::WeaponPurchaseTracker_t::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayer_ActionTrackingServices::m_weaponCarryOverIntoThisRound`.
+    /// Accesses engine field `CCSPlayer_ActionTrackingServices::m_weaponCarryOverIntoThisRound` (`WeaponPurchaseTracker_t`).
     pub fn weapon_carry_over_into_this_round(&self) -> super::WeaponPurchaseTracker_t {
         let field = &fields::WEAPON_CARRY_OVER_INTO_THIS_ROUND;
         super::WeaponPurchaseTracker_t::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CPlayerPawnComponent` base class.
     pub fn parent(&self) -> super::CPlayerPawnComponent {
         self.0.clone()
     }

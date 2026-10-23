@@ -2,6 +2,34 @@
 use super::super::classes::CFuncTrain as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CFuncTrain`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBasePlatTrain`](crate::schema::wrappers::CBasePlatTrain). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CFuncTrain)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hCurrentTarget` | `CHandle< CBaseEntity >` | [`current_target()`](Self::current_target) → `wrappers::CBaseEntity` | [`set_current_target(i32)`](Self::set_current_target) (full handle) |
+/// | `m_activated` | `bool` | [`activated()`](Self::activated) → `bool` | [`set_activated()`](Self::set_activated) |
+/// | `m_hEnemy` | `CHandle< CBaseEntity >` | [`enemy()`](Self::enemy) → `wrappers::CBaseEntity` | [`set_enemy(i32)`](Self::set_enemy) (full handle) |
+/// | `m_flBlockDamage` | `float32` | [`block_damage()`](Self::block_damage) → `f32` | [`set_block_damage()`](Self::set_block_damage) |
+/// | `m_flNextBlockTime` | `float32` | [`next_block_time()`](Self::next_block_time) → `f32` | [`set_next_block_time()`](Self::set_next_block_time) |
+/// | `m_iszLastTarget` | `CUtlSymbolLarge` | [`last_target()`](Self::last_target) → `String` | [`set_last_target()`](Self::set_last_target) |
+/// | `m_flSpeed` | `float32` | [`speed()`](Self::speed) → `f32` | [`set_speed()`](Self::set_speed) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CFuncTrain(pub(crate) super::CBasePlatTrain);
 
@@ -15,160 +43,208 @@ impl CFuncTrain {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CFuncTrain")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CFuncTrain::m_hCurrentTarget`.
+    /// Accesses engine field `CFuncTrain::m_hCurrentTarget` (`CHandle< CBaseEntity >`).
     pub fn current_target(&self) -> super::CBaseEntity {
         let field = &fields::H_CURRENT_TARGET;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `current_target` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_current_target` to handle errors.
     #[track_caller]
     pub fn set_current_target(&self, value: i32) {
         crate::schema::expect_access(self.try_set_current_target(value), "CFuncTrain::m_hCurrentTarget");
     }
 
+    /// Writes `current_target` with network notification, returning access errors to the caller.
     pub fn try_set_current_target(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_CURRENT_TARGET;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CFuncTrain::m_activated`.
+    /// Accesses engine field `CFuncTrain::m_activated` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_activated` to handle errors.
     #[track_caller]
     pub fn activated(&self) -> bool {
         crate::schema::expect_access(self.try_activated(), "CFuncTrain::m_activated")
     }
 
+    /// Reads `activated`, returning an error for an invalid object or incompatible schema.
     pub fn try_activated(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::ACTIVATED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `activated` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_activated` to handle errors.
     #[track_caller]
     pub fn set_activated(&self, value: bool) {
         crate::schema::expect_access(self.try_set_activated(value), "CFuncTrain::m_activated");
     }
 
+    /// Writes `activated` with network notification, returning access errors to the caller.
     pub fn try_set_activated(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::ACTIVATED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFuncTrain::m_hEnemy`.
+    /// Accesses engine field `CFuncTrain::m_hEnemy` (`CHandle< CBaseEntity >`).
     pub fn enemy(&self) -> super::CBaseEntity {
         let field = &fields::H_ENEMY;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `enemy` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enemy` to handle errors.
     #[track_caller]
     pub fn set_enemy(&self, value: i32) {
         crate::schema::expect_access(self.try_set_enemy(value), "CFuncTrain::m_hEnemy");
     }
 
+    /// Writes `enemy` with network notification, returning access errors to the caller.
     pub fn try_set_enemy(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ENEMY;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CFuncTrain::m_flBlockDamage`.
+    /// Accesses engine field `CFuncTrain::m_flBlockDamage` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_block_damage` to handle errors.
     #[track_caller]
     pub fn block_damage(&self) -> f32 {
         crate::schema::expect_access(self.try_block_damage(), "CFuncTrain::m_flBlockDamage")
     }
 
+    /// Reads `block_damage`, returning an error for an invalid object or incompatible schema.
     pub fn try_block_damage(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_BLOCK_DAMAGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `block_damage` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_block_damage` to handle errors.
     #[track_caller]
     pub fn set_block_damage(&self, value: f32) {
         crate::schema::expect_access(self.try_set_block_damage(value), "CFuncTrain::m_flBlockDamage");
     }
 
+    /// Writes `block_damage` with network notification, returning access errors to the caller.
     pub fn try_set_block_damage(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_BLOCK_DAMAGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncTrain::m_flNextBlockTime`.
+    /// Accesses engine field `CFuncTrain::m_flNextBlockTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_next_block_time` to handle errors.
     #[track_caller]
     pub fn next_block_time(&self) -> f32 {
         crate::schema::expect_access(self.try_next_block_time(), "CFuncTrain::m_flNextBlockTime")
     }
 
+    /// Reads `next_block_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_next_block_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEXT_BLOCK_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `next_block_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_next_block_time` to handle errors.
     #[track_caller]
     pub fn set_next_block_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_next_block_time(value), "CFuncTrain::m_flNextBlockTime");
     }
 
+    /// Writes `next_block_time` with network notification, returning access errors to the caller.
     pub fn try_set_next_block_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEXT_BLOCK_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFuncTrain::m_iszLastTarget`.
+    /// Accesses engine field `CFuncTrain::m_iszLastTarget` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_target` to handle errors.
     #[track_caller]
     pub fn last_target(&self) -> String {
         crate::schema::expect_access(self.try_last_target(), "CFuncTrain::m_iszLastTarget")
     }
 
+    /// Reads `last_target`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_target(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_LAST_TARGET;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `last_target` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_target` to handle errors.
     #[track_caller]
     pub fn set_last_target(&self, value: &str) {
         crate::schema::expect_access(self.try_set_last_target(value), "CFuncTrain::m_iszLastTarget");
     }
 
+    /// Writes `last_target` with network notification, returning access errors to the caller.
     pub fn try_set_last_target(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_LAST_TARGET;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CFuncTrain::m_flSpeed`.
+    /// Accesses engine field `CFuncTrain::m_flSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_speed` to handle errors.
     #[track_caller]
     pub fn speed(&self) -> f32 {
         crate::schema::expect_access(self.try_speed(), "CFuncTrain::m_flSpeed")
     }
 
+    /// Reads `speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_speed` to handle errors.
     #[track_caller]
     pub fn set_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_speed(value), "CFuncTrain::m_flSpeed");
     }
 
+    /// Writes `speed` with network notification, returning access errors to the caller.
     pub fn try_set_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBasePlatTrain` base class.
     pub fn parent(&self) -> super::CBasePlatTrain {
         self.0.clone()
     }

@@ -2,6 +2,36 @@
 use super::super::classes::CCSGO_TeamPreviewCharacterPosition as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSGO_TeamPreviewCharacterPosition`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSGO_TeamPreviewCharacterPosition)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_nVariant` | `int32` | [`variant()`](Self::variant) → `i32` | [`set_variant()`](Self::set_variant) |
+/// | `m_nRandom` | `int32` | [`random()`](Self::random) → `i32` | [`set_random()`](Self::set_random) |
+/// | `m_nOrdinal` | `int32` | [`ordinal()`](Self::ordinal) → `i32` | [`set_ordinal()`](Self::set_ordinal) |
+/// | `m_sWeaponName` | `CUtlString` | [`s_weapon_name()`](Self::s_weapon_name) → `String` | [`set_s_weapon_name()`](Self::set_s_weapon_name) |
+/// | `m_xuid` | `uint64` | [`xuid()`](Self::xuid) → `u64` | [`set_xuid()`](Self::set_xuid) |
+/// | `m_agentItem` | `CEconItemView` | [`agent_item()`](Self::agent_item) → `wrappers::CEconItemView` | Through the returned object |
+/// | `m_glovesItem` | `CEconItemView` | [`gloves_item()`](Self::gloves_item) → `wrappers::CEconItemView` | Through the returned object |
+/// | `m_weaponItem` | `CEconItemView` | [`weapon_item()`](Self::weapon_item) → `wrappers::CEconItemView` | Through the returned object |
+/// | `m_petItem` | `CEconItemView` | [`pet_item()`](Self::pet_item) → `wrappers::CEconItemView` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSGO_TeamPreviewCharacterPosition(pub(crate) super::CBaseEntity);
 
@@ -15,152 +45,192 @@ impl CCSGO_TeamPreviewCharacterPosition {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSGO_TeamPreviewCharacterPosition")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CCSGO_TeamPreviewCharacterPosition::m_nVariant`.
+    /// Accesses engine field `CCSGO_TeamPreviewCharacterPosition::m_nVariant` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_variant` to handle errors.
     #[track_caller]
     pub fn variant(&self) -> i32 {
         crate::schema::expect_access(self.try_variant(), "CCSGO_TeamPreviewCharacterPosition::m_nVariant")
     }
 
+    /// Reads `variant`, returning an error for an invalid object or incompatible schema.
     pub fn try_variant(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_VARIANT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `variant` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_variant` to handle errors.
     #[track_caller]
     pub fn set_variant(&self, value: i32) {
         crate::schema::expect_access(self.try_set_variant(value), "CCSGO_TeamPreviewCharacterPosition::m_nVariant");
     }
 
+    /// Writes `variant` with network notification, returning access errors to the caller.
     pub fn try_set_variant(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_VARIANT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGO_TeamPreviewCharacterPosition::m_nRandom`.
+    /// Accesses engine field `CCSGO_TeamPreviewCharacterPosition::m_nRandom` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_random` to handle errors.
     #[track_caller]
     pub fn random(&self) -> i32 {
         crate::schema::expect_access(self.try_random(), "CCSGO_TeamPreviewCharacterPosition::m_nRandom")
     }
 
+    /// Reads `random`, returning an error for an invalid object or incompatible schema.
     pub fn try_random(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_RANDOM;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `random` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_random` to handle errors.
     #[track_caller]
     pub fn set_random(&self, value: i32) {
         crate::schema::expect_access(self.try_set_random(value), "CCSGO_TeamPreviewCharacterPosition::m_nRandom");
     }
 
+    /// Writes `random` with network notification, returning access errors to the caller.
     pub fn try_set_random(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_RANDOM;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGO_TeamPreviewCharacterPosition::m_nOrdinal`.
+    /// Accesses engine field `CCSGO_TeamPreviewCharacterPosition::m_nOrdinal` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ordinal` to handle errors.
     #[track_caller]
     pub fn ordinal(&self) -> i32 {
         crate::schema::expect_access(self.try_ordinal(), "CCSGO_TeamPreviewCharacterPosition::m_nOrdinal")
     }
 
+    /// Reads `ordinal`, returning an error for an invalid object or incompatible schema.
     pub fn try_ordinal(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_ORDINAL;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `ordinal` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ordinal` to handle errors.
     #[track_caller]
     pub fn set_ordinal(&self, value: i32) {
         crate::schema::expect_access(self.try_set_ordinal(value), "CCSGO_TeamPreviewCharacterPosition::m_nOrdinal");
     }
 
+    /// Writes `ordinal` with network notification, returning access errors to the caller.
     pub fn try_set_ordinal(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_ORDINAL;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CCSGO_TeamPreviewCharacterPosition::m_sWeaponName`.
+    /// Accesses engine field `CCSGO_TeamPreviewCharacterPosition::m_sWeaponName` (`CUtlString`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_s_weapon_name` to handle errors.
     #[track_caller]
     pub fn s_weapon_name(&self) -> String {
         crate::schema::expect_access(self.try_s_weapon_name(), "CCSGO_TeamPreviewCharacterPosition::m_sWeaponName")
     }
 
+    /// Reads `s_weapon_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_s_weapon_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::S_WEAPON_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `s_weapon_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_s_weapon_name` to handle errors.
     #[track_caller]
     pub fn set_s_weapon_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_s_weapon_name(value), "CCSGO_TeamPreviewCharacterPosition::m_sWeaponName");
     }
 
+    /// Writes `s_weapon_name` with network notification, returning access errors to the caller.
     pub fn try_set_s_weapon_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::S_WEAPON_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CCSGO_TeamPreviewCharacterPosition::m_xuid`.
+    /// Accesses engine field `CCSGO_TeamPreviewCharacterPosition::m_xuid` (`uint64`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_xuid` to handle errors.
     #[track_caller]
     pub fn xuid(&self) -> u64 {
         crate::schema::expect_access(self.try_xuid(), "CCSGO_TeamPreviewCharacterPosition::m_xuid")
     }
 
+    /// Reads `xuid`, returning an error for an invalid object or incompatible schema.
     pub fn try_xuid(&self) -> Result<u64, crate::ApiError> {
         let field = &fields::XUID;
         <u64 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `xuid` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_xuid` to handle errors.
     #[track_caller]
     pub fn set_xuid(&self, value: u64) {
         crate::schema::expect_access(self.try_set_xuid(value), "CCSGO_TeamPreviewCharacterPosition::m_xuid");
     }
 
+    /// Writes `xuid` with network notification, returning access errors to the caller.
     pub fn try_set_xuid(&self, value: u64) -> Result<(), crate::ApiError> {
         let field = &fields::XUID;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGO_TeamPreviewCharacterPosition::m_agentItem`.
+    /// Accesses engine field `CCSGO_TeamPreviewCharacterPosition::m_agentItem` (`CEconItemView`).
     pub fn agent_item(&self) -> super::CEconItemView {
         let field = &fields::AGENT_ITEM;
         super::CEconItemView::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGO_TeamPreviewCharacterPosition::m_glovesItem`.
+    /// Accesses engine field `CCSGO_TeamPreviewCharacterPosition::m_glovesItem` (`CEconItemView`).
     pub fn gloves_item(&self) -> super::CEconItemView {
         let field = &fields::GLOVES_ITEM;
         super::CEconItemView::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGO_TeamPreviewCharacterPosition::m_weaponItem`.
+    /// Accesses engine field `CCSGO_TeamPreviewCharacterPosition::m_weaponItem` (`CEconItemView`).
     pub fn weapon_item(&self) -> super::CEconItemView {
         let field = &fields::WEAPON_ITEM;
         super::CEconItemView::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSGO_TeamPreviewCharacterPosition::m_petItem`.
+    /// Accesses engine field `CCSGO_TeamPreviewCharacterPosition::m_petItem` (`CEconItemView`).
     pub fn pet_item(&self) -> super::CEconItemView {
         let field = &fields::PET_ITEM;
         super::CEconItemView::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

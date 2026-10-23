@@ -1,11 +1,6 @@
 #![forbid(unsafe_code)]
+#![warn(missing_docs)]
 #![doc = include_str!("../README.md")]
-
-//! CS2 SDK. Plugins can depend on this crate alone and import `prelude::*`.
-//! Shared services are re-exported from `source2rust-sdk`; schema and rules belong to CS2.
-//!
-//! SDK operations return values directly. API failures end the current plugin callback;
-//! the callback boundary catches and logs the error. Earlier operations are not rolled back.
 
 extern crate self as source2rust_cs2;
 
@@ -49,6 +44,7 @@ pub use source2rust_host as __host;
 #[doc(hidden)]
 pub use source2rust_runtime as __runtime;
 
+/// Common imports for plugin code, including registration macros and SDK types.
 pub mod prelude {
     pub use crate::admin::{self, AdminFlags};
     pub use crate::requires_permissions;

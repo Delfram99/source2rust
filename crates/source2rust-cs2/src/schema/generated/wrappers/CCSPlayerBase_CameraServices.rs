@@ -2,6 +2,34 @@
 use super::super::classes::CCSPlayerBase_CameraServices as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSPlayerBase_CameraServices`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPlayer_CameraServices`](crate::schema::wrappers::CPlayer_CameraServices). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSPlayerBase_CameraServices)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iFOV` | `uint32` | [`fov()`](Self::fov) → `u32` | [`set_fov()`](Self::set_fov) |
+/// | `m_iFOVStart` | `uint32` | [`fov_start()`](Self::fov_start) → `u32` | [`set_fov_start()`](Self::set_fov_start) |
+/// | `m_flFOVTime` | `float32` | [`fov_time()`](Self::fov_time) → `f32` | [`set_fov_time()`](Self::set_fov_time) |
+/// | `m_flFOVRate` | `float32` | [`fov_rate()`](Self::fov_rate) → `f32` | [`set_fov_rate()`](Self::set_fov_rate) |
+/// | `m_hZoomOwner` | `CHandle< CBaseEntity >` | [`zoom_owner()`](Self::zoom_owner) → `wrappers::CBaseEntity` | [`set_zoom_owner(i32)`](Self::set_zoom_owner) (full handle) |
+/// | `m_hTriggerFogList` | `CUtlVector< CHandle< CBaseEntity > >` | [`trigger_fog_list()`](Self::trigger_fog_list) → `SchemaVector<EntityHandle<wrappers::CBaseEntity>>` | Through supported collection operations |
+/// | `m_hLastFogTrigger` | `CHandle< CBaseEntity >` | [`last_fog_trigger()`](Self::last_fog_trigger) → `wrappers::CBaseEntity` | [`set_last_fog_trigger(i32)`](Self::set_last_fog_trigger) (full handle) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSPlayerBase_CameraServices(pub(crate) super::CPlayer_CameraServices);
 
@@ -15,140 +43,180 @@ impl CCSPlayerBase_CameraServices {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSPlayerBase_CameraServices")
     }
 
-    /// `CCSPlayerBase_CameraServices::m_iFOV`.
+    /// Accesses engine field `CCSPlayerBase_CameraServices::m_iFOV` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fov` to handle errors.
     #[track_caller]
     pub fn fov(&self) -> u32 {
         crate::schema::expect_access(self.try_fov(), "CCSPlayerBase_CameraServices::m_iFOV")
     }
 
+    /// Reads `fov`, returning an error for an invalid object or incompatible schema.
     pub fn try_fov(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::I_FOV;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `fov` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fov` to handle errors.
     #[track_caller]
     pub fn set_fov(&self, value: u32) {
         crate::schema::expect_access(self.try_set_fov(value), "CCSPlayerBase_CameraServices::m_iFOV");
     }
 
+    /// Writes `fov` with network notification, returning access errors to the caller.
     pub fn try_set_fov(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::I_FOV;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayerBase_CameraServices::m_iFOVStart`.
+    /// Accesses engine field `CCSPlayerBase_CameraServices::m_iFOVStart` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fov_start` to handle errors.
     #[track_caller]
     pub fn fov_start(&self) -> u32 {
         crate::schema::expect_access(self.try_fov_start(), "CCSPlayerBase_CameraServices::m_iFOVStart")
     }
 
+    /// Reads `fov_start`, returning an error for an invalid object or incompatible schema.
     pub fn try_fov_start(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::I_FOV_START;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `fov_start` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fov_start` to handle errors.
     #[track_caller]
     pub fn set_fov_start(&self, value: u32) {
         crate::schema::expect_access(self.try_set_fov_start(value), "CCSPlayerBase_CameraServices::m_iFOVStart");
     }
 
+    /// Writes `fov_start` with network notification, returning access errors to the caller.
     pub fn try_set_fov_start(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::I_FOV_START;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayerBase_CameraServices::m_flFOVTime`.
+    /// Accesses engine field `CCSPlayerBase_CameraServices::m_flFOVTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fov_time` to handle errors.
     #[track_caller]
     pub fn fov_time(&self) -> f32 {
         crate::schema::expect_access(self.try_fov_time(), "CCSPlayerBase_CameraServices::m_flFOVTime")
     }
 
+    /// Reads `fov_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_fov_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOV_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fov_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fov_time` to handle errors.
     #[track_caller]
     pub fn set_fov_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fov_time(value), "CCSPlayerBase_CameraServices::m_flFOVTime");
     }
 
+    /// Writes `fov_time` with network notification, returning access errors to the caller.
     pub fn try_set_fov_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOV_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerBase_CameraServices::m_flFOVRate`.
+    /// Accesses engine field `CCSPlayerBase_CameraServices::m_flFOVRate` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fov_rate` to handle errors.
     #[track_caller]
     pub fn fov_rate(&self) -> f32 {
         crate::schema::expect_access(self.try_fov_rate(), "CCSPlayerBase_CameraServices::m_flFOVRate")
     }
 
+    /// Reads `fov_rate`, returning an error for an invalid object or incompatible schema.
     pub fn try_fov_rate(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FOV_RATE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fov_rate` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fov_rate` to handle errors.
     #[track_caller]
     pub fn set_fov_rate(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fov_rate(value), "CCSPlayerBase_CameraServices::m_flFOVRate");
     }
 
+    /// Writes `fov_rate` with network notification, returning access errors to the caller.
     pub fn try_set_fov_rate(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FOV_RATE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerBase_CameraServices::m_hZoomOwner`.
+    /// Accesses engine field `CCSPlayerBase_CameraServices::m_hZoomOwner` (`CHandle< CBaseEntity >`).
     pub fn zoom_owner(&self) -> super::CBaseEntity {
         let field = &fields::H_ZOOM_OWNER;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `zoom_owner` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_zoom_owner` to handle errors.
     #[track_caller]
     pub fn set_zoom_owner(&self, value: i32) {
         crate::schema::expect_access(self.try_set_zoom_owner(value), "CCSPlayerBase_CameraServices::m_hZoomOwner");
     }
 
+    /// Writes `zoom_owner` with network notification, returning access errors to the caller.
     pub fn try_set_zoom_owner(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_ZOOM_OWNER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayerBase_CameraServices::m_hTriggerFogList`.
+    /// Accesses engine field `CCSPlayerBase_CameraServices::m_hTriggerFogList` (`CUtlVector< CHandle< CBaseEntity > >`).
     pub fn trigger_fog_list(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>> {
         let field = &fields::H_TRIGGER_FOG_LIST;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CBaseEntity>>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CCSPlayerBase_CameraServices::m_hLastFogTrigger`.
+    /// Accesses engine field `CCSPlayerBase_CameraServices::m_hLastFogTrigger` (`CHandle< CBaseEntity >`).
     pub fn last_fog_trigger(&self) -> super::CBaseEntity {
         let field = &fields::H_LAST_FOG_TRIGGER;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `last_fog_trigger` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_fog_trigger` to handle errors.
     #[track_caller]
     pub fn set_last_fog_trigger(&self, value: i32) {
         crate::schema::expect_access(self.try_set_last_fog_trigger(value), "CCSPlayerBase_CameraServices::m_hLastFogTrigger");
     }
 
+    /// Writes `last_fog_trigger` with network notification, returning access errors to the caller.
     pub fn try_set_last_fog_trigger(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_LAST_FOG_TRIGGER;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CPlayer_CameraServices` base class.
     pub fn parent(&self) -> super::CPlayer_CameraServices {
         self.0.clone()
     }

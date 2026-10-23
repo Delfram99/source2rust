@@ -2,6 +2,32 @@
 use super::super::classes::CMessageEntity as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CMessageEntity`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPointEntity`](crate::schema::wrappers::CPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CMessageEntity)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_radius` | `int32` | [`radius()`](Self::radius) → `i32` | [`set_radius()`](Self::set_radius) |
+/// | `m_messageText` | `CUtlSymbolLarge` | [`message_text()`](Self::message_text) → `String` | [`set_message_text()`](Self::set_message_text) |
+/// | `m_drawText` | `bool` | [`draw_text()`](Self::draw_text) → `bool` | [`set_draw_text()`](Self::set_draw_text) |
+/// | `m_bDeveloperOnly` | `bool` | [`developer_only()`](Self::developer_only) → `bool` | [`set_developer_only()`](Self::set_developer_only) |
+/// | `m_bEnabled` | `bool` | [`enabled()`](Self::enabled) → `bool` | [`set_enabled()`](Self::set_enabled) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CMessageEntity(pub(crate) super::CPointEntity);
 
@@ -15,128 +41,168 @@ impl CMessageEntity {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CMessageEntity")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CMessageEntity::m_radius`.
+    /// Accesses engine field `CMessageEntity::m_radius` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_radius` to handle errors.
     #[track_caller]
     pub fn radius(&self) -> i32 {
         crate::schema::expect_access(self.try_radius(), "CMessageEntity::m_radius")
     }
 
+    /// Reads `radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_radius(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_radius` to handle errors.
     #[track_caller]
     pub fn set_radius(&self, value: i32) {
         crate::schema::expect_access(self.try_set_radius(value), "CMessageEntity::m_radius");
     }
 
+    /// Writes `radius` with network notification, returning access errors to the caller.
     pub fn try_set_radius(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CMessageEntity::m_messageText`.
+    /// Accesses engine field `CMessageEntity::m_messageText` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_message_text` to handle errors.
     #[track_caller]
     pub fn message_text(&self) -> String {
         crate::schema::expect_access(self.try_message_text(), "CMessageEntity::m_messageText")
     }
 
+    /// Reads `message_text`, returning an error for an invalid object or incompatible schema.
     pub fn try_message_text(&self) -> Result<String, crate::ApiError> {
         let field = &fields::MESSAGE_TEXT;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `message_text` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_message_text` to handle errors.
     #[track_caller]
     pub fn set_message_text(&self, value: &str) {
         crate::schema::expect_access(self.try_set_message_text(value), "CMessageEntity::m_messageText");
     }
 
+    /// Writes `message_text` with network notification, returning access errors to the caller.
     pub fn try_set_message_text(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::MESSAGE_TEXT;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CMessageEntity::m_drawText`.
+    /// Accesses engine field `CMessageEntity::m_drawText` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_draw_text` to handle errors.
     #[track_caller]
     pub fn draw_text(&self) -> bool {
         crate::schema::expect_access(self.try_draw_text(), "CMessageEntity::m_drawText")
     }
 
+    /// Reads `draw_text`, returning an error for an invalid object or incompatible schema.
     pub fn try_draw_text(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::DRAW_TEXT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `draw_text` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_draw_text` to handle errors.
     #[track_caller]
     pub fn set_draw_text(&self, value: bool) {
         crate::schema::expect_access(self.try_set_draw_text(value), "CMessageEntity::m_drawText");
     }
 
+    /// Writes `draw_text` with network notification, returning access errors to the caller.
     pub fn try_set_draw_text(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::DRAW_TEXT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CMessageEntity::m_bDeveloperOnly`.
+    /// Accesses engine field `CMessageEntity::m_bDeveloperOnly` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_developer_only` to handle errors.
     #[track_caller]
     pub fn developer_only(&self) -> bool {
         crate::schema::expect_access(self.try_developer_only(), "CMessageEntity::m_bDeveloperOnly")
     }
 
+    /// Reads `developer_only`, returning an error for an invalid object or incompatible schema.
     pub fn try_developer_only(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DEVELOPER_ONLY;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `developer_only` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_developer_only` to handle errors.
     #[track_caller]
     pub fn set_developer_only(&self, value: bool) {
         crate::schema::expect_access(self.try_set_developer_only(value), "CMessageEntity::m_bDeveloperOnly");
     }
 
+    /// Writes `developer_only` with network notification, returning access errors to the caller.
     pub fn try_set_developer_only(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DEVELOPER_ONLY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CMessageEntity::m_bEnabled`.
+    /// Accesses engine field `CMessageEntity::m_bEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_enabled` to handle errors.
     #[track_caller]
     pub fn enabled(&self) -> bool {
         crate::schema::expect_access(self.try_enabled(), "CMessageEntity::m_bEnabled")
     }
 
+    /// Reads `enabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_enabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_enabled` to handle errors.
     #[track_caller]
     pub fn set_enabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_enabled(value), "CMessageEntity::m_bEnabled");
     }
 
+    /// Writes `enabled` with network notification, returning access errors to the caller.
     pub fn try_set_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ENABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CPointEntity` base class.
     pub fn parent(&self) -> super::CPointEntity {
         self.0.clone()
     }

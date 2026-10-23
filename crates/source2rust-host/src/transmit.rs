@@ -19,6 +19,7 @@ impl<'a> TransmitInfo<'a> {
         Self { raw, _thread: PhantomData }
     }
 
+    /// Adds a full entity handle to this recipient's main transmit set.
     #[track_caller]
     pub fn set_entity(&mut self, entity_handle: i32) {
         expect_api(
@@ -31,6 +32,7 @@ impl<'a> TransmitInfo<'a> {
         )
     }
 
+    /// Removes a full entity handle from the main transmit set for this update only.
     #[track_caller]
     pub fn clear_entity(&mut self, entity_handle: i32) {
         expect_api(
@@ -43,6 +45,7 @@ impl<'a> TransmitInfo<'a> {
         )
     }
 
+    /// Tests membership in the main transmit set.
     #[track_caller]
     pub fn is_entity_set(&self, entity_handle: i32) -> bool {
         expect_api(
@@ -69,6 +72,7 @@ impl<'a> TransmitInfo<'a> {
         )
     }
 
+    /// Clears the entity from the separate non-player transmit set.
     #[track_caller]
     pub fn clear_non_players(&mut self, entity_handle: i32) {
         expect_api(
@@ -83,6 +87,7 @@ impl<'a> TransmitInfo<'a> {
         )
     }
 
+    /// Tests the non-player set; a missing set returns false.
     #[track_caller]
     pub fn is_non_players_set(&self, entity_handle: i32) -> bool {
         expect_api(
@@ -96,6 +101,7 @@ impl<'a> TransmitInfo<'a> {
         )
     }
 
+    /// Adds the entity to the out-of-PVS set when that set is available.
     #[track_caller]
     pub fn set_out_of_pvs(&mut self, entity_handle: i32) {
         expect_api(
@@ -110,6 +116,7 @@ impl<'a> TransmitInfo<'a> {
         )
     }
 
+    /// Clears the entity from the out-of-PVS set without changing other sets.
     #[track_caller]
     pub fn clear_out_of_pvs(&mut self, entity_handle: i32) {
         expect_api(
@@ -124,6 +131,7 @@ impl<'a> TransmitInfo<'a> {
         )
     }
 
+    /// Tests the out-of-PVS set; a missing set returns false.
     #[track_caller]
     pub fn is_out_of_pvs_set(&self, entity_handle: i32) -> bool {
         expect_api(
@@ -137,6 +145,7 @@ impl<'a> TransmitInfo<'a> {
         )
     }
 
+    /// Adds the entity to the HLTV set if available; ordinary recipients may have no such set.
     #[track_caller]
     pub fn set_hltv(&mut self, entity_handle: i32) {
         expect_api(
@@ -149,6 +158,7 @@ impl<'a> TransmitInfo<'a> {
         )
     }
 
+    /// Clears the entity from the HLTV set without changing other sets.
     #[track_caller]
     pub fn clear_hltv(&mut self, entity_handle: i32) {
         expect_api(
@@ -161,6 +171,7 @@ impl<'a> TransmitInfo<'a> {
         )
     }
 
+    /// Tests the HLTV set; a missing set returns false.
     #[track_caller]
     pub fn is_hltv_set(&self, entity_handle: i32) -> bool {
         expect_api(
@@ -172,6 +183,7 @@ impl<'a> TransmitInfo<'a> {
         )
     }
 
+    /// Returns the client slot receiving this transmit update.
     #[track_caller]
     pub fn player_slot(&self) -> i32 {
         expect_api(
@@ -185,6 +197,7 @@ impl<'a> TransmitInfo<'a> {
         )
     }
 
+    /// Whether the engine is preparing a full update for this recipient.
     #[track_caller]
     pub fn is_full_update(&self) -> bool {
         expect_api(

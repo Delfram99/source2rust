@@ -2,6 +2,42 @@
 use super::super::classes::CTriggerPhysics as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CTriggerPhysics`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseTrigger`](crate::schema::wrappers::CBaseTrigger). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CTriggerPhysics)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_pController` | `IPhysicsMotionController*` | [`controller()`](Self::controller) → `wrappers::IPhysicsMotionController` | Through the returned object |
+/// | `m_gravityScale` | `float32` | [`gravity_scale()`](Self::gravity_scale) → `f32` | [`set_gravity_scale()`](Self::set_gravity_scale) |
+/// | `m_linearLimit` | `float32` | [`linear_limit()`](Self::linear_limit) → `f32` | [`set_linear_limit()`](Self::set_linear_limit) |
+/// | `m_linearDamping` | `float32` | [`linear_damping()`](Self::linear_damping) → `f32` | [`set_linear_damping()`](Self::set_linear_damping) |
+/// | `m_angularLimit` | `float32` | [`angular_limit()`](Self::angular_limit) → `f32` | [`set_angular_limit()`](Self::set_angular_limit) |
+/// | `m_angularDamping` | `float32` | [`angular_damping()`](Self::angular_damping) → `f32` | [`set_angular_damping()`](Self::set_angular_damping) |
+/// | `m_linearForce` | `float32` | [`linear_force()`](Self::linear_force) → `f32` | [`set_linear_force()`](Self::set_linear_force) |
+/// | `m_flFrequency` | `float32` | [`frequency()`](Self::frequency) → `f32` | [`set_frequency()`](Self::set_frequency) |
+/// | `m_flDampingRatio` | `float32` | [`damping_ratio()`](Self::damping_ratio) → `f32` | [`set_damping_ratio()`](Self::set_damping_ratio) |
+/// | `m_vecLinearForcePointAt` | `Vector` | [`linear_force_point_at()`](Self::linear_force_point_at) → `Vector` | [`set_linear_force_point_at()`](Self::set_linear_force_point_at) |
+/// | `m_bCollapseToForcePoint` | `bool` | [`collapse_to_force_point()`](Self::collapse_to_force_point) → `bool` | [`set_collapse_to_force_point()`](Self::set_collapse_to_force_point) |
+/// | `m_vecLinearForcePointAtWorld` | `Vector` | [`linear_force_point_at_world()`](Self::linear_force_point_at_world) → `Vector` | [`set_linear_force_point_at_world()`](Self::set_linear_force_point_at_world) |
+/// | `m_vecLinearForceDirection` | `Vector` | [`linear_force_direction()`](Self::linear_force_direction) → `Vector` | [`set_linear_force_direction()`](Self::set_linear_force_direction) |
+/// | `m_bForceDirectionIsInLocalSpace` | `bool` | [`force_direction_is_in_local_space()`](Self::force_direction_is_in_local_space) → `bool` | [`set_force_direction_is_in_local_space()`](Self::set_force_direction_is_in_local_space) |
+/// | `m_bConvertToDebrisWhenPossible` | `bool` | [`convert_to_debris_when_possible()`](Self::convert_to_debris_when_possible) → `bool` | [`set_convert_to_debris_when_possible()`](Self::set_convert_to_debris_when_possible) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CTriggerPhysics(pub(crate) super::CBaseTrigger);
 
@@ -15,323 +51,426 @@ impl CTriggerPhysics {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CTriggerPhysics")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CTriggerPhysics::m_pController`.
+    /// Accesses engine field `CTriggerPhysics::m_pController` (`IPhysicsMotionController*`).
     pub fn controller(&self) -> super::IPhysicsMotionController {
         let field = &fields::P_CONTROLLER;
         super::IPhysicsMotionController::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerPhysics::m_gravityScale`.
+    /// Accesses engine field `CTriggerPhysics::m_gravityScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_gravity_scale` to handle errors.
     #[track_caller]
     pub fn gravity_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_gravity_scale(), "CTriggerPhysics::m_gravityScale")
     }
 
+    /// Reads `gravity_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_gravity_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::GRAVITY_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `gravity_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_gravity_scale` to handle errors.
     #[track_caller]
     pub fn set_gravity_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_gravity_scale(value), "CTriggerPhysics::m_gravityScale");
     }
 
+    /// Writes `gravity_scale` with network notification, returning access errors to the caller.
     pub fn try_set_gravity_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::GRAVITY_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerPhysics::m_linearLimit`.
+    /// Accesses engine field `CTriggerPhysics::m_linearLimit` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_linear_limit` to handle errors.
     #[track_caller]
     pub fn linear_limit(&self) -> f32 {
         crate::schema::expect_access(self.try_linear_limit(), "CTriggerPhysics::m_linearLimit")
     }
 
+    /// Reads `linear_limit`, returning an error for an invalid object or incompatible schema.
     pub fn try_linear_limit(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LINEAR_LIMIT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `linear_limit` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_linear_limit` to handle errors.
     #[track_caller]
     pub fn set_linear_limit(&self, value: f32) {
         crate::schema::expect_access(self.try_set_linear_limit(value), "CTriggerPhysics::m_linearLimit");
     }
 
+    /// Writes `linear_limit` with network notification, returning access errors to the caller.
     pub fn try_set_linear_limit(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LINEAR_LIMIT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerPhysics::m_linearDamping`.
+    /// Accesses engine field `CTriggerPhysics::m_linearDamping` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_linear_damping` to handle errors.
     #[track_caller]
     pub fn linear_damping(&self) -> f32 {
         crate::schema::expect_access(self.try_linear_damping(), "CTriggerPhysics::m_linearDamping")
     }
 
+    /// Reads `linear_damping`, returning an error for an invalid object or incompatible schema.
     pub fn try_linear_damping(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LINEAR_DAMPING;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `linear_damping` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_linear_damping` to handle errors.
     #[track_caller]
     pub fn set_linear_damping(&self, value: f32) {
         crate::schema::expect_access(self.try_set_linear_damping(value), "CTriggerPhysics::m_linearDamping");
     }
 
+    /// Writes `linear_damping` with network notification, returning access errors to the caller.
     pub fn try_set_linear_damping(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LINEAR_DAMPING;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerPhysics::m_angularLimit`.
+    /// Accesses engine field `CTriggerPhysics::m_angularLimit` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_angular_limit` to handle errors.
     #[track_caller]
     pub fn angular_limit(&self) -> f32 {
         crate::schema::expect_access(self.try_angular_limit(), "CTriggerPhysics::m_angularLimit")
     }
 
+    /// Reads `angular_limit`, returning an error for an invalid object or incompatible schema.
     pub fn try_angular_limit(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ANGULAR_LIMIT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `angular_limit` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_angular_limit` to handle errors.
     #[track_caller]
     pub fn set_angular_limit(&self, value: f32) {
         crate::schema::expect_access(self.try_set_angular_limit(value), "CTriggerPhysics::m_angularLimit");
     }
 
+    /// Writes `angular_limit` with network notification, returning access errors to the caller.
     pub fn try_set_angular_limit(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ANGULAR_LIMIT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerPhysics::m_angularDamping`.
+    /// Accesses engine field `CTriggerPhysics::m_angularDamping` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_angular_damping` to handle errors.
     #[track_caller]
     pub fn angular_damping(&self) -> f32 {
         crate::schema::expect_access(self.try_angular_damping(), "CTriggerPhysics::m_angularDamping")
     }
 
+    /// Reads `angular_damping`, returning an error for an invalid object or incompatible schema.
     pub fn try_angular_damping(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::ANGULAR_DAMPING;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `angular_damping` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_angular_damping` to handle errors.
     #[track_caller]
     pub fn set_angular_damping(&self, value: f32) {
         crate::schema::expect_access(self.try_set_angular_damping(value), "CTriggerPhysics::m_angularDamping");
     }
 
+    /// Writes `angular_damping` with network notification, returning access errors to the caller.
     pub fn try_set_angular_damping(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::ANGULAR_DAMPING;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerPhysics::m_linearForce`.
+    /// Accesses engine field `CTriggerPhysics::m_linearForce` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_linear_force` to handle errors.
     #[track_caller]
     pub fn linear_force(&self) -> f32 {
         crate::schema::expect_access(self.try_linear_force(), "CTriggerPhysics::m_linearForce")
     }
 
+    /// Reads `linear_force`, returning an error for an invalid object or incompatible schema.
     pub fn try_linear_force(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LINEAR_FORCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `linear_force` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_linear_force` to handle errors.
     #[track_caller]
     pub fn set_linear_force(&self, value: f32) {
         crate::schema::expect_access(self.try_set_linear_force(value), "CTriggerPhysics::m_linearForce");
     }
 
+    /// Writes `linear_force` with network notification, returning access errors to the caller.
     pub fn try_set_linear_force(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LINEAR_FORCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerPhysics::m_flFrequency`.
+    /// Accesses engine field `CTriggerPhysics::m_flFrequency` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_frequency` to handle errors.
     #[track_caller]
     pub fn frequency(&self) -> f32 {
         crate::schema::expect_access(self.try_frequency(), "CTriggerPhysics::m_flFrequency")
     }
 
+    /// Reads `frequency`, returning an error for an invalid object or incompatible schema.
     pub fn try_frequency(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FREQUENCY;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `frequency` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_frequency` to handle errors.
     #[track_caller]
     pub fn set_frequency(&self, value: f32) {
         crate::schema::expect_access(self.try_set_frequency(value), "CTriggerPhysics::m_flFrequency");
     }
 
+    /// Writes `frequency` with network notification, returning access errors to the caller.
     pub fn try_set_frequency(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FREQUENCY;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerPhysics::m_flDampingRatio`.
+    /// Accesses engine field `CTriggerPhysics::m_flDampingRatio` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damping_ratio` to handle errors.
     #[track_caller]
     pub fn damping_ratio(&self) -> f32 {
         crate::schema::expect_access(self.try_damping_ratio(), "CTriggerPhysics::m_flDampingRatio")
     }
 
+    /// Reads `damping_ratio`, returning an error for an invalid object or incompatible schema.
     pub fn try_damping_ratio(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DAMPING_RATIO;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `damping_ratio` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damping_ratio` to handle errors.
     #[track_caller]
     pub fn set_damping_ratio(&self, value: f32) {
         crate::schema::expect_access(self.try_set_damping_ratio(value), "CTriggerPhysics::m_flDampingRatio");
     }
 
+    /// Writes `damping_ratio` with network notification, returning access errors to the caller.
     pub fn try_set_damping_ratio(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DAMPING_RATIO;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerPhysics::m_vecLinearForcePointAt`.
+    /// Accesses engine field `CTriggerPhysics::m_vecLinearForcePointAt` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_linear_force_point_at` to handle errors.
     #[track_caller]
     pub fn linear_force_point_at(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_linear_force_point_at(), "CTriggerPhysics::m_vecLinearForcePointAt")
     }
 
+    /// Reads `linear_force_point_at`, returning an error for an invalid object or incompatible schema.
     pub fn try_linear_force_point_at(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_LINEAR_FORCE_POINT_AT;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `linear_force_point_at` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_linear_force_point_at` to handle errors.
     #[track_caller]
     pub fn set_linear_force_point_at(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_linear_force_point_at(value), "CTriggerPhysics::m_vecLinearForcePointAt");
     }
 
+    /// Writes `linear_force_point_at` with network notification, returning access errors to the caller.
     pub fn try_set_linear_force_point_at(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_LINEAR_FORCE_POINT_AT;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerPhysics::m_bCollapseToForcePoint`.
+    /// Accesses engine field `CTriggerPhysics::m_bCollapseToForcePoint` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_collapse_to_force_point` to handle errors.
     #[track_caller]
     pub fn collapse_to_force_point(&self) -> bool {
         crate::schema::expect_access(self.try_collapse_to_force_point(), "CTriggerPhysics::m_bCollapseToForcePoint")
     }
 
+    /// Reads `collapse_to_force_point`, returning an error for an invalid object or incompatible schema.
     pub fn try_collapse_to_force_point(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_COLLAPSE_TO_FORCE_POINT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `collapse_to_force_point` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_collapse_to_force_point` to handle errors.
     #[track_caller]
     pub fn set_collapse_to_force_point(&self, value: bool) {
         crate::schema::expect_access(self.try_set_collapse_to_force_point(value), "CTriggerPhysics::m_bCollapseToForcePoint");
     }
 
+    /// Writes `collapse_to_force_point` with network notification, returning access errors to the caller.
     pub fn try_set_collapse_to_force_point(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_COLLAPSE_TO_FORCE_POINT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTriggerPhysics::m_vecLinearForcePointAtWorld`.
+    /// Accesses engine field `CTriggerPhysics::m_vecLinearForcePointAtWorld` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_linear_force_point_at_world` to handle errors.
     #[track_caller]
     pub fn linear_force_point_at_world(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_linear_force_point_at_world(), "CTriggerPhysics::m_vecLinearForcePointAtWorld")
     }
 
+    /// Reads `linear_force_point_at_world`, returning an error for an invalid object or incompatible schema.
     pub fn try_linear_force_point_at_world(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_LINEAR_FORCE_POINT_AT_WORLD;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `linear_force_point_at_world` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_linear_force_point_at_world` to handle errors.
     #[track_caller]
     pub fn set_linear_force_point_at_world(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_linear_force_point_at_world(value), "CTriggerPhysics::m_vecLinearForcePointAtWorld");
     }
 
+    /// Writes `linear_force_point_at_world` with network notification, returning access errors to the caller.
     pub fn try_set_linear_force_point_at_world(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_LINEAR_FORCE_POINT_AT_WORLD;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerPhysics::m_vecLinearForceDirection`.
+    /// Accesses engine field `CTriggerPhysics::m_vecLinearForceDirection` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_linear_force_direction` to handle errors.
     #[track_caller]
     pub fn linear_force_direction(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_linear_force_direction(), "CTriggerPhysics::m_vecLinearForceDirection")
     }
 
+    /// Reads `linear_force_direction`, returning an error for an invalid object or incompatible schema.
     pub fn try_linear_force_direction(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::VEC_LINEAR_FORCE_DIRECTION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `linear_force_direction` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_linear_force_direction` to handle errors.
     #[track_caller]
     pub fn set_linear_force_direction(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_linear_force_direction(value), "CTriggerPhysics::m_vecLinearForceDirection");
     }
 
+    /// Writes `linear_force_direction` with network notification, returning access errors to the caller.
     pub fn try_set_linear_force_direction(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::VEC_LINEAR_FORCE_DIRECTION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerPhysics::m_bForceDirectionIsInLocalSpace`.
+    /// Accesses engine field `CTriggerPhysics::m_bForceDirectionIsInLocalSpace` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force_direction_is_in_local_space` to handle errors.
     #[track_caller]
     pub fn force_direction_is_in_local_space(&self) -> bool {
         crate::schema::expect_access(self.try_force_direction_is_in_local_space(), "CTriggerPhysics::m_bForceDirectionIsInLocalSpace")
     }
 
+    /// Reads `force_direction_is_in_local_space`, returning an error for an invalid object or incompatible schema.
     pub fn try_force_direction_is_in_local_space(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FORCE_DIRECTION_IS_IN_LOCAL_SPACE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `force_direction_is_in_local_space` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force_direction_is_in_local_space` to handle errors.
     #[track_caller]
     pub fn set_force_direction_is_in_local_space(&self, value: bool) {
         crate::schema::expect_access(self.try_set_force_direction_is_in_local_space(value), "CTriggerPhysics::m_bForceDirectionIsInLocalSpace");
     }
 
+    /// Writes `force_direction_is_in_local_space` with network notification, returning access errors to the caller.
     pub fn try_set_force_direction_is_in_local_space(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FORCE_DIRECTION_IS_IN_LOCAL_SPACE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTriggerPhysics::m_bConvertToDebrisWhenPossible`.
+    /// Accesses engine field `CTriggerPhysics::m_bConvertToDebrisWhenPossible` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_convert_to_debris_when_possible` to handle errors.
     #[track_caller]
     pub fn convert_to_debris_when_possible(&self) -> bool {
         crate::schema::expect_access(self.try_convert_to_debris_when_possible(), "CTriggerPhysics::m_bConvertToDebrisWhenPossible")
     }
 
+    /// Reads `convert_to_debris_when_possible`, returning an error for an invalid object or incompatible schema.
     pub fn try_convert_to_debris_when_possible(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_CONVERT_TO_DEBRIS_WHEN_POSSIBLE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `convert_to_debris_when_possible` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_convert_to_debris_when_possible` to handle errors.
     #[track_caller]
     pub fn set_convert_to_debris_when_possible(&self, value: bool) {
         crate::schema::expect_access(self.try_set_convert_to_debris_when_possible(value), "CTriggerPhysics::m_bConvertToDebrisWhenPossible");
     }
 
+    /// Writes `convert_to_debris_when_possible` with network notification, returning access errors to the caller.
     pub fn try_set_convert_to_debris_when_possible(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_CONVERT_TO_DEBRIS_WHEN_POSSIBLE;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseTrigger` base class.
     pub fn parent(&self) -> super::CBaseTrigger {
         self.0.clone()
     }

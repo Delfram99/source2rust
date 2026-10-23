@@ -2,6 +2,30 @@
 use super::super::classes::CBaseFilter as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CBaseFilter`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CBaseFilter)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bNegated` | `bool` | [`negated()`](Self::negated) → `bool` | [`set_negated()`](Self::set_negated) |
+/// | `m_OnPass` | `CEntityIOOutput` | [`on_pass()`](Self::on_pass) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnFail` | `CEntityIOOutput` | [`on_fail()`](Self::on_fail) → `wrappers::CEntityIOOutput` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CBaseFilter(pub(crate) super::CLogicalEntity);
 
@@ -15,56 +39,68 @@ impl CBaseFilter {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CBaseFilter")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CBaseFilter::m_bNegated`.
+    /// Accesses engine field `CBaseFilter::m_bNegated` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_negated` to handle errors.
     #[track_caller]
     pub fn negated(&self) -> bool {
         crate::schema::expect_access(self.try_negated(), "CBaseFilter::m_bNegated")
     }
 
+    /// Reads `negated`, returning an error for an invalid object or incompatible schema.
     pub fn try_negated(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_NEGATED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `negated` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_negated` to handle errors.
     #[track_caller]
     pub fn set_negated(&self, value: bool) {
         crate::schema::expect_access(self.try_set_negated(value), "CBaseFilter::m_bNegated");
     }
 
+    /// Writes `negated` with network notification, returning access errors to the caller.
     pub fn try_set_negated(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_NEGATED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CBaseFilter::m_OnPass`.
+    /// Accesses engine field `CBaseFilter::m_OnPass` (`CEntityIOOutput`).
     pub fn on_pass(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_PASS;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CBaseFilter::m_OnFail`.
+    /// Accesses engine field `CBaseFilter::m_OnFail` (`CEntityIOOutput`).
     pub fn on_fail(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_FAIL;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

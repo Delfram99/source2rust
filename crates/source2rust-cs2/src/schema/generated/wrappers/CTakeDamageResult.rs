@@ -2,6 +2,37 @@
 use super::super::classes::CTakeDamageResult as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CTakeDamageResult`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CTakeDamageResult)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_pOriginatingInfo` | `CTakeDamageInfo*` | [`originating_info()`](Self::originating_info) → `wrappers::CTakeDamageInfo` | Through the returned object |
+/// | `m_nHealthLost` | `int32` | [`health_lost()`](Self::health_lost) → `i32` | [`set_health_lost()`](Self::set_health_lost) |
+/// | `m_nHealthBefore` | `int32` | [`health_before()`](Self::health_before) → `i32` | [`set_health_before()`](Self::set_health_before) |
+/// | `m_flDamageDealt` | `float32` | [`damage_dealt()`](Self::damage_dealt) → `f32` | [`set_damage_dealt()`](Self::set_damage_dealt) |
+/// | `m_flPreModifiedDamage` | `float32` | [`pre_modified_damage()`](Self::pre_modified_damage) → `f32` | [`set_pre_modified_damage()`](Self::set_pre_modified_damage) |
+/// | `m_vDamagePosition` | `Vector` | [`damage_position()`](Self::damage_position) → `Vector` | [`set_damage_position()`](Self::set_damage_position) |
+/// | `m_nTotalledHealthLost` | `int32` | [`totalled_health_lost()`](Self::totalled_health_lost) → `i32` | [`set_totalled_health_lost()`](Self::set_totalled_health_lost) |
+/// | `m_flTotalledDamageDealt` | `float32` | [`totalled_damage_dealt()`](Self::totalled_damage_dealt) → `f32` | [`set_totalled_damage_dealt()`](Self::set_totalled_damage_dealt) |
+/// | `m_flTotalledPreModifiedDamage` | `float32` | [`totalled_pre_modified_damage()`](Self::totalled_pre_modified_damage) → `f32` | [`set_totalled_pre_modified_damage()`](Self::set_totalled_pre_modified_damage) |
+/// | `m_flNewDamageAccumulatorValue` | `float32` | [`new_damage_accumulator_value()`](Self::new_damage_accumulator_value) → `f32` | [`set_new_damage_accumulator_value()`](Self::set_new_damage_accumulator_value) |
+/// | `m_nDamageFlags` | `TakeDamageFlags_t` | [`damage_flags()`](Self::damage_flags) → `enums::TakeDamageFlags_t` | [`set_damage_flags()`](Self::set_damage_flags) |
+/// | `m_bWasDamageSuppressed` | `bool` | [`was_damage_suppressed()`](Self::was_damage_suppressed) → `bool` | [`set_was_damage_suppressed()`](Self::set_was_damage_suppressed) |
+/// | `m_bSuppressFlinch` | `bool` | [`suppress_flinch()`](Self::suppress_flinch) → `bool` | [`set_suppress_flinch()`](Self::set_suppress_flinch) |
+/// | `m_nOverrideFlinchHitGroup` | `HitGroup_t` | [`override_flinch_hit_group()`](Self::override_flinch_hit_group) → `enums::HitGroup_t` | [`set_override_flinch_hit_group()`](Self::set_override_flinch_hit_group) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CTakeDamageResult(pub(crate) SchemaObject);
 
@@ -15,292 +46,386 @@ impl CTakeDamageResult {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CTakeDamageResult")
     }
 
-    /// `CTakeDamageResult::m_pOriginatingInfo`.
+    /// Accesses engine field `CTakeDamageResult::m_pOriginatingInfo` (`CTakeDamageInfo*`).
     pub fn originating_info(&self) -> super::CTakeDamageInfo {
         let field = &fields::P_ORIGINATING_INFO;
         super::CTakeDamageInfo::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CTakeDamageResult::m_nHealthLost`.
+    /// Accesses engine field `CTakeDamageResult::m_nHealthLost` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_health_lost` to handle errors.
     #[track_caller]
     pub fn health_lost(&self) -> i32 {
         crate::schema::expect_access(self.try_health_lost(), "CTakeDamageResult::m_nHealthLost")
     }
 
+    /// Reads `health_lost`, returning an error for an invalid object or incompatible schema.
     pub fn try_health_lost(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_HEALTH_LOST;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `health_lost` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_health_lost` to handle errors.
     #[track_caller]
     pub fn set_health_lost(&self, value: i32) {
         crate::schema::expect_access(self.try_set_health_lost(value), "CTakeDamageResult::m_nHealthLost");
     }
 
+    /// Writes `health_lost` with network notification, returning access errors to the caller.
     pub fn try_set_health_lost(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_HEALTH_LOST;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CTakeDamageResult::m_nHealthBefore`.
+    /// Accesses engine field `CTakeDamageResult::m_nHealthBefore` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_health_before` to handle errors.
     #[track_caller]
     pub fn health_before(&self) -> i32 {
         crate::schema::expect_access(self.try_health_before(), "CTakeDamageResult::m_nHealthBefore")
     }
 
+    /// Reads `health_before`, returning an error for an invalid object or incompatible schema.
     pub fn try_health_before(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_HEALTH_BEFORE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `health_before` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_health_before` to handle errors.
     #[track_caller]
     pub fn set_health_before(&self, value: i32) {
         crate::schema::expect_access(self.try_set_health_before(value), "CTakeDamageResult::m_nHealthBefore");
     }
 
+    /// Writes `health_before` with network notification, returning access errors to the caller.
     pub fn try_set_health_before(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_HEALTH_BEFORE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CTakeDamageResult::m_flDamageDealt`.
+    /// Accesses engine field `CTakeDamageResult::m_flDamageDealt` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damage_dealt` to handle errors.
     #[track_caller]
     pub fn damage_dealt(&self) -> f32 {
         crate::schema::expect_access(self.try_damage_dealt(), "CTakeDamageResult::m_flDamageDealt")
     }
 
+    /// Reads `damage_dealt`, returning an error for an invalid object or incompatible schema.
     pub fn try_damage_dealt(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DAMAGE_DEALT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `damage_dealt` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damage_dealt` to handle errors.
     #[track_caller]
     pub fn set_damage_dealt(&self, value: f32) {
         crate::schema::expect_access(self.try_set_damage_dealt(value), "CTakeDamageResult::m_flDamageDealt");
     }
 
+    /// Writes `damage_dealt` with network notification, returning access errors to the caller.
     pub fn try_set_damage_dealt(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DAMAGE_DEALT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTakeDamageResult::m_flPreModifiedDamage`.
+    /// Accesses engine field `CTakeDamageResult::m_flPreModifiedDamage` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pre_modified_damage` to handle errors.
     #[track_caller]
     pub fn pre_modified_damage(&self) -> f32 {
         crate::schema::expect_access(self.try_pre_modified_damage(), "CTakeDamageResult::m_flPreModifiedDamage")
     }
 
+    /// Reads `pre_modified_damage`, returning an error for an invalid object or incompatible schema.
     pub fn try_pre_modified_damage(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PRE_MODIFIED_DAMAGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `pre_modified_damage` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pre_modified_damage` to handle errors.
     #[track_caller]
     pub fn set_pre_modified_damage(&self, value: f32) {
         crate::schema::expect_access(self.try_set_pre_modified_damage(value), "CTakeDamageResult::m_flPreModifiedDamage");
     }
 
+    /// Writes `pre_modified_damage` with network notification, returning access errors to the caller.
     pub fn try_set_pre_modified_damage(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PRE_MODIFIED_DAMAGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTakeDamageResult::m_vDamagePosition`.
+    /// Accesses engine field `CTakeDamageResult::m_vDamagePosition` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damage_position` to handle errors.
     #[track_caller]
     pub fn damage_position(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_damage_position(), "CTakeDamageResult::m_vDamagePosition")
     }
 
+    /// Reads `damage_position`, returning an error for an invalid object or incompatible schema.
     pub fn try_damage_position(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_DAMAGE_POSITION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `damage_position` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damage_position` to handle errors.
     #[track_caller]
     pub fn set_damage_position(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_damage_position(value), "CTakeDamageResult::m_vDamagePosition");
     }
 
+    /// Writes `damage_position` with network notification, returning access errors to the caller.
     pub fn try_set_damage_position(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_DAMAGE_POSITION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CTakeDamageResult::m_nTotalledHealthLost`.
+    /// Accesses engine field `CTakeDamageResult::m_nTotalledHealthLost` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_totalled_health_lost` to handle errors.
     #[track_caller]
     pub fn totalled_health_lost(&self) -> i32 {
         crate::schema::expect_access(self.try_totalled_health_lost(), "CTakeDamageResult::m_nTotalledHealthLost")
     }
 
+    /// Reads `totalled_health_lost`, returning an error for an invalid object or incompatible schema.
     pub fn try_totalled_health_lost(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_TOTALLED_HEALTH_LOST;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `totalled_health_lost` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_totalled_health_lost` to handle errors.
     #[track_caller]
     pub fn set_totalled_health_lost(&self, value: i32) {
         crate::schema::expect_access(self.try_set_totalled_health_lost(value), "CTakeDamageResult::m_nTotalledHealthLost");
     }
 
+    /// Writes `totalled_health_lost` with network notification, returning access errors to the caller.
     pub fn try_set_totalled_health_lost(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_TOTALLED_HEALTH_LOST;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CTakeDamageResult::m_flTotalledDamageDealt`.
+    /// Accesses engine field `CTakeDamageResult::m_flTotalledDamageDealt` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_totalled_damage_dealt` to handle errors.
     #[track_caller]
     pub fn totalled_damage_dealt(&self) -> f32 {
         crate::schema::expect_access(self.try_totalled_damage_dealt(), "CTakeDamageResult::m_flTotalledDamageDealt")
     }
 
+    /// Reads `totalled_damage_dealt`, returning an error for an invalid object or incompatible schema.
     pub fn try_totalled_damage_dealt(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TOTALLED_DAMAGE_DEALT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `totalled_damage_dealt` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_totalled_damage_dealt` to handle errors.
     #[track_caller]
     pub fn set_totalled_damage_dealt(&self, value: f32) {
         crate::schema::expect_access(self.try_set_totalled_damage_dealt(value), "CTakeDamageResult::m_flTotalledDamageDealt");
     }
 
+    /// Writes `totalled_damage_dealt` with network notification, returning access errors to the caller.
     pub fn try_set_totalled_damage_dealt(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TOTALLED_DAMAGE_DEALT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTakeDamageResult::m_flTotalledPreModifiedDamage`.
+    /// Accesses engine field `CTakeDamageResult::m_flTotalledPreModifiedDamage` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_totalled_pre_modified_damage` to handle errors.
     #[track_caller]
     pub fn totalled_pre_modified_damage(&self) -> f32 {
         crate::schema::expect_access(self.try_totalled_pre_modified_damage(), "CTakeDamageResult::m_flTotalledPreModifiedDamage")
     }
 
+    /// Reads `totalled_pre_modified_damage`, returning an error for an invalid object or incompatible schema.
     pub fn try_totalled_pre_modified_damage(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TOTALLED_PRE_MODIFIED_DAMAGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `totalled_pre_modified_damage` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_totalled_pre_modified_damage` to handle errors.
     #[track_caller]
     pub fn set_totalled_pre_modified_damage(&self, value: f32) {
         crate::schema::expect_access(self.try_set_totalled_pre_modified_damage(value), "CTakeDamageResult::m_flTotalledPreModifiedDamage");
     }
 
+    /// Writes `totalled_pre_modified_damage` with network notification, returning access errors to the caller.
     pub fn try_set_totalled_pre_modified_damage(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TOTALLED_PRE_MODIFIED_DAMAGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTakeDamageResult::m_flNewDamageAccumulatorValue`.
+    /// Accesses engine field `CTakeDamageResult::m_flNewDamageAccumulatorValue` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_new_damage_accumulator_value` to handle errors.
     #[track_caller]
     pub fn new_damage_accumulator_value(&self) -> f32 {
         crate::schema::expect_access(self.try_new_damage_accumulator_value(), "CTakeDamageResult::m_flNewDamageAccumulatorValue")
     }
 
+    /// Reads `new_damage_accumulator_value`, returning an error for an invalid object or incompatible schema.
     pub fn try_new_damage_accumulator_value(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NEW_DAMAGE_ACCUMULATOR_VALUE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `new_damage_accumulator_value` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_new_damage_accumulator_value` to handle errors.
     #[track_caller]
     pub fn set_new_damage_accumulator_value(&self, value: f32) {
         crate::schema::expect_access(self.try_set_new_damage_accumulator_value(value), "CTakeDamageResult::m_flNewDamageAccumulatorValue");
     }
 
+    /// Writes `new_damage_accumulator_value` with network notification, returning access errors to the caller.
     pub fn try_set_new_damage_accumulator_value(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NEW_DAMAGE_ACCUMULATOR_VALUE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTakeDamageResult::m_nDamageFlags`.
+    /// Accesses engine field `CTakeDamageResult::m_nDamageFlags` (`TakeDamageFlags_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_damage_flags` to handle errors.
     #[track_caller]
     pub fn damage_flags(&self) -> crate::schema::enums::TakeDamageFlags_t {
         crate::schema::expect_access(self.try_damage_flags(), "CTakeDamageResult::m_nDamageFlags")
     }
 
+    /// Reads `damage_flags`, returning an error for an invalid object or incompatible schema.
     pub fn try_damage_flags(&self) -> Result<crate::schema::enums::TakeDamageFlags_t, crate::ApiError> {
         let field = &fields::N_DAMAGE_FLAGS;
         <crate::schema::enums::TakeDamageFlags_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `damage_flags` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_damage_flags` to handle errors.
     #[track_caller]
     pub fn set_damage_flags(&self, value: crate::schema::enums::TakeDamageFlags_t) {
         crate::schema::expect_access(self.try_set_damage_flags(value), "CTakeDamageResult::m_nDamageFlags");
     }
 
+    /// Writes `damage_flags` with network notification, returning access errors to the caller.
     pub fn try_set_damage_flags(&self, value: crate::schema::enums::TakeDamageFlags_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_DAMAGE_FLAGS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CTakeDamageResult::m_bWasDamageSuppressed`.
+    /// Accesses engine field `CTakeDamageResult::m_bWasDamageSuppressed` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_was_damage_suppressed` to handle errors.
     #[track_caller]
     pub fn was_damage_suppressed(&self) -> bool {
         crate::schema::expect_access(self.try_was_damage_suppressed(), "CTakeDamageResult::m_bWasDamageSuppressed")
     }
 
+    /// Reads `was_damage_suppressed`, returning an error for an invalid object or incompatible schema.
     pub fn try_was_damage_suppressed(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_WAS_DAMAGE_SUPPRESSED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `was_damage_suppressed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_was_damage_suppressed` to handle errors.
     #[track_caller]
     pub fn set_was_damage_suppressed(&self, value: bool) {
         crate::schema::expect_access(self.try_set_was_damage_suppressed(value), "CTakeDamageResult::m_bWasDamageSuppressed");
     }
 
+    /// Writes `was_damage_suppressed` with network notification, returning access errors to the caller.
     pub fn try_set_was_damage_suppressed(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_WAS_DAMAGE_SUPPRESSED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTakeDamageResult::m_bSuppressFlinch`.
+    /// Accesses engine field `CTakeDamageResult::m_bSuppressFlinch` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_suppress_flinch` to handle errors.
     #[track_caller]
     pub fn suppress_flinch(&self) -> bool {
         crate::schema::expect_access(self.try_suppress_flinch(), "CTakeDamageResult::m_bSuppressFlinch")
     }
 
+    /// Reads `suppress_flinch`, returning an error for an invalid object or incompatible schema.
     pub fn try_suppress_flinch(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SUPPRESS_FLINCH;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `suppress_flinch` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_suppress_flinch` to handle errors.
     #[track_caller]
     pub fn set_suppress_flinch(&self, value: bool) {
         crate::schema::expect_access(self.try_set_suppress_flinch(value), "CTakeDamageResult::m_bSuppressFlinch");
     }
 
+    /// Writes `suppress_flinch` with network notification, returning access errors to the caller.
     pub fn try_set_suppress_flinch(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SUPPRESS_FLINCH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTakeDamageResult::m_nOverrideFlinchHitGroup`.
+    /// Accesses engine field `CTakeDamageResult::m_nOverrideFlinchHitGroup` (`HitGroup_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_override_flinch_hit_group` to handle errors.
     #[track_caller]
     pub fn override_flinch_hit_group(&self) -> crate::schema::enums::HitGroup_t {
         crate::schema::expect_access(self.try_override_flinch_hit_group(), "CTakeDamageResult::m_nOverrideFlinchHitGroup")
     }
 
+    /// Reads `override_flinch_hit_group`, returning an error for an invalid object or incompatible schema.
     pub fn try_override_flinch_hit_group(&self) -> Result<crate::schema::enums::HitGroup_t, crate::ApiError> {
         let field = &fields::N_OVERRIDE_FLINCH_HIT_GROUP;
         <crate::schema::enums::HitGroup_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `override_flinch_hit_group` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_override_flinch_hit_group` to handle errors.
     #[track_caller]
     pub fn set_override_flinch_hit_group(&self, value: crate::schema::enums::HitGroup_t) {
         crate::schema::expect_access(self.try_set_override_flinch_hit_group(value), "CTakeDamageResult::m_nOverrideFlinchHitGroup");
     }
 
+    /// Writes `override_flinch_hit_group` with network notification, returning access errors to the caller.
     pub fn try_set_override_flinch_hit_group(&self, value: crate::schema::enums::HitGroup_t) -> Result<(), crate::ApiError> {
         let field = &fields::N_OVERRIDE_FLINCH_HIT_GROUP;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))

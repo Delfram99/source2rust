@@ -2,6 +2,28 @@
 use super::super::classes::constraint_breakableparams_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `constraint_breakableparams_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::constraint_breakableparams_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `strength` | `float32` | [`strength()`](Self::strength) → `f32` | [`set_strength()`](Self::set_strength) |
+/// | `forceLimit` | `float32` | [`force_limit()`](Self::force_limit) → `f32` | [`set_force_limit()`](Self::set_force_limit) |
+/// | `torqueLimit` | `float32` | [`torque_limit()`](Self::torque_limit) → `f32` | [`set_torque_limit()`](Self::set_torque_limit) |
+/// | `bodyMassScale` | `float32[2]` | [`body_mass_scale()`](Self::body_mass_scale) → `SchemaArray<f32>` | Through supported collection operations |
+/// | `isActive` | `bool` | [`is_active()`](Self::is_active) → `bool` | [`set_is_active()`](Self::set_is_active) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct constraint_breakableparams_t(pub(crate) SchemaObject);
 
@@ -15,103 +37,134 @@ impl constraint_breakableparams_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"constraint_breakableparams_t")
     }
 
-    /// `constraint_breakableparams_t::strength`.
+    /// Accesses engine field `constraint_breakableparams_t::strength` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_strength` to handle errors.
     #[track_caller]
     pub fn strength(&self) -> f32 {
         crate::schema::expect_access(self.try_strength(), "constraint_breakableparams_t::strength")
     }
 
+    /// Reads `strength`, returning an error for an invalid object or incompatible schema.
     pub fn try_strength(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::STRENGTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `strength` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_strength` to handle errors.
     #[track_caller]
     pub fn set_strength(&self, value: f32) {
         crate::schema::expect_access(self.try_set_strength(value), "constraint_breakableparams_t::strength");
     }
 
+    /// Writes `strength` with network notification, returning access errors to the caller.
     pub fn try_set_strength(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::STRENGTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `constraint_breakableparams_t::forceLimit`.
+    /// Accesses engine field `constraint_breakableparams_t::forceLimit` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force_limit` to handle errors.
     #[track_caller]
     pub fn force_limit(&self) -> f32 {
         crate::schema::expect_access(self.try_force_limit(), "constraint_breakableparams_t::forceLimit")
     }
 
+    /// Reads `force_limit`, returning an error for an invalid object or incompatible schema.
     pub fn try_force_limit(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FORCE_LIMIT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `force_limit` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force_limit` to handle errors.
     #[track_caller]
     pub fn set_force_limit(&self, value: f32) {
         crate::schema::expect_access(self.try_set_force_limit(value), "constraint_breakableparams_t::forceLimit");
     }
 
+    /// Writes `force_limit` with network notification, returning access errors to the caller.
     pub fn try_set_force_limit(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FORCE_LIMIT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `constraint_breakableparams_t::torqueLimit`.
+    /// Accesses engine field `constraint_breakableparams_t::torqueLimit` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_torque_limit` to handle errors.
     #[track_caller]
     pub fn torque_limit(&self) -> f32 {
         crate::schema::expect_access(self.try_torque_limit(), "constraint_breakableparams_t::torqueLimit")
     }
 
+    /// Reads `torque_limit`, returning an error for an invalid object or incompatible schema.
     pub fn try_torque_limit(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::TORQUE_LIMIT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `torque_limit` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_torque_limit` to handle errors.
     #[track_caller]
     pub fn set_torque_limit(&self, value: f32) {
         crate::schema::expect_access(self.try_set_torque_limit(value), "constraint_breakableparams_t::torqueLimit");
     }
 
+    /// Writes `torque_limit` with network notification, returning access errors to the caller.
     pub fn try_set_torque_limit(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::TORQUE_LIMIT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `constraint_breakableparams_t::bodyMassScale`.
+    /// Accesses engine field `constraint_breakableparams_t::bodyMassScale` (`float32[2]`).
     pub fn body_mass_scale(&self) -> crate::schema::SchemaArray<f32> {
         let field = &fields::BODY_MASS_SCALE;
         <crate::schema::SchemaArray<f32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `constraint_breakableparams_t::isActive`.
+    /// Accesses engine field `constraint_breakableparams_t::isActive` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_active` to handle errors.
     #[track_caller]
     pub fn is_active(&self) -> bool {
         crate::schema::expect_access(self.try_is_active(), "constraint_breakableparams_t::isActive")
     }
 
+    /// Reads `is_active`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_active(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_ACTIVE;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_active` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_active` to handle errors.
     #[track_caller]
     pub fn set_is_active(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_active(value), "constraint_breakableparams_t::isActive");
     }
 
+    /// Writes `is_active` with network notification, returning access errors to the caller.
     pub fn try_set_is_active(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_ACTIVE;
         self.object().set_bool(field.class, field.field, value, true)

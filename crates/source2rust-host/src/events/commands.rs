@@ -8,6 +8,7 @@ use source2rust_abi::{S2RCommandArgs, S2RCommandCallback, S2RCommandListenerCall
 use crate::ApiError;
 use crate::host::{command_api, string_from_c_ptr, with_c_str};
 
+/// Parsed command arguments borrowed from one invocation. Index zero excludes the command name.
 #[derive(Debug)]
 pub struct CommandArgs<'a> {
     values: Vec<Cow<'a, str>>,
@@ -16,14 +17,17 @@ pub struct CommandArgs<'a> {
 }
 
 impl CommandArgs<'_> {
+    /// Returns the complete original command line, including its name.
     pub fn full(&self) -> &str {
         &self.full
     }
 
+    /// Returns the command name, or an empty string for an empty command.
     pub fn command(&self) -> &str {
         self.values.first().map_or("", |value| value.as_ref())
     }
 
+    /// Returns the original argument text without the command name.
     pub fn args_string(&self) -> &str {
         &self.args
     }
@@ -33,6 +37,7 @@ impl CommandArgs<'_> {
         self.values.len().saturating_sub(1)
     }
 
+    /// Whether there are no arguments after the command name.
     pub fn is_empty(&self) -> bool {
         self.count() == 0
     }
@@ -42,55 +47,68 @@ impl CommandArgs<'_> {
         self.values.get(1..)?.get(index).map(|value| value.as_ref())
     }
 
+    /// Parses an argument using `FromStr`, returning `None` on absence or parse failure.
     pub fn get_parsed<T: std::str::FromStr>(&self, index: usize) -> Option<T> {
         self.get(index)?.parse().ok()
     }
 
+    /// Returns an argument or the supplied fallback if absent.
     pub fn get_or<'a>(&'a self, index: usize, default: &'a str) -> &'a str {
         self.get(index).unwrap_or(default)
     }
 
+    /// Parses an argument, returning the fallback if absent or invalid.
     pub fn get_parsed_or<T: std::str::FromStr>(&self, index: usize, default: T) -> T {
         self.get_parsed(index).unwrap_or(default)
     }
 
+    /// Returns an argument or an English diagnostic for a missing argument.
     pub fn require(&self, index: usize) -> Result<&str, String> {
         self.get(index).ok_or_else(|| format!("Missing argument {}", index + 1))
     }
 
+    /// Returns a parsed argument or an English diagnostic for missing/invalid input.
     pub fn require_parsed<T: std::str::FromStr>(&self, index: usize) -> Result<T, String> {
         let value = self.require(index)?;
         value.parse().map_err(|_| format!("Invalid argument {}: '{value}'", index + 1))
     }
 
+    /// Iterates parsed arguments without the command name.
     pub fn iter(&self) -> impl ExactSizeIterator<Item = &str> {
         self.values.iter().skip(1).map(|value| value.as_ref())
     }
 
+    /// Parses an argument as `i32`, returning `None` if absent or invalid.
     pub fn get_i32(&self, index: usize) -> Option<i32> {
         self.get_parsed(index)
     }
 
+    /// Parses an argument as `i64`, returning `None` if absent or invalid.
     pub fn get_i64(&self, index: usize) -> Option<i64> {
         self.get_parsed(index)
     }
 
+    /// Parses an argument as `u32`, returning `None` if absent or invalid.
     pub fn get_u32(&self, index: usize) -> Option<u32> {
         self.get_parsed(index)
     }
 
+    /// Parses an argument as `u64`, returning `None` if absent or invalid.
     pub fn get_u64(&self, index: usize) -> Option<u64> {
         self.get_parsed(index)
     }
 
+    /// Parses an argument as `f32`, returning `None` if absent or invalid.
     pub fn get_f32(&self, index: usize) -> Option<f32> {
         self.get_parsed(index)
     }
 
+    /// Parses an argument as `f64`, returning `None` if absent or invalid.
     pub fn get_f64(&self, index: usize) -> Option<f64> {
         self.get_parsed(index)
     }
 
+    /// Accepts true/false, 1/0 or yes/no, case-insensitively; otherwise returns `None`.
     pub fn get_bool(&self, index: usize) -> Option<bool> {
         match self.get(index)?.to_ascii_lowercase().as_str() {
             "true" | "1" | "yes" => Some(true),
@@ -116,6 +134,7 @@ pub unsafe fn with_arguments<T>(raw: *const S2RCommandArgs, call: impl FnOnce(Co
     })
 }
 
+/// Low-level ABI callback token; normally constructed by `on_command!`.
 #[derive(Clone, Copy)]
 pub struct CommandCallback(S2RCommandCallback);
 
@@ -127,6 +146,7 @@ impl CommandCallback {
     }
 }
 
+/// Low-level listener callback token; normally constructed by `on_command_listener!`.
 #[derive(Clone, Copy)]
 pub struct CommandListenerCallback(S2RCommandListenerCallback);
 
@@ -157,6 +177,7 @@ pub fn register_admin_command(name: &str, description: &str, callback: CommandCa
     })
 }
 
+/// Explicit removal handle for a command listener. Dropping it does not unregister.
 pub struct CommandHook {
     name: String,
     mode: i32,
@@ -165,6 +186,7 @@ pub struct CommandHook {
 }
 
 impl CommandHook {
+    /// Removes this listener now; plugin unload also removes its listeners.
     #[track_caller]
     pub fn unregister(self) {
         crate::expect_api(remove_listener(&self.name, self.mode, self.callback), "command_listener.unregister")

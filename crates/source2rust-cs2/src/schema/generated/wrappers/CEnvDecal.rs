@@ -2,6 +2,36 @@
 use super::super::classes::CEnvDecal as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CEnvDecal`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseModelEntity`](crate::schema::wrappers::CBaseModelEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CEnvDecal)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hDecalMaterial` | `CStrongHandle< InfoForResourceTypeIMaterial2 >` | [`decal_material()`](Self::decal_material) → `ResourceHandle` | Read only |
+/// | `m_flWidth` | `float32` | [`width()`](Self::width) → `f32` | [`set_width()`](Self::set_width) |
+/// | `m_flHeight` | `float32` | [`height()`](Self::height) → `f32` | [`set_height()`](Self::set_height) |
+/// | `m_flDepth` | `float32` | [`depth()`](Self::depth) → `f32` | [`set_depth()`](Self::set_depth) |
+/// | `m_nRenderOrder` | `uint32` | [`render_order()`](Self::render_order) → `u32` | [`set_render_order()`](Self::set_render_order) |
+/// | `m_bProjectOnWorld` | `bool` | [`project_on_world()`](Self::project_on_world) → `bool` | [`set_project_on_world()`](Self::set_project_on_world) |
+/// | `m_bProjectOnCharacters` | `bool` | [`project_on_characters()`](Self::project_on_characters) → `bool` | [`set_project_on_characters()`](Self::set_project_on_characters) |
+/// | `m_bProjectOnWater` | `bool` | [`project_on_water()`](Self::project_on_water) → `bool` | [`set_project_on_water()`](Self::set_project_on_water) |
+/// | `m_flDepthSortBias` | `float32` | [`depth_sort_bias()`](Self::depth_sort_bias) → `f32` | [`set_depth_sort_bias()`](Self::set_depth_sort_bias) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CEnvDecal(pub(crate) super::CBaseModelEntity);
 
@@ -15,202 +45,266 @@ impl CEnvDecal {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CEnvDecal")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CEnvDecal::m_hDecalMaterial`.
+    /// Accesses engine field `CEnvDecal::m_hDecalMaterial` (`CStrongHandle< InfoForResourceTypeIMaterial2 >`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_decal_material` to handle errors.
     #[track_caller]
     pub fn decal_material(&self) -> crate::schema::ResourceHandle {
         crate::schema::expect_access(self.try_decal_material(), "CEnvDecal::m_hDecalMaterial")
     }
 
+    /// Reads `decal_material`, returning an error for an invalid object or incompatible schema.
     pub fn try_decal_material(&self) -> Result<crate::schema::ResourceHandle, crate::ApiError> {
         let field = &fields::H_DECAL_MATERIAL;
         <crate::schema::ResourceHandle as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvDecal::m_flWidth`.
+    /// Accesses engine field `CEnvDecal::m_flWidth` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_width` to handle errors.
     #[track_caller]
     pub fn width(&self) -> f32 {
         crate::schema::expect_access(self.try_width(), "CEnvDecal::m_flWidth")
     }
 
+    /// Reads `width`, returning an error for an invalid object or incompatible schema.
     pub fn try_width(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_WIDTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `width` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_width` to handle errors.
     #[track_caller]
     pub fn set_width(&self, value: f32) {
         crate::schema::expect_access(self.try_set_width(value), "CEnvDecal::m_flWidth");
     }
 
+    /// Writes `width` with network notification, returning access errors to the caller.
     pub fn try_set_width(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_WIDTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvDecal::m_flHeight`.
+    /// Accesses engine field `CEnvDecal::m_flHeight` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_height` to handle errors.
     #[track_caller]
     pub fn height(&self) -> f32 {
         crate::schema::expect_access(self.try_height(), "CEnvDecal::m_flHeight")
     }
 
+    /// Reads `height`, returning an error for an invalid object or incompatible schema.
     pub fn try_height(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_HEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `height` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_height` to handle errors.
     #[track_caller]
     pub fn set_height(&self, value: f32) {
         crate::schema::expect_access(self.try_set_height(value), "CEnvDecal::m_flHeight");
     }
 
+    /// Writes `height` with network notification, returning access errors to the caller.
     pub fn try_set_height(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_HEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvDecal::m_flDepth`.
+    /// Accesses engine field `CEnvDecal::m_flDepth` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_depth` to handle errors.
     #[track_caller]
     pub fn depth(&self) -> f32 {
         crate::schema::expect_access(self.try_depth(), "CEnvDecal::m_flDepth")
     }
 
+    /// Reads `depth`, returning an error for an invalid object or incompatible schema.
     pub fn try_depth(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DEPTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `depth` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_depth` to handle errors.
     #[track_caller]
     pub fn set_depth(&self, value: f32) {
         crate::schema::expect_access(self.try_set_depth(value), "CEnvDecal::m_flDepth");
     }
 
+    /// Writes `depth` with network notification, returning access errors to the caller.
     pub fn try_set_depth(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DEPTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CEnvDecal::m_nRenderOrder`.
+    /// Accesses engine field `CEnvDecal::m_nRenderOrder` (`uint32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_render_order` to handle errors.
     #[track_caller]
     pub fn render_order(&self) -> u32 {
         crate::schema::expect_access(self.try_render_order(), "CEnvDecal::m_nRenderOrder")
     }
 
+    /// Reads `render_order`, returning an error for an invalid object or incompatible schema.
     pub fn try_render_order(&self) -> Result<u32, crate::ApiError> {
         let field = &fields::N_RENDER_ORDER;
         <u32 as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `render_order` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_render_order` to handle errors.
     #[track_caller]
     pub fn set_render_order(&self, value: u32) {
         crate::schema::expect_access(self.try_set_render_order(value), "CEnvDecal::m_nRenderOrder");
     }
 
+    /// Writes `render_order` with network notification, returning access errors to the caller.
     pub fn try_set_render_order(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::N_RENDER_ORDER;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CEnvDecal::m_bProjectOnWorld`.
+    /// Accesses engine field `CEnvDecal::m_bProjectOnWorld` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_project_on_world` to handle errors.
     #[track_caller]
     pub fn project_on_world(&self) -> bool {
         crate::schema::expect_access(self.try_project_on_world(), "CEnvDecal::m_bProjectOnWorld")
     }
 
+    /// Reads `project_on_world`, returning an error for an invalid object or incompatible schema.
     pub fn try_project_on_world(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PROJECT_ON_WORLD;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `project_on_world` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_project_on_world` to handle errors.
     #[track_caller]
     pub fn set_project_on_world(&self, value: bool) {
         crate::schema::expect_access(self.try_set_project_on_world(value), "CEnvDecal::m_bProjectOnWorld");
     }
 
+    /// Writes `project_on_world` with network notification, returning access errors to the caller.
     pub fn try_set_project_on_world(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PROJECT_ON_WORLD;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvDecal::m_bProjectOnCharacters`.
+    /// Accesses engine field `CEnvDecal::m_bProjectOnCharacters` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_project_on_characters` to handle errors.
     #[track_caller]
     pub fn project_on_characters(&self) -> bool {
         crate::schema::expect_access(self.try_project_on_characters(), "CEnvDecal::m_bProjectOnCharacters")
     }
 
+    /// Reads `project_on_characters`, returning an error for an invalid object or incompatible schema.
     pub fn try_project_on_characters(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PROJECT_ON_CHARACTERS;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `project_on_characters` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_project_on_characters` to handle errors.
     #[track_caller]
     pub fn set_project_on_characters(&self, value: bool) {
         crate::schema::expect_access(self.try_set_project_on_characters(value), "CEnvDecal::m_bProjectOnCharacters");
     }
 
+    /// Writes `project_on_characters` with network notification, returning access errors to the caller.
     pub fn try_set_project_on_characters(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PROJECT_ON_CHARACTERS;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvDecal::m_bProjectOnWater`.
+    /// Accesses engine field `CEnvDecal::m_bProjectOnWater` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_project_on_water` to handle errors.
     #[track_caller]
     pub fn project_on_water(&self) -> bool {
         crate::schema::expect_access(self.try_project_on_water(), "CEnvDecal::m_bProjectOnWater")
     }
 
+    /// Reads `project_on_water`, returning an error for an invalid object or incompatible schema.
     pub fn try_project_on_water(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PROJECT_ON_WATER;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `project_on_water` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_project_on_water` to handle errors.
     #[track_caller]
     pub fn set_project_on_water(&self, value: bool) {
         crate::schema::expect_access(self.try_set_project_on_water(value), "CEnvDecal::m_bProjectOnWater");
     }
 
+    /// Writes `project_on_water` with network notification, returning access errors to the caller.
     pub fn try_set_project_on_water(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PROJECT_ON_WATER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CEnvDecal::m_flDepthSortBias`.
+    /// Accesses engine field `CEnvDecal::m_flDepthSortBias` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_depth_sort_bias` to handle errors.
     #[track_caller]
     pub fn depth_sort_bias(&self) -> f32 {
         crate::schema::expect_access(self.try_depth_sort_bias(), "CEnvDecal::m_flDepthSortBias")
     }
 
+    /// Reads `depth_sort_bias`, returning an error for an invalid object or incompatible schema.
     pub fn try_depth_sort_bias(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DEPTH_SORT_BIAS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `depth_sort_bias` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_depth_sort_bias` to handle errors.
     #[track_caller]
     pub fn set_depth_sort_bias(&self, value: f32) {
         crate::schema::expect_access(self.try_set_depth_sort_bias(value), "CEnvDecal::m_flDepthSortBias");
     }
 
+    /// Writes `depth_sort_bias` with network notification, returning access errors to the caller.
     pub fn try_set_depth_sort_bias(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DEPTH_SORT_BIAS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseModelEntity` base class.
     pub fn parent(&self) -> super::CBaseModelEntity {
         self.0.clone()
     }

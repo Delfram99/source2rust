@@ -2,6 +2,31 @@
 use super::super::classes::CRagdollMagnet as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CRagdollMagnet`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPointEntity`](crate::schema::wrappers::CPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CRagdollMagnet)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bDisabled` | `bool` | [`disabled()`](Self::disabled) → `bool` | [`set_disabled()`](Self::set_disabled) |
+/// | `m_radius` | `float32` | [`radius()`](Self::radius) → `f32` | [`set_radius()`](Self::set_radius) |
+/// | `m_force` | `float32` | [`force()`](Self::force) → `f32` | [`set_force()`](Self::set_force) |
+/// | `m_axis` | `Vector` | [`axis()`](Self::axis) → `Vector` | [`set_axis()`](Self::set_axis) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CRagdollMagnet(pub(crate) super::CPointEntity);
 
@@ -15,107 +40,140 @@ impl CRagdollMagnet {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CRagdollMagnet")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CRagdollMagnet::m_bDisabled`.
+    /// Accesses engine field `CRagdollMagnet::m_bDisabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_disabled` to handle errors.
     #[track_caller]
     pub fn disabled(&self) -> bool {
         crate::schema::expect_access(self.try_disabled(), "CRagdollMagnet::m_bDisabled")
     }
 
+    /// Reads `disabled`, returning an error for an invalid object or incompatible schema.
     pub fn try_disabled(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `disabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_disabled` to handle errors.
     #[track_caller]
     pub fn set_disabled(&self, value: bool) {
         crate::schema::expect_access(self.try_set_disabled(value), "CRagdollMagnet::m_bDisabled");
     }
 
+    /// Writes `disabled` with network notification, returning access errors to the caller.
     pub fn try_set_disabled(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_DISABLED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CRagdollMagnet::m_radius`.
+    /// Accesses engine field `CRagdollMagnet::m_radius` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_radius` to handle errors.
     #[track_caller]
     pub fn radius(&self) -> f32 {
         crate::schema::expect_access(self.try_radius(), "CRagdollMagnet::m_radius")
     }
 
+    /// Reads `radius`, returning an error for an invalid object or incompatible schema.
     pub fn try_radius(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `radius` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_radius` to handle errors.
     #[track_caller]
     pub fn set_radius(&self, value: f32) {
         crate::schema::expect_access(self.try_set_radius(value), "CRagdollMagnet::m_radius");
     }
 
+    /// Writes `radius` with network notification, returning access errors to the caller.
     pub fn try_set_radius(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::RADIUS;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CRagdollMagnet::m_force`.
+    /// Accesses engine field `CRagdollMagnet::m_force` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force` to handle errors.
     #[track_caller]
     pub fn force(&self) -> f32 {
         crate::schema::expect_access(self.try_force(), "CRagdollMagnet::m_force")
     }
 
+    /// Reads `force`, returning an error for an invalid object or incompatible schema.
     pub fn try_force(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FORCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `force` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force` to handle errors.
     #[track_caller]
     pub fn set_force(&self, value: f32) {
         crate::schema::expect_access(self.try_set_force(value), "CRagdollMagnet::m_force");
     }
 
+    /// Writes `force` with network notification, returning access errors to the caller.
     pub fn try_set_force(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FORCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CRagdollMagnet::m_axis`.
+    /// Accesses engine field `CRagdollMagnet::m_axis` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_axis` to handle errors.
     #[track_caller]
     pub fn axis(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_axis(), "CRagdollMagnet::m_axis")
     }
 
+    /// Reads `axis`, returning an error for an invalid object or incompatible schema.
     pub fn try_axis(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::AXIS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `axis` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_axis` to handle errors.
     #[track_caller]
     pub fn set_axis(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_axis(value), "CRagdollMagnet::m_axis");
     }
 
+    /// Writes `axis` with network notification, returning access errors to the caller.
     pub fn try_set_axis(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::AXIS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CPointEntity` base class.
     pub fn parent(&self) -> super::CPointEntity {
         self.0.clone()
     }

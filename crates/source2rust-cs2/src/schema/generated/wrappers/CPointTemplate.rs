@@ -2,6 +2,36 @@
 use super::super::classes::CPointTemplate as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CPointTemplate`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CLogicalEntity`](crate::schema::wrappers::CLogicalEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CPointTemplate)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iszWorldName` | `CUtlSymbolLarge` | [`world_name()`](Self::world_name) → `String` | [`set_world_name()`](Self::set_world_name) |
+/// | `m_iszSource2EntityLumpName` | `CUtlSymbolLarge` | [`source2_entity_lump_name()`](Self::source2_entity_lump_name) → `String` | [`set_source2_entity_lump_name()`](Self::set_source2_entity_lump_name) |
+/// | `m_iszEntityFilterName` | `CUtlSymbolLarge` | [`entity_filter_name()`](Self::entity_filter_name) → `String` | [`set_entity_filter_name()`](Self::set_entity_filter_name) |
+/// | `m_flTimeoutInterval` | `float32` | [`timeout_interval()`](Self::timeout_interval) → `f32` | [`set_timeout_interval()`](Self::set_timeout_interval) |
+/// | `m_bAsynchronouslySpawnEntities` | `bool` | [`asynchronously_spawn_entities()`](Self::asynchronously_spawn_entities) → `bool` | [`set_asynchronously_spawn_entities()`](Self::set_asynchronously_spawn_entities) |
+/// | `m_clientOnlyEntityBehavior` | `PointTemplateClientOnlyEntityBehavior_t` | [`client_only_entity_behavior()`](Self::client_only_entity_behavior) → `enums::PointTemplateClientOnlyEntityBehavior_t` | [`set_client_only_entity_behavior()`](Self::set_client_only_entity_behavior) |
+/// | `m_ownerSpawnGroupType` | `PointTemplateOwnerSpawnGroupType_t` | [`owner_spawn_group_type()`](Self::owner_spawn_group_type) → `enums::PointTemplateOwnerSpawnGroupType_t` | [`set_owner_spawn_group_type()`](Self::set_owner_spawn_group_type) |
+/// | `m_createdSpawnGroupHandles` | `CUtlVector< uint32 >` | [`created_spawn_group_handles()`](Self::created_spawn_group_handles) → `SchemaVector<u32>` | Through supported collection operations |
+/// | `m_SpawnedEntityHandles` | `CUtlVector< CEntityHandle >` | [`spawned_entity_handles()`](Self::spawned_entity_handles) → `SchemaVector<EntityHandle<wrappers::CEntityInstance>>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CPointTemplate(pub(crate) super::CLogicalEntity);
 
@@ -15,182 +45,236 @@ impl CPointTemplate {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CPointTemplate")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CPointTemplate::m_iszWorldName`.
+    /// Accesses engine field `CPointTemplate::m_iszWorldName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_world_name` to handle errors.
     #[track_caller]
     pub fn world_name(&self) -> String {
         crate::schema::expect_access(self.try_world_name(), "CPointTemplate::m_iszWorldName")
     }
 
+    /// Reads `world_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_world_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_WORLD_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `world_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_world_name` to handle errors.
     #[track_caller]
     pub fn set_world_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_world_name(value), "CPointTemplate::m_iszWorldName");
     }
 
+    /// Writes `world_name` with network notification, returning access errors to the caller.
     pub fn try_set_world_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_WORLD_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointTemplate::m_iszSource2EntityLumpName`.
+    /// Accesses engine field `CPointTemplate::m_iszSource2EntityLumpName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_source2_entity_lump_name` to handle errors.
     #[track_caller]
     pub fn source2_entity_lump_name(&self) -> String {
         crate::schema::expect_access(self.try_source2_entity_lump_name(), "CPointTemplate::m_iszSource2EntityLumpName")
     }
 
+    /// Reads `source2_entity_lump_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_source2_entity_lump_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_SOURCE2_ENTITY_LUMP_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `source2_entity_lump_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_source2_entity_lump_name` to handle errors.
     #[track_caller]
     pub fn set_source2_entity_lump_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_source2_entity_lump_name(value), "CPointTemplate::m_iszSource2EntityLumpName");
     }
 
+    /// Writes `source2_entity_lump_name` with network notification, returning access errors to the caller.
     pub fn try_set_source2_entity_lump_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_SOURCE2_ENTITY_LUMP_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointTemplate::m_iszEntityFilterName`.
+    /// Accesses engine field `CPointTemplate::m_iszEntityFilterName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_entity_filter_name` to handle errors.
     #[track_caller]
     pub fn entity_filter_name(&self) -> String {
         crate::schema::expect_access(self.try_entity_filter_name(), "CPointTemplate::m_iszEntityFilterName")
     }
 
+    /// Reads `entity_filter_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_entity_filter_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_ENTITY_FILTER_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `entity_filter_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_entity_filter_name` to handle errors.
     #[track_caller]
     pub fn set_entity_filter_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_entity_filter_name(value), "CPointTemplate::m_iszEntityFilterName");
     }
 
+    /// Writes `entity_filter_name` with network notification, returning access errors to the caller.
     pub fn try_set_entity_filter_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_ENTITY_FILTER_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CPointTemplate::m_flTimeoutInterval`.
+    /// Accesses engine field `CPointTemplate::m_flTimeoutInterval` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_timeout_interval` to handle errors.
     #[track_caller]
     pub fn timeout_interval(&self) -> f32 {
         crate::schema::expect_access(self.try_timeout_interval(), "CPointTemplate::m_flTimeoutInterval")
     }
 
+    /// Reads `timeout_interval`, returning an error for an invalid object or incompatible schema.
     pub fn try_timeout_interval(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TIMEOUT_INTERVAL;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `timeout_interval` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_timeout_interval` to handle errors.
     #[track_caller]
     pub fn set_timeout_interval(&self, value: f32) {
         crate::schema::expect_access(self.try_set_timeout_interval(value), "CPointTemplate::m_flTimeoutInterval");
     }
 
+    /// Writes `timeout_interval` with network notification, returning access errors to the caller.
     pub fn try_set_timeout_interval(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TIMEOUT_INTERVAL;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CPointTemplate::m_bAsynchronouslySpawnEntities`.
+    /// Accesses engine field `CPointTemplate::m_bAsynchronouslySpawnEntities` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_asynchronously_spawn_entities` to handle errors.
     #[track_caller]
     pub fn asynchronously_spawn_entities(&self) -> bool {
         crate::schema::expect_access(self.try_asynchronously_spawn_entities(), "CPointTemplate::m_bAsynchronouslySpawnEntities")
     }
 
+    /// Reads `asynchronously_spawn_entities`, returning an error for an invalid object or incompatible schema.
     pub fn try_asynchronously_spawn_entities(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_ASYNCHRONOUSLY_SPAWN_ENTITIES;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `asynchronously_spawn_entities` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_asynchronously_spawn_entities` to handle errors.
     #[track_caller]
     pub fn set_asynchronously_spawn_entities(&self, value: bool) {
         crate::schema::expect_access(self.try_set_asynchronously_spawn_entities(value), "CPointTemplate::m_bAsynchronouslySpawnEntities");
     }
 
+    /// Writes `asynchronously_spawn_entities` with network notification, returning access errors to the caller.
     pub fn try_set_asynchronously_spawn_entities(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_ASYNCHRONOUSLY_SPAWN_ENTITIES;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CPointTemplate::m_clientOnlyEntityBehavior`.
+    /// Accesses engine field `CPointTemplate::m_clientOnlyEntityBehavior` (`PointTemplateClientOnlyEntityBehavior_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_client_only_entity_behavior` to handle errors.
     #[track_caller]
     pub fn client_only_entity_behavior(&self) -> crate::schema::enums::PointTemplateClientOnlyEntityBehavior_t {
         crate::schema::expect_access(self.try_client_only_entity_behavior(), "CPointTemplate::m_clientOnlyEntityBehavior")
     }
 
+    /// Reads `client_only_entity_behavior`, returning an error for an invalid object or incompatible schema.
     pub fn try_client_only_entity_behavior(&self) -> Result<crate::schema::enums::PointTemplateClientOnlyEntityBehavior_t, crate::ApiError> {
         let field = &fields::CLIENT_ONLY_ENTITY_BEHAVIOR;
         <crate::schema::enums::PointTemplateClientOnlyEntityBehavior_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `client_only_entity_behavior` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_client_only_entity_behavior` to handle errors.
     #[track_caller]
     pub fn set_client_only_entity_behavior(&self, value: crate::schema::enums::PointTemplateClientOnlyEntityBehavior_t) {
         crate::schema::expect_access(self.try_set_client_only_entity_behavior(value), "CPointTemplate::m_clientOnlyEntityBehavior");
     }
 
+    /// Writes `client_only_entity_behavior` with network notification, returning access errors to the caller.
     pub fn try_set_client_only_entity_behavior(&self, value: crate::schema::enums::PointTemplateClientOnlyEntityBehavior_t) -> Result<(), crate::ApiError> {
         let field = &fields::CLIENT_ONLY_ENTITY_BEHAVIOR;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPointTemplate::m_ownerSpawnGroupType`.
+    /// Accesses engine field `CPointTemplate::m_ownerSpawnGroupType` (`PointTemplateOwnerSpawnGroupType_t`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_owner_spawn_group_type` to handle errors.
     #[track_caller]
     pub fn owner_spawn_group_type(&self) -> crate::schema::enums::PointTemplateOwnerSpawnGroupType_t {
         crate::schema::expect_access(self.try_owner_spawn_group_type(), "CPointTemplate::m_ownerSpawnGroupType")
     }
 
+    /// Reads `owner_spawn_group_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_owner_spawn_group_type(&self) -> Result<crate::schema::enums::PointTemplateOwnerSpawnGroupType_t, crate::ApiError> {
         let field = &fields::OWNER_SPAWN_GROUP_TYPE;
         <crate::schema::enums::PointTemplateOwnerSpawnGroupType_t as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `owner_spawn_group_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_owner_spawn_group_type` to handle errors.
     #[track_caller]
     pub fn set_owner_spawn_group_type(&self, value: crate::schema::enums::PointTemplateOwnerSpawnGroupType_t) {
         crate::schema::expect_access(self.try_set_owner_spawn_group_type(value), "CPointTemplate::m_ownerSpawnGroupType");
     }
 
+    /// Writes `owner_spawn_group_type` with network notification, returning access errors to the caller.
     pub fn try_set_owner_spawn_group_type(&self, value: crate::schema::enums::PointTemplateOwnerSpawnGroupType_t) -> Result<(), crate::ApiError> {
         let field = &fields::OWNER_SPAWN_GROUP_TYPE;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CPointTemplate::m_createdSpawnGroupHandles`.
+    /// Accesses engine field `CPointTemplate::m_createdSpawnGroupHandles` (`CUtlVector< uint32 >`).
     pub fn created_spawn_group_handles(&self) -> crate::schema::SchemaVector<u32> {
         let field = &fields::CREATED_SPAWN_GROUP_HANDLES;
         <crate::schema::SchemaVector<u32>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CPointTemplate::m_SpawnedEntityHandles`.
+    /// Accesses engine field `CPointTemplate::m_SpawnedEntityHandles` (`CUtlVector< CEntityHandle >`).
     pub fn spawned_entity_handles(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>> {
         let field = &fields::SPAWNED_ENTITY_HANDLES;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CEntityInstance>>>::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CLogicalEntity` base class.
     pub fn parent(&self) -> super::CLogicalEntity {
         self.0.clone()
     }

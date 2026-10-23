@@ -2,6 +2,29 @@
 use super::super::classes::CCSPlayer_ItemServices as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CCSPlayer_ItemServices`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPlayer_ItemServices`](crate::schema::wrappers::CPlayer_ItemServices). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CCSPlayer_ItemServices)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bHasDefuser` | `bool` | [`has_defuser()`](Self::has_defuser) → `bool` | [`set_has_defuser()`](Self::set_has_defuser) |
+/// | `m_bHasHelmet` | `bool` | [`has_helmet()`](Self::has_helmet) → `bool` | [`set_has_helmet()`](Self::set_has_helmet) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CCSPlayer_ItemServices(pub(crate) super::CPlayer_ItemServices);
 
@@ -15,60 +38,78 @@ impl CCSPlayer_ItemServices {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CCSPlayer_ItemServices")
     }
 
-    /// `CCSPlayer_ItemServices::m_bHasDefuser`.
+    /// Accesses engine field `CCSPlayer_ItemServices::m_bHasDefuser` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_has_defuser` to handle errors.
     #[track_caller]
     pub fn has_defuser(&self) -> bool {
         crate::schema::expect_access(self.try_has_defuser(), "CCSPlayer_ItemServices::m_bHasDefuser")
     }
 
+    /// Reads `has_defuser`, returning an error for an invalid object or incompatible schema.
     pub fn try_has_defuser(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_DEFUSER;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `has_defuser` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_has_defuser` to handle errors.
     #[track_caller]
     pub fn set_has_defuser(&self, value: bool) {
         crate::schema::expect_access(self.try_set_has_defuser(value), "CCSPlayer_ItemServices::m_bHasDefuser");
     }
 
+    /// Writes `has_defuser` with network notification, returning access errors to the caller.
     pub fn try_set_has_defuser(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_DEFUSER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CCSPlayer_ItemServices::m_bHasHelmet`.
+    /// Accesses engine field `CCSPlayer_ItemServices::m_bHasHelmet` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_has_helmet` to handle errors.
     #[track_caller]
     pub fn has_helmet(&self) -> bool {
         crate::schema::expect_access(self.try_has_helmet(), "CCSPlayer_ItemServices::m_bHasHelmet")
     }
 
+    /// Reads `has_helmet`, returning an error for an invalid object or incompatible schema.
     pub fn try_has_helmet(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_HAS_HELMET;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `has_helmet` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_has_helmet` to handle errors.
     #[track_caller]
     pub fn set_has_helmet(&self, value: bool) {
         crate::schema::expect_access(self.try_set_has_helmet(value), "CCSPlayer_ItemServices::m_bHasHelmet");
     }
 
+    /// Writes `has_helmet` with network notification, returning access errors to the caller.
     pub fn try_set_has_helmet(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_HAS_HELMET;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CPlayer_ItemServices` base class.
     pub fn parent(&self) -> super::CPlayer_ItemServices {
         self.0.clone()
     }

@@ -2,6 +2,25 @@
 use super::super::classes::ragdollhierarchyjoint_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `ragdollhierarchyjoint_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::ragdollhierarchyjoint_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `parentIndex` | `int32` | [`parent_index()`](Self::parent_index) → `i32` | [`set_parent_index()`](Self::set_parent_index) |
+/// | `childIndex` | `int32` | [`child_index()`](Self::child_index) → `i32` | [`set_child_index()`](Self::set_child_index) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ragdollhierarchyjoint_t(pub(crate) SchemaObject);
 
@@ -15,55 +34,72 @@ impl ragdollhierarchyjoint_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"ragdollhierarchyjoint_t")
     }
 
-    /// `ragdollhierarchyjoint_t::parentIndex`.
+    /// Accesses engine field `ragdollhierarchyjoint_t::parentIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_parent_index` to handle errors.
     #[track_caller]
     pub fn parent_index(&self) -> i32 {
         crate::schema::expect_access(self.try_parent_index(), "ragdollhierarchyjoint_t::parentIndex")
     }
 
+    /// Reads `parent_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_parent_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::PARENT_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `parent_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_parent_index` to handle errors.
     #[track_caller]
     pub fn set_parent_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_parent_index(value), "ragdollhierarchyjoint_t::parentIndex");
     }
 
+    /// Writes `parent_index` with network notification, returning access errors to the caller.
     pub fn try_set_parent_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::PARENT_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `ragdollhierarchyjoint_t::childIndex`.
+    /// Accesses engine field `ragdollhierarchyjoint_t::childIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_child_index` to handle errors.
     #[track_caller]
     pub fn child_index(&self) -> i32 {
         crate::schema::expect_access(self.try_child_index(), "ragdollhierarchyjoint_t::childIndex")
     }
 
+    /// Reads `child_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_child_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::CHILD_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `child_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_child_index` to handle errors.
     #[track_caller]
     pub fn set_child_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_child_index(value), "ragdollhierarchyjoint_t::childIndex");
     }
 
+    /// Writes `child_index` with network notification, returning access errors to the caller.
     pub fn try_set_child_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::CHILD_INDEX;
         self.object().set_int(field.class, field.field, value, true)

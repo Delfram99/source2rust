@@ -2,6 +2,35 @@
 use super::super::classes::CColorCorrectionVolume as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CColorCorrectionVolume`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseTrigger`](crate::schema::wrappers::CBaseTrigger). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CColorCorrectionVolume)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_MaxWeight` | `float32` | [`max_weight()`](Self::max_weight) → `f32` | [`set_max_weight()`](Self::set_max_weight) |
+/// | `m_FadeDuration` | `float32` | [`fade_duration()`](Self::fade_duration) → `f32` | [`set_fade_duration()`](Self::set_fade_duration) |
+/// | `m_Weight` | `float32` | [`weight()`](Self::weight) → `f32` | [`set_weight()`](Self::set_weight) |
+/// | `m_lookupFilename` | `char[512]` | [`lookup_filename()`](Self::lookup_filename) → `String` | [`set_lookup_filename()`](Self::set_lookup_filename) |
+/// | `m_LastEnterWeight` | `float32` | [`last_enter_weight()`](Self::last_enter_weight) → `f32` | [`set_last_enter_weight()`](Self::set_last_enter_weight) |
+/// | `m_LastEnterTime` | `float32` | [`last_enter_time()`](Self::last_enter_time) → `f32` | [`set_last_enter_time()`](Self::set_last_enter_time) |
+/// | `m_LastExitWeight` | `float32` | [`last_exit_weight()`](Self::last_exit_weight) → `f32` | [`set_last_exit_weight()`](Self::set_last_exit_weight) |
+/// | `m_LastExitTime` | `float32` | [`last_exit_time()`](Self::last_exit_time) → `f32` | [`set_last_exit_time()`](Self::set_last_exit_time) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CColorCorrectionVolume(pub(crate) super::CBaseTrigger);
 
@@ -15,191 +44,252 @@ impl CColorCorrectionVolume {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CColorCorrectionVolume")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CColorCorrectionVolume::m_MaxWeight`.
+    /// Accesses engine field `CColorCorrectionVolume::m_MaxWeight` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_weight` to handle errors.
     #[track_caller]
     pub fn max_weight(&self) -> f32 {
         crate::schema::expect_access(self.try_max_weight(), "CColorCorrectionVolume::m_MaxWeight")
     }
 
+    /// Reads `max_weight`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_weight(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::MAX_WEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `max_weight` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_weight` to handle errors.
     #[track_caller]
     pub fn set_max_weight(&self, value: f32) {
         crate::schema::expect_access(self.try_set_max_weight(value), "CColorCorrectionVolume::m_MaxWeight");
     }
 
+    /// Writes `max_weight` with network notification, returning access errors to the caller.
     pub fn try_set_max_weight(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::MAX_WEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CColorCorrectionVolume::m_FadeDuration`.
+    /// Accesses engine field `CColorCorrectionVolume::m_FadeDuration` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fade_duration` to handle errors.
     #[track_caller]
     pub fn fade_duration(&self) -> f32 {
         crate::schema::expect_access(self.try_fade_duration(), "CColorCorrectionVolume::m_FadeDuration")
     }
 
+    /// Reads `fade_duration`, returning an error for an invalid object or incompatible schema.
     pub fn try_fade_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FADE_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `fade_duration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fade_duration` to handle errors.
     #[track_caller]
     pub fn set_fade_duration(&self, value: f32) {
         crate::schema::expect_access(self.try_set_fade_duration(value), "CColorCorrectionVolume::m_FadeDuration");
     }
 
+    /// Writes `fade_duration` with network notification, returning access errors to the caller.
     pub fn try_set_fade_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FADE_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CColorCorrectionVolume::m_Weight`.
+    /// Accesses engine field `CColorCorrectionVolume::m_Weight` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_weight` to handle errors.
     #[track_caller]
     pub fn weight(&self) -> f32 {
         crate::schema::expect_access(self.try_weight(), "CColorCorrectionVolume::m_Weight")
     }
 
+    /// Reads `weight`, returning an error for an invalid object or incompatible schema.
     pub fn try_weight(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::WEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `weight` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_weight` to handle errors.
     #[track_caller]
     pub fn set_weight(&self, value: f32) {
         crate::schema::expect_access(self.try_set_weight(value), "CColorCorrectionVolume::m_Weight");
     }
 
+    /// Writes `weight` with network notification, returning access errors to the caller.
     pub fn try_set_weight(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::WEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CColorCorrectionVolume::m_lookupFilename`.
+    /// Accesses engine field `CColorCorrectionVolume::m_lookupFilename` (`char[512]`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_lookup_filename` to handle errors.
     #[track_caller]
     pub fn lookup_filename(&self) -> String {
         crate::schema::expect_access(self.try_lookup_filename(), "CColorCorrectionVolume::m_lookupFilename")
     }
 
+    /// Reads `lookup_filename`, returning an error for an invalid object or incompatible schema.
     pub fn try_lookup_filename(&self) -> Result<String, crate::ApiError> {
         let field = &fields::LOOKUP_FILENAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `lookup_filename` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_lookup_filename` to handle errors.
     #[track_caller]
     pub fn set_lookup_filename(&self, value: &str) {
         crate::schema::expect_access(self.try_set_lookup_filename(value), "CColorCorrectionVolume::m_lookupFilename");
     }
 
+    /// Writes `lookup_filename` with network notification, returning access errors to the caller.
     pub fn try_set_lookup_filename(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::LOOKUP_FILENAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CColorCorrectionVolume::m_LastEnterWeight`.
+    /// Accesses engine field `CColorCorrectionVolume::m_LastEnterWeight` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_enter_weight` to handle errors.
     #[track_caller]
     pub fn last_enter_weight(&self) -> f32 {
         crate::schema::expect_access(self.try_last_enter_weight(), "CColorCorrectionVolume::m_LastEnterWeight")
     }
 
+    /// Reads `last_enter_weight`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_enter_weight(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LAST_ENTER_WEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_enter_weight` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_enter_weight` to handle errors.
     #[track_caller]
     pub fn set_last_enter_weight(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_enter_weight(value), "CColorCorrectionVolume::m_LastEnterWeight");
     }
 
+    /// Writes `last_enter_weight` with network notification, returning access errors to the caller.
     pub fn try_set_last_enter_weight(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LAST_ENTER_WEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CColorCorrectionVolume::m_LastEnterTime`.
+    /// Accesses engine field `CColorCorrectionVolume::m_LastEnterTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_enter_time` to handle errors.
     #[track_caller]
     pub fn last_enter_time(&self) -> f32 {
         crate::schema::expect_access(self.try_last_enter_time(), "CColorCorrectionVolume::m_LastEnterTime")
     }
 
+    /// Reads `last_enter_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_enter_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LAST_ENTER_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_enter_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_enter_time` to handle errors.
     #[track_caller]
     pub fn set_last_enter_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_enter_time(value), "CColorCorrectionVolume::m_LastEnterTime");
     }
 
+    /// Writes `last_enter_time` with network notification, returning access errors to the caller.
     pub fn try_set_last_enter_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LAST_ENTER_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CColorCorrectionVolume::m_LastExitWeight`.
+    /// Accesses engine field `CColorCorrectionVolume::m_LastExitWeight` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_exit_weight` to handle errors.
     #[track_caller]
     pub fn last_exit_weight(&self) -> f32 {
         crate::schema::expect_access(self.try_last_exit_weight(), "CColorCorrectionVolume::m_LastExitWeight")
     }
 
+    /// Reads `last_exit_weight`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_exit_weight(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LAST_EXIT_WEIGHT;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_exit_weight` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_exit_weight` to handle errors.
     #[track_caller]
     pub fn set_last_exit_weight(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_exit_weight(value), "CColorCorrectionVolume::m_LastExitWeight");
     }
 
+    /// Writes `last_exit_weight` with network notification, returning access errors to the caller.
     pub fn try_set_last_exit_weight(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LAST_EXIT_WEIGHT;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CColorCorrectionVolume::m_LastExitTime`.
+    /// Accesses engine field `CColorCorrectionVolume::m_LastExitTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_last_exit_time` to handle errors.
     #[track_caller]
     pub fn last_exit_time(&self) -> f32 {
         crate::schema::expect_access(self.try_last_exit_time(), "CColorCorrectionVolume::m_LastExitTime")
     }
 
+    /// Reads `last_exit_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_last_exit_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::LAST_EXIT_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `last_exit_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_last_exit_time` to handle errors.
     #[track_caller]
     pub fn set_last_exit_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_last_exit_time(value), "CColorCorrectionVolume::m_LastExitTime");
     }
 
+    /// Writes `last_exit_time` with network notification, returning access errors to the caller.
     pub fn try_set_last_exit_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::LAST_EXIT_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseTrigger` base class.
     pub fn parent(&self) -> super::CBaseTrigger {
         self.0.clone()
     }

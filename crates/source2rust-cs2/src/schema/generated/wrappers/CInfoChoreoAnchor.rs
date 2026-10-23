@@ -2,6 +2,29 @@
 use super::super::classes::CInfoChoreoAnchor as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CInfoChoreoAnchor`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CPointEntity`](crate::schema::wrappers::CPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CInfoChoreoAnchor)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_vecTargetEntries` | `CUtlVector< CInfoChoreoAnchorPosition >` | [`target_entries()`](Self::target_entries) → `SchemaVector<wrappers::CInfoChoreoAnchorPosition>` | Through supported collection operations |
+/// | `m_vecTargetWarps` | `CUtlVector< CInfoChoreoAnchorPosition >` | [`target_warps()`](Self::target_warps) → `SchemaVector<wrappers::CInfoChoreoAnchorPosition>` | Through supported collection operations |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CInfoChoreoAnchor(pub(crate) super::CPointEntity);
 
@@ -15,35 +38,40 @@ impl CInfoChoreoAnchor {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CInfoChoreoAnchor")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CInfoChoreoAnchor::m_vecTargetEntries`.
+    /// Accesses engine field `CInfoChoreoAnchor::m_vecTargetEntries` (`CUtlVector< CInfoChoreoAnchorPosition >`).
     pub fn target_entries(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::CInfoChoreoAnchorPosition> {
         let field = &fields::VEC_TARGET_ENTRIES;
         <crate::schema::SchemaVector<crate::schema::wrappers::CInfoChoreoAnchorPosition>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CInfoChoreoAnchor::m_vecTargetWarps`.
+    /// Accesses engine field `CInfoChoreoAnchor::m_vecTargetWarps` (`CUtlVector< CInfoChoreoAnchorPosition >`).
     pub fn target_warps(&self) -> crate::schema::SchemaVector<crate::schema::wrappers::CInfoChoreoAnchorPosition> {
         let field = &fields::VEC_TARGET_WARPS;
         <crate::schema::SchemaVector<crate::schema::wrappers::CInfoChoreoAnchorPosition>>::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CPointEntity` base class.
     pub fn parent(&self) -> super::CPointEntity {
         self.0.clone()
     }

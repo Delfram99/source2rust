@@ -2,6 +2,34 @@
 use super::super::classes::CFishPool as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CFishPool`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CFishPool)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_fishCount` | `int32` | [`fish_count()`](Self::fish_count) → `i32` | [`set_fish_count()`](Self::set_fish_count) |
+/// | `m_maxRange` | `float32` | [`max_range()`](Self::max_range) → `f32` | [`set_max_range()`](Self::set_max_range) |
+/// | `m_swimDepth` | `float32` | [`swim_depth()`](Self::swim_depth) → `f32` | [`set_swim_depth()`](Self::set_swim_depth) |
+/// | `m_waterLevel` | `float32` | [`water_level()`](Self::water_level) → `f32` | [`set_water_level()`](Self::set_water_level) |
+/// | `m_isDormant` | `bool` | [`is_dormant()`](Self::is_dormant) → `bool` | [`set_is_dormant()`](Self::set_is_dormant) |
+/// | `m_fishes` | `CUtlVector< CHandle< CFish > >` | [`fishes()`](Self::fishes) → `SchemaVector<EntityHandle<wrappers::CFish>>` | Through supported collection operations |
+/// | `m_visTimer` | `CountdownTimer` | [`vis_timer()`](Self::vis_timer) → `wrappers::CountdownTimer` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CFishPool(pub(crate) super::CBaseEntity);
 
@@ -15,140 +43,180 @@ impl CFishPool {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CFishPool")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CFishPool::m_fishCount`.
+    /// Accesses engine field `CFishPool::m_fishCount` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fish_count` to handle errors.
     #[track_caller]
     pub fn fish_count(&self) -> i32 {
         crate::schema::expect_access(self.try_fish_count(), "CFishPool::m_fishCount")
     }
 
+    /// Reads `fish_count`, returning an error for an invalid object or incompatible schema.
     pub fn try_fish_count(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::FISH_COUNT;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `fish_count` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fish_count` to handle errors.
     #[track_caller]
     pub fn set_fish_count(&self, value: i32) {
         crate::schema::expect_access(self.try_set_fish_count(value), "CFishPool::m_fishCount");
     }
 
+    /// Writes `fish_count` with network notification, returning access errors to the caller.
     pub fn try_set_fish_count(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::FISH_COUNT;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CFishPool::m_maxRange`.
+    /// Accesses engine field `CFishPool::m_maxRange` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_max_range` to handle errors.
     #[track_caller]
     pub fn max_range(&self) -> f32 {
         crate::schema::expect_access(self.try_max_range(), "CFishPool::m_maxRange")
     }
 
+    /// Reads `max_range`, returning an error for an invalid object or incompatible schema.
     pub fn try_max_range(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::MAX_RANGE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `max_range` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_max_range` to handle errors.
     #[track_caller]
     pub fn set_max_range(&self, value: f32) {
         crate::schema::expect_access(self.try_set_max_range(value), "CFishPool::m_maxRange");
     }
 
+    /// Writes `max_range` with network notification, returning access errors to the caller.
     pub fn try_set_max_range(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::MAX_RANGE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFishPool::m_swimDepth`.
+    /// Accesses engine field `CFishPool::m_swimDepth` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_swim_depth` to handle errors.
     #[track_caller]
     pub fn swim_depth(&self) -> f32 {
         crate::schema::expect_access(self.try_swim_depth(), "CFishPool::m_swimDepth")
     }
 
+    /// Reads `swim_depth`, returning an error for an invalid object or incompatible schema.
     pub fn try_swim_depth(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::SWIM_DEPTH;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `swim_depth` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_swim_depth` to handle errors.
     #[track_caller]
     pub fn set_swim_depth(&self, value: f32) {
         crate::schema::expect_access(self.try_set_swim_depth(value), "CFishPool::m_swimDepth");
     }
 
+    /// Writes `swim_depth` with network notification, returning access errors to the caller.
     pub fn try_set_swim_depth(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::SWIM_DEPTH;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFishPool::m_waterLevel`.
+    /// Accesses engine field `CFishPool::m_waterLevel` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_water_level` to handle errors.
     #[track_caller]
     pub fn water_level(&self) -> f32 {
         crate::schema::expect_access(self.try_water_level(), "CFishPool::m_waterLevel")
     }
 
+    /// Reads `water_level`, returning an error for an invalid object or incompatible schema.
     pub fn try_water_level(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::WATER_LEVEL;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `water_level` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_water_level` to handle errors.
     #[track_caller]
     pub fn set_water_level(&self, value: f32) {
         crate::schema::expect_access(self.try_set_water_level(value), "CFishPool::m_waterLevel");
     }
 
+    /// Writes `water_level` with network notification, returning access errors to the caller.
     pub fn try_set_water_level(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::WATER_LEVEL;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CFishPool::m_isDormant`.
+    /// Accesses engine field `CFishPool::m_isDormant` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_dormant` to handle errors.
     #[track_caller]
     pub fn is_dormant(&self) -> bool {
         crate::schema::expect_access(self.try_is_dormant(), "CFishPool::m_isDormant")
     }
 
+    /// Reads `is_dormant`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_dormant(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::IS_DORMANT;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_dormant` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_dormant` to handle errors.
     #[track_caller]
     pub fn set_is_dormant(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_dormant(value), "CFishPool::m_isDormant");
     }
 
+    /// Writes `is_dormant` with network notification, returning access errors to the caller.
     pub fn try_set_is_dormant(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::IS_DORMANT;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CFishPool::m_fishes`.
+    /// Accesses engine field `CFishPool::m_fishes` (`CUtlVector< CHandle< CFish > >`).
     pub fn fishes(&self) -> crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CFish>> {
         let field = &fields::FISHES;
         <crate::schema::SchemaVector<crate::schema::EntityHandle<crate::schema::wrappers::CFish>>>::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CFishPool::m_visTimer`.
+    /// Accesses engine field `CFishPool::m_visTimer` (`CountdownTimer`).
     pub fn vis_timer(&self) -> super::CountdownTimer {
         let field = &fields::VIS_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

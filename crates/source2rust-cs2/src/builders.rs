@@ -1,5 +1,44 @@
 //! Builders for configuring SDK operations.
 //!
+//! | Builder | Apply it with | Purpose |
+//! | --- | --- | --- |
+//! | [`Damage`] | [`CBaseEntity::take_damage`] | Engine damage with attacker, inflictor, flags and impact data |
+//! | [`Sound`] | [`Sound::emit`] | A sound event with pitch, volume and delay |
+//! | [`Particle`] | [`Particle::emit`] | A particle effect with attachment and recipient options |
+//!
+//! # Damage
+//!
+//! Constructing [`Damage`] only prepares local values. Applying it enters the
+//! engine damage path and existing damage listeners; game rules can reduce or
+//! block the result. Player attackers are pawns, not controllers.
+//!
+//! ```no_run
+//! use source2rust_cs2::prelude::*;
+//! use schema::{enums::DamageTypes_t, wrappers::CBaseEntity};
+//!
+//! fn apply_blast(
+//!     victim: &CBaseEntity,
+//!     attacker: &CBaseEntity,
+//!     projectile: &CBaseEntity,
+//!     impact: Vector,
+//!     force: Vector,
+//! ) {
+//!     let damage = Damage::new(25.0)
+//!         .attacker(attacker)
+//!         .inflictor(projectile)
+//!         .damage_type(DamageTypes_t::DMG_BLAST)
+//!         .position(impact)
+//!         .force(force);
+//!     victim.take_damage(&damage);
+//! }
+//! ```
+//!
+//! Supply finite impact data and an amount in the range accepted by
+//! [`CBaseEntity::take_damage`]. Do not recursively apply damage unconditionally
+//! from a damage Pre listener.
+//!
+//! # Sound
+//!
 //! ```no_run
 //! use source2rust_cs2::prelude::*;
 //!
@@ -11,6 +50,8 @@
 //!         .emit(&player.pawn());
 //! }
 //! ```
+//!
+//! # Particles
 //!
 //! Precache the particle with `engine::precache_resource` from `on_load`, then emit it:
 //! ```no_run
@@ -42,6 +83,7 @@ pub struct Damage<'a> {
 }
 
 impl<'a> Damage<'a> {
+    /// Builds generic world damage with this amount; the engine is accessed only when applied.
     pub fn new(amount: f32) -> Self {
         Self {
             params: source2rust_abi::S2RDamageParams {
@@ -72,11 +114,13 @@ impl<'a> Damage<'a> {
         self
     }
 
+    /// Sets the engine damage-type bit mask.
     pub fn damage_type(mut self, damage_type: crate::schema::enums::DamageTypes_t) -> Self {
         self.params.damage_type = damage_type.0;
         self
     }
 
+    /// Sets additional engine damage-processing flags.
     pub fn flags(mut self, flags: crate::schema::enums::TakeDamageFlags_t) -> Self {
         self.params.damage_flags = flags.0;
         self
@@ -106,6 +150,7 @@ pub struct Sound<'a> {
 }
 
 impl<'a> Sound<'a> {
+    /// Selects an engine resource/event name with this builder's default options.
     pub fn new(name: &'a str) -> Self {
         Self {
             name,
@@ -115,11 +160,13 @@ impl<'a> Sound<'a> {
         }
     }
 
+    /// Sets pitch; 100 is the normal sound pitch.
     pub fn pitch(mut self, pitch: i32) -> Self {
         self.pitch = pitch;
         self
     }
 
+    /// Sets volume; 1.0 is the default level.
     pub fn volume(mut self, volume: f32) -> Self {
         self.volume = volume;
         self
@@ -131,6 +178,7 @@ impl<'a> Sound<'a> {
         self
     }
 
+    /// Consumes the builder and dispatches the configured effect from this entity.
     #[track_caller]
     pub fn emit(self, entity: &CBaseEntity) {
         entity.emit_sound(self.name, self.pitch, self.volume, self.delay);
@@ -149,6 +197,7 @@ pub struct Particle<'a> {
 }
 
 impl<'a> Particle<'a> {
+    /// Selects an engine resource/event name with this builder's default options.
     pub fn new(name: &'a str) -> Self {
         Self {
             name,
@@ -159,17 +208,20 @@ impl<'a> Particle<'a> {
         }
     }
 
+    /// Selects the engine particle attachment mode.
     pub fn attachment(mut self, attachment: crate::schema::enums::ParticleAttachment_t) -> Self {
         self.attachment = attachment;
         self
     }
 
+    /// Selects a numeric attachment point and clears the attachment name.
     pub fn attachment_point(mut self, point: i8) -> Self {
         self.attachment_point = point;
         self.attachment_name = "";
         self
     }
 
+    /// Selects a named attachment and clears the numeric point.
     pub fn attachment_name(mut self, name: &'a str) -> Self {
         self.attachment_name = name;
         self.attachment_point = 0;
@@ -190,6 +242,7 @@ impl<'a> Particle<'a> {
         self
     }
 
+    /// Consumes the builder and dispatches the configured effect from this entity.
     #[track_caller]
     pub fn emit(self, entity: &CBaseEntity) {
         crate::engine::dispatch_particle(entity, &self);

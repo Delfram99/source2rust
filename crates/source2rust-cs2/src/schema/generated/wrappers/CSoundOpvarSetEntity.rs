@@ -2,6 +2,35 @@
 use super::super::classes::CSoundOpvarSetEntity as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CSoundOpvarSetEntity`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseEntity`](crate::schema::wrappers::CBaseEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CSoundOpvarSetEntity)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iszStackName` | `CUtlSymbolLarge` | [`stack_name()`](Self::stack_name) → `String` | [`set_stack_name()`](Self::set_stack_name) |
+/// | `m_iszOperatorName` | `CUtlSymbolLarge` | [`operator_name()`](Self::operator_name) → `String` | [`set_operator_name()`](Self::set_operator_name) |
+/// | `m_iszOpvarName` | `CUtlSymbolLarge` | [`opvar_name()`](Self::opvar_name) → `String` | [`set_opvar_name()`](Self::set_opvar_name) |
+/// | `m_nOpvarType` | `int32` | [`opvar_type()`](Self::opvar_type) → `i32` | [`set_opvar_type()`](Self::set_opvar_type) |
+/// | `m_nOpvarIndex` | `int32` | [`opvar_index()`](Self::opvar_index) → `i32` | [`set_opvar_index()`](Self::set_opvar_index) |
+/// | `m_flOpvarValue` | `float32` | [`opvar_value()`](Self::opvar_value) → `f32` | [`set_opvar_value()`](Self::set_opvar_value) |
+/// | `m_OpvarValueString` | `CUtlSymbolLarge` | [`opvar_value_string()`](Self::opvar_value_string) → `String` | [`set_opvar_value_string()`](Self::set_opvar_value_string) |
+/// | `m_bSetOnSpawn` | `bool` | [`set_on_spawn()`](Self::set_on_spawn) → `bool` | [`set_set_on_spawn()`](Self::set_set_on_spawn) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CSoundOpvarSetEntity(pub(crate) super::CBaseEntity);
 
@@ -15,191 +44,252 @@ impl CSoundOpvarSetEntity {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CSoundOpvarSetEntity")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CSoundOpvarSetEntity::m_iszStackName`.
+    /// Accesses engine field `CSoundOpvarSetEntity::m_iszStackName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_stack_name` to handle errors.
     #[track_caller]
     pub fn stack_name(&self) -> String {
         crate::schema::expect_access(self.try_stack_name(), "CSoundOpvarSetEntity::m_iszStackName")
     }
 
+    /// Reads `stack_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_stack_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_STACK_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `stack_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_stack_name` to handle errors.
     #[track_caller]
     pub fn set_stack_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_stack_name(value), "CSoundOpvarSetEntity::m_iszStackName");
     }
 
+    /// Writes `stack_name` with network notification, returning access errors to the caller.
     pub fn try_set_stack_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_STACK_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CSoundOpvarSetEntity::m_iszOperatorName`.
+    /// Accesses engine field `CSoundOpvarSetEntity::m_iszOperatorName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_operator_name` to handle errors.
     #[track_caller]
     pub fn operator_name(&self) -> String {
         crate::schema::expect_access(self.try_operator_name(), "CSoundOpvarSetEntity::m_iszOperatorName")
     }
 
+    /// Reads `operator_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_operator_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_OPERATOR_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `operator_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_operator_name` to handle errors.
     #[track_caller]
     pub fn set_operator_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_operator_name(value), "CSoundOpvarSetEntity::m_iszOperatorName");
     }
 
+    /// Writes `operator_name` with network notification, returning access errors to the caller.
     pub fn try_set_operator_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_OPERATOR_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CSoundOpvarSetEntity::m_iszOpvarName`.
+    /// Accesses engine field `CSoundOpvarSetEntity::m_iszOpvarName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_opvar_name` to handle errors.
     #[track_caller]
     pub fn opvar_name(&self) -> String {
         crate::schema::expect_access(self.try_opvar_name(), "CSoundOpvarSetEntity::m_iszOpvarName")
     }
 
+    /// Reads `opvar_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_opvar_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_OPVAR_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `opvar_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_opvar_name` to handle errors.
     #[track_caller]
     pub fn set_opvar_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_opvar_name(value), "CSoundOpvarSetEntity::m_iszOpvarName");
     }
 
+    /// Writes `opvar_name` with network notification, returning access errors to the caller.
     pub fn try_set_opvar_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_OPVAR_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CSoundOpvarSetEntity::m_nOpvarType`.
+    /// Accesses engine field `CSoundOpvarSetEntity::m_nOpvarType` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_opvar_type` to handle errors.
     #[track_caller]
     pub fn opvar_type(&self) -> i32 {
         crate::schema::expect_access(self.try_opvar_type(), "CSoundOpvarSetEntity::m_nOpvarType")
     }
 
+    /// Reads `opvar_type`, returning an error for an invalid object or incompatible schema.
     pub fn try_opvar_type(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_OPVAR_TYPE;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `opvar_type` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_opvar_type` to handle errors.
     #[track_caller]
     pub fn set_opvar_type(&self, value: i32) {
         crate::schema::expect_access(self.try_set_opvar_type(value), "CSoundOpvarSetEntity::m_nOpvarType");
     }
 
+    /// Writes `opvar_type` with network notification, returning access errors to the caller.
     pub fn try_set_opvar_type(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_OPVAR_TYPE;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetEntity::m_nOpvarIndex`.
+    /// Accesses engine field `CSoundOpvarSetEntity::m_nOpvarIndex` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_opvar_index` to handle errors.
     #[track_caller]
     pub fn opvar_index(&self) -> i32 {
         crate::schema::expect_access(self.try_opvar_index(), "CSoundOpvarSetEntity::m_nOpvarIndex")
     }
 
+    /// Reads `opvar_index`, returning an error for an invalid object or incompatible schema.
     pub fn try_opvar_index(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_OPVAR_INDEX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `opvar_index` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_opvar_index` to handle errors.
     #[track_caller]
     pub fn set_opvar_index(&self, value: i32) {
         crate::schema::expect_access(self.try_set_opvar_index(value), "CSoundOpvarSetEntity::m_nOpvarIndex");
     }
 
+    /// Writes `opvar_index` with network notification, returning access errors to the caller.
     pub fn try_set_opvar_index(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_OPVAR_INDEX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetEntity::m_flOpvarValue`.
+    /// Accesses engine field `CSoundOpvarSetEntity::m_flOpvarValue` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_opvar_value` to handle errors.
     #[track_caller]
     pub fn opvar_value(&self) -> f32 {
         crate::schema::expect_access(self.try_opvar_value(), "CSoundOpvarSetEntity::m_flOpvarValue")
     }
 
+    /// Reads `opvar_value`, returning an error for an invalid object or incompatible schema.
     pub fn try_opvar_value(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_OPVAR_VALUE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `opvar_value` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_opvar_value` to handle errors.
     #[track_caller]
     pub fn set_opvar_value(&self, value: f32) {
         crate::schema::expect_access(self.try_set_opvar_value(value), "CSoundOpvarSetEntity::m_flOpvarValue");
     }
 
+    /// Writes `opvar_value` with network notification, returning access errors to the caller.
     pub fn try_set_opvar_value(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_OPVAR_VALUE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetEntity::m_OpvarValueString`.
+    /// Accesses engine field `CSoundOpvarSetEntity::m_OpvarValueString` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_opvar_value_string` to handle errors.
     #[track_caller]
     pub fn opvar_value_string(&self) -> String {
         crate::schema::expect_access(self.try_opvar_value_string(), "CSoundOpvarSetEntity::m_OpvarValueString")
     }
 
+    /// Reads `opvar_value_string`, returning an error for an invalid object or incompatible schema.
     pub fn try_opvar_value_string(&self) -> Result<String, crate::ApiError> {
         let field = &fields::OPVAR_VALUE_STRING;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `opvar_value_string` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_opvar_value_string` to handle errors.
     #[track_caller]
     pub fn set_opvar_value_string(&self, value: &str) {
         crate::schema::expect_access(self.try_set_opvar_value_string(value), "CSoundOpvarSetEntity::m_OpvarValueString");
     }
 
+    /// Writes `opvar_value_string` with network notification, returning access errors to the caller.
     pub fn try_set_opvar_value_string(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::OPVAR_VALUE_STRING;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CSoundOpvarSetEntity::m_bSetOnSpawn`.
+    /// Accesses engine field `CSoundOpvarSetEntity::m_bSetOnSpawn` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_set_on_spawn` to handle errors.
     #[track_caller]
     pub fn set_on_spawn(&self) -> bool {
         crate::schema::expect_access(self.try_set_on_spawn(), "CSoundOpvarSetEntity::m_bSetOnSpawn")
     }
 
+    /// Reads `set_on_spawn`, returning an error for an invalid object or incompatible schema.
     pub fn try_set_on_spawn(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_SET_ON_SPAWN;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `set_on_spawn` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_set_on_spawn` to handle errors.
     #[track_caller]
     pub fn set_set_on_spawn(&self, value: bool) {
         crate::schema::expect_access(self.try_set_set_on_spawn(value), "CSoundOpvarSetEntity::m_bSetOnSpawn");
     }
 
+    /// Writes `set_on_spawn` with network notification, returning access errors to the caller.
     pub fn try_set_set_on_spawn(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_SET_ON_SPAWN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseEntity` base class.
     pub fn parent(&self) -> super::CBaseEntity {
         self.0.clone()
     }

@@ -2,6 +2,31 @@
 use super::super::classes::CSoundOpvarSetPathCornerEntity as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CSoundOpvarSetPathCornerEntity`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CSoundOpvarSetPointEntity`](crate::schema::wrappers::CSoundOpvarSetPointEntity). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CSoundOpvarSetPathCornerEntity)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_bUseParentedPath` | `bool` | [`use_parented_path()`](Self::use_parented_path) → `bool` | [`set_use_parented_path()`](Self::set_use_parented_path) |
+/// | `m_flDistMinSqr` | `float32` | [`dist_min_sqr()`](Self::dist_min_sqr) → `f32` | [`set_dist_min_sqr()`](Self::set_dist_min_sqr) |
+/// | `m_flDistMaxSqr` | `float32` | [`dist_max_sqr()`](Self::dist_max_sqr) → `f32` | [`set_dist_max_sqr()`](Self::set_dist_max_sqr) |
+/// | `m_iszPathCornerEntityName` | `CUtlSymbolLarge` | [`path_corner_entity_name()`](Self::path_corner_entity_name) → `String` | [`set_path_corner_entity_name()`](Self::set_path_corner_entity_name) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CSoundOpvarSetPathCornerEntity(pub(crate) super::CSoundOpvarSetPointEntity);
 
@@ -15,107 +40,140 @@ impl CSoundOpvarSetPathCornerEntity {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CSoundOpvarSetPathCornerEntity")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CSoundOpvarSetPathCornerEntity::m_bUseParentedPath`.
+    /// Accesses engine field `CSoundOpvarSetPathCornerEntity::m_bUseParentedPath` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_use_parented_path` to handle errors.
     #[track_caller]
     pub fn use_parented_path(&self) -> bool {
         crate::schema::expect_access(self.try_use_parented_path(), "CSoundOpvarSetPathCornerEntity::m_bUseParentedPath")
     }
 
+    /// Reads `use_parented_path`, returning an error for an invalid object or incompatible schema.
     pub fn try_use_parented_path(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_PARENTED_PATH;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `use_parented_path` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_use_parented_path` to handle errors.
     #[track_caller]
     pub fn set_use_parented_path(&self, value: bool) {
         crate::schema::expect_access(self.try_set_use_parented_path(value), "CSoundOpvarSetPathCornerEntity::m_bUseParentedPath");
     }
 
+    /// Writes `use_parented_path` with network notification, returning access errors to the caller.
     pub fn try_set_use_parented_path(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_PARENTED_PATH;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetPathCornerEntity::m_flDistMinSqr`.
+    /// Accesses engine field `CSoundOpvarSetPathCornerEntity::m_flDistMinSqr` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dist_min_sqr` to handle errors.
     #[track_caller]
     pub fn dist_min_sqr(&self) -> f32 {
         crate::schema::expect_access(self.try_dist_min_sqr(), "CSoundOpvarSetPathCornerEntity::m_flDistMinSqr")
     }
 
+    /// Reads `dist_min_sqr`, returning an error for an invalid object or incompatible schema.
     pub fn try_dist_min_sqr(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DIST_MIN_SQR;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `dist_min_sqr` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dist_min_sqr` to handle errors.
     #[track_caller]
     pub fn set_dist_min_sqr(&self, value: f32) {
         crate::schema::expect_access(self.try_set_dist_min_sqr(value), "CSoundOpvarSetPathCornerEntity::m_flDistMinSqr");
     }
 
+    /// Writes `dist_min_sqr` with network notification, returning access errors to the caller.
     pub fn try_set_dist_min_sqr(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DIST_MIN_SQR;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetPathCornerEntity::m_flDistMaxSqr`.
+    /// Accesses engine field `CSoundOpvarSetPathCornerEntity::m_flDistMaxSqr` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_dist_max_sqr` to handle errors.
     #[track_caller]
     pub fn dist_max_sqr(&self) -> f32 {
         crate::schema::expect_access(self.try_dist_max_sqr(), "CSoundOpvarSetPathCornerEntity::m_flDistMaxSqr")
     }
 
+    /// Reads `dist_max_sqr`, returning an error for an invalid object or incompatible schema.
     pub fn try_dist_max_sqr(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_DIST_MAX_SQR;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `dist_max_sqr` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_dist_max_sqr` to handle errors.
     #[track_caller]
     pub fn set_dist_max_sqr(&self, value: f32) {
         crate::schema::expect_access(self.try_set_dist_max_sqr(value), "CSoundOpvarSetPathCornerEntity::m_flDistMaxSqr");
     }
 
+    /// Writes `dist_max_sqr` with network notification, returning access errors to the caller.
     pub fn try_set_dist_max_sqr(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_DIST_MAX_SQR;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CSoundOpvarSetPathCornerEntity::m_iszPathCornerEntityName`.
+    /// Accesses engine field `CSoundOpvarSetPathCornerEntity::m_iszPathCornerEntityName` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_path_corner_entity_name` to handle errors.
     #[track_caller]
     pub fn path_corner_entity_name(&self) -> String {
         crate::schema::expect_access(self.try_path_corner_entity_name(), "CSoundOpvarSetPathCornerEntity::m_iszPathCornerEntityName")
     }
 
+    /// Reads `path_corner_entity_name`, returning an error for an invalid object or incompatible schema.
     pub fn try_path_corner_entity_name(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_PATH_CORNER_ENTITY_NAME;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `path_corner_entity_name` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_path_corner_entity_name` to handle errors.
     #[track_caller]
     pub fn set_path_corner_entity_name(&self, value: &str) {
         crate::schema::expect_access(self.try_set_path_corner_entity_name(value), "CSoundOpvarSetPathCornerEntity::m_iszPathCornerEntityName");
     }
 
+    /// Writes `path_corner_entity_name` with network notification, returning access errors to the caller.
     pub fn try_set_path_corner_entity_name(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_PATH_CORNER_ENTITY_NAME;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
+    /// Views the same checked path as its `CSoundOpvarSetPointEntity` base class.
     pub fn parent(&self) -> super::CSoundOpvarSetPointEntity {
         self.0.clone()
     }

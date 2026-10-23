@@ -2,6 +2,52 @@
 use super::super::classes::CTriggerFan as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CTriggerFan`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CBaseTrigger`](crate::schema::wrappers::CBaseTrigger). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CTriggerFan)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_vFanOriginOffset` | `Vector` | [`fan_origin_offset()`](Self::fan_origin_offset) → `Vector` | [`set_fan_origin_offset()`](Self::set_fan_origin_offset) |
+/// | `m_vDirection` | `Vector` | [`direction()`](Self::direction) → `Vector` | [`set_direction()`](Self::set_direction) |
+/// | `m_bPushTowardsInfoTarget` | `bool` | [`push_towards_info_target()`](Self::push_towards_info_target) → `bool` | [`set_push_towards_info_target()`](Self::set_push_towards_info_target) |
+/// | `m_bPushAwayFromInfoTarget` | `bool` | [`push_away_from_info_target()`](Self::push_away_from_info_target) → `bool` | [`set_push_away_from_info_target()`](Self::set_push_away_from_info_target) |
+/// | `m_qNoiseDelta` | `Quaternion` | [`q_noise_delta()`](Self::q_noise_delta) → `Quaternion` | [`set_q_noise_delta()`](Self::set_q_noise_delta) |
+/// | `m_hInfoFan` | `CHandle< CInfoFan >` | [`info_fan()`](Self::info_fan) → `wrappers::CInfoFan` | [`set_info_fan(i32)`](Self::set_info_fan) (full handle) |
+/// | `m_flForce` | `float32` | [`force()`](Self::force) → `f32` | [`set_force()`](Self::set_force) |
+/// | `m_bFalloff` | `bool` | [`falloff()`](Self::falloff) → `bool` | [`set_falloff()`](Self::set_falloff) |
+/// | `m_RampTimer` | `CountdownTimer` | [`ramp_timer()`](Self::ramp_timer) → `wrappers::CountdownTimer` | Through the returned object |
+/// | `m_vFanOriginWS` | `Vector` | [`fan_origin_ws()`](Self::fan_origin_ws) → `Vector` | [`set_fan_origin_ws()`](Self::set_fan_origin_ws) |
+/// | `m_vFanOriginLS` | `Vector` | [`fan_origin_ls()`](Self::fan_origin_ls) → `Vector` | [`set_fan_origin_ls()`](Self::set_fan_origin_ls) |
+/// | `m_vFanEndLS` | `Vector` | [`fan_end_ls()`](Self::fan_end_ls) → `Vector` | [`set_fan_end_ls()`](Self::set_fan_end_ls) |
+/// | `m_vNoiseDirectionTarget` | `Vector` | [`noise_direction_target()`](Self::noise_direction_target) → `Vector` | [`set_noise_direction_target()`](Self::set_noise_direction_target) |
+/// | `m_iszInfoFan` | `CUtlSymbolLarge` | [`info_fan_2()`](Self::info_fan_2) → `String` | [`set_info_fan_2()`](Self::set_info_fan_2) |
+/// | `m_flRopeForceScale` | `float32` | [`rope_force_scale()`](Self::rope_force_scale) → `f32` | [`set_rope_force_scale()`](Self::set_rope_force_scale) |
+/// | `m_flParticleForceScale` | `float32` | [`particle_force_scale()`](Self::particle_force_scale) → `f32` | [`set_particle_force_scale()`](Self::set_particle_force_scale) |
+/// | `m_flPlayerForce` | `float32` | [`player_force()`](Self::player_force) → `f32` | [`set_player_force()`](Self::set_player_force) |
+/// | `m_bPlayerWindblock` | `bool` | [`player_windblock()`](Self::player_windblock) → `bool` | [`set_player_windblock()`](Self::set_player_windblock) |
+/// | `m_flNPCForce` | `float32` | [`npc_force()`](Self::npc_force) → `f32` | [`set_npc_force()`](Self::set_npc_force) |
+/// | `m_flRampTime` | `float32` | [`ramp_time()`](Self::ramp_time) → `f32` | [`set_ramp_time()`](Self::set_ramp_time) |
+/// | `m_fNoiseDegrees` | `float32` | [`noise_degrees()`](Self::noise_degrees) → `f32` | [`set_noise_degrees()`](Self::set_noise_degrees) |
+/// | `m_fNoiseSpeed` | `float32` | [`noise_speed()`](Self::noise_speed) → `f32` | [`set_noise_speed()`](Self::set_noise_speed) |
+/// | `m_bPushPlayer` | `bool` | [`push_player()`](Self::push_player) → `bool` | [`set_push_player()`](Self::set_push_player) |
+/// | `m_bRampDown` | `bool` | [`ramp_down()`](Self::ramp_down) → `bool` | [`set_ramp_down()`](Self::set_ramp_down) |
+/// | `m_nManagerFanIdx` | `int32` | [`manager_fan_idx()`](Self::manager_fan_idx) → `i32` | [`set_manager_fan_idx()`](Self::set_manager_fan_idx) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CTriggerFan(pub(crate) super::CBaseTrigger);
 
@@ -15,528 +61,698 @@ impl CTriggerFan {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CTriggerFan")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CTriggerFan::m_vFanOriginOffset`.
+    /// Accesses engine field `CTriggerFan::m_vFanOriginOffset` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fan_origin_offset` to handle errors.
     #[track_caller]
     pub fn fan_origin_offset(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_fan_origin_offset(), "CTriggerFan::m_vFanOriginOffset")
     }
 
+    /// Reads `fan_origin_offset`, returning an error for an invalid object or incompatible schema.
     pub fn try_fan_origin_offset(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_FAN_ORIGIN_OFFSET;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `fan_origin_offset` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fan_origin_offset` to handle errors.
     #[track_caller]
     pub fn set_fan_origin_offset(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_fan_origin_offset(value), "CTriggerFan::m_vFanOriginOffset");
     }
 
+    /// Writes `fan_origin_offset` with network notification, returning access errors to the caller.
     pub fn try_set_fan_origin_offset(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_FAN_ORIGIN_OFFSET;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerFan::m_vDirection`.
+    /// Accesses engine field `CTriggerFan::m_vDirection` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_direction` to handle errors.
     #[track_caller]
     pub fn direction(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_direction(), "CTriggerFan::m_vDirection")
     }
 
+    /// Reads `direction`, returning an error for an invalid object or incompatible schema.
     pub fn try_direction(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_DIRECTION;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `direction` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_direction` to handle errors.
     #[track_caller]
     pub fn set_direction(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_direction(value), "CTriggerFan::m_vDirection");
     }
 
+    /// Writes `direction` with network notification, returning access errors to the caller.
     pub fn try_set_direction(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_DIRECTION;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerFan::m_bPushTowardsInfoTarget`.
+    /// Accesses engine field `CTriggerFan::m_bPushTowardsInfoTarget` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_push_towards_info_target` to handle errors.
     #[track_caller]
     pub fn push_towards_info_target(&self) -> bool {
         crate::schema::expect_access(self.try_push_towards_info_target(), "CTriggerFan::m_bPushTowardsInfoTarget")
     }
 
+    /// Reads `push_towards_info_target`, returning an error for an invalid object or incompatible schema.
     pub fn try_push_towards_info_target(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PUSH_TOWARDS_INFO_TARGET;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `push_towards_info_target` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_push_towards_info_target` to handle errors.
     #[track_caller]
     pub fn set_push_towards_info_target(&self, value: bool) {
         crate::schema::expect_access(self.try_set_push_towards_info_target(value), "CTriggerFan::m_bPushTowardsInfoTarget");
     }
 
+    /// Writes `push_towards_info_target` with network notification, returning access errors to the caller.
     pub fn try_set_push_towards_info_target(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PUSH_TOWARDS_INFO_TARGET;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTriggerFan::m_bPushAwayFromInfoTarget`.
+    /// Accesses engine field `CTriggerFan::m_bPushAwayFromInfoTarget` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_push_away_from_info_target` to handle errors.
     #[track_caller]
     pub fn push_away_from_info_target(&self) -> bool {
         crate::schema::expect_access(self.try_push_away_from_info_target(), "CTriggerFan::m_bPushAwayFromInfoTarget")
     }
 
+    /// Reads `push_away_from_info_target`, returning an error for an invalid object or incompatible schema.
     pub fn try_push_away_from_info_target(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PUSH_AWAY_FROM_INFO_TARGET;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `push_away_from_info_target` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_push_away_from_info_target` to handle errors.
     #[track_caller]
     pub fn set_push_away_from_info_target(&self, value: bool) {
         crate::schema::expect_access(self.try_set_push_away_from_info_target(value), "CTriggerFan::m_bPushAwayFromInfoTarget");
     }
 
+    /// Writes `push_away_from_info_target` with network notification, returning access errors to the caller.
     pub fn try_set_push_away_from_info_target(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PUSH_AWAY_FROM_INFO_TARGET;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTriggerFan::m_qNoiseDelta`.
+    /// Accesses engine field `CTriggerFan::m_qNoiseDelta` (`Quaternion`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_q_noise_delta` to handle errors.
     #[track_caller]
     pub fn q_noise_delta(&self) -> crate::schema::Quaternion {
         crate::schema::expect_access(self.try_q_noise_delta(), "CTriggerFan::m_qNoiseDelta")
     }
 
+    /// Reads `q_noise_delta`, returning an error for an invalid object or incompatible schema.
     pub fn try_q_noise_delta(&self) -> Result<crate::schema::Quaternion, crate::ApiError> {
         let field = &fields::Q_NOISE_DELTA;
         <crate::schema::Quaternion as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `q_noise_delta` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_q_noise_delta` to handle errors.
     #[track_caller]
     pub fn set_q_noise_delta(&self, value: crate::schema::Quaternion) {
         crate::schema::expect_access(self.try_set_q_noise_delta(value), "CTriggerFan::m_qNoiseDelta");
     }
 
+    /// Writes `q_noise_delta` with network notification, returning access errors to the caller.
     pub fn try_set_q_noise_delta(&self, value: crate::schema::Quaternion) -> Result<(), crate::ApiError> {
         let field = &fields::Q_NOISE_DELTA;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerFan::m_hInfoFan`.
+    /// Accesses engine field `CTriggerFan::m_hInfoFan` (`CHandle< CInfoFan >`).
     pub fn info_fan(&self) -> super::CInfoFan {
         let field = &fields::H_INFO_FAN;
         super::CInfoFan::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `info_fan` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_info_fan` to handle errors.
     #[track_caller]
     pub fn set_info_fan(&self, value: i32) {
         crate::schema::expect_access(self.try_set_info_fan(value), "CTriggerFan::m_hInfoFan");
     }
 
+    /// Writes `info_fan` with network notification, returning access errors to the caller.
     pub fn try_set_info_fan(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_INFO_FAN;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CTriggerFan::m_flForce`.
+    /// Accesses engine field `CTriggerFan::m_flForce` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_force` to handle errors.
     #[track_caller]
     pub fn force(&self) -> f32 {
         crate::schema::expect_access(self.try_force(), "CTriggerFan::m_flForce")
     }
 
+    /// Reads `force`, returning an error for an invalid object or incompatible schema.
     pub fn try_force(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FORCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `force` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_force` to handle errors.
     #[track_caller]
     pub fn set_force(&self, value: f32) {
         crate::schema::expect_access(self.try_set_force(value), "CTriggerFan::m_flForce");
     }
 
+    /// Writes `force` with network notification, returning access errors to the caller.
     pub fn try_set_force(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FORCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerFan::m_bFalloff`.
+    /// Accesses engine field `CTriggerFan::m_bFalloff` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_falloff` to handle errors.
     #[track_caller]
     pub fn falloff(&self) -> bool {
         crate::schema::expect_access(self.try_falloff(), "CTriggerFan::m_bFalloff")
     }
 
+    /// Reads `falloff`, returning an error for an invalid object or incompatible schema.
     pub fn try_falloff(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_FALLOFF;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `falloff` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_falloff` to handle errors.
     #[track_caller]
     pub fn set_falloff(&self, value: bool) {
         crate::schema::expect_access(self.try_set_falloff(value), "CTriggerFan::m_bFalloff");
     }
 
+    /// Writes `falloff` with network notification, returning access errors to the caller.
     pub fn try_set_falloff(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_FALLOFF;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTriggerFan::m_RampTimer`.
+    /// Accesses engine field `CTriggerFan::m_RampTimer` (`CountdownTimer`).
     pub fn ramp_timer(&self) -> super::CountdownTimer {
         let field = &fields::RAMP_TIMER;
         super::CountdownTimer::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerFan::m_vFanOriginWS`.
+    /// Accesses engine field `CTriggerFan::m_vFanOriginWS` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fan_origin_ws` to handle errors.
     #[track_caller]
     pub fn fan_origin_ws(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_fan_origin_ws(), "CTriggerFan::m_vFanOriginWS")
     }
 
+    /// Reads `fan_origin_ws`, returning an error for an invalid object or incompatible schema.
     pub fn try_fan_origin_ws(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_FAN_ORIGIN_WS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `fan_origin_ws` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fan_origin_ws` to handle errors.
     #[track_caller]
     pub fn set_fan_origin_ws(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_fan_origin_ws(value), "CTriggerFan::m_vFanOriginWS");
     }
 
+    /// Writes `fan_origin_ws` with network notification, returning access errors to the caller.
     pub fn try_set_fan_origin_ws(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_FAN_ORIGIN_WS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerFan::m_vFanOriginLS`.
+    /// Accesses engine field `CTriggerFan::m_vFanOriginLS` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fan_origin_ls` to handle errors.
     #[track_caller]
     pub fn fan_origin_ls(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_fan_origin_ls(), "CTriggerFan::m_vFanOriginLS")
     }
 
+    /// Reads `fan_origin_ls`, returning an error for an invalid object or incompatible schema.
     pub fn try_fan_origin_ls(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_FAN_ORIGIN_LS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `fan_origin_ls` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fan_origin_ls` to handle errors.
     #[track_caller]
     pub fn set_fan_origin_ls(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_fan_origin_ls(value), "CTriggerFan::m_vFanOriginLS");
     }
 
+    /// Writes `fan_origin_ls` with network notification, returning access errors to the caller.
     pub fn try_set_fan_origin_ls(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_FAN_ORIGIN_LS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerFan::m_vFanEndLS`.
+    /// Accesses engine field `CTriggerFan::m_vFanEndLS` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_fan_end_ls` to handle errors.
     #[track_caller]
     pub fn fan_end_ls(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_fan_end_ls(), "CTriggerFan::m_vFanEndLS")
     }
 
+    /// Reads `fan_end_ls`, returning an error for an invalid object or incompatible schema.
     pub fn try_fan_end_ls(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_FAN_END_LS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `fan_end_ls` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_fan_end_ls` to handle errors.
     #[track_caller]
     pub fn set_fan_end_ls(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_fan_end_ls(value), "CTriggerFan::m_vFanEndLS");
     }
 
+    /// Writes `fan_end_ls` with network notification, returning access errors to the caller.
     pub fn try_set_fan_end_ls(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_FAN_END_LS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerFan::m_vNoiseDirectionTarget`.
+    /// Accesses engine field `CTriggerFan::m_vNoiseDirectionTarget` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_noise_direction_target` to handle errors.
     #[track_caller]
     pub fn noise_direction_target(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_noise_direction_target(), "CTriggerFan::m_vNoiseDirectionTarget")
     }
 
+    /// Reads `noise_direction_target`, returning an error for an invalid object or incompatible schema.
     pub fn try_noise_direction_target(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_NOISE_DIRECTION_TARGET;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `noise_direction_target` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_noise_direction_target` to handle errors.
     #[track_caller]
     pub fn set_noise_direction_target(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_noise_direction_target(value), "CTriggerFan::m_vNoiseDirectionTarget");
     }
 
+    /// Writes `noise_direction_target` with network notification, returning access errors to the caller.
     pub fn try_set_noise_direction_target(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_NOISE_DIRECTION_TARGET;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerFan::m_iszInfoFan`.
+    /// Accesses engine field `CTriggerFan::m_iszInfoFan` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_info_fan_2` to handle errors.
     #[track_caller]
     pub fn info_fan_2(&self) -> String {
         crate::schema::expect_access(self.try_info_fan_2(), "CTriggerFan::m_iszInfoFan")
     }
 
+    /// Reads `info_fan_2`, returning an error for an invalid object or incompatible schema.
     pub fn try_info_fan_2(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_INFO_FAN;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `info_fan_2` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_info_fan_2` to handle errors.
     #[track_caller]
     pub fn set_info_fan_2(&self, value: &str) {
         crate::schema::expect_access(self.try_set_info_fan_2(value), "CTriggerFan::m_iszInfoFan");
     }
 
+    /// Writes `info_fan_2` with network notification, returning access errors to the caller.
     pub fn try_set_info_fan_2(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_INFO_FAN;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `CTriggerFan::m_flRopeForceScale`.
+    /// Accesses engine field `CTriggerFan::m_flRopeForceScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_rope_force_scale` to handle errors.
     #[track_caller]
     pub fn rope_force_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_rope_force_scale(), "CTriggerFan::m_flRopeForceScale")
     }
 
+    /// Reads `rope_force_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_rope_force_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_ROPE_FORCE_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `rope_force_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_rope_force_scale` to handle errors.
     #[track_caller]
     pub fn set_rope_force_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_rope_force_scale(value), "CTriggerFan::m_flRopeForceScale");
     }
 
+    /// Writes `rope_force_scale` with network notification, returning access errors to the caller.
     pub fn try_set_rope_force_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ROPE_FORCE_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerFan::m_flParticleForceScale`.
+    /// Accesses engine field `CTriggerFan::m_flParticleForceScale` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_particle_force_scale` to handle errors.
     #[track_caller]
     pub fn particle_force_scale(&self) -> f32 {
         crate::schema::expect_access(self.try_particle_force_scale(), "CTriggerFan::m_flParticleForceScale")
     }
 
+    /// Reads `particle_force_scale`, returning an error for an invalid object or incompatible schema.
     pub fn try_particle_force_scale(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PARTICLE_FORCE_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `particle_force_scale` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_particle_force_scale` to handle errors.
     #[track_caller]
     pub fn set_particle_force_scale(&self, value: f32) {
         crate::schema::expect_access(self.try_set_particle_force_scale(value), "CTriggerFan::m_flParticleForceScale");
     }
 
+    /// Writes `particle_force_scale` with network notification, returning access errors to the caller.
     pub fn try_set_particle_force_scale(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PARTICLE_FORCE_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerFan::m_flPlayerForce`.
+    /// Accesses engine field `CTriggerFan::m_flPlayerForce` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_player_force` to handle errors.
     #[track_caller]
     pub fn player_force(&self) -> f32 {
         crate::schema::expect_access(self.try_player_force(), "CTriggerFan::m_flPlayerForce")
     }
 
+    /// Reads `player_force`, returning an error for an invalid object or incompatible schema.
     pub fn try_player_force(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_PLAYER_FORCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `player_force` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_player_force` to handle errors.
     #[track_caller]
     pub fn set_player_force(&self, value: f32) {
         crate::schema::expect_access(self.try_set_player_force(value), "CTriggerFan::m_flPlayerForce");
     }
 
+    /// Writes `player_force` with network notification, returning access errors to the caller.
     pub fn try_set_player_force(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_PLAYER_FORCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerFan::m_bPlayerWindblock`.
+    /// Accesses engine field `CTriggerFan::m_bPlayerWindblock` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_player_windblock` to handle errors.
     #[track_caller]
     pub fn player_windblock(&self) -> bool {
         crate::schema::expect_access(self.try_player_windblock(), "CTriggerFan::m_bPlayerWindblock")
     }
 
+    /// Reads `player_windblock`, returning an error for an invalid object or incompatible schema.
     pub fn try_player_windblock(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PLAYER_WINDBLOCK;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `player_windblock` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_player_windblock` to handle errors.
     #[track_caller]
     pub fn set_player_windblock(&self, value: bool) {
         crate::schema::expect_access(self.try_set_player_windblock(value), "CTriggerFan::m_bPlayerWindblock");
     }
 
+    /// Writes `player_windblock` with network notification, returning access errors to the caller.
     pub fn try_set_player_windblock(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PLAYER_WINDBLOCK;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTriggerFan::m_flNPCForce`.
+    /// Accesses engine field `CTriggerFan::m_flNPCForce` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_npc_force` to handle errors.
     #[track_caller]
     pub fn npc_force(&self) -> f32 {
         crate::schema::expect_access(self.try_npc_force(), "CTriggerFan::m_flNPCForce")
     }
 
+    /// Reads `npc_force`, returning an error for an invalid object or incompatible schema.
     pub fn try_npc_force(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_NPC_FORCE;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `npc_force` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_npc_force` to handle errors.
     #[track_caller]
     pub fn set_npc_force(&self, value: f32) {
         crate::schema::expect_access(self.try_set_npc_force(value), "CTriggerFan::m_flNPCForce");
     }
 
+    /// Writes `npc_force` with network notification, returning access errors to the caller.
     pub fn try_set_npc_force(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_NPC_FORCE;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerFan::m_flRampTime`.
+    /// Accesses engine field `CTriggerFan::m_flRampTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ramp_time` to handle errors.
     #[track_caller]
     pub fn ramp_time(&self) -> f32 {
         crate::schema::expect_access(self.try_ramp_time(), "CTriggerFan::m_flRampTime")
     }
 
+    /// Reads `ramp_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_ramp_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_RAMP_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `ramp_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ramp_time` to handle errors.
     #[track_caller]
     pub fn set_ramp_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_ramp_time(value), "CTriggerFan::m_flRampTime");
     }
 
+    /// Writes `ramp_time` with network notification, returning access errors to the caller.
     pub fn try_set_ramp_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_RAMP_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerFan::m_fNoiseDegrees`.
+    /// Accesses engine field `CTriggerFan::m_fNoiseDegrees` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_noise_degrees` to handle errors.
     #[track_caller]
     pub fn noise_degrees(&self) -> f32 {
         crate::schema::expect_access(self.try_noise_degrees(), "CTriggerFan::m_fNoiseDegrees")
     }
 
+    /// Reads `noise_degrees`, returning an error for an invalid object or incompatible schema.
     pub fn try_noise_degrees(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_NOISE_DEGREES;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `noise_degrees` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_noise_degrees` to handle errors.
     #[track_caller]
     pub fn set_noise_degrees(&self, value: f32) {
         crate::schema::expect_access(self.try_set_noise_degrees(value), "CTriggerFan::m_fNoiseDegrees");
     }
 
+    /// Writes `noise_degrees` with network notification, returning access errors to the caller.
     pub fn try_set_noise_degrees(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_NOISE_DEGREES;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerFan::m_fNoiseSpeed`.
+    /// Accesses engine field `CTriggerFan::m_fNoiseSpeed` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_noise_speed` to handle errors.
     #[track_caller]
     pub fn noise_speed(&self) -> f32 {
         crate::schema::expect_access(self.try_noise_speed(), "CTriggerFan::m_fNoiseSpeed")
     }
 
+    /// Reads `noise_speed`, returning an error for an invalid object or incompatible schema.
     pub fn try_noise_speed(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::F_NOISE_SPEED;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `noise_speed` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_noise_speed` to handle errors.
     #[track_caller]
     pub fn set_noise_speed(&self, value: f32) {
         crate::schema::expect_access(self.try_set_noise_speed(value), "CTriggerFan::m_fNoiseSpeed");
     }
 
+    /// Writes `noise_speed` with network notification, returning access errors to the caller.
     pub fn try_set_noise_speed(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_NOISE_SPEED;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerFan::m_bPushPlayer`.
+    /// Accesses engine field `CTriggerFan::m_bPushPlayer` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_push_player` to handle errors.
     #[track_caller]
     pub fn push_player(&self) -> bool {
         crate::schema::expect_access(self.try_push_player(), "CTriggerFan::m_bPushPlayer")
     }
 
+    /// Reads `push_player`, returning an error for an invalid object or incompatible schema.
     pub fn try_push_player(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_PUSH_PLAYER;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `push_player` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_push_player` to handle errors.
     #[track_caller]
     pub fn set_push_player(&self, value: bool) {
         crate::schema::expect_access(self.try_set_push_player(value), "CTriggerFan::m_bPushPlayer");
     }
 
+    /// Writes `push_player` with network notification, returning access errors to the caller.
     pub fn try_set_push_player(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_PUSH_PLAYER;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTriggerFan::m_bRampDown`.
+    /// Accesses engine field `CTriggerFan::m_bRampDown` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_ramp_down` to handle errors.
     #[track_caller]
     pub fn ramp_down(&self) -> bool {
         crate::schema::expect_access(self.try_ramp_down(), "CTriggerFan::m_bRampDown")
     }
 
+    /// Reads `ramp_down`, returning an error for an invalid object or incompatible schema.
     pub fn try_ramp_down(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_RAMP_DOWN;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `ramp_down` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_ramp_down` to handle errors.
     #[track_caller]
     pub fn set_ramp_down(&self, value: bool) {
         crate::schema::expect_access(self.try_set_ramp_down(value), "CTriggerFan::m_bRampDown");
     }
 
+    /// Writes `ramp_down` with network notification, returning access errors to the caller.
     pub fn try_set_ramp_down(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_RAMP_DOWN;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTriggerFan::m_nManagerFanIdx`.
+    /// Accesses engine field `CTriggerFan::m_nManagerFanIdx` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_manager_fan_idx` to handle errors.
     #[track_caller]
     pub fn manager_fan_idx(&self) -> i32 {
         crate::schema::expect_access(self.try_manager_fan_idx(), "CTriggerFan::m_nManagerFanIdx")
     }
 
+    /// Reads `manager_fan_idx`, returning an error for an invalid object or incompatible schema.
     pub fn try_manager_fan_idx(&self) -> Result<i32, crate::ApiError> {
         let field = &fields::N_MANAGER_FAN_IDX;
         self.object().get_int(field.class, field.field)
     }
 
+    /// Writes `manager_fan_idx` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_manager_fan_idx` to handle errors.
     #[track_caller]
     pub fn set_manager_fan_idx(&self, value: i32) {
         crate::schema::expect_access(self.try_set_manager_fan_idx(value), "CTriggerFan::m_nManagerFanIdx");
     }
 
+    /// Writes `manager_fan_idx` with network notification, returning access errors to the caller.
     pub fn try_set_manager_fan_idx(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::N_MANAGER_FAN_IDX;
         self.object().set_int(field.class, field.field, value, true)
     }
 
+    /// Views the same checked path as its `CBaseTrigger` base class.
     pub fn parent(&self) -> super::CBaseTrigger {
         self.0.clone()
     }

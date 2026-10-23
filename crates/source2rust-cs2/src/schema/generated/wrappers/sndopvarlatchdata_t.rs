@@ -2,6 +2,28 @@
 use super::super::classes::sndopvarlatchdata_t as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `sndopvarlatchdata_t`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::sndopvarlatchdata_t)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_iszStack` | `CUtlSymbolLarge` | [`stack()`](Self::stack) → `String` | [`set_stack()`](Self::set_stack) |
+/// | `m_iszOperator` | `CUtlSymbolLarge` | [`operator()`](Self::operator) → `String` | [`set_operator()`](Self::set_operator) |
+/// | `m_iszOpvar` | `CUtlSymbolLarge` | [`opvar()`](Self::opvar) → `String` | [`set_opvar()`](Self::set_opvar) |
+/// | `m_flVal` | `float32` | [`val()`](Self::val) → `f32` | [`set_val()`](Self::set_val) |
+/// | `m_vPos` | `Vector` | [`pos()`](Self::pos) → `Vector` | [`set_pos()`](Self::set_pos) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct sndopvarlatchdata_t(pub(crate) SchemaObject);
 
@@ -15,118 +37,156 @@ impl sndopvarlatchdata_t {
         &self.0
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"sndopvarlatchdata_t")
     }
 
-    /// `sndopvarlatchdata_t::m_iszStack`.
+    /// Accesses engine field `sndopvarlatchdata_t::m_iszStack` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_stack` to handle errors.
     #[track_caller]
     pub fn stack(&self) -> String {
         crate::schema::expect_access(self.try_stack(), "sndopvarlatchdata_t::m_iszStack")
     }
 
+    /// Reads `stack`, returning an error for an invalid object or incompatible schema.
     pub fn try_stack(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_STACK;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `stack` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_stack` to handle errors.
     #[track_caller]
     pub fn set_stack(&self, value: &str) {
         crate::schema::expect_access(self.try_set_stack(value), "sndopvarlatchdata_t::m_iszStack");
     }
 
+    /// Writes `stack` with network notification, returning access errors to the caller.
     pub fn try_set_stack(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_STACK;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `sndopvarlatchdata_t::m_iszOperator`.
+    /// Accesses engine field `sndopvarlatchdata_t::m_iszOperator` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_operator` to handle errors.
     #[track_caller]
     pub fn operator(&self) -> String {
         crate::schema::expect_access(self.try_operator(), "sndopvarlatchdata_t::m_iszOperator")
     }
 
+    /// Reads `operator`, returning an error for an invalid object or incompatible schema.
     pub fn try_operator(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_OPERATOR;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `operator` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_operator` to handle errors.
     #[track_caller]
     pub fn set_operator(&self, value: &str) {
         crate::schema::expect_access(self.try_set_operator(value), "sndopvarlatchdata_t::m_iszOperator");
     }
 
+    /// Writes `operator` with network notification, returning access errors to the caller.
     pub fn try_set_operator(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_OPERATOR;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `sndopvarlatchdata_t::m_iszOpvar`.
+    /// Accesses engine field `sndopvarlatchdata_t::m_iszOpvar` (`CUtlSymbolLarge`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_opvar` to handle errors.
     #[track_caller]
     pub fn opvar(&self) -> String {
         crate::schema::expect_access(self.try_opvar(), "sndopvarlatchdata_t::m_iszOpvar")
     }
 
+    /// Reads `opvar`, returning an error for an invalid object or incompatible schema.
     pub fn try_opvar(&self) -> Result<String, crate::ApiError> {
         let field = &fields::ISZ_OPVAR;
         self.object().follow(field.class, field.field).read_string()
     }
 
+    /// Writes `opvar` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_opvar` to handle errors.
     #[track_caller]
     pub fn set_opvar(&self, value: &str) {
         crate::schema::expect_access(self.try_set_opvar(value), "sndopvarlatchdata_t::m_iszOpvar");
     }
 
+    /// Writes `opvar` with network notification, returning access errors to the caller.
     pub fn try_set_opvar(&self, value: &str) -> Result<(), crate::ApiError> {
         let field = &fields::ISZ_OPVAR;
         self.object().follow(field.class, field.field).write_string(value, true)
     }
 
-    /// `sndopvarlatchdata_t::m_flVal`.
+    /// Accesses engine field `sndopvarlatchdata_t::m_flVal` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_val` to handle errors.
     #[track_caller]
     pub fn val(&self) -> f32 {
         crate::schema::expect_access(self.try_val(), "sndopvarlatchdata_t::m_flVal")
     }
 
+    /// Reads `val`, returning an error for an invalid object or incompatible schema.
     pub fn try_val(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_VAL;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `val` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_val` to handle errors.
     #[track_caller]
     pub fn set_val(&self, value: f32) {
         crate::schema::expect_access(self.try_set_val(value), "sndopvarlatchdata_t::m_flVal");
     }
 
+    /// Writes `val` with network notification, returning access errors to the caller.
     pub fn try_set_val(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_VAL;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `sndopvarlatchdata_t::m_vPos`.
+    /// Accesses engine field `sndopvarlatchdata_t::m_vPos` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_pos` to handle errors.
     #[track_caller]
     pub fn pos(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_pos(), "sndopvarlatchdata_t::m_vPos")
     }
 
+    /// Reads `pos`, returning an error for an invalid object or incompatible schema.
     pub fn try_pos(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_POS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `pos` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_pos` to handle errors.
     #[track_caller]
     pub fn set_pos(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_pos(value), "sndopvarlatchdata_t::m_vPos");
     }
 
+    /// Writes `pos` with network notification, returning access errors to the caller.
     pub fn try_set_pos(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_POS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))

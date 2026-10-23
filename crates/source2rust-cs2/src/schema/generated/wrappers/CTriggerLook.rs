@@ -2,6 +2,42 @@
 use super::super::classes::CTriggerLook as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CTriggerLook`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CTriggerOnce`](crate::schema::wrappers::CTriggerOnce). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CTriggerLook)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_hLookTarget` | `CHandle< CBaseEntity >` | [`look_target()`](Self::look_target) → `wrappers::CBaseEntity` | [`set_look_target(i32)`](Self::set_look_target) (full handle) |
+/// | `m_flFieldOfView` | `float32` | [`field_of_view()`](Self::field_of_view) → `f32` | [`set_field_of_view()`](Self::set_field_of_view) |
+/// | `m_flLookTime` | `float32` | [`look_time()`](Self::look_time) → `f32` | [`set_look_time()`](Self::set_look_time) |
+/// | `m_flLookTimeTotal` | `float32` | [`look_time_total()`](Self::look_time_total) → `f32` | [`set_look_time_total()`](Self::set_look_time_total) |
+/// | `m_flLookTimeLast` | `float32` | [`look_time_last()`](Self::look_time_last) → `f32` | [`set_look_time_last()`](Self::set_look_time_last) |
+/// | `m_flTimeoutDuration` | `float32` | [`timeout_duration()`](Self::timeout_duration) → `f32` | [`set_timeout_duration()`](Self::set_timeout_duration) |
+/// | `m_bTimeoutFired` | `bool` | [`timeout_fired()`](Self::timeout_fired) → `bool` | [`set_timeout_fired()`](Self::set_timeout_fired) |
+/// | `m_bIsLooking` | `bool` | [`is_looking()`](Self::is_looking) → `bool` | [`set_is_looking()`](Self::set_is_looking) |
+/// | `m_b2DFOV` | `bool` | [`b2_dfov()`](Self::b2_dfov) → `bool` | [`set_b2_dfov()`](Self::set_b2_dfov) |
+/// | `m_bUseVelocity` | `bool` | [`use_velocity()`](Self::use_velocity) → `bool` | [`set_use_velocity()`](Self::set_use_velocity) |
+/// | `m_bTestOcclusion` | `bool` | [`test_occlusion()`](Self::test_occlusion) → `bool` | [`set_test_occlusion()`](Self::set_test_occlusion) |
+/// | `m_bTestAllVisibleOcclusion` | `bool` | [`test_all_visible_occlusion()`](Self::test_all_visible_occlusion) → `bool` | [`set_test_all_visible_occlusion()`](Self::set_test_all_visible_occlusion) |
+/// | `m_OnTimeout` | `CEntityIOOutput` | [`on_timeout()`](Self::on_timeout) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnStartLook` | `CEntityIOOutput` | [`on_start_look()`](Self::on_start_look) → `wrappers::CEntityIOOutput` | Through the returned object |
+/// | `m_OnEndLook` | `CEntityIOOutput` | [`on_end_look()`](Self::on_end_look) → `wrappers::CEntityIOOutput` | Through the returned object |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CTriggerLook(pub(crate) super::CTriggerOnce);
 
@@ -15,288 +51,374 @@ impl CTriggerLook {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CTriggerLook")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CTriggerLook::m_hLookTarget`.
+    /// Accesses engine field `CTriggerLook::m_hLookTarget` (`CHandle< CBaseEntity >`).
     pub fn look_target(&self) -> super::CBaseEntity {
         let field = &fields::H_LOOK_TARGET;
         super::CBaseEntity::new(self.object().entity(field.class, field.field))
     }
 
+    /// Writes `look_target` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_look_target` to handle errors.
     #[track_caller]
     pub fn set_look_target(&self, value: i32) {
         crate::schema::expect_access(self.try_set_look_target(value), "CTriggerLook::m_hLookTarget");
     }
 
+    /// Writes `look_target` with network notification, returning access errors to the caller.
     pub fn try_set_look_target(&self, value: i32) -> Result<(), crate::ApiError> {
         let field = &fields::H_LOOK_TARGET;
         self.object().set_handle(field.class, field.field, value, true)
     }
 
-    /// `CTriggerLook::m_flFieldOfView`.
+    /// Accesses engine field `CTriggerLook::m_flFieldOfView` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_field_of_view` to handle errors.
     #[track_caller]
     pub fn field_of_view(&self) -> f32 {
         crate::schema::expect_access(self.try_field_of_view(), "CTriggerLook::m_flFieldOfView")
     }
 
+    /// Reads `field_of_view`, returning an error for an invalid object or incompatible schema.
     pub fn try_field_of_view(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_FIELD_OF_VIEW;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `field_of_view` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_field_of_view` to handle errors.
     #[track_caller]
     pub fn set_field_of_view(&self, value: f32) {
         crate::schema::expect_access(self.try_set_field_of_view(value), "CTriggerLook::m_flFieldOfView");
     }
 
+    /// Writes `field_of_view` with network notification, returning access errors to the caller.
     pub fn try_set_field_of_view(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_FIELD_OF_VIEW;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerLook::m_flLookTime`.
+    /// Accesses engine field `CTriggerLook::m_flLookTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_look_time` to handle errors.
     #[track_caller]
     pub fn look_time(&self) -> f32 {
         crate::schema::expect_access(self.try_look_time(), "CTriggerLook::m_flLookTime")
     }
 
+    /// Reads `look_time`, returning an error for an invalid object or incompatible schema.
     pub fn try_look_time(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LOOK_TIME;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `look_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_look_time` to handle errors.
     #[track_caller]
     pub fn set_look_time(&self, value: f32) {
         crate::schema::expect_access(self.try_set_look_time(value), "CTriggerLook::m_flLookTime");
     }
 
+    /// Writes `look_time` with network notification, returning access errors to the caller.
     pub fn try_set_look_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LOOK_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerLook::m_flLookTimeTotal`.
+    /// Accesses engine field `CTriggerLook::m_flLookTimeTotal` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_look_time_total` to handle errors.
     #[track_caller]
     pub fn look_time_total(&self) -> f32 {
         crate::schema::expect_access(self.try_look_time_total(), "CTriggerLook::m_flLookTimeTotal")
     }
 
+    /// Reads `look_time_total`, returning an error for an invalid object or incompatible schema.
     pub fn try_look_time_total(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LOOK_TIME_TOTAL;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `look_time_total` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_look_time_total` to handle errors.
     #[track_caller]
     pub fn set_look_time_total(&self, value: f32) {
         crate::schema::expect_access(self.try_set_look_time_total(value), "CTriggerLook::m_flLookTimeTotal");
     }
 
+    /// Writes `look_time_total` with network notification, returning access errors to the caller.
     pub fn try_set_look_time_total(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LOOK_TIME_TOTAL;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerLook::m_flLookTimeLast`.
+    /// Accesses engine field `CTriggerLook::m_flLookTimeLast` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_look_time_last` to handle errors.
     #[track_caller]
     pub fn look_time_last(&self) -> f32 {
         crate::schema::expect_access(self.try_look_time_last(), "CTriggerLook::m_flLookTimeLast")
     }
 
+    /// Reads `look_time_last`, returning an error for an invalid object or incompatible schema.
     pub fn try_look_time_last(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_LOOK_TIME_LAST;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `look_time_last` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_look_time_last` to handle errors.
     #[track_caller]
     pub fn set_look_time_last(&self, value: f32) {
         crate::schema::expect_access(self.try_set_look_time_last(value), "CTriggerLook::m_flLookTimeLast");
     }
 
+    /// Writes `look_time_last` with network notification, returning access errors to the caller.
     pub fn try_set_look_time_last(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_LOOK_TIME_LAST;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerLook::m_flTimeoutDuration`.
+    /// Accesses engine field `CTriggerLook::m_flTimeoutDuration` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_timeout_duration` to handle errors.
     #[track_caller]
     pub fn timeout_duration(&self) -> f32 {
         crate::schema::expect_access(self.try_timeout_duration(), "CTriggerLook::m_flTimeoutDuration")
     }
 
+    /// Reads `timeout_duration`, returning an error for an invalid object or incompatible schema.
     pub fn try_timeout_duration(&self) -> Result<f32, crate::ApiError> {
         let field = &fields::FL_TIMEOUT_DURATION;
         self.object().get_float(field.class, field.field)
     }
 
+    /// Writes `timeout_duration` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_timeout_duration` to handle errors.
     #[track_caller]
     pub fn set_timeout_duration(&self, value: f32) {
         crate::schema::expect_access(self.try_set_timeout_duration(value), "CTriggerLook::m_flTimeoutDuration");
     }
 
+    /// Writes `timeout_duration` with network notification, returning access errors to the caller.
     pub fn try_set_timeout_duration(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_TIMEOUT_DURATION;
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// `CTriggerLook::m_bTimeoutFired`.
+    /// Accesses engine field `CTriggerLook::m_bTimeoutFired` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_timeout_fired` to handle errors.
     #[track_caller]
     pub fn timeout_fired(&self) -> bool {
         crate::schema::expect_access(self.try_timeout_fired(), "CTriggerLook::m_bTimeoutFired")
     }
 
+    /// Reads `timeout_fired`, returning an error for an invalid object or incompatible schema.
     pub fn try_timeout_fired(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TIMEOUT_FIRED;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `timeout_fired` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_timeout_fired` to handle errors.
     #[track_caller]
     pub fn set_timeout_fired(&self, value: bool) {
         crate::schema::expect_access(self.try_set_timeout_fired(value), "CTriggerLook::m_bTimeoutFired");
     }
 
+    /// Writes `timeout_fired` with network notification, returning access errors to the caller.
     pub fn try_set_timeout_fired(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TIMEOUT_FIRED;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTriggerLook::m_bIsLooking`.
+    /// Accesses engine field `CTriggerLook::m_bIsLooking` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_is_looking` to handle errors.
     #[track_caller]
     pub fn is_looking(&self) -> bool {
         crate::schema::expect_access(self.try_is_looking(), "CTriggerLook::m_bIsLooking")
     }
 
+    /// Reads `is_looking`, returning an error for an invalid object or incompatible schema.
     pub fn try_is_looking(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_IS_LOOKING;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `is_looking` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_is_looking` to handle errors.
     #[track_caller]
     pub fn set_is_looking(&self, value: bool) {
         crate::schema::expect_access(self.try_set_is_looking(value), "CTriggerLook::m_bIsLooking");
     }
 
+    /// Writes `is_looking` with network notification, returning access errors to the caller.
     pub fn try_set_is_looking(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_IS_LOOKING;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTriggerLook::m_b2DFOV`.
+    /// Accesses engine field `CTriggerLook::m_b2DFOV` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_b2_dfov` to handle errors.
     #[track_caller]
     pub fn b2_dfov(&self) -> bool {
         crate::schema::expect_access(self.try_b2_dfov(), "CTriggerLook::m_b2DFOV")
     }
 
+    /// Reads `b2_dfov`, returning an error for an invalid object or incompatible schema.
     pub fn try_b2_dfov(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B2_DFOV;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `b2_dfov` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_b2_dfov` to handle errors.
     #[track_caller]
     pub fn set_b2_dfov(&self, value: bool) {
         crate::schema::expect_access(self.try_set_b2_dfov(value), "CTriggerLook::m_b2DFOV");
     }
 
+    /// Writes `b2_dfov` with network notification, returning access errors to the caller.
     pub fn try_set_b2_dfov(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B2_DFOV;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTriggerLook::m_bUseVelocity`.
+    /// Accesses engine field `CTriggerLook::m_bUseVelocity` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_use_velocity` to handle errors.
     #[track_caller]
     pub fn use_velocity(&self) -> bool {
         crate::schema::expect_access(self.try_use_velocity(), "CTriggerLook::m_bUseVelocity")
     }
 
+    /// Reads `use_velocity`, returning an error for an invalid object or incompatible schema.
     pub fn try_use_velocity(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_USE_VELOCITY;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `use_velocity` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_use_velocity` to handle errors.
     #[track_caller]
     pub fn set_use_velocity(&self, value: bool) {
         crate::schema::expect_access(self.try_set_use_velocity(value), "CTriggerLook::m_bUseVelocity");
     }
 
+    /// Writes `use_velocity` with network notification, returning access errors to the caller.
     pub fn try_set_use_velocity(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_USE_VELOCITY;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTriggerLook::m_bTestOcclusion`.
+    /// Accesses engine field `CTriggerLook::m_bTestOcclusion` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_test_occlusion` to handle errors.
     #[track_caller]
     pub fn test_occlusion(&self) -> bool {
         crate::schema::expect_access(self.try_test_occlusion(), "CTriggerLook::m_bTestOcclusion")
     }
 
+    /// Reads `test_occlusion`, returning an error for an invalid object or incompatible schema.
     pub fn try_test_occlusion(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TEST_OCCLUSION;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `test_occlusion` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_test_occlusion` to handle errors.
     #[track_caller]
     pub fn set_test_occlusion(&self, value: bool) {
         crate::schema::expect_access(self.try_set_test_occlusion(value), "CTriggerLook::m_bTestOcclusion");
     }
 
+    /// Writes `test_occlusion` with network notification, returning access errors to the caller.
     pub fn try_set_test_occlusion(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TEST_OCCLUSION;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTriggerLook::m_bTestAllVisibleOcclusion`.
+    /// Accesses engine field `CTriggerLook::m_bTestAllVisibleOcclusion` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_test_all_visible_occlusion` to handle errors.
     #[track_caller]
     pub fn test_all_visible_occlusion(&self) -> bool {
         crate::schema::expect_access(self.try_test_all_visible_occlusion(), "CTriggerLook::m_bTestAllVisibleOcclusion")
     }
 
+    /// Reads `test_all_visible_occlusion`, returning an error for an invalid object or incompatible schema.
     pub fn try_test_all_visible_occlusion(&self) -> Result<bool, crate::ApiError> {
         let field = &fields::B_TEST_ALL_VISIBLE_OCCLUSION;
         self.object().get_bool(field.class, field.field)
     }
 
+    /// Writes `test_all_visible_occlusion` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_test_all_visible_occlusion` to handle errors.
     #[track_caller]
     pub fn set_test_all_visible_occlusion(&self, value: bool) {
         crate::schema::expect_access(self.try_set_test_all_visible_occlusion(value), "CTriggerLook::m_bTestAllVisibleOcclusion");
     }
 
+    /// Writes `test_all_visible_occlusion` with network notification, returning access errors to the caller.
     pub fn try_set_test_all_visible_occlusion(&self, value: bool) -> Result<(), crate::ApiError> {
         let field = &fields::B_TEST_ALL_VISIBLE_OCCLUSION;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// `CTriggerLook::m_OnTimeout`.
+    /// Accesses engine field `CTriggerLook::m_OnTimeout` (`CEntityIOOutput`).
     pub fn on_timeout(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_TIMEOUT;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerLook::m_OnStartLook`.
+    /// Accesses engine field `CTriggerLook::m_OnStartLook` (`CEntityIOOutput`).
     pub fn on_start_look(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_START_LOOK;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
-    /// `CTriggerLook::m_OnEndLook`.
+    /// Accesses engine field `CTriggerLook::m_OnEndLook` (`CEntityIOOutput`).
     pub fn on_end_look(&self) -> super::CEntityIOOutput {
         let field = &fields::ON_END_LOOK;
         super::CEntityIOOutput::new(self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CTriggerOnce` base class.
     pub fn parent(&self) -> super::CTriggerOnce {
         self.0.clone()
     }

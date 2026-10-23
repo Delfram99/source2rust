@@ -2,6 +2,29 @@
 use super::super::classes::CInfoDynamicShadowHintBox as fields;
 use source2rust_host::schema::SchemaObject;
 
+/// Checked schema path to an engine `CInfoDynamicShadowHintBox`.
+///
+/// Cloning keeps a path, not the engine object alive. Access resolves the path again.
+/// See the [schema guide](crate::schema) for lifetimes, networking and examples.
+///
+/// # Fields and inheritance
+///
+/// Inherits from [`CInfoDynamicShadowHint`](crate::schema::wrappers::CInfoDynamicShadowHint). Base-class
+/// fields and methods are available through `Deref`; follow the base class
+/// link for its field table.
+///
+/// [Field descriptors and metadata](crate::schema::generated::classes::CInfoDynamicShadowHintBox)
+/// are also available for manual schema access.
+///
+/// The table lists fields declared by this class and selected by the generator.
+/// Read methods returning values and write methods also have fallible `try_*`
+/// variants. Object, handle and collection navigation returns a lazy path;
+/// validation happens when that path is accessed.
+///
+/// | Engine field | Schema type | Read / navigate | Write |
+/// | --- | --- | --- | --- |
+/// | `m_vBoxMins` | `Vector` | [`box_mins()`](Self::box_mins) → `Vector` | [`set_box_mins()`](Self::set_box_mins) |
+/// | `m_vBoxMaxs` | `Vector` | [`box_maxs()`](Self::box_maxs) → `Vector` | [`set_box_maxs()`](Self::set_box_maxs) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CInfoDynamicShadowHintBox(pub(crate) super::CInfoDynamicShadowHint);
 
@@ -15,65 +38,84 @@ impl CInfoDynamicShadowHintBox {
         self.0.object()
     }
 
+    /// Borrows the underlying checked schema path.
     pub fn schema(&self) -> &crate::schema::SchemaObject {
         self.object()
     }
 
+    /// Resolves this path as `T`, returning `None` if validation fails.
     pub fn cast<T: crate::schema::SchemaRead>(&self) -> Option<T> {
         T::read_schema(self.object().clone()).ok()
     }
 
+    /// Checks whether this path currently resolves to the expected engine class.
     pub fn is_valid(&self) -> bool {
         self.object().is_valid(c"CInfoDynamicShadowHintBox")
     }
 
+    /// Resolves a full entity handle (index and serial), validating the expected class.
     pub fn from_handle(handle: i32) -> Option<Self> {
         let value = Self::new(SchemaObject::from_entity(handle));
         value.is_valid().then_some(value)
     }
 
-    /// `CInfoDynamicShadowHintBox::m_vBoxMins`.
+    /// Accesses engine field `CInfoDynamicShadowHintBox::m_vBoxMins` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_box_mins` to handle errors.
     #[track_caller]
     pub fn box_mins(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_box_mins(), "CInfoDynamicShadowHintBox::m_vBoxMins")
     }
 
+    /// Reads `box_mins`, returning an error for an invalid object or incompatible schema.
     pub fn try_box_mins(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_BOX_MINS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `box_mins` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_box_mins` to handle errors.
     #[track_caller]
     pub fn set_box_mins(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_box_mins(value), "CInfoDynamicShadowHintBox::m_vBoxMins");
     }
 
+    /// Writes `box_mins` with network notification, returning access errors to the caller.
     pub fn try_set_box_mins(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_BOX_MINS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
-    /// `CInfoDynamicShadowHintBox::m_vBoxMaxs`.
+    /// Accesses engine field `CInfoDynamicShadowHintBox::m_vBoxMaxs` (`Vector`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_box_maxs` to handle errors.
     #[track_caller]
     pub fn box_maxs(&self) -> crate::schema::Vector {
         crate::schema::expect_access(self.try_box_maxs(), "CInfoDynamicShadowHintBox::m_vBoxMaxs")
     }
 
+    /// Reads `box_maxs`, returning an error for an invalid object or incompatible schema.
     pub fn try_box_maxs(&self) -> Result<crate::schema::Vector, crate::ApiError> {
         let field = &fields::V_BOX_MAXS;
         <crate::schema::Vector as crate::schema::SchemaRead>::read_schema(self.object().follow(field.class, field.field))
     }
 
+    /// Writes `box_maxs` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_box_maxs` to handle errors.
     #[track_caller]
     pub fn set_box_maxs(&self, value: crate::schema::Vector) {
         crate::schema::expect_access(self.try_set_box_maxs(value), "CInfoDynamicShadowHintBox::m_vBoxMaxs");
     }
 
+    /// Writes `box_maxs` with network notification, returning access errors to the caller.
     pub fn try_set_box_maxs(&self, value: crate::schema::Vector) -> Result<(), crate::ApiError> {
         let field = &fields::V_BOX_MAXS;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
     }
 
+    /// Views the same checked path as its `CInfoDynamicShadowHint` base class.
     pub fn parent(&self) -> super::CInfoDynamicShadowHint {
         self.0.clone()
     }
