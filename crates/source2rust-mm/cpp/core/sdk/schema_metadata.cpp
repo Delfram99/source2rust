@@ -30,14 +30,14 @@ SchemaKey FindField(const SchemaClassInfoData_t* info, const char* fieldName, in
     if (!info)
         return {};
 
-    for (int i = 0; i < info->m_nFieldCount; ++i)
+    for (int i = 0; i < info->m_nNumFields; ++i)
     {
         const auto& field = info->m_pFields[i];
-        if (std::strcmp(field.m_pszName, fieldName) == 0)
+        if (std::strcmp(field.m_pName, fieldName) == 0)
             return {baseOffset + field.m_nSingleInheritanceOffset, false, schema::IsFieldRestricted(fieldName), 0, &field, info};
     }
 
-    for (uint8_t i = 0; i < info->m_nBaseClassCount; ++i)
+    for (uint8_t i = 0; i < info->m_nNumBaseClasses; ++i)
     {
         const auto& base = info->m_pBaseClasses[i];
         auto key = FindField(base.m_pClass, fieldName, baseOffset + base.m_nOffset);
@@ -76,7 +76,7 @@ bool GetClassSize(const char* className, int32_t* output)
     if (!output || !LookupClass(className, info) || !info)
         return false;
 
-    *output = info->m_nSize;
+    *output = info->m_nSizeOf;
     return true;
 }
 
@@ -121,7 +121,7 @@ bool IsNetworked(const char* className, const char* fieldName, uint8_t* output)
     if (!output || !LookupField(className, fieldName, key) || !key.field)
         return false;
 
-    const char* owner = key.owner->m_pszName;
+    const char* owner = key.owner->m_pName;
     const auto cached = schema::GetOffset(owner, hash_32_fnv1a_const(owner), fieldName, hash_32_fnv1a_const(fieldName));
     if (cached.field != key.field)
         return false;

@@ -1201,6 +1201,8 @@ pub mod VMixPannerType_t;
 pub mod VMixSendOperator_t;
 /// Schema metadata and values for `VMixSubgraphSwitchInterpolationType_t`.
 pub mod VMixSubgraphSwitchInterpolationType_t;
+/// Schema metadata and values for `VMixUpMixRule_t`.
+pub mod VMixUpMixRule_t;
 /// Schema metadata and values for `VPhysXAggregateData_t::VPhysXFlagEnum_t`.
 pub mod VPhysXAggregateData_tVPhysXFlagEnum_t;
 /// Schema metadata and values for `VPhysXBodyPart_t::VPhysXFlagEnum_t`.
@@ -1875,6 +1877,7 @@ pub const ALL: &[&SchemaEnum] = &[
     &VMixPannerType_t::ENUM,
     &VMixSendOperator_t::ENUM,
     &VMixSubgraphSwitchInterpolationType_t::ENUM,
+    &VMixUpMixRule_t::ENUM,
     &VPhysXAggregateData_tVPhysXFlagEnum_t::ENUM,
     &VPhysXBodyPart_tVPhysXFlagEnum_t::ENUM,
     &VPhysXConstraintParams_tEnumFlags0_t::ENUM,

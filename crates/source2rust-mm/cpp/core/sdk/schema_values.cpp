@@ -140,7 +140,7 @@ bool detail::WriteResolved(const Value& value, S2RSchemaValueType kind, const ui
 
             auto* info = HandleClass(value.type, value.size);
             size_t offset = 0;
-            if (info && !FindClass(target.info, info->m_pszName, offset))
+            if (info && !FindClass(target.info, info->m_pName, offset))
                 return false;
         }
     }

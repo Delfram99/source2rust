@@ -43,6 +43,7 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_bHandsHaveBeenCut", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_hHostageGrabber", ty: SchemaType { name: "CHandle< CCSPlayerPawn >", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Template), inner: Some(&SchemaType { name: "CCSPlayerPawn", category: TypeCategory::DeclaredClass, atomic: None, inner: None, array_size: None }), array_size: None } },
         SchemaFieldInfo { name: "m_fLastGrabTime", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_flGrabStartTime", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_vecPositionWhenStartedDroppingToGround", ty: SchemaType { name: "Vector", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_vecGrabbedPos", ty: SchemaType { name: "Vector", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flRescueStartTime", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
@@ -144,6 +145,9 @@ pub const H_HOSTAGE_GRABBER: crate::schema::SchemaField<crate::schema::EntityHan
 
 /// Typed descriptor for `CHostage::m_fLastGrabTime`; offsets are resolved at runtime.
 pub const F_LAST_GRAB_TIME: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CHostage", c"m_fLastGrabTime");
+
+/// Typed descriptor for `CHostage::m_flGrabStartTime`; offsets are resolved at runtime.
+pub const FL_GRAB_START_TIME: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CHostage", c"m_flGrabStartTime");
 
 /// Typed descriptor for `CHostage::m_vecPositionWhenStartedDroppingToGround`; offsets are resolved at runtime.
 pub const VEC_POSITION_WHEN_STARTED_DROPPING_TO_GROUND: crate::schema::SchemaField<crate::schema::Vector> = crate::schema::SchemaField::new(c"CHostage", c"m_vecPositionWhenStartedDroppingToGround");

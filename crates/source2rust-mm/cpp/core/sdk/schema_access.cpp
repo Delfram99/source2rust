@@ -23,10 +23,10 @@ const SchemaClassInfoData_t* FindClass(const SchemaClassInfoData_t* info, const 
     if (!info || !name || !*name)
         return nullptr;
 
-    if (std::strcmp(info->m_pszName, name) == 0)
+    if (std::strcmp(info->m_pName, name) == 0)
         return info;
 
-    for (uint8_t i = 0; i < info->m_nBaseClassCount; ++i)
+    for (uint8_t i = 0; i < info->m_nNumBaseClasses; ++i)
     {
         const auto& base = info->m_pBaseClasses[i];
         size_t baseOffset = offset + base.m_nOffset;
@@ -92,17 +92,17 @@ bool FindField(Object object, const char* className, const char* fieldName, Fiel
     if (!key.field || !key.owner || !key.field->m_pType || key.size <= 0 || key.offset < 0)
         return false;
 
-    if (std::strcmp(key.owner->m_pszName, className) != 0 || std::strcmp(key.field->m_pszName, fieldName) != 0)
+    if (std::strcmp(key.owner->m_pName, className) != 0 || std::strcmp(key.field->m_pName, fieldName) != 0)
         return false;
 
     if (!schema::CanAccessField(key))
         return false;
 
-    if (info->m_nSize < key.size || key.offset > info->m_nSize - key.size)
+    if (info->m_nSizeOf < key.size || key.offset > info->m_nSizeOf - key.size)
         return false;
 
     size_t offset = baseOffset + key.offset;
-    if (object.info->m_nSize < key.size || offset > static_cast<size_t>(object.info->m_nSize - key.size))
+    if (object.info->m_nSizeOf < key.size || offset > static_cast<size_t>(object.info->m_nSizeOf - key.size))
         return false;
 
     Object declaringObject = object;
@@ -182,17 +182,17 @@ bool FindNotification(uint8_t* pointer, const SchemaClassInfoData_t* info, uint8
     if (!info)
         return false;
 
-    auto chain = schema::GetOffset(info->m_pszName, hash_32_fnv1a_const(info->m_pszName), "__m_pChainEntity",
+    auto chain = schema::GetOffset(info->m_pName, hash_32_fnv1a_const(info->m_pName), "__m_pChainEntity",
                                    hash_32_fnv1a_const("__m_pChainEntity"));
     if (chain.field && chain.owner)
     {
         size_t baseOffset = 0;
-        if (!FindClass(info, chain.owner->m_pszName, baseOffset) || chain.offset < 0)
+        if (!FindClass(info, chain.owner->m_pName, baseOffset) || chain.offset < 0)
             return false;
 
         const size_t offset = baseOffset + chain.offset;
-        if (info->m_nSize < static_cast<int>(sizeof(CNetworkVarChainer)) ||
-            offset > static_cast<size_t>(info->m_nSize) - sizeof(CNetworkVarChainer))
+        if (info->m_nSizeOf < static_cast<int>(sizeof(CNetworkVarChainer)) ||
+            offset > static_cast<size_t>(info->m_nSizeOf) - sizeof(CNetworkVarChainer))
             return false;
 
         notification = {reinterpret_cast<uintptr_t>(pointer + offset), static_cast<uint32_t>(address - pointer), -1, true};
@@ -251,13 +251,12 @@ static DynamicClass FindDynamicClass(const uint8_t* pointer)
 
 static void ResolveDynamicClass(Object& object)
 {
-    if (!object.info || !(object.info->m_nFlags1 & SCHEMA_CF1_HAS_VIRTUAL_MEMBERS))
+    if (!object.info || !(object.info->m_nClassFlags1 & SCHEMA_CF1_HAS_VIRTUAL_MEMBERS))
         return;
 
     const auto type = FindDynamicClass(object.pointer);
     size_t baseOffset = 0;
-    if (type.info && FindClass(type.info, object.info->m_pszName, baseOffset) &&
-        static_cast<std::ptrdiff_t>(baseOffset) == -type.offsetToTop)
+    if (type.info && FindClass(type.info, object.info->m_pName, baseOffset) && static_cast<std::ptrdiff_t>(baseOffset) == -type.offsetToTop)
     {
         const bool networkRoot = object.networkRoot == object.pointer;
         object.pointer += type.offsetToTop;
@@ -320,10 +319,10 @@ static bool ResolveSkeletonInstance(Value& value)
         return false;
 
     const int index = g_GameData.GetOffset("CGameSceneNode::GetSkeletonInstance");
-    if (index < 0 || !scene.info->m_pTypeScope)
+    if (index < 0 || !scene.info->m_pOuterTypeScope)
         return false;
 
-    auto* info = scene.info->m_pTypeScope->FindDeclaredClass("CSkeletonInstance").Get();
+    auto* info = scene.info->m_pOuterTypeScope->FindDeclaredClass("CSkeletonInstance").Get();
     if (!info)
         return false;
 
@@ -335,7 +334,7 @@ static bool ResolveSkeletonInstance(Value& value)
     value = {};
     value.owner = {skeleton, info, skeleton, info};
     value.address = skeleton;
-    value.size = info->m_nSize;
+    value.size = info->m_nSizeOf;
     value.trackNotifications = trackNotifications;
     return true;
 }
@@ -365,7 +364,7 @@ bool ResolveVData(Value& value)
     value = {};
     value.owner = data;
     value.address = data.pointer;
-    value.size = data.info->m_nSize;
+    value.size = data.info->m_nSizeOf;
     value.trackNotifications = trackNotifications;
     return true;
 }
@@ -376,7 +375,7 @@ bool ResolveValue(const S2RSchemaObject* path, Value& value)
         return false;
 
     value.address = value.owner.pointer;
-    value.size = value.owner.info->m_nSize;
+    value.size = value.owner.info->m_nSizeOf;
     for (uint32_t i = 0; i < path->path_length; ++i)
     {
         const auto& step = path->path[i];

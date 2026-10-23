@@ -50,7 +50,7 @@ void (*g_SetGroundEntity)(CEntityInstance*, CEntityInstance*, CEntityInstance*) 
 void (*g_SetMoveType)(CEntityInstance*, uint8_t, uint8_t) = nullptr;
 void* (*g_WeaponVDataFromKey)(int, const char*) = nullptr;
 int64_t (*g_TakeDamage)(CEntityInstance*, CTakeDamageInfo*, CTakeDamageResult*) = nullptr;
-SchemaClassManipulatorFn_t g_DamageInfoManipulator = nullptr;
+SchemaGenClassOpsFn_t g_DamageInfoManipulator = nullptr;
 }  // namespace
 
 bool Initialize(char* error, std::size_t maxlen)
@@ -61,13 +61,13 @@ bool Initialize(char* error, std::size_t maxlen)
 
     auto* scope = g_pSchemaSystem->FindTypeScopeForModule(MODULE_PREFIX "server" MODULE_EXT);
     auto* damageInfo = scope ? scope->FindDeclaredClass("CTakeDamageInfo").Get() : nullptr;
-    if (!damageInfo || damageInfo->m_nSize != sizeof(CTakeDamageInfo) || damageInfo->m_nAlignment > alignof(CTakeDamageInfo) ||
-        !damageInfo->m_pfnManipulator)
+    if (!damageInfo || damageInfo->m_nSizeOf != sizeof(CTakeDamageInfo) || damageInfo->m_nAlignOf > alignof(CTakeDamageInfo) ||
+        !damageInfo->m_pClassOpsFn)
     {
         utils::SetError(error, maxlen, "Source2Rust could not resolve a compatible CTakeDamageInfo constructor");
         return false;
     }
-    g_DamageInfoManipulator = damageInfo->m_pfnManipulator;
+    g_DamageInfoManipulator = damageInfo->m_pClassOpsFn;
 
     g_FindByClassname = reinterpret_cast<decltype(g_FindByClassname)>(
         g_GameData.ResolveSignature("CGameEntitySystem_FindEntityByClassName", error, maxlen));

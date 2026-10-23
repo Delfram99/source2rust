@@ -53,6 +53,7 @@ use source2rust_host::schema::SchemaObject;
 /// | `m_bHandsHaveBeenCut` | `bool` | [`hands_have_been_cut()`](Self::hands_have_been_cut) → `bool` | [`set_hands_have_been_cut()`](Self::set_hands_have_been_cut) |
 /// | `m_hHostageGrabber` | `CHandle< CCSPlayerPawn >` | [`hostage_grabber()`](Self::hostage_grabber) → `wrappers::CCSPlayerPawn` | [`set_hostage_grabber(i32)`](Self::set_hostage_grabber) (full handle) |
 /// | `m_fLastGrabTime` | `float32` | [`last_grab_time()`](Self::last_grab_time) → `f32` | [`set_last_grab_time()`](Self::set_last_grab_time) |
+/// | `m_flGrabStartTime` | `float32` | [`grab_start_time()`](Self::grab_start_time) → `f32` | [`set_grab_start_time()`](Self::set_grab_start_time) |
 /// | `m_vecPositionWhenStartedDroppingToGround` | `Vector` | [`position_when_started_dropping_to_ground()`](Self::position_when_started_dropping_to_ground) → `Vector` | [`set_position_when_started_dropping_to_ground()`](Self::set_position_when_started_dropping_to_ground) |
 /// | `m_vecGrabbedPos` | `Vector` | [`grabbed_pos()`](Self::grabbed_pos) → `Vector` | [`set_grabbed_pos()`](Self::set_grabbed_pos) |
 /// | `m_flRescueStartTime` | `float32` | [`rescue_start_time()`](Self::rescue_start_time) → `f32` | [`set_rescue_start_time()`](Self::set_rescue_start_time) |
@@ -667,6 +668,34 @@ impl CHostage {
     /// Writes `last_grab_time` with network notification, returning access errors to the caller.
     pub fn try_set_last_grab_time(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::F_LAST_GRAB_TIME;
+        self.object().set_float(field.class, field.field, value, true)
+    }
+
+    /// Accesses engine field `CHostage::m_flGrabStartTime` (`float32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_grab_start_time` to handle errors.
+    #[track_caller]
+    pub fn grab_start_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_grab_start_time(), "CHostage::m_flGrabStartTime")
+    }
+
+    /// Reads `grab_start_time`, returning an error for an invalid object or incompatible schema.
+    pub fn try_grab_start_time(&self) -> Result<f32, crate::ApiError> {
+        let field = &fields::FL_GRAB_START_TIME;
+        self.object().get_float(field.class, field.field)
+    }
+
+    /// Writes `grab_start_time` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_grab_start_time` to handle errors.
+    #[track_caller]
+    pub fn set_grab_start_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_grab_start_time(value), "CHostage::m_flGrabStartTime");
+    }
+
+    /// Writes `grab_start_time` with network notification, returning access errors to the caller.
+    pub fn try_set_grab_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
+        let field = &fields::FL_GRAB_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 
