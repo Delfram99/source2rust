@@ -430,6 +430,7 @@ void Source2RustPlugin::InitializeHostApi()
     m_EngineApi.get_follow_cs2_guidelines = &GetFollowCS2Guidelines;
     m_EngineApi.next_frame = &s2r_engine_next_frame;
     m_EngineApi.next_world_update = &s2r_engine_next_world_update;
+    m_EngineApi.run_on_tick = &s2r_engine_run_on_tick;
     m_EngineApi.clear_plugin_resources = &ClearPluginResources;
 
     m_KeyValuesApi.kv_create = &KeyValuesCreate;

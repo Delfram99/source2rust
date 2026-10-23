@@ -156,6 +156,33 @@ where
     }
 }
 
+/// Awaits a game-thread callback scheduled for an absolute tick.
+/// Background callers first register through the pre-world queue. The request
+/// belongs to the map active at registration; map end cancels pending tick work.
+pub async fn on_tick<F, T>(tick: i32, callback: F) -> T
+where
+    F: FnOnce() -> T + Send + 'static,
+    T: Send + 'static,
+{
+    let (sender, receiver) = oneshot::channel();
+    let callback = move || {
+        if !sender.is_closed() {
+            let _ = sender.send(catch_unwind(AssertUnwindSafe(callback)));
+        }
+    };
+    let on_main_thread = state().game_thread == Some(thread::current().id());
+    let result = if on_main_thread {
+        source2rust_host::engine::run_on_tick(tick, callback)
+    } else {
+        on_game_thread(true, move || source2rust_host::engine::run_on_tick(tick, callback)).await
+    };
+    source2rust_host::expect_api(result, "tasks::on_tick");
+    match receiver.await.expect("Tick callback was cancelled by map end or plugin unload") {
+        Ok(value) => value,
+        Err(payload) => resume_unwind(payload),
+    }
+}
+
 fn report_panic(payload: &(dyn Any + Send)) {
     let message = format!("Background task panicked: {}", source2rust_host::panic_message(payload));
     let mut state = state();

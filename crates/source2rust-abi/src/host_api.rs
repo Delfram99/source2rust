@@ -206,11 +206,13 @@ pub struct S2RSchemaApi {
         ) -> bool,
     >,
     pub schema_state_changed: Option<unsafe extern "C" fn(value: *const S2RSchemaObject) -> bool>,
+    /// The following five layout queries read an immutable snapshot and may run on any thread.
     pub schema_get_offset: Option<unsafe extern "C" fn(class_name: *const c_char, field_name: *const c_char, output: *mut i32) -> bool>,
     pub schema_get_class_size: Option<unsafe extern "C" fn(class_name: *const c_char, output: *mut i32) -> bool>,
     pub schema_get_field_size: Option<unsafe extern "C" fn(class_name: *const c_char, field_name: *const c_char, output: *mut i32) -> bool>,
     pub schema_class_exists: Option<unsafe extern "C" fn(class_name: *const c_char, output: *mut u8) -> bool>,
     pub schema_has_field: Option<unsafe extern "C" fn(class_name: *const c_char, field_name: *const c_char, output: *mut u8) -> bool>,
+    /// Uses the live network serializer database; game thread only.
     pub schema_is_networked: Option<unsafe extern "C" fn(class_name: *const c_char, field_name: *const c_char, output: *mut u8) -> bool>,
 }
 
@@ -790,6 +792,11 @@ pub struct S2REngineApi {
     pub next_world_update:
         Option<unsafe extern "C" fn(callback: S2REngineTaskFn, user_data: *mut c_void, drop_callback: S2REngineTaskFn) -> bool>,
     pub clear_plugin_resources: Option<unsafe extern "C" fn(plugin_id: usize)>,
+    /// Game-thread registration. Executes on the first scheduler pass at or after tick;
+    /// map end or plugin unload releases pending callbacks without invoking them.
+    pub run_on_tick: Option<
+        unsafe extern "C" fn(tick: i32, callback: S2REngineTaskFn, user_data: *mut c_void, drop_callback: S2REngineTaskFn) -> bool,
+    >,
 }
 
 /// KV1 child handles borrow their tree; only owned roots may be destroyed or attached.

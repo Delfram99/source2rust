@@ -1,5 +1,5 @@
 use std::cell::RefCell;
-use std::collections::VecDeque;
+use std::collections::{BTreeMap, VecDeque};
 use std::ffi::c_void;
 
 use source2rust_abi::S2REngineTaskFn;
@@ -23,6 +23,8 @@ impl Drop for Task {
 #[derive(Default)]
 struct TaskQueue {
     pending: VecDeque<Task>,
+    scheduled: BTreeMap<(i32, u64), Task>,
+    sequence: u64,
     generation: u64,
     clearing: bool,
     running: bool,
@@ -31,6 +33,7 @@ struct TaskQueue {
 thread_local! {
     static FRAME: RefCell<TaskQueue> = RefCell::default();
     static WORLD: RefCell<TaskQueue> = RefCell::default();
+    static TICK: RefCell<TaskQueue> = RefCell::default();
 }
 
 fn queue(world_update: bool) -> &'static std::thread::LocalKey<RefCell<TaskQueue>> {
@@ -57,7 +60,54 @@ pub(crate) fn add(world_update: bool, call: S2REngineTaskFn, data: *mut c_void, 
 }
 
 pub(crate) fn run(world_update: bool) {
-    let queue = queue(world_update);
+    run_queue(queue(world_update));
+}
+
+pub(crate) fn add_on_tick(tick: i32, call: S2REngineTaskFn, data: *mut c_void, release: S2REngineTaskFn) -> bool {
+    let owner = active_plugin();
+    if owner == 0 || tick < 0 {
+        return false;
+    }
+    TICK.with_borrow_mut(|queue| {
+        if queue.clearing {
+            return false;
+        }
+        let Some(sequence) = queue.sequence.checked_add(1) else {
+            return false;
+        };
+        queue.sequence = sequence;
+        queue.scheduled.insert(
+            (tick, sequence),
+            Task {
+                owner,
+                call,
+                data,
+                release,
+            },
+        );
+        true
+    })
+}
+
+pub(crate) fn run_tick(tick: i32) {
+    TICK.with_borrow_mut(|queue| {
+        if queue.clearing || queue.running {
+            return;
+        }
+        // Snapshot only due work. Tasks registered by a callback wait for another pass.
+        while queue
+            .scheduled
+            .first_key_value()
+            .is_some_and(|(&(deadline, _), _)| deadline <= tick)
+        {
+            let (_, task) = queue.scheduled.pop_first().expect("due task");
+            queue.pending.push_back(task);
+        }
+    });
+    run_queue(&TICK);
+}
+
+fn run_queue(queue: &'static std::thread::LocalKey<RefCell<TaskQueue>>) {
     let Some((count, generation)) = queue.with_borrow_mut(|queue| {
         if queue.clearing || queue.running || queue.pending.is_empty() {
             return None;
@@ -85,18 +135,25 @@ pub(crate) fn run(world_update: bool) {
 }
 
 pub(crate) fn clear_plugin(owner: usize) {
-    clear(Some(owner));
+    clear(&[&FRAME, &WORLD, &TICK], Some(owner));
 }
 
 pub(crate) fn clear_all() {
-    clear(None);
+    clear(&[&FRAME, &WORLD, &TICK], None);
 }
 
-fn clear(owner: Option<usize>) {
-    if FRAME.with_borrow(|queue| queue.clearing) {
+pub(crate) fn clear_ticks() {
+    clear(&[&TICK], None);
+}
+
+fn clear(queues: &[&'static std::thread::LocalKey<RefCell<TaskQueue>>], owner: Option<usize>) {
+    if [&FRAME, &WORLD, &TICK]
+        .iter()
+        .any(|queue| queue.with_borrow(|queue| queue.clearing))
+    {
         return;
     }
-    for queue in [&FRAME, &WORLD] {
+    for queue in queues {
         queue.with_borrow_mut(|queue| {
             queue.clearing = true;
             if owner.is_none() {
@@ -104,21 +161,28 @@ fn clear(owner: Option<usize>) {
             }
         });
     }
-    for queue in [&FRAME, &WORLD] {
-        let mut tasks = queue.with_borrow_mut(|queue| std::mem::take(&mut queue.pending));
-        tasks.retain_mut(|task| {
+    for queue in queues {
+        let (mut tasks, mut scheduled) =
+            queue.with_borrow_mut(|queue| (std::mem::take(&mut queue.pending), std::mem::take(&mut queue.scheduled)));
+        let retain = |task: &mut Task| {
             if owner.is_some_and(|owner| task.owner != owner) {
                 return true;
             }
             task.owner = 0;
             false
-        });
+        };
+        tasks.retain_mut(retain);
+        scheduled.retain(|_, task| retain(task));
         if owner.is_some() {
-            queue.with_borrow_mut(|queue| queue.pending = tasks);
+            queue.with_borrow_mut(|queue| {
+                queue.pending = tasks;
+                queue.scheduled = scheduled;
+            });
         }
     }
-    FRAME.with_borrow_mut(|queue| queue.clearing = false);
-    WORLD.with_borrow_mut(|queue| queue.clearing = false);
+    for queue in queues {
+        queue.with_borrow_mut(|queue| queue.clearing = false);
+    }
 }
 
 #[cfg(test)]
@@ -152,6 +216,86 @@ mod tests {
             owner,
         });
         assert!(add(world, call, Box::into_raw(payload).cast(), release));
+    }
+
+    fn enqueue_tick(tick: i32, owner: usize, released: &Rc<Cell<usize>>, callback: impl FnOnce() + 'static) {
+        let _active = ActivePlugin::enter(owner);
+        let payload = Box::new(Payload {
+            callback: Some(Box::new(callback)),
+            released: released.clone(),
+            owner,
+        });
+        assert!(add_on_tick(tick, call, Box::into_raw(payload).cast(), release));
+    }
+
+    #[test]
+    fn tick_tasks_order_deadlines_and_defer_nested_work() {
+        clear_all();
+        let released = Rc::new(Cell::new(0));
+        let order = Rc::new(RefCell::new(Vec::new()));
+        for (tick, value) in [(30, 3), (20, 1), (20, 2)] {
+            let order = order.clone();
+            enqueue_tick(tick, 1, &released, move || order.borrow_mut().push(value));
+        }
+        run_tick(19);
+        assert!(order.borrow().is_empty());
+        run_tick(20);
+        assert_eq!(*order.borrow(), [1, 2]);
+        run_tick(29);
+        assert_eq!(released.get(), 2);
+        let (nested_order, nested_released) = (order.clone(), released.clone());
+        enqueue_tick(0, 1, &released, move || {
+            nested_order.borrow_mut().push(0);
+            enqueue_tick(0, 1, &nested_released, move || nested_order.borrow_mut().push(4));
+            run_tick(30);
+        });
+        run_tick(30);
+        assert_eq!(*order.borrow(), [1, 2, 0, 3]);
+        run_tick(31);
+        run_tick(31);
+        assert_eq!(*order.borrow(), [1, 2, 0, 3, 4]);
+        assert_eq!(released.get(), 5);
+    }
+
+    #[test]
+    fn tick_unload_cancels_due_and_future_work_without_running_callbacks() {
+        clear_all();
+        let released = Rc::new(Cell::new(0));
+        let calls = Rc::new(Cell::new(0));
+        enqueue_tick(10, 1, &released, || clear_plugin(2));
+        enqueue_tick(10, 2, &released, || panic!("unloaded due callback ran"));
+        enqueue_tick(i32::MAX, 2, &released, || panic!("unloaded future callback ran"));
+        let called = calls.clone();
+        enqueue_tick(11, 3, &released, move || called.set(1));
+        run_tick(10);
+        assert_eq!(released.get(), 3);
+        run_tick(11);
+        assert_eq!((calls.get(), released.get()), (1, 4));
+        run_tick(i32::MAX);
+        assert_eq!(released.get(), 4);
+    }
+
+    #[test]
+    fn map_end_cancels_tick_work_but_preserves_phase_queues() {
+        clear_all();
+        let released = Rc::new(Cell::new(0));
+        enqueue_tick(10, 1, &released, clear_ticks);
+        enqueue_tick(10, 2, &released, || panic!("old map due callback ran"));
+        enqueue_tick(100, 2, &released, || panic!("old map future callback ran"));
+        let calls = Rc::new(Cell::new(0));
+        for world in [false, true] {
+            let called = calls.clone();
+            enqueue(world, 3, &released, move || called.set(called.get() + 1));
+        }
+        run_tick(10);
+        run_tick(100);
+        assert_eq!(released.get(), 3);
+        run(false);
+        run(true);
+        assert_eq!((calls.get(), released.get()), (2, 5));
+        enqueue_tick(1, 3, &released, || {});
+        run_tick(1);
+        assert_eq!(released.get(), 6);
     }
 
     #[test]

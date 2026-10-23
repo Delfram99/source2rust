@@ -20,6 +20,7 @@
 #include "core/gamedata.hpp"
 #include "core/sdk/vscript.hpp"
 #include "core/sdk/schema.hpp"
+#include "core/sdk/schema_access.hpp"
 #include "core/sdk/custom_hud.hpp"
 #include "core/sdk/navphysics.hpp"
 #include "core/sdk/navmesh.hpp"
@@ -172,6 +173,12 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
     if (!g_CoreConfig.Load(g_SMAPI->GetBaseDir(), error, maxlen) || !g_GameData.Init(g_SMAPI->GetBaseDir(), error, maxlen))
         return false;
 
+    if (!schema_access::InitializeMetadata())
+    {
+        utils::SetError(error, maxlen, "Source2Rust could not snapshot the server schema metadata");
+        return false;
+    }
+
     if (g_GameData.GetOffset("CollisionRulesChanged") < 0)
     {
         utils::SetError(error, maxlen, "Source2Rust gamedata is missing offset 'CollisionRulesChanged'");
@@ -284,6 +291,7 @@ bool Source2RustPlugin::Unload(char* error, size_t max_length)
         return false;
     }
 
+    schema_access::ShutdownMetadata();
     g_Translations.Clear();
     g_UserMessages.Shutdown();
     engine::Shutdown();
@@ -307,6 +315,8 @@ KHook::Return<void> Source2RustPlugin::Hook_GameFrame(IServerGameDLL*, bool simu
     if (globals)
         s2r_timer_on_game_frame(simulating, globals->curtime);
 
+    if (globals)
+        s2r_engine_run_tick_tasks(globals->tickcount);
     s2r_engine_run_tasks(false);
 
     if (simulating)
@@ -352,6 +362,7 @@ void Source2RustPlugin::OnLevelShutdown()
     }
     m_ButtonsPolling = false;
     s2r_timer_on_map_end();
+    s2r_engine_clear_tick_tasks();
     engine::OnMapEnd();
     g_ConVars.ClearQueries();
 }

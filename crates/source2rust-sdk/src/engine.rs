@@ -23,8 +23,10 @@
 //!
 //! # Queue lifetime
 //!
-//! Deferred tasks run once and survive map changes. Plugin unload cancels its pending tasks.
-//! Each queue runs all pending tasks in FIFO order; tasks added during dispatch wait for its next pass.
+//! [`next_frame`] and [`next_world_update`] tasks run once and survive map changes.
+//! Each phase queue runs pending tasks in FIFO order; nested tasks wait for its next pass.
+//! [`run_on_tick`] uses absolute map ticks and cancels pending work at map end.
+//! Plugin unload cancels its pending tasks in all queues.
 //!
 //! # Returning from background work
 //!
@@ -172,6 +174,47 @@ pub async fn next_frame_async<T: Send + 'static>(callback: impl FnOnce() -> T + 
 /// Runs a callback on a pre-world update and awaits its result, including during hibernation.
 pub async fn next_world_update_async<T: Send + 'static>(callback: impl FnOnce() -> T + Send + 'static) -> T {
     source2rust_runtime::tasks::on_game_thread(true, callback).await
+}
+
+/// Queues a callback for an absolute, nonnegative [`get_game_tick_count`] value.
+///
+/// Runs on the first game-frame scheduler pass at or after `tick`, never inline.
+/// Equal deadlines preserve registration order. Work added during dispatch waits
+/// for another pass, including already elapsed deadlines. Hibernation pauses it.
+/// Map end and plugin unload cancel pending callbacks and drop their captures.
+/// Registration requires the game thread; use [`run_on_tick_async`] from background tasks.
+///
+/// ```no_run
+/// use source2rust_sdk::prelude::*;
+/// let tick = engine::get_game_tick_count() + 5;
+/// engine::run_on_tick(tick, || info!("Five ticks later"));
+/// ```
+#[track_caller]
+pub fn run_on_tick(tick: i32, callback: impl FnOnce() + 'static) {
+    expect_api(host::run_on_tick(tick, callback), "engine::run_on_tick");
+}
+
+/// Schedules an absolute-tick callback and awaits its result.
+///
+/// Uses [`run_on_tick`]'s ordering and cancellation rules. Background callers first
+/// register on a pre-world update, in the map active at registration. A deadline
+/// already passed at registration runs on the next scheduler pass.
+/// Dropping this future skips the callback if it has not started yet.
+///
+/// # Panics
+/// A negative tick, registration failure, cancellation by map end/unload, or a
+/// callback panic is propagated to the awaiting task, as with [`next_frame_async`].
+///
+/// ```no_run
+/// use source2rust_sdk::prelude::*;
+/// let tick = engine::get_game_tick_count() + 5;
+/// tasks::run(async move {
+///     let executed_at = engine::run_on_tick_async(tick, engine::get_game_tick_count).await;
+///     // The async task resumes on its executor; executed_at is an owned value.
+/// });
+/// ```
+pub async fn run_on_tick_async<T: Send + 'static>(tick: i32, callback: impl FnOnce() -> T + Send + 'static) -> T {
+    source2rust_runtime::tasks::on_tick(tick, callback).await
 }
 
 /// Copies the configured server language used for default translations.

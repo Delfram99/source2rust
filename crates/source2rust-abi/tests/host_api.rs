@@ -46,8 +46,9 @@ fn version_one_layouts_match_native_tables() {
     assert_eq!(offset_of!(source2rust_abi::S2RKeyValuesApi, entity_kv_set_string), 256);
     assert_eq!(size_of::<source2rust_abi::S2RColor>(), 4);
     assert_eq!(align_of::<source2rust_abi::S2RColor>(), 1);
-    assert_eq!(size_of::<source2rust_abi::S2REngineApi>(), 272);
+    assert_eq!(size_of::<source2rust_abi::S2REngineApi>(), 280);
     assert_eq!(offset_of!(source2rust_abi::S2REngineApi, clear_plugin_resources), 264);
+    assert_eq!(offset_of!(source2rust_abi::S2REngineApi, run_on_tick), 272);
 
     assert_eq!(size_of::<S2RUserMessageApi>(), 176);
     assert_eq!(align_of::<S2RUserMessageApi>(), 8);

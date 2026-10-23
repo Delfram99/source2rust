@@ -1,6 +1,7 @@
 use std::borrow::Cow;
 use std::cell::Cell;
 use std::ffi::{CStr, CString, c_char};
+use std::sync::RwLock;
 
 use source2rust_abi::{API_VERSION, IFACE_ADMIN, S2RAdminApi, S2RHostApi};
 
@@ -75,9 +76,16 @@ thread_local! {
     static INTERFACES: Cell<Option<InterfaceTable>> = const { Cell::new(None) };
 }
 
+// Only immutable schema metadata is shared. Entity access and all other host APIs
+// retain their game-thread tables. The read guard covers each native call so
+// clear_host cannot invalidate an in-flight background lookup.
+static SCHEMA_METADATA: RwLock<Option<S2RSchemaApi>> = RwLock::new(None);
+
 /// # Safety
 ///
 /// `host` must provide valid ABI tables and callbacks until `clear_host`.
+/// Initialize and clear on the game thread. The five schema layout callbacks
+/// must support concurrent calls from background threads.
 pub unsafe fn init_host(host: &S2RHostApi) -> bool {
     if host.version != API_VERSION as i32 || INTERFACES.with(|interfaces| interfaces.get().is_some()) {
         return false;
@@ -195,11 +203,14 @@ pub unsafe fn init_host(host: &S2RHostApi) -> bool {
             admin,
         }))
     });
+    *SCHEMA_METADATA.write().unwrap_or_else(std::sync::PoisonError::into_inner) = Some(schema);
     true
 }
 
 pub fn clear_host() {
-    INTERFACES.with(|interfaces| interfaces.set(None));
+    if INTERFACES.with(|interfaces| interfaces.replace(None).is_some()) {
+        *SCHEMA_METADATA.write().unwrap_or_else(std::sync::PoisonError::into_inner) = None;
+    }
 }
 
 pub fn is_initialized() -> bool {
@@ -216,6 +227,14 @@ pub(crate) fn listener_api() -> Result<S2RListenerApi, ApiError> {
 
 pub(crate) fn schema_api() -> Result<S2RSchemaApi, ApiError> {
     INTERFACES.with(|interfaces| interfaces.get().map(|table| table.schema).ok_or(ApiError::NotInitialized))
+}
+
+pub(crate) fn with_schema_metadata<T>(call: impl FnOnce(&S2RSchemaApi) -> Result<T, ApiError>) -> Result<T, ApiError> {
+    if let Ok(api) = schema_api() {
+        return call(&api);
+    }
+    let metadata = SCHEMA_METADATA.read().unwrap_or_else(std::sync::PoisonError::into_inner);
+    call(metadata.as_ref().ok_or(ApiError::NotInitialized)?)
 }
 
 pub(crate) fn event_api() -> Result<S2REventApi, ApiError> {

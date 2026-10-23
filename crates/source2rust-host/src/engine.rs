@@ -240,18 +240,23 @@ pub fn next_world_update(callback: impl FnOnce() + 'static) -> Result<(), ApiErr
     queue_task(true, callback)
 }
 
+pub fn run_on_tick(tick: i32, callback: impl FnOnce() + 'static) -> Result<(), ApiError> {
+    let function = host::engine_api()?.run_on_tick.ok_or(ApiError::FunctionNotAvailable)?;
+    queue_closure(|call, data, release| unsafe { function(tick, call, data, release) }, callback)
+}
+
 fn queue_task(world_update: bool, callback: impl FnOnce() + 'static) -> Result<(), ApiError> {
     let api = host::engine_api()?;
     let function = if world_update { api.next_world_update } else { api.next_frame }.ok_or(ApiError::FunctionNotAvailable)?;
-    queue_closure(function, callback)
+    queue_closure(|call, data, release| unsafe { function(call, data, release) }, callback)
 }
 
 fn queue_closure<F: FnOnce() + 'static>(
-    function: unsafe extern "C" fn(source2rust_abi::S2REngineTaskFn, *mut c_void, source2rust_abi::S2REngineTaskFn) -> bool,
+    function: impl FnOnce(source2rust_abi::S2REngineTaskFn, *mut c_void, source2rust_abi::S2REngineTaskFn) -> bool,
     callback: F,
 ) -> Result<(), ApiError> {
     let data = Box::into_raw(Box::new(Some(callback))).cast();
-    if !unsafe { function(call::<F>, data, release::<F>) } {
+    if !function(call::<F>, data, release::<F>) {
         unsafe { release::<F>(data) };
         return Err(ApiError::EngineOperationFailed);
     }

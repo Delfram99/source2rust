@@ -22,6 +22,10 @@ bool CollectionCount(const S2RSchemaObject* value, uint32_t* count);
 bool CollectionEdit(const S2RSchemaObject* value, S2RSchemaCollectionAction action, uint32_t index, uint32_t count, bool changeState);
 bool StateChanged(const S2RSchemaObject* value);
 
+// Initialize before loading plugins; shut down only after their workers have stopped.
+bool InitializeMetadata();
+void ShutdownMetadata();
+// Immutable layout metadata can be queried from any thread. IsNetworked still needs the game thread.
 bool GetOffset(const char* className, const char* fieldName, int32_t* output);
 bool GetClassSize(const char* className, int32_t* output);
 bool GetFieldSize(const char* className, const char* fieldName, int32_t* output);

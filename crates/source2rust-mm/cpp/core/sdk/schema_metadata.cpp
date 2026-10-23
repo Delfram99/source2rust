@@ -1,16 +1,116 @@
 #include "schema_access.hpp"
 
 #include "schema.hpp"
+#include "../core_config.hpp"
 #include "../memory.hpp"
 #include "interfaces/interfaces.h"
 #include "schemasystem/schemasystem.h"
 
 #include <cstring>
+#include <string>
+#include <string_view>
+#include <unordered_map>
+#include <vector>
 
 namespace source2rust::schema_access
 {
 namespace
 {
+
+struct NameHash
+{
+    using is_transparent = void;
+
+    size_t operator()(std::string_view name) const noexcept
+    {
+        return std::hash<std::string_view>{}(name);
+    }
+};
+
+template <typename T>
+using NameMap = std::unordered_map<std::string, T, NameHash, std::equal_to<>>;
+
+struct FieldMetadata
+{
+    int32_t offset;
+    int32_t size;
+    bool blocked;
+};
+
+struct ClassMetadata
+{
+    struct Base
+    {
+        const ClassMetadata* info;
+        int32_t offset;
+    };
+
+    int32_t size = 0;
+    NameMap<FieldMetadata> fields;
+    std::vector<Base> bases;
+};
+
+// Built on the game thread before plugin loading, then immutable until shutdown.
+// Own all names and values: readers never dereference engine schema or entity data.
+NameMap<ClassMetadata> g_Metadata;
+
+const ClassMetadata* CopyClass(const SchemaClassInfoData_t* info)
+{
+    const auto [entry, inserted] = g_Metadata.try_emplace(info->m_pName);
+    if (!inserted)
+        return &entry->second;
+
+    auto& result = entry->second;
+    result.size = info->m_nSizeOf;
+    result.fields.reserve(info->m_nNumFields);
+    for (int i = 0; i < info->m_nNumFields; ++i)
+    {
+        const auto& field = info->m_pFields[i];
+        int size = -1;
+        uint8 alignment = 0;
+        if (!field.m_pType || !field.m_pType->GetSizeAndAlignment(size, alignment))
+            size = -1;
+        const bool blocked = g_CoreConfig.FollowCS2ServerGuidelines() && schema::IsFieldRestricted(field.m_pName);
+        result.fields.emplace(field.m_pName, FieldMetadata{field.m_nSingleInheritanceOffset, size, blocked});
+    }
+    result.bases.reserve(info->m_nNumBaseClasses);
+    for (uint8_t i = 0; i < info->m_nNumBaseClasses; ++i)
+    {
+        const auto& base = info->m_pBaseClasses[i];
+        result.bases.push_back({CopyClass(base.m_pClass), base.m_nOffset});
+    }
+    return &result;
+}
+
+const ClassMetadata* FindClassMetadata(const char* name)
+{
+    if (!name || !*name)
+        return nullptr;
+    const auto& metadata = g_Metadata;
+    const auto found = metadata.find(name);
+    return found == metadata.end() ? nullptr : &found->second;
+}
+
+bool FindFieldMetadata(const ClassMetadata* info, const char* name, FieldMetadata& output)
+{
+    if (!info || !name || !*name)
+        return false;
+    const auto found = info->fields.find(name);
+    if (found != info->fields.end())
+    {
+        output = found->second;
+        return true;
+    }
+    for (const auto& base : info->bases)
+    {
+        if (FindFieldMetadata(base.info, name, output))
+        {
+            output.offset += base.offset;
+            return true;
+        }
+    }
+    return false;
+}
 
 bool LookupClass(const char* className, const SchemaClassInfoData_t*& info)
 {
@@ -60,58 +160,73 @@ bool LookupField(const char* className, const char* fieldName, SchemaKey& key)
 
 }  // namespace
 
-bool GetOffset(const char* className, const char* fieldName, int32_t* output)
+bool InitializeMetadata()
 {
-    SchemaKey key;
-    if (!output || !LookupField(className, fieldName, key) || !key.field || !schema::CanAccessField(key))
+    g_Metadata.clear();
+    auto* scope = g_pSchemaSystem ? g_pSchemaSystem->FindTypeScopeForModule(MODULE_PREFIX "server" MODULE_EXT) : nullptr;
+    if (!scope || scope->m_ClassBindings.Count() <= 0)
         return false;
 
-    *output = key.offset;
+    std::vector<UtlTSHashHandle_t> handles(scope->m_ClassBindings.Count());
+    const int count = scope->m_ClassBindings.GetElements(0, static_cast<int>(handles.size()), handles.data());
+    g_Metadata.reserve(count);
+    for (int i = 0; i < count; ++i)
+        if (const auto* info = scope->m_ClassBindings.Element(handles[i]))
+            CopyClass(info);
+    return !g_Metadata.empty();
+}
+
+void ShutdownMetadata()
+{
+    g_Metadata.clear();
+}
+
+bool GetOffset(const char* className, const char* fieldName, int32_t* output)
+{
+    FieldMetadata field;
+    if (!output || !FindFieldMetadata(FindClassMetadata(className), fieldName, field) || field.blocked)
+        return false;
+
+    *output = field.offset;
     return true;
 }
 
 bool GetClassSize(const char* className, int32_t* output)
 {
-    const SchemaClassInfoData_t* info;
-    if (!output || !LookupClass(className, info) || !info)
+    const auto* info = FindClassMetadata(className);
+    if (!output || !info)
         return false;
 
-    *output = info->m_nSizeOf;
+    *output = info->size;
     return true;
 }
 
 bool GetFieldSize(const char* className, const char* fieldName, int32_t* output)
 {
-    SchemaKey key;
-    if (!output || !LookupField(className, fieldName, key) || !key.field || !key.field->m_pType)
+    FieldMetadata field;
+    if (!output || !FindFieldMetadata(FindClassMetadata(className), fieldName, field) || field.size < 0)
         return false;
 
-    int size = 0;
-    uint8 alignment = 0;
-    if (!key.field->m_pType->GetSizeAndAlignment(size, alignment))
-        return false;
-
-    *output = size;
+    *output = field.size;
     return true;
 }
 
 bool ClassExists(const char* className, uint8_t* output)
 {
-    const SchemaClassInfoData_t* info;
-    if (!output || !LookupClass(className, info))
+    if (!output || !className || !*className)
         return false;
 
-    *output = info != nullptr;
+    *output = FindClassMetadata(className) != nullptr;
     return true;
 }
 
 bool HasField(const char* className, const char* fieldName, uint8_t* output)
 {
-    SchemaKey key;
-    if (!output || !LookupField(className, fieldName, key))
+    if (!output || !className || !*className || !fieldName || !*fieldName)
         return false;
 
-    *output = key.field != nullptr;
+    FieldMetadata field;
+    *output = FindFieldMetadata(FindClassMetadata(className), fieldName, field);
     return true;
 }
 

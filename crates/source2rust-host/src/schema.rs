@@ -314,27 +314,27 @@ fn query_field<T: Default>(
     })
 }
 
-/// Offset in bytes from the named class, including inherited fields.
+/// Offset in bytes from the named class, including inherited fields. Available on background threads.
 pub fn schema_get_offset(class_name: &str, field_name: &str) -> Result<i32, ApiError> {
-    query_field(class_name, field_name, host::schema_api()?.schema_get_offset)
+    host::with_schema_metadata(|api| query_field(class_name, field_name, api.schema_get_offset))
 }
 
 pub fn schema_get_class_size(class_name: &str) -> Result<i32, ApiError> {
-    query_class(class_name, host::schema_api()?.schema_get_class_size)
+    host::with_schema_metadata(|api| query_class(class_name, api.schema_get_class_size))
 }
 
 /// Field storage size in bytes; pointer fields report the pointer size.
 pub fn schema_get_field_size(class_name: &str, field_name: &str) -> Result<i32, ApiError> {
-    query_field(class_name, field_name, host::schema_api()?.schema_get_field_size)
+    host::with_schema_metadata(|api| query_field(class_name, field_name, api.schema_get_field_size))
 }
 
 pub fn schema_class_exists(class_name: &str) -> Result<bool, ApiError> {
-    query_class(class_name, host::schema_api()?.schema_class_exists).map(|value| value != 0)
+    host::with_schema_metadata(|api| query_class(class_name, api.schema_class_exists)).map(|value| value != 0)
 }
 
 /// Missing classes and fields return `Ok(false)`.
 pub fn schema_has_field(class_name: &str, field_name: &str) -> Result<bool, ApiError> {
-    query_field(class_name, field_name, host::schema_api()?.schema_has_field).map(|value| value != 0)
+    host::with_schema_metadata(|api| query_field(class_name, field_name, api.schema_has_field)).map(|value| value != 0)
 }
 
 /// Missing fields or unavailable network metadata return an error.

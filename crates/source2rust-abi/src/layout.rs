@@ -454,6 +454,7 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         next_frame,
         next_world_update,
         clear_plugin_resources,
+        run_on_tick,
     }),
     abi_struct!(S2RKeyValuesApi {
         kv_create,
