@@ -6,9 +6,11 @@ namespace source2rust
 {
 
 uint64_t UserMessageCreate(const char* name);
+uint64_t UserMessageCreateById(int32_t messageId);
 bool UserMessageDestroy(uint64_t handle);
 bool UserMessageSend(uint64_t handle);
 const char* UserMessageGetName(uint64_t handle);
+const char* UserMessageGetTypeName(uint64_t handle);
 int32_t UserMessageGetId(uint64_t handle);
 bool UserMessageGetRecipients(uint64_t handle, uint64_t* output);
 bool UserMessageSetRecipients(uint64_t handle, uint64_t recipients);

@@ -23,6 +23,21 @@ unsafe extern "C" fn create(_: *const c_char) -> u64 {
     id
 }
 
+unsafe extern "C" fn create_by_id(message_id: i32) -> u64 {
+    if message_id != 124 {
+        return 0;
+    }
+    unsafe { create(c"TextMsg".as_ptr()) }
+}
+
+unsafe extern "C" fn type_name(handle: u64) -> *const c_char {
+    if MESSAGES.with_borrow(|messages| messages.contains_key(&handle)) {
+        c"CUserMessageTextMsg".as_ptr()
+    } else {
+        std::ptr::null()
+    }
+}
+
 unsafe extern "C" fn destroy(handle: u64) -> bool {
     let removed = MESSAGES.with_borrow_mut(|messages| messages.remove(&handle)).is_some();
     if removed {
@@ -89,6 +104,8 @@ static API: LazyLock<S2RUserMessageApi> = LazyLock::new(|| S2RUserMessageApi {
     umsg_write_string: Some(write),
     umsg_hook: Some(hook),
     umsg_unhook: Some(unhook),
+    umsg_create_by_id: Some(create_by_id),
+    umsg_get_type_name: Some(type_name),
     ..Default::default()
 });
 
@@ -165,6 +182,7 @@ fn edit_message(message: UserMessage<'_>) -> Action {
 
 #[user_message_handler("TextMsg")]
 fn observe_message(message: UserMessage<'_>) {
+    assert_eq!(message.type_name(), "CUserMessageTextMsg");
     OBSERVED.with_borrow_mut(|values| values.push(message.get_repeated_string("param", 0)));
 }
 
@@ -214,6 +232,32 @@ fn ownership_hooks_and_callback_failures() {
         panic!("callback failed");
     });
     assert_eq!(FREED.get(), before + 2);
+    assert!(MESSAGES.with_borrow(HashMap::is_empty));
+    let before = FREED.get();
+    let message = OwnedUserMessage::from_id(EBaseUserMessages::UM_TextMsg);
+    let type_name = message.type_name();
+    drop(message);
+    assert_eq!(type_name, "CUserMessageTextMsg");
+    assert_eq!(FREED.get(), before + 1);
+    let message = OwnedUserMessage::from_id(124);
+    assert_eq!(message.type_name(), "CUserMessageTextMsg");
+    message.send();
+    assert_eq!(FREED.get(), before + 2);
+    assert_eq!(SENT.get(), 2);
+    for id in [-1, 99999] {
+        assert!(matches!(
+            source2rust_host::user_messages::OwnedUserMessage::create_by_id(id),
+            Err(source2rust_host::ApiError::UserMessageOperationFailed)
+        ));
+    }
+    assert!(matches!(
+        source2rust_host::user_messages::OwnedUserMessage::create_by_id(u64::MAX),
+        Err(source2rust_host::ApiError::UserMessageOperationFailed)
+    ));
+    assert!(matches!(
+        source2rust_host::user_messages::OwnedUserMessage::create_by_id(EBaseUserMessages(u32::MAX)),
+        Err(source2rust_host::ApiError::UserMessageOperationFailed)
+    ));
     assert!(MESSAGES.with_borrow(HashMap::is_empty));
     let hook = register_user_message!(EBaseUserMessages::UM_TextMsg, pOsT, observe_message);
     const TEXT_MSG: i32 = 124;

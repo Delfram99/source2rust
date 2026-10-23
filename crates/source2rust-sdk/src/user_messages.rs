@@ -48,8 +48,11 @@
 //!
 //! # Sending and hooks
 //!
-//! [`OwnedUserMessage::new`] creates a native message. Set fields and recipients,
-//! then [`send`](OwnedUserMessage::send) consumes it. An unsent owner frees its
+//! [`OwnedUserMessage::new`] creates a native message by name;
+//! [`OwnedUserMessage::from_id`] accepts a numeric or game SDK message ID.
+//! [`UserMessage::type_name`] and [`OwnedUserMessage::type_name`] copy the full
+//! protobuf type name, while `name()` returns the registered network message name.
+//! Set fields and recipients, then [`send`](OwnedUserMessage::send) consumes it. An unsent owner frees its
 //! message on drop. Recipient mask bit zero is player slot zero; masks select slots,
 //! not persistent player identities, so resolve recipients when sending.
 //!
@@ -263,6 +266,11 @@ macro_rules! message_methods {
         pub fn name(&self) -> String {
             expect_api(self.native().name(), "user_message.name")
         }
+        /// Copies the full protobuf message type name from its descriptor.
+        #[track_caller]
+        pub fn type_name(&self) -> String {
+            expect_api(self.native().type_name(), "user_message.type_name")
+        }
         /// Returns the engine protocol message ID.
         #[track_caller]
         pub fn id(&self) -> i32 {
@@ -420,6 +428,18 @@ impl OwnedUserMessage {
     #[track_caller]
     pub fn new(name: &str) -> Self {
         Self(expect_api(host::OwnedUserMessage::create(name), "user_message.create"))
+    }
+
+    /// Creates a native message by its registered protocol ID.
+    ///
+    /// Accepts integer IDs and game SDK message constants. Panics for an unknown
+    /// or out-of-range ID, or on allocation failure. Requires the game thread.
+    #[track_caller]
+    pub fn from_id(message_id: impl TryInto<i32>) -> Self {
+        Self(expect_api(
+            host::OwnedUserMessage::create_by_id(message_id),
+            "user_message.create_by_id",
+        ))
     }
 
     fn native(&self) -> host::UserMessage<'_> {

@@ -11,6 +11,11 @@ uint64_t UserMessageCreate(const char* name)
     return g_UserMessages.Create(name);
 }
 
+uint64_t UserMessageCreateById(int32_t messageId)
+{
+    return g_UserMessages.CreateById(messageId);
+}
+
 bool UserMessageDestroy(uint64_t handle)
 {
     return g_UserMessages.Destroy(handle);
@@ -25,6 +30,13 @@ const char* UserMessageGetName(uint64_t handle)
 {
     auto* message = g_UserMessages.Find(handle);
     return message ? message->type->GetUnscopedName() : nullptr;
+}
+
+const char* UserMessageGetTypeName(uint64_t handle)
+{
+    auto* message = g_UserMessages.Find(handle);
+    const auto* descriptor = message ? message->Proto().GetDescriptor() : nullptr;
+    return descriptor ? descriptor->full_name().c_str() : nullptr;
 }
 
 int32_t UserMessageGetId(uint64_t handle)

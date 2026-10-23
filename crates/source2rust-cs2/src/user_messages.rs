@@ -23,6 +23,18 @@
 //! message.send();
 //! ```
 //!
+//! Numeric IDs and generated constants select the same registered message:
+//!
+//! ```no_run
+//! use source2rust_cs2::prelude::*;
+//! let message = OwnedUserMessage::from_id(EBaseUserMessages::UM_TextMsg);
+//! assert_eq!(message.type_name(), "CUserMessageTextMsg");
+//! message.set_u32("dest", 3);
+//! message.add_string("param", "Hello from a numeric message ID");
+//! message.add_all_recipients();
+//! message.send();
+//! ```
+//!
 //! # Intercept a message
 //!
 //! Hooks register on plugin load; `Post` is the default. `Pre` hooks may edit or

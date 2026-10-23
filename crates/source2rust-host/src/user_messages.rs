@@ -44,6 +44,15 @@ fn read_buffer(mut call: impl FnMut(*mut u8, u32, *mut u32) -> bool) -> Result<V
 }
 
 impl UserMessage<'_> {
+    pub fn type_name(&self) -> Result<String, ApiError> {
+        let function = user_message_api()?.umsg_get_type_name.ok_or(ApiError::FunctionNotAvailable)?;
+        let pointer = unsafe { function(self.handle) };
+        if pointer.is_null() {
+            return Err(ApiError::UserMessageOperationFailed);
+        }
+        Ok(unsafe { CStr::from_ptr(pointer) }.to_string_lossy().into_owned())
+    }
+
     pub fn name(&self) -> Result<String, ApiError> {
         let function = user_message_api()?.umsg_get_name.ok_or(ApiError::FunctionNotAvailable)?;
         let pointer = unsafe { function(self.handle) };
@@ -174,6 +183,16 @@ impl OwnedUserMessage {
     pub fn create(name: &str) -> Result<Self, ApiError> {
         let function = user_message_api()?.umsg_create.ok_or(ApiError::FunctionNotAvailable)?;
         let handle = with_c_str(name, |name| Ok(unsafe { function(name.as_ptr()) }))?;
+        Self::from_handle(handle)
+    }
+
+    pub fn create_by_id(message_id: impl TryInto<i32>) -> Result<Self, ApiError> {
+        let message_id = message_id.try_into().map_err(|_| ApiError::UserMessageOperationFailed)?;
+        let function = user_message_api()?.umsg_create_by_id.ok_or(ApiError::FunctionNotAvailable)?;
+        Self::from_handle(unsafe { function(message_id) })
+    }
+
+    fn from_handle(handle: u64) -> Result<Self, ApiError> {
         if handle == 0 {
             return Err(ApiError::UserMessageOperationFailed);
         }

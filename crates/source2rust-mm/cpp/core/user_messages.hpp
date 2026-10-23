@@ -21,6 +21,7 @@ public:
     void Initialize();
     void Shutdown();
     uint64_t Create(const char* name);
+    uint64_t CreateById(int32_t messageId);
     bool Destroy(uint64_t handle);
     bool Send(uint64_t handle);
     bool Hook(int32_t messageId, int32_t mode, S2RUserMessageCallback callback);
@@ -66,6 +67,7 @@ private:
     static constexpr PostEvent kPostEvent = &IGameEventSystem::PostEventAbstract;
 
     uint64_t NextHandle();
+    uint64_t Create(INetworkMessageInternal* type);
     int32_t Dispatch(MessageContext& message, int32_t mode);
     static KHook::Return<void> Hook_PostEvent(IGameEventSystem* system, CSplitScreenSlot slot, bool localOnly, int clientCount,
                                       const uint64* clients, INetworkMessageInternal* type, const CNetMessage* data,

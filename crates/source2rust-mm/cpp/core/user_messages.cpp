@@ -58,7 +58,18 @@ uint64_t UserMessageManager::NextHandle()
 
 uint64_t UserMessageManager::Create(const char* name)
 {
-    auto* type = FindMessage(name);
+    return Create(FindMessage(name));
+}
+
+uint64_t UserMessageManager::CreateById(int32_t messageId)
+{
+    if (messageId < 0 || !g_pNetworkMessages)
+        return 0;
+    return Create(g_pNetworkMessages->FindNetworkMessageById(messageId));
+}
+
+uint64_t UserMessageManager::Create(INetworkMessageInternal* type)
+{
     const auto owner = s2r_plugin_get_active();
     if (!type || !owner)
         return 0;
