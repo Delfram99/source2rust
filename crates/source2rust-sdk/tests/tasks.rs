@@ -1,6 +1,9 @@
+use std::cell::RefCell;
 use std::ffi::{CStr, c_char, c_void};
+use std::future::Future;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{LazyLock, Mutex, mpsc};
+use std::task::{Context, Poll, Waker};
 use std::time::Duration;
 
 use source2rust_abi::*;
@@ -10,6 +13,46 @@ static STOP: Mutex<Option<mpsc::Sender<()>>> = Mutex::new(None);
 static STOP_RECEIVED: AtomicBool = AtomicBool::new(false);
 static WORK_FINISHED: AtomicBool = AtomicBool::new(false);
 static LOAD_SUCCEEDS: AtomicBool = AtomicBool::new(true);
+
+type Queued = (S2REngineTaskFn, *mut c_void, S2REngineTaskFn);
+thread_local! {
+    static PHASE_TASKS: RefCell<[Vec<Queued>; 2]> = const { RefCell::new([Vec::new(), Vec::new()]) };
+}
+unsafe extern "C" fn frame_task(call: S2REngineTaskFn, data: *mut c_void, release: S2REngineTaskFn) -> bool {
+    PHASE_TASKS.with_borrow_mut(|queues| queues[0].push((call, data, release)));
+    true
+}
+unsafe extern "C" fn world_task(call: S2REngineTaskFn, data: *mut c_void, release: S2REngineTaskFn) -> bool {
+    PHASE_TASKS.with_borrow_mut(|queues| queues[1].push((call, data, release)));
+    true
+}
+
+fn check_game_thread_scheduling() {
+    for world in [false, true] {
+        let called = std::sync::Arc::new(AtomicBool::new(false));
+        let seen = called.clone();
+        let mut future = Box::pin(source2rust_runtime::tasks::on_game_thread(world, move || {
+            seen.store(true, Ordering::SeqCst);
+            42
+        }));
+        let mut cx = Context::from_waker(Waker::noop());
+        assert_eq!(future.as_mut().poll(&mut cx), Poll::Pending);
+        source2rust_runtime::tasks::dispatch(world);
+        assert!(
+            !called.load(Ordering::SeqCst),
+            "A later runtime listener must not run next-phase work in this frame"
+        );
+        let queued = PHASE_TASKS.with_borrow_mut(|queues| std::mem::take(&mut queues[usize::from(world)]));
+        assert_eq!(queued.len(), 1);
+        for (call, data, release) in queued {
+            unsafe {
+                call(data);
+                release(data);
+            }
+        }
+        assert_eq!(future.as_mut().poll(&mut cx), Poll::Ready(42));
+    }
+}
 
 plugin! {
     name: "Async lifecycle test",
@@ -54,6 +97,14 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         });
         return std::ptr::from_ref(&*API).cast();
     }
+    if name == b"S2REngineApi" {
+        static API: LazyLock<S2REngineApi> = LazyLock::new(|| S2REngineApi {
+            next_frame: Some(frame_task),
+            next_world_update: Some(world_task),
+            ..Default::default()
+        });
+        return std::ptr::from_ref(&*API).cast();
+    }
     macro_rules! interfaces {
         ($($api:ident),* $(,)?) => {$(
             if name == stringify!($api).as_bytes() {
@@ -73,7 +124,6 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         S2REntityApi,
         S2RTransmitApi,
         S2RUserMessageApi,
-        S2REngineApi,
         S2RKeyValuesApi,
         S2RCustomHudApi,
         S2RTraceApi,
@@ -97,6 +147,9 @@ fn unload_can_signal_blocking_work_and_joins_it_even_after_failed_load_or_panic(
         WORK_FINISHED.store(false, Ordering::SeqCst);
         LOAD_SUCCEEDS.store(success, Ordering::SeqCst);
         assert_eq!(unsafe { api.on_load.unwrap()(&host) }, success);
+        if success {
+            check_game_thread_scheduling();
+        }
         unsafe { api.on_unload.unwrap()() };
         assert!(STOP_RECEIVED.load(Ordering::SeqCst));
         assert!(WORK_FINISHED.load(Ordering::SeqCst));

@@ -76,6 +76,54 @@ uint64_t FindConVar(const char* name)
     return g_ConVars.Find(name);
 }
 
+const char* GetConVarName(uint64_t handle)
+{
+    const auto* ref = g_ConVars.Get(handle);
+    return ref ? ref->GetName() : nullptr;
+}
+
+bool GetConVarType(uint64_t handle, int32_t* value)
+{
+    const auto* ref = g_ConVars.Get(handle);
+    if (!ref || !value)
+        return false;
+    *value = static_cast<int32_t>(ref->GetType());
+    return true;
+}
+
+uint64_t CreateConVarVector(const char* name, const char* description, const float* value, uint64_t flags)
+{
+    if (!value || !std::isfinite(value[0]) || !std::isfinite(value[1]) || !std::isfinite(value[2]))
+        return 0;
+    return g_ConVars.Create(name, description, EConVarType_Vector3, CVValue_t(Vector(value[0], value[1], value[2])), flags);
+}
+
+bool GetConVarVector(uint64_t handle, float* value)
+{
+    const auto* ref = g_ConVars.Get(handle);
+    if (!ref || !value || ref->GetType() != EConVarType_Vector3)
+        return false;
+    const auto vector = ref->GetAs<Vector>();
+    value[0] = vector.x;
+    value[1] = vector.y;
+    value[2] = vector.z;
+    return true;
+}
+
+bool SetConVarVector(uint64_t handle, const float* value)
+{
+    auto* ref = g_ConVars.Get(handle);
+    if (!ref || !value || ref->GetType() != EConVarType_Vector3 || !std::isfinite(value[0]) || !std::isfinite(value[1]) ||
+        !std::isfinite(value[2]))
+        return false;
+    const Vector vector(value[0], value[1], value[2]);
+    if (ref->IsFlagSet(FCVAR_PERFORMING_CALLBACKS))
+        g_ConVars.QueueSet(handle, vector);
+    else
+        ref->SetAs<Vector>(vector);
+    return true;
+}
+
 bool GetConVarBool(uint64_t handle, bool* value)
 {
     return Read(handle, value);

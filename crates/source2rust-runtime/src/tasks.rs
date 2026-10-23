@@ -131,14 +131,25 @@ where
     T: Send + 'static,
 {
     let (sender, receiver) = oneshot::channel();
-    enqueue(
-        world_update,
-        Box::new(move || {
-            if !sender.is_closed() {
-                let _ = sender.send(catch_unwind(AssertUnwindSafe(callback)));
-            }
-        }),
-    );
+    let callback = move || {
+        if !sender.is_closed() {
+            let _ = sender.send(catch_unwind(AssertUnwindSafe(callback)));
+        }
+    };
+    let on_game_thread = state().game_thread == Some(thread::current().id());
+    if on_game_thread {
+        // Use the same phase queue as the synchronous SDK helpers. The runtime's
+        // listener can still run later in this frame, so enqueueing there would
+        // make next_frame_async execute before the next frame actually starts.
+        let result = if world_update {
+            source2rust_host::engine::next_world_update(callback)
+        } else {
+            source2rust_host::engine::next_frame(callback)
+        };
+        source2rust_host::expect_api(result, "tasks::on_game_thread");
+    } else {
+        enqueue(world_update, Box::new(callback));
+    }
     match receiver.await.expect("Game callback was cancelled during plugin unload") {
         Ok(value) => value,
         Err(payload) => resume_unwind(payload),

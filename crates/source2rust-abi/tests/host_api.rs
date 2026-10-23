@@ -115,8 +115,9 @@ fn version_one_layouts_match_native_tables() {
 
     assert_eq!(size_of::<S2REventContext>(), 1);
 
-    assert_eq!(size_of::<S2RCommandApi>(), 48);
+    assert_eq!(size_of::<S2RCommandApi>(), 56);
     assert_eq!(offset_of!(S2RCommandApi, clear_plugin_commands), 40);
+    assert_eq!(offset_of!(S2RCommandApi, remove_command), 48);
 
     assert_eq!(size_of::<S2RCommandArgs>(), 32);
     assert_eq!(offset_of!(S2RCommandArgs, values), 8);
@@ -130,9 +131,14 @@ fn version_one_layouts_match_native_tables() {
     assert_eq!(offset_of!(S2RTimerApi, reschedule_timer), 16);
     assert_eq!(offset_of!(S2RTimerApi, clear_plugin), 24);
 
-    assert_eq!(size_of::<S2RConVarApi>(), 184);
+    assert_eq!(size_of::<S2RConVarApi>(), 224);
     assert_eq!(offset_of!(S2RConVarApi, query_client_convar_value), 128);
     assert_eq!(offset_of!(S2RConVarApi, clear_plugin), 176);
+    assert_eq!(offset_of!(S2RConVarApi, get_convar_name), 184);
+    assert_eq!(offset_of!(S2RConVarApi, get_convar_type), 192);
+    assert_eq!(offset_of!(S2RConVarApi, create_convar_vector), 200);
+    assert_eq!(offset_of!(S2RConVarApi, get_convar_vector), 208);
+    assert_eq!(offset_of!(S2RConVarApi, set_convar_vector), 216);
 
     assert_eq!(size_of::<S2REntityApi>(), 384);
     assert_eq!(offset_of!(S2REntityApi, set_model), 0);

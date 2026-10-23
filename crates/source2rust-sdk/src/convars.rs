@@ -19,6 +19,24 @@
 //! }
 //! ```
 //!
+//! # Metadata and vectors
+//!
+//! [`ConVar::name`] copies the engine's canonical name; [`ConVar::value_type`]
+//! returns its native type. Cache a found handle instead of looking it up each frame.
+//! Vector access copies three floats, with no string conversion or heap allocation.
+//! It requires [`ConVarType::Vector3`]; other types are rejected. Setters reject
+//! NaN/infinity and use engine callbacks, including deferred writes from a callback.
+//!
+//! ```no_run
+//! use source2rust_sdk::prelude::*;
+//! let offset = ConVar::create_vector("s2r_offset", Vector::new(0.0, 0.0, 64.0), "Spawn offset", ConVarFlags::empty());
+//! assert_eq!(offset.name(), "s2r_offset");
+//! assert_eq!(offset.value_type(), ConVarType::Vector3);
+//! let mut value = offset.get_vector(); // A local copy, not a reference into engine memory.
+//! value.z += 16.0;
+//! offset.set_vector(value);
+//! ```
+//!
 //! # Lifetime and client queries
 //!
 //! ConVars are shared by name. Creating an existing name reuses the ConVar only if
@@ -38,10 +56,74 @@ use std::ffi::c_void;
 use std::marker::PhantomData;
 use std::rc::Rc;
 
-use crate::{expect_api, players::Player};
+use crate::{expect_api, math::Vector, players::Player};
 use source2rust_host::convars as host;
 
 pub use host::ConVarHook;
+
+/// The native s2sdk ConVar storage type. Scalar getters may perform engine conversions;
+/// vector access requires an exact Vector3 match.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum ConVarType {
+    /// Boolean.
+    Bool,
+    /// Signed 16-bit integer.
+    Int16,
+    /// Unsigned 16-bit integer.
+    UInt16,
+    /// Signed 32-bit integer.
+    Int32,
+    /// Unsigned 32-bit integer.
+    UInt32,
+    /// Signed 64-bit integer.
+    Int64,
+    /// Unsigned 64-bit integer.
+    UInt64,
+    /// 32-bit float.
+    Float32,
+    /// 64-bit float.
+    Float64,
+    /// Engine string.
+    String,
+    /// Packed engine color.
+    Color,
+    /// Two-component vector.
+    Vector2,
+    /// Three-component vector; accessible with get_vector/set_vector.
+    Vector3,
+    /// Four-component vector.
+    Vector4,
+    /// Euler angles in degrees.
+    QAngle,
+    /// Engine world-space vector storage.
+    VectorWS,
+    /// An unrecognized native discriminant, preserved without an invalid enum cast.
+    Unknown(i32),
+}
+
+impl From<i32> for ConVarType {
+    fn from(value: i32) -> Self {
+        match value {
+            0 => Self::Bool,
+            1 => Self::Int16,
+            2 => Self::UInt16,
+            3 => Self::Int32,
+            4 => Self::UInt32,
+            5 => Self::Int64,
+            6 => Self::UInt64,
+            7 => Self::Float32,
+            8 => Self::Float64,
+            9 => Self::String,
+            10 => Self::Color,
+            11 => Self::Vector2,
+            12 => Self::Vector3,
+            13 => Self::Vector4,
+            14 => Self::QAngle,
+            15 => Self::VectorWS,
+            value => Self::Unknown(value),
+        }
+    }
+}
 
 bitflags::bitflags! {
     /// Engine ConVar flags controlling visibility, replication and policy.
@@ -144,10 +226,46 @@ impl ConVar {
         ))
     }
 
+    /// Creates a three-component Vector ConVar. All components must be finite.
+    #[track_caller]
+    pub fn create_vector(name: &str, value: Vector, description: &str, flags: ConVarFlags) -> Self {
+        Self::from_handle(expect_api(
+            host::create_vector(name, description, [value.x, value.y, value.z], flags.bits()),
+            "convar.create_vector",
+        ))
+    }
+
     /// Finds an existing ConVar without creating one.
     #[track_caller]
     pub fn find(name: &str) -> Option<Self> {
         expect_api(host::find(name), "convar.find").map(Self::from_handle)
+    }
+
+    /// Returns an owned copy of the engine's canonical name.
+    #[track_caller]
+    pub fn name(self) -> String {
+        expect_api(host::get_name(self.handle), "convar.name")
+    }
+
+    /// Returns the native storage type without converting the value.
+    #[track_caller]
+    pub fn value_type(self) -> ConVarType {
+        expect_api(host::get_type(self.handle), "convar.value_type").into()
+    }
+
+    /// Copies a Vector3 value. Modifying the returned Vector does not write it back.
+    /// Panics if this ConVar is not a Vector3; use set_vector to update it.
+    #[track_caller]
+    pub fn get_vector(self) -> Vector {
+        let [x, y, z] = expect_api(host::get_vector(self.handle), "convar.get_vector");
+        Vector { x, y, z }
+    }
+
+    /// Sets a Vector3 through the engine, preserving bounds and change callbacks.
+    /// Panics on a type mismatch or non-finite component. Callback writes may be deferred.
+    #[track_caller]
+    pub fn set_vector(self, value: Vector) {
+        expect_api(host::set_vector(self.handle, [value.x, value.y, value.z]), "convar.set_vector");
     }
 
     /// Reads the ConVar as a boolean.

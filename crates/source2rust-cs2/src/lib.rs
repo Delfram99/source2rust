@@ -74,7 +74,7 @@ pub mod prelude {
 
     pub use crate::tasks;
 
-    pub use crate::convars::{self, ConVar, ConVarFlags, ConVarHook, QueryCvarStatus};
+    pub use crate::convars::{self, ConVar, ConVarFlags, ConVarHook, ConVarType, QueryCvarStatus};
 
     pub use crate::entities;
     pub use crate::entity_outputs::{CEntityIOOutput, CVariant, EntityOutputHook};

@@ -99,11 +99,23 @@ uint64_t ConVarManager::Create(const char* name, const char* description, EConVa
     };
     switch (type)
     {
-        case EConVarType_Bool: ref = create.operator()<bool>(); break;
-        case EConVarType_Int32: ref = create.operator()<int32>(); break;
-        case EConVarType_Float32: ref = create.operator()<float32>(); break;
-        case EConVarType_String: ref = create.operator()<CUtlString>(); break;
-        default: return 0;
+        case EConVarType_Bool:
+            ref = create.operator()<bool>();
+            break;
+        case EConVarType_Int32:
+            ref = create.operator()<int32>();
+            break;
+        case EConVarType_Float32:
+            ref = create.operator()<float32>();
+            break;
+        case EConVarType_String:
+            ref = create.operator()<CUtlString>();
+            break;
+        case EConVarType_Vector3:
+            ref = create.operator()<Vector>();
+            break;
+        default:
+            return 0;
     }
     m_Created.push_back(std::move(ref));
     return Find(name);

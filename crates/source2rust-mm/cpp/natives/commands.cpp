@@ -11,6 +11,11 @@ bool RegisterCommand(const char* name, const char* description, S2RCommandCallba
     return g_Commands.Register(name, description, callback, flags, group);
 }
 
+bool RemoveCommand(const char* name)
+{
+    return g_Commands.Remove(name);
+}
+
 bool CheckCommandAccess(int32_t slot, const char* name, uint32_t flags, bool overrideOnly)
 {
     return g_Commands.CheckAccess(slot, name, flags, overrideOnly);

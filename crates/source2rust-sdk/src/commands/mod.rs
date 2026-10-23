@@ -16,6 +16,8 @@
 //! zero is the first argument **after** the command name. With the default chat
 //! triggers, `!echo hello` and `/echo hello` resolve to `s2r_echo`; `/` hides the
 //! original chat command. Trigger configuration belongs to the server.
+//! Server console `say "!echo hello"` uses the same triggers. The callback has
+//! chat calling context and server slot `-1`; replies still go to the server console.
 //!
 //! # Context and replies
 //!
@@ -37,6 +39,18 @@
 //! Prefer the safe `#[command_listener]` and `hook_command_listener!` macros to
 //! the low-level callback functions below. Pre listeners can block dispatch;
 //! Post listeners observe it. Plugin unload removes registrations automatically.
+//!
+//! # Remove a command
+//!
+//! [`remove_command`] removes one registration owned by the calling plugin,
+//! including its chat triggers. Listeners are independent and stay registered.
+//! The name can be registered again. Removal is allowed inside the handler.
+//!
+//! ```no_run
+//! use source2rust_sdk::prelude::*;
+//! assert!(commands::remove_command("s2r_echo"));
+//! assert!(!commands::remove_command("s2r_echo")); // Already removed.
+//! ```
 
 use crate::console;
 pub use crate::events::{Action, HookMode, IntoAction};
@@ -215,6 +229,15 @@ pub fn reply_to_command<'a>(info: &TypedCommandInfo<'_, impl Player>, message: i
 #[track_caller]
 pub fn register_command(name: &str, description: &str, callback: CommandCallback) {
     expect_api(host::register_command(name, description, callback), "register_command")
+}
+
+/// Removes the calling plugin's command by its registered name (case-insensitive).
+///
+/// Returns false if absent or owned by another plugin/the engine. Pass `s2r_echo`,
+/// not its `!echo` chat alias. Independent command listeners are not removed.
+#[track_caller]
+pub fn remove_command(name: &str) -> bool {
+    expect_api(host::remove_command(name), "remove_command")
 }
 
 /// Registers a low-level Pre command listener and returns its removal handle.

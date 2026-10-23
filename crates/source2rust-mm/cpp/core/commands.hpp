@@ -20,6 +20,7 @@ public:
     void Initialize();
     void Shutdown();
     bool Register(const char* name, const char* description, S2RCommandCallback callback, uint32_t flags, const char* group);
+    bool Remove(const char* name);
     bool CheckAccess(int32_t slot, const char* name, uint32_t flags, bool overrideOnly) const;
     bool AddListener(const char* name, int32_t mode, S2RCommandListenerCallback callback);
     bool RemoveListener(const char* name, int32_t mode, S2RCommandListenerCallback callback);
@@ -55,7 +56,7 @@ private:
     };
 
     int32_t Dispatch(const CCommandContext& context, const CCommand& args, int32_t mode, int32_t callingContext);
-    std::unique_ptr<CCommand> ParseChatCommand(const CCommandContext& context, const CCommand& args, bool& silent);
+    std::unique_ptr<CCommand> ParseChatCommand(const CCommand& args, bool& silent);
     KHook::Return<void> Pre(const CCommandContext& context, const CCommand& args);
     KHook::Return<void> Post(const CCommandContext& context, const CCommand& args);
     KHook::Return<void> Hook_DispatchConCommand(ICvar*, ConCommandRef, const CCommandContext&, const CCommand&);

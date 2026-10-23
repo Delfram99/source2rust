@@ -220,6 +220,7 @@ static COMMAND: S2RCommandApi = S2RCommandApi {
     client_command: None,
     fake_client_command: None,
     clear_plugin_commands: None,
+    remove_command: None,
 };
 
 static CONSOLE: S2RConsoleApi = S2RConsoleApi {

@@ -348,6 +348,8 @@ pub struct S2RCommandApi {
     pub client_command: Option<unsafe extern "C" fn(slot: i32, command: *const c_char)>,
     pub fake_client_command: Option<unsafe extern "C" fn(slot: i32, command: *const c_char)>,
     pub clear_plugin_commands: Option<unsafe extern "C" fn(plugin_id: usize)>,
+    /// Removes only a command owned by the active plugin. False means absent or not owned.
+    pub remove_command: Option<unsafe extern "C" fn(name: *const c_char) -> bool>,
 }
 
 /// Portion of the admin cache rebuilt by provider plugins.
@@ -508,6 +510,15 @@ pub struct S2RConVarApi {
     pub send_multiple_convar_values:
         Option<unsafe extern "C" fn(slot: i32, names: *const *const c_char, values: *const *const c_char, count: u32) -> bool>,
     pub clear_plugin: Option<unsafe extern "C" fn(plugin_id: usize)>,
+    /// Borrowed engine name; copy before returning control to the host.
+    pub get_convar_name: Option<unsafe extern "C" fn(handle: u64) -> *const c_char>,
+    /// Writes the s2sdk EConVarType discriminant as an i32.
+    pub get_convar_type: Option<unsafe extern "C" fn(handle: u64, value: *mut i32) -> bool>,
+    /// Vector pointers address three contiguous f32 components (x, y, z).
+    pub create_convar_vector:
+        Option<unsafe extern "C" fn(name: *const c_char, description: *const c_char, value: *const f32, flags: u64) -> u64>,
+    pub get_convar_vector: Option<unsafe extern "C" fn(handle: u64, value: *mut f32) -> bool>,
+    pub set_convar_vector: Option<unsafe extern "C" fn(handle: u64, value: *const f32) -> bool>,
 }
 
 #[repr(C)]

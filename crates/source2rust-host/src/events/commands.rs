@@ -177,6 +177,11 @@ pub fn register_admin_command(name: &str, description: &str, callback: CommandCa
     })
 }
 
+pub fn remove_command(name: &str) -> Result<bool, ApiError> {
+    let function = command_api()?.remove_command.ok_or(ApiError::FunctionNotAvailable)?;
+    with_c_str(name, |name| Ok(unsafe { function(name.as_ptr()) }))
+}
+
 /// Explicit removal handle for a command listener. Dropping it does not unregister.
 pub struct CommandHook {
     name: String,

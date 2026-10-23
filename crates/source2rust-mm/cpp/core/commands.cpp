@@ -121,6 +121,22 @@ bool CommandManager::Register(const char* name, const char* description, S2RComm
     return true;
 }
 
+bool CommandManager::Remove(const char* name)
+{
+    const auto owner = s2r_plugin_get_active();
+    if (!owner || !name || !*name)
+        return false;
+
+    const auto found = m_Commands.find(CommandName(name));
+    if (found == m_Commands.end() || found->second.owner != owner)
+        return false;
+
+    // ConCommand destruction unregisters its engine callback, as on plugin unload.
+    // Execute copies the callback and owner before calling into the plugin.
+    m_Commands.erase(found);
+    return true;
+}
+
 bool CommandManager::CheckAccess(int32_t slot, const char* name, uint32_t flags, bool overrideOnly) const
 {
     if (!overrideOnly)
@@ -231,9 +247,9 @@ int32_t CommandManager::Dispatch(const CCommandContext& context, const CCommand&
     return result;
 }
 
-std::unique_ptr<CCommand> CommandManager::ParseChatCommand(const CCommandContext& context, const CCommand& args, bool& silent)
+std::unique_ptr<CCommand> CommandManager::ParseChatCommand(const CCommand& args, bool& silent)
 {
-    if (context.GetPlayerSlot().Get() < 0 || (V_stricmp(args.Arg(0), "say") && V_stricmp(args.Arg(0), "say_team")))
+    if (V_stricmp(args.Arg(0), "say") && V_stricmp(args.Arg(0), "say_team"))
         return nullptr;
 
     std::string_view message = args.ArgS();
@@ -276,7 +292,7 @@ KHook::Return<void> CommandManager::Pre(const CCommandContext& context, const CC
         return {KHook::Action::Supersede};
 
     bool silent = false;
-    m_Frames[frameIndex].chatCommand = ParseChatCommand(context, args, silent);
+    m_Frames[frameIndex].chatCommand = ParseChatCommand(args, silent);
     if (silent)
         return {KHook::Action::Supersede};
     return {KHook::Action::Ignore};

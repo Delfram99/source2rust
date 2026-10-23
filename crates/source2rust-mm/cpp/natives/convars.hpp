@@ -9,6 +9,11 @@ uint64_t CreateConVarI32(const char* name, const char* description, int32_t valu
 uint64_t CreateConVarF32(const char* name, const char* description, float value, uint64_t flags, const float* min, const float* max);
 uint64_t CreateConVarString(const char* name, const char* description, const char* value, uint64_t flags);
 uint64_t FindConVar(const char* name);
+const char* GetConVarName(uint64_t handle);
+bool GetConVarType(uint64_t handle, int32_t* value);
+uint64_t CreateConVarVector(const char* name, const char* description, const float* value, uint64_t flags);
+bool GetConVarVector(uint64_t handle, float* value);
+bool SetConVarVector(uint64_t handle, const float* value);
 bool GetConVarBool(uint64_t handle, bool* value);
 bool GetConVarI32(uint64_t handle, int32_t* value);
 bool GetConVarF32(uint64_t handle, float* value);

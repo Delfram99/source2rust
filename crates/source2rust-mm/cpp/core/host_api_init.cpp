@@ -267,6 +267,7 @@ void Source2RustPlugin::InitializeHostApi()
     m_CommandApi.client_command = &ClientCommand;
     m_CommandApi.fake_client_command = &FakeClientCommand;
     m_CommandApi.clear_plugin_commands = &ClearPluginCommands;
+    m_CommandApi.remove_command = &RemoveCommand;
 
     m_ConsoleApi.print_to_server = &PrintToServer;
     m_ConsoleApi.print_to_client = &PrintToClient;
@@ -303,6 +304,11 @@ void Source2RustPlugin::InitializeHostApi()
     m_ConVarApi.convar_get_value_ptr = &ConVarGetValuePtr;
     m_ConVarApi.send_multiple_convar_values = &SendMultipleConVarValues;
     m_ConVarApi.clear_plugin = &ClearPluginConVars;
+    m_ConVarApi.get_convar_name = &GetConVarName;
+    m_ConVarApi.get_convar_type = &GetConVarType;
+    m_ConVarApi.create_convar_vector = &CreateConVarVector;
+    m_ConVarApi.get_convar_vector = &GetConVarVector;
+    m_ConVarApi.set_convar_vector = &SetConVarVector;
 
     m_EntityApi.set_model = &SetEntityModel;
     m_EntityApi.set_gravity = &SetEntityGravity;

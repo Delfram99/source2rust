@@ -77,6 +77,43 @@ pub fn find(name: &str) -> Result<Option<u64>, ApiError> {
     })
 }
 
+pub fn get_name(handle: u64) -> Result<String, ApiError> {
+    let function = convar_api()?.get_convar_name.ok_or(ApiError::FunctionNotAvailable)?;
+    let pointer = unsafe { function(handle) };
+    if pointer.is_null() {
+        return Err(ApiError::ConVarOperationFailed);
+    }
+    Ok(unsafe { string_from_c_ptr(pointer) }.into_owned())
+}
+
+pub fn get_type(handle: u64) -> Result<i32, ApiError> {
+    let function = convar_api()?.get_convar_type.ok_or(ApiError::FunctionNotAvailable)?;
+    let mut value = -1;
+    success(unsafe { function(handle, &mut value) })?;
+    Ok(value)
+}
+
+pub fn create_vector(name: &str, description: &str, value: [f32; 3], flags: u64) -> Result<u64, ApiError> {
+    let function = convar_api()?.create_convar_vector.ok_or(ApiError::FunctionNotAvailable)?;
+    with_c_str(name, |name| {
+        with_c_str(description, |description| {
+            created(unsafe { function(name.as_ptr(), description.as_ptr(), value.as_ptr(), flags) })
+        })
+    })
+}
+
+pub fn get_vector(handle: u64) -> Result<[f32; 3], ApiError> {
+    let function = convar_api()?.get_convar_vector.ok_or(ApiError::FunctionNotAvailable)?;
+    let mut value = [0.0; 3];
+    success(unsafe { function(handle, value.as_mut_ptr()) })?;
+    Ok(value)
+}
+
+pub fn set_vector(handle: u64, value: [f32; 3]) -> Result<(), ApiError> {
+    let function = convar_api()?.set_convar_vector.ok_or(ApiError::FunctionNotAvailable)?;
+    success(unsafe { function(handle, value.as_ptr()) })
+}
+
 macro_rules! accessors {
     ($get:ident, $get_field:ident, $set:ident, $set_field:ident, $type:ty) => {
         pub fn $get(handle: u64) -> Result<$type, ApiError> {

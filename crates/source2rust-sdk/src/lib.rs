@@ -49,7 +49,7 @@ pub mod prelude {
     pub use crate::commands::{CommandArgs, CommandCallingContext, CommandInfo, CommandUsage};
     pub use crate::configs::Config;
     pub use crate::console::{self, HudDestination};
-    pub use crate::convars::{self, ConVar, ConVarFlags, ConVarHook, QueryCvarStatus};
+    pub use crate::convars::{self, ConVar, ConVarFlags, ConVarHook, ConVarType, QueryCvarStatus};
     pub use crate::engine;
     pub use crate::entity_keyvalues::EntityKeyValues;
     pub use crate::events::*;

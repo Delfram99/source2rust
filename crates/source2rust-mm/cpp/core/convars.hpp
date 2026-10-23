@@ -13,7 +13,8 @@
 
 class CServerSideClient;
 class CCLCMsg_RespondCvarValue;
-template <typename T> class CNetMessagePB;
+template <typename T>
+class CNetMessagePB;
 
 namespace source2rust
 {
@@ -21,7 +22,7 @@ namespace source2rust
 class ConVarManager
 {
 public:
-    using Value = std::variant<bool, int32_t, float, std::string>;
+    using Value = std::variant<bool, int32_t, float, std::string, Vector>;
 
     bool Initialize(char* error, std::size_t maxlen);
     void Shutdown();
@@ -43,6 +44,7 @@ public:
 
 private:
     bool StartQuery(int32_t slot, const char* name, S2RConVarQueryCallback callback, void* data, S2RConVarDrop release, uintptr_t owner);
+
     struct Callback
     {
         uintptr_t owner;

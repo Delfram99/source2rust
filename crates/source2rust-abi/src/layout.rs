@@ -217,6 +217,7 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         client_command,
         fake_client_command,
         clear_plugin_commands,
+        remove_command,
     }),
     abi_struct!(S2RAdminApi {
         create_admin,
@@ -306,6 +307,11 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         convar_get_value_ptr,
         send_multiple_convar_values,
         clear_plugin,
+        get_convar_name,
+        get_convar_type,
+        create_convar_vector,
+        get_convar_vector,
+        set_convar_vector,
     }),
     abi_struct!(S2REntityApi {
         set_model,
