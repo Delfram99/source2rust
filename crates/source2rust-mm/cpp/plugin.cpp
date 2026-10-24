@@ -228,24 +228,24 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
     {
         auto* server = g_pNetworkServerService->GetIGameServer();
         m_LevelInitialized = server && server->IsActive();
-        const auto connected = schema::GetOffset("CBasePlayerController", hash_32_fnv1a_const("CBasePlayerController"), "m_iConnected",
-                                                 hash_32_fnv1a_const("m_iConnected"));
-        auto* entitySystem = GameEntitySystem();
-        for (int slot = 0; slot < ABSOLUTE_PLAYER_LIMIT; ++slot)
+        if (server)
         {
-            if (g_pEngineServer->GetPlayerUserId(CPlayerSlot(slot)).Get() == -1)
-                continue;
+            for (auto* client : server->m_Clients)
+            {
+                if (!client || !client->IsConnected())
+                    continue;
+                const int slot = client->GetPlayerSlot().Get();
+                if (slot < 0 || slot >= ABSOLUTE_PLAYER_LIMIT)
+                    continue;
 
-            const auto* networkId = g_pEngineServer->GetPlayerNetworkIDString(CPlayerSlot(slot));
-            m_Clients[slot] = {};
-            m_Clients[slot].connected = true;
-            const auto* controller = entitySystem ? entitySystem->GetPlayerController(CPlayerSlot(slot)) : nullptr;
-            m_Clients[slot].inGame = controller && connected.field &&
-                                     *reinterpret_cast<const uint32_t*>(reinterpret_cast<const char*>(controller) + connected.offset) == 0;
-            m_Clients[slot].fake = networkId && (!std::strcmp(networkId, "BOT") || !std::strcmp(networkId, "HLTV"));
-            m_Clients[slot].pendingAuth = networkId && std::strcmp(networkId, "BOT") && std::strcmp(networkId, "HLTV");
-            m_PendingAuthentications += m_Clients[slot].pendingAuth;
-            QueryClientLanguage(slot);
+                m_Clients[slot] = {};
+                m_Clients[slot].connected = true;
+                m_Clients[slot].inGame = client->IsActive();
+                m_Clients[slot].fake = client->IsFakePlayer() || client->IsHLTV();
+                m_Clients[slot].pendingAuth = !m_Clients[slot].fake;
+                m_PendingAuthentications += m_Clients[slot].pendingAuth;
+                QueryClientLanguage(slot);
+            }
         }
     }
 

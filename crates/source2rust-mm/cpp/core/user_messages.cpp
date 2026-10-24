@@ -2,6 +2,9 @@
 
 #include "dispatch.hpp"
 #include <engine2/ivengineserver2.h>
+#include <engine2/inetworkserverservice.h>
+#include <engine2/networkgameserverbase.h>
+#include <engine2/serversideclientbase.h>
 #include <interfaces/interfaces.h>
 #include "../natives/console.hpp"
 #include <networksystem/inetworkmessages.h>
@@ -37,8 +40,10 @@ UserMessageManager::UserMessageManager()
 void UserMessageManager::Initialize()
 {
     m_PostEvent.Add(g_pGameEventSystem);
-    for (int slot = 0; slot < ABSOLUTE_PLAYER_LIMIT; ++slot)
-        ConnectClient(slot);
+    if (auto* server = g_pNetworkServerService->GetIGameServer())
+        for (auto* client : server->m_Clients)
+            if (client && client->IsConnected())
+                ConnectClient(client->GetPlayerSlot().Get());
 }
 
 void UserMessageManager::Shutdown()

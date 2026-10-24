@@ -205,8 +205,12 @@ bool EmitSoundToClient(int32_t slot, const char* name, float volume, int32_t fla
     params.m_pSoundName = name;
     params.m_flVolume = volume;
     params.m_nPitch = static_cast<int16_t>(pitch);
-    params.m_nFlags = static_cast<uint8_t>(flags);
-    params.m_vecSoundOrigin = Vector(x, y, z);
+    params.m_unk101 = (flags & 1) != 0;
+    params.m_unk102 = (flags & 2) != 0;
+    params.m_unk103 = (flags & 4) != 0;
+    params.m_bFindSourceSoundscape = (flags & 8) != 0;
+    params.m_bUseOrigin = (flags & 16) != 0;
+    params.m_vecOrigin = Vector(x, y, z);
     params.m_flSoundTime = time;
     g_EmitSoundFilter(filter, CEntityIndex(slot + 1), params);
     return true;

@@ -253,8 +253,6 @@ void EntityNetworkStateChanged(uintptr_t pEntity, uint nOffset)
 void ChainNetworkStateChanged(uintptr_t pNetworkVarChainer, uint nLocalOffset)
 {
     auto* chainer = reinterpret_cast<CNetworkVarChainer*>(pNetworkVarChainer);
-    CEntityInstance* pEntity = chainer->GetObject();
-
-    if (pEntity)
-        pEntity->NetworkStateChanged(NetworkStateChangedData(nLocalOffset, -1, chainer->m_PathIndex));
+    NetworkStateChangedData data(nLocalOffset);
+    chainer->NetworkStateChanged(data);
 }

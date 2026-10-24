@@ -117,6 +117,7 @@ KHook::Return<void> Source2RustPlugin::Hook_ClientDisconnectPost(IServerGameClie
 
 KHook::Return<void> Source2RustPlugin::Hook_ClientActive(IServerGameClients*, CPlayerSlot slot, bool loadGame, const char*, uint64)
 {
+    m_Clients[slot.Get()].inGame = true;
     S2RDispatchListeners<void (*)(int32_t, bool)>(LISTENER_ON_CLIENT_ACTIVE, slot.Get(), loadGame);
     return {KHook::Action::Ignore};
 }

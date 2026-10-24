@@ -180,7 +180,6 @@ static bool FindNotificationLayout(const SchemaClassInfoData_t* info, Notificati
         {"CSPerRoundStats_t", 1},
         {"CSMatchStats_t", 1},
         {"WeaponPurchaseTracker_t", 1},
-        {"CNetworkTransmitComponent", 1},
         {"CNetworkVelocityVector", 1},
         {"CNetworkOriginCellCoordQuantizedVector", 1},
         {"CInButtonState", 1},
