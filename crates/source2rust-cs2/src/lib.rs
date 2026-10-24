@@ -15,6 +15,7 @@ pub mod engine;
 pub mod entities;
 pub mod entity_outputs;
 pub mod events;
+pub mod hooks;
 pub mod listeners;
 pub mod menu;
 pub mod nav_mesh;
@@ -57,6 +58,7 @@ pub mod prelude {
 
     pub use crate::math::{QAngle, Vector, Vector2D, Vector4D};
     pub use crate::native_functions::{self, NativeFunction, NativeHook};
+    pub use crate::hooks::{self, HookPoint, HookTarget, TypedHook};
     pub use crate::schema;
     pub use crate::schema::wrappers;
 

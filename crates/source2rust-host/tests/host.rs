@@ -325,6 +325,25 @@ fn host() -> S2RHostApi {
 }
 
 #[test]
+fn typed_hooks_are_optional_on_existing_hosts() {
+    use source2rust_host::{
+        native_functions::{HookMode, HookResult},
+        typed_hooks::{self, HookTarget},
+    };
+    clear_host();
+    assert!(unsafe { init_host(&host()) });
+    assert_eq!(
+        typed_hooks::hook(0, HookTarget::All, HookMode::Pre, |_| HookResult::Continue).err(),
+        Some(source2rust_host::ApiError::FunctionNotAvailable)
+    );
+    clear_host();
+    assert_eq!(
+        typed_hooks::hook(0, HookTarget::All, HookMode::Pre, |_| HookResult::Continue).err(),
+        Some(source2rust_host::ApiError::NotInitialized)
+    );
+}
+
+#[test]
 fn engine_closures_release_on_rejection_cancellation_and_panic() {
     struct Captured(std::rc::Rc<Cell<usize>>);
     impl Drop for Captured {

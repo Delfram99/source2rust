@@ -17,6 +17,7 @@
     "cpp/core/listeners.cpp",
     "cpp/core/logger.cpp",
     "cpp/core/native_functions.cpp",
+    "cpp/core/typed_hooks.cpp",
     "cpp/core/players.cpp",
     "cpp/core/sdk/protobuf.cpp",
     "cpp/core/sdk/custom_hud.cpp",

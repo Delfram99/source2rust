@@ -64,6 +64,15 @@ fn success(value: bool) -> Result<(), ApiError> {
 }
 
 impl Variant<'_> {
+    /// # Safety
+    /// The pointer is a live engine variant borrowed for the returned lifetime.
+    pub(crate) unsafe fn borrowed(pointer: *mut c_void) -> Self {
+        Self {
+            pointer,
+            _lifetime: PhantomData,
+        }
+    }
+
     pub fn field_type(&self) -> Result<i32, ApiError> {
         let function = entity_api()?.variant_get_type.ok_or(ApiError::FunctionNotAvailable)?;
         Ok(unsafe { function(self.pointer) })

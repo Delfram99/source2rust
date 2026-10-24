@@ -67,6 +67,9 @@ pub mod interfaces;
 #[allow(unsafe_code)]
 pub mod native_functions;
 
+#[allow(unsafe_code)]
+pub mod typed_hooks;
+
 pub use error::ApiError;
 #[doc(hidden)]
 pub use error::{expect_api, panic_message};

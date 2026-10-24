@@ -40,6 +40,13 @@ include = [
     "HOOK_CHANGED",
     "HOOK_HANDLED",
     "HOOK_STOP",
+    "TYPED_HOOK_ACCEPT_INPUT",
+    "TYPED_HOOK_WEAPON_CAN_USE",
+    "TYPED_HOOK_WEAPON_EQUIP",
+    "HOOK_TARGET_ALL",
+    "HOOK_TARGET_ENTITY",
+    "HOOK_TARGET_CLASS",
+    "HOOK_TARGET_CLASSNAME",
 
     "LISTENER_COUNT",
 
@@ -95,6 +102,8 @@ include = [
     "S2RNativeValue",
     "S2RNativeCall",
     "S2RNativeFunctionApi",
+    "S2RTypedHookCall",
+    "S2RTypedHookApi",
     "NATIVE_MAX_ARGUMENTS",
     "S2RNativeHookCallback",
     "S2RNativeHookDrop",

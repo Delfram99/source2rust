@@ -6,7 +6,7 @@ use crate::{
     S2RInterfaceApi, S2RInterfaceBuffer, S2RInterfaceBytes, S2RKeyValuesApi, S2RListenerApi, S2RMenuApi, S2RNativeCall,
     S2RNativeFunctionApi, S2RNativeValue, S2RNavArea, S2RNavAreaData, S2RNavMeshApi, S2RPlayerApi, S2RPluginApi, S2RPluginInfo,
     S2RResourceManifest, S2RSchemaApi, S2RSchemaField, S2RSchemaObject, S2RTimerApi, S2RTraceApi, S2RTraceOptions, S2RTraceResult,
-    S2RTranslationApi, S2RTransmitApi, S2RTransmitInfo, S2RUserCmd, S2RUserMessageApi,
+    S2RTranslationApi, S2RTransmitApi, S2RTransmitInfo, S2RTypedHookApi, S2RTypedHookCall, S2RUserCmd, S2RUserMessageApi,
 };
 
 pub struct AbiField {
@@ -602,6 +602,22 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         shape
     }),
     abi_struct!(S2RNativeValue { bits }),
+    abi_struct!(S2RTypedHookApi {
+        hook,
+        unhook,
+        clear_plugin
+    }),
+    abi_struct!(S2RTypedHookCall {
+        entity,
+        other,
+        activator,
+        caller,
+        input,
+        value,
+        post,
+        result,
+        result_changed
+    }),
     abi_struct!(S2RNativeCall {
         arguments,
         result,

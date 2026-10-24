@@ -71,6 +71,7 @@ Building a Rust plugin does not require the C++ SDK submodules.
 | Register commands, parse targets and check permissions | `commands`, `commands::targeting`, `admin` |
 | Create entities and apply engine operations | `entities`, `builders`, `entity_keyvalues` |
 | Handle entity outputs or protobuf messages | `entity_outputs`, `user_messages` |
+| Hook entity inputs and weapon operations by entity or class | [`hooks`] |
 | Work with geometry, collision and navigation | `math`, `trace`, `nav_mesh` |
 | Send text and build player interfaces | `console`, `translations`, `menu`, `custom_hud` |
 | Load settings and engine metadata | `configs`, `gamedata`, `convars`, `keyvalues` |

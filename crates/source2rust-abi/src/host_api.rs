@@ -30,6 +30,7 @@ pub const IFACE_MENU: &[u8] = b"S2RMenuApi\0";
 pub const IFACE_GAMEDATA: &[u8] = b"S2RGameDataApi\0";
 pub const IFACE_INTERFACE: &[u8] = b"S2RInterfaceApi\0";
 pub const IFACE_NATIVE_FUNCTION: &[u8] = b"S2RNativeFunctionApi\0";
+pub const IFACE_TYPED_HOOK: &[u8] = b"S2RTypedHookApi\0";
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
@@ -1090,4 +1091,41 @@ pub struct S2RNativeFunctionApi {
     pub unhook: Option<unsafe extern "C" fn(hook: u64) -> bool>,
     pub clear_plugin: Option<unsafe extern "C" fn(owner: usize)>,
     pub find_vtable: Option<unsafe extern "C" fn(module: *const c_char, name: *const c_char) -> *mut c_void>,
+}
+
+/// Strings and the variant are borrowed for this callback only. Entity handles include serials.
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct S2RTypedHookCall {
+    pub entity: i32,
+    pub other: i32,
+    pub activator: i32,
+    pub caller: i32,
+    pub input: *const c_char,
+    pub value: *const c_void,
+    pub post: bool,
+    pub result: bool,
+    pub result_changed: bool,
+}
+
+pub type S2RTypedHookCallback = unsafe extern "C" fn(*mut c_void, *mut S2RTypedHookCall) -> i32;
+pub type S2RTypedHookDrop = unsafe extern "C" fn(*mut c_void);
+
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+pub struct S2RTypedHookApi {
+    pub hook: Option<
+        unsafe extern "C" fn(
+            point: u32,
+            target: u32,
+            entity: i32,
+            class_name: *const c_char,
+            post: bool,
+            data: *mut c_void,
+            callback: S2RTypedHookCallback,
+            release: S2RTypedHookDrop,
+        ) -> u64,
+    >,
+    pub unhook: Option<unsafe extern "C" fn(u64) -> bool>,
+    pub clear_plugin: Option<unsafe extern "C" fn(usize)>,
 }

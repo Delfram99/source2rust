@@ -2,6 +2,7 @@
 
 #include "dispatch.hpp"
 #include "listeners.hpp"
+#include "typed_hooks.hpp"
 #include "entity2/entityinstance.h"
 
 namespace source2rust
@@ -27,6 +28,7 @@ void CEntityListener::OnEntitySpawned(CEntityInstance* pEntity)
 
 void CEntityListener::OnEntityDeleted(CEntityInstance* pEntity)
 {
+    typed_hooks::EntityDeleted(pEntity->GetRefEHandle().ToInt());
     if (!s2r_listener_count(LISTENER_ON_ENTITY_DELETED))
         return;
     S2RDispatchListeners<void (*)(int32_t, const char*)>(LISTENER_ON_ENTITY_DELETED, pEntity->GetRefEHandle().ToInt(),

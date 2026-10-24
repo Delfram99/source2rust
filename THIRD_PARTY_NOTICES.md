@@ -66,6 +66,13 @@ Native dynamic-hook dispatch adapts [src/core/dynamic_hook.cpp](https://github.c
 - Components: schema, virtual calls, VScript bindings, gamedata parsing, module utilities, command registration, ConVar and command unlocking, HTML HUD messages and workaround, listener SDK types, sound emission, round termination, player team switching and respawn, entity search, lifecycle and interaction operations, damage construction and application, particle effects, custom HUD layouts and click handling
 - Module lookup includes DynLibUtils code, Copyright (C) 2023 komashchenko (Phoenix).
 
+Typed entity-input and weapon hooks adapt the native prototypes and KHook forwarding from
+[src/detours.cpp](https://github.com/Source2ZE/CS2Fixes/blob/bb3be3449c122bebf2d74e85b61987de408ac339/src/detours.cpp).
+Their additional signature patterns are copied from
+[gamedata/cs2fixes.jsonc](https://github.com/Source2ZE/CS2Fixes/blob/bb3be3449c122bebf2d74e85b61987de408ac339/gamedata/cs2fixes.jsonc).
+Copyright (C) 2023-2026 Source2ZE, GPL-3.0-only. Target selection, subscription lifetime
+management and the safe Rust API are Source2Rust adaptations.
+
 ### ClientCvarValue
 
 - Source: <https://github.com/komashchenko/ClientCvarValue>

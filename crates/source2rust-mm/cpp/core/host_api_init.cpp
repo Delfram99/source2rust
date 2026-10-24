@@ -87,6 +87,7 @@ const void* Source2RustPlugin::GetInterface(const char* name, int version) noexc
         {"S2RGameDataApi",       &gPlugin.m_GameDataApi      },
         {"S2RInterfaceApi",      &gPlugin.m_InterfaceApi     },
         {"S2RNativeFunctionApi", &gPlugin.m_NativeFunctionApi},
+        {"S2RTypedHookApi", &gPlugin.m_TypedHookApi},
     };
 
     for (const auto& entry : kInterfaces)

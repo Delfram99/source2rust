@@ -22,6 +22,14 @@ pub const HOOK_CHANGED: i32 = 1;
 pub const HOOK_HANDLED: i32 = 3;
 pub const HOOK_STOP: i32 = 4;
 
+pub const TYPED_HOOK_ACCEPT_INPUT: u32 = 0;
+pub const TYPED_HOOK_WEAPON_CAN_USE: u32 = 1;
+pub const TYPED_HOOK_WEAPON_EQUIP: u32 = 2;
+pub const HOOK_TARGET_ALL: u32 = 0;
+pub const HOOK_TARGET_ENTITY: u32 = 1;
+pub const HOOK_TARGET_CLASS: u32 = 2;
+pub const HOOK_TARGET_CLASSNAME: u32 = 3;
+
 pub const LISTENER_ON_GAME_FRAME: i32 = 0;
 pub const LISTENER_ON_MAP_START: i32 = 1;
 pub const LISTENER_ON_MAP_END: i32 = 2;

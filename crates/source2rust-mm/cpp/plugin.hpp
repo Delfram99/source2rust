@@ -197,6 +197,7 @@ private:
     S2RGameDataApi m_GameDataApi{};
     S2RInterfaceApi m_InterfaceApi{};
     S2RNativeFunctionApi m_NativeFunctionApi{};
+    S2RTypedHookApi m_TypedHookApi{};
 };
 
 extern Source2RustPlugin gPlugin;

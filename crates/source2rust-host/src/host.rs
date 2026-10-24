@@ -6,10 +6,10 @@ use std::sync::RwLock;
 use source2rust_abi::{
     API_VERSION, IFACE_ADMIN, IFACE_COMMAND, IFACE_CONSOLE, IFACE_CONVAR, IFACE_CUSTOM_HUD, IFACE_ENGINE, IFACE_ENTITY, IFACE_EVENT,
     IFACE_GAMEDATA, IFACE_INTERFACE, IFACE_KEYVALUES, IFACE_LISTENER, IFACE_MENU, IFACE_NATIVE_FUNCTION, IFACE_NAV_MESH, IFACE_PLAYER,
-    IFACE_SCHEMA, IFACE_TIMER, IFACE_TRACE, IFACE_TRANSLATION, IFACE_TRANSMIT, IFACE_USER_MESSAGE, S2RAdminApi, S2RCommandApi,
-    S2RConVarApi, S2RConsoleApi, S2RCustomHudApi, S2REngineApi, S2REntityApi, S2REventApi, S2RGameDataApi, S2RHostApi, S2RInterfaceApi,
-    S2RKeyValuesApi, S2RListenerApi, S2RMenuApi, S2RNativeFunctionApi, S2RNavMeshApi, S2RPlayerApi, S2RSchemaApi, S2RTimerApi, S2RTraceApi,
-    S2RTranslationApi, S2RTransmitApi, S2RUserMessageApi,
+    IFACE_SCHEMA, IFACE_TIMER, IFACE_TRACE, IFACE_TRANSLATION, IFACE_TRANSMIT, IFACE_TYPED_HOOK, IFACE_USER_MESSAGE, S2RAdminApi,
+    S2RCommandApi, S2RConVarApi, S2RConsoleApi, S2RCustomHudApi, S2REngineApi, S2REntityApi, S2REventApi, S2RGameDataApi, S2RHostApi,
+    S2RInterfaceApi, S2RKeyValuesApi, S2RListenerApi, S2RMenuApi, S2RNativeFunctionApi, S2RNavMeshApi, S2RPlayerApi, S2RSchemaApi,
+    S2RTimerApi, S2RTraceApi, S2RTranslationApi, S2RTransmitApi, S2RTypedHookApi, S2RUserMessageApi,
 };
 
 use crate::ApiError;
@@ -39,6 +39,7 @@ struct InterfaceTable {
     gamedata: S2RGameDataApi,
     interface: S2RInterfaceApi,
     native_function: S2RNativeFunctionApi,
+    typed_hook: S2RTypedHookApi,
 }
 
 thread_local! {
@@ -151,6 +152,8 @@ pub unsafe fn init_host(host: &S2RHostApi) -> bool {
         let native_function = unsafe { pointer.cast::<S2RNativeFunctionApi>().as_ref() }
             .copied()
             .unwrap_or_default();
+        let pointer = unsafe { (host.get_interface)(IFACE_TYPED_HOOK.as_ptr().cast(), API_VERSION as i32) };
+        let typed_hook = unsafe { pointer.cast::<S2RTypedHookApi>().as_ref() }.copied().unwrap_or_default();
         interfaces.set(Some(InterfaceTable {
             host: *host,
             player,
@@ -175,6 +178,7 @@ pub unsafe fn init_host(host: &S2RHostApi) -> bool {
             gamedata,
             interface,
             native_function,
+            typed_hook,
         }))
     });
     *SCHEMA_METADATA.write().unwrap_or_else(std::sync::PoisonError::into_inner) = Some(schema);
@@ -315,4 +319,8 @@ pub(crate) fn interface_api() -> Result<S2RInterfaceApi, ApiError> {
 
 pub(crate) fn native_function_api() -> Result<S2RNativeFunctionApi, ApiError> {
     INTERFACES.with(|interfaces| interfaces.get().map(|table| table.native_function).ok_or(ApiError::NotInitialized))
+}
+
+pub(crate) fn typed_hook_api() -> Result<S2RTypedHookApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.typed_hook).ok_or(ApiError::NotInitialized))
 }

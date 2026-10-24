@@ -11,6 +11,7 @@
 #include "core/listeners.hpp"
 #include "core/logger.hpp"
 #include "core/native_functions.hpp"
+#include "core/typed_hooks.hpp"
 #include "core/players.hpp"
 #include "core/sdk/custom_hud.hpp"
 #include "core/sdk/navmesh.hpp"
@@ -221,6 +222,7 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
     }
 
     g_UserMessages.Initialize();
+    typed_hooks::Initialize(m_TypedHookApi);
 
     if (late)
     {
@@ -261,6 +263,7 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
     if (!s2r_core_start(&m_hostApi, g_SMAPI->GetBaseDir()))
     {
         s2r_core_stop();
+        typed_hooks::Shutdown();
         g_Translations.Clear();
         RemoveHooks();
         RemoveEntityListener();
@@ -288,12 +291,18 @@ void Source2RustPlugin::AllPluginsLoaded()
 
 bool Source2RustPlugin::Unload(char* error, size_t max_length)
 {
+    if (typed_hooks::Dispatching())
+    {
+        utils::SetError(error, max_length, "Source2Rust cannot unload while a typed game hook is running");
+        return false;
+    }
     if (!s2r_core_stop())
     {
         utils::SetError(error, max_length, "Source2Rust cannot unload while a plugin callback is running");
         return false;
     }
 
+    typed_hooks::Shutdown();
     schema_access::ShutdownMetadata();
     native_functions::Shutdown();
     g_Translations.Clear();
@@ -314,6 +323,7 @@ bool Source2RustPlugin::Unload(char* error, size_t max_length)
 KHook::Return<void> Source2RustPlugin::Hook_GameFrame(IServerGameDLL*, bool simulating, bool bFirstTick, bool bLastTick)
 {
     native_functions::CollectRetired();
+    typed_hooks::Collect();
     g_ConVars.Update();
     UpdateClientListeners(simulating);
     auto* globals = g_pEngineServer->GetServerGlobals();
@@ -336,6 +346,7 @@ KHook::Return<void> Source2RustPlugin::Hook_StartupServer(INetworkServerService*
                                                           const char* pszMapName)
 {
     s2r_timer_on_map_start();
+    typed_hooks::MapStart();
     s2r_admin_rebuild_cache();
     ResetHtmlHudFix();
     AddEntityListener();
@@ -357,6 +368,7 @@ void Source2RustPlugin::OnLevelShutdown()
         return;
 
     m_LevelInitialized = false;
+    typed_hooks::MapEnd();
     S2RDispatchListeners<void (*)()>(LISTENER_ON_MAP_END);
     navmesh::Invalidate();
     for (auto& client : m_Clients)
