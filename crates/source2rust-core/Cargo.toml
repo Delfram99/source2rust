@@ -17,6 +17,7 @@ doctest = false
 [dependencies]
 log.workspace = true
 libloading.workspace = true
+libffi-sys.workspace = true
 source2rust-abi.workspace = true
 source2rust-host.workspace = true
 source2rust-runtime.workspace = true

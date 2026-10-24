@@ -196,6 +196,7 @@ private:
     S2RMenuApi m_MenuApi{};
     S2RGameDataApi m_GameDataApi{};
     S2RInterfaceApi m_InterfaceApi{};
+    S2RNativeFunctionApi m_NativeFunctionApi{};
 };
 
 extern Source2RustPlugin gPlugin;

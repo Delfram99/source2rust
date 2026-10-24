@@ -1,37 +1,40 @@
 #include "plugin.hpp"
 
-#include "core/dispatch.hpp"
-#include "natives/console.hpp"
-#include "natives/engine.hpp"
-#include "engine2/igameeventsystem.h"
-#include "engine2/gamesessionconfiguration.h"
-#include "networksystem/inetworkmessages.h"
-#include "networksystem/inetworksystem.h"
-#include "core/events.hpp"
-#include "core/engine.hpp"
-#include "core/players.hpp"
-#include "core/voice.hpp"
-#include "core/entities.hpp"
 #include "core/commands.hpp"
 #include "core/convars.hpp"
 #include "core/core_config.hpp"
-#include "core/translations.hpp"
-#include "core/user_messages.hpp"
+#include "core/dispatch.hpp"
+#include "core/engine.hpp"
+#include "core/entities.hpp"
+#include "core/events.hpp"
 #include "core/gamedata.hpp"
-#include "core/sdk/vscript.hpp"
+#include "core/listeners.hpp"
+#include "core/logger.hpp"
+#include "core/native_functions.hpp"
+#include "core/players.hpp"
+#include "core/sdk/custom_hud.hpp"
+#include "core/sdk/navmesh.hpp"
+#include "core/sdk/navphysics.hpp"
 #include "core/sdk/schema.hpp"
 #include "core/sdk/schema_access.hpp"
-#include "core/sdk/custom_hud.hpp"
-#include "core/sdk/navphysics.hpp"
-#include "core/sdk/navmesh.hpp"
-#include "entity2/entityinstance.h"
-#include "core/logger.hpp"
-#include "core/listeners.hpp"
+#include "core/sdk/vscript.hpp"
+#include "core/translations.hpp"
+#include "core/user_messages.hpp"
 #include "core/utils/utils.hpp"
-#include "rust_abi_layout.inl"
+#include "core/voice.hpp"
+#include "natives/console.hpp"
+#include "natives/engine.hpp"
+
 #include "source2rust_ffi.hpp"
-#include "interfaces/interfaces.h"
+#include "rust_abi_layout.inl"
+
+#include "engine2/gamesessionconfiguration.h"
+#include "engine2/igameeventsystem.h"
+#include "entity2/entityinstance.h"
 #include "entity2/entitysystem.h"
+#include "interfaces/interfaces.h"
+#include "networksystem/inetworkmessages.h"
+#include "networksystem/inetworksystem.h"
 
 #include <cstdint>
 #include <cstring>
@@ -292,6 +295,7 @@ bool Source2RustPlugin::Unload(char* error, size_t max_length)
     }
 
     schema_access::ShutdownMetadata();
+    native_functions::Shutdown();
     g_Translations.Clear();
     g_UserMessages.Shutdown();
     engine::Shutdown();
@@ -309,6 +313,7 @@ bool Source2RustPlugin::Unload(char* error, size_t max_length)
 
 KHook::Return<void> Source2RustPlugin::Hook_GameFrame(IServerGameDLL*, bool simulating, bool bFirstTick, bool bLastTick)
 {
+    native_functions::CollectRetired();
     g_ConVars.Update();
     UpdateClientListeners(simulating);
     auto* globals = g_pEngineServer->GetServerGlobals();

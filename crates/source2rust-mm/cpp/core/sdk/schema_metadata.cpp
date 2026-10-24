@@ -77,7 +77,7 @@ const ClassMetadata* CopyClass(const SchemaClassInfoData_t* info)
     for (uint8_t i = 0; i < info->m_nNumBaseClasses; ++i)
     {
         const auto& base = info->m_pBaseClasses[i];
-        result.bases.push_back({CopyClass(base.m_pClass), base.m_nOffset});
+        result.bases.push_back({CopyClass(base.m_pClass), static_cast<int32_t>(base.m_nOffset)});
     }
     return &result;
 }

@@ -1,41 +1,13 @@
 //! ABI layout registry for matching C++ declarations.
 
-use crate::{S2RHostApi, S2RPluginApi, S2RPluginInfo};
-
-use crate::S2RAdminApi;
-use crate::S2RPlayerApi;
-
-use crate::{S2RDamageInfo, S2RDamageResult, S2RListenerApi, S2RResourceManifest, S2RTransmitInfo, S2RUserCmd};
-
-use crate::{S2RSchemaApi, S2RSchemaField, S2RSchemaObject};
-
-use crate::{S2REventApi, S2REventContext};
-
-use crate::{S2RCommandApi, S2RCommandArgs};
-
-use crate::S2RConsoleApi;
-
-use crate::S2RTimerApi;
-
-use crate::S2RConVarApi;
-
-use crate::{S2RDamageParams, S2REntityApi, S2REntityOutput};
-
-use crate::S2RTransmitApi;
-
-use crate::S2RUserMessageApi;
-
-use crate::S2REngineApi;
-
-use crate::{S2RColor, S2RKeyValuesApi};
-
-use crate::S2RCustomHudApi;
-use crate::{S2RTraceApi, S2RTraceOptions, S2RTraceResult};
-
-use crate::S2RGameDataApi;
-use crate::{S2RInterfaceApi, S2RInterfaceBuffer, S2RInterfaceBytes};
-use crate::{S2RMenuApi, S2RTranslationApi};
-use crate::{S2RNavArea, S2RNavAreaData, S2RNavMeshApi};
+use crate::{
+    S2RAdminApi, S2RColor, S2RCommandApi, S2RCommandArgs, S2RConVarApi, S2RConsoleApi, S2RCustomHudApi, S2RDamageInfo, S2RDamageParams,
+    S2RDamageResult, S2REngineApi, S2REntityApi, S2REntityOutput, S2REventApi, S2REventContext, S2RGameDataApi, S2RHostApi,
+    S2RInterfaceApi, S2RInterfaceBuffer, S2RInterfaceBytes, S2RKeyValuesApi, S2RListenerApi, S2RMenuApi, S2RNativeCall,
+    S2RNativeFunctionApi, S2RNativeValue, S2RNavArea, S2RNavAreaData, S2RNavMeshApi, S2RPlayerApi, S2RPluginApi, S2RPluginInfo,
+    S2RResourceManifest, S2RSchemaApi, S2RSchemaField, S2RSchemaObject, S2RTimerApi, S2RTraceApi, S2RTraceOptions, S2RTraceResult,
+    S2RTranslationApi, S2RTransmitApi, S2RTransmitInfo, S2RUserCmd, S2RUserMessageApi,
+};
 
 pub struct AbiField {
     pub name: &'static str,
@@ -627,5 +599,22 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         hitbox_ptr,
         body,
         shape
+    }),
+    abi_struct!(S2RNativeValue { bits }),
+    abi_struct!(S2RNativeCall {
+        arguments,
+        result,
+        post,
+        arguments_changed,
+        return_changed
+    }),
+    abi_struct!(S2RNativeFunctionApi {
+        create,
+        close,
+        invoke,
+        hook,
+        unhook,
+        clear_plugin,
+        find_vtable
     }),
 ];

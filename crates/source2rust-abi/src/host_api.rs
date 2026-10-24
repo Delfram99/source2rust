@@ -29,6 +29,7 @@ pub const IFACE_TRANSLATION: &[u8] = b"S2RTranslationApi\0";
 pub const IFACE_MENU: &[u8] = b"S2RMenuApi\0";
 pub const IFACE_GAMEDATA: &[u8] = b"S2RGameDataApi\0";
 pub const IFACE_INTERFACE: &[u8] = b"S2RInterfaceApi\0";
+pub const IFACE_NATIVE_FUNCTION: &[u8] = b"S2RNativeFunctionApi\0";
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
@@ -102,6 +103,66 @@ pub struct S2RListenerApi {
     pub register_listener: Option<unsafe extern "C" fn(listener_id: i32, callback: *const c_void) -> bool>,
     pub unregister_listener: Option<unsafe extern "C" fn(listener_id: i32, callback: *const c_void) -> bool>,
     pub register_listener_with_priority: Option<unsafe extern "C" fn(listener_id: i32, callback: *const c_void, priority: i32) -> bool>,
+}
+
+/// Value layouts accepted by schema field accessors.
+#[repr(u32)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum S2RSchemaValueType {
+    Int8,
+    UInt8,
+    Int16,
+    UInt16,
+    Int32,
+    UInt32,
+    Int64,
+    UInt64,
+    Float32,
+    Float64,
+    Bool,
+    Char,
+    Enum8,
+    Enum16,
+    Enum32,
+    Enum64,
+    Vector2D,
+    Vector,
+    Vector4D,
+    QAngle,
+    Quaternion,
+    Color,
+    Transform,
+    Matrix3x4,
+    StringToken,
+    EntityIndex,
+    WorldGroupId,
+    EntityHandle,
+    ResourceHandle,
+}
+
+#[repr(u32)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum S2RSchemaCollectionAction {
+    Resize,
+    Insert,
+    Remove,
+    Swap,
+}
+
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct S2RSchemaField {
+    pub class_name: *const c_char,
+    pub field_name: *const c_char,
+    pub index: i32,
+}
+
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct S2RSchemaObject {
+    pub entity_handle: i32,
+    pub path: *const S2RSchemaField,
+    pub path_length: u32,
 }
 
 /// Callbacks return true on success. Failed getters leave the output unchanged, except as documented below.
@@ -214,65 +275,6 @@ pub struct S2RSchemaApi {
     pub schema_has_field: Option<unsafe extern "C" fn(class_name: *const c_char, field_name: *const c_char, output: *mut u8) -> bool>,
     /// Uses the live network serializer database; game thread only.
     pub schema_is_networked: Option<unsafe extern "C" fn(class_name: *const c_char, field_name: *const c_char, output: *mut u8) -> bool>,
-}
-
-#[repr(u32)]
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum S2RSchemaValueType {
-    Int8,
-    UInt8,
-    Int16,
-    UInt16,
-    Int32,
-    UInt32,
-    Int64,
-    UInt64,
-    Float32,
-    Float64,
-    Bool,
-    Char,
-    Enum8,
-    Enum16,
-    Enum32,
-    Enum64,
-    Vector2D,
-    Vector,
-    Vector4D,
-    QAngle,
-    Quaternion,
-    Color,
-    Transform,
-    Matrix3x4,
-    StringToken,
-    EntityIndex,
-    WorldGroupId,
-    EntityHandle,
-    ResourceHandle,
-}
-
-#[repr(u32)]
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum S2RSchemaCollectionAction {
-    Resize,
-    Insert,
-    Remove,
-    Swap,
-}
-
-#[repr(C)]
-#[derive(Clone, Copy)]
-pub struct S2RSchemaField {
-    pub class_name: *const c_char,
-    pub field_name: *const c_char,
-    pub index: i32,
-}
-
-#[repr(C)]
-#[derive(Clone, Copy)]
-pub struct S2RSchemaObject {
-    pub entity_handle: i32,
-    pub path: *const S2RSchemaField,
-    pub path_length: u32,
 }
 
 #[repr(C)]
@@ -524,6 +526,29 @@ pub struct S2RConVarApi {
 }
 
 #[repr(C)]
+#[derive(Clone, Copy, Debug, Default)]
+pub struct S2RDamageParams {
+    pub damage: f32,
+    pub damage_type: u32,
+    pub damage_flags: u64,
+    pub force: [f32; 3],
+    pub position: [f32; 3],
+}
+
+#[repr(C)]
+pub struct S2REntityOutput {
+    pub output: *mut c_void,
+    pub class_name: *const c_char,
+    pub name: *const c_char,
+    pub activator: i32,
+    pub caller: i32,
+    pub value: *mut c_void,
+    pub delay: f32,
+}
+
+pub type S2REntityOutputCallback = unsafe extern "C" fn(output: *const S2REntityOutput) -> i32;
+
+#[repr(C)]
 #[derive(Clone, Copy, Default)]
 pub struct S2REntityApi {
     pub set_model: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, model: *const c_char) -> bool>,
@@ -618,29 +643,6 @@ pub struct S2REntityApi {
         Option<unsafe extern "C" fn(value: *const c_void, output: *mut u8, capacity: usize, length: *mut usize) -> bool>,
     pub variant_set_string: Option<unsafe extern "C" fn(value: *mut c_void, text: *const c_char) -> bool>,
 }
-
-#[repr(C)]
-#[derive(Clone, Copy, Debug, Default)]
-pub struct S2RDamageParams {
-    pub damage: f32,
-    pub damage_type: u32,
-    pub damage_flags: u64,
-    pub force: [f32; 3],
-    pub position: [f32; 3],
-}
-
-#[repr(C)]
-pub struct S2REntityOutput {
-    pub output: *mut c_void,
-    pub class_name: *const c_char,
-    pub name: *const c_char,
-    pub activator: i32,
-    pub caller: i32,
-    pub value: *mut c_void,
-    pub delay: f32,
-}
-
-pub type S2REntityOutputCallback = unsafe extern "C" fn(output: *const S2REntityOutput) -> i32;
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
@@ -797,9 +799,40 @@ pub struct S2REngineApi {
     pub clear_plugin_resources: Option<unsafe extern "C" fn(plugin_id: usize)>,
     /// Game-thread registration. Executes on the first scheduler pass at or after tick;
     /// map end or plugin unload releases pending callbacks without invoking them.
-    pub run_on_tick: Option<
-        unsafe extern "C" fn(tick: i32, callback: S2REngineTaskFn, user_data: *mut c_void, drop_callback: S2REngineTaskFn) -> bool,
-    >,
+    pub run_on_tick:
+        Option<unsafe extern "C" fn(tick: i32, callback: S2REngineTaskFn, user_data: *mut c_void, drop_callback: S2REngineTaskFn) -> bool>,
+}
+
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct S2RColor {
+    pub r: u8,
+    pub g: u8,
+    pub b: u8,
+    pub a: u8,
+}
+
+/// Scalars use their native widths, bool uses u8, and math values use packed component arrays.
+#[repr(u32)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum S2REntityKeyValueType {
+    Bool,
+    Int32,
+    UInt32,
+    Int64,
+    UInt64,
+    Float32,
+    Float64,
+    Pointer,
+    StringToken,
+    EntityHandle,
+    Color,
+    Vector,
+    Vector2D,
+    Vector4D,
+    Quaternion,
+    QAngle,
+    Matrix3x4,
 }
 
 /// KV1 child handles borrow their tree; only owned roots may be destroyed or attached.
@@ -876,73 +909,6 @@ pub struct S2RCustomHudApi {
 }
 
 #[repr(C)]
-#[derive(Clone, Copy, Default)]
-pub struct S2RTraceApi {
-    pub trace_shape: Option<
-        unsafe extern "C" fn(start: *const f32, angles: *const f32, options: *const S2RTraceOptions, result: *mut S2RTraceResult) -> bool,
-    >,
-    pub trace_end_shape: Option<
-        unsafe extern "C" fn(start: *const f32, end: *const f32, options: *const S2RTraceOptions, result: *mut S2RTraceResult) -> bool,
-    >,
-    pub trace_hull_shape: Option<
-        unsafe extern "C" fn(
-            start: *const f32,
-            end: *const f32,
-            mins: *const f32,
-            maxs: *const f32,
-            options: *const S2RTraceOptions,
-            result: *mut S2RTraceResult,
-        ) -> bool,
-    >,
-    pub point_contents: Option<unsafe extern "C" fn(position: *const f32, mask: u64, result: *mut u64) -> bool>,
-    pub check_area_overlapping_entity: Option<
-        unsafe extern "C" fn(area: *const S2RNavArea, entity: *const S2RSchemaObject, extrude_hull_height: bool, result: *mut u8) -> bool,
-    >,
-    pub get_entity_world_space_aabb: Option<unsafe extern "C" fn(entity: *const S2RSchemaObject, mins: *mut f32, maxs: *mut f32) -> bool>,
-}
-
-#[repr(C)]
-#[derive(Clone, Copy, Default)]
-pub struct S2RNavMeshApi {
-    pub get_all_nav_areas: Option<unsafe extern "C" fn(areas: *mut S2RNavArea, capacity: u32, count: *mut u32) -> bool>,
-    pub get_closest_nav_area:
-        Option<unsafe extern "C" fn(position: *const f32, maximum_distance: f32, area: *mut S2RNavArea, distance: *mut f32) -> bool>,
-    pub get_nav_area_data: Option<unsafe extern "C" fn(area: *const S2RNavArea, data: *mut S2RNavAreaData) -> bool>,
-}
-
-#[repr(C)]
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub struct S2RColor {
-    pub r: u8,
-    pub g: u8,
-    pub b: u8,
-    pub a: u8,
-}
-
-/// Scalars use their native widths, bool uses u8, and math values use packed component arrays.
-#[repr(u32)]
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum S2REntityKeyValueType {
-    Bool,
-    Int32,
-    UInt32,
-    Int64,
-    UInt64,
-    Float32,
-    Float64,
-    Pointer,
-    StringToken,
-    EntityHandle,
-    Color,
-    Vector,
-    Vector2D,
-    Vector4D,
-    Quaternion,
-    QAngle,
-    Matrix3x4,
-}
-
-#[repr(C)]
 #[derive(Clone, Copy)]
 pub struct S2RTraceOptions {
     pub ignore: *const S2RSchemaObject,
@@ -976,6 +942,59 @@ pub struct S2RTraceResult {
     pub shape: *const c_void,
 }
 
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+pub struct S2RTraceApi {
+    pub trace_shape: Option<
+        unsafe extern "C" fn(start: *const f32, angles: *const f32, options: *const S2RTraceOptions, result: *mut S2RTraceResult) -> bool,
+    >,
+    pub trace_end_shape: Option<
+        unsafe extern "C" fn(start: *const f32, end: *const f32, options: *const S2RTraceOptions, result: *mut S2RTraceResult) -> bool,
+    >,
+    pub trace_hull_shape: Option<
+        unsafe extern "C" fn(
+            start: *const f32,
+            end: *const f32,
+            mins: *const f32,
+            maxs: *const f32,
+            options: *const S2RTraceOptions,
+            result: *mut S2RTraceResult,
+        ) -> bool,
+    >,
+    pub point_contents: Option<unsafe extern "C" fn(position: *const f32, mask: u64, result: *mut u64) -> bool>,
+    pub check_area_overlapping_entity: Option<
+        unsafe extern "C" fn(area: *const S2RNavArea, entity: *const S2RSchemaObject, extrude_hull_height: bool, result: *mut u8) -> bool,
+    >,
+    pub get_entity_world_space_aabb: Option<unsafe extern "C" fn(entity: *const S2RSchemaObject, mins: *mut f32, maxs: *mut f32) -> bool>,
+}
+
+#[repr(C)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct S2RNavArea {
+    pub generation: u64,
+    pub index: u32,
+    pub id: u32,
+}
+
+#[repr(C)]
+#[derive(Debug, Clone, Copy, Default)]
+pub struct S2RNavAreaData {
+    pub id: u32,
+    pub center: [f32; 3],
+    pub normal: [f32; 3],
+    pub min: [f32; 3],
+    pub max: [f32; 3],
+}
+
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+pub struct S2RNavMeshApi {
+    pub get_all_nav_areas: Option<unsafe extern "C" fn(areas: *mut S2RNavArea, capacity: u32, count: *mut u32) -> bool>,
+    pub get_closest_nav_area:
+        Option<unsafe extern "C" fn(position: *const f32, maximum_distance: f32, area: *mut S2RNavArea, distance: *mut f32) -> bool>,
+    pub get_nav_area_data: Option<unsafe extern "C" fn(area: *const S2RNavArea, data: *mut S2RNavAreaData) -> bool>,
+}
+
 /// Lookups return UTF-8 text borrowed until core shutdown, or null for a missing key.
 /// A null/empty language selects the server language. No ownership crosses the ABI.
 #[repr(C)]
@@ -1007,20 +1026,66 @@ pub struct S2RGameDataApi {
     pub clear_plugin: Option<unsafe extern "C" fn(plugin: usize)>,
 }
 
-#[repr(C)]
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
-pub struct S2RNavArea {
-    pub generation: u64,
-    pub index: u32,
-    pub id: u32,
+/// Maximum number of scalar arguments in a prepared native signature.
+pub const NATIVE_MAX_ARGUMENTS: usize = 16;
+
+/// Scalar x64 C ABI types. References and C strings use Pointer; aggregates and varargs are unsupported.
+#[repr(u32)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum S2RNativeType {
+    Void,
+    Bool,
+    Int8,
+    UInt8,
+    Int16,
+    UInt16,
+    Int32,
+    UInt32,
+    Int64,
+    UInt64,
+    Float32,
+    Float64,
+    Pointer,
 }
 
+/// Invocation-local scalar storage, with native bytes in the low-address portion.
 #[repr(C)]
-#[derive(Debug, Clone, Copy, Default)]
-pub struct S2RNavAreaData {
-    pub id: u32,
-    pub center: [f32; 3],
-    pub normal: [f32; 3],
-    pub min: [f32; 3],
-    pub max: [f32; 3],
+#[derive(Clone, Copy, Default)]
+pub struct S2RNativeValue {
+    pub bits: u64,
+}
+
+/// Borrowed only during a native hook callback. Parameter writes are applied in Pre only.
+#[repr(C)]
+pub struct S2RNativeCall {
+    pub arguments: *mut S2RNativeValue,
+    pub result: S2RNativeValue,
+    pub post: bool,
+    pub arguments_changed: bool,
+    pub return_changed: bool,
+}
+
+pub type S2RNativeHookCallback = unsafe extern "C" fn(data: *mut c_void, call: *mut S2RNativeCall) -> i32;
+pub type S2RNativeHookDrop = unsafe extern "C" fn(data: *mut c_void);
+
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+pub struct S2RNativeFunctionApi {
+    pub create:
+        Option<unsafe extern "C" fn(address: *mut c_void, arguments: *const S2RNativeType, count: usize, result: S2RNativeType) -> u64>,
+    pub close: Option<unsafe extern "C" fn(function: u64)>,
+    pub invoke:
+        Option<unsafe extern "C" fn(function: u64, arguments: *const S2RNativeValue, result: *mut S2RNativeValue, bypass: bool) -> bool>,
+    pub hook: Option<
+        unsafe extern "C" fn(
+            function: u64,
+            post: bool,
+            data: *mut c_void,
+            callback: S2RNativeHookCallback,
+            release: S2RNativeHookDrop,
+        ) -> u64,
+    >,
+    pub unhook: Option<unsafe extern "C" fn(hook: u64) -> bool>,
+    pub clear_plugin: Option<unsafe extern "C" fn(owner: usize)>,
+    pub find_vtable: Option<unsafe extern "C" fn(module: *const c_char, name: *const c_char) -> *mut c_void>,
 }

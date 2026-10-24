@@ -24,7 +24,7 @@ pub mod trace;
 pub mod user_messages;
 
 pub use source2rust_sdk::{
-    self, configs, convars, entity_keyvalues, gamedata, interfaces, keyvalues, math, serde, tasks, timers, translations,
+    self, configs, convars, entity_keyvalues, gamedata, interfaces, keyvalues, math, native_functions, serde, tasks, timers, translations,
 };
 
 pub use builders::{Damage, Particle, Sound};
@@ -56,6 +56,7 @@ pub mod prelude {
     pub use crate::{listener, listeners, register_listener};
 
     pub use crate::math::{QAngle, Vector, Vector2D, Vector4D};
+    pub use crate::native_functions::{self, NativeFunction, NativeHook};
     pub use crate::schema;
     pub use crate::schema::wrappers;
 

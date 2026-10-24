@@ -30,6 +30,7 @@ AllowShortEnumsOnASingleLine: false
 
 BinPackArguments: true
 BinPackParameters: true
+AlignArrayOfStructures: Left
 AlignAfterOpenBracket: Align
 AllowAllArgumentsOnNextLine: true
 AllowAllParametersOfDeclarationOnNextLine: true

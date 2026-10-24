@@ -1,25 +1,28 @@
 #include "../plugin.hpp"
 
-#include "logger.hpp"
 #include "listeners.hpp"
+#include "logger.hpp"
+#include "sdk/navmesh.hpp"
 #include "translations.hpp"
-#include "../natives/players.hpp"
-#include "../natives/schema.hpp"
-#include "../natives/events.hpp"
+
 #include "../natives/commands.hpp"
 #include "../natives/console.hpp"
 #include "../natives/convars.hpp"
+#include "../natives/custom_hud.hpp"
+#include "../natives/engine.hpp"
 #include "../natives/entities.hpp"
+#include "../natives/entity_keyvalues.hpp"
 #include "../natives/entity_outputs.hpp"
+#include "../natives/events.hpp"
+#include "../natives/gamedata.hpp"
+#include "../natives/keyvalues.hpp"
+#include "../natives/native_functions.hpp"
+#include "../natives/players.hpp"
+#include "../natives/schema.hpp"
+#include "../natives/trace.hpp"
 #include "../natives/transmit.hpp"
 #include "../natives/user_messages.hpp"
-#include "../natives/engine.hpp"
-#include "../natives/keyvalues.hpp"
-#include "../natives/gamedata.hpp"
-#include "../natives/entity_keyvalues.hpp"
-#include "../natives/custom_hud.hpp"
-#include "../natives/trace.hpp"
-#include "sdk/navmesh.hpp"
+
 #include "source2rust_ffi.hpp"
 
 #include <cstring>
@@ -62,27 +65,28 @@ const void* Source2RustPlugin::GetInterface(const char* name, int version) noexc
         return nullptr;
 
     static const InterfaceEntry kInterfaces[] = {
-        {"S2RPlayerApi", &gPlugin.m_PlayerApi},
-        {"S2RListenerApi", &gPlugin.m_ListenerApi},
-        {"S2RSchemaApi", &gPlugin.m_schemaApi},
-        {"S2REventApi", &gPlugin.m_EventApi},
-        {"S2RCommandApi", &gPlugin.m_CommandApi},
-        {"S2RAdminApi", &gPlugin.m_AdminApi},
-        {"S2RConsoleApi", &gPlugin.m_ConsoleApi},
-        {"S2RTimerApi", &gPlugin.m_TimerApi},
-        {"S2RConVarApi", &gPlugin.m_ConVarApi},
-        {"S2REntityApi", &gPlugin.m_EntityApi},
-        {"S2RTransmitApi", &gPlugin.m_TransmitApi},
-        {"S2RUserMessageApi", &gPlugin.m_UserMessageApi},
-        {"S2REngineApi", &gPlugin.m_EngineApi},
-        {"S2RKeyValuesApi", &gPlugin.m_KeyValuesApi},
-        {"S2RCustomHudApi", &gPlugin.m_CustomHudApi},
-        {"S2RTraceApi", &gPlugin.m_TraceApi},
-        {"S2RNavMeshApi", &gPlugin.m_NavMeshApi},
-        {"S2RTranslationApi", &gPlugin.m_TranslationApi},
-        {"S2RMenuApi", &gPlugin.m_MenuApi},
-        {"S2RGameDataApi", &gPlugin.m_GameDataApi},
-        {"S2RInterfaceApi", &gPlugin.m_InterfaceApi},
+        {"S2RPlayerApi",         &gPlugin.m_PlayerApi        },
+        {"S2RListenerApi",       &gPlugin.m_ListenerApi      },
+        {"S2RSchemaApi",         &gPlugin.m_schemaApi        },
+        {"S2REventApi",          &gPlugin.m_EventApi         },
+        {"S2RCommandApi",        &gPlugin.m_CommandApi       },
+        {"S2RAdminApi",          &gPlugin.m_AdminApi         },
+        {"S2RConsoleApi",        &gPlugin.m_ConsoleApi       },
+        {"S2RTimerApi",          &gPlugin.m_TimerApi         },
+        {"S2RConVarApi",         &gPlugin.m_ConVarApi        },
+        {"S2REntityApi",         &gPlugin.m_EntityApi        },
+        {"S2RTransmitApi",       &gPlugin.m_TransmitApi      },
+        {"S2RUserMessageApi",    &gPlugin.m_UserMessageApi   },
+        {"S2REngineApi",         &gPlugin.m_EngineApi        },
+        {"S2RKeyValuesApi",      &gPlugin.m_KeyValuesApi     },
+        {"S2RCustomHudApi",      &gPlugin.m_CustomHudApi     },
+        {"S2RTraceApi",          &gPlugin.m_TraceApi         },
+        {"S2RNavMeshApi",        &gPlugin.m_NavMeshApi       },
+        {"S2RTranslationApi",    &gPlugin.m_TranslationApi   },
+        {"S2RMenuApi",           &gPlugin.m_MenuApi          },
+        {"S2RGameDataApi",       &gPlugin.m_GameDataApi      },
+        {"S2RInterfaceApi",      &gPlugin.m_InterfaceApi     },
+        {"S2RNativeFunctionApi", &gPlugin.m_NativeFunctionApi},
     };
 
     for (const auto& entry : kInterfaces)
@@ -505,6 +509,8 @@ void Source2RustPlugin::InitializeHostApi()
     m_InterfaceApi.register_interface = &s2r_interface_register;
     m_InterfaceApi.find = &s2r_interface_find;
     m_InterfaceApi.invoke = &s2r_interface_invoke;
+
+    InitializeNativeFunctionApi(m_NativeFunctionApi);
 }
 
 }  // namespace source2rust

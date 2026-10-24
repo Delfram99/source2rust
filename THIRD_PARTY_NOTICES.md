@@ -23,8 +23,10 @@ Original notices and license texts are preserved in [tools/generate-schema/NOTIC
 ### CounterStrikeSharp
 
 - Source: <https://github.com/roflmuffin/CounterStrikeSharp>
-- License: GPL-3.0 with the original SourceMod linking exception for event and command handling; GPL-3.0-only for navigation areas, player item removal and schema restrictions; GPL-3.0-or-later for the other listed components
-- Components: native event and command handling, client text messages, entity damage and output hooks, server command submission, player item removal, trace contents, masks and filtering, directional traces, navigation areas, schema restrictions and voice routing hooks
+- License: GPL-3.0 with the original SourceMod linking exception for event and command handling; GPL-3.0-only for navigation areas, player item removal, schema restrictions and native dynamic-hook dispatch; GPL-3.0-or-later for the other listed components
+- Components: native event and command handling, client text messages, entity damage and output hooks, server command submission, player item removal, trace contents, masks and filtering, directional traces, navigation areas, schema restrictions, voice routing hooks and native dynamic-hook dispatch
+
+Native dynamic-hook dispatch adapts [src/core/dynamic_hook.cpp](https://github.com/roflmuffin/CounterStrikeSharp/blob/main/src/core/dynamic_hook.cpp), copyright Michael (Roflmuffin) Wilson and contributors, using libffi for Rust ABI calls and closures. The upstream [license notice](tools/generate-schema/licenses/CounterStrikeSharp/LICENSE) and [GPLv3 text](tools/generate-schema/licenses/CounterStrikeSharp/LICENSE.GPL3) are preserved in this repository.
 
 <details>
 <summary>Original notice for client text messages, server command submission, entity damage/output hooks, trace filtering and voice routing hooks</summary>
@@ -115,6 +117,14 @@ Original notices and license texts are preserved in [tools/generate-schema/NOTIC
 - Copyright: 2025, Benoist "Kenzzer" ANDRÉ
 - Local license: `external/metamod-source/third_party/khook/LICENSE`
 
+### libffi
+
+- Source: <https://github.com/libffi/libffi>
+- Components: prepared native calls and ABI closures, bundled by `libffi-sys` in the server module
+- License: MIT
+
+The bundled license text is included under `libffi-sys` below.
+
 ### Source 2 SDK / Counter-Strike 2 SDK files
 
 - Source: <https://github.com/alliedmodders/s2sdk/tree/cs2>
@@ -179,7 +189,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ### License overview
 
-- MIT License: 58 package(s)
+- MIT License: 59 package(s)
 - GNU General Public License v3.0 only: 6 package(s)
 - ISC License: 1 package(s)
 - Mozilla Public License 2.0: 1 package(s)
@@ -1274,6 +1284,37 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+</pre>
+</details>
+
+<details>
+<summary><strong>libffi-sys 4.2.2</strong> - MIT License</summary>
+
+Used by:
+
+- [libffi-sys 4.2.2](https://github.com/libffi-rs/libffi-rs)
+
+<pre>libffi - Copyright (c) 1996-2025  Anthony Green, Red Hat, Inc and others.
+See source files for details.
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+&#x60;&#x60;Software&#x27;&#x27;), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &#x60;&#x60;AS IS&#x27;&#x27;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 </pre>
 </details>
 

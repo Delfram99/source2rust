@@ -102,7 +102,10 @@ include = [
     "s2r_interface_register",
     "s2r_interface_find",
     "s2r_interface_invoke",
-
+    "s2r_native_signature_create",
+    "s2r_native_signature_call",
+    "s2r_native_signature_closure",
+    "s2r_native_signature_destroy",
 ]
 
 [fn]

@@ -8,6 +8,7 @@ pub(crate) mod engine;
 pub(crate) mod interfaces;
 pub(crate) mod listeners;
 pub(crate) mod menus;
+pub(crate) mod native_functions;
 pub(crate) mod timers;
 
 #[unsafe(no_mangle)]

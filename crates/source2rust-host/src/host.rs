@@ -3,46 +3,14 @@ use std::cell::Cell;
 use std::ffi::{CStr, CString, c_char};
 use std::sync::RwLock;
 
-use source2rust_abi::{API_VERSION, IFACE_ADMIN, S2RAdminApi, S2RHostApi};
-
-use source2rust_abi::{IFACE_PLAYER, S2RPlayerApi};
-
-use source2rust_abi::{IFACE_LISTENER, S2RListenerApi};
-
-use source2rust_abi::{IFACE_SCHEMA, S2RSchemaApi};
-
-use source2rust_abi::{IFACE_EVENT, S2REventApi};
-
-use source2rust_abi::{IFACE_COMMAND, S2RCommandApi};
-
-use source2rust_abi::{IFACE_CONSOLE, S2RConsoleApi};
-
-use source2rust_abi::{IFACE_TIMER, S2RTimerApi};
-
-use source2rust_abi::{IFACE_CONVAR, S2RConVarApi};
-
-use source2rust_abi::{IFACE_ENTITY, S2REntityApi};
-
-use source2rust_abi::{IFACE_TRANSMIT, S2RTransmitApi};
-
-use source2rust_abi::{IFACE_USER_MESSAGE, S2RUserMessageApi};
-
-use source2rust_abi::{IFACE_ENGINE, S2REngineApi};
-
-use source2rust_abi::{IFACE_KEYVALUES, S2RKeyValuesApi};
-
-use source2rust_abi::{IFACE_CUSTOM_HUD, S2RCustomHudApi};
-
-use source2rust_abi::{IFACE_TRACE, S2RTraceApi};
-
-use source2rust_abi::{IFACE_NAV_MESH, S2RNavMeshApi};
-
-use source2rust_abi::{IFACE_TRANSLATION, S2RTranslationApi};
-
-use source2rust_abi::{IFACE_MENU, S2RMenuApi};
-
-use source2rust_abi::{IFACE_GAMEDATA, S2RGameDataApi};
-use source2rust_abi::{IFACE_INTERFACE, S2RInterfaceApi};
+use source2rust_abi::{
+    API_VERSION, IFACE_ADMIN, IFACE_COMMAND, IFACE_CONSOLE, IFACE_CONVAR, IFACE_CUSTOM_HUD, IFACE_ENGINE, IFACE_ENTITY, IFACE_EVENT,
+    IFACE_GAMEDATA, IFACE_INTERFACE, IFACE_KEYVALUES, IFACE_LISTENER, IFACE_MENU, IFACE_NATIVE_FUNCTION, IFACE_NAV_MESH, IFACE_PLAYER,
+    IFACE_SCHEMA, IFACE_TIMER, IFACE_TRACE, IFACE_TRANSLATION, IFACE_TRANSMIT, IFACE_USER_MESSAGE, S2RAdminApi, S2RCommandApi,
+    S2RConVarApi, S2RConsoleApi, S2RCustomHudApi, S2REngineApi, S2REntityApi, S2REventApi, S2RGameDataApi, S2RHostApi, S2RInterfaceApi,
+    S2RKeyValuesApi, S2RListenerApi, S2RMenuApi, S2RNativeFunctionApi, S2RNavMeshApi, S2RPlayerApi, S2RSchemaApi, S2RTimerApi, S2RTraceApi,
+    S2RTranslationApi, S2RTransmitApi, S2RUserMessageApi,
+};
 
 use crate::ApiError;
 
@@ -54,6 +22,7 @@ struct InterfaceTable {
     schema: S2RSchemaApi,
     event: S2REventApi,
     command: S2RCommandApi,
+    admin: S2RAdminApi,
     console: S2RConsoleApi,
     timer: S2RTimerApi,
     convar: S2RConVarApi,
@@ -69,7 +38,7 @@ struct InterfaceTable {
     menu: S2RMenuApi,
     gamedata: S2RGameDataApi,
     interface: S2RInterfaceApi,
-    admin: S2RAdminApi,
+    native_function: S2RNativeFunctionApi,
 }
 
 thread_local! {
@@ -178,6 +147,10 @@ pub unsafe fn init_host(host: &S2RHostApi) -> bool {
         let interface = unsafe { pointer.cast::<S2RInterfaceApi>().as_ref() }.copied().unwrap_or_default();
         let pointer = unsafe { (host.get_interface)(IFACE_ADMIN.as_ptr().cast(), API_VERSION as i32) };
         let admin = unsafe { pointer.cast::<S2RAdminApi>().as_ref() }.copied().unwrap_or_default();
+        let pointer = unsafe { (host.get_interface)(IFACE_NATIVE_FUNCTION.as_ptr().cast(), API_VERSION as i32) };
+        let native_function = unsafe { pointer.cast::<S2RNativeFunctionApi>().as_ref() }
+            .copied()
+            .unwrap_or_default();
         interfaces.set(Some(InterfaceTable {
             host: *host,
             player,
@@ -185,6 +158,7 @@ pub unsafe fn init_host(host: &S2RHostApi) -> bool {
             schema,
             event,
             command,
+            admin,
             console,
             timer,
             convar,
@@ -200,7 +174,7 @@ pub unsafe fn init_host(host: &S2RHostApi) -> bool {
             menu,
             gamedata,
             interface,
-            admin,
+            native_function,
         }))
     });
     *SCHEMA_METADATA.write().unwrap_or_else(std::sync::PoisonError::into_inner) = Some(schema);
@@ -243,6 +217,10 @@ pub(crate) fn event_api() -> Result<S2REventApi, ApiError> {
 
 pub(crate) fn command_api() -> Result<S2RCommandApi, ApiError> {
     INTERFACES.with(|interfaces| interfaces.get().map(|table| table.command).ok_or(ApiError::NotInitialized))
+}
+
+pub(crate) fn admin_api() -> Result<S2RAdminApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.admin).ok_or(ApiError::NotInitialized))
 }
 
 pub(crate) fn console_api() -> Result<S2RConsoleApi, ApiError> {
@@ -335,6 +313,6 @@ pub(crate) fn interface_api() -> Result<S2RInterfaceApi, ApiError> {
     INTERFACES.with(|interfaces| interfaces.get().map(|table| table.interface).ok_or(ApiError::NotInitialized))
 }
 
-pub(crate) fn admin_api() -> Result<S2RAdminApi, ApiError> {
-    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.admin).ok_or(ApiError::NotInitialized))
+pub(crate) fn native_function_api() -> Result<S2RNativeFunctionApi, ApiError> {
+    INTERFACES.with(|interfaces| interfaces.get().map(|table| table.native_function).ok_or(ApiError::NotInitialized))
 }

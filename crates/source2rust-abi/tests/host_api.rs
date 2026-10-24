@@ -1,27 +1,9 @@
 use core::mem::{align_of, offset_of, size_of};
-use source2rust_abi::{API_VERSION, S2RHostApi, S2RPluginApi, S2RPluginInfo};
-
-use source2rust_abi::S2RPlayerApi;
-
-use source2rust_abi::S2RListenerApi;
-
-use source2rust_abi::{S2RSchemaApi, S2RSchemaField, S2RSchemaObject};
-
-use source2rust_abi::{S2REventApi, S2REventContext};
-
-use source2rust_abi::{S2RCommandApi, S2RCommandArgs};
-
-use source2rust_abi::S2RConsoleApi;
-
-use source2rust_abi::S2RTimerApi;
-
-use source2rust_abi::S2RConVarApi;
-
-use source2rust_abi::{S2RDamageParams, S2REntityApi};
-
-use source2rust_abi::{S2RTransmitApi, S2RTransmitInfo};
-
-use source2rust_abi::S2RUserMessageApi;
+use source2rust_abi::{
+    API_VERSION, S2RCommandApi, S2RCommandArgs, S2RConVarApi, S2RConsoleApi, S2RDamageParams, S2REntityApi, S2REventApi, S2REventContext,
+    S2RHostApi, S2RListenerApi, S2RPlayerApi, S2RPluginApi, S2RPluginInfo, S2RSchemaApi, S2RSchemaField, S2RSchemaObject, S2RTimerApi,
+    S2RTransmitApi, S2RTransmitInfo, S2RUserMessageApi,
+};
 
 #[test]
 #[cfg(target_pointer_width = "64")]
@@ -157,4 +139,10 @@ fn version_one_layouts_match_native_tables() {
     assert_eq!(size_of::<S2RTransmitApi>(), 112);
     assert_eq!(offset_of!(S2RTransmitApi, transmit_is_full_update), 104);
     assert_eq!(size_of::<S2RTransmitInfo>(), 8);
+
+    assert_eq!(size_of::<source2rust_abi::S2RNativeFunctionApi>(), 56);
+    assert_eq!(size_of::<source2rust_abi::S2RNativeCall>(), 24);
+    assert_eq!(offset_of!(source2rust_abi::S2RNativeCall, result), 8);
+    assert_eq!(offset_of!(source2rust_abi::S2RNativeCall, post), 16);
+    assert_eq!(size_of::<source2rust_abi::S2RNativeValue>(), 8);
 }

@@ -19,6 +19,7 @@ pub mod interfaces;
 pub mod keyvalues;
 pub mod listeners;
 pub mod math;
+pub mod native_functions;
 mod paths;
 pub mod players;
 pub mod schema;
@@ -56,6 +57,7 @@ pub mod prelude {
     pub use crate::gamedata::GameData;
     pub use crate::keyvalues::{KeyValues, KeyValuesRef};
     pub use crate::math::{QAngle, Vector, Vector2D, Vector4D};
+    pub use crate::native_functions::{self, NativeFunction, NativeHook};
     pub use crate::players::{self, NetworkFlow};
     pub use crate::plugin_config;
     pub use crate::requires_permissions;

@@ -4,6 +4,23 @@
 use source2rust_abi::S2RHostApi;
 use std::path::Path;
 
+mod admin;
+mod dispatch;
+#[allow(unsafe_code)]
+mod exports;
+#[allow(unsafe_code)]
+mod interfaces;
+#[allow(unsafe_code)]
+mod logging;
+#[allow(unsafe_code)]
+mod menus;
+#[allow(unsafe_code)]
+mod plugins;
+#[allow(unsafe_code)]
+mod tasks;
+#[allow(unsafe_code)]
+mod timers;
+
 pub(crate) fn start(host: &S2RHostApi, base_dir: &Path) -> bool {
     if !logging::initialize(*host) {
         return false;
@@ -38,23 +55,12 @@ pub(crate) fn stop() -> bool {
     true
 }
 
-mod admin;
 #[cfg(test)]
 #[allow(unsafe_code)]
 #[path = "../tests/admin/mod.rs"]
 mod admin_tests;
-mod dispatch;
+
+#[cfg(test)]
 #[allow(unsafe_code)]
-mod exports;
-#[allow(unsafe_code)]
-mod interfaces;
-#[allow(unsafe_code)]
-mod logging;
-#[allow(unsafe_code)]
-mod menus;
-#[allow(unsafe_code)]
-mod plugins;
-#[allow(unsafe_code)]
-mod tasks;
-#[allow(unsafe_code)]
-mod timers;
+#[path = "../tests/native_functions/mod.rs"]
+mod native_function_tests;

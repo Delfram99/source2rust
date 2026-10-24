@@ -23,8 +23,10 @@ Original notices and license texts are preserved in [tools/generate-schema/NOTIC
 ### CounterStrikeSharp
 
 - Source: <https://github.com/roflmuffin/CounterStrikeSharp>
-- License: GPL-3.0 with the original SourceMod linking exception for event and command handling; GPL-3.0-only for navigation areas, player item removal and schema restrictions; GPL-3.0-or-later for the other listed components
-- Components: native event and command handling, client text messages, entity damage and output hooks, server command submission, player item removal, trace contents, masks and filtering, directional traces, navigation areas, schema restrictions and voice routing hooks
+- License: GPL-3.0 with the original SourceMod linking exception for event and command handling; GPL-3.0-only for navigation areas, player item removal, schema restrictions and native dynamic-hook dispatch; GPL-3.0-or-later for the other listed components
+- Components: native event and command handling, client text messages, entity damage and output hooks, server command submission, player item removal, trace contents, masks and filtering, directional traces, navigation areas, schema restrictions, voice routing hooks and native dynamic-hook dispatch
+
+Native dynamic-hook dispatch adapts [src/core/dynamic_hook.cpp](https://github.com/roflmuffin/CounterStrikeSharp/blob/main/src/core/dynamic_hook.cpp), copyright Michael (Roflmuffin) Wilson and contributors, using libffi for Rust ABI calls and closures. The upstream [license notice](tools/generate-schema/licenses/CounterStrikeSharp/LICENSE) and [GPLv3 text](tools/generate-schema/licenses/CounterStrikeSharp/LICENSE.GPL3) are preserved in this repository.
 
 <details>
 <summary>Original notice for client text messages, server command submission, entity damage/output hooks, trace filtering and voice routing hooks</summary>
@@ -114,6 +116,14 @@ Original notices and license texts are preserved in [tools/generate-schema/NOTIC
 - License: zlib
 - Copyright: 2025, Benoist "Kenzzer" ANDRÉ
 - Local license: `external/metamod-source/third_party/khook/LICENSE`
+
+### libffi
+
+- Source: <https://github.com/libffi/libffi>
+- Components: prepared native calls and ABI closures, bundled by `libffi-sys` in the server module
+- License: MIT
+
+The bundled license text is included under `libffi-sys` below.
 
 ### Source 2 SDK / Counter-Strike 2 SDK files
 

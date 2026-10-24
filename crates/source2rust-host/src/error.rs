@@ -43,31 +43,34 @@ pub enum ApiError {
     InterfaceRegistrationFailed,
     /// A shared-interface call failed or its provider is unavailable.
     InterfaceCallFailed,
+    /// A native signature, call or hook could not be created or resolved.
+    NativeFunctionFailed,
 }
 
 impl fmt::Display for ApiError {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         formatter.write_str(match self {
-            Self::AdminOperationFailed => "admin operation failed (invalid cache record, player, flags or override type)",
             Self::NotInitialized => "host API is not initialized on this thread",
+            Self::AdminOperationFailed => "admin operation failed (invalid cache record, player, flags or override type)",
             Self::FunctionNotAvailable => "host function is not available",
             Self::InvalidString => "invalid string argument",
             Self::InvalidPlayer => "player controller is no longer valid",
             Self::SchemaAccessFailed => "native schema access failed",
+            Self::ListenerRegistrationFailed => "listener registration failed",
             Self::EventOperationFailed => "event operation failed",
             Self::CommandOperationFailed => "command operation failed",
             Self::TimerOperationFailed => "timer operation failed",
             Self::ConVarOperationFailed => "convar operation failed",
-            Self::EngineOperationFailed => "engine operation failed",
-            Self::KeyValuesOperationFailed => "KeyValues operation failed",
-            Self::NavAreaUnavailable => "nav area is unavailable or belongs to a previous map",
-            Self::TraceFailed => "trace failed (no active map, invalid entity or geometry)",
-            Self::CustomHudOperationFailed => "custom HUD operation failed",
             Self::EntityOperationFailed => "entity operation failed",
             Self::UserMessageOperationFailed => "user message operation failed (message, field, type, index or hook mode)",
-            Self::ListenerRegistrationFailed => "listener registration failed",
+            Self::EngineOperationFailed => "engine operation failed",
+            Self::KeyValuesOperationFailed => "KeyValues operation failed",
+            Self::CustomHudOperationFailed => "custom HUD operation failed",
+            Self::TraceFailed => "trace failed (no active map, invalid entity or geometry)",
+            Self::NavAreaUnavailable => "nav area is unavailable or belongs to a previous map",
             Self::InterfaceRegistrationFailed => "plugin interface registration failed",
             Self::InterfaceCallFailed => "plugin interface is unavailable or its callback failed",
+            Self::NativeFunctionFailed => "native function operation failed (address, signature, handle or hook)",
         })
     }
 }
