@@ -437,6 +437,7 @@ dependencies = [
  "source2rust-host",
  "source2rust-runtime",
  "source2rust-sdk",
+ "tempfile",
 ]
 
 [[package]]

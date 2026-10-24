@@ -21,7 +21,7 @@ thread_local! {
 
 pub(crate) fn acquire(slot: i32, controller: i32, close: unsafe extern "C" fn(i32, i32)) -> bool {
     let plugin = active_plugin();
-    if plugin == 0 || slot < 0 || controller == -1 || MENUS.with_borrow(|menus| menus.clearing) {
+    if !crate::plugins::can_register(plugin) || slot < 0 || controller == -1 || MENUS.with_borrow(|menus| menus.clearing) {
         return false;
     }
     if MENUS.with_borrow(|menus| {

@@ -8,6 +8,7 @@ namespace source2rust::native_functions
 {
 void Initialize();
 void CollectRetired();
+bool Dispatching();
 void Shutdown();
 
 uint64_t Create(void* address, const S2RNativeType* arguments, std::size_t count, S2RNativeType result);

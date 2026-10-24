@@ -337,7 +337,7 @@ uint64_t Hook(uint32_t point, uint32_t target, int32_t entity, const char* class
     if (!GameThread() || g_ShuttingDown || point >= PointCount || target > HOOK_TARGET_CLASSNAME || !callback || !release)
         return 0;
     const auto owner = s2r_plugin_get_active();
-    if (!owner || owner == g_Unloading)
+    if (!s2r_plugin_can_register(owner) || owner == g_Unloading)
         return 0;
     const SchemaClassInfoData_t* type = nullptr;
     if (target == HOOK_TARGET_ENTITY)

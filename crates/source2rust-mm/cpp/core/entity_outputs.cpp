@@ -11,7 +11,7 @@ EntityOutputManager g_EntityOutputs;
 bool EntityOutputManager::Hook(const char* classname, const char* output, int32_t mode, S2REntityOutputCallback callback)
 {
     const auto owner = s2r_plugin_get_active();
-    if (!classname || !*classname || !output || !*output || !owner || !callback || (mode != EVENT_HOOK_PRE && mode != EVENT_HOOK_POST))
+    if (!classname || !*classname || !output || !*output || !s2r_plugin_can_register(owner) || !callback || (mode != EVENT_HOOK_PRE && mode != EVENT_HOOK_POST))
         return false;
 
     auto& group = m_Hooks[classname][output];

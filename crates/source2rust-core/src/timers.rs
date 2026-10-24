@@ -56,7 +56,11 @@ thread_local! {
 pub(crate) fn create(delay: f64, callback: S2RTimerCallback, data: *mut c_void, flags: u32, release: S2RTimerDrop) -> usize {
     let owner = active_plugin();
     let clearing = CLEARING.with_borrow(|owners| owners.contains(&0) || owners.contains(&owner));
-    if owner == 0 || clearing || !valid_delay(delay) || flags & !(TIMER_FLAG_REPEAT | TIMER_FLAG_STOP_ON_MAP_CHANGE) != 0 {
+    if !crate::plugins::can_register(owner)
+        || clearing
+        || !valid_delay(delay)
+        || flags & !(TIMER_FLAG_REPEAT | TIMER_FLAG_STOP_ON_MAP_CHANGE) != 0
+    {
         return 0;
     }
 

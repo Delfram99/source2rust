@@ -207,7 +207,7 @@ void ConVarManager::Update()
 uintptr_t ConVarManager::Hook(uint64_t handle, S2RConVarChangeCallback callback, void* data, S2RConVarDrop release)
 {
     const auto owner = s2r_plugin_get_active();
-    if (!m_Initialized || !owner || !Get(handle) || !callback || !release || m_NextHook == (std::numeric_limits<uintptr_t>::max)())
+    if (!m_Initialized || !s2r_plugin_can_register(owner) || !Get(handle) || !callback || !release || m_NextHook == (std::numeric_limits<uintptr_t>::max)())
         return 0;
 
     auto entry = std::make_shared<Change>();
@@ -253,7 +253,7 @@ void ConVarManager::OnChanged(ConVarRefAbstract* ref, CSplitScreenSlot, const ch
 bool ConVarManager::Query(int32_t slot, const char* name, S2RConVarQueryCallback callback, void* data, S2RConVarDrop release)
 {
     const auto owner = s2r_plugin_get_active();
-    return owner && StartQuery(slot, name, callback, data, release, owner);
+    return s2r_plugin_can_register(owner) && StartQuery(slot, name, callback, data, release, owner);
 }
 
 bool ConVarManager::QueryClientLanguage(int32_t slot, S2RConVarQueryCallback callback)

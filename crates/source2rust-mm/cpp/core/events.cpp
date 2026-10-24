@@ -99,7 +99,7 @@ void EventManager::RegisterListeners()
 bool EventManager::Hook(const char* name, int32_t mode, S2REventCallback callback)
 {
     const auto owner = s2r_plugin_get_active();
-    if (!name || !*name || !callback || !owner || (mode != EVENT_HOOK_PRE && mode != EVENT_HOOK_POST) || !AddListener(name))
+    if (!name || !*name || !callback || !s2r_plugin_can_register(owner) || (mode != EVENT_HOOK_PRE && mode != EVENT_HOOK_POST) || !AddListener(name))
         return false;
 
     auto& subscriptions = m_Subscriptions[name];
@@ -197,7 +197,7 @@ KHook::Return<bool> EventManager::Hook_FireEventPost(IGameEventManager2* manager
 
 IGameEvent* EventManager::Create(const char* name, bool force)
 {
-    if (!m_Manager || !name || !s2r_plugin_get_active())
+    if (!m_Manager || !name || !s2r_plugin_can_register(s2r_plugin_get_active()))
         return nullptr;
     auto* event = m_Manager->CreateEvent(name, force);
     if (event)

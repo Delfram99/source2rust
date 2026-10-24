@@ -65,3 +65,33 @@ pub extern "C" fn s2r_plugin_set_active(plugin_id: usize) -> usize {
 pub extern "C" fn s2r_plugin_get_active() -> usize {
     crate::plugins::active_plugin()
 }
+
+#[unsafe(no_mangle)]
+pub extern "C" fn s2r_plugin_can_register(plugin_id: usize) -> bool {
+    crate::plugins::can_register(plugin_id)
+}
+
+#[unsafe(no_mangle)]
+/// Queues a server console plugin command.
+///
+/// # Safety
+/// Both arguments must be valid null-terminated UTF-8 strings. Call on the game thread.
+pub unsafe extern "C" fn s2r_plugin_command(action: *const c_char, selector: *const c_char) {
+    panic_guard::catch_or_default("plugin_command", || {
+        if action.is_null() || selector.is_null() {
+            return;
+        }
+        let (Ok(action), Ok(selector)) = (
+            unsafe { CStr::from_ptr(action) }.to_str(),
+            unsafe { CStr::from_ptr(selector) }.to_str(),
+        ) else {
+            return;
+        };
+        crate::plugins::command(action, selector);
+    });
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn s2r_plugin_process_commands(safe: bool) {
+    panic_guard::catch_or_default("plugin_process_commands", || crate::plugins::process_commands(safe));
+}

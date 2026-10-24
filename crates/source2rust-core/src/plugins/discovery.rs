@@ -50,6 +50,12 @@ pub(super) fn discover(directory: &Path) -> io::Result<Vec<PathBuf>> {
 }
 
 fn is_library(path: &Path) -> bool {
+    if path
+        .file_name()
+        .is_some_and(|name| name.to_string_lossy().starts_with(".source2rust-"))
+    {
+        return false;
+    }
     let Some(extension) = path.extension().and_then(|value| value.to_str()) else {
         return false;
     };
@@ -59,6 +65,21 @@ fn is_library(path: &Path) -> bool {
     } else {
         extension == "so"
     }
+}
+
+pub(super) fn matches(directory: &Path, path: &Path, selector: &str) -> bool {
+    let selector = selector.replace('\\', "/");
+    let relative = path.strip_prefix(directory).unwrap_or(path).to_string_lossy().replace('\\', "/");
+    let file = path.file_name().unwrap_or_default().to_string_lossy();
+    let stem = path.file_stem().unwrap_or_default().to_string_lossy();
+    let equal = |value: &str| {
+        if cfg!(windows) {
+            value.eq_ignore_ascii_case(&selector)
+        } else {
+            value == selector
+        }
+    };
+    equal(&relative) || equal(&file) || equal(&stem) || (!cfg!(windows) && stem.strip_prefix("lib").is_some_and(equal))
 }
 
 fn is_link(metadata: &fs::Metadata) -> bool {

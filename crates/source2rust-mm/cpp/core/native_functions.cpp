@@ -23,6 +23,13 @@ namespace source2rust::native_functions
 namespace
 {
 std::thread::id g_GameThread;
+thread_local unsigned g_DispatchDepth;
+
+struct DispatchScope
+{
+    DispatchScope() { ++g_DispatchDepth; }
+    ~DispatchScope() { --g_DispatchDepth; }
+};
 
 size_t TypeSize(S2RNativeType type)
 {
@@ -230,8 +237,10 @@ struct State
             const auto nativeAction = action >= HOOK_HANDLED ? KHook::Action::Supersede
                                       : frame.return_changed ? KHook::Action::Override
                                                              : KHook::Action::Ignore;
-            if (!frame.post && frame.arguments_changed)
+            if (!frame.post)
             {
+                // Another installation may own KHook's return callback; keep our scope through Post with recall.
+                DispatchScope scope;
                 auto* next = SaveReturnValue(state.result, frame.result, nativeAction, false, true);
                 state.Call(next, values.data());
             }
@@ -325,10 +334,15 @@ void RemoveSubscribers(const std::shared_ptr<State>& state, Predicate predicate)
 
 }  // namespace
 
+bool Dispatching()
+{
+    return g_DispatchDepth != 0;
+}
+
 uint64_t Create(void* address, const S2RNativeType* arguments, size_t count, S2RNativeType result)
 {
     const auto owner = s2r_plugin_get_active();
-    if (!owner || owner == g_UnloadingPlugin || !address || count > NATIVE_MAX_ARGUMENTS || (count && !arguments) ||
+    if (!s2r_plugin_can_register(owner) || owner == g_UnloadingPlugin || !address || count > NATIVE_MAX_ARGUMENTS || (count && !arguments) ||
         static_cast<uint32_t>(result) > static_cast<uint32_t>(S2RNativeType::Pointer))
         return 0;
     for (size_t i = 0; i < count; ++i)
@@ -398,7 +412,7 @@ bool Invoke(uint64_t handle, const S2RNativeValue* arguments, S2RNativeValue* re
 uint64_t Hook(uint64_t handle, bool post, void* data, S2RNativeHookCallback callback, S2RNativeHookDrop release)
 {
     auto* function = Find(handle);
-    if (!function || function->owner == g_UnloadingPlugin || !callback || !release)
+    if (!function || !s2r_plugin_can_register(function->owner) || function->owner == g_UnloadingPlugin || !callback || !release)
         return 0;
     try
     {

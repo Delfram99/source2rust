@@ -179,7 +179,7 @@ Paths below are relative to `game/csgo/addons/source2rust/`.
 
 ### Install and verify
 
-Stop the server and copy a compatible plugin into
+Copy a compatible plugin into
 `game/csgo/addons/source2rust/plugins/`:
 
 <Tabs items={['Windows', 'Linux']} groupId="s2r-server-platform" persist>
@@ -196,11 +196,42 @@ Use the plugin's **Linux x64 `.so`** library, for example `libmy_plugin.so`.
 </Tabs>
 
 Install its accompanying configs, translations and gamedata in the locations
-above, then restart the server.
+above. Plugins load automatically on server startup. On a running server, finish
+copying the file and load it with `s2r plugins load <name-or-file>`.
 
 The startup log reports how many plugins were found and loaded.
 `Loaded 0/0 plugin(s).` is normal for an empty plugin directory. For a failed
 plugin, read the error above that count.
+
+### Manage individual plugins
+
+Use these commands in the **server console or RCON**:
+
+```text
+s2r plugins list
+s2r plugins load my_plugin
+s2r plugins unload 2
+s2r plugins reload "My Plugin"
+```
+
+`list` shows ID, name, version and state. Select plugins by ID, name or relative
+filename; quote names with spaces. IDs remain stable until Source2Rust restarts.
+Use `#2` to force an ID when a name is ambiguous.
+
+Load dependencies first. Before unloading or reloading a provider, unload its
+dependents, including shared-interface consumers. The error lists them.
+
+Finish copying the new DLL/SO before `reload`. Source2Rust loads a separate copy,
+so the plugin directory must be writable. Reload resets plugin state. An invalid
+library leaves the old instance running; a failed new `on_load` leaves the plugin
+unloaded, without rollback.
+
+Changes run at a safe frame boundary; results appear in the server console.
+With RCON, use `list` to confirm the result.
+
+Plugin authors must stop and join their own threads and finish blocking work in `on_unload`.
+Owned callbacks, hooks and timers are cleaned up automatically. Initialize current
+map/player state in `on_load`; past events are not replayed.
 
 ## Updates
 

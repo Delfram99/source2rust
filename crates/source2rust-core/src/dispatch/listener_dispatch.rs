@@ -33,7 +33,7 @@ impl ListenerDispatcher {
             return false;
         };
         let listeners = &mut self.listeners[index];
-        if plugin_id == 0
+        if !crate::plugins::can_register(plugin_id)
             || callback == 0
             || listeners
                 .iter()

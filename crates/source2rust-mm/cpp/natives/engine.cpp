@@ -79,7 +79,8 @@ bool IsServerPaused()
 
 bool PrecacheResource(const char* resource)
 {
-    return engine::PrecacheResource(resource, s2r_plugin_get_active());
+    const auto owner = s2r_plugin_get_active();
+    return s2r_plugin_can_register(owner) && engine::PrecacheResource(resource, owner);
 }
 
 void ClearPluginResources(uintptr_t owner)

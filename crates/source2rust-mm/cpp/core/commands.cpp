@@ -64,6 +64,21 @@ void CommandCallback(const CCommandContext& context, const CCommand& args)
 {
     g_Commands.Execute(context, args);
 }
+
+void PluginCommand(const CCommandContext& context, const CCommand& args)
+{
+    if (context.GetPlayerSlot().Get() != -1)
+        return;
+    const bool listing = args.ArgC() == 2 || (args.ArgC() == 3 && std::string_view(args[2]) == "list");
+    if (args.ArgC() < 2 || std::string_view(args[1]) != "plugins" || (!listing && args.ArgC() != 4))
+    {
+        PrintToServer("[Source2Rust] Usage: s2r plugins list | load/unload/reload <ID|name|file>\n");
+        return;
+    }
+    s2r_plugin_command(listing ? "list" : args[2], listing ? "" : args[3]);
+}
+
+ConCommand s2r("s2r", PluginCommand, "Source2Rust plugin management (server console only)", FCVAR_RELEASE | FCVAR_GAMEDLL);
 }  // namespace
 
 CommandManager g_Commands;
@@ -97,7 +112,7 @@ void CommandManager::Shutdown()
 bool CommandManager::Register(const char* name, const char* description, S2RCommandCallback callback, uint32_t flags, const char* group)
 {
     const auto owner = s2r_plugin_get_active();
-    if (!name || !*name || !callback || !owner || (flags & ~ADMIN_FLAGS_ALL))
+    if (!name || !*name || !callback || !s2r_plugin_can_register(owner) || (flags & ~ADMIN_FLAGS_ALL))
         return false;
 
     const auto key = CommandName(name);
@@ -152,7 +167,7 @@ bool CommandManager::CheckAccess(int32_t slot, const char* name, uint32_t flags,
 bool CommandManager::AddListener(const char* name, int32_t mode, S2RCommandListenerCallback callback)
 {
     const auto owner = s2r_plugin_get_active();
-    if (!callback || !owner || (mode != EVENT_HOOK_PRE && mode != EVENT_HOOK_POST))
+    if (!callback || !s2r_plugin_can_register(owner) || (mode != EVENT_HOOK_PRE && mode != EVENT_HOOK_POST))
         return false;
 
     auto& listeners = m_Listeners[CommandName(name)];

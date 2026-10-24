@@ -155,7 +155,7 @@ uint64_t UserMessageManager::CreateById(int32_t messageId)
 uint64_t UserMessageManager::Create(INetworkMessageInternal* type)
 {
     const auto owner = s2r_plugin_get_active();
-    if (!type || !owner)
+    if (!type || !s2r_plugin_can_register(owner))
         return 0;
 
     auto message = std::make_unique<OwnedMessage>();
@@ -210,7 +210,7 @@ UserMessageManager::MessageContext* UserMessageManager::Find(uint64_t handle, bo
 bool UserMessageManager::Hook(int32_t messageId, int32_t mode, bool incoming, S2RUserMessageCallback callback)
 {
     const auto owner = s2r_plugin_get_active();
-    if (messageId < 0 || !owner || !callback || (mode != EVENT_HOOK_PRE && mode != EVENT_HOOK_POST) || (incoming && mode != EVENT_HOOK_PRE))
+    if (messageId < 0 || !s2r_plugin_can_register(owner) || !callback || (mode != EVENT_HOOK_PRE && mode != EVENT_HOOK_POST) || (incoming && mode != EVENT_HOOK_PRE))
         return false;
 
     auto& current = m_Subscriptions[incoming][messageId];

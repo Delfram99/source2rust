@@ -31,7 +31,7 @@ CGameData* Get(uint64_t handle)
 uint64_t GameDataLoad(const char* file, char* error, size_t maxlen)
 {
     const auto owner = s2r_plugin_get_active();
-    if (!owner)
+    if (!s2r_plugin_can_register(owner))
     {
         utils::SetError(error, maxlen, "gamedata requires an active plugin");
         return 0;

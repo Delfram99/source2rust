@@ -42,7 +42,7 @@ fn queue(world_update: bool) -> &'static std::thread::LocalKey<RefCell<TaskQueue
 
 pub(crate) fn add(world_update: bool, call: S2REngineTaskFn, data: *mut c_void, release: S2REngineTaskFn) -> bool {
     let owner = active_plugin();
-    if owner == 0 {
+    if !crate::plugins::can_register(owner) {
         return false;
     }
     queue(world_update).with_borrow_mut(|queue| {
@@ -65,7 +65,7 @@ pub(crate) fn run(world_update: bool) {
 
 pub(crate) fn add_on_tick(tick: i32, call: S2REngineTaskFn, data: *mut c_void, release: S2REngineTaskFn) -> bool {
     let owner = active_plugin();
-    if owner == 0 || tick < 0 {
+    if !crate::plugins::can_register(owner) || tick < 0 {
         return false;
     }
     TICK.with_borrow_mut(|queue| {
