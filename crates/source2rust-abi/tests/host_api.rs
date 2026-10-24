@@ -32,13 +32,14 @@ fn version_one_layouts_match_native_tables() {
     assert_eq!(offset_of!(source2rust_abi::S2REngineApi, clear_plugin_resources), 264);
     assert_eq!(offset_of!(source2rust_abi::S2REngineApi, run_on_tick), 272);
 
-    assert_eq!(size_of::<S2RUserMessageApi>(), 192);
+    assert_eq!(size_of::<S2RUserMessageApi>(), 200);
     assert_eq!(align_of::<S2RUserMessageApi>(), 8);
     assert_eq!(offset_of!(S2RUserMessageApi, umsg_read), 80);
     assert_eq!(offset_of!(S2RUserMessageApi, umsg_hook), 152);
     assert_eq!(offset_of!(S2RUserMessageApi, clear_plugin), 168);
     assert_eq!(offset_of!(S2RUserMessageApi, umsg_create_by_id), 176);
     assert_eq!(offset_of!(S2RUserMessageApi, umsg_get_type_name), 184);
+    assert_eq!(offset_of!(S2RUserMessageApi, umsg_get_sender), 192);
 
     assert_eq!(size_of::<S2RHostApi>(), 24);
     assert_eq!(align_of::<S2RHostApi>(), 8);

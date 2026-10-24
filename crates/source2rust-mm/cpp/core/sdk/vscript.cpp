@@ -23,8 +23,10 @@
 #include "../memory.hpp"
 #include "../utils/module.hpp"
 #include "../utils/utils.hpp"
+#include "../utils/virtual.hpp"
 #include "entity2/entityinstance.h"
 #include "vscript/ivscript.h"
+#include <khook.hpp>
 
 #include <filesystem>
 #include <string>
@@ -53,7 +55,16 @@ ScriptClassDesc_t* FindScriptClass(const utils::CModule& module, const char* cla
         return nullptr;
     }
 
-    auto* descriptor = static_cast<ScriptClassDesc_t*>(reinterpret_cast<CEntityInstance*>(&pVTable)->GetScriptDesc());
+    const auto index = KHook::GetVtableIndex(&CEntityInstance::GetScriptDesc);
+    if (index < 0)
+    {
+        utils::SetError(error, maxlen, "Source2Rust could not resolve the GetScriptDesc vtable index");
+        return nullptr;
+    }
+
+    // GetScriptDesc returns a class descriptor without accessing instance state. Dispatch through
+    // its ABI slot: a direct virtual call on &pVTable would pretend that a CEntityInstance lives there.
+    auto* descriptor = vmt::CallVirtual<ScriptClassDesc_t*>(index, &pVTable);
     if (!descriptor)
         utils::SetError(error, maxlen, (std::string("Source2Rust could not find script descriptor for ") + className).c_str());
 
@@ -89,8 +100,7 @@ bool Initialize(const char* gameDirectory, char* error, std::size_t maxlen)
     if (!ResolveFunction(model, "SetModel", SetModel, error, maxlen) || !ResolveFunction(entity, "SetGravity", SetGravity, error, maxlen) ||
         !ResolveFunction(entity, "SetEntityName", SetEntityName, error, maxlen) ||
         !ResolveFunction(entity, "EmitSoundParams", EmitSoundParams, error, maxlen) ||
-        !ResolveFunction(entity, "StopSound", StopSound, error, maxlen) ||
-        !ResolveFunction(entity, "SetTeam", ChangeTeam, error, maxlen) ||
+        !ResolveFunction(entity, "StopSound", StopSound, error, maxlen) || !ResolveFunction(entity, "SetTeam", ChangeTeam, error, maxlen) ||
         !ResolveFunction(entity, "IsPlayerPawn", IsPlayerPawn, error, maxlen) ||
         !ResolveFunction(entity, "IsPlayerController", IsPlayerController, error, maxlen))
     {

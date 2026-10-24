@@ -726,12 +726,14 @@ pub struct S2RUserMessageApi {
     pub umsg_add_message: Option<unsafe extern "C" fn(message: u64, field: *const c_char, index: *mut i32) -> bool>,
     pub umsg_clear_field: Option<unsafe extern "C" fn(message: u64, field: *const c_char) -> bool>,
     pub umsg_debug_string: Option<unsafe extern "C" fn(message: u64, output: *mut u8, capacity: u32, length: *mut u32) -> bool>,
-    pub umsg_hook: Option<unsafe extern "C" fn(message_id: i32, mode: i32, callback: S2RUserMessageCallback) -> bool>,
-    pub umsg_unhook: Option<unsafe extern "C" fn(message_id: i32, mode: i32, callback: S2RUserMessageCallback) -> bool>,
+    pub umsg_hook: Option<unsafe extern "C" fn(message_id: i32, mode: i32, incoming: bool, callback: S2RUserMessageCallback) -> bool>,
+    pub umsg_unhook: Option<unsafe extern "C" fn(message_id: i32, mode: i32, incoming: bool, callback: S2RUserMessageCallback) -> bool>,
     pub clear_plugin: Option<unsafe extern "C" fn(plugin_id: usize)>,
     pub umsg_create_by_id: Option<unsafe extern "C" fn(message_id: i32) -> u64>,
     /// Borrows the full protobuf type name for the valid message; null on an invalid handle.
     pub umsg_get_type_name: Option<unsafe extern "C" fn(message: u64) -> *const c_char>,
+    /// Returns the incoming sender slot; -1 for outgoing messages or an invalid handle.
+    pub umsg_get_sender: Option<unsafe extern "C" fn(message: u64) -> i32>,
 }
 
 pub type S2REngineTaskFn = unsafe extern "C" fn(user_data: *mut c_void);

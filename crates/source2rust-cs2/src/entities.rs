@@ -233,7 +233,10 @@ impl CEntityInstance {
         );
     }
 
-    /// Requests engine removal. This wrapper does not own the entity.
+    /// Requests removal through the entity's `CBaseEntitySUB_Remove` callback.
+    /// The engine chooses when to destroy the object. Once marked for deletion,
+    /// the SDK rejects further access; do not read or modify it after this call.
+    /// This wrapper does not own the entity.
     #[track_caller]
     pub fn remove(&self) {
         expect_api(host::remove_entity(self.schema()), "entity::remove");

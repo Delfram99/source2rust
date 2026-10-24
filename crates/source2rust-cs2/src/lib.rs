@@ -81,7 +81,9 @@ pub mod prelude {
     pub use crate::entity_outputs::{CEntityIOOutput, CVariant, EntityOutputHook};
     pub use crate::{entity_output_hook, register_entity_output};
 
-    pub use crate::user_messages::{self, EBaseUserMessages, ECstrike15UserMessages, OwnedUserMessage, UserMessage, UserMessageHook};
+    pub use crate::user_messages::{
+        self, CLC_Messages, EBaseUserMessages, ECstrike15UserMessages, NET_Messages, OwnedUserMessage, UserMessage, UserMessageHook,
+    };
     pub use crate::{register_user_message, user_message_handler};
 
     pub use crate::engine;

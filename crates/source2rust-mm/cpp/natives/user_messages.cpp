@@ -45,10 +45,16 @@ int32_t UserMessageGetId(uint64_t handle)
     return message ? message->type->GetNetMessageInfo()->m_MessageId : -1;
 }
 
+int32_t UserMessageGetSender(uint64_t handle)
+{
+    auto* message = g_UserMessages.Find(handle);
+    return message ? message->sender : -1;
+}
+
 bool UserMessageGetRecipients(uint64_t handle, uint64_t* output)
 {
     auto* message = g_UserMessages.Find(handle);
-    if (!message || !output)
+    if (!message || message->sender >= 0 || !output)
         return false;
     *output = message->recipients;
     return true;
@@ -57,7 +63,7 @@ bool UserMessageGetRecipients(uint64_t handle, uint64_t* output)
 bool UserMessageSetRecipients(uint64_t handle, uint64_t recipients)
 {
     auto* message = g_UserMessages.Find(handle, true);
-    if (!message)
+    if (!message || message->sender >= 0)
         return false;
     message->recipients = recipients;
     return true;
@@ -66,7 +72,7 @@ bool UserMessageSetRecipients(uint64_t handle, uint64_t recipients)
 bool UserMessageGetReliable(uint64_t handle, uint8_t* output)
 {
     auto* message = g_UserMessages.Find(handle);
-    if (!message || !output)
+    if (!message || message->sender >= 0 || !output)
         return false;
     *output = message->buffer == BUF_RELIABLE;
     return true;
@@ -75,7 +81,7 @@ bool UserMessageGetReliable(uint64_t handle, uint8_t* output)
 bool UserMessageSetReliable(uint64_t handle, bool reliable)
 {
     auto* message = g_UserMessages.Find(handle, true);
-    if (!message)
+    if (!message || message->sender >= 0)
         return false;
     message->buffer = reliable ? BUF_RELIABLE : BUF_UNRELIABLE;
     return true;
@@ -141,14 +147,14 @@ bool UserMessageDebugString(uint64_t handle, uint8_t* output, uint32_t capacity,
     return message && protobuf::CopyBytes(message->Proto().DebugString(), output, capacity, length);
 }
 
-bool UserMessageHook(int32_t messageId, int32_t mode, S2RUserMessageCallback callback)
+bool UserMessageHook(int32_t messageId, int32_t mode, bool incoming, S2RUserMessageCallback callback)
 {
-    return g_UserMessages.Hook(messageId, mode, callback);
+    return g_UserMessages.Hook(messageId, mode, incoming, callback);
 }
 
-bool UserMessageUnhook(int32_t messageId, int32_t mode, S2RUserMessageCallback callback)
+bool UserMessageUnhook(int32_t messageId, int32_t mode, bool incoming, S2RUserMessageCallback callback)
 {
-    return g_UserMessages.Unhook(messageId, mode, callback);
+    return g_UserMessages.Unhook(messageId, mode, incoming, callback);
 }
 
 void ClearPluginUserMessages(uintptr_t owner)

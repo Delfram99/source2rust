@@ -12,6 +12,7 @@ bool UserMessageSend(uint64_t handle);
 const char* UserMessageGetName(uint64_t handle);
 const char* UserMessageGetTypeName(uint64_t handle);
 int32_t UserMessageGetId(uint64_t handle);
+int32_t UserMessageGetSender(uint64_t handle);
 bool UserMessageGetRecipients(uint64_t handle, uint64_t* output);
 bool UserMessageSetRecipients(uint64_t handle, uint64_t recipients);
 bool UserMessageGetReliable(uint64_t handle, uint8_t* output);
@@ -26,8 +27,8 @@ bool UserMessageRemoveRepeated(uint64_t handle, const char* field, int32_t index
 bool UserMessageAddMessage(uint64_t handle, const char* field, int32_t* index);
 bool UserMessageClearField(uint64_t handle, const char* field);
 bool UserMessageDebugString(uint64_t handle, uint8_t* output, uint32_t capacity, uint32_t* length);
-bool UserMessageHook(int32_t messageId, int32_t mode, S2RUserMessageCallback callback);
-bool UserMessageUnhook(int32_t messageId, int32_t mode, S2RUserMessageCallback callback);
+bool UserMessageHook(int32_t messageId, int32_t mode, bool incoming, S2RUserMessageCallback callback);
+bool UserMessageUnhook(int32_t messageId, int32_t mode, bool incoming, S2RUserMessageCallback callback);
 void ClearPluginUserMessages(uintptr_t owner);
 
 }  // namespace source2rust

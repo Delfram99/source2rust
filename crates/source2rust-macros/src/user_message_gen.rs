@@ -19,7 +19,7 @@ impl Parse for Registration {
             let mode = first
                 .get_ident()
                 .cloned()
-                .ok_or_else(|| syn::Error::new_spanned(&first, "expected pre or post"))?;
+                .ok_or_else(|| syn::Error::new_spanned(&first, "expected pre, post or incoming"))?;
             (mode, input.parse()?)
         } else {
             (syn::parse_quote!(post), first)
@@ -39,10 +39,11 @@ pub(crate) fn expand(input: Registration) -> syn::Result<TokenStream> {
         }
         _ => quote!(#message_id),
     };
-    let mode = match mode.to_string().to_ascii_lowercase().as_str() {
-        "pre" => quote!(Pre),
-        "post" => quote!(Post),
-        _ => return Err(syn::Error::new_spanned(mode, "expected pre or post")),
+    let (mode, incoming) = match mode.to_string().to_ascii_lowercase().as_str() {
+        "pre" => (quote!(Pre), false),
+        "post" => (quote!(Post), false),
+        "incoming" => (quote!(Pre), true),
+        _ => return Err(syn::Error::new_spanned(mode, "expected pre, post or incoming")),
     };
     Ok(quote_spanned! {Span::mixed_site()=> {
         #[allow(unsafe_code)]
@@ -59,6 +60,7 @@ pub(crate) fn expand(input: Registration) -> syn::Result<TokenStream> {
             #sdk::__host::user_messages::register(
                 #message_id,
                 #sdk::events::HookMode::#mode as i32,
+                #incoming,
                 __s2r_user_message_callback,
             )
         }

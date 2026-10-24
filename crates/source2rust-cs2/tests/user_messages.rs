@@ -13,8 +13,19 @@ thread_local! {
     static SENT: Cell<usize> = const { Cell::new(0) };
     static READS: Cell<usize> = const { Cell::new(0) };
     static READ_ONLY: Cell<bool> = const { Cell::new(false) };
-    static HOOKS: RefCell<Vec<(i32, i32, S2RUserMessageCallback)>> = const { RefCell::new(Vec::new()) };
+    static HOOKS: RefCell<Vec<(i32, i32, S2RUserMessageCallback, bool)>> = const { RefCell::new(Vec::new()) };
     static OBSERVED: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
+}
+
+unsafe extern "C" fn sender(_: u64) -> i32 {
+    7
+}
+
+fn incoming_message(message: UserMessage<'_>) -> Action {
+    assert_eq!(message.sender_slot(), Some(7));
+    message.set_bytes("data", &[0, 255, 128, 7]);
+    assert_eq!(message.get_bytes("data"), [0, 255, 128, 7]);
+    Action::Stop
 }
 
 unsafe extern "C" fn create(_: *const c_char) -> u64 {
@@ -79,15 +90,15 @@ unsafe extern "C" fn write(handle: u64, _: *const c_char, _: i32, input: *const 
     })
 }
 
-unsafe extern "C" fn hook(message_id: i32, mode: i32, callback: S2RUserMessageCallback) -> bool {
-    HOOKS.with_borrow_mut(|hooks| hooks.push((message_id, mode, callback)));
+unsafe extern "C" fn hook(message_id: i32, mode: i32, incoming: bool, callback: S2RUserMessageCallback) -> bool {
+    HOOKS.with_borrow_mut(|hooks| hooks.push((message_id, mode, callback, incoming)));
     true
 }
 
-unsafe extern "C" fn unhook(message_id: i32, mode: i32, callback: S2RUserMessageCallback) -> bool {
+unsafe extern "C" fn unhook(message_id: i32, mode: i32, incoming: bool, callback: S2RUserMessageCallback) -> bool {
     HOOKS.with_borrow_mut(|hooks| {
-        let Some(index) = hooks.iter().position(|(entry_id, entry_mode, entry_callback)| {
-            *entry_id == message_id && *entry_mode == mode && std::ptr::fn_addr_eq(*entry_callback, callback)
+        let Some(index) = hooks.iter().position(|(entry_id, entry_mode, entry_callback, entry_incoming)| {
+            *entry_id == message_id && *entry_mode == mode && *entry_incoming == incoming && std::ptr::fn_addr_eq(*entry_callback, callback)
         }) else {
             return false;
         };
@@ -106,6 +117,7 @@ static API: LazyLock<S2RUserMessageApi> = LazyLock::new(|| S2RUserMessageApi {
     umsg_unhook: Some(unhook),
     umsg_create_by_id: Some(create_by_id),
     umsg_get_type_name: Some(type_name),
+    umsg_get_sender: Some(sender),
     ..Default::default()
 });
 
@@ -196,9 +208,9 @@ fn ownership_hooks_and_callback_failures() {
     assert!(unsafe { source2rust_host::init_host(&host) });
     source2rust_host::user_messages::register_all().unwrap();
     let callbacks = HOOKS.with_borrow(|hooks| hooks.clone());
-    assert!(callbacks.iter().all(|(id, _, _)| *id == 124));
-    let pre = callbacks.iter().find(|(_, mode, _)| *mode == EVENT_HOOK_PRE).unwrap().2;
-    let post = callbacks.iter().find(|(_, mode, _)| *mode == EVENT_HOOK_POST).unwrap().2;
+    assert!(callbacks.iter().all(|(id, _, _, _)| *id == 124));
+    let pre = callbacks.iter().find(|(_, mode, _, _)| *mode == EVENT_HOOK_PRE).unwrap().2;
+    let post = callbacks.iter().find(|(_, mode, _, _)| *mode == EVENT_HOOK_POST).unwrap().2;
     let handle = unsafe { create(c"TextMsg".as_ptr()) };
     assert_eq!(unsafe { pre(handle) }, HOOK_CHANGED);
     READ_ONLY.set(true);
@@ -262,7 +274,13 @@ fn ownership_hooks_and_callback_failures() {
     let hook = register_user_message!(EBaseUserMessages::UM_TextMsg, pOsT, observe_message);
     const TEXT_MSG: i32 = 124;
     register_user_message!(TEXT_MSG, observe_message);
-    HOOKS.with_borrow(|hooks| assert!(hooks[2..].iter().all(|(id, mode, _)| *id == 124 && *mode == EVENT_HOOK_POST)));
+    HOOKS.with_borrow(|hooks| {
+        assert!(
+            hooks[2..]
+                .iter()
+                .all(|(id, mode, _, incoming)| *id == 124 && *mode == EVENT_HOOK_POST && !incoming)
+        )
+    });
     hook.unregister();
     HOOKS.with_borrow(|hooks| assert_eq!(hooks.len(), 3));
     let named_hook = register_user_message!("UM_TextMsg", observe_message);
@@ -278,7 +296,18 @@ fn ownership_hooks_and_callback_failures() {
     cs_hook.unregister();
     assert_eq!(user_messages::message_id("HintText"), 323);
     assert!(std::panic::catch_unwind(|| register_user_message!("UnknownMessage", observe_message)).is_err());
-    assert!(unsafe { source2rust_host::user_messages::register(EBaseUserMessages(u32::MAX), EVENT_HOOK_PRE, pre) }.is_err());
+    assert!(unsafe { source2rust_host::user_messages::register(EBaseUserMessages(u32::MAX), EVENT_HOOK_PRE, false, pre) }.is_err());
     HOOKS.with_borrow(|hooks| assert_eq!(hooks.len(), 3));
+    let incoming = register_user_message!(user_messages::CLC_Messages::clc_Move, incoming, incoming_message);
+    let (id, mode, callback, direction) = HOOKS.with_borrow(|hooks| *hooks.last().unwrap());
+    assert_eq!((id, mode, direction), (21, EVENT_HOOK_PRE, true));
+    let handle = unsafe { create(c"Move".as_ptr()) };
+    assert_eq!(unsafe { callback(handle) }, HOOK_STOP);
+    unsafe { destroy(handle) };
+    incoming.unregister();
+    let named = register_user_message!("clc_Move", incoming, incoming_message);
+    named.unregister();
+    assert_eq!(user_messages::message_id("net_Tick"), 4);
+    assert_eq!(HOOKS.with_borrow(Vec::len), 3);
     source2rust_host::clear_host();
 }

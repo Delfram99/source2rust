@@ -44,6 +44,12 @@ fn read_buffer(mut call: impl FnMut(*mut u8, u32, *mut u32) -> bool) -> Result<V
 }
 
 impl UserMessage<'_> {
+    pub fn sender_slot(&self) -> Result<Option<i32>, ApiError> {
+        let function = user_message_api()?.umsg_get_sender.ok_or(ApiError::FunctionNotAvailable)?;
+        let slot = unsafe { function(self.handle) };
+        Ok((slot >= 0).then_some(slot))
+    }
+
     pub fn type_name(&self) -> Result<String, ApiError> {
         let function = user_message_api()?.umsg_get_type_name.ok_or(ApiError::FunctionNotAvailable)?;
         let pointer = unsafe { function(self.handle) };
@@ -232,6 +238,7 @@ impl Drop for OwnedUserMessage {
 pub struct UserMessageHook {
     message_id: i32,
     mode: i32,
+    incoming: bool,
     callback: S2RUserMessageCallback,
     _local: PhantomData<Rc<()>>,
 }
@@ -242,7 +249,7 @@ impl UserMessageHook {
     pub fn unregister(self) {
         let result = user_message_api().and_then(|api| {
             let function = api.umsg_unhook.ok_or(ApiError::FunctionNotAvailable)?;
-            success(unsafe { function(self.message_id, self.mode, self.callback) })
+            success(unsafe { function(self.message_id, self.mode, self.incoming, self.callback) })
         });
         expect_api(result, "user_message.unregister");
     }
@@ -250,13 +257,19 @@ impl UserMessageHook {
 
 /// # Safety
 /// The callback must obey the UserMessage ABI and remain valid until removed or plugin unload.
-pub unsafe fn register(message_id: impl TryInto<i32>, mode: i32, callback: S2RUserMessageCallback) -> Result<UserMessageHook, ApiError> {
+pub unsafe fn register(
+    message_id: impl TryInto<i32>,
+    mode: i32,
+    incoming: bool,
+    callback: S2RUserMessageCallback,
+) -> Result<UserMessageHook, ApiError> {
     let message_id = message_id.try_into().map_err(|_| ApiError::UserMessageOperationFailed)?;
     let function = user_message_api()?.umsg_hook.ok_or(ApiError::FunctionNotAvailable)?;
-    success(unsafe { function(message_id, mode, callback) })?;
+    success(unsafe { function(message_id, mode, incoming, callback) })?;
     Ok(UserMessageHook {
         message_id,
         mode,
+        incoming,
         callback,
         _local: PhantomData,
     })

@@ -69,7 +69,7 @@ double GetEngineTime()
 
 const char* GetGameDirectory()
 {
-    return Plat_GetGameDirectory();
+    return g_SMAPI->GetBaseDir();
 }
 
 bool IsServerPaused()

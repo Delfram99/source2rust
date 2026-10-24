@@ -392,6 +392,7 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         clear_plugin,
         umsg_create_by_id,
         umsg_get_type_name,
+        umsg_get_sender,
     }),
     abi_struct!(S2REngineApi {
         get_current_map,

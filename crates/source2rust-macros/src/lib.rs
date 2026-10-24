@@ -278,7 +278,7 @@ fn log(input: TokenStream, level: proc_macro2::TokenStream) -> TokenStream {
     .into()
 }
 
-/// Registers a UserMessage hook by string literal, enum or numeric ID. Defaults to Post; accepts pre/post in any ASCII case.
+/// Registers a UserMessage hook by string literal, enum or numeric ID. Defaults to Post; accepts pre/post or incoming in any ASCII case.
 #[proc_macro]
 pub fn register_user_message(input: TokenStream) -> TokenStream {
     let sdk = crate::sdk_path();
@@ -288,7 +288,7 @@ pub fn register_user_message(input: TokenStream) -> TokenStream {
         .into()
 }
 
-/// Registers a UserMessage hook by string literal, enum or numeric ID when the plugin loads. Defaults to Post.
+/// Registers a UserMessage hook by string literal, enum or numeric ID when the plugin loads. Defaults to Post; incoming selects client-to-server filtering.
 #[proc_macro_attribute]
 pub fn user_message_handler(attr: TokenStream, item: TokenStream) -> TokenStream {
     user_message_gen::attribute(attr.into(), parse_macro_input!(item as syn::ItemFn))

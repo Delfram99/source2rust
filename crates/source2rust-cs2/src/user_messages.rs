@@ -91,8 +91,38 @@
 //!
 //! Dropping the handle leaves the hook registered. Plugin unload removes it.
 //! Do not also annotate the same handler for automatic registration.
+//!
+//! # Incoming network messages
+//!
+//! `incoming` filters client-to-server protobufs before the engine processes them.
+//! This includes [`CLC_Messages::clc_Move`], whose `data` field contains encoded
+//! movement commands. It is a network message, not an outgoing user message.
+//! The same field accessors support scalar, bytes, nested and repeated fields.
+//!
+//! ```no_run
+//! use source2rust_cs2::prelude::*;
+//!
+//! #[user_message_handler(CLC_Messages::clc_Move, incoming)]
+//! fn movement(message: UserMessage<'_>) -> Action {
+//!     let sender = message.sender_slot().expect("incoming message");
+//!     let bytes = message.get_bytes("data");
+//!     // A replacement must contain valid movement encoding for the game.
+//!     message.set_bytes("data", &bytes);
+//!     info!("Received {} movement bytes from slot {sender}", bytes.len());
+//!     Action::Changed
+//! }
+//! ```
+//!
+//! Incoming hooks run before processing, with no Post phase. `Handled` blocks
+//! processing while allowing the remaining handlers; `Stop` also stops handlers.
+//! Edits are immediate and visible to subsequent handlers. Missing required protobuf
+//! fields block processing. Payload validity remains the plugin's responsibility.
+//! Recipient and reliability operations apply only to outgoing messages and raise
+//! an error in incoming hooks. A sender slot may not yet have a player controller.
+//! Bots do not send network movement packets. Hooks are removed on plugin unload;
+//! the engine filter is detached when a client disconnects.
 
-pub use crate::schema::enums::{EBaseUserMessages, ECstrike15UserMessages};
+pub use crate::schema::enums::{CLC_Messages, EBaseUserMessages, ECstrike15UserMessages, NET_Messages};
 pub use source2rust_sdk::user_messages::*;
 
 impl TryFrom<EBaseUserMessages> for i32 {
@@ -111,6 +141,20 @@ impl TryFrom<ECstrike15UserMessages> for i32 {
     }
 }
 
+impl TryFrom<CLC_Messages> for i32 {
+    type Error = core::num::TryFromIntError;
+    fn try_from(message: CLC_Messages) -> Result<Self, Self::Error> {
+        message.0.try_into()
+    }
+}
+
+impl TryFrom<NET_Messages> for i32 {
+    type Error = core::num::TryFromIntError;
+    fn try_from(message: NET_Messages) -> Result<Self, Self::Error> {
+        message.0.try_into()
+    }
+}
+
 /// Resolves a generated message name to its numeric ID.
 /// Short names prefer base messages. Use `UM_TextMsg` or `CS_UM_TextMsg_CSGOLegacy` to select explicitly.
 /// Unknown names panic. No engine interfaces are required.
@@ -119,6 +163,8 @@ pub fn message_id(name: &str) -> i32 {
     let enums = [
         (&crate::schema::generated::enums::EBaseUserMessages::ENUM, "UM_"),
         (&crate::schema::generated::enums::ECstrike15UserMessages::ENUM, "CS_UM_"),
+        (&crate::schema::generated::enums::CLC_Messages::ENUM, "clc_"),
+        (&crate::schema::generated::enums::NET_Messages::ENUM, "net_"),
     ];
     for (schema, prefix) in enums {
         if let Some(item) = schema

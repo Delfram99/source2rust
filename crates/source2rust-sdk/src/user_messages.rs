@@ -60,6 +60,12 @@
 //! or block dispatch; Post hooks cannot undo delivery. Hook macros accept numeric
 //! IDs in the common SDK; game SDKs additionally resolve names and generated IDs.
 //! All engine operations require the game thread. SDK wrappers panic on host errors.
+//!
+//! `incoming` hooks use the same reflection API for client-to-server protobufs
+//! before processing. [`UserMessage::sender_slot`] identifies the sender. Incoming
+//! hooks can edit or block a packet; they have no Post phase and no outgoing
+//! recipient/reliability metadata. Bytes getters return owned copies, so replacing
+//! a field cannot invalidate a previously returned buffer.
 
 use crate::players::Player;
 use crate::schema::{Color, QAngle, Vector, Vector2D};
@@ -73,6 +79,15 @@ pub struct UserMessage<'a>(host::UserMessage<'a>);
 impl<'a> From<host::UserMessage<'a>> for UserMessage<'a> {
     fn from(message: host::UserMessage<'a>) -> Self {
         Self(message)
+    }
+}
+
+impl UserMessage<'_> {
+    /// Returns the sender slot for an incoming hook, or `None` for an outgoing hook.
+    /// Resolve a player separately: early connection messages may precede its controller.
+    #[track_caller]
+    pub fn sender_slot(&self) -> Option<i32> {
+        expect_api(self.0.sender_slot(), "user_message.sender_slot")
     }
 }
 
