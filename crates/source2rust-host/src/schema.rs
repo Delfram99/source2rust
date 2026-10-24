@@ -1,6 +1,10 @@
 //! Schema access through re-resolvable paths rooted at entity handles.
 
-use std::ffi::{CStr, c_char};
+use std::{
+    ffi::{CStr, c_char},
+    fmt,
+    hash::{Hash, Hasher},
+};
 
 use crate::{ApiError, host};
 use smallvec::SmallVec;
@@ -9,12 +13,65 @@ pub use source2rust_abi::{S2RSchemaCollectionAction as CollectionAction, S2RSche
 
 const INLINE_PATH_CAPACITY: usize = 4;
 
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
-enum PathStep {
-    Field(&'static CStr, &'static CStr),
-    Index(i32),
-    SkeletonInstance,
-    VData,
+/// ABI-ready storage. Non-null names always come from immutable static C strings.
+#[repr(transparent)]
+#[derive(Clone, Copy)]
+struct PathStep(S2RSchemaField);
+
+impl PathStep {
+    fn field(class: &'static CStr, field: &'static CStr) -> Self {
+        Self(S2RSchemaField {
+            class_name: class.as_ptr(),
+            field_name: field.as_ptr(),
+            index: -1,
+        })
+    }
+
+    fn index(index: i32) -> Self {
+        Self(S2RSchemaField {
+            class_name: std::ptr::null(),
+            field_name: std::ptr::null(),
+            index,
+        })
+    }
+
+    fn names(&self) -> Option<(&'static CStr, &'static CStr)> {
+        if self.0.index != -1 {
+            return None;
+        }
+        // Field steps can only be constructed from &'static CStr; index steps
+        // never use -1. The stored pointers therefore remain valid for this view.
+        Some(unsafe { (CStr::from_ptr(self.0.class_name), CStr::from_ptr(self.0.field_name)) })
+    }
+}
+
+// SAFETY: These pointers refer only to immutable static names, never to engine objects.
+// Engine access still goes through the host's game-thread and validity checks.
+unsafe impl Send for PathStep {}
+// SAFETY: Sharing the static names cannot mutate them or access engine memory.
+unsafe impl Sync for PathStep {}
+
+impl PartialEq for PathStep {
+    fn eq(&self, other: &Self) -> bool {
+        self.0.index == other.0.index && self.names() == other.names()
+    }
+}
+impl Eq for PathStep {}
+impl Hash for PathStep {
+    fn hash<H: Hasher>(&self, state: &mut H) {
+        self.0.index.hash(state);
+        self.names().hash(state);
+    }
+}
+impl fmt::Debug for PathStep {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self.names() {
+            Some((class, field)) => f.debug_tuple("Field").field(&class).field(&field).finish(),
+            None if self.0.index == SCHEMA_PATH_SKELETON_INSTANCE => f.write_str("SkeletonInstance"),
+            None if self.0.index == SCHEMA_PATH_VDATA => f.write_str("VData"),
+            None => f.debug_tuple("Index").field(&self.0.index).finish(),
+        }
+    }
 }
 
 /// A checked path rooted at a full entity handle, resolved on each engine access.
@@ -41,21 +98,21 @@ impl SchemaObject {
     /// Appends a field step without reading the target yet.
     pub fn follow(&self, class: &'static CStr, field: &'static CStr) -> Self {
         let mut result = self.clone();
-        result.path.push(PathStep::Field(class, field));
+        result.path.push(PathStep::field(class, field));
         result
     }
 
     /// Appends an engine skeleton-instance step to this path.
     pub fn skeleton_instance(&self) -> Self {
         let mut result = self.clone();
-        result.path.push(PathStep::SkeletonInstance);
+        result.path.push(PathStep::index(SCHEMA_PATH_SKELETON_INSTANCE));
         result
     }
 
     /// Appends a static VData step to this path.
     pub fn v_data(&self) -> Self {
         let mut result = self.clone();
-        result.path.push(PathStep::VData);
+        result.path.push(PathStep::index(SCHEMA_PATH_VDATA));
         result
     }
 
@@ -83,7 +140,7 @@ impl SchemaObject {
     pub fn element(&self, index: usize) -> Result<Self, ApiError> {
         let index = i32::try_from(index).map_err(|_| ApiError::SchemaAccessFailed)?;
         let mut value = self.clone();
-        value.path.push(PathStep::Index(index));
+        value.path.push(PathStep::index(index));
         Ok(value)
     }
 
@@ -188,36 +245,12 @@ impl SchemaObject {
         if let Some(error) = self.error {
             return Err(error);
         }
-        let path: SmallVec<[S2RSchemaField; INLINE_PATH_CAPACITY]> = self
-            .path
-            .iter()
-            .map(|step| match step {
-                PathStep::Field(class, field) => S2RSchemaField {
-                    class_name: class.as_ptr(),
-                    field_name: field.as_ptr(),
-                    index: -1,
-                },
-                PathStep::Index(index) => S2RSchemaField {
-                    class_name: std::ptr::null(),
-                    field_name: std::ptr::null(),
-                    index: *index,
-                },
-                PathStep::SkeletonInstance => S2RSchemaField {
-                    class_name: std::ptr::null(),
-                    field_name: std::ptr::null(),
-                    index: SCHEMA_PATH_SKELETON_INSTANCE,
-                },
-                PathStep::VData => S2RSchemaField {
-                    class_name: std::ptr::null(),
-                    field_name: std::ptr::null(),
-                    index: SCHEMA_PATH_VDATA,
-                },
-            })
-            .collect();
+        // PathStep is transparent over S2RSchemaField. Borrow its contiguous
+        // storage for this synchronous call instead of rebuilding the ABI path.
         call(&S2RSchemaObject {
             entity_handle: self.entity_handle,
-            path: path.as_ptr(),
-            path_length: u32::try_from(path.len()).map_err(|_| ApiError::SchemaAccessFailed)?,
+            path: self.path.as_ptr().cast(),
+            path_length: u32::try_from(self.path.len()).map_err(|_| ApiError::SchemaAccessFailed)?,
         })
     }
 }

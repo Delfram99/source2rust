@@ -13,6 +13,8 @@
 
 class CServerSideClient;
 class CCLCMsg_RespondCvarValue;
+class CNETMsg_SetConVar;
+class INetworkMessageInternal;
 template <typename T>
 class CNetMessagePB;
 
@@ -24,6 +26,7 @@ class ConVarManager
 public:
     using Value = std::variant<bool, int32_t, float, std::string, Vector>;
 
+    ~ConVarManager();
     bool Initialize(char* error, std::size_t maxlen);
     void Shutdown();
     void Update();
@@ -41,6 +44,7 @@ public:
     bool Unhook(uintptr_t id);
     bool Query(int32_t slot, const char* name, S2RConVarQueryCallback callback, void* data, S2RConVarDrop release);
     bool QueryClientLanguage(int32_t slot, S2RConVarQueryCallback callback);
+    bool Replicate(int32_t slot, const char* const* names, const char* const* values, uint32_t count);
 
 private:
     bool StartQuery(int32_t slot, const char* name, S2RConVarQueryCallback callback, void* data, S2RConVarDrop release, uintptr_t owner);
@@ -78,6 +82,8 @@ private:
     uintptr_t m_NextHook = 1;
     uint32_t m_NextCookie = 0;
     std::unique_ptr<KHook::Virtual<CServerSideClient, bool, const CNetMessagePB<CCLCMsg_RespondCvarValue>&>> m_ResponseHook;
+    INetworkMessageInternal* m_ReplicationType = nullptr;
+    std::unique_ptr<CNetMessagePB<CNETMsg_SetConVar>> m_ReplicationMessage;
     bool m_Initialized = false;
     bool m_CancellingQueries = false;
 };

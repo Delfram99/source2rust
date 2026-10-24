@@ -2,18 +2,52 @@
 
 #include "../core/convars.hpp"
 #include "console.hpp"
-#include "engine2/igameeventsystem.h"
 #include "interfaces/interfaces.h"
 #include "engine2/ivengineserver2.h"
-#include "networksystem/inetworkmessages.h"
-#include <netmessages.pb.h>
+#include "tier0/icvar.h"
 
 #include <cmath>
+#include <type_traits>
 
 namespace source2rust
 {
 namespace
 {
+class ConVarWriteRef : public ConVarRefAbstract
+{
+public:
+    explicit ConVarWriteRef(const ConVarRefAbstract& ref) : ConVarRefAbstract(ref) {}
+
+    template <typename T>
+    void Set(T value)
+    {
+        static_assert(std::is_same_v<T, bool> || std::is_same_v<T, int32_t> || std::is_same_v<T, float>);
+        if (GetType() != TranslateConVarType<T>())
+        {
+            SetAs(value);
+            return;
+        }
+        auto* current = m_ConVarData->Value(-1);
+        if (!current)
+            return;
+
+        CVValue_t next(value), previous(static_cast<T>(*current));
+        // Even an unchanged value must reach the engine's filter callback.
+        if (!g_pCVar->CallFilterCallback(*this, -1, &next, &previous))
+            return;
+        *reinterpret_cast<T*>(current) = static_cast<T>(next);
+        m_ConVarData->Clamp(-1);
+        if (m_ConVarData->IsEqual(-1, &previous))
+            return;
+
+        CBufferStringN<64> previousText, nextText;
+        TypeTraits()->ValueToString(&previous, previousText);
+        TypeTraits()->ValueToString(current, nextText);
+        m_ConVarData->IncrementTimesChanged();
+        CallChangeCallbacks(-1, current, &previous, nextText.Get(), previousText.Get());
+    }
+};
+
 template <typename T>
 bool Read(uint64_t handle, T* value)
 {
@@ -35,7 +69,7 @@ bool Write(uint64_t handle, T value)
     if (ref->IsFlagSet(FCVAR_PERFORMING_CALLBACKS))
         g_ConVars.QueueSet(handle, value);
     else
-        ref->SetAs<T>(value);
+        ConVarWriteRef(*ref).Set(value);
     return true;
 }
 }  // namespace
@@ -227,29 +261,7 @@ void* ConVarGetValuePtr(uint64_t handle)
 
 bool SendMultipleConVarValues(int32_t slot, const char* const* names, const char* const* values, uint32_t count)
 {
-    if (!names || !values || slot < 0 || slot >= ABSOLUTE_PLAYER_LIMIT || !g_pEngineServer->GetPlayerNetInfo(CPlayerSlot(slot)))
-        return false;
-    for (uint32_t i = 0; i < count; ++i)
-        if (!names[i] || !*names[i] || !values[i])
-            return false;
-
-    auto* messageType = g_pNetworkMessages->FindNetworkMessagePartial("CNETMsg_SetConVar");
-    if (!messageType)
-        return false;
-
-    auto message = std::unique_ptr<CNetMessagePB<CNETMsg_SetConVar>>(messageType->AllocateMessage()->ToPB<CNETMsg_SetConVar>());
-    for (uint32_t i = 0; i < count; ++i)
-    {
-        auto* convar = message->mutable_convars()->add_cvars();
-        convar->set_name(names[i]);
-        convar->set_value(values[i]);
-    }
-
-    CPlayerBitVec recipients;
-    recipients.Set(slot);
-    g_pGameEventSystem->PostEventAbstract(-1, false, ABSOLUTE_PLAYER_LIMIT, reinterpret_cast<const uint64*>(recipients.Base()),
-                                          messageType, message.get(), 0, BUF_RELIABLE);
-    return true;
+    return g_ConVars.Replicate(slot, names, values, count);
 }
 
 void ClearPluginConVars(uintptr_t owner)

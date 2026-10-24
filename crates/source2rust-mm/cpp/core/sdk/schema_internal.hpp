@@ -51,6 +51,7 @@ bool ResolveVData(Value& value);
 bool ResolveMember(Value& value, const char* className, const char* fieldName);
 bool ValueAsObject(Value& value, Object& object);
 bool CanNotify(const Value& value, bool changeState);
+void ClearNotificationCache();
 bool CompatibleValue(const Value& value, S2RSchemaValueType kind, uint32_t size);
 bool ReadResolved(const Value& value, S2RSchemaValueType kind, uint8_t* output, uint32_t size);
 bool WriteResolved(const Value& value, S2RSchemaValueType kind, const uint8_t* input, uint32_t size, bool changeState);

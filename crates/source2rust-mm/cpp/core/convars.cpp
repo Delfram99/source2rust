@@ -20,6 +20,8 @@ namespace source2rust
 {
 ConVarManager g_ConVars;
 
+ConVarManager::~ConVarManager() = default;
+
 ConVarManager::Callback::~Callback()
 {
     ActivePluginScope scope(owner);
@@ -56,6 +58,43 @@ void ConVarManager::Shutdown()
     m_PendingValues.clear();
     m_ConVars.clear();
     m_Created.clear();
+    m_ReplicationMessage.reset();
+    m_ReplicationType = nullptr;
+}
+
+bool ConVarManager::Replicate(int32_t slot, const char* const* names, const char* const* values, uint32_t count)
+{
+    if (!m_Initialized || !names || !values || slot < 0 || slot >= ABSOLUTE_PLAYER_LIMIT ||
+        !g_pEngineServer->GetPlayerNetInfo(CPlayerSlot(slot)))
+        return false;
+    for (uint32_t i = 0; i < count; ++i)
+        if (!names[i] || !*names[i] || !values[i])
+            return false;
+
+    if (!m_ReplicationType)
+        m_ReplicationType = g_pNetworkMessages->FindNetworkMessageById(net_SetConVar);
+    if (!m_ReplicationType)
+        return false;
+
+    // Hooks can replicate again while this message is being dispatched. Keep the
+    // active message out of the cache so nested calls cannot clear or overwrite it.
+    auto message = std::move(m_ReplicationMessage);
+    if (!message)
+        message.reset(m_ReplicationType->AllocateMessage()->ToPB<CNETMsg_SetConVar>());
+    for (uint32_t i = 0; i < count; ++i)
+    {
+        auto* convar = message->mutable_convars()->add_cvars();
+        convar->set_name(names[i]);
+        convar->set_value(values[i]);
+    }
+
+    CPlayerBitVec recipients;
+    recipients.Set(slot);
+    g_pGameEventSystem->PostEventAbstract(-1, false, ABSOLUTE_PLAYER_LIMIT, reinterpret_cast<const uint64*>(recipients.Base()),
+                                          m_ReplicationType, message.get(), 0, BUF_RELIABLE);
+    message->Clear();
+    m_ReplicationMessage = std::move(message);
+    return true;
 }
 
 ConVarRefAbstract* ConVarManager::Get(uint64_t handle)

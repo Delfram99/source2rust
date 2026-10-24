@@ -73,10 +73,9 @@ private:
         S2RUserMessageCallback callback;
         bool operator==(const Subscription&) const = default;
     };
-
     using Subscriptions = std::vector<Subscription>;
-    using PostEvent = void (IGameEventSystem::*)(CSplitScreenSlot, bool, int, const uint64*, INetworkMessageInternal*, const CNetMessage*,
-                                                 unsigned long, NetChannelBufType_t);
+    using PostEvent = void (IGameEventSystem::*)(CSplitScreenSlot, bool, int, const uint64*, INetworkMessageInternal*,
+                                               const CNetMessage*, unsigned long, NetChannelBufType_t);
     static constexpr PostEvent kPostEvent = &IGameEventSystem::PostEventAbstract;
 
     uint64_t NextHandle();
@@ -84,15 +83,14 @@ private:
     int32_t Dispatch(MessageContext& message, int32_t mode);
     static KHook::Return<void> Hook_ChannelShutdown(INetChannel* channel, ENetworkDisconnectionReason reason);
     static KHook::Return<void> Hook_PostEvent(IGameEventSystem* system, CSplitScreenSlot slot, bool localOnly, int clientCount,
-                                              const uint64* clients, INetworkMessageInternal* type, const CNetMessage* data,
-                                              unsigned long size, NetChannelBufType_t buffer);
+                                      const uint64* clients, INetworkMessageInternal* type, const CNetMessage* data,
+                                      unsigned long size, NetChannelBufType_t buffer);
     static KHook::Return<void> Hook_PostEventPost(IGameEventSystem*, CSplitScreenSlot, bool, int clientCount, const uint64* clients,
-                                                  INetworkMessageInternal* type, const CNetMessage* data, unsigned long,
-                                                  NetChannelBufType_t buffer);
+                                          INetworkMessageInternal* type, const CNetMessage* data, unsigned long,
+                                          NetChannelBufType_t buffer);
 
     KHook::Virtual<IGameEventSystem, void, CSplitScreenSlot, bool, int, const uint64*, INetworkMessageInternal*, const CNetMessage*,
-                   unsigned long, NetChannelBufType_t>
-        m_PostEvent;
+                   unsigned long, NetChannelBufType_t> m_PostEvent;
     KHook::Virtual<INetChannel, void, ENetworkDisconnectionReason> m_ChannelShutdown;
     using SubscriptionMap = std::unordered_map<int, std::shared_ptr<const Subscriptions>>;
     std::array<SubscriptionMap, 2> m_Subscriptions;

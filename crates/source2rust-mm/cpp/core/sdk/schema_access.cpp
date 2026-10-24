@@ -146,7 +146,21 @@ void Notification::Send() const
 
 // Adapted from CS2Fixes. Copyright (C) 2023-2026 Source2ZE.
 // GPL-3.0-only; see LICENSE.
-bool FindNotification(uint8_t* pointer, const SchemaClassInfoData_t* info, uint8_t* address, Notification& notification)
+struct NotificationLayout
+{
+    size_t objectOffset = 0;
+    int virtualIndex = -1;
+    bool chained = false;
+};
+
+static std::unordered_map<const SchemaClassInfoData_t*, NotificationLayout> notificationLayouts;
+
+void ClearNotificationCache()
+{
+    notificationLayouts.clear();
+}
+
+static bool FindNotificationLayout(const SchemaClassInfoData_t* info, NotificationLayout& layout)
 {
     struct NetworkClass
     {
@@ -195,22 +209,49 @@ bool FindNotification(uint8_t* pointer, const SchemaClassInfoData_t* info, uint8
             offset > static_cast<size_t>(info->m_nSizeOf) - sizeof(CNetworkVarChainer))
             return false;
 
-        notification = {reinterpret_cast<uintptr_t>(pointer + offset), static_cast<uint32_t>(address - pointer), -1, true};
+        layout = {offset, -1, true};
         return true;
     }
 
     for (const auto& entry : classes)
     {
         size_t offset = 0;
-        if (FindClass(info, entry.name, offset))
+        const auto* notifier = FindClass(info, entry.name, offset);
+        // Some formerly polymorphic network structs are plain inline values.
+        // Let PrepareNotification fall back to their network root.
+        if (notifier && (notifier->m_nClassFlags1 & SCHEMA_CF1_HAS_VIRTUAL_MEMBERS))
         {
-            notification = {reinterpret_cast<uintptr_t>(pointer + offset), static_cast<uint32_t>(address - (pointer + offset)), entry.index,
-                            false};
+            layout = {offset, entry.index, false};
             return true;
         }
     }
 
     return false;
+}
+
+bool FindNotification(uint8_t* pointer, const SchemaClassInfoData_t* info, uint8_t* address, Notification& notification)
+{
+    if (!info)
+        return false;
+
+    auto found = notificationLayouts.find(info);
+    if (found == notificationLayouts.end())
+    {
+        NotificationLayout layout;
+        if (!FindNotificationLayout(info, layout))
+            return false;
+        found = notificationLayouts.emplace(info, layout).first;
+    }
+
+    const auto& layout = found->second;
+    if (layout.chained && (info->m_nSizeOf < static_cast<int>(sizeof(CNetworkVarChainer)) ||
+                          layout.objectOffset > static_cast<size_t>(info->m_nSizeOf) - sizeof(CNetworkVarChainer)))
+        return false;
+
+    auto* target = pointer + layout.objectOffset;
+    notification = {reinterpret_cast<uintptr_t>(target),
+                    static_cast<uint32_t>(address - (layout.chained ? pointer : target)), layout.virtualIndex, layout.chained};
+    return true;
 }
 
 bool PrepareNotification(const Field& field, bool changeState, Notification& notification)

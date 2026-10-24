@@ -1,6 +1,5 @@
-#include "schema_access.hpp"
+#include "schema_internal.hpp"
 
-#include "schema.hpp"
 #include "../core_config.hpp"
 #include "../memory.hpp"
 #include "interfaces/interfaces.h"
@@ -162,6 +161,7 @@ bool LookupField(const char* className, const char* fieldName, SchemaKey& key)
 
 bool InitializeMetadata()
 {
+    detail::ClearNotificationCache();
     g_Metadata.clear();
     auto* scope = g_pSchemaSystem ? g_pSchemaSystem->FindTypeScopeForModule(MODULE_PREFIX "server" MODULE_EXT) : nullptr;
     if (!scope || scope->m_ClassBindings.Count() <= 0)
@@ -178,6 +178,7 @@ bool InitializeMetadata()
 
 void ShutdownMetadata()
 {
+    detail::ClearNotificationCache();
     g_Metadata.clear();
 }
 
