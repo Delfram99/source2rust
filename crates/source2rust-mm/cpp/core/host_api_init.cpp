@@ -24,6 +24,7 @@
 #include "../natives/user_messages.hpp"
 
 #include "source2rust_ffi.hpp"
+#include "bridge.hpp"
 
 #include <cstring>
 
@@ -94,7 +95,7 @@ const void* Source2RustPlugin::GetInterface(const char* name, int version) noexc
         if (std::strcmp(name, entry.name) == 0)
             return entry.ptr;
 
-    return nullptr;
+    return raw_sdk::GetInterface(name);
 }
 
 void Source2RustPlugin::InitializeHostApi()

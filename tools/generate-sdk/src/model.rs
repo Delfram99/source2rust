@@ -1,0 +1,1103 @@
+use clang::{Accessibility, Entity, EntityKind, Type, TypeKind};
+use serde::Serialize;
+use sha2::{Digest, Sha256};
+use std::collections::{BTreeMap, BTreeSet};
+
+use crate::{Config, Result};
+
+#[derive(Clone)]
+pub struct WireType {
+    pub cpp: String,
+    pub rust: String,
+}
+
+pub struct NativeType {
+    pub cpp: String,
+    pub size: Option<usize>,
+    pub align: Option<usize>,
+}
+
+pub struct Function {
+    pub name: String,
+    pub parameters: Vec<(String, WireType)>,
+    pub result: Option<WireType>,
+    pub record_result: bool,
+    pub body: String,
+    pub declaration: String,
+}
+
+#[derive(Serialize)]
+pub struct Coverage {
+    declaration: String,
+    status: &'static str,
+    reason: String,
+}
+
+pub struct Model {
+    pub types: BTreeMap<String, NativeType>,
+    pub functions: Vec<Function>,
+    pub coverage: Vec<Coverage>,
+    pub constants: BTreeMap<String, (String, i128)>,
+    pub aliases: BTreeMap<String, String>,
+    native_names: BTreeMap<String, String>,
+}
+
+pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
+    let mut declarations = BTreeMap::new();
+    index(root, &mut declarations);
+    let mut model = Model {
+        types: BTreeMap::new(),
+        functions: Vec::new(),
+        coverage: Vec::new(),
+        constants: BTreeMap::new(),
+        aliases: BTreeMap::new(),
+        native_names: BTreeMap::new(),
+    };
+    let mut probes = BTreeMap::new();
+    for alias in config.aliases.keys() {
+        if let Some(ty) = declarations.get(alias).and_then(|e| e.get_typedef_underlying_type()) {
+            let name = ty.get_canonical_type().get_display_name();
+            model.native_names.insert(name.clone(), alias.clone());
+            if let Some(probe) = probe(&declarations, alias) {
+                probes.insert(name, probe);
+            }
+        }
+    }
+    let mut visited = BTreeSet::new();
+    for name in config.types.iter().chain(config.aliases.keys()) {
+        let entity = declarations
+            .get(name)
+            .ok_or_else(|| format!("type {name} was not found in the headers"))?;
+        let ty = entity
+            .get_typedef_underlying_type()
+            .or_else(|| entity.get_type())
+            .ok_or("type has no definition")?;
+        let ty = ty.get_canonical_type();
+        let wire = model.wire(ty)?;
+        if config.aliases.contains_key(name) && wire.rust != format!("types::{name}") {
+            model.aliases.insert(name.clone(), wire.rust.trim_start_matches("types::").into());
+        }
+        let definition = probe(&declarations, name).unwrap_or_else(|| {
+            ty.get_declaration()
+                .and_then(|e| e.get_definition())
+                .or_else(|| ty.get_declaration())
+                .unwrap_or(*entity)
+        });
+        model.class(definition, ty, config, &mut visited, &probes)?;
+    }
+    let adapter_names = config.adapters.values().flatten().collect::<BTreeSet<_>>();
+    for name in config
+        .functions
+        .iter()
+        .chain(adapter_names.iter().copied())
+        .collect::<BTreeSet<_>>()
+    {
+        let mut overloads = BTreeMap::new();
+        find_functions(root, name, &mut overloads);
+        if overloads.is_empty() {
+            return Err(format!("function {name} not found").into());
+        }
+        for entity in overloads.values() {
+            model.operation(*entity, None, config);
+            if adapter_names.contains(name) && model.coverage.last().is_none_or(|c| c.status != "generated") {
+                return Err(format!("adapter {name} could not be generated").into());
+            }
+        }
+    }
+    for name in &config.globals {
+        let entity = declarations.get(name).ok_or_else(|| format!("global {name} not found"))?;
+        model.field(*entity, None, config);
+    }
+    for name in config.types.iter().chain(config.aliases.keys()) {
+        let Some(trait_value) = declarations.get(&destructor_probe(name)) else {
+            continue;
+        };
+        let needs_destructor = match trait_value.evaluate() {
+            Some(clang::EvaluationResult::SignedInteger(value)) => value != 0,
+            Some(clang::EvaluationResult::UnsignedInteger(value)) => value != 0,
+            _ => return Err(format!("could not evaluate destructor traits for {name}").into()),
+        };
+        if !needs_destructor {
+            continue;
+        }
+        let entity = declarations[name];
+        let ty = entity
+            .get_typedef_underlying_type()
+            .or_else(|| entity.get_type())
+            .ok_or("type has no definition")?
+            .get_canonical_type();
+        let declaration = ty.get_declaration().ok_or("record has no declaration")?;
+        let declaration = declaration.get_template().unwrap_or(declaration);
+        if declaration.get_children().iter().any(|e| e.get_kind() == EntityKind::Destructor) {
+            continue;
+        }
+        let wire = model.wire(ty)?;
+        let id = wire.rust.trim_start_matches("types::");
+        let name = format!("{id}_destroy");
+        if model.functions.iter().any(|f| f.name == name)
+            || !model
+                .functions
+                .iter()
+                .any(|f| f.record_result && f.result.as_ref().is_some_and(|r| r.rust == wire.rust))
+        {
+            continue;
+        }
+        let declaration = format!(
+            "{}::~{}",
+            wire.cpp,
+            ty.get_declaration()
+                .and_then(|e| e.get_name())
+                .ok_or("unnamed record")?
+                .split('<')
+                .next()
+                .unwrap()
+        );
+        if let Some(reason) = config.exclude.get(&declaration) {
+            model.coverage.push(Coverage {
+                declaration,
+                status: "excluded",
+                reason: reason.clone(),
+            });
+            continue;
+        }
+        model.coverage.push(Coverage {
+            declaration: declaration.clone(),
+            status: "generated",
+            reason: name.clone(),
+        });
+        model.functions.push(Function {
+            name,
+            parameters: vec![(
+                "this_".into(),
+                WireType {
+                    cpp: format!("{}*", wire.cpp),
+                    rust: format!("*mut {}", wire.rust),
+                },
+            )],
+            result: None,
+            record_result: false,
+            body: "std::destroy_at(this_);".into(),
+            declaration,
+        });
+    }
+    model.functions.sort_by(|a, b| a.name.cmp(&b.name));
+    for pair in model.functions.windows(2) {
+        if pair[0].name == pair[1].name {
+            return Err(format!("generated name collision: {}", pair[0].name).into());
+        }
+    }
+    model.coverage.sort_by(|a, b| a.declaration.cmp(&b.declaration));
+    Ok(model)
+}
+
+pub fn template_probes(root: Entity<'_>, config: &Config) -> Result<String> {
+    use std::fmt::Write;
+    let mut declarations = BTreeMap::new();
+    index(root, &mut declarations);
+    let mut source = String::from("#include <type_traits>\n");
+    for name in config.types.iter().chain(config.aliases.keys()) {
+        let entity = declarations.get(name).ok_or_else(|| format!("type {name} not found"))?;
+        let ty = entity
+            .get_typedef_underlying_type()
+            .or_else(|| entity.get_type())
+            .ok_or("type has no definition")?;
+        if ty.get_sizeof().is_ok() {
+            writeln!(
+                source,
+                "inline constexpr bool {} = std::is_destructible_v<{name}> && !std::is_trivially_destructible_v<{name}>;",
+                destructor_probe(name)
+            )?;
+        }
+    }
+    for (alias, cpp) in &config.aliases {
+        let entity = declarations.get(alias).ok_or_else(|| format!("alias {alias} not found"))?;
+        let ty = entity
+            .get_typedef_underlying_type()
+            .ok_or("alias has no type")?
+            .get_canonical_type();
+        let Some(template) = ty.get_declaration().and_then(|e| e.get_template()) else {
+            continue;
+        };
+        let template_name = template.get_name().ok_or("template has no name")?;
+        let spelling = |ty: Type<'_>| qualify_injected_name(&ty.get_display_name(), &template_name, cpp);
+        let namespace = template
+            .get_semantic_parent()
+            .filter(|p| p.get_kind() == EntityKind::Namespace)
+            .and_then(qualified);
+        if let Some(namespace) = &namespace {
+            writeln!(source, "namespace {namespace} {{")?;
+        }
+        writeln!(source, "struct S2RInspect_{alias} {{")?;
+        let parameters = template
+            .get_children()
+            .into_iter()
+            .filter(|e| e.get_kind() == EntityKind::TemplateTypeParameter)
+            .collect::<Vec<_>>();
+        let arguments = ty.get_template_argument_types().ok_or("template arguments are unavailable")?;
+        if parameters.len() != arguments.len() {
+            return Err(format!("{alias}: non-type template parameters need an explicit adapter").into());
+        }
+        for (parameter, argument) in parameters.iter().zip(arguments) {
+            writeln!(
+                source,
+                "using {} = {};",
+                parameter.get_name().ok_or("unnamed template parameter")?,
+                argument.ok_or("non-type template argument")?.get_display_name()
+            )?;
+        }
+        for member in template.get_children() {
+            if matches!(member.get_accessibility(), Some(Accessibility::Private | Accessibility::Protected)) {
+                continue;
+            }
+            if matches!(member.get_kind(), EntityKind::TypedefDecl | EntityKind::TypeAliasDecl) {
+                let name = member.get_name().ok_or("unnamed typedef")?;
+                writeln!(source, "using {name} = typename {cpp}::{name};")?;
+            }
+        }
+        for (i, member) in template.get_children().into_iter().enumerate() {
+            if matches!(member.get_accessibility(), Some(Accessibility::Private | Accessibility::Protected)) {
+                continue;
+            }
+            match member.get_kind() {
+                EntityKind::BaseSpecifier => {
+                    writeln!(
+                        source,
+                        "using S2RBase{i} = {};",
+                        member.get_type().ok_or("template base has no type")?.get_display_name()
+                    )?;
+                }
+                EntityKind::Method | EntityKind::Constructor | EntityKind::Destructor => {
+                    if member.get_kind() == EntityKind::Method {
+                        let result = member.get_result_type().ok_or("template method has no result")?;
+                        writeln!(source, "using Result{i} = {};", spelling(result))?;
+                    }
+                    let mut args = Vec::new();
+                    for (j, argument) in member.get_arguments().unwrap_or_default().iter().enumerate() {
+                        writeln!(
+                            source,
+                            "using Arg{i}_{j} = {};",
+                            spelling(argument.get_type().ok_or("template argument has no type")?)
+                        )?;
+                        args.push(format!("Arg{i}_{j}"));
+                    }
+                    let head = match member.get_kind() {
+                        EntityKind::Constructor => format!("S2RInspect_{alias}"),
+                        EntityKind::Destructor => format!("~S2RInspect_{alias}"),
+                        _ => format!("Result{i} {}", member.get_name().ok_or("unnamed method")?),
+                    };
+                    let ref_qualifier = match member.get_type().and_then(|t| t.get_ref_qualifier()) {
+                        Some(clang::RefQualifier::LValue) => " &",
+                        Some(clang::RefQualifier::RValue) => " &&",
+                        _ => "",
+                    };
+                    if member.is_variadic() {
+                        args.push("...".into());
+                    }
+                    writeln!(
+                        source,
+                        "{}{}{}{head}({}){}{ref_qualifier}{};",
+                        if member.is_inline_function() || member.is_definition() || member.get_definition().is_some() {
+                            "inline "
+                        } else {
+                            ""
+                        },
+                        if member.is_static_method() { "static " } else { "" },
+                        if member.is_virtual_method() { "virtual " } else { "" },
+                        args.join(", "),
+                        if member.is_const_method() { " const" } else { "" },
+                        if is_deleted(member) { " = delete" } else { "" }
+                    )?;
+                }
+                EntityKind::FieldDecl => {
+                    writeln!(
+                        source,
+                        "using Field{i} = {};\nField{i} {};",
+                        member.get_type().ok_or("template field has no type")?.get_display_name(),
+                        member.get_name().ok_or("unnamed field")?
+                    )?;
+                }
+                _ => {}
+            }
+        }
+        source.push_str("};\n");
+        if let Some(namespace) = &namespace {
+            writeln!(source, "}}\nusing S2RInspect_{alias} = {namespace}::S2RInspect_{alias};")?;
+        }
+    }
+    Ok(source)
+}
+
+fn destructor_probe(name: &str) -> String {
+    format!("S2RNeedsDestructor_{:x}", Sha256::digest(name.as_bytes()))
+}
+
+fn qualify_injected_name(value: &str, name: &str, specialization: &str) -> String {
+    let mut result = String::new();
+    let mut rest = value;
+    while let Some(index) = rest.find(name) {
+        result.push_str(&rest[..index]);
+        let after = &rest[index + name.len()..];
+        let boundary = |c: char| !c.is_ascii_alphanumeric() && c != '_';
+        let before_ok = index == 0 || rest[..index].chars().next_back().is_some_and(boundary);
+        let after_ok = after.chars().next().is_none_or(boundary) && !after.trim_start().starts_with('<');
+        result.push_str(if before_ok && after_ok { specialization } else { name });
+        rest = after;
+    }
+    result.push_str(rest);
+    result
+}
+
+pub fn template_bases(root: Entity<'_>, config: &Config) -> BTreeMap<String, String> {
+    let mut declarations = BTreeMap::new();
+    index(root, &mut declarations);
+    let known = config
+        .aliases
+        .keys()
+        .filter_map(|name| declarations.get(name)?.get_typedef_underlying_type())
+        .map(|t| t.get_canonical_type().get_display_name())
+        .collect::<BTreeSet<_>>();
+    let mut additions = BTreeMap::new();
+    for alias in config.aliases.keys() {
+        let Some(entity) = probe(&declarations, alias) else {
+            continue;
+        };
+        for child in entity.get_children() {
+            if !child.get_name().is_some_and(|s| s.starts_with("S2RBase")) {
+                continue;
+            }
+            if let Some(ty) = child.get_typedef_underlying_type() {
+                let ty = ty.get_canonical_type();
+                let cpp = ty.get_display_name();
+                if !known.contains(&cpp) && ty.get_declaration().and_then(|e| e.get_template()).is_some() {
+                    let hash = format!("{:x}", Sha256::digest(cpp.as_bytes()));
+                    additions.insert(format!("Base_{}", &hash[..12]), cpp);
+                }
+            }
+        }
+    }
+    additions
+}
+
+fn probe<'tu>(declarations: &BTreeMap<String, Entity<'tu>>, alias: &str) -> Option<Entity<'tu>> {
+    let entity = *declarations.get(&format!("S2RInspect_{alias}"))?;
+    Some(
+        entity
+            .get_typedef_underlying_type()
+            .and_then(|ty| ty.get_canonical_type().get_declaration())
+            .unwrap_or(entity),
+    )
+}
+
+fn index<'tu>(entity: Entity<'tu>, out: &mut BTreeMap<String, Entity<'tu>>) {
+    for child in entity.get_children() {
+        if child.is_declaration()
+            && let Some(name) = qualified(child)
+            && (child.is_definition() || !out.contains_key(&name))
+        {
+            out.insert(name, child);
+        }
+        if matches!(
+            child.get_kind(),
+            EntityKind::Namespace | EntityKind::LinkageSpec | EntityKind::ClassDecl | EntityKind::StructDecl
+        ) {
+            index(child, out);
+        }
+    }
+}
+
+fn find_functions<'tu>(entity: Entity<'tu>, name: &str, out: &mut BTreeMap<String, Entity<'tu>>) {
+    for child in entity.get_children() {
+        if child.get_kind() == EntityKind::FunctionDecl && qualified(child).as_deref() == Some(name) {
+            let signature = child
+                .get_type()
+                .map(|t| t.get_canonical_type().get_display_name())
+                .unwrap_or_default();
+            if child.is_definition() || !out.contains_key(&signature) {
+                out.insert(signature, child);
+            }
+        }
+        if matches!(child.get_kind(), EntityKind::Namespace | EntityKind::LinkageSpec) {
+            find_functions(child, name, out);
+        }
+    }
+}
+
+fn qualified(entity: Entity<'_>) -> Option<String> {
+    let name = entity.get_name()?;
+    if name.is_empty() {
+        return None;
+    }
+    let parent = entity.get_semantic_parent()?;
+    if parent.get_kind() == EntityKind::EnumDecl && parent.get_name().is_none_or(|name| name.is_empty()) {
+        return Some(match parent.get_semantic_parent().and_then(qualified) {
+            Some(scope) => format!("{scope}::{name}"),
+            None => name,
+        });
+    }
+    if matches!(
+        parent.get_kind(),
+        EntityKind::Namespace | EntityKind::ClassDecl | EntityKind::StructDecl | EntityKind::EnumDecl
+    ) {
+        Some(format!("{}::{name}", qualified(parent)?))
+    } else {
+        Some(name)
+    }
+}
+
+fn is_deleted(entity: Entity<'_>) -> bool {
+    entity.get_range().is_some_and(|range| {
+        let tokens = range.tokenize();
+        tokens
+            .windows(2)
+            .any(|pair| pair[0].get_spelling() == "=" && pair[1].get_spelling() == "delete")
+    })
+}
+
+pub fn identifier(value: &str) -> String {
+    let mut result = String::new();
+    for c in value.chars() {
+        if c.is_ascii_alphanumeric() || c == '_' {
+            result.push(c);
+        } else if !result.ends_with('_') {
+            result.push('_');
+        }
+    }
+    let result = result.trim_matches('_');
+    if result.chars().next().is_some_and(|c| c.is_ascii_digit()) {
+        format!("T_{result}")
+    } else {
+        result.to_owned()
+    }
+}
+
+impl Model {
+    fn wire(&mut self, ty: Type<'_>) -> Result<WireType> {
+        let ty = ty.get_canonical_type();
+        public_type(ty, 0)?;
+        if ty.is_volatile_qualified() {
+            return Err("volatile type requires a dedicated adapter".into());
+        }
+        let cpp = ty.get_display_name();
+        let rust = match ty.get_kind() {
+            TypeKind::Void => "core::ffi::c_void".into(),
+            TypeKind::Bool => "bool".into(),
+            TypeKind::CharS | TypeKind::CharU => "core::ffi::c_char".into(),
+            TypeKind::SChar => "i8".into(),
+            TypeKind::UChar => "u8".into(),
+            TypeKind::Short => "i16".into(),
+            TypeKind::UShort => "u16".into(),
+            TypeKind::Int => "i32".into(),
+            TypeKind::UInt => "u32".into(),
+            TypeKind::Long => "core::ffi::c_long".into(),
+            TypeKind::ULong => "core::ffi::c_ulong".into(),
+            TypeKind::LongLong => "i64".into(),
+            TypeKind::ULongLong => "u64".into(),
+            TypeKind::Float => "f32".into(),
+            TypeKind::Double => "f64".into(),
+            TypeKind::Pointer => {
+                let pointee = ty.get_pointee_type().ok_or("pointer without pointee")?;
+                if pointee.get_kind() == TypeKind::FunctionPrototype {
+                    if pointee.is_variadic() {
+                        return Err("variadic callback requires an adapter".into());
+                    }
+                    let supported = |t: Type<'_>| {
+                        !matches!(
+                            t.get_canonical_type().get_kind(),
+                            TypeKind::Record | TypeKind::LValueReference | TypeKind::RValueReference
+                        )
+                    };
+                    let result = pointee.get_result_type().ok_or("callback has no result")?;
+                    let arguments = pointee.get_argument_types().ok_or("callback has no prototype")?;
+                    if !supported(result) || !arguments.iter().all(|t| supported(*t)) {
+                        return Err("callback with C++ values or references requires an adapter".into());
+                    }
+                    let args = arguments
+                        .into_iter()
+                        .map(|t| self.wire(t).map(|w| w.rust))
+                        .collect::<Result<Vec<_>>>()?;
+                    let result = if result.get_kind() == TypeKind::Void {
+                        "()".into()
+                    } else {
+                        self.wire(result)?.rust
+                    };
+                    let abi = match pointee.get_calling_convention() {
+                        Some(clang::CallingConvention::Cdecl) => "C",
+                        Some(clang::CallingConvention::Win64) => "win64",
+                        Some(clang::CallingConvention::SysV64) => "sysv64",
+                        _ => return Err("unsupported callback calling convention".into()),
+                    };
+                    return Ok(WireType {
+                        cpp,
+                        rust: format!("Option<unsafe extern \"{abi}\" fn({}) -> {result}>", args.join(", ")),
+                    });
+                }
+                let inner = self.wire(pointee)?;
+                format!("*{} {}", if pointee.is_const_qualified() { "const" } else { "mut" }, inner.rust)
+            }
+            TypeKind::LValueReference | TypeKind::RValueReference => {
+                let pointee = ty.get_pointee_type().ok_or("reference without pointee")?;
+                let inner = self.wire(pointee)?;
+                return Ok(WireType {
+                    cpp: format!("std::add_pointer_t<{}>", pointee.get_display_name()),
+                    rust: format!("*{} {}", if pointee.is_const_qualified() { "const" } else { "mut" }, inner.rust),
+                });
+            }
+            TypeKind::Enum => {
+                let entity = ty.get_declaration().ok_or("enum without declaration")?;
+                let underlying = self.wire(entity.get_enum_underlying_type().ok_or("enum without underlying type")?)?;
+                for constant in entity.get_children() {
+                    if let Some((signed, unsigned)) = constant.get_enum_constant_value() {
+                        let name = identifier(&qualified(constant).ok_or("anonymous enum constant")?);
+                        let value = if underlying.rust.starts_with('u') || underlying.rust.contains("c_ulong") {
+                            unsigned as i128
+                        } else {
+                            signed as i128
+                        };
+                        self.constants.insert(name, (underlying.rust.clone(), value));
+                    }
+                }
+                return Ok(underlying);
+            }
+            TypeKind::Record => {
+                let name = cpp.strip_prefix("const ").unwrap_or(&cpp).to_owned();
+                if name.contains("(anonymous") || name.contains("(unnamed") {
+                    return Err("anonymous record".into());
+                }
+                let mut id = self.native_names.get(&name).cloned().unwrap_or_else(|| identifier(&name));
+                if name.contains('<') && !self.native_names.contains_key(&name) {
+                    let hash = format!("{:x}", Sha256::digest(name.as_bytes()));
+                    id = format!("{id}_{}", &hash[..8]);
+                }
+                if let Some(existing) = self.types.get(&id) {
+                    if existing.cpp != name {
+                        return Err(format!("type name collision: {id}").into());
+                    }
+                } else {
+                    self.types.insert(
+                        id.clone(),
+                        NativeType {
+                            cpp: name,
+                            size: ty.get_sizeof().ok(),
+                            align: ty.get_alignof().ok(),
+                        },
+                    );
+                }
+                format!("types::{id}")
+            }
+            TypeKind::ConstantArray => {
+                let element = self.wire(ty.get_element_type().ok_or("array has no element type")?)?;
+                format!("[{}; {}]", element.rust, ty.get_size().ok_or("array has no size")?)
+            }
+            other => return Err(format!("unsupported type {cpp} ({other:?})").into()),
+        };
+        Ok(WireType { cpp, rust })
+    }
+
+    fn class<'tu>(
+        &mut self,
+        entity: Entity<'tu>,
+        ty: Type<'tu>,
+        config: &Config,
+        visited: &mut BTreeSet<String>,
+        probes: &BTreeMap<String, Entity<'tu>>,
+    ) -> Result<()> {
+        let name = ty.get_display_name();
+        if !visited.insert(name.clone()) {
+            return Ok(());
+        }
+        if let Some(template) = ty.get_declaration().and_then(|e| e.get_template()) {
+            for child in template.get_children() {
+                if matches!(
+                    child.get_kind(),
+                    EntityKind::FunctionTemplate | EntityKind::ConversionFunction | EntityKind::VarDecl | EntityKind::EnumDecl
+                ) && !matches!(child.get_accessibility(), Some(Accessibility::Private | Accessibility::Protected))
+                {
+                    self.unsupported(
+                        format!("{name}::{}", child.get_display_name().unwrap_or_default()),
+                        &format!("{name}::{}", child.get_name().unwrap_or_default()),
+                        if child.get_kind() == EntityKind::FunctionTemplate {
+                            "function template requires a concrete specialization"
+                        } else {
+                            "this template member requires a concrete adapter"
+                        }
+                        .into(),
+                        config,
+                    );
+                }
+            }
+        }
+        let entity = probes.get(&name).copied().unwrap_or(entity);
+        for child in entity.get_children() {
+            if matches!(child.get_accessibility(), Some(Accessibility::Private | Accessibility::Protected)) {
+                continue;
+            }
+            match child.get_kind() {
+                EntityKind::Method | EntityKind::Constructor | EntityKind::Destructor | EntityKind::ConversionFunction => {
+                    self.operation(child, Some(ty), config)
+                }
+                EntityKind::FieldDecl | EntityKind::VarDecl => self.field(child, Some(ty), config),
+                EntityKind::BaseSpecifier | EntityKind::TypeAliasDecl
+                    if child.get_kind() == EntityKind::BaseSpecifier || child.get_name().is_some_and(|n| n.starts_with("S2RBase")) =>
+                {
+                    let base = child
+                        .get_typedef_underlying_type()
+                        .or_else(|| child.get_type())
+                        .ok_or("base without type")?
+                        .get_canonical_type();
+                    let from = self.wire(ty)?;
+                    let to = self.wire(base)?;
+                    for is_const in [false, true] {
+                        let qualifier = if is_const { "const " } else { "" };
+                        let rust_ptr = if is_const { "const" } else { "mut" };
+                        let name = format!(
+                            "{}_as_{}{}",
+                            from.rust.trim_start_matches("types::"),
+                            to.rust.trim_start_matches("types::"),
+                            if is_const { "_const" } else { "" }
+                        );
+                        self.functions.push(Function {
+                            name,
+                            parameters: vec![(
+                                "this_".into(),
+                                WireType {
+                                    cpp: format!("{qualifier}{}*", from.cpp),
+                                    rust: format!("*{rust_ptr} {}", from.rust),
+                                },
+                            )],
+                            result: Some(WireType {
+                                cpp: format!("{qualifier}{}*", to.cpp),
+                                rust: format!("*{rust_ptr} {}", to.rust),
+                            }),
+                            record_result: false,
+                            body: format!("*result = static_cast<{qualifier}{}*>(this_);", to.cpp),
+                            declaration: format!("{} -> {}", from.cpp, to.cpp),
+                        });
+                    }
+                    if let Some(declaration) = base.get_declaration() {
+                        self.class(declaration, base, config, visited, probes)?;
+                    }
+                }
+                EntityKind::FunctionTemplate => self.unsupported(
+                    format!("{name}::{}", child.get_display_name().unwrap_or_default()),
+                    &format!("{name}::{}", child.get_name().unwrap_or_default()),
+                    "function template requires a concrete specialization".into(),
+                    config,
+                ),
+                EntityKind::EnumDecl => {
+                    self.wire(child.get_type().ok_or("enum has no type")?)?;
+                }
+                _ => {}
+            }
+        }
+        Ok(())
+    }
+
+    fn operation(&mut self, entity: Entity<'_>, owner: Option<Type<'_>>, config: &Config) {
+        let declaration = format!(
+            "{}{}{}",
+            owner.map(|t| format!("{}::", t.get_display_name())).unwrap_or_default(),
+            entity.get_name().unwrap_or_default(),
+            entity.get_type().map(|t| format!(" {}", t.get_display_name())).unwrap_or_default()
+        );
+        let key = owner
+            .map(|ty| format!("{}::{}", ty.get_display_name(), entity.get_name().unwrap_or_default()))
+            .unwrap_or_else(|| qualified(entity).unwrap_or_default());
+        if let Some(reason) = config.exclude.get(&key) {
+            self.coverage.push(Coverage {
+                declaration,
+                status: "excluded",
+                reason: reason.clone(),
+            });
+            return;
+        }
+        match self.make_operation(entity, owner, &declaration, config.linked.contains(&key)) {
+            Ok(function) => {
+                self.coverage.push(Coverage {
+                    declaration,
+                    status: "generated",
+                    reason: function.name.clone(),
+                });
+                self.functions.push(function);
+            }
+            Err(error) => self.unsupported(declaration, &key, error.to_string(), config),
+        }
+    }
+
+    fn unsupported(&mut self, declaration: String, key: &str, reason: String, config: &Config) {
+        let (status, reason) = if let Some(adapters) = config.adapters.get(key).filter(|names| !names.is_empty()) {
+            ("adapted", adapters.join(", "))
+        } else {
+            ("unsupported", config.unavailable.get(key).cloned().unwrap_or(reason))
+        };
+        self.coverage.push(Coverage {
+            declaration,
+            status,
+            reason,
+        });
+    }
+
+    fn make_operation(&mut self, entity: Entity<'_>, owner: Option<Type<'_>>, declaration: &str, linked: bool) -> Result<Function> {
+        if is_deleted(entity) {
+            return Err("deleted C++ function".into());
+        }
+        if entity.is_variadic() {
+            return Err("variadic function requires a typed adapter".into());
+        }
+        if !linked
+            && !entity.is_virtual_method()
+            && !entity.is_inline_function()
+            && !entity.is_definition()
+            && entity.get_definition().is_none()
+        {
+            return Err("out-of-line implementation must be explicitly linked before exposing this declaration".into());
+        }
+        let kind = entity.get_kind();
+        let cpp_name = entity.get_name().ok_or("unnamed function")?;
+        if kind == EntityKind::Constructor && owner.and_then(|t| t.get_declaration()).is_some_and(|e| e.is_abstract_record()) {
+            return Err("abstract class cannot be constructed".into());
+        }
+        let mut parameters = Vec::new();
+        let is_method = owner.is_some() && !entity.is_static_method() && kind != EntityKind::Constructor;
+        if is_method {
+            let wire = self.wire(owner.unwrap())?;
+            parameters.push((
+                "this_".into(),
+                WireType {
+                    cpp: format!("{}{}*", if entity.is_const_method() { "const " } else { "" }, wire.cpp),
+                    rust: format!("*{} {}", if entity.is_const_method() { "const" } else { "mut" }, wire.rust),
+                },
+            ));
+        }
+        let mut call_args = Vec::new();
+        let mut original_args = Vec::new();
+        let mut value_guards = String::new();
+        for (i, argument) in entity.get_arguments().unwrap_or_default().into_iter().enumerate() {
+            let ty = argument.get_type().ok_or("argument has no type")?.get_canonical_type();
+            let name = format!("arg{i}");
+            let mut wire = self.wire(ty)?;
+            original_args.push(ty.get_display_name());
+            call_args.push(match ty.get_kind() {
+                TypeKind::Record => {
+                    value_guards.push_str(&format!(
+                        "static_assert(std::is_nothrow_destructible_v<{}>, \"by-value arguments require nonthrowing destructors\");\n",
+                        wire.cpp
+                    ));
+                    wire.cpp = format!("std::add_pointer_t<std::add_const_t<{}>>", wire.cpp);
+                    wire.rust = format!("*const {}", wire.rust);
+                    format!("*{name}")
+                }
+                TypeKind::LValueReference => format!("*{name}"),
+                TypeKind::RValueReference => format!("std::move(*{name})"),
+                TypeKind::Enum => format!("static_cast<{}>({name})", ty.get_display_name()),
+                _ => name.clone(),
+            });
+            parameters.push((name, wire));
+        }
+        if matches!(kind, EntityKind::Constructor | EntityKind::Destructor) {
+            if kind == EntityKind::Constructor {
+                require_layout(owner.ok_or("constructor without class")?)?;
+            }
+            let owner = self.wire(owner.ok_or("special member without class")?)?;
+            let base_name = owner.rust.trim_start_matches("types::");
+            let hash = format!("{:x}", Sha256::digest(original_args.join(",").as_bytes()));
+            let (name, result, record_result, body) = if kind == EntityKind::Constructor {
+                (
+                    format!("{base_name}_construct_{}", &hash[..8]),
+                    Some(owner.clone()),
+                    true,
+                    format!("::new (static_cast<void*>(result)) {}({});", owner.cpp, call_args.join(", ")),
+                )
+            } else {
+                (format!("{base_name}_destroy"), None, false, "std::destroy_at(this_);".into())
+            };
+            return Ok(Function {
+                name,
+                parameters,
+                result,
+                record_result,
+                body: format!("{value_guards}{body}"),
+                declaration: declaration.into(),
+            });
+        }
+        let result_ty = entity.get_result_type().ok_or("function has no result type")?.get_canonical_type();
+        let record_result = result_ty.get_kind() == TypeKind::Record;
+        if record_result {
+            require_layout(result_ty)?;
+        }
+        let result = if result_ty.get_kind() == TypeKind::Void {
+            None
+        } else {
+            Some(self.wire(result_ty)?)
+        };
+        let function_name = if let Some(owner) = owner {
+            format!("{}::{cpp_name}", owner.get_display_name())
+        } else {
+            qualified(entity).ok_or("unnamed function")?
+        };
+        let ref_qualifier = match entity.get_type().and_then(|t| t.get_ref_qualifier()) {
+            Some(clang::RefQualifier::LValue) => " &",
+            Some(clang::RefQualifier::RValue) => return Err("rvalue-qualified method requires a consuming adapter".into()),
+            _ => "",
+        };
+        let function_type = entity.get_type().ok_or("function has no type")?.get_display_name();
+        let restrict = if function_type.rsplit_once(')').is_some_and(|(_, tail)| tail.contains("__restrict")) {
+            " __restrict"
+        } else {
+            ""
+        };
+        let cast = if is_method {
+            format!(
+                "{} ({}::*)({}){}{restrict}{ref_qualifier}",
+                result_ty.get_display_name(),
+                owner.unwrap().get_display_name(),
+                original_args.join(", "),
+                if entity.is_const_method() { " const" } else { "" }
+            )
+        } else {
+            format!("{} (*)({})", result_ty.get_display_name(), original_args.join(", "))
+        };
+        let call = if is_method {
+            format!("(this_->*method)({})", call_args.join(", "))
+        } else {
+            format!("method({})", call_args.join(", "))
+        };
+        let body = format!(
+            "{value_guards}auto method = static_cast<{cast}>(&{function_name});\n{}",
+            match result_ty.get_kind() {
+                TypeKind::Void => format!("{call};"),
+                TypeKind::Record => format!("::new (static_cast<void*>(result)) {}({call});", result_ty.get_display_name()),
+                TypeKind::LValueReference => format!("*result = std::addressof({call});"),
+                TypeKind::RValueReference => return Err("rvalue-reference result requires a lifetime adapter".into()),
+                TypeKind::Enum => format!("*result = static_cast<{}>({call});", result.as_ref().unwrap().cpp),
+                _ => format!("*result = {call};"),
+            }
+        );
+        let overloads = entity
+            .get_semantic_parent()
+            .map(|parent| {
+                parent
+                    .get_children()
+                    .into_iter()
+                    .filter(|c| c.get_name().as_deref() == Some(&cpp_name))
+                    .count()
+            })
+            .unwrap_or(0);
+        let member_name = match cpp_name.as_str() {
+            "operator[]" => "index",
+            "operator=" => "assign",
+            "operator+=" => "add_assign",
+            "operator-=" => "sub_assign",
+            "operator*=" => "mul_assign",
+            "operator/=" => "div_assign",
+            "operator==" => "equals",
+            "operator!=" => "not_equals",
+            "operator<" => "less",
+            "operator>" => "greater",
+            "operator<=" => "less_equal",
+            "operator>=" => "greater_equal",
+            "operator+" => "add",
+            "operator-" => "sub",
+            "operator*" => "mul",
+            "operator/" => "div",
+            "operator!" => "not",
+            _ => &cpp_name,
+        };
+        let mut name = if let Some(owner) = owner {
+            format!(
+                "{}_{}",
+                self.wire(owner)?.rust.trim_start_matches("types::"),
+                identifier(member_name)
+            )
+        } else {
+            identifier(&function_name)
+        };
+        if overloads > 1 {
+            let signature = format!(
+                "{}|{}|{}|{ref_qualifier}",
+                original_args.join(","),
+                entity.is_const_method(),
+                entity.is_static_method()
+            );
+            name.push_str(&format!("_{:x}", Sha256::digest(signature.as_bytes()))[..9]);
+        }
+        Ok(Function {
+            name,
+            parameters,
+            result,
+            record_result,
+            body,
+            declaration: declaration.into(),
+        })
+    }
+
+    fn field(&mut self, entity: Entity<'_>, owner: Option<Type<'_>>, config: &Config) {
+        let name = entity.get_name().unwrap_or_default();
+        let declaration = format!(
+            "{}{}",
+            owner.map(|t| format!("{}::", t.get_display_name())).unwrap_or_default(),
+            name
+        );
+        if let Some(reason) = config.exclude.get(&declaration) {
+            self.coverage.push(Coverage {
+                declaration,
+                status: "excluded",
+                reason: reason.clone(),
+            });
+            return;
+        }
+        match self.make_field(entity, owner, &name, &declaration) {
+            Ok(functions) => {
+                self.coverage.push(Coverage {
+                    declaration,
+                    status: "generated",
+                    reason: functions.iter().map(|f| f.name.as_str()).collect::<Vec<_>>().join(", "),
+                });
+                self.functions.extend(functions);
+            }
+            Err(error) => self.coverage.push(Coverage {
+                declaration,
+                status: "unsupported",
+                reason: error.to_string(),
+            }),
+        }
+    }
+
+    fn make_field(&mut self, entity: Entity<'_>, owner: Option<Type<'_>>, field: &str, declaration: &str) -> Result<Vec<Function>> {
+        let ty = entity.get_type().ok_or("field has no type")?.get_canonical_type();
+        let wire = match self.wire(ty) {
+            Ok(wire) => wire,
+            Err(error) if matches!(ty.get_kind(), TypeKind::Record | TypeKind::ConstantArray) && owner.is_some() => {
+                require_layout(ty).map_err(|_| error)?;
+                let owner = self.wire(owner.unwrap())?;
+                let name = format!("{}_{}_type", owner.rust.trim_start_matches("types::"), identifier(field));
+                let cpp = format!("std::remove_reference_t<decltype(std::declval<{}>().{field})>", owner.cpp);
+                self.types.insert(
+                    name.clone(),
+                    NativeType {
+                        cpp: cpp.clone(),
+                        size: ty.get_sizeof().ok(),
+                        align: ty.get_alignof().ok(),
+                    },
+                );
+                WireType {
+                    cpp,
+                    rust: format!("types::{name}"),
+                }
+            }
+            Err(error) => return Err(error),
+        };
+        let mut parameters = Vec::new();
+        let mut access = qualified(entity).unwrap_or_else(|| field.to_owned());
+        let mut id = identifier(&access);
+        if let Some(owner) = owner {
+            let owner = self.wire(owner)?;
+            id = format!("{}_{}", owner.rust.trim_start_matches("types::"), identifier(field));
+            if entity.get_kind() == EntityKind::FieldDecl {
+                parameters.push((
+                    "this_".into(),
+                    WireType {
+                        cpp: format!("{}*", owner.cpp),
+                        rust: format!("*mut {}", owner.rust),
+                    },
+                ));
+                access = format!("this_->{field}");
+            } else {
+                access = format!("{}::{field}", owner.cpp);
+            }
+        }
+        let record = matches!(ty.get_kind(), TypeKind::Record | TypeKind::ConstantArray);
+        let result = if record {
+            WireType {
+                cpp: format!("std::add_pointer_t<{}>", wire.cpp),
+                rust: format!("*{} {}", if ty.is_const_qualified() { "const" } else { "mut" }, wire.rust),
+            }
+        } else {
+            wire.clone()
+        };
+        let body = if record {
+            format!("*result = std::addressof({access});")
+        } else if ty.get_kind() == TypeKind::Enum {
+            format!("*result = static_cast<{}>({access});", wire.cpp)
+        } else {
+            format!("*result = {access};")
+        };
+        let mut getter_parameters = parameters.clone();
+        if !record && let Some((_, this)) = getter_parameters.first_mut() {
+            this.cpp = format!("const {}", this.cpp);
+            this.rust = this.rust.replacen("*mut ", "*const ", 1);
+        }
+        let mut functions = vec![Function {
+            name: format!("{id}_get"),
+            parameters: getter_parameters,
+            result: Some(result),
+            record_result: false,
+            body: body.clone(),
+            declaration: declaration.into(),
+        }];
+        if record && !parameters.is_empty() {
+            let mut const_parameters = parameters.clone();
+            const_parameters[0].1.cpp = format!("const {}", const_parameters[0].1.cpp);
+            const_parameters[0].1.rust = const_parameters[0].1.rust.replacen("*mut ", "*const ", 1);
+            let result = WireType {
+                cpp: format!("std::add_pointer_t<std::add_const_t<{}>>", wire.cpp),
+                rust: format!("*const {}", wire.rust),
+            };
+            functions.push(Function {
+                name: format!("{id}_get_const"),
+                parameters: const_parameters,
+                result: Some(result),
+                record_result: false,
+                body,
+                declaration: declaration.into(),
+            });
+        }
+        if !record && !ty.is_const_qualified() {
+            let value = if ty.get_kind() == TypeKind::Enum {
+                format!("static_cast<{}>(value)", ty.get_display_name())
+            } else {
+                "value".into()
+            };
+            parameters.push(("value".into(), wire));
+            functions.push(Function {
+                name: format!("{id}_set"),
+                parameters,
+                result: None,
+                record_result: false,
+                body: format!("{access} = {value};"),
+                declaration: declaration.into(),
+            });
+        }
+        Ok(functions)
+    }
+}
+
+fn public_type(ty: Type<'_>, depth: usize) -> Result<()> {
+    if depth > 64 {
+        return Err("type nesting exceeds the binding limit".into());
+    }
+    if let Some(declaration) = ty.get_declaration() {
+        let mut current = Some(declaration);
+        while let Some(entity) = current {
+            if matches!(entity.get_accessibility(), Some(Accessibility::Private | Accessibility::Protected)) {
+                return Err(format!("type {} is not publicly nameable in C++", ty.get_display_name()).into());
+            }
+            current = entity.get_semantic_parent();
+        }
+    }
+    if let Some(arguments) = ty.get_template_argument_types() {
+        for argument in arguments.into_iter().flatten() {
+            public_type(argument, depth + 1)?;
+        }
+    }
+    if let Some(inner) = ty.get_pointee_type().or_else(|| ty.get_element_type()) {
+        public_type(inner, depth + 1)?;
+    }
+    Ok(())
+}
+
+fn require_layout(ty: Type<'_>) -> Result<()> {
+    if ty.get_sizeof().is_err() || ty.get_alignof().is_err() {
+        return Err(format!("{} has no complete layout for output storage", ty.get_display_name()).into());
+    }
+    Ok(())
+}

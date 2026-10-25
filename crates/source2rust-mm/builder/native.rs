@@ -1,4 +1,5 @@
 use serde::Serialize;
+use sha2::{Digest, Sha256};
 use std::collections::BTreeSet;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -47,7 +48,8 @@ pub fn build(paths: &ProjectPaths, config: &BuildConfig, sdk: &SdkManifest, engi
     let target = Target::from_environment()?;
     let platform = target.platform(sdk)?;
     let architecture = target.architecture(platform, &sdk.name)?;
-    let project_sources = resolve_sources(&paths.crate_root, &config.project_sources, "project source")?;
+    let mut project_sources = resolve_sources(&paths.crate_root, &config.project_sources, "project source")?;
+    project_sources.push(paths.root.join("crates/source2rust-sys/native/bridge.cpp"));
     let sdk_sources = resolve_sources(&paths.sdk, &config.sdk_sources, "SDK source")?;
     let mut proto_roots = config
         .proto_include_paths
@@ -68,6 +70,51 @@ pub fn build(paths: &ProjectPaths, config: &BuildConfig, sdk: &SdkManifest, engi
     compile_cpp(paths, config, target, &project_sources, &dependency_sources, &includes, &defines)?;
     emit_linker_configuration(paths, config, platform, architecture, target)?;
     emit_rerun_directives(paths, &project_sources, &dependency_sources, &all_proto_inputs);
+    Ok(())
+}
+
+fn validate_sdk_bindings(paths: &ProjectPaths, target: Target) -> BuildResult<()> {
+    let directory = paths.root.join("crates/source2rust-sys");
+    let platform = match target {
+        Target::WindowsX64 => "windows",
+        Target::LinuxX64 => "linux",
+    };
+    let report_path = directory.join(format!("coverage/{platform}.json"));
+    let config_path = directory.join("bindings.json");
+    println!("cargo:rerun-if-changed={}", report_path.display());
+    println!("cargo:rerun-if-changed={}", config_path.display());
+    let report: serde_json::Value = serde_json::from_slice(&fs::read(report_path)?)?;
+    let hash = |path: &Path| -> BuildResult<String> {
+        Ok(format!(
+            "{:x}",
+            Sha256::digest(fs::read_to_string(path)?.replace("\r\n", "\n").as_bytes())
+        ))
+    };
+    if report["config_hash"].as_str() != Some(&hash(&config_path)?) {
+        return Err(format!("s2sdk bindings for {platform} are stale; regenerate them with cargo sdk").into());
+    }
+    let inputs = report["sdk_inputs"]
+        .as_object()
+        .filter(|inputs| !inputs.is_empty())
+        .ok_or("SDK bindings have no input hashes; regenerate them with cargo sdk")?;
+    for (relative, expected) in inputs {
+        validate_relative(relative)?;
+        if expected.as_str() != Some(&hash(&paths.sdk.join(relative))?) {
+            return Err(format!("s2sdk header {relative} changed; regenerate {platform} bindings with cargo sdk").into());
+        }
+    }
+    let inputs = report["binding_inputs"]
+        .as_object()
+        .filter(|inputs| !inputs.is_empty())
+        .ok_or("SDK bindings have no adapter hashes; regenerate them with cargo sdk")?;
+    for (relative, expected) in inputs {
+        validate_relative(relative)?;
+        let path = directory.join("native").join(relative);
+        println!("cargo:rerun-if-changed={}", path.display());
+        if expected.as_str() != Some(&hash(&path)?) {
+            return Err(format!("SDK adapter {relative} changed; regenerate {platform} bindings with cargo sdk").into());
+        }
+    }
     Ok(())
 }
 
@@ -179,7 +226,12 @@ impl IncludePaths {
 }
 
 fn collect_includes(paths: &ProjectPaths, config: &BuildConfig, sdk: &SdkManifest) -> BuildResult<IncludePaths> {
-    let project = vec![paths.cpp_dir.clone(), paths.generated.clone(), paths.protobuf.clone()];
+    let project = vec![
+        paths.cpp_dir.clone(),
+        paths.generated.clone(),
+        paths.protobuf.clone(),
+        paths.root.join("crates/source2rust-sys/native"),
+    ];
     let mut external = vec![paths.metamod.join("core"), paths.khook_include.clone()];
     external.extend(sdk.include_paths.iter().map(|include| paths.sdk.join(include)));
     for include in &config.additional_include_paths {
@@ -272,7 +324,6 @@ fn compile_cpp(
     }
     project.files(project_sources);
     let compiler = project.get_compiler();
-    project.try_compile("source2rust_native")?;
 
     let mut dependencies = base_build(config, target, defines);
     dependencies.warnings(false);
@@ -281,13 +332,16 @@ fn compile_cpp(
     }
     dependencies.files(dependency_sources);
     let dependency_compiler = dependencies.get_compiler();
-    dependencies.try_compile("source2rust_dependencies")?;
 
     write_compilation_database(
         &paths.out_dir.join("compile_commands.json"),
         &paths.root,
         [(&compiler, project_sources), (&dependency_compiler, dependency_sources)],
-    )
+    )?;
+    validate_sdk_bindings(paths, target)?;
+    project.try_compile("source2rust_native")?;
+    dependencies.try_compile("source2rust_dependencies")?;
+    Ok(())
 }
 
 fn base_build(config: &BuildConfig, target: Target, defines: &[(String, Option<String>)]) -> cc::Build {
@@ -371,6 +425,7 @@ fn emit_linker_configuration(
             }
         }
         Target::LinuxX64 => {
+            println!("cargo::rustc-link-arg-cdylib=-Wl,-z,defs");
             for library in ["dl", "pthread", "m"] {
                 println!("cargo::rustc-link-lib=dylib={library}");
             }
@@ -462,6 +517,10 @@ fn emit_rerun_directives(paths: &ProjectPaths, project_sources: &[PathBuf], depe
         println!("cargo::rerun-if-changed={}", proto.path.display());
     }
     println!("cargo::rerun-if-changed={}", paths.sdk.display());
+    println!(
+        "cargo::rerun-if-changed={}",
+        paths.root.join("crates/source2rust-sys/native").display()
+    );
     println!("cargo::rerun-if-changed={}", paths.metamod.join("core").display());
     println!("cargo::rerun-if-changed={}", paths.khook_include.display());
     println!("cargo::rerun-if-changed={}", paths.manifests.display());

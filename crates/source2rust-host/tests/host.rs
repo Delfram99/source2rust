@@ -325,6 +325,22 @@ fn host() -> S2RHostApi {
 }
 
 #[test]
+fn optional_host_interfaces_obey_thread_and_host_lifetimes() {
+    use source2rust_host::query_host_interface;
+    clear_host();
+    assert_eq!(query_host_interface(c"missing"), Err(ApiError::NotInitialized));
+    assert!(unsafe { init_host(&host()) });
+    assert_eq!(query_host_interface(c"missing"), Ok(None));
+    let name = CStr::from_bytes_with_nul(source2rust_abi::IFACE_ENGINE).unwrap();
+    assert!(query_host_interface(name).unwrap().is_some());
+    std::thread::spawn(|| assert_eq!(query_host_interface(c"missing"), Err(ApiError::NotInitialized)))
+        .join()
+        .unwrap();
+    clear_host();
+    assert_eq!(query_host_interface(name), Err(ApiError::NotInitialized));
+}
+
+#[test]
 fn typed_hooks_are_optional_on_existing_hosts() {
     use source2rust_host::{
         native_functions::{HookMode, HookResult},

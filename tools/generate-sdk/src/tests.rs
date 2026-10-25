@@ -1,0 +1,344 @@
+use super::*;
+
+const FIXTURE: &str = r#"
+namespace demo {
+inline int destroyed = 0;
+inline int living = 0;
+struct Lifetime {
+    int value;
+    Lifetime(int v) : value(v) { if (v < 0) throw 1; ++living; }
+    Lifetime(const Lifetime& other) : value(other.value) { if (value == 13) throw 2; ++living; }
+    ~Lifetime() { --living; }
+};
+struct Implicit {
+    Lifetime member;
+    Implicit(int v) : member(v) {}
+};
+template<class T> struct ImplicitBox {
+    Lifetime member;
+    T value;
+    ImplicitBox(T v) : member(v), value(v) {}
+};
+struct PrivateDestructor {
+    PrivateDestructor() {}
+private:
+    ~PrivateDestructor() {}
+};
+inline Implicit MakeImplicit(int value) { return Implicit(value); }
+inline Implicit CopyImplicit(Implicit value) { return Implicit(value.member.value); }
+enum class Mode : unsigned short { First = 3, Second = 9 };
+struct Value { int value; };
+struct Left { int left = 5; virtual int ReadLeft() const { return left; } virtual ~Left() {} };
+struct Right { int right = 7; virtual int ReadRight() const { return right; } virtual ~Right() {} };
+struct Object : Left, Right {
+private:
+    struct Hidden { int value = 43; };
+public:
+    Hidden public_field;
+    int value;
+    Mode mode = Mode::First;
+    int values[3] = {1, 2, 3};
+    Object(int v) : value(v) {}
+    Object(const Object&) = delete;
+    ~Object() { ++destroyed; }
+    int Add(int v) const { return value + v; }
+    double Add(double v) const { return value + v; }
+    int& Ref() { return value; }
+    const int& Ref() const { return value; }
+    Object Make(int v) const { return Object(v); }
+    int Fail() { throw 42; }
+    int Callback(int (*callback)(int)) { return callback(value); }
+    int ByValue(const Value v) { return v.value; }
+    Value ValueResult(int v) { return Value{v}; }
+    int Unlinked();
+    int Linked();
+private:
+    int hidden = 0;
+};
+inline int Overload(int v) { return v + 1; }
+inline double Overload(double v) { return v + 0.5; }
+inline void Variadic(int, ...) {}
+template<class T> struct Box {
+    T value;
+    Box(T v) : value(v) {}
+    Box(const Box&) = delete;
+    ~Box() {}
+    T Read() const { return value; }
+    template<class U> void Write(U v) { value = v; }
+};
+}
+using IntBox = demo::Box<int>;
+using OwnedIntBox = demo::ImplicitBox<int>;
+static_assert(sizeof(IntBox) > 0);
+static_assert(sizeof(OwnedIntBox) > 0);
+namespace demo {
+inline void WriteIntBox(IntBox* self, int value) { self->Write(value); }
+inline int HiddenValue(const Object* self) { return self->public_field.value; }
+}
+"#;
+
+#[test]
+fn generated_bridge_round_trip() -> Result<()> {
+    let clang = Clang::new()?;
+    #[cfg(windows)]
+    std::mem::forget(clang_sys::get_library());
+    let index = Index::new(&clang, false, false);
+    let directory = tempfile::tempdir()?;
+    let input = directory.path().join("fixture-input.cpp");
+    let config: Config = serde_json::from_value(serde_json::json!({
+        "headers": [], "types": ["demo::Object", "demo::Implicit", "demo::PrivateDestructor"],
+        "aliases": {"IntBox": "demo::Box<int>", "OwnedIntBox": "demo::ImplicitBox<int>"},
+        "functions": ["demo::Overload", "demo::Variadic", "demo::HiddenValue", "demo::MakeImplicit", "demo::CopyImplicit"],
+        "globals": ["demo::destroyed", "demo::living"],
+        "linked": ["demo::Object::Linked"],
+        "adapters": {"demo::Box<int>::Write": ["demo::WriteIntBox"]}
+    }))?;
+    let parse = |source: &str| {
+        index
+            .parser(&input)
+            .arguments(&["-x", "c++", "-std=c++20"])
+            .unsaved(&[Unsaved::new(&input, source)])
+            .parse()
+    };
+    let unit = parse(FIXTURE)?;
+    check_diagnostics(&unit)?;
+    let probes = model::template_probes(unit.get_entity(), &config)?;
+    let unit = parse(&format!("{FIXTURE}\n{probes}"))?;
+    check_diagnostics(&unit)?;
+    let model = model::extract(unit.get_entity(), &config)?;
+    let coverage = serde_json::to_value(&model.coverage)?.to_string();
+    assert!(coverage.contains("deleted C++ function"));
+    assert!(coverage.contains("adapted"));
+    assert!(coverage.contains("out-of-line implementation"));
+    assert!(coverage.contains("variadic function"));
+    assert!(model.functions.iter().any(|f| f.name == "demo_Implicit_destroy"));
+    assert!(model.functions.iter().any(|f| f.name == "OwnedIntBox_destroy"));
+    assert!(!model.functions.iter().any(|f| f.name == "demo_PrivateDestructor_destroy"));
+    let excluded: Config = serde_json::from_value(serde_json::json!({
+        "headers": [], "types": ["demo::Implicit"],
+        "exclude": {"demo::Implicit::~Implicit": "explicit exclusion"}
+    }))?;
+    let excluded = model::extract(unit.get_entity(), &excluded)?;
+    assert!(!excluded.functions.iter().any(|f| f.name == "demo_Implicit_destroy"));
+    assert!(serde_json::to_value(&excluded.coverage)?.to_string().contains("explicit exclusion"));
+    assert!(
+        !model
+            .functions
+            .iter()
+            .any(|f| f.name.contains("hidden") || f.name.contains("Unlinked"))
+    );
+    assert_eq!(model.functions.iter().filter(|f| f.name.starts_with("demo_Overload_")).count(), 2);
+    assert_eq!(
+        model.functions.iter().filter(|f| f.name.starts_with("IntBox_construct_")).count(),
+        1
+    );
+    for target in ["demo::MissingAdapter", "demo::Variadic"] {
+        let invalid: Config = serde_json::from_value(serde_json::json!({
+            "headers": [], "types": [],
+            "adapters": {"demo::Box<int>::Write": [target]}
+        }))?;
+        assert!(model::extract(unit.get_entity(), &invalid).is_err());
+    }
+
+    let (rust, cpp) = emit::generate(&model, FIXTURE)?;
+    fs::write(
+        directory.path().join("generated.rs"),
+        rust.replace("@CONTRACT@", "test").replace("@REVISION@", "test"),
+    )?;
+    let bridge = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../crates/source2rust-sys/native/bridge.hpp");
+    let cpp = format!("#include \"{}\"\n{cpp}\nint demo::Object::Linked() {{ return 19; }}\n#ifdef _WIN32\n#define EXPORT __declspec(dllexport)\n#else\n#define EXPORT\n#endif\nextern \"C\" EXPORT const void* fixture_interface(const char* name) {{ return source2rust::raw_sdk::GetInterface(name); }}\nextern \"C\" EXPORT bool fixture_dispatching() {{ return source2rust::raw_sdk::Dispatching(); }}\n", bridge.display().to_string().replace('\\', "/")).replace("@CONTRACT@", "test");
+    let cpp_path = directory.path().join("fixture.cpp");
+    fs::write(
+        &cpp_path,
+        format!("{cpp}\nnamespace source2rust::raw_sdk {{ thread_local unsigned call_depth = 0; }}\n"),
+    )?;
+    let target = if cfg!(windows) {
+        "x86_64-pc-windows-msvc"
+    } else {
+        "x86_64-unknown-linux-gnu"
+    };
+    let compiler = cc::Build::new()
+        .cpp(true)
+        .target(target)
+        .host(target)
+        .opt_level(0)
+        .cargo_metadata(false)
+        .get_compiler();
+    let mut command = compiler.to_command();
+    command.current_dir(directory.path());
+    if compiler.is_like_msvc() {
+        command.args(["/nologo", "/std:c++20", "/EHsc", "/MD", "/LD"]).arg(&cpp_path).args([
+            "/link",
+            "/OUT:fixture.dll",
+            "/IMPLIB:fixture.lib",
+        ]);
+    } else {
+        command
+            .args(["-std=c++20", "-shared", "-fPIC"])
+            .arg(&cpp_path)
+            .args(["-o", "libfixture.so"]);
+    }
+    successful(&mut command)?;
+
+    let name = |prefix: &str, argument: Option<&str>| -> String {
+        let candidates = model
+            .functions
+            .iter()
+            .filter(|f| f.name.starts_with(prefix) && argument.is_none_or(|ty| f.parameters.last().is_some_and(|(_, p)| p.rust == ty)))
+            .collect::<Vec<_>>();
+        assert_eq!(candidates.len(), 1, "ambiguous test operation {prefix}");
+        candidates[0].name.clone()
+    };
+    let harness = r#"
+mod generated;
+use generated::types;
+use std::{mem::MaybeUninit, ptr::NonNull};
+#[derive(Debug)] pub struct NativeException;
+pub struct Sdk { functions: NonNull<generated::Functions> }
+unsafe extern "C" {
+    fn fixture_interface(name: *const core::ffi::c_char) -> *mut core::ffi::c_void;
+    fn fixture_dispatching() -> bool;
+}
+unsafe extern "C" fn callback(value: i32) -> i32 {
+    assert!(unsafe { fixture_dispatching() });
+    let sdk = Sdk { functions: NonNull::new(unsafe { fixture_interface(generated::INTERFACE_NAME.as_ptr()) }).unwrap().cast() };
+    assert_eq!(unsafe { sdk.@FREE_INT@(value).unwrap() }, value + 1);
+    assert!(unsafe { fixture_dispatching() });
+    value * 2
+}
+fn main() { unsafe {
+    assert!(fixture_interface(c"S2RSdk.wrong-contract".as_ptr()).is_null());
+    assert!(!fixture_dispatching());
+    let sdk = Sdk { functions: NonNull::new(fixture_interface(generated::INTERFACE_NAME.as_ptr())).unwrap().cast() };
+    let mut object = Box::pin(MaybeUninit::<types::demo_Object>::uninit());
+    let pointer = object.as_mut().get_unchecked_mut().as_mut_ptr();
+    sdk.@OBJECT_CONSTRUCT@(11, pointer).unwrap();
+    assert_eq!(sdk.demo_Object_value_get(pointer).unwrap(), 11);
+    let field = sdk.demo_Object_public_field_get(pointer).unwrap();
+    assert!(!field.is_null());
+    assert_eq!(field.cast_const(), sdk.demo_Object_public_field_get_const(pointer).unwrap());
+    assert_eq!(core::mem::size_of::<types::demo_Object_public_field_type>(), 4);
+    assert_eq!(sdk.demo_HiddenValue(pointer).unwrap(), 43);
+    sdk.demo_Object_value_set(pointer, 12).unwrap();
+    assert_eq!(sdk.@ADD_INT@(pointer, 5).unwrap(), 17);
+    assert_eq!(sdk.@ADD_DOUBLE@(pointer, 0.5).unwrap(), 12.5);
+    *sdk.@MUT_REF@(pointer).unwrap() = 16;
+    assert_eq!(*sdk.@CONST_REF@(pointer).unwrap(), 16);
+    let left = sdk.demo_Object_as_demo_Left(pointer).unwrap();
+    let right = sdk.demo_Object_as_demo_Right(pointer).unwrap();
+    assert_ne!(left.cast::<u8>(), right.cast::<u8>());
+    assert_eq!(sdk.demo_Left_ReadLeft(left).unwrap(), 5);
+    assert_eq!(sdk.demo_Right_ReadRight(right).unwrap(), 7);
+    assert_eq!(sdk.demo_Object_mode_get(pointer).unwrap(), 3);
+    sdk.demo_Object_mode_set(pointer, 9).unwrap();
+    assert_eq!(sdk.demo_Object_mode_get(pointer).unwrap(), 9);
+    let values = sdk.demo_Object_values_get(pointer).unwrap();
+    (*values)[1] = 23;
+    assert_eq!((*sdk.demo_Object_values_get_const(pointer).unwrap())[1], 23);
+    assert_eq!(sdk.demo_Object_Callback(pointer, Some(callback)).unwrap(), 32);
+    let mut value = Box::pin(MaybeUninit::<types::demo_Value>::uninit());
+    let value_pointer = value.as_mut().get_unchecked_mut().as_mut_ptr();
+    sdk.demo_Object_ValueResult(pointer, 73, value_pointer).unwrap();
+    assert_eq!(sdk.demo_Object_ByValue(pointer, value_pointer).unwrap(), 73);
+    assert!(sdk.demo_Object_Fail(pointer).is_err());
+    assert!(!fixture_dispatching());
+    assert_eq!(sdk.demo_Object_Linked(pointer).unwrap(), 19);
+    assert_eq!(sdk.@FREE_INT@(8).unwrap(), 9);
+    assert_eq!(sdk.@FREE_DOUBLE@(8.0).unwrap(), 8.5);
+    let mut copy = Box::pin(MaybeUninit::<types::demo_Object>::uninit());
+    let copy_pointer = copy.as_mut().get_unchecked_mut().as_mut_ptr();
+    sdk.demo_Object_Make(pointer, 31, copy_pointer).unwrap();
+    assert_eq!(sdk.demo_Object_value_get(copy_pointer).unwrap(), 31);
+    sdk.demo_Object_destroy(copy_pointer).unwrap();
+    sdk.demo_Object_destroy(pointer).unwrap();
+    assert_eq!(sdk.demo_destroyed_get().unwrap(), 2);
+    let mut boxed = Box::pin(MaybeUninit::<types::IntBox>::uninit());
+    let boxed_pointer = boxed.as_mut().get_unchecked_mut().as_mut_ptr();
+    sdk.@BOX_CONSTRUCT@(97, boxed_pointer).unwrap();
+    assert_eq!(sdk.IntBox_Read(boxed_pointer).unwrap(), 97);
+    sdk.demo_WriteIntBox(boxed_pointer, 101).unwrap();
+    assert_eq!(sdk.IntBox_Read(boxed_pointer).unwrap(), 101);
+    sdk.IntBox_destroy(boxed_pointer).unwrap();
+    let mut owned = Box::pin(MaybeUninit::<types::demo_Implicit>::uninit());
+    let owned_pointer = owned.as_mut().get_unchecked_mut().as_mut_ptr();
+    assert!(sdk.@IMPLICIT_CONSTRUCT@(-1, owned_pointer).is_err());
+    assert_eq!(sdk.demo_living_get().unwrap(), 0);
+    assert!(sdk.demo_MakeImplicit(-1, owned_pointer).is_err());
+    assert_eq!(sdk.demo_living_get().unwrap(), 0);
+    sdk.demo_MakeImplicit(13, owned_pointer).unwrap();
+    assert_eq!(sdk.demo_living_get().unwrap(), 1);
+    let mut failed_copy = Box::pin(MaybeUninit::<types::demo_Implicit>::uninit());
+    let failed_pointer = failed_copy.as_mut().get_unchecked_mut().as_mut_ptr();
+    assert!(sdk.demo_CopyImplicit(owned_pointer, failed_pointer).is_err());
+    assert_eq!(sdk.demo_living_get().unwrap(), 1);
+    sdk.demo_Implicit_destroy(owned_pointer).unwrap();
+    assert_eq!(sdk.demo_living_get().unwrap(), 0);
+    let mut owned_box = Box::pin(MaybeUninit::<types::OwnedIntBox>::uninit());
+    let owned_box_pointer = owned_box.as_mut().get_unchecked_mut().as_mut_ptr();
+    sdk.@OWNED_BOX_CONSTRUCT@(11, owned_box_pointer).unwrap();
+    assert_eq!(sdk.demo_living_get().unwrap(), 1);
+    sdk.OwnedIntBox_destroy(owned_box_pointer).unwrap();
+    assert_eq!(sdk.demo_living_get().unwrap(), 0);
+} }
+"#;
+    let replacements = [
+        ("OBJECT_CONSTRUCT", name("demo_Object_construct_", None)),
+        ("ADD_INT", name("demo_Object_Add_", Some("i32"))),
+        ("ADD_DOUBLE", name("demo_Object_Add_", Some("f64"))),
+        ("MUT_REF", name("demo_Object_Ref_", Some("*mut types::demo_Object"))),
+        ("CONST_REF", name("demo_Object_Ref_", Some("*const types::demo_Object"))),
+        ("FREE_INT", name("demo_Overload_", Some("i32"))),
+        ("FREE_DOUBLE", name("demo_Overload_", Some("f64"))),
+        ("BOX_CONSTRUCT", name("IntBox_construct_", None)),
+        ("IMPLICIT_CONSTRUCT", name("demo_Implicit_construct_", None)),
+        ("OWNED_BOX_CONSTRUCT", name("OwnedIntBox_construct_", None)),
+    ];
+    let harness = replacements
+        .into_iter()
+        .fold(harness.to_owned(), |source, (key, name)| source.replace(&format!("@{key}@"), &name));
+    let harness = harness
+        .lines()
+        .enumerate()
+        .map(|(i, line)| {
+            if line.contains("sdk.") || line.contains("fixture_interface(") && line.contains("let sdk") {
+                format!("eprintln!(\"operation at harness line {}\");\n{line}\n", i + 1)
+            } else {
+                format!("{line}\n")
+            }
+        })
+        .collect::<String>();
+    let harness_path = directory.path().join("harness.rs");
+    fs::write(&harness_path, harness)?;
+    let executable = directory.path().join(if cfg!(windows) { "harness.exe" } else { "harness" });
+    successful(
+        Command::new("rustc")
+            .arg("--edition=2024")
+            .arg(&harness_path)
+            .arg("-L")
+            .arg(format!("native={}", directory.path().display()))
+            .args(["-l", "dylib=fixture", "-o"])
+            .arg(&executable),
+    )?;
+    successful(
+        Command::new(&executable)
+            .current_dir(directory.path())
+            .env("LD_LIBRARY_PATH", directory.path()),
+    )?;
+    Ok(())
+}
+
+fn successful(command: &mut Command) -> Result<()> {
+    let output = command.output()?;
+    if !output.status.success() {
+        return Err(format!(
+            "{:?} {:?}: {}\n{}\n{}",
+            command.get_program(),
+            command.get_args().collect::<Vec<_>>(),
+            output.status,
+            String::from_utf8_lossy(&output.stdout),
+            String::from_utf8_lossy(&output.stderr)
+        )
+        .into());
+    }
+    Ok(())
+}

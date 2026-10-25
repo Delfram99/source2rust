@@ -21,6 +21,7 @@ source2rust-core.workspace = true
 cc.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+sha2 = "0.10"
 source2rust-abi.workspace = true
 
 [lints]

@@ -6,6 +6,10 @@ Write native CS2 plugins with typed schema and event bindings, entity and player
 APIs, commands, listeners, configuration, menus and shared plugin services.
 This crate re-exports the common SDK, so one direct dependency is sufficient.
 
+For native SDK operations outside the safe API, add the optional
+[`source2rust-sys`](https://crates.io/crates/source2rust-sys) dependency. Its unsafe
+bindings can be used alongside `prelude::*`.
+
 ## Create a plugin
 
 Create a library crate and use this manifest:

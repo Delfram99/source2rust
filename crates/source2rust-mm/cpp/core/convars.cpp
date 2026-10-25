@@ -2,6 +2,7 @@
 #include "tier0/icvar.h"
 
 #include "dispatch.hpp"
+#include "bridge.hpp"
 #include "logger.hpp"
 #include "utils/module.hpp"
 #include "utils/utils.hpp"
@@ -26,7 +27,8 @@ ConVarManager::~ConVarManager() = default;
 ConVarManager::Callback::~Callback()
 {
     ActivePluginScope scope(owner);
-    release(data);
+    if (release)
+        release(data);
 }
 
 bool ConVarManager::Initialize(char* error, std::size_t maxlen)
@@ -236,12 +238,32 @@ bool ConVarManager::Unhook(uintptr_t id)
     return true;
 }
 
-void ConVarManager::OnChanged(ConVarRefAbstract* ref, CSplitScreenSlot, const char* value, const char* oldValue, ConVarUserInfoSet_t*)
+uintptr_t ConVarManager::HookGlobal(GlobalChangeCallback callback, void* data, S2RConVarDrop release)
 {
+    const auto owner = s2r_plugin_get_active();
+    if (!m_Initialized || !s2r_plugin_can_register(owner) || !callback || !release || m_NextHook == (std::numeric_limits<uintptr_t>::max)())
+        return 0;
+
+    auto entry = std::make_shared<Change>();
+    entry->owner = owner;
+    entry->data = data;
+    entry->release = nullptr;
+    entry->handle = 0;
+    entry->call = nullptr;
+    entry->globalCall = callback;
+    const auto id = m_NextHook++;
+    m_Changes.emplace(id, entry);
+    entry->release = release;
+    return id;
+}
+
+void ConVarManager::OnChanged(ConVarRefAbstract* ref, CSplitScreenSlot slot, const char* value, const char* oldValue, ConVarUserInfoSet_t* userInfo)
+{
+    raw_sdk::CallScope dispatch;
     const uint64_t handle = static_cast<uint64_t>(ref->GetAccessIndex()) + 1;
     std::vector<std::shared_ptr<Change>> callbacks;
     for (const auto& [id, entry] : g_ConVars.m_Changes)
-        if (entry->handle == handle)
+        if (entry->handle == handle || entry->globalCall)
             callbacks.push_back(entry);
 
     for (const auto& entry : callbacks)
@@ -249,7 +271,10 @@ void ConVarManager::OnChanged(ConVarRefAbstract* ref, CSplitScreenSlot, const ch
         if (!entry->active)
             continue;
         ActivePluginScope scope(entry->owner);
-        entry->call(handle, oldValue, value, entry->data);
+        if (entry->globalCall)
+            entry->globalCall(entry->data, ref, slot.Get(), value, oldValue, userInfo);
+        else
+            entry->call(handle, oldValue, value, entry->data);
     }
 }
 

@@ -195,6 +195,14 @@ pub fn is_initialized() -> bool {
     INTERFACES.with(|interfaces| interfaces.get().is_some())
 }
 
+/// Resolves an optional host extension on the game thread.
+/// The returned pointer is borrowed and becomes invalid when the host unloads.
+pub fn query_host_interface(name: &CStr) -> Result<Option<std::ptr::NonNull<core::ffi::c_void>>, ApiError> {
+    let host = INTERFACES.with(|interfaces| interfaces.get().map(|table| table.host).ok_or(ApiError::NotInitialized))?;
+    let pointer = unsafe { (host.get_interface)(name.as_ptr(), API_VERSION as i32) };
+    Ok(std::ptr::NonNull::new(pointer.cast_mut()))
+}
+
 pub(crate) fn player_api() -> Result<S2RPlayerApi, ApiError> {
     INTERFACES.with(|interfaces| interfaces.get().map(|table| table.player).ok_or(ApiError::NotInitialized))
 }

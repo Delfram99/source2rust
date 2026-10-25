@@ -1,4 +1,5 @@
 #include "plugin.hpp"
+#include "bridge.hpp"
 
 #include "core/commands.hpp"
 #include "core/convars.hpp"
@@ -291,7 +292,7 @@ void Source2RustPlugin::AllPluginsLoaded()
 
 bool Source2RustPlugin::Unload(char* error, size_t max_length)
 {
-    if (typed_hooks::Dispatching() || native_functions::Dispatching())
+    if (typed_hooks::Dispatching() || native_functions::Dispatching() || raw_sdk::Dispatching())
     {
         utils::SetError(error, max_length, "Source2Rust cannot unload while a native hook is running");
         return false;
@@ -322,7 +323,7 @@ bool Source2RustPlugin::Unload(char* error, size_t max_length)
 
 KHook::Return<void> Source2RustPlugin::Hook_GameFrame(IServerGameDLL*, bool simulating, bool bFirstTick, bool bLastTick)
 {
-    s2r_plugin_process_commands(!native_functions::Dispatching() && !typed_hooks::Dispatching(), g_CoreConfig.PluginHotReload());
+    s2r_plugin_process_commands(!native_functions::Dispatching() && !typed_hooks::Dispatching() && !raw_sdk::Dispatching(), g_CoreConfig.PluginHotReload());
     native_functions::CollectRetired();
     typed_hooks::Collect();
     g_ConVars.Update();

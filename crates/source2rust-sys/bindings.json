@@ -1,0 +1,253 @@
+{
+  "headers": [
+    "engine2/networkgameserverbase.h",
+    "engine2/inetworkserverservice.h",
+    "engine2/serversideclient.h",
+    "engine2/ivengineserver2.h",
+    "interfaces/interfaces.h",
+    "schemasystem/schemasystem.h",
+    "entity2/entitysystem.h",
+    "entity2/entityinstance.h",
+    "entity2/entitykeyvalues.h",
+    "tier0/icvar.h",
+    "adapters.hpp"
+  ],
+  "types": [
+    "INetworkServerService",
+    "CNetworkGameServerBase",
+    "INetworkGameServer",
+    "CServerSideClientBase",
+    "IVEngineServer2",
+    "CGlobalVars",
+    "CGlobalVarsBase",
+    "CPlayerSlot",
+    "CPlayerUserId",
+    "CSteamID",
+    "Vector",
+    "QAngle",
+    "Vector2D",
+    "INetChannel",
+    "INetChannelInfo",
+    "INetworkSystem",
+    "INetworkMessages",
+    "CSchemaSystem",
+    "CSchemaSystemTypeScope",
+    "CSchemaType",
+    "CSchemaClassInfo",
+    "CEntitySystem",
+    "CEntityInstance",
+    "CEntityIdentity",
+    "CEntityKeyValues",
+    "ICvar",
+    "ConVarRef",
+    "ConVarRefAbstract",
+    "ConCommandRef",
+    "CCommand",
+    "CCommandContext",
+    "CSplitScreenSlot",
+    "CEntityIndex",
+    "CEntityHandle",
+    "CUtlSymbolLarge",
+    "CKV3MemberName"
+  ],
+  "aliases": {
+    "ClientVector": "CUtlVector<CServerSideClientBase *>",
+    "ClientVectorBase": "CUtlVectorBase<CServerSideClientBase *>",
+    "IntVector": "CUtlVector<int>",
+    "IntVectorBase": "CUtlVectorBase<int>",
+    "SchemaClassHandle": "SchemaMetaInfoHandle_t<CSchemaClassInfo>",
+    "SchemaEnumHandle": "SchemaMetaInfoHandle_t<CSchemaEnumInfo>",
+    "SchemaBuiltinHandle": "SchemaMetaInfoHandle_t<CSchemaType_Builtin>",
+    "SchemaAtomicHandle": "SchemaMetaInfoHandle_t<CSchemaType_Atomic>",
+    "SchemaAtomicCollectionHandle": "SchemaMetaInfoHandle_t<CSchemaType_Atomic_CollectionOfT>",
+    "SchemaAtomicIHandle": "SchemaMetaInfoHandle_t<CSchemaType_Atomic_I>",
+    "SchemaAtomicTHandle": "SchemaMetaInfoHandle_t<CSchemaType_Atomic_T>",
+    "SchemaAtomicTTHandle": "SchemaMetaInfoHandle_t<CSchemaType_Atomic_TT>",
+    "SchemaBitfieldHandle": "SchemaMetaInfoHandle_t<CSchemaType_Bitfield>",
+    "SchemaDeclaredClassHandle": "SchemaMetaInfoHandle_t<CSchemaType_DeclaredClass>",
+    "SchemaDeclaredEnumHandle": "SchemaMetaInfoHandle_t<CSchemaType_DeclaredEnum>",
+    "SchemaFixedArrayHandle": "SchemaMetaInfoHandle_t<CSchemaType_FixedArray>",
+    "SchemaPointerHandle": "SchemaMetaInfoHandle_t<CSchemaType_Ptr>"
+  },
+  "functions": [
+    "source2rust::sdk_adapters::CUtlString_FromText",
+    "source2rust::sdk_adapters::CUtlString_Text",
+    "source2rust::sdk_adapters::CUtlString_Destroy",
+    "source2rust::sdk_adapters::CEntitySystem_GetGlobal"
+  ],
+  "globals": [
+    "g_pNetworkServerService",
+    "g_pEngineServer",
+    "g_pCVar",
+    "g_pSchemaSystem",
+    "g_pNetworkSystem",
+    "g_pNetworkMessages"
+  ],
+  "exclude": {},
+  "linked": [
+    "CCommand::CCommand",
+    "CCommand::DefaultBreakSet",
+    "CCommand::FindArg",
+    "CCommand::FindArgInt",
+    "CCommand::Reset",
+    "CCommand::Tokenize",
+    "CCommand::operator=",
+    "CEntityIdentity::ClassMatches",
+    "CEntityIdentity::NameMatches",
+    "CEntityKeyValues::CEntityKeyValues",
+    "CEntityKeyValues::~CEntityKeyValues",
+    "CEntityKeyValues::AddConnectionDesc",
+    "CEntityKeyValues::AddRef",
+    "CEntityKeyValues::CopyFrom",
+    "CEntityKeyValues::GetEHandle",
+    "CEntityKeyValues::GetKeyValue",
+    "CEntityKeyValues::IsEmpty",
+    "CEntityKeyValues::Release",
+    "CEntityKeyValues::RemoveAllKeys",
+    "CEntityKeyValues::RemoveConnectionDesc",
+    "CEntityKeyValues::RemoveKeyValue",
+    "CEntitySystem::AllocPooledString",
+    "CEntitySystem::FindClassByDesignName",
+    "CEntitySystem::FindClassByName",
+    "CEntitySystem::FindFirstEntityHandleByName",
+    "CEntitySystem::FindPooledString",
+    "CEntitySystem::GetEntityIdentity",
+    "ConCommandRef::ConCommandRef",
+    "ConCommandRef::Dispatch",
+    "ConCommandRef::GetRawData",
+    "ConVarRef::ConVarRef",
+    "ConVarRefAbstract::Revert",
+    "ConVarRefAbstract::SetString",
+    "source2rust::sdk_adapters::ICvar_InstallGlobalChangeCallback",
+    "source2rust::sdk_adapters::ICvar_RemoveGlobalChangeCallback"
+  ],
+  "adapters": {
+    "CKV3MemberName::CKV3MemberName": ["source2rust::sdk_adapters::CKV3MemberName_FromText"],
+    "CSchemaType::IsA": [
+      "source2rust::sdk_adapters::CSchemaType_IsA_Builtin",
+      "source2rust::sdk_adapters::CSchemaType_IsA_Ptr",
+      "source2rust::sdk_adapters::CSchemaType_IsA_Atomic",
+      "source2rust::sdk_adapters::CSchemaType_IsA_Atomic_T",
+      "source2rust::sdk_adapters::CSchemaType_IsA_Atomic_CollectionOfT",
+      "source2rust::sdk_adapters::CSchemaType_IsA_Atomic_TT",
+      "source2rust::sdk_adapters::CSchemaType_IsA_Atomic_I",
+      "source2rust::sdk_adapters::CSchemaType_IsA_DeclaredClass",
+      "source2rust::sdk_adapters::CSchemaType_IsA_DeclaredEnum",
+      "source2rust::sdk_adapters::CSchemaType_IsA_FixedArray",
+      "source2rust::sdk_adapters::CSchemaType_IsA_Bitfield"
+    ],
+    "CSchemaType::ReinterpretAs": [
+      "source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Builtin",
+      "source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Ptr",
+      "source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Atomic",
+      "source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Atomic_T",
+      "source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Atomic_CollectionOfT",
+      "source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Atomic_TT",
+      "source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Atomic_I",
+      "source2rust::sdk_adapters::CSchemaType_ReinterpretAs_DeclaredClass",
+      "source2rust::sdk_adapters::CSchemaType_ReinterpretAs_DeclaredEnum",
+      "source2rust::sdk_adapters::CSchemaType_ReinterpretAs_FixedArray",
+      "source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Bitfield"
+    ],
+    "ConVarRefAbstract::GetAs": [
+      "source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Bool",
+      "source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Int16",
+      "source2rust::sdk_adapters::ConVarRefAbstract_GetAs_UInt16",
+      "source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Int32",
+      "source2rust::sdk_adapters::ConVarRefAbstract_GetAs_UInt32",
+      "source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Int64",
+      "source2rust::sdk_adapters::ConVarRefAbstract_GetAs_UInt64",
+      "source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Float32",
+      "source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Float64",
+      "source2rust::sdk_adapters::ConVarRefAbstract_GetAs_String",
+      "source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Color",
+      "source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Vector2",
+      "source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Vector3",
+      "source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Vector4",
+      "source2rust::sdk_adapters::ConVarRefAbstract_GetAs_QAngle",
+      "source2rust::sdk_adapters::ConVarRefAbstract_GetAs_VectorWS"
+    ],
+    "ConVarRefAbstract::SetAs": [
+      "source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Bool",
+      "source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Int16",
+      "source2rust::sdk_adapters::ConVarRefAbstract_SetAs_UInt16",
+      "source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Int32",
+      "source2rust::sdk_adapters::ConVarRefAbstract_SetAs_UInt32",
+      "source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Int64",
+      "source2rust::sdk_adapters::ConVarRefAbstract_SetAs_UInt64",
+      "source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Float32",
+      "source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Float64",
+      "source2rust::sdk_adapters::ConVarRefAbstract_SetAs_String",
+      "source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Color",
+      "source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Vector2",
+      "source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Vector3",
+      "source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Vector4",
+      "source2rust::sdk_adapters::ConVarRefAbstract_SetAs_QAngle",
+      "source2rust::sdk_adapters::ConVarRefAbstract_SetAs_VectorWS"
+    ],
+    "CUtlVectorBase<int>::Sort": [
+      "source2rust::sdk_adapters::IntVectorBase_SortWith"
+    ],
+    "CUtlVectorBase<int>::SortPredicate": [
+      "source2rust::sdk_adapters::IntVectorBase_SortPredicateWith"
+    ],
+    "CUtlVectorBase<int>::FindMatch": [
+      "source2rust::sdk_adapters::IntVectorBase_FindMatchWith"
+    ],
+    "CUtlVectorBase<int>::SortedFind": [
+      "source2rust::sdk_adapters::IntVectorBase_SortedFindWith"
+    ],
+    "CUtlVectorBase<int>::SortedFindLessOrEqual": [
+      "source2rust::sdk_adapters::IntVectorBase_SortedFindLessOrEqualWith",
+      "source2rust::sdk_adapters::IntVectorBase_SortedFindLessOrEqualRangeWith"
+    ],
+    "CUtlVectorBase<int>::SortedInsert": [
+      "source2rust::sdk_adapters::IntVectorBase_SortedInsertWith"
+    ],
+    "CUtlVectorBase<CServerSideClientBase *>::Sort": [
+      "source2rust::sdk_adapters::ClientVectorBase_SortWith"
+    ],
+    "CUtlVectorBase<CServerSideClientBase *>::SortPredicate": [
+      "source2rust::sdk_adapters::ClientVectorBase_SortPredicateWith"
+    ],
+    "CUtlVectorBase<CServerSideClientBase *>::FindMatch": [
+      "source2rust::sdk_adapters::ClientVectorBase_FindMatchWith"
+    ],
+    "CUtlVectorBase<CServerSideClientBase *>::SortedFind": [
+      "source2rust::sdk_adapters::ClientVectorBase_SortedFindWith"
+    ],
+    "CUtlVectorBase<CServerSideClientBase *>::SortedFindLessOrEqual": [
+      "source2rust::sdk_adapters::ClientVectorBase_SortedFindLessOrEqualWith",
+      "source2rust::sdk_adapters::ClientVectorBase_SortedFindLessOrEqualRangeWith"
+    ],
+    "CUtlVectorBase<CServerSideClientBase *>::SortedInsert": [
+      "source2rust::sdk_adapters::ClientVectorBase_SortedInsertWith"
+    ],
+    "CServerSideClientBase::ClientPrintf": [
+      "source2rust::sdk_adapters::CServerSideClientBase_ClientPrintfText"
+    ],
+    "INetworkGameServer::BroadcastPrintf": [
+      "source2rust::sdk_adapters::INetworkGameServer_BroadcastPrintfText"
+    ],
+    "IVEngineServer2::ClientCommand": [
+      "source2rust::sdk_adapters::IVEngineServer2_ClientCommandText"
+    ],
+    "ICvar::InstallGlobalChangeCallback": [
+      "source2rust::sdk_adapters::ICvar_InstallGlobalChangeCallback"
+    ],
+    "ICvar::RemoveGlobalChangeCallback": [
+      "source2rust::sdk_adapters::ICvar_RemoveGlobalChangeCallback"
+    ]
+  },
+  "unavailable": {
+    "CSteamID::CSteamID": "No implementation in the pinned SDK sources or linked native libraries.",
+    "CSteamID::BValidExternalSteamID": "No implementation in the pinned SDK sources or linked native libraries.",
+    "CSteamID::Render": "No implementation in the pinned SDK sources or linked native libraries.",
+    "CSteamID::SetFromString": "No implementation in the pinned SDK sources or linked native libraries.",
+    "CSteamID::SetFromStringStrict": "No implementation in the pinned SDK sources or linked native libraries.",
+    "Vector2D::Cross": "No implementation in the pinned SDK sources or linked math library.",
+    "INetworkMessages::RegisterNetworkFieldSerializer": "The engine retains these callbacks without an unregister API; a native provider with process lifetime is required.",
+    "INetworkMessages::RegisterNetworkArrayFieldSerializer": "The engine retains these callbacks without an unregister API; a native provider with process lifetime is required.",
+    "ISchemaSystemTypeScope::Type_FixedArray_Multidimensional": "The SDK does not specify the variadic argument protocol; use nested Type_FixedArray calls instead."
+  }
+}
