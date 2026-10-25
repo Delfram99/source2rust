@@ -37,7 +37,7 @@ pub struct Model {
     pub types: BTreeMap<String, NativeType>,
     pub functions: Vec<Function>,
     pub coverage: Vec<Coverage>,
-    pub constants: BTreeMap<String, (String, i128)>,
+    pub constants: BTreeMap<String, (String, String)>,
     pub aliases: BTreeMap<String, String>,
     native_names: BTreeMap<String, String>,
 }
@@ -53,6 +53,27 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
         aliases: BTreeMap::new(),
         native_names: BTreeMap::new(),
     };
+    model.header_enums(root, config)?;
+    for (name, probe) in &config.constant_probes {
+        let entity = declarations.get(probe).ok_or_else(|| format!("constant probe {name} not found"))?;
+        if let Some(size) = string_size(&declarations, probe)? {
+            let mut bytes = Vec::new();
+            for i in 0..size {
+                let value = declarations.get(&format!("{probe}_byte_{i}")).and_then(|e| e.evaluate());
+                let byte = match value {
+                    Some(clang::EvaluationResult::SignedInteger(v)) => u8::try_from(v)?,
+                    Some(clang::EvaluationResult::UnsignedInteger(v)) => u8::try_from(v)?,
+                    _ => return Err(format!("constant {name}: Clang could not evaluate string byte {i}").into()),
+                };
+                bytes.push(byte);
+            }
+            std::ffi::CStr::from_bytes_with_nul(&bytes).map_err(|e| format!("constant {name}: {e}"))?;
+            let escaped = bytes[..size - 1].iter().map(|b| format!("\\x{b:02x}")).collect::<String>();
+            model.add_constant(identifier(name), ("&core::ffi::CStr".into(), format!("c\"{escaped}\"")))?;
+        } else {
+            model.constant(name, *entity).map_err(|e| format!("constant {name}: {e}"))?;
+        }
+    }
     let mut probes = BTreeMap::new();
     for alias in config.aliases.keys() {
         if let Some(ty) = declarations.get(alias).and_then(|e| e.get_typedef_underlying_type()) {
@@ -73,7 +94,7 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
             .or_else(|| entity.get_type())
             .ok_or("type has no definition")?;
         let ty = ty.get_canonical_type();
-        let wire = model.wire(ty)?;
+        let wire = model.wire(ty).map_err(|e| format!("type {name}: {e}"))?;
         if config.aliases.contains_key(name) && wire.rust != format!("types::{name}") {
             model.aliases.insert(name.clone(), wire.rust.trim_start_matches("types::").into());
         }
@@ -83,7 +104,9 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
                 .or_else(|| ty.get_declaration())
                 .unwrap_or(*entity)
         });
-        model.class(definition, ty, config, &mut visited, &probes)?;
+        model
+            .class(definition, ty, config, &mut visited, &probes)
+            .map_err(|e| format!("type {name}: {e}"))?;
     }
     let adapter_names = config.adapters.values().flatten().collect::<BTreeSet<_>>();
     for name in config
@@ -188,6 +211,96 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
     }
     model.coverage.sort_by(|a, b| a.declaration.cmp(&b.declaration));
     Ok(model)
+}
+
+pub fn constant_probes(root: Entity<'_>, config: &mut Config) -> Result<String> {
+    let mut declarations = BTreeMap::new();
+    index(root, &mut declarations);
+    let mut candidates = declarations;
+    for child in root.get_children() {
+        if child.get_kind() == EntityKind::MacroDefinition
+            && let Some(name) = child.get_name()
+        {
+            candidates.insert(name, child);
+        }
+    }
+    let mut source = String::new();
+    for selector in &config.constants {
+        let matches = candidates
+            .iter()
+            .filter(|(name, _)| match selector.strip_suffix('*') {
+                Some(prefix) => name.starts_with(prefix),
+                None => *name == selector,
+            })
+            .collect::<Vec<_>>();
+        if matches.is_empty() {
+            return Err(format!("constant selector {selector} matched nothing").into());
+        }
+        for (name, entity) in matches {
+            if entity.get_kind() == EntityKind::MacroDefinition && entity.is_function_like_macro() {
+                return Err(format!("{name} is a function-like macro; use a typed adapter").into());
+            }
+            if !matches!(
+                entity.get_kind(),
+                EntityKind::MacroDefinition | EntityKind::VarDecl | EntityKind::EnumConstantDecl
+            ) {
+                return Err(format!("{name} is not a constant declaration").into());
+            }
+            if config.constant_probes.contains_key(name) {
+                continue;
+            }
+            let hash = format!("{:x}", Sha256::digest(name.as_bytes()));
+            let probe = format!("S2RConstant_{}", &hash[..16]);
+            source.push_str(&format!(
+                "\ninline constexpr auto {probe} = ({name});\nusing {probe}_type = decltype({name});\n"
+            ));
+            config.constant_probes.insert(name.clone(), probe);
+        }
+    }
+    Ok(source)
+}
+
+fn string_size(declarations: &BTreeMap<String, Entity<'_>>, probe: &str) -> Result<Option<usize>> {
+    let original = declarations
+        .get(&format!("{probe}_type"))
+        .and_then(|e| e.get_typedef_underlying_type())
+        .ok_or("constant has no original type")?
+        .get_canonical_type();
+    let original = original
+        .get_pointee_type()
+        .filter(|_| original.get_kind() == TypeKind::LValueReference)
+        .unwrap_or(original);
+    if original.get_kind() != TypeKind::ConstantArray {
+        return Ok(None);
+    }
+    if !original.is_const_qualified()
+        || !original
+            .get_element_type()
+            .is_some_and(|t| matches!(t.get_kind(), TypeKind::CharS | TypeKind::CharU))
+    {
+        return Err("only const narrow character arrays are supported as string constants".into());
+    }
+    let size = original.get_sizeof()?;
+    if !(1..=4096).contains(&size) {
+        return Err("string constant must contain 1..=4096 bytes".into());
+    }
+    Ok(Some(size))
+}
+
+pub fn constant_bytes(root: Entity<'_>, config: &Config) -> Result<String> {
+    let mut declarations = BTreeMap::new();
+    index(root, &mut declarations);
+    let mut source = String::new();
+    for probe in config.constant_probes.values() {
+        if let Some(size) = string_size(&declarations, probe)? {
+            for i in 0..size {
+                source.push_str(&format!(
+                    "inline constexpr unsigned char {probe}_byte_{i} = static_cast<unsigned char>({probe}[{i}]);\n"
+                ));
+            }
+        }
+    }
+    Ok(source)
 }
 
 pub fn template_probes(root: Entity<'_>, config: &Config) -> Result<String> {
@@ -398,7 +511,7 @@ fn index<'tu>(entity: Entity<'tu>, out: &mut BTreeMap<String, Entity<'tu>>) {
         }
         if matches!(
             child.get_kind(),
-            EntityKind::Namespace | EntityKind::LinkageSpec | EntityKind::ClassDecl | EntityKind::StructDecl
+            EntityKind::Namespace | EntityKind::LinkageSpec | EntityKind::ClassDecl | EntityKind::StructDecl | EntityKind::EnumDecl
         ) {
             index(child, out);
         }
@@ -428,7 +541,7 @@ fn qualified(entity: Entity<'_>) -> Option<String> {
         return None;
     }
     let parent = entity.get_semantic_parent()?;
-    if parent.get_kind() == EntityKind::EnumDecl && parent.get_name().is_none_or(|name| name.is_empty()) {
+    if parent.get_kind() == EntityKind::EnumDecl && (parent.is_anonymous() || parent.get_name().is_none_or(|name| name.is_empty())) {
         return Some(match parent.get_semantic_parent().and_then(qualified) {
             Some(scope) => format!("{scope}::{name}"),
             None => name,
@@ -436,7 +549,12 @@ fn qualified(entity: Entity<'_>) -> Option<String> {
     }
     if matches!(
         parent.get_kind(),
-        EntityKind::Namespace | EntityKind::ClassDecl | EntityKind::StructDecl | EntityKind::EnumDecl
+        EntityKind::Namespace
+            | EntityKind::ClassDecl
+            | EntityKind::StructDecl
+            | EntityKind::EnumDecl
+            | EntityKind::ClassTemplate
+            | EntityKind::ClassTemplatePartialSpecialization
     ) {
         Some(format!("{}::{name}", qualified(parent)?))
     } else {
@@ -500,6 +618,82 @@ impl Model {
         api
     }
 
+    fn header_enums(&mut self, parent: Entity<'_>, config: &Config) -> Result<()> {
+        for entity in parent.get_children() {
+            if matches!(entity.get_accessibility(), Some(Accessibility::Private | Accessibility::Protected)) {
+                continue;
+            }
+            let selected = entity.get_location().and_then(|l| l.get_file_location().file).is_some_and(|file| {
+                let path = file.get_path().to_string_lossy().replace('\\', "/");
+                config.enum_headers.iter().any(|header| path.ends_with(&format!("/{header}")))
+            });
+            if selected && entity.get_kind() == EntityKind::EnumDecl && entity.is_definition() {
+                self.wire(entity.get_type().ok_or("enum has no type")?)?;
+            }
+            if matches!(
+                entity.get_kind(),
+                EntityKind::Namespace | EntityKind::LinkageSpec | EntityKind::ClassDecl | EntityKind::StructDecl
+            ) {
+                self.header_enums(entity, config)?;
+            }
+        }
+        Ok(())
+    }
+
+    fn constant(&mut self, name: &str, entity: Entity<'_>) -> Result<()> {
+        use clang::EvaluationResult;
+        let ty = entity.get_type().ok_or("constant has no type")?.get_canonical_type();
+        let evaluation = entity.evaluate().ok_or("Clang could not evaluate the constant")?;
+        let integer = matches!(
+            ty.get_kind(),
+            TypeKind::CharS
+                | TypeKind::CharU
+                | TypeKind::SChar
+                | TypeKind::UChar
+                | TypeKind::Short
+                | TypeKind::UShort
+                | TypeKind::Int
+                | TypeKind::UInt
+                | TypeKind::Long
+                | TypeKind::ULong
+                | TypeKind::LongLong
+                | TypeKind::ULongLong
+                | TypeKind::Enum
+        );
+        let (rust, literal) = match evaluation {
+            EvaluationResult::UnsignedInteger(value) if ty.get_kind() == TypeKind::Bool => ("bool".into(), (value != 0).to_string()),
+            EvaluationResult::SignedInteger(value) if ty.get_kind() == TypeKind::Bool => ("bool".into(), (value != 0).to_string()),
+            EvaluationResult::SignedInteger(value) if integer => (self.wire(ty)?.rust, value.to_string()),
+            EvaluationResult::UnsignedInteger(value) if integer => (self.wire(ty)?.rust, value.to_string()),
+            EvaluationResult::Float(value) if ty.get_kind() == TypeKind::Float => {
+                ("f32".into(), format!("f32::from_bits({})", (value as f32).to_bits()))
+            }
+            EvaluationResult::Float(value) if ty.get_kind() == TypeKind::Double => {
+                ("f64".into(), format!("f64::from_bits({})", value.to_bits()))
+            }
+            _ => {
+                return Err(
+                    "only integer, bool, f32/f64 and narrow string constants are supported; use a native getter for other values".into(),
+                );
+            }
+        };
+        self.add_constant(identifier(name), (rust, literal))
+    }
+
+    fn add_constant(&mut self, name: String, value: (String, String)) -> Result<()> {
+        use std::collections::btree_map::Entry;
+        match self.constants.entry(name) {
+            Entry::Vacant(entry) => {
+                entry.insert(value);
+            }
+            Entry::Occupied(entry) if entry.get() != &value => {
+                return Err(format!("constant name collision: {}", entry.key()).into());
+            }
+            Entry::Occupied(_) => {}
+        }
+        Ok(())
+    }
+
     fn wire(&mut self, ty: Type<'_>) -> Result<WireType> {
         let ty = ty.get_canonical_type();
         public_type(ty, 0)?;
@@ -513,6 +707,11 @@ impl Model {
             TypeKind::CharS | TypeKind::CharU => "core::ffi::c_char".into(),
             TypeKind::SChar => "i8".into(),
             TypeKind::UChar => "u8".into(),
+            TypeKind::WChar => match ty.get_sizeof()? {
+                2 => "u16".into(),
+                4 => "i32".into(),
+                _ => return Err("unsupported wchar_t ABI".into()),
+            },
             TypeKind::Short => "i16".into(),
             TypeKind::UShort => "u16".into(),
             TypeKind::Int => "i32".into(),
@@ -582,7 +781,7 @@ impl Model {
                         } else {
                             signed as i128
                         };
-                        self.constants.insert(name, (underlying.rust.clone(), value));
+                        self.add_constant(name, (underlying.rust.clone(), value.to_string()))?;
                     }
                 }
                 return Ok(underlying);

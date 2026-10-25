@@ -27,6 +27,12 @@ struct Config {
     #[serde(default)]
     globals: Vec<String>,
     #[serde(default)]
+    enum_headers: Vec<String>,
+    #[serde(default)]
+    constants: Vec<String>,
+    #[serde(skip)]
+    constant_probes: BTreeMap<String, String>,
+    #[serde(default)]
     exclude: BTreeMap<String, String>,
     #[serde(default)]
     adapters: BTreeMap<String, Vec<String>>,
@@ -135,6 +141,7 @@ fn run() -> Result<()> {
     check_diagnostics(&unit)?;
     let sdk_inputs = input_hashes(&unit, &root.join("external/s2sdk"), "/external/s2sdk/")?;
     let binding_inputs = input_hashes(&unit, &directory.join("native"), "/crates/source2rust-sys/native/")?;
+    source.push_str(&model::constant_probes(unit.get_entity(), &mut config)?);
     let mut complete = false;
     for _ in 0..16 {
         let probes = model::template_probes(unit.get_entity(), &config)?;
@@ -157,6 +164,17 @@ fn run() -> Result<()> {
     }
     if !complete {
         return Err("template base discovery did not converge".into());
+    }
+    let bytes = model::constant_bytes(unit.get_entity(), &config)?;
+    if !bytes.is_empty() {
+        source.push_str(&bytes);
+        let probes = model::template_probes(unit.get_entity(), &config)?;
+        unit = index
+            .parser(&input)
+            .arguments(&clang_args)
+            .unsaved(&[Unsaved::new(&input, format!("{source}\n{probes}"))])
+            .parse()?;
+        check_diagnostics(&unit)?;
     }
     let sdk = root.join("external/s2sdk");
     let revision = git(&sdk, &["rev-parse", "HEAD"])?;

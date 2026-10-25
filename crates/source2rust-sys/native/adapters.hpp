@@ -9,6 +9,9 @@
 #include <tier0/convar.h>
 #include <tier0/icvar.h>
 #include <tier0/utlvector.h>
+#include <filesystem/ifilesystem.h>
+#include <tier0/utlbuffer.h>
+#include <tier0/keyvalues.h>
 #include <memory>
 
 namespace source2rust::sdk_adapters
@@ -160,6 +163,17 @@ inline int ClientVectorBase_SortedInsertWith(CUtlVectorBase<CServerSideClientBas
 inline void CServerSideClientBase_ClientPrintfText(CServerSideClientBase* self, const char* text) { self->ClientPrintf("%s", text); }
 inline void INetworkGameServer_BroadcastPrintfText(INetworkGameServer* self, const char* text) { self->BroadcastPrintf("%s", text); }
 inline void IVEngineServer2_ClientCommandText(IVEngineServer2* self, int slot, const char* text) { self->ClientCommand(CPlayerSlot(slot), "%s", text); }
+
+inline int IFileSystem_FPrintfText(IFileSystem* self, FileHandle_t file, const char* text) { return self->FPrintf(file, "%s", text); }
+inline FileFindHandle_t FileFindHandle_Create() { return {}; }
+inline CBufferString CBufferString_Create() { return CBufferString(); }
+inline const char* CBufferString_Text(const CBufferString* self) { return self->Get(); }
+inline void CBufferString_Destroy(CBufferString* self) { std::destroy_at(self); }
+inline CUtlBuffer CUtlBuffer_Create(int grow, int capacity, CUtlBuffer::BufferFlags_t flags) { return CUtlBuffer(grow, capacity, flags); }
+inline const void* CUtlBuffer_Data(const CUtlBuffer* self) { return self->Base(); }
+inline int CUtlBuffer_Size(const CUtlBuffer* self) { return self->TellPut(); }
+inline void CUtlBuffer_Destroy(CUtlBuffer* self) { std::destroy_at(self); }
+inline void KeyValues_Delete(KeyValues* self) { delete self; }
 
 using ConVarChangeCallback = void (*)(void*, ConVarRefAbstract*, int, const char*, const char*, ConVarUserInfoSet_t*);
 using CallbackDrop = void (*)(void*);

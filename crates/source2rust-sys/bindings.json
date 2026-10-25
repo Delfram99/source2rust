@@ -10,6 +10,12 @@
     "entity2/entityinstance.h",
     "entity2/entitykeyvalues.h",
     "tier0/icvar.h",
+    "filesystem/ifilesystem.h",
+    "resourcesystem/iresourcesystem.h",
+    "tier0/keyvalues3.h",
+    "color.h",
+    "mathlib/vector4d.h",
+    "tier0/utlbuffer.h",
     "adapters.hpp"
   ],
   "types": [
@@ -48,7 +54,20 @@
     "CEntityIndex",
     "CEntityHandle",
     "CUtlSymbolLarge",
-    "CKV3MemberName"
+    "CKV3MemberName",
+    "IFileSystem",
+    "IMemoryMappedFile",
+    "FileFindHandle_t",
+    "IResourceSystem",
+    "ResourceManifestCreationInfo_t",
+    "ResourceId_t",
+    "CResourceName",
+    "KeyValues3",
+    "KV3ID_t",
+    "CKeyValues3Iterator",
+    "Color",
+    "color32",
+    "Vector4D"
   ],
   "aliases": {
     "ClientVector": "CUtlVector<CServerSideClientBase *>",
@@ -73,7 +92,16 @@
     "source2rust::sdk_adapters::CUtlString_FromText",
     "source2rust::sdk_adapters::CUtlString_Text",
     "source2rust::sdk_adapters::CUtlString_Destroy",
-    "source2rust::sdk_adapters::CEntitySystem_GetGlobal"
+    "source2rust::sdk_adapters::CEntitySystem_GetGlobal",
+    "source2rust::sdk_adapters::FileFindHandle_Create",
+    "source2rust::sdk_adapters::CBufferString_Create",
+    "source2rust::sdk_adapters::CBufferString_Text",
+    "source2rust::sdk_adapters::CBufferString_Destroy",
+    "source2rust::sdk_adapters::CUtlBuffer_Create",
+    "source2rust::sdk_adapters::CUtlBuffer_Data",
+    "source2rust::sdk_adapters::CUtlBuffer_Size",
+    "source2rust::sdk_adapters::CUtlBuffer_Destroy",
+    "source2rust::sdk_adapters::KeyValues_Delete"
   ],
   "globals": [
     "g_pNetworkServerService",
@@ -81,9 +109,23 @@
     "g_pCVar",
     "g_pSchemaSystem",
     "g_pNetworkSystem",
-    "g_pNetworkMessages"
+    "g_pNetworkMessages",
+    "g_pFullFileSystem",
+    "g_pResourceSystem",
+    "vec4_origin",
+    "vec4_invalid",
+    "g_KV3Encoding_Text",
+    "g_KV3Encoding_Binary",
+    "g_KV3Encoding_BinaryLZ4",
+    "g_KV3Encoding_BinaryZSTD",
+    "g_KV3Encoding_BinaryBC",
+    "g_KV3Encoding_BinaryAuto",
+    "g_KV3Format_Generic"
   ],
-  "exclude": {},
+  "exclude": {
+    "IResourceSystem::QueueFrameUpdateCallback": "The SDK provides no cancellation or drain operation; a callback in an unloadable plugin cannot be kept alive safely.",
+    "IMemoryMappedFile::~IMemoryMappedFile": "Engine-owned mappings must be released with Release, not destroyed in place."
+  },
   "linked": [
     "CCommand::CCommand",
     "CCommand::DefaultBreakSet",
@@ -119,7 +161,48 @@
     "ConVarRefAbstract::Revert",
     "ConVarRefAbstract::SetString",
     "source2rust::sdk_adapters::ICvar_InstallGlobalChangeCallback",
-    "source2rust::sdk_adapters::ICvar_RemoveGlobalChangeCallback"
+    "source2rust::sdk_adapters::ICvar_RemoveGlobalChangeCallback",
+    "KeyValues3::ArrayAddElementToTail",
+    "KeyValues3::ArrayInsertElementBefore",
+    "KeyValues3::ArrayRemoveElements",
+    "KeyValues3::ArraySwapItems",
+    "KeyValues3::FindMember",
+    "KeyValues3::FindOrCreateMember",
+    "KeyValues3::GetArrayBase",
+    "KeyValues3::GetArrayElement",
+    "KeyValues3::GetArrayElementCount",
+    "KeyValues3::GetBinaryBlob",
+    "KeyValues3::GetBinaryBlobSize",
+    "KeyValues3::GetColor",
+    "KeyValues3::GetContext",
+    "KeyValues3::GetKV3MemberName",
+    "KeyValues3::GetMember",
+    "KeyValues3::GetMemberCount",
+    "KeyValues3::GetMemberHash",
+    "KeyValues3::GetMemberName",
+    "KeyValues3::GetMetaData",
+    "KeyValues3::GetString",
+    "KeyValues3::GetSubTypeAsString",
+    "KeyValues3::GetTable",
+    "KeyValues3::GetTypeAsString",
+    "KeyValues3::HasInvalidMemberNames",
+    "KeyValues3::KeyValues3",
+    "KeyValues3::OverlayKeysFrom",
+    "KeyValues3::RemoveMember",
+    "KeyValues3::RenameMember",
+    "KeyValues3::SetArrayElementCount",
+    "KeyValues3::SetColor",
+    "KeyValues3::SetHasInvalidMemberNames",
+    "KeyValues3::SetString",
+    "KeyValues3::SetStringExternal",
+    "KeyValues3::SetToBinaryBlob",
+    "KeyValues3::SetToBinaryBlobExternal",
+    "KeyValues3::SetToEmptyTable",
+    "KeyValues3::ToString",
+    "KeyValues3::operator=",
+    "KeyValues3::~KeyValues3",
+    "CKeyValues3Iterator::Init",
+    "CKeyValues3Iterator::Advance"
   ],
   "adapters": {
     "CKV3MemberName::CKV3MemberName": ["source2rust::sdk_adapters::CKV3MemberName_FromText"],
@@ -237,6 +320,9 @@
     ],
     "ICvar::RemoveGlobalChangeCallback": [
       "source2rust::sdk_adapters::ICvar_RemoveGlobalChangeCallback"
+    ],
+    "IFileSystem::FPrintf": [
+      "source2rust::sdk_adapters::IFileSystem_FPrintfText"
     ]
   },
   "unavailable": {
@@ -249,5 +335,32 @@
     "INetworkMessages::RegisterNetworkFieldSerializer": "The engine retains these callbacks without an unregister API; a native provider with process lifetime is required.",
     "INetworkMessages::RegisterNetworkArrayFieldSerializer": "The engine retains these callbacks without an unregister API; a native provider with process lifetime is required.",
     "ISchemaSystemTypeScope::Type_FixedArray_Multidimensional": "The SDK does not specify the variadic argument protocol; use nested Type_FixedArray calls instead."
-  }
+  },
+  "enum_headers": [
+    "filesystem/ifilesystem.h",
+    "resourcesystem/iresourcesystem.h",
+    "resourcesystem/resourcesystemtypes.h",
+    "resourcefile/resourcetype.h",
+    "tier0/keyvalues3.h",
+    "tier0/utlbuffer.h",
+    "const.h"
+  ],
+  "constants": [
+    "FCVAR_*",
+    "FILESYSTEM_MAX_SEARCH_PATHS",
+    "FILESYSTEM_INTERFACE_VERSION",
+    "RESOURCESYSTEM_INTERFACE_VERSION",
+    "KV3_INVALID_MEMBER",
+    "UTL_INVAL_SYMBOL_LARGE",
+    "DEFAULT_TICK_INTERVAL",
+    "MINIMUM_TICK_INTERVAL",
+    "MAXIMUM_TICK_INTERVAL",
+    "ABSOLUTE_PLAYER_LIMIT",
+    "MAX_PLAYER_NAME_LENGTH",
+    "MAX_MAP_NAME",
+    "INVALID_EHANDLE_INDEX",
+    "INVALID_NETWORKED_EHANDLE_VALUE",
+    "NUM_ENT_ENTRIES",
+    "ENT_ENTRY_MASK"
+  ]
 }

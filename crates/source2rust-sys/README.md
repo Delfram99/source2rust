@@ -36,8 +36,7 @@ Use the generated `*_as_*` conversions for C++ base classes: a pointer cast in
 Rust does not adjust multiple-inheritance offsets. Fields use `*_get`/`*_set`
 accessors; overloads have a signature suffix. C++ record types live in `types`.
 
-All SDK calls are unsafe. Pointers are borrowed unless the operation explicitly
-constructs an object. Follow the original C++ contract, including game-thread
+All SDK calls are unsafe. Follow each native operation's ownership contract, including game-thread
 requirements, object lifetimes and network state notifications. Stop callbacks and
 release owned resources before unloading. Raw registrations bypass the safe API's
 automatic cleanup except the global ConVar subscription adapter described below.
@@ -57,7 +56,7 @@ This crate does not claim to expose every declaration in s2sdk yet.
 The type count includes opaque argument and result types; their presence in `types`
 does not imply that their constructors, methods or fields have bindings.
 It currently covers server/client interfaces, networking, schema, entities,
-ConVars, commands, math and selected container specializations. Private C++ members,
+ConVars, commands, files, resources, KeyValues3, math and selected container specializations. Private C++ members,
 uninstantiated templates and declarations without a linked implementation require
 additional work; `unsafe` cannot make an absent engine symbol callable.
 
@@ -79,9 +78,33 @@ with the caller. Registration and removal require the owning plugin's game-threa
 context. The callback receives `(data, ref, slot, new_value, old_value, user_info)`;
 all engine pointers are borrowed for that callback only.
 
-Within the configured surface, the 12 unsupported declarations are two deleted constructors, seven without a linked
-implementation, two persistent serializer registrations without an unregister API,
-and one variadic schema method whose argument protocol is absent from the SDK.
-Their exact names and reasons remain in the coverage reports.
+`IFileSystem` and `IResourceSystem` are borrowed from `g_pFullFileSystem` and
+`g_pResourceSystem`. Close file handles with `IFileSystem_Close`. Initialize search
+handles with `FileFindHandle_Create` before `FindFirst`/`FindFirstEx` and close them
+with `FindClose`. Release memory mappings with `IMemoryMappedFile_Release`. Destroy
+owned resource manifests with `DestroyResourceManifest`; resources obtained from
+a manifest remain borrowed. Never destroy engine interfaces in caller storage.
+
+Construct KeyValues3 in pinned storage and call `KeyValues3_destroy` exactly once.
+Its copy constructor copies the value; pointers to members, strings and array
+items are borrowed and may become invalid after mutation or destruction.
+`ToString` may return null for nonnumeric values without `KV3_TO_STRING_RETURN_NON_NUMERICS`.
+`SetStringExternal` and `SetToBinaryBlobExternal` borrow their input. With
+`free_mem=true`, a nonempty blob transfers ownership and must use the SDK allocator,
+never a Rust allocation.
+Buffer adapters construct and destroy `CBufferString` and `CUtlBuffer` with the
+host allocator. `KeyValues_Delete` releases legacy KeyValues returned by the filesystem.
+
+Manifest input names must survive `CreateResourceManifest`; callback code and
+userdata must survive completion. Finish pending loads and remove registrations
+before unloading a plugin. `QueueFrameUpdateCallback` is excluded because the SDK
+provides no cancellation or drain operation. Variadic filesystem warning callbacks
+also require a dedicated adapter and are listed as unsupported.
+
+Enum values, selected object-like macros and constexpr values are in `types`:
+for example `types::FCVAR_CHEAT`, `types::KV3_INVALID_MEMBER` and
+`types::FILESYSTEM_INTERFACE_VERSION` (a `&CStr`). Values and platform integer
+widths come from Clang. Native record constants such as `vec4_origin` and
+`g_KV3Encoding_Text` use borrowed const getters on `Sdk`.
 
 See the repository's `tools/generate-sdk/README.md` to extend or regenerate bindings.

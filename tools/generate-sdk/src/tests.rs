@@ -1,7 +1,18 @@
 use super::*;
 
 const FIXTURE: &str = r#"
+#define DEMO_HIGH (1ull << 63)
+#define DEMO_TEXT "quoted\"\n"
+#define DEMO_CALL(x) (x)
+#define DEMO_NUL "a\0b"
+
 namespace demo {
+inline constexpr bool Enabled = true;
+inline constexpr float NegativeZero = -0.0f;
+inline constexpr double Fraction = 0.125;
+inline constexpr unsigned long NativeLong = 42;
+inline constexpr int Negative = -7;
+enum { Anonymous = 31 };
 inline int destroyed = 0;
 inline int living = 0;
 struct Lifetime {
@@ -28,6 +39,8 @@ inline Implicit MakeImplicit(int value) { return Implicit(value); }
 inline Implicit CopyImplicit(Implicit value) { return Implicit(value.member.value); }
 enum class Mode : unsigned short { First = 3, Second = 9 };
 struct Value { int value; };
+template<class T> struct Shadow { int Value() const; };
+template<class T> int Shadow<T>::Value() const { return 1; }
 struct Left { int left = 5; virtual int ReadLeft() const { return left; } virtual ~Left() {} };
 struct Right { int right = 7; virtual int ReadRight() const { return right; } virtual ~Right() {} };
 struct Object : Left, Right {
@@ -55,6 +68,7 @@ public:
 private:
     int hidden = 0;
 };
+inline wchar_t Wide(wchar_t v) { return v; }
 inline int Overload(int v) { return v + 1; }
 inline double Overload(double v) { return v + 0.5; }
 inline void Variadic(int, ...) {}
@@ -89,11 +103,13 @@ fn generated_bridge_round_trip() -> Result<()> {
     let index = Index::new(&clang, false, false);
     let directory = tempfile::tempdir()?;
     let input = directory.path().join("fixture-input.cpp");
-    let config: Config = serde_json::from_value(serde_json::json!({
-        "headers": [], "types": ["demo::Object", "demo::Implicit", "demo::PrivateDestructor"],
+    let mut config: Config = serde_json::from_value(serde_json::json!({
+        "headers": [], "types": ["demo::Object", "demo::Implicit", "demo::PrivateDestructor", "demo::Value"],
         "aliases": {"IntBox": "demo::Box<int>", "OwnedIntBox": "demo::ImplicitBox<int>"},
-        "functions": ["demo::Overload", "demo::Variadic", "demo::HiddenValue", "demo::MakeImplicit", "demo::CopyImplicit", "demo::ReadNestedInt", "demo::ReadNestedDouble"],
+        "functions": ["demo::Wide", "demo::Overload", "demo::Variadic", "demo::HiddenValue", "demo::MakeImplicit", "demo::CopyImplicit", "demo::ReadNestedInt", "demo::ReadNestedDouble"],
         "globals": ["demo::destroyed", "demo::living"],
+        "enum_headers": ["fixture-input.cpp"],
+        "constants": ["DEMO_HIGH", "DEMO_TEXT", "demo::Enabled", "demo::NegativeZero", "demo::Fraction", "demo::NativeLong", "demo::Negative"],
         "linked": ["demo::Object::Linked"],
         "adapters": {"demo::Box<int>::Write": ["demo::WriteIntBox"]}
     }))?;
@@ -101,15 +117,86 @@ fn generated_bridge_round_trip() -> Result<()> {
         index
             .parser(&input)
             .arguments(&["-x", "c++", "-std=c++20"])
+            .detailed_preprocessing_record(true)
             .unsaved(&[Unsaved::new(&input, source)])
             .parse()
     };
     let unit = parse(FIXTURE)?;
     check_diagnostics(&unit)?;
-    let probes = model::template_probes(unit.get_entity(), &config)?;
+    let probes = format!(
+        "{}{}",
+        model::constant_probes(unit.get_entity(), &mut config)?,
+        model::template_probes(unit.get_entity(), &config)?
+    );
+    let unit = parse(&format!("{FIXTURE}\n{probes}"))?;
+    check_diagnostics(&unit)?;
+    let probes = format!("{probes}{}", model::constant_bytes(unit.get_entity(), &config)?);
     let unit = parse(&format!("{FIXTURE}\n{probes}"))?;
     check_diagnostics(&unit)?;
     let model = model::extract(unit.get_entity(), &config)?;
+    assert_eq!(
+        model
+            .functions
+            .iter()
+            .find(|f| f.name == "demo_Wide")
+            .unwrap()
+            .result
+            .as_ref()
+            .unwrap()
+            .rust,
+        if cfg!(windows) { "u16" } else { "i32" }
+    );
+    assert_eq!(model.constants["DEMO_HIGH"], ("u64".into(), "9223372036854775808".into()));
+    assert_eq!(model.constants["demo_Enabled"], ("bool".into(), "true".into()));
+    assert_eq!(model.constants["demo_NegativeZero"].1, "f32::from_bits(2147483648)");
+    assert_eq!(model.constants["demo_NativeLong"].0, "core::ffi::c_ulong");
+    assert_eq!(model.constants["demo_Anonymous"].1, "31");
+    assert!(model.constants["DEMO_TEXT"].1.contains("\\x22\\x0a"));
+    for (source, names) in [
+        (
+            "inline constexpr char clash_Value[] = \"first\"; namespace clash { inline constexpr char Value[] = \"second\"; }",
+            vec!["clash_Value", "clash::Value"],
+        ),
+        (
+            "enum class Clash { Value = 7 }; inline constexpr char Clash_Value[] = \"text\";",
+            vec!["Clash_Value"],
+        ),
+        (
+            "enum class Clash_Value { Item = 1 }; namespace Clash { enum class Value { Item = 2 }; }",
+            vec![],
+        ),
+    ] {
+        let mut collision: Config = serde_json::from_value(serde_json::json!({
+            "headers": [], "types": [], "enum_headers": ["fixture-input.cpp"], "constants": names,
+        }))?;
+        let result = (|| -> Result<()> {
+            let unit = parse(source)?;
+            check_diagnostics(&unit)?;
+            let probes = model::constant_probes(unit.get_entity(), &mut collision)?;
+            let unit = parse(&format!("{source}\n{probes}"))?;
+            check_diagnostics(&unit)?;
+            let bytes = model::constant_bytes(unit.get_entity(), &collision)?;
+            let unit = parse(&format!("{source}\n{probes}\n{bytes}"))?;
+            check_diagnostics(&unit)?;
+            model::extract(unit.get_entity(), &collision).map(|_| ())
+        })();
+        assert!(result.is_err_and(|e| e.to_string().contains("constant name collision")));
+    }
+    for (name, expected) in [
+        ("DEMO_CALL", "function-like"),
+        ("MISSING_CONSTANT", "matched nothing"),
+        ("DEMO_NUL", "interior nul"),
+    ] {
+        let mut bad: Config = serde_json::from_value(serde_json::json!({"headers": [], "types": [], "constants": [name]}))?;
+        let result = model::constant_probes(unit.get_entity(), &mut bad).and_then(|probes| {
+            let unit = parse(&format!("{FIXTURE}\n{probes}"))?;
+            check_diagnostics(&unit)?;
+            let bytes = model::constant_bytes(unit.get_entity(), &bad)?;
+            let unit = parse(&format!("{FIXTURE}\n{probes}\n{bytes}"))?;
+            model::extract(unit.get_entity(), &bad).map(|_| ())
+        });
+        assert!(result.unwrap_err().to_string().contains(expected));
+    }
     let nested = model
         .types
         .keys()

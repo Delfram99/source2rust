@@ -55,6 +55,12 @@ Edit `crates/source2rust-sys/bindings.json`:
 - `types`: qualified public class names; public bases are traversed automatically.
 - `aliases`: names for concrete class-template specializations with type parameters.
 - `functions` and `globals`: qualified free functions (all overloads) and variables.
+- `enum_headers`: included headers whose public named and anonymous enum values
+  are collected, even when no method uses that enum.
+- `constants`: qualified scalar constants or object-like macros; a trailing `*`
+  selects a name prefix. Clang evaluates integer, bool, f32/f64 and narrow string
+  values. Strings become `&CStr`; interior NULs, function-like macros and unsupported
+  expressions are rejected. Use `globals` for native record constants.
 - `linked`: out-of-line functions whose implementations are linked into the host.
 - `exclude`: declarations intentionally omitted, with an explanation.
 - `adapters`: unsupported declarations mapped to concrete C ABI-compatible functions
