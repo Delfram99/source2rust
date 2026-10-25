@@ -115,13 +115,19 @@ pub fn register_entity_output(input: TokenStream) -> TokenStream {
 ///
 /// | Optional callback | Signature | Behavior |
 /// | --- | --- | --- |
-/// | `on_load` | `fn() -> bool` | Runs after host initialization and attributed registrations; `false` rejects loading |
-/// | `on_unload` | `fn()` | Release plugin state and signal blocking jobs to finish before runtime shutdown |
+/// | `on_load` | `fn(hot_reload: bool) -> bool` | Runs after host initialization and attributed registrations; `false` rejects loading |
+/// | `on_unload` | `fn(hot_reload: bool)` | Release plugin state and signal blocking jobs to finish before runtime shutdown |
 /// | `on_map_start` | `fn(map_name: &str)` | Shorthand for an `OnMapStart` listener |
 /// | `on_tick` | `fn()` | Shorthand for `OnGameFrame`, only when `simulating` is true |
 ///
 /// All callbacks run on the game thread. Omitted `on_load` succeeds by default;
-/// the other omitted callbacks do nothing. Do not also register the same work
+/// the other omitted callbacks do nothing.
+///
+/// `hot_reload` is true for individual load/unload/reload operations (manual or automatic)
+/// and late host loading, false for normal startup and full host shutdown. Failed-load
+/// cleanup receives the same flag as `on_load`. Signatures without the boolean remain
+/// supported. Older hosts always supply false through the legacy entry point.
+/// Do not also register the same work
 /// through listener attributes. See the SDK crate's introduction for a complete
 /// plugin example, and its `listeners` module for the full lifecycle catalog.
 /// Keep `panic = "unwind"` enabled so generated FFI boundaries can catch Rust panics.

@@ -15,5 +15,8 @@
     "unlock_con_commands": true,
 
     // Remove hidden and development-only flags from console variables.
-    "unlock_con_vars": true
+    "unlock_con_vars": true,
+
+    // Reload loaded plugins when their DLL/SO changes. Requires a restart.
+    "plugin_hot_reload": false
 }

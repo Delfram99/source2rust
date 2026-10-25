@@ -17,6 +17,7 @@ public:
     const char* ServerLanguage() const;
     bool UnlockConCommands() const;
     bool UnlockConVars() const;
+    bool PluginHotReload() const;
 
 private:
     std::vector<std::string> m_PublicChatTriggers{"!"};
@@ -25,6 +26,7 @@ private:
     const char* m_ServerLanguage = "en";
     bool m_UnlockConCommands = true;
     bool m_UnlockConVars = true;
+    bool m_PluginHotReload = false;
 };
 
 extern CoreConfig g_CoreConfig;

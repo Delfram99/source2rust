@@ -49,6 +49,10 @@ bool CoreConfig::Load(const char* gameDirectory, char* error, std::size_t maxlen
             return fail("could not open config created from example");
     }
 
+    std::error_code ec;
+    if (!std::filesystem::is_regular_file(path, ec))
+        return fail("expected a regular file");
+
     const auto data = nlohmann::json::parse(file, nullptr, false, true);
     if (data.is_discarded() || !data.is_object())
         return fail("expected a JSON object (comments are allowed)");
@@ -91,7 +95,8 @@ bool CoreConfig::Load(const char* gameDirectory, char* error, std::size_t maxlen
     };
 
     if (!readBool("follow_cs2_server_guidelines", config.m_FollowCS2ServerGuidelines) ||
-        !readBool("unlock_con_commands", config.m_UnlockConCommands) || !readBool("unlock_con_vars", config.m_UnlockConVars))
+        !readBool("unlock_con_commands", config.m_UnlockConCommands) || !readBool("unlock_con_vars", config.m_UnlockConVars) ||
+        !readBool("plugin_hot_reload", config.m_PluginHotReload))
         return false;
 
     if (const auto language = data.find("server_language"); language != data.end())
@@ -143,6 +148,11 @@ bool CoreConfig::UnlockConCommands() const
 bool CoreConfig::UnlockConVars() const
 {
     return m_UnlockConVars;
+}
+
+bool CoreConfig::PluginHotReload() const
+{
+    return m_PluginHotReload;
 }
 
 }  // namespace source2rust

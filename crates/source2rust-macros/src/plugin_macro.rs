@@ -117,18 +117,32 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
 
     let load = on_load.as_ref().map_or_else(
         || quote!(true),
-        |_| {
-            quote! {
-                let callback: fn() -> bool = on_load;
-                callback()
+        |function| {
+            if function.sig.inputs.is_empty() {
+                quote! {
+                    let callback: fn() -> bool = on_load;
+                    callback()
+                }
+            } else {
+                quote! {
+                    let callback: fn(bool) -> bool = on_load;
+                    callback(_hot_reload)
+                }
             }
         },
     );
 
-    let unload = on_unload.as_ref().map(|_| {
-        quote! {
-            let callback: fn() = on_unload;
-            callback();
+    let unload = on_unload.as_ref().map(|function| {
+        if function.sig.inputs.is_empty() {
+            quote! {
+                let callback: fn() = on_unload;
+                callback();
+            }
+        } else {
+            quote! {
+                let callback: fn(bool) = on_unload;
+                callback(_hot_reload);
+            }
         }
     });
 
@@ -194,7 +208,7 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
             }
 
             #[allow(unsafe_code)]
-            unsafe extern "C" fn __s2r_on_load(host: *const #sdk::__abi::S2RHostApi) -> bool {
+            unsafe extern "C" fn __s2r_on_load(host: *const #sdk::__abi::S2RHostApi, _hot_reload: bool) -> bool {
                 #sdk::__runtime::panic_guard::catch_or_default("on_load", || {
                     let Some(host) = (unsafe { host.as_ref() }) else {
                         return false;
@@ -241,7 +255,7 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
             }
 
             #[allow(unsafe_code)]
-            unsafe extern "C" fn __s2r_on_unload() {
+            unsafe extern "C" fn __s2r_on_unload(_hot_reload: bool) {
                 if !#sdk::__host::is_initialized() {
                     return;
                 }
@@ -271,9 +285,35 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
                     author: __s2r_metadata(concat!(#author, "\0").as_bytes()),
                     description: __s2r_metadata(concat!(#description, "\0").as_bytes()),
                 },
-                on_load: Some(__s2r_on_load),
-                on_unload: Some(__s2r_on_unload),
+                on_load: Some(__s2r_legacy_load),
+                on_unload: Some(__s2r_legacy_unload),
             };
+
+            #[allow(unsafe_code)]
+            unsafe extern "C" fn __s2r_legacy_load(host: *const #sdk::__abi::S2RHostApi) -> bool {
+                unsafe { __s2r_on_load(host, false) }
+            }
+
+            #[allow(unsafe_code)]
+            unsafe extern "C" fn __s2r_legacy_unload() {
+                unsafe { __s2r_on_unload(false) };
+            }
+
+            #[allow(unsafe_code)]
+            #[unsafe(no_mangle)]
+            extern "C" fn s2r_get_plugin_lifecycle_api(version: u32) -> *const #sdk::__abi::S2RPluginLifecycleApi {
+                const LIFECYCLE: #sdk::__abi::S2RPluginLifecycleApi = #sdk::__abi::S2RPluginLifecycleApi {
+                    version: #sdk::__abi::API_VERSION,
+                    struct_size: ::core::mem::size_of::<#sdk::__abi::S2RPluginLifecycleApi>() as u32,
+                    on_load: Some(__s2r_on_load),
+                    on_unload: Some(__s2r_on_unload),
+                };
+                if version == #sdk::__abi::API_VERSION {
+                    &LIFECYCLE
+                } else {
+                    ::core::ptr::null()
+                }
+            }
 
             #[allow(unsafe_code)]
             #[unsafe(no_mangle)]

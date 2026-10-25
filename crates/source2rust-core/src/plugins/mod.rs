@@ -52,15 +52,14 @@ pub(crate) fn command(action: &str, selector: &str) {
 }
 
 fn reply(result: Result<String, String>) {
-    let message = match result {
-        Ok(message) => message,
-        Err(error) => format!("Error: {error}"),
-    };
-    let _ = source2rust_host::console::print_to_server(&format!("[Source2Rust] {message}\n"));
+    match result {
+        Ok(message) => log::info!("{}", message.trim_matches('\n')),
+        Err(error) => log::error!("{error}"),
+    }
 }
 
-pub(crate) fn process_commands(safe: bool) {
-    if active_plugin() != 0 || MANAGING.get() || COMMANDS.with_borrow(Vec::is_empty) {
+pub(crate) fn process_commands(safe: bool, hot_reload: bool) {
+    if active_plugin() != 0 || MANAGING.get() || (!hot_reload && COMMANDS.with_borrow(Vec::is_empty)) {
         return;
     }
     MANAGING.set(true);
@@ -78,6 +77,9 @@ pub(crate) fn process_commands(safe: bool) {
         let Some(manager) = manager else { return };
         for (action, selector) in commands {
             reply(manager.command(&action, &selector));
+        }
+        if hot_reload {
+            manager.poll_changes();
         }
     });
 }
@@ -104,7 +106,7 @@ impl Drop for ActivePlugin {
     }
 }
 
-pub(crate) fn load(host: &S2RHostApi, base_dir: &Path) -> std::io::Result<()> {
+pub(crate) fn load(host: &S2RHostApi, base_dir: &Path, late: bool) -> std::io::Result<()> {
     if MANAGER.with(|state| state.borrow().is_some()) {
         return Err(std::io::Error::new(std::io::ErrorKind::AlreadyExists, "plugins are already loaded"));
     }
@@ -112,7 +114,7 @@ pub(crate) fn load(host: &S2RHostApi, base_dir: &Path) -> std::io::Result<()> {
     MANAGING.set(true);
     let _managing = Managing;
     let directory = base_dir.join("addons/source2rust/plugins");
-    let manager = manager::PluginManager::load(host, &directory)?;
+    let manager = manager::PluginManager::load(host, &directory, late)?;
     MANAGER.with(|state| *state.borrow_mut() = Some(manager));
     Ok(())
 }
@@ -154,7 +156,7 @@ mod tests {
     #[test]
     fn enclosing_hooks_reject_requests_without_changing_plugins() {
         COMMANDS.with_borrow_mut(|queue| queue.push(("unload".into(), "1".into())));
-        process_commands(false);
+        process_commands(false, true);
         assert!(COMMANDS.with_borrow(Vec::is_empty));
         assert!(!MANAGING.get());
     }
@@ -164,10 +166,10 @@ mod tests {
         COMMANDS.with_borrow_mut(|queue| queue.push(("reload".into(), "1".into())));
         {
             let _active = ActivePlugin::enter(999);
-            process_commands(false);
+            process_commands(false, true);
             assert_eq!(COMMANDS.with_borrow(Vec::len), 1);
         }
-        process_commands(true);
+        process_commands(true, false);
         assert!(COMMANDS.with_borrow(Vec::is_empty));
         assert!(!MANAGING.get());
     }

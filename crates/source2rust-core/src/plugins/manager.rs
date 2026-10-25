@@ -1,11 +1,15 @@
 use std::collections::HashSet;
 use std::ffi::CStr;
-use std::fs::File;
+use std::fs::{File, Metadata};
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
+use std::time::{Duration, Instant, SystemTime};
 
 use libloading::Library;
-use source2rust_abi::{API_VERSION, S2RGetPluginApi, S2RGetPluginDependency, S2RHostApi, S2RPluginApi};
+use source2rust_abi::{
+    API_VERSION, S2RGetPluginApi, S2RGetPluginDependency, S2RGetPluginLifecycleApi, S2RHostApi, S2RPluginApi, S2RPluginLifecycleApi,
+};
+use unicode_width::UnicodeWidthStr;
 
 use super::{ActivePlugin, dependencies, discovery};
 use crate::dispatch::listener_dispatch;
@@ -17,17 +21,34 @@ struct LoadedPlugin {
     version: String,
     path: PathBuf,
     api: S2RPluginApi,
+    lifecycle: Option<S2RPluginLifecycleApi>,
     library: Library,
     _shadow: tempfile::TempPath,
     dependencies: Vec<String>,
+    watch: FileWatch,
 }
 
 impl LoadedPlugin {
-    fn unload(self) {
+    fn load(&self, host: &S2RHostApi, hot_reload: bool) -> bool {
+        let _active = ActivePlugin::enter(self.id);
+        unsafe {
+            match self.lifecycle {
+                Some(api) => api.on_load.expect("validated lifecycle on_load")(host, hot_reload),
+                None => self.api.on_load.expect("validated on_load")(host),
+            }
+        }
+    }
+
+    fn unload(self, hot_reload: bool) {
         crate::interfaces::begin_unload(self.id);
         {
             let _active = ActivePlugin::enter(self.id);
-            unsafe { self.api.on_unload.expect("validated on_unload")() };
+            unsafe {
+                match self.lifecycle {
+                    Some(api) => api.on_unload.expect("validated lifecycle on_unload")(hot_reload),
+                    None => self.api.on_unload.expect("validated on_unload")(),
+                }
+            };
         }
 
         crate::interfaces::clear_plugin(self.id);
@@ -58,6 +79,54 @@ pub(super) struct PluginManager {
     directory: PathBuf,
     host: S2RHostApi,
     next_owner: usize,
+    next_poll: Instant,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+struct FileStamp {
+    length: u64,
+    modified: SystemTime,
+    created: Option<SystemTime>,
+}
+
+impl FileStamp {
+    fn read(metadata: &Metadata) -> io::Result<Self> {
+        Ok(Self {
+            length: metadata.len(),
+            modified: metadata.modified()?,
+            created: metadata.created().ok(),
+        })
+    }
+}
+
+struct FileWatch {
+    current: FileStamp,
+    pending: Option<FileStamp>,
+    blocked: Option<String>,
+}
+
+impl FileWatch {
+    fn new(current: FileStamp) -> Self {
+        Self {
+            current,
+            pending: None,
+            blocked: None,
+        }
+    }
+
+    fn observe(&mut self, stamp: Option<FileStamp>) -> bool {
+        if stamp.is_none() || stamp == Some(self.current) {
+            self.pending = None;
+            self.blocked = None;
+            return false;
+        }
+        if self.pending != stamp {
+            self.pending = stamp;
+            self.blocked = None;
+            return false;
+        }
+        true
+    }
 }
 
 struct Slot {
@@ -68,7 +137,7 @@ struct Slot {
 }
 
 impl PluginManager {
-    pub(super) fn load(host: &S2RHostApi, directory: &Path) -> std::io::Result<Self> {
+    pub(super) fn load(host: &S2RHostApi, directory: &Path, hot_reload: bool) -> std::io::Result<Self> {
         let paths = discovery::discover(directory)?;
         let total = paths.len();
         log::info!("Found {total} plugin(s).");
@@ -79,6 +148,7 @@ impl PluginManager {
             directory: directory.canonicalize()?,
             host: *host,
             next_owner: 1,
+            next_poll: Instant::now() + Duration::from_secs(1),
         };
         let mut candidates = Vec::new();
         let mut names = HashSet::new();
@@ -122,14 +192,11 @@ impl PluginManager {
                 continue;
             }
             log::info!("Loading plugin '{}'.", plugin.name);
-            let success = {
-                let _active = ActivePlugin::enter(plugin.id);
-                unsafe { plugin.api.on_load.expect("validated on_load")(host) }
-            };
+            let success = plugin.load(host, hot_reload);
             if !success {
                 log::error!("Cannot load plugin '{}': on_load failed", plugin.path.display());
                 manager.slots[plugin.slot - 1].failed = true;
-                plugin.unload();
+                plugin.unload(hot_reload);
                 continue;
             }
             log::info!("Plugin '{}' loaded successfully.", plugin.name);
@@ -144,7 +211,7 @@ impl PluginManager {
     fn open_one(&mut self, slot: usize, path: &Path) -> Result<Option<LoadedPlugin>, String> {
         let id = self.next_owner;
         self.next_owner = id.checked_add(1).ok_or("plugin owner IDs exhausted")?;
-        let shadow = copy_library(path).map_err(|error| format!("cannot copy library: {error}"))?;
+        let (shadow, stamp) = copy_library(path).map_err(|error| format!("cannot copy library: {error}"))?;
         let library = unsafe { open_library(&shadow) }.map_err(|error| error.to_string())?;
         let entry = match unsafe { library.get::<S2RGetPluginApi>(b"s2r_get_plugin_api\0") } {
             Ok(entry) => entry,
@@ -174,6 +241,26 @@ impl PluginManager {
         if api.info.name.is_null() {
             return Err("missing plugin name".into());
         }
+
+        let lifecycle = match unsafe { library.get::<S2RGetPluginLifecycleApi>(b"s2r_get_plugin_lifecycle_api\0") } {
+            Ok(entry) => {
+                let pointer = unsafe { entry(API_VERSION) };
+                if pointer.is_null() {
+                    return Err("plugin does not support the lifecycle API version".into());
+                }
+                let version = unsafe { (&raw const (*pointer).version).read() };
+                let size = unsafe { (&raw const (*pointer).struct_size).read() };
+                if version != API_VERSION || size as usize != size_of::<S2RPluginLifecycleApi>() {
+                    return Err(format!("incompatible lifecycle API (version {version}, size {size})"));
+                }
+                let api = unsafe { pointer.read() };
+                if api.on_load.is_none() || api.on_unload.is_none() {
+                    return Err("missing lifecycle callback".into());
+                }
+                Some(api)
+            }
+            Err(_) => None,
+        };
 
         let name = unsafe { CStr::from_ptr(api.info.name) }
             .to_str()
@@ -216,9 +303,11 @@ impl PluginManager {
             version,
             path: path.to_owned(),
             api,
+            lifecycle,
             library,
             _shadow: shadow,
             dependencies,
+            watch: FileWatch::new(stamp),
         }))
     }
 
@@ -252,21 +341,56 @@ impl PluginManager {
 
     fn list(&mut self) -> Result<String, String> {
         self.refresh()?;
-        let mut output = format!("\nSource2Rust | {} loaded / {} known\n", self.plugins.len(), self.slots.len());
-        let width = self.slots.iter().map(|slot| slot.name.chars().count()).max().unwrap_or(6).max(6);
+        const RESET: &str = "\x1b[0m";
+        const ORANGE: &str = "\x1b[1;38;2;255;165;0m";
+        const CYAN: &str = "\x1b[0;38;2;56;189;248m";
+        const WHITE: &str = "\x1b[0;38;2;238;238;238m";
+        const GRAY: &str = "\x1b[0;38;2;148;163;184m";
+        const GREEN: &str = "\x1b[0;38;2;0;190;0m";
+        const RED: &str = "\x1b[0;38;2;220;50;47m";
+
+        let name_width = self.slots.iter().map(|slot| slot.name.width()).max().unwrap_or(6).max(6);
+        let version_width = self.slots.iter().map(|slot| slot.version.width()).max().unwrap_or(7).max(7);
+        let id_width = self.slots.len().to_string().len().max(2);
+        let divider = format!(
+            "{GRAY}\u{a0}\u{a0}{}-+-{}-+-{}-+---------{RESET}\n",
+            "-".repeat(id_width),
+            "-".repeat(name_width),
+            "-".repeat(version_width),
+        );
+        let mut output = format!(
+            "{ORANGE}Plugins{GRAY} | {GREEN}{} loaded{GRAY} / {WHITE}{} known{RESET}\n",
+            self.plugins.len(),
+            self.slots.len(),
+        );
         use std::fmt::Write;
-        writeln!(output, "  {:>3}  {:width$}  {:<12}  State", "ID", "Plugin", "Version").unwrap();
+        writeln!(
+            output,
+            "{CYAN}\u{a0}\u{a0}{:\u{a0}>id_width$}{GRAY} | {CYAN}{:\u{a0}<name_width$}{GRAY} | {CYAN}{:\u{a0}<version_width$}{GRAY} | {CYAN}State{RESET}",
+            "ID", "Plugin", "Version",
+        )
+        .unwrap();
+        output.push_str(&divider);
         for (index, slot) in self.slots.iter().enumerate() {
-            let state = if self.plugins.iter().any(|plugin| plugin.slot == index + 1) {
-                "loaded"
+            let (state, color) = if self.plugins.iter().any(|plugin| plugin.slot == index + 1) {
+                ("loaded", GREEN)
             } else if slot.failed {
-                "failed"
+                ("failed", RED)
             } else {
-                "unloaded"
+                ("unloaded", GRAY)
             };
-            writeln!(output, "  {:>3}  {:width$}  {:<12}  {state}", index + 1, slot.name, slot.version).unwrap();
+            writeln!(
+                output,
+                "{CYAN}\u{a0}\u{a0}{:\u{a0}>id_width$}{GRAY} | {WHITE}{}{name_padding}{GRAY} | {}{version_padding} | {color}{state}{RESET}",
+                index + 1,
+                slot.name,
+                slot.version,
+                name_padding = "\u{a0}".repeat(name_width - slot.name.width()),
+                version_padding = "\u{a0}".repeat(version_width - slot.version.width()),
+            )
+            .unwrap();
         }
-        output.push('\n');
+        output.push_str(&divider);
         Ok(output)
     }
 
@@ -332,6 +456,10 @@ impl PluginManager {
             self.refresh()?;
         }
         let slot = self.select(selector)?;
+        self.execute(action, slot, None)
+    }
+
+    fn execute(&mut self, action: &str, slot: usize, expected: Option<FileStamp>) -> Result<String, String> {
         let current = self.plugins.iter().position(|plugin| plugin.slot == slot);
         if action == "load" && current.is_some() {
             return Err(format!("Plugin #{slot} is already loaded; use reload"));
@@ -343,7 +471,7 @@ impl PluginManager {
             self.check_dependents(index)?;
         }
         if action == "unload" {
-            self.plugins.remove(current.unwrap()).unload();
+            self.plugins.remove(current.unwrap()).unload(true);
             self.slots[slot - 1].failed = false;
             return Ok(format!("Unloaded #{slot} {}", self.slots[slot - 1].name));
         }
@@ -356,6 +484,9 @@ impl PluginManager {
             return Err(format!("Plugin file '{}' is missing or is a link", path.display()));
         }
         let plugin = self.open_one(slot, &path)?.ok_or("library has no Source2Rust plugin entry point")?;
+        if expected.is_some_and(|stamp| stamp != plugin.watch.current) {
+            return Err("Plugin changed before reload; waiting for the file to settle".into());
+        }
         if action == "reload" && plugin.name != self.slots[slot - 1].name {
             return Err("Reload cannot change a plugin's name; unload it and use load instead".into());
         }
@@ -368,16 +499,13 @@ impl PluginManager {
             }
         }
         if let Some(index) = current {
-            self.plugins.remove(index).unload();
+            self.plugins.remove(index).unload(true);
         }
         self.remember(&plugin);
-        let success = {
-            let _active = ActivePlugin::enter(plugin.id);
-            unsafe { plugin.api.on_load.expect("validated on_load")(&self.host) }
-        };
+        let success = plugin.load(&self.host, true);
         if !success {
             self.slots[slot - 1].failed = true;
-            plugin.unload();
+            plugin.unload(true);
             return Err(format!("Plugin #{slot} failed in on_load and is now unloaded; see the plugin log"));
         }
         let message = format!(
@@ -396,14 +524,49 @@ impl PluginManager {
                 .rev()
                 .find(|&index| self.check_dependents(index).is_ok())
                 .unwrap_or(self.plugins.len() - 1);
-            self.plugins.remove(index).unload();
+            self.plugins.remove(index).unload(false);
+        }
+    }
+
+    pub(super) fn poll_changes(&mut self) {
+        let now = Instant::now();
+        if now < self.next_poll {
+            return;
+        }
+        self.next_poll = now + Duration::from_secs(1);
+        let mut ready = Vec::new();
+        for plugin in &mut self.plugins {
+            let stamp = std::fs::symlink_metadata(&plugin.path)
+                .and_then(|metadata| FileStamp::read(&metadata))
+                .ok();
+            if plugin.watch.observe(stamp) {
+                ready.push((plugin.slot, stamp.unwrap()));
+            }
+        }
+        for (slot, stamp) in ready {
+            let Some(index) = self.plugins.iter().position(|plugin| plugin.slot == slot) else {
+                continue;
+            };
+            if let Err(error) = self.check_dependents(index) {
+                let plugin = &mut self.plugins[index];
+                if plugin.watch.blocked.as_ref() != Some(&error) {
+                    log::warn!("Hot reload deferred: {error}");
+                    plugin.watch.blocked = Some(error);
+                }
+                continue;
+            }
+            self.plugins[index].watch = FileWatch::new(stamp);
+            match self.execute("reload", slot, Some(stamp)) {
+                Ok(message) => log::info!("Hot reload: {message}"),
+                Err(error) => log::error!("Hot reload #{slot}: {error}"),
+            }
         }
     }
 }
 
-fn copy_library(path: &Path) -> io::Result<tempfile::TempPath> {
+fn copy_library(path: &Path) -> io::Result<(tempfile::TempPath, FileStamp)> {
     let mut source = File::open(path)?;
-    let before = source.metadata()?;
+    let before = FileStamp::read(&source.metadata()?)?;
     let suffix = format!(".{}", path.extension().unwrap_or_default().to_string_lossy());
     let mut copy = tempfile::Builder::new()
         .prefix(".source2rust-")
@@ -411,11 +574,11 @@ fn copy_library(path: &Path) -> io::Result<tempfile::TempPath> {
         .tempfile_in(path.parent().ok_or_else(|| io::Error::other("library has no parent"))?)?;
     let count = io::copy(&mut source, &mut copy)?;
     copy.flush()?;
-    let after = source.metadata()?;
-    if count != before.len() || before.len() != after.len() || before.modified()? != after.modified()? {
+    let after = FileStamp::read(&source.metadata()?)?;
+    if count != before.length || before != after || before != FileStamp::read(&std::fs::metadata(path)?)? {
         return Err(io::Error::other("plugin changed while copying; finish the build and retry"));
     }
-    Ok(copy.into_temp_path())
+    Ok((copy.into_temp_path(), before))
 }
 
 unsafe fn open_library(path: &Path) -> Result<Library, libloading::Error> {
@@ -442,6 +605,68 @@ mod tests {
     unsafe extern "C" fn log(_: u32, _: *const c_char) {}
 
     #[test]
+    fn plugin_list_aligns_unicode_names_and_versions_by_display_width() {
+        fn check_columns(output: &str, expected: &[usize]) -> usize {
+            let plain: String = output
+                .split('\x1b')
+                .map(|part| {
+                    if part.starts_with('[') {
+                        part.split_once('m').unwrap().1
+                    } else {
+                        part
+                    }
+                })
+                .collect();
+            let mut rows = 0;
+            for line in plain.lines().skip(1).filter(|line| line.contains('|')) {
+                let positions: Vec<_> = line.match_indices('|').map(|(index, _)| line[..index].width()).collect();
+                assert_eq!(positions, expected, "{line:?}");
+                rows += 1;
+            }
+            rows
+        }
+
+        let directory = tempfile::tempdir().unwrap();
+        let mut manager = PluginManager {
+            plugins: Vec::new(),
+            slots: Vec::new(),
+            directory: directory.path().to_owned(),
+            host: S2RHostApi {
+                version: API_VERSION as i32,
+                get_interface: interface,
+                log,
+            },
+            next_owner: 1,
+            next_poll: Instant::now(),
+        };
+        assert_eq!(check_columns(&manager.list().unwrap(), &[5, 14, 24]), 1);
+        let metadata = [
+            ("ASCII", "1.0.0-rc.12"),
+            (
+                "\u{63d2}\u{4ef6}\u{6d4b}\u{8bd5}",
+                "\u{7248}\u{672c}\u{ff11}\u{ff12}\u{ff13}\u{ff14}",
+            ),
+            ("Cafe\u{301}", "e\u{301}"),
+            ("\u{1f469}\u{200d}\u{1f4bb}", "\u{1f1f8}\u{1f1f0}"),
+            ("\u{420}\u{443}\u{441}\u{441}\u{43a}\u{438}\u{439}", "1.0"),
+        ];
+        for (index, (name, version)) in metadata.iter().enumerate() {
+            manager.slots.push(Slot {
+                path: directory.path().join(format!("plugin{index}.so")),
+                name: (*name).into(),
+                version: (*version).into(),
+                failed: false,
+            });
+        }
+        let output = manager.list().unwrap();
+        assert_eq!(check_columns(&output, &[5, 16, 31]), metadata.len() + 1);
+        for (name, version) in metadata {
+            assert!(output.contains(name));
+            assert!(output.contains(version));
+        }
+    }
+
+    #[test]
     fn selectors_reject_ambiguity_and_keep_unloaded_ids() {
         let directory = tempfile::tempdir().unwrap();
         let directory = directory.path().to_owned();
@@ -450,6 +675,7 @@ mod tests {
             slots: Vec::new(),
             directory: directory.clone(),
             next_owner: 1,
+            next_poll: Instant::now(),
             host: S2RHostApi {
                 version: API_VERSION as i32,
                 get_interface: interface,
@@ -483,9 +709,9 @@ mod tests {
         let directory = tempfile::tempdir().unwrap();
         let original = directory.path().join(if cfg!(windows) { "plugin.dll" } else { "plugin.so" });
         std::fs::write(&original, b"version one").unwrap();
-        let first = copy_library(&original).unwrap();
+        let (first, _) = copy_library(&original).unwrap();
         std::fs::write(&original, b"version two").unwrap();
-        let second = copy_library(&original).unwrap();
+        let (second, _) = copy_library(&original).unwrap();
         assert_ne!(first.to_path_buf(), second.to_path_buf());
         assert_eq!(std::fs::read(&first).unwrap(), b"version one");
         assert_eq!(std::fs::read(&second).unwrap(), b"version two");
@@ -494,5 +720,28 @@ mod tests {
         drop(first);
         assert!(!path.exists());
         assert!(second.exists());
+    }
+
+    #[test]
+    fn watcher_waits_for_stable_changes_and_does_not_retry_the_same_binary() {
+        let initial = FileStamp {
+            length: 10,
+            modified: SystemTime::UNIX_EPOCH,
+            created: None,
+        };
+        let changed = FileStamp { length: 20, ..initial };
+        let complete = FileStamp { length: 30, ..initial };
+        let mut watch = FileWatch::new(initial);
+        assert!(!watch.observe(Some(initial)));
+        assert!(!watch.observe(Some(changed)));
+        assert!(!watch.observe(Some(complete)));
+        assert!(!watch.observe(None));
+        assert!(!watch.observe(Some(complete)));
+        assert!(watch.observe(Some(complete)));
+        watch = FileWatch::new(complete);
+        assert!(!watch.observe(Some(complete)));
+        assert!(!watch.observe(Some(complete)));
+        assert!(!watch.observe(Some(initial)));
+        assert!(watch.observe(Some(initial)));
     }
 }

@@ -37,6 +37,7 @@ serde_json = "1"
 jsonc-parser = { version = "0.34", features = ["serde"] }
 keyvalues-serde = { package = "source2rust-keyvalues-serde", version = "=0.0.1", path = "external/keyvalues-serde" }
 tempfile = "3"
+unicode-width = { version = "0.2", default-features = false }
 smallvec = { version = "1", features = ["const_new"] }
 tokio = { version = "1", features = ["rt-multi-thread", "net", "time", "sync"] }
 futures-util = { version = "0.3", default-features = false, features = ["std"] }

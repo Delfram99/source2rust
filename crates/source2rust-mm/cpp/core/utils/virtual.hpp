@@ -20,6 +20,8 @@
 #pragma once
 #include "platform.h"
 #include "tier0/dbg.h"
+#include "../logger.hpp"
+#include "rust_abi.hpp"
 
 #define CALL_VIRTUAL(retType, idx, ...) vmt::CallVirtual<retType>(idx, __VA_ARGS__)
 
@@ -30,14 +32,14 @@ inline T GetVMethod(uint32 uIndex, void* pClass)
 {
     if (!pClass)
     {
-        Warning("Tried getting virtual function from a null class.\n");
+        source2rust::logger::Write(LOG_WARN, "Tried getting virtual function from a null class.");
         return T();
     }
 
     void** pVTable = *static_cast<void***>(pClass);
     if (!pVTable)
     {
-        Warning("Tried getting virtual function from a null vtable.\n");
+        source2rust::logger::Write(LOG_WARN, "Tried getting virtual function from a null vtable.");
         return T();
     }
 
@@ -54,7 +56,7 @@ inline T CallVirtual(uint32 uIndex, void* pClass, Args... args)
 #endif
     if (!pFunc)
     {
-        Warning("Tried calling a null virtual function.\n");
+        source2rust::logger::Write(LOG_WARN, "Tried calling a null virtual function.");
         return T();
     }
 

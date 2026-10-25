@@ -23,9 +23,10 @@
 #include <nlohmann/json.hpp>
 
 #include "memory.hpp"
+#include "logger.hpp"
 #include "utils/module.hpp"
 #include "utils/utils.hpp"
-#include "tier0/dbg.h"
+#include "rust_abi.hpp"
 
 #include <algorithm>
 #include <cctype>
@@ -441,8 +442,8 @@ void* CGameData::ResolveSignature(std::string_view name, char* error, std::size_
                         ? utils::CModule::FindSymbol(modulePath.c_str(), signature.pattern.c_str() + 1)
                         : utils::CModule(modulePath.c_str()).FindSignature(signature.pattern.c_str(), status);
     if (status == utils::SIG_FOUND_MULTIPLE)
-        Warning("[Source2Rust] Signature '%s' occurs multiple times in '%s'; using the first match\n", found->first.c_str(),
-                modulePath.c_str());
+        logger::Write(LOG_WARN,
+                      ("Signature '" + found->first + "' occurs multiple times in '" + modulePath + "'; using the first match").c_str());
     if (!address)
     {
         const auto message = status == utils::SIG_MODULE_NOT_FOUND

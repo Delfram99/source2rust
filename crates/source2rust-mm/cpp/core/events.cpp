@@ -34,6 +34,7 @@
 
 #include "dispatch.hpp"
 #include "gamedata.hpp"
+#include "logger.hpp"
 #include "../natives/console.hpp"
 
 #include <algorithm>
@@ -93,7 +94,7 @@ void EventManager::RegisterListeners()
 {
     for (const auto& [name, subscriptions] : m_Subscriptions)
         if (!subscriptions.empty() && !AddListener(name.c_str()))
-            Warning("[Source2Rust] Unknown game event '%s'\n", name.c_str());
+            logger::Write(LOG_WARN, ("Unknown game event '" + name + "'").c_str());
 }
 
 bool EventManager::Hook(const char* name, int32_t mode, S2REventCallback callback)

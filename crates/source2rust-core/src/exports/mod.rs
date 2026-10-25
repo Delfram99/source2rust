@@ -23,7 +23,7 @@ pub extern "C" fn s2r_abi_fingerprint() -> u64 {
 ///
 /// `host` and its callbacks must remain valid until `s2r_core_stop`.
 /// `base_dir` must be a null-terminated UTF-8 game directory.
-pub unsafe extern "C" fn s2r_core_start(host: *const S2RHostApi, base_dir: *const c_char) -> bool {
+pub unsafe extern "C" fn s2r_core_start(host: *const S2RHostApi, base_dir: *const c_char, late: bool) -> bool {
     panic_guard::catch_or_default("core_start", || {
         let Some(host) = (unsafe { host.as_ref() }) else {
             return false;
@@ -42,7 +42,7 @@ pub unsafe extern "C" fn s2r_core_start(host: *const S2RHostApi, base_dir: *cons
             return false;
         }
 
-        if !crate::start(host, Path::new(base_dir)) {
+        if !crate::start(host, Path::new(base_dir), late) {
             source2rust_host::clear_host();
             return false;
         }
@@ -92,6 +92,6 @@ pub unsafe extern "C" fn s2r_plugin_command(action: *const c_char, selector: *co
 }
 
 #[unsafe(no_mangle)]
-pub extern "C" fn s2r_plugin_process_commands(safe: bool) {
-    panic_guard::catch_or_default("plugin_process_commands", || crate::plugins::process_commands(safe));
+pub extern "C" fn s2r_plugin_process_commands(safe: bool, hot_reload: bool) {
+    panic_guard::catch_or_default("plugin_process_commands", || crate::plugins::process_commands(safe, hot_reload));
 }

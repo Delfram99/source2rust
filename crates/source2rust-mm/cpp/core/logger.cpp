@@ -1,8 +1,11 @@
 #include "logger.hpp"
 
-#include "../plugin.hpp"
+#include "tier0/dbg.h"
 #include "rust_abi.hpp"
 #include "version_gen.hpp"
+
+#include <string>
+#include <string_view>
 
 #ifdef _WIN32
 #include <windows.h>
@@ -58,8 +61,13 @@ void EnableConsoleColors() noexcept
 void Write(std::uint32_t level, const char* message) noexcept
 {
     const Style style = GetStyle(level);
-    META_CONPRINTF("%s[%s]%s%s[%s]%s %s%s%s\n", kAnsiBoldOrange, PLUGIN_NAME, kAnsiReset, style.color, style.name, kAnsiReset, kAnsiGreen,
-                   message != nullptr ? message : "<null>", kAnsiReset);
+    const std::string_view text = message != nullptr ? message : "<null>";
+    std::string output;
+    output.reserve(text.size() + 128);
+    output.append(kAnsiBoldOrange).append("[").append(PLUGIN_NAME).append("]").append(kAnsiReset);
+    output.append(style.color).append("[").append(style.name).append("]").append(kAnsiReset).append(" ");
+    output.append(kAnsiGreen).append(text).append(kAnsiReset).append("\n");
+    LoggingSystem_LogDirect(LOG_CONSOLE, LS_MESSAGE, output.c_str());
 }
 
 }  // namespace source2rust::logger

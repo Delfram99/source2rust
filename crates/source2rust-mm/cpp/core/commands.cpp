@@ -34,6 +34,7 @@
 #include "voice.hpp"
 
 #include "core_config.hpp"
+#include "logger.hpp"
 #include "translations.hpp"
 #include "../natives/console.hpp"
 #include "dispatch.hpp"
@@ -72,7 +73,7 @@ void PluginCommand(const CCommandContext& context, const CCommand& args)
     const bool listing = args.ArgC() == 2 || (args.ArgC() == 3 && std::string_view(args[2]) == "list");
     if (args.ArgC() < 2 || std::string_view(args[1]) != "plugins" || (!listing && args.ArgC() != 4))
     {
-        PrintToServer("[Source2Rust] Usage: s2r plugins list | load/unload/reload <ID|name|file>\n");
+        logger::Write(LOG_ERROR, "Usage: s2r plugins list | load/unload/reload <ID|name|file>");
         return;
     }
     s2r_plugin_command(listing ? "list" : args[2], listing ? "" : args[3]);
@@ -92,7 +93,7 @@ CommandManager::CommandManager()
 
 void CommandManager::Initialize()
 {
-    ConVar_Register(FCVAR_RELEASE | FCVAR_CLIENT_CAN_EXECUTE | FCVAR_GAMEDLL);
+    ConVar_Register(FCVAR_RELEASE | FCVAR_GAMEDLL);
     m_DispatchHook.Add(g_pCVar);
     m_ClientHook.Add(g_pSource2GameClients);
 }

@@ -54,6 +54,9 @@ fn version_one_layouts_match_native_tables() {
     assert_eq!(offset_of!(S2RPluginApi, info), 8);
     assert_eq!(offset_of!(S2RPluginApi, on_load), 40);
     assert_eq!(offset_of!(S2RPluginApi, on_unload), 48);
+    assert_eq!(size_of::<source2rust_abi::S2RPluginLifecycleApi>(), 24);
+    assert_eq!(offset_of!(source2rust_abi::S2RPluginLifecycleApi, on_load), 8);
+    assert_eq!(offset_of!(source2rust_abi::S2RPluginLifecycleApi, on_unload), 16);
 
     assert_eq!(size_of::<S2RPlayerApi>(), 456);
     assert_eq!(align_of::<S2RPlayerApi>(), 8);

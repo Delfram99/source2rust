@@ -2,6 +2,7 @@
 #include "tier0/icvar.h"
 
 #include "dispatch.hpp"
+#include "logger.hpp"
 #include "utils/module.hpp"
 #include "utils/utils.hpp"
 #include "../natives/console.hpp"
@@ -376,7 +377,7 @@ void UnlockConVars()
         iUnhiddenConVars++;
     }
 
-    Msg("[Source2Rust] Removed hidden flags from %d convars\n", iUnhiddenConVars);
+    logger::Write(LOG_INFO, ("Removed hidden flags from " + std::to_string(iUnhiddenConVars) + " convars").c_str());
 }
 
 void UnlockConCommands()
@@ -395,7 +396,7 @@ void UnlockConCommands()
         iUnhiddenConCommands++;
     }
 
-    Msg("[Source2Rust] Removed hidden flags from %d commands\n", iUnhiddenConCommands);
+    logger::Write(LOG_INFO, ("Removed hidden flags from " + std::to_string(iUnhiddenConCommands) + " commands").c_str());
 }
 
 }  // namespace source2rust

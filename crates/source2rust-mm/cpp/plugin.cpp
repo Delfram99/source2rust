@@ -125,7 +125,7 @@ void Source2RustPlugin::AddEntityListener()
     CGameEntitySystem* pEntitySystem = GameEntitySystem();
     if (!pEntitySystem)
     {
-        Warning("[Source2Rust] Cannot add entity listener: entity system is unavailable\n");
+        logger::Write(LOG_WARN, "Cannot add entity listener: entity system is unavailable");
         return;
     }
 
@@ -260,7 +260,7 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
 
     g_Translations.Load(std::filesystem::path(g_SMAPI->GetBaseDir()) / "addons/source2rust/translations");
 
-    if (!s2r_core_start(&m_hostApi, g_SMAPI->GetBaseDir()))
+    if (!s2r_core_start(&m_hostApi, g_SMAPI->GetBaseDir(), late))
     {
         s2r_core_stop();
         typed_hooks::Shutdown();
@@ -322,7 +322,7 @@ bool Source2RustPlugin::Unload(char* error, size_t max_length)
 
 KHook::Return<void> Source2RustPlugin::Hook_GameFrame(IServerGameDLL*, bool simulating, bool bFirstTick, bool bLastTick)
 {
-    s2r_plugin_process_commands(!native_functions::Dispatching() && !typed_hooks::Dispatching());
+    s2r_plugin_process_commands(!native_functions::Dispatching() && !typed_hooks::Dispatching(), g_CoreConfig.PluginHotReload());
     native_functions::CollectRetired();
     typed_hooks::Collect();
     g_ConVars.Update();

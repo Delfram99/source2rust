@@ -20,6 +20,7 @@
 #include "schema.hpp"
 
 #include "../core_config.hpp"
+#include "../logger.hpp"
 #include "../memory.hpp"
 #include "entity2/entitysystem.h"
 #include "entity2/entityclass.h"
@@ -29,6 +30,7 @@
 #include <map>
 #include <algorithm>
 #include <string_view>
+#include <string>
 
 #include "tier0/memdbgon.h"
 
@@ -81,7 +83,8 @@ bool schema::CanAccessField(const SchemaKey& key)
     if (!key.restricted || !source2rust::g_CoreConfig.FollowCS2ServerGuidelines())
         return true;
 
-    Warning("[Source2Rust] Schema access to '%s::%s' is blocked by follow_cs2_server_guidelines\n", key.owner->m_pName, key.field->m_pName);
+    source2rust::logger::Write(LOG_WARN, (std::string("Schema access to '") + key.owner->m_pName + "::" + key.field->m_pName +
+                                        "' is blocked by follow_cs2_server_guidelines").c_str());
     return false;
 }
 
@@ -195,7 +198,7 @@ static bool InitSchemaFieldsForClass(SchemaTableMap_t& tableMap, const char* cla
         SchemaKeyValueMap_t map;
         tableMap.insert(std::make_pair(classKey, map));
 
-        Warning("InitSchemaFieldsForClass(): '%s' was not found!\n", className);
+        source2rust::logger::Write(LOG_WARN, (std::string("InitSchemaFieldsForClass(): '") + className + "' was not found!").c_str());
         return false;
     }
 
@@ -230,7 +233,8 @@ SchemaKey schema::GetOffset(const char* className, uint32_t classKey, const char
     if (memberEntry == tableMap.end())
     {
         if (memberKey != g_ChainKey)
-            Warning("schema::GetOffset(): '%s' was not found in '%s'!\n", memberName, className);
+            source2rust::logger::Write(LOG_WARN,
+                                      (std::string("schema::GetOffset(): '") + memberName + "' was not found in '" + className + "'!").c_str());
 
         return {0, 0};
     }

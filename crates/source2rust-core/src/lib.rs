@@ -21,7 +21,7 @@ mod tasks;
 #[allow(unsafe_code)]
 mod timers;
 
-pub(crate) fn start(host: &S2RHostApi, base_dir: &Path) -> bool {
+pub(crate) fn start(host: &S2RHostApi, base_dir: &Path, late: bool) -> bool {
     if !logging::initialize(*host) {
         return false;
     }
@@ -30,7 +30,7 @@ pub(crate) fn start(host: &S2RHostApi, base_dir: &Path) -> bool {
 
     admin::initialize();
 
-    if let Err(error) = plugins::load(host, base_dir) {
+    if let Err(error) = plugins::load(host, base_dir, late) {
         log::error!("Cannot load Rust plugins: {error}");
         return false;
     }
