@@ -8,8 +8,9 @@ use serde::Deserialize;
 use sha2::{Digest, Sha256};
 use std::collections::BTreeMap;
 use std::fs;
+use std::io::{BufRead, BufReader};
 use std::path::{Path, PathBuf};
-use std::process::Command;
+use std::process::{Command, Stdio};
 
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 
@@ -55,29 +56,39 @@ fn run() -> Result<()> {
     let mut database = None;
     let mut target = None;
     let mut check = false;
+    let mut accept_breaking = false;
     let mut extra = Vec::new();
     let mut args = std::env::args().skip(1);
     while let Some(arg) = args.next() {
         match arg.as_str() {
             "--root" => root = args.next().ok_or("--root requires a path")?.into(),
             "--compile-commands" => database = Some(PathBuf::from(args.next().ok_or("--compile-commands requires a path")?)),
-            "--target" => target = args.next(),
+            "--target" => target = Some(args.next().ok_or("--target requires linux or windows")?),
             "--clang-arg" => extra.push(args.next().ok_or("--clang-arg requires a value")?),
             "--check" => check = true,
+            "--accept-breaking" => accept_breaking = true,
             "--help" | "-h" => {
-                println!("cargo sdk --target <linux|windows> --compile-commands <path> [--clang-arg <arg>] [--check]");
+                println!(
+                    "cargo sdk [--target <linux|windows>] [--compile-commands <path>] [--clang-arg <arg>] [--check] [--accept-breaking]"
+                );
                 return Ok(());
             }
             _ => return Err(format!("unknown argument: {arg}").into()),
         }
     }
-    let target = target.ok_or("--target is required")?;
+    if check && accept_breaking {
+        return Err("--check cannot be combined with --accept-breaking".into());
+    }
+    let target = target.unwrap_or_else(|| std::env::consts::OS.to_owned());
     let triple = match target.as_str() {
         "linux" => "x86_64-unknown-linux-gnu",
         "windows" => "x86_64-pc-windows-msvc",
         _ => return Err("target must be linux or windows".into()),
     };
-    let database = database.ok_or("--compile-commands is required; build the native host first")?;
+    let database = match database {
+        Some(path) => path,
+        None => prepare_database(&root, triple)?,
+    };
     let commands: Vec<CompileCommand> = serde_json::from_slice(&fs::read(database)?)?;
     let command = commands.first().ok_or("empty compilation database")?;
     let mut clang_args = compilation_args(command);
@@ -88,7 +99,9 @@ fn run() -> Result<()> {
         format!("--target={triple}"),
         "-ferror-limit=10".into(),
     ]);
-    clang_args.extend(extra);
+    if target == "windows" {
+        clang_args.extend(["-fms-extensions".into(), "-fms-compatibility".into()]);
+    }
     let directory = root.join("crates/source2rust-sys");
     clang_args.insert(0, format!("-I{}", directory.join("native").display()));
     let config_bytes = fs::read(directory.join("bindings.json"))?;
@@ -102,6 +115,12 @@ fn run() -> Result<()> {
         source.push_str(&format!("using {name} = {cpp};\nstatic_assert(sizeof({name}) > 0);\n"));
     }
     let clang = Clang::new()?;
+    if !extra.iter().any(|arg| arg.starts_with("-resource-dir"))
+        && let Some(resource) = clang_resource_directory()
+    {
+        clang_args.push(format!("-resource-dir={}", resource.display()));
+    }
+    clang_args.extend(extra);
     // libclang installs TLS destructors; keep the DLL loaded until process exit.
     #[cfg(windows)]
     std::mem::forget(clang_sys::get_library());
@@ -187,16 +206,33 @@ fn run() -> Result<()> {
         "functions": model.functions.len(),
         "types": model.types.len(),
         "declarations": model.coverage,
+        "public_api": model.public_api(),
     }))? + "\n";
+    let report_path = directory.join(format!("coverage/{target}.json"));
+    if report_path.exists() {
+        let changes = coverage_changes(&fs::read_to_string(&report_path)?, &report)?;
+        for change in &changes.messages {
+            println!("{change}");
+        }
+        if changes.breaking && !accept_breaking {
+            return Err("binding compatibility requires review; check the reported changes and rerun with --accept-breaking".into());
+        }
+    }
     for (path, contents) in [
         (directory.join(format!("src/generated/{target}.rs")), rust),
         (directory.join(format!("native/generated/{target}.inc")), cpp),
-        (directory.join(format!("coverage/{target}.json")), report),
+        (report_path, report),
     ] {
+        let existing = match fs::read_to_string(&path) {
+            Ok(contents) => Some(contents.replace("\r\n", "\n")),
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => None,
+            Err(error) => return Err(error.into()),
+        };
+        if existing.as_deref() == Some(&contents) {
+            continue;
+        }
         if check {
-            if fs::read_to_string(&path)?.replace("\r\n", "\n") != contents {
-                return Err(format!("{} is out of date", path.display()).into());
-            }
+            return Err(format!("{} is out of date", path.display()).into());
         } else {
             fs::create_dir_all(path.parent().unwrap())?;
             fs::write(path, contents)?;
@@ -208,6 +244,155 @@ fn run() -> Result<()> {
         model.types.len()
     );
     Ok(())
+}
+
+fn prepare_database(root: &Path, triple: &str) -> Result<PathBuf> {
+    let native = if cfg!(all(target_os = "windows", target_env = "msvc", target_arch = "x86_64")) {
+        "x86_64-pc-windows-msvc"
+    } else if cfg!(all(target_os = "linux", target_env = "gnu", target_arch = "x86_64")) {
+        "x86_64-unknown-linux-gnu"
+    } else {
+        ""
+    };
+    if triple != native {
+        return Err("automatic preparation requires the native target; provide --compile-commands for cross generation".into());
+    }
+    let mut child = Command::new(std::env::var_os("CARGO").unwrap_or_else(|| "cargo".into()))
+        .current_dir(root)
+        .env("SOURCE2RUST_PREPARE_SDK", "1")
+        .args([
+            "check",
+            "-p",
+            "source2rust",
+            "--target",
+            triple,
+            "--message-format=json-render-diagnostics",
+        ])
+        .stdout(Stdio::piped())
+        .spawn()?;
+    let stdout = child.stdout.take().ok_or("failed to capture Cargo output")?;
+    let mut database = None;
+    for line in BufReader::new(stdout).lines() {
+        let line = line?;
+        let Ok(message) = serde_json::from_str::<serde_json::Value>(&line) else {
+            eprintln!("{line}");
+            continue;
+        };
+        if message["reason"] == "compiler-message"
+            && let Some(rendered) = message["message"]["rendered"].as_str()
+        {
+            eprint!("{rendered}");
+        }
+        if message["reason"] == "build-script-executed"
+            && let Some(out) = message["out_dir"].as_str()
+            && Path::new(out)
+                .parent()
+                .and_then(Path::file_name)
+                .and_then(|name| name.to_str())
+                .is_some_and(|name| {
+                    name.strip_prefix("source2rust-")
+                        .is_some_and(|hash| !hash.is_empty() && hash.bytes().all(|byte| byte.is_ascii_hexdigit()))
+                })
+        {
+            let path = Path::new(out).join("compile_commands.json");
+            if path.is_file() {
+                database = Some(path);
+            }
+        }
+    }
+    if !child.wait()?.success() {
+        return Err("could not prepare native compilation database".into());
+    }
+    database.ok_or_else(|| "native build did not provide compile_commands.json".into())
+}
+
+fn clang_resource_directory() -> Option<PathBuf> {
+    let library = clang_sys::get_library()?;
+    let version = clang::get_version();
+    let version = version.split("version ").nth(1)?.split_whitespace().next()?;
+    let major = version.split('.').next()?;
+    let parent = library.path().parent()?;
+    // Windows distributions use bin/libclang.dll; Linux packages use lib/libclang.so.
+    [parent.join("clang"), parent.parent()?.join("lib/clang")]
+        .into_iter()
+        .flat_map(|base| [base.join(version), base.join(major)])
+        .find(|path| path.join("include/stddef.h").is_file())
+}
+
+struct CoverageChanges {
+    messages: Vec<String>,
+    breaking: bool,
+}
+
+fn coverage_changes(previous: &str, current: &str) -> Result<CoverageChanges> {
+    #[derive(Deserialize)]
+    struct Declaration {
+        declaration: String,
+        status: String,
+        reason: String,
+    }
+    #[derive(Deserialize)]
+    struct Report {
+        declarations: Vec<Declaration>,
+        #[serde(default)]
+        public_api: Option<BTreeMap<String, String>>,
+    }
+    let declarations =
+        |entries: Vec<Declaration>| -> BTreeMap<String, Declaration> { entries.into_iter().map(|d| (d.declaration.clone(), d)).collect() };
+    let previous: Report = serde_json::from_str(previous)?;
+    let current: Report = serde_json::from_str(current)?;
+    let mut changes = CoverageChanges {
+        messages: Vec::new(),
+        breaking: false,
+    };
+    match (&previous.public_api, &current.public_api) {
+        (Some(previous), Some(current)) => {
+            for (name, signature) in previous {
+                match current.get(name) {
+                    Some(new) if new == signature => {}
+                    new => {
+                        changes
+                            .messages
+                            .push(format!("~ {name}: {signature} -> {}", new.map_or("removed", String::as_str)));
+                        changes.breaking = true;
+                    }
+                }
+            }
+        }
+        (None, Some(_)) => {
+            changes
+                .messages
+                .push("Previous report has no public API snapshot; review generated bindings before accepting the initial snapshot".into());
+            changes.breaking = true;
+        }
+        (Some(_), None) => return Err("new coverage report has no public API snapshot".into()),
+        (None, None) => {}
+    }
+    let previous = declarations(previous.declarations);
+    let current = declarations(current.declarations);
+    let supported = |status: &str| matches!(status, "generated" | "adapted");
+    for (name, old) in &previous {
+        match current.get(name) {
+            None => {
+                changes.messages.push(format!("- {}: {name}", old.status));
+                changes.breaking |= supported(&old.status);
+            }
+            Some(new) if old.status != new.status || old.reason != new.reason => {
+                changes
+                    .messages
+                    .push(format!("~ {name}: {} -> {} ({})", old.status, new.status, new.reason));
+                changes.breaking |= supported(&old.status) || new.status == "unsupported";
+            }
+            _ => {}
+        }
+    }
+    for (name, new) in &current {
+        if !previous.contains_key(name) {
+            changes.messages.push(format!("+ {}: {name} ({})", new.status, new.reason));
+            changes.breaking |= new.status == "unsupported";
+        }
+    }
+    Ok(changes)
 }
 
 fn check_diagnostics(unit: &clang::TranslationUnit<'_>) -> Result<()> {

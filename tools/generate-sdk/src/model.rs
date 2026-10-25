@@ -471,6 +471,35 @@ pub fn identifier(value: &str) -> String {
 }
 
 impl Model {
+    pub fn public_api(&self) -> BTreeMap<String, String> {
+        let mut api = BTreeMap::new();
+        for function in &self.functions {
+            let mut parameters = function.parameters.iter().map(|(_, ty)| ty.rust.clone()).collect::<Vec<_>>();
+            let mut result = "()";
+            if let Some(ty) = &function.result {
+                if function.record_result {
+                    parameters.push(format!("*mut {}", ty.rust));
+                } else {
+                    result = &ty.rust;
+                }
+            }
+            api.insert(format!("fn {}", function.name), format!("({}) -> {result}", parameters.join(", ")));
+        }
+        for (name, ty) in &self.types {
+            api.insert(
+                format!("type {name}"),
+                format!("{}; size={:?}; align={:?}", ty.cpp, ty.size, ty.align),
+            );
+        }
+        for (name, (ty, value)) in &self.constants {
+            api.insert(format!("const {name}"), format!("{ty} = {value}"));
+        }
+        for (name, target) in &self.aliases {
+            api.insert(format!("alias {name}"), target.clone());
+        }
+        api
+    }
+
     fn wire(&mut self, ty: Type<'_>) -> Result<WireType> {
         let ty = ty.get_canonical_type();
         public_type(ty, 0)?;
@@ -566,6 +595,7 @@ impl Model {
                 let mut id = self.native_names.get(&name).cloned().unwrap_or_else(|| identifier(&name));
                 if name.contains('<') && !self.native_names.contains_key(&name) {
                     let hash = format!("{:x}", Sha256::digest(name.as_bytes()));
+                    id.truncate(112);
                     id = format!("{id}_{}", &hash[..8]);
                 }
                 if let Some(existing) = self.types.get(&id) {

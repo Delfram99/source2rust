@@ -74,6 +74,10 @@ static_assert(sizeof(OwnedIntBox) > 0);
 namespace demo {
 inline void WriteIntBox(IntBox* self, int value) { self->Write(value); }
 inline int HiddenValue(const Object* self) { return self->public_field.value; }
+template<class T> struct NestedTemplate { T value; };
+template<class T> using DeepTemplate = NestedTemplate<NestedTemplate<NestedTemplate<NestedTemplate<NestedTemplate<T>>>>>;
+inline DeepTemplate<int>* ReadNestedInt() { return nullptr; }
+inline DeepTemplate<double>* ReadNestedDouble() { return nullptr; }
 }
 "#;
 
@@ -88,7 +92,7 @@ fn generated_bridge_round_trip() -> Result<()> {
     let config: Config = serde_json::from_value(serde_json::json!({
         "headers": [], "types": ["demo::Object", "demo::Implicit", "demo::PrivateDestructor"],
         "aliases": {"IntBox": "demo::Box<int>", "OwnedIntBox": "demo::ImplicitBox<int>"},
-        "functions": ["demo::Overload", "demo::Variadic", "demo::HiddenValue", "demo::MakeImplicit", "demo::CopyImplicit"],
+        "functions": ["demo::Overload", "demo::Variadic", "demo::HiddenValue", "demo::MakeImplicit", "demo::CopyImplicit", "demo::ReadNestedInt", "demo::ReadNestedDouble"],
         "globals": ["demo::destroyed", "demo::living"],
         "linked": ["demo::Object::Linked"],
         "adapters": {"demo::Box<int>::Write": ["demo::WriteIntBox"]}
@@ -106,6 +110,40 @@ fn generated_bridge_round_trip() -> Result<()> {
     let unit = parse(&format!("{FIXTURE}\n{probes}"))?;
     check_diagnostics(&unit)?;
     let model = model::extract(unit.get_entity(), &config)?;
+    let nested = model
+        .types
+        .keys()
+        .filter(|name| name.starts_with("demo_NestedTemplate"))
+        .collect::<Vec<_>>();
+    assert_eq!(nested.len(), 2);
+    assert!(nested.iter().all(|name| name.len() <= 121));
+    let report = |model: &model::Model| {
+        serde_json::json!({
+            "declarations": model.coverage,
+            "public_api": model.public_api(),
+        })
+        .to_string()
+    };
+    let original_report = report(&model);
+    assert!(!coverage_changes(&original_report, &original_report)?.breaking);
+    assert!(model.public_api()["fn demo_Object_Make"].ends_with("*mut types::demo_Object) -> ()"));
+    let changed_fixture = FIXTURE
+        .replace("int values[3] = {1, 2, 3};", "long long values[4] = {1, 2, 3, 4};")
+        .replace("First = 3", "First = 4");
+    let changed_unit = parse(&format!("{changed_fixture}\n{probes}"))?;
+    check_diagnostics(&changed_unit)?;
+    let changed = model::extract(changed_unit.get_entity(), &config)?;
+    let changes = coverage_changes(&original_report, &report(&changed))?;
+    assert!(changes.breaking);
+    for name in ["fn demo_Object_values_get:", "type demo_Object:", "const demo_Mode_First:"] {
+        assert!(
+            changes.messages.iter().any(|message| message.contains(name)),
+            "missing change: {name}"
+        );
+    }
+    let legacy = serde_json::json!({"declarations": model.coverage}).to_string();
+    assert!(coverage_changes(&legacy, &original_report)?.breaking);
+    assert!(coverage_changes(&original_report, &legacy).is_err());
     let coverage = serde_json::to_value(&model.coverage)?.to_string();
     assert!(coverage.contains("deleted C++ function"));
     assert!(coverage.contains("adapted"));
@@ -340,5 +378,35 @@ fn successful(command: &mut Command) -> Result<()> {
         )
         .into());
     }
+    Ok(())
+}
+
+#[test]
+fn coverage_changes_require_review_for_losses_and_new_unsupported_declarations() -> Result<()> {
+    let report = |entries: &[(&str, &str, &str)]| {
+        serde_json::json!({
+            "declarations": entries.iter().map(|(declaration, status, reason)| serde_json::json!({
+                "declaration": declaration, "status": status, "reason": reason,
+            })).collect::<Vec<_>>()
+        })
+        .to_string()
+    };
+    let original = report(&[
+        ("Read int ()", "generated", "Read"),
+        ("Write void (...) ", "unsupported", "variadic"),
+    ]);
+    let identical = coverage_changes(&original, &original)?;
+    assert!(!identical.breaking);
+    assert!(identical.messages.is_empty());
+    let additions = report(&[
+        ("Read int ()", "generated", "Read"),
+        ("Write void (...) ", "adapted", "WriteText"),
+        ("New int ()", "generated", "New"),
+    ]);
+    assert!(!coverage_changes(&original, &additions)?.breaking);
+    assert!(coverage_changes(&original, &report(&[]))?.breaking);
+    assert!(coverage_changes(&original, &report(&[("Read int ()", "generated", "Read_new_suffix")]))?.breaking);
+    assert!(coverage_changes(&original, &report(&[("Read int ()", "unsupported", "ABI changed")]))?.breaking);
+    assert!(coverage_changes(&report(&[]), &report(&[("New void (...) ", "unsupported", "variadic")]))?.breaking);
     Ok(())
 }

@@ -55,7 +55,7 @@ KHook::Return<void> Source2RustPlugin::Hook_OnClientConnected(IServerGameClients
     return {KHook::Action::Ignore};
 }
 
-KHook::Return<void> Source2RustPlugin::Hook_ClientPutInServer(IServerGameClients*, CPlayerSlot slot, const char*, int, uint64)
+KHook::Return<void> Source2RustPlugin::Hook_ClientPutInServer(IServerGameClients*, CPlayerSlot slot, const char*, ClientPutInServerType_t, uint64)
 {
     m_Clients[slot.Get()].connected = true;
     m_Clients[slot.Get()].inGame = true;

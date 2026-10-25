@@ -338,6 +338,10 @@ fn compile_cpp(
         &paths.root,
         [(&compiler, project_sources), (&dependency_compiler, dependency_sources)],
     )?;
+    println!("cargo::rerun-if-env-changed=SOURCE2RUST_PREPARE_SDK");
+    if std::env::var_os("SOURCE2RUST_PREPARE_SDK").as_deref() == Some(std::ffi::OsStr::new("1")) {
+        return Ok(());
+    }
     validate_sdk_bindings(paths, target)?;
     project.try_compile("source2rust_native")?;
     dependencies.try_compile("source2rust_dependencies")?;
@@ -555,6 +559,16 @@ fn write_compilation_database(path: &Path, root: &Path, groups: [(&cc::Tool, &[P
     for (compiler, sources) in groups {
         let mut common = vec![compiler.path().display().to_string()];
         common.extend(compiler.args().iter().map(|argument| argument.to_string_lossy().into_owned()));
+        if compiler.is_like_msvc() {
+            let includes = compiler
+                .get_envs()
+                .find(|(name, _)| name.eq_ignore_ascii_case("INCLUDE"))
+                .map(|(_, value)| value.to_owned())
+                .or_else(|| std::env::var_os("INCLUDE"));
+            if let Some(includes) = includes {
+                common.extend(std::env::split_paths(&includes).map(|path| format!("/I{}", path.display())));
+            }
+        }
         common.push(if compiler.is_like_msvc() { "/c" } else { "-c" }.to_owned());
         for source in sources {
             let mut arguments = common.clone();

@@ -54,6 +54,8 @@ recovery for invalid pointers, access violations or engine assertions.
 The configured surface and explicit exclusions are in `bindings.json` in the
 repository. Generated coverage reports list supported and unsupported declarations.
 This crate does not claim to expose every declaration in s2sdk yet.
+The type count includes opaque argument and result types; their presence in `types`
+does not imply that their constructors, methods or fields have bindings.
 It currently covers server/client interfaces, networking, schema, entities,
 ConVars, commands, math and selected container specializations. Private C++ members,
 uninstantiated templates and declarations without a linked implementation require
@@ -77,7 +79,7 @@ with the caller. Registration and removal require the owning plugin's game-threa
 context. The callback receives `(data, ref, slot, new_value, old_value, user_info)`;
 all engine pointers are borrowed for that callback only.
 
-The remaining 12 unsupported declarations are two deleted constructors, seven without a linked
+Within the configured surface, the 12 unsupported declarations are two deleted constructors, seven without a linked
 implementation, two persistent serializer registrations without an unregister API,
 and one variadic schema method whose argument protocol is absent from the SDK.
 Their exact names and reasons remain in the coverage reports.

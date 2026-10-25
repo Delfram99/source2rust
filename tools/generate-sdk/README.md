@@ -6,31 +6,46 @@ The existing host API version and safe SDK remain unchanged.
 
 ## Regenerate
 
-Install libclang and a native C++ toolchain, initialize the SDK submodules, then
-build the host once to obtain `target/<profile>/build/source2rust-*/out/compile_commands.json`.
-Run the generator separately on Windows x64 and Linux x64:
+Install libclang and a native C++ toolchain and initialize the SDK submodules.
+In WSL, keep `CARGO_TARGET_DIR` on the Linux filesystem for native dependencies.
+Run on Windows x64 and Linux x64 (WSL also works):
 
 ```text
-cargo sdk --target linux --compile-commands <compile_commands.json>
-cargo sdk --target windows --compile-commands <compile_commands.json>
+cargo sdk
+cargo sdk --check
 ```
 
 Set `LIBCLANG_PATH` if libclang is outside its normal search path. Its version must
 support the installed standard library; Windows MSVC 14.44 was checked with LLVM 21,
-Linux with LLVM 14. Add any toolchain include paths using repeated
-`--clang-arg <argument>` options. Windows also needs `-fms-extensions` and
-`-fms-compatibility` when not supplied by the toolchain.
+Linux with LLVM 14. The host platform, MSVC include paths and Clang resource headers
+are detected automatically. `--target`, `--compile-commands` and repeated
+`--clang-arg` options remain available for custom toolchains.
 
-The compilation database supplies the host's include paths and preprocessor
-definitions. Use the same SDK checkout and native ABI settings. The generator
-rejects changed SDK files and validates generated C++ before writing output.
-`--check` verifies committed output without rewriting it.
+The generator prepares a fresh compilation database through the host build script,
+without compiling the host's C++ or requiring existing bindings to be current. It
+uses the host's include paths and definitions, rejects modified SDK files and
+validates generated C++ before writing output. `--check` verifies committed output
+without rewriting it. Unchanged generated files keep their timestamps.
 
-After an SDK update, regenerate using the existing database before rebuilding
-the host. If build flags or include paths changed, start a native build to refresh
-the database; it is written before the stale-bindings check stops compilation.
+To update the pinned SDK:
+
+```text
+git -C external/s2sdk fetch origin cs2
+git -C external/s2sdk checkout --detach origin/cs2
+cargo sdk
+```
+
+Generation prints added, removed and changed declarations. Changes to supported
+declarations, public signatures, type layouts or constants, and new unsupported
+declarations stop generation before outputs are written. Review them, then use
+`cargo sdk --accept-breaking` if intended.
+Older reports without a public API snapshot also require this review once.
+SDK renames and signature changes may require changes in plugins using the raw API.
+Regenerate on both platforms, run the checks below and smoke-test the server.
 Each native build verifies hashes of SDK headers, adapter headers and binding configuration.
 Keep both platforms' Rust, C++ and coverage files together in the same change.
+Rebuild the host and plugins using `source2rust-sys` together when their contract
+changes. Safe-only plugins do not depend on this raw binding fingerprint.
 
 ## Extend
 
@@ -71,6 +86,8 @@ plugin/host binding match, not compatibility of the SDK with a new game update.
 
 ```text
 cargo test -p generate-sdk -p source2rust-host -p source2rust-sys
+cargo clippy -p generate-sdk -p source2rust-host -p source2rust-sys --all-targets -- -D warnings
+cargo doc -p source2rust-sys --no-deps
 cargo build --release -p source2rust
 ```
 

@@ -219,8 +219,12 @@ static_assert(sizeof(CUtlDelegate<void (int, const EntitySpawnInfo_t *)>) == 24)
 static_assert(alignof(CUtlDelegate<void (int, const EntitySpawnInfo_t *)>) == 8);
 static_assert(sizeof(CUtlDict<empty_t, int, 2>) == 40);
 static_assert(alignof(CUtlDict<empty_t, int, 2>) == 8);
+static_assert(sizeof(CUtlHashMap<int, CSerializedEntity *>) == 80);
+static_assert(alignof(CUtlHashMap<int, CSerializedEntity *>) == 8);
 static_assert(sizeof(CUtlHashtable<CUtlString, void *, DefaultHashFunctor<CUtlString>, DefaultEqualFunctor<CUtlString>, CUtlLeanVector<CUtlHashtableEntry<CUtlString, void *>>, true>) == 32);
 static_assert(alignof(CUtlHashtable<CUtlString, void *, DefaultHashFunctor<CUtlString>, DefaultEqualFunctor<CUtlString>, CUtlLeanVector<CUtlHashtableEntry<CUtlString, void *>>, true>) == 8);
+static_assert(sizeof(CUtlHashtable<ServerClass *, CounterInstanceBaselines_t *, PointerHashFunctor, DefaultEqualFunctor<ServerClass *>, CUtlLeanVector<CUtlHashtableEntry<ServerClass *, CounterInstanceBaselines_t *>>, true>) == 32);
+static_assert(alignof(CUtlHashtable<ServerClass *, CounterInstanceBaselines_t *, PointerHashFunctor, DefaultEqualFunctor<ServerClass *>, CUtlLeanVector<CUtlHashtableEntry<ServerClass *, CounterInstanceBaselines_t *>>, true>) == 8);
 static_assert(sizeof(CUtlLeanVector<unsigned char>) == 16);
 static_assert(alignof(CUtlLeanVector<unsigned char>) == 8);
 static_assert(sizeof(CUtlLinkedList<CNetworkServerSpawnGroupCreatePrerequisites *, unsigned short, false>) == 24);
@@ -393,12 +397,14 @@ static_assert(sizeof(KeyValues3) == 16);
 static_assert(alignof(KeyValues3) == 8);
 static_assert(sizeof(NetMessageInfo_t) == 40);
 static_assert(alignof(NetMessageInfo_t) == 8);
-static_assert(sizeof(NetPacket_t) == 96);
+static_assert(sizeof(NetPacket_t) == 128);
 static_assert(alignof(NetPacket_t) == 8);
 static_assert(sizeof(NetworkStateChangedData) == 64);
 static_assert(alignof(NetworkStateChangedData) == 8);
 static_assert(sizeof(NetworkStateChangedRemove_t) == 56);
 static_assert(alignof(NetworkStateChangedRemove_t) == 8);
+static_assert(sizeof(PlayerCommandStatus_t) == 60);
+static_assert(alignof(PlayerCommandStatus_t) == 4);
 static_assert(sizeof(PostDataUpdateInfo_t) == 16);
 static_assert(alignof(PostDataUpdateInfo_t) == 8);
 static_assert(sizeof(QAngle) == 12);
@@ -5870,14 +5876,14 @@ static bool f385(P385_0 this_, P385_1 arg0) noexcept {
 using P386_0 = CNetworkGameServerBase*;
 using P386_1 = const ns_address *;
 using P386_2 = int;
-using P386_3 = unsigned char;
+using P386_3 = int;
 using R386 = std::remove_cv_t<bool>;
 extern "C" {
 static bool f386(P386_0 this_, P386_1 arg0, P386_2 arg1, P386_3 arg2, R386* result) noexcept {
     CallScope scope;
     try {
-        auto method = static_cast<bool (CNetworkGameServerBase::*)(const ns_address *, int, unsigned char)>(&CNetworkGameServerBase::FinishCertificateCheck);
-        *result = (this_->*method)(arg0, arg1, arg2);
+        auto method = static_cast<bool (CNetworkGameServerBase::*)(const ns_address *, int, ChallengeType_t)>(&CNetworkGameServerBase::FinishCertificateCheck);
+        *result = (this_->*method)(arg0, arg1, static_cast<ChallengeType_t>(arg2));
         return true;
     } catch (...) {
         return false;
@@ -5891,8 +5897,8 @@ extern "C" {
 static bool f387(P387_0 this_, P387_1 arg0, R387* result) noexcept {
     CallScope scope;
     try {
-        auto method = static_cast<int (CNetworkGameServerBase::*)(const ns_address &)>(&CNetworkGameServerBase::GetChallengeType);
-        *result = (this_->*method)(*arg0);
+        auto method = static_cast<ChallengeType_t (CNetworkGameServerBase::*)(const ns_address &)>(&CNetworkGameServerBase::GetChallengeType);
+        *result = static_cast<int>((this_->*method)(*arg0));
         return true;
     } catch (...) {
         return false;
@@ -6252,7 +6258,7 @@ static bool f412(P412_0 this_, R412* result) noexcept {
 }
 }
 using P413_0 = CNetworkGameServerBase*;
-using R413 = std::remove_cv_t<std::add_pointer_t<unsigned long long[4]>>;
+using R413 = std::remove_cv_t<std::add_pointer_t<CUtlHashtable<ServerClass *, CounterInstanceBaselines_t *, PointerHashFunctor, DefaultEqualFunctor<ServerClass *>, CUtlLeanVector<CUtlHashtableEntry<ServerClass *, CounterInstanceBaselines_t *>>, true>>>;
 extern "C" {
 static bool f413(P413_0 this_, R413* result) noexcept {
     CallScope scope;
@@ -6265,7 +6271,7 @@ static bool f413(P413_0 this_, R413* result) noexcept {
 }
 }
 using P414_0 = const CNetworkGameServerBase*;
-using R414 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<unsigned long long[4]>>>;
+using R414 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CUtlHashtable<ServerClass *, CounterInstanceBaselines_t *, PointerHashFunctor, DefaultEqualFunctor<ServerClass *>, CUtlLeanVector<CUtlHashtableEntry<ServerClass *, CounterInstanceBaselines_t *>>, true>>>>;
 extern "C" {
 static bool f414(P414_0 this_, R414* result) noexcept {
     CallScope scope;
@@ -6434,7 +6440,7 @@ static bool f426(P426_0 this_, R426* result) noexcept {
 }
 }
 using P427_0 = CNetworkGameServerBase*;
-using R427 = std::remove_cv_t<std::add_pointer_t<unsigned long long[10]>>;
+using R427 = std::remove_cv_t<std::add_pointer_t<CUtlHashMap<int, CSerializedEntity *>>>;
 extern "C" {
 static bool f427(P427_0 this_, R427* result) noexcept {
     CallScope scope;
@@ -6447,7 +6453,7 @@ static bool f427(P427_0 this_, R427* result) noexcept {
 }
 }
 using P428_0 = const CNetworkGameServerBase*;
-using R428 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<unsigned long long[10]>>>;
+using R428 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CUtlHashMap<int, CSerializedEntity *>>>>;
 extern "C" {
 static bool f428(P428_0 this_, R428* result) noexcept {
     CallScope scope;
@@ -10159,10 +10165,24 @@ static bool f707(P707_0 this_, R707* result) noexcept {
     }
 }
 }
-using P708_0 = const CServerSideClientBase*;
-using R708 = std::remove_cv_t<std::add_pointer_t<const CMsgPlayerInfo>>;
+using P708_0 = CServerSideClientBase*;
+using P708_1 = PlayerCommandStatus_t *;
 extern "C" {
-static bool f708(P708_0 this_, R708* result) noexcept {
+static bool f708(P708_0 this_, P708_1 arg0) noexcept {
+    CallScope scope;
+    try {
+        auto method = static_cast<void (CServerSideClientBase::*)(PlayerCommandStatus_t *)>(&CServerSideClientBase::GetPlayerCommandStatus);
+        (this_->*method)(arg0);
+        return true;
+    } catch (...) {
+        return false;
+    }
+}
+}
+using P709_0 = const CServerSideClientBase*;
+using R709 = std::remove_cv_t<std::add_pointer_t<const CMsgPlayerInfo>>;
+extern "C" {
+static bool f709(P709_0 this_, R709* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<const CMsgPlayerInfo & (CServerSideClientBase::*)() const>(&CServerSideClientBase::GetPlayerInfo);
@@ -10173,10 +10193,10 @@ static bool f708(P708_0 this_, R708* result) noexcept {
     }
 }
 }
-using P709_0 = const CServerSideClientBase*;
-using R709 = std::remove_cv_t<CPlayerSlot>;
+using P710_0 = const CServerSideClientBase*;
+using R710 = std::remove_cv_t<CPlayerSlot>;
 extern "C" {
-static bool f709(P709_0 this_, R709* result) noexcept {
+static bool f710(P710_0 this_, R710* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<CPlayerSlot (CServerSideClientBase::*)() const>(&CServerSideClientBase::GetPlayerSlot);
@@ -10187,10 +10207,10 @@ static bool f709(P709_0 this_, R709* result) noexcept {
     }
 }
 }
-using P710_0 = CServerSideClientBase*;
-using R710 = std::remove_cv_t<int>;
+using P711_0 = CServerSideClientBase*;
+using R711 = std::remove_cv_t<int>;
 extern "C" {
-static bool f710(P710_0 this_, R710* result) noexcept {
+static bool f711(P711_0 this_, R711* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<int (CServerSideClientBase::*)()>(&CServerSideClientBase::GetRate);
@@ -10201,10 +10221,10 @@ static bool f710(P710_0 this_, R710* result) noexcept {
     }
 }
 }
-using P711_0 = const CServerSideClientBase*;
-using R711 = std::remove_cv_t<const netadr_t *>;
+using P712_0 = const CServerSideClientBase*;
+using R712 = std::remove_cv_t<const netadr_t *>;
 extern "C" {
-static bool f711(P711_0 this_, R711* result) noexcept {
+static bool f712(P712_0 this_, R712* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<const netadr_t * (CServerSideClientBase::*)() const>(&CServerSideClientBase::GetRemoteAddress);
@@ -10215,28 +10235,14 @@ static bool f711(P711_0 this_, R711* result) noexcept {
     }
 }
 }
-using P712_0 = const CServerSideClientBase*;
-using R712 = std::remove_cv_t<CNetworkGameServerBase *>;
-extern "C" {
-static bool f712(P712_0 this_, R712* result) noexcept {
-    CallScope scope;
-    try {
-        auto method = static_cast<CNetworkGameServerBase * (CServerSideClientBase::*)() const>(&CServerSideClientBase::GetServer);
-        *result = (this_->*method)();
-        return true;
-    } catch (...) {
-        return false;
-    }
-}
-}
 using P713_0 = const CServerSideClientBase*;
-using R713 = std::remove_cv_t<int>;
+using R713 = std::remove_cv_t<CNetworkGameServerBase *>;
 extern "C" {
 static bool f713(P713_0 this_, R713* result) noexcept {
     CallScope scope;
     try {
-        auto method = static_cast<SignonState_t (CServerSideClientBase::*)() const>(&CServerSideClientBase::GetSignonState);
-        *result = static_cast<int>((this_->*method)());
+        auto method = static_cast<CNetworkGameServerBase * (CServerSideClientBase::*)() const>(&CServerSideClientBase::GetServer);
+        *result = (this_->*method)();
         return true;
     } catch (...) {
         return false;
@@ -10249,6 +10255,20 @@ extern "C" {
 static bool f714(P714_0 this_, R714* result) noexcept {
     CallScope scope;
     try {
+        auto method = static_cast<SignonState_t (CServerSideClientBase::*)() const>(&CServerSideClientBase::GetSignonState);
+        *result = static_cast<int>((this_->*method)());
+        return true;
+    } catch (...) {
+        return false;
+    }
+}
+}
+using P715_0 = const CServerSideClientBase*;
+using R715 = std::remove_cv_t<int>;
+extern "C" {
+static bool f715(P715_0 this_, R715* result) noexcept {
+    CallScope scope;
+    try {
         auto method = static_cast<ClientSlotReservation_t (CServerSideClientBase::*)() const>(&CServerSideClientBase::GetSlotReservation);
         *result = static_cast<int>((this_->*method)());
         return true;
@@ -10257,10 +10277,10 @@ static bool f714(P714_0 this_, R714* result) noexcept {
     }
 }
 }
-using P715_0 = CServerSideClientBase*;
-using R715 = std::remove_cv_t<CServerSideClientBase *>;
+using P716_0 = CServerSideClientBase*;
+using R716 = std::remove_cv_t<CServerSideClientBase *>;
 extern "C" {
-static bool f715(P715_0 this_, R715* result) noexcept {
+static bool f716(P716_0 this_, R716* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<CServerSideClientBase * (CServerSideClientBase::*)()>(&CServerSideClientBase::GetSplitScreenOwner);
@@ -10271,10 +10291,10 @@ static bool f715(P715_0 this_, R715* result) noexcept {
     }
 }
 }
-using P716_0 = CServerSideClientBase*;
-using R716 = std::remove_cv_t<int>;
+using P717_0 = CServerSideClientBase*;
+using R717 = std::remove_cv_t<int>;
 extern "C" {
-static bool f716(P716_0 this_, R716* result) noexcept {
+static bool f717(P717_0 this_, R717* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<int (CServerSideClientBase::*)()>(&CServerSideClientBase::GetSplitScreenPlayerCount);
@@ -10285,10 +10305,10 @@ static bool f716(P716_0 this_, R716* result) noexcept {
     }
 }
 }
-using P717_0 = const CServerSideClientBase*;
-using R717 = std::remove_cv_t<CPlayerUserId>;
+using P718_0 = const CServerSideClientBase*;
+using R718 = std::remove_cv_t<CPlayerUserId>;
 extern "C" {
-static bool f717(P717_0 this_, R717* result) noexcept {
+static bool f718(P718_0 this_, R718* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<CPlayerUserId (CServerSideClientBase::*)() const>(&CServerSideClientBase::GetUserID);
@@ -10299,28 +10319,14 @@ static bool f717(P717_0 this_, R717* result) noexcept {
     }
 }
 }
-using P718_0 = CServerSideClientBase*;
-using P718_1 = const char *;
+using P719_0 = CServerSideClientBase*;
+using P719_1 = const char *;
 extern "C" {
-static bool f718(P718_0 this_, P718_1 arg0) noexcept {
+static bool f719(P719_0 this_, P719_1 arg0) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<void (CServerSideClientBase::*)(const char *)>(&CServerSideClientBase::Inactivate);
         (this_->*method)(arg0);
-        return true;
-    } catch (...) {
-        return false;
-    }
-}
-}
-using P719_0 = const CServerSideClientBase*;
-using R719 = std::remove_cv_t<bool>;
-extern "C" {
-static bool f719(P719_0 this_, R719* result) noexcept {
-    CallScope scope;
-    try {
-        auto method = static_cast<bool (CServerSideClientBase::*)() const>(&CServerSideClientBase::IsActive);
-        *result = (this_->*method)();
         return true;
     } catch (...) {
         return false;
@@ -10333,7 +10339,7 @@ extern "C" {
 static bool f720(P720_0 this_, R720* result) noexcept {
     CallScope scope;
     try {
-        auto method = static_cast<bool (CServerSideClientBase::*)() const>(&CServerSideClientBase::IsConnected);
+        auto method = static_cast<bool (CServerSideClientBase::*)() const>(&CServerSideClientBase::IsActive);
         *result = (this_->*method)();
         return true;
     } catch (...) {
@@ -10347,7 +10353,7 @@ extern "C" {
 static bool f721(P721_0 this_, R721* result) noexcept {
     CallScope scope;
     try {
-        auto method = static_cast<bool (CServerSideClientBase::*)() const>(&CServerSideClientBase::IsFakeClient);
+        auto method = static_cast<bool (CServerSideClientBase::*)() const>(&CServerSideClientBase::IsConnected);
         *result = (this_->*method)();
         return true;
     } catch (...) {
@@ -10361,7 +10367,7 @@ extern "C" {
 static bool f722(P722_0 this_, R722* result) noexcept {
     CallScope scope;
     try {
-        auto method = static_cast<bool (CServerSideClientBase::*)() const>(&CServerSideClientBase::IsFakePlayer);
+        auto method = static_cast<bool (CServerSideClientBase::*)() const>(&CServerSideClientBase::IsFakeClient);
         *result = (this_->*method)();
         return true;
     } catch (...) {
@@ -10375,7 +10381,7 @@ extern "C" {
 static bool f723(P723_0 this_, R723* result) noexcept {
     CallScope scope;
     try {
-        auto method = static_cast<bool (CServerSideClientBase::*)() const>(&CServerSideClientBase::IsFullyAuthenticated);
+        auto method = static_cast<bool (CServerSideClientBase::*)() const>(&CServerSideClientBase::IsFakePlayer);
         *result = (this_->*method)();
         return true;
     } catch (...) {
@@ -10389,7 +10395,7 @@ extern "C" {
 static bool f724(P724_0 this_, R724* result) noexcept {
     CallScope scope;
     try {
-        auto method = static_cast<bool (CServerSideClientBase::*)() const>(&CServerSideClientBase::IsHLTV);
+        auto method = static_cast<bool (CServerSideClientBase::*)() const>(&CServerSideClientBase::IsFullyAuthenticated);
         *result = (this_->*method)();
         return true;
     } catch (...) {
@@ -10398,15 +10404,13 @@ static bool f724(P724_0 this_, R724* result) noexcept {
 }
 }
 using P725_0 = const CServerSideClientBase*;
-using P725_1 = std::add_pointer_t<std::add_const_t<CPlayerSlot>>;
 using R725 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f725(P725_0 this_, P725_1 arg0, R725* result) noexcept {
+static bool f725(P725_0 this_, R725* result) noexcept {
     CallScope scope;
     try {
-        static_assert(std::is_nothrow_destructible_v<CPlayerSlot>, "by-value arguments require nonthrowing destructors");
-        auto method = static_cast<bool (CServerSideClientBase::*)(CPlayerSlot) const>(&CServerSideClientBase::IsHearingClient);
-        *result = (this_->*method)(*arg0);
+        auto method = static_cast<bool (CServerSideClientBase::*)() const>(&CServerSideClientBase::IsHLTV);
+        *result = (this_->*method)();
         return true;
     } catch (...) {
         return false;
@@ -10414,13 +10418,15 @@ static bool f725(P725_0 this_, P725_1 arg0, R725* result) noexcept {
 }
 }
 using P726_0 = const CServerSideClientBase*;
+using P726_1 = std::add_pointer_t<std::add_const_t<CPlayerSlot>>;
 using R726 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f726(P726_0 this_, R726* result) noexcept {
+static bool f726(P726_0 this_, P726_1 arg0, R726* result) noexcept {
     CallScope scope;
     try {
-        auto method = static_cast<bool (CServerSideClientBase::*)() const>(&CServerSideClientBase::IsHumanPlayer);
-        *result = (this_->*method)();
+        static_assert(std::is_nothrow_destructible_v<CPlayerSlot>, "by-value arguments require nonthrowing destructors");
+        auto method = static_cast<bool (CServerSideClientBase::*)(CPlayerSlot) const>(&CServerSideClientBase::IsHearingClient);
+        *result = (this_->*method)(*arg0);
         return true;
     } catch (...) {
         return false;
@@ -10433,7 +10439,7 @@ extern "C" {
 static bool f727(P727_0 this_, R727* result) noexcept {
     CallScope scope;
     try {
-        auto method = static_cast<bool (CServerSideClientBase::*)() const>(&CServerSideClientBase::IsLowViolenceClient);
+        auto method = static_cast<bool (CServerSideClientBase::*)() const>(&CServerSideClientBase::IsHumanPlayer);
         *result = (this_->*method)();
         return true;
     } catch (...) {
@@ -10442,15 +10448,13 @@ static bool f727(P727_0 this_, R727* result) noexcept {
 }
 }
 using P728_0 = const CServerSideClientBase*;
-using P728_1 = std::add_pointer_t<std::add_const_t<CPlayerSlot>>;
 using R728 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f728(P728_0 this_, P728_1 arg0, R728* result) noexcept {
+static bool f728(P728_0 this_, R728* result) noexcept {
     CallScope scope;
     try {
-        static_assert(std::is_nothrow_destructible_v<CPlayerSlot>, "by-value arguments require nonthrowing destructors");
-        auto method = static_cast<bool (CServerSideClientBase::*)(CPlayerSlot) const>(&CServerSideClientBase::IsProximityHearingClient);
-        *result = (this_->*method)(*arg0);
+        auto method = static_cast<bool (CServerSideClientBase::*)() const>(&CServerSideClientBase::IsLowViolenceClient);
+        *result = (this_->*method)();
         return true;
     } catch (...) {
         return false;
@@ -10458,13 +10462,15 @@ static bool f728(P728_0 this_, P728_1 arg0, R728* result) noexcept {
 }
 }
 using P729_0 = const CServerSideClientBase*;
+using P729_1 = std::add_pointer_t<std::add_const_t<CPlayerSlot>>;
 using R729 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f729(P729_0 this_, R729* result) noexcept {
+static bool f729(P729_0 this_, P729_1 arg0, R729* result) noexcept {
     CallScope scope;
     try {
-        auto method = static_cast<bool (CServerSideClientBase::*)() const>(&CServerSideClientBase::IsSpawned);
-        *result = (this_->*method)();
+        static_assert(std::is_nothrow_destructible_v<CPlayerSlot>, "by-value arguments require nonthrowing destructors");
+        auto method = static_cast<bool (CServerSideClientBase::*)(CPlayerSlot) const>(&CServerSideClientBase::IsProximityHearingClient);
+        *result = (this_->*method)(*arg0);
         return true;
     } catch (...) {
         return false;
@@ -10477,7 +10483,7 @@ extern "C" {
 static bool f730(P730_0 this_, R730* result) noexcept {
     CallScope scope;
     try {
-        auto method = static_cast<bool (CServerSideClientBase::*)() const>(&CServerSideClientBase::IsSplitScreenUser);
+        auto method = static_cast<bool (CServerSideClientBase::*)() const>(&CServerSideClientBase::IsSpawned);
         *result = (this_->*method)();
         return true;
     } catch (...) {
@@ -10485,13 +10491,14 @@ static bool f730(P730_0 this_, R730* result) noexcept {
     }
 }
 }
-using P731_0 = CServerSideClientBase*;
+using P731_0 = const CServerSideClientBase*;
+using R731 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f731(P731_0 this_) noexcept {
+static bool f731(P731_0 this_, R731* result) noexcept {
     CallScope scope;
     try {
-        auto method = static_cast<void (CServerSideClientBase::*)()>(&CServerSideClientBase::OnSendJobFinished);
-        (this_->*method)();
+        auto method = static_cast<bool (CServerSideClientBase::*)() const>(&CServerSideClientBase::IsSplitScreenUser);
+        *result = (this_->*method)();
         return true;
     } catch (...) {
         return false;
@@ -10503,7 +10510,7 @@ extern "C" {
 static bool f732(P732_0 this_) noexcept {
     CallScope scope;
     try {
-        auto method = static_cast<void (CServerSideClientBase::*)()>(&CServerSideClientBase::OnSendJobStarted);
+        auto method = static_cast<void (CServerSideClientBase::*)()>(&CServerSideClientBase::OnSendJobFinished);
         (this_->*method)();
         return true;
     } catch (...) {
@@ -10512,9 +10519,22 @@ static bool f732(P732_0 this_) noexcept {
 }
 }
 using P733_0 = CServerSideClientBase*;
-using P733_1 = int;
 extern "C" {
-static bool f733(P733_0 this_, P733_1 arg0) noexcept {
+static bool f733(P733_0 this_) noexcept {
+    CallScope scope;
+    try {
+        auto method = static_cast<void (CServerSideClientBase::*)()>(&CServerSideClientBase::OnSendJobStarted);
+        (this_->*method)();
+        return true;
+    } catch (...) {
+        return false;
+    }
+}
+}
+using P734_0 = CServerSideClientBase*;
+using P734_1 = int;
+extern "C" {
+static bool f734(P734_0 this_, P734_1 arg0) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<void (CServerSideClientBase::*)(ENetworkDisconnectionReason)>(&CServerSideClientBase::PerformDisconnection);
@@ -10525,11 +10545,11 @@ static bool f733(P733_0 this_, P733_1 arg0) noexcept {
     }
 }
 }
-using P734_0 = CServerSideClientBase*;
-using P734_1 = std::add_pointer_t<const CNetMessagePB<CCLCMsg_BaselineAck>>;
-using R734 = std::remove_cv_t<bool>;
+using P735_0 = CServerSideClientBase*;
+using P735_1 = std::add_pointer_t<const CNetMessagePB<CCLCMsg_BaselineAck>>;
+using R735 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f734(P734_0 this_, P734_1 arg0, R734* result) noexcept {
+static bool f735(P735_0 this_, P735_1 arg0, R735* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<bool (CServerSideClientBase::*)(const CNetMessagePB<CCLCMsg_BaselineAck> &)>(&CServerSideClientBase::ProcessBaselineAck);
@@ -10540,11 +10560,11 @@ static bool f734(P734_0 this_, P734_1 arg0, R734* result) noexcept {
     }
 }
 }
-using P735_0 = CServerSideClientBase*;
-using P735_1 = std::add_pointer_t<const CNetMessagePB<CCLCMsg_ClientInfo>>;
-using R735 = std::remove_cv_t<bool>;
+using P736_0 = CServerSideClientBase*;
+using P736_1 = std::add_pointer_t<const CNetMessagePB<CCLCMsg_ClientInfo>>;
+using R736 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f735(P735_0 this_, P735_1 arg0, R735* result) noexcept {
+static bool f736(P736_0 this_, P736_1 arg0, R736* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<bool (CServerSideClientBase::*)(const CNetMessagePB<CCLCMsg_ClientInfo> &)>(&CServerSideClientBase::ProcessClientInfo);
@@ -10555,11 +10575,11 @@ static bool f735(P735_0 this_, P735_1 arg0, R735* result) noexcept {
     }
 }
 }
-using P736_0 = CServerSideClientBase*;
-using P736_1 = std::add_pointer_t<const CNetMessagePB<CBaseCmdKeyValues<CCLCMsg_CmdKeyValues>>>;
-using R736 = std::remove_cv_t<bool>;
+using P737_0 = CServerSideClientBase*;
+using P737_1 = std::add_pointer_t<const CNetMessagePB<CBaseCmdKeyValues<CCLCMsg_CmdKeyValues>>>;
+using R737 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f736(P736_0 this_, P736_1 arg0, R736* result) noexcept {
+static bool f737(P737_0 this_, P737_1 arg0, R737* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<bool (CServerSideClientBase::*)(const CNetMessagePB<CBaseCmdKeyValues<CCLCMsg_CmdKeyValues>> &)>(&CServerSideClientBase::ProcessCmdKeyValues);
@@ -10570,11 +10590,11 @@ static bool f736(P736_0 this_, P736_1 arg0, R736* result) noexcept {
     }
 }
 }
-using P737_0 = CServerSideClientBase*;
-using P737_1 = std::add_pointer_t<const CNetMessagePB<NetMessageConnectionClosed>>;
-using R737 = std::remove_cv_t<bool>;
+using P738_0 = CServerSideClientBase*;
+using P738_1 = std::add_pointer_t<const CNetMessagePB<NetMessageConnectionClosed>>;
+using R738 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f737(P737_0 this_, P737_1 arg0, R737* result) noexcept {
+static bool f738(P738_0 this_, P738_1 arg0, R738* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<bool (CServerSideClientBase::*)(const CNetMessagePB<NetMessageConnectionClosed> &)>(&CServerSideClientBase::ProcessConnectionClosed);
@@ -10585,11 +10605,11 @@ static bool f737(P737_0 this_, P737_1 arg0, R737* result) noexcept {
     }
 }
 }
-using P738_0 = CServerSideClientBase*;
-using P738_1 = std::add_pointer_t<const CNetMessagePB<NetMessageConnectionCrashed>>;
-using R738 = std::remove_cv_t<bool>;
+using P739_0 = CServerSideClientBase*;
+using P739_1 = std::add_pointer_t<const CNetMessagePB<NetMessageConnectionCrashed>>;
+using R739 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f738(P738_0 this_, P738_1 arg0, R738* result) noexcept {
+static bool f739(P739_0 this_, P739_1 arg0, R739* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<bool (CServerSideClientBase::*)(const CNetMessagePB<NetMessageConnectionCrashed> &)>(&CServerSideClientBase::ProcessConnectionCrashed);
@@ -10600,11 +10620,11 @@ static bool f738(P738_0 this_, P738_1 arg0, R738* result) noexcept {
     }
 }
 }
-using P739_0 = CServerSideClientBase*;
-using P739_1 = std::add_pointer_t<const CNetMessagePB<CCLCMsg_Diagnostic>>;
-using R739 = std::remove_cv_t<bool>;
+using P740_0 = CServerSideClientBase*;
+using P740_1 = std::add_pointer_t<const CNetMessagePB<CCLCMsg_Diagnostic>>;
+using R740 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f739(P739_0 this_, P739_1 arg0, R739* result) noexcept {
+static bool f740(P740_0 this_, P740_1 arg0, R740* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<bool (CServerSideClientBase::*)(const CNetMessagePB<CCLCMsg_Diagnostic> &)>(&CServerSideClientBase::ProcessDiagnostic);
@@ -10615,11 +10635,11 @@ static bool f739(P739_0 this_, P739_1 arg0, R739* result) noexcept {
     }
 }
 }
-using P740_0 = CServerSideClientBase*;
-using P740_1 = std::add_pointer_t<const CNetMessagePB<CCLCMsg_HltvFixupOperatorTick>>;
-using R740 = std::remove_cv_t<bool>;
+using P741_0 = CServerSideClientBase*;
+using P741_1 = std::add_pointer_t<const CNetMessagePB<CCLCMsg_HltvFixupOperatorTick>>;
+using R741 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f740(P740_0 this_, P740_1 arg0, R740* result) noexcept {
+static bool f741(P741_0 this_, P741_1 arg0, R741* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<bool (CServerSideClientBase::*)(const CNetMessagePB<CCLCMsg_HltvFixupOperatorTick> &)>(&CServerSideClientBase::ProcessHltvFixupOperatorTick);
@@ -10630,11 +10650,11 @@ static bool f740(P740_0 this_, P740_1 arg0, R740* result) noexcept {
     }
 }
 }
-using P741_0 = CServerSideClientBase*;
-using P741_1 = std::add_pointer_t<const CNetMessagePB<CCLCMsg_HltvReplay>>;
-using R741 = std::remove_cv_t<bool>;
+using P742_0 = CServerSideClientBase*;
+using P742_1 = std::add_pointer_t<const CNetMessagePB<CCLCMsg_HltvReplay>>;
+using R742 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f741(P741_0 this_, P741_1 arg0, R741* result) noexcept {
+static bool f742(P742_0 this_, P742_1 arg0, R742* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<bool (CServerSideClientBase::*)(const CNetMessagePB<CCLCMsg_HltvReplay> &)>(&CServerSideClientBase::ProcessHltvReplay);
@@ -10645,11 +10665,11 @@ static bool f741(P741_0 this_, P741_1 arg0, R741* result) noexcept {
     }
 }
 }
-using P742_0 = CServerSideClientBase*;
-using P742_1 = std::add_pointer_t<const CNetMessagePB<CCLCMsg_LoadingProgress>>;
-using R742 = std::remove_cv_t<bool>;
+using P743_0 = CServerSideClientBase*;
+using P743_1 = std::add_pointer_t<const CNetMessagePB<CCLCMsg_LoadingProgress>>;
+using R743 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f742(P742_0 this_, P742_1 arg0, R742* result) noexcept {
+static bool f743(P743_0 this_, P743_1 arg0, R743* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<bool (CServerSideClientBase::*)(const CNetMessagePB<CCLCMsg_LoadingProgress> &)>(&CServerSideClientBase::ProcessLoadingProgress);
@@ -10660,11 +10680,11 @@ static bool f742(P742_0 this_, P742_1 arg0, R742* result) noexcept {
     }
 }
 }
-using P743_0 = CServerSideClientBase*;
-using P743_1 = std::add_pointer_t<const CNetMessagePB<CCLCMsg_Move>>;
-using R743 = std::remove_cv_t<bool>;
+using P744_0 = CServerSideClientBase*;
+using P744_1 = std::add_pointer_t<const CNetMessagePB<CCLCMsg_Move>>;
+using R744 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f743(P743_0 this_, P743_1 arg0, R743* result) noexcept {
+static bool f744(P744_0 this_, P744_1 arg0, R744* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<bool (CServerSideClientBase::*)(const CNetMessagePB<CCLCMsg_Move> &)>(&CServerSideClientBase::ProcessMove);
@@ -10675,11 +10695,11 @@ static bool f743(P743_0 this_, P743_1 arg0, R743* result) noexcept {
     }
 }
 }
-using P744_0 = CServerSideClientBase*;
-using P744_1 = std::add_pointer_t<const CNetMessagePB<NetMessagePacketEnd>>;
-using R744 = std::remove_cv_t<bool>;
+using P745_0 = CServerSideClientBase*;
+using P745_1 = std::add_pointer_t<const CNetMessagePB<NetMessagePacketEnd>>;
+using R745 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f744(P744_0 this_, P744_1 arg0, R744* result) noexcept {
+static bool f745(P745_0 this_, P745_1 arg0, R745* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<bool (CServerSideClientBase::*)(const CNetMessagePB<NetMessagePacketEnd> &)>(&CServerSideClientBase::ProcessPacketEnd);
@@ -10690,11 +10710,11 @@ static bool f744(P744_0 this_, P744_1 arg0, R744* result) noexcept {
     }
 }
 }
-using P745_0 = CServerSideClientBase*;
-using P745_1 = std::add_pointer_t<const CNetMessagePB<NetMessagePacketStart>>;
-using R745 = std::remove_cv_t<bool>;
+using P746_0 = CServerSideClientBase*;
+using P746_1 = std::add_pointer_t<const CNetMessagePB<NetMessagePacketStart>>;
+using R746 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f745(P745_0 this_, P745_1 arg0, R745* result) noexcept {
+static bool f746(P746_0 this_, P746_1 arg0, R746* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<bool (CServerSideClientBase::*)(const CNetMessagePB<NetMessagePacketStart> &)>(&CServerSideClientBase::ProcessPacketStart);
@@ -10705,11 +10725,11 @@ static bool f745(P745_0 this_, P745_1 arg0, R745* result) noexcept {
     }
 }
 }
-using P746_0 = CServerSideClientBase*;
-using P746_1 = std::add_pointer_t<const CNetMessagePB<CCLCMsg_RconServerDetails>>;
-using R746 = std::remove_cv_t<bool>;
+using P747_0 = CServerSideClientBase*;
+using P747_1 = std::add_pointer_t<const CNetMessagePB<CCLCMsg_RconServerDetails>>;
+using R747 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f746(P746_0 this_, P746_1 arg0, R746* result) noexcept {
+static bool f747(P747_0 this_, P747_1 arg0, R747* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<bool (CServerSideClientBase::*)(const CNetMessagePB<CCLCMsg_RconServerDetails> &)>(&CServerSideClientBase::ProcessRconServerDetails);
@@ -10720,11 +10740,11 @@ static bool f746(P746_0 this_, P746_1 arg0, R746* result) noexcept {
     }
 }
 }
-using P747_0 = CServerSideClientBase*;
-using P747_1 = std::add_pointer_t<const CNetMessagePB<CCLCMsg_RespondCvarValue>>;
-using R747 = std::remove_cv_t<bool>;
+using P748_0 = CServerSideClientBase*;
+using P748_1 = std::add_pointer_t<const CNetMessagePB<CCLCMsg_RespondCvarValue>>;
+using R748 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f747(P747_0 this_, P747_1 arg0, R747* result) noexcept {
+static bool f748(P748_0 this_, P748_1 arg0, R748* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<bool (CServerSideClientBase::*)(const CNetMessagePB<CCLCMsg_RespondCvarValue> &)>(&CServerSideClientBase::ProcessRespondCvarValue);
@@ -10735,11 +10755,11 @@ static bool f747(P747_0 this_, P747_1 arg0, R747* result) noexcept {
     }
 }
 }
-using P748_0 = CServerSideClientBase*;
-using P748_1 = std::add_pointer_t<const CNetMessagePB<CNETMsg_SetConVar>>;
-using R748 = std::remove_cv_t<bool>;
+using P749_0 = CServerSideClientBase*;
+using P749_1 = std::add_pointer_t<const CNetMessagePB<CNETMsg_SetConVar>>;
+using R749 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f748(P748_0 this_, P748_1 arg0, R748* result) noexcept {
+static bool f749(P749_0 this_, P749_1 arg0, R749* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<bool (CServerSideClientBase::*)(const CNetMessagePB<CNETMsg_SetConVar> &)>(&CServerSideClientBase::ProcessSetConVar);
@@ -10750,11 +10770,11 @@ static bool f748(P748_0 this_, P748_1 arg0, R748* result) noexcept {
     }
 }
 }
-using P749_0 = CServerSideClientBase*;
-using P749_1 = std::add_pointer_t<const CNetMessagePB<CNETMsg_SignonState>>;
-using R749 = std::remove_cv_t<bool>;
+using P750_0 = CServerSideClientBase*;
+using P750_1 = std::add_pointer_t<const CNetMessagePB<CNETMsg_SignonState>>;
+using R750 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f749(P749_0 this_, P749_1 arg0, R749* result) noexcept {
+static bool f750(P750_0 this_, P750_1 arg0, R750* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<bool (CServerSideClientBase::*)(const CNetMessagePB<CNETMsg_SignonState> &)>(&CServerSideClientBase::ProcessSignonState);
@@ -10765,12 +10785,12 @@ static bool f749(P749_0 this_, P749_1 arg0, R749* result) noexcept {
     }
 }
 }
-using P750_0 = CServerSideClientBase*;
-using P750_1 = int;
-using P750_2 = int;
-using R750 = std::remove_cv_t<bool>;
+using P751_0 = CServerSideClientBase*;
+using P751_1 = int;
+using P751_2 = int;
+using R751 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f750(P750_0 this_, P750_1 arg0, P750_2 arg1, R750* result) noexcept {
+static bool f751(P751_0 this_, P751_1 arg0, P751_2 arg1, R751* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<bool (CServerSideClientBase::*)(int, int)>(&CServerSideClientBase::ProcessSignonStateMsg);
@@ -10781,11 +10801,11 @@ static bool f750(P750_0 this_, P750_1 arg0, P750_2 arg1, R750* result) noexcept 
     }
 }
 }
-using P751_0 = CServerSideClientBase*;
-using P751_1 = std::add_pointer_t<const CNetMessagePB<CNETMsg_SpawnGroup_LoadCompleted>>;
-using R751 = std::remove_cv_t<bool>;
+using P752_0 = CServerSideClientBase*;
+using P752_1 = std::add_pointer_t<const CNetMessagePB<CNETMsg_SpawnGroup_LoadCompleted>>;
+using R752 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f751(P751_0 this_, P751_1 arg0, R751* result) noexcept {
+static bool f752(P752_0 this_, P752_1 arg0, R752* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<bool (CServerSideClientBase::*)(const CNetMessagePB<CNETMsg_SpawnGroup_LoadCompleted> &)>(&CServerSideClientBase::ProcessSpawnGroup_LoadCompleted);
@@ -10796,11 +10816,11 @@ static bool f751(P751_0 this_, P751_1 arg0, R751* result) noexcept {
     }
 }
 }
-using P752_0 = CServerSideClientBase*;
-using P752_1 = std::add_pointer_t<const CNetMessagePB<CCLCMsg_SplitPlayerConnect>>;
-using R752 = std::remove_cv_t<bool>;
+using P753_0 = CServerSideClientBase*;
+using P753_1 = std::add_pointer_t<const CNetMessagePB<CCLCMsg_SplitPlayerConnect>>;
+using R753 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f752(P752_0 this_, P752_1 arg0, R752* result) noexcept {
+static bool f753(P753_0 this_, P753_1 arg0, R753* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<bool (CServerSideClientBase::*)(const CNetMessagePB<CCLCMsg_SplitPlayerConnect> &)>(&CServerSideClientBase::ProcessSplitPlayerConnect);
@@ -10811,11 +10831,11 @@ static bool f752(P752_0 this_, P752_1 arg0, R752* result) noexcept {
     }
 }
 }
-using P753_0 = CServerSideClientBase*;
-using P753_1 = std::add_pointer_t<const CNetMessagePB<CCLCMsg_SplitPlayerDisconnect>>;
-using R753 = std::remove_cv_t<bool>;
+using P754_0 = CServerSideClientBase*;
+using P754_1 = std::add_pointer_t<const CNetMessagePB<CCLCMsg_SplitPlayerDisconnect>>;
+using R754 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f753(P753_0 this_, P753_1 arg0, R753* result) noexcept {
+static bool f754(P754_0 this_, P754_1 arg0, R754* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<bool (CServerSideClientBase::*)(const CNetMessagePB<CCLCMsg_SplitPlayerDisconnect> &)>(&CServerSideClientBase::ProcessSplitPlayerDisconnect);
@@ -10826,11 +10846,11 @@ static bool f753(P753_0 this_, P753_1 arg0, R753* result) noexcept {
     }
 }
 }
-using P754_0 = CServerSideClientBase*;
-using P754_1 = std::add_pointer_t<const CNetMessagePB<NetMessageSplitscreenUserChanged>>;
-using R754 = std::remove_cv_t<bool>;
+using P755_0 = CServerSideClientBase*;
+using P755_1 = std::add_pointer_t<const CNetMessagePB<NetMessageSplitscreenUserChanged>>;
+using R755 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f754(P754_0 this_, P754_1 arg0, R754* result) noexcept {
+static bool f755(P755_0 this_, P755_1 arg0, R755* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<bool (CServerSideClientBase::*)(const CNetMessagePB<NetMessageSplitscreenUserChanged> &)>(&CServerSideClientBase::ProcessSplitscreenUserChanged);
@@ -10841,11 +10861,11 @@ static bool f754(P754_0 this_, P754_1 arg0, R754* result) noexcept {
     }
 }
 }
-using P755_0 = CServerSideClientBase*;
-using P755_1 = std::add_pointer_t<const CNetMessagePB<CNETMsg_StringCmd>>;
-using R755 = std::remove_cv_t<bool>;
+using P756_0 = CServerSideClientBase*;
+using P756_1 = std::add_pointer_t<const CNetMessagePB<CNETMsg_StringCmd>>;
+using R756 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f755(P755_0 this_, P755_1 arg0, R755* result) noexcept {
+static bool f756(P756_0 this_, P756_1 arg0, R756* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<bool (CServerSideClientBase::*)(const CNetMessagePB<CNETMsg_StringCmd> &)>(&CServerSideClientBase::ProcessStringCmd);
@@ -10856,11 +10876,11 @@ static bool f755(P755_0 this_, P755_1 arg0, R755* result) noexcept {
     }
 }
 }
-using P756_0 = CServerSideClientBase*;
-using P756_1 = std::add_pointer_t<const CNetMessagePB<CNETMsg_Tick>>;
-using R756 = std::remove_cv_t<bool>;
+using P757_0 = CServerSideClientBase*;
+using P757_1 = std::add_pointer_t<const CNetMessagePB<CNETMsg_Tick>>;
+using R757 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f756(P756_0 this_, P756_1 arg0, R756* result) noexcept {
+static bool f757(P757_0 this_, P757_1 arg0, R757* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<bool (CServerSideClientBase::*)(const CNetMessagePB<CNETMsg_Tick> &)>(&CServerSideClientBase::ProcessTick);
@@ -10871,11 +10891,11 @@ static bool f756(P756_0 this_, P756_1 arg0, R756* result) noexcept {
     }
 }
 }
-using P757_0 = CServerSideClientBase*;
-using P757_1 = std::add_pointer_t<const CNetMessagePB<CSVCMsg_UserMessage>>;
-using R757 = std::remove_cv_t<bool>;
+using P758_0 = CServerSideClientBase*;
+using P758_1 = std::add_pointer_t<const CNetMessagePB<CSVCMsg_UserMessage>>;
+using R758 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f757(P757_0 this_, P757_1 arg0, R757* result) noexcept {
+static bool f758(P758_0 this_, P758_1 arg0, R758* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<bool (CServerSideClientBase::*)(const CNetMessagePB<CSVCMsg_UserMessage> &)>(&CServerSideClientBase::ProcessUserMessage);
@@ -10886,11 +10906,11 @@ static bool f757(P757_0 this_, P757_1 arg0, R757* result) noexcept {
     }
 }
 }
-using P758_0 = CServerSideClientBase*;
-using P758_1 = std::add_pointer_t<const CNetMessagePB<CCLCMsg_VoiceData>>;
-using R758 = std::remove_cv_t<bool>;
+using P759_0 = CServerSideClientBase*;
+using P759_1 = std::add_pointer_t<const CNetMessagePB<CCLCMsg_VoiceData>>;
+using R759 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f758(P758_0 this_, P758_1 arg0, R758* result) noexcept {
+static bool f759(P759_0 this_, P759_1 arg0, R759* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<bool (CServerSideClientBase::*)(const CNetMessagePB<CCLCMsg_VoiceData> &)>(&CServerSideClientBase::ProcessVoiceData);
@@ -10901,10 +10921,10 @@ static bool f758(P758_0 this_, P758_1 arg0, R758* result) noexcept {
     }
 }
 }
-using P759_0 = CServerSideClientBase*;
-using P759_1 = std::add_pointer_t<std::add_const_t<CPlayerSlot>>;
+using P760_0 = CServerSideClientBase*;
+using P760_1 = std::add_pointer_t<std::add_const_t<CPlayerSlot>>;
 extern "C" {
-static bool f759(P759_0 this_, P759_1 arg0) noexcept {
+static bool f760(P760_0 this_, P760_1 arg0) noexcept {
     CallScope scope;
     try {
         static_assert(std::is_nothrow_destructible_v<CPlayerSlot>, "by-value arguments require nonthrowing destructors");
@@ -10916,9 +10936,9 @@ static bool f759(P759_0 this_, P759_1 arg0) noexcept {
     }
 }
 }
-using P760_0 = CServerSideClientBase*;
+using P761_0 = CServerSideClientBase*;
 extern "C" {
-static bool f760(P760_0 this_) noexcept {
+static bool f761(P761_0 this_) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<void (CServerSideClientBase::*)()>(&CServerSideClientBase::Reconnect);
@@ -10929,9 +10949,9 @@ static bool f760(P760_0 this_) noexcept {
     }
 }
 }
-using P761_0 = CServerSideClientBase*;
+using P762_0 = CServerSideClientBase*;
 extern "C" {
-static bool f761(P761_0 this_) noexcept {
+static bool f762(P762_0 this_) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<void (CServerSideClientBase::*)()>(&CServerSideClientBase::ResetHltvReplayRequestTime);
@@ -10942,11 +10962,11 @@ static bool f761(P761_0 this_) noexcept {
     }
 }
 }
-using P762_0 = CServerSideClientBase*;
-using P762_1 = std::add_pointer_t<const CUtlVector<void *>>;
-using P762_2 = bool;
+using P763_0 = CServerSideClientBase*;
+using P763_1 = std::add_pointer_t<const CUtlVector<void *>>;
+using P763_2 = bool;
 extern "C" {
-static bool f762(P762_0 this_, P762_1 arg0, P762_2 arg1) noexcept {
+static bool f763(P763_0 this_, P763_1 arg0, P763_2 arg1) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<void (CServerSideClientBase::*)(const CUtlVector<void *> &, bool)>(&CServerSideClientBase::SendInitialSpawnGroups);
@@ -10957,12 +10977,12 @@ static bool f762(P762_0 this_, P762_1 arg0, P762_2 arg1) noexcept {
     }
 }
 }
-using P763_0 = CServerSideClientBase*;
-using P763_1 = const CNetMessage *;
-using P763_2 = signed char;
-using R763 = std::remove_cv_t<bool>;
+using P764_0 = CServerSideClientBase*;
+using P764_1 = const CNetMessage *;
+using P764_2 = signed char;
+using R764 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f763(P763_0 this_, P763_1 arg0, P763_2 arg1, R763* result) noexcept {
+static bool f764(P764_0 this_, P764_1 arg0, P764_2 arg1, R764* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<bool (CServerSideClientBase::*)(const CNetMessage *, NetChannelBufType_t)>(&CServerSideClientBase::SendNetMessage);
@@ -10973,9 +10993,9 @@ static bool f763(P763_0 this_, P763_1 arg0, P763_2 arg1, R763* result) noexcept 
     }
 }
 }
-using P764_0 = CServerSideClientBase*;
+using P765_0 = CServerSideClientBase*;
 extern "C" {
-static bool f764(P764_0 this_) noexcept {
+static bool f765(P765_0 this_) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<void (CServerSideClientBase::*)()>(&CServerSideClientBase::SendSignonData);
@@ -10986,10 +11006,10 @@ static bool f764(P764_0 this_) noexcept {
     }
 }
 }
-using P765_0 = CServerSideClientBase*;
-using P765_1 = const char *;
+using P766_0 = CServerSideClientBase*;
+using P766_1 = const char *;
 extern "C" {
-static bool f765(P765_0 this_, P765_1 arg0) noexcept {
+static bool f766(P766_0 this_, P766_1 arg0) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<void (CServerSideClientBase::*)(const char *)>(&CServerSideClientBase::SetName);
@@ -11000,10 +11020,10 @@ static bool f765(P765_0 this_, P765_1 arg0) noexcept {
     }
 }
 }
-using P766_0 = CServerSideClientBase*;
-using P766_1 = int;
+using P767_0 = CServerSideClientBase*;
+using P767_1 = int;
 extern "C" {
-static bool f766(P766_0 this_, P766_1 arg0) noexcept {
+static bool f767(P767_0 this_, P767_1 arg0) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<void (CServerSideClientBase::*)(int)>(&CServerSideClientBase::SetRate);
@@ -11014,10 +11034,10 @@ static bool f766(P766_0 this_, P766_1 arg0) noexcept {
     }
 }
 }
-using P767_0 = CServerSideClientBase*;
-using P767_1 = CNetworkGameServerBase *;
+using P768_0 = CServerSideClientBase*;
+using P768_1 = CNetworkGameServerBase *;
 extern "C" {
-static bool f767(P767_0 this_, P767_1 arg0) noexcept {
+static bool f768(P768_0 this_, P768_1 arg0) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<void (CServerSideClientBase::*)(CNetworkGameServerBase *)>(&CServerSideClientBase::SetServer);
@@ -11028,10 +11048,10 @@ static bool f767(P767_0 this_, P767_1 arg0) noexcept {
     }
 }
 }
-using P768_0 = CServerSideClientBase*;
-using P768_1 = float;
+using P769_0 = CServerSideClientBase*;
+using P769_1 = float;
 extern "C" {
-static bool f768(P768_0 this_, P768_1 arg0) noexcept {
+static bool f769(P769_0 this_, P769_1 arg0) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<void (CServerSideClientBase::*)(float)>(&CServerSideClientBase::SetUpdateRate);
@@ -11042,11 +11062,11 @@ static bool f768(P768_0 this_, P768_1 arg0) noexcept {
     }
 }
 }
-using P769_0 = CServerSideClientBase*;
-using P769_1 = const char *;
-using P769_2 = const char *;
+using P770_0 = CServerSideClientBase*;
+using P770_1 = const char *;
+using P770_2 = const char *;
 extern "C" {
-static bool f769(P769_0 this_, P769_1 arg0, P769_2 arg1) noexcept {
+static bool f770(P770_0 this_, P770_1 arg0, P770_2 arg1) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<void (CServerSideClientBase::*)(const char *, const char *)>(&CServerSideClientBase::SetUserCVar);
@@ -11057,12 +11077,12 @@ static bool f769(P769_0 this_, P769_1 arg0, P769_2 arg1) noexcept {
     }
 }
 }
-using P770_0 = CServerSideClientBase*;
-using P770_1 = const INetworkStringTable *;
-using P770_2 = int;
-using R770 = std::remove_cv_t<bool>;
+using P771_0 = CServerSideClientBase*;
+using P771_1 = const INetworkStringTable *;
+using P771_2 = int;
+using R771 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f770(P770_0 this_, P770_1 arg0, P770_2 arg1, R770* result) noexcept {
+static bool f771(P771_0 this_, P771_1 arg0, P771_2 arg1, R771* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<bool (CServerSideClientBase::*)(const INetworkStringTable *, int)>(&CServerSideClientBase::ShouldReceiveStringTableUserData);
@@ -11073,10 +11093,10 @@ static bool f770(P770_0 this_, P770_1 arg0, P770_2 arg1, R770* result) noexcept 
     }
 }
 }
-using P771_0 = CServerSideClientBase*;
-using R771 = std::remove_cv_t<bool>;
+using P772_0 = CServerSideClientBase*;
+using R772 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f771(P771_0 this_, R771* result) noexcept {
+static bool f772(P772_0 this_, R772* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<bool (CServerSideClientBase::*)()>(&CServerSideClientBase::ShouldSendMessages);
@@ -11087,9 +11107,9 @@ static bool f771(P771_0 this_, R771* result) noexcept {
     }
 }
 }
-using P772_0 = CServerSideClientBase*;
+using P773_0 = CServerSideClientBase*;
 extern "C" {
-static bool f772(P772_0 this_) noexcept {
+static bool f773(P773_0 this_) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<void (CServerSideClientBase::*)()>(&CServerSideClientBase::SpawnPlayer);
@@ -11100,11 +11120,11 @@ static bool f772(P772_0 this_) noexcept {
     }
 }
 }
-using P773_0 = CServerSideClientBase*;
-using P773_1 = std::add_pointer_t<const HltvReplayParams_t>;
-using R773 = std::remove_cv_t<bool>;
+using P774_0 = CServerSideClientBase*;
+using P774_1 = std::add_pointer_t<const HltvReplayParams_t>;
+using R774 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f773(P773_0 this_, P773_1 arg0, R773* result) noexcept {
+static bool f774(P774_0 this_, P774_1 arg0, R774* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<bool (CServerSideClientBase::*)(const HltvReplayParams_t &)>(&CServerSideClientBase::StartHltvReplay);
@@ -11115,10 +11135,10 @@ static bool f773(P773_0 this_, P773_1 arg0, R773* result) noexcept {
     }
 }
 }
-using P774_0 = CServerSideClientBase*;
-using P774_1 = bool;
+using P775_0 = CServerSideClientBase*;
+using P775_1 = bool;
 extern "C" {
-static bool f774(P774_0 this_, P774_1 arg0) noexcept {
+static bool f775(P775_0 this_, P775_1 arg0) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<void (CServerSideClientBase::*)(bool)>(&CServerSideClientBase::StopHltvReplay);
@@ -11129,28 +11149,15 @@ static bool f774(P774_0 this_, P774_1 arg0) noexcept {
     }
 }
 }
-using P775_0 = CServerSideClientBase*;
-using P775_1 = int;
-using R775 = std::remove_cv_t<bool>;
+using P776_0 = CServerSideClientBase*;
+using P776_1 = int;
+using R776 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f775(P775_0 this_, P775_1 arg0, R775* result) noexcept {
+static bool f776(P776_0 this_, P776_1 arg0, R776* result) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<bool (CServerSideClientBase::*)(int)>(&CServerSideClientBase::UpdateAcknowledgedFramecount);
         *result = (this_->*method)(arg0);
-        return true;
-    } catch (...) {
-        return false;
-    }
-}
-}
-using P776_0 = CServerSideClientBase*;
-extern "C" {
-static bool f776(P776_0 this_) noexcept {
-    CallScope scope;
-    try {
-        auto method = static_cast<void (CServerSideClientBase::*)()>(&CServerSideClientBase::UpdateRateFromUserInfo);
-        (this_->*method)();
         return true;
     } catch (...) {
         return false;
@@ -11162,7 +11169,7 @@ extern "C" {
 static bool f777(P777_0 this_) noexcept {
     CallScope scope;
     try {
-        auto method = static_cast<void (CServerSideClientBase::*)()>(&CServerSideClientBase::UpdateSendState);
+        auto method = static_cast<void (CServerSideClientBase::*)()>(&CServerSideClientBase::UpdateRateFromUserInfo);
         (this_->*method)();
         return true;
     } catch (...) {
@@ -11175,7 +11182,7 @@ extern "C" {
 static bool f778(P778_0 this_) noexcept {
     CallScope scope;
     try {
-        auto method = static_cast<void (CServerSideClientBase::*)()>(&CServerSideClientBase::UpdateUserSettings);
+        auto method = static_cast<void (CServerSideClientBase::*)()>(&CServerSideClientBase::UpdateSendState);
         (this_->*method)();
         return true;
     } catch (...) {
@@ -11184,9 +11191,22 @@ static bool f778(P778_0 this_) noexcept {
 }
 }
 using P779_0 = CServerSideClientBase*;
-using R779 = std::remove_cv_t<CUtlSlot*>;
 extern "C" {
-static bool f779(P779_0 this_, R779* result) noexcept {
+static bool f779(P779_0 this_) noexcept {
+    CallScope scope;
+    try {
+        auto method = static_cast<void (CServerSideClientBase::*)()>(&CServerSideClientBase::UpdateUserSettings);
+        (this_->*method)();
+        return true;
+    } catch (...) {
+        return false;
+    }
+}
+}
+using P780_0 = CServerSideClientBase*;
+using R780 = std::remove_cv_t<CUtlSlot*>;
+extern "C" {
+static bool f780(P780_0 this_, R780* result) noexcept {
     CallScope scope;
     try {
         *result = static_cast<CUtlSlot*>(this_);
@@ -11196,10 +11216,10 @@ static bool f779(P779_0 this_, R779* result) noexcept {
     }
 }
 }
-using P780_0 = const CServerSideClientBase*;
-using R780 = std::remove_cv_t<const CUtlSlot*>;
+using P781_0 = const CServerSideClientBase*;
+using R781 = std::remove_cv_t<const CUtlSlot*>;
 extern "C" {
-static bool f780(P780_0 this_, R780* result) noexcept {
+static bool f781(P781_0 this_, R781* result) noexcept {
     CallScope scope;
     try {
         *result = static_cast<const CUtlSlot*>(this_);
@@ -11209,10 +11229,10 @@ static bool f780(P780_0 this_, R780* result) noexcept {
     }
 }
 }
-using P781_0 = CServerSideClientBase*;
-using R781 = std::remove_cv_t<INetworkChannelNotify*>;
+using P782_0 = CServerSideClientBase*;
+using R782 = std::remove_cv_t<INetworkChannelNotify*>;
 extern "C" {
-static bool f781(P781_0 this_, R781* result) noexcept {
+static bool f782(P782_0 this_, R782* result) noexcept {
     CallScope scope;
     try {
         *result = static_cast<INetworkChannelNotify*>(this_);
@@ -11222,10 +11242,10 @@ static bool f781(P781_0 this_, R781* result) noexcept {
     }
 }
 }
-using P782_0 = const CServerSideClientBase*;
-using R782 = std::remove_cv_t<const INetworkChannelNotify*>;
+using P783_0 = const CServerSideClientBase*;
+using R783 = std::remove_cv_t<const INetworkChannelNotify*>;
 extern "C" {
-static bool f782(P782_0 this_, R782* result) noexcept {
+static bool f783(P783_0 this_, R783* result) noexcept {
     CallScope scope;
     try {
         *result = static_cast<const INetworkChannelNotify*>(this_);
@@ -11235,10 +11255,10 @@ static bool f782(P782_0 this_, R782* result) noexcept {
     }
 }
 }
-using P783_0 = CServerSideClientBase*;
-using R783 = std::remove_cv_t<INetworkMessageProcessingPreFilter*>;
+using P784_0 = CServerSideClientBase*;
+using R784 = std::remove_cv_t<INetworkMessageProcessingPreFilter*>;
 extern "C" {
-static bool f783(P783_0 this_, R783* result) noexcept {
+static bool f784(P784_0 this_, R784* result) noexcept {
     CallScope scope;
     try {
         *result = static_cast<INetworkMessageProcessingPreFilter*>(this_);
@@ -11248,10 +11268,10 @@ static bool f783(P783_0 this_, R783* result) noexcept {
     }
 }
 }
-using P784_0 = const CServerSideClientBase*;
-using R784 = std::remove_cv_t<const INetworkMessageProcessingPreFilter*>;
+using P785_0 = const CServerSideClientBase*;
+using R785 = std::remove_cv_t<const INetworkMessageProcessingPreFilter*>;
 extern "C" {
-static bool f784(P784_0 this_, R784* result) noexcept {
+static bool f785(P785_0 this_, R785* result) noexcept {
     CallScope scope;
     try {
         *result = static_cast<const INetworkMessageProcessingPreFilter*>(this_);
@@ -11261,9 +11281,9 @@ static bool f784(P784_0 this_, R784* result) noexcept {
     }
 }
 }
-using P785_0 = CServerSideClientBase*;
+using P786_0 = CServerSideClientBase*;
 extern "C" {
-static bool f785(P785_0 this_) noexcept {
+static bool f786(P786_0 this_) noexcept {
     CallScope scope;
     try {
         std::destroy_at(this_);
@@ -11273,21 +11293,8 @@ static bool f785(P785_0 this_) noexcept {
     }
 }
 }
-using P786_0 = CServerSideClientBase*;
-using R786 = std::remove_cv_t<std::add_pointer_t<CCircularBuffer>>;
-extern "C" {
-static bool f786(P786_0 this_, R786* result) noexcept {
-    CallScope scope;
-    try {
-        *result = std::addressof(this_->m_AckTickHistory);
-        return true;
-    } catch (...) {
-        return false;
-    }
-}
-}
-using P787_0 = const CServerSideClientBase*;
-using R787 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CCircularBuffer>>>;
+using P787_0 = CServerSideClientBase*;
+using R787 = std::remove_cv_t<std::add_pointer_t<CCircularBuffer>>;
 extern "C" {
 static bool f787(P787_0 this_, R787* result) noexcept {
     CallScope scope;
@@ -11299,21 +11306,21 @@ static bool f787(P787_0 this_, R787* result) noexcept {
     }
 }
 }
-using P788_0 = CServerSideClientBase*;
-using R788 = std::remove_cv_t<std::add_pointer_t<ns_address>>;
+using P788_0 = const CServerSideClientBase*;
+using R788 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CCircularBuffer>>>;
 extern "C" {
 static bool f788(P788_0 this_, R788* result) noexcept {
     CallScope scope;
     try {
-        *result = std::addressof(this_->m_Addr);
+        *result = std::addressof(this_->m_AckTickHistory);
         return true;
     } catch (...) {
         return false;
     }
 }
 }
-using P789_0 = const CServerSideClientBase*;
-using R789 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<ns_address>>>;
+using P789_0 = CServerSideClientBase*;
+using R789 = std::remove_cv_t<std::add_pointer_t<ns_address>>;
 extern "C" {
 static bool f789(P789_0 this_, R789* result) noexcept {
     CallScope scope;
@@ -11325,21 +11332,21 @@ static bool f789(P789_0 this_, R789* result) noexcept {
     }
 }
 }
-using P790_0 = CServerSideClientBase*;
-using R790 = std::remove_cv_t<std::add_pointer_t<CSteamID>>;
+using P790_0 = const CServerSideClientBase*;
+using R790 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<ns_address>>>;
 extern "C" {
 static bool f790(P790_0 this_, R790* result) noexcept {
     CallScope scope;
     try {
-        *result = std::addressof(this_->m_AuthSessionSteamID);
+        *result = std::addressof(this_->m_Addr);
         return true;
     } catch (...) {
         return false;
     }
 }
 }
-using P791_0 = const CServerSideClientBase*;
-using R791 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CSteamID>>>;
+using P791_0 = CServerSideClientBase*;
+using R791 = std::remove_cv_t<std::add_pointer_t<CSteamID>>;
 extern "C" {
 static bool f791(P791_0 this_, R791* result) noexcept {
     CallScope scope;
@@ -11351,21 +11358,21 @@ static bool f791(P791_0 this_, R791* result) noexcept {
     }
 }
 }
-using P792_0 = CServerSideClientBase*;
-using R792 = std::remove_cv_t<std::add_pointer_t<CBitVec<16384>>>;
+using P792_0 = const CServerSideClientBase*;
+using R792 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CSteamID>>>;
 extern "C" {
 static bool f792(P792_0 this_, R792* result) noexcept {
     CallScope scope;
     try {
-        *result = std::addressof(this_->m_BaselinesSent);
+        *result = std::addressof(this_->m_AuthSessionSteamID);
         return true;
     } catch (...) {
         return false;
     }
 }
 }
-using P793_0 = const CServerSideClientBase*;
-using R793 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CBitVec<16384>>>>;
+using P793_0 = CServerSideClientBase*;
+using R793 = std::remove_cv_t<std::add_pointer_t<CBitVec<16384>>>;
 extern "C" {
 static bool f793(P793_0 this_, R793* result) noexcept {
     CallScope scope;
@@ -11377,21 +11384,21 @@ static bool f793(P793_0 this_, R793* result) noexcept {
     }
 }
 }
-using P794_0 = CServerSideClientBase*;
-using R794 = std::remove_cv_t<std::add_pointer_t<ConVarUserInfoSet_t>>;
+using P794_0 = const CServerSideClientBase*;
+using R794 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CBitVec<16384>>>>;
 extern "C" {
 static bool f794(P794_0 this_, R794* result) noexcept {
     CallScope scope;
     try {
-        *result = std::addressof(this_->m_ConVarUserInfoSet);
+        *result = std::addressof(this_->m_BaselinesSent);
         return true;
     } catch (...) {
         return false;
     }
 }
 }
-using P795_0 = const CServerSideClientBase*;
-using R795 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<ConVarUserInfoSet_t>>>;
+using P795_0 = CServerSideClientBase*;
+using R795 = std::remove_cv_t<std::add_pointer_t<ConVarUserInfoSet_t>>;
 extern "C" {
 static bool f795(P795_0 this_, R795* result) noexcept {
     CallScope scope;
@@ -11403,21 +11410,21 @@ static bool f795(P795_0 this_, R795* result) noexcept {
     }
 }
 }
-using P796_0 = CServerSideClientBase*;
-using R796 = std::remove_cv_t<std::add_pointer_t<CTSQueue<CDelayedCallBase<CServerSideClientBase> *, false>>>;
+using P796_0 = const CServerSideClientBase*;
+using R796 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<ConVarUserInfoSet_t>>>;
 extern "C" {
 static bool f796(P796_0 this_, R796* result) noexcept {
     CallScope scope;
     try {
-        *result = std::addressof(this_->m_DelayedCalls);
+        *result = std::addressof(this_->m_ConVarUserInfoSet);
         return true;
     } catch (...) {
         return false;
     }
 }
 }
-using P797_0 = const CServerSideClientBase*;
-using R797 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CTSQueue<CDelayedCallBase<CServerSideClientBase> *, false>>>>;
+using P797_0 = CServerSideClientBase*;
+using R797 = std::remove_cv_t<std::add_pointer_t<CTSQueue<CDelayedCallBase<CServerSideClientBase> *, false>>>;
 extern "C" {
 static bool f797(P797_0 this_, R797* result) noexcept {
     CallScope scope;
@@ -11429,21 +11436,21 @@ static bool f797(P797_0 this_, R797* result) noexcept {
     }
 }
 }
-using P798_0 = CServerSideClientBase*;
-using R798 = std::remove_cv_t<std::add_pointer_t<CSteamID>>;
+using P798_0 = const CServerSideClientBase*;
+using R798 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CTSQueue<CDelayedCallBase<CServerSideClientBase> *, false>>>>;
 extern "C" {
 static bool f798(P798_0 this_, R798* result) noexcept {
     CallScope scope;
     try {
-        *result = std::addressof(this_->m_FriendsID);
+        *result = std::addressof(this_->m_DelayedCalls);
         return true;
     } catch (...) {
         return false;
     }
 }
 }
-using P799_0 = const CServerSideClientBase*;
-using R799 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CSteamID>>>;
+using P799_0 = CServerSideClientBase*;
+using R799 = std::remove_cv_t<std::add_pointer_t<CSteamID>>;
 extern "C" {
 static bool f799(P799_0 this_, R799* result) noexcept {
     CallScope scope;
@@ -11455,21 +11462,21 @@ static bool f799(P799_0 this_, R799* result) noexcept {
     }
 }
 }
-using P800_0 = CServerSideClientBase*;
-using R800 = std::remove_cv_t<std::add_pointer_t<ns_address>>;
+using P800_0 = const CServerSideClientBase*;
+using R800 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CSteamID>>>;
 extern "C" {
 static bool f800(P800_0 this_, R800* result) noexcept {
     CallScope scope;
     try {
-        *result = std::addressof(this_->m_LastAddr);
+        *result = std::addressof(this_->m_FriendsID);
         return true;
     } catch (...) {
         return false;
     }
 }
 }
-using P801_0 = const CServerSideClientBase*;
-using R801 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<ns_address>>>;
+using P801_0 = CServerSideClientBase*;
+using R801 = std::remove_cv_t<std::add_pointer_t<ns_address>>;
 extern "C" {
 static bool f801(P801_0 this_, R801* result) noexcept {
     CallScope scope;
@@ -11481,21 +11488,21 @@ static bool f801(P801_0 this_, R801* result) noexcept {
     }
 }
 }
-using P802_0 = CServerSideClientBase*;
-using R802 = std::remove_cv_t<std::add_pointer_t<CSteamID>>;
+using P802_0 = const CServerSideClientBase*;
+using R802 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<ns_address>>>;
 extern "C" {
 static bool f802(P802_0 this_, R802* result) noexcept {
     CallScope scope;
     try {
-        *result = std::addressof(this_->m_LastSteamID);
+        *result = std::addressof(this_->m_LastAddr);
         return true;
     } catch (...) {
         return false;
     }
 }
 }
-using P803_0 = const CServerSideClientBase*;
-using R803 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CSteamID>>>;
+using P803_0 = CServerSideClientBase*;
+using R803 = std::remove_cv_t<std::add_pointer_t<CSteamID>>;
 extern "C" {
 static bool f803(P803_0 this_, R803* result) noexcept {
     CallScope scope;
@@ -11507,21 +11514,21 @@ static bool f803(P803_0 this_, R803* result) noexcept {
     }
 }
 }
-using P804_0 = CServerSideClientBase*;
-using R804 = std::remove_cv_t<std::add_pointer_t<CUtlVector<unsigned int>>>;
+using P804_0 = const CServerSideClientBase*;
+using R804 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CSteamID>>>;
 extern "C" {
 static bool f804(P804_0 this_, R804* result) noexcept {
     CallScope scope;
     try {
-        *result = std::addressof(this_->m_LoadedSpawnGroups);
+        *result = std::addressof(this_->m_LastSteamID);
         return true;
     } catch (...) {
         return false;
     }
 }
 }
-using P805_0 = const CServerSideClientBase*;
-using R805 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CUtlVector<unsigned int>>>>;
+using P805_0 = CServerSideClientBase*;
+using R805 = std::remove_cv_t<std::add_pointer_t<CUtlVector<unsigned int>>>;
 extern "C" {
 static bool f805(P805_0 this_, R805* result) noexcept {
     CallScope scope;
@@ -11533,21 +11540,21 @@ static bool f805(P805_0 this_, R805* result) noexcept {
     }
 }
 }
-using P806_0 = CServerSideClientBase*;
-using R806 = std::remove_cv_t<std::add_pointer_t<CUtlString>>;
+using P806_0 = const CServerSideClientBase*;
+using R806 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CUtlVector<unsigned int>>>>;
 extern "C" {
 static bool f806(P806_0 this_, R806* result) noexcept {
     CallScope scope;
     try {
-        *result = std::addressof(this_->m_Name);
+        *result = std::addressof(this_->m_LoadedSpawnGroups);
         return true;
     } catch (...) {
         return false;
     }
 }
 }
-using P807_0 = const CServerSideClientBase*;
-using R807 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CUtlString>>>;
+using P807_0 = CServerSideClientBase*;
+using R807 = std::remove_cv_t<std::add_pointer_t<CUtlString>>;
 extern "C" {
 static bool f807(P807_0 this_, R807* result) noexcept {
     CallScope scope;
@@ -11559,21 +11566,21 @@ static bool f807(P807_0 this_, R807* result) noexcept {
     }
 }
 }
-using P808_0 = CServerSideClientBase*;
-using R808 = std::remove_cv_t<std::add_pointer_t<CServerSideClientBase::NetSpikeTrace_t>>;
+using P808_0 = const CServerSideClientBase*;
+using R808 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CUtlString>>>;
 extern "C" {
 static bool f808(P808_0 this_, R808* result) noexcept {
     CallScope scope;
     try {
-        *result = std::addressof(this_->m_NetSpikeTrace);
+        *result = std::addressof(this_->m_Name);
         return true;
     } catch (...) {
         return false;
     }
 }
 }
-using P809_0 = const CServerSideClientBase*;
-using R809 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CServerSideClientBase::NetSpikeTrace_t>>>;
+using P809_0 = CServerSideClientBase*;
+using R809 = std::remove_cv_t<std::add_pointer_t<CServerSideClientBase::NetSpikeTrace_t>>;
 extern "C" {
 static bool f809(P809_0 this_, R809* result) noexcept {
     CallScope scope;
@@ -11585,21 +11592,21 @@ static bool f809(P809_0 this_, R809* result) noexcept {
     }
 }
 }
-using P810_0 = CServerSideClientBase*;
-using R810 = std::remove_cv_t<std::add_pointer_t<CUtlString>>;
+using P810_0 = const CServerSideClientBase*;
+using R810 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CServerSideClientBase::NetSpikeTrace_t>>>;
 extern "C" {
 static bool f810(P810_0 this_, R810* result) noexcept {
     CallScope scope;
     try {
-        *result = std::addressof(this_->m_NetworkIDString);
+        *result = std::addressof(this_->m_NetSpikeTrace);
         return true;
     } catch (...) {
         return false;
     }
 }
 }
-using P811_0 = const CServerSideClientBase*;
-using R811 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CUtlString>>>;
+using P811_0 = CServerSideClientBase*;
+using R811 = std::remove_cv_t<std::add_pointer_t<CUtlString>>;
 extern "C" {
 static bool f811(P811_0 this_, R811* result) noexcept {
     CallScope scope;
@@ -11611,21 +11618,21 @@ static bool f811(P811_0 this_, R811* result) noexcept {
     }
 }
 }
-using P812_0 = CServerSideClientBase*;
-using R812 = std::remove_cv_t<std::add_pointer_t<unsigned char[216]>>;
+using P812_0 = const CServerSideClientBase*;
+using R812 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CUtlString>>>;
 extern "C" {
 static bool f812(P812_0 this_, R812* result) noexcept {
     CallScope scope;
     try {
-        *result = std::addressof(this_->m_PacketEntitiesMsg);
+        *result = std::addressof(this_->m_NetworkIDString);
         return true;
     } catch (...) {
         return false;
     }
 }
 }
-using P813_0 = const CServerSideClientBase*;
-using R813 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<unsigned char[216]>>>;
+using P813_0 = CServerSideClientBase*;
+using R813 = std::remove_cv_t<std::add_pointer_t<unsigned char[216]>>;
 extern "C" {
 static bool f813(P813_0 this_, R813* result) noexcept {
     CallScope scope;
@@ -11637,21 +11644,21 @@ static bool f813(P813_0 this_, R813* result) noexcept {
     }
 }
 }
-using P814_0 = CServerSideClientBase*;
-using R814 = std::remove_cv_t<std::add_pointer_t<CUtlVector<CDelayedCallBase<CServerSideClientBase> *>>>;
+using P814_0 = const CServerSideClientBase*;
+using R814 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<unsigned char[216]>>>;
 extern "C" {
 static bool f814(P814_0 this_, R814* result) noexcept {
     CallScope scope;
     try {
-        *result = std::addressof(this_->m_PendingSendJobDelayedCalls);
+        *result = std::addressof(this_->m_PacketEntitiesMsg);
         return true;
     } catch (...) {
         return false;
     }
 }
 }
-using P815_0 = const CServerSideClientBase*;
-using R815 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CUtlVector<CDelayedCallBase<CServerSideClientBase> *>>>>;
+using P815_0 = CServerSideClientBase*;
+using R815 = std::remove_cv_t<std::add_pointer_t<CUtlVector<CDelayedCallBase<CServerSideClientBase> *>>>;
 extern "C" {
 static bool f815(P815_0 this_, R815* result) noexcept {
     CallScope scope;
@@ -11663,21 +11670,21 @@ static bool f815(P815_0 this_, R815* result) noexcept {
     }
 }
 }
-using P816_0 = CServerSideClientBase*;
-using R816 = std::remove_cv_t<std::add_pointer_t<CMsgPlayerInfo>>;
+using P816_0 = const CServerSideClientBase*;
+using R816 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CUtlVector<CDelayedCallBase<CServerSideClientBase> *>>>>;
 extern "C" {
 static bool f816(P816_0 this_, R816* result) noexcept {
     CallScope scope;
     try {
-        *result = std::addressof(this_->m_PlayerInfo);
+        *result = std::addressof(this_->m_PendingSendJobDelayedCalls);
         return true;
     } catch (...) {
         return false;
     }
 }
 }
-using P817_0 = const CServerSideClientBase*;
-using R817 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CMsgPlayerInfo>>>;
+using P817_0 = CServerSideClientBase*;
+using R817 = std::remove_cv_t<std::add_pointer_t<CMsgPlayerInfo>>;
 extern "C" {
 static bool f817(P817_0 this_, R817* result) noexcept {
     CallScope scope;
@@ -11689,21 +11696,21 @@ static bool f817(P817_0 this_, R817* result) noexcept {
     }
 }
 }
-using P818_0 = CServerSideClientBase*;
-using R818 = std::remove_cv_t<std::add_pointer_t<CUtlVector<CDelayedCallBase<CServerSideClientBase> *>>>;
+using P818_0 = const CServerSideClientBase*;
+using R818 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CMsgPlayerInfo>>>;
 extern "C" {
 static bool f818(P818_0 this_, R818* result) noexcept {
     CallScope scope;
     try {
-        *result = std::addressof(this_->m_SendJobDelayedCalls);
+        *result = std::addressof(this_->m_PlayerInfo);
         return true;
     } catch (...) {
         return false;
     }
 }
 }
-using P819_0 = const CServerSideClientBase*;
-using R819 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CUtlVector<CDelayedCallBase<CServerSideClientBase> *>>>>;
+using P819_0 = CServerSideClientBase*;
+using R819 = std::remove_cv_t<std::add_pointer_t<CUtlVector<CDelayedCallBase<CServerSideClientBase> *>>>;
 extern "C" {
 static bool f819(P819_0 this_, R819* result) noexcept {
     CallScope scope;
@@ -11715,21 +11722,21 @@ static bool f819(P819_0 this_, R819* result) noexcept {
     }
 }
 }
-using P820_0 = CServerSideClientBase*;
-using R820 = std::remove_cv_t<std::add_pointer_t<CServerSideClientBase *[4]>>;
+using P820_0 = const CServerSideClientBase*;
+using R820 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CUtlVector<CDelayedCallBase<CServerSideClientBase> *>>>>;
 extern "C" {
 static bool f820(P820_0 this_, R820* result) noexcept {
     CallScope scope;
     try {
-        *result = std::addressof(this_->m_SplitScreenUsers);
+        *result = std::addressof(this_->m_SendJobDelayedCalls);
         return true;
     } catch (...) {
         return false;
     }
 }
 }
-using P821_0 = const CServerSideClientBase*;
-using R821 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CServerSideClientBase *[4]>>>;
+using P821_0 = CServerSideClientBase*;
+using R821 = std::remove_cv_t<std::add_pointer_t<CServerSideClientBase *[4]>>;
 extern "C" {
 static bool f821(P821_0 this_, R821* result) noexcept {
     CallScope scope;
@@ -11741,21 +11748,21 @@ static bool f821(P821_0 this_, R821* result) noexcept {
     }
 }
 }
-using P822_0 = CServerSideClientBase*;
-using R822 = std::remove_cv_t<std::add_pointer_t<CSteamID>>;
+using P822_0 = const CServerSideClientBase*;
+using R822 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CServerSideClientBase *[4]>>>;
 extern "C" {
 static bool f822(P822_0 this_, R822* result) noexcept {
     CallScope scope;
     try {
-        *result = std::addressof(this_->m_SteamID);
+        *result = std::addressof(this_->m_SplitScreenUsers);
         return true;
     } catch (...) {
         return false;
     }
 }
 }
-using P823_0 = const CServerSideClientBase*;
-using R823 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CSteamID>>>;
+using P823_0 = CServerSideClientBase*;
+using R823 = std::remove_cv_t<std::add_pointer_t<CSteamID>>;
 extern "C" {
 static bool f823(P823_0 this_, R823* result) noexcept {
     CallScope scope;
@@ -11767,21 +11774,21 @@ static bool f823(P823_0 this_, R823* result) noexcept {
     }
 }
 }
-using P824_0 = CServerSideClientBase*;
-using R824 = std::remove_cv_t<std::add_pointer_t<CUtlDict<empty_t, int, 2>>>;
+using P824_0 = const CServerSideClientBase*;
+using R824 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CSteamID>>>;
 extern "C" {
 static bool f824(P824_0 this_, R824* result) noexcept {
     CallScope scope;
     try {
-        *result = std::addressof(this_->m_UnknownUserInfoConVars);
+        *result = std::addressof(this_->m_SteamID);
         return true;
     } catch (...) {
         return false;
     }
 }
 }
-using P825_0 = const CServerSideClientBase*;
-using R825 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CUtlDict<empty_t, int, 2>>>>;
+using P825_0 = CServerSideClientBase*;
+using R825 = std::remove_cv_t<std::add_pointer_t<CUtlDict<empty_t, int, 2>>>;
 extern "C" {
 static bool f825(P825_0 this_, R825* result) noexcept {
     CallScope scope;
@@ -11793,21 +11800,21 @@ static bool f825(P825_0 this_, R825* result) noexcept {
     }
 }
 }
-using P826_0 = CServerSideClientBase*;
-using R826 = std::remove_cv_t<std::add_pointer_t<CPlayerUserId>>;
+using P826_0 = const CServerSideClientBase*;
+using R826 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CUtlDict<empty_t, int, 2>>>>;
 extern "C" {
 static bool f826(P826_0 this_, R826* result) noexcept {
     CallScope scope;
     try {
-        *result = std::addressof(this_->m_UserID);
+        *result = std::addressof(this_->m_UnknownUserInfoConVars);
         return true;
     } catch (...) {
         return false;
     }
 }
 }
-using P827_0 = const CServerSideClientBase*;
-using R827 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CPlayerUserId>>>;
+using P827_0 = CServerSideClientBase*;
+using R827 = std::remove_cv_t<std::add_pointer_t<CPlayerUserId>>;
 extern "C" {
 static bool f827(P827_0 this_, R827* result) noexcept {
     CallScope scope;
@@ -11820,9 +11827,22 @@ static bool f827(P827_0 this_, R827* result) noexcept {
 }
 }
 using P828_0 = const CServerSideClientBase*;
-using R828 = std::remove_cv_t<bool>;
+using R828 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CPlayerUserId>>>;
 extern "C" {
 static bool f828(P828_0 this_, R828* result) noexcept {
+    CallScope scope;
+    try {
+        *result = std::addressof(this_->m_UserID);
+        return true;
+    } catch (...) {
+        return false;
+    }
+}
+}
+using P829_0 = const CServerSideClientBase*;
+using R829 = std::remove_cv_t<bool>;
+extern "C" {
+static bool f829(P829_0 this_, R829* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_bClanMember;
@@ -11832,10 +11852,10 @@ static bool f828(P828_0 this_, R828* result) noexcept {
     }
 }
 }
-using P829_0 = CServerSideClientBase*;
-using P829_1 = bool;
+using P830_0 = CServerSideClientBase*;
+using P830_1 = bool;
 extern "C" {
-static bool f829(P829_0 this_, P829_1 value) noexcept {
+static bool f830(P830_0 this_, P830_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_bClanMember = value;
@@ -11845,10 +11865,10 @@ static bool f829(P829_0 this_, P829_1 value) noexcept {
     }
 }
 }
-using P830_0 = const CServerSideClientBase*;
-using R830 = std::remove_cv_t<bool>;
+using P831_0 = const CServerSideClientBase*;
+using R831 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f830(P830_0 this_, R830* result) noexcept {
+static bool f831(P831_0 this_, R831* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_bClanOfficer;
@@ -11858,10 +11878,10 @@ static bool f830(P830_0 this_, R830* result) noexcept {
     }
 }
 }
-using P831_0 = CServerSideClientBase*;
-using P831_1 = bool;
+using P832_0 = CServerSideClientBase*;
+using P832_1 = bool;
 extern "C" {
-static bool f831(P831_0 this_, P831_1 value) noexcept {
+static bool f832(P832_0 this_, P832_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_bClanOfficer = value;
@@ -11871,10 +11891,10 @@ static bool f831(P831_0 this_, P831_1 value) noexcept {
     }
 }
 }
-using P832_0 = const CServerSideClientBase*;
-using R832 = std::remove_cv_t<bool>;
+using P833_0 = const CServerSideClientBase*;
+using R833 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f832(P832_0 this_, R832* result) noexcept {
+static bool f833(P833_0 this_, R833* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_bConVarsChanged;
@@ -11884,10 +11904,10 @@ static bool f832(P832_0 this_, R832* result) noexcept {
     }
 }
 }
-using P833_0 = CServerSideClientBase*;
-using P833_1 = bool;
+using P834_0 = CServerSideClientBase*;
+using P834_1 = bool;
 extern "C" {
-static bool f833(P833_0 this_, P833_1 value) noexcept {
+static bool f834(P834_0 this_, P834_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_bConVarsChanged = value;
@@ -11897,10 +11917,10 @@ static bool f833(P833_0 this_, P833_1 value) noexcept {
     }
 }
 }
-using P834_0 = const CServerSideClientBase*;
-using R834 = std::remove_cv_t<bool>;
+using P835_0 = const CServerSideClientBase*;
+using R835 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f834(P834_0 this_, R834* result) noexcept {
+static bool f835(P835_0 this_, R835* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_bConnectedSignonStatePending;
@@ -11910,10 +11930,10 @@ static bool f834(P834_0 this_, R834* result) noexcept {
     }
 }
 }
-using P835_0 = CServerSideClientBase*;
-using P835_1 = bool;
+using P836_0 = CServerSideClientBase*;
+using P836_1 = bool;
 extern "C" {
-static bool f835(P835_0 this_, P835_1 value) noexcept {
+static bool f836(P836_0 this_, P836_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_bConnectedSignonStatePending = value;
@@ -11923,10 +11943,10 @@ static bool f835(P835_0 this_, P835_1 value) noexcept {
     }
 }
 }
-using P836_0 = const CServerSideClientBase*;
-using R836 = std::remove_cv_t<bool>;
+using P837_0 = const CServerSideClientBase*;
+using R837 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f836(P836_0 this_, R836* result) noexcept {
+static bool f837(P837_0 this_, R837* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_bFakePlayer;
@@ -11936,10 +11956,10 @@ static bool f836(P836_0 this_, R836* result) noexcept {
     }
 }
 }
-using P837_0 = CServerSideClientBase*;
-using P837_1 = bool;
+using P838_0 = CServerSideClientBase*;
+using P838_1 = bool;
 extern "C" {
-static bool f837(P837_0 this_, P837_1 value) noexcept {
+static bool f838(P838_0 this_, P838_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_bFakePlayer = value;
@@ -11949,10 +11969,10 @@ static bool f837(P837_0 this_, P837_1 value) noexcept {
     }
 }
 }
-using P838_0 = const CServerSideClientBase*;
-using R838 = std::remove_cv_t<bool>;
+using P839_0 = const CServerSideClientBase*;
+using R839 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f838(P838_0 this_, R838* result) noexcept {
+static bool f839(P839_0 this_, R839* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_bFullyAuthenticated;
@@ -11962,10 +11982,10 @@ static bool f838(P838_0 this_, R838* result) noexcept {
     }
 }
 }
-using P839_0 = CServerSideClientBase*;
-using P839_1 = bool;
+using P840_0 = CServerSideClientBase*;
+using P840_1 = bool;
 extern "C" {
-static bool f839(P839_0 this_, P839_1 value) noexcept {
+static bool f840(P840_0 this_, P840_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_bFullyAuthenticated = value;
@@ -11975,10 +11995,10 @@ static bool f839(P839_0 this_, P839_1 value) noexcept {
     }
 }
 }
-using P840_0 = const CServerSideClientBase*;
-using R840 = std::remove_cv_t<bool>;
+using P841_0 = const CServerSideClientBase*;
+using R841 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f840(P840_0 this_, R840* result) noexcept {
+static bool f841(P841_0 this_, R841* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_bInitialConVarsApplied;
@@ -11988,10 +12008,10 @@ static bool f840(P840_0 this_, R840* result) noexcept {
     }
 }
 }
-using P841_0 = CServerSideClientBase*;
-using P841_1 = bool;
+using P842_0 = CServerSideClientBase*;
+using P842_1 = bool;
 extern "C" {
-static bool f841(P841_0 this_, P841_1 value) noexcept {
+static bool f842(P842_0 this_, P842_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_bInitialConVarsApplied = value;
@@ -12001,10 +12021,10 @@ static bool f841(P841_0 this_, P841_1 value) noexcept {
     }
 }
 }
-using P842_0 = const CServerSideClientBase*;
-using R842 = std::remove_cv_t<bool>;
+using P843_0 = const CServerSideClientBase*;
+using R843 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f842(P842_0 this_, R842* result) noexcept {
+static bool f843(P843_0 this_, R843* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_bInitialSpawnGroupsSent;
@@ -12014,10 +12034,10 @@ static bool f842(P842_0 this_, R842* result) noexcept {
     }
 }
 }
-using P843_0 = CServerSideClientBase*;
-using P843_1 = bool;
+using P844_0 = CServerSideClientBase*;
+using P844_1 = bool;
 extern "C" {
-static bool f843(P843_0 this_, P843_1 value) noexcept {
+static bool f844(P844_0 this_, P844_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_bInitialSpawnGroupsSent = value;
@@ -12027,10 +12047,10 @@ static bool f843(P843_0 this_, P843_1 value) noexcept {
     }
 }
 }
-using P844_0 = const CServerSideClientBase*;
-using R844 = std::remove_cv_t<bool>;
+using P845_0 = const CServerSideClientBase*;
+using R845 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f844(P844_0 this_, R844* result) noexcept {
+static bool f845(P845_0 this_, R845* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_bIsHLTV;
@@ -12040,10 +12060,10 @@ static bool f844(P844_0 this_, R844* result) noexcept {
     }
 }
 }
-using P845_0 = CServerSideClientBase*;
-using P845_1 = bool;
+using P846_0 = CServerSideClientBase*;
+using P846_1 = bool;
 extern "C" {
-static bool f845(P845_0 this_, P845_1 value) noexcept {
+static bool f846(P846_0 this_, P846_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_bIsHLTV = value;
@@ -12053,10 +12073,10 @@ static bool f845(P845_0 this_, P845_1 value) noexcept {
     }
 }
 }
-using P846_0 = const CServerSideClientBase*;
-using R846 = std::remove_cv_t<bool>;
+using P847_0 = const CServerSideClientBase*;
+using R847 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f846(P846_0 this_, R846* result) noexcept {
+static bool f847(P847_0 this_, R847* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_bLogFullUpdate;
@@ -12066,10 +12086,10 @@ static bool f846(P846_0 this_, R846* result) noexcept {
     }
 }
 }
-using P847_0 = CServerSideClientBase*;
-using P847_1 = bool;
+using P848_0 = CServerSideClientBase*;
+using P848_1 = bool;
 extern "C" {
-static bool f847(P847_0 this_, P847_1 value) noexcept {
+static bool f848(P848_0 this_, P848_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_bLogFullUpdate = value;
@@ -12079,10 +12099,10 @@ static bool f847(P847_0 this_, P847_1 value) noexcept {
     }
 }
 }
-using P848_0 = const CServerSideClientBase*;
-using R848 = std::remove_cv_t<bool>;
+using P849_0 = const CServerSideClientBase*;
+using R849 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f848(P848_0 this_, R848* result) noexcept {
+static bool f849(P849_0 this_, R849* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_bLoopback;
@@ -12092,10 +12112,10 @@ static bool f848(P848_0 this_, R848* result) noexcept {
     }
 }
 }
-using P849_0 = CServerSideClientBase*;
-using P849_1 = bool;
+using P850_0 = CServerSideClientBase*;
+using P850_1 = bool;
 extern "C" {
-static bool f849(P849_0 this_, P849_1 value) noexcept {
+static bool f850(P850_0 this_, P850_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_bLoopback = value;
@@ -12105,10 +12125,10 @@ static bool f849(P849_0 this_, P849_1 value) noexcept {
     }
 }
 }
-using P850_0 = const CServerSideClientBase*;
-using R850 = std::remove_cv_t<bool>;
+using P851_0 = const CServerSideClientBase*;
+using R851 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f850(P850_0 this_, R850* result) noexcept {
+static bool f851(P851_0 this_, R851* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_bLowViolence;
@@ -12118,10 +12138,10 @@ static bool f850(P850_0 this_, R850* result) noexcept {
     }
 }
 }
-using P851_0 = CServerSideClientBase*;
-using P851_1 = bool;
+using P852_0 = CServerSideClientBase*;
+using P852_1 = bool;
 extern "C" {
-static bool f851(P851_0 this_, P851_1 value) noexcept {
+static bool f852(P852_0 this_, P852_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_bLowViolence = value;
@@ -12131,10 +12151,10 @@ static bool f851(P851_0 this_, P851_1 value) noexcept {
     }
 }
 }
-using P852_0 = const CServerSideClientBase*;
-using R852 = std::remove_cv_t<bool>;
+using P853_0 = const CServerSideClientBase*;
+using R853 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f852(P852_0 this_, R852* result) noexcept {
+static bool f853(P853_0 this_, R853* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_bReceivedPacket;
@@ -12144,10 +12164,10 @@ static bool f852(P852_0 this_, R852* result) noexcept {
     }
 }
 }
-using P853_0 = CServerSideClientBase*;
-using P853_1 = bool;
+using P854_0 = CServerSideClientBase*;
+using P854_1 = bool;
 extern "C" {
-static bool f853(P853_0 this_, P853_1 value) noexcept {
+static bool f854(P854_0 this_, P854_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_bReceivedPacket = value;
@@ -12157,10 +12177,10 @@ static bool f853(P853_0 this_, P853_1 value) noexcept {
     }
 }
 }
-using P854_0 = const CServerSideClientBase*;
-using R854 = std::remove_cv_t<bool>;
+using P855_0 = const CServerSideClientBase*;
+using R855 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f854(P854_0 this_, R854* result) noexcept {
+static bool f855(P855_0 this_, R855* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_bSendJobIdle;
@@ -12170,10 +12190,10 @@ static bool f854(P854_0 this_, R854* result) noexcept {
     }
 }
 }
-using P855_0 = CServerSideClientBase*;
-using P855_1 = bool;
+using P856_0 = CServerSideClientBase*;
+using P856_1 = bool;
 extern "C" {
-static bool f855(P855_0 this_, P855_1 value) noexcept {
+static bool f856(P856_0 this_, P856_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_bSendJobIdle = value;
@@ -12183,10 +12203,10 @@ static bool f855(P855_0 this_, P855_1 value) noexcept {
     }
 }
 }
-using P856_0 = const CServerSideClientBase*;
-using R856 = std::remove_cv_t<bool>;
+using P857_0 = const CServerSideClientBase*;
+using R857 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f856(P856_0 this_, R856* result) noexcept {
+static bool f857(P857_0 this_, R857* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_bSplitAllowFastDisconnect;
@@ -12196,10 +12216,10 @@ static bool f856(P856_0 this_, R856* result) noexcept {
     }
 }
 }
-using P857_0 = CServerSideClientBase*;
-using P857_1 = bool;
+using P858_0 = CServerSideClientBase*;
+using P858_1 = bool;
 extern "C" {
-static bool f857(P857_0 this_, P857_1 value) noexcept {
+static bool f858(P858_0 this_, P858_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_bSplitAllowFastDisconnect = value;
@@ -12209,10 +12229,10 @@ static bool f857(P857_0 this_, P857_1 value) noexcept {
     }
 }
 }
-using P858_0 = const CServerSideClientBase*;
-using R858 = std::remove_cv_t<bool>;
+using P859_0 = const CServerSideClientBase*;
+using R859 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f858(P858_0 this_, R858* result) noexcept {
+static bool f859(P859_0 this_, R859* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_bSplitScreenUser;
@@ -12222,10 +12242,10 @@ static bool f858(P858_0 this_, R858* result) noexcept {
     }
 }
 }
-using P859_0 = CServerSideClientBase*;
-using P859_1 = bool;
+using P860_0 = CServerSideClientBase*;
+using P860_1 = bool;
 extern "C" {
-static bool f859(P859_0 this_, P859_1 value) noexcept {
+static bool f860(P860_0 this_, P860_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_bSplitScreenUser = value;
@@ -12235,10 +12255,10 @@ static bool f859(P859_0 this_, P859_1 value) noexcept {
     }
 }
 }
-using P860_0 = const CServerSideClientBase*;
-using R860 = std::remove_cv_t<bool>;
+using P861_0 = const CServerSideClientBase*;
+using R861 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f860(P860_0 this_, R860* result) noexcept {
+static bool f861(P861_0 this_, R861* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_bTvStreamSinkRemoved;
@@ -12248,10 +12268,10 @@ static bool f860(P860_0 this_, R860* result) noexcept {
     }
 }
 }
-using P861_0 = CServerSideClientBase*;
-using P861_1 = bool;
+using P862_0 = CServerSideClientBase*;
+using P862_1 = bool;
 extern "C" {
-static bool f861(P861_0 this_, P861_1 value) noexcept {
+static bool f862(P862_0 this_, P862_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_bTvStreamSinkRemoved = value;
@@ -12261,10 +12281,10 @@ static bool f861(P861_0 this_, P861_1 value) noexcept {
     }
 }
 }
-using P862_0 = const CServerSideClientBase*;
-using R862 = std::remove_cv_t<float>;
+using P863_0 = const CServerSideClientBase*;
+using R863 = std::remove_cv_t<float>;
 extern "C" {
-static bool f862(P862_0 this_, R862* result) noexcept {
+static bool f863(P863_0 this_, R863* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_flAuthTicketCanceledTime;
@@ -12274,10 +12294,10 @@ static bool f862(P862_0 this_, R862* result) noexcept {
     }
 }
 }
-using P863_0 = CServerSideClientBase*;
-using P863_1 = float;
+using P864_0 = CServerSideClientBase*;
+using P864_1 = float;
 extern "C" {
-static bool f863(P863_0 this_, P863_1 value) noexcept {
+static bool f864(P864_0 this_, P864_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_flAuthTicketCanceledTime = value;
@@ -12287,10 +12307,10 @@ static bool f863(P863_0 this_, P863_1 value) noexcept {
     }
 }
 }
-using P864_0 = const CServerSideClientBase*;
-using R864 = std::remove_cv_t<double>;
+using P865_0 = const CServerSideClientBase*;
+using R865 = std::remove_cv_t<double>;
 extern "C" {
-static bool f864(P864_0 this_, R864* result) noexcept {
+static bool f865(P865_0 this_, R865* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_flLastFailedCommandTime;
@@ -12300,10 +12320,10 @@ static bool f864(P864_0 this_, R864* result) noexcept {
     }
 }
 }
-using P865_0 = CServerSideClientBase*;
-using P865_1 = double;
+using P866_0 = CServerSideClientBase*;
+using P866_1 = double;
 extern "C" {
-static bool f865(P865_0 this_, P865_1 value) noexcept {
+static bool f866(P866_0 this_, P866_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_flLastFailedCommandTime = value;
@@ -12313,10 +12333,10 @@ static bool f865(P865_0 this_, P865_1 value) noexcept {
     }
 }
 }
-using P866_0 = const CServerSideClientBase*;
-using R866 = std::remove_cv_t<float>;
+using P867_0 = const CServerSideClientBase*;
+using R867 = std::remove_cv_t<float>;
 extern "C" {
-static bool f866(P866_0 this_, R866* result) noexcept {
+static bool f867(P867_0 this_, R867* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_flLastUserInfoIgnoredTime;
@@ -12326,10 +12346,10 @@ static bool f866(P866_0 this_, R866* result) noexcept {
     }
 }
 }
-using P867_0 = CServerSideClientBase*;
-using P867_1 = float;
+using P868_0 = CServerSideClientBase*;
+using P868_1 = float;
 extern "C" {
-static bool f867(P867_0 this_, P867_1 value) noexcept {
+static bool f868(P868_0 this_, P868_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_flLastUserInfoIgnoredTime = value;
@@ -12339,10 +12359,10 @@ static bool f867(P867_0 this_, P867_1 value) noexcept {
     }
 }
 }
-using P868_0 = const CServerSideClientBase*;
-using R868 = std::remove_cv_t<float>;
+using P869_0 = const CServerSideClientBase*;
+using R869 = std::remove_cv_t<float>;
 extern "C" {
-static bool f868(P868_0 this_, R868* result) noexcept {
+static bool f869(P869_0 this_, R869* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_flNextMessageTime;
@@ -12352,10 +12372,10 @@ static bool f868(P868_0 this_, R868* result) noexcept {
     }
 }
 }
-using P869_0 = CServerSideClientBase*;
-using P869_1 = float;
+using P870_0 = CServerSideClientBase*;
+using P870_1 = float;
 extern "C" {
-static bool f869(P869_0 this_, P869_1 value) noexcept {
+static bool f870(P870_0 this_, P870_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_flNextMessageTime = value;
@@ -12365,10 +12385,10 @@ static bool f869(P869_0 this_, P869_1 value) noexcept {
     }
 }
 }
-using P870_0 = const CServerSideClientBase*;
-using R870 = std::remove_cv_t<float>;
+using P871_0 = const CServerSideClientBase*;
+using R871 = std::remove_cv_t<float>;
 extern "C" {
-static bool f870(P870_0 this_, R870* result) noexcept {
+static bool f871(P871_0 this_, R871* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_flSnapshotInterval;
@@ -12378,10 +12398,10 @@ static bool f870(P870_0 this_, R870* result) noexcept {
     }
 }
 }
-using P871_0 = CServerSideClientBase*;
-using P871_1 = float;
+using P872_0 = CServerSideClientBase*;
+using P872_1 = float;
 extern "C" {
-static bool f871(P871_0 this_, P871_1 value) noexcept {
+static bool f872(P872_0 this_, P872_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_flSnapshotInterval = value;
@@ -12391,10 +12411,10 @@ static bool f871(P871_0 this_, P871_1 value) noexcept {
     }
 }
 }
-using P872_0 = const CServerSideClientBase*;
-using R872 = std::remove_cv_t<int>;
+using P873_0 = const CServerSideClientBase*;
+using R873 = std::remove_cv_t<int>;
 extern "C" {
-static bool f872(P872_0 this_, R872* result) noexcept {
+static bool f873(P873_0 this_, R873* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_nBaselineUpdateTick;
@@ -12404,10 +12424,10 @@ static bool f872(P872_0 this_, R872* result) noexcept {
     }
 }
 }
-using P873_0 = CServerSideClientBase*;
-using P873_1 = int;
+using P874_0 = CServerSideClientBase*;
+using P874_1 = int;
 extern "C" {
-static bool f873(P873_0 this_, P873_1 value) noexcept {
+static bool f874(P874_0 this_, P874_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_nBaselineUpdateTick = value;
@@ -12417,10 +12437,10 @@ static bool f873(P873_0 this_, P873_1 value) noexcept {
     }
 }
 }
-using P874_0 = const CServerSideClientBase*;
-using R874 = std::remove_cv_t<int>;
+using P875_0 = const CServerSideClientBase*;
+using R875 = std::remove_cv_t<int>;
 extern "C" {
-static bool f874(P874_0 this_, R874* result) noexcept {
+static bool f875(P875_0 this_, R875* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_nBaselineUsed;
@@ -12430,10 +12450,10 @@ static bool f874(P874_0 this_, R874* result) noexcept {
     }
 }
 }
-using P875_0 = CServerSideClientBase*;
-using P875_1 = int;
+using P876_0 = CServerSideClientBase*;
+using P876_1 = int;
 extern "C" {
-static bool f875(P875_0 this_, P875_1 value) noexcept {
+static bool f876(P876_0 this_, P876_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_nBaselineUsed = value;
@@ -12443,10 +12463,10 @@ static bool f875(P875_0 this_, P875_1 value) noexcept {
     }
 }
 }
-using P876_0 = const CServerSideClientBase*;
-using R876 = std::remove_cv_t<unsigned int>;
+using P877_0 = const CServerSideClientBase*;
+using R877 = std::remove_cv_t<unsigned int>;
 extern "C" {
-static bool f876(P876_0 this_, R876* result) noexcept {
+static bool f877(P877_0 this_, R877* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_nChallengeNumber;
@@ -12456,10 +12476,10 @@ static bool f876(P876_0 this_, R876* result) noexcept {
     }
 }
 }
-using P877_0 = CServerSideClientBase*;
-using P877_1 = unsigned int;
+using P878_0 = CServerSideClientBase*;
+using P878_1 = unsigned int;
 extern "C" {
-static bool f877(P877_0 this_, P877_1 value) noexcept {
+static bool f878(P878_0 this_, P878_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_nChallengeNumber = value;
@@ -12469,21 +12489,8 @@ static bool f877(P877_0 this_, P877_1 value) noexcept {
     }
 }
 }
-using P878_0 = CServerSideClientBase*;
-using R878 = std::remove_cv_t<std::add_pointer_t<CPlayerSlot>>;
-extern "C" {
-static bool f878(P878_0 this_, R878* result) noexcept {
-    CallScope scope;
-    try {
-        *result = std::addressof(this_->m_nClientSlot);
-        return true;
-    } catch (...) {
-        return false;
-    }
-}
-}
-using P879_0 = const CServerSideClientBase*;
-using R879 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CPlayerSlot>>>;
+using P879_0 = CServerSideClientBase*;
+using R879 = std::remove_cv_t<std::add_pointer_t<CPlayerSlot>>;
 extern "C" {
 static bool f879(P879_0 this_, R879* result) noexcept {
     CallScope scope;
@@ -12496,9 +12503,22 @@ static bool f879(P879_0 this_, R879* result) noexcept {
 }
 }
 using P880_0 = const CServerSideClientBase*;
-using R880 = std::remove_cv_t<unsigned char>;
+using R880 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CPlayerSlot>>>;
 extern "C" {
 static bool f880(P880_0 this_, R880* result) noexcept {
+    CallScope scope;
+    try {
+        *result = std::addressof(this_->m_nClientSlot);
+        return true;
+    } catch (...) {
+        return false;
+    }
+}
+}
+using P881_0 = const CServerSideClientBase*;
+using R881 = std::remove_cv_t<unsigned char>;
+extern "C" {
+static bool f881(P881_0 this_, R881* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_nConnectionTypeFlags;
@@ -12508,10 +12528,10 @@ static bool f880(P880_0 this_, R880* result) noexcept {
     }
 }
 }
-using P881_0 = CServerSideClientBase*;
-using P881_1 = unsigned char;
+using P882_0 = CServerSideClientBase*;
+using P882_1 = unsigned char;
 extern "C" {
-static bool f881(P881_0 this_, P881_1 value) noexcept {
+static bool f882(P882_0 this_, P882_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_nConnectionTypeFlags = value;
@@ -12521,10 +12541,10 @@ static bool f881(P881_0 this_, P881_1 value) noexcept {
     }
 }
 }
-using P882_0 = const CServerSideClientBase*;
-using R882 = std::remove_cv_t<int>;
+using P883_0 = const CServerSideClientBase*;
+using R883 = std::remove_cv_t<int>;
 extern "C" {
-static bool f882(P882_0 this_, R882* result) noexcept {
+static bool f883(P883_0 this_, R883* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_nDeltaTick;
@@ -12534,10 +12554,10 @@ static bool f882(P882_0 this_, R882* result) noexcept {
     }
 }
 }
-using P883_0 = CServerSideClientBase*;
-using P883_1 = int;
+using P884_0 = CServerSideClientBase*;
+using P884_1 = int;
 extern "C" {
-static bool f883(P883_0 this_, P883_1 value) noexcept {
+static bool f884(P884_0 this_, P884_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_nDeltaTick = value;
@@ -12547,10 +12567,10 @@ static bool f883(P883_0 this_, P883_1 value) noexcept {
     }
 }
 }
-using P884_0 = const CServerSideClientBase*;
-using R884 = std::remove_cv_t<int>;
+using P885_0 = const CServerSideClientBase*;
+using R885 = std::remove_cv_t<int>;
 extern "C" {
-static bool f884(P884_0 this_, R884* result) noexcept {
+static bool f885(P885_0 this_, R885* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_nDisconnectSequence;
@@ -12560,10 +12580,10 @@ static bool f884(P884_0 this_, R884* result) noexcept {
     }
 }
 }
-using P885_0 = CServerSideClientBase*;
-using P885_1 = int;
+using P886_0 = CServerSideClientBase*;
+using P886_1 = int;
 extern "C" {
-static bool f885(P885_0 this_, P885_1 value) noexcept {
+static bool f886(P886_0 this_, P886_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_nDisconnectSequence = value;
@@ -12573,21 +12593,8 @@ static bool f885(P885_0 this_, P885_1 value) noexcept {
     }
 }
 }
-using P886_0 = CServerSideClientBase*;
-using R886 = std::remove_cv_t<std::add_pointer_t<CEntityIndex>>;
-extern "C" {
-static bool f886(P886_0 this_, R886* result) noexcept {
-    CallScope scope;
-    try {
-        *result = std::addressof(this_->m_nEntityIndex);
-        return true;
-    } catch (...) {
-        return false;
-    }
-}
-}
-using P887_0 = const CServerSideClientBase*;
-using R887 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CEntityIndex>>>;
+using P887_0 = CServerSideClientBase*;
+using R887 = std::remove_cv_t<std::add_pointer_t<CEntityIndex>>;
 extern "C" {
 static bool f887(P887_0 this_, R887* result) noexcept {
     CallScope scope;
@@ -12600,9 +12607,22 @@ static bool f887(P887_0 this_, R887* result) noexcept {
 }
 }
 using P888_0 = const CServerSideClientBase*;
-using R888 = std::remove_cv_t<int>;
+using R888 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CEntityIndex>>>;
 extern "C" {
 static bool f888(P888_0 this_, R888* result) noexcept {
+    CallScope scope;
+    try {
+        *result = std::addressof(this_->m_nEntityIndex);
+        return true;
+    } catch (...) {
+        return false;
+    }
+}
+}
+using P889_0 = const CServerSideClientBase*;
+using R889 = std::remove_cv_t<int>;
+extern "C" {
+static bool f889(P889_0 this_, R889* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_nFailedCommands;
@@ -12612,10 +12632,10 @@ static bool f888(P888_0 this_, R888* result) noexcept {
     }
 }
 }
-using P889_0 = CServerSideClientBase*;
-using P889_1 = int;
+using P890_0 = CServerSideClientBase*;
+using P890_1 = int;
 extern "C" {
-static bool f889(P889_0 this_, P889_1 value) noexcept {
+static bool f890(P890_0 this_, P890_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_nFailedCommands = value;
@@ -12625,10 +12645,10 @@ static bool f889(P889_0 this_, P889_1 value) noexcept {
     }
 }
 }
-using P890_0 = const CServerSideClientBase*;
-using R890 = std::remove_cv_t<int>;
+using P891_0 = const CServerSideClientBase*;
+using R891 = std::remove_cv_t<int>;
 extern "C" {
-static bool f890(P890_0 this_, R890* result) noexcept {
+static bool f891(P891_0 this_, R891* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_nForceWaitForTick;
@@ -12638,10 +12658,10 @@ static bool f890(P890_0 this_, R890* result) noexcept {
     }
 }
 }
-using P891_0 = CServerSideClientBase*;
-using P891_1 = int;
+using P892_0 = CServerSideClientBase*;
+using P892_1 = int;
 extern "C" {
-static bool f891(P891_0 this_, P891_1 value) noexcept {
+static bool f892(P892_0 this_, P892_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_nForceWaitForTick = value;
@@ -12651,10 +12671,10 @@ static bool f891(P891_0 this_, P891_1 value) noexcept {
     }
 }
 }
-using P892_0 = const CServerSideClientBase*;
-using R892 = std::remove_cv_t<int>;
+using P893_0 = const CServerSideClientBase*;
+using R893 = std::remove_cv_t<int>;
 extern "C" {
-static bool f892(P892_0 this_, R892* result) noexcept {
+static bool f893(P893_0 this_, R893* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_nFullUpdateCount;
@@ -12664,10 +12684,10 @@ static bool f892(P892_0 this_, R892* result) noexcept {
     }
 }
 }
-using P893_0 = CServerSideClientBase*;
-using P893_1 = int;
+using P894_0 = CServerSideClientBase*;
+using P894_1 = int;
 extern "C" {
-static bool f893(P893_0 this_, P893_1 value) noexcept {
+static bool f894(P894_0 this_, P894_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_nFullUpdateCount = value;
@@ -12677,10 +12697,10 @@ static bool f893(P893_0 this_, P893_1 value) noexcept {
     }
 }
 }
-using P894_0 = const CServerSideClientBase*;
-using R894 = std::remove_cv_t<int>;
+using P895_0 = const CServerSideClientBase*;
+using R895 = std::remove_cv_t<int>;
 extern "C" {
-static bool f894(P894_0 this_, R894* result) noexcept {
+static bool f895(P895_0 this_, R895* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_nLastReliableDeltaTick;
@@ -12690,10 +12710,10 @@ static bool f894(P894_0 this_, R894* result) noexcept {
     }
 }
 }
-using P895_0 = CServerSideClientBase*;
-using P895_1 = int;
+using P896_0 = CServerSideClientBase*;
+using P896_1 = int;
 extern "C" {
-static bool f895(P895_0 this_, P895_1 value) noexcept {
+static bool f896(P896_0 this_, P896_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_nLastReliableDeltaTick = value;
@@ -12703,10 +12723,10 @@ static bool f895(P895_0 this_, P895_1 value) noexcept {
     }
 }
 }
-using P896_0 = const CServerSideClientBase*;
-using R896 = std::remove_cv_t<int>;
+using P897_0 = const CServerSideClientBase*;
+using R897 = std::remove_cv_t<int>;
 extern "C" {
-static bool f896(P896_0 this_, R896* result) noexcept {
+static bool f897(P897_0 this_, R897* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_nLoadingProgress;
@@ -12716,10 +12736,10 @@ static bool f896(P896_0 this_, R896* result) noexcept {
     }
 }
 }
-using P897_0 = CServerSideClientBase*;
-using P897_1 = int;
+using P898_0 = CServerSideClientBase*;
+using P898_1 = int;
 extern "C" {
-static bool f897(P897_0 this_, P897_1 value) noexcept {
+static bool f898(P898_0 this_, P898_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_nLoadingProgress = value;
@@ -12729,10 +12749,10 @@ static bool f897(P897_0 this_, P897_1 value) noexcept {
     }
 }
 }
-using P898_0 = const CServerSideClientBase*;
-using R898 = std::remove_cv_t<unsigned long long>;
+using P899_0 = const CServerSideClientBase*;
+using R899 = std::remove_cv_t<unsigned long long>;
 extern "C" {
-static bool f898(P898_0 this_, R898* result) noexcept {
+static bool f899(P899_0 this_, R899* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_nMaxBytesPerWindow;
@@ -12742,10 +12762,10 @@ static bool f898(P898_0 this_, R898* result) noexcept {
     }
 }
 }
-using P899_0 = CServerSideClientBase*;
-using P899_1 = unsigned long long;
+using P900_0 = CServerSideClientBase*;
+using P900_1 = unsigned long long;
 extern "C" {
-static bool f899(P899_0 this_, P899_1 value) noexcept {
+static bool f900(P900_0 this_, P900_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_nMaxBytesPerWindow = value;
@@ -12755,10 +12775,10 @@ static bool f899(P899_0 this_, P899_1 value) noexcept {
     }
 }
 }
-using P900_0 = const CServerSideClientBase*;
-using R900 = std::remove_cv_t<int>;
+using P901_0 = const CServerSideClientBase*;
+using R901 = std::remove_cv_t<int>;
 extern "C" {
-static bool f900(P900_0 this_, R900* result) noexcept {
+static bool f901(P901_0 this_, R901* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_nMaxCommandsPerWindow;
@@ -12768,10 +12788,10 @@ static bool f900(P900_0 this_, R900* result) noexcept {
     }
 }
 }
-using P901_0 = CServerSideClientBase*;
-using P901_1 = int;
+using P902_0 = CServerSideClientBase*;
+using P902_1 = int;
 extern "C" {
-static bool f901(P901_0 this_, P901_1 value) noexcept {
+static bool f902(P902_0 this_, P902_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_nMaxCommandsPerWindow = value;
@@ -12781,10 +12801,10 @@ static bool f901(P901_0 this_, P901_1 value) noexcept {
     }
 }
 }
-using P902_0 = const CServerSideClientBase*;
-using R902 = std::remove_cv_t<int>;
+using P903_0 = const CServerSideClientBase*;
+using R903 = std::remove_cv_t<int>;
 extern "C" {
-static bool f902(P902_0 this_, R902* result) noexcept {
+static bool f903(P903_0 this_, R903* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_nMaxTicksPerWindow;
@@ -12794,10 +12814,10 @@ static bool f902(P902_0 this_, R902* result) noexcept {
     }
 }
 }
-using P903_0 = CServerSideClientBase*;
-using P903_1 = int;
+using P904_0 = CServerSideClientBase*;
+using P904_1 = int;
 extern "C" {
-static bool f903(P903_0 this_, P903_1 value) noexcept {
+static bool f904(P904_0 this_, P904_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_nMaxTicksPerWindow = value;
@@ -12807,10 +12827,10 @@ static bool f903(P903_0 this_, P903_1 value) noexcept {
     }
 }
 }
-using P904_0 = const CServerSideClientBase*;
-using R904 = std::remove_cv_t<unsigned char>;
+using P905_0 = const CServerSideClientBase*;
+using R905 = std::remove_cv_t<unsigned char>;
 extern "C" {
-static bool f904(P904_0 this_, R904* result) noexcept {
+static bool f905(P905_0 this_, R905* result) noexcept {
     CallScope scope;
     try {
         *result = static_cast<unsigned char>(this_->m_nSendJobState);
@@ -12820,10 +12840,10 @@ static bool f904(P904_0 this_, R904* result) noexcept {
     }
 }
 }
-using P905_0 = CServerSideClientBase*;
-using P905_1 = unsigned char;
+using P906_0 = CServerSideClientBase*;
+using P906_1 = unsigned char;
 extern "C" {
-static bool f905(P905_0 this_, P905_1 value) noexcept {
+static bool f906(P906_0 this_, P906_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_nSendJobState = static_cast<ClientSendJobState_t>(value);
@@ -12833,10 +12853,10 @@ static bool f905(P905_0 this_, P905_1 value) noexcept {
     }
 }
 }
-using P906_0 = const CServerSideClientBase*;
-using R906 = std::remove_cv_t<unsigned int>;
+using P907_0 = const CServerSideClientBase*;
+using R907 = std::remove_cv_t<unsigned int>;
 extern "C" {
-static bool f906(P906_0 this_, R906* result) noexcept {
+static bool f907(P907_0 this_, R907* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_nSendTableCRC;
@@ -12846,10 +12866,10 @@ static bool f906(P906_0 this_, R906* result) noexcept {
     }
 }
 }
-using P907_0 = CServerSideClientBase*;
-using P907_1 = unsigned int;
+using P908_0 = CServerSideClientBase*;
+using P908_1 = unsigned int;
 extern "C" {
-static bool f907(P907_0 this_, P907_1 value) noexcept {
+static bool f908(P908_0 this_, P908_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_nSendTableCRC = value;
@@ -12859,10 +12879,10 @@ static bool f907(P907_0 this_, P907_1 value) noexcept {
     }
 }
 }
-using P908_0 = const CServerSideClientBase*;
-using R908 = std::remove_cv_t<int>;
+using P909_0 = const CServerSideClientBase*;
+using R909 = std::remove_cv_t<int>;
 extern "C" {
-static bool f908(P908_0 this_, R908* result) noexcept {
+static bool f909(P909_0 this_, R909* result) noexcept {
     CallScope scope;
     try {
         *result = static_cast<int>(this_->m_nSignonState);
@@ -12872,10 +12892,10 @@ static bool f908(P908_0 this_, R908* result) noexcept {
     }
 }
 }
-using P909_0 = CServerSideClientBase*;
-using P909_1 = int;
+using P910_0 = CServerSideClientBase*;
+using P910_1 = int;
 extern "C" {
-static bool f909(P909_0 this_, P909_1 value) noexcept {
+static bool f910(P910_0 this_, P910_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_nSignonState = static_cast<SignonState_t>(value);
@@ -12885,10 +12905,10 @@ static bool f909(P909_0 this_, P909_1 value) noexcept {
     }
 }
 }
-using P910_0 = const CServerSideClientBase*;
-using R910 = std::remove_cv_t<int>;
+using P911_0 = const CServerSideClientBase*;
+using R911 = std::remove_cv_t<int>;
 extern "C" {
-static bool f910(P910_0 this_, R910* result) noexcept {
+static bool f911(P911_0 this_, R911* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_nSignonTick;
@@ -12898,10 +12918,10 @@ static bool f910(P910_0 this_, R910* result) noexcept {
     }
 }
 }
-using P911_0 = CServerSideClientBase*;
-using P911_1 = int;
+using P912_0 = CServerSideClientBase*;
+using P912_1 = int;
 extern "C" {
-static bool f911(P911_0 this_, P911_1 value) noexcept {
+static bool f912(P912_0 this_, P912_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_nSignonTick = value;
@@ -12911,10 +12931,10 @@ static bool f911(P911_0 this_, P911_1 value) noexcept {
     }
 }
 }
-using P912_0 = const CServerSideClientBase*;
-using R912 = std::remove_cv_t<int>;
+using P913_0 = const CServerSideClientBase*;
+using R913 = std::remove_cv_t<int>;
 extern "C" {
-static bool f912(P912_0 this_, R912* result) noexcept {
+static bool f913(P913_0 this_, R913* result) noexcept {
     CallScope scope;
     try {
         *result = static_cast<int>(this_->m_nSlotReservation);
@@ -12924,10 +12944,10 @@ static bool f912(P912_0 this_, R912* result) noexcept {
     }
 }
 }
-using P913_0 = CServerSideClientBase*;
-using P913_1 = int;
+using P914_0 = CServerSideClientBase*;
+using P914_1 = int;
 extern "C" {
-static bool f913(P913_0 this_, P913_1 value) noexcept {
+static bool f914(P914_0 this_, P914_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_nSlotReservation = static_cast<ClientSlotReservation_t>(value);
@@ -12937,21 +12957,8 @@ static bool f913(P913_0 this_, P913_1 value) noexcept {
     }
 }
 }
-using P914_0 = CServerSideClientBase*;
-using R914 = std::remove_cv_t<std::add_pointer_t<CSplitScreenSlot>>;
-extern "C" {
-static bool f914(P914_0 this_, R914* result) noexcept {
-    CallScope scope;
-    try {
-        *result = std::addressof(this_->m_nSplitScreenPlayerSlot);
-        return true;
-    } catch (...) {
-        return false;
-    }
-}
-}
-using P915_0 = const CServerSideClientBase*;
-using R915 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CSplitScreenSlot>>>;
+using P915_0 = CServerSideClientBase*;
+using R915 = std::remove_cv_t<std::add_pointer_t<CSplitScreenSlot>>;
 extern "C" {
 static bool f915(P915_0 this_, R915* result) noexcept {
     CallScope scope;
@@ -12964,9 +12971,22 @@ static bool f915(P915_0 this_, R915* result) noexcept {
 }
 }
 using P916_0 = const CServerSideClientBase*;
-using R916 = std::remove_cv_t<int>;
+using R916 = std::remove_cv_t<std::add_pointer_t<std::add_const_t<CSplitScreenSlot>>>;
 extern "C" {
 static bool f916(P916_0 this_, R916* result) noexcept {
+    CallScope scope;
+    try {
+        *result = std::addressof(this_->m_nSplitScreenPlayerSlot);
+        return true;
+    } catch (...) {
+        return false;
+    }
+}
+}
+using P917_0 = const CServerSideClientBase*;
+using R917 = std::remove_cv_t<int>;
+extern "C" {
+static bool f917(P917_0 this_, R917* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_nStringTableAckTick;
@@ -12976,10 +12996,10 @@ static bool f916(P916_0 this_, R916* result) noexcept {
     }
 }
 }
-using P917_0 = CServerSideClientBase*;
-using P917_1 = int;
+using P918_0 = CServerSideClientBase*;
+using P918_1 = int;
 extern "C" {
-static bool f917(P917_0 this_, P917_1 value) noexcept {
+static bool f918(P918_0 this_, P918_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_nStringTableAckTick = value;
@@ -12989,10 +13009,10 @@ static bool f917(P917_0 this_, P917_1 value) noexcept {
     }
 }
 }
-using P918_0 = const CServerSideClientBase*;
-using R918 = std::remove_cv_t<unsigned long long>;
+using P919_0 = const CServerSideClientBase*;
+using R919 = std::remove_cv_t<unsigned long long>;
 extern "C" {
-static bool f918(P918_0 this_, R918* result) noexcept {
+static bool f919(P919_0 this_, R919* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_nWindowBytes;
@@ -13002,10 +13022,10 @@ static bool f918(P918_0 this_, R918* result) noexcept {
     }
 }
 }
-using P919_0 = CServerSideClientBase*;
-using P919_1 = unsigned long long;
+using P920_0 = CServerSideClientBase*;
+using P920_1 = unsigned long long;
 extern "C" {
-static bool f919(P919_0 this_, P919_1 value) noexcept {
+static bool f920(P920_0 this_, P920_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_nWindowBytes = value;
@@ -13015,10 +13035,10 @@ static bool f919(P919_0 this_, P919_1 value) noexcept {
     }
 }
 }
-using P920_0 = const CServerSideClientBase*;
-using R920 = std::remove_cv_t<int>;
+using P921_0 = const CServerSideClientBase*;
+using R921 = std::remove_cv_t<int>;
 extern "C" {
-static bool f920(P920_0 this_, R920* result) noexcept {
+static bool f921(P921_0 this_, R921* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_nWindowCommands;
@@ -13028,10 +13048,10 @@ static bool f920(P920_0 this_, R920* result) noexcept {
     }
 }
 }
-using P921_0 = CServerSideClientBase*;
-using P921_1 = int;
+using P922_0 = CServerSideClientBase*;
+using P922_1 = int;
 extern "C" {
-static bool f921(P921_0 this_, P921_1 value) noexcept {
+static bool f922(P922_0 this_, P922_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_nWindowCommands = value;
@@ -13041,10 +13061,10 @@ static bool f921(P921_0 this_, P921_1 value) noexcept {
     }
 }
 }
-using P922_0 = const CServerSideClientBase*;
-using R922 = std::remove_cv_t<int>;
+using P923_0 = const CServerSideClientBase*;
+using R923 = std::remove_cv_t<int>;
 extern "C" {
-static bool f922(P922_0 this_, R922* result) noexcept {
+static bool f923(P923_0 this_, R923* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_nWindowStartTick;
@@ -13054,10 +13074,10 @@ static bool f922(P922_0 this_, R922* result) noexcept {
     }
 }
 }
-using P923_0 = CServerSideClientBase*;
-using P923_1 = int;
+using P924_0 = CServerSideClientBase*;
+using P924_1 = int;
 extern "C" {
-static bool f923(P923_0 this_, P923_1 value) noexcept {
+static bool f924(P924_0 this_, P924_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_nWindowStartTick = value;
@@ -13067,10 +13087,10 @@ static bool f923(P923_0 this_, P923_1 value) noexcept {
     }
 }
 }
-using P924_0 = const CServerSideClientBase*;
-using R924 = std::remove_cv_t<CServerSideClientBase *>;
+using P925_0 = const CServerSideClientBase*;
+using R925 = std::remove_cv_t<CServerSideClientBase *>;
 extern "C" {
-static bool f924(P924_0 this_, R924* result) noexcept {
+static bool f925(P925_0 this_, R925* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_pAttachedTo;
@@ -13080,10 +13100,10 @@ static bool f924(P924_0 this_, R924* result) noexcept {
     }
 }
 }
-using P925_0 = CServerSideClientBase*;
-using P925_1 = CServerSideClientBase *;
+using P926_0 = CServerSideClientBase*;
+using P926_1 = CServerSideClientBase *;
 extern "C" {
-static bool f925(P925_0 this_, P925_1 value) noexcept {
+static bool f926(P926_0 this_, P926_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_pAttachedTo = value;
@@ -13093,10 +13113,10 @@ static bool f925(P925_0 this_, P925_1 value) noexcept {
     }
 }
 }
-using P926_0 = const CServerSideClientBase*;
-using R926 = std::remove_cv_t<CFrameSnapshot *>;
+using P927_0 = const CServerSideClientBase*;
+using R927 = std::remove_cv_t<CFrameSnapshot *>;
 extern "C" {
-static bool f926(P926_0 this_, R926* result) noexcept {
+static bool f927(P927_0 this_, R927* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_pBaseline;
@@ -13106,10 +13126,10 @@ static bool f926(P926_0 this_, R926* result) noexcept {
     }
 }
 }
-using P927_0 = CServerSideClientBase*;
-using P927_1 = CFrameSnapshot *;
+using P928_0 = CServerSideClientBase*;
+using P928_1 = CFrameSnapshot *;
 extern "C" {
-static bool f927(P927_0 this_, P927_1 value) noexcept {
+static bool f928(P928_0 this_, P928_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_pBaseline = value;
@@ -13119,10 +13139,10 @@ static bool f927(P927_0 this_, P927_1 value) noexcept {
     }
 }
 }
-using P928_0 = const CServerSideClientBase*;
-using R928 = std::remove_cv_t<CFrameSnapshot *>;
+using P929_0 = const CServerSideClientBase*;
+using R929 = std::remove_cv_t<CFrameSnapshot *>;
 extern "C" {
-static bool f928(P928_0 this_, R928* result) noexcept {
+static bool f929(P929_0 this_, R929* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_pLastSnapshot;
@@ -13132,10 +13152,10 @@ static bool f928(P928_0 this_, R928* result) noexcept {
     }
 }
 }
-using P929_0 = CServerSideClientBase*;
-using P929_1 = CFrameSnapshot *;
+using P930_0 = CServerSideClientBase*;
+using P930_1 = CFrameSnapshot *;
 extern "C" {
-static bool f929(P929_0 this_, P929_1 value) noexcept {
+static bool f930(P930_0 this_, P930_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_pLastSnapshot = value;
@@ -13145,10 +13165,10 @@ static bool f929(P929_0 this_, P929_1 value) noexcept {
     }
 }
 }
-using P930_0 = const CServerSideClientBase*;
-using R930 = std::remove_cv_t<INetChannel *>;
+using P931_0 = const CServerSideClientBase*;
+using R931 = std::remove_cv_t<INetChannel *>;
 extern "C" {
-static bool f930(P930_0 this_, R930* result) noexcept {
+static bool f931(P931_0 this_, R931* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_pNetChannel;
@@ -13158,10 +13178,10 @@ static bool f930(P930_0 this_, R930* result) noexcept {
     }
 }
 }
-using P931_0 = CServerSideClientBase*;
-using P931_1 = INetChannel *;
+using P932_0 = CServerSideClientBase*;
+using P932_1 = INetChannel *;
 extern "C" {
-static bool f931(P931_0 this_, P931_1 value) noexcept {
+static bool f932(P932_0 this_, P932_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_pNetChannel = value;
@@ -13171,10 +13191,10 @@ static bool f931(P931_0 this_, P931_1 value) noexcept {
     }
 }
 }
-using P932_0 = const CServerSideClientBase*;
-using R932 = std::remove_cv_t<CNetworkGameServerBase *>;
+using P933_0 = const CServerSideClientBase*;
+using R933 = std::remove_cv_t<CNetworkGameServerBase *>;
 extern "C" {
-static bool f932(P932_0 this_, R932* result) noexcept {
+static bool f933(P933_0 this_, R933* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_pServer;
@@ -13184,10 +13204,10 @@ static bool f932(P932_0 this_, R932* result) noexcept {
     }
 }
 }
-using P933_0 = CServerSideClientBase*;
-using P933_1 = CNetworkGameServerBase *;
+using P934_0 = CServerSideClientBase*;
+using P934_1 = CNetworkGameServerBase *;
 extern "C" {
-static bool f933(P933_0 this_, P933_1 value) noexcept {
+static bool f934(P934_0 this_, P934_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_pServer = value;
@@ -13197,10 +13217,10 @@ static bool f933(P933_0 this_, P933_1 value) noexcept {
     }
 }
 }
-using P934_0 = const CServerSideClientBase*;
-using R934 = std::remove_cv_t<ITvStreamSink *>;
+using P935_0 = const CServerSideClientBase*;
+using R935 = std::remove_cv_t<ITvStreamSink *>;
 extern "C" {
-static bool f934(P934_0 this_, R934* result) noexcept {
+static bool f935(P935_0 this_, R935* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_pTvStreamSink;
@@ -13210,10 +13230,10 @@ static bool f934(P934_0 this_, R934* result) noexcept {
     }
 }
 }
-using P935_0 = CServerSideClientBase*;
-using P935_1 = ITvStreamSink *;
+using P936_0 = CServerSideClientBase*;
+using P936_1 = ITvStreamSink *;
 extern "C" {
-static bool f935(P935_0 this_, P935_1 value) noexcept {
+static bool f936(P936_0 this_, P936_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_pTvStreamSink = value;
@@ -13223,10 +13243,10 @@ static bool f935(P935_0 this_, P935_1 value) noexcept {
     }
 }
 }
-using P936_0 = const CServerSideClientBase*;
-using R936 = std::remove_cv_t<KeyValues *>;
+using P937_0 = const CServerSideClientBase*;
+using R937 = std::remove_cv_t<KeyValues *>;
 extern "C" {
-static bool f936(P936_0 this_, R936* result) noexcept {
+static bool f937(P937_0 this_, R937* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_pUserInfo;
@@ -13236,10 +13256,10 @@ static bool f936(P936_0 this_, R936* result) noexcept {
     }
 }
 }
-using P937_0 = CServerSideClientBase*;
-using P937_1 = KeyValues *;
+using P938_0 = CServerSideClientBase*;
+using P938_1 = KeyValues *;
 extern "C" {
-static bool f937(P937_0 this_, P937_1 value) noexcept {
+static bool f938(P938_0 this_, P938_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_pUserInfo = value;
@@ -13249,10 +13269,10 @@ static bool f937(P937_0 this_, P937_1 value) noexcept {
     }
 }
 }
-using P938_0 = const CServerSideClientBase*;
-using R938 = std::remove_cv_t<int>;
+using P939_0 = const CServerSideClientBase*;
+using R939 = std::remove_cv_t<int>;
 extern "C" {
-static bool f938(P938_0 this_, R938* result) noexcept {
+static bool f939(P939_0 this_, R939* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_unk1103;
@@ -13262,10 +13282,10 @@ static bool f938(P938_0 this_, R938* result) noexcept {
     }
 }
 }
-using P939_0 = CServerSideClientBase*;
-using P939_1 = int;
+using P940_0 = CServerSideClientBase*;
+using P940_1 = int;
 extern "C" {
-static bool f939(P939_0 this_, P939_1 value) noexcept {
+static bool f940(P940_0 this_, P940_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_unk1103 = value;
@@ -13275,10 +13295,10 @@ static bool f939(P939_0 this_, P939_1 value) noexcept {
     }
 }
 }
-using P940_0 = const CServerSideClientBase*;
-using R940 = std::remove_cv_t<bool>;
+using P941_0 = const CServerSideClientBase*;
+using R941 = std::remove_cv_t<bool>;
 extern "C" {
-static bool f940(P940_0 this_, R940* result) noexcept {
+static bool f941(P941_0 this_, R941* result) noexcept {
     CallScope scope;
     try {
         *result = this_->m_unk301;
@@ -13288,10 +13308,10 @@ static bool f940(P940_0 this_, R940* result) noexcept {
     }
 }
 }
-using P941_0 = CServerSideClientBase*;
-using P941_1 = bool;
+using P942_0 = CServerSideClientBase*;
+using P942_1 = bool;
 extern "C" {
-static bool f941(P941_0 this_, P941_1 value) noexcept {
+static bool f942(P942_0 this_, P942_1 value) noexcept {
     CallScope scope;
     try {
         this_->m_unk301 = value;
@@ -13301,10 +13321,10 @@ static bool f941(P941_0 this_, P941_1 value) noexcept {
     }
 }
 }
-using P942_0 = CServerSideClientBase*;
-using P942_1 = std::add_pointer_t<CUtlVector<void *>>;
+using P943_0 = CServerSideClientBase*;
+using P943_1 = std::add_pointer_t<CUtlVector<void *>>;
 extern "C" {
-static bool f942(P942_0 this_, P942_1 arg0) noexcept {
+static bool f943(P943_0 this_, P943_1 arg0) noexcept {
     CallScope scope;
     try {
         auto method = static_cast<void (CServerSideClientBase::*)(CUtlVector<void *> &)>(&CServerSideClientBase::unk001);
@@ -13315,28 +13335,14 @@ static bool f942(P942_0 this_, P942_1 arg0) noexcept {
     }
 }
 }
-using P943_0 = CServerSideClientBase*;
-using P943_1 = std::add_pointer_t<CServerSideClientBase::BuildServerInfoMessageAsync_t>;
-extern "C" {
-static bool f943(P943_0 this_, P943_1 arg0) noexcept {
-    CallScope scope;
-    try {
-        auto method = static_cast<void (CServerSideClientBase::*)(CServerSideClientBase::BuildServerInfoMessageAsync_t &)>(&CServerSideClientBase::unk001);
-        (this_->*method)(*arg0);
-        return true;
-    } catch (...) {
-        return false;
-    }
-}
-}
 using P944_0 = CServerSideClientBase*;
-using P944_1 = void *;
+using P944_1 = std::add_pointer_t<CServerSideClientBase::BuildServerInfoMessageAsync_t>;
 extern "C" {
 static bool f944(P944_0 this_, P944_1 arg0) noexcept {
     CallScope scope;
     try {
-        auto method = static_cast<void (CServerSideClientBase::*)(void *)>(&CServerSideClientBase::unk201);
-        (this_->*method)(arg0);
+        auto method = static_cast<void (CServerSideClientBase::*)(CServerSideClientBase::BuildServerInfoMessageAsync_t &)>(&CServerSideClientBase::unk001);
+        (this_->*method)(*arg0);
         return true;
     } catch (...) {
         return false;
@@ -18887,7 +18893,7 @@ extern "C" {
 static bool f1328(P1328_0 this_, R1328* result) noexcept {
     CallScope scope;
     try {
-        auto method = static_cast<bool (INetworkGameServer::*)()>(&INetworkGameServer::HasReplayDirector);
+        auto method = static_cast<bool (INetworkGameServer::*)()>(&INetworkGameServer::HasPendingServerGameFrameJob);
         *result = (this_->*method)();
         return true;
     } catch (...) {
@@ -34034,6 +34040,6 @@ static const Functions functions = {
 };
 
 const void* GetInterface(const char* name) noexcept {
-    return name && std::strcmp(name, "S2RSdk.f1a2b441e0b866d69745cd85f401e509f1f89d464be3b108cfd3da528cc78e59") == 0 ? &functions : nullptr;
+    return name && std::strcmp(name, "S2RSdk.9cc88a5cc687f82947af7ee09a2e6f5095860bbec44c75518a2b5e3435b705b2") == 0 ? &functions : nullptr;
 }
 }
