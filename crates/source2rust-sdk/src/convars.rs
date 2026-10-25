@@ -40,11 +40,15 @@
 //! # Lifetime and client queries
 //!
 //! ConVars are shared by name. Creating an existing name reuses the ConVar only if
-//! its native type matches; it does not reset its value, flags, bounds or description.
+//! its native type matches; it does not reset its current/default value, flags, bounds or description.
 //! A type mismatch or a conflicting console command is an error.
 //!
-//! Plugin unload removes its subscriptions and pending queries, **not** the shared
-//! ConVar. Framework-created ConVars remain until the native module shuts down.
+//! Plugin unload removes its subscriptions, pending queries and deferred writes, **not** the shared
+//! ConVar. The engine retains ConVar values and definitions until the server process exits,
+//! including across a full Source2Rust unload/reload.
+//! Reloading with a different default therefore preserves the server's existing setting.
+//! Use a setter to change the current value explicitly; use stable names across reloads.
+//! New defaults and bounds passed to `create_*` take effect after a server restart.
 //! Copying or dropping a [`ConVar`] handle does not change that lifetime.
 //! Setters respect engine bounds and change callbacks. Writes inside a change callback may be deferred to the next frame.
 //!
@@ -174,7 +178,7 @@ bitflags::bitflags! {
 
 /// A non-owning handle to a shared native ConVar. Dropping it does not remove the variable.
 ///
-/// Creation requires an active plugin, but the variable outlives that plugin's unload.
+/// Creation requires an active plugin that is not unloading; the variable outlives its unload.
 /// See the [module's lifetime rules](crate::convars#lifetime-and-client-queries) for name reuse.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct ConVar {

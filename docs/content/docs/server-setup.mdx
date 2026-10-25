@@ -215,24 +215,25 @@ s2r plugins unload 2
 s2r plugins reload "My Plugin"
 ```
 
-`list` shows ID, name, version and state. Select plugins by ID, name or relative
-filename; quote names with spaces. IDs remain stable until Source2Rust restarts.
+`list` shows ID, name, version, author and state, with descriptions below each row
+when provided. Select plugins by ID, name or relative filename; quote names with
+spaces. IDs remain stable until Source2Rust restarts.
 Use `#2` to force an ID when a name is ambiguous.
+Listing only scans filenames; it never loads libraries. New files show their
+relative filename and `-` for the version. Use their ID or filename for the first load.
 
 Load dependencies first. Before unloading or reloading a provider, unload its
 dependents, including shared-interface consumers. The error lists them.
 
 Finish copying the new DLL/SO before `reload`. Source2Rust loads a separate copy,
 so the plugin directory must be writable. Reload resets plugin state. An invalid
-library leaves the old instance running; a failed new `on_load` leaves the plugin
-unloaded, without rollback.
+library leaves the old instance running. If the new `on_load` fails, Source2Rust
+cleans it up and attempts to load a fresh instance of the previous binary. If that
+also fails, the plugin stays unloaded. Rollback does not undo changes to files,
+game state or ConVars. Automatic reload retries only after the file changes again.
 
 Changes run at a safe frame boundary; results appear in the server console.
 With RCON, use `list` to confirm the result.
-
-Plugin authors must stop and join their own threads and finish blocking work in `on_unload`.
-Owned callbacks, hooks and timers are cleaned up automatically. Initialize current
-map/player state in `on_load`; past events are not replayed.
 
 ## Updates
 

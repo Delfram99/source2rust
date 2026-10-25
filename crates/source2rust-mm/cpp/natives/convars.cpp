@@ -67,9 +67,8 @@ bool Write(uint64_t handle, T value)
         return false;
 
     if (ref->IsFlagSet(FCVAR_PERFORMING_CALLBACKS))
-        g_ConVars.QueueSet(handle, value);
-    else
-        ConVarWriteRef(*ref).Set(value);
+        return g_ConVars.QueueSet(handle, value);
+    ConVarWriteRef(*ref).Set(value);
     return true;
 }
 }  // namespace
@@ -152,9 +151,8 @@ bool SetConVarVector(uint64_t handle, const float* value)
         return false;
     const Vector vector(value[0], value[1], value[2]);
     if (ref->IsFlagSet(FCVAR_PERFORMING_CALLBACKS))
-        g_ConVars.QueueSet(handle, vector);
-    else
-        ref->SetAs<Vector>(vector);
+        return g_ConVars.QueueSet(handle, vector);
+    ref->SetAs<Vector>(vector);
     return true;
 }
 

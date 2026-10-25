@@ -121,7 +121,7 @@ uint64_t ConVarManager::Find(const char* name)
 uint64_t ConVarManager::Create(const char* name, const char* description, EConVarType type, const CVValue_t& value,
                                 uint64_t flags, const CVValue_t* min, const CVValue_t* max)
 {
-    if (!m_Initialized || !s2r_plugin_get_active() || !name || !*name)
+    if (!m_Initialized || !s2r_plugin_can_register(s2r_plugin_get_active()) || !name || !*name)
         return 0;
 
     if (const auto existing = Find(name))
@@ -168,24 +168,26 @@ bool ConVarManager::Set(uint64_t handle, const char* value)
         return false;
 
     if (ref->IsFlagSet(FCVAR_PERFORMING_CALLBACKS))
-    {
-        QueueSet(handle, std::string(value));
-        return true;
-    }
+        return QueueSet(handle, std::string(value));
     return ref->SetString(value);
 }
 
-void ConVarManager::QueueSet(uint64_t handle, Value value)
+bool ConVarManager::QueueSet(uint64_t handle, Value value)
 {
-    m_PendingValues.emplace_back(handle, std::move(value));
+    const auto owner = s2r_plugin_get_active();
+    if (!m_Initialized || !s2r_plugin_can_register(owner))
+        return false;
+    m_PendingValues.push_back({owner, handle, std::move(value)});
+    return true;
 }
 
 void ConVarManager::Update()
 {
     auto pending = std::move(m_PendingValues);
     m_PendingValues.clear();
-    for (auto& [handle, value] : pending)
+    for (auto& [owner, handle, value] : pending)
     {
+        ActivePluginScope scope(owner);
         auto* ref = Get(handle);
         if (!ref)
             continue;
@@ -330,6 +332,7 @@ void ConVarManager::ClearPlugin(uintptr_t owner)
     };
     std::erase_if(m_Changes, remove);
     std::erase_if(m_Queries, remove);
+    std::erase_if(m_PendingValues, [owner](const auto& entry) { return !owner || entry.owner == owner; });
 }
 
 void ConVarManager::ClearClient(int32_t slot)

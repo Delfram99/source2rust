@@ -19,6 +19,8 @@ struct LoadedPlugin {
     slot: usize,
     name: String,
     version: String,
+    author: String,
+    description: String,
     path: PathBuf,
     api: S2RPluginApi,
     lifecycle: Option<S2RPluginLifecycleApi>,
@@ -133,7 +135,29 @@ struct Slot {
     path: PathBuf,
     name: String,
     version: String,
+    author: String,
+    description: String,
     failed: bool,
+}
+
+impl Slot {
+    fn discovered(path: PathBuf, directory: &Path) -> Self {
+        let name = path
+            .strip_prefix(directory)
+            .unwrap_or(&path)
+            .to_string_lossy()
+            .chars()
+            .map(|c| if c.is_control() { '\u{fffd}' } else { c })
+            .collect();
+        Self {
+            path,
+            name,
+            version: "-".into(),
+            author: "-".into(),
+            description: String::new(),
+            failed: false,
+        }
+    }
 }
 
 impl PluginManager {
@@ -154,17 +178,23 @@ impl PluginManager {
         let mut names = HashSet::new();
 
         for path in paths {
-            match manager.open_one(manager.slots.len() + 1, &path) {
+            manager.slots.push(Slot::discovered(path.clone(), &manager.directory));
+            let slot = manager.slots.len();
+            match manager.open_one(slot, &path) {
                 Ok(Some(plugin)) => {
+                    manager.remember(&plugin);
                     if names.insert(plugin.name.clone()) {
-                        manager.remember(&plugin);
                         candidates.push(Some(plugin));
                     } else {
+                        manager.slots[slot - 1].failed = true;
                         log::error!("Cannot load plugin '{}': duplicate name '{}'", path.display(), plugin.name);
                     }
                 }
-                Ok(None) => {}
-                Err(error) => log::error!("Cannot load plugin '{}': {error}", path.display()),
+                Ok(None) => manager.slots[slot - 1].failed = true,
+                Err(error) => {
+                    manager.slots[slot - 1].failed = true;
+                    log::error!("Cannot load plugin '{}': {error}", path.display());
+                }
             }
         }
 
@@ -209,9 +239,19 @@ impl PluginManager {
     }
 
     fn open_one(&mut self, slot: usize, path: &Path) -> Result<Option<LoadedPlugin>, String> {
+        let (shadow, stamp) = copy_library(path).map_err(|error| format!("cannot copy library: {error}"))?;
+        self.open_shadow(slot, path, shadow, stamp)
+    }
+
+    fn open_shadow(
+        &mut self,
+        slot: usize,
+        path: &Path,
+        shadow: tempfile::TempPath,
+        stamp: FileStamp,
+    ) -> Result<Option<LoadedPlugin>, String> {
         let id = self.next_owner;
         self.next_owner = id.checked_add(1).ok_or("plugin owner IDs exhausted")?;
-        let (shadow, stamp) = copy_library(path).map_err(|error| format!("cannot copy library: {error}"))?;
         let library = unsafe { open_library(&shadow) }.map_err(|error| error.to_string())?;
         let entry = match unsafe { library.get::<S2RGetPluginApi>(b"s2r_get_plugin_api\0") } {
             Ok(entry) => entry,
@@ -279,6 +319,8 @@ impl PluginManager {
                 .take(64)
                 .collect()
         };
+        let author = unsafe { metadata_text(api.info.author, 128, "-") };
+        let description = unsafe { metadata_text(api.info.description, 512, "") };
         let mut dependencies = Vec::new();
         if let Ok(get_dependency) = unsafe { library.get::<S2RGetPluginDependency>(b"s2r_get_plugin_dependency\0") } {
             for index in 0.. {
@@ -301,6 +343,8 @@ impl PluginManager {
             slot,
             name,
             version,
+            author,
+            description,
             path: path.to_owned(),
             api,
             lifecycle,
@@ -316,13 +360,11 @@ impl PluginManager {
             path: plugin.path.clone(),
             name: plugin.name.clone(),
             version: plugin.version.clone(),
+            author: plugin.author.clone(),
+            description: plugin.description.clone(),
             failed: false,
         };
-        if plugin.slot > self.slots.len() {
-            self.slots.push(slot);
-        } else {
-            self.slots[plugin.slot - 1] = slot;
-        }
+        self.slots[plugin.slot - 1] = slot;
     }
 
     fn refresh(&mut self) -> Result<(), String> {
@@ -330,11 +372,7 @@ impl PluginManager {
             if self.slots.iter().any(|slot| slot.path == path) {
                 continue;
             }
-            match self.open_one(self.slots.len() + 1, &path) {
-                Ok(Some(plugin)) => self.remember(&plugin),
-                Ok(None) => {}
-                Err(error) => log::error!("Cannot inspect plugin '{}': {error}", path.display()),
-            }
+            self.slots.push(Slot::discovered(path, &self.directory));
         }
         Ok(())
     }
@@ -351,12 +389,14 @@ impl PluginManager {
 
         let name_width = self.slots.iter().map(|slot| slot.name.width()).max().unwrap_or(6).max(6);
         let version_width = self.slots.iter().map(|slot| slot.version.width()).max().unwrap_or(7).max(7);
+        let author_width = self.slots.iter().map(|slot| slot.author.width()).max().unwrap_or(6).max(6);
         let id_width = self.slots.len().to_string().len().max(2);
         let divider = format!(
-            "{GRAY}\u{a0}\u{a0}{}-+-{}-+-{}-+---------{RESET}\n",
+            "{GRAY}\u{a0}\u{a0}{}-+-{}-+-{}-+-{}-+---------{RESET}\n",
             "-".repeat(id_width),
             "-".repeat(name_width),
             "-".repeat(version_width),
+            "-".repeat(author_width),
         );
         let mut output = format!(
             "{ORANGE}Plugins{GRAY} | {GREEN}{} loaded{GRAY} / {WHITE}{} known{RESET}\n",
@@ -366,8 +406,8 @@ impl PluginManager {
         use std::fmt::Write;
         writeln!(
             output,
-            "{CYAN}\u{a0}\u{a0}{:\u{a0}>id_width$}{GRAY} | {CYAN}{:\u{a0}<name_width$}{GRAY} | {CYAN}{:\u{a0}<version_width$}{GRAY} | {CYAN}State{RESET}",
-            "ID", "Plugin", "Version",
+            "{CYAN}\u{a0}\u{a0}{:\u{a0}>id_width$}{GRAY} | {CYAN}{:\u{a0}<name_width$}{GRAY} | {CYAN}{:\u{a0}<version_width$}{GRAY} | {CYAN}{:\u{a0}<author_width$}{GRAY} | {CYAN}State{RESET}",
+            "ID", "Plugin", "Version", "Author",
         )
         .unwrap();
         output.push_str(&divider);
@@ -381,14 +421,25 @@ impl PluginManager {
             };
             writeln!(
                 output,
-                "{CYAN}\u{a0}\u{a0}{:\u{a0}>id_width$}{GRAY} | {WHITE}{}{name_padding}{GRAY} | {}{version_padding} | {color}{state}{RESET}",
+                "{CYAN}\u{a0}\u{a0}{:\u{a0}>id_width$}{GRAY} | {WHITE}{}{name_padding}{GRAY} | {}{version_padding} | {}{author_padding} | {color}{state}{RESET}",
                 index + 1,
                 slot.name,
                 slot.version,
+                slot.author,
                 name_padding = "\u{a0}".repeat(name_width - slot.name.width()),
                 version_padding = "\u{a0}".repeat(version_width - slot.version.width()),
+                author_padding = "\u{a0}".repeat(author_width - slot.author.width()),
             )
             .unwrap();
+            if !slot.description.is_empty() {
+                writeln!(
+                    output,
+                    "{GRAY}{}{description}{RESET}",
+                    "\u{a0}".repeat(id_width + 5),
+                    description = slot.description
+                )
+                .unwrap();
+            }
         }
         output.push_str(&divider);
         Ok(output)
@@ -456,7 +507,11 @@ impl PluginManager {
             self.refresh()?;
         }
         let slot = self.select(selector)?;
-        self.execute(action, slot, None)
+        let result = self.execute(action, slot, None);
+        if action == "load" && result.is_err() && !self.plugins.iter().any(|plugin| plugin.slot == slot) {
+            self.slots[slot - 1].failed = true;
+        }
+        result
     }
 
     fn execute(&mut self, action: &str, slot: usize, expected: Option<FileStamp>) -> Result<String, String> {
@@ -490,22 +545,29 @@ impl PluginManager {
         if action == "reload" && plugin.name != self.slots[slot - 1].name {
             return Err("Reload cannot change a plugin's name; unload it and use load instead".into());
         }
-        if self.plugins.iter().any(|loaded| loaded.slot != slot && loaded.name == plugin.name) {
-            return Err(format!("Plugin name '{}' is already loaded", plugin.name));
+        if current.is_none() {
+            self.remember(&plugin);
         }
-        for dependency in &plugin.dependencies {
-            if dependency == &plugin.name || !self.plugins.iter().any(|loaded| loaded.slot != slot && &loaded.name == dependency) {
-                return Err(format!("Required plugin '{dependency}' is not loaded"));
-            }
-        }
+        self.check_candidate(&plugin)?;
+        let rollback = current
+            .map(|index| copy_library(&self.plugins[index]._shadow).map(|(shadow, _)| shadow))
+            .transpose()
+            .map_err(|error| format!("Cannot preserve the running plugin for rollback: {error}"))?;
         if let Some(index) = current {
             self.plugins.remove(index).unload(true);
         }
         self.remember(&plugin);
         let success = plugin.load(&self.host, true);
         if !success {
+            let stamp = plugin.watch.current;
             self.slots[slot - 1].failed = true;
             plugin.unload(true);
+            if let Some(shadow) = rollback {
+                return Err(match self.restore(slot, &path, shadow, stamp) {
+                    Ok(version) => format!("Plugin #{slot} failed in on_load; restored previous version ({version})"),
+                    Err(error) => format!("Plugin #{slot} failed in on_load; rollback failed: {error}; plugin is now unloaded"),
+                });
+            }
             return Err(format!("Plugin #{slot} failed in on_load and is now unloaded; see the plugin log"));
         }
         let message = format!(
@@ -516,6 +578,34 @@ impl PluginManager {
         );
         self.plugins.push(plugin);
         Ok(message)
+    }
+
+    fn check_candidate(&self, plugin: &LoadedPlugin) -> Result<(), String> {
+        let slot = plugin.slot;
+        if self.plugins.iter().any(|loaded| loaded.slot != slot && loaded.name == plugin.name) {
+            return Err(format!("Plugin name '{}' is already loaded", plugin.name));
+        }
+        for dependency in &plugin.dependencies {
+            if dependency == &plugin.name || !self.plugins.iter().any(|loaded| loaded.slot != slot && &loaded.name == dependency) {
+                return Err(format!("Required plugin '{dependency}' is not loaded"));
+            }
+        }
+        Ok(())
+    }
+
+    fn restore(&mut self, slot: usize, path: &Path, shadow: tempfile::TempPath, stamp: FileStamp) -> Result<String, String> {
+        let plugin = self
+            .open_shadow(slot, path, shadow, stamp)?
+            .ok_or("previous library has no Source2Rust entry point")?;
+        self.check_candidate(&plugin)?;
+        if !plugin.load(&self.host, true) {
+            plugin.unload(true);
+            return Err("previous version's on_load failed".into());
+        }
+        self.remember(&plugin);
+        let version = plugin.version.clone();
+        self.plugins.push(plugin);
+        Ok(version)
     }
 
     pub(super) fn unload(&mut self) {
@@ -564,6 +654,20 @@ impl PluginManager {
     }
 }
 
+unsafe fn metadata_text(pointer: *const core::ffi::c_char, limit: usize, fallback: &str) -> String {
+    if pointer.is_null() {
+        return fallback.into();
+    }
+    let text: String = unsafe { CStr::from_ptr(pointer) }
+        .to_string_lossy()
+        .chars()
+        .take(limit)
+        .map(|c| if c.is_control() { ' ' } else { c })
+        .collect();
+    let text = text.trim();
+    if text.is_empty() { fallback.into() } else { text.into() }
+}
+
 fn copy_library(path: &Path) -> io::Result<(tempfile::TempPath, FileStamp)> {
     let mut source = File::open(path)?;
     let before = FileStamp::read(&source.metadata()?)?;
@@ -605,6 +709,60 @@ mod tests {
     unsafe extern "C" fn log(_: u32, _: *const c_char) {}
 
     #[test]
+    fn optional_metadata_is_bounded_and_safe_for_console_lines() {
+        assert_eq!(unsafe { metadata_text(std::ptr::null(), 128, "-") }, "-");
+        assert_eq!(unsafe { metadata_text(c" \t\n".as_ptr(), 512, "") }, "");
+        assert_eq!(unsafe { metadata_text(c"Author\n\x1b[31m".as_ptr(), 128, "-") }, "Author  [31m");
+        assert_eq!(unsafe { metadata_text(c"description".as_ptr(), 4, "") }, "desc");
+    }
+
+    #[test]
+    fn listing_discovers_files_without_opening_libraries() {
+        let directory = tempfile::tempdir().unwrap();
+        let directory = directory.path().canonicalize().unwrap();
+        let mut manager = PluginManager {
+            plugins: Vec::new(),
+            slots: Vec::new(),
+            directory: directory.clone(),
+            host: S2RHostApi {
+                version: API_VERSION as i32,
+                get_interface: interface,
+                log,
+            },
+            next_owner: 1,
+            next_poll: Instant::now(),
+        };
+        let subdirectory = directory.join("new");
+        std::fs::create_dir(&subdirectory).unwrap();
+        let path = subdirectory.join(if cfg!(windows) { "plugin.dll" } else { "plugin.so" });
+        std::fs::write(&path, b"not a library").unwrap();
+        let output = manager.command("list", "").unwrap();
+        assert!(output.contains(&path.strip_prefix(&directory).unwrap().to_string_lossy().to_string()));
+        assert_eq!(manager.slots.len(), 1);
+        assert_eq!(manager.slots[0].version, "-");
+        assert!(!manager.slots[0].failed);
+        assert_eq!(manager.next_owner, 1);
+        assert_eq!(std::fs::read_dir(&subdirectory).unwrap().count(), 1);
+
+        assert!(manager.command("load", "#1").is_err());
+        assert!(manager.slots[0].failed);
+        let next_owner = manager.next_owner;
+        std::fs::remove_file(path).unwrap();
+        manager.list().unwrap();
+        assert_eq!(manager.slots.len(), 1);
+        assert_eq!(manager.select("#1"), Ok(1));
+        assert_eq!(manager.next_owner, next_owner);
+        assert_eq!(std::fs::read_dir(&subdirectory).unwrap().count(), 0);
+    }
+
+    #[test]
+    fn discovered_filenames_cannot_inject_console_control_sequences() {
+        let directory = Path::new("plugins");
+        let slot = Slot::discovered(directory.join("plugin\x1b[31m\n.so"), directory);
+        assert!(!slot.name.chars().any(char::is_control));
+    }
+
+    #[test]
     fn plugin_list_aligns_unicode_names_and_versions_by_display_width() {
         fn check_columns(output: &str, expected: &[usize]) -> usize {
             let plain: String = output
@@ -639,7 +797,7 @@ mod tests {
             next_owner: 1,
             next_poll: Instant::now(),
         };
-        assert_eq!(check_columns(&manager.list().unwrap(), &[5, 14, 24]), 1);
+        assert_eq!(check_columns(&manager.list().unwrap(), &[5, 14, 24, 33]), 1);
         let metadata = [
             ("ASCII", "1.0.0-rc.12"),
             (
@@ -655,11 +813,14 @@ mod tests {
                 path: directory.path().join(format!("plugin{index}.so")),
                 name: (*name).into(),
                 version: (*version).into(),
+                author: (*name).into(),
+                description: if index == 0 { "Optional description".into() } else { String::new() },
                 failed: false,
             });
         }
         let output = manager.list().unwrap();
-        assert_eq!(check_columns(&output, &[5, 16, 31]), metadata.len() + 1);
+        assert_eq!(check_columns(&output, &[5, 16, 31, 42]), metadata.len() + 1);
+        assert!(output.contains(&format!("{}Optional description", "\u{a0}".repeat(7))));
         for (name, version) in metadata {
             assert!(output.contains(name));
             assert!(output.contains(version));
@@ -687,6 +848,8 @@ mod tests {
                 path: directory.join(file),
                 name: name.into(),
                 version: "1".into(),
+                author: "-".into(),
+                description: String::new(),
                 failed: false,
             });
         }

@@ -39,7 +39,7 @@ public:
     uint64_t Create(const char* name, const char* description, EConVarType type, const CVValue_t& value, uint64_t flags,
                     const CVValue_t* min = nullptr, const CVValue_t* max = nullptr);
     bool Set(uint64_t handle, const char* value);
-    void QueueSet(uint64_t handle, Value value);
+    bool QueueSet(uint64_t handle, Value value);
     uintptr_t Hook(uint64_t handle, S2RConVarChangeCallback callback, void* data, S2RConVarDrop release);
     bool Unhook(uintptr_t id);
     bool Query(int32_t slot, const char* name, S2RConVarQueryCallback callback, void* data, S2RConVarDrop release);
@@ -71,6 +71,13 @@ private:
         S2RConVarQueryCallback call;
     };
 
+    struct PendingValue
+    {
+        uintptr_t owner;
+        uint64_t handle;
+        Value value;
+    };
+
     static void OnChanged(ConVarRefAbstract* ref, CSplitScreenSlot, const char* value, const char* oldValue, ConVarUserInfoSet_t*);
     KHook::Return<bool> OnResponse(CServerSideClient* client, const CNetMessagePB<CCLCMsg_RespondCvarValue>& message);
 
@@ -78,7 +85,7 @@ private:
     std::vector<std::shared_ptr<ConVarRefAbstract>> m_Created;
     std::map<uintptr_t, std::shared_ptr<Change>> m_Changes;
     std::map<int32_t, std::shared_ptr<QueryRequest>> m_Queries;
-    std::vector<std::pair<uint64_t, Value>> m_PendingValues;
+    std::vector<PendingValue> m_PendingValues;
     uintptr_t m_NextHook = 1;
     uint32_t m_NextCookie = 0;
     std::unique_ptr<KHook::Virtual<CServerSideClient, bool, const CNetMessagePB<CCLCMsg_RespondCvarValue>&>> m_ResponseHook;
