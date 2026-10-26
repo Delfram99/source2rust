@@ -22,6 +22,13 @@ pub enum HookMode {
     Post,
 }
 
+/// Scope of a virtual slot subscription. The vtable is shared even for an instance filter.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum VirtualScope {
+    Instance,
+    Vtable,
+}
+
 /// Controls the Source2Rust callback chain for this function.
 #[repr(i32)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -71,28 +78,47 @@ impl<A: NativeArguments, R: NativeValue> NativeFunction<A, R> {
         })
     }
 
-    /// Resolves an entry from a vtable. The hook affects calls to that implementation globally.
+    /// Prepares a virtual slot shared by every instance using this vtable.
     ///
     /// # Safety
     /// Vtable must contain `index + 1` entries. The selected method must satisfy
     /// `from_address`'s signature contract; use the correct subobject for multiple inheritance.
+    /// The vtable and native module must remain mapped until Metamod shuts down.
     pub unsafe fn from_vtable(vtable: *const *mut c_void, index: usize) -> Result<Self, ApiError> {
-        if vtable.is_null() {
-            return Err(ApiError::NativeFunctionFailed);
-        }
-        unsafe { Self::from_address(*vtable.add(index)) }
+        unsafe { Self::prepare_virtual(vtable.cast_mut(), index, std::ptr::null_mut()) }
     }
 
-    /// Resolves a method through an object's vtable; does not retain or bind the object.
+    /// Uses `KHook::SetupVirtualHook` to intercept the vtable slot. Include `this` first in `A`.
+    /// `Instance` filters callbacks and explicit calls by the supplied subobject address.
     ///
     /// # Safety
-    /// Object must start with a valid vtable pointer, and the selected method must
-    /// satisfy `from_vtable`'s contract. Include `this` in the argument tuple when calling.
-    pub unsafe fn from_virtual(object: *const c_void, index: usize) -> Result<Self, ApiError> {
+    /// The object must expose the selected vtable slot with exactly this scalar/pointer ABI.
+    /// Use the adjusted subobject for multiple inheritance. Keep the vtable and native module
+    /// mapped until Metamod shuts down, and the instance alive while its subscription is active.
+    /// Address reuse is not tracked; remove an instance subscription before destroying its object.
+    pub unsafe fn from_virtual(object: *mut c_void, index: usize, scope: VirtualScope) -> Result<Self, ApiError> {
         if object.is_null() {
             return Err(ApiError::NativeFunctionFailed);
         }
-        unsafe { Self::from_vtable(*object.cast::<*const *mut c_void>(), index) }
+        let vtable = unsafe { *object.cast::<*mut *mut c_void>() };
+        let instance = if scope == VirtualScope::Instance {
+            object
+        } else {
+            std::ptr::null_mut()
+        };
+        unsafe { Self::prepare_virtual(vtable, index, instance) }
+    }
+
+    unsafe fn prepare_virtual(vtable: *mut *mut c_void, index: usize, instance: *mut c_void) -> Result<Self, ApiError> {
+        let create = host::native_function_api()?.create_virtual.ok_or(ApiError::FunctionNotAvailable)?;
+        let handle = unsafe { create(vtable, index, instance, A::TYPES.as_ptr(), A::TYPES.len(), R::TYPE) };
+        if handle == 0 {
+            return Err(ApiError::NativeFunctionFailed);
+        }
+        Ok(Self {
+            handle: Rc::new(FunctionHandle(handle)),
+            _types: PhantomData,
+        })
     }
 
     /// Invokes the function through its installed hooks.

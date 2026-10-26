@@ -5,6 +5,8 @@ use core::marker::PhantomData;
 use std::cell::{Cell, OnceCell};
 use std::rc::Rc;
 
+mod object;
+
 #[cfg(all(target_arch = "x86_64", target_os = "windows", target_env = "msvc"))]
 #[path = "generated/windows.rs"]
 #[rustfmt::skip]
@@ -20,12 +22,21 @@ mod generated;
 compile_error!("source2rust-sys supports Windows MSVC x64 and Linux GNU x64");
 
 pub use generated::{SDK_REVISION, types};
+pub use generated::{api, raw};
+pub use object::{AsNative, AsNativeMut, ConstObject, Object, Owned};
+
+/// Generated native objects. Calls retain the safety contracts of s2sdk.
+pub mod prelude {
+    pub use crate::api::*;
+    pub use crate::{CallError, ConnectError, Sdk};
+}
 
 /// Failure to resolve a compatible operation, or an exception in its native implementation.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum CallError {
     Unavailable { operation: &'static str },
     NativeException,
+    NullPointer { operation: &'static str },
 }
 
 impl fmt::Display for CallError {
@@ -36,6 +47,7 @@ impl fmt::Display for CallError {
                 "SDK operation {operation} is unavailable or incompatible; rebuild the plugin against the installed SDK"
             ),
             Self::NativeException => f.write_str("s2sdk call raised a C++ exception"),
+            Self::NullPointer { operation } => write!(f, "SDK operation {operation} returned a null pointer"),
         }
     }
 }
@@ -75,7 +87,17 @@ pub struct Sdk {
     _thread: PhantomData<Rc<()>>,
 }
 
+/// Low-level generated operations. Prefer the typed views in [`api`].
+pub struct RawSdk<'sdk> {
+    sdk: &'sdk Sdk,
+}
+
 impl Sdk {
+    /// Accesses the raw pointer-based API without creating another connection or cache.
+    pub fn raw(&self) -> RawSdk<'_> {
+        RawSdk { sdk: self }
+    }
+
     /// Loads the SDK extension. Each operation validates its own ABI on first use.
     pub fn connect() -> Result<Self, ConnectError> {
         let pointer = source2rust_host::query_host_interface(generated::INTERFACE_NAME)

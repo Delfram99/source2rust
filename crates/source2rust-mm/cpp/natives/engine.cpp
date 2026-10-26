@@ -231,19 +231,48 @@ const char* GetLocalAddress(bool onlyBase)
     return text;
 }
 
-void* QueryInterface(const char* moduleName, const char* interfaceName)
+S2RCreateInterfaceFn GetInterfaceFactory(const char* moduleName, bool synthetic)
 {
-    if (!moduleName || !*moduleName || !interfaceName || !*interfaceName)
+    if (!moduleName || !*moduleName)
         return nullptr;
     const std::string_view name(moduleName);
     if (name == "server")
-        return g_SMAPI->GetServerFactory()(interfaceName, nullptr);
+        return g_SMAPI->GetServerFactory(synthetic);
     if (name == "engine" || name == "engine2")
-        return g_SMAPI->GetEngineFactory()(interfaceName, nullptr);
-    const auto gameDirectory = std::filesystem::path(g_SMAPI->GetBaseDir());
-    const auto directory = name == "client" ? gameDirectory : (gameDirectory / "..").lexically_normal();
-    const auto path = (directory / MODULE_DIR / (MODULE_PREFIX + std::string(name) + MODULE_EXT)).make_preferred().string();
-    return utils::CModule::GetInterface(path.c_str(), interfaceName);
+        return g_SMAPI->GetEngineFactory(synthetic);
+    if (name == "filesystem")
+        return g_SMAPI->GetFileSystemFactory(synthetic);
+    if (name == "physics")
+        return g_SMAPI->GetPhysicsFactory(synthetic);
+    try
+    {
+        const auto gameDirectory = std::filesystem::path(g_SMAPI->GetBaseDir());
+        const auto directory = name == "client" ? gameDirectory : (gameDirectory / "..").lexically_normal();
+        const auto path = (directory / MODULE_DIR / (MODULE_PREFIX + std::string(name) + MODULE_EXT)).make_preferred().string();
+        return reinterpret_cast<S2RCreateInterfaceFn>(utils::CModule::FindSymbol(path.c_str(), "CreateInterface"));
+    }
+    catch (...) { return nullptr; }
+}
+
+void* MatchInterface(S2RCreateInterfaceFn factory, const char* name, int32_t minimum)
+{
+    if (!factory || !name || !*name || minimum < -1 || minimum > 999)
+        return nullptr;
+    const auto length = std::strlen(name);
+    if (length > 252 || std::strspn(name, "0123456789") == length)
+        return nullptr;
+    for (size_t i = 0; i < length; ++i)
+        if (static_cast<unsigned char>(name[i]) > 0x7f)
+            return nullptr;
+    return g_SMAPI->VInterfaceMatch(factory, name, minimum);
+}
+
+void* QueryInterface(const char* moduleName, const char* interfaceName)
+{
+    if (!interfaceName || !*interfaceName)
+        return nullptr;
+    auto factory = GetInterfaceFactory(moduleName, true);
+    return factory ? factory(interfaceName, nullptr) : nullptr;
 }
 
 double GetTickInterval()

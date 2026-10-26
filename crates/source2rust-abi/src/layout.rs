@@ -5,9 +5,9 @@ use crate::{
     S2RDamageResult, S2REngineApi, S2REntityApi, S2REntityOutput, S2REventApi, S2REventContext, S2RExtensionApi, S2RGameDataApi,
     S2RHostApi, S2RInterfaceApi, S2RInterfaceBuffer, S2RInterfaceBytes, S2RKeyValuesApi, S2RListenerApi, S2RMenuApi, S2RNativeCall,
     S2RNativeConVarApi, S2RNativeEngineApi, S2RNativeFunctionApi, S2RNativeValue, S2RNavArea, S2RNavAreaData, S2RNavMeshApi, S2RPlayerApi,
-    S2RPluginApi, S2RPluginInfo, S2RPluginLifecycleApi, S2RResourceManifest, S2RSchemaApi, S2RSchemaField, S2RSchemaObject, S2RTimerApi,
-    S2RTraceApi, S2RTraceOptions, S2RTraceResult, S2RTranslationApi, S2RTransmitApi, S2RTransmitInfo, S2RTypedHookApi, S2RTypedHookCall,
-    S2RUserCmd, S2RUserMessageApi,
+    S2RPluginApi, S2RPluginInfo, S2RResourceManifest, S2RSchemaApi, S2RSchemaField, S2RSchemaObject, S2RTimerApi, S2RTraceApi,
+    S2RTraceOptions, S2RTraceResult, S2RTranslationApi, S2RTransmitApi, S2RTransmitInfo, S2RTypedHookApi, S2RTypedHookCall, S2RUserCmd,
+    S2RUserMessageApi,
 };
 
 pub struct AbiField {
@@ -69,12 +69,7 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         info,
         on_load,
         on_unload,
-    }),
-    abi_struct!(S2RPluginLifecycleApi {
-        version,
-        struct_size,
-        on_load,
-        on_unload,
+        on_finalize,
     }),
     abi_struct!(S2RPlayerApi {
         get_controller_handle,
@@ -136,9 +131,8 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         set_listen_override,
     }),
     abi_struct!(S2RListenerApi {
-        register_listener,
-        unregister_listener,
         register_listener_with_priority,
+        unregister_listener,
     }),
     abi_struct!(S2RSchemaApi {
         schema_get_int,
@@ -439,6 +433,8 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         get_public_address,
         get_local_address,
         query_interface,
+        get_factory,
+        match_interface,
         get_tick_interval,
         get_ticked_time,
         is_dedicated_server,
@@ -645,6 +641,7 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
     }),
     abi_struct!(S2RNativeFunctionApi {
         create,
+        create_virtual,
         close,
         invoke,
         hook,

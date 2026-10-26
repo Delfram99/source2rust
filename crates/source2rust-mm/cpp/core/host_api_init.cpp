@@ -30,15 +30,6 @@
 namespace source2rust
 {
 
-static bool RegisterListener(int32_t listenerId, const void* callback)
-{
-    const bool registered = s2r_listener_register(listenerId, callback);
-    if (registered && (listenerId == LISTENER_ON_ENTITY_START_TOUCH || listenerId == LISTENER_ON_ENTITY_END_TOUCH) &&
-        s2r_listener_count(listenerId) == 1)
-        g_ListenerHooks.RefreshEntities();
-    return registered;
-}
-
 static bool UnregisterListener(int32_t listenerId, const void* callback)
 {
     return s2r_listener_unregister(listenerId, callback);
@@ -163,7 +154,6 @@ void Source2RustPlugin::InitializeHostApi()
     m_PlayerApi.get_listen_override = &GetPlayerListenOverride;
     m_PlayerApi.set_listen_override = &SetPlayerListenOverride;
 
-    m_ListenerApi.register_listener = &RegisterListener;
     m_ListenerApi.unregister_listener = &UnregisterListener;
     m_ListenerApi.register_listener_with_priority = &RegisterListenerWithPriority;
 
@@ -433,6 +423,8 @@ void Source2RustPlugin::InitializeHostApi()
     m_EngineApi.get_public_address = &GetPublicAddress;
     m_EngineApi.get_local_address = &GetLocalAddress;
     m_EngineApi.query_interface = &QueryInterface;
+    m_EngineApi.get_factory = &GetInterfaceFactory;
+    m_EngineApi.match_interface = &MatchInterface;
     m_EngineApi.get_tick_interval = &GetTickInterval;
     m_EngineApi.get_ticked_time = &s2r_engine_get_ticked_time;
     m_EngineApi.is_dedicated_server = &IsDedicatedServer;

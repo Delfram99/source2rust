@@ -1,4 +1,23 @@
 {
+  "ergonomic": {
+    "type_names": {
+      "IVEngineServer2": "EngineServer",
+      "ISchemaSystem": "SchemaSystemInterface",
+      "ISchemaSystemTypeScope": "SchemaSystemTypeScopeInterface",
+      "CUtlHashtable_CUtlString_*": "StringPointerHashtable",
+      "CUtlHashtable_ServerClass_*": "ServerClassBaselineHashtable",
+      "std_function_void_void_ConVarRefAbstract_CSplitScreenSlot_const_CVValue_t_const_CVValue_t_ConVarUserInfoSet_t_vo_aefcd564": "ConVarCallbackVisitor"
+    },
+    "method_names": {
+      "IVEngineServer2_GetPlayerNetInfo": "net_info",
+      "IVEngineServer2_IsRecordingDemo": "is_recording"
+    },
+    "destructors": {
+      "CUtlString": "source2rust_sdk_adapters_CUtlString_Destroy",
+      "CBufferString": "source2rust_sdk_adapters_CBufferString_Destroy",
+      "CUtlBuffer": "source2rust_sdk_adapters_CUtlBuffer_Destroy"
+    }
+  },
   "headers": [
     "engine2/networkgameserverbase.h",
     "engine2/inetworkserverservice.h",

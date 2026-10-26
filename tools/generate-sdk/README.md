@@ -39,7 +39,6 @@ Generation prints added, removed and changed declarations. Changes to supported
 declarations, public signatures, type layouts or constants, and new unsupported
 declarations stop generation before outputs are written. Review them, then use
 `cargo sdk --accept-breaking` if intended.
-Older reports without a public API snapshot also require this review once.
 SDK renames and signature changes may require changes in plugins using the raw API.
 Regenerate on both platforms, run the checks below and smoke-test the server.
 The extension build verifies hashes of SDK headers, adapter headers and binding configuration.
@@ -49,6 +48,22 @@ Rust plugins keep working when their used operations retain compatible contracts
 Only consumers of removed or incompatible operations need rebuilding.
 
 ## Extend
+
+The generator emits two Rust surfaces over the same operation contracts: `sdk.raw()`
+retains native pointers and ABI names, while `api` provides typed views, snake_case
+methods and named overloads. Native methods remain unsafe. `ergonomic_api` in each
+coverage report records the source API separately from binary operation IDs.
+Changing a Rust name never changes the native operation contract.
+
+Use `ergonomic.type_names` and `ergonomic.method_names` in `bindings.json` for
+intentional public names. Ambiguous or overly long names stop generation and require
+an explicit name; the ergonomic API does not append hashes to resolve collisions.
+Type selectors can end in `*` to cover platform differences in template default
+arguments. Each type must match at most one selector, and names must remain unique.
+The generator checks native destruction traits before emitting `Owned` results;
+`ergonomic.destructors` selects reviewed in-place destructor adapters where needed.
+Never configure `delete`, `Release`, or an allocator-specific deallocator as an
+in-place destructor. Unknown names and incompatible destructor signatures are rejected.
 
 Edit `crates/source2rust-sys/bindings.json`:
 

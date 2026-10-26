@@ -13,6 +13,11 @@ using the bundled `cbindgen.toml`, without requiring game SDK submodules.
 These contracts are versioned with Source2Rust. Raw pointers and callback lifetimes
 are governed by the host API; the C layout alone does not make a call safe.
 
+Plugin lifecycle runs `on_load(host, hot_reload)`, then `on_unload(hot_reload)`
+even after a failed load. The host releases owned resources before calling
+`on_finalize` to invalidate the plugin's host tables, then closes the library.
+The `plugin!` macro supplies these ABI callbacks.
+
 ## Native extensions
 
 Native extensions export `s2r_extension_entry(EXTENSION_ABI_VERSION)` and return

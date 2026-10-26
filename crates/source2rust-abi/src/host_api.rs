@@ -139,9 +139,8 @@ pub struct S2RPlayerApi {
 #[repr(C)]
 #[derive(Clone, Copy)]
 pub struct S2RListenerApi {
-    pub register_listener: Option<unsafe extern "C" fn(listener_id: i32, callback: *const c_void) -> bool>,
-    pub unregister_listener: Option<unsafe extern "C" fn(listener_id: i32, callback: *const c_void) -> bool>,
     pub register_listener_with_priority: Option<unsafe extern "C" fn(listener_id: i32, callback: *const c_void, priority: i32) -> bool>,
+    pub unregister_listener: Option<unsafe extern "C" fn(listener_id: i32, callback: *const c_void) -> bool>,
 }
 
 /// Value layouts accepted by schema field accessors.
@@ -776,6 +775,7 @@ pub struct S2RUserMessageApi {
 }
 
 pub type S2REngineTaskFn = unsafe extern "C" fn(user_data: *mut c_void);
+pub type S2RCreateInterfaceFn = unsafe extern "C" fn(name: *const c_char, status: *mut i32) -> *mut c_void;
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
@@ -829,6 +829,13 @@ pub struct S2REngineApi {
     pub get_public_address: Option<unsafe extern "C" fn(only_base: bool) -> *const c_char>,
     pub get_local_address: Option<unsafe extern "C" fn(only_base: bool) -> *const c_char>,
     pub query_interface: Option<unsafe extern "C" fn(module_name: *const c_char, interface_name: *const c_char) -> *mut c_void>,
+    pub get_factory: Option<
+        unsafe extern "C" fn(
+            module: *const c_char,
+            synthetic: bool,
+        ) -> Option<unsafe extern "C" fn(name: *const c_char, status: *mut i32) -> *mut c_void>,
+    >,
+    pub match_interface: Option<unsafe extern "C" fn(factory: S2RCreateInterfaceFn, name: *const c_char, minimum: i32) -> *mut c_void>,
     pub get_tick_interval: Option<unsafe extern "C" fn() -> f64>,
     pub get_ticked_time: Option<unsafe extern "C" fn() -> f64>,
     pub is_dedicated_server: Option<unsafe extern "C" fn() -> bool>,
@@ -1114,6 +1121,16 @@ pub type S2RNativeHookDrop = unsafe extern "C" fn(data: *mut c_void);
 pub struct S2RNativeFunctionApi {
     pub create:
         Option<unsafe extern "C" fn(address: *mut c_void, arguments: *const S2RNativeType, count: usize, result: S2RNativeType) -> u64>,
+    pub create_virtual: Option<
+        unsafe extern "C" fn(
+            vtable: *mut *mut c_void,
+            index: usize,
+            instance: *mut c_void,
+            arguments: *const S2RNativeType,
+            count: usize,
+            result: S2RNativeType,
+        ) -> u64,
+    >,
     pub close: Option<unsafe extern "C" fn(function: u64)>,
     pub invoke:
         Option<unsafe extern "C" fn(function: u64, arguments: *const S2RNativeValue, result: *mut S2RNativeValue, bypass: bool) -> bool>,

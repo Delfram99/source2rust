@@ -93,12 +93,12 @@ plugin! {
     author: "Plugin Author",
     description: "A minimal native plugin.",
 
-    fn on_load() -> bool {
+    fn on_load(_hot_reload: bool) -> bool {
         info!("My Plugin loaded");
         true
     }
 
-    fn on_unload() {}
+    fn on_unload(_hot_reload: bool) {}
 }
 
 #[console_command("my_ping", "Check that the plugin is running")]

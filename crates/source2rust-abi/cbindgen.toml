@@ -72,7 +72,6 @@ include = [
     "EXTENSION_ABI_VERSION",
     "S2RPluginInfo",
     "S2RPluginApi",
-    "S2RPluginLifecycleApi",
     "S2RPlayerApi",
     "S2RListenerApi",
     "S2RSchemaApi",

@@ -529,7 +529,6 @@ unsafe extern "C" fn is_player_controller(object: *const S2RSchemaObject, out_va
 }
 
 static LISTENER: S2RListenerApi = S2RListenerApi {
-    register_listener: None,
     unregister_listener: None,
     register_listener_with_priority: Some(register_listener),
 };

@@ -17,8 +17,7 @@ contract covers its C ABI, native argument/result storage, callback signatures a
 referenced enum values. Missing or incompatible operations return
 `CallError::Unavailable { operation }` before entering C++ or writing outputs;
 `Sdk::connect()` does not require every generated operation to be available.
-Rebuild plugins that need those changed operations. Existing plugins built against
-the previous whole-SDK fingerprint must be rebuilt once to adopt this protocol.
+Rebuild plugins that need those changed operations.
 
 This checks binary compatibility, not arbitrary semantic changes. Generated `const`
 values remain compile-time SDK snapshots. Source-compatible changes to ownership,
@@ -31,35 +30,54 @@ source2rust-cs2 = "=0.0.1"
 source2rust-sys = "=0.0.1"
 ```
 
-For example, read the engine's native server interface in a game-thread callback:
+Use `api` for typed native views, or import `source2rust_sys::prelude::*`.
+The safe high-level API remains in `source2rust_cs2::prelude::*`.
+For example, in a game-thread callback:
 
 ```rust no_run
-use source2rust_sys::Sdk;
+use source2rust_sys::{Sdk, api::{EngineServer, PlayerSlot}};
 
-fn server_capacity() -> Result<Option<i32>, Box<dyn std::error::Error>> {
+unsafe fn player_status(slot: i32) -> Result<Option<(f32, bool)>, Box<dyn std::error::Error>> {
     let sdk = Sdk::connect()?;
-    // The host is live throughout this callback. These engine objects are borrowed.
+    // The host and player remain live during these calls.
     unsafe {
-        let service = sdk.g_pNetworkServerService_get()?;
-        if service.is_null() { return Ok(None); }
-        let server = sdk.INetworkServerService_GetIGameServer(service)?;
-        if server.is_null() { return Ok(None); }
-        let interface = sdk.CNetworkGameServerBase_as_INetworkGameServer(server)?;
-        Ok(Some(sdk.INetworkGameServer_GetMaxClients(interface)?))
+        let server = EngineServer::get(&sdk)?;
+        let slot = PlayerSlot::new(&sdk, slot)?;
+        let recording = server.is_recording()?;
+        let Some(net) = server.net_info(&slot)? else { return Ok(None) };
+        Ok(Some((net.avg_latency()?, recording))) // Latency is in seconds, as in s2sdk.
     }
 }
 ```
 
-Use the generated `*_as_*` conversions for C++ base classes: a pointer cast in
-Rust does not adjust multiple-inheritance offsets. Fields use `*_get`/`*_set`
-accessors; overloads have a signature suffix. C++ record types live in `types`.
+Methods use snake_case; overloads use descriptive argument-type suffixes instead
+of hashes. Rustdoc includes the original C++ declaration, SDK names and searchable
+aliases for raw operation names. Explicit adapter docs also name the SDK operation
+they replace. Constructors take `&Sdk` because they invoke the checked C++ constructor.
+
+`Object` and `ConstObject` are non-owning views; const views expose only const native
+methods. Returned views borrow the connection and, for instance methods, the receiver.
+Nullable native pointers return `Option`; required globals report `CallError::NullPointer`.
+These bounds do not prevent the engine from destroying an object. Native calls remain
+`unsafe`, including operations that retain pointers or callbacks beyond the call.
+
+Constructors and record-returning methods produce `Owned` when the generator can
+verify trivial destruction or resolve a nonthrowing in-place destructor. Its single
+allocation stays pinned, and `Drop` runs the destructor before freeing storage.
+Destructor availability is checked before construction. Reuse values in hot loops.
+When destruction cannot be established, an `_into` method requires explicit output
+storage and native cleanup. The host and all retained resources must outlive owned values.
+
+Use generated `as_*` conversions for C++ base classes: pointer casts in Rust do not
+adjust multiple-inheritance offsets. The full low-level API is available through
+`sdk.raw()` and `raw::types`.
 
 All SDK calls are unsafe. Follow each native operation's ownership contract, including game-thread
 requirements, object lifetimes and network state notifications. Stop callbacks and
 release owned resources before unloading. Raw registrations bypass the safe API's
 automatic cleanup except the global ConVar subscription adapter described below.
 
-Record values cross the boundary through pointers. Methods returning a record
+In the raw API, record values cross the boundary through pointers. Methods returning a record
 construct it in caller-provided, aligned, uninitialized storage; keep nontrivial
 objects pinned and invoke their native destructor before releasing that storage.
 Generated types have no Rust `Drop`, `Copy`, `Send` or `Sync` implementation.
@@ -83,7 +101,8 @@ SDK's 11 schema type specializations, all 16 ConVar value types, vector predicat
 with userdata, and text variants of printf-style methods. Format text in Rust;
 percent signs are sent literally. `SetAs` retains the SDK restriction against
 changing a ConVar from its change callback; defer the write to the next frame.
-Destroy owned `CUtlString` values with its adapter destructor and `CCommand` with `CCommand_destroy`.
+For raw storage, destroy `CUtlString` with its adapter destructor and `CCommand` with
+`CCommand_destroy`. The ergonomic `Owned` wrapper handles this automatically.
 `CKV3MemberName_FromText` borrows its text. Reference-counted `Release` methods
 may delete their object: do not use them to free values constructed in Rust storage.
 
@@ -103,7 +122,7 @@ with `FindClose`. Release memory mappings with `IMemoryMappedFile_Release`. Dest
 owned resource manifests with `DestroyResourceManifest`; resources obtained from
 a manifest remain borrowed. Never destroy engine interfaces in caller storage.
 
-Construct KeyValues3 in pinned storage and call `KeyValues3_destroy` exactly once.
+For raw KeyValues3, use pinned storage and call `KeyValues3_destroy` exactly once.
 Its copy constructor copies the value; pointers to members, strings and array
 items are borrowed and may become invalid after mutation or destruction.
 `ToString` may return null for nonnumeric values without `KV3_TO_STRING_RETURN_NON_NUMERICS`.

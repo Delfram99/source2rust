@@ -33,6 +33,8 @@ bool EmitSoundToClient(int32_t slot, const char* soundName, float volume, int32_
 const char* GetPublicAddress(bool onlyBase);
 const char* GetLocalAddress(bool onlyBase);
 void* QueryInterface(const char* moduleName, const char* interfaceName);
+S2RCreateInterfaceFn GetInterfaceFactory(const char* moduleName, bool synthetic);
+void* MatchInterface(S2RCreateInterfaceFn factory, const char* name, int32_t minimum);
 double GetTickInterval();
 bool IsDedicatedServer();
 const char* GetServerLanguage();

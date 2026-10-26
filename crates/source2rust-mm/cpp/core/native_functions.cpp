@@ -13,6 +13,8 @@
 #include <array>
 #include <atomic>
 #include <cstring>
+#include <map>
+#include <limits>
 #include <memory>
 #include <thread>
 #include <unordered_map>
@@ -98,6 +100,7 @@ struct Subscription
     uint64_t function;
     uintptr_t owner;
     bool post;
+    void* instance;
     bool enabled = true;
     void* data;
     S2RNativeHookCallback callback;
@@ -147,6 +150,8 @@ struct State
     };
 
     void* address;
+    void** vtable = nullptr;
+    size_t index = 0;
     std::vector<S2RNativeType> types;
     S2RNativeType result;
     void* signature;
@@ -169,6 +174,8 @@ struct State
         s2r_native_signature_destroy(signature);
     }
 
+    auto Key() const { return std::pair(reinterpret_cast<uintptr_t>(vtable ? static_cast<void*>(vtable + index) : address), vtable != nullptr); }
+
     S2RNativeValue Call(void* target, const S2RNativeValue* values)
     {
         std::array<void*, NATIVE_MAX_ARGUMENTS> arguments{};
@@ -186,10 +193,12 @@ struct State
             return HOOK_CONTINUE;
         // Copy the shared snapshot, not its vector. Unhooking during dispatch marks entries disabled.
         const auto snapshot = subscribers;
+        const auto instance = types.empty() ? 0 : frame.arguments[0].bits;
         int32_t action = HOOK_CONTINUE;
         for (const auto& subscription : *snapshot)
         {
-            if (!subscription->enabled || subscription->post != frame.post)
+            if (!subscription->enabled || subscription->post != frame.post ||
+                (subscription->instance && instance != reinterpret_cast<uintptr_t>(subscription->instance)))
                 continue;
             ActivePluginScope active(subscription->owner);
             action = (std::max) (action, subscription->callback(subscription->data, &frame));
@@ -271,8 +280,11 @@ struct State
 #else
         const unsigned stackSize = static_cast<unsigned>(types.size()) * 8;
 #endif
-        installation->id = KHook::SetupHook(address, installation.get(), reinterpret_cast<void*>(&Removed), callbacks[Pre], callbacks[Post],
-                                            callbacks[Return], callbacks[Original], stackSize, true);
+        installation->id = vtable
+            ? KHook::SetupVirtualHook(vtable, static_cast<int>(index), installation.get(), reinterpret_cast<void*>(&Removed),
+                                     callbacks[Pre], callbacks[Post], callbacks[Return], callbacks[Original], stackSize, true)
+            : KHook::SetupHook(address, installation.get(), reinterpret_cast<void*>(&Removed), callbacks[Pre], callbacks[Post],
+                               callbacks[Return], callbacks[Original], stackSize, true);
         if (installation->id == KHook::INVALID_HOOK)
             return false;
         hook = std::move(installation);
@@ -284,6 +296,7 @@ struct Function
 {
     uintptr_t owner;
     std::shared_ptr<State> state;
+    void* instance;
 };
 
 struct Retired
@@ -295,7 +308,7 @@ struct Retired
 uint64_t g_NextHandle = 0;
 uintptr_t g_UnloadingPlugin = 0;
 std::unordered_map<uint64_t, Function> g_Functions;
-std::unordered_map<void*, std::shared_ptr<State>> g_States;
+std::map<std::pair<uintptr_t, bool>, std::shared_ptr<State>> g_States;
 std::vector<Retired> g_Retired;
 
 void Retire(const std::shared_ptr<State>& state)
@@ -339,7 +352,8 @@ bool Dispatching()
     return g_DispatchDepth != 0;
 }
 
-uint64_t Create(void* address, const S2RNativeType* arguments, size_t count, S2RNativeType result)
+static uint64_t CreateFunction(void* address, const S2RNativeType* arguments, size_t count, S2RNativeType result,
+                               void** vtable, size_t index, void* instance)
 {
     const auto owner = s2r_plugin_get_active();
     if (!s2r_plugin_can_register(owner) || owner == g_UnloadingPlugin || !address || count > NATIVE_MAX_ARGUMENTS || (count && !arguments) ||
@@ -350,7 +364,8 @@ uint64_t Create(void* address, const S2RNativeType* arguments, size_t count, S2R
             return 0;
     try
     {
-        auto it = g_States.find(address);
+        const auto key = std::pair(reinterpret_cast<uintptr_t>(vtable ? static_cast<void*>(vtable + index) : address), vtable != nullptr);
+        auto it = g_States.find(key);
         std::shared_ptr<State> state;
         if (it != g_States.end())
         {
@@ -362,12 +377,14 @@ uint64_t Create(void* address, const S2RNativeType* arguments, size_t count, S2R
         else
         {
             state = std::make_shared<State>(address, arguments, count, result);
+            state->vtable = vtable;
+            state->index = index;
             if (!state->signature)
                 return 0;
-            g_States.emplace(address, state);
+            g_States.emplace(key, state);
         }
         const auto handle = ++g_NextHandle;
-        g_Functions.emplace(handle, Function{owner, state});
+        g_Functions.emplace(handle, Function{owner, state, instance});
         ++state->references;
         return handle;
     }
@@ -376,6 +393,19 @@ uint64_t Create(void* address, const S2RNativeType* arguments, size_t count, S2R
         logger::Write(LOG_ERROR, error.what());
         return 0;
     }
+}
+
+uint64_t Create(void* address, const S2RNativeType* arguments, size_t count, S2RNativeType result)
+{
+    return CreateFunction(address, arguments, count, result, nullptr, 0, nullptr);
+}
+
+uint64_t CreateVirtual(void** vtable, size_t index, void* instance, const S2RNativeType* arguments, size_t count, S2RNativeType result)
+{
+    if (!vtable || index > static_cast<size_t>((std::numeric_limits<int>::max)()) ||
+        count == 0 || !arguments || arguments[0] != S2RNativeType::Pointer)
+        return 0;
+    return CreateFunction(vtable[index], arguments, count, result, vtable, index, instance);
 }
 
 void Close(uint64_t handle)
@@ -388,7 +418,7 @@ void Close(uint64_t handle)
     --state->references;
     if (state->references == 0)
     {
-        g_States.erase(state->address);
+        g_States.erase(state->Key());
         Retire(state);
     }
     // Remove ownership before releasing captures: destructors can close handles or create new functions.
@@ -405,7 +435,12 @@ bool Invoke(uint64_t handle, const S2RNativeValue* arguments, S2RNativeValue* re
     if (!function || !result || (!arguments && !function->state->types.empty()))
         return false;
     const auto state = function->state;
-    *result = state->Call(bypass ? KHook::FindOriginal(state->address) : state->address, arguments);
+    if (function->instance && arguments[0].bits != reinterpret_cast<uintptr_t>(function->instance))
+        return false;
+    void* target = state->vtable
+        ? (bypass ? KHook::FindOriginalVirtual(state->vtable, static_cast<int>(state->index)) : state->vtable[state->index])
+        : (bypass ? KHook::FindOriginal(state->address) : state->address);
+    *result = state->Call(target, arguments);
     return true;
 }
 
@@ -420,7 +455,7 @@ uint64_t Hook(uint64_t handle, bool post, void* data, S2RNativeHookCallback call
         if (!state.EnsureHook())
             return 0;
         const auto id = ++g_NextHandle;
-        auto subscription = std::make_shared<Subscription>(Subscription{id, handle, function->owner, post, true, data, callback, nullptr});
+        auto subscription = std::make_shared<Subscription>(Subscription{id, handle, function->owner, post, function->instance, true, data, callback, nullptr});
         auto next = std::make_shared<Subscribers>(*state.subscribers);
         next->push_back(subscription);
         // Ownership transfers only after all fallible work has completed.

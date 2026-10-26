@@ -58,7 +58,6 @@ unsafe extern "C" fn host_interface(name: *const c_char, _: i32) -> *const c_voi
     let name = unsafe { CStr::from_ptr(name) }.to_bytes();
     if name == b"S2RListenerApi" {
         static API: S2RListenerApi = S2RListenerApi {
-            register_listener: None,
             register_listener_with_priority: None,
             unregister_listener: None,
         };

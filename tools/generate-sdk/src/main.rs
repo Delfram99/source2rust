@@ -1,4 +1,5 @@
 mod emit;
+mod ergonomic;
 mod model;
 #[cfg(test)]
 mod tests;
@@ -17,6 +18,8 @@ type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 #[derive(Deserialize)]
 struct Config {
     headers: Vec<String>,
+    #[serde(default)]
+    ergonomic: ergonomic::Config,
     #[serde(default)]
     abi_revisions: BTreeMap<String, u32>,
     types: Vec<String>,
@@ -183,7 +186,18 @@ fn run() -> Result<()> {
     if !git(&sdk, &["status", "--porcelain", "--untracked-files=no"])?.is_empty() {
         return Err("s2sdk has local changes; bindings must be generated from a pinned SDK revision".into());
     }
-    let model = model::extract(unit.get_entity(), &config)?;
+    let mut model = model::extract(unit.get_entity(), &config)?;
+    let probes = model::template_probes(unit.get_entity(), &config)?;
+    let ownership = index
+        .parser(&input)
+        .arguments(&clang_args)
+        .unsaved(&[Unsaved::new(
+            &input,
+            format!("{source}\n{probes}\n{}", ergonomic::ownership_probes(&model)),
+        )])
+        .parse()?;
+    check_diagnostics(&ownership)?;
+    ergonomic::read_ownership(&mut model, ownership.get_entity())?;
     let (rust, cpp) = emit::generate(&model, &source, triple)?;
     let validation_source = format!(
         "#include \"{}\"\n{cpp}",
@@ -226,6 +240,7 @@ fn run() -> Result<()> {
         "types": model.types.len(),
         "declarations": model.coverage,
         "public_api": model.public_api(),
+        "ergonomic_api": ergonomic::generate(&model, &emit::contracts(&model, triple)?)?.1,
         "operation_contracts": emit::contracts(&model, triple)?,
     }))? + "\n";
     let report_path = directory.join(format!("coverage/{target}.json"));
@@ -354,10 +369,9 @@ fn coverage_changes(previous: &str, current: &str) -> Result<CoverageChanges> {
     #[derive(Deserialize)]
     struct Report {
         declarations: Vec<Declaration>,
-        #[serde(default)]
-        public_api: Option<BTreeMap<String, String>>,
-        #[serde(default)]
-        operation_contracts: Option<BTreeMap<String, String>>,
+        public_api: BTreeMap<String, String>,
+        operation_contracts: BTreeMap<String, String>,
+        ergonomic_api: BTreeMap<String, String>,
     }
     let declarations =
         |entries: Vec<Declaration>| -> BTreeMap<String, Declaration> { entries.into_iter().map(|d| (d.declaration.clone(), d)).collect() };
@@ -367,44 +381,28 @@ fn coverage_changes(previous: &str, current: &str) -> Result<CoverageChanges> {
         messages: Vec::new(),
         breaking: false,
     };
-    match (&previous.public_api, &current.public_api) {
-        (Some(previous), Some(current)) => {
-            for (name, signature) in previous {
-                match current.get(name) {
-                    Some(new) if new == signature => {}
-                    new => {
-                        changes
-                            .messages
-                            .push(format!("~ {name}: {signature} -> {}", new.map_or("removed", String::as_str)));
-                        changes.breaking = true;
-                    }
-                }
-            }
-        }
-        (None, Some(_)) => {
-            changes
-                .messages
-                .push("Previous report has no public API snapshot; review generated bindings before accepting the initial snapshot".into());
+    for (name, signature) in &previous.ergonomic_api {
+        if current.ergonomic_api.get(name) != Some(signature) {
+            changes.messages.push(format!("~ ergonomic API: {name}"));
             changes.breaking = true;
         }
-        (Some(_), None) => return Err("new coverage report has no public API snapshot".into()),
-        (None, None) => {}
     }
-    match (&previous.operation_contracts, &current.operation_contracts) {
-        (Some(old), Some(new)) => {
-            for (name, id) in old {
-                if new.get(name) != Some(id) {
-                    changes.messages.push(format!("~ operation ABI: {name}"));
-                    changes.breaking = true;
-                }
+    for (name, signature) in &previous.public_api {
+        match current.public_api.get(name) {
+            Some(new) if new == signature => {}
+            new => {
+                changes
+                    .messages
+                    .push(format!("~ {name}: {signature} -> {}", new.map_or("removed", String::as_str)));
+                changes.breaking = true;
             }
         }
-        (None, Some(_)) => {
-            changes.messages.push("Review the initial per-operation ABI contracts".into());
+    }
+    for (name, id) in &previous.operation_contracts {
+        if current.operation_contracts.get(name) != Some(id) {
+            changes.messages.push(format!("~ operation ABI: {name}"));
             changes.breaking = true;
         }
-        (Some(_), None) => return Err("new report has no operation contracts".into()),
-        _ => {}
     }
     let previous = declarations(previous.declarations);
     let current = declarations(current.declarations);

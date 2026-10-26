@@ -21,7 +21,8 @@ pub fn generate(model: &Model, includes: &str, target: &str) -> Result<(String, 
         if let (Some(size), Some(align)) = (ty.size, ty.align) {
             writeln!(
                 rust,
-                "    #[repr(C, align({align}))]\n    pub struct {name} {{\n        _storage: [core::mem::MaybeUninit<u8>; {size}],\n        _pin: core::marker::PhantomPinned,\n        _thread: core::marker::PhantomData<*mut ()>,\n    }}"
+                "    /// C++: `{}`. Opaque storage; initialize and destroy through native operations.\n    #[repr(C, align({align}))]\n    pub struct {name} {{\n        _storage: [core::mem::MaybeUninit<u8>; {size}],\n        _pin: core::marker::PhantomPinned,\n        _thread: core::marker::PhantomData<*mut ()>,\n    }}",
+                ty.cpp
             )?;
             writeln!(
                 cpp,
@@ -31,7 +32,8 @@ pub fn generate(model: &Model, includes: &str, target: &str) -> Result<(String, 
         } else {
             writeln!(
                 rust,
-                "    #[repr(C)]\n    pub struct {name} {{\n        _opaque: [u8; 0],\n        _pin: core::marker::PhantomPinned,\n        _thread: core::marker::PhantomData<*mut ()>,\n    }}"
+                "    /// C++: `{}`. Incomplete native type; use only behind a pointer.\n    #[repr(C)]\n    pub struct {name} {{\n        _opaque: [u8; 0],\n        _pin: core::marker::PhantomPinned,\n        _thread: core::marker::PhantomData<*mut ()>,\n    }}",
+                ty.cpp
             )?;
         }
     }
@@ -43,7 +45,8 @@ pub fn generate(model: &Model, includes: &str, target: &str) -> Result<(String, 
     }
     writeln!(rust, "}}\n\npub(crate) const FUNCTION_COUNT: usize = {};", model.functions.len())?;
     let mut entries = BTreeMap::new();
-    let mut methods = String::from("\nimpl crate::Sdk {\n");
+    rust.push_str("\n/// Low-level operations and native storage types. Function tables remain private.\npub mod raw {\n    pub use super::types;\n    pub use crate::RawSdk as Sdk;\n}\n");
+    let mut methods = String::from("\nimpl crate::RawSdk<'_> {\n");
     for (index, function) in model.functions.iter().enumerate() {
         let mut rust_parameters: Vec<_> = function.parameters.iter().map(|(_, ty)| ty.rust.clone()).collect();
         let mut cpp_parameters = Vec::new();
@@ -79,7 +82,7 @@ pub fn generate(model: &Model, includes: &str, target: &str) -> Result<(String, 
         entries.insert(contracts[&function.name].clone(), index);
         writeln!(
             methods,
-            "    /// `{}`\n    ///\n    /// # Safety\n    /// The host and pointers must be live on the game thread. Obey the original\n    /// C++ contract, aliasing rules and ownership. Record outputs require aligned,\n    /// uninitialized storage that stays pinned until native destruction.\n    pub unsafe fn {}(&self{}{}) -> Result<{return_type}, crate::CallError> {{",
+            "    /// `{}`\n    ///\n    /// # Safety\n    /// The host and pointers must be live on the game thread. Obey the original\n    /// C++ contract, aliasing rules and ownership. Record outputs require aligned,\n    /// uninitialized storage that stays pinned until native destruction.\n    #[inline]\n    pub unsafe fn {}(&self{}{}) -> Result<{return_type}, crate::CallError> {{",
             function.declaration.replace('`', "'"),
             function.name,
             if declarations.is_empty() { "" } else { ", " },
@@ -88,7 +91,7 @@ pub fn generate(model: &Model, includes: &str, target: &str) -> Result<(String, 
         let key = key_bytes(&contracts[&function.name]);
         writeln!(
             methods,
-            "        let function: unsafe extern \"C\" fn({}) -> bool = unsafe {{ core::mem::transmute(self.resolve({index}, &[{key}], \"{}\")?) }};",
+            "        let function: unsafe extern \"C\" fn({}) -> bool = unsafe {{ core::mem::transmute(self.sdk.resolve({index}, &[{key}], \"{}\")?) }};",
             rust_parameters.join(", "),
             function.name
         )?;
@@ -105,6 +108,7 @@ pub fn generate(model: &Model, includes: &str, target: &str) -> Result<(String, 
     }
     methods.push_str("}\n");
     rust.push_str(&methods);
+    rust.push_str(&crate::ergonomic::generate(model, &contracts)?.0);
     cpp.push_str("\nstruct Entry { unsigned char key[32]; Function function; };\nstatic const Entry entries[] = {\n");
     for (key, index) in entries {
         writeln!(cpp, "    {{{{{}}}, reinterpret_cast<Function>(&f{index})}},", key_bytes(&key))?;
@@ -113,7 +117,7 @@ pub fn generate(model: &Model, includes: &str, target: &str) -> Result<(String, 
     Ok((rust, cpp))
 }
 
-fn key_bytes(hex: &str) -> String {
+pub(crate) fn key_bytes(hex: &str) -> String {
     hex.as_bytes()
         .as_chunks::<2>()
         .0

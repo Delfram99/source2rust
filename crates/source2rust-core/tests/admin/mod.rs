@@ -295,7 +295,6 @@ mod api {
         }
         if name == b"S2RListenerApi" {
             static API: S2RListenerApi = S2RListenerApi {
-                register_listener: None,
                 register_listener_with_priority: None,
                 unregister_listener: None,
             };

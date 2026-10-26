@@ -35,6 +35,10 @@ pub struct Coverage {
 }
 
 pub struct Model {
+    pub ergonomic: crate::ergonomic::Config,
+    pub destruction: BTreeMap<String, (bool, bool)>,
+    pub native_origins: BTreeMap<String, Vec<String>>,
+    pub parameter_names: BTreeMap<String, Vec<String>>,
     pub abi_revisions: BTreeMap<String, u32>,
     pub types: BTreeMap<String, NativeType>,
     pub functions: Vec<Function>,
@@ -42,12 +46,17 @@ pub struct Model {
     pub constants: BTreeMap<String, (String, String)>,
     pub aliases: BTreeMap<String, String>,
     native_names: BTreeMap<String, String>,
+    function_overloads: BTreeMap<String, usize>,
 }
 
 pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
     let mut declarations = BTreeMap::new();
     index(root, &mut declarations);
     let mut model = Model {
+        ergonomic: config.ergonomic.clone(),
+        destruction: BTreeMap::new(),
+        native_origins: BTreeMap::new(),
+        parameter_names: BTreeMap::new(),
         abi_revisions: config.abi_revisions.clone(),
         types: BTreeMap::new(),
         functions: Vec::new(),
@@ -55,7 +64,13 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
         constants: BTreeMap::new(),
         aliases: BTreeMap::new(),
         native_names: BTreeMap::new(),
+        function_overloads: BTreeMap::new(),
     };
+    for (original, adapters) in &config.adapters {
+        for adapter in adapters {
+            model.native_origins.entry(identifier(adapter)).or_default().push(original.clone());
+        }
+    }
     model.header_enums(root, config)?;
     for (name, probe) in &config.constant_probes {
         let entity = declarations.get(probe).ok_or_else(|| format!("constant probe {name} not found"))?;
@@ -123,6 +138,7 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
         if overloads.is_empty() {
             return Err(format!("function {name} not found").into());
         }
+        model.function_overloads.insert(name.clone(), overloads.len());
         for entity in overloads.values() {
             model.operation(*entity, None, config);
             if adapter_names.contains(name) && model.coverage.last().is_none_or(|c| c.status != "generated") {
@@ -961,6 +977,28 @@ impl Model {
         }
         match self.make_operation(entity, owner, &declaration, config.linked.contains(&key)) {
             Ok(function) => {
+                let origins = self
+                    .native_origins
+                    .get(&identifier(&key))
+                    .cloned()
+                    .unwrap_or_else(|| vec![key.clone()]);
+                self.native_origins.entry(function.name.clone()).or_insert(origins);
+                let mut names = entity
+                    .get_arguments()
+                    .unwrap_or_default()
+                    .iter()
+                    .enumerate()
+                    .map(|(i, argument)| {
+                        argument
+                            .get_name()
+                            .filter(|name| !name.is_empty())
+                            .unwrap_or_else(|| format!("arg{i}"))
+                    })
+                    .collect::<Vec<_>>();
+                if function.parameters.first().is_some_and(|(name, _)| name == "this_") {
+                    names.insert(0, "this_".into());
+                }
+                self.parameter_names.insert(function.name.clone(), names);
                 self.coverage.push(Coverage {
                     declaration,
                     status: "generated",
@@ -1122,16 +1160,20 @@ impl Model {
                 _ => format!("*result = {call};"),
             }
         );
-        let overloads = entity
-            .get_semantic_parent()
-            .map(|parent| {
-                parent
-                    .get_children()
-                    .into_iter()
-                    .filter(|c| c.get_name().as_deref() == Some(&cpp_name))
-                    .count()
-            })
-            .unwrap_or(0);
+        let overloads = if owner.is_none() {
+            self.function_overloads.get(&function_name).copied().unwrap_or(0)
+        } else {
+            entity
+                .get_semantic_parent()
+                .map(|parent| {
+                    parent
+                        .get_children()
+                        .into_iter()
+                        .filter(|c| c.get_name().as_deref() == Some(&cpp_name))
+                        .count()
+                })
+                .unwrap_or(0)
+        };
         let member_name = match cpp_name.as_str() {
             "operator[]" => "index",
             "operator=" => "assign",

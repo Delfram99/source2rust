@@ -77,7 +77,6 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
     });
     static LISTENER: LazyLock<S2RListenerApi> = LazyLock::new(|| S2RListenerApi {
         register_listener_with_priority: Some(register),
-        register_listener: None,
         unregister_listener: None,
     });
     static SCHEMA: LazyLock<S2RSchemaApi> = LazyLock::new(S2RSchemaApi::default);

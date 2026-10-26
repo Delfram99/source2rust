@@ -18,7 +18,7 @@ plugin! {
     author: "tests",
     description: "Plugin loader integration fixture",
 
-    fn on_load() -> bool {
+    fn on_load(_hot_reload: bool) -> bool {
         match load() {
             Ok(()) => true,
             Err(error) => {
@@ -28,7 +28,7 @@ plugin! {
         }
     }
 
-    fn on_unload() {
+    fn on_unload(_hot_reload: bool) {
         unload();
     }
 

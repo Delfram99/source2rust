@@ -28,9 +28,9 @@ fn version_one_layouts_match_native_tables() {
     assert_eq!(offset_of!(source2rust_abi::S2RKeyValuesApi, entity_kv_set_string), 256);
     assert_eq!(size_of::<source2rust_abi::S2RColor>(), 4);
     assert_eq!(align_of::<source2rust_abi::S2RColor>(), 1);
-    assert_eq!(size_of::<source2rust_abi::S2REngineApi>(), 280);
-    assert_eq!(offset_of!(source2rust_abi::S2REngineApi, clear_plugin_resources), 264);
-    assert_eq!(offset_of!(source2rust_abi::S2REngineApi, run_on_tick), 272);
+    assert_eq!(size_of::<source2rust_abi::S2REngineApi>(), 296);
+    assert_eq!(offset_of!(source2rust_abi::S2REngineApi, clear_plugin_resources), 280);
+    assert_eq!(offset_of!(source2rust_abi::S2REngineApi, run_on_tick), 288);
 
     assert_eq!(size_of::<S2RUserMessageApi>(), 200);
     assert_eq!(align_of::<S2RUserMessageApi>(), 8);
@@ -49,14 +49,12 @@ fn version_one_layouts_match_native_tables() {
 
     assert_eq!(size_of::<S2RPluginInfo>(), 32);
 
-    assert_eq!(size_of::<S2RPluginApi>(), 56);
+    assert_eq!(size_of::<S2RPluginApi>(), 64);
     assert_eq!(offset_of!(S2RPluginApi, struct_size), 4);
     assert_eq!(offset_of!(S2RPluginApi, info), 8);
     assert_eq!(offset_of!(S2RPluginApi, on_load), 40);
     assert_eq!(offset_of!(S2RPluginApi, on_unload), 48);
-    assert_eq!(size_of::<source2rust_abi::S2RPluginLifecycleApi>(), 24);
-    assert_eq!(offset_of!(source2rust_abi::S2RPluginLifecycleApi, on_load), 8);
-    assert_eq!(offset_of!(source2rust_abi::S2RPluginLifecycleApi, on_unload), 16);
+    assert_eq!(offset_of!(S2RPluginApi, on_finalize), 56);
 
     assert_eq!(size_of::<S2RPlayerApi>(), 456);
     assert_eq!(align_of::<S2RPlayerApi>(), 8);
@@ -65,11 +63,10 @@ fn version_one_layouts_match_native_tables() {
     assert_eq!(offset_of!(S2RPlayerApi, get_voice_flags), 424);
     assert_eq!(offset_of!(S2RPlayerApi, set_listen_override), 448);
 
-    assert_eq!(size_of::<S2RListenerApi>(), 24);
+    assert_eq!(size_of::<S2RListenerApi>(), 16);
     assert_eq!(align_of::<S2RListenerApi>(), 8);
-    assert_eq!(offset_of!(S2RListenerApi, register_listener), 0);
+    assert_eq!(offset_of!(S2RListenerApi, register_listener_with_priority), 0);
     assert_eq!(offset_of!(S2RListenerApi, unregister_listener), 8);
-    assert_eq!(offset_of!(S2RListenerApi, register_listener_with_priority), 16);
 
     assert_eq!(size_of::<S2RSchemaApi>(), 176);
     assert_eq!(align_of::<S2RSchemaApi>(), 8);
@@ -144,7 +141,7 @@ fn version_one_layouts_match_native_tables() {
     assert_eq!(offset_of!(S2RTransmitApi, transmit_is_full_update), 104);
     assert_eq!(size_of::<S2RTransmitInfo>(), 8);
 
-    assert_eq!(size_of::<source2rust_abi::S2RNativeFunctionApi>(), 56);
+    assert_eq!(size_of::<source2rust_abi::S2RNativeFunctionApi>(), 64);
     assert_eq!(size_of::<source2rust_abi::S2RNativeCall>(), 24);
     assert_eq!(offset_of!(source2rust_abi::S2RNativeCall, result), 8);
     assert_eq!(offset_of!(source2rust_abi::S2RNativeCall, post), 16);
