@@ -104,6 +104,7 @@ fn generated_bridge_round_trip() -> Result<()> {
     std::mem::forget(clang_sys::get_library());
     let index = Index::new(&clang, false, false);
     let directory = tempfile::tempdir()?;
+    general_adapters(&index, directory.path())?;
     let input = directory.path().join("fixture-input.cpp");
     let mut config: Config = serde_json::from_value(serde_json::json!({
         "headers": [], "types": ["demo::Object", "demo::Implicit", "demo::PrivateDestructor", "demo::Value"],
@@ -402,6 +403,7 @@ fn generated_bridge_round_trip() -> Result<()> {
     let harness = r#"
 use std::mem::MaybeUninit;
 mod source2rust_host {
+    pub type ApiError = std::io::Error;
     pub fn query_host_interface(name: &core::ffi::CStr) -> Result<Option<core::ptr::NonNull<core::ffi::c_void>>, ()> {
         Ok(core::ptr::NonNull::new(unsafe { super::fixture_interface(name.as_ptr()) }))
     }
@@ -713,6 +715,206 @@ fn successful(command: &mut Command) -> Result<()> {
     Ok(())
 }
 
+fn general_adapters(index: &Index<'_>, directory: &Path) -> Result<()> {
+    let input = directory.join("adapters-input.cpp");
+    let fixture = r#"
+#include <cassert>
+#include <vector>
+struct Value { int number; };
+class Hidden { struct Private {}; public: struct Public { int field; }; };
+struct ListenerBase { virtual void Changed(const Value&, int&) = 0; };
+struct Listener : ListenerBase { virtual bool Filter(Value) const = 0; };
+enum class Width : unsigned char { First, Second };
+struct Virtual {
+    virtual Width Read(Width) = 0;
+    virtual int Stable() = 0;
+};
+struct Owner {
+    Listener* listener = nullptr;
+    void Add(Listener* value) { listener = value; }
+    void Remove(Listener* value) { assert(listener == value); listener = nullptr; }
+};
+struct Values {
+    std::vector<int> values;
+    int Count() const { return int(values.size()); }
+    bool IsValidIndex(int index) const { return index >= 0 && index < Count(); }
+    const int& operator[](int index) const { return values[index]; }
+    int& operator[](int index) { return values[index]; }
+    int AddToTail(int value) { values.push_back(value); return Count() - 1; }
+    void Remove(int index) { values.erase(values.begin() + index); }
+    void RemoveAll() { values.clear(); }
+};
+"#;
+    let callback_header = r#"
+#pragma once
+#include <cstdint>
+#include <memory>
+namespace source2rust::raw_sdk {
+struct Callback {
+    void* data; void (*release)(void*);
+    Callback(void* data, void (*release)(void*)) : data(data), release(release) {}
+    virtual ~Callback() = default;
+    virtual void Attach() = 0;
+    virtual void Detach() noexcept = 0;
+    void* Data() const { return data; }
+    template<class F> void Dispatch(F&& f) const { f(); }
+};
+inline std::shared_ptr<Callback> registration;
+inline uint64_t Subscribe(std::shared_ptr<Callback> value) { registration = value; value->Attach(); return 1; }
+inline bool Unsubscribe(uint64_t) { auto value = std::move(registration); value->Detach(); value->release(value->data); return true; }
+}
+"#;
+    fs::write(directory.join("callbacks.hpp"), callback_header)?;
+    let parse = |source: &str| {
+        index
+            .parser(&input)
+            .arguments(&["-x", "c++", "-std=c++20"])
+            .unsaved(&[Unsaved::new(&input, source)])
+            .parse()
+    };
+    let mut config: Config = serde_json::from_value(serde_json::json!({
+        "headers": [], "types": [], "type_headers": ["adapters-input.cpp"],
+        "collections": {"TestVector": {"cpp": "Values", "kind": "vector"}},
+        "callbacks": {"Listener": {"owner": "Owner", "register": "Add", "unregister": "Remove"}},
+        "virtual_hooks": true
+    }))?;
+    let unit = parse(fixture)?;
+    check_diagnostics(&unit)?;
+    model::discover_types(unit.get_entity(), &mut config)?;
+    assert!(config.types.contains(&"Hidden::Public".into()));
+    assert!(!config.types.contains(&"Hidden::Private".into()));
+    let collections = adapters::collections(&mut config)?;
+    let callbacks = adapters::callbacks(unit.get_entity(), &mut config)?;
+    let combined = format!("{fixture}\n{collections}\n{callbacks}");
+    let unit = parse(&combined)?;
+    check_diagnostics(&unit)?;
+    let model = model::extract(unit.get_entity(), &config)?;
+    // Scalar/reference callbacks can be hooked directly; record arguments require the proxy.
+    assert!(model.virtual_hooks.contains_key("ListenerBase_Changed"));
+    assert!(!model.virtual_hooks.contains_key("Listener_Filter"));
+    let subscribe = model.functions.iter().find(|f| f.name.ends_with("Listener_Subscribe")).unwrap();
+    assert!(subscribe.parameters[2].1.rust.contains("*const types::Value, *mut i32"));
+    assert!(subscribe.parameters[3].1.rust.contains("*const types::Value"));
+    let old_contracts = emit::contracts(&model, std::env::consts::OS)?;
+    let widened = parse(&combined.replace("Width : unsigned char", "Width : unsigned long long"))?;
+    check_diagnostics(&widened)?;
+    let widened_model = model::extract(widened.get_entity(), &config)?;
+    let widened_contracts = emit::contracts(&widened_model, std::env::consts::OS)?;
+    assert_ne!(
+        old_contracts["Virtual_Read_virtual_index"],
+        widened_contracts["Virtual_Read_virtual_index"]
+    );
+    assert_eq!(
+        old_contracts["Virtual_Stable_virtual_index"],
+        widened_contracts["Virtual_Stable_virtual_index"]
+    );
+    config.abi_revisions.insert("Virtual_Read".into(), 1);
+    let revised_model = model::extract(unit.get_entity(), &config)?;
+    let revised_contracts = emit::contracts(&revised_model, std::env::consts::OS)?;
+    assert_ne!(
+        old_contracts["Virtual_Read_virtual_index"],
+        revised_contracts["Virtual_Read_virtual_index"]
+    );
+    assert_eq!(
+        old_contracts["Virtual_Stable_virtual_index"],
+        revised_contracts["Virtual_Stable_virtual_index"]
+    );
+    let renamed_fixture = fixture.replace("void Changed(", "void ChangedAgain(");
+    let renamed_unit = parse(&renamed_fixture)?;
+    let mut renamed: Config = serde_json::from_value(serde_json::json!({
+        "headers": [], "types": [],
+        "callbacks": {"Listener": {"owner": "Owner", "register": "Add", "unregister": "Remove"}}
+    }))?;
+    let renamed_callbacks = adapters::callbacks(renamed_unit.get_entity(), &mut renamed)?;
+    let renamed_unit = parse(&format!("{renamed_fixture}\n{renamed_callbacks}"))?;
+    check_diagnostics(&renamed_unit)?;
+    let renamed_model = model::extract(renamed_unit.get_entity(), &renamed)?;
+    let renamed_contracts = emit::contracts(&renamed_model, std::env::consts::OS)?;
+    // Identical C function-pointer types must not hide a different native callback mapping.
+    assert_ne!(old_contracts[&subscribe.name], renamed_contracts[&subscribe.name]);
+    assert_eq!(
+        old_contracts["source2rust_sdk_adapters_Listener_Unsubscribe"],
+        renamed_contracts["source2rust_sdk_adapters_Listener_Unsubscribe"]
+    );
+    let mut bad = config;
+    let invalid = parse(&fixture.replace("bool Filter(Value)", "Value Filter(Value)"))?;
+    assert!(
+        adapters::callbacks(invalid.get_entity(), &mut bad)
+            .unwrap_err()
+            .to_string()
+            .contains("callback results")
+    );
+    let invalid = parse(&fixture.replace("void Remove(Listener*", "void Remove(const Listener*"))?;
+    assert!(
+        adapters::callbacks(invalid.get_entity(), &mut bad)
+            .unwrap_err()
+            .to_string()
+            .contains("registration method")
+    );
+
+    let cpp = directory.join("adapters.cpp");
+    fs::write(
+        &cpp,
+        format!(
+            "{combined}\n{}",
+            r#"
+int main() {
+    using namespace source2rust::sdk_adapters;
+    Values values;
+    const int number = 17;
+    assert(TestVector_Add(&values, &number) == 0);
+    assert(*TestVector_At(&values, 0) == 17);
+    bool rejected = false;
+    try { TestVector_At(&values, -1); } catch (const std::out_of_range&) { rejected = true; }
+    assert(rejected);
+    *TestVector_AtMut(&values, 0) = 23;
+    assert(TestVector_Count(&values) == 1);
+    TestVector_Remove(&values, 0);
+    assert(TestVector_Count(&values) == 0);
+    Owner owner;
+    int calls = 0;
+    auto token = Listener_Subscribe(&owner, &calls,
+        [](void* data, const Value* value, int* output) { ++*static_cast<int*>(data); *output = value->number; },
+        [](void* data, const Value* value) { ++*static_cast<int*>(data); return value->number == 42; },
+        [](void* data) { ++*static_cast<int*>(data); });
+    int output = 0;
+    owner.listener->Changed(Value{31}, output);
+    assert(output == 31);
+    assert(owner.listener->Filter(Value{42}));
+    assert(Listener_Unsubscribe(token));
+    assert(owner.listener == nullptr && calls == 3);
+}
+"#
+        ),
+    )?;
+    let target = if cfg!(windows) {
+        "x86_64-pc-windows-msvc"
+    } else {
+        "x86_64-unknown-linux-gnu"
+    };
+    let compiler = cc::Build::new()
+        .cpp(true)
+        .target(target)
+        .host(target)
+        .opt_level(0)
+        .cargo_metadata(false)
+        .get_compiler();
+    let executable = directory.join(if cfg!(windows) { "adapters.exe" } else { "adapters" });
+    let mut command = compiler.to_command();
+    command.current_dir(directory);
+    if compiler.is_like_msvc() {
+        command
+            .args(["/nologo", "/std:c++20", "/EHsc", "/MD"])
+            .arg(&cpp)
+            .arg(format!("/Fe:{}", executable.display()));
+    } else {
+        command.arg("-std=c++20").arg(&cpp).arg("-o").arg(&executable);
+    }
+    successful(&mut command)?;
+    successful(&mut Command::new(executable))?;
+    Ok(())
+}
+
 #[test]
 fn coverage_changes_require_review_for_losses_and_new_unsupported_declarations() -> Result<()> {
     let report = |entries: &[(&str, &str, &str)]| {
@@ -741,9 +943,12 @@ fn coverage_changes_require_review_for_losses_and_new_unsupported_declarations()
     assert!(coverage_changes(&original, &report(&[("Read int ()", "generated", "Read_new_suffix")]))?.breaking);
     assert!(coverage_changes(&original, &report(&[("Read int ()", "unsupported", "ABI changed")]))?.breaking);
     assert!(coverage_changes(&report(&[]), &report(&[("New void (...) ", "unsupported", "variadic")]))?.breaking);
-    let with_api = |api: serde_json::Value| serde_json::json!({
-        "declarations": [], "public_api": {}, "operation_contracts": {}, "ergonomic_api": api
-    }).to_string();
+    let with_api = |api: serde_json::Value| {
+        serde_json::json!({
+            "declarations": [], "public_api": {}, "operation_contracts": {}, "ergonomic_api": api
+        })
+        .to_string()
+    };
     let original = with_api(serde_json::json!({"Object::read": "(&self) -> i32"}));
     assert!(!coverage_changes(&original, &original)?.breaking);
     assert!(coverage_changes(&original, &with_api(serde_json::json!({})))?.breaking);

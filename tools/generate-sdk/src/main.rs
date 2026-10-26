@@ -1,3 +1,4 @@
+mod adapters;
 mod emit;
 mod ergonomic;
 mod model;
@@ -17,12 +18,22 @@ type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 
 #[derive(Deserialize)]
 struct Config {
+    #[serde(skip)]
+    generated_adapters: BTreeMap<String, String>,
     headers: Vec<String>,
     #[serde(default)]
     ergonomic: ergonomic::Config,
     #[serde(default)]
     abi_revisions: BTreeMap<String, u32>,
     types: Vec<String>,
+    #[serde(default)]
+    type_headers: Vec<String>,
+    #[serde(default)]
+    collections: BTreeMap<String, adapters::Collection>,
+    #[serde(default)]
+    callbacks: BTreeMap<String, adapters::Callback>,
+    #[serde(default)]
+    virtual_hooks: bool,
     #[serde(default)]
     aliases: BTreeMap<String, String>,
     #[serde(default)]
@@ -125,6 +136,7 @@ fn run() -> Result<()> {
     for (name, cpp) in &config.aliases {
         source.push_str(&format!("using {name} = {cpp};\nstatic_assert(sizeof({name}) > 0);\n"));
     }
+    source.push_str(&adapters::collections(&mut config)?);
     let clang = Clang::new()?;
     if !extra.iter().any(|arg| arg.starts_with("-resource-dir"))
         && let Some(resource) = clang_resource_directory()
@@ -144,6 +156,18 @@ fn run() -> Result<()> {
         .unsaved(&[Unsaved::new(&input, &source)])
         .parse()?;
     check_diagnostics(&unit)?;
+    model::discover_types(unit.get_entity(), &mut config)?;
+    let callbacks = adapters::callbacks(unit.get_entity(), &mut config)?;
+    if !callbacks.is_empty() {
+        source.push_str(&callbacks);
+        unit = index
+            .parser(&input)
+            .arguments(&clang_args)
+            .detailed_preprocessing_record(true)
+            .unsaved(&[Unsaved::new(&input, &source)])
+            .parse()?;
+        check_diagnostics(&unit)?;
+    }
     let sdk_inputs = input_hashes(&unit, &root.join("external/s2sdk"), "/external/s2sdk/")?;
     let binding_inputs = input_hashes(&unit, &directory.join("native"), "/crates/source2rust-sys/native/")?;
     source.push_str(&model::constant_probes(unit.get_entity(), &mut config)?);
@@ -216,7 +240,11 @@ fn run() -> Result<()> {
     if !errors.is_empty() {
         return Err(format!(
             "generated C++ did not compile:\n{}",
-            errors.iter().map(ToString::to_string).collect::<Vec<_>>().join("\n")
+            errors
+                .iter()
+                .flat_map(|d| std::iter::once(d.to_string()).chain(d.get_children().iter().map(ToString::to_string).collect::<Vec<_>>()))
+                .collect::<Vec<_>>()
+                .join("\n")
         )
         .into());
     }

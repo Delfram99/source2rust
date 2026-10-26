@@ -30,7 +30,17 @@ fn run() -> BuildResult<()> {
     if !preparing {
         validate_sdk_bindings(root, platform)?;
     }
-    builder::run(Some(&[root.join("crates/source2rust-sys/native/bridge.cpp")]))?;
+    if platform == "windows" {
+        let key = "CXXFLAGS_x86_64-pc-windows-msvc";
+        let mut flags = env::var_os(key).unwrap_or_default();
+        flags.push(" /bigobj");
+        // The build script is still single-threaded; cc has not started its workers.
+        unsafe { env::set_var(key, flags) };
+    }
+    builder::run(Some(&[
+        root.join("crates/source2rust-sys/native/bridge.cpp"),
+        root.join("external/s2sdk/tier0_perproject/bitbuf.cpp"),
+    ]))?;
     if preparing {
         return Ok(());
     }

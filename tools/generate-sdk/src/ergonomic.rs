@@ -142,7 +142,20 @@ pub fn generate(model: &Model, contracts: &BTreeMap<String, String>) -> Result<(
             let mut result = function.result.as_ref().map(|ty| ty.rust.clone()).unwrap_or("()".into());
             let call = format!("{sdk}.raw().{}({})", function.name, arguments.join(", "));
             let body;
-            if function.record_result {
+            if let Some(unsubscribe) = model.subscriptions.get(&function.name) {
+                let index = model
+                    .functions
+                    .iter()
+                    .position(|f| &f.name == unsubscribe)
+                    .ok_or("missing callback unsubscribe operation")?;
+                let key = crate::emit::key_bytes(&contracts[unsubscribe]);
+                writeln!(
+                    prelude,
+                    "let cancel: unsafe extern \"C\" fn(u64, *mut bool) -> bool = unsafe {{ core::mem::transmute({sdk}.resolve({index}, &[{key}], {unsubscribe:?})?) }};"
+                )?;
+                result = format!("Option<crate::Subscription<{lifetime}>>");
+                body = format!("let token = unsafe {{ {call}? }};\nOk(crate::Subscription::new({sdk}, token, cancel))");
+            } else if function.record_result {
                 let raw = function.result.as_ref().unwrap().rust.trim_start_matches("types::");
                 if let Some(destructor) = destructor(model, raw)? {
                     let drop = if let Some(destructor) = destructor {
@@ -236,6 +249,33 @@ pub fn generate(model: &Model, contracts: &BTreeMap<String, String>) -> Result<(
             );
             if snapshot.insert(key.clone(), signature).is_some() {
                 return Err(format!("ergonomic API collision: {key}").into());
+            }
+            if method.receiver
+                && let Some(slot) = model.virtual_hooks.get(&function.name)
+            {
+                let args = format!(
+                    "({},)",
+                    function
+                        .parameters
+                        .iter()
+                        .map(|(_, t)| t.rust.as_str())
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                );
+                let ret = function.result.as_ref().map_or("()", |t| t.rust.as_str());
+                let native_name = identifier(&format!("{}_function", method.name));
+                writeln!(
+                    source,
+                    "        /// Binds C++ `{}` using its compiler-derived virtual slot.\n        ///\n        /// # Safety\n        /// Keep the native object alive until all instance hooks are removed. Calls and\n        /// hooks retain the NativeFunction game-thread, signature and ownership contracts.\n        pub unsafe fn {native_name}(&self, scope: source2rust_host::native_functions::VirtualScope) -> Result<source2rust_host::native_functions::NativeFunction<{args}, {ret}>, crate::NativeAccessError> {{\n            let index = unsafe {{ self.sdk.raw().{slot}()? }};\n            Ok(unsafe {{ source2rust_host::native_functions::NativeFunction::from_virtual(self.as_ptr() as *mut core::ffi::c_void, index as usize, scope)? }})\n        }}",
+                    function.declaration
+                )?;
+                let key = format!("{scope}{}::{native_name}", if view == "ConstObject" { " (const)" } else { "" });
+                if snapshot
+                    .insert(key.clone(), format!("(VirtualScope) -> NativeFunction<{args}, {ret}>"))
+                    .is_some()
+                {
+                    return Err(format!("ergonomic API collision: {key}").into());
+                }
             }
             if owner.is_some() {
                 source.push_str("    }\n");

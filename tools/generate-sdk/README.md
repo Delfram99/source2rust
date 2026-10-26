@@ -69,7 +69,19 @@ Edit `crates/source2rust-sys/bindings.json`:
 
 - `headers`: SDK includes.
 - `types`: qualified public class names; public bases are traversed automatically.
+- `type_headers`: discover public record definitions in selected included headers.
+  Private nested types and uninstantiated templates are not selected.
 - `aliases`: names for concrete class-template specializations with type parameters.
+- `collections`: named `vector`, `map` or `dict` specializations, including `decltype`
+  of SDK fields. Generate checked indexing, traversal and native mutations using the
+  SDK implementation; the caller still owns synchronization and engine invariants.
+- `callbacks`: listener interface plus native `owner`, `register` and `unregister`
+  methods. Generate the C++ implementation and Rust subscriptions without handwritten
+  C++. Record/reference arguments cross as borrowed pointers; unsupported consuming
+  parameters and record/reference results are rejected. Callback mappings participate
+  in the subscription's ABI contract.
+- `virtual_hooks`: emit compiler-derived virtual slots and typed `NativeFunction`
+  builders for signatures supported by the host. It does not expand the host ABI.
 - `functions` and `globals`: qualified free functions (all overloads) and variables.
 - `enum_headers`: included headers whose public named and anonymous enum values
   are collected, even when no method uses that enum.

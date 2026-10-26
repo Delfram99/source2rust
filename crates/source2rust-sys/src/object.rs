@@ -5,6 +5,29 @@ use core::ptr::NonNull;
 
 use crate::{CallError, Sdk};
 
+/// A generated native listener registration. Dropping it unregisters the listener.
+/// Drop must run in the owning plugin's game-thread context. The native owner must
+/// remain alive until removal, including across map changes. A forgotten registration
+/// is removed before its plugin unloads. Callbacks run on the game thread.
+pub struct Subscription<'sdk> {
+    _sdk: &'sdk Sdk,
+    token: u64,
+    cancel: unsafe extern "C" fn(u64, *mut bool) -> bool,
+}
+
+impl<'sdk> Subscription<'sdk> {
+    pub(crate) fn new(sdk: &'sdk Sdk, token: u64, cancel: unsafe extern "C" fn(u64, *mut bool) -> bool) -> Option<Self> {
+        (token != 0).then_some(Self { _sdk: sdk, token, cancel })
+    }
+}
+
+impl Drop for Subscription<'_> {
+    fn drop(&mut self) {
+        let mut removed = false;
+        unsafe { (self.cancel)(self.token, &mut removed) };
+    }
+}
+
 mod sealed {
     pub trait Sealed {}
 }

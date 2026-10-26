@@ -75,7 +75,7 @@ adjust multiple-inheritance offsets. The full low-level API is available through
 All SDK calls are unsafe. Follow each native operation's ownership contract, including game-thread
 requirements, object lifetimes and network state notifications. Stop callbacks and
 release owned resources before unloading. Raw registrations bypass the safe API's
-automatic cleanup except the global ConVar subscription adapter described below.
+automatic cleanup except the generated listener subscriptions and global ConVar adapter described below.
 
 In the raw API, record values cross the boundary through pointers. Methods returning a record
 construct it in caller-provided, aligned, uninitialized storage; keep nontrivial
@@ -107,6 +107,39 @@ For raw storage, destroy `CUtlString` with its adapter destructor and `CCommand`
 may delete their object: do not use them to free values constructed in Rust storage.
 
 Vector callbacks are synchronous and borrow their arguments for that call only.
+Generated `*_Subscribe` adapters implement native listener interfaces with Rust
+function pointers and userdata. The ergonomic functions return `Subscription`;
+dropping it unregisters, and plugin unload also removes forgotten subscriptions.
+A successful registration transfers userdata to its release callback; failure leaves
+it with the caller. Release waits for active callbacks. Keep the native owner alive
+until removal, catch Rust panics inside FFI callbacks, and register and drop subscriptions
+in the owning plugin's game-thread context.
+Dispatch uses the host's native-hook lifecycle and owning plugin context. Hook
+installation is queued; callbacks begin after registration and installation.
+Notifications replayed inside native registration are skipped; read existing objects
+through SDK queries. Worker calls do not enter Rust. The configured interfaces are `IConVarListener` and
+`INetworkMessageProcessingPreFilter`; the latter must be removed before its channel dies.
+
+Virtual methods with scalar/pointer signatures also provide `<method>_function(scope)`:
+the extension derives their vtable slots through KHook. These return the existing
+`NativeFunction` with Pre/Post hooks, instance/vtable scope and automatic plugin cleanup.
+Record arguments/results remain supported by ordinary generated calls, but are not
+silently treated as scalar hook signatures. Complex hooks and worker-thread dispatch
+are not provided by this API.
+
+Schema fields, bases, enums and type specializations expose native metadata through
+generated accessors. Collection manipulators retain the SDK's action and pointer
+contracts. `EntityClassMap`, `SerializerClassDict` and `NetworkVarOverrides` provide
+typed container operations without reproducing their layouts in Rust; invalid indices
+return `NativeException`. Borrowed element pointers expire on native mutation.
+The registry, string-table interfaces and native message descriptors can be traversed
+in Rust. Allocate messages through the engine and pair them with
+`INetworkMessages::DeallocateNetMessageAbstract`, never a Rust allocator.
+`IProtobufBinding::ToString` takes the complete `CNetMessage` pointer, not `AsProto()`.
+`bf_read`/`bf_write` expose bitstream access and native message serialization. They
+borrow caller-owned buffers; keep them aligned as required by the SDK and alive
+until the reader/writer is finished.
+
 Global ConVar callbacks use `ICvar_InstallGlobalChangeCallback` and
 `ICvar_RemoveGlobalChangeCallback` adapters on the host's `g_pCVar`. A nonzero token
 transfers userdata to the host; its release callback runs after removal or plugin

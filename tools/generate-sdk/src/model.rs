@@ -35,6 +35,8 @@ pub struct Coverage {
 }
 
 pub struct Model {
+    pub subscriptions: BTreeMap<String, String>,
+    pub virtual_hooks: BTreeMap<String, String>,
     pub ergonomic: crate::ergonomic::Config,
     pub destruction: BTreeMap<String, (bool, bool)>,
     pub native_origins: BTreeMap<String, Vec<String>>,
@@ -53,6 +55,15 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
     let mut declarations = BTreeMap::new();
     index(root, &mut declarations);
     let mut model = Model {
+        virtual_hooks: BTreeMap::new(),
+        subscriptions: config
+            .callbacks
+            .keys()
+            .map(|name| {
+                let prefix = format!("source2rust_sdk_adapters_{}", identifier(name));
+                (format!("{prefix}_Subscribe"), format!("{prefix}_Unsubscribe"))
+            })
+            .collect(),
         ergonomic: config.ergonomic.clone(),
         destruction: BTreeMap::new(),
         native_origins: BTreeMap::new(),
@@ -93,7 +104,7 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
         }
     }
     let mut probes = BTreeMap::new();
-    for alias in config.aliases.keys() {
+    for alias in config.aliases.keys().chain(config.collections.keys()) {
         if let Some(ty) = declarations.get(alias).and_then(|e| e.get_typedef_underlying_type()) {
             let name = ty.get_canonical_type().get_display_name();
             model.native_names.insert(name.clone(), alias.clone());
@@ -236,6 +247,61 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
     }
     model.coverage.sort_by(|a, b| a.declaration.cmp(&b.declaration));
     Ok(model)
+}
+
+pub fn discover_types(root: Entity<'_>, config: &mut Config) -> Result<()> {
+    fn visit(entity: Entity<'_>, headers: &[String], found: &mut BTreeSet<String>, matched: &mut BTreeSet<String>) {
+        if matches!(entity.get_accessibility(), Some(Accessibility::Private | Accessibility::Protected)) {
+            return;
+        }
+        if entity.is_definition()
+            && entity.get_template().is_none()
+            && matches!(
+                entity.get_kind(),
+                EntityKind::ClassDecl | EntityKind::StructDecl | EntityKind::UnionDecl
+            )
+            && let Some(file) = entity.get_location().and_then(|l| l.get_file_location().file)
+        {
+            let path = file.get_path().to_string_lossy().replace('\\', "/");
+            for header in headers {
+                if path.ends_with(&format!("/{header}"))
+                    && let Some(name) = qualified(entity)
+                {
+                    matched.insert(header.clone());
+                    found.insert(name);
+                }
+            }
+        }
+        if matches!(
+            entity.get_kind(),
+            EntityKind::TranslationUnit
+                | EntityKind::Namespace
+                | EntityKind::LinkageSpec
+                | EntityKind::ClassDecl
+                | EntityKind::StructDecl
+                | EntityKind::UnionDecl
+        ) {
+            for child in entity.get_children() {
+                visit(child, headers, found, matched);
+            }
+        }
+    }
+    let mut found = BTreeSet::new();
+    let mut matched = BTreeSet::new();
+    for child in root.get_children() {
+        visit(child, &config.type_headers, &mut found, &mut matched);
+    }
+    for header in &config.type_headers {
+        if !matched.contains(header) {
+            return Err(format!("type header {header} contains no public record definitions").into());
+        }
+    }
+    for name in found {
+        if !config.types.contains(&name) {
+            config.types.push(name);
+        }
+    }
+    Ok(())
 }
 
 pub fn constant_probes(root: Entity<'_>, config: &mut Config) -> Result<String> {
@@ -526,7 +592,7 @@ fn probe<'tu>(declarations: &BTreeMap<String, Entity<'tu>>, alias: &str) -> Opti
     )
 }
 
-fn index<'tu>(entity: Entity<'tu>, out: &mut BTreeMap<String, Entity<'tu>>) {
+pub(crate) fn index<'tu>(entity: Entity<'tu>, out: &mut BTreeMap<String, Entity<'tu>>) {
     for child in entity.get_children() {
         if child.is_declaration()
             && let Some(name) = qualified(child)
@@ -560,7 +626,7 @@ fn find_functions<'tu>(entity: Entity<'tu>, name: &str, out: &mut BTreeMap<Strin
     }
 }
 
-fn qualified(entity: Entity<'_>) -> Option<String> {
+pub(crate) fn qualified(entity: Entity<'_>) -> Option<String> {
     let name = entity.get_name()?;
     if name.is_empty() {
         return None;
@@ -976,7 +1042,55 @@ impl Model {
             return;
         }
         match self.make_operation(entity, owner, &declaration, config.linked.contains(&key)) {
-            Ok(function) => {
+            Ok(mut function) => {
+                if let Some(adapter) = config.generated_adapters.get(&key) {
+                    function
+                        .body
+                        .push_str(&format!("\n// Adapter contract: {:x}", Sha256::digest(adapter.as_bytes())));
+                }
+                if config.virtual_hooks && entity.get_kind() == EntityKind::Method && entity.is_virtual_method() {
+                    let declaration = function
+                        .body
+                        .split_once("auto method = ")
+                        .and_then(|(_, tail)| tail.split_once(';'))
+                        .map(|(cast, _)| cast);
+                    let compatible = !function.record_result
+                        && function
+                            .result
+                            .as_ref()
+                            .is_none_or(|t| !t.rust.contains("extern ") && !t.rust.starts_with('['))
+                        && function.parameters.len() <= 16
+                        && entity
+                            .get_arguments()
+                            .unwrap_or_default()
+                            .iter()
+                            .all(|a| a.get_type().is_some_and(|t| t.get_canonical_type().get_kind() != TypeKind::Record))
+                        && function
+                            .parameters
+                            .iter()
+                            .all(|(_, t)| !t.rust.contains("extern ") && !t.rust.starts_with('['));
+                    if let Some(cast) = declaration.filter(|_| compatible) {
+                        let slot = format!("{}_virtual_index", function.name);
+                        let abi = format!(
+                            "virtual-index-u32;parameters={:?};result={:?};revision={}",
+                            function.parameters.iter().map(|(_, t)| (&t.cpp, &t.abi)).collect::<Vec<_>>(),
+                            function.result.as_ref().map(|t| (&t.cpp, &t.abi)),
+                            config.abi_revisions.get(&function.name).copied().unwrap_or(0),
+                        );
+                        self.virtual_hooks.insert(function.name.clone(), slot.clone());
+                        self.functions.push(Function {
+                            name: slot,
+                            parameters: Vec::new(),
+                            result: Some(WireType { cpp: "unsigned int".into(), rust: "u32".into(), abi }),
+                            record_result: false,
+                            // Erase argument types before KHook's unqualified template calls:
+                            // ADL would instantiate incomplete CNetMessagePB<T> argument types.
+                            // The pointer retains its declaring class and is never invoked.
+                            body: format!("auto method = {cast};\n#ifdef _WIN32\n*result = static_cast<unsigned int>(KHook::GetVtableIndex(reinterpret_cast<void ({}::*)()>(method)));\n#else\n*result = static_cast<unsigned int>(KHook::GetVtableIndex(method));\n#endif", owner.unwrap().get_display_name()),
+                            declaration: format!("{} virtual slot", function.declaration),
+                        });
+                    }
+                }
                 let origins = self
                     .native_origins
                     .get(&identifier(&key))

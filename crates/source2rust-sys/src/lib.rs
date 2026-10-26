@@ -23,7 +23,7 @@ compile_error!("source2rust-sys supports Windows MSVC x64 and Linux GNU x64");
 
 pub use generated::{SDK_REVISION, types};
 pub use generated::{api, raw};
-pub use object::{AsNative, AsNativeMut, ConstObject, Object, Owned};
+pub use object::{AsNative, AsNativeMut, ConstObject, Object, Owned, Subscription};
 
 /// Generated native objects. Calls retain the safety contracts of s2sdk.
 pub mod prelude {
@@ -52,6 +52,33 @@ impl fmt::Display for CallError {
     }
 }
 impl std::error::Error for CallError {}
+
+/// Failure to resolve an SDK virtual method or bind its native hook signature.
+#[derive(Debug)]
+pub enum NativeAccessError {
+    Sdk(CallError),
+    Host(source2rust_host::ApiError),
+}
+
+impl From<CallError> for NativeAccessError {
+    fn from(error: CallError) -> Self {
+        Self::Sdk(error)
+    }
+}
+impl From<source2rust_host::ApiError> for NativeAccessError {
+    fn from(error: source2rust_host::ApiError) -> Self {
+        Self::Host(error)
+    }
+}
+impl fmt::Display for NativeAccessError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Sdk(e) => e.fmt(f),
+            Self::Host(e) => e.fmt(f),
+        }
+    }
+}
+impl std::error::Error for NativeAccessError {}
 
 type Function = unsafe extern "C" fn();
 #[repr(C)]
