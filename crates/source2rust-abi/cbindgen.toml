@@ -67,6 +67,9 @@ include = [
     "TIMER_FLAG_STOP_ON_MAP_CHANGE",
 
     "S2RHostApi",
+    "S2RExtensionApi",
+    "S2RNativeEngineApi", "S2RNativeConVarApi",
+    "EXTENSION_ABI_VERSION",
     "S2RPluginInfo",
     "S2RPluginApi",
     "S2RPluginLifecycleApi",

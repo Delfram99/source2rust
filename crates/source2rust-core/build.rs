@@ -29,6 +29,7 @@ fn generate_ffi_header() -> BuildResult<()> {
     bindings.write_to_file(&output_path);
 
     println!("cargo::metadata=abi_header={}", abi_header.display());
+    println!("cargo::rustc-env=S2R_ABI_HEADER={}", abi_header.display());
     println!("cargo::metadata=ffi_header={}", output_path.display());
     println!("cargo::rerun-if-changed={}", config_path.display());
     println!("cargo::rerun-if-changed={}", crate_root.join("src").display());

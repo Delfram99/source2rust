@@ -8,6 +8,7 @@ members = [
     "crates/source2rust-runtime",
     "crates/source2rust-sdk",
     "crates/source2rust-sys",
+    "crates/source2rust-sys-extension",
     "crates/source2rust-cs2",
     "tools/generate-schema",
     "tools/generate-events",

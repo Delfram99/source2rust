@@ -2,7 +2,7 @@
 #include "tier0/icvar.h"
 
 #include "dispatch.hpp"
-#include "bridge.hpp"
+#include "extensions.hpp"
 #include "logger.hpp"
 #include "utils/module.hpp"
 #include "utils/utils.hpp"
@@ -238,7 +238,7 @@ bool ConVarManager::Unhook(uintptr_t id)
     return true;
 }
 
-uintptr_t ConVarManager::HookGlobal(GlobalChangeCallback callback, void* data, S2RConVarDrop release)
+uintptr_t ConVarManager::HookGlobal(S2RNativeConVarCallback callback, void* data, S2RConVarDrop release)
 {
     const auto owner = s2r_plugin_get_active();
     if (!m_Initialized || !s2r_plugin_can_register(owner) || !callback || !release || m_NextHook == (std::numeric_limits<uintptr_t>::max)())
@@ -259,7 +259,7 @@ uintptr_t ConVarManager::HookGlobal(GlobalChangeCallback callback, void* data, S
 
 void ConVarManager::OnChanged(ConVarRefAbstract* ref, CSplitScreenSlot slot, const char* value, const char* oldValue, ConVarUserInfoSet_t* userInfo)
 {
-    raw_sdk::CallScope dispatch;
+    extensions::CallScope dispatch;
     const uint64_t handle = static_cast<uint64_t>(ref->GetAccessIndex()) + 1;
     std::vector<std::shared_ptr<Change>> callbacks;
     for (const auto& [id, entry] : g_ConVars.m_Changes)

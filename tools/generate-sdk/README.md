@@ -1,7 +1,7 @@
 # s2sdk bindings generator
 
 `cargo sdk` generates `source2rust-sys` Rust bindings and matching C ABI adapters
-compiled into the native host. Plugins do not link another SDK or native allocator.
+compiled into `source2rust-sys-extension`. Plugins do not link another SDK or native allocator.
 The existing host API version and safe SDK remain unchanged.
 
 ## Regenerate
@@ -21,9 +21,9 @@ Linux with LLVM 14. The host platform, MSVC include paths and Clang resource hea
 are detected automatically. `--target`, `--compile-commands` and repeated
 `--clang-arg` options remain available for custom toolchains.
 
-The generator prepares a fresh compilation database through the host build script,
-without compiling the host's C++ or requiring existing bindings to be current. It
-uses the host's include paths and definitions, rejects modified SDK files and
+The generator prepares a fresh compilation database through the extension build script,
+without compiling C++ or requiring existing bindings to be current. It
+uses the shared native build configuration, rejects modified SDK files and
 validates generated C++ before writing output. `--check` verifies committed output
 without rewriting it. Unchanged generated files keep their timestamps.
 
@@ -42,10 +42,11 @@ declarations stop generation before outputs are written. Review them, then use
 Older reports without a public API snapshot also require this review once.
 SDK renames and signature changes may require changes in plugins using the raw API.
 Regenerate on both platforms, run the checks below and smoke-test the server.
-Each native build verifies hashes of SDK headers, adapter headers and binding configuration.
+The extension build verifies hashes of SDK headers, adapter headers and binding configuration.
 Keep both platforms' Rust, C++ and coverage files together in the same change.
-Rebuild the host and plugins using `source2rust-sys` together when their contract
-changes. Safe-only plugins do not depend on this raw binding fingerprint.
+Rebuild the extension after regeneration and the host when SDK headers change.
+Rust plugins keep working when their used operations retain compatible contracts.
+Only consumers of removed or incompatible operations need rebuilding.
 
 ## Extend
 
@@ -84,9 +85,28 @@ Public fields containing private types use `decltype` and opaque storage without
 exposing the private declarations. Coverage marks explicit adapters as `adapted`,
 including which functions replace the original declaration.
 
-The interface fingerprint covers the target, SDK inputs, adapter headers and generated contract.
-Different fingerprints fail `Sdk::connect()` before table access. It checks the
-plugin/host binding match, not compatibility of the SDK with a new game update.
+The stable `S2RSdkApi001` interface resolves individual operations by SHA-256 IDs.
+An ID covers the target, native call signature, generated adapter, storage size and
+alignment of argument/result types, callbacks and referenced enum values. It excludes
+SDK revision, whole headers, table indices and Rust overload names. Added or removed
+unrelated operations therefore do not change existing IDs. Opaque record internals
+are interpreted by current C++; their methods are not included in the storage contract.
+The report records IDs in `operation_contracts`; `contract` is a generation digest
+for diagnostics, not a connection requirement. The host and extension still check
+matching SDK headers because both execute native SDK code.
+
+For incompatible ownership or behavior changes that retain the same signature,
+increment `abi_revisions` for the affected generated operation name in `bindings.json`:
+
+```json
+"abi_revisions": { "SomeType_SomeMethod": 1 }
+```
+
+Keep that revision in subsequent generations. Unknown names are rejected. Changes to
+constants still require review: Rust constants are inlined, so no resolver can infer
+which integer flags a compiled plugin used. Mark affected operation contracts when
+an old value would become unsafe or acquire a different meaning. `unsafe` code that
+bypasses generated operations is outside this compatibility check.
 
 ## Verify
 
@@ -94,10 +114,13 @@ plugin/host binding match, not compatibility of the SDK with a new game update.
 cargo test -p generate-sdk -p source2rust-host -p source2rust-sys
 cargo clippy -p generate-sdk -p source2rust-host -p source2rust-sys --all-targets -- -D warnings
 cargo doc -p source2rust-sys --no-deps
-cargo build --release -p source2rust
+cargo build --release -p source2rust -p source2rust-sys-extension
 ```
 
 The generator test compiles and runs a C++ shared library with generated Rust
 bindings. It exercises overloads, templates, multiple inheritance, native object
-lifetimes, fields, callbacks and exception containment. Run it on both platforms.
+lifetimes, fields, callbacks and exception containment. It also runs the same compiled
+Rust executable against an updated C++ library, verifying compatible additions and
+rejection of changed storage, enums, callbacks, removed operations and explicit ABI revisions.
+Run it on both platforms.
 Changes to the configured engine surface additionally need a real server smoke test.

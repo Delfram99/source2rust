@@ -37,6 +37,27 @@ struct BuildOptions {
     addons_directory: Option<PathBuf>,
 }
 
+#[derive(Deserialize)]
+#[serde(rename_all = "kebab-case")]
+enum ExtensionManifestSource {
+    Manifest(String),
+    GeneratedManifest(String),
+}
+
+struct ExtensionPackage {
+    id: String,
+    package: String,
+    directory: PathBuf,
+    manifest: ExtensionManifestSource,
+    out_dir: Option<PathBuf>,
+    binary: Option<PathBuf>,
+}
+
+struct BuildOutput {
+    core_out: PathBuf,
+    extensions: Vec<ExtensionPackage>,
+}
+
 fn main() -> ExitCode {
     match run() {
         Ok(()) => ExitCode::SUCCESS,
@@ -61,9 +82,16 @@ fn run() -> TaskResult<()> {
             let config = load_build_config(root)?;
             let sdk = options.sdk.as_deref().unwrap_or(&config.sdk);
             validate_component(sdk, "SDK name").map_err(|error| -> Box<dyn std::error::Error> { error.into() })?;
-            let out_dir = cargo_build(root, options.release, sdk)?;
-            update_compilation_database(root, &out_dir)?;
-            package(root, options.release, sdk, options.addons_directory.as_deref(), &config)
+            let output = cargo_build(root, options.release, sdk)?;
+            update_compilation_database(root, &output.core_out)?;
+            package(
+                root,
+                options.release,
+                sdk,
+                options.addons_directory.as_deref(),
+                &config,
+                &output.extensions,
+            )
         }
         "fmt-cpp" => {
             if let Some(argument) = arguments.next() {
@@ -109,14 +137,66 @@ fn load_build_config(root: &Path) -> TaskResult<BuildConfig> {
     Ok(serde_json::from_str(&fs::read_to_string(path)?)?)
 }
 
-fn cargo_build(root: &Path, release: bool, sdk: &str) -> TaskResult<PathBuf> {
+fn workspace_extensions(root: &Path, cargo: &std::ffi::OsStr) -> TaskResult<Vec<ExtensionPackage>> {
+    let output = Command::new(cargo)
+        .current_dir(root)
+        .args(["metadata", "--format-version=1", "--no-deps", "--locked"])
+        .output()?;
+    if !output.status.success() {
+        return Err(format!("cargo metadata failed: {}", String::from_utf8_lossy(&output.stderr)).into());
+    }
+    let metadata: Value = serde_json::from_slice(&output.stdout)?;
+    let members = metadata["workspace_members"].as_array().ok_or("missing workspace members")?;
+    let mut extensions = Vec::new();
+    for package in metadata["packages"].as_array().ok_or("missing workspace packages")? {
+        if !members.contains(&package["id"]) {
+            continue;
+        }
+        let Some(config) = package.pointer("/metadata/source2rust-extension") else {
+            continue;
+        };
+        let manifest: ExtensionManifestSource = serde_json::from_value(config.clone())?;
+        let path = match &manifest {
+            ExtensionManifestSource::Manifest(p) | ExtensionManifestSource::GeneratedManifest(p) => p,
+        };
+        validate_relative_path(path)?;
+        let targets = package["targets"].as_array().ok_or("missing extension targets")?;
+        if targets
+            .iter()
+            .filter(|t| t["crate_types"].as_array().is_some_and(|k| k.iter().any(|k| k == "cdylib")))
+            .count()
+            != 1
+        {
+            return Err("each bundled extension must have one cdylib target".into());
+        }
+        let directory = Path::new(package["manifest_path"].as_str().ok_or("missing Cargo manifest path")?)
+            .parent()
+            .ok_or("invalid Cargo manifest path")?
+            .to_path_buf();
+        extensions.push(ExtensionPackage {
+            id: package["id"].as_str().ok_or("missing package ID")?.into(),
+            package: package["name"].as_str().ok_or("missing package name")?.into(),
+            directory,
+            manifest,
+            out_dir: None,
+            binary: None,
+        });
+    }
+    Ok(extensions)
+}
+
+fn cargo_build(root: &Path, release: bool, sdk: &str) -> TaskResult<BuildOutput> {
     let cargo = env::var_os("CARGO").unwrap_or_else(|| OsString::from("cargo"));
+    let mut extensions = workspace_extensions(root, &cargo)?;
     let mut command = Command::new(cargo);
     command
         .current_dir(root)
         .env("SOURCE2RUST_SDK", sdk)
         .args(["build", "--package", "source2rust", "--message-format=json-render-diagnostics"])
         .stdout(Stdio::piped());
+    for extension in &extensions {
+        command.args(["--package", &extension.package]);
+    }
     if release {
         command.arg("--release");
     }
@@ -129,13 +209,34 @@ fn cargo_build(root: &Path, release: bool, sdk: &str) -> TaskResult<PathBuf> {
             println!("{line}");
             continue;
         };
-        if message.get("reason").and_then(Value::as_str) == Some("compiler-message")
+        let reason = message["reason"].as_str();
+        if reason == Some("compiler-message")
             && let Some(rendered) = message.pointer("/message/rendered").and_then(Value::as_str)
         {
             eprint!("{rendered}");
         }
-        if message.get("reason").and_then(Value::as_str) == Some("build-script-executed")
-            && let Some(candidate) = message.get("out_dir").and_then(Value::as_str).map(PathBuf::from)
+        if let Some(extension) = extensions
+            .iter_mut()
+            .find(|e| message["package_id"].as_str() == Some(e.id.as_str()))
+        {
+            if reason == Some("build-script-executed") {
+                extension.out_dir = message["out_dir"].as_str().map(PathBuf::from);
+            }
+            if reason == Some("compiler-artifact")
+                && message
+                    .pointer("/target/crate_types")
+                    .and_then(Value::as_array)
+                    .is_some_and(|types| types.iter().any(|t| t == "cdylib"))
+                && let Some(files) = message["filenames"].as_array()
+            {
+                extension.binary = files
+                    .iter()
+                    .filter_map(Value::as_str)
+                    .map(PathBuf::from)
+                    .find(|p| p.extension().and_then(|e| e.to_str()) == Some(if cfg!(windows) { "dll" } else { "so" }));
+            }
+        } else if reason == Some("build-script-executed")
+            && let Some(candidate) = message["out_dir"].as_str().map(PathBuf::from)
             && candidate
                 .parent()
                 .and_then(Path::file_name)
@@ -152,7 +253,63 @@ fn cargo_build(root: &Path, release: bool, sdk: &str) -> TaskResult<PathBuf> {
     if !status.success() {
         return Err(format!("cargo build failed with status {status}").into());
     }
-    out_dir.ok_or_else(|| "Cargo did not report the source2rust build output directory".into())
+    Ok(BuildOutput {
+        core_out: out_dir.ok_or("Cargo did not report the source2rust build output directory")?,
+        extensions,
+    })
+}
+
+fn package_extensions(extensions: &[ExtensionPackage], directory: &Path, addons: &Path, managed: &mut BTreeSet<String>) -> TaskResult<()> {
+    let platform = if cfg!(windows) { "win64" } else { "linuxsteamrt64" };
+    let suffix = if cfg!(windows) { "dll" } else { "so" };
+    let mut names = BTreeSet::new();
+    let mut interfaces = BTreeSet::new();
+    for extension in extensions {
+        let source = match &extension.manifest {
+            ExtensionManifestSource::Manifest(path) => extension.directory.join(path),
+            ExtensionManifestSource::GeneratedManifest(path) => extension
+                .out_dir
+                .as_ref()
+                .ok_or_else(|| format!("{} did not produce a manifest output directory", extension.package))?
+                .join(path),
+        };
+        let bytes = fs::read(&source)?;
+        let manifest: Value = serde_json::from_slice(&bytes)?;
+        let name = manifest["name"].as_str().ok_or("extension manifest has no name")?;
+        if name.is_empty()
+            || name.len() > 64
+            || !name
+                .bytes()
+                .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || matches!(b, b'_' | b'-'))
+        {
+            return Err(format!("invalid extension name in {}", source.display()).into());
+        }
+        if !names.insert(name.to_owned()) {
+            return Err(format!("duplicate bundled extension {name}").into());
+        }
+        let provided = manifest["interfaces"]
+            .as_array()
+            .filter(|a| !a.is_empty())
+            .ok_or("extension provides no interfaces")?;
+        for interface in provided {
+            let interface = interface.as_str().ok_or("invalid extension interface")?;
+            if !interfaces.insert(interface.to_owned()) {
+                return Err(format!("conflicting extension interface {interface}").into());
+            }
+        }
+        let library = extension
+            .binary
+            .as_ref()
+            .ok_or_else(|| format!("Cargo did not produce a library for {}", extension.package))?;
+        fs::create_dir_all(directory.join(platform))?;
+        let destination = directory.join(platform).join(format!("{name}.{suffix}"));
+        fs::copy(library, &destination)?;
+        record_managed_file(addons, &destination, managed)?;
+        let destination = directory.join(format!("{name}.json"));
+        fs::write(&destination, bytes)?;
+        record_managed_file(addons, &destination, managed)?;
+    }
+    Ok(())
 }
 
 fn update_compilation_database(root: &Path, out_dir: &Path) -> TaskResult<()> {
@@ -164,7 +321,14 @@ fn update_compilation_database(root: &Path, out_dir: &Path) -> TaskResult<()> {
     Ok(())
 }
 
-fn package(root: &Path, release: bool, sdk: &str, addons_directory: Option<&Path>, config: &BuildConfig) -> TaskResult<()> {
+fn package(
+    root: &Path,
+    release: bool,
+    sdk: &str,
+    addons_directory: Option<&Path>,
+    config: &BuildConfig,
+    extensions: &[ExtensionPackage],
+) -> TaskResult<()> {
     let metadata_path = plugin_crate(root).join("plugin-metadata.json");
     let metadata: PluginMetadata = serde_json::from_str(&fs::read_to_string(metadata_path)?)?;
     validate_component(&metadata.alias, "plugin alias").map_err(|error| -> Box<dyn std::error::Error> { error.into() })?;
@@ -194,6 +358,8 @@ fn package(root: &Path, release: bool, sdk: &str, addons_directory: Option<&Path
     let binary_destination = binary_directory.join(format!("{}.{}", metadata.alias, extension));
     fs::copy(&source_binary, &binary_destination)?;
     record_managed_file(&addons, &binary_destination, &mut managed_files)?;
+
+    package_extensions(extensions, &plugin_directory.join("extensions"), &addons, &mut managed_files)?;
 
     if cfg!(windows) {
         let source_pdb = target.join(format!("{}.pdb", metadata.alias));

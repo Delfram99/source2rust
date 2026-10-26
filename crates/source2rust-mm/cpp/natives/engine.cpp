@@ -1,4 +1,5 @@
 #include "engine.hpp"
+#include "sdk_abi.hpp"
 #include "source2rust_ffi.hpp"
 
 #include "../plugin.hpp"
@@ -11,12 +12,40 @@
 #include <entity2/entityinstance.h>
 #include <interfaces/interfaces.h>
 #include <networksystem/inetworksystem.h>
+#include <cstring>
 #include <filesystem>
 #include <string>
 #include <string_view>
 
 namespace source2rust
 {
+namespace
+{
+void* GetGlobal(const char* name)
+{
+    if (!name)
+        return nullptr;
+#define S2R_GLOBAL(variable) if (std::strcmp(name, #variable) == 0) return variable
+    S2R_GLOBAL(g_pCVar);
+    S2R_GLOBAL(g_pSchemaSystem);
+    S2R_GLOBAL(g_pEngineServer);
+    S2R_GLOBAL(g_pNetworkServerService);
+    S2R_GLOBAL(g_pNetworkMessages);
+    S2R_GLOBAL(g_pNetworkSystem);
+    S2R_GLOBAL(g_pFullFileSystem);
+    S2R_GLOBAL(g_pResourceSystem);
+    S2R_GLOBAL(g_pGameResourceServiceServer);
+#undef S2R_GLOBAL
+    return nullptr;
+}
+}  // namespace
+
+const S2RNativeEngineApi* NativeEngineApi() noexcept
+{
+    static const S2RNativeEngineApi api{S2R_SDK_ABI, &GetGlobal};
+    return &api;
+}
+
 const char* GetServerLanguage()
 {
     return g_CoreConfig.ServerLanguage();

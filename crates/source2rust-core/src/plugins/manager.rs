@@ -53,6 +53,7 @@ impl LoadedPlugin {
             };
         }
 
+        crate::extensions::clear_plugin(self.id);
         crate::interfaces::clear_plugin(self.id);
         crate::timers::clear_plugin(self.id);
         crate::menus::clear_plugin(self.id);

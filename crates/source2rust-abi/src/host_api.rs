@@ -8,6 +8,44 @@ pub struct S2RHostApi {
     pub log: unsafe extern "C" fn(level: u32, message: *const c_char),
 }
 
+/// Native extensions are retained until host shutdown, after all plugins unload.
+/// Callbacks must not unwind. A failed on_load must leave no registered resources.
+/// The on_load host pointer is borrowed for that call; copy the table to retain it.
+/// Lifecycle callbacks have no active plugin. is_busy must be a side-effect-free query.
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct S2RExtensionApi {
+    pub size: u32,
+    pub version: u32,
+    pub on_load: Option<unsafe extern "C" fn(host: *const S2RHostApi) -> bool>,
+    pub on_unload: Option<unsafe extern "C" fn()>,
+    pub get_interface: Option<unsafe extern "C" fn(name: *const c_char) -> *const c_void>,
+    pub is_busy: Option<unsafe extern "C" fn() -> bool>,
+    pub clear_plugin: Option<unsafe extern "C" fn(owner: usize)>,
+}
+
+pub type S2RGetExtensionApi = unsafe extern "C" fn(version: u32) -> *const S2RExtensionApi;
+
+/// Borrowed engine globals, available to any native extension. Check sdk_abi before use.
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct S2RNativeEngineApi {
+    pub sdk_abi: *const c_char,
+    pub get_global: unsafe extern "C" fn(name: *const c_char) -> *mut c_void,
+}
+
+pub type S2RNativeConVarCallback = unsafe extern "C" fn(*mut c_void, *mut c_void, i32, *const c_char, *const c_char, *mut c_void);
+
+/// Raw ConVar subscriptions owned by the calling plugin, with deferred callback cleanup.
+/// A nonzero token transfers data ownership; failure leaves it with the caller.
+/// Callback arguments are borrowed for that invocation. release runs once after the last active callback.
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct S2RNativeConVarApi {
+    pub hook_global: unsafe extern "C" fn(*mut c_void, S2RNativeConVarCallback, *mut c_void, unsafe extern "C" fn(*mut c_void)) -> usize,
+    pub unhook: unsafe extern "C" fn(*mut c_void, usize) -> bool,
+}
+
 pub const IFACE_PLAYER: &[u8] = b"S2RPlayerApi\0";
 pub const IFACE_LISTENER: &[u8] = b"S2RListenerApi\0";
 pub const IFACE_SCHEMA: &[u8] = b"S2RSchemaApi\0";

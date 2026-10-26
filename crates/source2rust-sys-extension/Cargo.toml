@@ -1,0 +1,30 @@
+[package]
+name = "source2rust-sys-extension"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[package.metadata.source2rust-extension]
+generated-manifest = "extension.json"
+
+[lib]
+crate-type = ["cdylib"]
+test = false
+doctest = false
+
+[dependencies]
+source2rust-abi.workspace = true
+
+[build-dependencies]
+cc.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.10"
+source2rust-abi.workspace = true
+
+[lints]
+workspace = true

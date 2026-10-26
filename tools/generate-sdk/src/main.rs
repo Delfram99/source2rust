@@ -17,6 +17,8 @@ type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 #[derive(Deserialize)]
 struct Config {
     headers: Vec<String>,
+    #[serde(default)]
+    abi_revisions: BTreeMap<String, u32>,
     types: Vec<String>,
     #[serde(default)]
     aliases: BTreeMap<String, String>,
@@ -182,7 +184,7 @@ fn run() -> Result<()> {
         return Err("s2sdk has local changes; bindings must be generated from a pinned SDK revision".into());
     }
     let model = model::extract(unit.get_entity(), &config)?;
-    let (rust, cpp) = emit::generate(&model, &source)?;
+    let (rust, cpp) = emit::generate(&model, &source, triple)?;
     let validation_source = format!(
         "#include \"{}\"\n{cpp}",
         directory.join("native/bridge.hpp").display().to_string().replace('\\', "/")
@@ -212,8 +214,7 @@ fn run() -> Result<()> {
             serde_json::to_string(&binding_inputs)?
         ))
     );
-    let rust = rust.replace("@CONTRACT@", &contract).replace("@REVISION@", &revision);
-    let cpp = cpp.replace("@CONTRACT@", &contract);
+    let rust = rust.replace("@REVISION@", &revision);
     let report = serde_json::to_string_pretty(&serde_json::json!({
         "sdk_revision": revision,
         "target": triple,
@@ -225,6 +226,7 @@ fn run() -> Result<()> {
         "types": model.types.len(),
         "declarations": model.coverage,
         "public_api": model.public_api(),
+        "operation_contracts": emit::contracts(&model, triple)?,
     }))? + "\n";
     let report_path = directory.join(format!("coverage/{target}.json"));
     if report_path.exists() {
@@ -281,7 +283,7 @@ fn prepare_database(root: &Path, triple: &str) -> Result<PathBuf> {
         .args([
             "check",
             "-p",
-            "source2rust",
+            "source2rust-sys-extension",
             "--target",
             triple,
             "--message-format=json-render-diagnostics",
@@ -308,7 +310,7 @@ fn prepare_database(root: &Path, triple: &str) -> Result<PathBuf> {
                 .and_then(Path::file_name)
                 .and_then(|name| name.to_str())
                 .is_some_and(|name| {
-                    name.strip_prefix("source2rust-")
+                    name.strip_prefix("source2rust-sys-extension-")
                         .is_some_and(|hash| !hash.is_empty() && hash.bytes().all(|byte| byte.is_ascii_hexdigit()))
                 })
         {
@@ -354,6 +356,8 @@ fn coverage_changes(previous: &str, current: &str) -> Result<CoverageChanges> {
         declarations: Vec<Declaration>,
         #[serde(default)]
         public_api: Option<BTreeMap<String, String>>,
+        #[serde(default)]
+        operation_contracts: Option<BTreeMap<String, String>>,
     }
     let declarations =
         |entries: Vec<Declaration>| -> BTreeMap<String, Declaration> { entries.into_iter().map(|d| (d.declaration.clone(), d)).collect() };
@@ -385,6 +389,22 @@ fn coverage_changes(previous: &str, current: &str) -> Result<CoverageChanges> {
         }
         (Some(_), None) => return Err("new coverage report has no public API snapshot".into()),
         (None, None) => {}
+    }
+    match (&previous.operation_contracts, &current.operation_contracts) {
+        (Some(old), Some(new)) => {
+            for (name, id) in old {
+                if new.get(name) != Some(id) {
+                    changes.messages.push(format!("~ operation ABI: {name}"));
+                    changes.breaking = true;
+                }
+            }
+        }
+        (None, Some(_)) => {
+            changes.messages.push("Review the initial per-operation ABI contracts".into());
+            changes.breaking = true;
+        }
+        (Some(_), None) => return Err("new report has no operation contracts".into()),
+        _ => {}
     }
     let previous = declarations(previous.declarations);
     let current = declarations(current.declarations);

@@ -71,7 +71,23 @@ bool Write(uint64_t handle, T value)
     ConVarWriteRef(*ref).Set(value);
     return true;
 }
+
+uintptr_t HookConVar(void* self, S2RNativeConVarCallback callback, void* data, void (*release)(void*))
+{
+    return self && self == g_pCVar ? g_ConVars.HookGlobal(callback, data, release) : 0;
+}
+
+bool UnhookConVar(void* self, uintptr_t token)
+{
+    return self && self == g_pCVar && g_ConVars.Unhook(token);
+}
 }  // namespace
+
+const S2RNativeConVarApi* NativeConVarApi() noexcept
+{
+    static const S2RNativeConVarApi api{&HookConVar, &UnhookConVar};
+    return &api;
+}
 
 uint64_t CreateConVarBool(const char* name, const char* description, bool value, uint64_t flags)
 {

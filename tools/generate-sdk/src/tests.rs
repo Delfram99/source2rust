@@ -48,6 +48,7 @@ private:
     struct Hidden { int value = 43; };
 public:
     Hidden public_field;
+    struct { int value; } anonymous_field;
     int value;
     Mode mode = Mode::First;
     int values[3] = {1, 2, 3};
@@ -134,6 +135,18 @@ fn generated_bridge_round_trip() -> Result<()> {
     let unit = parse(&format!("{FIXTURE}\n{probes}"))?;
     check_diagnostics(&unit)?;
     let model = model::extract(unit.get_entity(), &config)?;
+    let relocated = directory.path().join("relocated/fixture-input.cpp");
+    let relocated_unit = index
+        .parser(&relocated)
+        .arguments(&["-x", "c++", "-std=c++20"])
+        .unsaved(&[Unsaved::new(&relocated, format!("{FIXTURE}\n{probes}"))])
+        .parse()?;
+    check_diagnostics(&relocated_unit)?;
+    let relocated_model = model::extract(relocated_unit.get_entity(), &config)?;
+    assert_eq!(
+        emit::contracts(&model, std::env::consts::OS)?,
+        emit::contracts(&relocated_model, std::env::consts::OS)?
+    );
     assert_eq!(
         model
             .functions
@@ -265,13 +278,13 @@ fn generated_bridge_round_trip() -> Result<()> {
         assert!(model::extract(unit.get_entity(), &invalid).is_err());
     }
 
-    let (rust, cpp) = emit::generate(&model, FIXTURE)?;
-    fs::write(
-        directory.path().join("generated.rs"),
-        rust.replace("@CONTRACT@", "test").replace("@REVISION@", "test"),
-    )?;
+    let (rust, cpp) = emit::generate(&model, FIXTURE, std::env::consts::OS)?;
+    fs::write(directory.path().join("generated.rs"), rust.replace("@REVISION@", "test"))?;
     let bridge = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../crates/source2rust-sys/native/bridge.hpp");
-    let cpp = format!("#include \"{}\"\n{cpp}\nint demo::Object::Linked() {{ return 19; }}\n#ifdef _WIN32\n#define EXPORT __declspec(dllexport)\n#else\n#define EXPORT\n#endif\nextern \"C\" EXPORT const void* fixture_interface(const char* name) {{ return source2rust::raw_sdk::GetInterface(name); }}\nextern \"C\" EXPORT bool fixture_dispatching() {{ return source2rust::raw_sdk::Dispatching(); }}\n", bridge.display().to_string().replace('\\', "/")).replace("@CONTRACT@", "test");
+    let cpp = format!(
+        "#include \"{}\"\n{cpp}\nint demo::Object::Linked() {{ return 19; }}\n#ifdef _WIN32\n#define EXPORT __declspec(dllexport)\n#else\n#define EXPORT\n#endif\nextern \"C\" EXPORT const void* fixture_interface(const char* name) {{ return source2rust::raw_sdk::GetInterface(name); }}\nextern \"C\" EXPORT bool fixture_dispatching() {{ return source2rust::raw_sdk::Dispatching(); }}\n",
+        bridge.display().to_string().replace('\\', "/")
+    );
     let cpp_path = directory.path().join("fixture.cpp");
     fs::write(
         &cpp_path,
@@ -315,26 +328,28 @@ fn generated_bridge_round_trip() -> Result<()> {
         candidates[0].name.clone()
     };
     let harness = r#"
-mod generated;
-use generated::types;
-use std::{mem::MaybeUninit, ptr::NonNull};
-#[derive(Debug)] pub struct NativeException;
-pub struct Sdk { functions: NonNull<generated::Functions> }
+use std::mem::MaybeUninit;
+mod source2rust_host {
+    pub fn query_host_interface(name: &core::ffi::CStr) -> Result<Option<core::ptr::NonNull<core::ffi::c_void>>, ()> {
+        Ok(core::ptr::NonNull::new(unsafe { super::fixture_interface(name.as_ptr()) }))
+    }
+}
 unsafe extern "C" {
     fn fixture_interface(name: *const core::ffi::c_char) -> *mut core::ffi::c_void;
     fn fixture_dispatching() -> bool;
 }
 unsafe extern "C" fn callback(value: i32) -> i32 {
     assert!(unsafe { fixture_dispatching() });
-    let sdk = Sdk { functions: NonNull::new(unsafe { fixture_interface(generated::INTERFACE_NAME.as_ptr()) }).unwrap().cast() };
+    let sdk = Sdk::connect().unwrap();
     assert_eq!(unsafe { sdk.@FREE_INT@(value).unwrap() }, value + 1);
     assert!(unsafe { fixture_dispatching() });
     value * 2
 }
 fn main() { unsafe {
-    assert!(fixture_interface(c"S2RSdk.wrong-contract".as_ptr()).is_null());
+    let updated = std::env::args().nth(1).as_deref() == Some("updated");
+    assert!(fixture_interface(c"S2RSdkApi002".as_ptr()).is_null());
     assert!(!fixture_dispatching());
-    let sdk = Sdk { functions: NonNull::new(fixture_interface(generated::INTERFACE_NAME.as_ptr())).unwrap().cast() };
+    let sdk = Sdk::connect().unwrap();
     let mut object = Box::pin(MaybeUninit::<types::demo_Object>::uninit());
     let pointer = object.as_mut().get_unchecked_mut().as_mut_ptr();
     sdk.@OBJECT_CONSTRUCT@(11, pointer).unwrap();
@@ -354,22 +369,48 @@ fn main() { unsafe {
     assert_ne!(left.cast::<u8>(), right.cast::<u8>());
     assert_eq!(sdk.demo_Left_ReadLeft(left).unwrap(), 5);
     assert_eq!(sdk.demo_Right_ReadRight(right).unwrap(), 7);
-    assert_eq!(sdk.demo_Object_mode_get(pointer).unwrap(), 3);
-    sdk.demo_Object_mode_set(pointer, 9).unwrap();
-    assert_eq!(sdk.demo_Object_mode_get(pointer).unwrap(), 9);
+    if updated {
+        assert!(matches!(sdk.demo_Object_mode_get(pointer), Err(CallError::Unavailable { .. })));
+        assert!(matches!(sdk.demo_Object_mode_set(pointer, 9), Err(CallError::Unavailable { .. })));
+    } else {
+        assert_eq!(sdk.demo_Object_mode_get(pointer).unwrap(), 3);
+        sdk.demo_Object_mode_set(pointer, 9).unwrap();
+        assert_eq!(sdk.demo_Object_mode_get(pointer).unwrap(), 9);
+    }
     let values = sdk.demo_Object_values_get(pointer).unwrap();
     (*values)[1] = 23;
     assert_eq!((*sdk.demo_Object_values_get_const(pointer).unwrap())[1], 23);
-    assert_eq!(sdk.demo_Object_Callback(pointer, Some(callback)).unwrap(), 32);
+    if updated {
+        assert!(matches!(sdk.demo_Object_Callback(pointer, Some(callback)), Err(CallError::Unavailable { .. })));
+    } else {
+        assert_eq!(sdk.demo_Object_Callback(pointer, Some(callback)).unwrap(), 32);
+    }
     let mut value = Box::pin(MaybeUninit::<types::demo_Value>::uninit());
     let value_pointer = value.as_mut().get_unchecked_mut().as_mut_ptr();
-    sdk.demo_Object_ValueResult(pointer, 73, value_pointer).unwrap();
-    assert_eq!(sdk.demo_Object_ByValue(pointer, value_pointer).unwrap(), 73);
-    assert!(sdk.demo_Object_Fail(pointer).is_err());
+    if updated {
+        std::ptr::write_bytes(value_pointer.cast::<u8>(), 0xa5, std::mem::size_of::<types::demo_Value>());
+        assert!(matches!(sdk.demo_Object_ValueResult(pointer, 73, value_pointer), Err(CallError::Unavailable { .. })));
+        assert!(std::slice::from_raw_parts(value_pointer.cast::<u8>(), std::mem::size_of::<types::demo_Value>()).iter().all(|b| *b == 0xa5));
+        assert!(matches!(sdk.demo_Object_ByValue(pointer, value_pointer), Err(CallError::Unavailable { .. })));
+        // Adding an overload changed the generated Rust name, but not this existing operation's ABI.
+        assert!(matches!(sdk.demo_Object_Fail(pointer), Err(CallError::NativeException)));
+    } else {
+        sdk.demo_Object_ValueResult(pointer, 73, value_pointer).unwrap();
+        assert_eq!(sdk.demo_Object_ByValue(pointer, value_pointer).unwrap(), 73);
+        assert!(matches!(sdk.demo_Object_Fail(pointer), Err(CallError::NativeException)));
+    }
     assert!(!fixture_dispatching());
-    assert_eq!(sdk.demo_Object_Linked(pointer).unwrap(), 19);
+    if updated {
+        assert!(matches!(sdk.demo_Object_Linked(pointer), Err(CallError::Unavailable { .. })));
+    } else {
+        assert_eq!(sdk.demo_Object_Linked(pointer).unwrap(), 19);
+    }
     assert_eq!(sdk.@FREE_INT@(8).unwrap(), 9);
-    assert_eq!(sdk.@FREE_DOUBLE@(8.0).unwrap(), 8.5);
+    if updated {
+        assert!(matches!(sdk.@FREE_DOUBLE@(8.0), Err(CallError::Unavailable { .. })));
+    } else {
+        assert_eq!(sdk.@FREE_DOUBLE@(8.0).unwrap(), 8.5);
+    }
     let mut copy = Box::pin(MaybeUninit::<types::demo_Object>::uninit());
     let copy_pointer = copy.as_mut().get_unchecked_mut().as_mut_ptr();
     sdk.demo_Object_Make(pointer, 31, copy_pointer).unwrap();
@@ -418,6 +459,11 @@ fn main() { unsafe {
         ("IMPLICIT_CONSTRUCT", name("demo_Implicit_construct_", None)),
         ("OWNED_BOX_CONSTRUCT", name("OwnedIntBox_construct_", None)),
     ];
+    let runtime = fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../crates/source2rust-sys/src/lib.rs"))?
+        .replace("#![doc = include_str!(\"../README.md\")]", "")
+        .replace("generated/windows.rs", "generated.rs")
+        .replace("generated/linux.rs", "generated.rs");
+    let harness = format!("{runtime}\n{harness}");
     let harness = replacements
         .into_iter()
         .fold(harness.to_owned(), |source, (key, name)| source.replace(&format!("@{key}@"), &name));
@@ -446,6 +492,46 @@ fn main() { unsafe {
     )?;
     successful(
         Command::new(&executable)
+            .current_dir(directory.path())
+            .env("LD_LIBRARY_PATH", directory.path()),
+    )?;
+    let updated_fixture = FIXTURE
+        .replace("struct Value { int value; };", "struct Value { int value; int extra; };")
+        .replace("First = 3", "First = 4")
+        .replace("inline double Overload(double v) { return v + 0.5; }", "")
+        .replace(
+            "int Callback(int (*callback)(int))",
+            "int Callback(long long (*callback)(long long))",
+        )
+        .replace(
+            "int Fail() { throw 42; }",
+            "int Fail() { throw 42; } int Fail(double) { return 99; } int Added() { return 7; }",
+        );
+    config.abi_revisions.insert("demo_Object_Linked".into(), 1);
+    let unit = parse(&format!("{updated_fixture}\n{probes}"))?;
+    check_diagnostics(&unit)?;
+    let updated = model::extract(unit.get_entity(), &config)?;
+    let old_contracts = emit::contracts(&model, std::env::consts::OS)?;
+    let new_contracts = emit::contracts(&updated, std::env::consts::OS)?;
+    assert_eq!(old_contracts["demo_Object_value_get"], new_contracts["demo_Object_value_get"]);
+    assert_ne!(old_contracts["demo_Object_ValueResult"], new_contracts["demo_Object_ValueResult"]);
+    assert_ne!(old_contracts["demo_Object_mode_get"], new_contracts["demo_Object_mode_get"]);
+    assert_ne!(old_contracts["demo_Object_Callback"], new_contracts["demo_Object_Callback"]);
+    assert_ne!(old_contracts["demo_Object_Linked"], new_contracts["demo_Object_Linked"]);
+    assert!(new_contracts.values().any(|key| key == &old_contracts["demo_Object_Fail"]));
+    let old_cpp = emit::generate(&model, FIXTURE, std::env::consts::OS)?.1;
+    let new_cpp = emit::generate(&updated, &updated_fixture, std::env::consts::OS)?.1;
+    fs::write(
+        &cpp_path,
+        format!(
+            "{}\nnamespace source2rust::raw_sdk {{ thread_local unsigned call_depth = 0; }}\n",
+            cpp.replace(&old_cpp, &new_cpp)
+        ),
+    )?;
+    successful(&mut command)?;
+    successful(
+        Command::new(&executable)
+            .arg("updated")
             .current_dir(directory.path())
             .env("LD_LIBRARY_PATH", directory.path()),
     )?;

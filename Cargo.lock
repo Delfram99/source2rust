@@ -540,9 +540,12 @@ name = "source2rust-core"
 version = "0.0.1"
 dependencies = [
  "cbindgen",
+ "cc",
  "libffi-sys",
  "libloading 0.9.0",
  "log",
+ "serde",
+ "serde_json",
  "source2rust-abi",
  "source2rust-host",
  "source2rust-runtime",
@@ -625,6 +628,17 @@ name = "source2rust-sys"
 version = "0.0.1"
 dependencies = [
  "source2rust-host",
+]
+
+[[package]]
+name = "source2rust-sys-extension"
+version = "0.0.1"
+dependencies = [
+ "cc",
+ "serde",
+ "serde_json",
+ "sha2",
+ "source2rust-abi",
 ]
 
 [[package]]

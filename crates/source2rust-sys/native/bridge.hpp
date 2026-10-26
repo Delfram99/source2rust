@@ -2,6 +2,12 @@
 
 namespace source2rust::raw_sdk
 {
+using Function = void (*)();
+struct Api
+{
+    Function (*resolve)(const unsigned char*);
+};
+
 extern thread_local unsigned call_depth;
 
 struct CallScope

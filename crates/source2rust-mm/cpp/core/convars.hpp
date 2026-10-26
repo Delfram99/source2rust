@@ -41,8 +41,7 @@ public:
     bool Set(uint64_t handle, const char* value);
     bool QueueSet(uint64_t handle, Value value);
     uintptr_t Hook(uint64_t handle, S2RConVarChangeCallback callback, void* data, S2RConVarDrop release);
-    using GlobalChangeCallback = void (*)(void*, ConVarRefAbstract*, int, const char*, const char*, ConVarUserInfoSet_t*);
-    uintptr_t HookGlobal(GlobalChangeCallback callback, void* data, S2RConVarDrop release);
+    uintptr_t HookGlobal(S2RNativeConVarCallback callback, void* data, S2RConVarDrop release);
     bool Unhook(uintptr_t id);
     bool Query(int32_t slot, const char* name, S2RConVarQueryCallback callback, void* data, S2RConVarDrop release);
     bool QueryClientLanguage(int32_t slot, S2RConVarQueryCallback callback);
@@ -64,7 +63,7 @@ private:
     {
         uint64_t handle;
         S2RConVarChangeCallback call;
-        GlobalChangeCallback globalCall = nullptr;
+        S2RNativeConVarCallback globalCall = nullptr;
     };
 
     struct QueryRequest : Callback

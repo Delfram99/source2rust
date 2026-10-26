@@ -3,9 +3,27 @@
 Optional unsafe access to s2sdk from Source2Rust plugins. Use it alongside
 `source2rust_cs2::prelude::*`; the existing safe API needs no additional dependency.
 
-The generated C++ adapters run inside the host, using its SDK and native allocator.
-Building a plugin requires only Rust. `Sdk::connect()` checks the exact binding
-contract and reports an incompatible or older host before any native call.
+The generated C++ adapters live in the optional `sdk` extension, using the engine's
+native allocator. Building a plugin requires only Rust. The first `Sdk::connect()`
+loads the extension through the stable `S2RSdkApi001` interface. Each operation
+checks its own ABI on first use; later calls through that `Sdk` reuse its cached address.
+Safe-only plugins do not load the extension. `cargo xtask build` packages it under
+`addons/source2rust/extensions/` with its manifest. Keep the extension installed;
+a missing or incompatible resolver makes `Sdk::connect()` fail. Keep an `Sdk` handle for repeated calls to reuse its cache.
+The extension stays loaded until Source2Rust shuts down, after all plugins unload.
+
+SDK revisions and unrelated declarations do not invalidate a plugin. An operation's
+contract covers its C ABI, native argument/result storage, callback signatures and
+referenced enum values. Missing or incompatible operations return
+`CallError::Unavailable { operation }` before entering C++ or writing outputs;
+`Sdk::connect()` does not require every generated operation to be available.
+Rebuild plugins that need those changed operations. Existing plugins built against
+the previous whole-SDK fingerprint must be rebuilt once to adopt this protocol.
+
+This checks binary compatibility, not arbitrary semantic changes. Generated `const`
+values remain compile-time SDK snapshots. Source-compatible changes to ownership,
+units or integer flag meanings require review and an explicit operation ABI revision.
+Unsafe pointer casts and native object lifetime rules remain the caller's responsibility.
 
 ```toml
 [dependencies]
@@ -45,7 +63,7 @@ Record values cross the boundary through pointers. Methods returning a record
 construct it in caller-provided, aligned, uninitialized storage; keep nontrivial
 objects pinned and invoke their native destructor before releasing that storage.
 Generated types have no Rust `Drop`, `Copy`, `Send` or `Sync` implementation.
-C++ exceptions are caught at the bridge and returned as `NativeException`; native
+C++ exceptions are caught at the bridge and returned as `CallError::NativeException`; native
 side effects before the exception are not rolled back.
 Rust callbacks must not unwind across the FFI boundary. There is no exception
 recovery for invalid pointers, access violations or engine assertions.

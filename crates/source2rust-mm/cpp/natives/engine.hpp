@@ -3,6 +3,7 @@
 
 namespace source2rust
 {
+const S2RNativeEngineApi* NativeEngineApi() noexcept;
 const char* GetCurrentMap();
 bool IsMapValid(const char* map);
 float GetGameTime();

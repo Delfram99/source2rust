@@ -24,7 +24,6 @@
 #include "../natives/user_messages.hpp"
 
 #include "source2rust_ffi.hpp"
-#include "bridge.hpp"
 
 #include <cstring>
 
@@ -66,6 +65,8 @@ const void* Source2RustPlugin::GetInterface(const char* name, int version) noexc
         return nullptr;
 
     static const InterfaceEntry kInterfaces[] = {
+        {"S2RNativeEngineApi001", NativeEngineApi()},
+        {"S2RNativeConVarApi001", NativeConVarApi()},
         {"S2RPlayerApi",         &gPlugin.m_PlayerApi        },
         {"S2RListenerApi",       &gPlugin.m_ListenerApi      },
         {"S2RSchemaApi",         &gPlugin.m_schemaApi        },
@@ -95,7 +96,7 @@ const void* Source2RustPlugin::GetInterface(const char* name, int version) noexc
         if (std::strcmp(name, entry.name) == 0)
             return entry.ptr;
 
-    return raw_sdk::GetInterface(name);
+    return s2r_extension_find(name);
 }
 
 void Source2RustPlugin::InitializeHostApi()

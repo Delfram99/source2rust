@@ -4,6 +4,7 @@
 
 namespace source2rust
 {
+const S2RNativeConVarApi* NativeConVarApi() noexcept;
 uint64_t CreateConVarBool(const char* name, const char* description, bool value, uint64_t flags);
 uint64_t CreateConVarI32(const char* name, const char* description, int32_t value, uint64_t flags, const int32_t* min, const int32_t* max);
 uint64_t CreateConVarF32(const char* name, const char* description, float value, uint64_t flags, const float* min, const float* max);

@@ -9,6 +9,7 @@ use crate::{Config, Result};
 pub struct WireType {
     pub cpp: String,
     pub rust: String,
+    pub abi: String,
 }
 
 pub struct NativeType {
@@ -34,6 +35,7 @@ pub struct Coverage {
 }
 
 pub struct Model {
+    pub abi_revisions: BTreeMap<String, u32>,
     pub types: BTreeMap<String, NativeType>,
     pub functions: Vec<Function>,
     pub coverage: Vec<Coverage>,
@@ -46,6 +48,7 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
     let mut declarations = BTreeMap::new();
     index(root, &mut declarations);
     let mut model = Model {
+        abi_revisions: config.abi_revisions.clone(),
         types: BTreeMap::new(),
         functions: Vec::new(),
         coverage: Vec::new(),
@@ -195,6 +198,7 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
                 WireType {
                     cpp: format!("{}*", wire.cpp),
                     rust: format!("*mut {}", wire.rust),
+                    abi: wire.abi.clone(),
                 },
             )],
             result: None,
@@ -207,6 +211,11 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
     for pair in model.functions.windows(2) {
         if pair[0].name == pair[1].name {
             return Err(format!("generated name collision: {}", pair[0].name).into());
+        }
+    }
+    for name in config.abi_revisions.keys() {
+        if !model.functions.iter().any(|f| &f.name == name) {
+            return Err(format!("ABI revision refers to unknown operation {name}").into());
         }
     }
     model.coverage.sort_by(|a, b| a.declaration.cmp(&b.declaration));
@@ -757,6 +766,7 @@ impl Model {
                     return Ok(WireType {
                         cpp,
                         rust: format!("Option<unsafe extern \"{abi}\" fn({}) -> {result}>", args.join(", ")),
+                        abi: type_abi(ty)?,
                     });
                 }
                 let inner = self.wire(pointee)?;
@@ -768,6 +778,7 @@ impl Model {
                 return Ok(WireType {
                     cpp: format!("std::add_pointer_t<{}>", pointee.get_display_name()),
                     rust: format!("*{} {}", if pointee.is_const_qualified() { "const" } else { "mut" }, inner.rust),
+                    abi: type_abi(ty)?,
                 });
             }
             TypeKind::Enum => {
@@ -784,7 +795,10 @@ impl Model {
                         self.add_constant(name, (underlying.rust.clone(), value.to_string()))?;
                     }
                 }
-                return Ok(underlying);
+                return Ok(WireType {
+                    abi: type_abi(ty)?,
+                    ..underlying
+                });
             }
             TypeKind::Record => {
                 let name = cpp.strip_prefix("const ").unwrap_or(&cpp).to_owned();
@@ -819,7 +833,11 @@ impl Model {
             }
             other => return Err(format!("unsupported type {cpp} ({other:?})").into()),
         };
-        Ok(WireType { cpp, rust })
+        Ok(WireType {
+            cpp,
+            rust,
+            abi: type_abi(ty)?,
+        })
     }
 
     fn class<'tu>(
@@ -891,11 +909,13 @@ impl Model {
                                 WireType {
                                     cpp: format!("{qualifier}{}*", from.cpp),
                                     rust: format!("*{rust_ptr} {}", from.rust),
+                                    abi: from.abi.clone(),
                                 },
                             )],
                             result: Some(WireType {
                                 cpp: format!("{qualifier}{}*", to.cpp),
                                 rust: format!("*{rust_ptr} {}", to.rust),
+                                abi: to.abi.clone(),
                             }),
                             record_result: false,
                             body: format!("*result = static_cast<{qualifier}{}*>(this_);", to.cpp),
@@ -994,6 +1014,7 @@ impl Model {
                 WireType {
                     cpp: format!("{}{}*", if entity.is_const_method() { "const " } else { "" }, wire.cpp),
                     rust: format!("*{} {}", if entity.is_const_method() { "const" } else { "mut" }, wire.rust),
+                    abi: wire.abi.clone(),
                 },
             ));
         }
@@ -1211,6 +1232,7 @@ impl Model {
                 WireType {
                     cpp,
                     rust: format!("types::{name}"),
+                    abi: type_abi(ty)?,
                 }
             }
             Err(error) => return Err(error),
@@ -1227,6 +1249,7 @@ impl Model {
                     WireType {
                         cpp: format!("{}*", owner.cpp),
                         rust: format!("*mut {}", owner.rust),
+                        abi: owner.abi.clone(),
                     },
                 ));
                 access = format!("this_->{field}");
@@ -1239,6 +1262,7 @@ impl Model {
             WireType {
                 cpp: format!("std::add_pointer_t<{}>", wire.cpp),
                 rust: format!("*{} {}", if ty.is_const_qualified() { "const" } else { "mut" }, wire.rust),
+                abi: wire.abi.clone(),
             }
         } else {
             wire.clone()
@@ -1270,6 +1294,7 @@ impl Model {
             let result = WireType {
                 cpp: format!("std::add_pointer_t<std::add_const_t<{}>>", wire.cpp),
                 rust: format!("*const {}", wire.rust),
+                abi: wire.abi.clone(),
             };
             functions.push(Function {
                 name: format!("{id}_get_const"),
@@ -1329,4 +1354,56 @@ fn require_layout(ty: Type<'_>) -> Result<()> {
         return Err(format!("{} has no complete layout for output storage", ty.get_display_name()).into());
     }
     Ok(())
+}
+
+fn type_abi(ty: Type<'_>) -> Result<String> {
+    let ty = ty.get_canonical_type();
+    let description = match ty.get_kind() {
+        TypeKind::Pointer | TypeKind::LValueReference | TypeKind::RValueReference => {
+            format!(
+                "{:?}<{}>",
+                ty.get_kind(),
+                type_abi(ty.get_pointee_type().ok_or("missing pointee")?)?
+            )
+        }
+        TypeKind::ConstantArray => format!(
+            "array({:?},{})",
+            ty.get_size(),
+            type_abi(ty.get_element_type().ok_or("missing element")?)?
+        ),
+        TypeKind::FunctionPrototype => {
+            let args = ty
+                .get_argument_types()
+                .ok_or("missing callback arguments")?
+                .into_iter()
+                .map(type_abi)
+                .collect::<Result<Vec<_>>>()?;
+            format!(
+                "callback({:?};{})->{}",
+                ty.get_calling_convention(),
+                args.join(";"),
+                type_abi(ty.get_result_type().ok_or("missing callback result")?)?
+            )
+        }
+        TypeKind::Enum => {
+            let entity = ty.get_declaration().ok_or("missing enum declaration")?;
+            let values = entity
+                .get_children()
+                .into_iter()
+                .filter_map(|e| e.get_enum_constant_value().map(|v| (e.get_name().unwrap_or_default(), v)))
+                .collect::<BTreeMap<_, _>>();
+            format!(
+                "enum({};{};{values:?})",
+                qualified(entity).unwrap_or_default(),
+                type_abi(entity.get_enum_underlying_type().ok_or("missing enum type")?)?
+            )
+        }
+        _ => format!(
+            "{:?};size={:?};align={:?}",
+            ty.get_kind(),
+            ty.get_sizeof().ok(),
+            ty.get_alignof().ok()
+        ),
+    };
+    Ok(format!("const={};{description}", ty.is_const_qualified()))
 }
