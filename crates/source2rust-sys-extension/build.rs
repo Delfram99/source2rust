@@ -39,6 +39,7 @@ fn run() -> BuildResult<()> {
     }
     builder::run(Some(&[
         root.join("crates/source2rust-sys/native/bridge.cpp"),
+        root.join("crates/source2rust-sys/native/network_observer.cpp"),
         root.join("external/s2sdk/tier0_perproject/bitbuf.cpp"),
     ]))?;
     if preparing {

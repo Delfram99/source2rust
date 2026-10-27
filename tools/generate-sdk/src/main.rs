@@ -33,6 +33,8 @@ struct Config {
     #[serde(default)]
     callbacks: BTreeMap<String, adapters::Callback>,
     #[serde(default)]
+    subscriptions: BTreeMap<String, String>,
+    #[serde(default)]
     virtual_hooks: bool,
     #[serde(default)]
     aliases: BTreeMap<String, String>,

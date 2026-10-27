@@ -1,11 +1,11 @@
 {
   "binding_inputs": {
-    "adapters.hpp": "48b8f5f0906fa44551fa44703a77125cd3748c011c9940d83c52fc91e5c22982",
+    "adapters.hpp": "88392403769f2803dccdcd2ea63c908059f48e264bd7ba7c36824de77568a7a7",
     "bridge.hpp": "10e3028a67b588fa458cd815824fe3d8a11e022080cf6cf12de1773746706527",
     "callbacks.hpp": "6e61b85379673a247928cdcdc738b14f859482ea4e97e19572b2bd79f318ecfb"
   },
-  "config_hash": "4c01d291c9de3df0df69942ada2800c97bbb6fdf1f978a58cefbc2a7701cea39",
-  "contract": "4b32c5da97f41b704b9750c737cde49b73ab58f1aaae0741bb4d78af7777c965",
+  "config_hash": "12ac994edfc0d3c4fe14185c1003c34fb19fce42d0a011699a772c1fb828c618",
+  "contract": "50495d243cc980d0b86170ad1010db1d4c4d37c47a0a820b58cab924ccbdd762",
   "declarations": [
     {
       "declaration": "CBufferString_Create CBufferString ()",
@@ -10513,6 +10513,21 @@
       "status": "generated"
     },
     {
+      "declaration": "NetworkObserver_Dropped uint64_t (uint64_t)",
+      "reason": "source2rust_sdk_adapters_NetworkObserver_Dropped",
+      "status": "generated"
+    },
+    {
+      "declaration": "NetworkObserver_Subscribe uint64_t (CServerSideClientBase *, bool, bool, uint32_t, uint32_t, NetworkObserverCallback, void *, CallbackDrop)",
+      "reason": "source2rust_sdk_adapters_NetworkObserver_Subscribe",
+      "status": "generated"
+    },
+    {
+      "declaration": "NetworkObserver_Unsubscribe bool (uint64_t)",
+      "reason": "source2rust_sdk_adapters_NetworkObserver_Unsubscribe",
+      "status": "generated"
+    },
+    {
       "declaration": "NetworkVarOverrides_Add int (NetworkVarOverrides *, const std::remove_cvref_t<decltype(std::declval<NetworkVarOverrides &>()[0])> *)",
       "reason": "source2rust_sdk_adapters_NetworkVarOverrides_Add",
       "status": "generated"
@@ -18689,6 +18704,9 @@
     "Vector::z": "(&self) -> f32",
     "Vector::zero": "(&self) -> ()",
     "functions::file_find_handle_create": "(&crate::Sdk) -> crate::Owned<'_, types::FileFindHandle_t>",
+    "functions::network_observer_dropped": "(&crate::Sdk, u64) -> u64",
+    "functions::network_observer_subscribe": "(&crate::Sdk, *mut types::CServerSideClientBase, bool, bool, u32, u32, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void, i32, i32, bool, i32, u64, bool, *const core::ffi::c_char, *const u8, u64, u64) -> ()>, *mut core::ffi::c_void, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void) -> ()>) -> Option<crate::Subscription<'_>>",
+    "functions::network_observer_unsubscribe": "(&crate::Sdk, u64) -> bool",
     "functions::set_g_p_c_var": "(&crate::Sdk, *mut types::ICvar) -> ()",
     "functions::set_g_p_engine_server": "(&crate::Sdk, *mut types::IVEngineServer2) -> ()",
     "functions::set_g_p_full_file_system": "(&crate::Sdk, *mut types::IFileSystem) -> ()",
@@ -19063,7 +19081,7 @@
     "type VectorWS": "VectorWS",
     "type WorldGroupIdT": "WorldGroupId_t"
   },
-  "functions": 3865,
+  "functions": 3868,
   "operation_contracts": {
     "CCommandContext_GetPlayerSlot": "33274009e5ef8b437728ddffd80ca67772f55edd9c01ff435dc06450d154216f",
     "CCommandContext_GetTarget": "93ac0a41683224e2ae1d12c1ee096df286d67bb9a050c20a07f62c650773163f",
@@ -22911,6 +22929,9 @@
     "source2rust_sdk_adapters_IntVectorBase_SortedFindWith": "ed621de365f9de2a92b445553dd3c29fe5f0599c84fc3a4b43d9764741d618c4",
     "source2rust_sdk_adapters_IntVectorBase_SortedInsertWith": "bb89e024da656d66f277160912529a9f50b6ae780c522a2b3c9d2bbc8a422af0",
     "source2rust_sdk_adapters_KeyValues_Delete": "6cabc1042ea43c927c770adc6f6c552ff911c5a090f168fc00276e7ec4e6602d",
+    "source2rust_sdk_adapters_NetworkObserver_Dropped": "4828f2b2d0d1224cb0ebc284be2175faada8c0eaad25545de11423949ec52c25",
+    "source2rust_sdk_adapters_NetworkObserver_Subscribe": "becffe3f722c685d81b6699cad3f68553a1fa418b290e7ee641c234795324a87",
+    "source2rust_sdk_adapters_NetworkObserver_Unsubscribe": "9d136dd66d4b4a2ed4b644e5c3071314ef85ea04570146da8468d1e8984a89e0",
     "source2rust_sdk_adapters_NetworkVarOverrides_Add": "ce67d161fd1b63692540bfa7de631f3f26de2dcb1e4470a82115bc1e22c0ba7e",
     "source2rust_sdk_adapters_NetworkVarOverrides_At": "5f541a319ea5f694385e5d5bf6b6d32a0dc76b7faf48f44bd7b12de78c6b4753",
     "source2rust_sdk_adapters_NetworkVarOverrides_AtMut": "5b12985ffebc3969280f3bb9947a3779fa394eaac7ddbbff1449ef6c345fbbca",
@@ -27784,6 +27805,9 @@
     "fn source2rust_sdk_adapters_IntVectorBase_SortedFindWith": "(*const types::IntVectorBase, *const i32, Option<unsafe extern \"C\" fn(*const i32, *const i32, *mut core::ffi::c_void) -> bool>, *mut core::ffi::c_void) -> i32",
     "fn source2rust_sdk_adapters_IntVectorBase_SortedInsertWith": "(*mut types::IntVectorBase, *const i32, Option<unsafe extern \"C\" fn(*const i32, *const i32, *mut core::ffi::c_void) -> bool>, *mut core::ffi::c_void) -> i32",
     "fn source2rust_sdk_adapters_KeyValues_Delete": "(*mut types::KeyValues) -> ()",
+    "fn source2rust_sdk_adapters_NetworkObserver_Dropped": "(u64) -> u64",
+    "fn source2rust_sdk_adapters_NetworkObserver_Subscribe": "(*mut types::CServerSideClientBase, bool, bool, u32, u32, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void, i32, i32, bool, i32, u64, bool, *const core::ffi::c_char, *const u8, u64, u64) -> ()>, *mut core::ffi::c_void, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void) -> ()>) -> u64",
+    "fn source2rust_sdk_adapters_NetworkObserver_Unsubscribe": "(u64) -> bool",
     "fn source2rust_sdk_adapters_NetworkVarOverrides_Add": "(*mut types::NetworkVarOverrides, *const *mut types::VarTypeOverride_t) -> i32",
     "fn source2rust_sdk_adapters_NetworkVarOverrides_At": "(*const types::NetworkVarOverrides, i32) -> *const *mut types::VarTypeOverride_t",
     "fn source2rust_sdk_adapters_NetworkVarOverrides_AtMut": "(*mut types::NetworkVarOverrides, i32) -> *mut *mut types::VarTypeOverride_t",

@@ -25,6 +25,8 @@ void* GetGlobal(const char* name)
 {
     if (!name)
         return nullptr;
+    if (std::strcmp(name, "KHook::IKHook/" S2R_KHOOK_ABI) == 0)
+        return KHook::__exported__khook;
 #define S2R_GLOBAL(variable) if (std::strcmp(name, #variable) == 0) return variable
     S2R_GLOBAL(g_pCVar);
     S2R_GLOBAL(g_pSchemaSystem);

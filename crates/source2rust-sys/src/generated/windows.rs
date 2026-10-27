@@ -3568,7 +3568,7 @@ pub mod types {
     pub const server_state_t_SS_WaitingForGameSessionManifest: i32 = 1;
 }
 
-pub(crate) const FUNCTION_COUNT: usize = 3865;
+pub(crate) const FUNCTION_COUNT: usize = 3868;
 
 /// Low-level operations and native storage types. Function tables remain private.
 pub mod raw {
@@ -63812,6 +63812,54 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
+    /// `NetworkObserver_Dropped uint64_t (uint64_t)`
+    ///
+    /// # Safety
+    /// The host and pointers must be live on the game thread. Obey the original
+    /// C++ contract, aliasing rules and ownership. Record outputs require aligned,
+    /// uninitialized storage that stays pinned until native destruction.
+    #[inline]
+    pub unsafe fn source2rust_sdk_adapters_NetworkObserver_Dropped(&self, arg0: u64) -> Result<u64, crate::CallError> {
+        let function: unsafe extern "C" fn(u64, *mut u64) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3846, &[0x48, 0x28, 0xf2, 0xb2, 0xd0, 0xd1, 0x22, 0x4c, 0xb0, 0xeb, 0xc2, 0x84, 0xbe, 0x21, 0x75, 0xfa, 0xad, 0xa8, 0xc0, 0xea, 0xad, 0x25, 0x54, 0x5d, 0xe1, 0x14, 0x23, 0x94, 0x9e, 0xc5, 0x2c, 0x25], "source2rust_sdk_adapters_NetworkObserver_Dropped")?) };
+        let mut result = core::mem::MaybeUninit::uninit();
+        if unsafe { function(arg0, result.as_mut_ptr()) } {
+            Ok(unsafe { result.assume_init() })
+        } else {
+            Err(crate::CallError::NativeException)
+        }
+    }
+    /// `NetworkObserver_Subscribe uint64_t (CServerSideClientBase *, bool, bool, uint32_t, uint32_t, NetworkObserverCallback, void *, CallbackDrop)`
+    ///
+    /// # Safety
+    /// The host and pointers must be live on the game thread. Obey the original
+    /// C++ contract, aliasing rules and ownership. Record outputs require aligned,
+    /// uninitialized storage that stays pinned until native destruction.
+    #[inline]
+    pub unsafe fn source2rust_sdk_adapters_NetworkObserver_Subscribe(&self, arg0: *mut types::CServerSideClientBase, arg1: bool, arg2: bool, arg3: u32, arg4: u32, arg5: Option<unsafe extern "C" fn(*mut core::ffi::c_void, i32, i32, bool, i32, u64, bool, *const core::ffi::c_char, *const u8, u64, u64) -> ()>, arg6: *mut core::ffi::c_void, arg7: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>) -> Result<u64, crate::CallError> {
+        let function: unsafe extern "C" fn(*mut types::CServerSideClientBase, bool, bool, u32, u32, Option<unsafe extern "C" fn(*mut core::ffi::c_void, i32, i32, bool, i32, u64, bool, *const core::ffi::c_char, *const u8, u64, u64) -> ()>, *mut core::ffi::c_void, Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>, *mut u64) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3847, &[0xbe, 0xcf, 0xfe, 0x3f, 0x72, 0x2c, 0x68, 0x5d, 0x81, 0xb6, 0x69, 0x9c, 0xad, 0x3f, 0x68, 0x55, 0x3a, 0x1f, 0xa4, 0x18, 0xb2, 0x90, 0xe7, 0xee, 0x64, 0x1c, 0x23, 0x47, 0x95, 0x32, 0x4a, 0x87], "source2rust_sdk_adapters_NetworkObserver_Subscribe")?) };
+        let mut result = core::mem::MaybeUninit::uninit();
+        if unsafe { function(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, result.as_mut_ptr()) } {
+            Ok(unsafe { result.assume_init() })
+        } else {
+            Err(crate::CallError::NativeException)
+        }
+    }
+    /// `NetworkObserver_Unsubscribe bool (uint64_t)`
+    ///
+    /// # Safety
+    /// The host and pointers must be live on the game thread. Obey the original
+    /// C++ contract, aliasing rules and ownership. Record outputs require aligned,
+    /// uninitialized storage that stays pinned until native destruction.
+    #[inline]
+    pub unsafe fn source2rust_sdk_adapters_NetworkObserver_Unsubscribe(&self, arg0: u64) -> Result<bool, crate::CallError> {
+        let function: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3848, &[0x9d, 0x13, 0x6d, 0xd6, 0x6d, 0x4b, 0x4a, 0x2e, 0xd4, 0xb6, 0x44, 0xe5, 0xc3, 0x07, 0x13, 0x14, 0xef, 0x85, 0xea, 0x04, 0x57, 0x01, 0x46, 0xda, 0x84, 0x68, 0xd1, 0xe8, 0x98, 0x4a, 0x89, 0xe0], "source2rust_sdk_adapters_NetworkObserver_Unsubscribe")?) };
+        let mut result = core::mem::MaybeUninit::uninit();
+        if unsafe { function(arg0, result.as_mut_ptr()) } {
+            Ok(unsafe { result.assume_init() })
+        } else {
+            Err(crate::CallError::NativeException)
+        }
+    }
     /// `NetworkVarOverrides_Add int (NetworkVarOverrides *, const std::remove_cvref_t<decltype(std::declval<NetworkVarOverrides &>()[0])> *)`
     ///
     /// # Safety
@@ -63820,7 +63868,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_NetworkVarOverrides_Add(&self, arg0: *mut types::NetworkVarOverrides, arg1: *const *mut types::VarTypeOverride_t) -> Result<i32, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::NetworkVarOverrides, *const *mut types::VarTypeOverride_t, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3846, &[0xce, 0x67, 0xd1, 0x61, 0xfd, 0x1b, 0x63, 0x69, 0x25, 0x40, 0xbf, 0xa7, 0xde, 0x63, 0x1f, 0x3f, 0x26, 0xde, 0x2d, 0xcb, 0x1e, 0x44, 0x70, 0xa8, 0x21, 0x15, 0xbc, 0x1e, 0x22, 0xc0, 0xba, 0x7e], "source2rust_sdk_adapters_NetworkVarOverrides_Add")?) };
+        let function: unsafe extern "C" fn(*mut types::NetworkVarOverrides, *const *mut types::VarTypeOverride_t, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3849, &[0xce, 0x67, 0xd1, 0x61, 0xfd, 0x1b, 0x63, 0x69, 0x25, 0x40, 0xbf, 0xa7, 0xde, 0x63, 0x1f, 0x3f, 0x26, 0xde, 0x2d, 0xcb, 0x1e, 0x44, 0x70, 0xa8, 0x21, 0x15, 0xbc, 0x1e, 0x22, 0xc0, 0xba, 0x7e], "source2rust_sdk_adapters_NetworkVarOverrides_Add")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63836,7 +63884,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_NetworkVarOverrides_At(&self, arg0: *const types::NetworkVarOverrides, arg1: i32) -> Result<*const *mut types::VarTypeOverride_t, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::NetworkVarOverrides, i32, *mut *const *mut types::VarTypeOverride_t) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3847, &[0x5f, 0x54, 0x1a, 0x31, 0x9e, 0xa5, 0xf6, 0x94, 0x38, 0x5e, 0x5d, 0x5b, 0xf6, 0xb6, 0xd3, 0x2a, 0x0d, 0xc7, 0x6b, 0x7f, 0xaf, 0x48, 0xf4, 0x4b, 0xd7, 0xb1, 0x2d, 0xe7, 0x8c, 0x6b, 0x47, 0x53], "source2rust_sdk_adapters_NetworkVarOverrides_At")?) };
+        let function: unsafe extern "C" fn(*const types::NetworkVarOverrides, i32, *mut *const *mut types::VarTypeOverride_t) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3850, &[0x5f, 0x54, 0x1a, 0x31, 0x9e, 0xa5, 0xf6, 0x94, 0x38, 0x5e, 0x5d, 0x5b, 0xf6, 0xb6, 0xd3, 0x2a, 0x0d, 0xc7, 0x6b, 0x7f, 0xaf, 0x48, 0xf4, 0x4b, 0xd7, 0xb1, 0x2d, 0xe7, 0x8c, 0x6b, 0x47, 0x53], "source2rust_sdk_adapters_NetworkVarOverrides_At")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63852,7 +63900,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_NetworkVarOverrides_AtMut(&self, arg0: *mut types::NetworkVarOverrides, arg1: i32) -> Result<*mut *mut types::VarTypeOverride_t, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::NetworkVarOverrides, i32, *mut *mut *mut types::VarTypeOverride_t) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3848, &[0x5b, 0x12, 0x98, 0x5f, 0xfe, 0xbc, 0x39, 0x69, 0x28, 0x0f, 0x3b, 0xb9, 0x94, 0x7a, 0x37, 0x79, 0xfa, 0x39, 0x4e, 0xaa, 0xc7, 0xdd, 0xbb, 0xff, 0x14, 0x49, 0xef, 0x6c, 0x34, 0x5f, 0xbb, 0xca], "source2rust_sdk_adapters_NetworkVarOverrides_AtMut")?) };
+        let function: unsafe extern "C" fn(*mut types::NetworkVarOverrides, i32, *mut *mut *mut types::VarTypeOverride_t) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3851, &[0x5b, 0x12, 0x98, 0x5f, 0xfe, 0xbc, 0x39, 0x69, 0x28, 0x0f, 0x3b, 0xb9, 0x94, 0x7a, 0x37, 0x79, 0xfa, 0x39, 0x4e, 0xaa, 0xc7, 0xdd, 0xbb, 0xff, 0x14, 0x49, 0xef, 0x6c, 0x34, 0x5f, 0xbb, 0xca], "source2rust_sdk_adapters_NetworkVarOverrides_AtMut")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63868,7 +63916,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_NetworkVarOverrides_Count(&self, arg0: *const types::NetworkVarOverrides) -> Result<i32, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::NetworkVarOverrides, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3849, &[0x81, 0x46, 0xfa, 0x5e, 0xaa, 0xad, 0xfc, 0x89, 0x63, 0x53, 0xa4, 0xef, 0x96, 0x40, 0xe9, 0x7c, 0x74, 0x73, 0xf2, 0x60, 0x3c, 0xbf, 0xa9, 0xf4, 0x45, 0x4e, 0x58, 0x5d, 0x11, 0x4b, 0xfc, 0x05], "source2rust_sdk_adapters_NetworkVarOverrides_Count")?) };
+        let function: unsafe extern "C" fn(*const types::NetworkVarOverrides, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3852, &[0x81, 0x46, 0xfa, 0x5e, 0xaa, 0xad, 0xfc, 0x89, 0x63, 0x53, 0xa4, 0xef, 0x96, 0x40, 0xe9, 0x7c, 0x74, 0x73, 0xf2, 0x60, 0x3c, 0xbf, 0xa9, 0xf4, 0x45, 0x4e, 0x58, 0x5d, 0x11, 0x4b, 0xfc, 0x05], "source2rust_sdk_adapters_NetworkVarOverrides_Count")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63884,7 +63932,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_NetworkVarOverrides_Remove(&self, arg0: *mut types::NetworkVarOverrides, arg1: i32) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::NetworkVarOverrides, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3850, &[0xb6, 0xb2, 0x88, 0xa3, 0x5e, 0xe8, 0x26, 0x83, 0x37, 0x1b, 0xb8, 0x75, 0xb4, 0xaf, 0x38, 0x8a, 0xfc, 0xa5, 0x15, 0xea, 0xd9, 0xe9, 0x76, 0x72, 0xae, 0x2a, 0x06, 0x3b, 0xfa, 0xe2, 0xf2, 0x1d], "source2rust_sdk_adapters_NetworkVarOverrides_Remove")?) };
+        let function: unsafe extern "C" fn(*mut types::NetworkVarOverrides, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3853, &[0xb6, 0xb2, 0x88, 0xa3, 0x5e, 0xe8, 0x26, 0x83, 0x37, 0x1b, 0xb8, 0x75, 0xb4, 0xaf, 0x38, 0x8a, 0xfc, 0xa5, 0x15, 0xea, 0xd9, 0xe9, 0x76, 0x72, 0xae, 0x2a, 0x06, 0x3b, 0xfa, 0xe2, 0xf2, 0x1d], "source2rust_sdk_adapters_NetworkVarOverrides_Remove")?) };
         if unsafe { function(arg0, arg1) } {
             Ok(())
         } else {
@@ -63899,7 +63947,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_NetworkVarOverrides_RemoveAll(&self, arg0: *mut types::NetworkVarOverrides) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::NetworkVarOverrides) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3851, &[0x84, 0xea, 0x22, 0xff, 0xe1, 0x4e, 0xca, 0x42, 0x31, 0x11, 0x0d, 0x91, 0x66, 0x55, 0x40, 0x97, 0xc6, 0x1a, 0xd3, 0xcd, 0x15, 0xe1, 0x5e, 0x48, 0x5e, 0x49, 0xe4, 0xdb, 0x97, 0xd2, 0x8e, 0x95], "source2rust_sdk_adapters_NetworkVarOverrides_RemoveAll")?) };
+        let function: unsafe extern "C" fn(*mut types::NetworkVarOverrides) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3854, &[0x84, 0xea, 0x22, 0xff, 0xe1, 0x4e, 0xca, 0x42, 0x31, 0x11, 0x0d, 0x91, 0x66, 0x55, 0x40, 0x97, 0xc6, 0x1a, 0xd3, 0xcd, 0x15, 0xe1, 0x5e, 0x48, 0x5e, 0x49, 0xe4, 0xdb, 0x97, 0xd2, 0x8e, 0x95], "source2rust_sdk_adapters_NetworkVarOverrides_RemoveAll")?) };
         if unsafe { function(arg0) } {
             Ok(())
         } else {
@@ -63914,7 +63962,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_SerializerClassDict_At(&self, arg0: *const types::SerializerClassDict, arg1: i32) -> Result<*const *mut types::CNetworkSerializerClassInfo, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::SerializerClassDict, i32, *mut *const *mut types::CNetworkSerializerClassInfo) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3852, &[0x40, 0x8f, 0x13, 0x1b, 0xbc, 0x66, 0x15, 0xa4, 0x39, 0x31, 0xdf, 0xe7, 0xb9, 0xf6, 0x5f, 0xef, 0x0f, 0x32, 0xea, 0xc6, 0x99, 0xc9, 0xe5, 0x31, 0xb6, 0x99, 0xbe, 0xfc, 0xe0, 0x59, 0x27, 0x9f], "source2rust_sdk_adapters_SerializerClassDict_At")?) };
+        let function: unsafe extern "C" fn(*const types::SerializerClassDict, i32, *mut *const *mut types::CNetworkSerializerClassInfo) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3855, &[0x40, 0x8f, 0x13, 0x1b, 0xbc, 0x66, 0x15, 0xa4, 0x39, 0x31, 0xdf, 0xe7, 0xb9, 0xf6, 0x5f, 0xef, 0x0f, 0x32, 0xea, 0xc6, 0x99, 0xc9, 0xe5, 0x31, 0xb6, 0x99, 0xbe, 0xfc, 0xe0, 0x59, 0x27, 0x9f], "source2rust_sdk_adapters_SerializerClassDict_At")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63930,7 +63978,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_SerializerClassDict_AtMut(&self, arg0: *mut types::SerializerClassDict, arg1: i32) -> Result<*mut *mut types::CNetworkSerializerClassInfo, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::SerializerClassDict, i32, *mut *mut *mut types::CNetworkSerializerClassInfo) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3853, &[0x86, 0x7d, 0x6b, 0x0b, 0x3e, 0x9c, 0xb2, 0x0b, 0x37, 0x3b, 0xff, 0x93, 0xcd, 0xb2, 0x22, 0x4b, 0x08, 0xb5, 0x97, 0x6a, 0xf0, 0xee, 0x86, 0xb5, 0x7a, 0x19, 0x57, 0x8d, 0xaa, 0xba, 0x32, 0xa8], "source2rust_sdk_adapters_SerializerClassDict_AtMut")?) };
+        let function: unsafe extern "C" fn(*mut types::SerializerClassDict, i32, *mut *mut *mut types::CNetworkSerializerClassInfo) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3856, &[0x86, 0x7d, 0x6b, 0x0b, 0x3e, 0x9c, 0xb2, 0x0b, 0x37, 0x3b, 0xff, 0x93, 0xcd, 0xb2, 0x22, 0x4b, 0x08, 0xb5, 0x97, 0x6a, 0xf0, 0xee, 0x86, 0xb5, 0x7a, 0x19, 0x57, 0x8d, 0xaa, 0xba, 0x32, 0xa8], "source2rust_sdk_adapters_SerializerClassDict_AtMut")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63946,7 +63994,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_SerializerClassDict_Count(&self, arg0: *const types::SerializerClassDict) -> Result<u32, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::SerializerClassDict, *mut u32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3854, &[0xec, 0x97, 0xe7, 0x29, 0x31, 0xa8, 0x4f, 0xab, 0x8f, 0x66, 0x77, 0x0e, 0x04, 0x02, 0x93, 0x3d, 0x13, 0xae, 0x28, 0x73, 0x30, 0x77, 0xf0, 0x02, 0x1c, 0x53, 0xc5, 0x23, 0xc2, 0x37, 0xd0, 0xe0], "source2rust_sdk_adapters_SerializerClassDict_Count")?) };
+        let function: unsafe extern "C" fn(*const types::SerializerClassDict, *mut u32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3857, &[0xec, 0x97, 0xe7, 0x29, 0x31, 0xa8, 0x4f, 0xab, 0x8f, 0x66, 0x77, 0x0e, 0x04, 0x02, 0x93, 0x3d, 0x13, 0xae, 0x28, 0x73, 0x30, 0x77, 0xf0, 0x02, 0x1c, 0x53, 0xc5, 0x23, 0xc2, 0x37, 0xd0, 0xe0], "source2rust_sdk_adapters_SerializerClassDict_Count")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63962,7 +64010,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_SerializerClassDict_Find(&self, arg0: *const types::SerializerClassDict, arg1: *const core::ffi::c_char) -> Result<i32, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::SerializerClassDict, *const core::ffi::c_char, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3855, &[0xa2, 0x4f, 0x93, 0xc7, 0xe8, 0xec, 0xcb, 0x23, 0xbf, 0xd7, 0xf2, 0x5b, 0xa2, 0x97, 0x92, 0x0f, 0x26, 0x9b, 0x32, 0xc9, 0xf2, 0x7e, 0xcb, 0x33, 0xa3, 0x31, 0x6c, 0x17, 0xd1, 0xbe, 0xae, 0xe9], "source2rust_sdk_adapters_SerializerClassDict_Find")?) };
+        let function: unsafe extern "C" fn(*const types::SerializerClassDict, *const core::ffi::c_char, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3858, &[0xa2, 0x4f, 0x93, 0xc7, 0xe8, 0xec, 0xcb, 0x23, 0xbf, 0xd7, 0xf2, 0x5b, 0xa2, 0x97, 0x92, 0x0f, 0x26, 0x9b, 0x32, 0xc9, 0xf2, 0x7e, 0xcb, 0x33, 0xa3, 0x31, 0x6c, 0x17, 0xd1, 0xbe, 0xae, 0xe9], "source2rust_sdk_adapters_SerializerClassDict_Find")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63978,7 +64026,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_SerializerClassDict_First(&self, arg0: *const types::SerializerClassDict) -> Result<i32, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::SerializerClassDict, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3856, &[0x8b, 0x3e, 0xb2, 0x52, 0xec, 0xfd, 0xc1, 0x2e, 0x14, 0x3d, 0x89, 0xe3, 0x2b, 0x3b, 0xc0, 0xcf, 0x39, 0x9b, 0xe5, 0xac, 0xa2, 0x6b, 0xed, 0x68, 0xb0, 0x7a, 0x2d, 0x0b, 0x5f, 0xe7, 0x15, 0x92], "source2rust_sdk_adapters_SerializerClassDict_First")?) };
+        let function: unsafe extern "C" fn(*const types::SerializerClassDict, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3859, &[0x8b, 0x3e, 0xb2, 0x52, 0xec, 0xfd, 0xc1, 0x2e, 0x14, 0x3d, 0x89, 0xe3, 0x2b, 0x3b, 0xc0, 0xcf, 0x39, 0x9b, 0xe5, 0xac, 0xa2, 0x6b, 0xed, 0x68, 0xb0, 0x7a, 0x2d, 0x0b, 0x5f, 0xe7, 0x15, 0x92], "source2rust_sdk_adapters_SerializerClassDict_First")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63994,7 +64042,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_SerializerClassDict_Insert(&self, arg0: *mut types::SerializerClassDict, arg1: *const core::ffi::c_char, arg2: *const *mut types::CNetworkSerializerClassInfo) -> Result<i32, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::SerializerClassDict, *const core::ffi::c_char, *const *mut types::CNetworkSerializerClassInfo, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3857, &[0xd8, 0xf8, 0x70, 0xdc, 0x2d, 0x97, 0xde, 0x20, 0x5d, 0xe3, 0x31, 0x20, 0x8c, 0x74, 0xaf, 0x41, 0xa8, 0x4b, 0x90, 0x92, 0x95, 0x36, 0x06, 0xa4, 0x0d, 0x48, 0x40, 0x0b, 0x48, 0x03, 0x1d, 0x68], "source2rust_sdk_adapters_SerializerClassDict_Insert")?) };
+        let function: unsafe extern "C" fn(*mut types::SerializerClassDict, *const core::ffi::c_char, *const *mut types::CNetworkSerializerClassInfo, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3860, &[0xd8, 0xf8, 0x70, 0xdc, 0x2d, 0x97, 0xde, 0x20, 0x5d, 0xe3, 0x31, 0x20, 0x8c, 0x74, 0xaf, 0x41, 0xa8, 0x4b, 0x90, 0x92, 0x95, 0x36, 0x06, 0xa4, 0x0d, 0x48, 0x40, 0x0b, 0x48, 0x03, 0x1d, 0x68], "source2rust_sdk_adapters_SerializerClassDict_Insert")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, arg2, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -64010,7 +64058,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_SerializerClassDict_IsValidIndex(&self, arg0: *const types::SerializerClassDict, arg1: i32) -> Result<bool, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::SerializerClassDict, i32, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3858, &[0x1f, 0xac, 0x6e, 0x8f, 0x7a, 0x38, 0xf8, 0xc3, 0x2e, 0x63, 0x90, 0x5a, 0xe2, 0xca, 0x55, 0x63, 0xca, 0x8f, 0x3c, 0x72, 0x00, 0x76, 0x39, 0x24, 0xfa, 0x49, 0xf0, 0x9b, 0x74, 0x53, 0xcb, 0xf4], "source2rust_sdk_adapters_SerializerClassDict_IsValidIndex")?) };
+        let function: unsafe extern "C" fn(*const types::SerializerClassDict, i32, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3861, &[0x1f, 0xac, 0x6e, 0x8f, 0x7a, 0x38, 0xf8, 0xc3, 0x2e, 0x63, 0x90, 0x5a, 0xe2, 0xca, 0x55, 0x63, 0xca, 0x8f, 0x3c, 0x72, 0x00, 0x76, 0x39, 0x24, 0xfa, 0x49, 0xf0, 0x9b, 0x74, 0x53, 0xcb, 0xf4], "source2rust_sdk_adapters_SerializerClassDict_IsValidIndex")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -64026,7 +64074,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_SerializerClassDict_Key(&self, arg0: *const types::SerializerClassDict, arg1: i32) -> Result<*const core::ffi::c_char, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::SerializerClassDict, i32, *mut *const core::ffi::c_char) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3859, &[0x9a, 0x3a, 0xde, 0xe4, 0x07, 0xdc, 0x49, 0x4a, 0xd6, 0x0d, 0x5b, 0xaa, 0x2d, 0x6a, 0x12, 0x92, 0x1a, 0x5d, 0x7f, 0xe7, 0x08, 0x0a, 0xcc, 0x43, 0xbc, 0x1f, 0xe4, 0xe8, 0x9a, 0x40, 0x59, 0x10], "source2rust_sdk_adapters_SerializerClassDict_Key")?) };
+        let function: unsafe extern "C" fn(*const types::SerializerClassDict, i32, *mut *const core::ffi::c_char) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3862, &[0x9a, 0x3a, 0xde, 0xe4, 0x07, 0xdc, 0x49, 0x4a, 0xd6, 0x0d, 0x5b, 0xaa, 0x2d, 0x6a, 0x12, 0x92, 0x1a, 0x5d, 0x7f, 0xe7, 0x08, 0x0a, 0xcc, 0x43, 0xbc, 0x1f, 0xe4, 0xe8, 0x9a, 0x40, 0x59, 0x10], "source2rust_sdk_adapters_SerializerClassDict_Key")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -64042,7 +64090,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_SerializerClassDict_Next(&self, arg0: *const types::SerializerClassDict, arg1: i32) -> Result<i32, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::SerializerClassDict, i32, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3860, &[0x09, 0xcc, 0xb9, 0x15, 0x61, 0xfa, 0x1d, 0xb1, 0x39, 0x7f, 0x1e, 0xbd, 0x4b, 0xed, 0x02, 0x6b, 0x82, 0x40, 0x77, 0x45, 0x26, 0x46, 0x97, 0x92, 0xdd, 0xbc, 0xe0, 0x7c, 0xd7, 0x4d, 0x34, 0x03], "source2rust_sdk_adapters_SerializerClassDict_Next")?) };
+        let function: unsafe extern "C" fn(*const types::SerializerClassDict, i32, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3863, &[0x09, 0xcc, 0xb9, 0x15, 0x61, 0xfa, 0x1d, 0xb1, 0x39, 0x7f, 0x1e, 0xbd, 0x4b, 0xed, 0x02, 0x6b, 0x82, 0x40, 0x77, 0x45, 0x26, 0x46, 0x97, 0x92, 0xdd, 0xbc, 0xe0, 0x7c, 0xd7, 0x4d, 0x34, 0x03], "source2rust_sdk_adapters_SerializerClassDict_Next")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -64058,7 +64106,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_SerializerClassDict_Remove(&self, arg0: *mut types::SerializerClassDict, arg1: i32) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::SerializerClassDict, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3861, &[0x6c, 0x56, 0x2b, 0xd4, 0x33, 0x70, 0xd5, 0xc6, 0x62, 0x84, 0x6b, 0xef, 0xbf, 0x3e, 0xee, 0xe3, 0x76, 0xbb, 0x31, 0xf7, 0xc6, 0x64, 0xb9, 0x81, 0xf4, 0x27, 0xd9, 0x2f, 0xb4, 0xf9, 0x9c, 0xd4], "source2rust_sdk_adapters_SerializerClassDict_Remove")?) };
+        let function: unsafe extern "C" fn(*mut types::SerializerClassDict, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3864, &[0x6c, 0x56, 0x2b, 0xd4, 0x33, 0x70, 0xd5, 0xc6, 0x62, 0x84, 0x6b, 0xef, 0xbf, 0x3e, 0xee, 0xe3, 0x76, 0xbb, 0x31, 0xf7, 0xc6, 0x64, 0xb9, 0x81, 0xf4, 0x27, 0xd9, 0x2f, 0xb4, 0xf9, 0x9c, 0xd4], "source2rust_sdk_adapters_SerializerClassDict_Remove")?) };
         if unsafe { function(arg0, arg1) } {
             Ok(())
         } else {
@@ -64073,7 +64121,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_SerializerClassDict_RemoveAll(&self, arg0: *mut types::SerializerClassDict) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::SerializerClassDict) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3862, &[0x14, 0x00, 0x0c, 0xc3, 0x72, 0x78, 0xc1, 0x80, 0x3f, 0x86, 0x02, 0x34, 0x73, 0xcd, 0x9c, 0x2c, 0x1a, 0x9c, 0x50, 0xe6, 0x5c, 0x60, 0xa6, 0x5f, 0x49, 0xc7, 0x5e, 0x72, 0x84, 0x01, 0x9c, 0x11], "source2rust_sdk_adapters_SerializerClassDict_RemoveAll")?) };
+        let function: unsafe extern "C" fn(*mut types::SerializerClassDict) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3865, &[0x14, 0x00, 0x0c, 0xc3, 0x72, 0x78, 0xc1, 0x80, 0x3f, 0x86, 0x02, 0x34, 0x73, 0xcd, 0x9c, 0x2c, 0x1a, 0x9c, 0x50, 0xe6, 0x5c, 0x60, 0xa6, 0x5f, 0x49, 0xc7, 0x5e, 0x72, 0x84, 0x01, 0x9c, 0x11], "source2rust_sdk_adapters_SerializerClassDict_RemoveAll")?) };
         if unsafe { function(arg0) } {
             Ok(())
         } else {
@@ -64088,7 +64136,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn vec4_invalid_get(&self) -> Result<*const types::Vector4D, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut *const types::Vector4D) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3863, &[0xc7, 0x7b, 0xfe, 0xf2, 0xfe, 0x65, 0x12, 0xa0, 0x2c, 0x38, 0xf1, 0x76, 0x7d, 0x3b, 0x05, 0x97, 0x09, 0x58, 0x78, 0x49, 0x25, 0xd2, 0xee, 0x86, 0xec, 0x94, 0x14, 0xac, 0x17, 0x5b, 0xc0, 0x96], "vec4_invalid_get")?) };
+        let function: unsafe extern "C" fn(*mut *const types::Vector4D) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3866, &[0xc7, 0x7b, 0xfe, 0xf2, 0xfe, 0x65, 0x12, 0xa0, 0x2c, 0x38, 0xf1, 0x76, 0x7d, 0x3b, 0x05, 0x97, 0x09, 0x58, 0x78, 0x49, 0x25, 0xd2, 0xee, 0x86, 0xec, 0x94, 0x14, 0xac, 0x17, 0x5b, 0xc0, 0x96], "vec4_invalid_get")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -64104,7 +64152,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn vec4_origin_get(&self) -> Result<*const types::Vector4D, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut *const types::Vector4D) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3864, &[0x97, 0x72, 0x23, 0x2b, 0x7b, 0xfb, 0x91, 0x60, 0xc3, 0x14, 0x52, 0x13, 0xea, 0x38, 0x2b, 0x6b, 0xeb, 0x48, 0xe2, 0xcd, 0x99, 0x81, 0x98, 0xc0, 0xea, 0xc1, 0xd7, 0xee, 0xcf, 0xe9, 0x5f, 0xd1], "vec4_origin_get")?) };
+        let function: unsafe extern "C" fn(*mut *const types::Vector4D) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3867, &[0x97, 0x72, 0x23, 0x2b, 0x7b, 0xfb, 0x91, 0x60, 0xc3, 0x14, 0x52, 0x13, 0xea, 0x38, 0x2b, 0x6b, 0xeb, 0x48, 0xe2, 0xcd, 0x99, 0x81, 0x98, 0xc0, 0xea, 0xc1, 0xd7, 0xee, 0xcf, 0xe9, 0x5f, 0xd1], "vec4_origin_get")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -144783,6 +144831,47 @@ Ok(crate::Subscription::new(sdk, token, cancel))
             unsafe { self.sdk.raw().source2rust_sdk_adapters_KeyValues_Delete(self.as_ptr()) }
         }
     }
+        /// SDK: `source2rust::sdk_adapters::NetworkObserver_Dropped`.
+        #[doc(alias = "source2rust_sdk_adapters_NetworkObserver_Dropped")]
+        /// C++: `NetworkObserver_Dropped uint64_t (uint64_t)`.
+        ///
+        /// # Safety
+        /// Keep the host and all native objects alive on the game thread. Follow the
+        /// original operation's aliasing, ownership, retained-pointer and callback contracts.
+        /// Returned views do not transfer ownership or prevent native invalidation.
+        /// Values created in Rust storage must not be passed to native delete/Release operations.
+        #[inline]
+        pub unsafe fn network_observer_dropped(sdk: &crate::Sdk, token: u64) -> Result<u64, crate::CallError> {
+            unsafe { sdk.raw().source2rust_sdk_adapters_NetworkObserver_Dropped(token) }
+        }
+        /// SDK: `source2rust::sdk_adapters::NetworkObserver_Subscribe`.
+        #[doc(alias = "source2rust_sdk_adapters_NetworkObserver_Subscribe")]
+        /// C++: `NetworkObserver_Subscribe uint64_t (CServerSideClientBase *, bool, bool, uint32_t, uint32_t, NetworkObserverCallback, void *, CallbackDrop)`.
+        ///
+        /// # Safety
+        /// Keep the host and all native objects alive on the game thread. Follow the
+        /// original operation's aliasing, ownership, retained-pointer and callback contracts.
+        /// Returned views do not transfer ownership or prevent native invalidation.
+        /// Values created in Rust storage must not be passed to native delete/Release operations.
+        #[inline]
+        pub unsafe fn network_observer_subscribe(sdk: &crate::Sdk, sample: *mut types::CServerSideClientBase, incoming: bool, outgoing: bool, max_events: u32, max_bytes: u32, callback: Option<unsafe extern "C" fn(*mut core::ffi::c_void, i32, i32, bool, i32, u64, bool, *const core::ffi::c_char, *const u8, u64, u64) -> ()>, data: *mut core::ffi::c_void, release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>) -> Result<Option<crate::Subscription<'_>>, crate::CallError> {
+            let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve(3848, &[0x9d, 0x13, 0x6d, 0xd6, 0x6d, 0x4b, 0x4a, 0x2e, 0xd4, 0xb6, 0x44, 0xe5, 0xc3, 0x07, 0x13, 0x14, 0xef, 0x85, 0xea, 0x04, 0x57, 0x01, 0x46, 0xda, 0x84, 0x68, 0xd1, 0xe8, 0x98, 0x4a, 0x89, 0xe0], "source2rust_sdk_adapters_NetworkObserver_Unsubscribe")?) };
+let token = unsafe { sdk.raw().source2rust_sdk_adapters_NetworkObserver_Subscribe(sample, incoming, outgoing, max_events, max_bytes, callback, data, release)? };
+Ok(crate::Subscription::new(sdk, token, cancel))
+        }
+        /// SDK: `source2rust::sdk_adapters::NetworkObserver_Unsubscribe`.
+        #[doc(alias = "source2rust_sdk_adapters_NetworkObserver_Unsubscribe")]
+        /// C++: `NetworkObserver_Unsubscribe bool (uint64_t)`.
+        ///
+        /// # Safety
+        /// Keep the host and all native objects alive on the game thread. Follow the
+        /// original operation's aliasing, ownership, retained-pointer and callback contracts.
+        /// Returned views do not transfer ownership or prevent native invalidation.
+        /// Values created in Rust storage must not be passed to native delete/Release operations.
+        #[inline]
+        pub unsafe fn network_observer_unsubscribe(sdk: &crate::Sdk, token: u64) -> Result<bool, crate::CallError> {
+            unsafe { sdk.raw().source2rust_sdk_adapters_NetworkObserver_Unsubscribe(token) }
+        }
     impl<'sdk> crate::Object<'sdk, types::NetworkVarOverrides> {
         /// SDK: `source2rust::sdk_adapters::NetworkVarOverrides_Add`.
         #[doc(alias = "source2rust_sdk_adapters_NetworkVarOverrides_Add")]

@@ -127,6 +127,30 @@ Record arguments/results remain supported by ordinary generated calls, but are n
 silently treated as scalar hook signatures. Complex hooks and worker-thread dispatch
 are not provided by this API.
 
+`network_observer_subscribe` observes calls to `CServerSideClientBase::SendNetMessage`
+and `INetworkMessageProcessingPreFilter::FilterMessage` on any thread. Register on the
+game thread with a live client; it watches all clients using that client's concrete
+vtables, which must remain loaded until removal. Register other concrete client types
+separately if needed. Observations describe calls, not confirmed delivery or acceptance.
+They cannot modify or block traffic. Native hook installation is asynchronous.
+
+The extension copies the message name and protobuf wire payload before the native call
+returns. Callbacks run in the owning plugin's game-thread context, with slot, message ID,
+direction, buffer type (`BUF_DEFAULT` for incoming), monotonic timestamp in nanoseconds,
+worker-thread origin and a cumulative dropped count. Callback pointers are borrowed
+only for that invocation; copy any data you retain. The payload pointer may be null
+when its length is zero. Slot numbers can be reused after
+disconnect. The queue never retains client, channel or message pointers.
+
+Choose limits of 1–65,536 events and 256 bytes–64 MiB of queued event data. Payloads
+over 1 MiB, full queues, producer contention and serialization failures increment
+`network_observer_dropped`; no network thread waits for the consumer. At most 256 events
+are delivered per frame. The generated `Subscription` unregisters on drop; plugin unload
+also cancels forgotten subscriptions and discards pending events. Userdata release waits
+for the current Rust callback, including self-unsubscription, and native hook state remains
+alive until KHook finishes removal. These are passive diagnostics with bounded loss, not
+a lossless packet capture facility.
+
 Schema fields, bases, enums and type specializations expose native metadata through
 generated accessors. Collection manipulators retain the SDK's action and pointer
 contracts. `EntityClassMap`, `SerializerClassDict` and `NetworkVarOverrides` provide

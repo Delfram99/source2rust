@@ -79,7 +79,16 @@ pub fn build(
     }
     write_if_changed(
         &paths.generated.join("sdk_abi.hpp"),
-        format!("#pragma once\n#define S2R_SDK_ABI \"{:x}\"\n", abi.finalize()).as_bytes(),
+        format!(
+            "#pragma once\n#define S2R_SDK_ABI \"{:x}\"\n#define S2R_KHOOK_ABI \"{:x}\"\n",
+            abi.finalize(),
+            Sha256::digest(
+                fs::read_to_string(paths.khook_include.join("khook.hpp"))?
+                    .replace("\r\n", "\n")
+                    .as_bytes()
+            )
+        )
+        .as_bytes(),
     )?;
     let sdk_sources = resolve_sources(&paths.sdk, &config.sdk_sources, "SDK source")?;
     let mut proto_roots = config

@@ -180,4 +180,15 @@ using CallbackDrop = void (*)(void*);
 // A nonzero token transfers data ownership until removal or plugin unload.
 uintptr_t ICvar_InstallGlobalChangeCallback(ICvar* self, ConVarChangeCallback callback, void* data, CallbackDrop release);
 bool ICvar_RemoveGlobalChangeCallback(ICvar* self, uintptr_t token);
+
+// All pointers are borrowed for this game-thread callback only. The payload is protobuf wire data.
+using NetworkObserverCallback = void (*)(void* data, int player_slot, int message_id, bool outgoing, int buffer_type,
+    uint64_t time_ns, bool worker, const char* name, const uint8_t* payload, size_t payload_size, uint64_t dropped);
+// Observes calls to CServerSideClientBase::SendNetMessage and INetworkMessageProcessingPreFilter::FilterMessage.
+// sample must be live during registration; its concrete vtables remain installed for the subscription's lifetime.
+// A nonzero token owns data until removal/plugin unload. Failure leaves ownership with the caller.
+uint64_t NetworkObserver_Subscribe(CServerSideClientBase* sample, bool incoming, bool outgoing,
+    uint32_t max_events, uint32_t max_bytes, NetworkObserverCallback callback, void* data, CallbackDrop release);
+bool NetworkObserver_Unsubscribe(uint64_t token);
+uint64_t NetworkObserver_Dropped(uint64_t token);
 }

@@ -4,6 +4,7 @@
 #include "rust_abi_layout.inl"
 #include "sdk_abi.hpp"
 #include "callbacks.hpp"
+#include "network_observer.hpp"
 #include <khook.hpp>
 #include <interfaces/interfaces.h>
 #include <cstring>
@@ -78,11 +79,16 @@ bool Load(const S2RHostApi* host)
     native_functions = static_cast<const S2RNativeFunctionApi*>(host->get_interface("S2RNativeFunctionApi", API_VERSION));
     if (!native_functions || !native_functions->create_virtual || !native_functions->close || !native_functions->hook || !native_functions->unhook)
         return false;
-    return true;
+    return source2rust::raw_sdk::InitializeNetworkObservers(host, api);
 }
 
-void Unload() { native_functions = nullptr; native_convars = nullptr; }
-void ClearPlugin(uintptr_t) {}
+void Unload()
+{
+    source2rust::raw_sdk::ShutdownNetworkObservers();
+    native_functions = nullptr;
+    native_convars = nullptr;
+}
+void ClearPlugin(uintptr_t) { source2rust::raw_sdk::CollectNetworkObservers(); }
 bool Busy() { return source2rust::raw_sdk::Dispatching(); }
 }
 

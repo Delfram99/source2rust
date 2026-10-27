@@ -57,12 +57,13 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
     let mut model = Model {
         virtual_hooks: BTreeMap::new(),
         subscriptions: config
-            .callbacks
-            .keys()
-            .map(|name| {
+            .subscriptions
+            .iter()
+            .map(|(subscribe, unsubscribe)| (identifier(subscribe), identifier(unsubscribe)))
+            .chain(config.callbacks.keys().map(|name| {
                 let prefix = format!("source2rust_sdk_adapters_{}", identifier(name));
                 (format!("{prefix}_Subscribe"), format!("{prefix}_Unsubscribe"))
-            })
+            }))
             .collect(),
         ergonomic: config.ergonomic.clone(),
         destruction: BTreeMap::new(),
@@ -243,6 +244,27 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
     for name in config.abi_revisions.keys() {
         if !model.functions.iter().any(|f| &f.name == name) {
             return Err(format!("ABI revision refers to unknown operation {name}").into());
+        }
+    }
+    for (subscribe, unsubscribe) in &model.subscriptions {
+        let find = |name: &str| {
+            model
+                .functions
+                .iter()
+                .find(|f| f.name == name)
+                .ok_or_else(|| format!("subscription refers to unknown operation {name}"))
+        };
+        let start = find(subscribe)?;
+        let stop = find(unsubscribe)?;
+        let token = |ty: &WireType| matches!(ty.rust.as_str(), "u64" | "core::ffi::c_ulong") && ty.abi.contains("size=Some(8)");
+        if start.record_result
+            || !start.result.as_ref().is_some_and(token)
+            || stop.record_result
+            || stop.result.as_ref().map(|t| t.rust.as_str()) != Some("bool")
+            || stop.parameters.len() != 1
+            || !token(&stop.parameters[0].1)
+        {
+            return Err(format!("subscription {subscribe} requires a u64 token and {unsubscribe}(u64) -> bool").into());
         }
     }
     model.coverage.sort_by(|a, b| a.declaration.cmp(&b.declaration));

@@ -105,6 +105,7 @@ fn generated_bridge_round_trip() -> Result<()> {
     let index = Index::new(&clang, false, false);
     let directory = tempfile::tempdir()?;
     general_adapters(&index, directory.path())?;
+    manual_subscriptions(&index, directory.path())?;
     let input = directory.path().join("fixture-input.cpp");
     let mut config: Config = serde_json::from_value(serde_json::json!({
         "headers": [], "types": ["demo::Object", "demo::Implicit", "demo::PrivateDestructor", "demo::Value"],
@@ -712,6 +713,44 @@ fn successful(command: &mut Command) -> Result<()> {
         )
         .into());
     }
+    Ok(())
+}
+
+fn manual_subscriptions(index: &Index<'_>, directory: &Path) -> Result<()> {
+    let input = directory.join("subscriptions.cpp");
+    let fixture = "#include <cstdint>\ninline uint64_t Begin() { return 1; }\ninline bool End(uint64_t) { return true; }";
+    let parse = |source: &str| {
+        index
+            .parser(&input)
+            .arguments(&["-x", "c++", "-std=c++20"])
+            .unsaved(&[Unsaved::new(&input, source)])
+            .parse()
+    };
+    let mut config: Config = serde_json::from_value(serde_json::json!({
+        "headers": [], "types": [], "functions": ["Begin", "End"], "subscriptions": {"Begin": "End"}
+    }))?;
+    let unit = parse(fixture)?;
+    check_diagnostics(&unit)?;
+    let model = model::extract(unit.get_entity(), &config)?;
+    assert_eq!(model.subscriptions.get("Begin").map(String::as_str), Some("End"));
+    let invalid = parse(&fixture.replace("End(uint64_t)", "End(int)"))?;
+    assert!(
+        model::extract(invalid.get_entity(), &config)
+            .err()
+            .unwrap()
+            .to_string()
+            .contains("requires a u64 token")
+    );
+    let invalid = parse(&fixture.replace("uint64_t Begin", "bool Begin"))?;
+    assert!(model::extract(invalid.get_entity(), &config).is_err());
+    config.subscriptions.insert("Begin".into(), "Missing".into());
+    assert!(
+        model::extract(unit.get_entity(), &config)
+            .err()
+            .unwrap()
+            .to_string()
+            .contains("unknown operation Missing")
+    );
     Ok(())
 }
 

@@ -133,6 +133,9 @@
     "SchemaPointerHandle": "SchemaMetaInfoHandle_t<CSchemaType_Ptr>"
   },
   "functions": [
+    "source2rust::sdk_adapters::NetworkObserver_Subscribe",
+    "source2rust::sdk_adapters::NetworkObserver_Unsubscribe",
+    "source2rust::sdk_adapters::NetworkObserver_Dropped",
     "source2rust::sdk_adapters::CUtlString_FromText",
     "source2rust::sdk_adapters::CUtlString_Text",
     "source2rust::sdk_adapters::CUtlString_Destroy",
@@ -171,6 +174,9 @@
     "IMemoryMappedFile::~IMemoryMappedFile": "Engine-owned mappings must be released with Release, not destroyed in place."
   },
   "linked": [
+    "source2rust::sdk_adapters::NetworkObserver_Subscribe",
+    "source2rust::sdk_adapters::NetworkObserver_Unsubscribe",
+    "source2rust::sdk_adapters::NetworkObserver_Dropped",
     "CCommand::CCommand",
     "CCommand::DefaultBreakSet",
     "CCommand::FindArg",
@@ -513,6 +519,9 @@
       "register": "InstallMessageFilter",
       "unregister": "UninstallMessageFilter"
     }
+  },
+  "subscriptions": {
+    "source2rust::sdk_adapters::NetworkObserver_Subscribe": "source2rust::sdk_adapters::NetworkObserver_Unsubscribe"
   },
   "virtual_hooks": true
 }
