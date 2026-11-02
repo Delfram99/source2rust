@@ -4,6 +4,8 @@
 
 #include "../plugin.hpp"
 #include "../core/engine.hpp"
+#include "../core/dispatch.hpp"
+#include "../core/extensions.hpp"
 #include "../core/core_config.hpp"
 #include "../core/memory.hpp"
 #include "../core/sdk/schema_access.hpp"
@@ -21,12 +23,24 @@ namespace source2rust
 {
 namespace
 {
+void InvokePlugin(uintptr_t owner, void (*callback)(void*), void* data)
+{
+    extensions::CallScope call;
+    ActivePluginScope active(owner);
+    callback(data);
+}
+
 void* GetGlobal(const char* name)
 {
     if (!name)
         return nullptr;
     if (std::strcmp(name, "KHook::IKHook/" S2R_KHOOK_ABI) == 0)
         return KHook::__exported__khook;
+    if (std::strcmp(name, "S2RNativePluginContextApi") == 0)
+    {
+        static S2RNativePluginContextApi api{&s2r_plugin_get_active, &s2r_plugin_can_register, &InvokePlugin};
+        return &api;
+    }
 #define S2R_GLOBAL(variable) if (std::strcmp(name, #variable) == 0) return variable
     S2R_GLOBAL(g_pCVar);
     S2R_GLOBAL(g_pSchemaSystem);

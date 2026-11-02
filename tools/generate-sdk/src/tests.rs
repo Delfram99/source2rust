@@ -74,6 +74,7 @@ inline wchar_t Wide(wchar_t v) { return v; }
 inline int Overload(int v) { return v + 1; }
 inline double Overload(double v) { return v + 0.5; }
 inline void Variadic(int, ...) {}
+inline int NeedsService() { return 1; }
 template<class T> struct Box {
     T value;
     Box(T v) : value(v) {}
@@ -104,13 +105,15 @@ fn generated_bridge_round_trip() -> Result<()> {
     std::mem::forget(clang_sys::get_library());
     let index = Index::new(&clang, false, false);
     let directory = tempfile::tempdir()?;
+    abi_lifecycle(&index, directory.path())?;
     general_adapters(&index, directory.path())?;
     manual_subscriptions(&index, directory.path())?;
     let input = directory.path().join("fixture-input.cpp");
     let mut config: Config = serde_json::from_value(serde_json::json!({
+        "requirements": {"demo::NeedsService": ["absent_service"]},
         "headers": [], "types": ["demo::Object", "demo::Implicit", "demo::PrivateDestructor", "demo::Value"],
         "aliases": {"IntBox": "demo::Box<int>", "OwnedIntBox": "demo::ImplicitBox<int>"},
-        "functions": ["demo::Wide", "demo::Overload", "demo::Variadic", "demo::HiddenValue", "demo::MakeImplicit", "demo::CopyImplicit", "demo::ReadNestedInt", "demo::ReadNestedDouble"],
+        "functions": ["demo::Wide", "demo::Overload", "demo::Variadic", "demo::NeedsService", "demo::HiddenValue", "demo::MakeImplicit", "demo::CopyImplicit", "demo::ReadNestedInt", "demo::ReadNestedDouble"],
         "globals": ["demo::destroyed", "demo::living", "demo::global"],
         "enum_headers": ["fixture-input.cpp"],
         "constants": ["DEMO_HIGH", "DEMO_TEXT", "demo::Enabled", "demo::NegativeZero", "demo::Fraction", "demo::NativeLong", "demo::Negative"],
@@ -214,7 +217,8 @@ fn generated_bridge_round_trip() -> Result<()> {
         .unsaved(&[Unsaved::new(&relocated, format!("{FIXTURE}\n{probes}"))])
         .parse()?;
     check_diagnostics(&relocated_unit)?;
-    let relocated_model = model::extract(relocated_unit.get_entity(), &config)?;
+    let mut relocated_model = model::extract(relocated_unit.get_entity(), &config)?;
+    relocated_model.destruction = model.destruction.clone();
     assert_eq!(
         emit::contracts(&model, std::env::consts::OS)?,
         emit::contracts(&relocated_model, std::env::consts::OS)?
@@ -356,7 +360,7 @@ fn generated_bridge_round_trip() -> Result<()> {
     fs::write(directory.path().join("generated.rs"), rust.replace("@REVISION@", "test"))?;
     let bridge = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../crates/source2rust-sys/native/bridge.hpp");
     let cpp = format!(
-        "#include \"{}\"\n{cpp}\nint demo::Object::Linked() {{ return 19; }}\n#ifdef _WIN32\n#define EXPORT __declspec(dllexport)\n#else\n#define EXPORT\n#endif\nextern \"C\" EXPORT const void* fixture_interface(const char* name) {{ return source2rust::raw_sdk::GetInterface(name); }}\nextern \"C\" EXPORT bool fixture_dispatching() {{ return source2rust::raw_sdk::Dispatching(); }}\n",
+        "#include \"{}\"\n{cpp}\nnamespace source2rust::raw_sdk {{ bool Available(const char*) noexcept {{ return false; }} }}\nint demo::Object::Linked() {{ return 19; }}\n#ifdef _WIN32\n#define EXPORT __declspec(dllexport)\n#else\n#define EXPORT\n#endif\nextern \"C\" EXPORT const void* fixture_interface(const char* name) {{ return source2rust::raw_sdk::GetInterface(name); }}\nextern \"C\" EXPORT bool fixture_dispatching() {{ return source2rust::raw_sdk::Dispatching(); }}\n",
         bridge.display().to_string().replace('\\', "/")
     );
     let cpp_path = directory.path().join("fixture.cpp");
@@ -425,6 +429,8 @@ fn main() { unsafe {
     assert!(fixture_interface(c"S2RSdkApi002".as_ptr()).is_null());
     assert!(!fixture_dispatching());
     let sdk = Sdk::connect().unwrap();
+    assert!(matches!(sdk.check("demo_NeedsService"), Err(CallError::Unavailable { reason: UnavailableReason::MissingService, .. })));
+    assert!(matches!(sdk.raw().demo_NeedsService(), Err(CallError::Unavailable { reason: UnavailableReason::MissingService, .. })));
     if std::env::args().nth(1).as_deref() == Some("missing-destructor") {
         assert!(matches!(api::DemoImplicit::new(&sdk, 1), Err(CallError::Unavailable { .. })));
         assert_eq!(sdk.raw().demo_living_get().unwrap(), 0);
@@ -481,13 +487,13 @@ fn main() { unsafe {
     }
     assert!(!fixture_dispatching());
     if updated {
-        assert!(matches!(sdk.raw().demo_Object_Linked(pointer), Err(CallError::Unavailable { .. })));
+        assert!(matches!(sdk.raw().demo_Object_Linked(pointer), Err(CallError::Unavailable { reason: UnavailableReason::IncompatibleAbi, .. })));
     } else {
         assert_eq!(sdk.raw().demo_Object_Linked(pointer).unwrap(), 19);
     }
     assert_eq!(sdk.raw().@FREE_INT@(8).unwrap(), 9);
     if updated {
-        assert!(matches!(sdk.raw().@FREE_DOUBLE@(8.0), Err(CallError::Unavailable { .. })));
+        assert!(matches!(sdk.raw().@FREE_DOUBLE@(8.0), Err(CallError::Unavailable { reason: UnavailableReason::MissingOperation, .. })));
     } else {
         assert_eq!(sdk.raw().@FREE_DOUBLE@(8.0).unwrap(), 8.5);
     }
@@ -654,7 +660,9 @@ fn main() { unsafe {
     config.abi_revisions.insert("demo_Object_Linked".into(), 1);
     let unit = parse(&format!("{updated_fixture}\n{probes}"))?;
     check_diagnostics(&unit)?;
-    let updated = model::extract(unit.get_entity(), &config)?;
+    let mut updated = model::extract(unit.get_entity(), &config)?;
+    let ownership = parse(&format!("{updated_fixture}\n{probes}\n{}", ergonomic::ownership_probes(&updated)))?;
+    ergonomic::read_ownership(&mut updated, ownership.get_entity())?;
     let old_contracts = emit::contracts(&model, std::env::consts::OS)?;
     let new_contracts = emit::contracts(&updated, std::env::consts::OS)?;
     assert_eq!(old_contracts["demo_Object_value_get"], new_contracts["demo_Object_value_get"]);
@@ -681,7 +689,12 @@ fn main() { unsafe {
     )?;
     config.abi_revisions.insert("demo_Implicit_destroy".into(), 1);
     let unit = parse(&format!("{FIXTURE}\n{probes}"))?;
-    let missing_destructor = model::extract(unit.get_entity(), &config)?;
+    let mut missing_destructor = model::extract(unit.get_entity(), &config)?;
+    let ownership = parse(&format!(
+        "{FIXTURE}\n{probes}\n{}",
+        ergonomic::ownership_probes(&missing_destructor)
+    ))?;
+    ergonomic::read_ownership(&mut missing_destructor, ownership.get_entity())?;
     let missing_cpp = emit::generate(&missing_destructor, FIXTURE, std::env::consts::OS)?.1;
     fs::write(
         &cpp_path,
@@ -996,5 +1009,56 @@ fn coverage_changes_require_review_for_losses_and_new_unsupported_declarations()
     let additions = with_api(serde_json::json!({"Object::read": "(&self) -> i32", "Object::write": "(&self, i32) -> ()"}));
     assert!(!coverage_changes(&original, &additions)?.breaking);
     assert!(!coverage_changes(&report(&[]), &original)?.breaking);
+    Ok(())
+}
+
+fn abi_lifecycle(index: &Index<'_>, directory: &Path) -> Result<()> {
+    let input = directory.join("ownership.cpp");
+    let config: Config = serde_json::from_value(serde_json::json!({
+        "headers": [], "types": ["Value"], "functions": ["Fill"]
+    }))?;
+    let base = "#include <type_traits>\nstruct Value { long long value; Value(int x): value(x) {} int Read() const { return int(value); } }; inline void Fill(Value* output) { output->value = 1; }";
+    let parse = |source: &str| {
+        index
+            .parser(&input)
+            .arguments(&["-x", "c++", "-std=c++20"])
+            .unsaved(&[Unsaved::new(&input, source)])
+            .parse()
+    };
+    let extract = |source: &str| -> Result<model::Model> {
+        let unit = parse(source)?;
+        check_diagnostics(&unit)?;
+        let mut model = model::extract(unit.get_entity(), &config)?;
+        let ownership = parse(&format!("{source}\n{}", ergonomic::ownership_probes(&model)))?;
+        check_diagnostics(&ownership)?;
+        ergonomic::read_ownership(&mut model, ownership.get_entity())?;
+        Ok(model)
+    };
+    let mut old = extract(base)?;
+    let changed = extract(&base.replace("int Read()", "~Value() noexcept {} int Read()"))?;
+    let grown = extract(&base.replace("long long value;", "long long value; long long extra;"))?;
+    let before = emit::contracts(&old, std::env::consts::OS)?;
+    let after = emit::contracts(&changed, std::env::consts::OS)?;
+    let larger = emit::contracts(&grown, std::env::consts::OS)?;
+    let ctor = old.functions.iter().find(|f| f.record_result).unwrap().name.clone();
+    assert_ne!(
+        before[&ctor], after[&ctor],
+        "new destruction requirements must invalidate construction"
+    );
+    assert_ne!(before[&ctor], larger[&ctor], "caller storage must retain its size contract");
+    assert_ne!(
+        before["Fill"], larger["Fill"],
+        "writable pointer arguments can point to caller storage"
+    );
+    assert_eq!(
+        before["Value_Read"], larger["Value_Read"],
+        "opaque receivers use current C++ layout"
+    );
+    old.functions.iter_mut().find(|f| f.name == "Value_Read").unwrap().body.push('\n');
+    assert_eq!(
+        before,
+        emit::contracts(&old, std::env::consts::OS)?,
+        "adapter formatting is not ABI"
+    );
     Ok(())
 }

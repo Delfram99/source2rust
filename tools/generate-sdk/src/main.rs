@@ -18,6 +18,8 @@ type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 
 #[derive(Deserialize)]
 struct Config {
+    #[serde(default)]
+    requirements: BTreeMap<String, Vec<String>>,
     #[serde(skip)]
     generated_adapters: BTreeMap<String, String>,
     headers: Vec<String>,

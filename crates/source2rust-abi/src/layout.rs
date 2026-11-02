@@ -4,10 +4,10 @@ use crate::{
     S2RAdminApi, S2RColor, S2RCommandApi, S2RCommandArgs, S2RConVarApi, S2RConsoleApi, S2RCustomHudApi, S2RDamageInfo, S2RDamageParams,
     S2RDamageResult, S2REngineApi, S2REntityApi, S2REntityOutput, S2REventApi, S2REventContext, S2RExtensionApi, S2RGameDataApi,
     S2RHostApi, S2RInterfaceApi, S2RInterfaceBuffer, S2RInterfaceBytes, S2RKeyValuesApi, S2RListenerApi, S2RMenuApi, S2RNativeCall,
-    S2RNativeConVarApi, S2RNativeEngineApi, S2RNativeFunctionApi, S2RNativeValue, S2RNavArea, S2RNavAreaData, S2RNavMeshApi, S2RPlayerApi,
-    S2RPluginApi, S2RPluginInfo, S2RResourceManifest, S2RSchemaApi, S2RSchemaField, S2RSchemaObject, S2RTimerApi, S2RTraceApi,
-    S2RTraceOptions, S2RTraceResult, S2RTranslationApi, S2RTransmitApi, S2RTransmitInfo, S2RTypedHookApi, S2RTypedHookCall, S2RUserCmd,
-    S2RUserMessageApi,
+    S2RNativeConVarApi, S2RNativeEngineApi, S2RNativeFunctionApi, S2RNativePluginContextApi, S2RNativeValue, S2RNavArea, S2RNavAreaData,
+    S2RNavMeshApi, S2RPlayerApi, S2RPluginApi, S2RPluginInfo, S2RResourceManifest, S2RSchemaApi, S2RSchemaField, S2RSchemaObject,
+    S2RTimerApi, S2RTraceApi, S2RTraceOptions, S2RTraceResult, S2RTranslationApi, S2RTransmitApi, S2RTransmitInfo, S2RTypedHookApi,
+    S2RTypedHookCall, S2RUserCmd, S2RUserMessageApi,
 };
 
 pub struct AbiField {
@@ -52,6 +52,11 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
     }),
     abi_struct!(S2RNativeEngineApi { sdk_abi, get_global }),
     abi_struct!(S2RNativeConVarApi { hook_global, unhook }),
+    abi_struct!(S2RNativePluginContextApi {
+        active,
+        can_register,
+        invoke
+    }),
     abi_struct!(S2RHostApi {
         version,
         get_interface,

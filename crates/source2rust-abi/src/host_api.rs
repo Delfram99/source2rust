@@ -34,6 +34,18 @@ pub struct S2RNativeEngineApi {
     pub get_global: unsafe extern "C" fn(name: *const c_char) -> *mut c_void,
 }
 
+/// Game-thread context for native extensions. Registration and userdata remain
+/// owned by the extension and must be released before the plugin unloads.
+/// Use plugin-owned host registrations or the extension clear_plugin callback.
+/// invoke requires a live owner obtained from active; callbacks must not unwind.
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct S2RNativePluginContextApi {
+    pub active: unsafe extern "C" fn() -> usize,
+    pub can_register: unsafe extern "C" fn(usize) -> bool,
+    pub invoke: unsafe extern "C" fn(usize, unsafe extern "C" fn(*mut c_void), *mut c_void),
+}
+
 pub type S2RNativeConVarCallback = unsafe extern "C" fn(*mut c_void, *mut c_void, i32, *const c_char, *const c_char, *mut c_void);
 
 /// Raw ConVar subscriptions owned by the calling plugin, with deferred callback cleanup.

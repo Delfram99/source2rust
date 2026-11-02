@@ -5,28 +5,40 @@
 #include "sdk_abi.hpp"
 #include <khook.hpp>
 #include <google/protobuf/message.h>
+#include <algorithm>
+#include <array>
 #include <atomic>
 #include <chrono>
 #include <deque>
+#include <map>
+#include <memory>
 #include <mutex>
+#include <stdexcept>
+#include <string>
 #include <thread>
 #include <unordered_map>
+#include <utility>
+#include <vector>
 
-namespace KHook { IKHook* __exported__khook = nullptr; }
+namespace KHook
+{
+IKHook* __exported__khook = nullptr;
+}
 
 namespace source2rust::raw_sdk
 {
 namespace
 {
 using namespace sdk_adapters;
-
+constexpr size_t max_subscribers = 64;
 const S2RTimerApi* timers = nullptr;
 uint64_t next_token = 0;
 
-template<class T, class... Args>
-class ObserverHook : public KHook::Virtual<T, bool, Args...>
+template <class T, class R, class... Args>
+class ObserverHook : public KHook::Virtual<T, R, Args...>
 {
-    using Base = KHook::Virtual<T, bool, Args...>;
+    using Base = KHook::Virtual<T, R, Args...>;
+
 public:
     using Base::Base;
 
@@ -35,51 +47,107 @@ public:
         std::lock_guard lock(this->_hooks_stored);
         return !this->_addr_hook_ids.empty();
     }
-
-    void Stop()
-    {
-        this->ClearHooks();
-        KHook::HookID_t id = KHook::INVALID_HOOK;
-        {
-            std::lock_guard lock(this->_hooks_stored);
-            if (!this->_addr_hook_ids.empty())
-                id = this->_addr_hook_ids.begin()->second;
-        }
-        if (id != KHook::INVALID_HOOK)
-            KHook::RemoveHook(id, true);
-    }
 };
 
-struct Event
+struct Metadata
 {
     int slot;
+    int user_id;
+    uint64_t steam_id;
     int message;
     bool outgoing;
     int buffer;
     uint64_t time_ns;
     bool worker;
     std::string name;
-    std::vector<uint8_t> payload;
+};
 
-    size_t Bytes() const { return sizeof(Event) + name.size() + 1 + payload.size(); }
+struct Event
+{
+    std::shared_ptr<const Metadata> metadata;
+    std::shared_ptr<const std::vector<uint8_t>> payload;
+
+    size_t Bytes() const
+    {
+        return sizeof(Event) + sizeof(Metadata) + metadata->name.size() + 1 + (payload ? payload->size() : 0);
+    }
 };
 
 class Observer
 {
 public:
-    Observer(uint32_t max_events, uint32_t max_bytes, NetworkObserverCallback callback, void* data, CallbackDrop release)
-        : m_MaxEvents(max_events), m_MaxBytes(max_bytes), m_Callback(callback), m_Data(data), m_Release(release),
-          m_Thread(std::this_thread::get_id()),
-          m_Incoming(&INetworkMessageProcessingPreFilter::FilterMessage, this, &Observer::Incoming, nullptr),
-          m_Outgoing(&CServerSideClientBase::SendNetMessage, this, &Observer::Outgoing, nullptr) {}
-
-    bool Attach(CServerSideClientBase* sample, bool incoming, bool outgoing)
+    Observer(bool incoming, bool outgoing, bool payload, int message_id, uint32_t max_events, uint32_t max_bytes,
+             NetworkObserverCallback callback, void* data, CallbackDrop release)
+        : m_Incoming(incoming),
+          m_Outgoing(outgoing),
+          m_Payload(payload),
+          m_Message(message_id),
+          m_MaxEvents(max_events),
+          m_MaxBytes(max_bytes),
+          m_Callback(callback),
+          m_Data(data),
+          m_Release(release)
     {
-        if (incoming)
-            m_Incoming.AddGlobal(static_cast<INetworkMessageProcessingPreFilter*>(sample));
-        if (outgoing)
-            m_Outgoing.AddGlobal(sample);
-        return (!incoming || m_Incoming.Installed()) && (!outgoing || m_Outgoing.Installed());
+    }
+
+    bool Active() const
+    {
+        return m_Active.load(std::memory_order_acquire);
+    }
+
+    bool WantsPayload() const
+    {
+        return m_Payload;
+    }
+
+    bool Matches(bool outgoing, int message) const
+    {
+        return Active() && (outgoing ? m_Outgoing : m_Incoming) && (m_Message == -1 || m_Message == message);
+    }
+
+    void Drop()
+    {
+        m_Dropped.fetch_add(1, std::memory_order_relaxed);
+    }
+
+    bool Reserve(size_t bytes)
+    {
+        if (!Active())
+            return false;
+        auto budget = m_Budget.load(std::memory_order_relaxed);
+        for (unsigned attempt = 0; attempt < 8; ++attempt)
+        {
+            if (static_cast<uint32_t>(budget) >= m_MaxEvents || bytes > m_MaxBytes - (budget >> 32))
+                break;
+            if (m_Budget.compare_exchange_weak(budget, budget + (uint64_t(bytes) << 32) + 1, std::memory_order_relaxed))
+                return true;
+        }
+        Drop();
+        return false;
+    }
+
+    void ReleaseBudget(size_t bytes)
+    {
+        m_Budget.fetch_sub((uint64_t(bytes) << 32) + 1, std::memory_order_relaxed);
+    }
+
+    void Commit(size_t reserved, const Event* event) noexcept
+    {
+        try
+        {
+            std::unique_lock lock(m_Mutex, std::try_to_lock);
+            if (lock.owns_lock() && Active() && event)
+            {
+                m_Queue.push_back(*event);
+                return;
+            }
+        }
+        catch (...)
+        {
+        }
+        ReleaseBudget(reserved);
+        if (Active())
+            Drop();
     }
 
     void Activate(uintptr_t timer)
@@ -89,22 +157,15 @@ public:
         m_Active.store(true, std::memory_order_release);
     }
 
-    void Stop()
-    {
-        if (m_Stopped)
-            return;
-        m_Stopped = true;
-        m_Active.store(false, std::memory_order_release);
-        m_Incoming.Stop();
-        m_Outgoing.Stop();
-        std::lock_guard lock(m_Mutex);
-        m_Queue.clear();
-        m_Bytes = 0;
-    }
-
     void Release()
     {
-        Stop();
+        m_Active.store(false, std::memory_order_release);
+        {
+            std::lock_guard lock(m_Mutex);
+            for (const auto& event : m_Queue)
+                ReleaseBudget(event.Bytes());
+            m_Queue.clear();
+        }
         if (std::exchange(m_Owned, false))
         {
             m_Callback = nullptr;
@@ -113,33 +174,129 @@ public:
         }
     }
 
-    bool Retired() { return m_Stopped && !m_Owned && !m_Incoming.Installed() && !m_Outgoing.Installed(); }
-    uintptr_t Timer() const { return m_Timer; }
-    uint64_t Dropped() const { return m_Dropped.load(std::memory_order_relaxed); }
+    void Stop()
+    {
+        m_Active.store(false, std::memory_order_release);
+    }
+
+    bool Owned() const
+    {
+        return m_Owned;
+    }
+
+    uintptr_t Timer() const
+    {
+        return m_Timer;
+    }
+
+    uint64_t Dropped() const
+    {
+        return m_Dropped.load(std::memory_order_relaxed);
+    }
 
     bool Drain()
     {
         CallScope scope;
-        size_t count;
-        {
-            std::lock_guard lock(m_Mutex);
-            count = (std::min)(m_Queue.size(), size_t{256});
-        }
-        for (size_t i = 0; i < count && m_Active.load(std::memory_order_acquire); ++i)
+        for (size_t i = 0; i < 256 && Active(); ++i)
         {
             Event event;
             {
                 std::lock_guard lock(m_Mutex);
                 if (m_Queue.empty())
                     break;
-                m_Bytes -= m_Queue.front().Bytes();
                 event = std::move(m_Queue.front());
                 m_Queue.pop_front();
             }
-            m_Callback(m_Data, event.slot, event.message, event.outgoing, event.buffer, event.time_ns, event.worker,
-                event.name.c_str(), event.payload.data(), event.payload.size(), Dropped());
+
+            struct BudgetGuard
+            {
+                Observer* observer;
+                size_t bytes;
+
+                ~BudgetGuard()
+                {
+                    observer->ReleaseBudget(bytes);
+                }
+            } budget{this, event.Bytes()};
+
+            const auto& m = *event.metadata;
+            m_Callback(m_Data, m.slot, m.user_id, m.steam_id, m.message, m.outgoing, m.buffer, m.time_ns, m.worker, m.name.c_str(),
+                       event.payload ? event.payload->data() : nullptr, event.payload ? event.payload->size() : 0, Dropped());
         }
-        return m_Active.load(std::memory_order_acquire);
+        return Active();
+    }
+
+private:
+    const bool m_Incoming;
+    const bool m_Outgoing;
+    const bool m_Payload;
+    const int m_Message;
+    const size_t m_MaxEvents;
+    const size_t m_MaxBytes;
+    NetworkObserverCallback m_Callback;
+    void* m_Data;
+    CallbackDrop m_Release;
+    std::atomic<bool> m_Active{false};
+    std::atomic<uint64_t> m_Dropped{0};
+    std::mutex m_Mutex;
+    std::deque<Event> m_Queue;
+    std::atomic<uint64_t> m_Budget{0};
+    uintptr_t m_Timer = 0;
+    bool m_Owned = false;
+};
+
+using Observers = std::vector<std::shared_ptr<Observer>>;
+
+class Source
+{
+public:
+    Source()
+        : m_Thread(std::this_thread::get_id()),
+          m_Incoming(&INetworkMessageProcessingPreFilter::FilterMessage, this, &Source::Incoming, nullptr),
+          m_Outgoing(&CServerSideClientBase::SendNetMessage, this, &Source::Outgoing, nullptr)
+    {
+    }
+
+    bool Add(CServerSideClientBase* sample, bool incoming, bool outgoing, const std::shared_ptr<Observer>& observer)
+    {
+        auto next = std::make_shared<Observers>();
+        if (auto current = std::atomic_load(&m_Observers))
+            for (const auto& entry : *current)
+                if (entry->Active())
+                    next->push_back(entry);
+        if (next->size() >= max_subscribers)
+            return false;
+        if (incoming && !m_Incoming.Installed())
+            m_Incoming.AddGlobal(static_cast<INetworkMessageProcessingPreFilter*>(sample));
+        if (outgoing && !m_Outgoing.Installed())
+            m_Outgoing.AddGlobal(sample);
+        if ((incoming && !m_Incoming.Installed()) || (outgoing && !m_Outgoing.Installed()))
+            return false;
+        next->push_back(observer);
+        std::atomic_store_explicit(&m_Observers, std::shared_ptr<const Observers>(std::move(next)), std::memory_order_release);
+        return true;
+    }
+
+    void Collect() noexcept
+    {
+        try
+        {
+            auto current = std::atomic_load(&m_Observers);
+            if (!current || std::all_of(current->begin(), current->end(),
+                                        [](const auto& observer)
+                                        {
+                                            return observer->Active();
+                                        }))
+                return;
+            auto next = std::make_shared<Observers>();
+            for (const auto& observer : *current)
+                if (observer->Active())
+                    next->push_back(observer);
+            std::atomic_store(&m_Observers, next->empty() ? std::shared_ptr<const Observers>{} : std::move(next));
+        }
+        catch (...)
+        {
+        }
     }
 
 private:
@@ -157,72 +314,107 @@ private:
 
     void Capture(CServerSideClientBase* client, const CNetMessage* message, bool outgoing, int buffer) noexcept
     {
-        if (!m_Active.load(std::memory_order_acquire))
+        const auto snapshot = std::atomic_load_explicit(&m_Observers, std::memory_order_acquire);
+        if (!snapshot || !message)
             return;
+
+        struct Reservation
+        {
+            Observer* observer = nullptr;
+            size_t bytes = 0;
+
+            ~Reservation()
+            {
+                if (observer)
+                    observer->Commit(bytes, nullptr);
+            }
+
+            void Commit(const Event& event)
+            {
+                auto* target = std::exchange(observer, nullptr);
+                target->Commit(bytes, &event);
+            }
+        };
+
+        std::array<Reservation, max_subscribers> reservations;
+        size_t count = 0;
         try
         {
-            std::unique_lock lock(m_Mutex, std::try_to_lock);
-            if (!lock.owns_lock())
-            {
-                ++m_Dropped;
+            const int id = message->GetMessageId();
+            bool wants_payload = false;
+            bool interested = false;
+            for (const auto& observer : *snapshot)
+                if (observer->Matches(outgoing, id))
+                {
+                    interested = true;
+                    wants_payload |= observer->WantsPayload();
+                }
+            if (!interested)
                 return;
-            }
-            if (!m_Active.load(std::memory_order_acquire))
-                return;
-            if (!message || m_Queue.size() >= m_MaxEvents)
-            {
-                ++m_Dropped;
-                return;
-            }
-            const auto* proto = static_cast<const google::protobuf::Message*>(message->AsProto());
             const char* name = message->GetName();
             size_t name_size = 0;
             if (name)
-                while (name_size < 256 && name[name_size]) ++name_size;
-            const size_t size = proto ? proto->ByteSizeLong() : 0;
-            if (!proto || name_size == 256 || size > 1024 * 1024 ||
-                sizeof(Event) + name_size + 1 + size > m_MaxBytes - m_Bytes)
+                while (name_size < 256 && name[name_size])
+                    ++name_size;
+            const auto* proto = wants_payload ? static_cast<const google::protobuf::Message*>(message->AsProto()) : nullptr;
+            const size_t payload_size = proto ? proto->ByteSizeLong() : 0;
+            bool capture_payload = false;
+            for (const auto& observer : *snapshot)
             {
-                ++m_Dropped;
-                return;
+                if (!observer->Matches(outgoing, id))
+                    continue;
+                if (name_size == 256 || (observer->WantsPayload() && (!proto || payload_size > 1024 * 1024)))
+                {
+                    observer->Drop();
+                    continue;
+                }
+                const size_t bytes = sizeof(Event) + sizeof(Metadata) + name_size + 1 + (observer->WantsPayload() ? payload_size : 0);
+                if (observer->Reserve(bytes))
+                {
+                    reservations[count].observer = observer.get();
+                    reservations[count++].bytes = bytes;
+                    capture_payload |= observer->WantsPayload();
+                }
             }
-            Event event{client->GetPlayerSlot().Get(), message->GetMessageId(), outgoing, buffer,
-                static_cast<uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(
-                    std::chrono::steady_clock::now().time_since_epoch()).count()),
-                std::this_thread::get_id() != m_Thread, std::string(name ? name : "", name_size), std::vector<uint8_t>(size)};
-            if (size && !proto->SerializePartialToArray(event.payload.data(), static_cast<int>(size)))
+            if (!count)
+                return;
+            auto metadata = std::make_shared<Metadata>(Metadata{
+                client->GetPlayerSlot().Get(), client->GetUserID().Get(), client->GetClientSteamID().ConvertToUint64(), id, outgoing,
+                buffer,
+                static_cast<uint64_t>(
+                    std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count()),
+                std::this_thread::get_id() != m_Thread, std::string(name ? name : "", name_size)});
+            std::shared_ptr<std::vector<uint8_t>> payload;
+            if (capture_payload)
             {
-                ++m_Dropped;
-                return;
+                payload = std::make_shared<std::vector<uint8_t>>(payload_size);
+                if (payload_size && !proto->SerializePartialToArray(payload->data(), static_cast<int>(payload_size)))
+                    payload.reset();
             }
-            const auto bytes = event.Bytes();
-            m_Queue.push_back(std::move(event));
-            m_Bytes += bytes;
+            for (size_t i = 0; i < count; ++i)
+            {
+                auto& reservation = reservations[i];
+                if (!reservation.observer->WantsPayload() || payload)
+                    reservation.Commit(Event{metadata, reservation.observer->WantsPayload() ? payload : nullptr});
+            }
         }
         catch (...)
         {
-            ++m_Dropped;
+            // Reservations release their budgets and count failed captures.
+            if (!count)
+                for (const auto& observer : *snapshot)
+                    if (observer->Active())
+                        observer->Drop();
         }
     }
 
-    const size_t m_MaxEvents;
-    const size_t m_MaxBytes;
-    NetworkObserverCallback m_Callback;
-    void* m_Data;
-    CallbackDrop m_Release;
     const std::thread::id m_Thread;
-    std::atomic<bool> m_Active{false};
-    std::atomic<uint64_t> m_Dropped{0};
-    std::mutex m_Mutex;
-    std::deque<Event> m_Queue;
-    size_t m_Bytes = 0;
-    uintptr_t m_Timer = 0;
-    bool m_Owned = false;
-    bool m_Stopped = false;
-    ObserverHook<INetworkMessageProcessingPreFilter, const CNetMessage*, INetChannel*> m_Incoming;
-    ObserverHook<CServerSideClientBase, const CNetMessage*, NetChannelBufType_t> m_Outgoing;
+    std::shared_ptr<const Observers> m_Observers;
+    ObserverHook<INetworkMessageProcessingPreFilter, bool, const CNetMessage*, INetChannel*> m_Incoming;
+    ObserverHook<CServerSideClientBase, bool, const CNetMessage*, NetChannelBufType_t> m_Outgoing;
 };
 
+std::map<std::pair<uintptr_t, uintptr_t>, std::unique_ptr<Source>> sources;
 std::unordered_map<uint64_t, std::shared_ptr<Observer>> observers;
 
 bool Drain(uintptr_t, void* data)
@@ -237,7 +429,7 @@ void Release(void* data)
     std::unique_ptr<std::shared_ptr<Observer>> observer(static_cast<std::shared_ptr<Observer>*>(data));
     (*observer)->Release();
 }
-}
+}  // namespace
 
 bool InitializeNetworkObservers(const S2RHostApi* host, const S2RNativeEngineApi* engine)
 {
@@ -250,65 +442,76 @@ bool InitializeNetworkObservers(const S2RHostApi* host, const S2RNativeEngineApi
     return true;
 }
 
+bool NetworkObserversAvailable() noexcept
+{
+    return timers && KHook::__exported__khook;
+}
+
 void CollectNetworkObservers()
 {
-    std::erase_if(observers, [](auto& entry) { return entry.second->Retired(); });
+    std::erase_if(observers,
+                  [](auto& entry)
+                  {
+                      return !entry.second->Owned();
+                  });
+    for (const auto& [_, source] : sources)
+        source->Collect();
 }
 
 void ShutdownNetworkObservers()
 {
-    // Plugin-owned timers have released their callbacks. KHook destruction joins any remaining native calls.
+    // KHook removal waits for the complete native invocation, including its return adapter.
+    sources.clear();
     observers.clear();
     timers = nullptr;
     KHook::__exported__khook = nullptr;
 }
-}
+}  // namespace source2rust::raw_sdk
 
 namespace source2rust::sdk_adapters
 {
-uint64_t NetworkObserver_Subscribe(CServerSideClientBase* sample, bool incoming, bool outgoing,
-    uint32_t max_events, uint32_t max_bytes, NetworkObserverCallback callback, void* data, CallbackDrop release)
+uint64_t NetworkObserver_Subscribe(CServerSideClientBase* sample, bool incoming, bool outgoing, bool payload, int message_id,
+                                   uint32_t max_events, uint32_t max_bytes, NetworkObserverCallback callback, void* data,
+                                   CallbackDrop release)
 {
     using namespace raw_sdk;
     CollectNetworkObservers();
-    if (!timers || !sample || (!incoming && !outgoing) || !callback || !release || next_token == UINT64_MAX ||
-        !max_events || max_events > 65536 || max_bytes < 256 || max_bytes > 64 * 1024 * 1024)
+    if (!NetworkObserversAvailable() || !sample || (!incoming && !outgoing) || !callback || !release || next_token == UINT64_MAX ||
+        message_id < -1 || !max_events || max_events > 65536 || max_bytes < 256 || max_bytes > 64 * 1024 * 1024)
         return 0;
-    auto observer = std::make_shared<Observer>(max_events, max_bytes, callback, data, release);
+    const auto key =
+        std::pair(reinterpret_cast<uintptr_t>(*reinterpret_cast<void***>(static_cast<INetworkMessageProcessingPreFilter*>(sample))),
+                  reinterpret_cast<uintptr_t>(*reinterpret_cast<void***>(sample)));
+    auto found_source = sources.find(key);
+    if (found_source == sources.end())
+    {
+        auto source = std::make_unique<Source>();
+        found_source = sources.emplace(key, std::move(source)).first;
+    }
+    auto& source = found_source->second;
+    auto observer = std::make_shared<Observer>(incoming, outgoing, payload, message_id, max_events, max_bytes, callback, data, release);
     auto retained = std::make_unique<std::shared_ptr<Observer>>(observer);
     const auto token = ++next_token;
     observers.emplace(token, observer);
-    try
-    {
-        if (observer->Attach(sample, incoming, outgoing))
-        {
-            const auto timer = timers->create_timer(0, &Drain, retained.get(), TIMER_FLAG_REPEAT, &Release);
-            if (timer)
-            {
-                retained.release();
-                observer->Activate(timer);
-                return token;
-            }
-        }
-        observer->Stop();
+    if (!source->Add(sample, incoming, outgoing, observer))
         return 0;
-    }
-    catch (...)
-    {
-        observer->Stop();
-        throw;
-    }
+    const auto timer = timers->create_timer(0, &Drain, retained.get(), TIMER_FLAG_REPEAT, &Release);
+    if (!timer)
+        return 0;
+    retained.release();
+    observer->Activate(timer);
+    return token;
 }
 
 bool NetworkObserver_Unsubscribe(uint64_t token)
 {
     using namespace raw_sdk;
     const auto found = observers.find(token);
-    if (found == observers.end() || !timers)
+    if (found == observers.end() || !timers || !found->second->Owned())
         return false;
     auto observer = found->second;
     if (!timers->kill_timer(observer->Timer()))
-        return false;
+        throw std::logic_error("subscription belongs to another plugin or is already cancelling");
     observer->Stop();
     return true;
 }
@@ -318,4 +521,4 @@ uint64_t NetworkObserver_Dropped(uint64_t token)
     const auto found = raw_sdk::observers.find(token);
     return found == raw_sdk::observers.end() ? 0 : found->second->Dropped();
 }
-}
+}  // namespace source2rust::sdk_adapters

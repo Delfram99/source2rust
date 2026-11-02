@@ -182,13 +182,13 @@ uintptr_t ICvar_InstallGlobalChangeCallback(ICvar* self, ConVarChangeCallback ca
 bool ICvar_RemoveGlobalChangeCallback(ICvar* self, uintptr_t token);
 
 // All pointers are borrowed for this game-thread callback only. The payload is protobuf wire data.
-using NetworkObserverCallback = void (*)(void* data, int player_slot, int message_id, bool outgoing, int buffer_type,
+using NetworkObserverCallback = void (*)(void* data, int player_slot, int user_id, uint64_t steam_id, int message_id, bool outgoing, int buffer_type,
     uint64_t time_ns, bool worker, const char* name, const uint8_t* payload, size_t payload_size, uint64_t dropped);
 // Observes calls to CServerSideClientBase::SendNetMessage and INetworkMessageProcessingPreFilter::FilterMessage.
-// sample must be live during registration; its concrete vtables remain installed for the subscription's lifetime.
+// sample must be live during registration; its concrete vtables must remain loaded until Metamod shuts down.
 // A nonzero token owns data until removal/plugin unload. Failure leaves ownership with the caller.
 uint64_t NetworkObserver_Subscribe(CServerSideClientBase* sample, bool incoming, bool outgoing,
-    uint32_t max_events, uint32_t max_bytes, NetworkObserverCallback callback, void* data, CallbackDrop release);
+    bool payload, int message_id, uint32_t max_events, uint32_t max_bytes, NetworkObserverCallback callback, void* data, CallbackDrop release);
 bool NetworkObserver_Unsubscribe(uint64_t token);
 uint64_t NetworkObserver_Dropped(uint64_t token);
 }

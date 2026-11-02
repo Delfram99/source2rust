@@ -68,7 +68,7 @@ include = [
 
     "S2RHostApi",
     "S2RExtensionApi",
-    "S2RNativeEngineApi", "S2RNativeConVarApi",
+    "S2RNativeEngineApi", "S2RNativeConVarApi", "S2RNativePluginContextApi",
     "EXTENSION_ABI_VERSION",
     "S2RPluginInfo",
     "S2RPluginApi",

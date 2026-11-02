@@ -112,11 +112,79 @@ pub fn generate(model: &Model, includes: &str, target: &str) -> Result<(String, 
     methods.push_str("}\n");
     rust.push_str(&methods);
     rust.push_str(&crate::ergonomic::generate(model, &contracts)?.0);
-    cpp.push_str("\nstruct Entry { unsigned char key[32]; Function function; };\nstatic const Entry entries[] = {\n");
-    for (key, index) in entries {
-        writeln!(cpp, "    {{{{{}}}, reinterpret_cast<Function>(&f{index})}},", key_bytes(&key))?;
+
+    rust.push_str("\npub(crate) static OPERATIONS: &[(&str, usize, [u8; 32])] = &[\n");
+    for (index, function) in model.functions.iter().enumerate() {
+        writeln!(
+            rust,
+            "    ({:?}, {index}, [{}]),",
+            function.name,
+            key_bytes(&contracts[&function.name])
+        )?;
     }
-    cpp.push_str("};\nextern \"C\" {\nstatic Function Resolve(const unsigned char* key) noexcept {\n    if (!key) return nullptr;\n    const auto end = std::end(entries);\n    const auto found = std::lower_bound(std::begin(entries), end, key, [](const Entry& entry, const unsigned char* value) { return std::memcmp(entry.key, value, 32) < 0; });\n    return found != end && std::memcmp(found->key, key, 32) == 0 ? found->function : nullptr;\n}\n}\nconst void* GetInterface(const char* name) noexcept {\n    static const Api api{&Resolve};\n    return name && std::strcmp(name, \"S2RSdkApi001\") == 0 ? &api : nullptr;\n}\n}\n");
+    rust.push_str("];\n");
+    cpp.push_str("\nstruct Entry { unsigned char key[32]; Function function; const char* name; bool (*available)(); };\n");
+    for (index, function) in model.functions.iter().enumerate() {
+        if let Some(services) = model.requirements.get(&function.name) {
+            let checks = services
+                .iter()
+                .map(|name| format!("Available({name:?})"))
+                .collect::<Vec<_>>()
+                .join(" && ");
+            writeln!(
+                cpp,
+                "static bool available{index}() noexcept {{ return {}; }}",
+                if checks.is_empty() { "true" } else { &checks }
+            )?;
+        }
+    }
+    cpp.push_str("static const Entry entries[] = {\n");
+    for (key, index) in entries {
+        let function = &model.functions[index];
+        let available = if model.requirements.contains_key(&function.name) {
+            format!("&available{index}")
+        } else {
+            "nullptr".into()
+        };
+        writeln!(
+            cpp,
+            "    {{{{{}}}, reinterpret_cast<Function>(&f{index}), {:?}, {available}}},",
+            key_bytes(&key),
+            function.name
+        )?;
+    }
+    cpp.push_str(r#"};
+static const Entry* Find(const unsigned char* key) noexcept {
+    if (!key) return nullptr;
+    const auto end = std::end(entries);
+    const auto found = std::lower_bound(std::begin(entries), end, key, [](const Entry& entry, const unsigned char* value) { return std::memcmp(entry.key, value, 32) < 0; });
+    return found != end && std::memcmp(found->key, key, 32) == 0 ? found : nullptr;
+}
+extern "C" {
+static Function Resolve(const unsigned char* key) noexcept {
+    const auto found = Find(key);
+    return found && (!found->available || found->available()) ? found->function : nullptr;
+}
+static unsigned Status(const char* name, const unsigned char* key) noexcept {
+    if (const auto found = Find(key))
+        return !found->available || found->available() ? 0 : 3;
+    if (name)
+        for (const auto& entry : entries)
+            if (std::strcmp(entry.name, name) == 0) return 2;
+    return 1;
+}
+}
+const void* GetInterface(const char* name) noexcept {
+    static const Api api{&Resolve};
+    struct Diagnostics { unsigned (*status)(const char*, const unsigned char*); };
+    static const Diagnostics diagnostics{&Status};
+    if (!name) return nullptr;
+    if (std::strcmp(name, "S2RSdkApi001") == 0) return &api;
+    if (std::strcmp(name, "S2RSdkDiagnostics001") == 0) return &diagnostics;
+    return nullptr;
+}
+}
+"#);
     Ok((rust, cpp))
 }
 
@@ -138,14 +206,26 @@ pub fn contracts(model: &Model, target: &str) -> Result<BTreeMap<String, String>
     let mut seen = BTreeMap::new();
     let mut contracts = BTreeMap::new();
     for function in &model.functions {
+        let destruction = if function.record_result {
+            let name = function.result.as_ref().unwrap().rust.trim_start_matches("types::");
+            Some(
+                model
+                    .destruction
+                    .get(name)
+                    .ok_or_else(|| format!("missing ownership traits for {name}"))?,
+            )
+        } else {
+            None
+        };
         let descriptor = serde_json::to_vec(&(
             "s2r-sdk-operation-v1",
             target,
             &function.declaration,
-            &function.body,
             function.parameters.iter().map(|(_, ty)| wire(ty)).collect::<Vec<_>>(),
             function.result.as_ref().map(wire),
             function.record_result,
+            destruction,
+            model.adapter_contracts.get(&function.name),
             model.abi_revisions.get(&function.name).copied().unwrap_or(0),
         ))?;
         let key = format!("{:x}", Sha256::digest(descriptor));

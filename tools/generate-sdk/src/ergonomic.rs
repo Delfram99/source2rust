@@ -230,9 +230,20 @@ pub fn generate(model: &Model, contracts: &BTreeMap<String, String>) -> Result<(
             if name == "new" {
                 source.push_str("        #[allow(clippy::new_ret_no_self, reason = \"Native constructors return pinned ownership, not a borrowed view.\")]\n");
             }
+            let ownership = if model.subscriptions.contains_key(&function.name) {
+                "Registration owns userdata only on success. Keep retained native owners alive until\n        /// explicit unsubscribe or plugin cleanup; cancel before its destruction or a map change.\n        /// Callbacks and release must not unwind. Use unsubscribe() to observe cancellation errors."
+            } else if result.starts_with("crate::Owned") {
+                "Returns a pinned owned value. Its destructor and retained resources must remain\n        /// valid until Drop; never pass this storage to native delete or Release."
+            } else if function.record_result {
+                "Constructs a native value in caller-provided, aligned, uninitialized storage.\n        /// Keep it pinned and perform native destruction before freeing the storage."
+            } else if function.result.as_ref().and_then(|ty| record_pointer(&ty.rust, model)).is_some() {
+                "Returns a non-owning Rust view. Follow the native allocation/release contract;\n        /// this wrapper does not free the object. The engine or mutation may invalidate it."
+            } else {
+                "Follow the original operation's aliasing, ownership and retained-pointer contracts."
+            };
             writeln!(
                 source,
-                "        /// C++: `{}`.\n        ///\n        /// # Safety\n        /// Keep the host and all native objects alive on the game thread. Follow the\n        /// original operation's aliasing, ownership, retained-pointer and callback contracts.\n        /// Returned views do not transfer ownership or prevent native invalidation.\n        /// Values created in Rust storage must not be passed to native delete/Release operations.\n        #[inline]\n        {declaration} {{\n            {}{}\n        }}",
+                "        /// C++: `{}`.\n        ///\n        /// # Safety\n        /// Keep the host and all native objects alive on the game thread. Follow the\n        /// original operation's threading and callback contracts.\n        /// {ownership}\n        #[inline]\n        {declaration} {{\n            {}{}\n        }}",
                 function.declaration.replace('`', "'"),
                 prelude,
                 body

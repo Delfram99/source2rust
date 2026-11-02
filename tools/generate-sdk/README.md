@@ -93,6 +93,8 @@ Edit `crates/source2rust-sys/bindings.json`:
 - `exclude`: declarations intentionally omitted, with an explanation.
 - `adapters`: unsupported declarations mapped to concrete C ABI-compatible functions
   in `source2rust-sys/native/adapters.hpp`; each target must generate successfully.
+- `requirements`: native services required by an operation. A missing service disables
+  that operation; it does not prevent the extension from loading.
 - `unavailable`: specific explanations for declarations that cannot be implemented
   against the pinned SDK.
 
@@ -113,8 +115,12 @@ exposing the private declarations. Coverage marks explicit adapters as `adapted`
 including which functions replace the original declaration.
 
 The stable `S2RSdkApi001` interface resolves individual operations by SHA-256 IDs.
-An ID covers the target, native call signature, generated adapter, storage size and
-alignment of argument/result types, callbacks and referenced enum values. It excludes
+An ID covers the target, native call signature, storage size and alignment of
+argument/result types, destruction traits of constructed values, structural callback
+mappings and referenced enum values. Generated C++ formatting is excluded.
+Method/field receivers and base conversions use opaque identity; storage sizes remain
+required for value results and ordinary pointer arguments, which can point into
+caller-owned storage. It excludes
 SDK revision, whole headers, table indices and Rust overload names. Added or removed
 unrelated operations therefore do not change existing IDs. Opaque record internals
 are interpreted by current C++; their methods are not included in the storage contract.
@@ -149,5 +155,67 @@ bindings. It exercises overloads, templates, multiple inheritance, native object
 lifetimes, fields, callbacks and exception containment. It also runs the same compiled
 Rust executable against an updated C++ library, verifying compatible additions and
 rejection of changed storage, enums, callbacks, removed operations and explicit ABI revisions.
-Run it on both platforms.
+It also verifies destruction-trait changes, stable opaque-receiver contracts,
+formatting independence, missing-service diagnostics, lazy resolution caching and
+explicit cancellation retries. Run it on both platforms.
 Changes to the configured engine surface additionally need a real server smoke test.
+
+The built Windows extension also has a standalone loader regression:
+
+~~~text
+python tools/generate-sdk/tests/extension_lifecycle.py --game-bin "<CS2>/game/bin/win64"
+~~~
+
+Run after the release build. It uses a fake host to check optional services, native
+calls, generated listeners, wrong-owner rejection, self-cancellation and plugin cleanup,
+then verifies actual DLL unmapping and repeats at the same address when reused.
+No server plugin is installed. The report is saved under `target/`.
+
+## Server lifecycle regression protocol
+
+Keep fixture plugins outside this repository. Record the game build (`version`),
+Metamod build (`meta version`), SDK commit, host/extension commits, OS and complete
+server log with each run. An operation hash validates the bridge, not the engine
+binary: test the actual supported game/SDK/Metamod combination after updates.
+
+For a fixture, use a generated ConVar listener, a generated network prefilter with
+explicit cancellation, and network observers with full payload, metadata-only and
+message-ID filtering. Every callback and release must record its thread, owner,
+token and an increasing count; catch panics at each Rust FFI entry point.
+Have one callback cancel itself and another create a host timer, so cleanup tests
+both reentrancy and the active plugin context.
+
+1. Start an isolated dedicated server with five bots and run normal SDK operations.
+   All configured operations succeed. A deliberately unavailable service rejects
+   its operations while unrelated ones still work.
+2. Run simultaneous incoming/outgoing traffic from four native producer threads
+   using a live retained client and immutable valid messages. Use several observers
+   on the same vtables. Full-payload observers receive identical copied bytes;
+   metadata-only observers receive no payload; filters receive only the requested
+   ID. Every Rust callback runs on the game thread with the original connection IDs.
+3. Use event limits of one and normal capacity, and a byte limit smaller than a
+   payload. Overflow increments dropped counts. Metadata-only subscribers still
+   receive a large message rejected by payload subscribers. No unbounded queue growth.
+4. Cancel a subscription explicitly, retry cancellation, and cancel inside a callback.
+   Release runs exactly once, after that callback returns. Registration failure does
+   not take ownership of userdata. Cancel native prefilters before channel shutdown.
+5. While producers continue, reload/unload the observer plugin repeatedly, including
+   immediate unload/load. No old callback runs after unload; release runs once per
+   successful registration. Stop and join producer threads before their owner dies.
+6. Disconnect clients, reuse slots and change maps with queued observations. Retained
+   events keep captured identities; no callback dereferences a destroyed client.
+7. Stop producers, unload Source2Rust through Metamod, verify the SDK-extension mapping
+   is actually gone (Linux `/proc/<pid>/maps`; Windows module enumeration), then load
+   it again and rerun generated listeners and observers. Do not count a successful
+   loader-close alone as proof of unmapping. Finally stop the server; require exit 0.
+
+Retain commands, callback/release counts, mapping checks and assertions as the test
+report. A skipped real-unmapping check must be reported separately from a passing
+plugin-reload test. Engine owner lifetimes remain unsafe contracts; generic polling
+or a queued hook is not proof that an engine object is still alive.
+
+The lifecycle rules follow the [Rust FFI guidance](https://doc.rust-lang.org/nomicon/ffi.html)
+and its [warning against relying on Drop for safety](https://doc.rust-lang.org/nomicon/leaking.html).
+The bounded main-thread delivery pattern also appears in
+[Node-API thread-safe functions](https://nodejs.org/api/n-api.html#asynchronous-thread-safe-function-calls);
+it is a design reference, not a dependency or copied implementation.

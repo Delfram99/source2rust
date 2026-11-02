@@ -19,12 +19,31 @@ impl<'sdk> Subscription<'sdk> {
     pub(crate) fn new(sdk: &'sdk Sdk, token: u64, cancel: unsafe extern "C" fn(u64, *mut bool) -> bool) -> Option<Self> {
         (token != 0).then_some(Self { _sdk: sdk, token, cancel })
     }
+
+    /// Cancels this registration in its owning plugin's game-thread context.
+    /// An exception leaves the token available for retry. `false` means that the
+    /// registration was already absent, for example after plugin cleanup.
+    pub fn unsubscribe(&mut self) -> Result<bool, CallError> {
+        if self.token == 0 {
+            return Ok(false);
+        }
+        let mut removed = false;
+        if !unsafe { (self.cancel)(self.token, &mut removed) } {
+            return Err(CallError::NativeException);
+        }
+        self.token = 0;
+        Ok(removed)
+    }
+
+    /// Identifies the registration for native diagnostics; it is not an owned handle.
+    pub fn token(&self) -> u64 {
+        self.token
+    }
 }
 
 impl Drop for Subscription<'_> {
     fn drop(&mut self) {
-        let mut removed = false;
-        unsafe { (self.cancel)(self.token, &mut removed) };
+        let _ = self.unsubscribe();
     }
 }
 

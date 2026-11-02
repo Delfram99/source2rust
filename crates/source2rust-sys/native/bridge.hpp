@@ -20,4 +20,5 @@ struct CallScope
 
 inline bool Dispatching() noexcept { return call_depth != 0; }
 const void* GetInterface(const char* name) noexcept;
+bool Available(const char* service) noexcept;
 }

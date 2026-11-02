@@ -35,6 +35,8 @@ pub struct Coverage {
 }
 
 pub struct Model {
+    pub requirements: BTreeMap<String, Vec<String>>,
+    pub adapter_contracts: BTreeMap<String, String>,
     pub subscriptions: BTreeMap<String, String>,
     pub virtual_hooks: BTreeMap<String, String>,
     pub ergonomic: crate::ergonomic::Config,
@@ -55,6 +57,16 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
     let mut declarations = BTreeMap::new();
     index(root, &mut declarations);
     let mut model = Model {
+        requirements: config
+            .requirements
+            .iter()
+            .map(|(name, required)| (identifier(name), required.clone()))
+            .collect(),
+        adapter_contracts: config
+            .generated_adapters
+            .iter()
+            .map(|(name, contract)| (identifier(name), contract.clone()))
+            .collect(),
         virtual_hooks: BTreeMap::new(),
         subscriptions: config
             .subscriptions
@@ -236,6 +248,15 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
         });
     }
     model.functions.sort_by(|a, b| a.name.cmp(&b.name));
+    for (name, services) in &model.requirements {
+        if !model.functions.iter().any(|f| &f.name == name)
+            || services
+                .iter()
+                .any(|s| s.is_empty() || !s.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_'))
+        {
+            return Err(format!("invalid operation requirements for {name}").into());
+        }
+    }
     for pair in model.functions.windows(2) {
         if pair[0].name == pair[1].name {
             return Err(format!("generated name collision: {}", pair[0].name).into());
@@ -1013,13 +1034,13 @@ impl Model {
                                 WireType {
                                     cpp: format!("{qualifier}{}*", from.cpp),
                                     rust: format!("*{rust_ptr} {}", from.rust),
-                                    abi: from.abi.clone(),
+                                    abi: format!("base-pointer<{}>", from.cpp),
                                 },
                             )],
                             result: Some(WireType {
                                 cpp: format!("{qualifier}{}*", to.cpp),
                                 rust: format!("*{rust_ptr} {}", to.rust),
-                                abi: to.abi.clone(),
+                                abi: format!("base-pointer<{}>", to.cpp),
                             }),
                             record_result: false,
                             body: format!("*result = static_cast<{qualifier}{}*>(this_);", to.cpp),
@@ -1064,12 +1085,7 @@ impl Model {
             return;
         }
         match self.make_operation(entity, owner, &declaration, config.linked.contains(&key)) {
-            Ok(mut function) => {
-                if let Some(adapter) = config.generated_adapters.get(&key) {
-                    function
-                        .body
-                        .push_str(&format!("\n// Adapter contract: {:x}", Sha256::digest(adapter.as_bytes())));
-                }
+            Ok(function) => {
                 if config.virtual_hooks && entity.get_kind() == EntityKind::Method && entity.is_virtual_method() {
                     let declaration = function
                         .body
@@ -1188,7 +1204,11 @@ impl Model {
                 WireType {
                     cpp: format!("{}{}*", if entity.is_const_method() { "const " } else { "" }, wire.cpp),
                     rust: format!("*{} {}", if entity.is_const_method() { "const" } else { "mut" }, wire.rust),
-                    abi: wire.abi.clone(),
+                    abi: if kind == EntityKind::Destructor {
+                        wire.abi.clone()
+                    } else {
+                        format!("receiver<{}>", wire.cpp)
+                    },
                 },
             ));
         }
@@ -1427,7 +1447,7 @@ impl Model {
                     WireType {
                         cpp: format!("{}*", owner.cpp),
                         rust: format!("*mut {}", owner.rust),
-                        abi: owner.abi.clone(),
+                        abi: format!("receiver<{}>", owner.cpp),
                     },
                 ));
                 access = format!("this_->{field}");

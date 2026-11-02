@@ -55,7 +55,7 @@ fn run() -> BuildResult<()> {
         return Err("SDK coverage has no operation contracts; regenerate bindings".into());
     }
     let manifest = serde_json::json!({
-        "name": "sdk", "interfaces": ["S2RSdkApi001"], "dependencies": [],
+        "name": "sdk", "interfaces": ["S2RSdkApi001", "S2RSdkDiagnostics001"], "dependencies": [],
     });
     fs::write(
         PathBuf::from(env::var_os("OUT_DIR").ok_or("OUT_DIR is not set")?).join("extension.json"),

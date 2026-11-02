@@ -1,4 +1,15 @@
 {
+  "requirements": {
+    "source2rust::sdk_adapters::NetworkObserver_Subscribe": ["network_observer"],
+    "source2rust::sdk_adapters::NetworkObserver_Unsubscribe": ["network_observer"],
+    "source2rust::sdk_adapters::NetworkObserver_Dropped": ["network_observer"],
+    "source2rust::sdk_adapters::IConVarListener_Subscribe": ["callbacks"],
+    "source2rust::sdk_adapters::IConVarListener_Unsubscribe": ["callbacks"],
+    "source2rust::sdk_adapters::INetworkMessageProcessingPreFilter_Subscribe": ["callbacks"],
+    "source2rust::sdk_adapters::INetworkMessageProcessingPreFilter_Unsubscribe": ["callbacks"],
+    "source2rust::sdk_adapters::ICvar_InstallGlobalChangeCallback": ["convar_callbacks"],
+    "source2rust::sdk_adapters::ICvar_RemoveGlobalChangeCallback": ["convar_callbacks"]
+  },
   "ergonomic": {
     "type_names": {
       "IVEngineServer2": "EngineServer",
@@ -199,6 +210,7 @@
     "CEntityKeyValues::RemoveConnectionDesc",
     "CEntityKeyValues::RemoveKeyValue",
     "CEntitySystem::AllocPooledString",
+    "CEntitySystem::CreateEntityKeyValues",
     "CEntitySystem::FindClassByDesignName",
     "CEntitySystem::FindClassByName",
     "CEntitySystem::FindFirstEntityHandleByName",

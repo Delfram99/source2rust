@@ -34,17 +34,34 @@ pub mod prelude {
 /// Failure to resolve a compatible operation, or an exception in its native implementation.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum CallError {
-    Unavailable { operation: &'static str },
+    Unavailable {
+        operation: &'static str,
+        reason: UnavailableReason,
+    },
     NativeException,
-    NullPointer { operation: &'static str },
+    NullPointer {
+        operation: &'static str,
+    },
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum UnavailableReason {
+    MissingOperation,
+    IncompatibleAbi,
+    MissingService,
 }
 
 impl fmt::Display for CallError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::Unavailable { operation } => write!(
+            Self::Unavailable { operation, reason } => write!(
                 f,
-                "SDK operation {operation} is unavailable or incompatible; rebuild the plugin against the installed SDK"
+                "SDK operation {operation}: {}",
+                match reason {
+                    UnavailableReason::MissingOperation => "not provided by the installed extension",
+                    UnavailableReason::IncompatibleAbi => "incompatible native contract; rebuild against the installed SDK",
+                    UnavailableReason::MissingService => "required native service is unavailable; check the server log",
+                }
             ),
             Self::NativeException => f.write_str("s2sdk call raised a C++ exception"),
             Self::NullPointer { operation } => write!(f, "SDK operation {operation} returned a null pointer"),
@@ -86,9 +103,19 @@ struct Api {
     resolve: unsafe extern "C" fn(key: *const u8) -> Option<Function>,
 }
 
+#[repr(C)]
+struct Diagnostics {
+    status: unsafe extern "C" fn(*const core::ffi::c_char, *const u8) -> u32,
+}
+
+const CACHE_PAGE: usize = 64;
+type Cached = Result<Function, UnavailableReason>;
+type CachePage = [Cell<Option<Cached>>; CACHE_PAGE];
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum ConnectError {
     HostUnavailable,
+    ExtensionUnavailable,
     IncompatibleBindings,
 }
 
@@ -96,7 +123,8 @@ impl fmt::Display for ConnectError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(match self {
             Self::HostUnavailable => "Source2Rust is not initialized on this thread",
-            Self::IncompatibleBindings => "the SDK extension is unavailable or does not provide the SDK resolver interface",
+            Self::ExtensionUnavailable => "the SDK extension could not load; check its installation and the server log",
+            Self::IncompatibleBindings => "the SDK extension does not provide the required resolver interfaces",
         })
     }
 }
@@ -110,7 +138,8 @@ impl std::error::Error for ConnectError {}
 /// registrations before unloading. This handle does not keep the host loaded.
 pub struct Sdk {
     api: core::ptr::NonNull<Api>,
-    functions: OnceCell<Box<[Cell<Option<Function>>]>>,
+    diagnostics: core::ptr::NonNull<Diagnostics>,
+    functions: OnceCell<Box<[OnceCell<Box<CachePage>>]>>,
     _thread: PhantomData<Rc<()>>,
 }
 
@@ -129,29 +158,154 @@ impl Sdk {
     pub fn connect() -> Result<Self, ConnectError> {
         let pointer = source2rust_host::query_host_interface(generated::INTERFACE_NAME)
             .map_err(|_| ConnectError::HostUnavailable)?
+            .ok_or(ConnectError::ExtensionUnavailable)?;
+        let diagnostics = source2rust_host::query_host_interface(c"S2RSdkDiagnostics001")
+            .map_err(|_| ConnectError::HostUnavailable)?
             .ok_or(ConnectError::IncompatibleBindings)?;
         Ok(Self {
             api: pointer.cast(),
+            diagnostics: diagnostics.cast(),
             functions: OnceCell::new(),
             _thread: PhantomData,
         })
     }
+
+    /// Checks a raw operation name before starting work that requires it.
+    /// This only checks availability and ABI, not engine object validity.
+    ///
+    /// # Safety
+    /// The host must still be loaded on this plugin's game thread.
+    pub unsafe fn check(&self, operation: &'static str) -> Result<(), CallError> {
+        let index = generated::OPERATIONS
+            .binary_search_by_key(&operation, |entry| entry.0)
+            .map_err(|_| CallError::Unavailable {
+                operation,
+                reason: UnavailableReason::MissingOperation,
+            })?;
+        let (_, index, key) = &generated::OPERATIONS[index];
+        self.resolve(*index, key, operation).map(|_| ())
+    }
     #[inline]
     fn resolve(&self, index: usize, key: &[u8; 32], operation: &'static str) -> Result<Function, CallError> {
-        let functions = self
-            .functions
-            .get_or_init(|| vec![Cell::new(None); generated::FUNCTION_COUNT].into_boxed_slice());
-        if let Some(function) = functions[index].get() {
-            return Ok(function);
+        let pages = self.functions.get_or_init(|| {
+            (0..generated::FUNCTION_COUNT.div_ceil(CACHE_PAGE))
+                .map(|_| OnceCell::new())
+                .collect()
+        });
+        let page = pages[index / CACHE_PAGE].get_or_init(|| Box::new(core::array::from_fn(|_| Cell::new(None))));
+        let cached = &page[index % CACHE_PAGE];
+        if let Some(result) = cached.get() {
+            return result.map_err(|reason| CallError::Unavailable { operation, reason });
         }
-        let function = unsafe { (self.api.as_ref().resolve)(key.as_ptr()) }.ok_or(CallError::Unavailable { operation })?;
-        functions[index].set(Some(function));
-        Ok(function)
+        let result = unsafe { (self.api.as_ref().resolve)(key.as_ptr()) }.ok_or_else(|| {
+            let name = std::ffi::CString::new(operation).expect("generated operation name");
+            match unsafe { (self.diagnostics.as_ref().status)(name.as_ptr(), key.as_ptr()) } {
+                2 => UnavailableReason::IncompatibleAbi,
+                3 => UnavailableReason::MissingService,
+                _ => UnavailableReason::MissingOperation,
+            }
+        });
+        cached.set(Some(result));
+        result.map_err(|reason| CallError::Unavailable { operation, reason })
     }
 }
 
 #[cfg(test)]
 mod tests {
+    use super::*;
+    use core::ptr::NonNull;
+
+    thread_local! {
+        static RESOLUTIONS: Cell<usize> = const { Cell::new(0) };
+        static CANCEL_CALLS: Cell<usize> = const { Cell::new(0) };
+        static CANCEL_FAILS: Cell<bool> = const { Cell::new(false) };
+    }
+
+    unsafe extern "C" fn function() {}
+    unsafe extern "C" fn resolve(key: *const u8) -> Option<Function> {
+        RESOLUTIONS.set(RESOLUTIONS.get() + 1);
+        (unsafe { *key } == 0).then_some(function)
+    }
+    unsafe extern "C" fn status(_: *const core::ffi::c_char, key: *const u8) -> u32 {
+        unsafe { u32::from(*key) }
+    }
+    unsafe extern "C" fn cancel(_: u64, removed: *mut bool) -> bool {
+        CANCEL_CALLS.set(CANCEL_CALLS.get() + 1);
+        if CANCEL_FAILS.get() {
+            return false;
+        }
+        unsafe {
+            *removed = true;
+        }
+        true
+    }
+    fn sdk() -> Sdk {
+        static API: Api = Api { resolve };
+        static DIAGNOSTICS: Diagnostics = Diagnostics { status };
+        Sdk {
+            api: NonNull::from(&API),
+            diagnostics: NonNull::from(&DIAGNOSTICS),
+            functions: OnceCell::new(),
+            _thread: PhantomData,
+        }
+    }
+
+    #[test]
+    fn cache_is_lazy_and_caches_missing_operations() {
+        RESOLUTIONS.set(0);
+        let sdk = sdk();
+        assert!(sdk.functions.get().is_none());
+        sdk.resolve(0, &[0; 32], "found").unwrap();
+        sdk.resolve(0, &[0; 32], "found").unwrap();
+        for (index, reason) in [
+            (1, UnavailableReason::MissingOperation),
+            (2, UnavailableReason::IncompatibleAbi),
+            (3, UnavailableReason::MissingService),
+        ] {
+            let key = [index as u8; 32];
+            for _ in 0..2 {
+                assert_eq!(
+                    sdk.resolve(index, &key, "missing").unwrap_err(),
+                    CallError::Unavailable {
+                        operation: "missing",
+                        reason
+                    }
+                );
+            }
+        }
+        assert_eq!(RESOLUTIONS.get(), 4);
+        let pages = sdk.functions.get().unwrap();
+        assert_eq!(pages.iter().filter(|page| page.get().is_some()).count(), 1);
+        sdk.resolve(CACHE_PAGE, &[0; 32], "another page").unwrap();
+        assert_eq!(pages.iter().filter(|page| page.get().is_some()).count(), 2);
+        assert!(generated::OPERATIONS.windows(2).all(|pair| pair[0].0 < pair[1].0));
+        assert!(matches!(
+            unsafe { sdk.check("not_an_sdk_operation") },
+            Err(CallError::Unavailable {
+                reason: UnavailableReason::MissingOperation,
+                ..
+            })
+        ));
+        assert_eq!(RESOLUTIONS.get(), 5);
+    }
+
+    #[test]
+    fn explicit_cancellation_retries_and_drop_is_idempotent() {
+        CANCEL_CALLS.set(0);
+        CANCEL_FAILS.set(true);
+        let sdk = sdk();
+        let mut subscription = Subscription::new(&sdk, 42, cancel).unwrap();
+        assert_eq!(subscription.unsubscribe(), Err(CallError::NativeException));
+        assert_eq!(subscription.token(), 42);
+        CANCEL_FAILS.set(false);
+        assert_eq!(subscription.unsubscribe(), Ok(true));
+        assert_eq!(subscription.token(), 0);
+        assert_eq!(subscription.unsubscribe(), Ok(false));
+        drop(subscription);
+        assert_eq!(CANCEL_CALLS.get(), 2);
+        drop(Subscription::new(&sdk, 43, cancel).unwrap());
+        assert_eq!(CANCEL_CALLS.get(), 3);
+    }
     #[test]
     fn connection_requires_initialized_host() {
         assert!(matches!(super::Sdk::connect(), Err(super::ConnectError::HostUnavailable)));

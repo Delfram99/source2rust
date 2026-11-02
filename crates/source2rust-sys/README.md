@@ -13,14 +13,18 @@ a missing or incompatible resolver makes `Sdk::connect()` fail. Keep an `Sdk` ha
 The extension stays loaded until Source2Rust shuts down, after all plugins unload.
 
 SDK revisions and unrelated declarations do not invalidate a plugin. An operation's
-contract covers its C ABI, native argument/result storage, callback signatures and
+contract covers its C ABI, native argument/result storage and destruction traits, callback signatures and
 referenced enum values. Missing or incompatible operations return
-`CallError::Unavailable { operation }` before entering C++ or writing outputs;
+`CallError::Unavailable { operation, reason }` before entering C++ or writing outputs;
 `Sdk::connect()` does not require every generated operation to be available.
-Rebuild plugins that need those changed operations.
+Rebuild plugins that need those changed operations. `unsafe { sdk.check("IVEngineServer2_IsRecordingDemo") }`
+can preflight a raw operation by name. Errors distinguish missing operations, incompatible
+contracts and unavailable native services. Observer/listener initialization failures
+are logged and do not disable unrelated SDK calls. Connections cache successful and
+failed resolutions; reconnect after changing the installed extension.
 
 This checks binary compatibility, not arbitrary semantic changes. Generated `const`
-values remain compile-time SDK snapshots. Source-compatible changes to ownership,
+values remain compile-time SDK snapshots. Other source-compatible changes to ownership,
 units or integer flag meanings require review and an explicit operation ABI revision.
 Unsafe pointer casts and native object lifetime rules remain the caller's responsibility.
 
@@ -109,13 +113,15 @@ may delete their object: do not use them to free values constructed in Rust stor
 Vector callbacks are synchronous and borrow their arguments for that call only.
 Generated `*_Subscribe` adapters implement native listener interfaces with Rust
 function pointers and userdata. The ergonomic functions return `Subscription`;
-dropping it unregisters, and plugin unload also removes forgotten subscriptions.
+`unsubscribe(&mut self)` reports cancellation errors and retains the token for retry
+on error. Drop attempts cancellation as a fallback; plugin unload removes forgotten
+subscriptions.
 A successful registration transfers userdata to its release callback; failure leaves
 it with the caller. Release waits for active callbacks. Keep the native owner alive
 until removal, catch Rust panics inside FFI callbacks, and register and drop subscriptions
 in the owning plugin's game-thread context.
-Dispatch uses the host's native-hook lifecycle and owning plugin context. Hook
-installation is queued; callbacks begin after registration and installation.
+Dispatch enters the owning plugin context directly; the extension's plugin cleanup removes
+registrations. Callbacks begin after registration succeeds.
 Notifications replayed inside native registration are skipped; read existing objects
 through SDK queries. Worker calls do not enter Rust. The configured interfaces are `IConVarListener` and
 `INetworkMessageProcessingPreFilter`; the latter must be removed before its channel dies.
@@ -130,21 +136,29 @@ are not provided by this API.
 `network_observer_subscribe` observes calls to `CServerSideClientBase::SendNetMessage`
 and `INetworkMessageProcessingPreFilter::FilterMessage` on any thread. Register on the
 game thread with a live client; it watches all clients using that client's concrete
-vtables, which must remain loaded until removal. Register other concrete client types
+vtables, whose module must remain loaded until Metamod shuts down. Register other concrete client types
 separately if needed. Observations describe calls, not confirmed delivery or acceptance.
 They cannot modify or block traffic. Native hook installation is asynchronous.
 
-The extension copies the message name and protobuf wire payload before the native call
-returns. Callbacks run in the owning plugin's game-thread context, with slot, message ID,
+Set `payload=false` for metadata only, and `message_id=-1` for all message IDs or a
+specific ID to filter before serialization. Subscribers sharing concrete vtables use
+one pair of hooks and one immutable snapshot per native call. The shared hooks remain
+until extension shutdown; unloading a plugin removes its callbacks and queued data.
+
+The extension copies the message name and optional protobuf wire payload before the native call
+returns. Callbacks run in the owning plugin's game-thread context, with slot, user ID,
+SteamID captured from that connection, message ID,
 direction, buffer type (`BUF_DEFAULT` for incoming), monotonic timestamp in nanoseconds,
 worker-thread origin and a cumulative dropped count. Callback pointers are borrowed
 only for that invocation; copy any data you retain. The payload pointer may be null
 when its length is zero. Slot numbers can be reused after
-disconnect. The queue never retains client, channel or message pointers.
+disconnect: use the captured user ID and SteamID instead of resolving identity from
+the current slot occupant. These are engine snapshots, not persistent identifiers across
+server restarts. The queue never retains client, channel or message pointers.
 
 Choose limits of 1–65,536 events and 256 bytes–64 MiB of queued event data. Payloads
 over 1 MiB, full queues, producer contention and serialization failures increment
-`network_observer_dropped`; no network thread waits for the consumer. At most 256 events
+`network_observer_dropped`; serialization happens outside queue locks and enqueue never waits for the consumer. At most 256 events
 are delivered per frame. The generated `Subscription` unregisters on drop; plugin unload
 also cancels forgotten subscriptions and discards pending events. Userdata release waits
 for the current Rust callback, including self-unsubscription, and native hook state remains

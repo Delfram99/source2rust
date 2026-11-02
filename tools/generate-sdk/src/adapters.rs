@@ -241,7 +241,6 @@ pub fn callbacks(root: Entity<'_>, config: &mut Config) -> Result<String> {
         let mut fields = String::new();
         let mut overrides = String::new();
         let mut callback_names = Vec::new();
-        let start = source.len();
         writeln!(source, "namespace source2rust::sdk_adapters {{")?;
         for (i, method) in methods.iter().enumerate() {
             let name = method.get_name().ok_or("unnamed callback method")?;
@@ -339,9 +338,19 @@ inline bool {id}_Unsubscribe(uint64_t token) {{ return source2rust::raw_sdk::Uns
         for suffix in ["Subscribe", "Unsubscribe"] {
             config.functions.push(format!("source2rust::sdk_adapters::{id}_{suffix}"));
         }
-        config
-            .generated_adapters
-            .insert(format!("source2rust::sdk_adapters::{id}_Subscribe"), source[start..].into());
+        config.generated_adapters.insert(
+            format!("source2rust::sdk_adapters::{id}_Subscribe"),
+            serde_json::to_string(&(
+                interface,
+                &callback.owner,
+                &callback.register,
+                &callback.unregister,
+                methods
+                    .iter()
+                    .map(|method| (method.get_name(), method.get_type().map(|t| t.get_display_name())))
+                    .collect::<Vec<_>>(),
+            ))?,
+        );
     }
     Ok(source)
 }
