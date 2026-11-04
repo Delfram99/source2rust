@@ -1,5 +1,11 @@
 use super::*;
 
+const TARGET: &str = if cfg!(windows) {
+    "x86_64-pc-windows-msvc"
+} else {
+    "x86_64-unknown-linux-gnu"
+};
+
 const FIXTURE: &str = r#"
 #define DEMO_HIGH (1ull << 63)
 #define DEMO_TEXT "quoted\"\n"
@@ -144,7 +150,8 @@ fn generated_bridge_round_trip() -> Result<()> {
     let ownership = parse(&format!("{FIXTURE}\n{probes}\n{}", crate::ergonomic::ownership_probes(&model)))?;
     check_diagnostics(&ownership)?;
     crate::ergonomic::read_ownership(&mut model, ownership.get_entity())?;
-    let contracts = emit::contracts(&model, std::env::consts::OS)?;
+    let contracts = emit::contracts(&model, TARGET)?;
+    check_frozen_contracts("operations", &contracts)?;
     let (_, ergonomic_snapshot) = ergonomic::generate(&model, &contracts)?;
     let overloaded_adapter = parse(&format!(
         "{FIXTURE}\n{probes}\nnamespace demo {{ inline void WriteIntBox(IntBox* self, short value) {{ self->Write(value); }} }}"
@@ -173,7 +180,7 @@ fn generated_bridge_round_trip() -> Result<()> {
     let (renamed, renamed_snapshot) = ergonomic::generate(&model, &contracts)?;
     assert!(renamed.contains("pub unsafe fn try_operation("));
     assert_ne!(ergonomic_snapshot, renamed_snapshot);
-    assert_eq!(contracts, emit::contracts(&model, std::env::consts::OS)?);
+    assert_eq!(contracts, emit::contracts(&model, TARGET)?);
     model.ergonomic.method_names.insert("demo_Object_Fail".into(), "type".into());
     assert!(ergonomic::generate(&model, &contracts)?.0.contains("pub unsafe fn r#type("));
     model.ergonomic.method_names.insert("demo_Object_Fail".into(), "from_raw".into());
@@ -219,10 +226,7 @@ fn generated_bridge_round_trip() -> Result<()> {
     check_diagnostics(&relocated_unit)?;
     let mut relocated_model = model::extract(relocated_unit.get_entity(), &config)?;
     relocated_model.destruction = model.destruction.clone();
-    assert_eq!(
-        emit::contracts(&model, std::env::consts::OS)?,
-        emit::contracts(&relocated_model, std::env::consts::OS)?
-    );
+    assert_eq!(emit::contracts(&model, TARGET)?, emit::contracts(&relocated_model, TARGET)?);
     assert_eq!(
         model
             .functions
@@ -356,7 +360,7 @@ fn generated_bridge_round_trip() -> Result<()> {
         assert!(model::extract(unit.get_entity(), &invalid).is_err());
     }
 
-    let (rust, cpp) = emit::generate(&model, FIXTURE, std::env::consts::OS)?;
+    let (rust, cpp) = emit::generate(&model, FIXTURE, TARGET)?;
     fs::write(directory.path().join("generated.rs"), rust.replace("@REVISION@", "test"))?;
     let bridge = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../crates/source2rust-sys/native/bridge.hpp");
     let cpp = format!(
@@ -368,15 +372,10 @@ fn generated_bridge_round_trip() -> Result<()> {
         &cpp_path,
         format!("{cpp}\nnamespace source2rust::raw_sdk {{ thread_local unsigned call_depth = 0; }}\n"),
     )?;
-    let target = if cfg!(windows) {
-        "x86_64-pc-windows-msvc"
-    } else {
-        "x86_64-unknown-linux-gnu"
-    };
     let compiler = cc::Build::new()
         .cpp(true)
-        .target(target)
-        .host(target)
+        .target(TARGET)
+        .host(TARGET)
         .opt_level(0)
         .cargo_metadata(false)
         .get_compiler();
@@ -424,14 +423,17 @@ unsafe extern "C" fn callback(value: i32) -> i32 {
     assert!(unsafe { fixture_dispatching() });
     value * 2
 }
-fn main() { unsafe {
-    let updated = std::env::args().nth(1).as_deref() == Some("updated");
+#[unsafe(no_mangle)]
+pub extern "C" fn run_sdk_client(updated: bool, missing_destructor: bool) -> bool {
+    std::panic::catch_unwind(|| check_sdk(updated, missing_destructor)).is_ok()
+}
+fn check_sdk(updated: bool, missing_destructor: bool) { unsafe {
     assert!(fixture_interface(c"S2RSdkApi002".as_ptr()).is_null());
     assert!(!fixture_dispatching());
     let sdk = Sdk::connect().unwrap();
     assert!(matches!(sdk.check("demo_NeedsService"), Err(CallError::Unavailable { reason: UnavailableReason::MissingService, .. })));
     assert!(matches!(sdk.raw().demo_NeedsService(), Err(CallError::Unavailable { reason: UnavailableReason::MissingService, .. })));
-    if std::env::args().nth(1).as_deref() == Some("missing-destructor") {
+    if missing_destructor {
         assert!(matches!(api::DemoImplicit::new(&sdk, 1), Err(CallError::Unavailable { .. })));
         assert_eq!(sdk.raw().demo_living_get().unwrap(), 0);
         return;
@@ -456,8 +458,8 @@ fn main() { unsafe {
     assert_eq!(sdk.raw().demo_Left_ReadLeft(left).unwrap(), 5);
     assert_eq!(sdk.raw().demo_Right_ReadRight(right).unwrap(), 7);
     if updated {
-        assert!(matches!(sdk.raw().demo_Object_mode_get(pointer), Err(CallError::Unavailable { .. })));
-        assert!(matches!(sdk.raw().demo_Object_mode_set(pointer, 9), Err(CallError::Unavailable { .. })));
+        assert!(matches!(sdk.raw().demo_Object_mode_get(pointer), Err(CallError::Unavailable { reason: UnavailableReason::IncompatibleAbi, .. })));
+        assert!(matches!(sdk.raw().demo_Object_mode_set(pointer, 9), Err(CallError::Unavailable { reason: UnavailableReason::IncompatibleAbi, .. })));
     } else {
         assert_eq!(sdk.raw().demo_Object_mode_get(pointer).unwrap(), 3);
         sdk.raw().demo_Object_mode_set(pointer, 9).unwrap();
@@ -467,7 +469,7 @@ fn main() { unsafe {
     (*values)[1] = 23;
     assert_eq!((*sdk.raw().demo_Object_values_get_const(pointer).unwrap())[1], 23);
     if updated {
-        assert!(matches!(sdk.raw().demo_Object_Callback(pointer, Some(callback)), Err(CallError::Unavailable { .. })));
+        assert!(matches!(sdk.raw().demo_Object_Callback(pointer, Some(callback)), Err(CallError::Unavailable { reason: UnavailableReason::IncompatibleAbi, .. })));
     } else {
         assert_eq!(sdk.raw().demo_Object_Callback(pointer, Some(callback)).unwrap(), 32);
     }
@@ -475,9 +477,9 @@ fn main() { unsafe {
     let value_pointer = value.as_mut().get_unchecked_mut().as_mut_ptr();
     if updated {
         std::ptr::write_bytes(value_pointer.cast::<u8>(), 0xa5, std::mem::size_of::<types::demo_Value>());
-        assert!(matches!(sdk.raw().demo_Object_ValueResult(pointer, 73, value_pointer), Err(CallError::Unavailable { .. })));
+        assert!(matches!(sdk.raw().demo_Object_ValueResult(pointer, 73, value_pointer), Err(CallError::Unavailable { reason: UnavailableReason::IncompatibleAbi, .. })));
         assert!(std::slice::from_raw_parts(value_pointer.cast::<u8>(), std::mem::size_of::<types::demo_Value>()).iter().all(|b| *b == 0xa5));
-        assert!(matches!(sdk.raw().demo_Object_ByValue(pointer, value_pointer), Err(CallError::Unavailable { .. })));
+        assert!(matches!(sdk.raw().demo_Object_ByValue(pointer, value_pointer), Err(CallError::Unavailable { reason: UnavailableReason::IncompatibleAbi, .. })));
         // Adding an overload changed the generated Rust name, but not this existing operation's ABI.
         assert!(matches!(sdk.raw().demo_Object_Fail(pointer), Err(CallError::NativeException)));
     } else {
@@ -594,14 +596,36 @@ fn main() { unsafe {
         .fold(harness.to_owned(), |source, (key, name)| source.replace(&format!("@{key}@"), &name));
     let harness_path = directory.path().join("harness.rs");
     fs::write(&harness_path, &harness)?;
-    let executable = directory.path().join(if cfg!(windows) { "harness.exe" } else { "harness" });
     successful(
         Command::new("rustc")
-            .arg("--edition=2024")
+            .args(["--edition=2024", "--crate-name=sdk_fixture_client", "--crate-type=cdylib"])
             .arg(&harness_path)
             .arg("-L")
             .arg(format!("native={}", directory.path().display()))
-            .args(["-l", "dylib=fixture", "-o"])
+            .args(["-l", "dylib=fixture", "--out-dir"])
+            .arg(directory.path()),
+    )?;
+    let host = directory.path().join("host.rs");
+    fs::write(
+        &host,
+        r#"
+#[cfg_attr(windows, link(name = "sdk_fixture_client", kind = "raw-dylib"))]
+#[cfg_attr(not(windows), link(name = "sdk_fixture_client"))]
+unsafe extern "C" { fn run_sdk_client(updated: bool, missing_destructor: bool) -> bool; }
+fn main() {
+    let mode = std::env::args().nth(1);
+    assert!(unsafe { run_sdk_client(mode.as_deref() == Some("updated"), mode.as_deref() == Some("missing-destructor")) });
+}
+"#,
+    )?;
+    let executable = directory.path().join(if cfg!(windows) { "host.exe" } else { "host" });
+    successful(
+        Command::new("rustc")
+            .arg("--edition=2024")
+            .arg(host)
+            .arg("-L")
+            .arg(format!("native={}", directory.path().display()))
+            .arg("-o")
             .arg(&executable),
     )?;
     successful(
@@ -663,16 +687,16 @@ fn main() { unsafe {
     let mut updated = model::extract(unit.get_entity(), &config)?;
     let ownership = parse(&format!("{updated_fixture}\n{probes}\n{}", ergonomic::ownership_probes(&updated)))?;
     ergonomic::read_ownership(&mut updated, ownership.get_entity())?;
-    let old_contracts = emit::contracts(&model, std::env::consts::OS)?;
-    let new_contracts = emit::contracts(&updated, std::env::consts::OS)?;
+    let old_contracts = emit::contracts(&model, TARGET)?;
+    let new_contracts = emit::contracts(&updated, TARGET)?;
     assert_eq!(old_contracts["demo_Object_value_get"], new_contracts["demo_Object_value_get"]);
     assert_ne!(old_contracts["demo_Object_ValueResult"], new_contracts["demo_Object_ValueResult"]);
     assert_ne!(old_contracts["demo_Object_mode_get"], new_contracts["demo_Object_mode_get"]);
     assert_ne!(old_contracts["demo_Object_Callback"], new_contracts["demo_Object_Callback"]);
     assert_ne!(old_contracts["demo_Object_Linked"], new_contracts["demo_Object_Linked"]);
     assert!(new_contracts.values().any(|key| key == &old_contracts["demo_Object_Fail"]));
-    let old_cpp = emit::generate(&model, FIXTURE, std::env::consts::OS)?.1;
-    let new_cpp = emit::generate(&updated, &updated_fixture, std::env::consts::OS)?.1;
+    let old_cpp = emit::generate(&model, FIXTURE, TARGET)?.1;
+    let new_cpp = emit::generate(&updated, &updated_fixture, TARGET)?.1;
     fs::write(
         &cpp_path,
         format!(
@@ -695,7 +719,7 @@ fn main() { unsafe {
         ergonomic::ownership_probes(&missing_destructor)
     ))?;
     ergonomic::read_ownership(&mut missing_destructor, ownership.get_entity())?;
-    let missing_cpp = emit::generate(&missing_destructor, FIXTURE, std::env::consts::OS)?.1;
+    let missing_cpp = emit::generate(&missing_destructor, FIXTURE, TARGET)?.1;
     fs::write(
         &cpp_path,
         format!(
@@ -710,6 +734,19 @@ fn main() { unsafe {
             .current_dir(directory.path())
             .env("LD_LIBRARY_PATH", directory.path()),
     )?;
+    Ok(())
+}
+
+fn check_frozen_contracts(group: &str, contracts: &BTreeMap<String, String>) -> Result<()> {
+    let reference: BTreeMap<String, BTreeMap<String, BTreeMap<String, String>>> =
+        serde_json::from_str(include_str!("../tests/operation-contracts-v1.json"))?;
+    for (operation, expected) in &reference[TARGET][group] {
+        assert_eq!(
+            contracts.get(operation),
+            Some(expected),
+            "frozen v1 contract: {operation} ({TARGET})"
+        );
+    }
     Ok(())
 }
 
@@ -847,11 +884,12 @@ inline bool Unsubscribe(uint64_t) { auto value = std::move(registration); value-
     let subscribe = model.functions.iter().find(|f| f.name.ends_with("Listener_Subscribe")).unwrap();
     assert!(subscribe.parameters[2].1.rust.contains("*const types::Value, *mut i32"));
     assert!(subscribe.parameters[3].1.rust.contains("*const types::Value"));
-    let old_contracts = emit::contracts(&model, std::env::consts::OS)?;
+    let old_contracts = emit::contracts(&model, TARGET)?;
     let widened = parse(&combined.replace("Width : unsigned char", "Width : unsigned long long"))?;
     check_diagnostics(&widened)?;
     let widened_model = model::extract(widened.get_entity(), &config)?;
-    let widened_contracts = emit::contracts(&widened_model, std::env::consts::OS)?;
+    check_frozen_contracts("listeners", &old_contracts)?;
+    let widened_contracts = emit::contracts(&widened_model, TARGET)?;
     assert_ne!(
         old_contracts["Virtual_Read_virtual_index"],
         widened_contracts["Virtual_Read_virtual_index"]
@@ -862,7 +900,7 @@ inline bool Unsubscribe(uint64_t) { auto value = std::move(registration); value-
     );
     config.abi_revisions.insert("Virtual_Read".into(), 1);
     let revised_model = model::extract(unit.get_entity(), &config)?;
-    let revised_contracts = emit::contracts(&revised_model, std::env::consts::OS)?;
+    let revised_contracts = emit::contracts(&revised_model, TARGET)?;
     assert_ne!(
         old_contracts["Virtual_Read_virtual_index"],
         revised_contracts["Virtual_Read_virtual_index"]
@@ -881,7 +919,7 @@ inline bool Unsubscribe(uint64_t) { auto value = std::move(registration); value-
     let renamed_unit = parse(&format!("{renamed_fixture}\n{renamed_callbacks}"))?;
     check_diagnostics(&renamed_unit)?;
     let renamed_model = model::extract(renamed_unit.get_entity(), &renamed)?;
-    let renamed_contracts = emit::contracts(&renamed_model, std::env::consts::OS)?;
+    let renamed_contracts = emit::contracts(&renamed_model, TARGET)?;
     // Identical C function-pointer types must not hide a different native callback mapping.
     assert_ne!(old_contracts[&subscribe.name], renamed_contracts[&subscribe.name]);
     assert_eq!(
@@ -939,15 +977,10 @@ int main() {
 "#
         ),
     )?;
-    let target = if cfg!(windows) {
-        "x86_64-pc-windows-msvc"
-    } else {
-        "x86_64-unknown-linux-gnu"
-    };
     let compiler = cc::Build::new()
         .cpp(true)
-        .target(target)
-        .host(target)
+        .target(TARGET)
+        .host(TARGET)
         .opt_level(0)
         .cargo_metadata(false)
         .get_compiler();
@@ -1037,9 +1070,9 @@ fn abi_lifecycle(index: &Index<'_>, directory: &Path) -> Result<()> {
     let mut old = extract(base)?;
     let changed = extract(&base.replace("int Read()", "~Value() noexcept {} int Read()"))?;
     let grown = extract(&base.replace("long long value;", "long long value; long long extra;"))?;
-    let before = emit::contracts(&old, std::env::consts::OS)?;
-    let after = emit::contracts(&changed, std::env::consts::OS)?;
-    let larger = emit::contracts(&grown, std::env::consts::OS)?;
+    let before = emit::contracts(&old, TARGET)?;
+    let after = emit::contracts(&changed, TARGET)?;
+    let larger = emit::contracts(&grown, TARGET)?;
     let ctor = old.functions.iter().find(|f| f.record_result).unwrap().name.clone();
     assert_ne!(
         before[&ctor], after[&ctor],
@@ -1055,10 +1088,6 @@ fn abi_lifecycle(index: &Index<'_>, directory: &Path) -> Result<()> {
         "opaque receivers use current C++ layout"
     );
     old.functions.iter_mut().find(|f| f.name == "Value_Read").unwrap().body.push('\n');
-    assert_eq!(
-        before,
-        emit::contracts(&old, std::env::consts::OS)?,
-        "adapter formatting is not ABI"
-    );
+    assert_eq!(before, emit::contracts(&old, TARGET)?, "adapter formatting is not ABI");
     Ok(())
 }

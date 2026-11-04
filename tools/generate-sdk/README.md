@@ -128,6 +128,12 @@ The report records IDs in `operation_contracts`; `contract` is a generation dige
 for diagnostics, not a connection requirement. The host and extension still check
 matching SDK headers because both execute native SDK code.
 
+The v1 operation ID format is frozen at `56745174`. Plugins built with an older
+experimental Sys need one rebuild. The digest is SHA-256 of the compact UTF-8
+JSON tuple in `emit::contracts`, including its field order and null values.
+`tests/operation-contracts-v1.json` pins reference IDs for both target triples.
+Keep these vectors independent of regeneration, including `--accept-breaking`.
+
 For incompatible ownership or behavior changes that retain the same signature,
 increment `abi_revisions` for the affected generated operation name in `bindings.json`:
 
@@ -152,8 +158,8 @@ cargo build --release -p source2rust -p source2rust-sys-extension
 
 The generator test compiles and runs a C++ shared library with generated Rust
 bindings. It exercises overloads, templates, multiple inheritance, native object
-lifetimes, fields, callbacks and exception containment. It also runs the same compiled
-Rust executable against an updated C++ library, verifying compatible additions and
+lifetimes, fields, callbacks and exception containment. It builds a Rust client DLL/SO
+once and runs the same host and client against an updated C++ library, verifying compatible additions and
 rejection of changed storage, enums, callbacks, removed operations and explicit ABI revisions.
 It also verifies destruction-trait changes, stable opaque-receiver contracts,
 formatting independence, missing-service diagnostics, lazy resolution caching and
