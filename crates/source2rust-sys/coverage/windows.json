@@ -2,10 +2,11 @@
   "binding_inputs": {
     "adapters.hpp": "1d39ce67bd8ecf82cce53f8925aa0464b70c3c78c46388ad5e7ba47107f9ec25",
     "bridge.hpp": "d366cf5ecc8b0b94d900cef5792fb850055503da7189d3402306a076f62727c4",
-    "callbacks.hpp": "a92d148e35ddf40bcc0604f7abab09a4deee5a2a22a3c1ebb401b70944785171"
+    "callbacks.hpp": "a92d148e35ddf40bcc0604f7abab09a4deee5a2a22a3c1ebb401b70944785171",
+    "safety-exclusions.json": "c977273fd9e5898bbee278222a01d462e1aca2b2032ad54d30d0cc64a74755a0"
   },
-  "config_hash": "021cd15f7546b523a572f04d392ca66ba99543f065e04b771774d1ba8bfcc592",
-  "contract": "8e950003f27f59ff3bf6fe5385ea1c8ce71acc5baf2c599deadb6b43cd075ddc",
+  "config_hash": "bb20809311c67dba96dde72bb87a894f433ce94b18b134a248c6cb6b8029af83",
+  "contract": "f84e36f32b6bb4a9919fbd78b419aed76b5ea0ef0244379c15acd50444732333",
   "declarations": [
     {
       "declaration": "CBufferString_Create CBufferString ()",
@@ -23029,6 +23030,13 @@
     "source2rust_sdk_adapters_SerializerClassDict_RemoveAll": "32318238aca78e7ed2af87324a805410c6e2fb2383a9fb32fc7f5dca53d30b67",
     "vec4_invalid_get": "0455b9b9b9b1768da788b26981e181c75a4030da0ce899aaa69e7d00263aa649",
     "vec4_origin_get": "140b522fd41a33c6a468b8800c471104bf77112a7ed9350ff07a7e7a1ca2c393"
+  },
+  "protobuf_inputs": {
+    "netmessages.pb.h": "ec480d25a69efab4624f5565edb6fa2c5b11e55f6a6d652418affdd67cd86dd0",
+    "network_connection.pb.h": "c8cf5b930d5ab93c7574bb18bf19a06e5f02a5b5e2a8c6d462ab50d825fd835c",
+    "networkbasetypes.pb.h": "b2144cd133d798ee46a2bccbc4ca09fc0e7b43f5d28e16905acf3f91b6bd12e3",
+    "source2_steam_stats.pb.h": "c06c9b18b0d8e714dcd051df57b85da53cac5aa8090191c9e2ed7b05db45b53b",
+    "valveextensions.pb.h": "631ad518b22805730c5821fcaae00a62ae707b3bc4baa64e016f9738a31f6f69"
   },
   "public_api": {
     "const ABSOLUTE_PLAYER_LIMIT": "i32 = 64",

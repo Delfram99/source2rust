@@ -9,7 +9,7 @@ mod tests;
 use clang::{Clang, Index, Unsaved};
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::io::{BufRead, BufReader};
 use std::path::{Path, PathBuf};
@@ -57,10 +57,24 @@ struct Config {
     constant_probes: BTreeMap<String, String>,
     #[serde(default)]
     exclude: BTreeMap<String, String>,
+    #[serde(skip)]
+    safety_exclusions: BTreeMap<String, String>,
+    #[serde(default)]
+    unsafe_allow: BTreeSet<String>,
     #[serde(default)]
     adapters: BTreeMap<String, Vec<String>>,
     #[serde(default)]
     unavailable: BTreeMap<String, String>,
+}
+
+impl Config {
+    fn exclusion(&self, name: &str, declaration: &str) -> Option<&String> {
+        self.exclude.get(name).or_else(|| {
+            self.safety_exclusions
+                .get(name)
+                .filter(|_| !self.unsafe_allow.contains(declaration))
+        })
+    }
 }
 
 #[derive(Deserialize)]
@@ -127,6 +141,8 @@ fn run() -> Result<()> {
     let project = plugin.as_deref().unwrap_or(&sys);
     let config_bytes = fs::read(project.join("bindings.json"))?;
     let mut config: Config = serde_json::from_slice(&config_bytes)?;
+    let safety_policy = fs::read(sys.join("native/safety-exclusions.json"))?;
+    config.safety_exclusions = serde_json::from_slice(&safety_policy)?;
     let provider = match (plugin.as_ref(), config.extension.as_deref()) {
         (Some(_), Some(name)) => Some(provider::Provider::new(name)?),
         (Some(_), None) => return Err("plugin bindings.json must specify a unique extension name".into()),
@@ -208,8 +224,11 @@ fn run() -> Result<()> {
             .parse()?;
         check_diagnostics(&unit)?;
     }
-    let sdk_inputs = input_hashes(&unit, &root.join("external/s2sdk"), "/external/s2sdk/")?;
-    let binding_inputs = input_hashes(&unit, &sys.join("native"), "/crates/source2rust-sys/native/")?;
+    let headers = included_headers(&unit);
+    let sdk_inputs = input_hashes(&headers, &root.join("external/s2sdk"), "/external/s2sdk/")?;
+    let mut binding_inputs = input_hashes(&headers, &sys.join("native"), "/crates/source2rust-sys/native/")?;
+    let protobuf_inputs = protobuf_input_hashes(&headers, &root.join("crates/source2rust-mm/build_config.json"))?;
+    binding_inputs.insert("safety-exclusions.json".into(), text_hash(&safety_policy)?);
     source.push_str(&model::constant_probes(unit.get_entity(), &mut config)?);
     let mut complete = false;
     for _ in 0..16 {
@@ -299,9 +318,10 @@ fn run() -> Result<()> {
     let contract = format!(
         "{:x}",
         Sha256::digest(format!(
-            "{triple}\n{revision}\n{}\n{}\n{rust}\n{cpp}",
+            "{triple}\n{revision}\n{}\n{}\n{}\n{rust}\n{cpp}",
             serde_json::to_string(&sdk_inputs)?,
-            serde_json::to_string(&binding_inputs)?
+            serde_json::to_string(&binding_inputs)?,
+            serde_json::to_string(&protobuf_inputs)?
         ))
     );
     let rust = rust.replace("@REVISION@", &revision);
@@ -312,6 +332,7 @@ fn run() -> Result<()> {
         "config_hash": text_hash(&config_bytes)?,
         "sdk_inputs": sdk_inputs,
         "binding_inputs": binding_inputs,
+        "protobuf_inputs": protobuf_inputs,
         "functions": model.functions.len(),
         "types": model.types.len(),
         "declarations": model.coverage,
@@ -548,21 +569,23 @@ fn text_hash(bytes: &[u8]) -> Result<String> {
     ))
 }
 
-fn input_hashes(unit: &clang::TranslationUnit<'_>, directory: &Path, prefix: &str) -> Result<BTreeMap<String, String>> {
+fn included_headers(unit: &clang::TranslationUnit<'_>) -> BTreeSet<PathBuf> {
+    unit.get_entity()
+        .get_children()
+        .into_iter()
+        .filter(|entity| entity.get_kind() == clang::EntityKind::InclusionDirective)
+        .filter_map(|entity| entity.get_file().map(|file| file.get_path()))
+        .collect()
+}
+
+fn input_hashes(headers: &BTreeSet<PathBuf>, directory: &Path, prefix: &str) -> Result<BTreeMap<String, String>> {
     let mut inputs = BTreeMap::new();
-    for entity in unit.get_entity().get_children() {
-        if entity.get_kind() != clang::EntityKind::InclusionDirective {
-            continue;
-        }
-        let Some(file) = entity.get_file() else {
-            continue;
-        };
-        let path = file.get_path();
+    for path in headers {
         let spelling = path.to_string_lossy().replace('\\', "/");
         let Some((_, relative)) = spelling.split_once(prefix) else {
             continue;
         };
-        let hash = text_hash(&fs::read(&path)?)?;
+        let hash = text_hash(&fs::read(path)?)?;
         if hash != text_hash(&fs::read(directory.join(relative))?)? {
             return Err(format!("compilation database uses different headers: {}", path.display()).into());
         }
@@ -570,6 +593,44 @@ fn input_hashes(unit: &clang::TranslationUnit<'_>, directory: &Path, prefix: &st
     }
     if inputs.is_empty() {
         return Err(format!("no headers found for {prefix} in the compilation database").into());
+    }
+    Ok(inputs)
+}
+
+fn protobuf_input_hashes(headers: &BTreeSet<PathBuf>, build_config: &Path) -> Result<BTreeMap<String, String>> {
+    #[derive(Deserialize)]
+    struct ProtobufSources {
+        #[serde(default)]
+        proto_files: Vec<PathBuf>,
+        #[serde(default)]
+        proto_optional_files: Vec<PathBuf>,
+    }
+    let sources: ProtobufSources = serde_json::from_slice(&fs::read(build_config)?)?;
+    let mut outputs: Vec<_> = sources
+        .proto_files
+        .into_iter()
+        .chain(sources.proto_optional_files)
+        .map(|source| source.with_extension("pb.h"))
+        .collect();
+    outputs.sort_by_key(|name| std::cmp::Reverse(name.components().count()));
+    let mut inputs = BTreeMap::new();
+    for path in headers {
+        let spelling = path.to_string_lossy().replace('\\', "/");
+        if !spelling.ends_with(".pb.h") {
+            continue;
+        }
+        let Some(relative) = outputs.iter().find(|name| path.ends_with(name)) else {
+            if spelling.contains("/external/s2sdk/") {
+                continue;
+            }
+            return Err(format!("protobuf header is not provided by the SDK build: {}", path.display()).into());
+        };
+        let name = relative.to_string_lossy().replace('\\', "/");
+        let hash = text_hash(&fs::read(path)?)?;
+        if inputs.get(&name).is_some_and(|previous| previous != &hash) {
+            return Err(format!("ambiguous protobuf header: {name}").into());
+        }
+        inputs.insert(name, hash);
     }
     Ok(inputs)
 }

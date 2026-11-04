@@ -41,9 +41,11 @@ declarations stop generation before outputs are written. Review them, then use
 `cargo sdk --accept-breaking` if intended.
 SDK renames and signature changes may require changes in plugins using the raw API.
 Regenerate on both platforms, run the checks below and smoke-test the server.
-The extension build verifies hashes of SDK headers, adapter headers and binding configuration.
+The extension build verifies hashes of SDK headers, adapter headers, safety exclusions and binding configuration.
+After `protoc`, it checks the generated headers used by these bindings before compiling C++.
 Keep both platforms' Rust, C++ and coverage files together in the same change.
-Rebuild the extension after regeneration and the host when SDK headers change.
+Rebuild the extension after regeneration. If SDK or generated protobuf headers change,
+rebuild the host and all native SDK providers together.
 Rust plugins keep working when their used operations retain compatible contracts.
 Only consumers of removed or incompatible operations need rebuilding.
 
@@ -116,7 +118,7 @@ fn network_version() -> Result<i32, Box<dyn std::error::Error>> {
 ```
 
 Use a stable extension ID across releases. Rebuild the native provider against the
-server's Source2Rust/S2SDK checkout when SDK headers change. `coverage/<target>.json`
+server's Source2Rust/S2SDK checkout when SDK headers or generated protobuf headers change. `coverage/<target>.json`
 inside `generated/` lists the supported operations and reasons for omissions.
 Plugin bindings use the same operation IDs, compatibility review, unsafe calls,
 and listener cleanup as the bundled SDK. Engine-owned objects must outlive use.
@@ -169,6 +171,10 @@ Edit `crates/source2rust-sys/bindings.json`:
   expressions are rejected. Use `globals` for native record constants.
 - `linked`: out-of-line functions whose implementations are linked into the host.
 - `exclude`: declarations intentionally omitted, with an explanation.
+- `unsafe_allow`: exact declarations from coverage to enable despite a shared safety
+  exclusion. For example, `["IResourceSystem::QueueFrameUpdateCallback void (const ResourceSystemQueuedCallback_t &)"]`
+  enables that overload. Keep the callback and its data alive until its final invocation
+  returns, including during unload. Local `exclude` rules still apply.
 - `adapters`: unsupported declarations mapped to concrete C ABI-compatible functions
   in `source2rust-sys/native/adapters.hpp`; each target must generate successfully.
 - `requirements`: native services required by an operation. A missing service disables
@@ -204,7 +210,8 @@ unrelated operations therefore do not change existing IDs. Opaque record interna
 are interpreted by current C++; their methods are not included in the storage contract.
 The report records IDs in `operation_contracts`; `contract` is a generation digest
 for diagnostics, not a connection requirement. The host and extension still check
-matching SDK headers because both execute native SDK code.
+matching SDK headers, including the C++ headers produced by `protoc`. Rebuild and
+deploy the host and native providers together when this fingerprint changes.
 
 The v1 operation ID format is frozen at `56745174`. Plugins built with an older
 experimental Sys need one rebuild. The digest is SHA-256 of the compact UTF-8
@@ -233,6 +240,9 @@ cargo clippy -p generate-sdk -p source2rust-host -p source2rust-sys --all-target
 cargo doc -p source2rust-sys --no-deps
 cargo build --release -p source2rust -p source2rust-sys-extension
 ```
+
+On Linux, `cargo test -p generate-sdk --test protobuf_abi -- --ignored` checks that
+rebuilding a provider after a protobuf enum changes requires fresh bindings.
 
 The generator test compiles and runs a C++ shared library with generated Rust
 bindings. It exercises overloads, templates, multiple inheritance, native object

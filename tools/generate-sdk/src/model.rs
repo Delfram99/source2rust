@@ -218,7 +218,7 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
                 .next()
                 .unwrap()
         );
-        if let Some(reason) = config.exclude.get(&declaration) {
+        if let Some(reason) = config.exclusion(&declaration, &declaration) {
             model.coverage.push(Coverage {
                 declaration,
                 status: "excluded",
@@ -246,6 +246,20 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
             body: "std::destroy_at(this_);".into(),
             declaration,
         });
+    }
+    for allowed in &config.unsafe_allow {
+        let restricted = config
+            .safety_exclusions
+            .keys()
+            .any(|name| allowed == name || allowed.strip_prefix(name).is_some_and(|signature| signature.starts_with(' ')));
+        if !restricted
+            || !model
+                .coverage
+                .iter()
+                .any(|entry| entry.declaration == *allowed && entry.status == "generated")
+        {
+            return Err(format!("invalid unsafe_allow entry: {allowed}; use the exact restricted declaration from coverage and remove conflicting local exclusions").into());
+        }
     }
     model.functions.sort_by(|a, b| a.name.cmp(&b.name));
     for (name, services) in &model.requirements {
@@ -1076,7 +1090,7 @@ impl Model {
         let key = owner
             .map(|ty| format!("{}::{}", ty.get_display_name(), entity.get_name().unwrap_or_default()))
             .unwrap_or_else(|| qualified(entity).unwrap_or_default());
-        if let Some(reason) = config.exclude.get(&key) {
+        if let Some(reason) = config.exclusion(&key, &declaration) {
             self.coverage.push(Coverage {
                 declaration,
                 status: "excluded",
@@ -1385,7 +1399,7 @@ impl Model {
             owner.map(|t| format!("{}::", t.get_display_name())).unwrap_or_default(),
             name
         );
-        if let Some(reason) = config.exclude.get(&declaration) {
+        if let Some(reason) = config.exclusion(&declaration, &declaration) {
             self.coverage.push(Coverage {
                 declaration,
                 status: "excluded",

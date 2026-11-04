@@ -2,7 +2,9 @@ mod config;
 mod headers;
 mod native;
 mod paths;
+mod sdk_abi;
 
+use std::collections::BTreeMap;
 use std::env;
 use std::error::Error;
 use std::path::PathBuf;
@@ -12,7 +14,7 @@ use paths::ProjectPaths;
 
 pub type BuildResult<T> = Result<T, Box<dyn Error>>;
 
-pub fn run(extension_sources: Option<&[PathBuf]>) -> BuildResult<()> {
+pub fn run(extension_sources: Option<&[PathBuf]>, protobuf_inputs: Option<&BTreeMap<String, String>>) -> BuildResult<()> {
     let directory = PathBuf::from(env::var_os("CARGO_MANIFEST_DIR").ok_or("CARGO_MANIFEST_DIR is not set")?);
     let root = directory
         .parent()
@@ -51,5 +53,6 @@ pub fn run(extension_sources: Option<&[PathBuf]>) -> BuildResult<()> {
         &manifest,
         &manifest.engine_defines(&paths.manifests)?,
         extension_sources,
+        protobuf_inputs,
     )
 }

@@ -1,14 +1,14 @@
 use serde::Serialize;
 use sha2::{Digest, Sha256};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-use super::BuildResult;
 use super::config::{ArchitectureSdk, BuildConfig, PlatformSdk, SdkManifest};
 use super::headers::write_if_changed;
 use super::paths::{ProjectPaths, validate_relative};
+use super::{BuildResult, sdk_abi};
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 enum Target {
@@ -50,6 +50,7 @@ pub fn build(
     sdk: &SdkManifest,
     engine_defines: &[String],
     extension_sources: Option<&[PathBuf]>,
+    protobuf_inputs: Option<&BTreeMap<String, String>>,
 ) -> BuildResult<()> {
     let target = Target::from_environment()?;
     let platform = target.platform(sdk)?;
@@ -59,37 +60,6 @@ pub fn build(
     } else {
         resolve_sources(&paths.crate_root, &config.project_sources, "project source")?
     };
-    let mut sdk_headers = walk_headers(&paths.sdk.join("public"));
-    sdk_headers.extend(walk_headers(&paths.sdk.join("game")));
-    sdk_headers.sort();
-    let mut abi = Sha256::new();
-    abi.update(std::env::var("TARGET")?);
-    for path in sdk_headers {
-        abi.update(path.strip_prefix(&paths.sdk)?.to_string_lossy().replace('\\', "/"));
-        abi.update([0]);
-        for line in fs::read(path)?.split_inclusive(|byte| *byte == b'\n') {
-            if let Some(prefix) = line.strip_suffix(b"\r\n") {
-                abi.update(prefix);
-                abi.update(b"\n");
-            } else {
-                abi.update(line);
-            }
-        }
-        abi.update([0]);
-    }
-    write_if_changed(
-        &paths.generated.join("sdk_abi.hpp"),
-        format!(
-            "#pragma once\n#define S2R_SDK_ABI \"{:x}\"\n#define S2R_KHOOK_ABI \"{:x}\"\n",
-            abi.finalize(),
-            Sha256::digest(
-                fs::read_to_string(paths.khook_include.join("khook.hpp"))?
-                    .replace("\r\n", "\n")
-                    .as_bytes()
-            )
-        )
-        .as_bytes(),
-    )?;
     let sdk_sources = resolve_sources(&paths.sdk, &config.sdk_sources, "SDK source")?;
     let mut proto_roots = config
         .proto_include_paths
@@ -100,7 +70,31 @@ pub fn build(
     let proto_inputs = resolve_proto_sources(&proto_roots, &config.proto_files, false)?;
     let optional_proto_inputs = resolve_proto_sources(&proto_roots, &config.proto_optional_files, true)?;
     let all_proto_inputs = proto_inputs.into_iter().chain(optional_proto_inputs).collect::<Vec<_>>();
-    let protobuf_sources = generate_protobuf(paths, sdk, platform, &proto_roots, &all_proto_inputs)?;
+    let (protobuf_sources, protobuf_headers) = generate_protobuf(paths, sdk, platform, &proto_roots, &all_proto_inputs)?;
+    if let Some(expected) = protobuf_inputs {
+        sdk_abi::validate_protobuf_inputs(&paths.protobuf, &protobuf_headers, expected)?;
+    }
+    let mut sdk_headers = walk_headers(&paths.sdk.join("public"));
+    sdk_headers.extend(walk_headers(&paths.sdk.join("game")));
+    let abi = sdk_abi::fingerprint(
+        &std::env::var("TARGET")?,
+        &paths.sdk,
+        sdk_headers,
+        &paths.protobuf,
+        protobuf_headers,
+    )?;
+    write_if_changed(
+        &paths.generated.join("sdk_abi.hpp"),
+        format!(
+            "#pragma once\n#define S2R_SDK_ABI \"{abi}\"\n#define S2R_KHOOK_ABI \"{:x}\"\n",
+            Sha256::digest(
+                fs::read_to_string(paths.khook_include.join("khook.hpp"))?
+                    .replace("\r\n", "\n")
+                    .as_bytes()
+            )
+        )
+        .as_bytes(),
+    )?;
 
     let mut dependency_sources = sdk_sources;
     if extension_sources.is_none() {
@@ -148,9 +142,9 @@ fn generate_protobuf(
     platform: &PlatformSdk,
     roots: &[PathBuf],
     inputs: &[ProtoInput],
-) -> BuildResult<Vec<PathBuf>> {
+) -> BuildResult<(Vec<PathBuf>, Vec<PathBuf>)> {
     if inputs.is_empty() {
-        return Ok(Vec::new());
+        return Ok((Vec::new(), Vec::new()));
     }
     let protoc_relative = platform
         .protoc_path
@@ -188,7 +182,7 @@ fn generate_protobuf(
             return Err(format!("protoc did not generate expected output: {}", output.display()).into());
         }
     }
-    Ok(sources)
+    Ok((sources, headers))
 }
 
 fn protobuf_outputs(inputs: &[ProtoInput], output: &Path, extension: &str) -> BuildResult<Vec<PathBuf>> {

@@ -21,8 +21,9 @@ fn package_external_bindings() {
     )).unwrap();
     let mut config = serde_json::json!({
         "extension": "test-server-config",
-        "headers": ["engine2/isource2serverconfig.h"],
-        "types": ["ISource2ServerConfig"]
+        "headers": ["engine2/isource2serverconfig.h", "resourcesystem/iresourcesystem.h", "filesystem/ifilesystem.h", "networkbasetypes.pb.h"],
+        "types": ["ISource2ServerConfig", "IResourceSystem", "IMemoryMappedFile"],
+        "virtual_hooks": true
     });
     let config_path = project.join("bindings.json");
     fs::write(&config_path, config.to_string()).unwrap();
@@ -54,9 +55,56 @@ fn package_external_bindings() {
     let report = project.join(format!("generated/coverage/{}.json", std::env::consts::OS));
     let previous = fs::read(&report).unwrap();
     config["abi_revisions"] = serde_json::json!({"ISource2ServerConfig_GetNetworkVersion": 1});
-    fs::write(config_path, config.to_string()).unwrap();
+    fs::write(&config_path, config.to_string()).unwrap();
     let rejected = sdk().output().unwrap();
     assert!(!rejected.status.success());
     assert!(String::from_utf8_lossy(&rejected.stderr).contains("binding compatibility requires review"));
-    assert_eq!(fs::read(report).unwrap(), previous);
+    assert_eq!(fs::read(&report).unwrap(), previous);
+
+    let coverage: serde_json::Value = serde_json::from_slice(&previous).unwrap();
+    let protobuf = coverage["protobuf_inputs"].as_object().unwrap();
+    assert!(protobuf.contains_key("networkbasetypes.pb.h"));
+    assert!(protobuf.contains_key("network_connection.pb.h"));
+    assert!(!protobuf.contains_key("cs/cs_usercmd.pb.h"));
+    let entries = coverage["declarations"].as_array().unwrap();
+    let restricted = |name: &str| {
+        let entry = entries
+            .iter()
+            .find(|e| e["declaration"].as_str().unwrap().starts_with(name))
+            .unwrap();
+        assert_eq!(entry["status"], "excluded");
+        assert!(!entry["reason"].as_str().unwrap().is_empty());
+        entry["declaration"].as_str().unwrap()
+    };
+    let callback = restricted("IResourceSystem::QueueFrameUpdateCallback ");
+    let destructor = restricted("IMemoryMappedFile::~IMemoryMappedFile ");
+    let operations = coverage["operation_contracts"].as_object().unwrap();
+    assert!(
+        !operations
+            .keys()
+            .any(|op| op.starts_with("IResourceSystem_QueueFrameUpdateCallback"))
+    );
+    assert!(!operations.contains_key("IMemoryMappedFile_destroy"));
+    assert!(operations.contains_key("IMemoryMappedFile_Release"));
+    config.as_object_mut().unwrap().remove("abi_revisions");
+    config["unsafe_allow"] = serde_json::json!(["IResourceSystem::QueueFrameUpdateCallback"]);
+    fs::write(&config_path, config.to_string()).unwrap();
+    let rejected = sdk().output().unwrap();
+    assert!(!rejected.status.success());
+    assert!(String::from_utf8_lossy(&rejected.stderr).contains("invalid unsafe_allow entry"));
+    assert_eq!(fs::read(&report).unwrap(), previous);
+
+    config["unsafe_allow"] = serde_json::json!([callback]);
+    fs::write(&config_path, config.to_string()).unwrap();
+    run(&mut sdk());
+    let updated: serde_json::Value = serde_json::from_slice(&fs::read(&report).unwrap()).unwrap();
+    let entries = updated["declarations"].as_array().unwrap();
+    assert!(entries.iter().any(|e| e["declaration"] == callback && e["status"] == "generated"));
+    assert!(entries.iter().any(|e| e["declaration"] == destructor && e["status"] == "excluded"));
+
+    config["exclude"] = serde_json::json!({"IResourceSystem::QueueFrameUpdateCallback": "Disabled for this provider."});
+    fs::write(&config_path, config.to_string()).unwrap();
+    let rejected = sdk().output().unwrap();
+    assert!(!rejected.status.success());
+    assert!(String::from_utf8_lossy(&rejected.stderr).contains("invalid unsafe_allow entry"));
 }

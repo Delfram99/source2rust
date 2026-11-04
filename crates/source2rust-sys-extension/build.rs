@@ -71,7 +71,14 @@ fn run() -> BuildResult<()> {
     if builtin_adapters {
         sources.push(sys.join("native/network_observer.cpp"));
     }
-    builder::run(Some(&sources))?;
+    let protobuf_inputs = report
+        .as_ref()
+        .map(|r| {
+            serde_json::from_value(r["protobuf_inputs"].clone())
+                .map_err(|_| "SDK bindings have no valid protobuf input hashes; regenerate bindings with cargo sdk")
+        })
+        .transpose()?;
+    builder::run(Some(&sources), protobuf_inputs.as_ref())?;
     if preparing {
         return Ok(());
     }
@@ -129,14 +136,14 @@ fn validate_sdk_bindings(root: &Path, project: &Path, directory: &Path, platform
     }
     let inputs = report["binding_inputs"]
         .as_object()
-        .filter(|inputs| !inputs.is_empty())
-        .ok_or("SDK bindings have no adapter hashes; regenerate them with cargo sdk")?;
+        .filter(|inputs| inputs.contains_key("safety-exclusions.json"))
+        .ok_or("SDK bindings predate the shared safety exclusions; regenerate them with cargo sdk")?;
     for (relative, expected) in inputs {
         validate_relative(relative)?;
         let path = root.join("crates/source2rust-sys/native").join(relative);
         println!("cargo:rerun-if-changed={}", path.display());
         if expected.as_str() != Some(&hash(&path)?) {
-            return Err(format!("SDK adapter {relative} changed; regenerate {platform} bindings with cargo sdk").into());
+            return Err(format!("SDK binding input {relative} changed; regenerate {platform} bindings with cargo sdk").into());
         }
     }
     Ok(report)

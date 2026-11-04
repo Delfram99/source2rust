@@ -176,10 +176,6 @@
     "g_KV3Encoding_BinaryAuto",
     "g_KV3Format_Generic"
   ],
-  "exclude": {
-    "IResourceSystem::QueueFrameUpdateCallback": "The SDK provides no cancellation or drain operation; a callback in an unloadable plugin cannot be kept alive safely.",
-    "IMemoryMappedFile::~IMemoryMappedFile": "Engine-owned mappings must be released with Release, not destroyed in place."
-  },
   "linked": [
     "source2rust::sdk_adapters::NetworkObserver_Subscribe",
     "source2rust::sdk_adapters::NetworkObserver_Unsubscribe",
