@@ -143,6 +143,9 @@ pub fn generate(model: &Model, contracts: &BTreeMap<String, String>) -> Result<(
             let call = format!("{sdk}.raw().{}({})", function.name, arguments.join(", "));
             let body;
             if let Some(unsubscribe) = model.subscriptions.get(&function.name) {
+                if !method.receiver {
+                    parameters[0] = "sdk: &crate::Sdk".into();
+                }
                 let index = model
                     .functions
                     .iter()
@@ -153,7 +156,7 @@ pub fn generate(model: &Model, contracts: &BTreeMap<String, String>) -> Result<(
                     prelude,
                     "let cancel: unsafe extern \"C\" fn(u64, *mut bool) -> bool = unsafe {{ core::mem::transmute({sdk}.resolve({index}, &[{key}], {unsubscribe:?})?) }};"
                 )?;
-                result = format!("Option<crate::Subscription<{lifetime}>>");
+                result = "Option<crate::Subscription>".into();
                 body = format!("let token = unsafe {{ {call}? }};\nOk(crate::Subscription::new({sdk}, token, cancel))");
             } else if function.record_result {
                 let raw = function.result.as_ref().unwrap().rust.trim_start_matches("types::");

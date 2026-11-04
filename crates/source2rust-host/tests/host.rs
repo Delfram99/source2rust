@@ -603,6 +603,7 @@ fn game_extensions_are_optional_for_shared_plugins() {
 fn lifecycle_and_thread_binding() {
     let _host = HOST_TEST.lock().unwrap();
     clear_host();
+    let epoch = source2rust_host::host_epoch();
     assert_eq!(schema_get_int(0, "C", "f"), Err(ApiError::NotInitialized));
     for version in [-1, 0, API_VERSION as i32 + 1] {
         assert!(!unsafe { init_host(&S2RHostApi { version, ..host() }) });
@@ -642,9 +643,12 @@ fn lifecycle_and_thread_binding() {
     })
     .join()
     .unwrap();
+    assert_eq!(source2rust_host::host_epoch(), epoch);
     clear_host();
+    assert_ne!(source2rust_host::host_epoch(), epoch);
     assert_eq!(schema_get_bool(0, "C", "f"), Err(ApiError::NotInitialized));
     assert!(unsafe { init_host(&host()) });
+    assert_ne!(source2rust_host::host_epoch(), epoch);
     clear_host();
 }
 

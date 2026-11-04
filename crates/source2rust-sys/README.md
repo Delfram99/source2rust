@@ -112,10 +112,11 @@ may delete their object: do not use them to free values constructed in Rust stor
 
 Vector callbacks are synchronous and borrow their arguments for that call only.
 Generated `*_Subscribe` adapters implement native listener interfaces with Rust
-function pointers and userdata. The ergonomic functions return `Subscription`;
-`unsubscribe(&mut self)` reports cancellation errors and retains the token for retry
-on error. Drop attempts cancellation as a fallback; plugin unload removes forgotten
-subscriptions.
+function pointers and userdata. Store the returned `Subscription` in plugin state,
+alongside the `Sdk` or on its own. Drop attempts cancellation. Explicit
+`unsubscribe(&mut self)` retains the token on error and returns `Ok(false)` if already
+removed. The host clears remaining registrations before finalizing the plugin.
+After finalization, dropping the handle skips native cancellation.
 A successful registration transfers userdata to its release callback; failure leaves
 it with the caller. Release waits for active callbacks. Keep the native owner alive
 until removal, catch Rust panics inside FFI callbacks, and register and drop subscriptions

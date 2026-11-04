@@ -1,30 +1,43 @@
+use core::marker::PhantomData;
 use core::mem::MaybeUninit;
 use core::ops::Deref;
 use core::pin::Pin;
 use core::ptr::NonNull;
+use std::rc::Rc;
 
 use crate::{CallError, Sdk};
 
-/// A generated native listener registration. Dropping it unregisters the listener.
-/// Drop must run in the owning plugin's game-thread context. The native owner must
+/// An owned native registration. It can be stored alongside or independently of the SDK.
+/// Cancel live registrations in the owning plugin's game-thread context. The native owner must
 /// remain alive until removal, including across map changes. A forgotten registration
 /// is removed before its plugin unloads. Callbacks run on the game thread.
-pub struct Subscription<'sdk> {
-    _sdk: &'sdk Sdk,
+#[must_use = "keep the subscription alive to retain the registration"]
+pub struct Subscription {
+    epoch: u64,
     token: u64,
     cancel: unsafe extern "C" fn(u64, *mut bool) -> bool,
+    _thread: PhantomData<Rc<()>>,
 }
 
-impl<'sdk> Subscription<'sdk> {
-    pub(crate) fn new(sdk: &'sdk Sdk, token: u64, cancel: unsafe extern "C" fn(u64, *mut bool) -> bool) -> Option<Self> {
-        (token != 0).then_some(Self { _sdk: sdk, token, cancel })
+impl Subscription {
+    pub(crate) fn new(sdk: &Sdk, token: u64, cancel: unsafe extern "C" fn(u64, *mut bool) -> bool) -> Option<Self> {
+        if token == 0 {
+            return None;
+        }
+        Some(Self {
+            epoch: sdk.epoch,
+            token,
+            cancel,
+            _thread: PhantomData,
+        })
     }
 
     /// Cancels this registration in its owning plugin's game-thread context.
-    /// An exception leaves the token available for retry. `false` means that the
-    /// registration was already absent, for example after plugin cleanup.
+    /// An exception leaves the token available for retry. Returns `false` if the
+    /// registration was already absent or its host session has ended.
     pub fn unsubscribe(&mut self) -> Result<bool, CallError> {
-        if self.token == 0 {
+        if self.token == 0 || self.epoch != crate::host_epoch() {
+            self.token = 0;
             return Ok(false);
         }
         let mut removed = false;
@@ -41,7 +54,7 @@ impl<'sdk> Subscription<'sdk> {
     }
 }
 
-impl Drop for Subscription<'_> {
+impl Drop for Subscription {
     fn drop(&mut self) {
         let _ = self.unsubscribe();
     }

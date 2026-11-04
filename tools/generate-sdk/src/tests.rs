@@ -409,6 +409,7 @@ use std::mem::MaybeUninit;
 const DIAGNOSTICS_INTERFACE: &core::ffi::CStr = c"S2RSdkDiagnostics001";
 mod source2rust_host {
     pub type ApiError = std::io::Error;
+    pub fn host_epoch() -> u64 { 0 }
     pub fn query_host_interface(name: &core::ffi::CStr) -> Result<Option<core::ptr::NonNull<core::ffi::c_void>>, ()> {
         Ok(core::ptr::NonNull::new(unsafe { super::fixture_interface(name.as_ptr()) }))
     }
@@ -652,6 +653,16 @@ fn main() {
         (
             "thread",
             "fn invalid(object: Object<'static, types::demo_Object>) { std::thread::spawn(move || drop(object)); }",
+            "E0277",
+        ),
+        (
+            "subscription_send",
+            "fn invalid() { fn check<T: Send>() {} check::<Subscription>(); }",
+            "E0277",
+        ),
+        (
+            "subscription_sync",
+            "fn invalid() { fn check<T: Sync>() {} check::<Subscription>(); }",
             "E0277",
         ),
     ] {

@@ -160,6 +160,9 @@ Edit `crates/source2rust-sys/bindings.json`:
   in the subscription's ABI contract. Choose distinct methods that borrow the
   listener. Removal must succeed without throwing and finish any worker access to
   the listener before returning. Keep the native owner alive until removal.
+- `subscriptions`: pairs an existing native registration with its cancellation
+  operation. The native implementation must enforce plugin ownership, defer
+  userdata release during dispatch and clean up outstanding tokens on plugin unload.
 - `virtual_hooks`: emit compiler-derived virtual slots and typed `NativeFunction`
   builders for signatures supported by the host. It does not expand the host ABI.
 - `functions` and `globals`: qualified free functions (all overloads) and variables.
@@ -253,17 +256,6 @@ It also verifies destruction-trait changes, stable opaque-receiver contracts,
 formatting independence, missing-service diagnostics, lazy resolution caching and
 explicit cancellation retries. Run it on both platforms.
 Changes to the configured engine surface additionally need a real server smoke test.
-
-The built Windows extension also has a standalone loader regression:
-
-~~~text
-python tools/generate-sdk/tests/extension_lifecycle.py --game-bin "<CS2>/game/bin/win64"
-~~~
-
-Run after the release build. It uses a fake host to check optional services, native
-calls, generated listeners, wrong-owner rejection, self-cancellation and plugin cleanup,
-then verifies actual DLL unmapping and repeats at the same address when reused.
-No server plugin is installed. The report is saved under `target/`.
 
 ## Server lifecycle regression protocol
 

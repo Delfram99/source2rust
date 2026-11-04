@@ -1,5 +1,6 @@
 use core::fmt;
 use core::marker::PhantomData;
+use source2rust_host::host_epoch;
 use std::cell::{Cell, OnceCell};
 use std::rc::Rc;
 
@@ -135,6 +136,7 @@ impl std::error::Error for ConnectError {}
 /// objects alive, obey the C++ method's preconditions and clean up any native
 /// registrations before unloading. This handle does not keep the host loaded.
 pub struct Sdk {
+    epoch: u64,
     api: core::ptr::NonNull<Api>,
     diagnostics: core::ptr::NonNull<Diagnostics>,
     functions: OnceCell<Box<[OnceCell<Box<CachePage>>]>>,
@@ -161,6 +163,7 @@ impl Sdk {
             .map_err(|_| ConnectError::HostUnavailable)?
             .ok_or(ConnectError::IncompatibleBindings)?;
         Ok(Self {
+            epoch: host_epoch(),
             api: pointer.cast(),
             diagnostics: diagnostics.cast(),
             functions: OnceCell::new(),

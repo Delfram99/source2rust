@@ -6,7 +6,7 @@
     "safety-exclusions.json": "c977273fd9e5898bbee278222a01d462e1aca2b2032ad54d30d0cc64a74755a0"
   },
   "config_hash": "bb20809311c67dba96dde72bb87a894f433ce94b18b134a248c6cb6b8029af83",
-  "contract": "a565dc17333fac09e98936bf42c047dd47cacc914b929b6916fce8c7040ebc14",
+  "contract": "592036cade1e04e2a12fe1c2a76f46f9b7ec9fc1fd31d6d3a5da260f11881342",
   "declarations": [
     {
       "declaration": "CBufferString_Create CBufferString ()",
@@ -13362,7 +13362,7 @@
     "ConVarListener::on_con_var_created": "(&self, *mut types::ConVarRefAbstract) -> ()",
     "ConVarListener::on_con_var_created_function": "(VirtualScope) -> NativeFunction<(*mut types::IConVarListener, *mut types::ConVarRefAbstract,), ()>",
     "ConVarListener::on_con_var_created_virtual_index": "(&'sdk crate::Sdk) -> u32",
-    "ConVarListener::subscribe": "(&'sdk crate::Sdk, *mut types::ICvar, *mut core::ffi::c_void, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void, *mut types::ConCommand) -> ()>, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void, *mut types::ConVarRefAbstract) -> ()>, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void) -> ()>) -> Option<crate::Subscription<'sdk>>",
+    "ConVarListener::subscribe": "(&crate::Sdk, *mut types::ICvar, *mut core::ffi::c_void, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void, *mut types::ConCommand) -> ()>, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void, *mut types::ConVarRefAbstract) -> ()>, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void) -> ()>) -> Option<crate::Subscription>",
     "ConVarListener::unsubscribe": "(&'sdk crate::Sdk, core::ffi::c_ulong) -> bool",
     "ConVarRef (const)::access_index": "(&self) -> u16",
     "ConVarRef (const)::is_valid_ref": "(&self) -> bool",
@@ -16239,7 +16239,7 @@
     "NetworkMessageProcessingPreFilter::filter_message": "(&self, *const types::CNetMessage, *mut types::INetChannel) -> bool",
     "NetworkMessageProcessingPreFilter::filter_message_function": "(VirtualScope) -> NativeFunction<(*mut types::INetworkMessageProcessingPreFilter, *const types::CNetMessage, *mut types::INetChannel,), bool>",
     "NetworkMessageProcessingPreFilter::filter_message_virtual_index": "(&'sdk crate::Sdk) -> u32",
-    "NetworkMessageProcessingPreFilter::subscribe": "(&'sdk crate::Sdk, *mut types::INetChannel, *mut core::ffi::c_void, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void, *const types::CNetMessage, *mut types::INetChannel) -> bool>, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void) -> ()>) -> Option<crate::Subscription<'sdk>>",
+    "NetworkMessageProcessingPreFilter::subscribe": "(&crate::Sdk, *mut types::INetChannel, *mut core::ffi::c_void, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void, *const types::CNetMessage, *mut types::INetChannel) -> bool>, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void) -> ()>) -> Option<crate::Subscription>",
     "NetworkMessageProcessingPreFilter::unsubscribe": "(&'sdk crate::Sdk, core::ffi::c_ulong) -> bool",
     "NetworkMessages::allocate_and_copy_construct_net_message_abstract": "(&self, *mut types::INetworkMessageInternal, *const types::CNetMessage) -> Option<NetMessage<'_>>",
     "NetworkMessages::allocate_and_copy_construct_net_message_abstract_function": "(VirtualScope) -> NativeFunction<(*mut types::INetworkMessages, *mut types::INetworkMessageInternal, *const types::CNetMessage,), *mut types::CNetMessage>",
@@ -18773,7 +18773,7 @@
     "Vector::zero": "(&self) -> ()",
     "functions::file_find_handle_create": "(&crate::Sdk) -> crate::Owned<'_, types::FileFindHandle_t>",
     "functions::network_observer_dropped": "(&crate::Sdk, core::ffi::c_ulong) -> core::ffi::c_ulong",
-    "functions::network_observer_subscribe": "(&crate::Sdk, *mut types::CServerSideClientBase, bool, bool, bool, i32, u32, u32, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void, i32, i32, core::ffi::c_ulong, i32, bool, i32, core::ffi::c_ulong, bool, *const core::ffi::c_char, *const u8, core::ffi::c_ulong, core::ffi::c_ulong) -> ()>, *mut core::ffi::c_void, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void) -> ()>) -> Option<crate::Subscription<'_>>",
+    "functions::network_observer_subscribe": "(&crate::Sdk, *mut types::CServerSideClientBase, bool, bool, bool, i32, u32, u32, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void, i32, i32, core::ffi::c_ulong, i32, bool, i32, core::ffi::c_ulong, bool, *const core::ffi::c_char, *const u8, core::ffi::c_ulong, core::ffi::c_ulong) -> ()>, *mut core::ffi::c_void, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void) -> ()>) -> Option<crate::Subscription>",
     "functions::network_observer_unsubscribe": "(&crate::Sdk, core::ffi::c_ulong) -> bool",
     "functions::set_g_p_c_var": "(&crate::Sdk, *mut types::ICvar) -> ()",
     "functions::set_g_p_engine_server": "(&crate::Sdk, *mut types::IVEngineServer2) -> ()",

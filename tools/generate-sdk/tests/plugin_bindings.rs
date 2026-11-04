@@ -21,8 +21,9 @@ fn package_external_bindings() {
     )).unwrap();
     let mut config = serde_json::json!({
         "extension": "test-server-config",
-        "headers": ["engine2/isource2serverconfig.h", "resourcesystem/iresourcesystem.h", "filesystem/ifilesystem.h", "networkbasetypes.pb.h"],
+        "headers": ["engine2/isource2serverconfig.h", "resourcesystem/iresourcesystem.h", "filesystem/ifilesystem.h", "networkbasetypes.pb.h", "tier0/icvar.h"],
         "types": ["ISource2ServerConfig", "IResourceSystem", "IMemoryMappedFile"],
+        "callbacks": {"IConVarListener": {"owner": "ICvar", "register": "RegisterCreationListeners", "unregister": "RemoveCreationListeners"}},
         "virtual_hooks": true
     });
     let config_path = project.join("bindings.json");
@@ -49,7 +50,24 @@ fn package_external_bindings() {
             "S2R.Bindings.test-server-config.Diagnostics001"
         ])
     );
-    run(Command::new(env!("CARGO")).current_dir(&project).arg("check"));
+    fs::create_dir(project.join("tests")).unwrap();
+    fs::write(
+        project.join("tests/state.rs"),
+        r#"
+use test_bindings::{Sdk, Subscription, api, types};
+
+pub struct State { pub sdk: Sdk, pub listener: Subscription }
+
+unsafe extern "C" fn release(_: *mut core::ffi::c_void) {}
+
+pub unsafe fn load(sdk: Sdk, owner: *mut types::ICvar) -> Result<Option<State>, test_bindings::CallError> {
+    let listener = unsafe { api::i_con_var_listener_subscribe(&sdk, owner, core::ptr::null_mut(), None, None, Some(release))? };
+    Ok(listener.map(|listener| State { sdk, listener }))
+}
+"#,
+    )
+    .unwrap();
+    run(Command::new(env!("CARGO")).current_dir(&project).args(["check", "--tests"]));
     run(sdk().arg("--check"));
 
     let report = project.join(format!("generated/coverage/{}.json", std::env::consts::OS));

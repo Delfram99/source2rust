@@ -36,6 +36,7 @@ mod tests {
         static API: Api = Api { resolve };
         static DIAGNOSTICS: Diagnostics = Diagnostics { status };
         Sdk {
+            epoch: host_epoch(),
             api: NonNull::from(&API),
             diagnostics: NonNull::from(&DIAGNOSTICS),
             functions: OnceCell::new(),
@@ -86,8 +87,8 @@ mod tests {
     fn explicit_cancellation_retries_and_drop_is_idempotent() {
         CANCEL_CALLS.set(0);
         CANCEL_FAILS.set(true);
-        let sdk = sdk();
-        let mut subscription = Subscription::new(&sdk, 42, cancel).unwrap();
+        assert!(Subscription::new(&sdk(), 0, cancel).is_none());
+        let mut subscription = Subscription::new(&sdk(), 42, cancel).unwrap();
         assert_eq!(subscription.unsubscribe(), Err(CallError::NativeException));
         assert_eq!(subscription.token(), 42);
         CANCEL_FAILS.set(false);
@@ -96,8 +97,20 @@ mod tests {
         assert_eq!(subscription.unsubscribe(), Ok(false));
         drop(subscription);
         assert_eq!(CANCEL_CALLS.get(), 2);
-        drop(Subscription::new(&sdk, 43, cancel).unwrap());
+        drop(Subscription::new(&sdk(), 43, cancel).unwrap());
         assert_eq!(CANCEL_CALLS.get(), 3);
+    }
+
+    #[test]
+    fn expired_registration_never_calls_its_provider() {
+        CANCEL_CALLS.set(0);
+        let mut old = sdk();
+        old.epoch = host_epoch().wrapping_sub(1);
+        let mut handle = Subscription::new(&old, 42, cancel).unwrap();
+        assert_eq!(handle.unsubscribe(), Ok(false));
+        assert_eq!(handle.token(), 0);
+        drop(Subscription::new(&old, 43, cancel));
+        assert_eq!(CANCEL_CALLS.get(), 0);
     }
     #[test]
     fn connection_requires_initialized_host() {
