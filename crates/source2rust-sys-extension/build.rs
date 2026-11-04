@@ -27,9 +27,36 @@ fn run() -> BuildResult<()> {
     };
     println!("cargo::rerun-if-changed={}", root.join("crates/source2rust-sys/native").display());
     let preparing = env::var_os("SOURCE2RUST_PREPARE_SDK").as_deref() == Some(std::ffi::OsStr::new("1"));
-    if !preparing {
-        validate_sdk_bindings(root, platform)?;
-    }
+    println!("cargo::rerun-if-env-changed=SOURCE2RUST_PLUGIN_BINDINGS");
+    let plugin = env::var_os("SOURCE2RUST_PLUGIN_BINDINGS").map(PathBuf::from);
+    let sys = root.join("crates/source2rust-sys");
+    let project = plugin.as_deref().unwrap_or(&sys);
+    let directory = if plugin.is_some() { project.join("generated") } else { sys.clone() };
+    let out = PathBuf::from(env::var_os("OUT_DIR").ok_or("OUT_DIR is not set")?);
+    let report = if preparing {
+        None
+    } else {
+        Some(validate_sdk_bindings(root, project, &directory, platform)?)
+    };
+    let uses_header = |name: &str| report.as_ref().is_none_or(|r| r["binding_inputs"].get(name).is_some());
+    let builtin_adapters = uses_header("adapters.hpp");
+    let generated = out.join("generated");
+    fs::create_dir_all(&generated)?;
+    let include = if plugin.is_some() {
+        let bindings = directory.join(format!("native/generated/{platform}.inc"));
+        println!("cargo::rerun-if-changed={}", bindings.display());
+        fs::copy(bindings, generated.join("plugin-bindings.inc"))?;
+        "plugin-bindings.inc".to_owned()
+    } else {
+        format!("generated/{platform}.inc")
+    };
+    fs::write(
+        generated.join("sdk_bindings.hpp"),
+        format!(
+            "#pragma once\n#define S2R_BINDINGS_INCLUDE {include:?}\nconstexpr bool kBuiltinAdapters = {builtin_adapters};\nconstexpr bool kGeneratedListeners = {};\n",
+            uses_header("callbacks.hpp")
+        ),
+    )?;
     if platform == "windows" {
         let key = "CXXFLAGS_x86_64-pc-windows-msvc";
         let mut flags = env::var_os(key).unwrap_or_default();
@@ -37,30 +64,27 @@ fn run() -> BuildResult<()> {
         // The build script is still single-threaded; cc has not started its workers.
         unsafe { env::set_var(key, flags) };
     }
-    builder::run(Some(&[
-        root.join("crates/source2rust-sys/native/bridge.cpp"),
-        root.join("crates/source2rust-sys/native/network_observer.cpp"),
+    let mut sources = vec![
+        sys.join("native/bridge.cpp"),
         root.join("external/s2sdk/tier0_perproject/bitbuf.cpp"),
-    ]))?;
+    ];
+    if builtin_adapters {
+        sources.push(sys.join("native/network_observer.cpp"));
+    }
+    builder::run(Some(&sources))?;
     if preparing {
         return Ok(());
     }
-    let coverage = root.join(format!("crates/source2rust-sys/coverage/{platform}.json"));
-    println!("cargo::rerun-if-changed={}", coverage.display());
-    let report: serde_json::Value = serde_json::from_slice(&fs::read(coverage)?)?;
-    if report["operation_contracts"]
-        .as_object()
-        .is_none_or(|operations| operations.is_empty())
-    {
-        return Err("SDK coverage has no operation contracts; regenerate bindings".into());
+    if plugin.is_some() {
+        let manifest = directory.join("extension.json");
+        println!("cargo::rerun-if-changed={}", manifest.display());
+        fs::copy(manifest, out.join("extension.json"))?;
+    } else {
+        let manifest = serde_json::json!({
+            "name": "sdk", "interfaces": ["S2RSdkApi001", "S2RSdkDiagnostics001"], "dependencies": [],
+        });
+        fs::write(out.join("extension.json"), serde_json::to_vec_pretty(&manifest)?)?;
     }
-    let manifest = serde_json::json!({
-        "name": "sdk", "interfaces": ["S2RSdkApi001", "S2RSdkDiagnostics001"], "dependencies": [],
-    });
-    fs::write(
-        PathBuf::from(env::var_os("OUT_DIR").ok_or("OUT_DIR is not set")?).join("extension.json"),
-        serde_json::to_vec_pretty(&manifest)?,
-    )?;
     Ok(())
 }
 
@@ -72,13 +96,18 @@ fn validate_relative(value: &str) -> BuildResult<()> {
     Ok(())
 }
 
-fn validate_sdk_bindings(root: &Path, platform: &str) -> BuildResult<()> {
-    let directory = root.join("crates/source2rust-sys");
+fn validate_sdk_bindings(root: &Path, project: &Path, directory: &Path, platform: &str) -> BuildResult<serde_json::Value> {
     let report_path = directory.join(format!("coverage/{platform}.json"));
-    let config_path = directory.join("bindings.json");
+    let config_path = project.join("bindings.json");
     println!("cargo:rerun-if-changed={}", report_path.display());
     println!("cargo:rerun-if-changed={}", config_path.display());
     let report: serde_json::Value = serde_json::from_slice(&fs::read(report_path)?)?;
+    if report["operation_contracts"]
+        .as_object()
+        .is_none_or(|operations| operations.is_empty())
+    {
+        return Err("SDK coverage has no operation contracts; regenerate bindings".into());
+    }
     let hash = |path: &Path| -> BuildResult<String> {
         Ok(format!(
             "{:x}",
@@ -104,11 +133,11 @@ fn validate_sdk_bindings(root: &Path, platform: &str) -> BuildResult<()> {
         .ok_or("SDK bindings have no adapter hashes; regenerate them with cargo sdk")?;
     for (relative, expected) in inputs {
         validate_relative(relative)?;
-        let path = directory.join("native").join(relative);
+        let path = root.join("crates/source2rust-sys/native").join(relative);
         println!("cargo:rerun-if-changed={}", path.display());
         if expected.as_str() != Some(&hash(&path)?) {
             return Err(format!("SDK adapter {relative} changed; regenerate {platform} bindings with cargo sdk").into());
         }
     }
-    Ok(())
+    Ok(report)
 }

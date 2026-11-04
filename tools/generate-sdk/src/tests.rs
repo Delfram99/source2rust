@@ -406,6 +406,7 @@ fn generated_bridge_round_trip() -> Result<()> {
     };
     let harness = r#"
 use std::mem::MaybeUninit;
+const DIAGNOSTICS_INTERFACE: &core::ffi::CStr = c"S2RSdkDiagnostics001";
 mod source2rust_host {
     pub type ApiError = std::io::Error;
     pub fn query_host_interface(name: &core::ffi::CStr) -> Result<Option<core::ptr::NonNull<core::ffi::c_void>>, ()> {
@@ -582,8 +583,7 @@ fn check_sdk(updated: bool, missing_destructor: bool) { unsafe {
         ("IMPLICIT_CONSTRUCT", name("demo_Implicit_construct_", None)),
         ("OWNED_BOX_CONSTRUCT", name("OwnedIntBox_construct_", None)),
     ];
-    let runtime = fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../crates/source2rust-sys/src/lib.rs"))?
-        .replace("#![doc = include_str!(\"../README.md\")]", "")
+    let runtime = fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../crates/source2rust-sys/src/client.rs"))?
         .replace("generated/windows.rs", "generated.rs")
         .replace("generated/linux.rs", "generated.rs");
     fs::copy(
@@ -940,6 +940,16 @@ inline bool Unsubscribe(uint64_t) { auto value = std::move(registration); value-
             .unwrap_err()
             .to_string()
             .contains("registration method")
+    );
+    bad.callbacks.insert(
+        "Listener".into(),
+        serde_json::from_value(serde_json::json!({"owner": "Owner", "register": "Add", "unregister": "Add"}))?,
+    );
+    assert!(
+        adapters::callbacks(unit.get_entity(), &mut bad)
+            .unwrap_err()
+            .to_string()
+            .contains("register and unregister must be distinct")
     );
 
     let cpp = directory.join("adapters.cpp");

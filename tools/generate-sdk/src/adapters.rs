@@ -199,6 +199,13 @@ pub fn callbacks(root: Entity<'_>, config: &mut Config) -> Result<String> {
         source.push_str("#include \"callbacks.hpp\"\n");
     }
     for (interface, callback) in &config.callbacks {
+        if callback.register == callback.unregister {
+            return Err(format!(
+                "{interface}: register and unregister must be distinct methods on {}",
+                callback.owner
+            )
+            .into());
+        }
         let entity = *declarations
             .get(interface)
             .ok_or_else(|| format!("callback interface {interface} not found"))?;
@@ -336,7 +343,12 @@ inline bool {id}_Unsubscribe(uint64_t token) {{ return source2rust::raw_sdk::Uns
             parameters.join(", ")
         )?;
         for suffix in ["Subscribe", "Unsubscribe"] {
-            config.functions.push(format!("source2rust::sdk_adapters::{id}_{suffix}"));
+            let operation = format!("source2rust::sdk_adapters::{id}_{suffix}");
+            let required = config.requirements.entry(operation.clone()).or_default();
+            if !required.iter().any(|service| service == "callbacks") {
+                required.push("callbacks".into());
+            }
+            config.functions.push(operation);
         }
         config.generated_adapters.insert(
             format!("source2rust::sdk_adapters::{id}_Subscribe"),

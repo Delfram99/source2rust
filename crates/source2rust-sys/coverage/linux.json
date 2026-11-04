@@ -4,7 +4,7 @@
     "bridge.hpp": "d366cf5ecc8b0b94d900cef5792fb850055503da7189d3402306a076f62727c4",
     "callbacks.hpp": "a92d148e35ddf40bcc0604f7abab09a4deee5a2a22a3c1ebb401b70944785171"
   },
-  "config_hash": "fcce1877235446c5a471eb0fd13e2ebf003c81c73b59ec46721be3117847191b",
+  "config_hash": "021cd15f7546b523a572f04d392ca66ba99543f065e04b771774d1ba8bfcc592",
   "contract": "8d3c3adf4e86281220a7675d9a27178ff9b43a550d72592e16fa2a300173b7d1",
   "declarations": [
     {

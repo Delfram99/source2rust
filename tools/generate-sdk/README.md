@@ -49,6 +49,82 @@ Only consumers of removed or incompatible operations need rebuilding.
 
 ## Extend
 
+### Bindings owned by a plugin
+
+Create a bindings crate alongside the plugin. Give it a unique extension ID and
+select declarations from the pinned S2SDK. For example, `bindings/bindings.json`:
+
+```json
+{
+  "extension": "acme-server-config",
+  "headers": ["engine2/isource2serverconfig.h"],
+  "types": ["ISource2ServerConfig"],
+  "constants": ["INTERFACEVERSION_SERVERCONFIG"]
+}
+```
+
+In `bindings/Cargo.toml`, point the library at the generated source:
+
+```toml
+[package]
+name = "acme-bindings"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+path = "generated/src/lib.rs"
+
+[dependencies]
+source2rust-host.workspace = true
+```
+
+Use the same `source2rust-host` dependency as the plugin, including its source
+and revision. The example inherits it from the plugin workspace. Add
+`acme-bindings = { path = "bindings" }` to the plugin's dependencies.
+
+From a Source2Rust checkout with its submodules, run this on each target platform:
+
+```text
+cargo sdk --plugin /path/to/my-plugin/bindings --build
+cargo sdk --plugin /path/to/my-plugin/bindings --check
+```
+
+Commit `bindings/generated/` with the bindings crate. Its coverage reports form
+the baseline for future ABI checks. Plugin builds use the generated Rust sources
+through ordinary Cargo. Copy the **contents** of
+`bindings/target/package/<platform>/extensions/` into the server's
+`addons/source2rust/extensions/`, preserving the platform subdirectory. Restart
+Source2Rust to discover the manifest. The first `acme_bindings::Sdk::connect()`
+loads the named provider. Other plugins can use the same bindings crate and provider.
+
+```rust
+use acme_bindings::{Sdk, api::Source2ServerConfig, types::INTERFACEVERSION_SERVERCONFIG};
+use source2rust_cs2::engine::{Factory, InterfaceMatch};
+
+// Called on the plugin's game thread while the server interface is live.
+fn network_version() -> Result<i32, Box<dyn std::error::Error>> {
+    let sdk = Sdk::connect()?;
+    let factory = Factory::server()?;
+    unsafe {
+        let pointer = factory.query(INTERFACEVERSION_SERVERCONFIG, InterfaceMatch::Exact)?
+            .ok_or("server config interface unavailable")?;
+        let config = Source2ServerConfig::from_raw(&sdk, pointer.cast().as_ptr())
+            .ok_or("null server config")?;
+        Ok(config.network_version()?)
+    }
+}
+```
+
+Use a stable extension ID across releases. Rebuild the native provider against the
+server's Source2Rust/S2SDK checkout when SDK headers change. `coverage/<target>.json`
+inside `generated/` lists the supported operations and reasons for omissions.
+Plugin bindings use the same operation IDs, compatibility review, unsafe calls,
+and listener cleanup as the bundled SDK. Engine-owned objects must outlive use.
+Run `cargo test -p generate-sdk --test plugin_bindings -- --ignored` to exercise
+generation, native packaging, the downstream Cargo build and the ABI review gate.
+
+### Configure the generated surface
+
 The generator emits two Rust surfaces over the same operation contracts: `sdk.raw()`
 retains native pointers and ABI names, while `api` provides typed views, snake_case
 methods and named overloads. Native methods remain unsafe. `ergonomic_api` in each
@@ -79,7 +155,9 @@ Edit `crates/source2rust-sys/bindings.json`:
   methods. Generate the C++ implementation and Rust subscriptions without handwritten
   C++. Record/reference arguments cross as borrowed pointers; unsupported consuming
   parameters and record/reference results are rejected. Callback mappings participate
-  in the subscription's ABI contract.
+  in the subscription's ABI contract. Choose distinct methods that borrow the
+  listener. Removal must succeed without throwing and finish any worker access to
+  the listener before returning. Keep the native owner alive until removal.
 - `virtual_hooks`: emit compiler-derived virtual slots and typed `NativeFunction`
   builders for signatures supported by the host. It does not expand the host ABI.
 - `functions` and `globals`: qualified free functions (all overloads) and variables.

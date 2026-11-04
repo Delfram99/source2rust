@@ -2,6 +2,7 @@ mod adapters;
 mod emit;
 mod ergonomic;
 mod model;
+mod provider;
 #[cfg(test)]
 mod tests;
 
@@ -18,6 +19,8 @@ type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 
 #[derive(Deserialize)]
 struct Config {
+    #[serde(default)]
+    extension: Option<String>,
     #[serde(default)]
     requirements: BTreeMap<String, Vec<String>>,
     #[serde(skip)]
@@ -83,11 +86,19 @@ fn run() -> Result<()> {
     let mut target = None;
     let mut check = false;
     let mut accept_breaking = false;
+    let mut plugin = None;
+    let mut build = false;
     let mut extra = Vec::new();
     let mut args = std::env::args().skip(1);
     while let Some(arg) = args.next() {
         match arg.as_str() {
             "--root" => root = args.next().ok_or("--root requires a path")?.into(),
+            "--plugin" => {
+                plugin = Some(std::path::absolute(
+                    args.next().ok_or("--plugin requires a bindings crate directory")?,
+                )?)
+            }
+            "--build" => build = true,
             "--compile-commands" => database = Some(PathBuf::from(args.next().ok_or("--compile-commands requires a path")?)),
             "--target" => target = Some(args.next().ok_or("--target requires linux or windows")?),
             "--clang-arg" => extra.push(args.next().ok_or("--clang-arg requires a value")?),
@@ -95,7 +106,7 @@ fn run() -> Result<()> {
             "--accept-breaking" => accept_breaking = true,
             "--help" | "-h" => {
                 println!(
-                    "cargo sdk [--target <linux|windows>] [--compile-commands <path>] [--clang-arg <arg>] [--check] [--accept-breaking]"
+                    "cargo sdk [--plugin <bindings-crate> [--build]] [--target <linux|windows>] [--compile-commands <path>] [--clang-arg <arg>] [--check] [--accept-breaking]"
                 );
                 return Ok(());
             }
@@ -105,6 +116,23 @@ fn run() -> Result<()> {
     if check && accept_breaking {
         return Err("--check cannot be combined with --accept-breaking".into());
     }
+    if build && (plugin.is_none() || check) {
+        return Err("--build requires --plugin and cannot be combined with --check".into());
+    }
+    if plugin.is_some() && (database.is_some() || !extra.is_empty()) {
+        return Err("plugin bindings use the native extension compiler settings".into());
+    }
+    let root = std::path::absolute(root)?;
+    let sys = root.join("crates/source2rust-sys");
+    let project = plugin.as_deref().unwrap_or(&sys);
+    let config_bytes = fs::read(project.join("bindings.json"))?;
+    let mut config: Config = serde_json::from_slice(&config_bytes)?;
+    let provider = match (plugin.as_ref(), config.extension.as_deref()) {
+        (Some(_), Some(name)) => Some(provider::Provider::new(name)?),
+        (Some(_), None) => return Err("plugin bindings.json must specify a unique extension name".into()),
+        (None, Some(_)) => return Err("use --plugin for a named extension".into()),
+        (None, None) => None,
+    };
     let target = target.unwrap_or_else(|| std::env::consts::OS.to_owned());
     let triple = match target.as_str() {
         "linux" => "x86_64-unknown-linux-gnu",
@@ -128,15 +156,23 @@ fn run() -> Result<()> {
     if target == "windows" {
         clang_args.extend(["-fms-extensions".into(), "-fms-compatibility".into()]);
     }
-    let directory = root.join("crates/source2rust-sys");
-    clang_args.insert(0, format!("-I{}", directory.join("native").display()));
-    let config_bytes = fs::read(directory.join("bindings.json"))?;
-    let mut config: Config = serde_json::from_slice(&config_bytes)?;
+    let directory = if provider.is_some() {
+        project.join("generated")
+    } else {
+        sys.clone()
+    };
+    if let Some(provider) = &provider {
+        provider.check_identity(&directory)?;
+    }
+    clang_args.insert(0, format!("-I{}", sys.join("native").display()));
     let mut source = config
         .headers
         .iter()
         .map(|header| format!("#include <{header}>\n"))
         .collect::<String>();
+    if provider.is_some() {
+        source.insert_str(0, "#include \"bridge.hpp\"\n");
+    }
     for (name, cpp) in &config.aliases {
         source.push_str(&format!("using {name} = {cpp};\nstatic_assert(sizeof({name}) > 0);\n"));
     }
@@ -152,7 +188,7 @@ fn run() -> Result<()> {
     #[cfg(windows)]
     std::mem::forget(clang_sys::get_library());
     let index = Index::new(&clang, false, false);
-    let input = directory.join("bindings-input.cpp");
+    let input = project.join("bindings-input.cpp");
     let mut unit = index
         .parser(&input)
         .arguments(&clang_args)
@@ -173,7 +209,7 @@ fn run() -> Result<()> {
         check_diagnostics(&unit)?;
     }
     let sdk_inputs = input_hashes(&unit, &root.join("external/s2sdk"), "/external/s2sdk/")?;
-    let binding_inputs = input_hashes(&unit, &directory.join("native"), "/crates/source2rust-sys/native/")?;
+    let binding_inputs = input_hashes(&unit, &sys.join("native"), "/crates/source2rust-sys/native/")?;
     source.push_str(&model::constant_probes(unit.get_entity(), &mut config)?);
     let mut complete = false;
     for _ in 0..16 {
@@ -226,10 +262,18 @@ fn run() -> Result<()> {
         .parse()?;
     check_diagnostics(&ownership)?;
     ergonomic::read_ownership(&mut model, ownership.get_entity())?;
-    let (rust, cpp) = emit::generate(&model, &source, triple)?;
+    let (rust, cpp) = match &provider {
+        Some(provider) => {
+            if model.functions.is_empty() {
+                return Err("the selected headers and declarations produced no SDK operations".into());
+            }
+            emit::generate_named(&model, &source, triple, &provider.interface, &provider.diagnostics)?
+        }
+        None => emit::generate(&model, &source, triple)?,
+    };
     let validation_source = format!(
         "#include \"{}\"\n{cpp}",
-        directory.join("native/bridge.hpp").display().to_string().replace('\\', "/")
+        sys.join("native/bridge.hpp").display().to_string().replace('\\', "/")
     );
     let validation = index
         .parser(&input)
@@ -285,11 +329,15 @@ fn run() -> Result<()> {
             return Err("binding compatibility requires review; check the reported changes and rerun with --accept-breaking".into());
         }
     }
-    for (path, contents) in [
+    let mut files = vec![
         (directory.join(format!("src/generated/{target}.rs")), rust),
         (directory.join(format!("native/generated/{target}.inc")), cpp),
         (report_path, report),
-    ] {
+    ];
+    if let Some(provider) = &provider {
+        files.extend(provider.files(&directory));
+    }
+    for (path, contents) in files {
         let existing = match fs::read_to_string(&path) {
             Ok(contents) => Some(contents.replace("\r\n", "\n")),
             Err(error) if error.kind() == std::io::ErrorKind::NotFound => None,
@@ -310,6 +358,9 @@ fn run() -> Result<()> {
         model.functions.len(),
         model.types.len()
     );
+    if build {
+        provider.unwrap().package(&root, project, triple)?;
+    }
     Ok(())
 }
 
@@ -324,21 +375,28 @@ fn prepare_database(root: &Path, triple: &str) -> Result<PathBuf> {
     if triple != native {
         return Err("automatic preparation requires the native target; provide --compile-commands for cross generation".into());
     }
-    let mut child = Command::new(std::env::var_os("CARGO").unwrap_or_else(|| "cargo".into()))
-        .current_dir(root)
-        .env("SOURCE2RUST_PREPARE_SDK", "1")
-        .args([
-            "check",
-            "-p",
-            "source2rust-sys-extension",
-            "--target",
-            triple,
-            "--message-format=json-render-diagnostics",
-        ])
+    let (out, _) = run_extension_cargo(
+        Command::new(std::env::var_os("CARGO").unwrap_or_else(|| "cargo".into()))
+            .current_dir(root)
+            .env_remove("SOURCE2RUST_PLUGIN_BINDINGS")
+            .env("SOURCE2RUST_PREPARE_SDK", "1")
+            .args(["check", "-p", "source2rust-sys-extension", "--target", triple]),
+    )?;
+    let database = out.join("compile_commands.json");
+    if !database.is_file() {
+        return Err("native build did not provide compile_commands.json".into());
+    }
+    Ok(database)
+}
+
+fn run_extension_cargo(command: &mut Command) -> Result<(PathBuf, Option<PathBuf>)> {
+    let mut child = command
+        .arg("--message-format=json-render-diagnostics")
         .stdout(Stdio::piped())
         .spawn()?;
     let stdout = child.stdout.take().ok_or("failed to capture Cargo output")?;
-    let mut database = None;
+    let mut build_output = None;
+    let mut library = None;
     for line in BufReader::new(stdout).lines() {
         let line = line?;
         let Ok(message) = serde_json::from_str::<serde_json::Value>(&line) else {
@@ -361,16 +419,23 @@ fn prepare_database(root: &Path, triple: &str) -> Result<PathBuf> {
                         .is_some_and(|hash| !hash.is_empty() && hash.bytes().all(|byte| byte.is_ascii_hexdigit()))
                 })
         {
-            let path = Path::new(out).join("compile_commands.json");
-            if path.is_file() {
-                database = Some(path);
-            }
+            build_output = Some(PathBuf::from(out));
+        }
+        if message["reason"] == "compiler-artifact"
+            && message["target"]["name"] == "source2rust_sys_extension"
+            && let Some(files) = message["filenames"].as_array()
+        {
+            library = files
+                .iter()
+                .filter_map(|file| file.as_str())
+                .map(PathBuf::from)
+                .find(|file| matches!(file.extension().and_then(|suffix| suffix.to_str()), Some("dll" | "so")));
         }
     }
     if !child.wait()?.success() {
-        return Err("could not prepare native compilation database".into());
+        return Err("Cargo could not build the native SDK extension".into());
     }
-    database.ok_or_else(|| "native build did not provide compile_commands.json".into())
+    Ok((build_output.ok_or("missing SDK extension build output")?, library))
 }
 
 fn clang_resource_directory() -> Option<PathBuf> {

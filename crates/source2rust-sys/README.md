@@ -215,4 +215,5 @@ for example `types::FCVAR_CHEAT`, `types::KV3_INVALID_MEMBER` and
 widths come from Clang. Native record constants such as `vec4_origin` and
 `g_KV3Encoding_Text` use borrowed const getters on `Sdk`.
 
-See the repository's `tools/generate-sdk/README.md` to extend or regenerate bindings.
+See the [plugin bindings guide](../../tools/generate-sdk/README.md#bindings-owned-by-a-plugin)
+to generate a Rust crate and a native provider for additional S2SDK interfaces.

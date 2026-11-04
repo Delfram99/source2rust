@@ -3,6 +3,7 @@
 #include "rust_abi.hpp"
 #include "rust_abi_layout.inl"
 #include "sdk_abi.hpp"
+#include "sdk_bindings.hpp"
 #include "callbacks.hpp"
 #include "network_observer.hpp"
 #include <interfaces/interfaces.h>
@@ -69,20 +70,24 @@ bool Load(const S2RHostApi* host)
     S2R_GLOBAL(g_pResourceSystem);
     S2R_GLOBAL(g_pGameResourceServiceServer);
 #undef S2R_GLOBAL
-    native_convars = static_cast<const S2RNativeConVarApi*>(host->get_interface("S2RNativeConVarApi001", API_VERSION));
     plugin_context = static_cast<const S2RNativePluginContextApi*>(api->get_global("S2RNativePluginContextApi"));
-    if (!source2rust::raw_sdk::InitializeNetworkObservers(host, api))
-        host->log(LOG_WARN, "SDK extension: network observers unavailable (KHook or timers missing)");
-    if (!source2rust::raw_sdk::Available("callbacks"))
+    if constexpr (kBuiltinAdapters)
+    {
+        native_convars = static_cast<const S2RNativeConVarApi*>(host->get_interface("S2RNativeConVarApi001", API_VERSION));
+        if (!source2rust::raw_sdk::InitializeNetworkObservers(host, api))
+            host->log(LOG_WARN, "SDK extension: network observers unavailable (KHook or timers missing)");
+        if (!source2rust::raw_sdk::Available("convar_callbacks"))
+            host->log(LOG_WARN, "SDK extension: global ConVar callbacks unavailable (native ConVar service missing)");
+    }
+    if (kGeneratedListeners && !source2rust::raw_sdk::Available("callbacks"))
         host->log(LOG_WARN, "SDK extension: generated listeners unavailable (plugin context missing)");
-    if (!source2rust::raw_sdk::Available("convar_callbacks"))
-        host->log(LOG_WARN, "SDK extension: global ConVar callbacks unavailable (native ConVar service missing)");
     return true;
 }
 
 void Unload()
 {
-    source2rust::raw_sdk::ShutdownNetworkObservers();
+    if constexpr (kBuiltinAdapters)
+        source2rust::raw_sdk::ShutdownNetworkObservers();
     callbacks.clear();
     plugin_context = nullptr;
     native_convars = nullptr;
@@ -91,7 +96,8 @@ void Unload()
 void ClearPlugin(uintptr_t owner)
 {
     source2rust::raw_sdk::ClearCallbacks(owner);
-    source2rust::raw_sdk::CollectNetworkObservers();
+    if constexpr (kBuiltinAdapters)
+        source2rust::raw_sdk::CollectNetworkObservers();
 }
 
 bool Busy()
@@ -126,7 +132,7 @@ thread_local unsigned call_depth = 0;
 bool Available(const char* service) noexcept
 {
     if (std::strcmp(service, "network_observer") == 0)
-        return NetworkObserversAvailable();
+        return kBuiltinAdapters && NetworkObserversAvailable();
     if (std::strcmp(service, "callbacks") == 0)
         return plugin_context && plugin_context->active && plugin_context->can_register && plugin_context->invoke;
     if (std::strcmp(service, "convar_callbacks") == 0)
@@ -241,11 +247,7 @@ void Callback::Invoke(const CallbackCall& call)
 }
 }  // namespace source2rust::raw_sdk
 
-#ifdef _WIN32
-#include "generated/windows.inc"
-#else
-#include "generated/linux.inc"
-#endif
+#include S2R_BINDINGS_INCLUDE
 
 extern "C" const S2RExtensionApi* s2r_sdk_extension_api(uint32_t version)
 {

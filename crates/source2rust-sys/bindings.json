@@ -3,10 +3,6 @@
     "source2rust::sdk_adapters::NetworkObserver_Subscribe": ["network_observer"],
     "source2rust::sdk_adapters::NetworkObserver_Unsubscribe": ["network_observer"],
     "source2rust::sdk_adapters::NetworkObserver_Dropped": ["network_observer"],
-    "source2rust::sdk_adapters::IConVarListener_Subscribe": ["callbacks"],
-    "source2rust::sdk_adapters::IConVarListener_Unsubscribe": ["callbacks"],
-    "source2rust::sdk_adapters::INetworkMessageProcessingPreFilter_Subscribe": ["callbacks"],
-    "source2rust::sdk_adapters::INetworkMessageProcessingPreFilter_Unsubscribe": ["callbacks"],
     "source2rust::sdk_adapters::ICvar_InstallGlobalChangeCallback": ["convar_callbacks"],
     "source2rust::sdk_adapters::ICvar_RemoveGlobalChangeCallback": ["convar_callbacks"]
   },
