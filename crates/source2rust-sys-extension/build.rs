@@ -1,5 +1,7 @@
 #[path = "builder/bindings.rs"]
 mod bindings;
+#[path = "builder/libraries.rs"]
+mod libraries;
 
 #[path = "../source2rust-mm/builder/mod.rs"]
 mod builder;

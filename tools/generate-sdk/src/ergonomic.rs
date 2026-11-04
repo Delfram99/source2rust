@@ -5,7 +5,7 @@ use serde::Deserialize;
 use sha2::{Digest, Sha256};
 
 use crate::Result;
-use crate::model::{Function, Model, WireType};
+use crate::model::{ADAPTER_NAMESPACE, Function, Model, WireType};
 
 #[derive(Clone, Default, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -83,9 +83,25 @@ fn probe_id(name: &str) -> String {
     format!("S2ROwnership_{:x}", Sha256::digest(name.as_bytes()))
 }
 
-pub fn generate(model: &Model) -> Result<(String, BTreeMap<String, String>)> {
+#[derive(Debug)]
+pub struct RawName {
+    pub path: String,
+    pub index: usize,
+}
+
+pub type RawNames = BTreeMap<String, RawName>;
+
+#[derive(Debug)]
+pub struct Api {
+    pub code: String,
+    pub snapshot: BTreeMap<String, String>,
+    pub raw: RawNames,
+}
+
+pub fn generate(model: &Model) -> Result<Api> {
     let names = type_names(model)?;
     let methods = methods(model, &names)?;
+    let raw = raw_names(model, &methods, &names)?;
     let mut module = String::from("//! Generated native views. Every native call remains unsafe.\n\nuse super::types;\n");
 
     let mut blocks = BTreeMap::new();
@@ -112,7 +128,10 @@ pub fn generate(model: &Model) -> Result<(String, BTreeMap<String, String>)> {
         };
 
         for view in targets {
-            let source = blocks.entry((owner, view)).or_insert_with(String::new);
+            let path = &raw[&function.name].path;
+            let (scope_module, local_name) = path.rsplit_once("::").unwrap();
+            let free_module = owner.is_none().then_some(scope_module).filter(|scope| *scope != "functions");
+            let source = blocks.entry((owner, view, free_module)).or_insert_with(String::new);
             if !source.is_empty() {
                 source.push('\n');
             }
@@ -147,21 +166,23 @@ pub fn generate(model: &Model) -> Result<(String, BTreeMap<String, String>)> {
                 }
             }
 
-            let mut name = method.name.clone();
+            let mut name = free_module.map_or_else(|| method.name.clone(), |_| local_name.trim_start_matches("r#").to_owned());
             let mut prelude = String::new();
             let mut result = function.result.as_ref().map(|ty| ty.rust.clone()).unwrap_or("()".into());
-            let call = format!("{sdk}.raw().{}({})", function.name, arguments.join(", "));
+            let raw_path = &raw[&function.name].path;
+            let raw_call = |arguments: &[String]| {
+                let mut args = vec![sdk.to_owned()];
+                args.extend_from_slice(arguments);
+                format!("crate::raw::{raw_path}({})", args.join(", "))
+            };
+            let call = raw_call(&arguments);
             let body;
             if let Some(unsubscribe) = model.subscriptions.get(&function.name) {
                 if !method.receiver {
                     parameters[0] = "sdk: &crate::Sdk".into();
                 }
 
-                let index = model
-                    .functions
-                    .iter()
-                    .position(|f| &f.name == unsubscribe)
-                    .ok_or("missing callback unsubscribe operation")?;
+                let index = raw.get(unsubscribe).ok_or("missing callback unsubscribe operation")?.index;
                 writeln!(
                     prelude,
                     r#"let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe {{ core::mem::transmute({sdk}.resolve_operation({index})?) }};
@@ -171,37 +192,38 @@ pub fn generate(model: &Model) -> Result<(String, BTreeMap<String, String>)> {
                 result = "Option<crate::Subscription>".into();
                 body = format!("let token = unsafe {{ {call}? }};\nOk(crate::Subscription::new({sdk}, token, cancel))");
             } else if function.record_result {
-                let raw = function.result.as_ref().unwrap().rust.trim_start_matches("types::");
-                if let Some(destructor) = destructor(model, raw)? {
+                let record = function.result.as_ref().unwrap().rust.trim_start_matches("types::");
+                if let Some(destructor) = destructor(model, record)? {
                     let drop = if let Some(destructor) = destructor {
-                        let index = model.functions.iter().position(|f| f.name == destructor.name).unwrap();
+                        let index = raw[&destructor.name].index;
                         writeln!(
                             prelude,
-                            r#"let destroy: unsafe extern "C" fn(*mut types::{raw}) -> bool = unsafe {{ core::mem::transmute({sdk}.resolve_operation({index})?) }};
+                            r#"let destroy: unsafe extern "C" fn(*mut types::{record}) -> bool = unsafe {{ core::mem::transmute({sdk}.resolve_operation({index})?) }};
 "#
                         )?;
                         "Some(destroy)"
                     } else {
                         "None"
                     };
-                    result = format!("crate::Owned<{lifetime}, types::{raw}>");
+                    result = format!("crate::Owned<{lifetime}, types::{record}>");
                     arguments.push("output".into());
                     body = format!(
-                        "unsafe {{ crate::Owned::construct({sdk}, {drop}, |output| {sdk}.raw().{}({})) }}",
-                        function.name,
-                        arguments.join(", ")
+                        "unsafe {{ crate::Owned::construct({sdk}, {drop}, |output| {}) }}",
+                        raw_call(&arguments)
                     );
                 } else {
                     name.push_str("_into");
-                    parameters.push(format!("output: *mut types::{raw}"));
+                    parameters.push(format!("output: *mut types::{record}"));
                     arguments.push("output".into());
                     result = "()".into();
-                    body = format!("unsafe {{ {sdk}.raw().{}({}) }}", function.name, arguments.join(", "));
+                    body = format!("unsafe {{ {} }}", raw_call(&arguments));
                 }
             } else if let Some((raw, is_const)) = function.result.as_ref().and_then(|ty| record_pointer(&ty.rust, model)) {
                 let wrapper = if is_const { "ConstObject" } else { "Object" };
                 let handle = if is_const {
                     format!("crate::ConstObject<{lifetime}, types::{raw}>")
+                } else if free_module.is_some() {
+                    format!("crate::api::{}<{lifetime}>", names[raw])
                 } else {
                     format!("{}<{lifetime}>", names[raw])
                 };
@@ -213,7 +235,7 @@ pub fn generate(model: &Model) -> Result<(String, BTreeMap<String, String>)> {
                     format!(
                         r#"let pointer = unsafe {{ {call}? }};
 unsafe {{ crate::{wrapper}::from_raw({sdk}, pointer) }}.ok_or(crate::CallError::NullPointer {{ operation: {:?} }})"#,
-                        function.declaration
+                        raw_path
                     )
                 } else {
                     format!("let pointer = unsafe {{ {call}? }};\nOk(unsafe {{ crate::{wrapper}::from_raw({sdk}, pointer) }})")
@@ -241,8 +263,15 @@ unsafe {{ crate::{wrapper}::from_raw({sdk}, pointer) }}.ok_or(crate::CallError::
                     originals.iter().map(|name| format!("`{name}`")).collect::<Vec<_>>().join(", ")
                 )?;
             }
-            if function.name != name.trim_start_matches("r#") {
-                writeln!(source, "        #[doc(alias = {:?})]", function.name)?;
+            if let Some(native) = function
+                .declaration
+                .split_whitespace()
+                .next()
+                .and_then(|native| native.rsplit("::").next())
+                && native != name.trim_start_matches("r#")
+                && native.chars().all(|ch| ch.is_ascii_alphanumeric() || ch == '_')
+            {
+                writeln!(source, "        #[doc(alias = {native:?})]")?;
             }
             if name == "new" {
                 source.push_str("        #[allow(clippy::new_ret_no_self, reason = \"Native constructors return pinned ownership, not a borrowed view.\")]\n");
@@ -281,7 +310,7 @@ unsafe {{ crate::{wrapper}::from_raw({sdk}, pointer) }}.ok_or(crate::CallError::
                 body
             )?;
 
-            let scope = owner.map(|raw| names[raw].as_str()).unwrap_or("functions");
+            let scope = owner.map(|raw| names[raw].as_str()).or(free_module).unwrap_or("functions");
             let key = format!("{scope}{}::{name}", if view == "ConstObject" { " (const)" } else { "" });
             let signature = format!(
                 "({}) -> {result}",
@@ -318,11 +347,12 @@ unsafe {{ crate::{wrapper}::from_raw({sdk}, pointer) }}.ok_or(crate::CallError::
         /// Keep the native object alive until all instance hooks are removed. Calls and
         /// hooks retain the NativeFunction game-thread, signature and ownership contracts.
         pub unsafe fn {native_name}(&self, scope: source2rust_host::native_functions::VirtualScope) -> Result<source2rust_host::native_functions::NativeFunction<{args}, {ret}>, crate::NativeAccessError> {{
-            let index = unsafe {{ self.sdk.raw().{slot}()? }};
+            let index = unsafe {{ crate::raw::{slot_path}(self.sdk)? }};
 
             Ok(unsafe {{ source2rust_host::native_functions::NativeFunction::from_virtual(self.as_ptr() as *mut core::ffi::c_void, index as usize, scope)? }})
         }}"#,
-                    function.declaration
+                    function.declaration,
+                    slot_path = raw[slot].path
                 )?;
                 let key = format!("{scope}{}::{native_name}", if view == "ConstObject" { " (const)" } else { "" });
                 if snapshot
@@ -335,14 +365,87 @@ unsafe {{ crate::{wrapper}::from_raw({sdk}, pointer) }}.ok_or(crate::CallError::
         }
     }
 
-    for ((owner, view), methods) in blocks {
+    for ((owner, view, free_module), methods) in blocks {
         if let Some(owner) = owner {
             writeln!(module, "\nimpl<'sdk> crate::{view}<'sdk, types::{owner}> {{\n{methods}}}")?;
+        } else if let Some(group) = free_module {
+            let imports = if methods.contains("types::") { "use crate::types;\n" } else { "" };
+            writeln!(module, "\npub mod {group} {{\n{imports}{methods}}}")?;
         } else {
             writeln!(module, "\n{methods}")?;
         }
     }
-    Ok((module, snapshot))
+    Ok(Api {
+        code: module,
+        snapshot,
+        raw,
+    })
+}
+
+fn raw_names(model: &Model, methods: &[Method<'_>], types: &BTreeMap<String, String>) -> Result<RawNames> {
+    let mut paths = BTreeMap::new();
+    let mut register = |id: &str, module: &str, name: &str| -> Result<()> {
+        validate_identifier(module)?;
+        validate_identifier(name)?;
+        let path = format!("{}::{}", identifier(module), identifier(name));
+        if let Some(previous) = paths.insert(path.clone(), id.to_owned()) {
+            return Err(format!("raw API collision at {path}: {previous} and {id}").into());
+        }
+        Ok(())
+    };
+
+    for method in methods {
+        let id = &method.function.name;
+        let mut module = method
+            .owner
+            .as_ref()
+            .map(|owner| snake(&types[owner]))
+            .unwrap_or_else(|| "functions".into());
+        let mut name = method.name.clone();
+        if method.owner.is_none() {
+            let symbol = method
+                .function
+                .declaration
+                .split_whitespace()
+                .next()
+                .unwrap_or("")
+                .trim_start_matches("::");
+            let group = if let Some(local) = id.strip_prefix(ADAPTER_NAMESPACE) {
+                local.split_once('_').map(|(group, _)| group)
+            } else {
+                symbol.rsplit_once("::").map(|(namespace, _)| namespace)
+            };
+            if let Some(group) = group {
+                module = snake(group);
+                let prefix = format!("{module}_");
+                if let Some(local) = name.strip_prefix(&prefix) {
+                    name = local.to_owned();
+                } else if let Some(local) = name.strip_prefix(&format!("set_{prefix}")) {
+                    name = format!("set_{local}");
+                }
+            }
+        }
+        register(id, &module, &name)?;
+        if let Some(slot) = model.virtual_hooks.get(id) {
+            register(slot, &module, &format!("{name}_virtual_index"))?;
+        }
+    }
+
+    for (raw, ty) in types {
+        for id in [format!("{raw}_destroy"), format!("{ADAPTER_NAMESPACE}{raw}_Destroy")] {
+            if model.functions.binary_search_by(|f| f.name.cmp(&id)).is_ok() {
+                register(&id, &snake(ty), "destroy")?;
+            }
+        }
+    }
+    if paths.len() != model.functions.len() {
+        return Err("not all SDK operations have a Rust path".into());
+    }
+    Ok(paths
+        .into_iter()
+        .enumerate()
+        .map(|(index, (path, id))| (id, RawName { path, index }))
+        .collect())
 }
 
 fn type_names(model: &Model) -> Result<BTreeMap<String, String>> {
@@ -420,19 +523,32 @@ fn type_names(model: &Model) -> Result<BTreeMap<String, String>> {
 
 fn methods<'a>(model: &'a Model, names: &BTreeMap<String, String>) -> Result<Vec<Method<'a>>> {
     let mut result = Vec::new();
+    let mut used_names = BTreeSet::new();
+    let slots: BTreeSet<_> = model.virtual_hooks.values().collect();
     for function in &model.functions {
-        let adapter = function.name.strip_prefix("source2rust_sdk_adapters_");
+        if slots.contains(&function.name) {
+            continue;
+        }
+        let adapter = function.name.strip_prefix(ADAPTER_NAMESPACE);
         let base = adapter.unwrap_or(&function.name);
-        let owner = model
-            .types
-            .keys()
-            .filter(|name| base.starts_with(&format!("{name}_")))
-            .max_by_key(|name| name.len())
-            .cloned();
-        let tail = owner.as_ref().map(|owner| &base[owner.len() + 1..]).unwrap_or(base);
+        let owner_prefix = names
+            .iter()
+            .filter_map(|(raw, public)| {
+                let prefix = if base.strip_prefix(raw.as_str()).is_some_and(|tail| tail.starts_with('_')) {
+                    raw
+                } else if adapter.is_some() && base.strip_prefix(public.as_str()).is_some_and(|tail| tail.starts_with('_')) {
+                    public
+                } else {
+                    return None;
+                };
+                Some((raw, prefix.len()))
+            })
+            .max_by_key(|(_, length)| *length);
+        let owner = owner_prefix.map(|(raw, _)| raw.clone());
+        let tail = owner_prefix.map_or(base, |(_, length)| &base[length + 1..]);
         let tail = without_hash(tail);
-        let constructor = tail == "construct";
-        let native_destructor = tail == "destroy" || (adapter.is_some() && tail == "Destroy");
+        let constructor = owner.is_some() && tail == "construct";
+        let native_destructor = owner.is_some() && (tail == "destroy" || (adapter.is_some() && tail == "Destroy"));
         if native_destructor {
             continue;
         }
@@ -477,8 +593,26 @@ fn methods<'a>(model: &'a Model, names: &BTreeMap<String, String>) -> Result<Vec
                 .unwrap_or(tail);
             snake(tail)
         };
-        let explicit_name = model.ergonomic.method_names.contains_key(&function.name);
-        let name = model.ergonomic.method_names.get(&function.name).cloned().unwrap_or(name);
+        let mut overrides = model.ergonomic.method_names.iter().filter(|(key, _)| {
+            if let Some(prefix) = key.strip_suffix('*') {
+                function.name.starts_with(prefix) || function.declaration.starts_with(prefix)
+            } else {
+                **key == function.name || **key == function.declaration
+            }
+        });
+        let selected = overrides.next();
+        if overrides.next().is_some() {
+            return Err(format!("multiple method names for {}", function.declaration).into());
+        }
+        let explicit_name = selected.is_some();
+        let name = if let Some((key, value)) = selected {
+            if !used_names.insert(key) {
+                return Err(format!("method selector matches multiple declarations: {key}").into());
+            }
+            value.clone()
+        } else {
+            name
+        };
         validate_identifier(&name)?;
         result.push(Method {
             function,
@@ -491,24 +625,41 @@ fn methods<'a>(model: &'a Model, names: &BTreeMap<String, String>) -> Result<Vec
             explicit_name,
         });
     }
-    let mut counts = BTreeMap::new();
-    for method in &result {
-        *counts.entry((method.owner.clone(), method.name.clone())).or_insert(0) += 1;
+    let parameter_types = |method: &Method<'_>| {
+        method
+            .function
+            .parameters
+            .iter()
+            .skip(usize::from(method.receiver))
+            .map(|(_, ty)| suffix(ty, names))
+            .collect::<Vec<_>>()
+    };
+    let mut overloads = BTreeMap::new();
+    for (index, method) in result.iter().enumerate() {
+        overloads
+            .entry((method.owner.clone(), method.name.clone()))
+            .or_insert_with(Vec::new)
+            .push(index);
     }
-    for method in &mut result {
-        if counts[&(method.owner.clone(), method.name.clone())] > 1 && !method.explicit_name {
-            let parameters = method
-                .function
-                .parameters
-                .iter()
-                .skip(usize::from(method.receiver))
-                .map(|(_, ty)| suffix(ty, names))
-                .collect::<Vec<_>>();
+    for group in overloads.values().filter(|group| group.len() > 1) {
+        let signatures: Vec<_> = group.iter().map(|&index| parameter_types(&result[index])).collect();
+        for (ordinal, &index) in group.iter().enumerate() {
+            let method = &mut result[index];
+            if method.explicit_name {
+                continue;
+            }
+            let parameters = &signatures[ordinal];
+            let distinctive = parameters.iter().find(|ty| {
+                signatures
+                    .iter()
+                    .enumerate()
+                    .all(|(other, args)| other == ordinal || !args.contains(ty))
+            });
             if !parameters.is_empty() {
                 method.name = format!(
                     "{}_with_{}",
                     if method.constructor { "new" } else { &method.name },
-                    parameters.join("_")
+                    distinctive.cloned().unwrap_or_else(|| parameters.join("_"))
                 );
             }
             if method.receiver && !method.is_const {
@@ -531,7 +682,7 @@ fn methods<'a>(model: &'a Model, names: &BTreeMap<String, String>) -> Result<Vec
         }
     }
     for operation in model.ergonomic.method_names.keys() {
-        if !result.iter().any(|method| &method.function.name == operation) {
+        if !used_names.contains(operation) {
             return Err(format!("unknown ergonomic operation {operation}").into());
         }
     }
@@ -598,7 +749,11 @@ fn suffix(ty: &WireType, names: &BTreeMap<String, String>) -> String {
     if ty.rust.starts_with("Option<unsafe extern") {
         return "callback".into();
     }
-    let mut rust = ty.rust.replace("*const ", "const_").replace("*mut ", "mut_");
+    let mut rust = ty
+        .rust
+        .replace("core::ffi::", "")
+        .replace("*const ", "const_")
+        .replace("*mut ", "mut_");
     let mut names = names.iter().collect::<Vec<_>>();
     names.sort_by_key(|(raw, _)| std::cmp::Reverse(raw.len()));
     for (raw, name) in names {

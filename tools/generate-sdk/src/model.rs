@@ -61,20 +61,20 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
         requirements: config
             .requirements
             .iter()
-            .map(|(name, required)| (identifier(name), required.clone()))
+            .map(|(name, required)| (operation_id(name), required.clone()))
             .collect(),
         adapter_contracts: config
             .generated_adapters
             .iter()
-            .map(|(name, contract)| (identifier(name), contract.clone()))
+            .map(|(name, contract)| (operation_id(name), contract.clone()))
             .collect(),
         virtual_hooks: BTreeMap::new(),
         subscriptions: config
             .subscriptions
             .iter()
-            .map(|(subscribe, unsubscribe)| (identifier(subscribe), identifier(unsubscribe)))
+            .map(|(subscribe, unsubscribe)| (operation_id(subscribe), operation_id(unsubscribe)))
             .chain(config.callbacks.keys().map(|name| {
-                let prefix = format!("source2rust_sdk_adapters_{}", identifier(name));
+                let prefix = format!("{ADAPTER_NAMESPACE}{}", identifier(name));
                 (format!("{prefix}_Subscribe"), format!("{prefix}_Unsubscribe"))
             }))
             .collect(),
@@ -94,7 +94,11 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
 
     for (original, adapters) in &config.adapters {
         for adapter in adapters {
-            model.native_origins.entry(identifier(adapter)).or_default().push(original.clone());
+            model
+                .native_origins
+                .entry(operation_id(adapter))
+                .or_default()
+                .push(original.clone());
         }
     }
     model.header_enums(root, config)?;
@@ -701,7 +705,12 @@ fn is_linkage_spec(entity: Entity<'_>) -> bool {
             let start = range.get_start().get_spelling_location();
             let Some(file) = start.file else { return false };
             let first = clang::source::SourceRange::new(file.get_offset_location(start.offset), file.get_offset_location(start.offset + 1));
-            first.tokenize().first().is_some_and(|token| token.get_spelling() == "extern")
+            if first.tokenize().first().is_some_and(|token| token.get_spelling() == "extern") {
+                return true;
+            }
+            // A macro can supply the language linkage, as in Steam's S_API.
+            let declaration = entity.get_pretty_printer().print();
+            declaration.starts_with("extern \"C\"") || declaration.starts_with("extern \"C++\"")
         }),
         _ => false,
     }
@@ -742,6 +751,15 @@ fn is_deleted(entity: Entity<'_>) -> bool {
     })
 }
 
+pub const ADAPTER_NAMESPACE: &str = "source2rust::sdk_adapters::";
+
+fn operation_id(name: &str) -> String {
+    match name.strip_prefix(ADAPTER_NAMESPACE) {
+        Some(local) => format!("{ADAPTER_NAMESPACE}{}", identifier(local)),
+        None => identifier(name),
+    }
+}
+
 pub fn identifier(value: &str) -> String {
     let mut result = String::new();
     for c in value.chars() {
@@ -760,10 +778,11 @@ pub fn identifier(value: &str) -> String {
 }
 
 impl Model {
-    pub fn public_api(&self) -> BTreeMap<String, String> {
+    pub fn public_api(&self, raw: &crate::ergonomic::RawNames) -> BTreeMap<String, String> {
         let mut api = BTreeMap::new();
         for function in &self.functions {
-            let mut parameters = function.parameters.iter().map(|(_, ty)| ty.rust.clone()).collect::<Vec<_>>();
+            let mut parameters = vec!["&crate::Sdk".to_owned()];
+            parameters.extend(function.parameters.iter().map(|(_, ty)| ty.rust.clone()));
             let mut result = "()";
             if let Some(ty) = &function.result {
                 if function.record_result {
@@ -772,7 +791,10 @@ impl Model {
                     result = &ty.rust;
                 }
             }
-            api.insert(format!("fn {}", function.name), format!("({}) -> {result}", parameters.join(", ")));
+            api.insert(
+                format!("fn {}", raw[&function.name].path),
+                format!("({}) -> {result}", parameters.join(", ")),
+            );
         }
         for (name, ty) in &self.types {
             api.insert(
@@ -1166,7 +1188,7 @@ impl Model {
                 }
                 let origins = self
                     .native_origins
-                    .get(&identifier(&key))
+                    .get(&operation_id(&key))
                     .cloned()
                     .unwrap_or_else(|| vec![key.clone()]);
                 self.native_origins.entry(function.name.clone()).or_insert(origins);
@@ -1400,7 +1422,7 @@ impl Model {
                 identifier(member_name)
             )
         } else {
-            identifier(&function_name)
+            operation_id(&function_name)
         };
         if overloads > 1 {
             let signature = format!(

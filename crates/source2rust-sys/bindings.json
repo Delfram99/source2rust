@@ -8,6 +8,11 @@
   },
   "ergonomic": {
     "type_names": {
+      "ResourceManifestCreationInfo_t": "ResourceManifestCreationInfo",
+      "FileFindHandle_t": "FileFindHandle",
+      "CUtlOrderedMap_CUtlSymbolLarge_EntityNameHandles_t_*": "EntityNameHandlesMap",
+      "CUtlOrderedMap_const_char_CEntityComponentHelper_*": "EntityComponentHelperMap",
+      "CUtlOrderedMap_unsigned_int_CNetworkServerSpawnGroup_*": "SpawnGroupMap",
       "IVEngineServer2": "EngineServer",
       "ISchemaSystem": "SchemaSystemInterface",
       "ISchemaSystemTypeScope": "SchemaSystemTypeScopeInterface",
@@ -18,13 +23,33 @@
       "CUtlDelegate_void_INetworkStringTable_int_const_char_const_SetStringUserDataRequest_t*": "StringTableChangedCallback"
     },
     "method_names": {
+      "CServerSideClientBase::BuildServerInfoMessageAsync void (CUtlVector<void *> &)": "build_server_info_async_from_spawn_groups",
+      "IEntityResourceManifestBuilder::BuildResourceManifest void (EntityResourceManifestCreationCallback_t, void *, IEntityPrecacheConfiguration *, IEntityResourceManifest *)": "build_resource_manifest_with_callback",
+      "IEntityResourceManifestBuilder::BuildResourceManifest void (SpawnGroupHandle_t, const CUtlVector<const CEntityKeyValues *> *, const char *, IEntityPrecacheConfiguration *, IEntityResourceManifest *)": "build_resource_manifest_from_filtered_key_values",
+      "IEntityResourceManifestBuilder::BuildResourceManifest void (SpawnGroupHandle_t, int, const CEntityKeyValues **, IEntityPrecacheConfiguration *, IEntityResourceManifest *)": "build_resource_manifest_from_key_values",
+      "IEntityResourceManifestBuilder::BuildResourceManifest void (SpawnGroupHandle_t, int, const EntitySpawnInfo_t *, const matrix3x4a_t *, IEntityPrecacheConfiguration *, IEntityResourceManifest *)": "build_resource_manifest_from_spawn_info",
+      "IEntityResourceManifestBuilder::BuildResourceManifest void (const char *, IEntityPrecacheConfiguration *, IEntityResourceManifest *)": "build_resource_manifest_by_name",
+      "IResourceSystem::CreateResourceManifest HResourceManifest (const ResourceManifestCreationInfo_t &)": "create_resource_manifest_from_info",
+      "IResourceSystem::CreateResourceManifest HResourceManifest (int, const char *const *, ResourceManifestLoadBehavior_t, const char *, ResourceManifestLoadPriority_t)": "create_resource_manifest_from_names",
+      "IResourceSystem::CreateResourceManifest HResourceManifest (int, const char *const *, ResourceManifestType_t, ResourceManifestLoadBehavior_t, const char *, ResourceManifestLoadPriority_t)": "create_resource_manifest_with_type",
+      "IResourceSystem::CreateResourceManifest HResourceManifest (std::initializer_list<const char *>, ResourceManifestLoadBehavior_t, const char *, ResourceManifestLoadPriority_t)": "create_resource_manifest_from_list",
+      "CSteamID::CSteamID void (uint32, EUniverse, EAccountType)": "from_account",
+      "CSteamID::CSteamID void (uint32, unsigned int, EUniverse, EAccountType)": "from_account_instance",
+      "CSteamID::CSteamID void (uint64)": "from_u64",
+      "IFileSystem::LoadKeyValues KeyValues *(*": "load_key_values",
+      "IFileSystem::LoadKeyValues bool (*": "load_key_values_into",
+      "IFileSystem_GetCurrentDirectory*": "current_directory",
+      "ResourceManifestCreationInfo_t::ResourceManifestCreationInfo_t void (const char *const &, ResourceManifestLoadBehavior_t, const char *, ResourceManifestLoadPriority_t)": "from_file",
+      "ResourceManifestCreationInfo_t::ResourceManifestCreationInfo_t void (int, const char *const *, ResourceManifestLoadBehavior_t, const char *, ResourceManifestLoadPriority_t)": "from_files",
+      "ResourceManifestCreationInfo_t::ResourceManifestCreationInfo_t void (int, const char *const *, ResourceManifestType_t, ResourceManifestLoadBehavior_t, const char *, ResourceManifestLoadPriority_t)": "from_files_with_type",
+      "ResourceManifestCreationInfo_t::ResourceManifestCreationInfo_t void (std::initializer_list<const char *>, ResourceManifestLoadBehavior_t, const char *, ResourceManifestLoadPriority_t)": "from_file_list",
       "IVEngineServer2_GetPlayerNetInfo": "net_info",
       "IVEngineServer2_IsRecordingDemo": "is_recording"
     },
     "destructors": {
-      "CUtlString": "source2rust_sdk_adapters_CUtlString_Destroy",
-      "CBufferString": "source2rust_sdk_adapters_CBufferString_Destroy",
-      "CUtlBuffer": "source2rust_sdk_adapters_CUtlBuffer_Destroy"
+      "CUtlString": "source2rust::sdk_adapters::CUtlString_Destroy",
+      "CBufferString": "source2rust::sdk_adapters::CBufferString_Destroy",
+      "CUtlBuffer": "source2rust::sdk_adapters::CUtlBuffer_Destroy"
     }
   },
   "headers": [
@@ -146,7 +171,6 @@
     "source2rust::sdk_adapters::CUtlString_FromText",
     "source2rust::sdk_adapters::CUtlString_Text",
     "source2rust::sdk_adapters::CUtlString_Destroy",
-    "source2rust::sdk_adapters::CEntitySystem_GetGlobal",
     "source2rust::sdk_adapters::FileFindHandle_Create",
     "source2rust::sdk_adapters::CBufferString_Create",
     "source2rust::sdk_adapters::CBufferString_Text",
@@ -327,6 +351,7 @@
     "bf_write::bf_write"
   ],
   "adapters": {
+    "GameEntitySystem": ["source2rust::sdk_adapters::CEntitySystem_GetGlobal"],
     "CKV3MemberName::CKV3MemberName": ["source2rust::sdk_adapters::CKV3MemberName_FromText"],
     "CSchemaType::IsA": [
       "source2rust::sdk_adapters::CSchemaType_IsA_Builtin",

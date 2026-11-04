@@ -1,6 +1,10 @@
 mod adapters;
 mod emit;
 mod ergonomic;
+#[path = "../../../crates/source2rust-mm/builder/input_hash.rs"]
+mod input_hash;
+#[path = "../../../crates/source2rust-sys-extension/builder/libraries.rs"]
+mod libraries;
 mod model;
 mod provider;
 #[cfg(test)]
@@ -21,6 +25,8 @@ type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 struct Config {
     #[serde(default)]
     extension: Option<String>,
+    #[serde(default)]
+    sdk_libraries: libraries::SdkLibraries,
     #[serde(default)]
     requirements: BTreeMap<String, Vec<String>>,
     #[serde(skip)]
@@ -160,6 +166,8 @@ fn run() -> Result<()> {
         _ => return Err("target must be linux or windows".into()),
     };
 
+    config.sdk_libraries.resolve(&root.join("external/s2sdk"), &target)?;
+
     let database = match database {
         Some(path) => path,
         None => prepare_database(&root, triple)?,
@@ -239,7 +247,7 @@ fn run() -> Result<()> {
     let sdk_inputs = input_hashes(&headers, &root.join("external/s2sdk"), "/external/s2sdk/")?;
     let mut binding_inputs = input_hashes(&headers, &sys.join("native"), "/crates/source2rust-sys/native/")?;
     let protobuf_inputs = protobuf_input_hashes(&headers, &root.join("crates/source2rust-mm/build_config.json"))?;
-    binding_inputs.insert("safety-exclusions.json".into(), text_hash(&safety_policy)?);
+    binding_inputs.insert("safety-exclusions.json".into(), input_hash::digest(&safety_policy));
     source.push_str(&model::constant_probes(unit.get_entity(), &mut config)?);
     let mut complete = false;
     for _ in 0..16 {
@@ -334,6 +342,7 @@ fn run() -> Result<()> {
         .into());
     }
 
+    let public_api = std::mem::take(&mut rust.public_api);
     let ergonomic_api = std::mem::take(&mut rust.ergonomic_api);
     let rust = rust.files(&target, &revision, &root.join("rustfmt.toml"))?;
     let mut digest = Sha256::new();
@@ -354,14 +363,14 @@ fn run() -> Result<()> {
         "sdk_revision": revision,
         "target": triple,
         "contract": contract,
-        "config_hash": text_hash(&config_bytes)?,
+        "config_hash": input_hash::digest(&config_bytes),
         "sdk_inputs": sdk_inputs,
         "binding_inputs": binding_inputs,
         "protobuf_inputs": protobuf_inputs,
         "functions": model.functions.len(),
         "types": model.types.len(),
         "declarations": model.coverage,
-        "public_api": model.public_api(),
+        "public_api": public_api,
         "ergonomic_api": ergonomic_api,
         "operation_contracts": emit::contracts(&model, triple)?,
     }))? + "\n";
@@ -546,8 +555,9 @@ fn coverage_changes(previous: &str, current: &str) -> Result<CoverageChanges> {
             }
         }
     }
+    let available_contracts: BTreeSet<_> = current.operation_contracts.values().collect();
     for (name, id) in &previous.operation_contracts {
-        if current.operation_contracts.get(name) != Some(id) {
+        if !available_contracts.contains(id) {
             changes.messages.push(format!("~ operation ABI: {name}"));
             changes.breaking = true;
         }
@@ -592,13 +602,6 @@ fn check_diagnostics(unit: &clang::TranslationUnit<'_>) -> Result<()> {
     Ok(())
 }
 
-fn text_hash(bytes: &[u8]) -> Result<String> {
-    Ok(format!(
-        "{:x}",
-        Sha256::digest(std::str::from_utf8(bytes)?.replace("\r\n", "\n").as_bytes())
-    ))
-}
-
 fn included_headers(unit: &clang::TranslationUnit<'_>) -> BTreeSet<PathBuf> {
     unit.get_entity()
         .get_children()
@@ -615,8 +618,8 @@ fn input_hashes(headers: &BTreeSet<PathBuf>, directory: &Path, prefix: &str) -> 
         let Some((_, relative)) = spelling.split_once(prefix) else {
             continue;
         };
-        let hash = text_hash(&fs::read(path)?)?;
-        if hash != text_hash(&fs::read(directory.join(relative))?)? {
+        let hash = input_hash::digest(&fs::read(path)?);
+        if hash != input_hash::digest(&fs::read(directory.join(relative))?) {
             return Err(format!("compilation database uses different headers: {}", path.display()).into());
         }
         inputs.insert(relative.to_owned(), hash);
@@ -656,7 +659,7 @@ fn protobuf_input_hashes(headers: &BTreeSet<PathBuf>, build_config: &Path) -> Re
             return Err(format!("protobuf header is not provided by the SDK build: {}", path.display()).into());
         };
         let name = relative.to_string_lossy().replace('\\', "/");
-        let hash = text_hash(&fs::read(path)?)?;
+        let hash = input_hash::digest(&fs::read(path)?);
         if inputs.get(&name).is_some_and(|previous| previous != &hash) {
             return Err(format!("ambiguous protobuf header: {name}").into());
         }

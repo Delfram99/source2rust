@@ -6,16 +6,74 @@ const TARGET: &str = if cfg!(windows) {
     "x86_64-unknown-linux-gnu"
 };
 
+#[test]
+fn configured_sdk_libraries_select_only_target_files_in_link_order() -> Result<()> {
+    let sdk = tempfile::tempdir()?;
+    let sdk = sdk.path();
+    let linux = sdk.join("lib/linux64");
+    let windows = sdk.join("lib/public/win64");
+    fs::create_dir_all(linux.join("release"))?;
+    fs::create_dir_all(&windows)?;
+    fs::write(windows.join("steam_api64.lib"), [])?;
+    fs::write(linux.join("libsteam_api.so.1.2"), [])?;
+    fs::write(linux.join("release/libextra.a"), [])?;
+
+    let config: libraries::SdkLibraries = serde_json::from_value(serde_json::json!({
+        "linux": ["release/libextra.a", "libsteam_api.so.1.2"],
+        "windows": ["steam_api64.lib"]
+    }))?;
+    assert_eq!(config.resolve(sdk, "windows")?, [windows.join("steam_api64.lib")]);
+    assert_eq!(
+        config.resolve(sdk, "linux")?,
+        [linux.join("release/libextra.a"), linux.join("libsteam_api.so.1.2")]
+    );
+    assert!(libraries::SdkLibraries::default().resolve(sdk, "linux")?.is_empty());
+    assert!(serde_json::from_str::<libraries::SdkLibraries>(r#"{"linx":[]}"#).is_err());
+
+    let one = |name: &str| serde_json::from_value::<libraries::SdkLibraries>(serde_json::json!({"linux": [name]})).unwrap();
+    for name in [
+        "../outside.so",
+        "release/../libsteam_api.so.1.2",
+        "/etc/x.so",
+        "C:/x.so",
+        "sub\\x.so",
+        "-lsteam_api",
+        "x\n.so",
+        "x.lib",
+        "missing.so",
+    ] {
+        assert!(one(name).resolve(sdk, "linux").is_err(), "{name:?}");
+    }
+
+    fs::write(linux.join("release/libsteam_api.so.1.2"), [])?;
+    assert!(
+        one("release/libsteam_api.so.1.2")
+            .resolve(sdk, "linux")
+            .unwrap_err()
+            .to_string()
+            .contains("ambiguous")
+    );
+    #[cfg(unix)]
+    {
+        fs::write(sdk.join("outside.so"), [])?;
+        std::os::unix::fs::symlink(sdk.join("outside.so"), linux.join("escape.so"))?;
+        assert!(one("escape.so").resolve(sdk, "linux").unwrap_err().to_string().contains("outside"));
+    }
+    Ok(())
+}
+
 const FIXTURE: &str = r#"
 #define DEMO_HIGH (1ull << 63)
 #define DEMO_TEXT "quoted\"\n"
 #define DEMO_CALL(x) (x)
 #define DEMO_NUL "a\0b"
 
+namespace source2rust::sdk_adapters { inline int Probe_Read(int value) { return value; } }
 inline int Read(int n) { return n; }
 inline int slot = 1;
 namespace other {
-extern "C++" { inline int Read(int n) { return n + 10; } inline int slot = 2; }
+#define DEMO_EXPORT extern "C++"
+DEMO_EXPORT { inline int Read(int n) { return n + 10; } inline int slot = 2; }
 }
 namespace demo {
 inline int Read(int n) { return n + 20; }
@@ -131,7 +189,7 @@ fn generated_bridge_round_trip() -> Result<()> {
         "requirements": {"demo::NeedsService": ["absent_service"]},
         "headers": [], "types": ["demo::Object", "demo::Implicit", "demo::PrivateDestructor", "demo::Value"],
         "aliases": {"IntBox": "demo::Box<int>", "OwnedIntBox": "demo::ImplicitBox<int>"},
-        "functions": ["Read", "other::Read", "demo::Read", "demo::Buffers", "demo::CallBuffer", "demo::Wide", "demo::Overload", "demo::Variadic", "demo::NeedsService", "demo::HiddenValue", "demo::MakeImplicit", "demo::CopyImplicit", "demo::ReadNestedInt", "demo::ReadNestedDouble"],
+        "functions": ["source2rust::sdk_adapters::Probe_Read", "Read", "other::Read", "demo::Read", "demo::Buffers", "demo::CallBuffer", "demo::Wide", "demo::Overload", "demo::Variadic", "demo::NeedsService", "demo::HiddenValue", "demo::MakeImplicit", "demo::CopyImplicit", "demo::ReadNestedInt", "demo::ReadNestedDouble"],
         "globals": ["slot", "other::slot", "demo::slot", "demo::destroyed", "demo::living", "demo::global"],
         "enum_headers": ["fixture-input.cpp"],
         "constants": ["DEMO_HIGH", "DEMO_TEXT", "demo::Enabled", "demo::NegativeZero", "demo::Fraction", "demo::NativeLong", "demo::Negative"],
@@ -164,7 +222,8 @@ fn generated_bridge_round_trip() -> Result<()> {
     crate::ergonomic::read_ownership(&mut model, ownership.get_entity())?;
     let contracts = emit::contracts(&model, TARGET)?;
     check_frozen_contracts("operations", &contracts)?;
-    let (_, ergonomic_snapshot) = ergonomic::generate(&model)?;
+    let layout = ergonomic::generate(&model)?;
+    let ergonomic_snapshot = &layout.snapshot;
     let overloaded_adapter = parse(&format!(
         "{FIXTURE}\n{probes}\nnamespace demo {{ inline void WriteIntBox(IntBox* self, short value) {{ self->Write(value); }} }}"
     ))?;
@@ -189,14 +248,22 @@ fn generated_bridge_round_trip() -> Result<()> {
         .ergonomic
         .method_names
         .insert("demo_Object_Fail".into(), "try_operation".into());
-    let (renamed, renamed_snapshot) = ergonomic::generate(&model)?;
-    assert!(renamed.contains("pub unsafe fn try_operation("));
-    assert_ne!(ergonomic_snapshot, renamed_snapshot);
+    let renamed = ergonomic::generate(&model)?;
+    assert!(renamed.code.contains("pub unsafe fn try_operation("));
+    assert_ne!(ergonomic_snapshot, &renamed.snapshot);
     assert_eq!(contracts, emit::contracts(&model, TARGET)?);
     model.ergonomic.method_names.insert("demo_Object_Fail".into(), "type".into());
-    assert!(ergonomic::generate(&model)?.0.contains("pub unsafe fn r#type("));
+    assert!(ergonomic::generate(&model)?.code.contains("pub unsafe fn r#type("));
     model.ergonomic.method_names.insert("demo_Object_Fail".into(), "from_raw".into());
     assert!(ergonomic::generate(&model).unwrap_err().to_string().contains("collision"));
+    model.ergonomic.method_names.clear();
+    model.ergonomic.method_names.insert("demo_Object_Add*".into(), "add_value".into());
+    assert!(
+        ergonomic::generate(&model)
+            .unwrap_err()
+            .to_string()
+            .contains("matches multiple declarations")
+    );
     model.ergonomic.method_names.clear();
     model.ergonomic.type_names.insert("demo_Object".into(), "type".into());
     assert!(ergonomic::generate(&model).unwrap_err().to_string().contains("keyword"));
@@ -207,7 +274,7 @@ fn generated_bridge_round_trip() -> Result<()> {
         .ergonomic
         .type_names
         .insert("demo_PrivateDestr*".into(), "PrivateObject".into());
-    assert!(ergonomic::generate(&model)?.1.contains_key("type PrivateObject"));
+    assert!(ergonomic::generate(&model)?.snapshot.contains_key("type PrivateObject"));
     model
         .ergonomic
         .type_names
@@ -294,27 +361,28 @@ fn generated_bridge_round_trip() -> Result<()> {
         .collect::<Vec<_>>();
     assert_eq!(nested.len(), 2);
     assert!(nested.iter().all(|name| name.len() <= 121));
-    let report = |model: &model::Model| {
-        serde_json::json!({
+    let report = |model: &model::Model| -> Result<String> {
+        let api = ergonomic::generate(model)?;
+        Ok(serde_json::json!({
             "declarations": model.coverage,
-            "public_api": model.public_api(),
+            "public_api": model.public_api(&api.raw),
             "operation_contracts": {},
             "ergonomic_api": {},
         })
-        .to_string()
+        .to_string())
     };
-    let original_report = report(&model);
+    let original_report = report(&model)?;
     assert!(!coverage_changes(&original_report, &original_report)?.breaking);
-    assert!(model.public_api()["fn demo_Object_Make"].ends_with("*mut types::demo_Object) -> ()"));
+    assert!(model.public_api(&layout.raw)["fn demo_object::make"].ends_with("*mut types::demo_Object) -> ()"));
     let changed_fixture = FIXTURE
         .replace("int values[3] = {1, 2, 3};", "long long values[4] = {1, 2, 3, 4};")
         .replace("First = 3", "First = 4");
     let changed_unit = parse(&format!("{changed_fixture}\n{probes}"))?;
     check_diagnostics(&changed_unit)?;
     let changed = model::extract(changed_unit.get_entity(), &config)?;
-    let changes = coverage_changes(&original_report, &report(&changed))?;
+    let changes = coverage_changes(&original_report, &report(&changed)?)?;
     assert!(changes.breaking);
-    for name in ["fn demo_Object_values_get:", "type demo_Object:", "const demo_Mode_First:"] {
+    for name in ["fn demo_object::values_mut:", "type demo_Object:", "const demo_Mode_First:"] {
         assert!(
             changes.messages.iter().any(|message| message.contains(name)),
             "missing change: {name}"
@@ -414,15 +482,6 @@ fn generated_bridge_round_trip() -> Result<()> {
     }
     successful(&mut command)?;
 
-    let name = |prefix: &str, argument: Option<&str>| -> String {
-        let candidates = model
-            .functions
-            .iter()
-            .filter(|f| f.name.starts_with(prefix) && argument.is_none_or(|ty| f.parameters.last().is_some_and(|(_, p)| p.rust == ty)))
-            .collect::<Vec<_>>();
-        assert_eq!(candidates.len(), 1, "ambiguous test operation {prefix}");
-        candidates[0].name.clone()
-    };
     let harness = r#"
 use std::mem::MaybeUninit;
 const DIAGNOSTICS_INTERFACE: &core::ffi::CStr = c"S2RSdkDiagnostics001";
@@ -440,7 +499,7 @@ unsafe extern "C" {
 unsafe extern "C" fn callback(value: i32) -> i32 {
     assert!(unsafe { fixture_dispatching() });
     let sdk = Sdk::connect().unwrap();
-    assert_eq!(unsafe { sdk.raw().@FREE_INT@(value).unwrap() }, value + 1);
+    assert_eq!(unsafe { raw::demo::overload_with_i32(&sdk, value).unwrap() }, value + 1);
     assert!(unsafe { fixture_dispatching() });
     value * 2
 }
@@ -452,143 +511,150 @@ fn check_sdk(updated: bool, missing_destructor: bool) { unsafe {
     assert!(fixture_interface(c"S2RSdkApi002".as_ptr()).is_null());
     assert!(!fixture_dispatching());
     let sdk = Sdk::connect().unwrap();
-    assert!(matches!(sdk.check("demo_NeedsService"), Err(CallError::Unavailable { reason: UnavailableReason::MissingService, .. })));
-    assert!(matches!(sdk.raw().demo_NeedsService(), Err(CallError::Unavailable { reason: UnavailableReason::MissingService, .. })));
+    assert!(matches!(sdk.check("demo::needs_service"), Err(CallError::Unavailable { reason: UnavailableReason::MissingService, .. })));
+    assert!(matches!(raw::demo::needs_service(&sdk), Err(CallError::Unavailable { reason: UnavailableReason::MissingService, .. })));
+    if updated && !missing_destructor {
+        assert!(matches!(sdk.check("probe::read"), Err(CallError::Unavailable {
+            operation: "probe::read", reason: UnavailableReason::IncompatibleAbi,
+        })));
+    } else {
+        assert_eq!(raw::probe::read(&sdk, 17).unwrap(), 17);
+    }
     if missing_destructor {
         assert!(matches!(api::DemoImplicit::new(&sdk, 1), Err(CallError::Unavailable { .. })));
-        assert_eq!(sdk.raw().demo_living_get().unwrap(), 0);
+        assert_eq!(raw::demo::living(&sdk).unwrap(), 0);
         return;
     }
     let mut object = Box::pin(MaybeUninit::<types::demo_Object>::uninit());
     let pointer = object.as_mut().get_unchecked_mut().as_mut_ptr();
-    sdk.raw().@OBJECT_CONSTRUCT@(11, pointer).unwrap();
-    assert_eq!(sdk.raw().demo_Object_value_get(pointer).unwrap(), 11);
-    let field = sdk.raw().demo_Object_public_field_get(pointer).unwrap();
+    raw::demo_object::new(&sdk, 11, pointer).unwrap();
+    assert_eq!(raw::demo_object::value(&sdk, pointer).unwrap(), 11);
+    let field = raw::demo_object::public_field_mut(&sdk, pointer).unwrap();
     assert!(!field.is_null());
-    assert_eq!(field.cast_const(), sdk.raw().demo_Object_public_field_get_const(pointer).unwrap());
+    assert_eq!(field.cast_const(), raw::demo_object::public_field(&sdk, pointer).unwrap());
     assert_eq!(core::mem::size_of::<types::demo_Object_public_field_type>(), 4);
-    assert_eq!(sdk.raw().demo_HiddenValue(pointer).unwrap(), 43);
+    assert_eq!(raw::demo::hidden_value(&sdk, pointer).unwrap(), 43);
     let input = [7, 9];
     let mut output = [0, 0];
     let mut rows = [[0, 0]];
     let mut fixed = [13, 0];
-    assert_eq!(sdk.raw().demo_Buffers(input.as_ptr(), output.as_mut_ptr(), rows.as_mut_ptr(), &mut fixed).unwrap(), 9);
+    assert_eq!(raw::demo::buffers(&sdk, input.as_ptr(), output.as_mut_ptr(), rows.as_mut_ptr(), &mut fixed).unwrap(), 9);
     assert_eq!(output, [0, 7]);
     assert_eq!(rows, [[0, 13]]);
     unsafe extern "C" fn read_pair(ptr: *const i32) -> i32 { unsafe { *ptr.add(1) } }
-    assert_eq!(sdk.raw().demo_CallBuffer(Some(read_pair), &input).unwrap(), 9);
-    assert_eq!(sdk.raw().Read(5).unwrap(), 5);
-    assert_eq!(sdk.raw().other_Read(5).unwrap(), 15);
-    assert_eq!(sdk.raw().slot_get().unwrap(), 1);
-    assert_eq!(sdk.raw().other_slot_get().unwrap(), 2);
+    assert_eq!(raw::demo::call_buffer(&sdk, Some(read_pair), &input).unwrap(), 9);
+    assert_eq!(raw::functions::read(&sdk, 5).unwrap(), 5);
+    assert_eq!(raw::other::read(&sdk, 5).unwrap(), 15);
+    assert_eq!(raw::functions::slot(&sdk).unwrap(), 1);
+    assert_eq!(raw::other::slot(&sdk).unwrap(), 2);
     if updated {
-        assert!(matches!(sdk.raw().demo_Read(5), Err(CallError::Unavailable { reason: UnavailableReason::MissingOperation, .. })));
-        assert!(sdk.raw().demo_slot_get().is_err());
-        assert!(sdk.raw().demo_slot_set(19).is_err());
+        assert!(matches!(raw::demo::read(&sdk, 5), Err(CallError::Unavailable { reason: UnavailableReason::MissingOperation, .. })));
+        assert!(raw::demo::slot(&sdk).is_err());
+        assert!(raw::demo::set_slot(&sdk, 19).is_err());
     } else {
-        assert_eq!(sdk.raw().demo_Read(5).unwrap(), 25);
-        assert_eq!(sdk.raw().demo_slot_get().unwrap(), 3);
-        sdk.raw().demo_slot_set(19).unwrap();
+        assert_eq!(raw::demo::read(&sdk, 5).unwrap(), 25);
+        assert_eq!(raw::demo::slot(&sdk).unwrap(), 3);
+        raw::demo::set_slot(&sdk, 19).unwrap();
     }
-    assert_eq!(sdk.raw().slot_get().unwrap(), 1);
-    assert_eq!(sdk.raw().other_slot_get().unwrap(), 2);
-    sdk.raw().demo_Object_value_set(pointer, 12).unwrap();
-    assert_eq!(sdk.raw().@ADD_INT@(pointer, 5).unwrap(), 17);
-    assert_eq!(sdk.raw().@ADD_DOUBLE@(pointer, 0.5).unwrap(), 12.5);
-    *sdk.raw().@MUT_REF@(pointer).unwrap() = 16;
-    assert_eq!(*sdk.raw().@CONST_REF@(pointer).unwrap(), 16);
-    let left = sdk.raw().demo_Object_as_demo_Left(pointer).unwrap();
-    let right = sdk.raw().demo_Object_as_demo_Right(pointer).unwrap();
+    assert_eq!(raw::functions::slot(&sdk).unwrap(), 1);
+    assert_eq!(raw::other::slot(&sdk).unwrap(), 2);
+    raw::demo_object::set_value(&sdk, pointer, 12).unwrap();
+    assert_eq!(raw::demo_object::add_with_i32(&sdk, pointer, 5).unwrap(), 17);
+    assert_eq!(raw::demo_object::add_with_f64(&sdk, pointer, 0.5).unwrap(), 12.5);
+    *raw::demo_object::ref_mut(&sdk, pointer).unwrap() = 16;
+    assert_eq!(*raw::demo_object::r#ref(&sdk, pointer).unwrap(), 16);
+    let left = raw::demo_object::as_demo_left_mut(&sdk, pointer).unwrap();
+    let right = raw::demo_object::as_demo_right_mut(&sdk, pointer).unwrap();
     assert_ne!(left.cast::<u8>(), right.cast::<u8>());
-    assert_eq!(sdk.raw().demo_Left_ReadLeft(left).unwrap(), 5);
-    assert_eq!(sdk.raw().demo_Right_ReadRight(right).unwrap(), 7);
+    assert_eq!(raw::demo_left::read_left(&sdk, left).unwrap(), 5);
+    assert_eq!(raw::demo_right::read_right(&sdk, right).unwrap(), 7);
     if updated {
-        assert!(matches!(sdk.raw().demo_Object_mode_get(pointer), Err(CallError::Unavailable { reason: UnavailableReason::IncompatibleAbi, .. })));
-        assert!(matches!(sdk.raw().demo_Object_mode_set(pointer, 9), Err(CallError::Unavailable { reason: UnavailableReason::IncompatibleAbi, .. })));
+        assert!(matches!(raw::demo_object::mode(&sdk, pointer), Err(CallError::Unavailable { reason: UnavailableReason::IncompatibleAbi, .. })));
+        assert!(matches!(raw::demo_object::set_mode(&sdk, pointer, 9), Err(CallError::Unavailable { reason: UnavailableReason::IncompatibleAbi, .. })));
     } else {
-        assert_eq!(sdk.raw().demo_Object_mode_get(pointer).unwrap(), 3);
-        sdk.raw().demo_Object_mode_set(pointer, 9).unwrap();
-        assert_eq!(sdk.raw().demo_Object_mode_get(pointer).unwrap(), 9);
+        assert_eq!(raw::demo_object::mode(&sdk, pointer).unwrap(), 3);
+        raw::demo_object::set_mode(&sdk, pointer, 9).unwrap();
+        assert_eq!(raw::demo_object::mode(&sdk, pointer).unwrap(), 9);
     }
-    let values = sdk.raw().demo_Object_values_get(pointer).unwrap();
+    let values = raw::demo_object::values_mut(&sdk, pointer).unwrap();
     (*values)[1] = 23;
-    assert_eq!((*sdk.raw().demo_Object_values_get_const(pointer).unwrap())[1], 23);
+    assert_eq!((*raw::demo_object::values(&sdk, pointer).unwrap())[1], 23);
     if updated {
-        assert!(matches!(sdk.raw().demo_Object_Callback(pointer, Some(callback)), Err(CallError::Unavailable { reason: UnavailableReason::IncompatibleAbi, .. })));
+        assert!(matches!(raw::demo_object::callback(&sdk, pointer, Some(callback)), Err(CallError::Unavailable { reason: UnavailableReason::IncompatibleAbi, .. })));
     } else {
-        assert_eq!(sdk.raw().demo_Object_Callback(pointer, Some(callback)).unwrap(), 32);
+        assert_eq!(raw::demo_object::callback(&sdk, pointer, Some(callback)).unwrap(), 32);
     }
     let mut value = Box::pin(MaybeUninit::<types::demo_Value>::uninit());
     let value_pointer = value.as_mut().get_unchecked_mut().as_mut_ptr();
     if updated {
         std::ptr::write_bytes(value_pointer.cast::<u8>(), 0xa5, std::mem::size_of::<types::demo_Value>());
-        assert!(matches!(sdk.raw().demo_Object_ValueResult(pointer, 73, value_pointer), Err(CallError::Unavailable { reason: UnavailableReason::IncompatibleAbi, .. })));
+        assert!(matches!(raw::demo_object::value_result(&sdk, pointer, 73, value_pointer), Err(CallError::Unavailable { reason: UnavailableReason::IncompatibleAbi, .. })));
         assert!(std::slice::from_raw_parts(value_pointer.cast::<u8>(), std::mem::size_of::<types::demo_Value>()).iter().all(|b| *b == 0xa5));
-        assert!(matches!(sdk.raw().demo_Object_ByValue(pointer, value_pointer), Err(CallError::Unavailable { reason: UnavailableReason::IncompatibleAbi, .. })));
+        assert!(matches!(raw::demo_object::by_value(&sdk, pointer, value_pointer), Err(CallError::Unavailable { reason: UnavailableReason::IncompatibleAbi, .. })));
         // Adding an overload changed the generated Rust name, but not this existing operation's ABI.
-        assert!(matches!(sdk.raw().demo_Object_Fail(pointer), Err(CallError::NativeException)));
+        assert!(matches!(raw::demo_object::fail(&sdk, pointer), Err(CallError::NativeException)));
     } else {
-        sdk.raw().demo_Object_ValueResult(pointer, 73, value_pointer).unwrap();
-        assert_eq!(sdk.raw().demo_Object_ByValue(pointer, value_pointer).unwrap(), 73);
-        assert!(matches!(sdk.raw().demo_Object_Fail(pointer), Err(CallError::NativeException)));
+        raw::demo_object::value_result(&sdk, pointer, 73, value_pointer).unwrap();
+        assert_eq!(raw::demo_object::by_value(&sdk, pointer, value_pointer).unwrap(), 73);
+        assert!(matches!(raw::demo_object::fail(&sdk, pointer), Err(CallError::NativeException)));
     }
     assert!(!fixture_dispatching());
     if updated {
-        assert!(matches!(sdk.raw().demo_Object_Linked(pointer), Err(CallError::Unavailable { reason: UnavailableReason::IncompatibleAbi, .. })));
+        assert!(matches!(raw::demo_object::linked(&sdk, pointer), Err(CallError::Unavailable { reason: UnavailableReason::IncompatibleAbi, .. })));
     } else {
-        assert_eq!(sdk.raw().demo_Object_Linked(pointer).unwrap(), 19);
+        assert_eq!(raw::demo_object::linked(&sdk, pointer).unwrap(), 19);
     }
-    assert_eq!(sdk.raw().@FREE_INT@(8).unwrap(), 9);
+    assert_eq!(raw::demo::overload_with_i32(&sdk, 8).unwrap(), 9);
     if updated {
-        assert!(matches!(sdk.raw().@FREE_DOUBLE@(8.0), Err(CallError::Unavailable { reason: UnavailableReason::MissingOperation, .. })));
+        assert!(matches!(raw::demo::overload_with_f64(&sdk, 8.0), Err(CallError::Unavailable { reason: UnavailableReason::MissingOperation, .. })));
     } else {
-        assert_eq!(sdk.raw().@FREE_DOUBLE@(8.0).unwrap(), 8.5);
+        assert_eq!(raw::demo::overload_with_f64(&sdk, 8.0).unwrap(), 8.5);
     }
     let mut copy = Box::pin(MaybeUninit::<types::demo_Object>::uninit());
     let copy_pointer = copy.as_mut().get_unchecked_mut().as_mut_ptr();
-    sdk.raw().demo_Object_Make(pointer, 31, copy_pointer).unwrap();
-    assert_eq!(sdk.raw().demo_Object_value_get(copy_pointer).unwrap(), 31);
-    sdk.raw().demo_Object_destroy(copy_pointer).unwrap();
-    sdk.raw().demo_Object_destroy(pointer).unwrap();
-    assert_eq!(sdk.raw().demo_destroyed_get().unwrap(), 2);
+    raw::demo_object::make(&sdk, pointer, 31, copy_pointer).unwrap();
+    assert_eq!(raw::demo_object::value(&sdk, copy_pointer).unwrap(), 31);
+    raw::demo_object::destroy(&sdk, copy_pointer).unwrap();
+    raw::demo_object::destroy(&sdk, pointer).unwrap();
+    assert_eq!(raw::demo::destroyed(&sdk).unwrap(), 2);
     let mut boxed = Box::pin(MaybeUninit::<types::IntBox>::uninit());
     let boxed_pointer = boxed.as_mut().get_unchecked_mut().as_mut_ptr();
-    sdk.raw().@BOX_CONSTRUCT@(97, boxed_pointer).unwrap();
-    assert_eq!(sdk.raw().IntBox_Read(boxed_pointer).unwrap(), 97);
-    sdk.raw().demo_WriteIntBox(boxed_pointer, 101).unwrap();
-    assert_eq!(sdk.raw().IntBox_Read(boxed_pointer).unwrap(), 101);
-    sdk.raw().IntBox_destroy(boxed_pointer).unwrap();
+    raw::int_box::new(&sdk, 97, boxed_pointer).unwrap();
+    assert_eq!(raw::int_box::read(&sdk, boxed_pointer).unwrap(), 97);
+    raw::demo::write_int_box(&sdk, boxed_pointer, 101).unwrap();
+    assert_eq!(raw::int_box::read(&sdk, boxed_pointer).unwrap(), 101);
+    raw::int_box::destroy(&sdk, boxed_pointer).unwrap();
     let mut owned = Box::pin(MaybeUninit::<types::demo_Implicit>::uninit());
     let owned_pointer = owned.as_mut().get_unchecked_mut().as_mut_ptr();
-    assert!(sdk.raw().@IMPLICIT_CONSTRUCT@(-1, owned_pointer).is_err());
-    assert_eq!(sdk.raw().demo_living_get().unwrap(), 0);
-    assert!(sdk.raw().demo_MakeImplicit(-1, owned_pointer).is_err());
-    assert_eq!(sdk.raw().demo_living_get().unwrap(), 0);
-    sdk.raw().demo_MakeImplicit(13, owned_pointer).unwrap();
-    assert_eq!(sdk.raw().demo_living_get().unwrap(), 1);
+    assert!(raw::demo_implicit::new(&sdk, -1, owned_pointer).is_err());
+    assert_eq!(raw::demo::living(&sdk).unwrap(), 0);
+    assert!(raw::demo::make_implicit(&sdk, -1, owned_pointer).is_err());
+    assert_eq!(raw::demo::living(&sdk).unwrap(), 0);
+    raw::demo::make_implicit(&sdk, 13, owned_pointer).unwrap();
+    assert_eq!(raw::demo::living(&sdk).unwrap(), 1);
     let mut failed_copy = Box::pin(MaybeUninit::<types::demo_Implicit>::uninit());
     let failed_pointer = failed_copy.as_mut().get_unchecked_mut().as_mut_ptr();
-    assert!(sdk.raw().demo_CopyImplicit(owned_pointer, failed_pointer).is_err());
-    assert_eq!(sdk.raw().demo_living_get().unwrap(), 1);
-    sdk.raw().demo_Implicit_destroy(owned_pointer).unwrap();
-    assert_eq!(sdk.raw().demo_living_get().unwrap(), 0);
+    assert!(raw::demo::copy_implicit(&sdk, owned_pointer, failed_pointer).is_err());
+    assert_eq!(raw::demo::living(&sdk).unwrap(), 1);
+    raw::demo_implicit::destroy(&sdk, owned_pointer).unwrap();
+    assert_eq!(raw::demo::living(&sdk).unwrap(), 0);
     let mut owned_box = Box::pin(MaybeUninit::<types::OwnedIntBox>::uninit());
     let owned_box_pointer = owned_box.as_mut().get_unchecked_mut().as_mut_ptr();
-    sdk.raw().@OWNED_BOX_CONSTRUCT@(11, owned_box_pointer).unwrap();
-    assert_eq!(sdk.raw().demo_living_get().unwrap(), 1);
-    sdk.raw().OwnedIntBox_destroy(owned_box_pointer).unwrap();
-    assert_eq!(sdk.raw().demo_living_get().unwrap(), 0);
+    raw::owned_int_box::new(&sdk, 11, owned_box_pointer).unwrap();
+    assert_eq!(raw::demo::living(&sdk).unwrap(), 1);
+    raw::owned_int_box::destroy(&sdk, owned_box_pointer).unwrap();
+    assert_eq!(raw::demo::living(&sdk).unwrap(), 0);
     assert!(Object::<types::demo_Object>::from_raw(&sdk, std::ptr::null_mut()).is_none());
     assert!(matches!(api::DemoObject::get(&sdk), Err(CallError::NullPointer { .. })));
-    assert!(api::demo_read_nested_int(&sdk).unwrap().is_none());
+    assert!(api::demo::read_nested_int(&sdk).unwrap().is_none());
     {
         let object = api::DemoObject::new(&sdk, 14).unwrap();
         let address = object.as_ptr();
         let moved = [object];
         assert_eq!(moved[0].as_ptr(), address);
-        sdk.raw().demo_global_set(address).unwrap();
+        raw::demo::set_global(&sdk, address).unwrap();
         assert_eq!(api::DemoObject::get(&sdk).unwrap().value().unwrap(), 14);
-        sdk.raw().demo_global_set(std::ptr::null_mut()).unwrap();
+        raw::demo::set_global(&sdk, std::ptr::null_mut()).unwrap();
         assert_eq!(moved[0].value().unwrap(), 14);
         assert_eq!(moved[0].add_with_i32(2).unwrap(), 16);
         assert_eq!(moved[0].add_with_f64(0.5).unwrap(), 14.5);
@@ -601,41 +667,26 @@ fn check_sdk(updated: bool, missing_destructor: bool) { unsafe {
         assert_eq!(copy.value().unwrap(), 27);
         assert!(matches!(moved[0].fail(), Err(CallError::NativeException)));
     }
-    assert_eq!(sdk.raw().demo_destroyed_get().unwrap(), 4);
+    assert_eq!(raw::demo::destroyed(&sdk).unwrap(), 4);
     {
         let value = api::DemoImplicit::new(&sdk, 4).unwrap();
-        assert_eq!(sdk.raw().demo_living_get().unwrap(), 1);
-        let copied = api::demo_copy_implicit(&sdk, &value).unwrap();
-        assert_eq!(sdk.raw().demo_living_get().unwrap(), 2);
+        assert_eq!(raw::demo::living(&sdk).unwrap(), 1);
+        let copied = api::demo::copy_implicit(&sdk, &value).unwrap();
+        assert_eq!(raw::demo::living(&sdk).unwrap(), 2);
         drop(copied);
-        assert_eq!(sdk.raw().demo_living_get().unwrap(), 1);
+        assert_eq!(raw::demo::living(&sdk).unwrap(), 1);
     }
-    assert_eq!(sdk.raw().demo_living_get().unwrap(), 0);
+    assert_eq!(raw::demo::living(&sdk).unwrap(), 0);
     assert!(api::DemoImplicit::new(&sdk, -1).is_err());
-    assert_eq!(sdk.raw().demo_living_get().unwrap(), 0);
+    assert_eq!(raw::demo::living(&sdk).unwrap(), 0);
 } }
 "#;
-    let replacements = [
-        ("OBJECT_CONSTRUCT", name("demo_Object_construct_", None)),
-        ("ADD_INT", name("demo_Object_Add_", Some("i32"))),
-        ("ADD_DOUBLE", name("demo_Object_Add_", Some("f64"))),
-        ("MUT_REF", name("demo_Object_Ref_", Some("*mut types::demo_Object"))),
-        ("CONST_REF", name("demo_Object_Ref_", Some("*const types::demo_Object"))),
-        ("FREE_INT", name("demo_Overload_", Some("i32"))),
-        ("FREE_DOUBLE", name("demo_Overload_", Some("f64"))),
-        ("BOX_CONSTRUCT", name("IntBox_construct_", None)),
-        ("IMPLICIT_CONSTRUCT", name("demo_Implicit_construct_", None)),
-        ("OWNED_BOX_CONSTRUCT", name("OwnedIntBox_construct_", None)),
-    ];
     let runtime_dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../crates/source2rust-sys/src");
     let runtime = fs::read_to_string(runtime_dir.join("client.rs"))?;
     for file in ["error.rs", "object.rs", "subscription.rs"] {
         fs::copy(runtime_dir.join(file), directory.path().join(file))?;
     }
     let harness = format!("{runtime}\n{harness}");
-    let harness = replacements
-        .into_iter()
-        .fold(harness.to_owned(), |source, (key, name)| source.replace(&format!("@{key}@"), &name));
     let harness_path = directory.path().join("harness.rs");
     fs::write(&harness_path, &harness)?;
     successful(
@@ -722,6 +773,7 @@ fn main() {
         );
     }
     let updated_fixture = FIXTURE
+        .replace("Probe_Read(int value)", "Probe_Read(short value)")
         .replace("struct Value { int value; };", "struct Value { int value; int extra; };")
         .replace("First = 3", "First = 4")
         .replace("inline double Overload(double v) { return v + 0.5; }", "")
@@ -796,7 +848,9 @@ fn check_frozen_contracts(group: &str, contracts: &BTreeMap<String, String>) -> 
         serde_json::from_str(include_str!("../tests/operation-contracts-v1.json"))?;
     for (operation, expected) in &reference[TARGET][group] {
         assert_eq!(
-            contracts.get(operation),
+            contracts
+                .iter()
+                .find_map(|(native, hash)| (native.replace("::", "_") == *operation).then_some(hash)),
             Some(expected),
             "frozen v1 contract: {operation} ({TARGET})"
         );
@@ -1004,8 +1058,8 @@ inline bool Unsubscribe(uint64_t) { auto value = std::move(registration); value-
     // Identical C function-pointer types must not hide a different native callback mapping.
     assert_ne!(old_contracts[&subscribe.name], renamed_contracts[&subscribe.name]);
     assert_eq!(
-        old_contracts["source2rust_sdk_adapters_Listener_Unsubscribe"],
-        renamed_contracts["source2rust_sdk_adapters_Listener_Unsubscribe"]
+        old_contracts["source2rust::sdk_adapters::Listener_Unsubscribe"],
+        renamed_contracts["source2rust::sdk_adapters::Listener_Unsubscribe"]
     );
     let mut bad = config;
     let invalid = parse(&fixture.replace("bool Filter(Value)", "Value Filter(Value)"))?;
@@ -1109,6 +1163,13 @@ fn coverage_changes_require_review_for_losses_and_new_unsupported_declarations()
     let identical = coverage_changes(&original, &original)?;
     assert!(!identical.breaking);
     assert!(identical.messages.is_empty());
+    let mut before: serde_json::Value = serde_json::from_str(&original)?;
+    before["operation_contracts"] = serde_json::json!({"old_name": "same_key"});
+    let mut after = before.clone();
+    after["operation_contracts"] = serde_json::json!({"new_name": "same_key"});
+    assert!(!coverage_changes(&before.to_string(), &after.to_string())?.breaking);
+    after["operation_contracts"] = serde_json::json!({"new_name": "different_key"});
+    assert!(coverage_changes(&before.to_string(), &after.to_string())?.breaking);
     let additions = report(&[
         ("Read int ()", "generated", "Read"),
         ("Write void (...) ", "adapted", "WriteText"),

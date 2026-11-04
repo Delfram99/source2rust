@@ -62,11 +62,6 @@ pub struct Sdk {
     _thread: PhantomData<Rc<()>>,
 }
 
-/// Low-level generated operations. Prefer the typed views in [`api`].
-pub struct RawSdk<'sdk> {
-    sdk: &'sdk Sdk,
-}
-
 impl Sdk {
     /// Loads the SDK extension. Each operation validates its own ABI on first use.
     pub fn connect() -> Result<Self, ConnectError> {
@@ -87,12 +82,7 @@ impl Sdk {
         })
     }
 
-    /// Accesses the raw pointer-based API without creating another connection or cache.
-    pub fn raw(&self) -> RawSdk<'_> {
-        RawSdk { sdk: self }
-    }
-
-    /// Checks a raw operation name before starting work that requires it.
+    /// Checks a path in [`raw`], for example `entity_system::global`.
     /// This only checks availability and ABI, not engine object validity.
     ///
     /// # Safety
@@ -110,12 +100,12 @@ impl Sdk {
 
     #[inline]
     fn resolve_operation(&self, index: usize) -> Result<Function, CallError> {
-        let (operation, cache_index, key) = &generated::OPERATIONS[index];
-        self.resolve(*cache_index, key, operation)
+        let (operation, native, key) = &generated::OPERATIONS[index];
+        self.resolve(index, key, operation, native)
     }
 
     #[inline]
-    fn resolve(&self, index: usize, key: &[u8; 32], operation: &'static str) -> Result<Function, CallError> {
+    fn resolve(&self, index: usize, key: &[u8; 32], operation: &'static str, native: &str) -> Result<Function, CallError> {
         let pages = self.functions.get_or_init(|| {
             (0..generated::OPERATIONS.len().div_ceil(CACHE_PAGE))
                 .map(|_| OnceCell::new())
@@ -129,7 +119,7 @@ impl Sdk {
         }
 
         let result = unsafe { (self.api.as_ref().resolve)(key.as_ptr()) }.ok_or_else(|| {
-            let name = std::ffi::CString::new(operation).expect("generated operation name");
+            let name = std::ffi::CString::new(native.replace("::", "_")).expect("generated operation name");
             match unsafe { (self.diagnostics.as_ref().status)(name.as_ptr(), key.as_ptr()) } {
                 2 => UnavailableReason::IncompatibleAbi,
                 3 => UnavailableReason::MissingService,

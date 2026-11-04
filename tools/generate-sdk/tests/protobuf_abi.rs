@@ -1,3 +1,5 @@
+#[path = "../../../crates/source2rust-mm/builder/input_hash.rs"]
+mod input_hash;
 #[path = "../../../crates/source2rust-mm/builder/sdk_abi.rs"]
 mod sdk_abi;
 
@@ -5,6 +7,28 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
 use std::process::Command;
+
+#[test]
+fn header_hash_preserves_arbitrary_bytes_and_normalizes_crlf() {
+    use sha2::{Digest, Sha256};
+
+    let bytes = b"// \xa9\n\rZ\n";
+    let expected = format!("{:x}", Sha256::digest(bytes));
+    assert_eq!(input_hash::digest(bytes), expected);
+    assert_eq!(input_hash::digest(b"// \xa9\r\n\rZ\r\n"), expected);
+    for binary in [b"\xff\xfe\r\n".as_slice(), b"\xfe\xff\r\n", b"\0\0\xfe\xff\r\n", b"x\0\r\n"] {
+        assert_eq!(input_hash::digest(binary), format!("{:x}", Sha256::digest(binary)));
+    }
+
+    let temp = tempfile::tempdir().unwrap();
+    let header = temp.path().join("client.pb.h");
+    let generated = std::slice::from_ref(&header);
+    let hashes = BTreeMap::from([("client.pb.h".into(), expected)]);
+    fs::write(&header, bytes).unwrap();
+    sdk_abi::validate_protobuf_inputs(temp.path(), generated, &hashes).unwrap();
+    fs::write(&header, b"// \xae\n\rZ\n").unwrap();
+    assert!(sdk_abi::validate_protobuf_inputs(temp.path(), generated, &hashes).is_err());
+}
 
 #[test]
 fn native_abi_tracks_protoc_output_independently_of_build_directory() {

@@ -21,9 +21,11 @@ fn package_external_bindings() {
     )).unwrap();
     let mut config = serde_json::json!({
         "extension": "test-server-config",
-        "headers": ["engine2/isource2serverconfig.h", "resourcesystem/iresourcesystem.h", "filesystem/ifilesystem.h", "networkbasetypes.pb.h", "tier0/icvar.h", "mathlib/mathlib.h"],
+        "headers": ["engine2/isource2serverconfig.h", "resourcesystem/iresourcesystem.h", "filesystem/ifilesystem.h", "networkbasetypes.pb.h", "tier0/icvar.h", "mathlib/mathlib.h", "steam/steam_gameserver.h", "steam/steam_api_flat.h"],
         "types": ["ISource2ServerConfig", "IResourceSystem", "IMemoryMappedFile"],
-        "functions": ["GetBarycentricCoords2D"],
+        "functions": ["GetBarycentricCoords2D", "SteamGameServer", "SteamAPI_ISteamGameServer_BUpdateUserData"],
+        "linked": ["SteamAPI_ISteamGameServer_BUpdateUserData"],
+        "sdk_libraries": {"windows": ["steam_api64.lib"], "linux": ["libsteam_api.so"]},
         "callbacks": {"IConVarListener": {"owner": "ICvar", "register": "RegisterCreationListeners", "unregister": "RemoveCreationListeners"}},
         "virtual_hooks": true
     });
@@ -62,7 +64,7 @@ pub struct State { pub sdk: Sdk, pub listener: Subscription }
 unsafe extern "C" fn release(_: *mut core::ffi::c_void) {}
 
 pub unsafe fn load(sdk: Sdk, owner: *mut types::ICvar) -> Result<Option<State>, test_bindings::CallError> {
-    let listener = unsafe { api::i_con_var_listener_subscribe(&sdk, owner, core::ptr::null_mut(), None, None, Some(release))? };
+    let listener = unsafe { api::i_con_var_listener::subscribe(&sdk, owner, core::ptr::null_mut(), None, None, Some(release))? };
     Ok(listener.map(|listener| State { sdk, listener }))
 }
 "#,
@@ -81,9 +83,11 @@ pub unsafe fn load(sdk: Sdk, owner: *mut types::ICvar) -> Result<Option<State>, 
     assert_eq!(fs::read(&report).unwrap(), previous);
 
     let coverage: serde_json::Value = serde_json::from_slice(&previous).unwrap();
+    assert!(coverage["sdk_inputs"]["public/steam/steam_gameserver.h"].is_string());
+    assert!(coverage["operation_contracts"]["SteamAPI_ISteamGameServer_BUpdateUserData"].is_string());
     assert_eq!(
-        coverage["public_api"]["fn GetBarycentricCoords2D"],
-        "(*const types::Vector2D, *const types::Vector2D, *const types::Vector2D, *const types::Vector2D, *mut f32) -> ()"
+        coverage["public_api"]["fn functions::barycentric_coords2_d"],
+        "(&crate::Sdk, *const types::Vector2D, *const types::Vector2D, *const types::Vector2D, *const types::Vector2D, *mut f32) -> ()"
     );
     let protobuf = coverage["protobuf_inputs"].as_object().unwrap();
     assert!(protobuf.contains_key("networkbasetypes.pb.h"));

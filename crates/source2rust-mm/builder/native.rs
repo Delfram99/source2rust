@@ -1,5 +1,4 @@
 use serde::Serialize;
-use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -84,12 +83,8 @@ pub fn build(
     write_if_changed(
         &paths.generated.join("sdk_abi.hpp"),
         format!(
-            "#pragma once\n#define S2R_SDK_ABI \"{abi}\"\n#define S2R_KHOOK_ABI \"{:x}\"\n",
-            Sha256::digest(
-                fs::read_to_string(paths.khook_include.join("khook.hpp"))?
-                    .replace("\r\n", "\n")
-                    .as_bytes()
-            )
+            "#pragma once\n#define S2R_SDK_ABI \"{abi}\"\n#define S2R_KHOOK_ABI \"{}\"\n",
+            super::input_hash::digest(&fs::read(paths.khook_include.join("khook.hpp"))?)
         )
         .as_bytes(),
     )?;

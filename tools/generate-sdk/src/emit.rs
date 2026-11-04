@@ -15,6 +15,7 @@ pub struct RustBindings {
     api: String,
     operations: String,
     pub ergonomic_api: BTreeMap<String, String>,
+    pub public_api: BTreeMap<String, String>,
 }
 
 impl RustBindings {
@@ -99,6 +100,7 @@ pub fn generate_named(model: &Model, includes: &str, target: &str, interface: &s
 #include <cstring>
 #include <memory>
 #include <new>
+#include <string_view>
 #include <type_traits>
 #include <utility>
 
@@ -108,33 +110,31 @@ static_assert((sizeof(wchar_t) == 2 && !std::is_signed_v<wchar_t>) || (sizeof(wc
     )?;
 
     let types = generate_types(model, &mut cpp)?;
-    let mut raw = String::from(
-        "//! Low-level operations and native storage types.
-
-pub use super::types;
-pub use crate::RawSdk as Sdk;
-
-impl crate::RawSdk<'_> {
-",
-    );
-
+    let api = crate::ergonomic::generate(model)?;
+    let public_api = model.public_api(&api.raw);
+    let mut modules = BTreeMap::new();
     for (index, function) in model.functions.iter().enumerate() {
         write_native_function(&mut cpp, index, function)?;
-        write_raw_method(&mut raw, index, function)?;
+        let operation = &api.raw[&function.name];
+        let (module, name) = operation.path.split_once("::").unwrap();
+        write_raw_method(modules.entry(module).or_insert_with(String::new), name, operation.index, function)?;
     }
-    raw.push_str("}\n");
+    let mut raw = String::from("//! Pointer-based SDK calls grouped by native type.\n");
+    for (module, methods) in modules {
+        let imports = if methods.contains("types::") { "use crate::types;\n" } else { "" };
+        writeln!(raw, "\npub mod {module} {{\n{imports}{methods}}}")?;
+    }
 
     write_resolver(&mut cpp, model, &contracts, interface, diagnostics)?;
-    let operations = generate_operations(model, &contracts)?;
-    let (api, ergonomic_api) = crate::ergonomic::generate(model)?;
-
+    let operations = generate_operations(&api.raw, &contracts)?;
     let rust = RustBindings {
         interface: interface.to_owned(),
         types,
         raw,
-        api,
+        api: api.code,
         operations,
-        ergonomic_api,
+        ergonomic_api: api.snapshot,
+        public_api,
     };
 
     Ok((rust, cpp))
@@ -233,9 +233,9 @@ static bool f{index}({parameters}) noexcept
     Ok(())
 }
 
-fn write_raw_method(methods: &mut String, index: usize, function: &Function) -> Result<()> {
+fn write_raw_method(methods: &mut String, name: &str, index: usize, function: &Function) -> Result<()> {
     let mut parameters = Vec::new();
-    let mut declarations = vec!["&self".to_owned()];
+    let mut declarations = vec!["sdk: &crate::Sdk".to_owned()];
     let mut arguments = Vec::new();
 
     for (name, ty) in &function.parameters {
@@ -257,7 +257,6 @@ fn write_raw_method(methods: &mut String, index: usize, function: &Function) -> 
     }
 
     let native = function.declaration.replace('`', "'");
-    let name = &function.name;
     let declarations = declarations.join(", ");
     let parameters = parameters.join(", ");
     writeln!(
@@ -271,7 +270,7 @@ fn write_raw_method(methods: &mut String, index: usize, function: &Function) -> 
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn {name}({declarations}) -> Result<{return_type}, crate::CallError> {{
-        let function: unsafe extern "C" fn({parameters}) -> bool = unsafe {{ core::mem::transmute(self.sdk.resolve_operation({index})?) }};"#
+        let function: unsafe extern "C" fn({parameters}) -> bool = unsafe {{ core::mem::transmute(sdk.resolve_operation({index})?) }};"#
     )?;
 
     let returns_value = function.result.is_some() && !function.record_result;
@@ -299,18 +298,20 @@ fn write_raw_method(methods: &mut String, index: usize, function: &Function) -> 
     Ok(())
 }
 
-fn generate_operations(model: &Model, contracts: &BTreeMap<String, String>) -> Result<String> {
+fn generate_operations(names: &crate::ergonomic::RawNames, contracts: &BTreeMap<String, String>) -> Result<String> {
     let mut operations = String::from(
         "//! Operation names and ABI keys in resolver order.
 
 #[rustfmt::skip]
-pub(crate) static OPERATIONS: &[(&str, usize, [u8; 32])] = &[
+pub(crate) static OPERATIONS: &[(&str, &str, [u8; 32])] = &[
 ",
     );
 
-    for (index, function) in model.functions.iter().enumerate() {
-        let key = key_bytes(&contracts[&function.name]);
-        writeln!(operations, "    ({:?}, {index}, [{key}]),", function.name)?;
+    let mut ordered: Vec<_> = names.iter().collect();
+    ordered.sort_by_key(|(_, op)| op.index);
+    for (native, op) in ordered {
+        let key = key_bytes(&contracts[native]);
+        writeln!(operations, "    ({:?}, {native:?}, [{key}]),", op.path)?;
     }
     operations.push_str("];\n");
 
@@ -392,9 +393,14 @@ static unsigned Status(const char* name, const unsigned char* key) noexcept
 
     if (name)
     {
+        constexpr std::string_view adapterNamespace = "source2rust::sdk_adapters::";
+        constexpr std::string_view wirePrefix = "source2rust_sdk_adapters_";
+        const std::string_view requested{name};
         for (const auto& entry : entries)
         {
-            if (std::strcmp(entry.name, name) == 0)
+            const std::string_view native{entry.name};
+            if (native == requested || (native.starts_with(adapterNamespace) && requested.starts_with(wirePrefix)
+                && native.substr(adapterNamespace.size()) == requested.substr(wirePrefix.size())))
                 return 2;
         }
     }

@@ -50,8 +50,8 @@ fn cache_is_lazy_and_caches_missing_operations() {
     let sdk = sdk();
     assert!(sdk.functions.get().is_none());
 
-    sdk.resolve(0, &[0; 32], "found").unwrap();
-    sdk.resolve(0, &[0; 32], "found").unwrap();
+    sdk.resolve(0, &[0; 32], "found", "found").unwrap();
+    sdk.resolve(0, &[0; 32], "found", "found").unwrap();
 
     for (index, reason) in [
         (1, UnavailableReason::MissingOperation),
@@ -61,7 +61,7 @@ fn cache_is_lazy_and_caches_missing_operations() {
         let key = [index as u8; 32];
         for _ in 0..2 {
             assert_eq!(
-                sdk.resolve(index, &key, "missing").unwrap_err(),
+                sdk.resolve(index, &key, "missing", "missing").unwrap_err(),
                 CallError::Unavailable {
                     operation: "missing",
                     reason
@@ -74,7 +74,7 @@ fn cache_is_lazy_and_caches_missing_operations() {
     let pages = sdk.functions.get().unwrap();
     assert_eq!(pages.iter().filter(|page| page.get().is_some()).count(), 1);
 
-    sdk.resolve(CACHE_PAGE, &[0; 32], "another page").unwrap();
+    sdk.resolve(CACHE_PAGE, &[0; 32], "another page", "another page").unwrap();
     assert_eq!(pages.iter().filter(|page| page.get().is_some()).count(), 2);
 
     assert!(generated::OPERATIONS.windows(2).all(|pair| pair[0].0 < pair[1].0));

@@ -1,5 +1,6 @@
 mod config;
 mod headers;
+pub mod input_hash;
 mod native;
 mod paths;
 mod sdk_abi;

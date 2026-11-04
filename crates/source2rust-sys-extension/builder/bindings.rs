@@ -1,6 +1,13 @@
-use crate::builder::BuildResult;
-use sha2::{Digest, Sha256};
+use crate::builder::{BuildResult, input_hash};
+use crate::libraries::{SdkLibraries, is_linux_shared};
+use serde::Deserialize;
 use std::{fs, path::Path};
+
+#[derive(Deserialize)]
+struct LinkConfig {
+    #[serde(default)]
+    sdk_libraries: SdkLibraries,
+}
 
 pub(super) fn validate(root: &Path, project: &Path, directory: &Path, platform: &str) -> BuildResult<serde_json::Value> {
     let report_path = directory.join(format!("coverage/{platform}.json"));
@@ -17,7 +24,8 @@ pub(super) fn validate(root: &Path, project: &Path, directory: &Path, platform: 
         return Err("SDK coverage has no operation contracts; regenerate bindings".into());
     }
 
-    if report["config_hash"].as_str() != Some(&hash(&config_path)?) {
+    let config = fs::read(&config_path)?;
+    if report["config_hash"].as_str() != Some(&input_hash::digest(&config)) {
         return Err(format!("s2sdk bindings for {platform} are stale; regenerate them with cargo sdk").into());
     }
 
@@ -28,7 +36,7 @@ pub(super) fn validate(root: &Path, project: &Path, directory: &Path, platform: 
 
     for (relative, expected) in inputs {
         validate_relative(relative)?;
-        if expected.as_str() != Some(&hash(&root.join("external/s2sdk").join(relative))?) {
+        if expected.as_str() != Some(&input_hash::digest(&fs::read(root.join("external/s2sdk").join(relative))?)) {
             return Err(format!("s2sdk header {relative} changed; regenerate {platform} bindings with cargo sdk").into());
         }
     }
@@ -43,8 +51,20 @@ pub(super) fn validate(root: &Path, project: &Path, directory: &Path, platform: 
         let path = root.join("crates/source2rust-sys/native").join(relative);
         println!("cargo:rerun-if-changed={}", path.display());
 
-        if expected.as_str() != Some(&hash(&path)?) {
+        if expected.as_str() != Some(&input_hash::digest(&fs::read(&path)?)) {
             return Err(format!("SDK binding input {relative} changed; regenerate {platform} bindings with cargo sdk").into());
+        }
+    }
+
+    let config: LinkConfig = serde_json::from_slice(&config)?;
+    for library in config.sdk_libraries.resolve(&root.join("external/s2sdk"), platform)? {
+        println!("cargo::rerun-if-changed={}", library.display());
+        if is_linux_shared(&library) {
+            // A full path would become a runtime dependency for ELF libraries without a SONAME.
+            println!("cargo::rustc-link-search=native={}", library.parent().unwrap().display());
+            println!("cargo::rustc-link-arg-cdylib=-l:{}", library.file_name().unwrap().to_string_lossy());
+        } else {
+            println!("cargo::rustc-link-arg-cdylib={}", library.display());
         }
     }
 
@@ -58,9 +78,4 @@ fn validate_relative(value: &str) -> BuildResult<()> {
     }
 
     Ok(())
-}
-
-fn hash(path: &Path) -> BuildResult<String> {
-    let contents = fs::read_to_string(path)?.replace("\r\n", "\n");
-    Ok(format!("{:x}", Sha256::digest(contents.as_bytes())))
 }
