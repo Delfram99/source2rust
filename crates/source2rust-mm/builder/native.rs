@@ -74,12 +74,10 @@ pub fn build(
     if let Some(expected) = protobuf_inputs {
         sdk_abi::validate_protobuf_inputs(&paths.protobuf, &protobuf_headers, expected)?;
     }
-    let mut sdk_headers = walk_headers(&paths.sdk.join("public"));
-    sdk_headers.extend(walk_headers(&paths.sdk.join("game")));
     let abi = sdk_abi::fingerprint(
         &std::env::var("TARGET")?,
         &paths.sdk,
-        sdk_headers,
+        &sdk.include_paths,
         &paths.protobuf,
         protobuf_headers,
     )?;
@@ -503,9 +501,7 @@ fn emit_rerun_directives(paths: &ProjectPaths, project_sources: &[PathBuf], depe
             println!("cargo::rerun-if-changed={}", source.display());
         }
     }
-    for header in walk_headers(&paths.cpp_dir) {
-        println!("cargo::rerun-if-changed={}", header.display());
-    }
+    println!("cargo::rerun-if-changed={}", paths.cpp_dir.display());
     for file in [&paths.plugin_metadata, &paths.build_config, &paths.manifest] {
         println!("cargo::rerun-if-changed={}", file.display());
     }
@@ -518,21 +514,6 @@ fn emit_rerun_directives(paths: &ProjectPaths, project_sources: &[PathBuf], depe
     println!("cargo::rerun-if-changed={}", paths.manifests.display());
     println!("cargo::rerun-if-changed={}", paths.root.join("external/nlohmann").display());
     println!("cargo::rerun-if-env-changed=SOURCE2RUST_SDK");
-}
-
-fn walk_headers(directory: &Path) -> Vec<PathBuf> {
-    let mut headers = Vec::new();
-    if let Ok(entries) = fs::read_dir(directory) {
-        for entry in entries.flatten() {
-            let path = entry.path();
-            if path.is_dir() {
-                headers.extend(walk_headers(&path));
-            } else if matches!(path.extension().and_then(|extension| extension.to_str()), Some("h" | "hpp" | "inl")) {
-                headers.push(path);
-            }
-        }
-    }
-    headers
 }
 
 #[derive(Serialize)]

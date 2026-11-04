@@ -62004,7 +62004,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `g_KV3Encoding_BinaryAuto`
+    /// `::g_KV3Encoding_BinaryAuto`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62012,7 +62012,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn g_KV3Encoding_BinaryAuto_get(&self) -> Result<*const types::KV3ID_t, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut *const types::KV3ID_t) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3730, &[0x43, 0xdd, 0xf2, 0x6f, 0x64, 0xd6, 0xf4, 0x0f, 0x8b, 0xe0, 0x5e, 0x03, 0xcb, 0x78, 0x05, 0x9a, 0xde, 0xf6, 0x9c, 0x37, 0xd3, 0xec, 0x7c, 0x47, 0x0b, 0xb0, 0x60, 0x30, 0xf9, 0x5c, 0xbd, 0xf5], "g_KV3Encoding_BinaryAuto_get")?) };
+        let function: unsafe extern "C" fn(*mut *const types::KV3ID_t) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3730, &[0xac, 0x29, 0xd4, 0xbf, 0xd7, 0xcb, 0xdb, 0x6c, 0xed, 0x0c, 0x11, 0x63, 0x5c, 0x4c, 0xe6, 0x60, 0x1b, 0xe8, 0xd5, 0x41, 0x2d, 0xc9, 0xf9, 0xb6, 0x33, 0x43, 0xc6, 0xd2, 0x39, 0x80, 0xc4, 0x1e], "g_KV3Encoding_BinaryAuto_get")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62020,7 +62020,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `g_KV3Encoding_BinaryBC`
+    /// `::g_KV3Encoding_BinaryBC`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62028,7 +62028,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn g_KV3Encoding_BinaryBC_get(&self) -> Result<*const types::KV3ID_t, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut *const types::KV3ID_t) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3731, &[0xa6, 0xac, 0x5b, 0xab, 0xea, 0x33, 0xcf, 0x11, 0xea, 0x2d, 0x4f, 0x92, 0x84, 0xb6, 0xf9, 0xe6, 0xc7, 0xe5, 0xc5, 0x2f, 0x4d, 0x42, 0x18, 0xa3, 0xea, 0x54, 0x9e, 0xbe, 0x74, 0x14, 0xb1, 0x46], "g_KV3Encoding_BinaryBC_get")?) };
+        let function: unsafe extern "C" fn(*mut *const types::KV3ID_t) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3731, &[0x65, 0xfc, 0x57, 0x38, 0x40, 0xfd, 0xdf, 0x39, 0xb7, 0x6c, 0x3f, 0xa1, 0x72, 0xcb, 0x24, 0xce, 0x8f, 0x7b, 0x6b, 0x4a, 0x1f, 0xa8, 0x27, 0x34, 0xf9, 0x4c, 0xfa, 0x0f, 0xd8, 0x38, 0x08, 0xd9], "g_KV3Encoding_BinaryBC_get")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62036,7 +62036,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `g_KV3Encoding_BinaryLZ4`
+    /// `::g_KV3Encoding_BinaryLZ4`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62044,7 +62044,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn g_KV3Encoding_BinaryLZ4_get(&self) -> Result<*const types::KV3ID_t, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut *const types::KV3ID_t) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3732, &[0xe6, 0x07, 0x64, 0x96, 0xb6, 0xdd, 0x00, 0x6e, 0x1c, 0x2b, 0x34, 0xa6, 0x6b, 0x70, 0x0c, 0x75, 0xf2, 0xc2, 0x4e, 0x0a, 0xaf, 0x83, 0x8b, 0xf5, 0xeb, 0x99, 0x8c, 0xdd, 0xdf, 0xc5, 0xa9, 0x91], "g_KV3Encoding_BinaryLZ4_get")?) };
+        let function: unsafe extern "C" fn(*mut *const types::KV3ID_t) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3732, &[0x4d, 0x4e, 0x6d, 0xa2, 0x94, 0x66, 0xd7, 0x62, 0xef, 0x06, 0x74, 0xcf, 0x8f, 0x24, 0x5a, 0x05, 0x46, 0x79, 0x19, 0x21, 0xf8, 0x35, 0x3f, 0x39, 0xbb, 0x96, 0xb3, 0xda, 0x7f, 0x82, 0x67, 0x1d], "g_KV3Encoding_BinaryLZ4_get")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62052,7 +62052,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `g_KV3Encoding_BinaryZSTD`
+    /// `::g_KV3Encoding_BinaryZSTD`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62060,7 +62060,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn g_KV3Encoding_BinaryZSTD_get(&self) -> Result<*const types::KV3ID_t, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut *const types::KV3ID_t) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3733, &[0x4b, 0xe5, 0xf6, 0x2f, 0x8d, 0x7f, 0x0e, 0xb7, 0x3d, 0xa3, 0xf5, 0xc4, 0x1c, 0x2d, 0x20, 0xef, 0xc7, 0xd5, 0x55, 0x82, 0x95, 0x38, 0x95, 0x4d, 0xd1, 0x77, 0xd3, 0x8d, 0xfc, 0xeb, 0x05, 0x71], "g_KV3Encoding_BinaryZSTD_get")?) };
+        let function: unsafe extern "C" fn(*mut *const types::KV3ID_t) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3733, &[0xfc, 0x18, 0xfa, 0x61, 0xf0, 0x4f, 0x17, 0x35, 0xde, 0x6d, 0xf5, 0xa1, 0x80, 0x5f, 0x17, 0xeb, 0x4d, 0x4b, 0x45, 0xc2, 0xa1, 0x74, 0x2e, 0x58, 0x98, 0xf5, 0x0e, 0xa0, 0x44, 0x26, 0xa7, 0x43], "g_KV3Encoding_BinaryZSTD_get")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62068,7 +62068,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `g_KV3Encoding_Binary`
+    /// `::g_KV3Encoding_Binary`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62076,7 +62076,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn g_KV3Encoding_Binary_get(&self) -> Result<*const types::KV3ID_t, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut *const types::KV3ID_t) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3734, &[0x0f, 0x14, 0xea, 0x03, 0x13, 0xc6, 0xb0, 0x65, 0xe8, 0x5c, 0x2f, 0xf7, 0xec, 0x8b, 0x02, 0x38, 0x23, 0x97, 0x35, 0xe1, 0xae, 0xb1, 0x51, 0xf8, 0x3e, 0xa5, 0x67, 0x8e, 0x67, 0x7b, 0x1b, 0xf5], "g_KV3Encoding_Binary_get")?) };
+        let function: unsafe extern "C" fn(*mut *const types::KV3ID_t) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3734, &[0x89, 0xd7, 0xe0, 0x91, 0xa3, 0x62, 0x07, 0x4d, 0x31, 0xd0, 0x92, 0x4c, 0x8e, 0x75, 0x67, 0x4d, 0x99, 0x6b, 0x96, 0x6f, 0xdd, 0xa3, 0x88, 0x64, 0xa6, 0x32, 0x7f, 0x9f, 0xd0, 0xa2, 0x97, 0xda], "g_KV3Encoding_Binary_get")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62084,7 +62084,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `g_KV3Encoding_Text`
+    /// `::g_KV3Encoding_Text`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62092,7 +62092,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn g_KV3Encoding_Text_get(&self) -> Result<*const types::KV3ID_t, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut *const types::KV3ID_t) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3735, &[0xa6, 0x68, 0x4a, 0x57, 0xce, 0xfc, 0x0d, 0x42, 0x26, 0x01, 0xe4, 0xb0, 0xe5, 0x4b, 0x52, 0x14, 0x66, 0x92, 0xfc, 0xe0, 0x5e, 0x32, 0x1c, 0x62, 0xf6, 0x4c, 0x19, 0x12, 0xe8, 0x0c, 0xb8, 0xfd], "g_KV3Encoding_Text_get")?) };
+        let function: unsafe extern "C" fn(*mut *const types::KV3ID_t) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3735, &[0x04, 0x0f, 0x6f, 0x66, 0x72, 0xdd, 0x1d, 0xb0, 0x8d, 0xc5, 0xe7, 0xe2, 0x8a, 0xf3, 0x35, 0x9f, 0x2c, 0x49, 0x27, 0x1b, 0xcd, 0xd5, 0xe4, 0xd4, 0x71, 0x60, 0x89, 0xda, 0x16, 0x1d, 0xc5, 0x4b], "g_KV3Encoding_Text_get")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62100,7 +62100,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `g_KV3Format_Generic`
+    /// `::g_KV3Format_Generic`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62108,7 +62108,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn g_KV3Format_Generic_get(&self) -> Result<*const types::KV3ID_t, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut *const types::KV3ID_t) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3736, &[0xe4, 0x1d, 0x82, 0x10, 0x58, 0xef, 0xb7, 0x8a, 0x54, 0x75, 0x3c, 0xf8, 0x37, 0x92, 0x02, 0x19, 0xbc, 0x43, 0x07, 0x4f, 0x72, 0x4b, 0xfb, 0xe3, 0x9b, 0x2d, 0xb0, 0xc2, 0x2d, 0xff, 0x83, 0xf0], "g_KV3Format_Generic_get")?) };
+        let function: unsafe extern "C" fn(*mut *const types::KV3ID_t) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3736, &[0x1e, 0x00, 0x31, 0x78, 0xb9, 0x72, 0x6a, 0xcf, 0x36, 0x60, 0x0f, 0x7b, 0xb5, 0x23, 0x8e, 0x5b, 0x79, 0x4d, 0x91, 0xd8, 0x6f, 0x6e, 0x10, 0x2e, 0xae, 0x2b, 0x4b, 0xc2, 0x54, 0x58, 0x38, 0x0a], "g_KV3Format_Generic_get")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62116,7 +62116,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `g_pCVar`
+    /// `::g_pCVar`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62124,7 +62124,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn g_pCVar_get(&self) -> Result<*mut types::ICvar, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut *mut types::ICvar) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3737, &[0x9b, 0xc8, 0x90, 0x0b, 0x21, 0xc3, 0x0d, 0x0e, 0x0c, 0x5f, 0x22, 0xda, 0xd3, 0x91, 0xad, 0x82, 0x46, 0x74, 0x0c, 0x44, 0xac, 0x0c, 0x5c, 0x73, 0xd3, 0x2b, 0x0a, 0xa0, 0x61, 0x8b, 0x32, 0x47], "g_pCVar_get")?) };
+        let function: unsafe extern "C" fn(*mut *mut types::ICvar) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3737, &[0x32, 0x96, 0x6e, 0xd9, 0x4b, 0x4e, 0x92, 0x0f, 0x49, 0x95, 0x6a, 0x4d, 0x0a, 0x5a, 0x98, 0x93, 0x51, 0x34, 0x53, 0x18, 0x49, 0xb9, 0x47, 0x84, 0xcb, 0xe8, 0xf6, 0xdd, 0xb8, 0xcd, 0xa2, 0x4d], "g_pCVar_get")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62132,7 +62132,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `g_pCVar`
+    /// `::g_pCVar`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62140,14 +62140,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn g_pCVar_set(&self, value: *mut types::ICvar) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::ICvar) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3738, &[0xd3, 0xb4, 0x86, 0xdf, 0x2c, 0x1a, 0x5f, 0xad, 0x25, 0x01, 0x5e, 0x60, 0x7a, 0x69, 0x0b, 0xa3, 0xa5, 0xff, 0xbf, 0x41, 0x4c, 0xb4, 0x48, 0x98, 0x62, 0x4d, 0x76, 0x4e, 0xee, 0xd0, 0x68, 0x53], "g_pCVar_set")?) };
+        let function: unsafe extern "C" fn(*mut types::ICvar) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3738, &[0x75, 0x05, 0x58, 0x22, 0xcf, 0x99, 0x88, 0x94, 0xe3, 0xd2, 0xf9, 0x6c, 0x6d, 0xcf, 0xdd, 0x59, 0x21, 0x50, 0x7b, 0x68, 0x28, 0xff, 0xd7, 0x0a, 0x5f, 0xf5, 0x23, 0x09, 0xe2, 0x1a, 0xc5, 0x41], "g_pCVar_set")?) };
         if unsafe { function(value) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `g_pEngineServer`
+    /// `::g_pEngineServer`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62155,7 +62155,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn g_pEngineServer_get(&self) -> Result<*mut types::IVEngineServer2, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut *mut types::IVEngineServer2) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3739, &[0x31, 0x62, 0xca, 0x11, 0x77, 0x52, 0xf6, 0xb6, 0x6c, 0x1c, 0x95, 0xa9, 0x38, 0x43, 0x1a, 0x67, 0xa0, 0xac, 0xeb, 0x3e, 0x9f, 0x79, 0xdb, 0x2e, 0x46, 0xf0, 0xf1, 0xe5, 0xaa, 0x29, 0xe9, 0x56], "g_pEngineServer_get")?) };
+        let function: unsafe extern "C" fn(*mut *mut types::IVEngineServer2) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3739, &[0x4a, 0xf4, 0xe2, 0xa8, 0x2c, 0xf2, 0x9d, 0xa4, 0xc5, 0x1c, 0x5f, 0x23, 0x86, 0x84, 0x7b, 0xb0, 0x5b, 0x30, 0x68, 0xe7, 0x7c, 0x03, 0x47, 0x81, 0xd1, 0xbe, 0xcf, 0xc4, 0xa0, 0x68, 0xa9, 0xc7], "g_pEngineServer_get")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62163,7 +62163,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `g_pEngineServer`
+    /// `::g_pEngineServer`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62171,14 +62171,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn g_pEngineServer_set(&self, value: *mut types::IVEngineServer2) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::IVEngineServer2) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3740, &[0x95, 0x57, 0x1f, 0x36, 0xcd, 0x14, 0xb1, 0xbb, 0x8c, 0x88, 0xe2, 0xda, 0xad, 0x2a, 0x84, 0x07, 0xa1, 0x91, 0xd7, 0xb6, 0x93, 0xed, 0xd8, 0x2c, 0x57, 0x5a, 0x38, 0xf0, 0xf7, 0x1e, 0xbb, 0x93], "g_pEngineServer_set")?) };
+        let function: unsafe extern "C" fn(*mut types::IVEngineServer2) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3740, &[0xb9, 0x69, 0x51, 0x03, 0x68, 0xbd, 0x26, 0xd5, 0x5b, 0x2e, 0x45, 0x8b, 0xeb, 0x22, 0x2e, 0x9c, 0xa4, 0x9e, 0x63, 0x15, 0x44, 0xcc, 0xb5, 0x6a, 0x86, 0x1d, 0x9a, 0x3c, 0x71, 0x9e, 0xf7, 0x40], "g_pEngineServer_set")?) };
         if unsafe { function(value) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `g_pFullFileSystem`
+    /// `::g_pFullFileSystem`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62186,7 +62186,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn g_pFullFileSystem_get(&self) -> Result<*mut types::IFileSystem, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut *mut types::IFileSystem) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3741, &[0xef, 0xb9, 0x75, 0x49, 0xa5, 0x91, 0x66, 0x41, 0x22, 0xdf, 0xdc, 0x53, 0x8a, 0xde, 0x95, 0x82, 0x52, 0x58, 0x25, 0xf3, 0x40, 0x1c, 0xd9, 0x87, 0xa6, 0xa6, 0x43, 0xc0, 0xac, 0x7b, 0x16, 0xe0], "g_pFullFileSystem_get")?) };
+        let function: unsafe extern "C" fn(*mut *mut types::IFileSystem) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3741, &[0xb7, 0x6a, 0x67, 0x28, 0xff, 0x95, 0xec, 0x7f, 0x9c, 0x6e, 0x54, 0xeb, 0xb5, 0x65, 0x8a, 0x73, 0xa8, 0x25, 0x65, 0x49, 0x5f, 0x95, 0xe4, 0x66, 0x74, 0xb1, 0x89, 0xcf, 0xe0, 0xf9, 0x4c, 0x47], "g_pFullFileSystem_get")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62194,7 +62194,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `g_pFullFileSystem`
+    /// `::g_pFullFileSystem`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62202,14 +62202,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn g_pFullFileSystem_set(&self, value: *mut types::IFileSystem) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::IFileSystem) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3742, &[0xf1, 0x2e, 0xc7, 0xe2, 0x4a, 0x42, 0xe1, 0x57, 0xe4, 0x99, 0x5a, 0xdd, 0xe7, 0xe4, 0x23, 0xfa, 0xcf, 0x61, 0x68, 0x05, 0x40, 0x36, 0x89, 0xa4, 0x6a, 0xd0, 0x42, 0x2d, 0x46, 0x1c, 0xc9, 0x41], "g_pFullFileSystem_set")?) };
+        let function: unsafe extern "C" fn(*mut types::IFileSystem) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3742, &[0xe6, 0x99, 0x95, 0xa8, 0xed, 0x9a, 0xfe, 0xff, 0xd7, 0x41, 0xd3, 0x73, 0x3c, 0x5c, 0x83, 0xb9, 0x5e, 0xb8, 0xe5, 0x35, 0x61, 0xe0, 0xf4, 0xd6, 0x0b, 0x0b, 0x33, 0x53, 0x33, 0x1e, 0xbd, 0x63], "g_pFullFileSystem_set")?) };
         if unsafe { function(value) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `g_pNetworkMessages`
+    /// `::g_pNetworkMessages`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62217,7 +62217,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn g_pNetworkMessages_get(&self) -> Result<*mut types::INetworkMessages, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut *mut types::INetworkMessages) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3743, &[0x72, 0xed, 0x7c, 0x0e, 0xd0, 0xc1, 0x30, 0x10, 0x89, 0x51, 0xc9, 0x70, 0x40, 0x4c, 0xb7, 0x62, 0x40, 0xd7, 0x7d, 0xdb, 0xd1, 0xf9, 0x66, 0xa8, 0xc5, 0xc2, 0x58, 0x23, 0xe6, 0x18, 0x28, 0xb9], "g_pNetworkMessages_get")?) };
+        let function: unsafe extern "C" fn(*mut *mut types::INetworkMessages) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3743, &[0xfa, 0x72, 0xe7, 0xda, 0x0a, 0xcb, 0xc6, 0xc4, 0xd8, 0x93, 0xd4, 0xcb, 0x66, 0xcc, 0x5b, 0x0a, 0xa8, 0x32, 0xe9, 0xd0, 0xd5, 0x75, 0x3d, 0x6a, 0x55, 0x87, 0x98, 0xb0, 0xa7, 0x09, 0x7e, 0x82], "g_pNetworkMessages_get")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62225,7 +62225,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `g_pNetworkMessages`
+    /// `::g_pNetworkMessages`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62233,14 +62233,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn g_pNetworkMessages_set(&self, value: *mut types::INetworkMessages) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::INetworkMessages) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3744, &[0xaa, 0x97, 0x8e, 0x48, 0x3b, 0x45, 0x8d, 0x6a, 0x2a, 0x3e, 0xc6, 0xfa, 0xbf, 0x6f, 0xa3, 0x8a, 0x39, 0xfa, 0x4e, 0x8a, 0x58, 0x37, 0x13, 0x80, 0xa0, 0x5b, 0x59, 0x36, 0x16, 0xb5, 0x09, 0x7f], "g_pNetworkMessages_set")?) };
+        let function: unsafe extern "C" fn(*mut types::INetworkMessages) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3744, &[0x78, 0xa0, 0xbc, 0x09, 0x2b, 0xf7, 0x25, 0x54, 0xb4, 0x85, 0xe5, 0xbe, 0x7c, 0x0e, 0x73, 0x01, 0xb8, 0x8c, 0xcd, 0x58, 0x87, 0xc2, 0x37, 0xbc, 0xd8, 0x2d, 0x2f, 0xab, 0xa0, 0x86, 0xa4, 0xed], "g_pNetworkMessages_set")?) };
         if unsafe { function(value) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `g_pNetworkServerService`
+    /// `::g_pNetworkServerService`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62248,7 +62248,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn g_pNetworkServerService_get(&self) -> Result<*mut types::INetworkServerService, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut *mut types::INetworkServerService) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3745, &[0xe1, 0x97, 0xd2, 0xc2, 0xc0, 0x6c, 0x0b, 0x6e, 0xc5, 0xe3, 0x65, 0xd0, 0xee, 0xda, 0x69, 0x29, 0xec, 0xc3, 0x7f, 0x07, 0xe4, 0x6c, 0xe9, 0x0e, 0x5a, 0xb9, 0x9b, 0xee, 0xaa, 0x7d, 0xfe, 0x40], "g_pNetworkServerService_get")?) };
+        let function: unsafe extern "C" fn(*mut *mut types::INetworkServerService) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3745, &[0xe8, 0xc9, 0xbe, 0x11, 0xe7, 0x5b, 0x0c, 0x45, 0xbc, 0x30, 0xa4, 0xa1, 0x03, 0x75, 0x22, 0x37, 0xc7, 0xdb, 0xc6, 0x90, 0x19, 0xdf, 0x3c, 0xe8, 0xd8, 0x15, 0x27, 0x2a, 0xf2, 0x30, 0x8a, 0x10], "g_pNetworkServerService_get")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62256,7 +62256,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `g_pNetworkServerService`
+    /// `::g_pNetworkServerService`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62264,14 +62264,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn g_pNetworkServerService_set(&self, value: *mut types::INetworkServerService) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::INetworkServerService) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3746, &[0x0d, 0x23, 0x51, 0x54, 0x23, 0xb0, 0x22, 0x97, 0x5e, 0x6b, 0xf7, 0xa8, 0xc0, 0xa4, 0xef, 0xa0, 0x61, 0xb7, 0xdb, 0xe7, 0x6d, 0x8d, 0x8e, 0xbe, 0xe6, 0xce, 0x58, 0xf8, 0xd4, 0x96, 0x6b, 0xac], "g_pNetworkServerService_set")?) };
+        let function: unsafe extern "C" fn(*mut types::INetworkServerService) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3746, &[0xa6, 0x3a, 0x43, 0xca, 0x01, 0x56, 0xb2, 0x43, 0xf8, 0xe8, 0x5c, 0xc4, 0x60, 0x35, 0xaf, 0xf0, 0x5b, 0x0a, 0x5e, 0x75, 0xc5, 0xcc, 0x70, 0x4b, 0x9f, 0x3c, 0x03, 0x56, 0x2f, 0xad, 0x5a, 0xb2], "g_pNetworkServerService_set")?) };
         if unsafe { function(value) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `g_pNetworkSystem`
+    /// `::g_pNetworkSystem`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62279,7 +62279,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn g_pNetworkSystem_get(&self) -> Result<*mut types::INetworkSystem, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut *mut types::INetworkSystem) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3747, &[0xf5, 0xdf, 0x67, 0xac, 0xc6, 0x5e, 0xe7, 0x7f, 0x9c, 0x1c, 0x56, 0xfc, 0x2c, 0x07, 0x5f, 0xb6, 0xd9, 0x5d, 0x2b, 0x91, 0x17, 0x58, 0x3b, 0x7d, 0xa4, 0xf9, 0x8c, 0x6f, 0xe1, 0xe2, 0xa7, 0x85], "g_pNetworkSystem_get")?) };
+        let function: unsafe extern "C" fn(*mut *mut types::INetworkSystem) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3747, &[0x59, 0xdd, 0xff, 0xf8, 0x5a, 0xed, 0x26, 0x13, 0x7c, 0x82, 0xbb, 0x25, 0xad, 0x39, 0x8b, 0x74, 0x3a, 0xd6, 0x33, 0xd9, 0xab, 0xbf, 0xf9, 0xce, 0x84, 0x40, 0x0f, 0xda, 0xde, 0x24, 0x39, 0x9d], "g_pNetworkSystem_get")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62287,7 +62287,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `g_pNetworkSystem`
+    /// `::g_pNetworkSystem`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62295,14 +62295,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn g_pNetworkSystem_set(&self, value: *mut types::INetworkSystem) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::INetworkSystem) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3748, &[0x22, 0x93, 0xb3, 0x0e, 0xae, 0xb7, 0x0e, 0x1e, 0x9e, 0x67, 0xdb, 0xb5, 0x9e, 0xb1, 0xc2, 0x2c, 0x3f, 0xc5, 0x1b, 0x42, 0xb4, 0x60, 0x43, 0xfd, 0x37, 0xc1, 0x5b, 0x88, 0x97, 0x9d, 0x2f, 0xdf], "g_pNetworkSystem_set")?) };
+        let function: unsafe extern "C" fn(*mut types::INetworkSystem) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3748, &[0x2b, 0xd2, 0x3a, 0x4c, 0x89, 0xfe, 0xc0, 0x2f, 0x7e, 0xfb, 0x8c, 0x46, 0xac, 0xbf, 0x7f, 0x9b, 0xba, 0x74, 0x34, 0xa5, 0x07, 0xbd, 0x31, 0x23, 0x11, 0x0d, 0x44, 0xdf, 0xaf, 0x0c, 0x18, 0x48], "g_pNetworkSystem_set")?) };
         if unsafe { function(value) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `g_pResourceSystem`
+    /// `::g_pResourceSystem`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62310,7 +62310,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn g_pResourceSystem_get(&self) -> Result<*mut types::IResourceSystem, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut *mut types::IResourceSystem) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3749, &[0x38, 0x71, 0x55, 0xbe, 0xd7, 0x92, 0x55, 0x07, 0xdd, 0xc1, 0x93, 0x1f, 0xba, 0xde, 0x2a, 0x92, 0xc9, 0xd2, 0x76, 0x22, 0xe8, 0xdc, 0xea, 0x8e, 0x37, 0xd8, 0x78, 0xae, 0xf4, 0x3e, 0xd7, 0x2a], "g_pResourceSystem_get")?) };
+        let function: unsafe extern "C" fn(*mut *mut types::IResourceSystem) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3749, &[0x6e, 0x82, 0x63, 0xdf, 0xfc, 0xd0, 0x02, 0xf9, 0xd2, 0x4c, 0x75, 0x6f, 0x17, 0xfd, 0xbd, 0x00, 0x34, 0x27, 0xec, 0x69, 0xb5, 0x89, 0x2b, 0xd6, 0x1a, 0x0c, 0xf0, 0x42, 0x78, 0xe0, 0x64, 0x97], "g_pResourceSystem_get")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62318,7 +62318,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `g_pResourceSystem`
+    /// `::g_pResourceSystem`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62326,14 +62326,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn g_pResourceSystem_set(&self, value: *mut types::IResourceSystem) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::IResourceSystem) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3750, &[0x30, 0x41, 0x54, 0x33, 0x67, 0x55, 0xef, 0x26, 0x04, 0x7e, 0x89, 0x67, 0x9e, 0x19, 0x8e, 0x84, 0xd6, 0x67, 0xa1, 0x25, 0x78, 0x0e, 0x21, 0x51, 0x8d, 0xa3, 0xda, 0xa1, 0xa7, 0x57, 0x52, 0xf0], "g_pResourceSystem_set")?) };
+        let function: unsafe extern "C" fn(*mut types::IResourceSystem) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3750, &[0x9a, 0x9b, 0x9f, 0x99, 0xa0, 0x85, 0xb7, 0xc5, 0x79, 0xca, 0x75, 0x6c, 0x5d, 0xd9, 0x5c, 0x5d, 0x5e, 0xe5, 0x6f, 0xaf, 0xa5, 0x3b, 0x1a, 0x9d, 0x59, 0xb9, 0x6a, 0xe3, 0x12, 0xa1, 0xbe, 0x91], "g_pResourceSystem_set")?) };
         if unsafe { function(value) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `g_pSchemaSystem`
+    /// `::g_pSchemaSystem`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62341,7 +62341,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn g_pSchemaSystem_get(&self) -> Result<*mut types::ISchemaSystem, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut *mut types::ISchemaSystem) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3751, &[0x93, 0x03, 0xe9, 0x0a, 0x7a, 0x91, 0xe7, 0x8f, 0x9a, 0xa0, 0xe0, 0x88, 0x9f, 0xd5, 0x86, 0x79, 0xf1, 0xa3, 0xa7, 0x89, 0xfd, 0xd6, 0x06, 0xa8, 0x95, 0x3f, 0xf4, 0xf0, 0x46, 0x3d, 0x60, 0x93], "g_pSchemaSystem_get")?) };
+        let function: unsafe extern "C" fn(*mut *mut types::ISchemaSystem) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3751, &[0x7f, 0x0e, 0xd4, 0xef, 0xfa, 0x9a, 0xb6, 0xba, 0xb1, 0x96, 0x4f, 0x06, 0xcc, 0xc7, 0xd8, 0x57, 0xf8, 0xa2, 0x61, 0xb3, 0xb1, 0x5f, 0x0d, 0x2e, 0xec, 0x40, 0x5f, 0xc7, 0x37, 0x78, 0x21, 0x8c], "g_pSchemaSystem_get")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62349,7 +62349,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `g_pSchemaSystem`
+    /// `::g_pSchemaSystem`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62357,14 +62357,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn g_pSchemaSystem_set(&self, value: *mut types::ISchemaSystem) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::ISchemaSystem) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3752, &[0xd2, 0xdf, 0x49, 0x7d, 0x8e, 0xb9, 0xb1, 0x75, 0x13, 0x78, 0x2f, 0x04, 0x68, 0x4d, 0xcb, 0x7a, 0xba, 0x3b, 0x6d, 0x48, 0xa0, 0x77, 0x42, 0x79, 0x4d, 0x66, 0x10, 0xea, 0x30, 0x9b, 0xec, 0x1b], "g_pSchemaSystem_set")?) };
+        let function: unsafe extern "C" fn(*mut types::ISchemaSystem) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3752, &[0x74, 0xd9, 0xe7, 0xd4, 0xeb, 0x56, 0x58, 0x79, 0xe8, 0x8f, 0x3c, 0x59, 0x08, 0xdf, 0x2d, 0x92, 0x3e, 0xb6, 0x90, 0x9c, 0x22, 0x0e, 0xf1, 0x65, 0x75, 0xbe, 0x32, 0x0a, 0xe6, 0x98, 0xb3, 0x14], "g_pSchemaSystem_set")?) };
         if unsafe { function(value) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CBufferString_Create CBufferString ()`
+    /// `::source2rust::sdk_adapters::CBufferString_Create CBufferString ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62372,14 +62372,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CBufferString_Create(&self, result: *mut types::CBufferString) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::CBufferString) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3753, &[0xe6, 0xef, 0x21, 0xee, 0x7d, 0xac, 0xf1, 0xc9, 0x6f, 0x58, 0x6f, 0x9f, 0x6d, 0x51, 0xc6, 0xb6, 0xaa, 0xe8, 0xb9, 0xbe, 0x46, 0xb0, 0x75, 0x6e, 0xe6, 0x26, 0xe9, 0x6c, 0x53, 0x53, 0xbf, 0x5a], "source2rust_sdk_adapters_CBufferString_Create")?) };
+        let function: unsafe extern "C" fn(*mut types::CBufferString) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3753, &[0x4c, 0xd3, 0x58, 0x27, 0xf2, 0xe4, 0x20, 0x0d, 0x42, 0x9a, 0xdc, 0xdf, 0x95, 0xf7, 0x8d, 0x58, 0x3b, 0x53, 0x39, 0x41, 0xf6, 0x39, 0xb9, 0xc5, 0xc5, 0xeb, 0x24, 0x6b, 0xda, 0x50, 0x40, 0x23], "source2rust_sdk_adapters_CBufferString_Create")?) };
         if unsafe { function(result) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CBufferString_Destroy void (CBufferString *)`
+    /// `::source2rust::sdk_adapters::CBufferString_Destroy void (CBufferString *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62387,14 +62387,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CBufferString_Destroy(&self, arg0: *mut types::CBufferString) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::CBufferString) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3754, &[0xb8, 0xd0, 0x1b, 0xc2, 0x31, 0x74, 0xf9, 0x0b, 0x3b, 0x98, 0x4e, 0xf0, 0xbf, 0xaf, 0x3b, 0xff, 0x57, 0xfb, 0x29, 0x72, 0xe7, 0x4d, 0xb0, 0x5b, 0x0c, 0x1c, 0xc6, 0x10, 0xc6, 0x39, 0xbd, 0x85], "source2rust_sdk_adapters_CBufferString_Destroy")?) };
+        let function: unsafe extern "C" fn(*mut types::CBufferString) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3754, &[0x8a, 0xd6, 0xc7, 0x4a, 0xfc, 0x74, 0x83, 0xeb, 0x2f, 0x35, 0xdf, 0xec, 0xf3, 0x7a, 0x15, 0xc9, 0x62, 0x2f, 0xbe, 0x81, 0x4a, 0x76, 0x85, 0x39, 0xd1, 0x7d, 0xea, 0x83, 0x18, 0x60, 0x78, 0x1c], "source2rust_sdk_adapters_CBufferString_Destroy")?) };
         if unsafe { function(arg0) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CBufferString_Text const char *(const CBufferString *)`
+    /// `::source2rust::sdk_adapters::CBufferString_Text const char *(const CBufferString *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62402,7 +62402,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CBufferString_Text(&self, arg0: *const types::CBufferString) -> Result<*const core::ffi::c_char, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::CBufferString, *mut *const core::ffi::c_char) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3755, &[0x3a, 0x2a, 0x04, 0x1a, 0x76, 0x90, 0xa5, 0x18, 0x9f, 0x66, 0xf6, 0x91, 0xde, 0xb3, 0x55, 0xf2, 0xf2, 0x4a, 0x17, 0xc0, 0x03, 0xdb, 0x42, 0x04, 0x19, 0xde, 0x54, 0x63, 0x68, 0x58, 0x4d, 0x6f], "source2rust_sdk_adapters_CBufferString_Text")?) };
+        let function: unsafe extern "C" fn(*const types::CBufferString, *mut *const core::ffi::c_char) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3755, &[0xb1, 0xcc, 0x4d, 0x5b, 0xdb, 0xb5, 0x48, 0xe5, 0x8f, 0xc3, 0xa6, 0x7c, 0x71, 0xc7, 0x48, 0x27, 0x59, 0xae, 0x6c, 0x9c, 0xf7, 0x23, 0x13, 0x83, 0x1d, 0xc2, 0x96, 0x6c, 0xe9, 0xa1, 0x14, 0x12], "source2rust_sdk_adapters_CBufferString_Text")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62410,7 +62410,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CEntitySystem_GetGlobal CEntitySystem *()`
+    /// `::source2rust::sdk_adapters::CEntitySystem_GetGlobal CEntitySystem *()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62418,7 +62418,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CEntitySystem_GetGlobal(&self) -> Result<*mut types::CEntitySystem, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut *mut types::CEntitySystem) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3756, &[0xff, 0x28, 0xf5, 0x61, 0x8f, 0x56, 0x1e, 0xbb, 0xd4, 0x0d, 0x09, 0x90, 0x3c, 0xd9, 0x1a, 0x81, 0x89, 0x29, 0x06, 0xe4, 0x86, 0xed, 0x95, 0xa4, 0x6e, 0x14, 0xa0, 0x0a, 0x49, 0xc8, 0xb3, 0x31], "source2rust_sdk_adapters_CEntitySystem_GetGlobal")?) };
+        let function: unsafe extern "C" fn(*mut *mut types::CEntitySystem) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3756, &[0xec, 0x08, 0x28, 0x0c, 0xc9, 0x5e, 0x3d, 0x84, 0xab, 0x41, 0x5e, 0x58, 0xc2, 0x06, 0xd1, 0x17, 0xa1, 0xd4, 0x6b, 0x28, 0xd0, 0x62, 0x0f, 0xc5, 0x6a, 0xb7, 0x1e, 0xc6, 0x75, 0x73, 0xb7, 0x1e], "source2rust_sdk_adapters_CEntitySystem_GetGlobal")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62426,7 +62426,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CKV3MemberName_FromText CKV3MemberName (const char *, UtlSymLargeId_t)`
+    /// `::source2rust::sdk_adapters::CKV3MemberName_FromText CKV3MemberName (const char *, UtlSymLargeId_t)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62434,14 +62434,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CKV3MemberName_FromText(&self, arg0: *const core::ffi::c_char, arg1: u32, result: *mut types::CKV3MemberName) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*const core::ffi::c_char, u32, *mut types::CKV3MemberName) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3757, &[0xff, 0xc9, 0xc0, 0xf1, 0x08, 0x03, 0xcb, 0x95, 0xd0, 0xf3, 0xaf, 0x59, 0x7b, 0x63, 0xba, 0xba, 0xeb, 0x96, 0x3e, 0x3d, 0x82, 0xc9, 0xf4, 0x6a, 0x18, 0x3e, 0x0e, 0x8c, 0x73, 0x37, 0xd6, 0x28], "source2rust_sdk_adapters_CKV3MemberName_FromText")?) };
+        let function: unsafe extern "C" fn(*const core::ffi::c_char, u32, *mut types::CKV3MemberName) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3757, &[0x8c, 0x01, 0x96, 0x20, 0x8b, 0x3d, 0xee, 0x66, 0x80, 0x33, 0x86, 0x9c, 0xff, 0xab, 0xba, 0x53, 0x6e, 0x8f, 0xc0, 0xc1, 0x8b, 0x21, 0x93, 0x5d, 0x28, 0x94, 0x82, 0x38, 0xc5, 0x19, 0x6b, 0xdd], "source2rust_sdk_adapters_CKV3MemberName_FromText")?) };
         if unsafe { function(arg0, arg1, result) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CSchemaType_IsA_Atomic bool (CSchemaType *)`
+    /// `::source2rust::sdk_adapters::CSchemaType_IsA_Atomic bool (CSchemaType *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62449,7 +62449,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CSchemaType_IsA_Atomic(&self, arg0: *mut types::CSchemaType) -> Result<bool, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3758, &[0x1f, 0x06, 0xc4, 0x24, 0x35, 0xb3, 0x37, 0x82, 0x9b, 0x86, 0x86, 0xc0, 0x3c, 0x95, 0xd1, 0x75, 0x19, 0xf5, 0xbf, 0xb1, 0x44, 0xee, 0xfb, 0x56, 0x13, 0xe7, 0xf1, 0x9d, 0xa6, 0x86, 0x6b, 0x1b], "source2rust_sdk_adapters_CSchemaType_IsA_Atomic")?) };
+        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3758, &[0xa9, 0xbd, 0x69, 0x89, 0xc6, 0x0f, 0x3c, 0xe8, 0x52, 0x22, 0x47, 0xd1, 0xa1, 0xfa, 0x52, 0x4f, 0x20, 0xbf, 0xc1, 0xf7, 0x50, 0x17, 0xbe, 0xed, 0xcd, 0x08, 0x00, 0x6e, 0x94, 0x05, 0x14, 0xbd], "source2rust_sdk_adapters_CSchemaType_IsA_Atomic")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62457,7 +62457,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CSchemaType_IsA_Atomic_CollectionOfT bool (CSchemaType *)`
+    /// `::source2rust::sdk_adapters::CSchemaType_IsA_Atomic_CollectionOfT bool (CSchemaType *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62465,7 +62465,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CSchemaType_IsA_Atomic_CollectionOfT(&self, arg0: *mut types::CSchemaType) -> Result<bool, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3759, &[0x67, 0x6c, 0xe4, 0x06, 0x45, 0x70, 0x06, 0x92, 0xef, 0xb4, 0x8e, 0xdb, 0xaa, 0x13, 0x04, 0x56, 0x36, 0x77, 0x37, 0x21, 0x4e, 0xf4, 0x0a, 0x45, 0x2d, 0xc6, 0x9d, 0xbd, 0x4f, 0xce, 0x11, 0x6b], "source2rust_sdk_adapters_CSchemaType_IsA_Atomic_CollectionOfT")?) };
+        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3759, &[0xa5, 0x92, 0xa3, 0x4c, 0x09, 0x26, 0x8b, 0x8d, 0xa8, 0x14, 0x3b, 0xb3, 0xe5, 0x5e, 0xdb, 0x96, 0xac, 0x40, 0x8c, 0xdb, 0x45, 0x53, 0x6d, 0x85, 0x58, 0xac, 0xbd, 0x48, 0xd3, 0xf6, 0xa7, 0xaf], "source2rust_sdk_adapters_CSchemaType_IsA_Atomic_CollectionOfT")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62473,7 +62473,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CSchemaType_IsA_Atomic_I bool (CSchemaType *)`
+    /// `::source2rust::sdk_adapters::CSchemaType_IsA_Atomic_I bool (CSchemaType *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62481,7 +62481,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CSchemaType_IsA_Atomic_I(&self, arg0: *mut types::CSchemaType) -> Result<bool, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3760, &[0xa3, 0xb7, 0x67, 0x1a, 0x06, 0xbf, 0x81, 0xd2, 0x2d, 0xbe, 0x1b, 0x2c, 0xb7, 0xca, 0xbc, 0xba, 0xfc, 0x39, 0xf0, 0x72, 0x96, 0xc2, 0xea, 0x34, 0x49, 0x9f, 0xcf, 0x95, 0x10, 0x38, 0xbb, 0x7f], "source2rust_sdk_adapters_CSchemaType_IsA_Atomic_I")?) };
+        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3760, &[0xe4, 0x01, 0x6d, 0x6c, 0x8d, 0x8e, 0x94, 0x39, 0x05, 0x2a, 0xd2, 0x24, 0x4d, 0xf4, 0xe6, 0xb4, 0x0d, 0x92, 0xdc, 0x8c, 0xcf, 0x61, 0x40, 0xe6, 0xf7, 0x77, 0x7d, 0xa8, 0xbd, 0xc4, 0x0f, 0x62], "source2rust_sdk_adapters_CSchemaType_IsA_Atomic_I")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62489,7 +62489,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CSchemaType_IsA_Atomic_T bool (CSchemaType *)`
+    /// `::source2rust::sdk_adapters::CSchemaType_IsA_Atomic_T bool (CSchemaType *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62497,7 +62497,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CSchemaType_IsA_Atomic_T(&self, arg0: *mut types::CSchemaType) -> Result<bool, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3761, &[0x6c, 0x66, 0x7a, 0x53, 0x87, 0x41, 0xc5, 0x3b, 0x0b, 0xc2, 0x53, 0xe2, 0x69, 0x90, 0x4f, 0x15, 0xc6, 0xa2, 0xd5, 0x1f, 0x13, 0xd7, 0xfb, 0x49, 0x98, 0xfb, 0x3e, 0x5b, 0xc9, 0x1c, 0xff, 0xc5], "source2rust_sdk_adapters_CSchemaType_IsA_Atomic_T")?) };
+        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3761, &[0x33, 0xd2, 0x67, 0xd7, 0x3c, 0x87, 0x42, 0x96, 0xaf, 0x26, 0xdc, 0x90, 0x04, 0x93, 0xe2, 0x5a, 0xeb, 0x0c, 0x69, 0x53, 0xae, 0x9a, 0x2b, 0x70, 0x12, 0xbd, 0xbf, 0x84, 0x78, 0x40, 0x00, 0x34], "source2rust_sdk_adapters_CSchemaType_IsA_Atomic_T")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62505,7 +62505,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CSchemaType_IsA_Atomic_TT bool (CSchemaType *)`
+    /// `::source2rust::sdk_adapters::CSchemaType_IsA_Atomic_TT bool (CSchemaType *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62513,7 +62513,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CSchemaType_IsA_Atomic_TT(&self, arg0: *mut types::CSchemaType) -> Result<bool, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3762, &[0x31, 0x22, 0x89, 0xf7, 0xf0, 0x4b, 0xb0, 0xfc, 0x57, 0x7b, 0xf8, 0x87, 0xc5, 0x4d, 0x29, 0x99, 0xb6, 0x22, 0x6f, 0x07, 0x14, 0xdd, 0x8b, 0xdb, 0xed, 0xe4, 0x3e, 0xf4, 0x30, 0xe0, 0x82, 0x1c], "source2rust_sdk_adapters_CSchemaType_IsA_Atomic_TT")?) };
+        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3762, &[0xb2, 0x29, 0xec, 0x92, 0xd5, 0x67, 0x8a, 0x1f, 0x63, 0x81, 0x8b, 0x87, 0x03, 0x68, 0x70, 0x90, 0x40, 0x36, 0xa6, 0x03, 0x7d, 0xeb, 0x81, 0x1e, 0x0e, 0x6b, 0x91, 0xc8, 0x29, 0xc6, 0x4f, 0x33], "source2rust_sdk_adapters_CSchemaType_IsA_Atomic_TT")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62521,7 +62521,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CSchemaType_IsA_Bitfield bool (CSchemaType *)`
+    /// `::source2rust::sdk_adapters::CSchemaType_IsA_Bitfield bool (CSchemaType *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62529,7 +62529,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CSchemaType_IsA_Bitfield(&self, arg0: *mut types::CSchemaType) -> Result<bool, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3763, &[0xbb, 0xc0, 0x2e, 0x60, 0x1b, 0x88, 0xf7, 0xd6, 0x96, 0xe6, 0x28, 0xdb, 0x13, 0x98, 0x24, 0x0a, 0x4f, 0x03, 0xe9, 0x63, 0x59, 0x4b, 0xc8, 0xab, 0x61, 0x9e, 0xf0, 0xd1, 0xb5, 0x68, 0x60, 0x23], "source2rust_sdk_adapters_CSchemaType_IsA_Bitfield")?) };
+        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3763, &[0x98, 0x95, 0xa0, 0x3d, 0x67, 0x9e, 0xe1, 0x15, 0x56, 0x45, 0xad, 0x5b, 0x85, 0xb9, 0xc0, 0xb3, 0xfd, 0xcf, 0xaf, 0xa9, 0x70, 0xfe, 0x5b, 0x61, 0x97, 0xb2, 0x93, 0x7d, 0xdf, 0x8e, 0x74, 0xf8], "source2rust_sdk_adapters_CSchemaType_IsA_Bitfield")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62537,7 +62537,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CSchemaType_IsA_Builtin bool (CSchemaType *)`
+    /// `::source2rust::sdk_adapters::CSchemaType_IsA_Builtin bool (CSchemaType *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62545,7 +62545,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CSchemaType_IsA_Builtin(&self, arg0: *mut types::CSchemaType) -> Result<bool, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3764, &[0x8f, 0x19, 0xd6, 0x6f, 0xf7, 0x91, 0xdd, 0xd7, 0x8b, 0x5c, 0xa3, 0x2e, 0x02, 0x16, 0x58, 0xaf, 0xad, 0xd7, 0xae, 0xb8, 0x22, 0xf4, 0xf8, 0xd1, 0xf0, 0x89, 0x1e, 0x78, 0xe2, 0x91, 0x3a, 0x95], "source2rust_sdk_adapters_CSchemaType_IsA_Builtin")?) };
+        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3764, &[0x95, 0x2e, 0x91, 0x5d, 0x06, 0xe4, 0x52, 0xf3, 0x90, 0xbb, 0x7a, 0x68, 0xcc, 0xfb, 0x6d, 0xd7, 0xfd, 0x18, 0x99, 0x69, 0x69, 0x5e, 0xaa, 0xf8, 0x52, 0xe2, 0x2b, 0x48, 0x33, 0xe7, 0x1a, 0x92], "source2rust_sdk_adapters_CSchemaType_IsA_Builtin")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62553,7 +62553,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CSchemaType_IsA_DeclaredClass bool (CSchemaType *)`
+    /// `::source2rust::sdk_adapters::CSchemaType_IsA_DeclaredClass bool (CSchemaType *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62561,7 +62561,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CSchemaType_IsA_DeclaredClass(&self, arg0: *mut types::CSchemaType) -> Result<bool, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3765, &[0x6d, 0x69, 0xb0, 0x9c, 0x33, 0xfc, 0x26, 0x7b, 0x53, 0xbc, 0xe2, 0xb5, 0x00, 0xb5, 0x52, 0x47, 0xc2, 0x12, 0xbd, 0x49, 0x8b, 0x99, 0x4d, 0xb2, 0xb6, 0xef, 0xff, 0xab, 0x3e, 0x79, 0x4a, 0xe4], "source2rust_sdk_adapters_CSchemaType_IsA_DeclaredClass")?) };
+        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3765, &[0x92, 0xc4, 0x51, 0x9f, 0xa3, 0x08, 0x4b, 0xca, 0x5c, 0x0d, 0x91, 0xd6, 0x2b, 0x1e, 0x62, 0xe5, 0x0b, 0x46, 0x73, 0xec, 0xdc, 0x80, 0xe9, 0xeb, 0x07, 0x40, 0x41, 0x4c, 0xe3, 0x82, 0x37, 0x5c], "source2rust_sdk_adapters_CSchemaType_IsA_DeclaredClass")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62569,7 +62569,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CSchemaType_IsA_DeclaredEnum bool (CSchemaType *)`
+    /// `::source2rust::sdk_adapters::CSchemaType_IsA_DeclaredEnum bool (CSchemaType *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62577,7 +62577,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CSchemaType_IsA_DeclaredEnum(&self, arg0: *mut types::CSchemaType) -> Result<bool, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3766, &[0x97, 0x54, 0xc4, 0xa7, 0x7d, 0xd8, 0x5e, 0x65, 0xf5, 0xcb, 0x66, 0x88, 0x57, 0x40, 0x31, 0x4b, 0xca, 0x82, 0xb6, 0x57, 0x2d, 0x13, 0x8b, 0x3a, 0x6b, 0x2c, 0x38, 0xe0, 0xc8, 0xbf, 0x46, 0xbe], "source2rust_sdk_adapters_CSchemaType_IsA_DeclaredEnum")?) };
+        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3766, &[0x51, 0xba, 0xef, 0x47, 0x4c, 0x81, 0xa2, 0x52, 0x8d, 0x0d, 0xc0, 0xa1, 0x7c, 0xa8, 0xca, 0x91, 0x6f, 0x71, 0x7b, 0xda, 0xdb, 0xe3, 0x44, 0x4a, 0x80, 0x45, 0x6c, 0x64, 0x95, 0x25, 0x0b, 0x2f], "source2rust_sdk_adapters_CSchemaType_IsA_DeclaredEnum")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62585,7 +62585,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CSchemaType_IsA_FixedArray bool (CSchemaType *)`
+    /// `::source2rust::sdk_adapters::CSchemaType_IsA_FixedArray bool (CSchemaType *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62593,7 +62593,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CSchemaType_IsA_FixedArray(&self, arg0: *mut types::CSchemaType) -> Result<bool, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3767, &[0xcb, 0x49, 0x7f, 0x11, 0xd3, 0xdf, 0x44, 0x50, 0x71, 0xf2, 0x59, 0xd5, 0xef, 0x89, 0x44, 0xf8, 0xad, 0xcb, 0xbc, 0xd0, 0x7a, 0x62, 0x60, 0x51, 0x15, 0x14, 0x5b, 0xeb, 0xc4, 0xef, 0x92, 0xaf], "source2rust_sdk_adapters_CSchemaType_IsA_FixedArray")?) };
+        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3767, &[0x11, 0xde, 0x82, 0x27, 0xab, 0xc2, 0xb8, 0x9d, 0x14, 0x49, 0x5e, 0x05, 0x2a, 0x4f, 0x75, 0x8f, 0x53, 0xe0, 0x02, 0x1f, 0x91, 0x1d, 0x79, 0xef, 0x17, 0xf9, 0x14, 0xf9, 0x1a, 0x67, 0x5e, 0xda], "source2rust_sdk_adapters_CSchemaType_IsA_FixedArray")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62601,7 +62601,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CSchemaType_IsA_Ptr bool (CSchemaType *)`
+    /// `::source2rust::sdk_adapters::CSchemaType_IsA_Ptr bool (CSchemaType *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62609,7 +62609,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CSchemaType_IsA_Ptr(&self, arg0: *mut types::CSchemaType) -> Result<bool, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3768, &[0x29, 0x0b, 0x7d, 0x69, 0x61, 0xbc, 0x2b, 0x69, 0x1f, 0x16, 0x12, 0xb6, 0x84, 0x40, 0x55, 0xd8, 0xe5, 0x94, 0x95, 0xf6, 0xec, 0x10, 0xff, 0xb0, 0x36, 0x78, 0xf1, 0x49, 0x84, 0x66, 0xad, 0x14], "source2rust_sdk_adapters_CSchemaType_IsA_Ptr")?) };
+        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3768, &[0x22, 0x81, 0xeb, 0x3a, 0x5c, 0xfe, 0x91, 0x73, 0x81, 0x74, 0x1b, 0x4e, 0xbb, 0xe6, 0x86, 0x1a, 0xc0, 0xc8, 0x3d, 0x97, 0x07, 0x48, 0xbf, 0xd0, 0x39, 0x62, 0xe4, 0x01, 0x83, 0xc8, 0xf6, 0x89], "source2rust_sdk_adapters_CSchemaType_IsA_Ptr")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62617,7 +62617,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CSchemaType_ReinterpretAs_Atomic CSchemaType_Atomic *(CSchemaType *)`
+    /// `::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Atomic CSchemaType_Atomic *(CSchemaType *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62625,7 +62625,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic(&self, arg0: *mut types::CSchemaType) -> Result<*mut types::CSchemaType_Atomic, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut *mut types::CSchemaType_Atomic) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3769, &[0x81, 0x07, 0xc5, 0x82, 0xc4, 0x03, 0x9f, 0xff, 0xec, 0x05, 0x45, 0x79, 0xfc, 0x36, 0x9e, 0x23, 0xc7, 0xa9, 0x82, 0x0c, 0x31, 0x52, 0x52, 0x03, 0x39, 0x05, 0x86, 0x01, 0xca, 0x34, 0xad, 0x5d], "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic")?) };
+        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut *mut types::CSchemaType_Atomic) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3769, &[0xb2, 0xc7, 0xac, 0x46, 0x38, 0x06, 0x8f, 0xfd, 0xed, 0x79, 0x28, 0x9e, 0x14, 0xef, 0xf6, 0x56, 0x89, 0x06, 0x0a, 0x09, 0x8d, 0x7e, 0xaa, 0xe6, 0x35, 0xdb, 0x87, 0x41, 0x5d, 0x0e, 0xff, 0x0e], "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62633,7 +62633,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CSchemaType_ReinterpretAs_Atomic_CollectionOfT CSchemaType_Atomic_CollectionOfT *(CSchemaType *)`
+    /// `::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Atomic_CollectionOfT CSchemaType_Atomic_CollectionOfT *(CSchemaType *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62641,7 +62641,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_CollectionOfT(&self, arg0: *mut types::CSchemaType) -> Result<*mut types::CSchemaType_Atomic_CollectionOfT, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut *mut types::CSchemaType_Atomic_CollectionOfT) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3770, &[0x0e, 0x7d, 0x11, 0xb0, 0xf5, 0xd8, 0x40, 0xeb, 0x32, 0x68, 0xa7, 0xba, 0x57, 0xcf, 0xb6, 0xe5, 0xb6, 0xa4, 0x28, 0x50, 0xc9, 0x9a, 0x4b, 0x93, 0x30, 0x17, 0x17, 0x7f, 0x38, 0x1f, 0x76, 0x91], "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_CollectionOfT")?) };
+        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut *mut types::CSchemaType_Atomic_CollectionOfT) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3770, &[0xb1, 0x3e, 0x1f, 0x73, 0xab, 0x28, 0x1a, 0x76, 0x1c, 0x65, 0xf3, 0x22, 0x07, 0x01, 0xb5, 0xc7, 0xd1, 0xc1, 0x91, 0xd4, 0x1b, 0x0a, 0xe7, 0x18, 0x46, 0x65, 0xcb, 0x48, 0x0b, 0x16, 0xd8, 0x51], "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_CollectionOfT")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62649,7 +62649,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CSchemaType_ReinterpretAs_Atomic_I CSchemaType_Atomic_I *(CSchemaType *)`
+    /// `::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Atomic_I CSchemaType_Atomic_I *(CSchemaType *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62657,7 +62657,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_I(&self, arg0: *mut types::CSchemaType) -> Result<*mut types::CSchemaType_Atomic_I, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut *mut types::CSchemaType_Atomic_I) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3771, &[0xa6, 0xa1, 0x1c, 0x5a, 0x62, 0xce, 0x25, 0x9c, 0x3b, 0x1e, 0xea, 0x19, 0x68, 0x70, 0x0a, 0x9a, 0xc8, 0x29, 0xc0, 0x7e, 0x17, 0x6f, 0x10, 0xac, 0x43, 0xb7, 0x59, 0xff, 0x48, 0xaf, 0x6b, 0xc8], "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_I")?) };
+        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut *mut types::CSchemaType_Atomic_I) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3771, &[0x38, 0x49, 0x96, 0xdb, 0xe7, 0x18, 0x83, 0x5d, 0x94, 0x00, 0x33, 0xec, 0xe8, 0x0b, 0x06, 0x38, 0xd2, 0x38, 0xbf, 0xb0, 0x58, 0xc5, 0x41, 0xaf, 0xbe, 0x36, 0x1b, 0x54, 0x2f, 0xc3, 0x3f, 0x06], "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_I")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62665,7 +62665,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CSchemaType_ReinterpretAs_Atomic_T CSchemaType_Atomic_T *(CSchemaType *)`
+    /// `::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Atomic_T CSchemaType_Atomic_T *(CSchemaType *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62673,7 +62673,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_T(&self, arg0: *mut types::CSchemaType) -> Result<*mut types::CSchemaType_Atomic_T, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut *mut types::CSchemaType_Atomic_T) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3772, &[0x35, 0x9d, 0xe5, 0x21, 0x11, 0x6e, 0x2e, 0x95, 0x3a, 0x7f, 0x0d, 0x0d, 0x11, 0x3c, 0x30, 0xf3, 0x0f, 0x46, 0x9e, 0x26, 0x76, 0xa6, 0xd2, 0x59, 0x5a, 0xbc, 0x37, 0xa6, 0x78, 0x86, 0x62, 0x16], "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_T")?) };
+        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut *mut types::CSchemaType_Atomic_T) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3772, &[0x55, 0x1c, 0x06, 0xb0, 0x9d, 0x57, 0xdb, 0x8c, 0x04, 0x58, 0x0f, 0x0a, 0xd2, 0xc7, 0x5c, 0xe0, 0x07, 0x3e, 0x1a, 0xa6, 0x50, 0x05, 0xb5, 0x29, 0xa4, 0x79, 0x3c, 0x43, 0x3f, 0x08, 0x00, 0x58], "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_T")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62681,7 +62681,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CSchemaType_ReinterpretAs_Atomic_TT CSchemaType_Atomic_TT *(CSchemaType *)`
+    /// `::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Atomic_TT CSchemaType_Atomic_TT *(CSchemaType *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62689,7 +62689,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_TT(&self, arg0: *mut types::CSchemaType) -> Result<*mut types::CSchemaType_Atomic_TT, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut *mut types::CSchemaType_Atomic_TT) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3773, &[0xed, 0x83, 0x40, 0xfc, 0xc4, 0x0d, 0x81, 0x35, 0x06, 0x86, 0xa8, 0x03, 0x96, 0xad, 0x00, 0xd5, 0xe2, 0xac, 0x9f, 0x2d, 0x7e, 0x61, 0x9e, 0xd4, 0x9a, 0x5e, 0x20, 0xe8, 0x1e, 0x9a, 0x54, 0xb2], "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_TT")?) };
+        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut *mut types::CSchemaType_Atomic_TT) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3773, &[0xb7, 0xd2, 0x7c, 0x35, 0xe9, 0x4f, 0x58, 0x7d, 0xfc, 0xf0, 0x2a, 0xa5, 0xd9, 0x80, 0x8a, 0x04, 0x3c, 0xd4, 0xc8, 0x41, 0x53, 0xc5, 0x65, 0x43, 0xb4, 0xab, 0x35, 0x32, 0x93, 0xa9, 0x40, 0xa4], "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_TT")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62697,7 +62697,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CSchemaType_ReinterpretAs_Bitfield CSchemaType_Bitfield *(CSchemaType *)`
+    /// `::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Bitfield CSchemaType_Bitfield *(CSchemaType *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62705,7 +62705,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Bitfield(&self, arg0: *mut types::CSchemaType) -> Result<*mut types::CSchemaType_Bitfield, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut *mut types::CSchemaType_Bitfield) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3774, &[0x93, 0x69, 0x18, 0x17, 0x0a, 0x56, 0xee, 0x2c, 0xe7, 0xe9, 0xeb, 0x6b, 0xf7, 0x09, 0x0d, 0xe4, 0x8c, 0x35, 0xb0, 0x7a, 0x01, 0x3d, 0x6d, 0xf4, 0x4d, 0x12, 0xbf, 0x5d, 0xba, 0x89, 0xd7, 0x33], "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Bitfield")?) };
+        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut *mut types::CSchemaType_Bitfield) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3774, &[0xf1, 0x6e, 0x82, 0xe6, 0x0e, 0xe7, 0x83, 0x96, 0x54, 0x6c, 0x94, 0x60, 0xfc, 0x65, 0x4b, 0x70, 0x04, 0xbd, 0xc5, 0x42, 0x57, 0x27, 0x72, 0x4d, 0x95, 0x00, 0x06, 0x0f, 0x28, 0xfa, 0xe6, 0x15], "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Bitfield")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62713,7 +62713,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CSchemaType_ReinterpretAs_Builtin CSchemaType_Builtin *(CSchemaType *)`
+    /// `::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Builtin CSchemaType_Builtin *(CSchemaType *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62721,7 +62721,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Builtin(&self, arg0: *mut types::CSchemaType) -> Result<*mut types::CSchemaType_Builtin, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut *mut types::CSchemaType_Builtin) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3775, &[0x45, 0x9e, 0x0d, 0x72, 0x0d, 0xfe, 0x64, 0x66, 0x18, 0xa3, 0xc7, 0xe1, 0x7e, 0x30, 0x68, 0x9b, 0x39, 0x43, 0x93, 0x44, 0xf2, 0x5a, 0x6f, 0x6c, 0x0e, 0x28, 0x67, 0x6f, 0xc5, 0x8f, 0x1a, 0xf5], "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Builtin")?) };
+        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut *mut types::CSchemaType_Builtin) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3775, &[0x5d, 0x00, 0xde, 0x83, 0x6d, 0xe1, 0x62, 0xf9, 0x24, 0x86, 0x3a, 0x9f, 0x24, 0xc7, 0x82, 0xd0, 0x59, 0xf6, 0xbe, 0x93, 0xb9, 0xd3, 0x68, 0xf5, 0x48, 0x58, 0x84, 0x19, 0xb1, 0xc3, 0x14, 0x39], "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Builtin")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62729,7 +62729,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CSchemaType_ReinterpretAs_DeclaredClass CSchemaType_DeclaredClass *(CSchemaType *)`
+    /// `::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_DeclaredClass CSchemaType_DeclaredClass *(CSchemaType *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62737,7 +62737,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CSchemaType_ReinterpretAs_DeclaredClass(&self, arg0: *mut types::CSchemaType) -> Result<*mut types::CSchemaType_DeclaredClass, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut *mut types::CSchemaType_DeclaredClass) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3776, &[0xf3, 0xa6, 0x3b, 0x63, 0x6b, 0x7e, 0x44, 0x62, 0x7e, 0x7a, 0x43, 0xd6, 0x02, 0xb9, 0xa3, 0x52, 0x41, 0xca, 0x83, 0xea, 0xa9, 0x46, 0xa2, 0xa9, 0xaf, 0xee, 0x0b, 0x5c, 0xa0, 0xee, 0x88, 0x00], "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_DeclaredClass")?) };
+        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut *mut types::CSchemaType_DeclaredClass) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3776, &[0xd9, 0x5f, 0x87, 0xdc, 0x34, 0xa5, 0x6c, 0xb5, 0x50, 0xda, 0x04, 0xf8, 0x4b, 0x03, 0xe3, 0x83, 0xb6, 0x1a, 0x2a, 0xec, 0x35, 0x76, 0x48, 0x0e, 0xe3, 0x1f, 0xc8, 0xee, 0x67, 0x09, 0x67, 0x79], "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_DeclaredClass")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62745,7 +62745,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CSchemaType_ReinterpretAs_DeclaredEnum CSchemaType_DeclaredEnum *(CSchemaType *)`
+    /// `::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_DeclaredEnum CSchemaType_DeclaredEnum *(CSchemaType *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62753,7 +62753,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CSchemaType_ReinterpretAs_DeclaredEnum(&self, arg0: *mut types::CSchemaType) -> Result<*mut types::CSchemaType_DeclaredEnum, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut *mut types::CSchemaType_DeclaredEnum) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3777, &[0xb1, 0x73, 0x82, 0xc6, 0xff, 0x12, 0xc0, 0x41, 0xe1, 0x0d, 0xa1, 0xb7, 0x0d, 0xe4, 0xd7, 0x66, 0x35, 0x76, 0x5c, 0xd2, 0x8c, 0x53, 0xb6, 0x1f, 0x0d, 0xa7, 0x2d, 0x3a, 0xc3, 0x07, 0xa0, 0x5b], "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_DeclaredEnum")?) };
+        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut *mut types::CSchemaType_DeclaredEnum) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3777, &[0x80, 0xf9, 0xcb, 0xa0, 0x96, 0xab, 0x82, 0xe1, 0x1d, 0x98, 0xb1, 0x25, 0x23, 0xd4, 0xac, 0xd1, 0x78, 0xeb, 0x46, 0x1a, 0xe8, 0xa0, 0x55, 0x2b, 0xb9, 0x50, 0xe9, 0x4a, 0xfe, 0xe6, 0x15, 0x9b], "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_DeclaredEnum")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62761,7 +62761,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CSchemaType_ReinterpretAs_FixedArray CSchemaType_FixedArray *(CSchemaType *)`
+    /// `::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_FixedArray CSchemaType_FixedArray *(CSchemaType *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62769,7 +62769,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CSchemaType_ReinterpretAs_FixedArray(&self, arg0: *mut types::CSchemaType) -> Result<*mut types::CSchemaType_FixedArray, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut *mut types::CSchemaType_FixedArray) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3778, &[0x77, 0xec, 0x37, 0xe4, 0x58, 0xfe, 0x1b, 0x23, 0x5b, 0x1d, 0xf6, 0xf5, 0xf6, 0xd3, 0x90, 0xc4, 0xc7, 0x0c, 0x03, 0x0b, 0xdd, 0x59, 0x17, 0x0e, 0x4d, 0xf4, 0xe8, 0xda, 0x32, 0xd9, 0x37, 0xa3], "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_FixedArray")?) };
+        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut *mut types::CSchemaType_FixedArray) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3778, &[0x63, 0x52, 0x2b, 0xca, 0x51, 0x31, 0xda, 0xcb, 0xd3, 0xd4, 0x1e, 0x95, 0x6d, 0xd6, 0x1e, 0x97, 0x20, 0x13, 0x90, 0xde, 0xbd, 0x8d, 0xf3, 0x76, 0x6a, 0xee, 0xb5, 0xab, 0xc4, 0x75, 0xbb, 0xd4], "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_FixedArray")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62777,7 +62777,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CSchemaType_ReinterpretAs_Ptr CSchemaType_Ptr *(CSchemaType *)`
+    /// `::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Ptr CSchemaType_Ptr *(CSchemaType *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62785,7 +62785,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Ptr(&self, arg0: *mut types::CSchemaType) -> Result<*mut types::CSchemaType_Ptr, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut *mut types::CSchemaType_Ptr) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3779, &[0x88, 0x19, 0x7d, 0x69, 0x9b, 0x16, 0xdf, 0x52, 0x08, 0x9f, 0x24, 0x11, 0x96, 0x2d, 0x8b, 0xaa, 0x81, 0xc5, 0x3f, 0x1b, 0x80, 0x2f, 0xa2, 0x47, 0x4d, 0xfe, 0x23, 0x96, 0xbc, 0x24, 0x6a, 0x7d], "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Ptr")?) };
+        let function: unsafe extern "C" fn(*mut types::CSchemaType, *mut *mut types::CSchemaType_Ptr) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3779, &[0xe3, 0xef, 0x85, 0x4e, 0x9c, 0x78, 0x41, 0x5f, 0x16, 0xdc, 0x75, 0x22, 0xe1, 0xc8, 0xa4, 0xd2, 0xba, 0x20, 0x7d, 0x31, 0x55, 0x5a, 0x54, 0x22, 0x65, 0x9b, 0xce, 0xa9, 0xa4, 0xc7, 0x40, 0xcc], "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Ptr")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62793,7 +62793,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CServerSideClientBase_ClientPrintfText void (CServerSideClientBase *, const char *)`
+    /// `::source2rust::sdk_adapters::CServerSideClientBase_ClientPrintfText void (CServerSideClientBase *, const char *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62801,14 +62801,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CServerSideClientBase_ClientPrintfText(&self, arg0: *mut types::CServerSideClientBase, arg1: *const core::ffi::c_char) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::CServerSideClientBase, *const core::ffi::c_char) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3780, &[0x28, 0xd4, 0xcb, 0xac, 0x86, 0x6b, 0x09, 0xe4, 0xfc, 0x92, 0x62, 0x62, 0x07, 0x27, 0xd3, 0xae, 0xfe, 0x7c, 0xd1, 0x4f, 0x77, 0x0e, 0xa0, 0x45, 0x0b, 0x04, 0x53, 0x2d, 0xd2, 0x3c, 0xb1, 0x7c], "source2rust_sdk_adapters_CServerSideClientBase_ClientPrintfText")?) };
+        let function: unsafe extern "C" fn(*mut types::CServerSideClientBase, *const core::ffi::c_char) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3780, &[0x74, 0x1f, 0x7f, 0x89, 0xc3, 0xe1, 0xf1, 0x61, 0x22, 0x8c, 0x86, 0x54, 0x35, 0xb0, 0x8a, 0x23, 0xd8, 0x1a, 0xd8, 0xcf, 0x61, 0x61, 0xf7, 0x83, 0xd2, 0x4e, 0xca, 0x40, 0x92, 0x43, 0x8f, 0xb2], "source2rust_sdk_adapters_CServerSideClientBase_ClientPrintfText")?) };
         if unsafe { function(arg0, arg1) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CUtlBuffer_Create CUtlBuffer (int, int, CUtlBuffer::BufferFlags_t)`
+    /// `::source2rust::sdk_adapters::CUtlBuffer_Create CUtlBuffer (int, int, CUtlBuffer::BufferFlags_t)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62816,14 +62816,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CUtlBuffer_Create(&self, arg0: i32, arg1: i32, arg2: u32, result: *mut types::CUtlBuffer) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(i32, i32, u32, *mut types::CUtlBuffer) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3781, &[0x0f, 0xd7, 0xb9, 0xb0, 0x48, 0x56, 0x7a, 0xb9, 0xc1, 0x8b, 0xad, 0x6d, 0x2d, 0xb3, 0x50, 0x68, 0x22, 0xf5, 0x65, 0x8e, 0x18, 0x98, 0x25, 0xe5, 0xe3, 0xac, 0x5a, 0x7e, 0xaf, 0x49, 0x7c, 0x8b], "source2rust_sdk_adapters_CUtlBuffer_Create")?) };
+        let function: unsafe extern "C" fn(i32, i32, u32, *mut types::CUtlBuffer) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3781, &[0x23, 0xf5, 0x78, 0xa7, 0xef, 0x84, 0xba, 0x2f, 0x7d, 0x61, 0x79, 0x04, 0x31, 0x16, 0x83, 0x8b, 0xc2, 0x9e, 0xbf, 0x82, 0x45, 0x73, 0x86, 0x58, 0x5c, 0xe1, 0x6b, 0xf2, 0xa2, 0x21, 0x88, 0x02], "source2rust_sdk_adapters_CUtlBuffer_Create")?) };
         if unsafe { function(arg0, arg1, arg2, result) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CUtlBuffer_Data const void *(const CUtlBuffer *)`
+    /// `::source2rust::sdk_adapters::CUtlBuffer_Data const void *(const CUtlBuffer *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62831,7 +62831,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CUtlBuffer_Data(&self, arg0: *const types::CUtlBuffer) -> Result<*const core::ffi::c_void, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::CUtlBuffer, *mut *const core::ffi::c_void) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3782, &[0xe4, 0x43, 0x34, 0xf4, 0x16, 0x2b, 0x35, 0x24, 0x73, 0xab, 0xcd, 0x32, 0x7b, 0xe3, 0x63, 0x8f, 0xd9, 0x4f, 0x70, 0x5f, 0x48, 0xed, 0x2f, 0xae, 0x28, 0xa5, 0xc6, 0x0c, 0x2d, 0x7b, 0xf5, 0xc2], "source2rust_sdk_adapters_CUtlBuffer_Data")?) };
+        let function: unsafe extern "C" fn(*const types::CUtlBuffer, *mut *const core::ffi::c_void) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3782, &[0x86, 0x6f, 0x81, 0xc0, 0x7a, 0x29, 0xc8, 0x32, 0x11, 0xa5, 0x7c, 0xd5, 0x46, 0x7b, 0xd7, 0x94, 0x16, 0xa1, 0x17, 0xc6, 0x96, 0xd6, 0xfe, 0x06, 0xa7, 0xf2, 0xdc, 0x0e, 0x1c, 0xfe, 0x5f, 0x8d], "source2rust_sdk_adapters_CUtlBuffer_Data")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62839,7 +62839,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CUtlBuffer_Destroy void (CUtlBuffer *)`
+    /// `::source2rust::sdk_adapters::CUtlBuffer_Destroy void (CUtlBuffer *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62847,14 +62847,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CUtlBuffer_Destroy(&self, arg0: *mut types::CUtlBuffer) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::CUtlBuffer) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3783, &[0xfb, 0xf2, 0xbf, 0x20, 0xbd, 0x38, 0x23, 0x09, 0x0c, 0x05, 0xac, 0xbd, 0x4a, 0x2a, 0x67, 0x58, 0xb9, 0x5e, 0x4b, 0x6e, 0xf2, 0xbe, 0x84, 0xa7, 0x37, 0x53, 0x1c, 0x3e, 0x44, 0xd2, 0xf6, 0x75], "source2rust_sdk_adapters_CUtlBuffer_Destroy")?) };
+        let function: unsafe extern "C" fn(*mut types::CUtlBuffer) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3783, &[0xc4, 0x58, 0x05, 0x69, 0x2b, 0x29, 0x20, 0x7f, 0x3b, 0x89, 0x96, 0xa2, 0x19, 0x6f, 0x8d, 0x51, 0xf5, 0xf2, 0x6c, 0x7b, 0x39, 0x9a, 0x79, 0x35, 0xe0, 0x78, 0x1e, 0xb6, 0x81, 0xb7, 0x89, 0xed], "source2rust_sdk_adapters_CUtlBuffer_Destroy")?) };
         if unsafe { function(arg0) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CUtlBuffer_Size int (const CUtlBuffer *)`
+    /// `::source2rust::sdk_adapters::CUtlBuffer_Size int (const CUtlBuffer *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62862,7 +62862,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CUtlBuffer_Size(&self, arg0: *const types::CUtlBuffer) -> Result<i32, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::CUtlBuffer, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3784, &[0x5d, 0x50, 0x2c, 0xd6, 0xa8, 0x1f, 0x7a, 0x8b, 0xde, 0xfa, 0xec, 0x7c, 0xcb, 0xc6, 0x08, 0x75, 0x69, 0x88, 0x55, 0xcd, 0x06, 0x1c, 0xc2, 0x3f, 0x30, 0xbd, 0xd9, 0x7c, 0xb1, 0xe6, 0xa4, 0x09], "source2rust_sdk_adapters_CUtlBuffer_Size")?) };
+        let function: unsafe extern "C" fn(*const types::CUtlBuffer, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3784, &[0x75, 0x58, 0xa3, 0x63, 0x9b, 0xa7, 0xdb, 0xc0, 0x88, 0x6b, 0x30, 0x6e, 0x67, 0xd4, 0xe6, 0xb5, 0x76, 0xf5, 0x07, 0xe0, 0x1d, 0x50, 0x8d, 0x98, 0xb4, 0x3d, 0xad, 0x0a, 0x5c, 0x2e, 0x78, 0xf8], "source2rust_sdk_adapters_CUtlBuffer_Size")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62870,7 +62870,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CUtlString_Destroy void (CUtlString *)`
+    /// `::source2rust::sdk_adapters::CUtlString_Destroy void (CUtlString *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62878,14 +62878,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CUtlString_Destroy(&self, arg0: *mut types::CUtlString) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::CUtlString) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3785, &[0x92, 0xee, 0xb6, 0x29, 0xb8, 0x42, 0xb1, 0xf6, 0x4c, 0xff, 0x83, 0x58, 0x11, 0x44, 0xef, 0xa2, 0x79, 0xb8, 0x79, 0xd8, 0x11, 0x6b, 0xa0, 0x47, 0xc8, 0xf3, 0xa1, 0x2c, 0x6e, 0x38, 0x39, 0xdf], "source2rust_sdk_adapters_CUtlString_Destroy")?) };
+        let function: unsafe extern "C" fn(*mut types::CUtlString) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3785, &[0x77, 0x25, 0xff, 0xd1, 0x5a, 0x2d, 0xfc, 0xb0, 0x7d, 0x6b, 0x21, 0x3a, 0x17, 0xc2, 0x06, 0x78, 0x70, 0x73, 0x9f, 0xe5, 0xc9, 0x23, 0x0f, 0xb1, 0x8f, 0x0a, 0x2c, 0xb7, 0x2d, 0xed, 0x91, 0x7e], "source2rust_sdk_adapters_CUtlString_Destroy")?) };
         if unsafe { function(arg0) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CUtlString_FromText CUtlString (const char *)`
+    /// `::source2rust::sdk_adapters::CUtlString_FromText CUtlString (const char *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62893,14 +62893,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CUtlString_FromText(&self, arg0: *const core::ffi::c_char, result: *mut types::CUtlString) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*const core::ffi::c_char, *mut types::CUtlString) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3786, &[0x80, 0xa8, 0x87, 0xc1, 0x45, 0xb8, 0xb1, 0x91, 0x0d, 0xc9, 0xf9, 0x42, 0x04, 0xea, 0x78, 0x16, 0xb9, 0x0d, 0xb9, 0xcc, 0xcd, 0x00, 0x59, 0x40, 0x32, 0x5f, 0xe4, 0x5f, 0xd5, 0x57, 0x0d, 0x17], "source2rust_sdk_adapters_CUtlString_FromText")?) };
+        let function: unsafe extern "C" fn(*const core::ffi::c_char, *mut types::CUtlString) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3786, &[0x7c, 0x70, 0x6d, 0x6a, 0xe9, 0x09, 0x40, 0xbc, 0x7b, 0x5c, 0xd3, 0x21, 0x26, 0xd8, 0x12, 0x6f, 0xd2, 0x13, 0xad, 0xe4, 0x36, 0xbd, 0xbf, 0x82, 0x9f, 0x28, 0xbc, 0x5c, 0xbf, 0xfb, 0x35, 0x22], "source2rust_sdk_adapters_CUtlString_FromText")?) };
         if unsafe { function(arg0, result) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `CUtlString_Text const char *(const CUtlString *)`
+    /// `::source2rust::sdk_adapters::CUtlString_Text const char *(const CUtlString *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62908,7 +62908,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_CUtlString_Text(&self, arg0: *const types::CUtlString) -> Result<*const core::ffi::c_char, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::CUtlString, *mut *const core::ffi::c_char) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3787, &[0x8e, 0x1f, 0x04, 0x0d, 0x0f, 0x4e, 0x88, 0x48, 0x67, 0x58, 0x5e, 0x5c, 0xc5, 0x69, 0x17, 0x9a, 0xb1, 0xe8, 0x0e, 0xd9, 0x91, 0x36, 0x7f, 0x5b, 0x31, 0xda, 0x22, 0xc0, 0xfd, 0xfb, 0x60, 0x80], "source2rust_sdk_adapters_CUtlString_Text")?) };
+        let function: unsafe extern "C" fn(*const types::CUtlString, *mut *const core::ffi::c_char) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3787, &[0xf4, 0x13, 0x2f, 0x60, 0x6d, 0x0b, 0xea, 0x45, 0x01, 0x34, 0x5f, 0xde, 0x74, 0xd1, 0x71, 0xaa, 0xf0, 0x12, 0x77, 0xe9, 0x22, 0xaa, 0xf0, 0x6f, 0x9e, 0xf3, 0xc3, 0x75, 0x4a, 0xa7, 0x03, 0x07], "source2rust_sdk_adapters_CUtlString_Text")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62916,7 +62916,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ClientVectorBase_FindMatchWith int (const CUtlVectorBase<CServerSideClientBase *> *, source2rust::sdk_adapters::ClientVectorBaseMatch, void *)`
+    /// `::source2rust::sdk_adapters::ClientVectorBase_FindMatchWith int (const CUtlVectorBase<CServerSideClientBase *> *, source2rust::sdk_adapters::ClientVectorBaseMatch, void *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62924,7 +62924,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ClientVectorBase_FindMatchWith(&self, arg0: *const types::ClientVectorBase, arg1: Option<unsafe extern "C" fn(*const *mut types::CServerSideClientBase, *mut core::ffi::c_void) -> bool>, arg2: *mut core::ffi::c_void) -> Result<i32, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::ClientVectorBase, Option<unsafe extern "C" fn(*const *mut types::CServerSideClientBase, *mut core::ffi::c_void) -> bool>, *mut core::ffi::c_void, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3788, &[0x8d, 0x42, 0x61, 0x92, 0x60, 0x4d, 0x69, 0xbd, 0x74, 0x0a, 0x85, 0xfd, 0x3a, 0x8e, 0xae, 0x8b, 0x7c, 0x9e, 0x5e, 0x2b, 0x93, 0xf4, 0x1a, 0xd5, 0x11, 0x82, 0x9a, 0x00, 0x0f, 0x8e, 0xa2, 0x8a], "source2rust_sdk_adapters_ClientVectorBase_FindMatchWith")?) };
+        let function: unsafe extern "C" fn(*const types::ClientVectorBase, Option<unsafe extern "C" fn(*const *mut types::CServerSideClientBase, *mut core::ffi::c_void) -> bool>, *mut core::ffi::c_void, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3788, &[0x14, 0x4c, 0x08, 0x29, 0xea, 0x92, 0xf2, 0x86, 0xf0, 0x75, 0xee, 0xcf, 0x90, 0x06, 0x60, 0x5a, 0xbf, 0x39, 0x76, 0x14, 0x6f, 0xec, 0xe8, 0x2e, 0x9f, 0xf8, 0xd9, 0xd8, 0xc5, 0xfb, 0x55, 0x0b], "source2rust_sdk_adapters_ClientVectorBase_FindMatchWith")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, arg2, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62932,7 +62932,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ClientVectorBase_SortPredicateWith void (CUtlVectorBase<CServerSideClientBase *> *, source2rust::sdk_adapters::ClientVectorBaseLess, void *)`
+    /// `::source2rust::sdk_adapters::ClientVectorBase_SortPredicateWith void (CUtlVectorBase<CServerSideClientBase *> *, source2rust::sdk_adapters::ClientVectorBaseLess, void *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62940,14 +62940,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ClientVectorBase_SortPredicateWith(&self, arg0: *mut types::ClientVectorBase, arg1: Option<unsafe extern "C" fn(*const *mut types::CServerSideClientBase, *const *mut types::CServerSideClientBase, *mut core::ffi::c_void) -> bool>, arg2: *mut core::ffi::c_void) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::ClientVectorBase, Option<unsafe extern "C" fn(*const *mut types::CServerSideClientBase, *const *mut types::CServerSideClientBase, *mut core::ffi::c_void) -> bool>, *mut core::ffi::c_void) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3789, &[0xb5, 0xe0, 0xc6, 0x3c, 0x5d, 0x2c, 0x12, 0x71, 0xfc, 0xd9, 0xdc, 0x03, 0x22, 0x56, 0x49, 0x27, 0x60, 0xc3, 0x5c, 0xa8, 0x77, 0x45, 0xf2, 0xfa, 0xce, 0xf9, 0x22, 0x34, 0x1e, 0x89, 0x66, 0xdb], "source2rust_sdk_adapters_ClientVectorBase_SortPredicateWith")?) };
+        let function: unsafe extern "C" fn(*mut types::ClientVectorBase, Option<unsafe extern "C" fn(*const *mut types::CServerSideClientBase, *const *mut types::CServerSideClientBase, *mut core::ffi::c_void) -> bool>, *mut core::ffi::c_void) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3789, &[0xe9, 0xfc, 0x8a, 0xda, 0x55, 0xbb, 0x6d, 0xee, 0x6c, 0xc1, 0x0c, 0xf1, 0xbf, 0xc0, 0x27, 0x70, 0x66, 0x27, 0x5d, 0x1c, 0x39, 0xd8, 0x64, 0x6f, 0x89, 0x4e, 0x02, 0xa7, 0x4c, 0x9c, 0x55, 0xb9], "source2rust_sdk_adapters_ClientVectorBase_SortPredicateWith")?) };
         if unsafe { function(arg0, arg1, arg2) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ClientVectorBase_SortWith void (CUtlVectorBase<CServerSideClientBase *> *, source2rust::sdk_adapters::ClientVectorBaseLess, void *)`
+    /// `::source2rust::sdk_adapters::ClientVectorBase_SortWith void (CUtlVectorBase<CServerSideClientBase *> *, source2rust::sdk_adapters::ClientVectorBaseLess, void *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62955,14 +62955,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ClientVectorBase_SortWith(&self, arg0: *mut types::ClientVectorBase, arg1: Option<unsafe extern "C" fn(*const *mut types::CServerSideClientBase, *const *mut types::CServerSideClientBase, *mut core::ffi::c_void) -> bool>, arg2: *mut core::ffi::c_void) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::ClientVectorBase, Option<unsafe extern "C" fn(*const *mut types::CServerSideClientBase, *const *mut types::CServerSideClientBase, *mut core::ffi::c_void) -> bool>, *mut core::ffi::c_void) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3790, &[0x85, 0x25, 0xb1, 0x27, 0xfa, 0x84, 0xdb, 0xae, 0x71, 0x13, 0x16, 0x22, 0x09, 0xb6, 0x62, 0x60, 0x65, 0xb7, 0x2e, 0x2e, 0x26, 0x2a, 0x43, 0xfd, 0x1d, 0x48, 0x1d, 0xf7, 0x33, 0x5e, 0x64, 0xb2], "source2rust_sdk_adapters_ClientVectorBase_SortWith")?) };
+        let function: unsafe extern "C" fn(*mut types::ClientVectorBase, Option<unsafe extern "C" fn(*const *mut types::CServerSideClientBase, *const *mut types::CServerSideClientBase, *mut core::ffi::c_void) -> bool>, *mut core::ffi::c_void) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3790, &[0x01, 0x30, 0xd9, 0xc2, 0xe9, 0x0c, 0xee, 0xbd, 0xf3, 0xe1, 0x47, 0xfe, 0x9d, 0x6c, 0x7a, 0x7e, 0x16, 0xa2, 0xf9, 0x72, 0xde, 0xe4, 0x49, 0xe0, 0xc5, 0xc9, 0xcd, 0xad, 0x41, 0x93, 0x6e, 0x70], "source2rust_sdk_adapters_ClientVectorBase_SortWith")?) };
         if unsafe { function(arg0, arg1, arg2) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ClientVectorBase_SortedFindLessOrEqualRangeWith int (const CUtlVectorBase<CServerSideClientBase *> *, const source2rust::sdk_adapters::ClientVectorBaseElement &, source2rust::sdk_adapters::ClientVectorBaseLess, void *, int, int)`
+    /// `::source2rust::sdk_adapters::ClientVectorBase_SortedFindLessOrEqualRangeWith int (const CUtlVectorBase<CServerSideClientBase *> *, const source2rust::sdk_adapters::ClientVectorBaseElement &, source2rust::sdk_adapters::ClientVectorBaseLess, void *, int, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62970,7 +62970,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ClientVectorBase_SortedFindLessOrEqualRangeWith(&self, arg0: *const types::ClientVectorBase, arg1: *const *mut types::CServerSideClientBase, arg2: Option<unsafe extern "C" fn(*const *mut types::CServerSideClientBase, *const *mut types::CServerSideClientBase, *mut core::ffi::c_void) -> bool>, arg3: *mut core::ffi::c_void, arg4: i32, arg5: i32) -> Result<i32, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::ClientVectorBase, *const *mut types::CServerSideClientBase, Option<unsafe extern "C" fn(*const *mut types::CServerSideClientBase, *const *mut types::CServerSideClientBase, *mut core::ffi::c_void) -> bool>, *mut core::ffi::c_void, i32, i32, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3791, &[0x45, 0xee, 0x11, 0x8b, 0x5f, 0x1d, 0x82, 0xa9, 0x55, 0x89, 0x8a, 0x5b, 0xb8, 0x0f, 0xc2, 0x99, 0x8e, 0x5e, 0x9d, 0x0b, 0xfd, 0x95, 0x7d, 0x8a, 0x5e, 0x5a, 0x33, 0xe0, 0xef, 0x0d, 0x27, 0x69], "source2rust_sdk_adapters_ClientVectorBase_SortedFindLessOrEqualRangeWith")?) };
+        let function: unsafe extern "C" fn(*const types::ClientVectorBase, *const *mut types::CServerSideClientBase, Option<unsafe extern "C" fn(*const *mut types::CServerSideClientBase, *const *mut types::CServerSideClientBase, *mut core::ffi::c_void) -> bool>, *mut core::ffi::c_void, i32, i32, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3791, &[0x01, 0xf5, 0x9f, 0x83, 0x0f, 0x85, 0x71, 0x2f, 0x32, 0xba, 0x4b, 0x05, 0x6e, 0x9b, 0x7c, 0xad, 0xdd, 0xdb, 0x85, 0x61, 0x76, 0xd5, 0x55, 0xa0, 0xdb, 0xab, 0xec, 0x9b, 0xe9, 0xeb, 0xde, 0x16], "source2rust_sdk_adapters_ClientVectorBase_SortedFindLessOrEqualRangeWith")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, arg2, arg3, arg4, arg5, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62978,7 +62978,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ClientVectorBase_SortedFindLessOrEqualWith int (const CUtlVectorBase<CServerSideClientBase *> *, const source2rust::sdk_adapters::ClientVectorBaseElement &, source2rust::sdk_adapters::ClientVectorBaseLess, void *)`
+    /// `::source2rust::sdk_adapters::ClientVectorBase_SortedFindLessOrEqualWith int (const CUtlVectorBase<CServerSideClientBase *> *, const source2rust::sdk_adapters::ClientVectorBaseElement &, source2rust::sdk_adapters::ClientVectorBaseLess, void *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -62986,7 +62986,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ClientVectorBase_SortedFindLessOrEqualWith(&self, arg0: *const types::ClientVectorBase, arg1: *const *mut types::CServerSideClientBase, arg2: Option<unsafe extern "C" fn(*const *mut types::CServerSideClientBase, *const *mut types::CServerSideClientBase, *mut core::ffi::c_void) -> bool>, arg3: *mut core::ffi::c_void) -> Result<i32, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::ClientVectorBase, *const *mut types::CServerSideClientBase, Option<unsafe extern "C" fn(*const *mut types::CServerSideClientBase, *const *mut types::CServerSideClientBase, *mut core::ffi::c_void) -> bool>, *mut core::ffi::c_void, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3792, &[0xd3, 0x96, 0x25, 0x8c, 0xc2, 0x5f, 0xae, 0x59, 0xba, 0x2b, 0xeb, 0xf0, 0xc0, 0x71, 0x86, 0x3d, 0xd7, 0x0d, 0x30, 0x4f, 0x07, 0xd2, 0x44, 0xa4, 0xda, 0xb5, 0x56, 0x80, 0x54, 0x6b, 0xef, 0x48], "source2rust_sdk_adapters_ClientVectorBase_SortedFindLessOrEqualWith")?) };
+        let function: unsafe extern "C" fn(*const types::ClientVectorBase, *const *mut types::CServerSideClientBase, Option<unsafe extern "C" fn(*const *mut types::CServerSideClientBase, *const *mut types::CServerSideClientBase, *mut core::ffi::c_void) -> bool>, *mut core::ffi::c_void, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3792, &[0xcc, 0x71, 0x04, 0x4c, 0x35, 0xda, 0xe2, 0x2c, 0x38, 0x76, 0xe2, 0x08, 0xcc, 0xd3, 0x52, 0x9c, 0x39, 0x03, 0xa2, 0x74, 0x9f, 0xa9, 0xfb, 0xf6, 0xf4, 0x17, 0x37, 0x80, 0x98, 0x0a, 0x07, 0x3a], "source2rust_sdk_adapters_ClientVectorBase_SortedFindLessOrEqualWith")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, arg2, arg3, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -62994,7 +62994,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ClientVectorBase_SortedFindWith int (const CUtlVectorBase<CServerSideClientBase *> *, const source2rust::sdk_adapters::ClientVectorBaseElement &, source2rust::sdk_adapters::ClientVectorBaseLess, void *)`
+    /// `::source2rust::sdk_adapters::ClientVectorBase_SortedFindWith int (const CUtlVectorBase<CServerSideClientBase *> *, const source2rust::sdk_adapters::ClientVectorBaseElement &, source2rust::sdk_adapters::ClientVectorBaseLess, void *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63002,7 +63002,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ClientVectorBase_SortedFindWith(&self, arg0: *const types::ClientVectorBase, arg1: *const *mut types::CServerSideClientBase, arg2: Option<unsafe extern "C" fn(*const *mut types::CServerSideClientBase, *const *mut types::CServerSideClientBase, *mut core::ffi::c_void) -> bool>, arg3: *mut core::ffi::c_void) -> Result<i32, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::ClientVectorBase, *const *mut types::CServerSideClientBase, Option<unsafe extern "C" fn(*const *mut types::CServerSideClientBase, *const *mut types::CServerSideClientBase, *mut core::ffi::c_void) -> bool>, *mut core::ffi::c_void, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3793, &[0x4c, 0xab, 0xa0, 0xf6, 0xe6, 0xe3, 0x5f, 0xdb, 0x22, 0x8f, 0x85, 0xd4, 0xff, 0xdd, 0xbb, 0xd1, 0x74, 0xd8, 0xb6, 0x82, 0xb4, 0x66, 0xcb, 0x58, 0x04, 0x4b, 0xdb, 0x38, 0xfd, 0x56, 0xfa, 0xac], "source2rust_sdk_adapters_ClientVectorBase_SortedFindWith")?) };
+        let function: unsafe extern "C" fn(*const types::ClientVectorBase, *const *mut types::CServerSideClientBase, Option<unsafe extern "C" fn(*const *mut types::CServerSideClientBase, *const *mut types::CServerSideClientBase, *mut core::ffi::c_void) -> bool>, *mut core::ffi::c_void, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3793, &[0x9c, 0x90, 0x3f, 0x7e, 0xfb, 0xe0, 0x7b, 0xd2, 0x6e, 0x4d, 0x4a, 0xc8, 0xc5, 0x79, 0x5a, 0xbd, 0x6a, 0x24, 0xa8, 0x56, 0x80, 0x84, 0xb0, 0x9c, 0x3f, 0xed, 0xff, 0xb6, 0x4c, 0xf4, 0x7e, 0x8a], "source2rust_sdk_adapters_ClientVectorBase_SortedFindWith")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, arg2, arg3, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63010,7 +63010,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ClientVectorBase_SortedInsertWith int (CUtlVectorBase<CServerSideClientBase *> *, const source2rust::sdk_adapters::ClientVectorBaseElement &, source2rust::sdk_adapters::ClientVectorBaseLess, void *)`
+    /// `::source2rust::sdk_adapters::ClientVectorBase_SortedInsertWith int (CUtlVectorBase<CServerSideClientBase *> *, const source2rust::sdk_adapters::ClientVectorBaseElement &, source2rust::sdk_adapters::ClientVectorBaseLess, void *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63018,7 +63018,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ClientVectorBase_SortedInsertWith(&self, arg0: *mut types::ClientVectorBase, arg1: *const *mut types::CServerSideClientBase, arg2: Option<unsafe extern "C" fn(*const *mut types::CServerSideClientBase, *const *mut types::CServerSideClientBase, *mut core::ffi::c_void) -> bool>, arg3: *mut core::ffi::c_void) -> Result<i32, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::ClientVectorBase, *const *mut types::CServerSideClientBase, Option<unsafe extern "C" fn(*const *mut types::CServerSideClientBase, *const *mut types::CServerSideClientBase, *mut core::ffi::c_void) -> bool>, *mut core::ffi::c_void, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3794, &[0x12, 0x45, 0x40, 0x1c, 0xfb, 0x7b, 0x27, 0x44, 0x1f, 0xd5, 0x6d, 0x77, 0x97, 0xe2, 0x62, 0x2f, 0x5e, 0xdd, 0xad, 0xe2, 0x59, 0xb9, 0xe5, 0x8e, 0x1d, 0x96, 0x65, 0x91, 0xf0, 0xc5, 0xd4, 0x06], "source2rust_sdk_adapters_ClientVectorBase_SortedInsertWith")?) };
+        let function: unsafe extern "C" fn(*mut types::ClientVectorBase, *const *mut types::CServerSideClientBase, Option<unsafe extern "C" fn(*const *mut types::CServerSideClientBase, *const *mut types::CServerSideClientBase, *mut core::ffi::c_void) -> bool>, *mut core::ffi::c_void, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3794, &[0x03, 0x0c, 0x64, 0xa4, 0x37, 0x44, 0x3f, 0xad, 0x52, 0x18, 0xdc, 0x11, 0x20, 0x66, 0xba, 0x62, 0x70, 0x0d, 0x6c, 0xc4, 0x37, 0x9b, 0x87, 0x53, 0x43, 0x28, 0x01, 0x62, 0x43, 0x9a, 0x00, 0xdb], "source2rust_sdk_adapters_ClientVectorBase_SortedInsertWith")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, arg2, arg3, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63026,7 +63026,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_GetAs_Bool bool (const ConVarRefAbstract *, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Bool bool (const ConVarRefAbstract *, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63034,7 +63034,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Bool(&self, arg0: *const types::ConVarRefAbstract, arg1: i32) -> Result<bool, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3795, &[0x75, 0x2e, 0xe3, 0x44, 0x67, 0x64, 0xbd, 0xd8, 0x0b, 0x75, 0x17, 0xc4, 0x0f, 0x4b, 0xfb, 0x65, 0xb8, 0x2a, 0x51, 0x9c, 0xea, 0x27, 0xaf, 0x33, 0x3e, 0x0a, 0xe9, 0xc2, 0xee, 0xf1, 0x01, 0x80], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Bool")?) };
+        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3795, &[0x9e, 0xa8, 0xc0, 0x64, 0xfe, 0xf0, 0xd4, 0x81, 0xbe, 0xda, 0x87, 0xf8, 0xd0, 0xeb, 0xeb, 0x16, 0x45, 0x2f, 0xcb, 0xc7, 0xc3, 0x34, 0xe6, 0x33, 0x13, 0x29, 0xff, 0xe1, 0xf0, 0xa0, 0x79, 0x05], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Bool")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63042,7 +63042,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_GetAs_Color Color (const ConVarRefAbstract *, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Color Color (const ConVarRefAbstract *, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63050,14 +63050,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Color(&self, arg0: *const types::ConVarRefAbstract, arg1: i32, result: *mut types::Color) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut types::Color) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3796, &[0x5b, 0x2c, 0x4f, 0xef, 0x50, 0xff, 0x06, 0x74, 0x92, 0xd5, 0xf7, 0x93, 0xa1, 0x61, 0x93, 0xf9, 0x7a, 0x91, 0xba, 0x5e, 0xc1, 0xb3, 0x71, 0x61, 0xec, 0xae, 0xb0, 0x85, 0xa2, 0xbb, 0x63, 0xcc], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Color")?) };
+        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut types::Color) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3796, &[0xcc, 0x88, 0xcf, 0x25, 0x82, 0x8a, 0xd4, 0x51, 0x25, 0xf5, 0xeb, 0xc3, 0x83, 0x10, 0x21, 0xd7, 0x66, 0xad, 0xc3, 0xea, 0x85, 0x0d, 0x8f, 0x02, 0x3f, 0x48, 0xd2, 0xea, 0xd3, 0xb9, 0x0f, 0xb1], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Color")?) };
         if unsafe { function(arg0, arg1, result) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_GetAs_Float32 float32 (const ConVarRefAbstract *, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Float32 float32 (const ConVarRefAbstract *, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63065,7 +63065,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Float32(&self, arg0: *const types::ConVarRefAbstract, arg1: i32) -> Result<f32, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut f32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3797, &[0xe8, 0xb3, 0x18, 0x54, 0xbc, 0x99, 0x86, 0xdc, 0x59, 0x8d, 0x9b, 0x07, 0x66, 0xef, 0x34, 0x1c, 0x4f, 0xf8, 0x57, 0xcf, 0x49, 0x80, 0x49, 0x22, 0x87, 0x51, 0x11, 0x47, 0xe7, 0x03, 0xf2, 0x4d], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Float32")?) };
+        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut f32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3797, &[0x95, 0x57, 0xdb, 0xf4, 0x9b, 0xc7, 0xea, 0x6f, 0xe5, 0x5c, 0x71, 0x05, 0xf7, 0xe1, 0xb3, 0xf0, 0xf3, 0x60, 0x75, 0x7d, 0x2b, 0x75, 0x7d, 0x0a, 0x2f, 0xd4, 0xad, 0x4d, 0xc2, 0x05, 0x53, 0x8d], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Float32")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63073,7 +63073,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_GetAs_Float64 float64 (const ConVarRefAbstract *, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Float64 float64 (const ConVarRefAbstract *, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63081,7 +63081,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Float64(&self, arg0: *const types::ConVarRefAbstract, arg1: i32) -> Result<f64, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut f64) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3798, &[0xe9, 0xa9, 0x1d, 0x99, 0x10, 0xe2, 0xa3, 0xd0, 0xca, 0xd8, 0x9e, 0xdb, 0x51, 0x5c, 0xb9, 0x37, 0x41, 0xee, 0x9d, 0x35, 0xb9, 0xc9, 0xa2, 0x2b, 0x39, 0x03, 0x1a, 0xf7, 0x83, 0xb1, 0x7b, 0x4a], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Float64")?) };
+        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut f64) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3798, &[0x74, 0xdf, 0x3f, 0xcc, 0x14, 0x53, 0xe7, 0xe5, 0xa2, 0xeb, 0x43, 0x7d, 0x8c, 0x3b, 0xfb, 0xee, 0x8e, 0xe0, 0xc8, 0x1e, 0x49, 0xc2, 0x76, 0xb6, 0xd5, 0x84, 0x9c, 0x4f, 0x58, 0x81, 0x75, 0x87], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Float64")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63089,7 +63089,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_GetAs_Int16 int16 (const ConVarRefAbstract *, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Int16 int16 (const ConVarRefAbstract *, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63097,7 +63097,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int16(&self, arg0: *const types::ConVarRefAbstract, arg1: i32) -> Result<i16, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut i16) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3799, &[0x31, 0x92, 0xd7, 0x1e, 0x0a, 0x44, 0xfe, 0x9e, 0x77, 0xd9, 0x56, 0xc3, 0x55, 0x36, 0xb3, 0x05, 0x4d, 0x0d, 0x8a, 0x3f, 0xca, 0x1c, 0x6d, 0xfa, 0xfb, 0xbd, 0xc7, 0x23, 0x66, 0x5e, 0xfa, 0x50], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int16")?) };
+        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut i16) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3799, &[0x6a, 0x2e, 0xbb, 0x1f, 0xc5, 0xfa, 0xfd, 0x6d, 0x02, 0x0a, 0x83, 0x5d, 0x1e, 0xf8, 0xe5, 0xee, 0xc4, 0xf1, 0xde, 0xd7, 0xf8, 0x94, 0x01, 0x52, 0x23, 0xf7, 0x9f, 0x61, 0xf6, 0x72, 0x1b, 0xc4], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int16")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63105,7 +63105,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_GetAs_Int32 int32 (const ConVarRefAbstract *, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Int32 int32 (const ConVarRefAbstract *, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63113,7 +63113,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int32(&self, arg0: *const types::ConVarRefAbstract, arg1: i32) -> Result<i32, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3800, &[0xa9, 0x6b, 0xe8, 0x50, 0x38, 0xec, 0xdc, 0xfe, 0x1a, 0xb4, 0xdf, 0x27, 0x01, 0xde, 0x60, 0xe4, 0x4b, 0x32, 0xf6, 0xd0, 0x11, 0x59, 0xfd, 0xdf, 0xd9, 0xb8, 0x3e, 0x1d, 0x16, 0xbf, 0x00, 0x82], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int32")?) };
+        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3800, &[0xd1, 0x58, 0x15, 0x30, 0x1b, 0x5a, 0x58, 0xf8, 0xbf, 0x88, 0xea, 0xe9, 0x1b, 0x00, 0xa6, 0x02, 0xe7, 0x09, 0xde, 0x3c, 0x7f, 0x6e, 0xed, 0x22, 0x21, 0x66, 0xe7, 0xa5, 0x92, 0xe0, 0xf4, 0x7e], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int32")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63121,7 +63121,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_GetAs_Int64 int64 (const ConVarRefAbstract *, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Int64 int64 (const ConVarRefAbstract *, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63129,7 +63129,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int64(&self, arg0: *const types::ConVarRefAbstract, arg1: i32) -> Result<i64, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut i64) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3801, &[0xac, 0x0f, 0xfc, 0xc4, 0x32, 0x26, 0x5b, 0x18, 0x0b, 0x52, 0x92, 0xec, 0x21, 0xc7, 0xc8, 0xf5, 0x3b, 0x76, 0x6a, 0x9e, 0xc0, 0x01, 0xae, 0x0c, 0xc8, 0xf5, 0x34, 0xa7, 0x8c, 0x97, 0x87, 0x3c], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int64")?) };
+        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut i64) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3801, &[0x1e, 0xde, 0xb2, 0xc6, 0x2a, 0xb9, 0x45, 0x9e, 0x3e, 0x44, 0xab, 0x42, 0x8e, 0xf1, 0x24, 0x07, 0x1d, 0x0f, 0x82, 0x53, 0x1a, 0xcd, 0xc5, 0x99, 0x2d, 0x78, 0x6c, 0x91, 0x54, 0x89, 0xc2, 0xb5], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int64")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63137,7 +63137,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_GetAs_QAngle QAngle (const ConVarRefAbstract *, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_QAngle QAngle (const ConVarRefAbstract *, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63145,14 +63145,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_GetAs_QAngle(&self, arg0: *const types::ConVarRefAbstract, arg1: i32, result: *mut types::QAngle) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut types::QAngle) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3802, &[0x9b, 0xf3, 0x69, 0x87, 0xde, 0xb2, 0x4d, 0xc8, 0xf3, 0x9b, 0xb5, 0x8c, 0xf6, 0x17, 0x01, 0x33, 0x10, 0xe5, 0x09, 0x5e, 0x7c, 0x6b, 0x57, 0xc9, 0x81, 0x94, 0x12, 0xee, 0x0e, 0x84, 0x67, 0x07], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_QAngle")?) };
+        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut types::QAngle) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3802, &[0x06, 0x07, 0xc2, 0x0f, 0x79, 0x35, 0x33, 0x2f, 0x28, 0x67, 0x16, 0xc7, 0x17, 0x31, 0xe5, 0xee, 0x1e, 0xea, 0xff, 0x22, 0xda, 0xd7, 0xf4, 0xad, 0x65, 0xa0, 0x1b, 0x66, 0xde, 0x8e, 0x77, 0x13], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_QAngle")?) };
         if unsafe { function(arg0, arg1, result) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_GetAs_String CUtlString (const ConVarRefAbstract *, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_String CUtlString (const ConVarRefAbstract *, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63160,14 +63160,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_GetAs_String(&self, arg0: *const types::ConVarRefAbstract, arg1: i32, result: *mut types::CUtlString) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut types::CUtlString) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3803, &[0x6d, 0xd1, 0x8d, 0xcb, 0x2f, 0x11, 0xc4, 0x74, 0x00, 0x9e, 0x56, 0xeb, 0x02, 0x39, 0xc8, 0xde, 0x6c, 0x5d, 0x54, 0xcd, 0x5e, 0xd5, 0xe4, 0xde, 0xb1, 0x39, 0xe7, 0xdb, 0x8f, 0x7d, 0x9b, 0xf5], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_String")?) };
+        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut types::CUtlString) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3803, &[0xbd, 0xcc, 0x69, 0x05, 0x55, 0x26, 0x81, 0xf8, 0xca, 0xe7, 0xaa, 0xc7, 0xe0, 0x91, 0xa5, 0x6f, 0x96, 0x88, 0xc0, 0xe1, 0x1b, 0x3f, 0x19, 0x5d, 0xe0, 0xe0, 0x01, 0x55, 0x1b, 0x8a, 0x6d, 0xb8], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_String")?) };
         if unsafe { function(arg0, arg1, result) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_GetAs_UInt16 uint16 (const ConVarRefAbstract *, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_UInt16 uint16 (const ConVarRefAbstract *, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63175,7 +63175,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt16(&self, arg0: *const types::ConVarRefAbstract, arg1: i32) -> Result<u16, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut u16) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3804, &[0x8a, 0x31, 0xe4, 0xc5, 0x77, 0x75, 0x89, 0xeb, 0xd4, 0x8f, 0xf3, 0x0f, 0xab, 0x16, 0x35, 0x5c, 0x83, 0x67, 0xd3, 0x06, 0x5f, 0xe2, 0x2d, 0xfb, 0xcc, 0x9c, 0x62, 0xd3, 0xf3, 0x32, 0xa3, 0x9c], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt16")?) };
+        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut u16) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3804, &[0xa1, 0xbf, 0x43, 0x48, 0x95, 0x60, 0xf9, 0xa6, 0xcc, 0xfc, 0x55, 0xfe, 0xbb, 0x3f, 0xe2, 0xdc, 0xa4, 0x26, 0xba, 0xc9, 0xdf, 0x3e, 0xe0, 0xd6, 0x7e, 0xb7, 0x17, 0x02, 0x0d, 0xc4, 0xf2, 0x69], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt16")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63183,7 +63183,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_GetAs_UInt32 uint32 (const ConVarRefAbstract *, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_UInt32 uint32 (const ConVarRefAbstract *, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63191,7 +63191,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt32(&self, arg0: *const types::ConVarRefAbstract, arg1: i32) -> Result<u32, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut u32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3805, &[0x1e, 0xb0, 0x20, 0xaa, 0x49, 0x9f, 0xa1, 0xae, 0x5b, 0x36, 0x95, 0xc1, 0x95, 0x61, 0x71, 0xcf, 0xb2, 0x73, 0x0b, 0x85, 0x0a, 0x3a, 0x6c, 0x3b, 0xa9, 0x0d, 0xfa, 0x84, 0x08, 0x9a, 0x96, 0x82], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt32")?) };
+        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut u32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3805, &[0x63, 0x77, 0x37, 0x50, 0x2a, 0x8e, 0x53, 0x38, 0xba, 0x7b, 0x6b, 0x05, 0xba, 0xa2, 0x40, 0x78, 0xad, 0xa6, 0x17, 0x0e, 0x4c, 0x39, 0x8d, 0x9e, 0x72, 0xb6, 0x4a, 0xf5, 0x87, 0x53, 0x2d, 0xdd], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt32")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63199,7 +63199,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_GetAs_UInt64 uint64 (const ConVarRefAbstract *, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_UInt64 uint64 (const ConVarRefAbstract *, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63207,7 +63207,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt64(&self, arg0: *const types::ConVarRefAbstract, arg1: i32) -> Result<u64, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut u64) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3806, &[0x23, 0xc1, 0x83, 0x84, 0x58, 0x30, 0x49, 0x24, 0x96, 0x91, 0x45, 0x75, 0x9a, 0x9d, 0x72, 0x9b, 0x61, 0x58, 0x9e, 0x13, 0x94, 0xeb, 0x17, 0x57, 0xe8, 0x2b, 0x35, 0xc9, 0xf7, 0xd4, 0x70, 0xd5], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt64")?) };
+        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut u64) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3806, &[0xe7, 0xfc, 0x5f, 0x06, 0xca, 0x21, 0xcd, 0xee, 0x43, 0x4d, 0xe1, 0x6a, 0x23, 0xe0, 0x24, 0x92, 0xcf, 0x4e, 0x26, 0xc6, 0x84, 0xca, 0x42, 0xd4, 0x25, 0x8b, 0x9a, 0x9a, 0x1e, 0x27, 0x43, 0xda], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt64")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63215,7 +63215,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_GetAs_Vector2 Vector2D (const ConVarRefAbstract *, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Vector2 Vector2D (const ConVarRefAbstract *, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63223,14 +63223,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector2(&self, arg0: *const types::ConVarRefAbstract, arg1: i32, result: *mut types::Vector2D) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut types::Vector2D) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3807, &[0xce, 0xd4, 0xe1, 0x99, 0xcb, 0x5c, 0x0f, 0xe9, 0x19, 0x9d, 0xe4, 0xab, 0x2a, 0x5e, 0x9e, 0xf3, 0xa8, 0xb1, 0x6c, 0xbd, 0xa5, 0x36, 0x24, 0xfa, 0x65, 0x10, 0x30, 0x11, 0x0d, 0xcf, 0xae, 0x71], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector2")?) };
+        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut types::Vector2D) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3807, &[0x85, 0x74, 0xdc, 0xde, 0xbc, 0x12, 0xa7, 0xd1, 0x25, 0x5d, 0x76, 0x02, 0xb7, 0x75, 0x4c, 0xab, 0x44, 0xa6, 0x86, 0x42, 0x3d, 0xd3, 0x15, 0x08, 0x4d, 0x43, 0x10, 0xc3, 0x3d, 0x45, 0xa1, 0x9d], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector2")?) };
         if unsafe { function(arg0, arg1, result) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_GetAs_Vector3 Vector (const ConVarRefAbstract *, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Vector3 Vector (const ConVarRefAbstract *, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63238,14 +63238,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector3(&self, arg0: *const types::ConVarRefAbstract, arg1: i32, result: *mut types::Vector) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut types::Vector) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3808, &[0xef, 0x2c, 0xc6, 0xb8, 0x1e, 0x7d, 0x41, 0x66, 0xd3, 0x46, 0xd0, 0x87, 0xb0, 0x8f, 0x75, 0xfe, 0x58, 0xea, 0x70, 0xd9, 0x47, 0xc5, 0xce, 0xcc, 0xfd, 0x6c, 0x49, 0x00, 0xb2, 0x5c, 0x3d, 0x99], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector3")?) };
+        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut types::Vector) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3808, &[0x27, 0x4b, 0xdb, 0x31, 0x1a, 0x37, 0x42, 0xe3, 0x9e, 0x7d, 0xa2, 0xe3, 0xee, 0xf1, 0xd8, 0xe4, 0x10, 0xa0, 0x18, 0x59, 0x74, 0x4b, 0x7d, 0xfb, 0x89, 0x1e, 0xf5, 0x19, 0x6e, 0x70, 0xd5, 0x3d], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector3")?) };
         if unsafe { function(arg0, arg1, result) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_GetAs_Vector4 Vector4D (const ConVarRefAbstract *, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Vector4 Vector4D (const ConVarRefAbstract *, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63253,14 +63253,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector4(&self, arg0: *const types::ConVarRefAbstract, arg1: i32, result: *mut types::Vector4D) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut types::Vector4D) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3809, &[0x69, 0xc2, 0xf8, 0x92, 0xaa, 0xd3, 0x80, 0x89, 0x5f, 0x7b, 0x9f, 0x43, 0xae, 0x07, 0x53, 0x60, 0x20, 0xaa, 0x03, 0x58, 0x77, 0x72, 0xb1, 0x53, 0xe9, 0xc8, 0x7f, 0x45, 0xa5, 0xaf, 0x73, 0xf5], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector4")?) };
+        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut types::Vector4D) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3809, &[0x11, 0x80, 0x57, 0xf6, 0x96, 0x23, 0xaa, 0x6e, 0xd5, 0x3c, 0xe4, 0x04, 0xd1, 0xe2, 0x90, 0x73, 0xd3, 0x58, 0xd6, 0x1e, 0xb2, 0x52, 0x67, 0x30, 0x74, 0x0a, 0xe0, 0x41, 0x4a, 0x79, 0x17, 0xe5], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector4")?) };
         if unsafe { function(arg0, arg1, result) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_GetAs_VectorWS VectorWS (const ConVarRefAbstract *, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_VectorWS VectorWS (const ConVarRefAbstract *, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63268,14 +63268,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_GetAs_VectorWS(&self, arg0: *const types::ConVarRefAbstract, arg1: i32, result: *mut types::VectorWS) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut types::VectorWS) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3810, &[0x2d, 0x99, 0x08, 0xc3, 0xae, 0xff, 0x64, 0x88, 0xda, 0xe8, 0x7a, 0x2a, 0xf1, 0x36, 0x2f, 0x41, 0xa0, 0x4e, 0x53, 0x93, 0xfc, 0x6b, 0xf1, 0x1c, 0xf7, 0x2b, 0x35, 0xb2, 0xd9, 0xc1, 0x09, 0xe4], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_VectorWS")?) };
+        let function: unsafe extern "C" fn(*const types::ConVarRefAbstract, i32, *mut types::VectorWS) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3810, &[0x4f, 0x87, 0x49, 0xb5, 0x3a, 0xa5, 0x56, 0x1c, 0xd9, 0xa1, 0x64, 0x01, 0x6d, 0xf9, 0x26, 0x2c, 0xd3, 0x42, 0x35, 0xb4, 0x5d, 0xd4, 0xf5, 0x3f, 0xb2, 0x55, 0x2c, 0xac, 0x52, 0xc8, 0x64, 0xe1], "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_VectorWS")?) };
         if unsafe { function(arg0, arg1, result) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_SetAs_Bool void (ConVarRefAbstract *, bool, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Bool void (ConVarRefAbstract *, bool, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63283,14 +63283,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Bool(&self, arg0: *mut types::ConVarRefAbstract, arg1: bool, arg2: i32) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, bool, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3811, &[0x36, 0xac, 0xc2, 0xd0, 0x7a, 0x6d, 0xc5, 0x1e, 0x15, 0xd6, 0x92, 0x0d, 0xfd, 0x55, 0xc4, 0x98, 0x02, 0x3c, 0xd8, 0xc2, 0x97, 0xe4, 0x11, 0x43, 0x49, 0x54, 0x3d, 0x85, 0x8b, 0xe9, 0xfd, 0xd0], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Bool")?) };
+        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, bool, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3811, &[0x2b, 0x21, 0xbf, 0x76, 0x93, 0x57, 0xc9, 0x38, 0x15, 0xa9, 0x20, 0xca, 0xc2, 0xf5, 0x06, 0xe1, 0x31, 0xce, 0x01, 0xa5, 0x32, 0x63, 0x60, 0x2f, 0x78, 0x1b, 0x99, 0x76, 0xa5, 0x63, 0x75, 0x74], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Bool")?) };
         if unsafe { function(arg0, arg1, arg2) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_SetAs_Color void (ConVarRefAbstract *, const Color &, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Color void (ConVarRefAbstract *, const Color &, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63298,14 +63298,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Color(&self, arg0: *mut types::ConVarRefAbstract, arg1: *const types::Color, arg2: i32) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, *const types::Color, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3812, &[0xee, 0xfc, 0xac, 0x37, 0x95, 0x6e, 0xc9, 0xa9, 0x1a, 0x4a, 0xa1, 0xf0, 0x17, 0x5c, 0x6c, 0x80, 0x6a, 0x33, 0xa1, 0xa5, 0x88, 0x89, 0x16, 0x70, 0x31, 0xd9, 0xcd, 0x77, 0x57, 0x09, 0x93, 0x70], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Color")?) };
+        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, *const types::Color, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3812, &[0x0a, 0x0c, 0x4e, 0x74, 0x0e, 0x4b, 0x32, 0x0a, 0x90, 0x60, 0x08, 0x25, 0x97, 0xec, 0x05, 0x9b, 0x7b, 0x21, 0x73, 0x5d, 0xaa, 0x22, 0x65, 0x30, 0x89, 0x44, 0x38, 0xe6, 0xce, 0xed, 0x13, 0xb2], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Color")?) };
         if unsafe { function(arg0, arg1, arg2) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_SetAs_Float32 void (ConVarRefAbstract *, float32, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Float32 void (ConVarRefAbstract *, float32, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63313,14 +63313,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Float32(&self, arg0: *mut types::ConVarRefAbstract, arg1: f32, arg2: i32) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, f32, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3813, &[0x34, 0x80, 0xff, 0x05, 0x24, 0xd0, 0x76, 0xf6, 0x63, 0x33, 0xcf, 0x64, 0xca, 0xa2, 0x6e, 0xfb, 0x51, 0x6f, 0xf9, 0x85, 0x30, 0x46, 0x09, 0x51, 0x88, 0x46, 0x08, 0xca, 0xeb, 0x2a, 0xae, 0x20], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Float32")?) };
+        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, f32, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3813, &[0xbc, 0x3e, 0x1a, 0xcc, 0x23, 0x28, 0x58, 0x5e, 0xff, 0x93, 0xe5, 0xc8, 0x27, 0xd8, 0xa1, 0xef, 0x7e, 0xa2, 0x6b, 0x02, 0x69, 0xaf, 0xc5, 0x59, 0xb3, 0x5c, 0x16, 0xdd, 0x4a, 0x41, 0xaf, 0x06], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Float32")?) };
         if unsafe { function(arg0, arg1, arg2) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_SetAs_Float64 void (ConVarRefAbstract *, float64, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Float64 void (ConVarRefAbstract *, float64, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63328,14 +63328,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Float64(&self, arg0: *mut types::ConVarRefAbstract, arg1: f64, arg2: i32) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, f64, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3814, &[0x3c, 0xc0, 0xba, 0xa4, 0x26, 0x94, 0x74, 0xe2, 0xb2, 0x17, 0x22, 0x33, 0x8a, 0x60, 0xc3, 0xa1, 0xb6, 0x2c, 0x8b, 0x4f, 0xd0, 0xf3, 0xe8, 0x30, 0x52, 0x33, 0x22, 0xab, 0xe3, 0x9d, 0xc4, 0x5e], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Float64")?) };
+        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, f64, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3814, &[0xad, 0xea, 0x31, 0x73, 0x17, 0xfc, 0xf1, 0x54, 0x8a, 0x2e, 0xf9, 0x0d, 0x5b, 0x33, 0xf8, 0x7e, 0x3d, 0xf9, 0x79, 0xe8, 0xa6, 0x3a, 0x20, 0x02, 0x91, 0x14, 0x09, 0x1f, 0x7c, 0xb7, 0x23, 0xe2], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Float64")?) };
         if unsafe { function(arg0, arg1, arg2) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_SetAs_Int16 void (ConVarRefAbstract *, int16, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Int16 void (ConVarRefAbstract *, int16, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63343,14 +63343,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Int16(&self, arg0: *mut types::ConVarRefAbstract, arg1: i16, arg2: i32) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, i16, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3815, &[0x25, 0x98, 0xd4, 0x16, 0xb7, 0x7d, 0xaf, 0x2b, 0xe4, 0x55, 0x14, 0x87, 0x5a, 0xbf, 0x95, 0x0d, 0xde, 0x67, 0xcc, 0x94, 0xbc, 0xa1, 0x12, 0x90, 0x1a, 0x62, 0xd4, 0xe1, 0x09, 0x4d, 0x3c, 0x1d], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Int16")?) };
+        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, i16, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3815, &[0x80, 0x8c, 0xf3, 0x83, 0x7f, 0x5b, 0xf6, 0x02, 0x6f, 0x57, 0x78, 0x06, 0xdd, 0x37, 0x36, 0x10, 0x39, 0x0a, 0x6a, 0xe1, 0x71, 0x22, 0x8e, 0x98, 0xd7, 0xeb, 0x02, 0x99, 0x5a, 0xad, 0x3b, 0x92], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Int16")?) };
         if unsafe { function(arg0, arg1, arg2) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_SetAs_Int32 void (ConVarRefAbstract *, int32, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Int32 void (ConVarRefAbstract *, int32, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63358,14 +63358,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Int32(&self, arg0: *mut types::ConVarRefAbstract, arg1: i32, arg2: i32) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, i32, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3816, &[0x40, 0x8b, 0xdc, 0xea, 0x02, 0x49, 0xd1, 0x4a, 0x03, 0x50, 0x73, 0x4b, 0x16, 0x54, 0x9e, 0x24, 0x83, 0x32, 0xa5, 0xc4, 0x56, 0x6b, 0x03, 0x68, 0xeb, 0xf9, 0x92, 0xff, 0xb0, 0xd8, 0x25, 0x55], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Int32")?) };
+        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, i32, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3816, &[0xb1, 0x13, 0x4a, 0x4f, 0x67, 0xa8, 0x50, 0x88, 0x27, 0x9f, 0xa2, 0x60, 0xcf, 0x98, 0x47, 0xd9, 0xcb, 0x60, 0xb7, 0x95, 0x0f, 0xd6, 0x29, 0xa7, 0x57, 0x46, 0x5e, 0x55, 0xd1, 0x93, 0xb5, 0x79], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Int32")?) };
         if unsafe { function(arg0, arg1, arg2) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_SetAs_Int64 void (ConVarRefAbstract *, int64, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Int64 void (ConVarRefAbstract *, int64, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63373,14 +63373,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Int64(&self, arg0: *mut types::ConVarRefAbstract, arg1: i64, arg2: i32) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, i64, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3817, &[0xab, 0x33, 0x9e, 0x90, 0xac, 0x49, 0x1c, 0xc4, 0x55, 0xeb, 0xaf, 0x1e, 0x74, 0xfc, 0x20, 0xd3, 0x4a, 0x43, 0x57, 0x0a, 0xb7, 0x16, 0xba, 0x42, 0x64, 0x0b, 0x05, 0xa3, 0x95, 0xf9, 0xb9, 0xeb], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Int64")?) };
+        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, i64, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3817, &[0x18, 0xe5, 0xf1, 0x19, 0xfe, 0xcb, 0x1e, 0xb7, 0x56, 0x05, 0x60, 0xb1, 0x5d, 0x4f, 0x5b, 0x9b, 0x4d, 0x04, 0x46, 0x5b, 0x9c, 0x03, 0xbf, 0x90, 0x7d, 0x29, 0x31, 0x1d, 0x31, 0x17, 0xf5, 0x0b], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Int64")?) };
         if unsafe { function(arg0, arg1, arg2) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_SetAs_QAngle void (ConVarRefAbstract *, const QAngle &, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_QAngle void (ConVarRefAbstract *, const QAngle &, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63388,14 +63388,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_SetAs_QAngle(&self, arg0: *mut types::ConVarRefAbstract, arg1: *const types::QAngle, arg2: i32) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, *const types::QAngle, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3818, &[0xfe, 0xd5, 0x4c, 0x56, 0x42, 0x16, 0x4c, 0xc8, 0x75, 0xfc, 0xc7, 0x1f, 0x1b, 0x75, 0xac, 0x6d, 0x4d, 0x45, 0x00, 0xfa, 0xa5, 0xee, 0x9c, 0x8a, 0x49, 0xfb, 0xb5, 0x36, 0xb9, 0xd5, 0x93, 0x8f], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_QAngle")?) };
+        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, *const types::QAngle, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3818, &[0xd9, 0xeb, 0xa7, 0x4d, 0x59, 0xfa, 0xd1, 0x86, 0x68, 0x16, 0x8e, 0xde, 0x61, 0x5e, 0x84, 0x39, 0xc8, 0x42, 0x25, 0xc1, 0x35, 0x8c, 0x8a, 0xb9, 0x7d, 0x20, 0xb4, 0x0c, 0xb3, 0x5d, 0xd6, 0xcd], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_QAngle")?) };
         if unsafe { function(arg0, arg1, arg2) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_SetAs_String void (ConVarRefAbstract *, const CUtlString &, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_String void (ConVarRefAbstract *, const CUtlString &, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63403,14 +63403,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_SetAs_String(&self, arg0: *mut types::ConVarRefAbstract, arg1: *const types::CUtlString, arg2: i32) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, *const types::CUtlString, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3819, &[0xff, 0x67, 0xd3, 0x6b, 0x02, 0x5d, 0xa3, 0x3c, 0x31, 0x96, 0x5f, 0xac, 0xd4, 0xe0, 0x26, 0x2e, 0x96, 0x8a, 0x6e, 0x56, 0x08, 0x30, 0xdc, 0x00, 0xa8, 0x1c, 0xfc, 0x2a, 0xc8, 0xa0, 0xa8, 0x48], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_String")?) };
+        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, *const types::CUtlString, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3819, &[0xcd, 0xbf, 0xaa, 0xd2, 0x7e, 0x75, 0x1c, 0x1b, 0x88, 0xc9, 0x4a, 0x2b, 0x09, 0xf2, 0xb8, 0xfc, 0x37, 0x84, 0x30, 0xf5, 0xc4, 0x4d, 0x8b, 0xab, 0x58, 0xbc, 0x44, 0x5b, 0xd5, 0xa8, 0x3d, 0x6f], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_String")?) };
         if unsafe { function(arg0, arg1, arg2) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_SetAs_UInt16 void (ConVarRefAbstract *, uint16, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_UInt16 void (ConVarRefAbstract *, uint16, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63418,14 +63418,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_SetAs_UInt16(&self, arg0: *mut types::ConVarRefAbstract, arg1: u16, arg2: i32) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, u16, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3820, &[0x56, 0x19, 0x64, 0xf1, 0x26, 0xaa, 0xba, 0x16, 0x35, 0x97, 0x95, 0x46, 0xc1, 0x7d, 0x26, 0xf5, 0x9a, 0xb0, 0x10, 0x94, 0xcc, 0x23, 0x51, 0x2b, 0x77, 0x45, 0xa9, 0x5f, 0xb1, 0xa0, 0xbb, 0x87], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_UInt16")?) };
+        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, u16, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3820, &[0x98, 0x99, 0x5c, 0xe8, 0xc9, 0x72, 0xcb, 0xf5, 0xef, 0x87, 0x19, 0xaa, 0x0c, 0x06, 0xd0, 0x6e, 0xa7, 0x39, 0x67, 0x5a, 0x63, 0x98, 0x7a, 0x1b, 0x1b, 0xd4, 0xf3, 0xa7, 0xa6, 0xa2, 0x15, 0xaa], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_UInt16")?) };
         if unsafe { function(arg0, arg1, arg2) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_SetAs_UInt32 void (ConVarRefAbstract *, uint32, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_UInt32 void (ConVarRefAbstract *, uint32, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63433,14 +63433,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_SetAs_UInt32(&self, arg0: *mut types::ConVarRefAbstract, arg1: u32, arg2: i32) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, u32, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3821, &[0x0e, 0x41, 0xc1, 0x34, 0x80, 0xcb, 0xc6, 0xc2, 0x08, 0x09, 0x94, 0xe5, 0xc4, 0x61, 0xec, 0xd9, 0x12, 0xa7, 0xd3, 0x1b, 0x31, 0xed, 0x21, 0x2f, 0x4e, 0x08, 0xc3, 0xde, 0xa0, 0x38, 0x65, 0x5d], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_UInt32")?) };
+        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, u32, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3821, &[0x0c, 0xba, 0x98, 0x02, 0xda, 0xd4, 0xc2, 0x2f, 0x65, 0x8a, 0x66, 0x3d, 0x02, 0xf7, 0xe9, 0x1a, 0x4f, 0x0b, 0x90, 0x15, 0x4e, 0xae, 0xfd, 0x2a, 0xbb, 0x72, 0x15, 0xbb, 0xf5, 0xf5, 0x28, 0x37], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_UInt32")?) };
         if unsafe { function(arg0, arg1, arg2) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_SetAs_UInt64 void (ConVarRefAbstract *, uint64, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_UInt64 void (ConVarRefAbstract *, uint64, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63448,14 +63448,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_SetAs_UInt64(&self, arg0: *mut types::ConVarRefAbstract, arg1: u64, arg2: i32) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, u64, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3822, &[0x28, 0xf6, 0x8a, 0xb1, 0x9e, 0xbe, 0x0a, 0x5d, 0x26, 0xdd, 0x5f, 0x76, 0xfd, 0xf6, 0x06, 0xe8, 0x31, 0x2f, 0x97, 0xcd, 0xb9, 0x3a, 0x83, 0x9a, 0x4f, 0xa5, 0x96, 0x87, 0xa8, 0xc9, 0x06, 0x6b], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_UInt64")?) };
+        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, u64, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3822, &[0x4e, 0x9b, 0x3e, 0xc7, 0x29, 0xf0, 0xbe, 0xb5, 0x17, 0x52, 0xfb, 0x57, 0x6f, 0x70, 0x88, 0xff, 0x6e, 0xaf, 0x76, 0xc7, 0x76, 0x57, 0xd2, 0xe8, 0xfd, 0x3f, 0x4c, 0xa2, 0x1f, 0x22, 0xca, 0x4b], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_UInt64")?) };
         if unsafe { function(arg0, arg1, arg2) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_SetAs_Vector2 void (ConVarRefAbstract *, const Vector2D &, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Vector2 void (ConVarRefAbstract *, const Vector2D &, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63463,14 +63463,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Vector2(&self, arg0: *mut types::ConVarRefAbstract, arg1: *const types::Vector2D, arg2: i32) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, *const types::Vector2D, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3823, &[0xe4, 0x64, 0xe9, 0x9e, 0x8e, 0xfd, 0xb5, 0x75, 0x24, 0xc1, 0x25, 0x80, 0x9e, 0x95, 0xa3, 0x19, 0xcc, 0x51, 0xa7, 0x92, 0x73, 0xee, 0x08, 0xb8, 0xc7, 0x88, 0xe3, 0xad, 0xa8, 0x06, 0xa6, 0x25], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Vector2")?) };
+        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, *const types::Vector2D, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3823, &[0xc7, 0x68, 0x52, 0xf0, 0xfd, 0x34, 0x90, 0x40, 0x5b, 0xaa, 0x23, 0x0c, 0xb3, 0x17, 0xa2, 0xf1, 0x85, 0xa0, 0xd3, 0x41, 0xb7, 0xc5, 0x96, 0x17, 0xd7, 0xb6, 0xc8, 0xe9, 0x92, 0xb7, 0xc5, 0xd4], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Vector2")?) };
         if unsafe { function(arg0, arg1, arg2) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_SetAs_Vector3 void (ConVarRefAbstract *, const Vector &, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Vector3 void (ConVarRefAbstract *, const Vector &, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63478,14 +63478,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Vector3(&self, arg0: *mut types::ConVarRefAbstract, arg1: *const types::Vector, arg2: i32) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, *const types::Vector, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3824, &[0x0b, 0x8c, 0xde, 0x87, 0xcb, 0xac, 0x3b, 0x5d, 0x8b, 0x7b, 0xa4, 0xb9, 0x7a, 0x5e, 0x9d, 0xa1, 0x2f, 0x80, 0x5d, 0x87, 0x0b, 0x1b, 0x58, 0x46, 0x5e, 0x00, 0xdd, 0x20, 0xb0, 0x0e, 0x1e, 0xce], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Vector3")?) };
+        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, *const types::Vector, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3824, &[0x5d, 0xc6, 0x22, 0x06, 0xc9, 0x24, 0xc9, 0x0c, 0x4b, 0xc6, 0xbd, 0x74, 0x6a, 0x90, 0x27, 0x75, 0x82, 0xd4, 0x09, 0xbe, 0x4f, 0x6b, 0xa2, 0x92, 0xbf, 0x9f, 0x18, 0xc6, 0xfb, 0x37, 0xde, 0xac], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Vector3")?) };
         if unsafe { function(arg0, arg1, arg2) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_SetAs_Vector4 void (ConVarRefAbstract *, const Vector4D &, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Vector4 void (ConVarRefAbstract *, const Vector4D &, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63493,14 +63493,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Vector4(&self, arg0: *mut types::ConVarRefAbstract, arg1: *const types::Vector4D, arg2: i32) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, *const types::Vector4D, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3825, &[0xf8, 0xfe, 0x5c, 0x23, 0x76, 0xff, 0xa6, 0x47, 0xd5, 0xf6, 0xf9, 0x14, 0x8a, 0xc8, 0xd3, 0x39, 0x3a, 0xfd, 0x58, 0x22, 0x71, 0x4d, 0x4a, 0xf0, 0x63, 0x7a, 0x5c, 0x1f, 0xd9, 0x45, 0xbd, 0x8d], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Vector4")?) };
+        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, *const types::Vector4D, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3825, &[0x70, 0x95, 0xb7, 0xf6, 0xfc, 0xa2, 0x40, 0x3a, 0x82, 0x79, 0xf2, 0xf0, 0xf9, 0xc6, 0xaf, 0x21, 0x15, 0x6a, 0x9b, 0x2c, 0xd0, 0xc4, 0xb9, 0xc8, 0xc1, 0x44, 0xdb, 0x6b, 0xff, 0x44, 0x8d, 0xe7], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Vector4")?) };
         if unsafe { function(arg0, arg1, arg2) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ConVarRefAbstract_SetAs_VectorWS void (ConVarRefAbstract *, const VectorWS &, int)`
+    /// `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_VectorWS void (ConVarRefAbstract *, const VectorWS &, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63508,14 +63508,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ConVarRefAbstract_SetAs_VectorWS(&self, arg0: *mut types::ConVarRefAbstract, arg1: *const types::VectorWS, arg2: i32) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, *const types::VectorWS, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3826, &[0x03, 0x21, 0x6d, 0x03, 0xdc, 0x3f, 0xe3, 0x03, 0x31, 0x22, 0xa1, 0x98, 0x31, 0xe0, 0x50, 0xb6, 0x39, 0x12, 0x13, 0xef, 0x0a, 0x74, 0x46, 0xeb, 0x28, 0x0b, 0x01, 0x2b, 0x56, 0x2e, 0x15, 0x6f], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_VectorWS")?) };
+        let function: unsafe extern "C" fn(*mut types::ConVarRefAbstract, *const types::VectorWS, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3826, &[0xe4, 0x94, 0xa7, 0x06, 0x58, 0x41, 0x6b, 0x9d, 0xc8, 0x36, 0xb1, 0xa5, 0xc6, 0x50, 0x14, 0xe5, 0x1a, 0xc2, 0xa3, 0xdc, 0x8f, 0x05, 0x39, 0x25, 0x02, 0x1a, 0x1b, 0x13, 0x32, 0x53, 0x9f, 0x6f], "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_VectorWS")?) };
         if unsafe { function(arg0, arg1, arg2) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `EntityClassMap_At const std::remove_cvref_t<decltype(std::declval<EntityClassMap &>().Element(0))> *(const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`
+    /// `::source2rust::sdk_adapters::EntityClassMap_At const std::remove_cvref_t<decltype(std::declval<EntityClassMap &>().Element(0))> *(const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63523,7 +63523,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_EntityClassMap_At(&self, arg0: *const types::EntityClassMap, arg1: u16) -> Result<*const *mut types::CEntityClass, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::EntityClassMap, u16, *mut *const *mut types::CEntityClass) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3827, &[0x5f, 0x07, 0x79, 0x83, 0xa2, 0x64, 0xe5, 0x2b, 0xfe, 0x9c, 0x4e, 0xef, 0x22, 0xad, 0xf8, 0x89, 0x34, 0x57, 0x05, 0xc8, 0x91, 0x56, 0xe7, 0x6c, 0x13, 0x9a, 0xa6, 0x19, 0xb3, 0xa4, 0xa5, 0x4b], "source2rust_sdk_adapters_EntityClassMap_At")?) };
+        let function: unsafe extern "C" fn(*const types::EntityClassMap, u16, *mut *const *mut types::CEntityClass) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3827, &[0xcd, 0x74, 0x3a, 0x9e, 0xda, 0x2c, 0x67, 0xa0, 0x23, 0xf5, 0x70, 0x8c, 0x08, 0x49, 0xbe, 0xbe, 0x9c, 0x75, 0xca, 0xa1, 0x67, 0x2c, 0xbf, 0xbc, 0x6f, 0x18, 0x17, 0x35, 0x34, 0xcd, 0xc7, 0xd8], "source2rust_sdk_adapters_EntityClassMap_At")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63531,7 +63531,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `EntityClassMap_AtMut std::remove_cvref_t<decltype(std::declval<EntityClassMap &>().Element(0))> *(EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`
+    /// `::source2rust::sdk_adapters::EntityClassMap_AtMut std::remove_cvref_t<decltype(std::declval<EntityClassMap &>().Element(0))> *(EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63539,7 +63539,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_EntityClassMap_AtMut(&self, arg0: *mut types::EntityClassMap, arg1: u16) -> Result<*mut *mut types::CEntityClass, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::EntityClassMap, u16, *mut *mut *mut types::CEntityClass) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3828, &[0x1a, 0xb7, 0x5e, 0x10, 0xa3, 0x72, 0xd3, 0xdf, 0x86, 0x5a, 0xa3, 0x72, 0x63, 0xf6, 0x1e, 0x08, 0x49, 0x81, 0xa8, 0xfb, 0xca, 0x6a, 0xe3, 0xb5, 0xda, 0xa5, 0x7e, 0xcf, 0xb7, 0x22, 0x4a, 0xe8], "source2rust_sdk_adapters_EntityClassMap_AtMut")?) };
+        let function: unsafe extern "C" fn(*mut types::EntityClassMap, u16, *mut *mut *mut types::CEntityClass) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3828, &[0x5e, 0xd7, 0x76, 0x42, 0x2a, 0xa0, 0x49, 0xf4, 0x83, 0xf9, 0x43, 0x29, 0xd5, 0x18, 0x4e, 0xb1, 0x61, 0x43, 0x40, 0x1e, 0x41, 0xbf, 0x53, 0x23, 0x66, 0x09, 0x6a, 0x9d, 0xa9, 0x70, 0x39, 0x0a], "source2rust_sdk_adapters_EntityClassMap_AtMut")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63547,7 +63547,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `EntityClassMap_Count decltype(std::declval<const EntityClassMap &>().Count()) (const EntityClassMap *)`
+    /// `::source2rust::sdk_adapters::EntityClassMap_Count decltype(std::declval<const EntityClassMap &>().Count()) (const EntityClassMap *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63555,7 +63555,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_EntityClassMap_Count(&self, arg0: *const types::EntityClassMap) -> Result<u16, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::EntityClassMap, *mut u16) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3829, &[0x2b, 0x32, 0x1f, 0x2a, 0xa4, 0xd5, 0x07, 0x9c, 0x4c, 0x44, 0x47, 0x34, 0x16, 0xc1, 0xb3, 0xd2, 0x7a, 0x11, 0x2c, 0x82, 0x2d, 0x2b, 0xb8, 0xf0, 0x33, 0x34, 0x6f, 0x22, 0x0f, 0xb8, 0x45, 0xae], "source2rust_sdk_adapters_EntityClassMap_Count")?) };
+        let function: unsafe extern "C" fn(*const types::EntityClassMap, *mut u16) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3829, &[0xf6, 0x83, 0x4d, 0xc8, 0x73, 0x39, 0x9f, 0x48, 0x00, 0xcf, 0xab, 0x87, 0x5a, 0x45, 0x2d, 0xfb, 0xd7, 0x1b, 0xcb, 0x04, 0x9f, 0xef, 0x92, 0x21, 0xe3, 0x65, 0x35, 0x8d, 0x12, 0x7a, 0x5c, 0x4e], "source2rust_sdk_adapters_EntityClassMap_Count")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63563,7 +63563,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `EntityClassMap_Find decltype(std::declval<const EntityClassMap &>().FirstInorder()) (const EntityClassMap *, const std::remove_cvref_t<decltype(std::declval<const EntityClassMap &>().Key(0))> *)`
+    /// `::source2rust::sdk_adapters::EntityClassMap_Find decltype(std::declval<const EntityClassMap &>().FirstInorder()) (const EntityClassMap *, const std::remove_cvref_t<decltype(std::declval<const EntityClassMap &>().Key(0))> *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63571,7 +63571,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_EntityClassMap_Find(&self, arg0: *const types::EntityClassMap, arg1: *const *const core::ffi::c_char) -> Result<u16, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::EntityClassMap, *const *const core::ffi::c_char, *mut u16) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3830, &[0x42, 0xb0, 0xe7, 0x25, 0xb4, 0x7c, 0x0b, 0xd0, 0x63, 0xea, 0xe3, 0x8f, 0x33, 0x59, 0xaa, 0x3e, 0x6b, 0x63, 0x8d, 0x87, 0x09, 0x01, 0xa7, 0x1b, 0xfd, 0x87, 0xa8, 0x9f, 0x89, 0x3e, 0x51, 0x2c], "source2rust_sdk_adapters_EntityClassMap_Find")?) };
+        let function: unsafe extern "C" fn(*const types::EntityClassMap, *const *const core::ffi::c_char, *mut u16) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3830, &[0x7e, 0x83, 0xb2, 0x01, 0x18, 0x1b, 0xeb, 0x1d, 0x9d, 0x0d, 0x82, 0xbc, 0x1d, 0xe7, 0x83, 0x92, 0x02, 0x3b, 0x3d, 0x01, 0xb9, 0x63, 0xc9, 0x70, 0x6d, 0xf0, 0x5d, 0x20, 0x11, 0x90, 0xbf, 0x7f], "source2rust_sdk_adapters_EntityClassMap_Find")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63579,7 +63579,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `EntityClassMap_First decltype(std::declval<const EntityClassMap &>().FirstInorder()) (const EntityClassMap *)`
+    /// `::source2rust::sdk_adapters::EntityClassMap_First decltype(std::declval<const EntityClassMap &>().FirstInorder()) (const EntityClassMap *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63587,7 +63587,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_EntityClassMap_First(&self, arg0: *const types::EntityClassMap) -> Result<u16, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::EntityClassMap, *mut u16) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3831, &[0xb7, 0xac, 0xba, 0x33, 0x4d, 0x7d, 0x88, 0x23, 0xb3, 0x5b, 0x7c, 0x5b, 0x43, 0x6b, 0x8b, 0xa6, 0xa8, 0x34, 0xba, 0x49, 0x1d, 0x4f, 0x96, 0x5a, 0xf2, 0x79, 0x77, 0x42, 0xfe, 0xa5, 0xaa, 0x2e], "source2rust_sdk_adapters_EntityClassMap_First")?) };
+        let function: unsafe extern "C" fn(*const types::EntityClassMap, *mut u16) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3831, &[0x8f, 0x40, 0x98, 0xd1, 0x90, 0x6a, 0x27, 0x9a, 0xb4, 0x3f, 0x72, 0x13, 0x75, 0xc1, 0x3f, 0xda, 0x59, 0xca, 0x7b, 0x3d, 0x80, 0x51, 0xf4, 0xbd, 0x57, 0x59, 0xac, 0x82, 0x4a, 0x6d, 0x2d, 0xd5], "source2rust_sdk_adapters_EntityClassMap_First")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63595,7 +63595,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `EntityClassMap_Insert decltype(std::declval<const EntityClassMap &>().FirstInorder()) (EntityClassMap *, const std::remove_cvref_t<decltype(std::declval<const EntityClassMap &>().Key(0))> *, const std::remove_cvref_t<decltype(std::declval<EntityClassMap &>().Element(0))> *)`
+    /// `::source2rust::sdk_adapters::EntityClassMap_Insert decltype(std::declval<const EntityClassMap &>().FirstInorder()) (EntityClassMap *, const std::remove_cvref_t<decltype(std::declval<const EntityClassMap &>().Key(0))> *, const std::remove_cvref_t<decltype(std::declval<EntityClassMap &>().Element(0))> *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63603,7 +63603,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_EntityClassMap_Insert(&self, arg0: *mut types::EntityClassMap, arg1: *const *const core::ffi::c_char, arg2: *const *mut types::CEntityClass) -> Result<u16, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::EntityClassMap, *const *const core::ffi::c_char, *const *mut types::CEntityClass, *mut u16) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3832, &[0xc9, 0x9a, 0x01, 0x92, 0x4f, 0xa6, 0x91, 0xba, 0x11, 0xff, 0x77, 0x5d, 0x2e, 0xd4, 0xa5, 0x28, 0x56, 0x1b, 0x26, 0xcc, 0x6e, 0x53, 0x06, 0x72, 0xfd, 0x04, 0x40, 0x37, 0x86, 0x9c, 0x38, 0x35], "source2rust_sdk_adapters_EntityClassMap_Insert")?) };
+        let function: unsafe extern "C" fn(*mut types::EntityClassMap, *const *const core::ffi::c_char, *const *mut types::CEntityClass, *mut u16) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3832, &[0xe3, 0x39, 0x1f, 0x58, 0x4a, 0x0d, 0xcb, 0x1e, 0x8b, 0xe1, 0xcc, 0xdf, 0xa1, 0x33, 0x3b, 0x12, 0xc3, 0x26, 0x50, 0xb3, 0xa9, 0x8d, 0xc5, 0x8f, 0x36, 0x89, 0x6d, 0x7a, 0xf9, 0x76, 0xc1, 0x9e], "source2rust_sdk_adapters_EntityClassMap_Insert")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, arg2, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63611,7 +63611,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `EntityClassMap_IsValidIndex bool (const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`
+    /// `::source2rust::sdk_adapters::EntityClassMap_IsValidIndex bool (const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63619,7 +63619,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_EntityClassMap_IsValidIndex(&self, arg0: *const types::EntityClassMap, arg1: u16) -> Result<bool, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::EntityClassMap, u16, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3833, &[0x22, 0x23, 0x81, 0x98, 0xca, 0xa0, 0x6e, 0xe5, 0x74, 0x2f, 0x27, 0xc5, 0x07, 0x60, 0x81, 0x9f, 0xfa, 0x55, 0x92, 0x09, 0x8d, 0xed, 0xf0, 0x50, 0x6e, 0x1d, 0xc1, 0xba, 0x13, 0x11, 0xd7, 0x8a], "source2rust_sdk_adapters_EntityClassMap_IsValidIndex")?) };
+        let function: unsafe extern "C" fn(*const types::EntityClassMap, u16, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3833, &[0xf6, 0x41, 0xd6, 0xb5, 0xb0, 0x6b, 0x4b, 0xff, 0xcb, 0x5f, 0xf8, 0x94, 0xc9, 0xd2, 0x38, 0xe5, 0x37, 0xec, 0xb2, 0xf6, 0x7c, 0x27, 0x1b, 0x70, 0xe7, 0x05, 0x20, 0xbf, 0x9d, 0x09, 0x7f, 0x7b], "source2rust_sdk_adapters_EntityClassMap_IsValidIndex")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63627,7 +63627,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `EntityClassMap_Key const std::remove_cvref_t<decltype(std::declval<const EntityClassMap &>().Key(0))> *(const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`
+    /// `::source2rust::sdk_adapters::EntityClassMap_Key const std::remove_cvref_t<decltype(std::declval<const EntityClassMap &>().Key(0))> *(const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63635,7 +63635,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_EntityClassMap_Key(&self, arg0: *const types::EntityClassMap, arg1: u16) -> Result<*const *const core::ffi::c_char, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::EntityClassMap, u16, *mut *const *const core::ffi::c_char) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3834, &[0x5c, 0xdc, 0xe0, 0xcf, 0x12, 0x65, 0x88, 0xfe, 0x1f, 0x70, 0x5a, 0x20, 0x77, 0x9a, 0xe9, 0x81, 0x99, 0x34, 0x10, 0x1d, 0xeb, 0xf1, 0x3d, 0xee, 0xa0, 0xe4, 0x0a, 0xbf, 0x15, 0x7c, 0xe4, 0x42], "source2rust_sdk_adapters_EntityClassMap_Key")?) };
+        let function: unsafe extern "C" fn(*const types::EntityClassMap, u16, *mut *const *const core::ffi::c_char) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3834, &[0xfb, 0x01, 0xb1, 0x65, 0xfa, 0x0c, 0x9a, 0xf0, 0xc8, 0xf9, 0xb7, 0x1a, 0xc6, 0x22, 0x1c, 0x66, 0x38, 0xc6, 0xb3, 0xc7, 0xa9, 0xa0, 0xcb, 0xff, 0xd6, 0xdd, 0xad, 0xd9, 0x64, 0x7e, 0xd8, 0x77], "source2rust_sdk_adapters_EntityClassMap_Key")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63643,7 +63643,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `EntityClassMap_Next decltype(std::declval<const EntityClassMap &>().FirstInorder()) (const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`
+    /// `::source2rust::sdk_adapters::EntityClassMap_Next decltype(std::declval<const EntityClassMap &>().FirstInorder()) (const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63651,7 +63651,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_EntityClassMap_Next(&self, arg0: *const types::EntityClassMap, arg1: u16) -> Result<u16, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::EntityClassMap, u16, *mut u16) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3835, &[0xc2, 0xb8, 0xa8, 0x25, 0x7a, 0xef, 0x84, 0xac, 0xc0, 0x54, 0x95, 0x37, 0xc2, 0x7e, 0x90, 0x6e, 0xa4, 0xd1, 0xdf, 0x5a, 0x8b, 0x7b, 0x74, 0x9f, 0xc9, 0x25, 0x54, 0xe6, 0x0f, 0xab, 0xc7, 0xef], "source2rust_sdk_adapters_EntityClassMap_Next")?) };
+        let function: unsafe extern "C" fn(*const types::EntityClassMap, u16, *mut u16) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3835, &[0x58, 0x9f, 0x78, 0x3e, 0x61, 0x1e, 0x8a, 0x82, 0xc7, 0xf9, 0xc4, 0x71, 0xed, 0x98, 0x22, 0x9e, 0x9f, 0x60, 0x2f, 0xca, 0x63, 0x83, 0x97, 0xa2, 0xff, 0x61, 0xa1, 0x8a, 0x24, 0x7e, 0xe2, 0xf4], "source2rust_sdk_adapters_EntityClassMap_Next")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63659,7 +63659,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `EntityClassMap_Remove void (EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`
+    /// `::source2rust::sdk_adapters::EntityClassMap_Remove void (EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63667,14 +63667,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_EntityClassMap_Remove(&self, arg0: *mut types::EntityClassMap, arg1: u16) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::EntityClassMap, u16) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3836, &[0xfb, 0xda, 0x8d, 0x52, 0xb3, 0x93, 0x82, 0x0b, 0xe4, 0xbb, 0x26, 0x93, 0x6b, 0xfa, 0x32, 0xfe, 0x26, 0x97, 0x69, 0x3c, 0xc1, 0x8a, 0x74, 0xd9, 0x16, 0x96, 0x02, 0x93, 0x2a, 0xaf, 0x49, 0x4f], "source2rust_sdk_adapters_EntityClassMap_Remove")?) };
+        let function: unsafe extern "C" fn(*mut types::EntityClassMap, u16) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3836, &[0x42, 0x44, 0xbd, 0xad, 0x8e, 0xf6, 0x28, 0x44, 0x34, 0x8f, 0xd7, 0x4a, 0xa7, 0xea, 0x83, 0x0d, 0x64, 0xef, 0xcb, 0x4e, 0x1b, 0x4f, 0x96, 0xd6, 0x41, 0xec, 0xf8, 0x10, 0x4e, 0xa3, 0x7b, 0x7d], "source2rust_sdk_adapters_EntityClassMap_Remove")?) };
         if unsafe { function(arg0, arg1) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `EntityClassMap_RemoveAll void (EntityClassMap *)`
+    /// `::source2rust::sdk_adapters::EntityClassMap_RemoveAll void (EntityClassMap *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63682,14 +63682,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_EntityClassMap_RemoveAll(&self, arg0: *mut types::EntityClassMap) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::EntityClassMap) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3837, &[0xb8, 0x34, 0x63, 0x45, 0x84, 0x13, 0xae, 0x22, 0x5e, 0xb8, 0x72, 0xdc, 0x8c, 0x9b, 0x80, 0x3f, 0x2f, 0x7b, 0xd4, 0x17, 0x60, 0x6c, 0xfb, 0x34, 0xfc, 0x79, 0x84, 0x5e, 0xd7, 0x25, 0x01, 0xfd], "source2rust_sdk_adapters_EntityClassMap_RemoveAll")?) };
+        let function: unsafe extern "C" fn(*mut types::EntityClassMap) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3837, &[0x4c, 0x02, 0xad, 0xca, 0xc9, 0xf3, 0x0d, 0xf4, 0x79, 0x94, 0xa9, 0x9c, 0x47, 0x27, 0x61, 0xed, 0x40, 0x02, 0xd9, 0x29, 0x98, 0x89, 0x2a, 0xab, 0x12, 0xaa, 0xa3, 0x22, 0x6f, 0xfd, 0x31, 0x3d], "source2rust_sdk_adapters_EntityClassMap_RemoveAll")?) };
         if unsafe { function(arg0) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `FileFindHandle_Create FileFindHandle_t ()`
+    /// `::source2rust::sdk_adapters::FileFindHandle_Create FileFindHandle_t ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63697,14 +63697,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_FileFindHandle_Create(&self, result: *mut types::FileFindHandle_t) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::FileFindHandle_t) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3838, &[0x2e, 0xac, 0x29, 0x91, 0xf6, 0xe9, 0xcb, 0xac, 0x7a, 0x0d, 0xad, 0x3c, 0x89, 0x16, 0xaa, 0x9a, 0x1d, 0xe5, 0xd9, 0x25, 0x26, 0xd2, 0x09, 0xf0, 0x92, 0xb2, 0x99, 0x10, 0x1f, 0xb9, 0xe9, 0x76], "source2rust_sdk_adapters_FileFindHandle_Create")?) };
+        let function: unsafe extern "C" fn(*mut types::FileFindHandle_t) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3838, &[0xc2, 0xf7, 0xc5, 0x8f, 0xc1, 0xcb, 0x74, 0x14, 0x8d, 0x27, 0x05, 0xde, 0x6f, 0x96, 0x18, 0x19, 0x7e, 0x0f, 0xd1, 0x16, 0x68, 0xda, 0xc8, 0x30, 0x60, 0x3f, 0x23, 0x7b, 0x1d, 0xcb, 0x9e, 0xfc], "source2rust_sdk_adapters_FileFindHandle_Create")?) };
         if unsafe { function(result) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `IConVarListener_Subscribe uint64_t (ICvar *, void *, source2rust::sdk_adapters::IConVarListener_Callback0, source2rust::sdk_adapters::IConVarListener_Callback1, void (*)(void *))`
+    /// `::source2rust::sdk_adapters::IConVarListener_Subscribe uint64_t (ICvar *, void *, source2rust::sdk_adapters::IConVarListener_Callback0, source2rust::sdk_adapters::IConVarListener_Callback1, void (*)(void *))`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63712,7 +63712,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_IConVarListener_Subscribe(&self, arg0: *mut types::ICvar, arg1: *mut core::ffi::c_void, arg2: Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut types::ConCommand) -> ()>, arg3: Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut types::ConVarRefAbstract) -> ()>, arg4: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>) -> Result<core::ffi::c_ulong, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::ICvar, *mut core::ffi::c_void, Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut types::ConCommand) -> ()>, Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut types::ConVarRefAbstract) -> ()>, Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>, *mut core::ffi::c_ulong) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3839, &[0x4a, 0xd2, 0x37, 0x64, 0xea, 0x07, 0xa7, 0x0a, 0xda, 0x6e, 0xdc, 0x6d, 0xe6, 0x2c, 0x4a, 0x8d, 0xb6, 0x68, 0xd7, 0x86, 0xc0, 0x2f, 0xb1, 0xf9, 0x07, 0x09, 0x11, 0xba, 0x4d, 0xc9, 0xae, 0x52], "source2rust_sdk_adapters_IConVarListener_Subscribe")?) };
+        let function: unsafe extern "C" fn(*mut types::ICvar, *mut core::ffi::c_void, Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut types::ConCommand) -> ()>, Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut types::ConVarRefAbstract) -> ()>, Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>, *mut core::ffi::c_ulong) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3839, &[0x61, 0xa2, 0xe1, 0xbd, 0xb8, 0x6e, 0xa2, 0x72, 0x0f, 0xc6, 0xd6, 0xfd, 0x0d, 0xa4, 0x3e, 0x42, 0xfb, 0xba, 0x95, 0xa6, 0x8b, 0xc2, 0x0c, 0x8a, 0x22, 0xd2, 0x49, 0xd5, 0xb3, 0xe8, 0x01, 0x65], "source2rust_sdk_adapters_IConVarListener_Subscribe")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, arg2, arg3, arg4, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63720,7 +63720,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `IConVarListener_Unsubscribe bool (uint64_t)`
+    /// `::source2rust::sdk_adapters::IConVarListener_Unsubscribe bool (uint64_t)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63728,7 +63728,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_IConVarListener_Unsubscribe(&self, arg0: core::ffi::c_ulong) -> Result<bool, crate::CallError> {
-        let function: unsafe extern "C" fn(core::ffi::c_ulong, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3840, &[0x08, 0x6b, 0x29, 0x72, 0xaa, 0x5d, 0xac, 0x8e, 0x22, 0xc0, 0xda, 0x4a, 0xfd, 0xe0, 0xc7, 0x8e, 0x64, 0x9f, 0x09, 0x1d, 0x63, 0x8d, 0x1f, 0xb6, 0x9b, 0x2c, 0xfc, 0x22, 0x25, 0xf6, 0x7c, 0x06], "source2rust_sdk_adapters_IConVarListener_Unsubscribe")?) };
+        let function: unsafe extern "C" fn(core::ffi::c_ulong, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3840, &[0xff, 0x4a, 0x2f, 0x21, 0x76, 0x28, 0x40, 0x2d, 0x0a, 0x43, 0x29, 0xe3, 0x77, 0x68, 0x36, 0x85, 0x69, 0x0d, 0xcb, 0x96, 0x5e, 0x37, 0xdf, 0x4e, 0x61, 0x69, 0xc5, 0x52, 0x25, 0x28, 0xaf, 0x8d], "source2rust_sdk_adapters_IConVarListener_Unsubscribe")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63736,7 +63736,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ICvar_InstallGlobalChangeCallback uintptr_t (ICvar *, source2rust::sdk_adapters::ConVarChangeCallback, void *, source2rust::sdk_adapters::CallbackDrop)`
+    /// `::source2rust::sdk_adapters::ICvar_InstallGlobalChangeCallback uintptr_t (ICvar *, source2rust::sdk_adapters::ConVarChangeCallback, void *, source2rust::sdk_adapters::CallbackDrop)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63744,7 +63744,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ICvar_InstallGlobalChangeCallback(&self, arg0: *mut types::ICvar, arg1: Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut types::ConVarRefAbstract, i32, *const core::ffi::c_char, *const core::ffi::c_char, *mut types::ConVarUserInfoSet_t) -> ()>, arg2: *mut core::ffi::c_void, arg3: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>) -> Result<core::ffi::c_ulong, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::ICvar, Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut types::ConVarRefAbstract, i32, *const core::ffi::c_char, *const core::ffi::c_char, *mut types::ConVarUserInfoSet_t) -> ()>, *mut core::ffi::c_void, Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>, *mut core::ffi::c_ulong) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3841, &[0xe7, 0xfb, 0x3c, 0x2a, 0x5f, 0x5b, 0x2a, 0x0a, 0xb8, 0xd3, 0xe6, 0xb6, 0xd9, 0x44, 0xa1, 0xae, 0x03, 0x69, 0x0b, 0x3f, 0xc4, 0x6a, 0x6a, 0x25, 0x9b, 0x31, 0x0f, 0x00, 0x08, 0x4c, 0xf3, 0x6d], "source2rust_sdk_adapters_ICvar_InstallGlobalChangeCallback")?) };
+        let function: unsafe extern "C" fn(*mut types::ICvar, Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut types::ConVarRefAbstract, i32, *const core::ffi::c_char, *const core::ffi::c_char, *mut types::ConVarUserInfoSet_t) -> ()>, *mut core::ffi::c_void, Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>, *mut core::ffi::c_ulong) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3841, &[0xdb, 0xf4, 0x06, 0x7b, 0x31, 0x29, 0xf8, 0x85, 0x01, 0x05, 0x69, 0xa3, 0xac, 0x87, 0xd3, 0x12, 0x3b, 0x12, 0x34, 0xd1, 0x27, 0xd7, 0xc8, 0xc8, 0x8b, 0xa2, 0x83, 0xdf, 0xd9, 0x51, 0xc7, 0x42], "source2rust_sdk_adapters_ICvar_InstallGlobalChangeCallback")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, arg2, arg3, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63752,7 +63752,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `ICvar_RemoveGlobalChangeCallback bool (ICvar *, uintptr_t)`
+    /// `::source2rust::sdk_adapters::ICvar_RemoveGlobalChangeCallback bool (ICvar *, uintptr_t)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63760,7 +63760,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_ICvar_RemoveGlobalChangeCallback(&self, arg0: *mut types::ICvar, arg1: core::ffi::c_ulong) -> Result<bool, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::ICvar, core::ffi::c_ulong, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3842, &[0x34, 0x0d, 0x3b, 0x1c, 0xdc, 0x2a, 0xea, 0x1a, 0xdd, 0xc6, 0x36, 0x8b, 0x0a, 0x6c, 0xa8, 0xe8, 0x45, 0x17, 0x2d, 0x49, 0xb4, 0x97, 0x22, 0x6a, 0xdd, 0x17, 0x2c, 0x98, 0xca, 0x81, 0xa9, 0xd4], "source2rust_sdk_adapters_ICvar_RemoveGlobalChangeCallback")?) };
+        let function: unsafe extern "C" fn(*mut types::ICvar, core::ffi::c_ulong, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3842, &[0x84, 0x0c, 0xb2, 0x2a, 0x4d, 0x86, 0x57, 0x0c, 0x8d, 0x26, 0x64, 0xd8, 0xf9, 0x70, 0xff, 0xcd, 0x39, 0xfe, 0x13, 0x58, 0x07, 0x91, 0x73, 0x6a, 0x7e, 0x69, 0xc3, 0x16, 0x3a, 0x7f, 0xe4, 0x2a], "source2rust_sdk_adapters_ICvar_RemoveGlobalChangeCallback")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63768,7 +63768,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `IFileSystem_FPrintfText int (IFileSystem *, FileHandle_t, const char *)`
+    /// `::source2rust::sdk_adapters::IFileSystem_FPrintfText int (IFileSystem *, FileHandle_t, const char *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63776,7 +63776,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_IFileSystem_FPrintfText(&self, arg0: *mut types::IFileSystem, arg1: *mut core::ffi::c_void, arg2: *const core::ffi::c_char) -> Result<i32, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::IFileSystem, *mut core::ffi::c_void, *const core::ffi::c_char, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3843, &[0xc9, 0xea, 0x8b, 0x6d, 0x95, 0xd7, 0x08, 0x24, 0x39, 0x93, 0x46, 0xa4, 0x79, 0x27, 0xc8, 0x7e, 0x7a, 0x85, 0x1e, 0x06, 0x7b, 0x88, 0x06, 0x9e, 0xac, 0x9f, 0xbc, 0x5b, 0x0f, 0xc7, 0x29, 0xae], "source2rust_sdk_adapters_IFileSystem_FPrintfText")?) };
+        let function: unsafe extern "C" fn(*mut types::IFileSystem, *mut core::ffi::c_void, *const core::ffi::c_char, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3843, &[0x39, 0x20, 0x4e, 0xb2, 0x17, 0xcc, 0x52, 0x8a, 0x49, 0x34, 0xec, 0x1d, 0x79, 0x42, 0xfb, 0x93, 0x1d, 0x3f, 0x72, 0x85, 0x5c, 0xf4, 0x17, 0x42, 0xe7, 0x45, 0xa5, 0xaf, 0x2c, 0xec, 0xfb, 0x98], "source2rust_sdk_adapters_IFileSystem_FPrintfText")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, arg2, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63784,7 +63784,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `INetworkGameServer_BroadcastPrintfText void (INetworkGameServer *, const char *)`
+    /// `::source2rust::sdk_adapters::INetworkGameServer_BroadcastPrintfText void (INetworkGameServer *, const char *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63792,14 +63792,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_INetworkGameServer_BroadcastPrintfText(&self, arg0: *mut types::INetworkGameServer, arg1: *const core::ffi::c_char) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::INetworkGameServer, *const core::ffi::c_char) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3844, &[0xff, 0x8f, 0x0f, 0x3c, 0xa0, 0x67, 0x47, 0xd9, 0xe0, 0xb9, 0xdc, 0x6d, 0x29, 0x52, 0x90, 0x25, 0xf5, 0x8b, 0xe7, 0x68, 0x71, 0xba, 0x72, 0xb5, 0x27, 0x9d, 0x79, 0x06, 0xcd, 0xea, 0x86, 0x10], "source2rust_sdk_adapters_INetworkGameServer_BroadcastPrintfText")?) };
+        let function: unsafe extern "C" fn(*mut types::INetworkGameServer, *const core::ffi::c_char) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3844, &[0xa2, 0x16, 0xbb, 0x1c, 0x4f, 0xa2, 0xde, 0x6c, 0x8e, 0x43, 0xe2, 0xca, 0x05, 0xe3, 0x37, 0xf2, 0x0f, 0x78, 0x70, 0xa2, 0xbf, 0xe0, 0xb5, 0xb8, 0x39, 0x11, 0xdd, 0xe6, 0x8a, 0x8c, 0x31, 0x1a], "source2rust_sdk_adapters_INetworkGameServer_BroadcastPrintfText")?) };
         if unsafe { function(arg0, arg1) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `INetworkMessageProcessingPreFilter_Subscribe uint64_t (INetChannel *, void *, source2rust::sdk_adapters::INetworkMessageProcessingPreFilter_Callback0, void (*)(void *))`
+    /// `::source2rust::sdk_adapters::INetworkMessageProcessingPreFilter_Subscribe uint64_t (INetChannel *, void *, source2rust::sdk_adapters::INetworkMessageProcessingPreFilter_Callback0, void (*)(void *))`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63807,7 +63807,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_INetworkMessageProcessingPreFilter_Subscribe(&self, arg0: *mut types::INetChannel, arg1: *mut core::ffi::c_void, arg2: Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const types::CNetMessage, *mut types::INetChannel) -> bool>, arg3: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>) -> Result<core::ffi::c_ulong, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::INetChannel, *mut core::ffi::c_void, Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const types::CNetMessage, *mut types::INetChannel) -> bool>, Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>, *mut core::ffi::c_ulong) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3845, &[0x98, 0xeb, 0x1e, 0x7e, 0x98, 0xb2, 0xad, 0xef, 0x99, 0x6b, 0x80, 0x87, 0x45, 0xd8, 0x90, 0x82, 0x46, 0xf3, 0x10, 0x17, 0xcb, 0x9b, 0x25, 0xeb, 0x01, 0xca, 0xc6, 0x51, 0x44, 0x53, 0xb1, 0x7f], "source2rust_sdk_adapters_INetworkMessageProcessingPreFilter_Subscribe")?) };
+        let function: unsafe extern "C" fn(*mut types::INetChannel, *mut core::ffi::c_void, Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const types::CNetMessage, *mut types::INetChannel) -> bool>, Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>, *mut core::ffi::c_ulong) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3845, &[0x39, 0xdf, 0x0d, 0x6c, 0x6f, 0xb4, 0xbf, 0x00, 0x2d, 0xf6, 0x62, 0x5e, 0xb2, 0x9d, 0x69, 0xd3, 0x0d, 0xcb, 0xf5, 0xbe, 0xac, 0x66, 0x96, 0xd7, 0x53, 0x10, 0x04, 0x89, 0x00, 0xb4, 0xf7, 0x15], "source2rust_sdk_adapters_INetworkMessageProcessingPreFilter_Subscribe")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, arg2, arg3, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63815,7 +63815,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `INetworkMessageProcessingPreFilter_Unsubscribe bool (uint64_t)`
+    /// `::source2rust::sdk_adapters::INetworkMessageProcessingPreFilter_Unsubscribe bool (uint64_t)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63823,7 +63823,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_INetworkMessageProcessingPreFilter_Unsubscribe(&self, arg0: core::ffi::c_ulong) -> Result<bool, crate::CallError> {
-        let function: unsafe extern "C" fn(core::ffi::c_ulong, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3846, &[0x40, 0x34, 0xc5, 0xba, 0xcb, 0x4b, 0x39, 0x9d, 0xfa, 0xc6, 0xf3, 0x02, 0x6d, 0x70, 0xee, 0xca, 0xcb, 0x0a, 0x07, 0xb8, 0xf3, 0xbb, 0x85, 0x4a, 0xaf, 0x15, 0x5e, 0x4c, 0xc4, 0xe1, 0x39, 0xae], "source2rust_sdk_adapters_INetworkMessageProcessingPreFilter_Unsubscribe")?) };
+        let function: unsafe extern "C" fn(core::ffi::c_ulong, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3846, &[0x00, 0x42, 0x66, 0x32, 0x4a, 0x19, 0xe8, 0x1a, 0x76, 0x6b, 0x61, 0xbf, 0x4a, 0xd7, 0x6b, 0x11, 0xd1, 0x1b, 0x7b, 0x20, 0x8b, 0xf3, 0x7b, 0x05, 0xd9, 0x20, 0x6e, 0x43, 0x73, 0x3f, 0xb2, 0x78], "source2rust_sdk_adapters_INetworkMessageProcessingPreFilter_Unsubscribe")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63831,7 +63831,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `IVEngineServer2_ClientCommandText void (IVEngineServer2 *, int, const char *)`
+    /// `::source2rust::sdk_adapters::IVEngineServer2_ClientCommandText void (IVEngineServer2 *, int, const char *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63839,14 +63839,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_IVEngineServer2_ClientCommandText(&self, arg0: *mut types::IVEngineServer2, arg1: i32, arg2: *const core::ffi::c_char) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::IVEngineServer2, i32, *const core::ffi::c_char) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3847, &[0xe1, 0x45, 0x9d, 0x48, 0x09, 0x70, 0x44, 0xe4, 0x38, 0x4d, 0x56, 0xba, 0xca, 0x77, 0x27, 0x9e, 0x70, 0x0a, 0xfe, 0xcb, 0x60, 0xa0, 0xd4, 0x70, 0x07, 0xab, 0x8b, 0x0d, 0x8f, 0xff, 0x6c, 0x80], "source2rust_sdk_adapters_IVEngineServer2_ClientCommandText")?) };
+        let function: unsafe extern "C" fn(*mut types::IVEngineServer2, i32, *const core::ffi::c_char) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3847, &[0x7f, 0x5e, 0x86, 0xf5, 0x37, 0xd3, 0xdd, 0xe7, 0xf2, 0x2b, 0xab, 0x0a, 0xd1, 0xff, 0x87, 0x16, 0x6e, 0x94, 0x62, 0x72, 0x56, 0xa4, 0x72, 0x89, 0x5e, 0x5c, 0x72, 0x8d, 0x85, 0xda, 0xaf, 0x51], "source2rust_sdk_adapters_IVEngineServer2_ClientCommandText")?) };
         if unsafe { function(arg0, arg1, arg2) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `IntVectorBase_FindMatchWith int (const CUtlVectorBase<int> *, source2rust::sdk_adapters::IntVectorBaseMatch, void *)`
+    /// `::source2rust::sdk_adapters::IntVectorBase_FindMatchWith int (const CUtlVectorBase<int> *, source2rust::sdk_adapters::IntVectorBaseMatch, void *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63854,7 +63854,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_IntVectorBase_FindMatchWith(&self, arg0: *const types::IntVectorBase, arg1: Option<unsafe extern "C" fn(*const i32, *mut core::ffi::c_void) -> bool>, arg2: *mut core::ffi::c_void) -> Result<i32, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::IntVectorBase, Option<unsafe extern "C" fn(*const i32, *mut core::ffi::c_void) -> bool>, *mut core::ffi::c_void, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3848, &[0x1e, 0xe7, 0x13, 0xd7, 0x4f, 0x3a, 0xa5, 0x84, 0x33, 0x7f, 0x5f, 0x18, 0x31, 0x7d, 0x1e, 0x56, 0x4b, 0x5f, 0xc3, 0x6c, 0x2a, 0x34, 0x18, 0xb2, 0x8f, 0x25, 0x92, 0xf0, 0x1e, 0x3d, 0x88, 0x2e], "source2rust_sdk_adapters_IntVectorBase_FindMatchWith")?) };
+        let function: unsafe extern "C" fn(*const types::IntVectorBase, Option<unsafe extern "C" fn(*const i32, *mut core::ffi::c_void) -> bool>, *mut core::ffi::c_void, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3848, &[0x6e, 0xf5, 0x59, 0xeb, 0x10, 0xdd, 0xe9, 0x91, 0xe2, 0x18, 0xd5, 0x0b, 0x71, 0x5f, 0xf8, 0x7d, 0xe9, 0x0a, 0x8e, 0x67, 0x73, 0xfa, 0xae, 0xdb, 0x62, 0xf4, 0x14, 0x15, 0x42, 0x98, 0x71, 0x9c], "source2rust_sdk_adapters_IntVectorBase_FindMatchWith")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, arg2, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63862,7 +63862,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `IntVectorBase_SortPredicateWith void (CUtlVectorBase<int> *, source2rust::sdk_adapters::IntVectorBaseLess, void *)`
+    /// `::source2rust::sdk_adapters::IntVectorBase_SortPredicateWith void (CUtlVectorBase<int> *, source2rust::sdk_adapters::IntVectorBaseLess, void *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63870,14 +63870,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_IntVectorBase_SortPredicateWith(&self, arg0: *mut types::IntVectorBase, arg1: Option<unsafe extern "C" fn(*const i32, *const i32, *mut core::ffi::c_void) -> bool>, arg2: *mut core::ffi::c_void) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::IntVectorBase, Option<unsafe extern "C" fn(*const i32, *const i32, *mut core::ffi::c_void) -> bool>, *mut core::ffi::c_void) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3849, &[0x1d, 0x50, 0x91, 0x60, 0x72, 0x49, 0x63, 0xc6, 0x4e, 0x2a, 0x11, 0x83, 0xaa, 0xbc, 0x19, 0x20, 0xc8, 0x53, 0x20, 0xdd, 0x7a, 0xae, 0xf1, 0x56, 0xd2, 0x6b, 0xaf, 0x26, 0x39, 0x1a, 0x19, 0x03], "source2rust_sdk_adapters_IntVectorBase_SortPredicateWith")?) };
+        let function: unsafe extern "C" fn(*mut types::IntVectorBase, Option<unsafe extern "C" fn(*const i32, *const i32, *mut core::ffi::c_void) -> bool>, *mut core::ffi::c_void) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3849, &[0xec, 0x2d, 0x3f, 0xef, 0x28, 0xd7, 0x60, 0xa8, 0x4c, 0xa3, 0xca, 0x4e, 0xac, 0xa9, 0x28, 0x31, 0xc3, 0x6b, 0x85, 0x67, 0x7a, 0x07, 0xf4, 0x1b, 0xe6, 0xe8, 0x9f, 0x52, 0xa8, 0xb6, 0x18, 0x2c], "source2rust_sdk_adapters_IntVectorBase_SortPredicateWith")?) };
         if unsafe { function(arg0, arg1, arg2) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `IntVectorBase_SortWith void (CUtlVectorBase<int> *, source2rust::sdk_adapters::IntVectorBaseLess, void *)`
+    /// `::source2rust::sdk_adapters::IntVectorBase_SortWith void (CUtlVectorBase<int> *, source2rust::sdk_adapters::IntVectorBaseLess, void *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63885,14 +63885,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_IntVectorBase_SortWith(&self, arg0: *mut types::IntVectorBase, arg1: Option<unsafe extern "C" fn(*const i32, *const i32, *mut core::ffi::c_void) -> bool>, arg2: *mut core::ffi::c_void) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::IntVectorBase, Option<unsafe extern "C" fn(*const i32, *const i32, *mut core::ffi::c_void) -> bool>, *mut core::ffi::c_void) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3850, &[0x8b, 0xaa, 0x10, 0x6e, 0xf4, 0x2d, 0xad, 0xfd, 0x0f, 0xa3, 0x37, 0x6b, 0xf1, 0x44, 0x26, 0x9f, 0xe4, 0xcc, 0xe6, 0xe9, 0xb9, 0x9d, 0x63, 0xaa, 0xb0, 0xc8, 0x86, 0x29, 0x54, 0x9b, 0xb4, 0xd7], "source2rust_sdk_adapters_IntVectorBase_SortWith")?) };
+        let function: unsafe extern "C" fn(*mut types::IntVectorBase, Option<unsafe extern "C" fn(*const i32, *const i32, *mut core::ffi::c_void) -> bool>, *mut core::ffi::c_void) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3850, &[0x9b, 0x3c, 0x1f, 0x82, 0xa3, 0xd5, 0xdd, 0x4e, 0xa9, 0x52, 0xd4, 0x22, 0x60, 0x68, 0x48, 0xc1, 0xbd, 0xb8, 0x37, 0xc6, 0x0b, 0x2f, 0x5b, 0x46, 0x96, 0xed, 0x9b, 0x36, 0x1b, 0x9b, 0x59, 0xf2], "source2rust_sdk_adapters_IntVectorBase_SortWith")?) };
         if unsafe { function(arg0, arg1, arg2) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `IntVectorBase_SortedFindLessOrEqualRangeWith int (const CUtlVectorBase<int> *, const source2rust::sdk_adapters::IntVectorBaseElement &, source2rust::sdk_adapters::IntVectorBaseLess, void *, int, int)`
+    /// `::source2rust::sdk_adapters::IntVectorBase_SortedFindLessOrEqualRangeWith int (const CUtlVectorBase<int> *, const source2rust::sdk_adapters::IntVectorBaseElement &, source2rust::sdk_adapters::IntVectorBaseLess, void *, int, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63900,7 +63900,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_IntVectorBase_SortedFindLessOrEqualRangeWith(&self, arg0: *const types::IntVectorBase, arg1: *const i32, arg2: Option<unsafe extern "C" fn(*const i32, *const i32, *mut core::ffi::c_void) -> bool>, arg3: *mut core::ffi::c_void, arg4: i32, arg5: i32) -> Result<i32, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::IntVectorBase, *const i32, Option<unsafe extern "C" fn(*const i32, *const i32, *mut core::ffi::c_void) -> bool>, *mut core::ffi::c_void, i32, i32, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3851, &[0x86, 0x8d, 0xbf, 0xb6, 0xf3, 0xe9, 0x7b, 0x38, 0xa3, 0xf3, 0xbb, 0xe9, 0x39, 0xc2, 0x69, 0x40, 0x4c, 0x18, 0x7a, 0x4a, 0xf0, 0x5c, 0xac, 0xcd, 0xf8, 0xef, 0x6e, 0x72, 0x27, 0x33, 0x57, 0x87], "source2rust_sdk_adapters_IntVectorBase_SortedFindLessOrEqualRangeWith")?) };
+        let function: unsafe extern "C" fn(*const types::IntVectorBase, *const i32, Option<unsafe extern "C" fn(*const i32, *const i32, *mut core::ffi::c_void) -> bool>, *mut core::ffi::c_void, i32, i32, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3851, &[0x05, 0xc9, 0xe7, 0xd8, 0x9c, 0xdc, 0xde, 0xe5, 0xd0, 0x6f, 0x1e, 0x08, 0x82, 0x1b, 0xa2, 0x89, 0x22, 0x68, 0x25, 0x48, 0xd4, 0xea, 0xce, 0xe2, 0xd5, 0x14, 0x32, 0x65, 0x7d, 0x91, 0x8a, 0x13], "source2rust_sdk_adapters_IntVectorBase_SortedFindLessOrEqualRangeWith")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, arg2, arg3, arg4, arg5, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63908,7 +63908,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `IntVectorBase_SortedFindLessOrEqualWith int (const CUtlVectorBase<int> *, const source2rust::sdk_adapters::IntVectorBaseElement &, source2rust::sdk_adapters::IntVectorBaseLess, void *)`
+    /// `::source2rust::sdk_adapters::IntVectorBase_SortedFindLessOrEqualWith int (const CUtlVectorBase<int> *, const source2rust::sdk_adapters::IntVectorBaseElement &, source2rust::sdk_adapters::IntVectorBaseLess, void *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63916,7 +63916,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_IntVectorBase_SortedFindLessOrEqualWith(&self, arg0: *const types::IntVectorBase, arg1: *const i32, arg2: Option<unsafe extern "C" fn(*const i32, *const i32, *mut core::ffi::c_void) -> bool>, arg3: *mut core::ffi::c_void) -> Result<i32, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::IntVectorBase, *const i32, Option<unsafe extern "C" fn(*const i32, *const i32, *mut core::ffi::c_void) -> bool>, *mut core::ffi::c_void, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3852, &[0xcd, 0x35, 0x66, 0xc6, 0x1d, 0xd8, 0x40, 0x7c, 0x4b, 0xf4, 0xdd, 0x67, 0xdb, 0x0d, 0xfb, 0x5a, 0x9e, 0x36, 0x63, 0x75, 0xf6, 0x4f, 0x56, 0x61, 0x0e, 0x59, 0x30, 0xb7, 0x70, 0xcc, 0xbb, 0x2f], "source2rust_sdk_adapters_IntVectorBase_SortedFindLessOrEqualWith")?) };
+        let function: unsafe extern "C" fn(*const types::IntVectorBase, *const i32, Option<unsafe extern "C" fn(*const i32, *const i32, *mut core::ffi::c_void) -> bool>, *mut core::ffi::c_void, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3852, &[0xf9, 0x1e, 0xcf, 0xb2, 0x6d, 0x87, 0x57, 0x05, 0xc6, 0x52, 0xdc, 0x6e, 0x30, 0x0c, 0xdb, 0x10, 0xd0, 0x77, 0x1c, 0x5e, 0x4d, 0x6c, 0x2c, 0x51, 0x72, 0x1a, 0x86, 0xd4, 0xdc, 0x48, 0xb7, 0xc0], "source2rust_sdk_adapters_IntVectorBase_SortedFindLessOrEqualWith")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, arg2, arg3, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63924,7 +63924,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `IntVectorBase_SortedFindWith int (const CUtlVectorBase<int> *, const source2rust::sdk_adapters::IntVectorBaseElement &, source2rust::sdk_adapters::IntVectorBaseLess, void *)`
+    /// `::source2rust::sdk_adapters::IntVectorBase_SortedFindWith int (const CUtlVectorBase<int> *, const source2rust::sdk_adapters::IntVectorBaseElement &, source2rust::sdk_adapters::IntVectorBaseLess, void *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63932,7 +63932,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_IntVectorBase_SortedFindWith(&self, arg0: *const types::IntVectorBase, arg1: *const i32, arg2: Option<unsafe extern "C" fn(*const i32, *const i32, *mut core::ffi::c_void) -> bool>, arg3: *mut core::ffi::c_void) -> Result<i32, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::IntVectorBase, *const i32, Option<unsafe extern "C" fn(*const i32, *const i32, *mut core::ffi::c_void) -> bool>, *mut core::ffi::c_void, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3853, &[0x10, 0x52, 0x76, 0x53, 0x9c, 0xe6, 0xb5, 0x76, 0xcc, 0x7e, 0x8c, 0xa4, 0x23, 0x29, 0x3b, 0xb6, 0xff, 0xdc, 0xbe, 0x8d, 0x0b, 0x2f, 0xb4, 0x1d, 0x38, 0x0a, 0xb5, 0x2d, 0x39, 0x6f, 0x4b, 0x87], "source2rust_sdk_adapters_IntVectorBase_SortedFindWith")?) };
+        let function: unsafe extern "C" fn(*const types::IntVectorBase, *const i32, Option<unsafe extern "C" fn(*const i32, *const i32, *mut core::ffi::c_void) -> bool>, *mut core::ffi::c_void, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3853, &[0x97, 0x16, 0x11, 0xc4, 0xe8, 0x8f, 0xa4, 0xe3, 0x12, 0xa1, 0xc2, 0x8f, 0xcd, 0xb5, 0x49, 0xbc, 0xa6, 0x31, 0xb1, 0x17, 0x95, 0x55, 0x64, 0x1f, 0x0a, 0xe5, 0xe5, 0x3a, 0x7d, 0x8c, 0x1d, 0x15], "source2rust_sdk_adapters_IntVectorBase_SortedFindWith")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, arg2, arg3, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63940,7 +63940,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `IntVectorBase_SortedInsertWith int (CUtlVectorBase<int> *, const source2rust::sdk_adapters::IntVectorBaseElement &, source2rust::sdk_adapters::IntVectorBaseLess, void *)`
+    /// `::source2rust::sdk_adapters::IntVectorBase_SortedInsertWith int (CUtlVectorBase<int> *, const source2rust::sdk_adapters::IntVectorBaseElement &, source2rust::sdk_adapters::IntVectorBaseLess, void *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63948,7 +63948,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_IntVectorBase_SortedInsertWith(&self, arg0: *mut types::IntVectorBase, arg1: *const i32, arg2: Option<unsafe extern "C" fn(*const i32, *const i32, *mut core::ffi::c_void) -> bool>, arg3: *mut core::ffi::c_void) -> Result<i32, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::IntVectorBase, *const i32, Option<unsafe extern "C" fn(*const i32, *const i32, *mut core::ffi::c_void) -> bool>, *mut core::ffi::c_void, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3854, &[0x31, 0xa7, 0x7f, 0x57, 0xd8, 0x8d, 0x83, 0x10, 0x83, 0x93, 0x11, 0xb9, 0x59, 0x01, 0x4c, 0x4f, 0x8f, 0x49, 0x44, 0x3a, 0x58, 0xcf, 0x10, 0x23, 0x6a, 0x5d, 0x97, 0x02, 0x0c, 0x91, 0x5d, 0xf7], "source2rust_sdk_adapters_IntVectorBase_SortedInsertWith")?) };
+        let function: unsafe extern "C" fn(*mut types::IntVectorBase, *const i32, Option<unsafe extern "C" fn(*const i32, *const i32, *mut core::ffi::c_void) -> bool>, *mut core::ffi::c_void, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3854, &[0x63, 0xb6, 0x4c, 0x5a, 0x78, 0x28, 0x44, 0x5e, 0x5f, 0xe3, 0xa5, 0xe3, 0xd0, 0xdc, 0xd4, 0xe2, 0xe1, 0xaa, 0x1e, 0xb6, 0xdb, 0xa5, 0x4f, 0xb6, 0x75, 0x96, 0x97, 0xee, 0x6f, 0x7a, 0x49, 0xcd], "source2rust_sdk_adapters_IntVectorBase_SortedInsertWith")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, arg2, arg3, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63956,7 +63956,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `KeyValues_Delete void (KeyValues *)`
+    /// `::source2rust::sdk_adapters::KeyValues_Delete void (KeyValues *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63964,14 +63964,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_KeyValues_Delete(&self, arg0: *mut types::KeyValues) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::KeyValues) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3855, &[0x8f, 0xf8, 0x84, 0xe0, 0x16, 0x8f, 0x97, 0x0e, 0x40, 0x70, 0x50, 0xa8, 0x2e, 0xf6, 0x78, 0x6f, 0xbd, 0xd1, 0xa6, 0x5b, 0x0e, 0xb1, 0xe4, 0x30, 0xc3, 0x7c, 0x52, 0xbd, 0x9b, 0x43, 0x0f, 0x85], "source2rust_sdk_adapters_KeyValues_Delete")?) };
+        let function: unsafe extern "C" fn(*mut types::KeyValues) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3855, &[0x18, 0x1e, 0xea, 0xf1, 0x60, 0x27, 0x26, 0x77, 0x97, 0xaa, 0xf3, 0x6a, 0x8e, 0xab, 0xa2, 0x44, 0x9c, 0x16, 0xed, 0xd3, 0x29, 0xe7, 0xc8, 0x6a, 0x9a, 0xd9, 0xca, 0x79, 0xb5, 0x80, 0xba, 0x47], "source2rust_sdk_adapters_KeyValues_Delete")?) };
         if unsafe { function(arg0) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `NetworkObserver_Dropped uint64_t (uint64_t)`
+    /// `::source2rust::sdk_adapters::NetworkObserver_Dropped uint64_t (uint64_t)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63979,7 +63979,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_NetworkObserver_Dropped(&self, arg0: core::ffi::c_ulong) -> Result<core::ffi::c_ulong, crate::CallError> {
-        let function: unsafe extern "C" fn(core::ffi::c_ulong, *mut core::ffi::c_ulong) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3856, &[0x4a, 0xd2, 0x78, 0x09, 0x39, 0xbd, 0xba, 0x1e, 0x7e, 0xfb, 0x4b, 0xc3, 0x66, 0xf9, 0x80, 0xb1, 0x7c, 0x47, 0xab, 0x91, 0x8f, 0x37, 0xa9, 0xe4, 0x28, 0x9f, 0xfb, 0xff, 0x43, 0x33, 0x3f, 0x7e], "source2rust_sdk_adapters_NetworkObserver_Dropped")?) };
+        let function: unsafe extern "C" fn(core::ffi::c_ulong, *mut core::ffi::c_ulong) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3856, &[0xb2, 0x67, 0x2a, 0x12, 0xf1, 0x77, 0x6b, 0x56, 0x9f, 0x5c, 0xc2, 0xa3, 0xf3, 0x56, 0xb6, 0x91, 0x9f, 0xd8, 0x21, 0x8f, 0x4c, 0xd4, 0xa7, 0x61, 0xf4, 0x69, 0x27, 0x1a, 0x8c, 0xd0, 0x94, 0x0d], "source2rust_sdk_adapters_NetworkObserver_Dropped")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -63987,7 +63987,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `NetworkObserver_Subscribe uint64_t (CServerSideClientBase *, bool, bool, bool, int, uint32_t, uint32_t, source2rust::sdk_adapters::NetworkObserverCallback, void *, source2rust::sdk_adapters::CallbackDrop)`
+    /// `::source2rust::sdk_adapters::NetworkObserver_Subscribe uint64_t (CServerSideClientBase *, bool, bool, bool, int, uint32_t, uint32_t, source2rust::sdk_adapters::NetworkObserverCallback, void *, source2rust::sdk_adapters::CallbackDrop)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -63995,7 +63995,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_NetworkObserver_Subscribe(&self, arg0: *mut types::CServerSideClientBase, arg1: bool, arg2: bool, arg3: bool, arg4: i32, arg5: u32, arg6: u32, arg7: Option<unsafe extern "C" fn(*mut core::ffi::c_void, i32, i32, core::ffi::c_ulong, i32, bool, i32, core::ffi::c_ulong, bool, *const core::ffi::c_char, *const u8, core::ffi::c_ulong, core::ffi::c_ulong) -> ()>, arg8: *mut core::ffi::c_void, arg9: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>) -> Result<core::ffi::c_ulong, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::CServerSideClientBase, bool, bool, bool, i32, u32, u32, Option<unsafe extern "C" fn(*mut core::ffi::c_void, i32, i32, core::ffi::c_ulong, i32, bool, i32, core::ffi::c_ulong, bool, *const core::ffi::c_char, *const u8, core::ffi::c_ulong, core::ffi::c_ulong) -> ()>, *mut core::ffi::c_void, Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>, *mut core::ffi::c_ulong) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3857, &[0x33, 0xfa, 0x07, 0xbf, 0x34, 0x46, 0xb2, 0xdc, 0x21, 0xe7, 0x42, 0xd5, 0xc6, 0xf1, 0x36, 0x73, 0x97, 0xf5, 0x00, 0x13, 0xee, 0x27, 0x61, 0x18, 0xde, 0x72, 0xd3, 0xb5, 0xb5, 0xf2, 0x4a, 0x8a], "source2rust_sdk_adapters_NetworkObserver_Subscribe")?) };
+        let function: unsafe extern "C" fn(*mut types::CServerSideClientBase, bool, bool, bool, i32, u32, u32, Option<unsafe extern "C" fn(*mut core::ffi::c_void, i32, i32, core::ffi::c_ulong, i32, bool, i32, core::ffi::c_ulong, bool, *const core::ffi::c_char, *const u8, core::ffi::c_ulong, core::ffi::c_ulong) -> ()>, *mut core::ffi::c_void, Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>, *mut core::ffi::c_ulong) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3857, &[0x69, 0x04, 0xaa, 0x67, 0x14, 0xef, 0x32, 0x26, 0xd7, 0x42, 0x7a, 0x70, 0xd8, 0xe2, 0x2c, 0x88, 0xad, 0x19, 0x22, 0xd7, 0x21, 0x58, 0x6a, 0x37, 0xf9, 0x27, 0x68, 0x18, 0x2d, 0x31, 0x8c, 0x3e], "source2rust_sdk_adapters_NetworkObserver_Subscribe")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -64003,7 +64003,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `NetworkObserver_Unsubscribe bool (uint64_t)`
+    /// `::source2rust::sdk_adapters::NetworkObserver_Unsubscribe bool (uint64_t)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -64011,7 +64011,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_NetworkObserver_Unsubscribe(&self, arg0: core::ffi::c_ulong) -> Result<bool, crate::CallError> {
-        let function: unsafe extern "C" fn(core::ffi::c_ulong, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3858, &[0x3d, 0x70, 0x9d, 0x5d, 0xb2, 0x53, 0xb3, 0x0c, 0x97, 0x51, 0x1f, 0x6d, 0x8c, 0x49, 0x36, 0x89, 0x6d, 0xe1, 0x2d, 0xe4, 0xbf, 0x4f, 0x12, 0xce, 0xac, 0x2e, 0x5b, 0xb5, 0xc3, 0x65, 0xef, 0x14], "source2rust_sdk_adapters_NetworkObserver_Unsubscribe")?) };
+        let function: unsafe extern "C" fn(core::ffi::c_ulong, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3858, &[0x78, 0xb7, 0x53, 0x26, 0xa6, 0xca, 0x0c, 0xdc, 0xb9, 0x78, 0xd4, 0x8c, 0xa6, 0x32, 0x4c, 0xab, 0xca, 0xe3, 0x6a, 0x53, 0x9d, 0xc2, 0x69, 0xfb, 0xe8, 0x93, 0x68, 0xfe, 0x85, 0x40, 0x4d, 0xf2], "source2rust_sdk_adapters_NetworkObserver_Unsubscribe")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -64019,7 +64019,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `NetworkVarOverrides_Add int (NetworkVarOverrides *, const std::remove_cvref_t<decltype(std::declval<NetworkVarOverrides &>()[0])> *)`
+    /// `::source2rust::sdk_adapters::NetworkVarOverrides_Add int (NetworkVarOverrides *, const std::remove_cvref_t<decltype(std::declval<NetworkVarOverrides &>()[0])> *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -64027,7 +64027,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_NetworkVarOverrides_Add(&self, arg0: *mut types::NetworkVarOverrides, arg1: *const *mut types::VarTypeOverride_t) -> Result<i32, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::NetworkVarOverrides, *const *mut types::VarTypeOverride_t, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3859, &[0x84, 0xc7, 0xc1, 0x9b, 0x59, 0xbd, 0x9b, 0xeb, 0x2c, 0x24, 0x98, 0x0f, 0xa2, 0x98, 0x10, 0x5e, 0x3d, 0x37, 0xf4, 0xc3, 0x94, 0xce, 0xbf, 0xca, 0xd7, 0xef, 0x44, 0xec, 0x77, 0xaf, 0x11, 0x5a], "source2rust_sdk_adapters_NetworkVarOverrides_Add")?) };
+        let function: unsafe extern "C" fn(*mut types::NetworkVarOverrides, *const *mut types::VarTypeOverride_t, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3859, &[0xb0, 0x67, 0x55, 0x1c, 0xd9, 0x81, 0x6e, 0x10, 0x1f, 0x95, 0x52, 0xfb, 0x10, 0xbe, 0xb8, 0x1b, 0x55, 0xda, 0xc4, 0x9c, 0x00, 0x06, 0x3e, 0xdf, 0x2b, 0xc2, 0x6b, 0x9b, 0x87, 0xf3, 0x04, 0x42], "source2rust_sdk_adapters_NetworkVarOverrides_Add")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -64035,7 +64035,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `NetworkVarOverrides_At const std::remove_cvref_t<decltype(std::declval<NetworkVarOverrides &>()[0])> *(const NetworkVarOverrides *, int)`
+    /// `::source2rust::sdk_adapters::NetworkVarOverrides_At const std::remove_cvref_t<decltype(std::declval<NetworkVarOverrides &>()[0])> *(const NetworkVarOverrides *, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -64043,7 +64043,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_NetworkVarOverrides_At(&self, arg0: *const types::NetworkVarOverrides, arg1: i32) -> Result<*const *mut types::VarTypeOverride_t, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::NetworkVarOverrides, i32, *mut *const *mut types::VarTypeOverride_t) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3860, &[0xcd, 0x67, 0x81, 0xfc, 0x67, 0xb4, 0x23, 0xed, 0xcd, 0xe3, 0x52, 0xdf, 0x4c, 0x9d, 0xbd, 0x0e, 0x35, 0x50, 0x63, 0xcf, 0x4f, 0xfa, 0x09, 0x2c, 0x8f, 0x13, 0xee, 0xd6, 0x2c, 0xcf, 0xd2, 0x1d], "source2rust_sdk_adapters_NetworkVarOverrides_At")?) };
+        let function: unsafe extern "C" fn(*const types::NetworkVarOverrides, i32, *mut *const *mut types::VarTypeOverride_t) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3860, &[0xa4, 0x46, 0x28, 0xce, 0xe1, 0xa8, 0xb6, 0x02, 0xe8, 0x33, 0xf9, 0x50, 0x87, 0x29, 0xd4, 0x31, 0x18, 0x7f, 0x99, 0x53, 0xfb, 0xe1, 0x6c, 0x30, 0x66, 0x8d, 0x12, 0x19, 0x81, 0xab, 0x64, 0xfc], "source2rust_sdk_adapters_NetworkVarOverrides_At")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -64051,7 +64051,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `NetworkVarOverrides_AtMut std::remove_cvref_t<decltype(std::declval<NetworkVarOverrides &>()[0])> *(NetworkVarOverrides *, int)`
+    /// `::source2rust::sdk_adapters::NetworkVarOverrides_AtMut std::remove_cvref_t<decltype(std::declval<NetworkVarOverrides &>()[0])> *(NetworkVarOverrides *, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -64059,7 +64059,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_NetworkVarOverrides_AtMut(&self, arg0: *mut types::NetworkVarOverrides, arg1: i32) -> Result<*mut *mut types::VarTypeOverride_t, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::NetworkVarOverrides, i32, *mut *mut *mut types::VarTypeOverride_t) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3861, &[0xa7, 0xeb, 0x8d, 0xbb, 0xd0, 0xef, 0x1f, 0x98, 0x67, 0xc7, 0xa8, 0x5a, 0xb2, 0x4c, 0x7e, 0xe3, 0x52, 0x32, 0x95, 0x88, 0xb1, 0x57, 0xfc, 0xc3, 0xe6, 0x9a, 0x3b, 0xcf, 0xe8, 0xaf, 0x09, 0x00], "source2rust_sdk_adapters_NetworkVarOverrides_AtMut")?) };
+        let function: unsafe extern "C" fn(*mut types::NetworkVarOverrides, i32, *mut *mut *mut types::VarTypeOverride_t) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3861, &[0xb2, 0x6c, 0x6c, 0xe4, 0x75, 0xd4, 0x08, 0x26, 0xdb, 0xe7, 0x26, 0xae, 0xbb, 0x76, 0x21, 0x0b, 0xcc, 0xe5, 0x34, 0x7f, 0xe7, 0x16, 0xdc, 0xac, 0x9f, 0x4d, 0xc5, 0xc5, 0xa8, 0xc2, 0x98, 0x3c], "source2rust_sdk_adapters_NetworkVarOverrides_AtMut")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -64067,7 +64067,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `NetworkVarOverrides_Count decltype(std::declval<const NetworkVarOverrides &>().Count()) (const NetworkVarOverrides *)`
+    /// `::source2rust::sdk_adapters::NetworkVarOverrides_Count decltype(std::declval<const NetworkVarOverrides &>().Count()) (const NetworkVarOverrides *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -64075,7 +64075,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_NetworkVarOverrides_Count(&self, arg0: *const types::NetworkVarOverrides) -> Result<i32, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::NetworkVarOverrides, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3862, &[0xf1, 0x3f, 0x18, 0x21, 0x6b, 0x69, 0x8f, 0xaf, 0x6f, 0x01, 0xa7, 0x92, 0xd4, 0x02, 0x1a, 0x96, 0x82, 0x29, 0x99, 0x65, 0x6b, 0xf8, 0xb6, 0xf4, 0x60, 0xc0, 0x61, 0x93, 0xe2, 0xc9, 0x60, 0x3c], "source2rust_sdk_adapters_NetworkVarOverrides_Count")?) };
+        let function: unsafe extern "C" fn(*const types::NetworkVarOverrides, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3862, &[0x9b, 0x67, 0xb9, 0x53, 0xcf, 0x58, 0xac, 0x44, 0x4b, 0x8f, 0xe8, 0xef, 0x00, 0xf3, 0x45, 0x7d, 0xe9, 0x51, 0xce, 0x83, 0x79, 0x2d, 0xb8, 0xf5, 0x73, 0x3a, 0x3d, 0xf5, 0xf1, 0xb6, 0x6c, 0xdf], "source2rust_sdk_adapters_NetworkVarOverrides_Count")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -64083,7 +64083,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `NetworkVarOverrides_Remove void (NetworkVarOverrides *, int)`
+    /// `::source2rust::sdk_adapters::NetworkVarOverrides_Remove void (NetworkVarOverrides *, int)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -64091,14 +64091,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_NetworkVarOverrides_Remove(&self, arg0: *mut types::NetworkVarOverrides, arg1: i32) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::NetworkVarOverrides, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3863, &[0x24, 0x76, 0xf4, 0xad, 0x76, 0x89, 0x91, 0x2d, 0xa7, 0x52, 0x33, 0x83, 0xc1, 0x21, 0xd1, 0x70, 0x33, 0xc0, 0x9b, 0x99, 0xe4, 0xf4, 0x91, 0x21, 0xf6, 0x5d, 0xac, 0xe3, 0x7e, 0x35, 0x9c, 0xf1], "source2rust_sdk_adapters_NetworkVarOverrides_Remove")?) };
+        let function: unsafe extern "C" fn(*mut types::NetworkVarOverrides, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3863, &[0x05, 0x12, 0x79, 0xb8, 0xe2, 0x13, 0xad, 0x4f, 0x91, 0x98, 0xff, 0x97, 0x0e, 0x56, 0x5a, 0xde, 0x57, 0xb6, 0x94, 0x9e, 0xf0, 0xa8, 0xac, 0x7c, 0x57, 0x42, 0x0f, 0x40, 0xeb, 0x7c, 0xa3, 0x41], "source2rust_sdk_adapters_NetworkVarOverrides_Remove")?) };
         if unsafe { function(arg0, arg1) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `NetworkVarOverrides_RemoveAll void (NetworkVarOverrides *)`
+    /// `::source2rust::sdk_adapters::NetworkVarOverrides_RemoveAll void (NetworkVarOverrides *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -64106,14 +64106,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_NetworkVarOverrides_RemoveAll(&self, arg0: *mut types::NetworkVarOverrides) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::NetworkVarOverrides) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3864, &[0x5a, 0x6d, 0x5b, 0x16, 0x61, 0x5e, 0xef, 0x65, 0x84, 0xf1, 0x33, 0x18, 0xf2, 0x1a, 0xac, 0xf6, 0x8e, 0xae, 0x29, 0xf1, 0xdc, 0x19, 0x2d, 0x18, 0x7f, 0xc7, 0x57, 0xbb, 0xba, 0x14, 0x36, 0x01], "source2rust_sdk_adapters_NetworkVarOverrides_RemoveAll")?) };
+        let function: unsafe extern "C" fn(*mut types::NetworkVarOverrides) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3864, &[0xa4, 0x43, 0xfc, 0x1d, 0xf8, 0x8e, 0x3d, 0xcd, 0xd5, 0xdb, 0xec, 0x3e, 0x3b, 0x9d, 0xf7, 0x8a, 0x2e, 0x23, 0x10, 0xf7, 0x9e, 0xb0, 0xa7, 0xaf, 0x95, 0xbb, 0xc4, 0x40, 0xe2, 0xf1, 0xbd, 0x62], "source2rust_sdk_adapters_NetworkVarOverrides_RemoveAll")?) };
         if unsafe { function(arg0) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `SerializerClassDict_At const std::remove_cvref_t<decltype(std::declval<SerializerClassDict &>().Element(0))> *(const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`
+    /// `::source2rust::sdk_adapters::SerializerClassDict_At const std::remove_cvref_t<decltype(std::declval<SerializerClassDict &>().Element(0))> *(const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -64121,7 +64121,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_SerializerClassDict_At(&self, arg0: *const types::SerializerClassDict, arg1: i32) -> Result<*const *mut types::CNetworkSerializerClassInfo, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::SerializerClassDict, i32, *mut *const *mut types::CNetworkSerializerClassInfo) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3865, &[0x70, 0x50, 0xad, 0xa3, 0x30, 0x08, 0x7f, 0xf2, 0xc4, 0x2e, 0x20, 0x77, 0x4e, 0xbc, 0x14, 0xbe, 0xe9, 0x81, 0x95, 0x22, 0xb4, 0x07, 0x24, 0x36, 0x1f, 0xb8, 0xd1, 0x54, 0x0e, 0x63, 0xe4, 0x3a], "source2rust_sdk_adapters_SerializerClassDict_At")?) };
+        let function: unsafe extern "C" fn(*const types::SerializerClassDict, i32, *mut *const *mut types::CNetworkSerializerClassInfo) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3865, &[0x68, 0xf7, 0x28, 0xe0, 0x4a, 0x90, 0x76, 0xff, 0xa4, 0x2e, 0xfa, 0x58, 0x4d, 0x12, 0x98, 0x17, 0x92, 0x83, 0x1e, 0x88, 0xff, 0xa7, 0x66, 0x8e, 0x08, 0x88, 0xf7, 0xb4, 0xd4, 0xe6, 0x0a, 0x3c], "source2rust_sdk_adapters_SerializerClassDict_At")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -64129,7 +64129,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `SerializerClassDict_AtMut std::remove_cvref_t<decltype(std::declval<SerializerClassDict &>().Element(0))> *(SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`
+    /// `::source2rust::sdk_adapters::SerializerClassDict_AtMut std::remove_cvref_t<decltype(std::declval<SerializerClassDict &>().Element(0))> *(SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -64137,7 +64137,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_SerializerClassDict_AtMut(&self, arg0: *mut types::SerializerClassDict, arg1: i32) -> Result<*mut *mut types::CNetworkSerializerClassInfo, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::SerializerClassDict, i32, *mut *mut *mut types::CNetworkSerializerClassInfo) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3866, &[0x0c, 0x30, 0x90, 0x7a, 0xd4, 0xb9, 0x5b, 0x85, 0x27, 0xee, 0x0d, 0x09, 0x4a, 0x18, 0xee, 0xc5, 0x8a, 0xb6, 0xe0, 0x2a, 0x5d, 0x42, 0x50, 0xd1, 0xbc, 0x2f, 0x96, 0x5a, 0x11, 0x76, 0x1c, 0xd9], "source2rust_sdk_adapters_SerializerClassDict_AtMut")?) };
+        let function: unsafe extern "C" fn(*mut types::SerializerClassDict, i32, *mut *mut *mut types::CNetworkSerializerClassInfo) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3866, &[0x09, 0xb0, 0xfe, 0xfb, 0xf2, 0xb5, 0xd1, 0x91, 0xb5, 0x33, 0x5e, 0x41, 0x32, 0x20, 0x18, 0xe2, 0x74, 0x8d, 0x3a, 0xa9, 0x44, 0xc6, 0xc0, 0x95, 0x60, 0xfd, 0x72, 0xc7, 0xf0, 0xb0, 0xc1, 0xb5], "source2rust_sdk_adapters_SerializerClassDict_AtMut")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -64145,7 +64145,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `SerializerClassDict_Count decltype(std::declval<const SerializerClassDict &>().Count()) (const SerializerClassDict *)`
+    /// `::source2rust::sdk_adapters::SerializerClassDict_Count decltype(std::declval<const SerializerClassDict &>().Count()) (const SerializerClassDict *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -64153,7 +64153,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_SerializerClassDict_Count(&self, arg0: *const types::SerializerClassDict) -> Result<u32, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::SerializerClassDict, *mut u32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3867, &[0xc4, 0x08, 0x9c, 0x1f, 0x83, 0xa9, 0xb7, 0x86, 0xfc, 0x5d, 0xbe, 0xce, 0x68, 0x02, 0x11, 0x0a, 0xb7, 0x84, 0x2d, 0x9a, 0xfb, 0xfd, 0xb2, 0x1e, 0x7d, 0xde, 0xa5, 0x50, 0x69, 0x1c, 0x8e, 0xc8], "source2rust_sdk_adapters_SerializerClassDict_Count")?) };
+        let function: unsafe extern "C" fn(*const types::SerializerClassDict, *mut u32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3867, &[0xd8, 0xac, 0x85, 0x9e, 0x24, 0xc4, 0x10, 0xed, 0xa3, 0x76, 0x51, 0xd2, 0xb6, 0x5f, 0xde, 0x10, 0x91, 0x10, 0x20, 0x7e, 0x39, 0x15, 0xff, 0xb6, 0x76, 0x7d, 0x61, 0x6f, 0xe8, 0x82, 0x65, 0x98], "source2rust_sdk_adapters_SerializerClassDict_Count")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -64161,7 +64161,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `SerializerClassDict_Find decltype(std::declval<const SerializerClassDict &>().First()) (const SerializerClassDict *, const char *)`
+    /// `::source2rust::sdk_adapters::SerializerClassDict_Find decltype(std::declval<const SerializerClassDict &>().First()) (const SerializerClassDict *, const char *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -64169,7 +64169,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_SerializerClassDict_Find(&self, arg0: *const types::SerializerClassDict, arg1: *const core::ffi::c_char) -> Result<i32, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::SerializerClassDict, *const core::ffi::c_char, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3868, &[0x4c, 0xdf, 0xf4, 0xd7, 0x80, 0x8b, 0x26, 0xdb, 0x62, 0x9c, 0x4c, 0x1a, 0xda, 0xa3, 0xae, 0x12, 0x51, 0x13, 0x51, 0xef, 0x84, 0xe7, 0x1a, 0x6d, 0x6d, 0x7d, 0xd4, 0xdb, 0x37, 0x45, 0x4f, 0x70], "source2rust_sdk_adapters_SerializerClassDict_Find")?) };
+        let function: unsafe extern "C" fn(*const types::SerializerClassDict, *const core::ffi::c_char, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3868, &[0x99, 0x9c, 0xf1, 0x61, 0xe3, 0x32, 0xfa, 0xe1, 0xfb, 0x26, 0x09, 0x00, 0x6e, 0x89, 0x88, 0xc6, 0x42, 0x66, 0x88, 0xd0, 0xbc, 0x93, 0x2d, 0xb8, 0xc7, 0x4b, 0x97, 0x01, 0xee, 0x96, 0xeb, 0xd8], "source2rust_sdk_adapters_SerializerClassDict_Find")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -64177,7 +64177,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `SerializerClassDict_First decltype(std::declval<const SerializerClassDict &>().First()) (const SerializerClassDict *)`
+    /// `::source2rust::sdk_adapters::SerializerClassDict_First decltype(std::declval<const SerializerClassDict &>().First()) (const SerializerClassDict *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -64185,7 +64185,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_SerializerClassDict_First(&self, arg0: *const types::SerializerClassDict) -> Result<i32, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::SerializerClassDict, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3869, &[0xa4, 0x8e, 0x8d, 0x2c, 0x4d, 0x03, 0x1b, 0x5d, 0x5e, 0xca, 0x8b, 0x8f, 0x65, 0x5d, 0x9b, 0x03, 0x16, 0xb8, 0x0c, 0x4a, 0x8c, 0xf3, 0xe5, 0x2b, 0x33, 0x90, 0xe6, 0x4c, 0x88, 0xca, 0x62, 0x98], "source2rust_sdk_adapters_SerializerClassDict_First")?) };
+        let function: unsafe extern "C" fn(*const types::SerializerClassDict, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3869, &[0x6f, 0xfc, 0x0e, 0x62, 0xb1, 0x26, 0x55, 0x62, 0x03, 0x2e, 0x95, 0x1d, 0x9d, 0xa7, 0x08, 0x7e, 0x24, 0x61, 0xa4, 0x83, 0xdc, 0xd8, 0x4a, 0xc2, 0x0f, 0xfc, 0xcb, 0xa2, 0x05, 0xe6, 0x30, 0x5b], "source2rust_sdk_adapters_SerializerClassDict_First")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -64193,7 +64193,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `SerializerClassDict_Insert decltype(std::declval<const SerializerClassDict &>().First()) (SerializerClassDict *, const char *, const std::remove_cvref_t<decltype(std::declval<SerializerClassDict &>().Element(0))> *)`
+    /// `::source2rust::sdk_adapters::SerializerClassDict_Insert decltype(std::declval<const SerializerClassDict &>().First()) (SerializerClassDict *, const char *, const std::remove_cvref_t<decltype(std::declval<SerializerClassDict &>().Element(0))> *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -64201,7 +64201,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_SerializerClassDict_Insert(&self, arg0: *mut types::SerializerClassDict, arg1: *const core::ffi::c_char, arg2: *const *mut types::CNetworkSerializerClassInfo) -> Result<i32, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::SerializerClassDict, *const core::ffi::c_char, *const *mut types::CNetworkSerializerClassInfo, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3870, &[0xee, 0x78, 0xd3, 0x75, 0x6d, 0x5f, 0xa3, 0xc2, 0xae, 0xd6, 0x60, 0xfa, 0xa9, 0xce, 0xbe, 0x94, 0xd7, 0x08, 0x80, 0xbd, 0x68, 0x76, 0x92, 0xc9, 0x77, 0xcc, 0x20, 0xbc, 0xe1, 0x79, 0x44, 0x36], "source2rust_sdk_adapters_SerializerClassDict_Insert")?) };
+        let function: unsafe extern "C" fn(*mut types::SerializerClassDict, *const core::ffi::c_char, *const *mut types::CNetworkSerializerClassInfo, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3870, &[0xcf, 0x89, 0xef, 0x6a, 0x9d, 0xe1, 0xe6, 0x7a, 0x5e, 0xc7, 0x04, 0xe2, 0xd1, 0xb0, 0x30, 0xc2, 0x22, 0xd2, 0x14, 0x61, 0x0d, 0x7d, 0xff, 0x17, 0xf6, 0x94, 0xfe, 0x41, 0x36, 0x99, 0x33, 0xee], "source2rust_sdk_adapters_SerializerClassDict_Insert")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, arg2, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -64209,7 +64209,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `SerializerClassDict_IsValidIndex bool (const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`
+    /// `::source2rust::sdk_adapters::SerializerClassDict_IsValidIndex bool (const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -64217,7 +64217,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_SerializerClassDict_IsValidIndex(&self, arg0: *const types::SerializerClassDict, arg1: i32) -> Result<bool, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::SerializerClassDict, i32, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3871, &[0x24, 0x76, 0x87, 0x47, 0xbb, 0x53, 0xe2, 0xa0, 0x9f, 0x60, 0x97, 0x6e, 0x31, 0x6a, 0x7b, 0xed, 0x5f, 0x89, 0x75, 0x5b, 0x66, 0xda, 0x69, 0xbb, 0x8d, 0xb9, 0xe3, 0x02, 0xbb, 0x22, 0xcc, 0x35], "source2rust_sdk_adapters_SerializerClassDict_IsValidIndex")?) };
+        let function: unsafe extern "C" fn(*const types::SerializerClassDict, i32, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3871, &[0xa3, 0x81, 0x49, 0x51, 0xc1, 0x5a, 0x7f, 0x80, 0x2b, 0x02, 0xa2, 0x60, 0x07, 0x2f, 0xce, 0xd3, 0x69, 0x4a, 0x83, 0xac, 0x56, 0x2f, 0xa9, 0xf6, 0x2a, 0xc7, 0x0b, 0x3a, 0x0e, 0x80, 0x07, 0xeb], "source2rust_sdk_adapters_SerializerClassDict_IsValidIndex")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -64225,7 +64225,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `SerializerClassDict_Key const char *(const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`
+    /// `::source2rust::sdk_adapters::SerializerClassDict_Key const char *(const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -64233,7 +64233,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_SerializerClassDict_Key(&self, arg0: *const types::SerializerClassDict, arg1: i32) -> Result<*const core::ffi::c_char, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::SerializerClassDict, i32, *mut *const core::ffi::c_char) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3872, &[0xae, 0xa5, 0x5e, 0x1d, 0x6b, 0x33, 0xf9, 0xdb, 0x1c, 0xfe, 0x8d, 0xa2, 0x3b, 0xaa, 0xc3, 0x13, 0xca, 0x71, 0x64, 0xea, 0x18, 0xb0, 0x09, 0xbd, 0xa3, 0xe5, 0xd1, 0x24, 0x39, 0x17, 0xf8, 0x92], "source2rust_sdk_adapters_SerializerClassDict_Key")?) };
+        let function: unsafe extern "C" fn(*const types::SerializerClassDict, i32, *mut *const core::ffi::c_char) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3872, &[0x7b, 0x74, 0xb5, 0xaa, 0xde, 0xc1, 0x04, 0xde, 0xc3, 0x1a, 0x6b, 0x98, 0x4f, 0xec, 0x6f, 0xb8, 0xd4, 0x0d, 0x9f, 0x61, 0xf3, 0xf9, 0x64, 0x65, 0x00, 0x19, 0x58, 0x17, 0x0c, 0x96, 0x40, 0x71], "source2rust_sdk_adapters_SerializerClassDict_Key")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -64241,7 +64241,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `SerializerClassDict_Next decltype(std::declval<const SerializerClassDict &>().First()) (const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`
+    /// `::source2rust::sdk_adapters::SerializerClassDict_Next decltype(std::declval<const SerializerClassDict &>().First()) (const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -64249,7 +64249,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_SerializerClassDict_Next(&self, arg0: *const types::SerializerClassDict, arg1: i32) -> Result<i32, crate::CallError> {
-        let function: unsafe extern "C" fn(*const types::SerializerClassDict, i32, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3873, &[0x64, 0xa3, 0x47, 0x9b, 0xc9, 0xa7, 0x5d, 0x7e, 0x56, 0xd0, 0xc4, 0x8d, 0x07, 0xf6, 0x7f, 0xf3, 0x39, 0xcf, 0x48, 0x1c, 0x73, 0xf2, 0x54, 0x1e, 0xd9, 0x11, 0x46, 0x7b, 0x12, 0xfc, 0x5a, 0x1c], "source2rust_sdk_adapters_SerializerClassDict_Next")?) };
+        let function: unsafe extern "C" fn(*const types::SerializerClassDict, i32, *mut i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3873, &[0x17, 0x38, 0x23, 0x4a, 0xb5, 0xe5, 0x6a, 0x52, 0x64, 0xf7, 0x86, 0x1e, 0xfa, 0x9c, 0xbc, 0x7a, 0xe8, 0x80, 0xfe, 0x3a, 0x31, 0x13, 0xe1, 0x6c, 0x74, 0x9c, 0x56, 0xb8, 0x08, 0xc0, 0x2b, 0x73], "source2rust_sdk_adapters_SerializerClassDict_Next")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(arg0, arg1, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -64257,7 +64257,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `SerializerClassDict_Remove void (SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`
+    /// `::source2rust::sdk_adapters::SerializerClassDict_Remove void (SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -64265,14 +64265,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_SerializerClassDict_Remove(&self, arg0: *mut types::SerializerClassDict, arg1: i32) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::SerializerClassDict, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3874, &[0xa7, 0xdf, 0xe1, 0x29, 0xb0, 0xe9, 0x56, 0x8f, 0xc1, 0xeb, 0xcb, 0xab, 0x01, 0xf4, 0x3f, 0x7d, 0x29, 0xe1, 0x06, 0x64, 0x98, 0x35, 0xc3, 0x66, 0x37, 0x1a, 0x1b, 0x84, 0x13, 0x35, 0x00, 0x36], "source2rust_sdk_adapters_SerializerClassDict_Remove")?) };
+        let function: unsafe extern "C" fn(*mut types::SerializerClassDict, i32) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3874, &[0x7e, 0x91, 0x7d, 0x73, 0xb0, 0xb6, 0xee, 0xb5, 0xd7, 0x2b, 0xbd, 0x9e, 0xd1, 0x55, 0xa1, 0x44, 0xe2, 0x0a, 0xb5, 0x60, 0x48, 0xfb, 0x4d, 0x5b, 0x09, 0x72, 0x30, 0x22, 0xb1, 0x36, 0xc3, 0x94], "source2rust_sdk_adapters_SerializerClassDict_Remove")?) };
         if unsafe { function(arg0, arg1) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `SerializerClassDict_RemoveAll void (SerializerClassDict *)`
+    /// `::source2rust::sdk_adapters::SerializerClassDict_RemoveAll void (SerializerClassDict *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -64280,14 +64280,14 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn source2rust_sdk_adapters_SerializerClassDict_RemoveAll(&self, arg0: *mut types::SerializerClassDict) -> Result<(), crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::SerializerClassDict) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3875, &[0xdf, 0xda, 0xad, 0x6e, 0x20, 0xc7, 0x8b, 0xe8, 0x51, 0x9f, 0x81, 0x3d, 0x70, 0xbc, 0x43, 0x30, 0x3f, 0x71, 0x9c, 0x41, 0xca, 0xb1, 0x33, 0xfd, 0xe8, 0x94, 0x2d, 0xd2, 0xe9, 0x3d, 0x69, 0xe0], "source2rust_sdk_adapters_SerializerClassDict_RemoveAll")?) };
+        let function: unsafe extern "C" fn(*mut types::SerializerClassDict) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3875, &[0xc7, 0xb9, 0x45, 0xfa, 0x7d, 0x3c, 0xf1, 0xdd, 0xcb, 0x6b, 0xbb, 0xd4, 0xb4, 0xef, 0xce, 0x1b, 0x59, 0x8d, 0x96, 0xdb, 0x50, 0xb6, 0x21, 0xcc, 0x2c, 0x2d, 0xae, 0x5a, 0x7b, 0x19, 0x25, 0x5d], "source2rust_sdk_adapters_SerializerClassDict_RemoveAll")?) };
         if unsafe { function(arg0) } {
             Ok(())
         } else {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `vec4_invalid`
+    /// `::vec4_invalid`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -64295,7 +64295,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn vec4_invalid_get(&self) -> Result<*const types::Vector4D, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut *const types::Vector4D) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3876, &[0x9e, 0xb0, 0xae, 0xc3, 0x10, 0x29, 0xba, 0x7f, 0xb4, 0xf3, 0xbb, 0x42, 0xd2, 0x53, 0x5b, 0xdb, 0x7d, 0xa8, 0xe0, 0x4a, 0xd8, 0x9f, 0xcc, 0xd8, 0x88, 0x70, 0xc8, 0x45, 0x02, 0x83, 0x56, 0xf9], "vec4_invalid_get")?) };
+        let function: unsafe extern "C" fn(*mut *const types::Vector4D) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3876, &[0xd7, 0x92, 0x0f, 0xce, 0x93, 0x50, 0xac, 0x55, 0x52, 0x68, 0x6f, 0x43, 0x1a, 0x42, 0x0f, 0xf5, 0xdc, 0x8b, 0x8b, 0x0e, 0x2f, 0x11, 0x7b, 0xfe, 0x59, 0x7f, 0x5c, 0xc3, 0xfb, 0xde, 0x2f, 0x1d], "vec4_invalid_get")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -64303,7 +64303,7 @@ impl crate::RawSdk<'_> {
             Err(crate::CallError::NativeException)
         }
     }
-    /// `vec4_origin`
+    /// `::vec4_origin`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -64311,7 +64311,7 @@ impl crate::RawSdk<'_> {
     /// uninitialized storage that stays pinned until native destruction.
     #[inline]
     pub unsafe fn vec4_origin_get(&self) -> Result<*const types::Vector4D, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut *const types::Vector4D) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3877, &[0xbf, 0xde, 0x3e, 0x4c, 0xa1, 0xaf, 0x07, 0x06, 0xba, 0x61, 0x25, 0xc0, 0x35, 0x7c, 0x6f, 0x67, 0x94, 0x9e, 0x0b, 0xa6, 0x14, 0xe6, 0x7c, 0x79, 0xdf, 0x93, 0xa3, 0x06, 0x63, 0x21, 0xb5, 0xb9], "vec4_origin_get")?) };
+        let function: unsafe extern "C" fn(*mut *const types::Vector4D) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3877, &[0x60, 0x52, 0x81, 0xa9, 0xca, 0xd1, 0x0b, 0x73, 0xe2, 0xb2, 0x3a, 0x57, 0x18, 0xb0, 0xc6, 0x64, 0xf9, 0xaf, 0xb2, 0x6f, 0x13, 0xb6, 0xe9, 0x0d, 0xc7, 0xa5, 0x54, 0xb2, 0xe0, 0x06, 0xf8, 0x2d], "vec4_origin_get")?) };
         let mut result = core::mem::MaybeUninit::uninit();
         if unsafe { function(result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
@@ -96441,7 +96441,7 @@ Ok(unsafe { crate::Object::from_raw(self.sdk, pointer) })
         /// valid until Drop; never pass this storage to native delete or Release.
         #[inline]
         pub unsafe fn string(&self, slot: &impl crate::AsNative<types::CSplitScreenSlot>) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
-            let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3785, &[0x92, 0xee, 0xb6, 0x29, 0xb8, 0x42, 0xb1, 0xf6, 0x4c, 0xff, 0x83, 0x58, 0x11, 0x44, 0xef, 0xa2, 0x79, 0xb8, 0x79, 0xd8, 0x11, 0x6b, 0xa0, 0x47, 0xc8, 0xf3, 0xa1, 0x2c, 0x6e, 0x38, 0x39, 0xdf], "source2rust_sdk_adapters_CUtlString_Destroy")?) };
+            let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3785, &[0x77, 0x25, 0xff, 0xd1, 0x5a, 0x2d, 0xfc, 0xb0, 0x7d, 0x6b, 0x21, 0x3a, 0x17, 0xc2, 0x06, 0x78, 0x70, 0x73, 0x9f, 0xe5, 0xc9, 0x23, 0x0f, 0xb1, 0x8f, 0x0a, 0x2c, 0xb7, 0x2d, 0xed, 0x91, 0x7e], "source2rust_sdk_adapters_CUtlString_Destroy")?) };
 unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw().ConVarRefAbstract_GetString(self.as_ptr(), crate::AsNative::as_ptr(slot), output)) }
         }
     }
@@ -96457,7 +96457,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
         /// valid until Drop; never pass this storage to native delete or Release.
         #[inline]
         pub unsafe fn string(&self, slot: &impl crate::AsNative<types::CSplitScreenSlot>) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
-            let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3785, &[0x92, 0xee, 0xb6, 0x29, 0xb8, 0x42, 0xb1, 0xf6, 0x4c, 0xff, 0x83, 0x58, 0x11, 0x44, 0xef, 0xa2, 0x79, 0xb8, 0x79, 0xd8, 0x11, 0x6b, 0xa0, 0x47, 0xc8, 0xf3, 0xa1, 0x2c, 0x6e, 0x38, 0x39, 0xdf], "source2rust_sdk_adapters_CUtlString_Destroy")?) };
+            let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3785, &[0x77, 0x25, 0xff, 0xd1, 0x5a, 0x2d, 0xfc, 0xb0, 0x7d, 0x6b, 0x21, 0x3a, 0x17, 0xc2, 0x06, 0x78, 0x70, 0x73, 0x9f, 0xe5, 0xc9, 0x23, 0x0f, 0xb1, 0x8f, 0x0a, 0x2c, 0xb7, 0x2d, 0xed, 0x91, 0x7e], "source2rust_sdk_adapters_CUtlString_Destroy")?) };
 unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw().ConVarRefAbstract_GetString(self.as_ptr(), crate::AsNative::as_ptr(slot), output)) }
         }
     }
@@ -101810,7 +101810,7 @@ Ok(unsafe { crate::Object::from_raw(self.sdk, pointer) })
         /// valid until Drop; never pass this storage to native delete or Release.
         #[inline]
         pub unsafe fn read_line_with_mut_core_ffi_c_void_bool_mut(&self, file: *mut core::ffi::c_void, b_strip_newline: bool) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
-            let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3785, &[0x92, 0xee, 0xb6, 0x29, 0xb8, 0x42, 0xb1, 0xf6, 0x4c, 0xff, 0x83, 0x58, 0x11, 0x44, 0xef, 0xa2, 0x79, 0xb8, 0x79, 0xd8, 0x11, 0x6b, 0xa0, 0x47, 0xc8, 0xf3, 0xa1, 0x2c, 0x6e, 0x38, 0x39, 0xdf], "source2rust_sdk_adapters_CUtlString_Destroy")?) };
+            let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3785, &[0x77, 0x25, 0xff, 0xd1, 0x5a, 0x2d, 0xfc, 0xb0, 0x7d, 0x6b, 0x21, 0x3a, 0x17, 0xc2, 0x06, 0x78, 0x70, 0x73, 0x9f, 0xe5, 0xc9, 0x23, 0x0f, 0xb1, 0x8f, 0x0a, 0x2c, 0xb7, 0x2d, 0xed, 0x91, 0x7e], "source2rust_sdk_adapters_CUtlString_Destroy")?) };
 unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw().IFileSystem_ReadLine_858b8ae9(self.as_ptr(), file, b_strip_newline, output)) }
         }
     }
@@ -139359,7 +139359,7 @@ unsafe { crate::Object::from_raw(self.sdk, pointer) }.ok_or(crate::CallError::Nu
     }
     impl<'sdk> crate::Object<'sdk, types::KV3ID_t> {
         #[doc(alias = "g_KV3Encoding_BinaryAuto_get")]
-        /// C++: `g_KV3Encoding_BinaryAuto`.
+        /// C++: `::g_KV3Encoding_BinaryAuto`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139369,12 +139369,12 @@ unsafe { crate::Object::from_raw(self.sdk, pointer) }.ok_or(crate::CallError::Nu
         #[inline]
         pub unsafe fn g_kv3_encoding_binary_auto_get(sdk: &'sdk crate::Sdk) -> Result<crate::ConstObject<'sdk, types::KV3ID_t>, crate::CallError> {
             let pointer = unsafe { sdk.raw().g_KV3Encoding_BinaryAuto_get()? };
-unsafe { crate::ConstObject::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "g_KV3Encoding_BinaryAuto" })
+unsafe { crate::ConstObject::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "::g_KV3Encoding_BinaryAuto" })
         }
     }
     impl<'sdk> crate::Object<'sdk, types::KV3ID_t> {
         #[doc(alias = "g_KV3Encoding_BinaryBC_get")]
-        /// C++: `g_KV3Encoding_BinaryBC`.
+        /// C++: `::g_KV3Encoding_BinaryBC`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139384,12 +139384,12 @@ unsafe { crate::ConstObject::from_raw(sdk, pointer) }.ok_or(crate::CallError::Nu
         #[inline]
         pub unsafe fn g_kv3_encoding_binary_bc_get(sdk: &'sdk crate::Sdk) -> Result<crate::ConstObject<'sdk, types::KV3ID_t>, crate::CallError> {
             let pointer = unsafe { sdk.raw().g_KV3Encoding_BinaryBC_get()? };
-unsafe { crate::ConstObject::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "g_KV3Encoding_BinaryBC" })
+unsafe { crate::ConstObject::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "::g_KV3Encoding_BinaryBC" })
         }
     }
     impl<'sdk> crate::Object<'sdk, types::KV3ID_t> {
         #[doc(alias = "g_KV3Encoding_BinaryLZ4_get")]
-        /// C++: `g_KV3Encoding_BinaryLZ4`.
+        /// C++: `::g_KV3Encoding_BinaryLZ4`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139399,12 +139399,12 @@ unsafe { crate::ConstObject::from_raw(sdk, pointer) }.ok_or(crate::CallError::Nu
         #[inline]
         pub unsafe fn g_kv3_encoding_binary_lz4_get(sdk: &'sdk crate::Sdk) -> Result<crate::ConstObject<'sdk, types::KV3ID_t>, crate::CallError> {
             let pointer = unsafe { sdk.raw().g_KV3Encoding_BinaryLZ4_get()? };
-unsafe { crate::ConstObject::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "g_KV3Encoding_BinaryLZ4" })
+unsafe { crate::ConstObject::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "::g_KV3Encoding_BinaryLZ4" })
         }
     }
     impl<'sdk> crate::Object<'sdk, types::KV3ID_t> {
         #[doc(alias = "g_KV3Encoding_BinaryZSTD_get")]
-        /// C++: `g_KV3Encoding_BinaryZSTD`.
+        /// C++: `::g_KV3Encoding_BinaryZSTD`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139414,12 +139414,12 @@ unsafe { crate::ConstObject::from_raw(sdk, pointer) }.ok_or(crate::CallError::Nu
         #[inline]
         pub unsafe fn g_kv3_encoding_binary_zstd_get(sdk: &'sdk crate::Sdk) -> Result<crate::ConstObject<'sdk, types::KV3ID_t>, crate::CallError> {
             let pointer = unsafe { sdk.raw().g_KV3Encoding_BinaryZSTD_get()? };
-unsafe { crate::ConstObject::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "g_KV3Encoding_BinaryZSTD" })
+unsafe { crate::ConstObject::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "::g_KV3Encoding_BinaryZSTD" })
         }
     }
     impl<'sdk> crate::Object<'sdk, types::KV3ID_t> {
         #[doc(alias = "g_KV3Encoding_Binary_get")]
-        /// C++: `g_KV3Encoding_Binary`.
+        /// C++: `::g_KV3Encoding_Binary`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139429,12 +139429,12 @@ unsafe { crate::ConstObject::from_raw(sdk, pointer) }.ok_or(crate::CallError::Nu
         #[inline]
         pub unsafe fn g_kv3_encoding_binary_get(sdk: &'sdk crate::Sdk) -> Result<crate::ConstObject<'sdk, types::KV3ID_t>, crate::CallError> {
             let pointer = unsafe { sdk.raw().g_KV3Encoding_Binary_get()? };
-unsafe { crate::ConstObject::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "g_KV3Encoding_Binary" })
+unsafe { crate::ConstObject::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "::g_KV3Encoding_Binary" })
         }
     }
     impl<'sdk> crate::Object<'sdk, types::KV3ID_t> {
         #[doc(alias = "g_KV3Encoding_Text_get")]
-        /// C++: `g_KV3Encoding_Text`.
+        /// C++: `::g_KV3Encoding_Text`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139444,12 +139444,12 @@ unsafe { crate::ConstObject::from_raw(sdk, pointer) }.ok_or(crate::CallError::Nu
         #[inline]
         pub unsafe fn g_kv3_encoding_text_get(sdk: &'sdk crate::Sdk) -> Result<crate::ConstObject<'sdk, types::KV3ID_t>, crate::CallError> {
             let pointer = unsafe { sdk.raw().g_KV3Encoding_Text_get()? };
-unsafe { crate::ConstObject::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "g_KV3Encoding_Text" })
+unsafe { crate::ConstObject::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "::g_KV3Encoding_Text" })
         }
     }
     impl<'sdk> crate::Object<'sdk, types::KV3ID_t> {
         #[doc(alias = "g_KV3Format_Generic_get")]
-        /// C++: `g_KV3Format_Generic`.
+        /// C++: `::g_KV3Format_Generic`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139459,12 +139459,12 @@ unsafe { crate::ConstObject::from_raw(sdk, pointer) }.ok_or(crate::CallError::Nu
         #[inline]
         pub unsafe fn g_kv3_format_generic_get(sdk: &'sdk crate::Sdk) -> Result<crate::ConstObject<'sdk, types::KV3ID_t>, crate::CallError> {
             let pointer = unsafe { sdk.raw().g_KV3Format_Generic_get()? };
-unsafe { crate::ConstObject::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "g_KV3Format_Generic" })
+unsafe { crate::ConstObject::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "::g_KV3Format_Generic" })
         }
     }
     impl<'sdk> crate::Object<'sdk, types::ICvar> {
         #[doc(alias = "g_pCVar_get")]
-        /// C++: `g_pCVar`.
+        /// C++: `::g_pCVar`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139474,11 +139474,11 @@ unsafe { crate::ConstObject::from_raw(sdk, pointer) }.ok_or(crate::CallError::Nu
         #[inline]
         pub unsafe fn get(sdk: &'sdk crate::Sdk) -> Result<Cvar<'sdk>, crate::CallError> {
             let pointer = unsafe { sdk.raw().g_pCVar_get()? };
-unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "g_pCVar" })
+unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "::g_pCVar" })
         }
     }
         #[doc(alias = "g_pCVar_set")]
-        /// C++: `g_pCVar`.
+        /// C++: `::g_pCVar`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139490,7 +139490,7 @@ unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPoi
         }
     impl<'sdk> crate::Object<'sdk, types::IVEngineServer2> {
         #[doc(alias = "g_pEngineServer_get")]
-        /// C++: `g_pEngineServer`.
+        /// C++: `::g_pEngineServer`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139500,11 +139500,11 @@ unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPoi
         #[inline]
         pub unsafe fn get(sdk: &'sdk crate::Sdk) -> Result<EngineServer<'sdk>, crate::CallError> {
             let pointer = unsafe { sdk.raw().g_pEngineServer_get()? };
-unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "g_pEngineServer" })
+unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "::g_pEngineServer" })
         }
     }
         #[doc(alias = "g_pEngineServer_set")]
-        /// C++: `g_pEngineServer`.
+        /// C++: `::g_pEngineServer`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139516,7 +139516,7 @@ unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPoi
         }
     impl<'sdk> crate::Object<'sdk, types::IFileSystem> {
         #[doc(alias = "g_pFullFileSystem_get")]
-        /// C++: `g_pFullFileSystem`.
+        /// C++: `::g_pFullFileSystem`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139526,11 +139526,11 @@ unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPoi
         #[inline]
         pub unsafe fn get(sdk: &'sdk crate::Sdk) -> Result<FileSystem<'sdk>, crate::CallError> {
             let pointer = unsafe { sdk.raw().g_pFullFileSystem_get()? };
-unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "g_pFullFileSystem" })
+unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "::g_pFullFileSystem" })
         }
     }
         #[doc(alias = "g_pFullFileSystem_set")]
-        /// C++: `g_pFullFileSystem`.
+        /// C++: `::g_pFullFileSystem`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139542,7 +139542,7 @@ unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPoi
         }
     impl<'sdk> crate::Object<'sdk, types::INetworkMessages> {
         #[doc(alias = "g_pNetworkMessages_get")]
-        /// C++: `g_pNetworkMessages`.
+        /// C++: `::g_pNetworkMessages`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139552,11 +139552,11 @@ unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPoi
         #[inline]
         pub unsafe fn get(sdk: &'sdk crate::Sdk) -> Result<NetworkMessages<'sdk>, crate::CallError> {
             let pointer = unsafe { sdk.raw().g_pNetworkMessages_get()? };
-unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "g_pNetworkMessages" })
+unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "::g_pNetworkMessages" })
         }
     }
         #[doc(alias = "g_pNetworkMessages_set")]
-        /// C++: `g_pNetworkMessages`.
+        /// C++: `::g_pNetworkMessages`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139568,7 +139568,7 @@ unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPoi
         }
     impl<'sdk> crate::Object<'sdk, types::INetworkServerService> {
         #[doc(alias = "g_pNetworkServerService_get")]
-        /// C++: `g_pNetworkServerService`.
+        /// C++: `::g_pNetworkServerService`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139578,11 +139578,11 @@ unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPoi
         #[inline]
         pub unsafe fn get(sdk: &'sdk crate::Sdk) -> Result<NetworkServerService<'sdk>, crate::CallError> {
             let pointer = unsafe { sdk.raw().g_pNetworkServerService_get()? };
-unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "g_pNetworkServerService" })
+unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "::g_pNetworkServerService" })
         }
     }
         #[doc(alias = "g_pNetworkServerService_set")]
-        /// C++: `g_pNetworkServerService`.
+        /// C++: `::g_pNetworkServerService`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139594,7 +139594,7 @@ unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPoi
         }
     impl<'sdk> crate::Object<'sdk, types::INetworkSystem> {
         #[doc(alias = "g_pNetworkSystem_get")]
-        /// C++: `g_pNetworkSystem`.
+        /// C++: `::g_pNetworkSystem`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139604,11 +139604,11 @@ unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPoi
         #[inline]
         pub unsafe fn get(sdk: &'sdk crate::Sdk) -> Result<NetworkSystem<'sdk>, crate::CallError> {
             let pointer = unsafe { sdk.raw().g_pNetworkSystem_get()? };
-unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "g_pNetworkSystem" })
+unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "::g_pNetworkSystem" })
         }
     }
         #[doc(alias = "g_pNetworkSystem_set")]
-        /// C++: `g_pNetworkSystem`.
+        /// C++: `::g_pNetworkSystem`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139620,7 +139620,7 @@ unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPoi
         }
     impl<'sdk> crate::Object<'sdk, types::IResourceSystem> {
         #[doc(alias = "g_pResourceSystem_get")]
-        /// C++: `g_pResourceSystem`.
+        /// C++: `::g_pResourceSystem`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139630,11 +139630,11 @@ unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPoi
         #[inline]
         pub unsafe fn get(sdk: &'sdk crate::Sdk) -> Result<ResourceSystem<'sdk>, crate::CallError> {
             let pointer = unsafe { sdk.raw().g_pResourceSystem_get()? };
-unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "g_pResourceSystem" })
+unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "::g_pResourceSystem" })
         }
     }
         #[doc(alias = "g_pResourceSystem_set")]
-        /// C++: `g_pResourceSystem`.
+        /// C++: `::g_pResourceSystem`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139646,7 +139646,7 @@ unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPoi
         }
     impl<'sdk> crate::Object<'sdk, types::ISchemaSystem> {
         #[doc(alias = "g_pSchemaSystem_get")]
-        /// C++: `g_pSchemaSystem`.
+        /// C++: `::g_pSchemaSystem`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139656,11 +139656,11 @@ unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPoi
         #[inline]
         pub unsafe fn get(sdk: &'sdk crate::Sdk) -> Result<SchemaSystemInterface<'sdk>, crate::CallError> {
             let pointer = unsafe { sdk.raw().g_pSchemaSystem_get()? };
-unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "g_pSchemaSystem" })
+unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "::g_pSchemaSystem" })
         }
     }
         #[doc(alias = "g_pSchemaSystem_set")]
-        /// C++: `g_pSchemaSystem`.
+        /// C++: `::g_pSchemaSystem`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139673,7 +139673,7 @@ unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPoi
     impl<'sdk> crate::Object<'sdk, types::CBufferString> {
         /// SDK: `source2rust::sdk_adapters::CBufferString_Create`.
         #[doc(alias = "source2rust_sdk_adapters_CBufferString_Create")]
-        /// C++: `CBufferString_Create CBufferString ()`.
+        /// C++: `::source2rust::sdk_adapters::CBufferString_Create CBufferString ()`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139682,14 +139682,14 @@ unsafe { crate::Object::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPoi
         /// valid until Drop; never pass this storage to native delete or Release.
         #[inline]
         pub unsafe fn create(sdk: &'sdk crate::Sdk) -> Result<crate::Owned<'sdk, types::CBufferString>, crate::CallError> {
-            let destroy: unsafe extern "C" fn(*mut types::CBufferString) -> bool = unsafe { core::mem::transmute(sdk.resolve(3754, &[0xb8, 0xd0, 0x1b, 0xc2, 0x31, 0x74, 0xf9, 0x0b, 0x3b, 0x98, 0x4e, 0xf0, 0xbf, 0xaf, 0x3b, 0xff, 0x57, 0xfb, 0x29, 0x72, 0xe7, 0x4d, 0xb0, 0x5b, 0x0c, 0x1c, 0xc6, 0x10, 0xc6, 0x39, 0xbd, 0x85], "source2rust_sdk_adapters_CBufferString_Destroy")?) };
+            let destroy: unsafe extern "C" fn(*mut types::CBufferString) -> bool = unsafe { core::mem::transmute(sdk.resolve(3754, &[0x8a, 0xd6, 0xc7, 0x4a, 0xfc, 0x74, 0x83, 0xeb, 0x2f, 0x35, 0xdf, 0xec, 0xf3, 0x7a, 0x15, 0xc9, 0x62, 0x2f, 0xbe, 0x81, 0x4a, 0x76, 0x85, 0x39, 0xd1, 0x7d, 0xea, 0x83, 0x18, 0x60, 0x78, 0x1c], "source2rust_sdk_adapters_CBufferString_Destroy")?) };
 unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2rust_sdk_adapters_CBufferString_Create(output)) }
         }
     }
     impl<'sdk> crate::Object<'sdk, types::CBufferString> {
         /// SDK: `source2rust::sdk_adapters::CBufferString_Text`.
         #[doc(alias = "source2rust_sdk_adapters_CBufferString_Text")]
-        /// C++: `CBufferString_Text const char *(const CBufferString *)`.
+        /// C++: `::source2rust::sdk_adapters::CBufferString_Text const char *(const CBufferString *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139703,7 +139703,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::ConstObject<'sdk, types::CBufferString> {
         /// SDK: `source2rust::sdk_adapters::CBufferString_Text`.
         #[doc(alias = "source2rust_sdk_adapters_CBufferString_Text")]
-        /// C++: `CBufferString_Text const char *(const CBufferString *)`.
+        /// C++: `::source2rust::sdk_adapters::CBufferString_Text const char *(const CBufferString *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139717,7 +139717,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::Object<'sdk, types::CEntitySystem> {
         /// SDK: `source2rust::sdk_adapters::CEntitySystem_GetGlobal`.
         #[doc(alias = "source2rust_sdk_adapters_CEntitySystem_GetGlobal")]
-        /// C++: `CEntitySystem_GetGlobal CEntitySystem *()`.
+        /// C++: `::source2rust::sdk_adapters::CEntitySystem_GetGlobal CEntitySystem *()`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139733,7 +139733,7 @@ Ok(unsafe { crate::Object::from_raw(sdk, pointer) })
     impl<'sdk> crate::Object<'sdk, types::CKV3MemberName> {
         /// SDK: `CKV3MemberName::CKV3MemberName`.
         #[doc(alias = "source2rust_sdk_adapters_CKV3MemberName_FromText")]
-        /// C++: `CKV3MemberName_FromText CKV3MemberName (const char *, UtlSymLargeId_t)`.
+        /// C++: `::source2rust::sdk_adapters::CKV3MemberName_FromText CKV3MemberName (const char *, UtlSymLargeId_t)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139748,7 +139748,7 @@ Ok(unsafe { crate::Object::from_raw(sdk, pointer) })
     impl<'sdk> crate::Object<'sdk, types::CSchemaType> {
         /// SDK: `CSchemaType::IsA`.
         #[doc(alias = "source2rust_sdk_adapters_CSchemaType_IsA_Atomic")]
-        /// C++: `CSchemaType_IsA_Atomic bool (CSchemaType *)`.
+        /// C++: `::source2rust::sdk_adapters::CSchemaType_IsA_Atomic bool (CSchemaType *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139762,7 +139762,7 @@ Ok(unsafe { crate::Object::from_raw(sdk, pointer) })
     impl<'sdk> crate::Object<'sdk, types::CSchemaType> {
         /// SDK: `CSchemaType::IsA`.
         #[doc(alias = "source2rust_sdk_adapters_CSchemaType_IsA_Atomic_CollectionOfT")]
-        /// C++: `CSchemaType_IsA_Atomic_CollectionOfT bool (CSchemaType *)`.
+        /// C++: `::source2rust::sdk_adapters::CSchemaType_IsA_Atomic_CollectionOfT bool (CSchemaType *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139776,7 +139776,7 @@ Ok(unsafe { crate::Object::from_raw(sdk, pointer) })
     impl<'sdk> crate::Object<'sdk, types::CSchemaType> {
         /// SDK: `CSchemaType::IsA`.
         #[doc(alias = "source2rust_sdk_adapters_CSchemaType_IsA_Atomic_I")]
-        /// C++: `CSchemaType_IsA_Atomic_I bool (CSchemaType *)`.
+        /// C++: `::source2rust::sdk_adapters::CSchemaType_IsA_Atomic_I bool (CSchemaType *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139790,7 +139790,7 @@ Ok(unsafe { crate::Object::from_raw(sdk, pointer) })
     impl<'sdk> crate::Object<'sdk, types::CSchemaType> {
         /// SDK: `CSchemaType::IsA`.
         #[doc(alias = "source2rust_sdk_adapters_CSchemaType_IsA_Atomic_T")]
-        /// C++: `CSchemaType_IsA_Atomic_T bool (CSchemaType *)`.
+        /// C++: `::source2rust::sdk_adapters::CSchemaType_IsA_Atomic_T bool (CSchemaType *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139804,7 +139804,7 @@ Ok(unsafe { crate::Object::from_raw(sdk, pointer) })
     impl<'sdk> crate::Object<'sdk, types::CSchemaType> {
         /// SDK: `CSchemaType::IsA`.
         #[doc(alias = "source2rust_sdk_adapters_CSchemaType_IsA_Atomic_TT")]
-        /// C++: `CSchemaType_IsA_Atomic_TT bool (CSchemaType *)`.
+        /// C++: `::source2rust::sdk_adapters::CSchemaType_IsA_Atomic_TT bool (CSchemaType *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139818,7 +139818,7 @@ Ok(unsafe { crate::Object::from_raw(sdk, pointer) })
     impl<'sdk> crate::Object<'sdk, types::CSchemaType> {
         /// SDK: `CSchemaType::IsA`.
         #[doc(alias = "source2rust_sdk_adapters_CSchemaType_IsA_Bitfield")]
-        /// C++: `CSchemaType_IsA_Bitfield bool (CSchemaType *)`.
+        /// C++: `::source2rust::sdk_adapters::CSchemaType_IsA_Bitfield bool (CSchemaType *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139832,7 +139832,7 @@ Ok(unsafe { crate::Object::from_raw(sdk, pointer) })
     impl<'sdk> crate::Object<'sdk, types::CSchemaType> {
         /// SDK: `CSchemaType::IsA`.
         #[doc(alias = "source2rust_sdk_adapters_CSchemaType_IsA_Builtin")]
-        /// C++: `CSchemaType_IsA_Builtin bool (CSchemaType *)`.
+        /// C++: `::source2rust::sdk_adapters::CSchemaType_IsA_Builtin bool (CSchemaType *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139846,7 +139846,7 @@ Ok(unsafe { crate::Object::from_raw(sdk, pointer) })
     impl<'sdk> crate::Object<'sdk, types::CSchemaType> {
         /// SDK: `CSchemaType::IsA`.
         #[doc(alias = "source2rust_sdk_adapters_CSchemaType_IsA_DeclaredClass")]
-        /// C++: `CSchemaType_IsA_DeclaredClass bool (CSchemaType *)`.
+        /// C++: `::source2rust::sdk_adapters::CSchemaType_IsA_DeclaredClass bool (CSchemaType *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139860,7 +139860,7 @@ Ok(unsafe { crate::Object::from_raw(sdk, pointer) })
     impl<'sdk> crate::Object<'sdk, types::CSchemaType> {
         /// SDK: `CSchemaType::IsA`.
         #[doc(alias = "source2rust_sdk_adapters_CSchemaType_IsA_DeclaredEnum")]
-        /// C++: `CSchemaType_IsA_DeclaredEnum bool (CSchemaType *)`.
+        /// C++: `::source2rust::sdk_adapters::CSchemaType_IsA_DeclaredEnum bool (CSchemaType *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139874,7 +139874,7 @@ Ok(unsafe { crate::Object::from_raw(sdk, pointer) })
     impl<'sdk> crate::Object<'sdk, types::CSchemaType> {
         /// SDK: `CSchemaType::IsA`.
         #[doc(alias = "source2rust_sdk_adapters_CSchemaType_IsA_FixedArray")]
-        /// C++: `CSchemaType_IsA_FixedArray bool (CSchemaType *)`.
+        /// C++: `::source2rust::sdk_adapters::CSchemaType_IsA_FixedArray bool (CSchemaType *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139888,7 +139888,7 @@ Ok(unsafe { crate::Object::from_raw(sdk, pointer) })
     impl<'sdk> crate::Object<'sdk, types::CSchemaType> {
         /// SDK: `CSchemaType::IsA`.
         #[doc(alias = "source2rust_sdk_adapters_CSchemaType_IsA_Ptr")]
-        /// C++: `CSchemaType_IsA_Ptr bool (CSchemaType *)`.
+        /// C++: `::source2rust::sdk_adapters::CSchemaType_IsA_Ptr bool (CSchemaType *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139902,7 +139902,7 @@ Ok(unsafe { crate::Object::from_raw(sdk, pointer) })
     impl<'sdk> crate::Object<'sdk, types::CSchemaType> {
         /// SDK: `CSchemaType::ReinterpretAs`.
         #[doc(alias = "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic")]
-        /// C++: `CSchemaType_ReinterpretAs_Atomic CSchemaType_Atomic *(CSchemaType *)`.
+        /// C++: `::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Atomic CSchemaType_Atomic *(CSchemaType *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139918,7 +139918,7 @@ Ok(unsafe { crate::Object::from_raw(self.sdk, pointer) })
     impl<'sdk> crate::Object<'sdk, types::CSchemaType> {
         /// SDK: `CSchemaType::ReinterpretAs`.
         #[doc(alias = "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_CollectionOfT")]
-        /// C++: `CSchemaType_ReinterpretAs_Atomic_CollectionOfT CSchemaType_Atomic_CollectionOfT *(CSchemaType *)`.
+        /// C++: `::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Atomic_CollectionOfT CSchemaType_Atomic_CollectionOfT *(CSchemaType *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139934,7 +139934,7 @@ Ok(unsafe { crate::Object::from_raw(self.sdk, pointer) })
     impl<'sdk> crate::Object<'sdk, types::CSchemaType> {
         /// SDK: `CSchemaType::ReinterpretAs`.
         #[doc(alias = "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_I")]
-        /// C++: `CSchemaType_ReinterpretAs_Atomic_I CSchemaType_Atomic_I *(CSchemaType *)`.
+        /// C++: `::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Atomic_I CSchemaType_Atomic_I *(CSchemaType *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139950,7 +139950,7 @@ Ok(unsafe { crate::Object::from_raw(self.sdk, pointer) })
     impl<'sdk> crate::Object<'sdk, types::CSchemaType> {
         /// SDK: `CSchemaType::ReinterpretAs`.
         #[doc(alias = "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_T")]
-        /// C++: `CSchemaType_ReinterpretAs_Atomic_T CSchemaType_Atomic_T *(CSchemaType *)`.
+        /// C++: `::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Atomic_T CSchemaType_Atomic_T *(CSchemaType *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139966,7 +139966,7 @@ Ok(unsafe { crate::Object::from_raw(self.sdk, pointer) })
     impl<'sdk> crate::Object<'sdk, types::CSchemaType> {
         /// SDK: `CSchemaType::ReinterpretAs`.
         #[doc(alias = "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_TT")]
-        /// C++: `CSchemaType_ReinterpretAs_Atomic_TT CSchemaType_Atomic_TT *(CSchemaType *)`.
+        /// C++: `::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Atomic_TT CSchemaType_Atomic_TT *(CSchemaType *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139982,7 +139982,7 @@ Ok(unsafe { crate::Object::from_raw(self.sdk, pointer) })
     impl<'sdk> crate::Object<'sdk, types::CSchemaType> {
         /// SDK: `CSchemaType::ReinterpretAs`.
         #[doc(alias = "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Bitfield")]
-        /// C++: `CSchemaType_ReinterpretAs_Bitfield CSchemaType_Bitfield *(CSchemaType *)`.
+        /// C++: `::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Bitfield CSchemaType_Bitfield *(CSchemaType *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -139998,7 +139998,7 @@ Ok(unsafe { crate::Object::from_raw(self.sdk, pointer) })
     impl<'sdk> crate::Object<'sdk, types::CSchemaType> {
         /// SDK: `CSchemaType::ReinterpretAs`.
         #[doc(alias = "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Builtin")]
-        /// C++: `CSchemaType_ReinterpretAs_Builtin CSchemaType_Builtin *(CSchemaType *)`.
+        /// C++: `::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Builtin CSchemaType_Builtin *(CSchemaType *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140014,7 +140014,7 @@ Ok(unsafe { crate::Object::from_raw(self.sdk, pointer) })
     impl<'sdk> crate::Object<'sdk, types::CSchemaType> {
         /// SDK: `CSchemaType::ReinterpretAs`.
         #[doc(alias = "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_DeclaredClass")]
-        /// C++: `CSchemaType_ReinterpretAs_DeclaredClass CSchemaType_DeclaredClass *(CSchemaType *)`.
+        /// C++: `::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_DeclaredClass CSchemaType_DeclaredClass *(CSchemaType *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140030,7 +140030,7 @@ Ok(unsafe { crate::Object::from_raw(self.sdk, pointer) })
     impl<'sdk> crate::Object<'sdk, types::CSchemaType> {
         /// SDK: `CSchemaType::ReinterpretAs`.
         #[doc(alias = "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_DeclaredEnum")]
-        /// C++: `CSchemaType_ReinterpretAs_DeclaredEnum CSchemaType_DeclaredEnum *(CSchemaType *)`.
+        /// C++: `::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_DeclaredEnum CSchemaType_DeclaredEnum *(CSchemaType *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140046,7 +140046,7 @@ Ok(unsafe { crate::Object::from_raw(self.sdk, pointer) })
     impl<'sdk> crate::Object<'sdk, types::CSchemaType> {
         /// SDK: `CSchemaType::ReinterpretAs`.
         #[doc(alias = "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_FixedArray")]
-        /// C++: `CSchemaType_ReinterpretAs_FixedArray CSchemaType_FixedArray *(CSchemaType *)`.
+        /// C++: `::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_FixedArray CSchemaType_FixedArray *(CSchemaType *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140062,7 +140062,7 @@ Ok(unsafe { crate::Object::from_raw(self.sdk, pointer) })
     impl<'sdk> crate::Object<'sdk, types::CSchemaType> {
         /// SDK: `CSchemaType::ReinterpretAs`.
         #[doc(alias = "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Ptr")]
-        /// C++: `CSchemaType_ReinterpretAs_Ptr CSchemaType_Ptr *(CSchemaType *)`.
+        /// C++: `::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Ptr CSchemaType_Ptr *(CSchemaType *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140078,7 +140078,7 @@ Ok(unsafe { crate::Object::from_raw(self.sdk, pointer) })
     impl<'sdk> crate::Object<'sdk, types::CServerSideClientBase> {
         /// SDK: `CServerSideClientBase::ClientPrintf`.
         #[doc(alias = "source2rust_sdk_adapters_CServerSideClientBase_ClientPrintfText")]
-        /// C++: `CServerSideClientBase_ClientPrintfText void (CServerSideClientBase *, const char *)`.
+        /// C++: `::source2rust::sdk_adapters::CServerSideClientBase_ClientPrintfText void (CServerSideClientBase *, const char *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140092,7 +140092,7 @@ Ok(unsafe { crate::Object::from_raw(self.sdk, pointer) })
     impl<'sdk> crate::Object<'sdk, types::CUtlBuffer> {
         /// SDK: `source2rust::sdk_adapters::CUtlBuffer_Create`.
         #[doc(alias = "source2rust_sdk_adapters_CUtlBuffer_Create")]
-        /// C++: `CUtlBuffer_Create CUtlBuffer (int, int, CUtlBuffer::BufferFlags_t)`.
+        /// C++: `::source2rust::sdk_adapters::CUtlBuffer_Create CUtlBuffer (int, int, CUtlBuffer::BufferFlags_t)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140101,14 +140101,14 @@ Ok(unsafe { crate::Object::from_raw(self.sdk, pointer) })
         /// valid until Drop; never pass this storage to native delete or Release.
         #[inline]
         pub unsafe fn create(sdk: &'sdk crate::Sdk, grow: i32, capacity: i32, flags: u32) -> Result<crate::Owned<'sdk, types::CUtlBuffer>, crate::CallError> {
-            let destroy: unsafe extern "C" fn(*mut types::CUtlBuffer) -> bool = unsafe { core::mem::transmute(sdk.resolve(3783, &[0xfb, 0xf2, 0xbf, 0x20, 0xbd, 0x38, 0x23, 0x09, 0x0c, 0x05, 0xac, 0xbd, 0x4a, 0x2a, 0x67, 0x58, 0xb9, 0x5e, 0x4b, 0x6e, 0xf2, 0xbe, 0x84, 0xa7, 0x37, 0x53, 0x1c, 0x3e, 0x44, 0xd2, 0xf6, 0x75], "source2rust_sdk_adapters_CUtlBuffer_Destroy")?) };
+            let destroy: unsafe extern "C" fn(*mut types::CUtlBuffer) -> bool = unsafe { core::mem::transmute(sdk.resolve(3783, &[0xc4, 0x58, 0x05, 0x69, 0x2b, 0x29, 0x20, 0x7f, 0x3b, 0x89, 0x96, 0xa2, 0x19, 0x6f, 0x8d, 0x51, 0xf5, 0xf2, 0x6c, 0x7b, 0x39, 0x9a, 0x79, 0x35, 0xe0, 0x78, 0x1e, 0xb6, 0x81, 0xb7, 0x89, 0xed], "source2rust_sdk_adapters_CUtlBuffer_Destroy")?) };
 unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2rust_sdk_adapters_CUtlBuffer_Create(grow, capacity, flags, output)) }
         }
     }
     impl<'sdk> crate::Object<'sdk, types::CUtlBuffer> {
         /// SDK: `source2rust::sdk_adapters::CUtlBuffer_Data`.
         #[doc(alias = "source2rust_sdk_adapters_CUtlBuffer_Data")]
-        /// C++: `CUtlBuffer_Data const void *(const CUtlBuffer *)`.
+        /// C++: `::source2rust::sdk_adapters::CUtlBuffer_Data const void *(const CUtlBuffer *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140122,7 +140122,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::ConstObject<'sdk, types::CUtlBuffer> {
         /// SDK: `source2rust::sdk_adapters::CUtlBuffer_Data`.
         #[doc(alias = "source2rust_sdk_adapters_CUtlBuffer_Data")]
-        /// C++: `CUtlBuffer_Data const void *(const CUtlBuffer *)`.
+        /// C++: `::source2rust::sdk_adapters::CUtlBuffer_Data const void *(const CUtlBuffer *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140136,7 +140136,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::Object<'sdk, types::CUtlBuffer> {
         /// SDK: `source2rust::sdk_adapters::CUtlBuffer_Size`.
         #[doc(alias = "source2rust_sdk_adapters_CUtlBuffer_Size")]
-        /// C++: `CUtlBuffer_Size int (const CUtlBuffer *)`.
+        /// C++: `::source2rust::sdk_adapters::CUtlBuffer_Size int (const CUtlBuffer *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140150,7 +140150,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::ConstObject<'sdk, types::CUtlBuffer> {
         /// SDK: `source2rust::sdk_adapters::CUtlBuffer_Size`.
         #[doc(alias = "source2rust_sdk_adapters_CUtlBuffer_Size")]
-        /// C++: `CUtlBuffer_Size int (const CUtlBuffer *)`.
+        /// C++: `::source2rust::sdk_adapters::CUtlBuffer_Size int (const CUtlBuffer *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140164,7 +140164,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::Object<'sdk, types::CUtlString> {
         /// SDK: `source2rust::sdk_adapters::CUtlString_FromText`.
         #[doc(alias = "source2rust_sdk_adapters_CUtlString_FromText")]
-        /// C++: `CUtlString_FromText CUtlString (const char *)`.
+        /// C++: `::source2rust::sdk_adapters::CUtlString_FromText CUtlString (const char *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140173,14 +140173,14 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
         /// valid until Drop; never pass this storage to native delete or Release.
         #[inline]
         pub unsafe fn from_text(sdk: &'sdk crate::Sdk, text: *const core::ffi::c_char) -> Result<crate::Owned<'sdk, types::CUtlString>, crate::CallError> {
-            let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool = unsafe { core::mem::transmute(sdk.resolve(3785, &[0x92, 0xee, 0xb6, 0x29, 0xb8, 0x42, 0xb1, 0xf6, 0x4c, 0xff, 0x83, 0x58, 0x11, 0x44, 0xef, 0xa2, 0x79, 0xb8, 0x79, 0xd8, 0x11, 0x6b, 0xa0, 0x47, 0xc8, 0xf3, 0xa1, 0x2c, 0x6e, 0x38, 0x39, 0xdf], "source2rust_sdk_adapters_CUtlString_Destroy")?) };
+            let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool = unsafe { core::mem::transmute(sdk.resolve(3785, &[0x77, 0x25, 0xff, 0xd1, 0x5a, 0x2d, 0xfc, 0xb0, 0x7d, 0x6b, 0x21, 0x3a, 0x17, 0xc2, 0x06, 0x78, 0x70, 0x73, 0x9f, 0xe5, 0xc9, 0x23, 0x0f, 0xb1, 0x8f, 0x0a, 0x2c, 0xb7, 0x2d, 0xed, 0x91, 0x7e], "source2rust_sdk_adapters_CUtlString_Destroy")?) };
 unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2rust_sdk_adapters_CUtlString_FromText(text, output)) }
         }
     }
     impl<'sdk> crate::Object<'sdk, types::CUtlString> {
         /// SDK: `source2rust::sdk_adapters::CUtlString_Text`.
         #[doc(alias = "source2rust_sdk_adapters_CUtlString_Text")]
-        /// C++: `CUtlString_Text const char *(const CUtlString *)`.
+        /// C++: `::source2rust::sdk_adapters::CUtlString_Text const char *(const CUtlString *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140194,7 +140194,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::ConstObject<'sdk, types::CUtlString> {
         /// SDK: `source2rust::sdk_adapters::CUtlString_Text`.
         #[doc(alias = "source2rust_sdk_adapters_CUtlString_Text")]
-        /// C++: `CUtlString_Text const char *(const CUtlString *)`.
+        /// C++: `::source2rust::sdk_adapters::CUtlString_Text const char *(const CUtlString *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140208,7 +140208,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::Object<'sdk, types::ClientVectorBase> {
         /// SDK: `CUtlVectorBase<CServerSideClientBase *>::FindMatch`.
         #[doc(alias = "source2rust_sdk_adapters_ClientVectorBase_FindMatchWith")]
-        /// C++: `ClientVectorBase_FindMatchWith int (const CUtlVectorBase<CServerSideClientBase *> *, source2rust::sdk_adapters::ClientVectorBaseMatch, void *)`.
+        /// C++: `::source2rust::sdk_adapters::ClientVectorBase_FindMatchWith int (const CUtlVectorBase<CServerSideClientBase *> *, source2rust::sdk_adapters::ClientVectorBaseMatch, void *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140222,7 +140222,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::ConstObject<'sdk, types::ClientVectorBase> {
         /// SDK: `CUtlVectorBase<CServerSideClientBase *>::FindMatch`.
         #[doc(alias = "source2rust_sdk_adapters_ClientVectorBase_FindMatchWith")]
-        /// C++: `ClientVectorBase_FindMatchWith int (const CUtlVectorBase<CServerSideClientBase *> *, source2rust::sdk_adapters::ClientVectorBaseMatch, void *)`.
+        /// C++: `::source2rust::sdk_adapters::ClientVectorBase_FindMatchWith int (const CUtlVectorBase<CServerSideClientBase *> *, source2rust::sdk_adapters::ClientVectorBaseMatch, void *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140236,7 +140236,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::Object<'sdk, types::ClientVectorBase> {
         /// SDK: `CUtlVectorBase<CServerSideClientBase *>::SortPredicate`.
         #[doc(alias = "source2rust_sdk_adapters_ClientVectorBase_SortPredicateWith")]
-        /// C++: `ClientVectorBase_SortPredicateWith void (CUtlVectorBase<CServerSideClientBase *> *, source2rust::sdk_adapters::ClientVectorBaseLess, void *)`.
+        /// C++: `::source2rust::sdk_adapters::ClientVectorBase_SortPredicateWith void (CUtlVectorBase<CServerSideClientBase *> *, source2rust::sdk_adapters::ClientVectorBaseLess, void *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140250,7 +140250,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::Object<'sdk, types::ClientVectorBase> {
         /// SDK: `CUtlVectorBase<CServerSideClientBase *>::Sort`.
         #[doc(alias = "source2rust_sdk_adapters_ClientVectorBase_SortWith")]
-        /// C++: `ClientVectorBase_SortWith void (CUtlVectorBase<CServerSideClientBase *> *, source2rust::sdk_adapters::ClientVectorBaseLess, void *)`.
+        /// C++: `::source2rust::sdk_adapters::ClientVectorBase_SortWith void (CUtlVectorBase<CServerSideClientBase *> *, source2rust::sdk_adapters::ClientVectorBaseLess, void *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140264,7 +140264,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::Object<'sdk, types::ClientVectorBase> {
         /// SDK: `CUtlVectorBase<CServerSideClientBase *>::SortedFindLessOrEqual`.
         #[doc(alias = "source2rust_sdk_adapters_ClientVectorBase_SortedFindLessOrEqualRangeWith")]
-        /// C++: `ClientVectorBase_SortedFindLessOrEqualRangeWith int (const CUtlVectorBase<CServerSideClientBase *> *, const source2rust::sdk_adapters::ClientVectorBaseElement &, source2rust::sdk_adapters::ClientVectorBaseLess, void *, int, int)`.
+        /// C++: `::source2rust::sdk_adapters::ClientVectorBase_SortedFindLessOrEqualRangeWith int (const CUtlVectorBase<CServerSideClientBase *> *, const source2rust::sdk_adapters::ClientVectorBaseElement &, source2rust::sdk_adapters::ClientVectorBaseLess, void *, int, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140278,7 +140278,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::ConstObject<'sdk, types::ClientVectorBase> {
         /// SDK: `CUtlVectorBase<CServerSideClientBase *>::SortedFindLessOrEqual`.
         #[doc(alias = "source2rust_sdk_adapters_ClientVectorBase_SortedFindLessOrEqualRangeWith")]
-        /// C++: `ClientVectorBase_SortedFindLessOrEqualRangeWith int (const CUtlVectorBase<CServerSideClientBase *> *, const source2rust::sdk_adapters::ClientVectorBaseElement &, source2rust::sdk_adapters::ClientVectorBaseLess, void *, int, int)`.
+        /// C++: `::source2rust::sdk_adapters::ClientVectorBase_SortedFindLessOrEqualRangeWith int (const CUtlVectorBase<CServerSideClientBase *> *, const source2rust::sdk_adapters::ClientVectorBaseElement &, source2rust::sdk_adapters::ClientVectorBaseLess, void *, int, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140292,7 +140292,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::Object<'sdk, types::ClientVectorBase> {
         /// SDK: `CUtlVectorBase<CServerSideClientBase *>::SortedFindLessOrEqual`.
         #[doc(alias = "source2rust_sdk_adapters_ClientVectorBase_SortedFindLessOrEqualWith")]
-        /// C++: `ClientVectorBase_SortedFindLessOrEqualWith int (const CUtlVectorBase<CServerSideClientBase *> *, const source2rust::sdk_adapters::ClientVectorBaseElement &, source2rust::sdk_adapters::ClientVectorBaseLess, void *)`.
+        /// C++: `::source2rust::sdk_adapters::ClientVectorBase_SortedFindLessOrEqualWith int (const CUtlVectorBase<CServerSideClientBase *> *, const source2rust::sdk_adapters::ClientVectorBaseElement &, source2rust::sdk_adapters::ClientVectorBaseLess, void *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140306,7 +140306,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::ConstObject<'sdk, types::ClientVectorBase> {
         /// SDK: `CUtlVectorBase<CServerSideClientBase *>::SortedFindLessOrEqual`.
         #[doc(alias = "source2rust_sdk_adapters_ClientVectorBase_SortedFindLessOrEqualWith")]
-        /// C++: `ClientVectorBase_SortedFindLessOrEqualWith int (const CUtlVectorBase<CServerSideClientBase *> *, const source2rust::sdk_adapters::ClientVectorBaseElement &, source2rust::sdk_adapters::ClientVectorBaseLess, void *)`.
+        /// C++: `::source2rust::sdk_adapters::ClientVectorBase_SortedFindLessOrEqualWith int (const CUtlVectorBase<CServerSideClientBase *> *, const source2rust::sdk_adapters::ClientVectorBaseElement &, source2rust::sdk_adapters::ClientVectorBaseLess, void *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140320,7 +140320,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::Object<'sdk, types::ClientVectorBase> {
         /// SDK: `CUtlVectorBase<CServerSideClientBase *>::SortedFind`.
         #[doc(alias = "source2rust_sdk_adapters_ClientVectorBase_SortedFindWith")]
-        /// C++: `ClientVectorBase_SortedFindWith int (const CUtlVectorBase<CServerSideClientBase *> *, const source2rust::sdk_adapters::ClientVectorBaseElement &, source2rust::sdk_adapters::ClientVectorBaseLess, void *)`.
+        /// C++: `::source2rust::sdk_adapters::ClientVectorBase_SortedFindWith int (const CUtlVectorBase<CServerSideClientBase *> *, const source2rust::sdk_adapters::ClientVectorBaseElement &, source2rust::sdk_adapters::ClientVectorBaseLess, void *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140334,7 +140334,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::ConstObject<'sdk, types::ClientVectorBase> {
         /// SDK: `CUtlVectorBase<CServerSideClientBase *>::SortedFind`.
         #[doc(alias = "source2rust_sdk_adapters_ClientVectorBase_SortedFindWith")]
-        /// C++: `ClientVectorBase_SortedFindWith int (const CUtlVectorBase<CServerSideClientBase *> *, const source2rust::sdk_adapters::ClientVectorBaseElement &, source2rust::sdk_adapters::ClientVectorBaseLess, void *)`.
+        /// C++: `::source2rust::sdk_adapters::ClientVectorBase_SortedFindWith int (const CUtlVectorBase<CServerSideClientBase *> *, const source2rust::sdk_adapters::ClientVectorBaseElement &, source2rust::sdk_adapters::ClientVectorBaseLess, void *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140348,7 +140348,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::Object<'sdk, types::ClientVectorBase> {
         /// SDK: `CUtlVectorBase<CServerSideClientBase *>::SortedInsert`.
         #[doc(alias = "source2rust_sdk_adapters_ClientVectorBase_SortedInsertWith")]
-        /// C++: `ClientVectorBase_SortedInsertWith int (CUtlVectorBase<CServerSideClientBase *> *, const source2rust::sdk_adapters::ClientVectorBaseElement &, source2rust::sdk_adapters::ClientVectorBaseLess, void *)`.
+        /// C++: `::source2rust::sdk_adapters::ClientVectorBase_SortedInsertWith int (CUtlVectorBase<CServerSideClientBase *> *, const source2rust::sdk_adapters::ClientVectorBaseElement &, source2rust::sdk_adapters::ClientVectorBaseLess, void *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140362,7 +140362,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Bool")]
-        /// C++: `ConVarRefAbstract_GetAs_Bool bool (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Bool bool (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140376,7 +140376,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::ConstObject<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Bool")]
-        /// C++: `ConVarRefAbstract_GetAs_Bool bool (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Bool bool (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140390,7 +140390,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Color")]
-        /// C++: `ConVarRefAbstract_GetAs_Color Color (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Color Color (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140405,7 +140405,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::ConstObject<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Color")]
-        /// C++: `ConVarRefAbstract_GetAs_Color Color (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Color Color (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140420,7 +140420,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Float32")]
-        /// C++: `ConVarRefAbstract_GetAs_Float32 float32 (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Float32 float32 (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140434,7 +140434,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::ConstObject<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Float32")]
-        /// C++: `ConVarRefAbstract_GetAs_Float32 float32 (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Float32 float32 (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140448,7 +140448,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Float64")]
-        /// C++: `ConVarRefAbstract_GetAs_Float64 float64 (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Float64 float64 (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140462,7 +140462,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::ConstObject<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Float64")]
-        /// C++: `ConVarRefAbstract_GetAs_Float64 float64 (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Float64 float64 (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140476,7 +140476,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int16")]
-        /// C++: `ConVarRefAbstract_GetAs_Int16 int16 (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Int16 int16 (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140490,7 +140490,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::ConstObject<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int16")]
-        /// C++: `ConVarRefAbstract_GetAs_Int16 int16 (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Int16 int16 (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140504,7 +140504,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int32")]
-        /// C++: `ConVarRefAbstract_GetAs_Int32 int32 (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Int32 int32 (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140518,7 +140518,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::ConstObject<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int32")]
-        /// C++: `ConVarRefAbstract_GetAs_Int32 int32 (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Int32 int32 (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140532,7 +140532,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int64")]
-        /// C++: `ConVarRefAbstract_GetAs_Int64 int64 (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Int64 int64 (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140546,7 +140546,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::ConstObject<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int64")]
-        /// C++: `ConVarRefAbstract_GetAs_Int64 int64 (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Int64 int64 (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140560,7 +140560,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_QAngle")]
-        /// C++: `ConVarRefAbstract_GetAs_QAngle QAngle (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_QAngle QAngle (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140575,7 +140575,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::ConstObject<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_QAngle")]
-        /// C++: `ConVarRefAbstract_GetAs_QAngle QAngle (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_QAngle QAngle (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140590,7 +140590,7 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_String")]
-        /// C++: `ConVarRefAbstract_GetAs_String CUtlString (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_String CUtlString (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140599,14 +140599,14 @@ unsafe { crate::Owned::construct(sdk, Some(destroy), |output| sdk.raw().source2r
         /// valid until Drop; never pass this storage to native delete or Release.
         #[inline]
         pub unsafe fn as_string(&self, slot: i32) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
-            let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3785, &[0x92, 0xee, 0xb6, 0x29, 0xb8, 0x42, 0xb1, 0xf6, 0x4c, 0xff, 0x83, 0x58, 0x11, 0x44, 0xef, 0xa2, 0x79, 0xb8, 0x79, 0xd8, 0x11, 0x6b, 0xa0, 0x47, 0xc8, 0xf3, 0xa1, 0x2c, 0x6e, 0x38, 0x39, 0xdf], "source2rust_sdk_adapters_CUtlString_Destroy")?) };
+            let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3785, &[0x77, 0x25, 0xff, 0xd1, 0x5a, 0x2d, 0xfc, 0xb0, 0x7d, 0x6b, 0x21, 0x3a, 0x17, 0xc2, 0x06, 0x78, 0x70, 0x73, 0x9f, 0xe5, 0xc9, 0x23, 0x0f, 0xb1, 0x8f, 0x0a, 0x2c, 0xb7, 0x2d, 0xed, 0x91, 0x7e], "source2rust_sdk_adapters_CUtlString_Destroy")?) };
 unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw().source2rust_sdk_adapters_ConVarRefAbstract_GetAs_String(self.as_ptr(), slot, output)) }
         }
     }
     impl<'sdk> crate::ConstObject<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_String")]
-        /// C++: `ConVarRefAbstract_GetAs_String CUtlString (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_String CUtlString (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140615,14 +140615,14 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
         /// valid until Drop; never pass this storage to native delete or Release.
         #[inline]
         pub unsafe fn as_string(&self, slot: i32) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
-            let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3785, &[0x92, 0xee, 0xb6, 0x29, 0xb8, 0x42, 0xb1, 0xf6, 0x4c, 0xff, 0x83, 0x58, 0x11, 0x44, 0xef, 0xa2, 0x79, 0xb8, 0x79, 0xd8, 0x11, 0x6b, 0xa0, 0x47, 0xc8, 0xf3, 0xa1, 0x2c, 0x6e, 0x38, 0x39, 0xdf], "source2rust_sdk_adapters_CUtlString_Destroy")?) };
+            let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool = unsafe { core::mem::transmute(self.sdk.resolve(3785, &[0x77, 0x25, 0xff, 0xd1, 0x5a, 0x2d, 0xfc, 0xb0, 0x7d, 0x6b, 0x21, 0x3a, 0x17, 0xc2, 0x06, 0x78, 0x70, 0x73, 0x9f, 0xe5, 0xc9, 0x23, 0x0f, 0xb1, 0x8f, 0x0a, 0x2c, 0xb7, 0x2d, 0xed, 0x91, 0x7e], "source2rust_sdk_adapters_CUtlString_Destroy")?) };
 unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw().source2rust_sdk_adapters_ConVarRefAbstract_GetAs_String(self.as_ptr(), slot, output)) }
         }
     }
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt16")]
-        /// C++: `ConVarRefAbstract_GetAs_UInt16 uint16 (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_UInt16 uint16 (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140636,7 +140636,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::ConstObject<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt16")]
-        /// C++: `ConVarRefAbstract_GetAs_UInt16 uint16 (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_UInt16 uint16 (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140650,7 +140650,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt32")]
-        /// C++: `ConVarRefAbstract_GetAs_UInt32 uint32 (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_UInt32 uint32 (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140664,7 +140664,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::ConstObject<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt32")]
-        /// C++: `ConVarRefAbstract_GetAs_UInt32 uint32 (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_UInt32 uint32 (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140678,7 +140678,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt64")]
-        /// C++: `ConVarRefAbstract_GetAs_UInt64 uint64 (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_UInt64 uint64 (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140692,7 +140692,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::ConstObject<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt64")]
-        /// C++: `ConVarRefAbstract_GetAs_UInt64 uint64 (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_UInt64 uint64 (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140706,7 +140706,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector2")]
-        /// C++: `ConVarRefAbstract_GetAs_Vector2 Vector2D (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Vector2 Vector2D (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140721,7 +140721,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::ConstObject<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector2")]
-        /// C++: `ConVarRefAbstract_GetAs_Vector2 Vector2D (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Vector2 Vector2D (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140736,7 +140736,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector3")]
-        /// C++: `ConVarRefAbstract_GetAs_Vector3 Vector (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Vector3 Vector (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140751,7 +140751,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::ConstObject<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector3")]
-        /// C++: `ConVarRefAbstract_GetAs_Vector3 Vector (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Vector3 Vector (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140766,7 +140766,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector4")]
-        /// C++: `ConVarRefAbstract_GetAs_Vector4 Vector4D (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Vector4 Vector4D (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140781,7 +140781,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::ConstObject<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector4")]
-        /// C++: `ConVarRefAbstract_GetAs_Vector4 Vector4D (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Vector4 Vector4D (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140796,7 +140796,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_VectorWS")]
-        /// C++: `ConVarRefAbstract_GetAs_VectorWS VectorWS (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_VectorWS VectorWS (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140811,7 +140811,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::ConstObject<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::GetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_VectorWS")]
-        /// C++: `ConVarRefAbstract_GetAs_VectorWS VectorWS (const ConVarRefAbstract *, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_VectorWS VectorWS (const ConVarRefAbstract *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140826,7 +140826,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::SetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Bool")]
-        /// C++: `ConVarRefAbstract_SetAs_Bool void (ConVarRefAbstract *, bool, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Bool void (ConVarRefAbstract *, bool, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140840,7 +140840,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::SetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Color")]
-        /// C++: `ConVarRefAbstract_SetAs_Color void (ConVarRefAbstract *, const Color &, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Color void (ConVarRefAbstract *, const Color &, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140854,7 +140854,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::SetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Float32")]
-        /// C++: `ConVarRefAbstract_SetAs_Float32 void (ConVarRefAbstract *, float32, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Float32 void (ConVarRefAbstract *, float32, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140868,7 +140868,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::SetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Float64")]
-        /// C++: `ConVarRefAbstract_SetAs_Float64 void (ConVarRefAbstract *, float64, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Float64 void (ConVarRefAbstract *, float64, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140882,7 +140882,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::SetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Int16")]
-        /// C++: `ConVarRefAbstract_SetAs_Int16 void (ConVarRefAbstract *, int16, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Int16 void (ConVarRefAbstract *, int16, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140896,7 +140896,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::SetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Int32")]
-        /// C++: `ConVarRefAbstract_SetAs_Int32 void (ConVarRefAbstract *, int32, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Int32 void (ConVarRefAbstract *, int32, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140910,7 +140910,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::SetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Int64")]
-        /// C++: `ConVarRefAbstract_SetAs_Int64 void (ConVarRefAbstract *, int64, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Int64 void (ConVarRefAbstract *, int64, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140924,7 +140924,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::SetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_QAngle")]
-        /// C++: `ConVarRefAbstract_SetAs_QAngle void (ConVarRefAbstract *, const QAngle &, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_QAngle void (ConVarRefAbstract *, const QAngle &, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140938,7 +140938,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::SetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_String")]
-        /// C++: `ConVarRefAbstract_SetAs_String void (ConVarRefAbstract *, const CUtlString &, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_String void (ConVarRefAbstract *, const CUtlString &, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140952,7 +140952,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::SetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_UInt16")]
-        /// C++: `ConVarRefAbstract_SetAs_UInt16 void (ConVarRefAbstract *, uint16, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_UInt16 void (ConVarRefAbstract *, uint16, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140966,7 +140966,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::SetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_UInt32")]
-        /// C++: `ConVarRefAbstract_SetAs_UInt32 void (ConVarRefAbstract *, uint32, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_UInt32 void (ConVarRefAbstract *, uint32, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140980,7 +140980,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::SetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_UInt64")]
-        /// C++: `ConVarRefAbstract_SetAs_UInt64 void (ConVarRefAbstract *, uint64, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_UInt64 void (ConVarRefAbstract *, uint64, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140994,7 +140994,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::SetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Vector2")]
-        /// C++: `ConVarRefAbstract_SetAs_Vector2 void (ConVarRefAbstract *, const Vector2D &, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Vector2 void (ConVarRefAbstract *, const Vector2D &, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141008,7 +141008,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::SetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Vector3")]
-        /// C++: `ConVarRefAbstract_SetAs_Vector3 void (ConVarRefAbstract *, const Vector &, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Vector3 void (ConVarRefAbstract *, const Vector &, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141022,7 +141022,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::SetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Vector4")]
-        /// C++: `ConVarRefAbstract_SetAs_Vector4 void (ConVarRefAbstract *, const Vector4D &, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Vector4 void (ConVarRefAbstract *, const Vector4D &, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141036,7 +141036,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         /// SDK: `ConVarRefAbstract::SetAs`.
         #[doc(alias = "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_VectorWS")]
-        /// C++: `ConVarRefAbstract_SetAs_VectorWS void (ConVarRefAbstract *, const VectorWS &, int)`.
+        /// C++: `::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_VectorWS void (ConVarRefAbstract *, const VectorWS &, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141050,7 +141050,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::EntityClassMap> {
         /// SDK: `source2rust::sdk_adapters::EntityClassMap_At`.
         #[doc(alias = "source2rust_sdk_adapters_EntityClassMap_At")]
-        /// C++: `EntityClassMap_At const std::remove_cvref_t<decltype(std::declval<EntityClassMap &>().Element(0))> *(const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`.
+        /// C++: `::source2rust::sdk_adapters::EntityClassMap_At const std::remove_cvref_t<decltype(std::declval<EntityClassMap &>().Element(0))> *(const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141064,7 +141064,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::ConstObject<'sdk, types::EntityClassMap> {
         /// SDK: `source2rust::sdk_adapters::EntityClassMap_At`.
         #[doc(alias = "source2rust_sdk_adapters_EntityClassMap_At")]
-        /// C++: `EntityClassMap_At const std::remove_cvref_t<decltype(std::declval<EntityClassMap &>().Element(0))> *(const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`.
+        /// C++: `::source2rust::sdk_adapters::EntityClassMap_At const std::remove_cvref_t<decltype(std::declval<EntityClassMap &>().Element(0))> *(const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141078,7 +141078,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::EntityClassMap> {
         /// SDK: `source2rust::sdk_adapters::EntityClassMap_AtMut`.
         #[doc(alias = "source2rust_sdk_adapters_EntityClassMap_AtMut")]
-        /// C++: `EntityClassMap_AtMut std::remove_cvref_t<decltype(std::declval<EntityClassMap &>().Element(0))> *(EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`.
+        /// C++: `::source2rust::sdk_adapters::EntityClassMap_AtMut std::remove_cvref_t<decltype(std::declval<EntityClassMap &>().Element(0))> *(EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141092,7 +141092,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::EntityClassMap> {
         /// SDK: `source2rust::sdk_adapters::EntityClassMap_Count`.
         #[doc(alias = "source2rust_sdk_adapters_EntityClassMap_Count")]
-        /// C++: `EntityClassMap_Count decltype(std::declval<const EntityClassMap &>().Count()) (const EntityClassMap *)`.
+        /// C++: `::source2rust::sdk_adapters::EntityClassMap_Count decltype(std::declval<const EntityClassMap &>().Count()) (const EntityClassMap *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141106,7 +141106,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::ConstObject<'sdk, types::EntityClassMap> {
         /// SDK: `source2rust::sdk_adapters::EntityClassMap_Count`.
         #[doc(alias = "source2rust_sdk_adapters_EntityClassMap_Count")]
-        /// C++: `EntityClassMap_Count decltype(std::declval<const EntityClassMap &>().Count()) (const EntityClassMap *)`.
+        /// C++: `::source2rust::sdk_adapters::EntityClassMap_Count decltype(std::declval<const EntityClassMap &>().Count()) (const EntityClassMap *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141120,7 +141120,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::EntityClassMap> {
         /// SDK: `source2rust::sdk_adapters::EntityClassMap_Find`.
         #[doc(alias = "source2rust_sdk_adapters_EntityClassMap_Find")]
-        /// C++: `EntityClassMap_Find decltype(std::declval<const EntityClassMap &>().FirstInorder()) (const EntityClassMap *, const std::remove_cvref_t<decltype(std::declval<const EntityClassMap &>().Key(0))> *)`.
+        /// C++: `::source2rust::sdk_adapters::EntityClassMap_Find decltype(std::declval<const EntityClassMap &>().FirstInorder()) (const EntityClassMap *, const std::remove_cvref_t<decltype(std::declval<const EntityClassMap &>().Key(0))> *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141134,7 +141134,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::ConstObject<'sdk, types::EntityClassMap> {
         /// SDK: `source2rust::sdk_adapters::EntityClassMap_Find`.
         #[doc(alias = "source2rust_sdk_adapters_EntityClassMap_Find")]
-        /// C++: `EntityClassMap_Find decltype(std::declval<const EntityClassMap &>().FirstInorder()) (const EntityClassMap *, const std::remove_cvref_t<decltype(std::declval<const EntityClassMap &>().Key(0))> *)`.
+        /// C++: `::source2rust::sdk_adapters::EntityClassMap_Find decltype(std::declval<const EntityClassMap &>().FirstInorder()) (const EntityClassMap *, const std::remove_cvref_t<decltype(std::declval<const EntityClassMap &>().Key(0))> *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141148,7 +141148,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::EntityClassMap> {
         /// SDK: `source2rust::sdk_adapters::EntityClassMap_First`.
         #[doc(alias = "source2rust_sdk_adapters_EntityClassMap_First")]
-        /// C++: `EntityClassMap_First decltype(std::declval<const EntityClassMap &>().FirstInorder()) (const EntityClassMap *)`.
+        /// C++: `::source2rust::sdk_adapters::EntityClassMap_First decltype(std::declval<const EntityClassMap &>().FirstInorder()) (const EntityClassMap *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141162,7 +141162,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::ConstObject<'sdk, types::EntityClassMap> {
         /// SDK: `source2rust::sdk_adapters::EntityClassMap_First`.
         #[doc(alias = "source2rust_sdk_adapters_EntityClassMap_First")]
-        /// C++: `EntityClassMap_First decltype(std::declval<const EntityClassMap &>().FirstInorder()) (const EntityClassMap *)`.
+        /// C++: `::source2rust::sdk_adapters::EntityClassMap_First decltype(std::declval<const EntityClassMap &>().FirstInorder()) (const EntityClassMap *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141176,7 +141176,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::EntityClassMap> {
         /// SDK: `source2rust::sdk_adapters::EntityClassMap_Insert`.
         #[doc(alias = "source2rust_sdk_adapters_EntityClassMap_Insert")]
-        /// C++: `EntityClassMap_Insert decltype(std::declval<const EntityClassMap &>().FirstInorder()) (EntityClassMap *, const std::remove_cvref_t<decltype(std::declval<const EntityClassMap &>().Key(0))> *, const std::remove_cvref_t<decltype(std::declval<EntityClassMap &>().Element(0))> *)`.
+        /// C++: `::source2rust::sdk_adapters::EntityClassMap_Insert decltype(std::declval<const EntityClassMap &>().FirstInorder()) (EntityClassMap *, const std::remove_cvref_t<decltype(std::declval<const EntityClassMap &>().Key(0))> *, const std::remove_cvref_t<decltype(std::declval<EntityClassMap &>().Element(0))> *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141190,7 +141190,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::EntityClassMap> {
         /// SDK: `source2rust::sdk_adapters::EntityClassMap_IsValidIndex`.
         #[doc(alias = "source2rust_sdk_adapters_EntityClassMap_IsValidIndex")]
-        /// C++: `EntityClassMap_IsValidIndex bool (const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`.
+        /// C++: `::source2rust::sdk_adapters::EntityClassMap_IsValidIndex bool (const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141204,7 +141204,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::ConstObject<'sdk, types::EntityClassMap> {
         /// SDK: `source2rust::sdk_adapters::EntityClassMap_IsValidIndex`.
         #[doc(alias = "source2rust_sdk_adapters_EntityClassMap_IsValidIndex")]
-        /// C++: `EntityClassMap_IsValidIndex bool (const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`.
+        /// C++: `::source2rust::sdk_adapters::EntityClassMap_IsValidIndex bool (const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141218,7 +141218,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::EntityClassMap> {
         /// SDK: `source2rust::sdk_adapters::EntityClassMap_Key`.
         #[doc(alias = "source2rust_sdk_adapters_EntityClassMap_Key")]
-        /// C++: `EntityClassMap_Key const std::remove_cvref_t<decltype(std::declval<const EntityClassMap &>().Key(0))> *(const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`.
+        /// C++: `::source2rust::sdk_adapters::EntityClassMap_Key const std::remove_cvref_t<decltype(std::declval<const EntityClassMap &>().Key(0))> *(const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141232,7 +141232,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::ConstObject<'sdk, types::EntityClassMap> {
         /// SDK: `source2rust::sdk_adapters::EntityClassMap_Key`.
         #[doc(alias = "source2rust_sdk_adapters_EntityClassMap_Key")]
-        /// C++: `EntityClassMap_Key const std::remove_cvref_t<decltype(std::declval<const EntityClassMap &>().Key(0))> *(const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`.
+        /// C++: `::source2rust::sdk_adapters::EntityClassMap_Key const std::remove_cvref_t<decltype(std::declval<const EntityClassMap &>().Key(0))> *(const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141246,7 +141246,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::EntityClassMap> {
         /// SDK: `source2rust::sdk_adapters::EntityClassMap_Next`.
         #[doc(alias = "source2rust_sdk_adapters_EntityClassMap_Next")]
-        /// C++: `EntityClassMap_Next decltype(std::declval<const EntityClassMap &>().FirstInorder()) (const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`.
+        /// C++: `::source2rust::sdk_adapters::EntityClassMap_Next decltype(std::declval<const EntityClassMap &>().FirstInorder()) (const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141260,7 +141260,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::ConstObject<'sdk, types::EntityClassMap> {
         /// SDK: `source2rust::sdk_adapters::EntityClassMap_Next`.
         #[doc(alias = "source2rust_sdk_adapters_EntityClassMap_Next")]
-        /// C++: `EntityClassMap_Next decltype(std::declval<const EntityClassMap &>().FirstInorder()) (const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`.
+        /// C++: `::source2rust::sdk_adapters::EntityClassMap_Next decltype(std::declval<const EntityClassMap &>().FirstInorder()) (const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141274,7 +141274,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::EntityClassMap> {
         /// SDK: `source2rust::sdk_adapters::EntityClassMap_Remove`.
         #[doc(alias = "source2rust_sdk_adapters_EntityClassMap_Remove")]
-        /// C++: `EntityClassMap_Remove void (EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`.
+        /// C++: `::source2rust::sdk_adapters::EntityClassMap_Remove void (EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141288,7 +141288,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::EntityClassMap> {
         /// SDK: `source2rust::sdk_adapters::EntityClassMap_RemoveAll`.
         #[doc(alias = "source2rust_sdk_adapters_EntityClassMap_RemoveAll")]
-        /// C++: `EntityClassMap_RemoveAll void (EntityClassMap *)`.
+        /// C++: `::source2rust::sdk_adapters::EntityClassMap_RemoveAll void (EntityClassMap *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141301,7 +141301,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     }
         /// SDK: `source2rust::sdk_adapters::FileFindHandle_Create`.
         #[doc(alias = "source2rust_sdk_adapters_FileFindHandle_Create")]
-        /// C++: `FileFindHandle_Create FileFindHandle_t ()`.
+        /// C++: `::source2rust::sdk_adapters::FileFindHandle_Create FileFindHandle_t ()`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141315,7 +141315,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
     impl<'sdk> crate::Object<'sdk, types::IConVarListener> {
         /// SDK: `source2rust::sdk_adapters::IConVarListener_Subscribe`.
         #[doc(alias = "source2rust_sdk_adapters_IConVarListener_Subscribe")]
-        /// C++: `IConVarListener_Subscribe uint64_t (ICvar *, void *, source2rust::sdk_adapters::IConVarListener_Callback0, source2rust::sdk_adapters::IConVarListener_Callback1, void (*)(void *))`.
+        /// C++: `::source2rust::sdk_adapters::IConVarListener_Subscribe uint64_t (ICvar *, void *, source2rust::sdk_adapters::IConVarListener_Callback0, source2rust::sdk_adapters::IConVarListener_Callback1, void (*)(void *))`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141325,7 +141325,7 @@ unsafe { crate::Owned::construct(self.sdk, Some(destroy), |output| self.sdk.raw(
         /// Callbacks and release must not unwind. Use unsubscribe() to observe cancellation errors.
         #[inline]
         pub unsafe fn subscribe(sdk: &crate::Sdk, owner: *mut types::ICvar, data: *mut core::ffi::c_void, on_con_command_created: Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut types::ConCommand) -> ()>, on_con_var_created: Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut types::ConVarRefAbstract) -> ()>, release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>) -> Result<Option<crate::Subscription>, crate::CallError> {
-            let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve(3840, &[0x08, 0x6b, 0x29, 0x72, 0xaa, 0x5d, 0xac, 0x8e, 0x22, 0xc0, 0xda, 0x4a, 0xfd, 0xe0, 0xc7, 0x8e, 0x64, 0x9f, 0x09, 0x1d, 0x63, 0x8d, 0x1f, 0xb6, 0x9b, 0x2c, 0xfc, 0x22, 0x25, 0xf6, 0x7c, 0x06], "source2rust_sdk_adapters_IConVarListener_Unsubscribe")?) };
+            let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve(3840, &[0xff, 0x4a, 0x2f, 0x21, 0x76, 0x28, 0x40, 0x2d, 0x0a, 0x43, 0x29, 0xe3, 0x77, 0x68, 0x36, 0x85, 0x69, 0x0d, 0xcb, 0x96, 0x5e, 0x37, 0xdf, 0x4e, 0x61, 0x69, 0xc5, 0x52, 0x25, 0x28, 0xaf, 0x8d], "source2rust_sdk_adapters_IConVarListener_Unsubscribe")?) };
 let token = unsafe { sdk.raw().source2rust_sdk_adapters_IConVarListener_Subscribe(owner, data, on_con_command_created, on_con_var_created, release)? };
 Ok(crate::Subscription::new(sdk, token, cancel))
         }
@@ -141333,7 +141333,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::IConVarListener> {
         /// SDK: `source2rust::sdk_adapters::IConVarListener_Unsubscribe`.
         #[doc(alias = "source2rust_sdk_adapters_IConVarListener_Unsubscribe")]
-        /// C++: `IConVarListener_Unsubscribe bool (uint64_t)`.
+        /// C++: `::source2rust::sdk_adapters::IConVarListener_Unsubscribe bool (uint64_t)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141347,7 +141347,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::ICvar> {
         /// SDK: `ICvar::InstallGlobalChangeCallback`.
         #[doc(alias = "source2rust_sdk_adapters_ICvar_InstallGlobalChangeCallback")]
-        /// C++: `ICvar_InstallGlobalChangeCallback uintptr_t (ICvar *, source2rust::sdk_adapters::ConVarChangeCallback, void *, source2rust::sdk_adapters::CallbackDrop)`.
+        /// C++: `::source2rust::sdk_adapters::ICvar_InstallGlobalChangeCallback uintptr_t (ICvar *, source2rust::sdk_adapters::ConVarChangeCallback, void *, source2rust::sdk_adapters::CallbackDrop)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141361,7 +141361,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::ICvar> {
         /// SDK: `ICvar::RemoveGlobalChangeCallback`.
         #[doc(alias = "source2rust_sdk_adapters_ICvar_RemoveGlobalChangeCallback")]
-        /// C++: `ICvar_RemoveGlobalChangeCallback bool (ICvar *, uintptr_t)`.
+        /// C++: `::source2rust::sdk_adapters::ICvar_RemoveGlobalChangeCallback bool (ICvar *, uintptr_t)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141375,7 +141375,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::IFileSystem> {
         /// SDK: `IFileSystem::FPrintf`.
         #[doc(alias = "source2rust_sdk_adapters_IFileSystem_FPrintfText")]
-        /// C++: `IFileSystem_FPrintfText int (IFileSystem *, FileHandle_t, const char *)`.
+        /// C++: `::source2rust::sdk_adapters::IFileSystem_FPrintfText int (IFileSystem *, FileHandle_t, const char *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141389,7 +141389,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::INetworkGameServer> {
         /// SDK: `INetworkGameServer::BroadcastPrintf`.
         #[doc(alias = "source2rust_sdk_adapters_INetworkGameServer_BroadcastPrintfText")]
-        /// C++: `INetworkGameServer_BroadcastPrintfText void (INetworkGameServer *, const char *)`.
+        /// C++: `::source2rust::sdk_adapters::INetworkGameServer_BroadcastPrintfText void (INetworkGameServer *, const char *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141403,7 +141403,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::INetworkMessageProcessingPreFilter> {
         /// SDK: `source2rust::sdk_adapters::INetworkMessageProcessingPreFilter_Subscribe`.
         #[doc(alias = "source2rust_sdk_adapters_INetworkMessageProcessingPreFilter_Subscribe")]
-        /// C++: `INetworkMessageProcessingPreFilter_Subscribe uint64_t (INetChannel *, void *, source2rust::sdk_adapters::INetworkMessageProcessingPreFilter_Callback0, void (*)(void *))`.
+        /// C++: `::source2rust::sdk_adapters::INetworkMessageProcessingPreFilter_Subscribe uint64_t (INetChannel *, void *, source2rust::sdk_adapters::INetworkMessageProcessingPreFilter_Callback0, void (*)(void *))`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141413,7 +141413,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
         /// Callbacks and release must not unwind. Use unsubscribe() to observe cancellation errors.
         #[inline]
         pub unsafe fn subscribe(sdk: &crate::Sdk, owner: *mut types::INetChannel, data: *mut core::ffi::c_void, filter_message: Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const types::CNetMessage, *mut types::INetChannel) -> bool>, release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>) -> Result<Option<crate::Subscription>, crate::CallError> {
-            let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve(3846, &[0x40, 0x34, 0xc5, 0xba, 0xcb, 0x4b, 0x39, 0x9d, 0xfa, 0xc6, 0xf3, 0x02, 0x6d, 0x70, 0xee, 0xca, 0xcb, 0x0a, 0x07, 0xb8, 0xf3, 0xbb, 0x85, 0x4a, 0xaf, 0x15, 0x5e, 0x4c, 0xc4, 0xe1, 0x39, 0xae], "source2rust_sdk_adapters_INetworkMessageProcessingPreFilter_Unsubscribe")?) };
+            let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve(3846, &[0x00, 0x42, 0x66, 0x32, 0x4a, 0x19, 0xe8, 0x1a, 0x76, 0x6b, 0x61, 0xbf, 0x4a, 0xd7, 0x6b, 0x11, 0xd1, 0x1b, 0x7b, 0x20, 0x8b, 0xf3, 0x7b, 0x05, 0xd9, 0x20, 0x6e, 0x43, 0x73, 0x3f, 0xb2, 0x78], "source2rust_sdk_adapters_INetworkMessageProcessingPreFilter_Unsubscribe")?) };
 let token = unsafe { sdk.raw().source2rust_sdk_adapters_INetworkMessageProcessingPreFilter_Subscribe(owner, data, filter_message, release)? };
 Ok(crate::Subscription::new(sdk, token, cancel))
         }
@@ -141421,7 +141421,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::INetworkMessageProcessingPreFilter> {
         /// SDK: `source2rust::sdk_adapters::INetworkMessageProcessingPreFilter_Unsubscribe`.
         #[doc(alias = "source2rust_sdk_adapters_INetworkMessageProcessingPreFilter_Unsubscribe")]
-        /// C++: `INetworkMessageProcessingPreFilter_Unsubscribe bool (uint64_t)`.
+        /// C++: `::source2rust::sdk_adapters::INetworkMessageProcessingPreFilter_Unsubscribe bool (uint64_t)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141435,7 +141435,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::IVEngineServer2> {
         /// SDK: `IVEngineServer2::ClientCommand`.
         #[doc(alias = "source2rust_sdk_adapters_IVEngineServer2_ClientCommandText")]
-        /// C++: `IVEngineServer2_ClientCommandText void (IVEngineServer2 *, int, const char *)`.
+        /// C++: `::source2rust::sdk_adapters::IVEngineServer2_ClientCommandText void (IVEngineServer2 *, int, const char *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141449,7 +141449,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::IntVectorBase> {
         /// SDK: `CUtlVectorBase<int>::FindMatch`.
         #[doc(alias = "source2rust_sdk_adapters_IntVectorBase_FindMatchWith")]
-        /// C++: `IntVectorBase_FindMatchWith int (const CUtlVectorBase<int> *, source2rust::sdk_adapters::IntVectorBaseMatch, void *)`.
+        /// C++: `::source2rust::sdk_adapters::IntVectorBase_FindMatchWith int (const CUtlVectorBase<int> *, source2rust::sdk_adapters::IntVectorBaseMatch, void *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141463,7 +141463,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::ConstObject<'sdk, types::IntVectorBase> {
         /// SDK: `CUtlVectorBase<int>::FindMatch`.
         #[doc(alias = "source2rust_sdk_adapters_IntVectorBase_FindMatchWith")]
-        /// C++: `IntVectorBase_FindMatchWith int (const CUtlVectorBase<int> *, source2rust::sdk_adapters::IntVectorBaseMatch, void *)`.
+        /// C++: `::source2rust::sdk_adapters::IntVectorBase_FindMatchWith int (const CUtlVectorBase<int> *, source2rust::sdk_adapters::IntVectorBaseMatch, void *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141477,7 +141477,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::IntVectorBase> {
         /// SDK: `CUtlVectorBase<int>::SortPredicate`.
         #[doc(alias = "source2rust_sdk_adapters_IntVectorBase_SortPredicateWith")]
-        /// C++: `IntVectorBase_SortPredicateWith void (CUtlVectorBase<int> *, source2rust::sdk_adapters::IntVectorBaseLess, void *)`.
+        /// C++: `::source2rust::sdk_adapters::IntVectorBase_SortPredicateWith void (CUtlVectorBase<int> *, source2rust::sdk_adapters::IntVectorBaseLess, void *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141491,7 +141491,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::IntVectorBase> {
         /// SDK: `CUtlVectorBase<int>::Sort`.
         #[doc(alias = "source2rust_sdk_adapters_IntVectorBase_SortWith")]
-        /// C++: `IntVectorBase_SortWith void (CUtlVectorBase<int> *, source2rust::sdk_adapters::IntVectorBaseLess, void *)`.
+        /// C++: `::source2rust::sdk_adapters::IntVectorBase_SortWith void (CUtlVectorBase<int> *, source2rust::sdk_adapters::IntVectorBaseLess, void *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141505,7 +141505,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::IntVectorBase> {
         /// SDK: `CUtlVectorBase<int>::SortedFindLessOrEqual`.
         #[doc(alias = "source2rust_sdk_adapters_IntVectorBase_SortedFindLessOrEqualRangeWith")]
-        /// C++: `IntVectorBase_SortedFindLessOrEqualRangeWith int (const CUtlVectorBase<int> *, const source2rust::sdk_adapters::IntVectorBaseElement &, source2rust::sdk_adapters::IntVectorBaseLess, void *, int, int)`.
+        /// C++: `::source2rust::sdk_adapters::IntVectorBase_SortedFindLessOrEqualRangeWith int (const CUtlVectorBase<int> *, const source2rust::sdk_adapters::IntVectorBaseElement &, source2rust::sdk_adapters::IntVectorBaseLess, void *, int, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141519,7 +141519,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::ConstObject<'sdk, types::IntVectorBase> {
         /// SDK: `CUtlVectorBase<int>::SortedFindLessOrEqual`.
         #[doc(alias = "source2rust_sdk_adapters_IntVectorBase_SortedFindLessOrEqualRangeWith")]
-        /// C++: `IntVectorBase_SortedFindLessOrEqualRangeWith int (const CUtlVectorBase<int> *, const source2rust::sdk_adapters::IntVectorBaseElement &, source2rust::sdk_adapters::IntVectorBaseLess, void *, int, int)`.
+        /// C++: `::source2rust::sdk_adapters::IntVectorBase_SortedFindLessOrEqualRangeWith int (const CUtlVectorBase<int> *, const source2rust::sdk_adapters::IntVectorBaseElement &, source2rust::sdk_adapters::IntVectorBaseLess, void *, int, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141533,7 +141533,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::IntVectorBase> {
         /// SDK: `CUtlVectorBase<int>::SortedFindLessOrEqual`.
         #[doc(alias = "source2rust_sdk_adapters_IntVectorBase_SortedFindLessOrEqualWith")]
-        /// C++: `IntVectorBase_SortedFindLessOrEqualWith int (const CUtlVectorBase<int> *, const source2rust::sdk_adapters::IntVectorBaseElement &, source2rust::sdk_adapters::IntVectorBaseLess, void *)`.
+        /// C++: `::source2rust::sdk_adapters::IntVectorBase_SortedFindLessOrEqualWith int (const CUtlVectorBase<int> *, const source2rust::sdk_adapters::IntVectorBaseElement &, source2rust::sdk_adapters::IntVectorBaseLess, void *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141547,7 +141547,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::ConstObject<'sdk, types::IntVectorBase> {
         /// SDK: `CUtlVectorBase<int>::SortedFindLessOrEqual`.
         #[doc(alias = "source2rust_sdk_adapters_IntVectorBase_SortedFindLessOrEqualWith")]
-        /// C++: `IntVectorBase_SortedFindLessOrEqualWith int (const CUtlVectorBase<int> *, const source2rust::sdk_adapters::IntVectorBaseElement &, source2rust::sdk_adapters::IntVectorBaseLess, void *)`.
+        /// C++: `::source2rust::sdk_adapters::IntVectorBase_SortedFindLessOrEqualWith int (const CUtlVectorBase<int> *, const source2rust::sdk_adapters::IntVectorBaseElement &, source2rust::sdk_adapters::IntVectorBaseLess, void *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141561,7 +141561,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::IntVectorBase> {
         /// SDK: `CUtlVectorBase<int>::SortedFind`.
         #[doc(alias = "source2rust_sdk_adapters_IntVectorBase_SortedFindWith")]
-        /// C++: `IntVectorBase_SortedFindWith int (const CUtlVectorBase<int> *, const source2rust::sdk_adapters::IntVectorBaseElement &, source2rust::sdk_adapters::IntVectorBaseLess, void *)`.
+        /// C++: `::source2rust::sdk_adapters::IntVectorBase_SortedFindWith int (const CUtlVectorBase<int> *, const source2rust::sdk_adapters::IntVectorBaseElement &, source2rust::sdk_adapters::IntVectorBaseLess, void *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141575,7 +141575,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::ConstObject<'sdk, types::IntVectorBase> {
         /// SDK: `CUtlVectorBase<int>::SortedFind`.
         #[doc(alias = "source2rust_sdk_adapters_IntVectorBase_SortedFindWith")]
-        /// C++: `IntVectorBase_SortedFindWith int (const CUtlVectorBase<int> *, const source2rust::sdk_adapters::IntVectorBaseElement &, source2rust::sdk_adapters::IntVectorBaseLess, void *)`.
+        /// C++: `::source2rust::sdk_adapters::IntVectorBase_SortedFindWith int (const CUtlVectorBase<int> *, const source2rust::sdk_adapters::IntVectorBaseElement &, source2rust::sdk_adapters::IntVectorBaseLess, void *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141589,7 +141589,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::IntVectorBase> {
         /// SDK: `CUtlVectorBase<int>::SortedInsert`.
         #[doc(alias = "source2rust_sdk_adapters_IntVectorBase_SortedInsertWith")]
-        /// C++: `IntVectorBase_SortedInsertWith int (CUtlVectorBase<int> *, const source2rust::sdk_adapters::IntVectorBaseElement &, source2rust::sdk_adapters::IntVectorBaseLess, void *)`.
+        /// C++: `::source2rust::sdk_adapters::IntVectorBase_SortedInsertWith int (CUtlVectorBase<int> *, const source2rust::sdk_adapters::IntVectorBaseElement &, source2rust::sdk_adapters::IntVectorBaseLess, void *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141603,7 +141603,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::KeyValues> {
         /// SDK: `source2rust::sdk_adapters::KeyValues_Delete`.
         #[doc(alias = "source2rust_sdk_adapters_KeyValues_Delete")]
-        /// C++: `KeyValues_Delete void (KeyValues *)`.
+        /// C++: `::source2rust::sdk_adapters::KeyValues_Delete void (KeyValues *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141616,7 +141616,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     }
         /// SDK: `source2rust::sdk_adapters::NetworkObserver_Dropped`.
         #[doc(alias = "source2rust_sdk_adapters_NetworkObserver_Dropped")]
-        /// C++: `NetworkObserver_Dropped uint64_t (uint64_t)`.
+        /// C++: `::source2rust::sdk_adapters::NetworkObserver_Dropped uint64_t (uint64_t)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141628,7 +141628,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
         }
         /// SDK: `source2rust::sdk_adapters::NetworkObserver_Subscribe`.
         #[doc(alias = "source2rust_sdk_adapters_NetworkObserver_Subscribe")]
-        /// C++: `NetworkObserver_Subscribe uint64_t (CServerSideClientBase *, bool, bool, bool, int, uint32_t, uint32_t, source2rust::sdk_adapters::NetworkObserverCallback, void *, source2rust::sdk_adapters::CallbackDrop)`.
+        /// C++: `::source2rust::sdk_adapters::NetworkObserver_Subscribe uint64_t (CServerSideClientBase *, bool, bool, bool, int, uint32_t, uint32_t, source2rust::sdk_adapters::NetworkObserverCallback, void *, source2rust::sdk_adapters::CallbackDrop)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141638,13 +141638,13 @@ Ok(crate::Subscription::new(sdk, token, cancel))
         /// Callbacks and release must not unwind. Use unsubscribe() to observe cancellation errors.
         #[inline]
         pub unsafe fn network_observer_subscribe(sdk: &crate::Sdk, sample: *mut types::CServerSideClientBase, incoming: bool, outgoing: bool, payload: bool, message_id: i32, max_events: u32, max_bytes: u32, callback: Option<unsafe extern "C" fn(*mut core::ffi::c_void, i32, i32, core::ffi::c_ulong, i32, bool, i32, core::ffi::c_ulong, bool, *const core::ffi::c_char, *const u8, core::ffi::c_ulong, core::ffi::c_ulong) -> ()>, data: *mut core::ffi::c_void, release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>) -> Result<Option<crate::Subscription>, crate::CallError> {
-            let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve(3858, &[0x3d, 0x70, 0x9d, 0x5d, 0xb2, 0x53, 0xb3, 0x0c, 0x97, 0x51, 0x1f, 0x6d, 0x8c, 0x49, 0x36, 0x89, 0x6d, 0xe1, 0x2d, 0xe4, 0xbf, 0x4f, 0x12, 0xce, 0xac, 0x2e, 0x5b, 0xb5, 0xc3, 0x65, 0xef, 0x14], "source2rust_sdk_adapters_NetworkObserver_Unsubscribe")?) };
+            let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve(3858, &[0x78, 0xb7, 0x53, 0x26, 0xa6, 0xca, 0x0c, 0xdc, 0xb9, 0x78, 0xd4, 0x8c, 0xa6, 0x32, 0x4c, 0xab, 0xca, 0xe3, 0x6a, 0x53, 0x9d, 0xc2, 0x69, 0xfb, 0xe8, 0x93, 0x68, 0xfe, 0x85, 0x40, 0x4d, 0xf2], "source2rust_sdk_adapters_NetworkObserver_Unsubscribe")?) };
 let token = unsafe { sdk.raw().source2rust_sdk_adapters_NetworkObserver_Subscribe(sample, incoming, outgoing, payload, message_id, max_events, max_bytes, callback, data, release)? };
 Ok(crate::Subscription::new(sdk, token, cancel))
         }
         /// SDK: `source2rust::sdk_adapters::NetworkObserver_Unsubscribe`.
         #[doc(alias = "source2rust_sdk_adapters_NetworkObserver_Unsubscribe")]
-        /// C++: `NetworkObserver_Unsubscribe bool (uint64_t)`.
+        /// C++: `::source2rust::sdk_adapters::NetworkObserver_Unsubscribe bool (uint64_t)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141657,7 +141657,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::NetworkVarOverrides> {
         /// SDK: `source2rust::sdk_adapters::NetworkVarOverrides_Add`.
         #[doc(alias = "source2rust_sdk_adapters_NetworkVarOverrides_Add")]
-        /// C++: `NetworkVarOverrides_Add int (NetworkVarOverrides *, const std::remove_cvref_t<decltype(std::declval<NetworkVarOverrides &>()[0])> *)`.
+        /// C++: `::source2rust::sdk_adapters::NetworkVarOverrides_Add int (NetworkVarOverrides *, const std::remove_cvref_t<decltype(std::declval<NetworkVarOverrides &>()[0])> *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141671,7 +141671,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::NetworkVarOverrides> {
         /// SDK: `source2rust::sdk_adapters::NetworkVarOverrides_At`.
         #[doc(alias = "source2rust_sdk_adapters_NetworkVarOverrides_At")]
-        /// C++: `NetworkVarOverrides_At const std::remove_cvref_t<decltype(std::declval<NetworkVarOverrides &>()[0])> *(const NetworkVarOverrides *, int)`.
+        /// C++: `::source2rust::sdk_adapters::NetworkVarOverrides_At const std::remove_cvref_t<decltype(std::declval<NetworkVarOverrides &>()[0])> *(const NetworkVarOverrides *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141685,7 +141685,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::ConstObject<'sdk, types::NetworkVarOverrides> {
         /// SDK: `source2rust::sdk_adapters::NetworkVarOverrides_At`.
         #[doc(alias = "source2rust_sdk_adapters_NetworkVarOverrides_At")]
-        /// C++: `NetworkVarOverrides_At const std::remove_cvref_t<decltype(std::declval<NetworkVarOverrides &>()[0])> *(const NetworkVarOverrides *, int)`.
+        /// C++: `::source2rust::sdk_adapters::NetworkVarOverrides_At const std::remove_cvref_t<decltype(std::declval<NetworkVarOverrides &>()[0])> *(const NetworkVarOverrides *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141699,7 +141699,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::NetworkVarOverrides> {
         /// SDK: `source2rust::sdk_adapters::NetworkVarOverrides_AtMut`.
         #[doc(alias = "source2rust_sdk_adapters_NetworkVarOverrides_AtMut")]
-        /// C++: `NetworkVarOverrides_AtMut std::remove_cvref_t<decltype(std::declval<NetworkVarOverrides &>()[0])> *(NetworkVarOverrides *, int)`.
+        /// C++: `::source2rust::sdk_adapters::NetworkVarOverrides_AtMut std::remove_cvref_t<decltype(std::declval<NetworkVarOverrides &>()[0])> *(NetworkVarOverrides *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141713,7 +141713,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::NetworkVarOverrides> {
         /// SDK: `source2rust::sdk_adapters::NetworkVarOverrides_Count`.
         #[doc(alias = "source2rust_sdk_adapters_NetworkVarOverrides_Count")]
-        /// C++: `NetworkVarOverrides_Count decltype(std::declval<const NetworkVarOverrides &>().Count()) (const NetworkVarOverrides *)`.
+        /// C++: `::source2rust::sdk_adapters::NetworkVarOverrides_Count decltype(std::declval<const NetworkVarOverrides &>().Count()) (const NetworkVarOverrides *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141727,7 +141727,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::ConstObject<'sdk, types::NetworkVarOverrides> {
         /// SDK: `source2rust::sdk_adapters::NetworkVarOverrides_Count`.
         #[doc(alias = "source2rust_sdk_adapters_NetworkVarOverrides_Count")]
-        /// C++: `NetworkVarOverrides_Count decltype(std::declval<const NetworkVarOverrides &>().Count()) (const NetworkVarOverrides *)`.
+        /// C++: `::source2rust::sdk_adapters::NetworkVarOverrides_Count decltype(std::declval<const NetworkVarOverrides &>().Count()) (const NetworkVarOverrides *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141741,7 +141741,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::NetworkVarOverrides> {
         /// SDK: `source2rust::sdk_adapters::NetworkVarOverrides_Remove`.
         #[doc(alias = "source2rust_sdk_adapters_NetworkVarOverrides_Remove")]
-        /// C++: `NetworkVarOverrides_Remove void (NetworkVarOverrides *, int)`.
+        /// C++: `::source2rust::sdk_adapters::NetworkVarOverrides_Remove void (NetworkVarOverrides *, int)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141755,7 +141755,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::NetworkVarOverrides> {
         /// SDK: `source2rust::sdk_adapters::NetworkVarOverrides_RemoveAll`.
         #[doc(alias = "source2rust_sdk_adapters_NetworkVarOverrides_RemoveAll")]
-        /// C++: `NetworkVarOverrides_RemoveAll void (NetworkVarOverrides *)`.
+        /// C++: `::source2rust::sdk_adapters::NetworkVarOverrides_RemoveAll void (NetworkVarOverrides *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141769,7 +141769,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::SerializerClassDict> {
         /// SDK: `source2rust::sdk_adapters::SerializerClassDict_At`.
         #[doc(alias = "source2rust_sdk_adapters_SerializerClassDict_At")]
-        /// C++: `SerializerClassDict_At const std::remove_cvref_t<decltype(std::declval<SerializerClassDict &>().Element(0))> *(const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`.
+        /// C++: `::source2rust::sdk_adapters::SerializerClassDict_At const std::remove_cvref_t<decltype(std::declval<SerializerClassDict &>().Element(0))> *(const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141783,7 +141783,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::ConstObject<'sdk, types::SerializerClassDict> {
         /// SDK: `source2rust::sdk_adapters::SerializerClassDict_At`.
         #[doc(alias = "source2rust_sdk_adapters_SerializerClassDict_At")]
-        /// C++: `SerializerClassDict_At const std::remove_cvref_t<decltype(std::declval<SerializerClassDict &>().Element(0))> *(const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`.
+        /// C++: `::source2rust::sdk_adapters::SerializerClassDict_At const std::remove_cvref_t<decltype(std::declval<SerializerClassDict &>().Element(0))> *(const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141797,7 +141797,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::SerializerClassDict> {
         /// SDK: `source2rust::sdk_adapters::SerializerClassDict_AtMut`.
         #[doc(alias = "source2rust_sdk_adapters_SerializerClassDict_AtMut")]
-        /// C++: `SerializerClassDict_AtMut std::remove_cvref_t<decltype(std::declval<SerializerClassDict &>().Element(0))> *(SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`.
+        /// C++: `::source2rust::sdk_adapters::SerializerClassDict_AtMut std::remove_cvref_t<decltype(std::declval<SerializerClassDict &>().Element(0))> *(SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141811,7 +141811,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::SerializerClassDict> {
         /// SDK: `source2rust::sdk_adapters::SerializerClassDict_Count`.
         #[doc(alias = "source2rust_sdk_adapters_SerializerClassDict_Count")]
-        /// C++: `SerializerClassDict_Count decltype(std::declval<const SerializerClassDict &>().Count()) (const SerializerClassDict *)`.
+        /// C++: `::source2rust::sdk_adapters::SerializerClassDict_Count decltype(std::declval<const SerializerClassDict &>().Count()) (const SerializerClassDict *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141825,7 +141825,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::ConstObject<'sdk, types::SerializerClassDict> {
         /// SDK: `source2rust::sdk_adapters::SerializerClassDict_Count`.
         #[doc(alias = "source2rust_sdk_adapters_SerializerClassDict_Count")]
-        /// C++: `SerializerClassDict_Count decltype(std::declval<const SerializerClassDict &>().Count()) (const SerializerClassDict *)`.
+        /// C++: `::source2rust::sdk_adapters::SerializerClassDict_Count decltype(std::declval<const SerializerClassDict &>().Count()) (const SerializerClassDict *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141839,7 +141839,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::SerializerClassDict> {
         /// SDK: `source2rust::sdk_adapters::SerializerClassDict_Find`.
         #[doc(alias = "source2rust_sdk_adapters_SerializerClassDict_Find")]
-        /// C++: `SerializerClassDict_Find decltype(std::declval<const SerializerClassDict &>().First()) (const SerializerClassDict *, const char *)`.
+        /// C++: `::source2rust::sdk_adapters::SerializerClassDict_Find decltype(std::declval<const SerializerClassDict &>().First()) (const SerializerClassDict *, const char *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141853,7 +141853,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::ConstObject<'sdk, types::SerializerClassDict> {
         /// SDK: `source2rust::sdk_adapters::SerializerClassDict_Find`.
         #[doc(alias = "source2rust_sdk_adapters_SerializerClassDict_Find")]
-        /// C++: `SerializerClassDict_Find decltype(std::declval<const SerializerClassDict &>().First()) (const SerializerClassDict *, const char *)`.
+        /// C++: `::source2rust::sdk_adapters::SerializerClassDict_Find decltype(std::declval<const SerializerClassDict &>().First()) (const SerializerClassDict *, const char *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141867,7 +141867,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::SerializerClassDict> {
         /// SDK: `source2rust::sdk_adapters::SerializerClassDict_First`.
         #[doc(alias = "source2rust_sdk_adapters_SerializerClassDict_First")]
-        /// C++: `SerializerClassDict_First decltype(std::declval<const SerializerClassDict &>().First()) (const SerializerClassDict *)`.
+        /// C++: `::source2rust::sdk_adapters::SerializerClassDict_First decltype(std::declval<const SerializerClassDict &>().First()) (const SerializerClassDict *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141881,7 +141881,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::ConstObject<'sdk, types::SerializerClassDict> {
         /// SDK: `source2rust::sdk_adapters::SerializerClassDict_First`.
         #[doc(alias = "source2rust_sdk_adapters_SerializerClassDict_First")]
-        /// C++: `SerializerClassDict_First decltype(std::declval<const SerializerClassDict &>().First()) (const SerializerClassDict *)`.
+        /// C++: `::source2rust::sdk_adapters::SerializerClassDict_First decltype(std::declval<const SerializerClassDict &>().First()) (const SerializerClassDict *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141895,7 +141895,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::SerializerClassDict> {
         /// SDK: `source2rust::sdk_adapters::SerializerClassDict_Insert`.
         #[doc(alias = "source2rust_sdk_adapters_SerializerClassDict_Insert")]
-        /// C++: `SerializerClassDict_Insert decltype(std::declval<const SerializerClassDict &>().First()) (SerializerClassDict *, const char *, const std::remove_cvref_t<decltype(std::declval<SerializerClassDict &>().Element(0))> *)`.
+        /// C++: `::source2rust::sdk_adapters::SerializerClassDict_Insert decltype(std::declval<const SerializerClassDict &>().First()) (SerializerClassDict *, const char *, const std::remove_cvref_t<decltype(std::declval<SerializerClassDict &>().Element(0))> *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141909,7 +141909,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::SerializerClassDict> {
         /// SDK: `source2rust::sdk_adapters::SerializerClassDict_IsValidIndex`.
         #[doc(alias = "source2rust_sdk_adapters_SerializerClassDict_IsValidIndex")]
-        /// C++: `SerializerClassDict_IsValidIndex bool (const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`.
+        /// C++: `::source2rust::sdk_adapters::SerializerClassDict_IsValidIndex bool (const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141923,7 +141923,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::ConstObject<'sdk, types::SerializerClassDict> {
         /// SDK: `source2rust::sdk_adapters::SerializerClassDict_IsValidIndex`.
         #[doc(alias = "source2rust_sdk_adapters_SerializerClassDict_IsValidIndex")]
-        /// C++: `SerializerClassDict_IsValidIndex bool (const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`.
+        /// C++: `::source2rust::sdk_adapters::SerializerClassDict_IsValidIndex bool (const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141937,7 +141937,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::SerializerClassDict> {
         /// SDK: `source2rust::sdk_adapters::SerializerClassDict_Key`.
         #[doc(alias = "source2rust_sdk_adapters_SerializerClassDict_Key")]
-        /// C++: `SerializerClassDict_Key const char *(const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`.
+        /// C++: `::source2rust::sdk_adapters::SerializerClassDict_Key const char *(const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141951,7 +141951,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::ConstObject<'sdk, types::SerializerClassDict> {
         /// SDK: `source2rust::sdk_adapters::SerializerClassDict_Key`.
         #[doc(alias = "source2rust_sdk_adapters_SerializerClassDict_Key")]
-        /// C++: `SerializerClassDict_Key const char *(const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`.
+        /// C++: `::source2rust::sdk_adapters::SerializerClassDict_Key const char *(const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141965,7 +141965,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::SerializerClassDict> {
         /// SDK: `source2rust::sdk_adapters::SerializerClassDict_Next`.
         #[doc(alias = "source2rust_sdk_adapters_SerializerClassDict_Next")]
-        /// C++: `SerializerClassDict_Next decltype(std::declval<const SerializerClassDict &>().First()) (const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`.
+        /// C++: `::source2rust::sdk_adapters::SerializerClassDict_Next decltype(std::declval<const SerializerClassDict &>().First()) (const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141979,7 +141979,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::ConstObject<'sdk, types::SerializerClassDict> {
         /// SDK: `source2rust::sdk_adapters::SerializerClassDict_Next`.
         #[doc(alias = "source2rust_sdk_adapters_SerializerClassDict_Next")]
-        /// C++: `SerializerClassDict_Next decltype(std::declval<const SerializerClassDict &>().First()) (const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`.
+        /// C++: `::source2rust::sdk_adapters::SerializerClassDict_Next decltype(std::declval<const SerializerClassDict &>().First()) (const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -141993,7 +141993,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::SerializerClassDict> {
         /// SDK: `source2rust::sdk_adapters::SerializerClassDict_Remove`.
         #[doc(alias = "source2rust_sdk_adapters_SerializerClassDict_Remove")]
-        /// C++: `SerializerClassDict_Remove void (SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`.
+        /// C++: `::source2rust::sdk_adapters::SerializerClassDict_Remove void (SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -142007,7 +142007,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
     impl<'sdk> crate::Object<'sdk, types::SerializerClassDict> {
         /// SDK: `source2rust::sdk_adapters::SerializerClassDict_RemoveAll`.
         #[doc(alias = "source2rust_sdk_adapters_SerializerClassDict_RemoveAll")]
-        /// C++: `SerializerClassDict_RemoveAll void (SerializerClassDict *)`.
+        /// C++: `::source2rust::sdk_adapters::SerializerClassDict_RemoveAll void (SerializerClassDict *)`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -142019,7 +142019,7 @@ Ok(crate::Subscription::new(sdk, token, cancel))
         }
     }
     impl<'sdk> crate::Object<'sdk, types::Vector4D> {
-        /// C++: `vec4_invalid`.
+        /// C++: `::vec4_invalid`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -142029,11 +142029,11 @@ Ok(crate::Subscription::new(sdk, token, cancel))
         #[inline]
         pub unsafe fn vec4_invalid_get(sdk: &'sdk crate::Sdk) -> Result<crate::ConstObject<'sdk, types::Vector4D>, crate::CallError> {
             let pointer = unsafe { sdk.raw().vec4_invalid_get()? };
-unsafe { crate::ConstObject::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "vec4_invalid" })
+unsafe { crate::ConstObject::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "::vec4_invalid" })
         }
     }
     impl<'sdk> crate::Object<'sdk, types::Vector4D> {
-        /// C++: `vec4_origin`.
+        /// C++: `::vec4_origin`.
         ///
         /// # Safety
         /// Keep the host and all native objects alive on the game thread. Follow the
@@ -142043,7 +142043,7 @@ unsafe { crate::ConstObject::from_raw(sdk, pointer) }.ok_or(crate::CallError::Nu
         #[inline]
         pub unsafe fn vec4_origin_get(sdk: &'sdk crate::Sdk) -> Result<crate::ConstObject<'sdk, types::Vector4D>, crate::CallError> {
             let pointer = unsafe { sdk.raw().vec4_origin_get()? };
-unsafe { crate::ConstObject::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "vec4_origin" })
+unsafe { crate::ConstObject::from_raw(sdk, pointer) }.ok_or(crate::CallError::NullPointer { operation: "::vec4_origin" })
         }
     }
 }
@@ -145779,152 +145779,152 @@ pub(crate) static OPERATIONS: &[(&str, usize, [u8; 32])] = &[
     ("color32_s_not_equals", 3727, [0x8e, 0xd4, 0xef, 0x58, 0x35, 0xb8, 0x2f, 0xb6, 0x8a, 0x1b, 0x15, 0x59, 0x64, 0x36, 0x87, 0x34, 0xfb, 0x03, 0x95, 0x08, 0xb4, 0x87, 0x1d, 0x06, 0xca, 0x2a, 0x8b, 0x1c, 0xa2, 0xdd, 0x19, 0xc0]),
     ("color32_s_r_get", 3728, [0xa8, 0xc0, 0x52, 0x08, 0x0c, 0x75, 0xde, 0x46, 0x82, 0x15, 0x2e, 0x15, 0x5a, 0x80, 0xc1, 0xd1, 0x6b, 0xb4, 0x38, 0x40, 0xce, 0x6d, 0x75, 0x45, 0x94, 0x26, 0xdc, 0x2d, 0x09, 0x03, 0xee, 0x7c]),
     ("color32_s_r_set", 3729, [0x12, 0x05, 0xfa, 0x8e, 0xd4, 0xcc, 0x9f, 0x2a, 0x06, 0x67, 0x78, 0x58, 0xfd, 0x68, 0x16, 0xee, 0xbf, 0x7e, 0xae, 0x2f, 0x40, 0x69, 0x9b, 0x2f, 0x02, 0xb1, 0xd7, 0x3c, 0x1f, 0xce, 0x99, 0x3f]),
-    ("g_KV3Encoding_BinaryAuto_get", 3730, [0x43, 0xdd, 0xf2, 0x6f, 0x64, 0xd6, 0xf4, 0x0f, 0x8b, 0xe0, 0x5e, 0x03, 0xcb, 0x78, 0x05, 0x9a, 0xde, 0xf6, 0x9c, 0x37, 0xd3, 0xec, 0x7c, 0x47, 0x0b, 0xb0, 0x60, 0x30, 0xf9, 0x5c, 0xbd, 0xf5]),
-    ("g_KV3Encoding_BinaryBC_get", 3731, [0xa6, 0xac, 0x5b, 0xab, 0xea, 0x33, 0xcf, 0x11, 0xea, 0x2d, 0x4f, 0x92, 0x84, 0xb6, 0xf9, 0xe6, 0xc7, 0xe5, 0xc5, 0x2f, 0x4d, 0x42, 0x18, 0xa3, 0xea, 0x54, 0x9e, 0xbe, 0x74, 0x14, 0xb1, 0x46]),
-    ("g_KV3Encoding_BinaryLZ4_get", 3732, [0xe6, 0x07, 0x64, 0x96, 0xb6, 0xdd, 0x00, 0x6e, 0x1c, 0x2b, 0x34, 0xa6, 0x6b, 0x70, 0x0c, 0x75, 0xf2, 0xc2, 0x4e, 0x0a, 0xaf, 0x83, 0x8b, 0xf5, 0xeb, 0x99, 0x8c, 0xdd, 0xdf, 0xc5, 0xa9, 0x91]),
-    ("g_KV3Encoding_BinaryZSTD_get", 3733, [0x4b, 0xe5, 0xf6, 0x2f, 0x8d, 0x7f, 0x0e, 0xb7, 0x3d, 0xa3, 0xf5, 0xc4, 0x1c, 0x2d, 0x20, 0xef, 0xc7, 0xd5, 0x55, 0x82, 0x95, 0x38, 0x95, 0x4d, 0xd1, 0x77, 0xd3, 0x8d, 0xfc, 0xeb, 0x05, 0x71]),
-    ("g_KV3Encoding_Binary_get", 3734, [0x0f, 0x14, 0xea, 0x03, 0x13, 0xc6, 0xb0, 0x65, 0xe8, 0x5c, 0x2f, 0xf7, 0xec, 0x8b, 0x02, 0x38, 0x23, 0x97, 0x35, 0xe1, 0xae, 0xb1, 0x51, 0xf8, 0x3e, 0xa5, 0x67, 0x8e, 0x67, 0x7b, 0x1b, 0xf5]),
-    ("g_KV3Encoding_Text_get", 3735, [0xa6, 0x68, 0x4a, 0x57, 0xce, 0xfc, 0x0d, 0x42, 0x26, 0x01, 0xe4, 0xb0, 0xe5, 0x4b, 0x52, 0x14, 0x66, 0x92, 0xfc, 0xe0, 0x5e, 0x32, 0x1c, 0x62, 0xf6, 0x4c, 0x19, 0x12, 0xe8, 0x0c, 0xb8, 0xfd]),
-    ("g_KV3Format_Generic_get", 3736, [0xe4, 0x1d, 0x82, 0x10, 0x58, 0xef, 0xb7, 0x8a, 0x54, 0x75, 0x3c, 0xf8, 0x37, 0x92, 0x02, 0x19, 0xbc, 0x43, 0x07, 0x4f, 0x72, 0x4b, 0xfb, 0xe3, 0x9b, 0x2d, 0xb0, 0xc2, 0x2d, 0xff, 0x83, 0xf0]),
-    ("g_pCVar_get", 3737, [0x9b, 0xc8, 0x90, 0x0b, 0x21, 0xc3, 0x0d, 0x0e, 0x0c, 0x5f, 0x22, 0xda, 0xd3, 0x91, 0xad, 0x82, 0x46, 0x74, 0x0c, 0x44, 0xac, 0x0c, 0x5c, 0x73, 0xd3, 0x2b, 0x0a, 0xa0, 0x61, 0x8b, 0x32, 0x47]),
-    ("g_pCVar_set", 3738, [0xd3, 0xb4, 0x86, 0xdf, 0x2c, 0x1a, 0x5f, 0xad, 0x25, 0x01, 0x5e, 0x60, 0x7a, 0x69, 0x0b, 0xa3, 0xa5, 0xff, 0xbf, 0x41, 0x4c, 0xb4, 0x48, 0x98, 0x62, 0x4d, 0x76, 0x4e, 0xee, 0xd0, 0x68, 0x53]),
-    ("g_pEngineServer_get", 3739, [0x31, 0x62, 0xca, 0x11, 0x77, 0x52, 0xf6, 0xb6, 0x6c, 0x1c, 0x95, 0xa9, 0x38, 0x43, 0x1a, 0x67, 0xa0, 0xac, 0xeb, 0x3e, 0x9f, 0x79, 0xdb, 0x2e, 0x46, 0xf0, 0xf1, 0xe5, 0xaa, 0x29, 0xe9, 0x56]),
-    ("g_pEngineServer_set", 3740, [0x95, 0x57, 0x1f, 0x36, 0xcd, 0x14, 0xb1, 0xbb, 0x8c, 0x88, 0xe2, 0xda, 0xad, 0x2a, 0x84, 0x07, 0xa1, 0x91, 0xd7, 0xb6, 0x93, 0xed, 0xd8, 0x2c, 0x57, 0x5a, 0x38, 0xf0, 0xf7, 0x1e, 0xbb, 0x93]),
-    ("g_pFullFileSystem_get", 3741, [0xef, 0xb9, 0x75, 0x49, 0xa5, 0x91, 0x66, 0x41, 0x22, 0xdf, 0xdc, 0x53, 0x8a, 0xde, 0x95, 0x82, 0x52, 0x58, 0x25, 0xf3, 0x40, 0x1c, 0xd9, 0x87, 0xa6, 0xa6, 0x43, 0xc0, 0xac, 0x7b, 0x16, 0xe0]),
-    ("g_pFullFileSystem_set", 3742, [0xf1, 0x2e, 0xc7, 0xe2, 0x4a, 0x42, 0xe1, 0x57, 0xe4, 0x99, 0x5a, 0xdd, 0xe7, 0xe4, 0x23, 0xfa, 0xcf, 0x61, 0x68, 0x05, 0x40, 0x36, 0x89, 0xa4, 0x6a, 0xd0, 0x42, 0x2d, 0x46, 0x1c, 0xc9, 0x41]),
-    ("g_pNetworkMessages_get", 3743, [0x72, 0xed, 0x7c, 0x0e, 0xd0, 0xc1, 0x30, 0x10, 0x89, 0x51, 0xc9, 0x70, 0x40, 0x4c, 0xb7, 0x62, 0x40, 0xd7, 0x7d, 0xdb, 0xd1, 0xf9, 0x66, 0xa8, 0xc5, 0xc2, 0x58, 0x23, 0xe6, 0x18, 0x28, 0xb9]),
-    ("g_pNetworkMessages_set", 3744, [0xaa, 0x97, 0x8e, 0x48, 0x3b, 0x45, 0x8d, 0x6a, 0x2a, 0x3e, 0xc6, 0xfa, 0xbf, 0x6f, 0xa3, 0x8a, 0x39, 0xfa, 0x4e, 0x8a, 0x58, 0x37, 0x13, 0x80, 0xa0, 0x5b, 0x59, 0x36, 0x16, 0xb5, 0x09, 0x7f]),
-    ("g_pNetworkServerService_get", 3745, [0xe1, 0x97, 0xd2, 0xc2, 0xc0, 0x6c, 0x0b, 0x6e, 0xc5, 0xe3, 0x65, 0xd0, 0xee, 0xda, 0x69, 0x29, 0xec, 0xc3, 0x7f, 0x07, 0xe4, 0x6c, 0xe9, 0x0e, 0x5a, 0xb9, 0x9b, 0xee, 0xaa, 0x7d, 0xfe, 0x40]),
-    ("g_pNetworkServerService_set", 3746, [0x0d, 0x23, 0x51, 0x54, 0x23, 0xb0, 0x22, 0x97, 0x5e, 0x6b, 0xf7, 0xa8, 0xc0, 0xa4, 0xef, 0xa0, 0x61, 0xb7, 0xdb, 0xe7, 0x6d, 0x8d, 0x8e, 0xbe, 0xe6, 0xce, 0x58, 0xf8, 0xd4, 0x96, 0x6b, 0xac]),
-    ("g_pNetworkSystem_get", 3747, [0xf5, 0xdf, 0x67, 0xac, 0xc6, 0x5e, 0xe7, 0x7f, 0x9c, 0x1c, 0x56, 0xfc, 0x2c, 0x07, 0x5f, 0xb6, 0xd9, 0x5d, 0x2b, 0x91, 0x17, 0x58, 0x3b, 0x7d, 0xa4, 0xf9, 0x8c, 0x6f, 0xe1, 0xe2, 0xa7, 0x85]),
-    ("g_pNetworkSystem_set", 3748, [0x22, 0x93, 0xb3, 0x0e, 0xae, 0xb7, 0x0e, 0x1e, 0x9e, 0x67, 0xdb, 0xb5, 0x9e, 0xb1, 0xc2, 0x2c, 0x3f, 0xc5, 0x1b, 0x42, 0xb4, 0x60, 0x43, 0xfd, 0x37, 0xc1, 0x5b, 0x88, 0x97, 0x9d, 0x2f, 0xdf]),
-    ("g_pResourceSystem_get", 3749, [0x38, 0x71, 0x55, 0xbe, 0xd7, 0x92, 0x55, 0x07, 0xdd, 0xc1, 0x93, 0x1f, 0xba, 0xde, 0x2a, 0x92, 0xc9, 0xd2, 0x76, 0x22, 0xe8, 0xdc, 0xea, 0x8e, 0x37, 0xd8, 0x78, 0xae, 0xf4, 0x3e, 0xd7, 0x2a]),
-    ("g_pResourceSystem_set", 3750, [0x30, 0x41, 0x54, 0x33, 0x67, 0x55, 0xef, 0x26, 0x04, 0x7e, 0x89, 0x67, 0x9e, 0x19, 0x8e, 0x84, 0xd6, 0x67, 0xa1, 0x25, 0x78, 0x0e, 0x21, 0x51, 0x8d, 0xa3, 0xda, 0xa1, 0xa7, 0x57, 0x52, 0xf0]),
-    ("g_pSchemaSystem_get", 3751, [0x93, 0x03, 0xe9, 0x0a, 0x7a, 0x91, 0xe7, 0x8f, 0x9a, 0xa0, 0xe0, 0x88, 0x9f, 0xd5, 0x86, 0x79, 0xf1, 0xa3, 0xa7, 0x89, 0xfd, 0xd6, 0x06, 0xa8, 0x95, 0x3f, 0xf4, 0xf0, 0x46, 0x3d, 0x60, 0x93]),
-    ("g_pSchemaSystem_set", 3752, [0xd2, 0xdf, 0x49, 0x7d, 0x8e, 0xb9, 0xb1, 0x75, 0x13, 0x78, 0x2f, 0x04, 0x68, 0x4d, 0xcb, 0x7a, 0xba, 0x3b, 0x6d, 0x48, 0xa0, 0x77, 0x42, 0x79, 0x4d, 0x66, 0x10, 0xea, 0x30, 0x9b, 0xec, 0x1b]),
-    ("source2rust_sdk_adapters_CBufferString_Create", 3753, [0xe6, 0xef, 0x21, 0xee, 0x7d, 0xac, 0xf1, 0xc9, 0x6f, 0x58, 0x6f, 0x9f, 0x6d, 0x51, 0xc6, 0xb6, 0xaa, 0xe8, 0xb9, 0xbe, 0x46, 0xb0, 0x75, 0x6e, 0xe6, 0x26, 0xe9, 0x6c, 0x53, 0x53, 0xbf, 0x5a]),
-    ("source2rust_sdk_adapters_CBufferString_Destroy", 3754, [0xb8, 0xd0, 0x1b, 0xc2, 0x31, 0x74, 0xf9, 0x0b, 0x3b, 0x98, 0x4e, 0xf0, 0xbf, 0xaf, 0x3b, 0xff, 0x57, 0xfb, 0x29, 0x72, 0xe7, 0x4d, 0xb0, 0x5b, 0x0c, 0x1c, 0xc6, 0x10, 0xc6, 0x39, 0xbd, 0x85]),
-    ("source2rust_sdk_adapters_CBufferString_Text", 3755, [0x3a, 0x2a, 0x04, 0x1a, 0x76, 0x90, 0xa5, 0x18, 0x9f, 0x66, 0xf6, 0x91, 0xde, 0xb3, 0x55, 0xf2, 0xf2, 0x4a, 0x17, 0xc0, 0x03, 0xdb, 0x42, 0x04, 0x19, 0xde, 0x54, 0x63, 0x68, 0x58, 0x4d, 0x6f]),
-    ("source2rust_sdk_adapters_CEntitySystem_GetGlobal", 3756, [0xff, 0x28, 0xf5, 0x61, 0x8f, 0x56, 0x1e, 0xbb, 0xd4, 0x0d, 0x09, 0x90, 0x3c, 0xd9, 0x1a, 0x81, 0x89, 0x29, 0x06, 0xe4, 0x86, 0xed, 0x95, 0xa4, 0x6e, 0x14, 0xa0, 0x0a, 0x49, 0xc8, 0xb3, 0x31]),
-    ("source2rust_sdk_adapters_CKV3MemberName_FromText", 3757, [0xff, 0xc9, 0xc0, 0xf1, 0x08, 0x03, 0xcb, 0x95, 0xd0, 0xf3, 0xaf, 0x59, 0x7b, 0x63, 0xba, 0xba, 0xeb, 0x96, 0x3e, 0x3d, 0x82, 0xc9, 0xf4, 0x6a, 0x18, 0x3e, 0x0e, 0x8c, 0x73, 0x37, 0xd6, 0x28]),
-    ("source2rust_sdk_adapters_CSchemaType_IsA_Atomic", 3758, [0x1f, 0x06, 0xc4, 0x24, 0x35, 0xb3, 0x37, 0x82, 0x9b, 0x86, 0x86, 0xc0, 0x3c, 0x95, 0xd1, 0x75, 0x19, 0xf5, 0xbf, 0xb1, 0x44, 0xee, 0xfb, 0x56, 0x13, 0xe7, 0xf1, 0x9d, 0xa6, 0x86, 0x6b, 0x1b]),
-    ("source2rust_sdk_adapters_CSchemaType_IsA_Atomic_CollectionOfT", 3759, [0x67, 0x6c, 0xe4, 0x06, 0x45, 0x70, 0x06, 0x92, 0xef, 0xb4, 0x8e, 0xdb, 0xaa, 0x13, 0x04, 0x56, 0x36, 0x77, 0x37, 0x21, 0x4e, 0xf4, 0x0a, 0x45, 0x2d, 0xc6, 0x9d, 0xbd, 0x4f, 0xce, 0x11, 0x6b]),
-    ("source2rust_sdk_adapters_CSchemaType_IsA_Atomic_I", 3760, [0xa3, 0xb7, 0x67, 0x1a, 0x06, 0xbf, 0x81, 0xd2, 0x2d, 0xbe, 0x1b, 0x2c, 0xb7, 0xca, 0xbc, 0xba, 0xfc, 0x39, 0xf0, 0x72, 0x96, 0xc2, 0xea, 0x34, 0x49, 0x9f, 0xcf, 0x95, 0x10, 0x38, 0xbb, 0x7f]),
-    ("source2rust_sdk_adapters_CSchemaType_IsA_Atomic_T", 3761, [0x6c, 0x66, 0x7a, 0x53, 0x87, 0x41, 0xc5, 0x3b, 0x0b, 0xc2, 0x53, 0xe2, 0x69, 0x90, 0x4f, 0x15, 0xc6, 0xa2, 0xd5, 0x1f, 0x13, 0xd7, 0xfb, 0x49, 0x98, 0xfb, 0x3e, 0x5b, 0xc9, 0x1c, 0xff, 0xc5]),
-    ("source2rust_sdk_adapters_CSchemaType_IsA_Atomic_TT", 3762, [0x31, 0x22, 0x89, 0xf7, 0xf0, 0x4b, 0xb0, 0xfc, 0x57, 0x7b, 0xf8, 0x87, 0xc5, 0x4d, 0x29, 0x99, 0xb6, 0x22, 0x6f, 0x07, 0x14, 0xdd, 0x8b, 0xdb, 0xed, 0xe4, 0x3e, 0xf4, 0x30, 0xe0, 0x82, 0x1c]),
-    ("source2rust_sdk_adapters_CSchemaType_IsA_Bitfield", 3763, [0xbb, 0xc0, 0x2e, 0x60, 0x1b, 0x88, 0xf7, 0xd6, 0x96, 0xe6, 0x28, 0xdb, 0x13, 0x98, 0x24, 0x0a, 0x4f, 0x03, 0xe9, 0x63, 0x59, 0x4b, 0xc8, 0xab, 0x61, 0x9e, 0xf0, 0xd1, 0xb5, 0x68, 0x60, 0x23]),
-    ("source2rust_sdk_adapters_CSchemaType_IsA_Builtin", 3764, [0x8f, 0x19, 0xd6, 0x6f, 0xf7, 0x91, 0xdd, 0xd7, 0x8b, 0x5c, 0xa3, 0x2e, 0x02, 0x16, 0x58, 0xaf, 0xad, 0xd7, 0xae, 0xb8, 0x22, 0xf4, 0xf8, 0xd1, 0xf0, 0x89, 0x1e, 0x78, 0xe2, 0x91, 0x3a, 0x95]),
-    ("source2rust_sdk_adapters_CSchemaType_IsA_DeclaredClass", 3765, [0x6d, 0x69, 0xb0, 0x9c, 0x33, 0xfc, 0x26, 0x7b, 0x53, 0xbc, 0xe2, 0xb5, 0x00, 0xb5, 0x52, 0x47, 0xc2, 0x12, 0xbd, 0x49, 0x8b, 0x99, 0x4d, 0xb2, 0xb6, 0xef, 0xff, 0xab, 0x3e, 0x79, 0x4a, 0xe4]),
-    ("source2rust_sdk_adapters_CSchemaType_IsA_DeclaredEnum", 3766, [0x97, 0x54, 0xc4, 0xa7, 0x7d, 0xd8, 0x5e, 0x65, 0xf5, 0xcb, 0x66, 0x88, 0x57, 0x40, 0x31, 0x4b, 0xca, 0x82, 0xb6, 0x57, 0x2d, 0x13, 0x8b, 0x3a, 0x6b, 0x2c, 0x38, 0xe0, 0xc8, 0xbf, 0x46, 0xbe]),
-    ("source2rust_sdk_adapters_CSchemaType_IsA_FixedArray", 3767, [0xcb, 0x49, 0x7f, 0x11, 0xd3, 0xdf, 0x44, 0x50, 0x71, 0xf2, 0x59, 0xd5, 0xef, 0x89, 0x44, 0xf8, 0xad, 0xcb, 0xbc, 0xd0, 0x7a, 0x62, 0x60, 0x51, 0x15, 0x14, 0x5b, 0xeb, 0xc4, 0xef, 0x92, 0xaf]),
-    ("source2rust_sdk_adapters_CSchemaType_IsA_Ptr", 3768, [0x29, 0x0b, 0x7d, 0x69, 0x61, 0xbc, 0x2b, 0x69, 0x1f, 0x16, 0x12, 0xb6, 0x84, 0x40, 0x55, 0xd8, 0xe5, 0x94, 0x95, 0xf6, 0xec, 0x10, 0xff, 0xb0, 0x36, 0x78, 0xf1, 0x49, 0x84, 0x66, 0xad, 0x14]),
-    ("source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic", 3769, [0x81, 0x07, 0xc5, 0x82, 0xc4, 0x03, 0x9f, 0xff, 0xec, 0x05, 0x45, 0x79, 0xfc, 0x36, 0x9e, 0x23, 0xc7, 0xa9, 0x82, 0x0c, 0x31, 0x52, 0x52, 0x03, 0x39, 0x05, 0x86, 0x01, 0xca, 0x34, 0xad, 0x5d]),
-    ("source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_CollectionOfT", 3770, [0x0e, 0x7d, 0x11, 0xb0, 0xf5, 0xd8, 0x40, 0xeb, 0x32, 0x68, 0xa7, 0xba, 0x57, 0xcf, 0xb6, 0xe5, 0xb6, 0xa4, 0x28, 0x50, 0xc9, 0x9a, 0x4b, 0x93, 0x30, 0x17, 0x17, 0x7f, 0x38, 0x1f, 0x76, 0x91]),
-    ("source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_I", 3771, [0xa6, 0xa1, 0x1c, 0x5a, 0x62, 0xce, 0x25, 0x9c, 0x3b, 0x1e, 0xea, 0x19, 0x68, 0x70, 0x0a, 0x9a, 0xc8, 0x29, 0xc0, 0x7e, 0x17, 0x6f, 0x10, 0xac, 0x43, 0xb7, 0x59, 0xff, 0x48, 0xaf, 0x6b, 0xc8]),
-    ("source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_T", 3772, [0x35, 0x9d, 0xe5, 0x21, 0x11, 0x6e, 0x2e, 0x95, 0x3a, 0x7f, 0x0d, 0x0d, 0x11, 0x3c, 0x30, 0xf3, 0x0f, 0x46, 0x9e, 0x26, 0x76, 0xa6, 0xd2, 0x59, 0x5a, 0xbc, 0x37, 0xa6, 0x78, 0x86, 0x62, 0x16]),
-    ("source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_TT", 3773, [0xed, 0x83, 0x40, 0xfc, 0xc4, 0x0d, 0x81, 0x35, 0x06, 0x86, 0xa8, 0x03, 0x96, 0xad, 0x00, 0xd5, 0xe2, 0xac, 0x9f, 0x2d, 0x7e, 0x61, 0x9e, 0xd4, 0x9a, 0x5e, 0x20, 0xe8, 0x1e, 0x9a, 0x54, 0xb2]),
-    ("source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Bitfield", 3774, [0x93, 0x69, 0x18, 0x17, 0x0a, 0x56, 0xee, 0x2c, 0xe7, 0xe9, 0xeb, 0x6b, 0xf7, 0x09, 0x0d, 0xe4, 0x8c, 0x35, 0xb0, 0x7a, 0x01, 0x3d, 0x6d, 0xf4, 0x4d, 0x12, 0xbf, 0x5d, 0xba, 0x89, 0xd7, 0x33]),
-    ("source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Builtin", 3775, [0x45, 0x9e, 0x0d, 0x72, 0x0d, 0xfe, 0x64, 0x66, 0x18, 0xa3, 0xc7, 0xe1, 0x7e, 0x30, 0x68, 0x9b, 0x39, 0x43, 0x93, 0x44, 0xf2, 0x5a, 0x6f, 0x6c, 0x0e, 0x28, 0x67, 0x6f, 0xc5, 0x8f, 0x1a, 0xf5]),
-    ("source2rust_sdk_adapters_CSchemaType_ReinterpretAs_DeclaredClass", 3776, [0xf3, 0xa6, 0x3b, 0x63, 0x6b, 0x7e, 0x44, 0x62, 0x7e, 0x7a, 0x43, 0xd6, 0x02, 0xb9, 0xa3, 0x52, 0x41, 0xca, 0x83, 0xea, 0xa9, 0x46, 0xa2, 0xa9, 0xaf, 0xee, 0x0b, 0x5c, 0xa0, 0xee, 0x88, 0x00]),
-    ("source2rust_sdk_adapters_CSchemaType_ReinterpretAs_DeclaredEnum", 3777, [0xb1, 0x73, 0x82, 0xc6, 0xff, 0x12, 0xc0, 0x41, 0xe1, 0x0d, 0xa1, 0xb7, 0x0d, 0xe4, 0xd7, 0x66, 0x35, 0x76, 0x5c, 0xd2, 0x8c, 0x53, 0xb6, 0x1f, 0x0d, 0xa7, 0x2d, 0x3a, 0xc3, 0x07, 0xa0, 0x5b]),
-    ("source2rust_sdk_adapters_CSchemaType_ReinterpretAs_FixedArray", 3778, [0x77, 0xec, 0x37, 0xe4, 0x58, 0xfe, 0x1b, 0x23, 0x5b, 0x1d, 0xf6, 0xf5, 0xf6, 0xd3, 0x90, 0xc4, 0xc7, 0x0c, 0x03, 0x0b, 0xdd, 0x59, 0x17, 0x0e, 0x4d, 0xf4, 0xe8, 0xda, 0x32, 0xd9, 0x37, 0xa3]),
-    ("source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Ptr", 3779, [0x88, 0x19, 0x7d, 0x69, 0x9b, 0x16, 0xdf, 0x52, 0x08, 0x9f, 0x24, 0x11, 0x96, 0x2d, 0x8b, 0xaa, 0x81, 0xc5, 0x3f, 0x1b, 0x80, 0x2f, 0xa2, 0x47, 0x4d, 0xfe, 0x23, 0x96, 0xbc, 0x24, 0x6a, 0x7d]),
-    ("source2rust_sdk_adapters_CServerSideClientBase_ClientPrintfText", 3780, [0x28, 0xd4, 0xcb, 0xac, 0x86, 0x6b, 0x09, 0xe4, 0xfc, 0x92, 0x62, 0x62, 0x07, 0x27, 0xd3, 0xae, 0xfe, 0x7c, 0xd1, 0x4f, 0x77, 0x0e, 0xa0, 0x45, 0x0b, 0x04, 0x53, 0x2d, 0xd2, 0x3c, 0xb1, 0x7c]),
-    ("source2rust_sdk_adapters_CUtlBuffer_Create", 3781, [0x0f, 0xd7, 0xb9, 0xb0, 0x48, 0x56, 0x7a, 0xb9, 0xc1, 0x8b, 0xad, 0x6d, 0x2d, 0xb3, 0x50, 0x68, 0x22, 0xf5, 0x65, 0x8e, 0x18, 0x98, 0x25, 0xe5, 0xe3, 0xac, 0x5a, 0x7e, 0xaf, 0x49, 0x7c, 0x8b]),
-    ("source2rust_sdk_adapters_CUtlBuffer_Data", 3782, [0xe4, 0x43, 0x34, 0xf4, 0x16, 0x2b, 0x35, 0x24, 0x73, 0xab, 0xcd, 0x32, 0x7b, 0xe3, 0x63, 0x8f, 0xd9, 0x4f, 0x70, 0x5f, 0x48, 0xed, 0x2f, 0xae, 0x28, 0xa5, 0xc6, 0x0c, 0x2d, 0x7b, 0xf5, 0xc2]),
-    ("source2rust_sdk_adapters_CUtlBuffer_Destroy", 3783, [0xfb, 0xf2, 0xbf, 0x20, 0xbd, 0x38, 0x23, 0x09, 0x0c, 0x05, 0xac, 0xbd, 0x4a, 0x2a, 0x67, 0x58, 0xb9, 0x5e, 0x4b, 0x6e, 0xf2, 0xbe, 0x84, 0xa7, 0x37, 0x53, 0x1c, 0x3e, 0x44, 0xd2, 0xf6, 0x75]),
-    ("source2rust_sdk_adapters_CUtlBuffer_Size", 3784, [0x5d, 0x50, 0x2c, 0xd6, 0xa8, 0x1f, 0x7a, 0x8b, 0xde, 0xfa, 0xec, 0x7c, 0xcb, 0xc6, 0x08, 0x75, 0x69, 0x88, 0x55, 0xcd, 0x06, 0x1c, 0xc2, 0x3f, 0x30, 0xbd, 0xd9, 0x7c, 0xb1, 0xe6, 0xa4, 0x09]),
-    ("source2rust_sdk_adapters_CUtlString_Destroy", 3785, [0x92, 0xee, 0xb6, 0x29, 0xb8, 0x42, 0xb1, 0xf6, 0x4c, 0xff, 0x83, 0x58, 0x11, 0x44, 0xef, 0xa2, 0x79, 0xb8, 0x79, 0xd8, 0x11, 0x6b, 0xa0, 0x47, 0xc8, 0xf3, 0xa1, 0x2c, 0x6e, 0x38, 0x39, 0xdf]),
-    ("source2rust_sdk_adapters_CUtlString_FromText", 3786, [0x80, 0xa8, 0x87, 0xc1, 0x45, 0xb8, 0xb1, 0x91, 0x0d, 0xc9, 0xf9, 0x42, 0x04, 0xea, 0x78, 0x16, 0xb9, 0x0d, 0xb9, 0xcc, 0xcd, 0x00, 0x59, 0x40, 0x32, 0x5f, 0xe4, 0x5f, 0xd5, 0x57, 0x0d, 0x17]),
-    ("source2rust_sdk_adapters_CUtlString_Text", 3787, [0x8e, 0x1f, 0x04, 0x0d, 0x0f, 0x4e, 0x88, 0x48, 0x67, 0x58, 0x5e, 0x5c, 0xc5, 0x69, 0x17, 0x9a, 0xb1, 0xe8, 0x0e, 0xd9, 0x91, 0x36, 0x7f, 0x5b, 0x31, 0xda, 0x22, 0xc0, 0xfd, 0xfb, 0x60, 0x80]),
-    ("source2rust_sdk_adapters_ClientVectorBase_FindMatchWith", 3788, [0x8d, 0x42, 0x61, 0x92, 0x60, 0x4d, 0x69, 0xbd, 0x74, 0x0a, 0x85, 0xfd, 0x3a, 0x8e, 0xae, 0x8b, 0x7c, 0x9e, 0x5e, 0x2b, 0x93, 0xf4, 0x1a, 0xd5, 0x11, 0x82, 0x9a, 0x00, 0x0f, 0x8e, 0xa2, 0x8a]),
-    ("source2rust_sdk_adapters_ClientVectorBase_SortPredicateWith", 3789, [0xb5, 0xe0, 0xc6, 0x3c, 0x5d, 0x2c, 0x12, 0x71, 0xfc, 0xd9, 0xdc, 0x03, 0x22, 0x56, 0x49, 0x27, 0x60, 0xc3, 0x5c, 0xa8, 0x77, 0x45, 0xf2, 0xfa, 0xce, 0xf9, 0x22, 0x34, 0x1e, 0x89, 0x66, 0xdb]),
-    ("source2rust_sdk_adapters_ClientVectorBase_SortWith", 3790, [0x85, 0x25, 0xb1, 0x27, 0xfa, 0x84, 0xdb, 0xae, 0x71, 0x13, 0x16, 0x22, 0x09, 0xb6, 0x62, 0x60, 0x65, 0xb7, 0x2e, 0x2e, 0x26, 0x2a, 0x43, 0xfd, 0x1d, 0x48, 0x1d, 0xf7, 0x33, 0x5e, 0x64, 0xb2]),
-    ("source2rust_sdk_adapters_ClientVectorBase_SortedFindLessOrEqualRangeWith", 3791, [0x45, 0xee, 0x11, 0x8b, 0x5f, 0x1d, 0x82, 0xa9, 0x55, 0x89, 0x8a, 0x5b, 0xb8, 0x0f, 0xc2, 0x99, 0x8e, 0x5e, 0x9d, 0x0b, 0xfd, 0x95, 0x7d, 0x8a, 0x5e, 0x5a, 0x33, 0xe0, 0xef, 0x0d, 0x27, 0x69]),
-    ("source2rust_sdk_adapters_ClientVectorBase_SortedFindLessOrEqualWith", 3792, [0xd3, 0x96, 0x25, 0x8c, 0xc2, 0x5f, 0xae, 0x59, 0xba, 0x2b, 0xeb, 0xf0, 0xc0, 0x71, 0x86, 0x3d, 0xd7, 0x0d, 0x30, 0x4f, 0x07, 0xd2, 0x44, 0xa4, 0xda, 0xb5, 0x56, 0x80, 0x54, 0x6b, 0xef, 0x48]),
-    ("source2rust_sdk_adapters_ClientVectorBase_SortedFindWith", 3793, [0x4c, 0xab, 0xa0, 0xf6, 0xe6, 0xe3, 0x5f, 0xdb, 0x22, 0x8f, 0x85, 0xd4, 0xff, 0xdd, 0xbb, 0xd1, 0x74, 0xd8, 0xb6, 0x82, 0xb4, 0x66, 0xcb, 0x58, 0x04, 0x4b, 0xdb, 0x38, 0xfd, 0x56, 0xfa, 0xac]),
-    ("source2rust_sdk_adapters_ClientVectorBase_SortedInsertWith", 3794, [0x12, 0x45, 0x40, 0x1c, 0xfb, 0x7b, 0x27, 0x44, 0x1f, 0xd5, 0x6d, 0x77, 0x97, 0xe2, 0x62, 0x2f, 0x5e, 0xdd, 0xad, 0xe2, 0x59, 0xb9, 0xe5, 0x8e, 0x1d, 0x96, 0x65, 0x91, 0xf0, 0xc5, 0xd4, 0x06]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Bool", 3795, [0x75, 0x2e, 0xe3, 0x44, 0x67, 0x64, 0xbd, 0xd8, 0x0b, 0x75, 0x17, 0xc4, 0x0f, 0x4b, 0xfb, 0x65, 0xb8, 0x2a, 0x51, 0x9c, 0xea, 0x27, 0xaf, 0x33, 0x3e, 0x0a, 0xe9, 0xc2, 0xee, 0xf1, 0x01, 0x80]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Color", 3796, [0x5b, 0x2c, 0x4f, 0xef, 0x50, 0xff, 0x06, 0x74, 0x92, 0xd5, 0xf7, 0x93, 0xa1, 0x61, 0x93, 0xf9, 0x7a, 0x91, 0xba, 0x5e, 0xc1, 0xb3, 0x71, 0x61, 0xec, 0xae, 0xb0, 0x85, 0xa2, 0xbb, 0x63, 0xcc]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Float32", 3797, [0xe8, 0xb3, 0x18, 0x54, 0xbc, 0x99, 0x86, 0xdc, 0x59, 0x8d, 0x9b, 0x07, 0x66, 0xef, 0x34, 0x1c, 0x4f, 0xf8, 0x57, 0xcf, 0x49, 0x80, 0x49, 0x22, 0x87, 0x51, 0x11, 0x47, 0xe7, 0x03, 0xf2, 0x4d]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Float64", 3798, [0xe9, 0xa9, 0x1d, 0x99, 0x10, 0xe2, 0xa3, 0xd0, 0xca, 0xd8, 0x9e, 0xdb, 0x51, 0x5c, 0xb9, 0x37, 0x41, 0xee, 0x9d, 0x35, 0xb9, 0xc9, 0xa2, 0x2b, 0x39, 0x03, 0x1a, 0xf7, 0x83, 0xb1, 0x7b, 0x4a]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int16", 3799, [0x31, 0x92, 0xd7, 0x1e, 0x0a, 0x44, 0xfe, 0x9e, 0x77, 0xd9, 0x56, 0xc3, 0x55, 0x36, 0xb3, 0x05, 0x4d, 0x0d, 0x8a, 0x3f, 0xca, 0x1c, 0x6d, 0xfa, 0xfb, 0xbd, 0xc7, 0x23, 0x66, 0x5e, 0xfa, 0x50]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int32", 3800, [0xa9, 0x6b, 0xe8, 0x50, 0x38, 0xec, 0xdc, 0xfe, 0x1a, 0xb4, 0xdf, 0x27, 0x01, 0xde, 0x60, 0xe4, 0x4b, 0x32, 0xf6, 0xd0, 0x11, 0x59, 0xfd, 0xdf, 0xd9, 0xb8, 0x3e, 0x1d, 0x16, 0xbf, 0x00, 0x82]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int64", 3801, [0xac, 0x0f, 0xfc, 0xc4, 0x32, 0x26, 0x5b, 0x18, 0x0b, 0x52, 0x92, 0xec, 0x21, 0xc7, 0xc8, 0xf5, 0x3b, 0x76, 0x6a, 0x9e, 0xc0, 0x01, 0xae, 0x0c, 0xc8, 0xf5, 0x34, 0xa7, 0x8c, 0x97, 0x87, 0x3c]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_QAngle", 3802, [0x9b, 0xf3, 0x69, 0x87, 0xde, 0xb2, 0x4d, 0xc8, 0xf3, 0x9b, 0xb5, 0x8c, 0xf6, 0x17, 0x01, 0x33, 0x10, 0xe5, 0x09, 0x5e, 0x7c, 0x6b, 0x57, 0xc9, 0x81, 0x94, 0x12, 0xee, 0x0e, 0x84, 0x67, 0x07]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_String", 3803, [0x6d, 0xd1, 0x8d, 0xcb, 0x2f, 0x11, 0xc4, 0x74, 0x00, 0x9e, 0x56, 0xeb, 0x02, 0x39, 0xc8, 0xde, 0x6c, 0x5d, 0x54, 0xcd, 0x5e, 0xd5, 0xe4, 0xde, 0xb1, 0x39, 0xe7, 0xdb, 0x8f, 0x7d, 0x9b, 0xf5]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt16", 3804, [0x8a, 0x31, 0xe4, 0xc5, 0x77, 0x75, 0x89, 0xeb, 0xd4, 0x8f, 0xf3, 0x0f, 0xab, 0x16, 0x35, 0x5c, 0x83, 0x67, 0xd3, 0x06, 0x5f, 0xe2, 0x2d, 0xfb, 0xcc, 0x9c, 0x62, 0xd3, 0xf3, 0x32, 0xa3, 0x9c]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt32", 3805, [0x1e, 0xb0, 0x20, 0xaa, 0x49, 0x9f, 0xa1, 0xae, 0x5b, 0x36, 0x95, 0xc1, 0x95, 0x61, 0x71, 0xcf, 0xb2, 0x73, 0x0b, 0x85, 0x0a, 0x3a, 0x6c, 0x3b, 0xa9, 0x0d, 0xfa, 0x84, 0x08, 0x9a, 0x96, 0x82]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt64", 3806, [0x23, 0xc1, 0x83, 0x84, 0x58, 0x30, 0x49, 0x24, 0x96, 0x91, 0x45, 0x75, 0x9a, 0x9d, 0x72, 0x9b, 0x61, 0x58, 0x9e, 0x13, 0x94, 0xeb, 0x17, 0x57, 0xe8, 0x2b, 0x35, 0xc9, 0xf7, 0xd4, 0x70, 0xd5]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector2", 3807, [0xce, 0xd4, 0xe1, 0x99, 0xcb, 0x5c, 0x0f, 0xe9, 0x19, 0x9d, 0xe4, 0xab, 0x2a, 0x5e, 0x9e, 0xf3, 0xa8, 0xb1, 0x6c, 0xbd, 0xa5, 0x36, 0x24, 0xfa, 0x65, 0x10, 0x30, 0x11, 0x0d, 0xcf, 0xae, 0x71]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector3", 3808, [0xef, 0x2c, 0xc6, 0xb8, 0x1e, 0x7d, 0x41, 0x66, 0xd3, 0x46, 0xd0, 0x87, 0xb0, 0x8f, 0x75, 0xfe, 0x58, 0xea, 0x70, 0xd9, 0x47, 0xc5, 0xce, 0xcc, 0xfd, 0x6c, 0x49, 0x00, 0xb2, 0x5c, 0x3d, 0x99]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector4", 3809, [0x69, 0xc2, 0xf8, 0x92, 0xaa, 0xd3, 0x80, 0x89, 0x5f, 0x7b, 0x9f, 0x43, 0xae, 0x07, 0x53, 0x60, 0x20, 0xaa, 0x03, 0x58, 0x77, 0x72, 0xb1, 0x53, 0xe9, 0xc8, 0x7f, 0x45, 0xa5, 0xaf, 0x73, 0xf5]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_VectorWS", 3810, [0x2d, 0x99, 0x08, 0xc3, 0xae, 0xff, 0x64, 0x88, 0xda, 0xe8, 0x7a, 0x2a, 0xf1, 0x36, 0x2f, 0x41, 0xa0, 0x4e, 0x53, 0x93, 0xfc, 0x6b, 0xf1, 0x1c, 0xf7, 0x2b, 0x35, 0xb2, 0xd9, 0xc1, 0x09, 0xe4]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Bool", 3811, [0x36, 0xac, 0xc2, 0xd0, 0x7a, 0x6d, 0xc5, 0x1e, 0x15, 0xd6, 0x92, 0x0d, 0xfd, 0x55, 0xc4, 0x98, 0x02, 0x3c, 0xd8, 0xc2, 0x97, 0xe4, 0x11, 0x43, 0x49, 0x54, 0x3d, 0x85, 0x8b, 0xe9, 0xfd, 0xd0]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Color", 3812, [0xee, 0xfc, 0xac, 0x37, 0x95, 0x6e, 0xc9, 0xa9, 0x1a, 0x4a, 0xa1, 0xf0, 0x17, 0x5c, 0x6c, 0x80, 0x6a, 0x33, 0xa1, 0xa5, 0x88, 0x89, 0x16, 0x70, 0x31, 0xd9, 0xcd, 0x77, 0x57, 0x09, 0x93, 0x70]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Float32", 3813, [0x34, 0x80, 0xff, 0x05, 0x24, 0xd0, 0x76, 0xf6, 0x63, 0x33, 0xcf, 0x64, 0xca, 0xa2, 0x6e, 0xfb, 0x51, 0x6f, 0xf9, 0x85, 0x30, 0x46, 0x09, 0x51, 0x88, 0x46, 0x08, 0xca, 0xeb, 0x2a, 0xae, 0x20]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Float64", 3814, [0x3c, 0xc0, 0xba, 0xa4, 0x26, 0x94, 0x74, 0xe2, 0xb2, 0x17, 0x22, 0x33, 0x8a, 0x60, 0xc3, 0xa1, 0xb6, 0x2c, 0x8b, 0x4f, 0xd0, 0xf3, 0xe8, 0x30, 0x52, 0x33, 0x22, 0xab, 0xe3, 0x9d, 0xc4, 0x5e]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Int16", 3815, [0x25, 0x98, 0xd4, 0x16, 0xb7, 0x7d, 0xaf, 0x2b, 0xe4, 0x55, 0x14, 0x87, 0x5a, 0xbf, 0x95, 0x0d, 0xde, 0x67, 0xcc, 0x94, 0xbc, 0xa1, 0x12, 0x90, 0x1a, 0x62, 0xd4, 0xe1, 0x09, 0x4d, 0x3c, 0x1d]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Int32", 3816, [0x40, 0x8b, 0xdc, 0xea, 0x02, 0x49, 0xd1, 0x4a, 0x03, 0x50, 0x73, 0x4b, 0x16, 0x54, 0x9e, 0x24, 0x83, 0x32, 0xa5, 0xc4, 0x56, 0x6b, 0x03, 0x68, 0xeb, 0xf9, 0x92, 0xff, 0xb0, 0xd8, 0x25, 0x55]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Int64", 3817, [0xab, 0x33, 0x9e, 0x90, 0xac, 0x49, 0x1c, 0xc4, 0x55, 0xeb, 0xaf, 0x1e, 0x74, 0xfc, 0x20, 0xd3, 0x4a, 0x43, 0x57, 0x0a, 0xb7, 0x16, 0xba, 0x42, 0x64, 0x0b, 0x05, 0xa3, 0x95, 0xf9, 0xb9, 0xeb]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_QAngle", 3818, [0xfe, 0xd5, 0x4c, 0x56, 0x42, 0x16, 0x4c, 0xc8, 0x75, 0xfc, 0xc7, 0x1f, 0x1b, 0x75, 0xac, 0x6d, 0x4d, 0x45, 0x00, 0xfa, 0xa5, 0xee, 0x9c, 0x8a, 0x49, 0xfb, 0xb5, 0x36, 0xb9, 0xd5, 0x93, 0x8f]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_String", 3819, [0xff, 0x67, 0xd3, 0x6b, 0x02, 0x5d, 0xa3, 0x3c, 0x31, 0x96, 0x5f, 0xac, 0xd4, 0xe0, 0x26, 0x2e, 0x96, 0x8a, 0x6e, 0x56, 0x08, 0x30, 0xdc, 0x00, 0xa8, 0x1c, 0xfc, 0x2a, 0xc8, 0xa0, 0xa8, 0x48]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_UInt16", 3820, [0x56, 0x19, 0x64, 0xf1, 0x26, 0xaa, 0xba, 0x16, 0x35, 0x97, 0x95, 0x46, 0xc1, 0x7d, 0x26, 0xf5, 0x9a, 0xb0, 0x10, 0x94, 0xcc, 0x23, 0x51, 0x2b, 0x77, 0x45, 0xa9, 0x5f, 0xb1, 0xa0, 0xbb, 0x87]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_UInt32", 3821, [0x0e, 0x41, 0xc1, 0x34, 0x80, 0xcb, 0xc6, 0xc2, 0x08, 0x09, 0x94, 0xe5, 0xc4, 0x61, 0xec, 0xd9, 0x12, 0xa7, 0xd3, 0x1b, 0x31, 0xed, 0x21, 0x2f, 0x4e, 0x08, 0xc3, 0xde, 0xa0, 0x38, 0x65, 0x5d]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_UInt64", 3822, [0x28, 0xf6, 0x8a, 0xb1, 0x9e, 0xbe, 0x0a, 0x5d, 0x26, 0xdd, 0x5f, 0x76, 0xfd, 0xf6, 0x06, 0xe8, 0x31, 0x2f, 0x97, 0xcd, 0xb9, 0x3a, 0x83, 0x9a, 0x4f, 0xa5, 0x96, 0x87, 0xa8, 0xc9, 0x06, 0x6b]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Vector2", 3823, [0xe4, 0x64, 0xe9, 0x9e, 0x8e, 0xfd, 0xb5, 0x75, 0x24, 0xc1, 0x25, 0x80, 0x9e, 0x95, 0xa3, 0x19, 0xcc, 0x51, 0xa7, 0x92, 0x73, 0xee, 0x08, 0xb8, 0xc7, 0x88, 0xe3, 0xad, 0xa8, 0x06, 0xa6, 0x25]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Vector3", 3824, [0x0b, 0x8c, 0xde, 0x87, 0xcb, 0xac, 0x3b, 0x5d, 0x8b, 0x7b, 0xa4, 0xb9, 0x7a, 0x5e, 0x9d, 0xa1, 0x2f, 0x80, 0x5d, 0x87, 0x0b, 0x1b, 0x58, 0x46, 0x5e, 0x00, 0xdd, 0x20, 0xb0, 0x0e, 0x1e, 0xce]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Vector4", 3825, [0xf8, 0xfe, 0x5c, 0x23, 0x76, 0xff, 0xa6, 0x47, 0xd5, 0xf6, 0xf9, 0x14, 0x8a, 0xc8, 0xd3, 0x39, 0x3a, 0xfd, 0x58, 0x22, 0x71, 0x4d, 0x4a, 0xf0, 0x63, 0x7a, 0x5c, 0x1f, 0xd9, 0x45, 0xbd, 0x8d]),
-    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_VectorWS", 3826, [0x03, 0x21, 0x6d, 0x03, 0xdc, 0x3f, 0xe3, 0x03, 0x31, 0x22, 0xa1, 0x98, 0x31, 0xe0, 0x50, 0xb6, 0x39, 0x12, 0x13, 0xef, 0x0a, 0x74, 0x46, 0xeb, 0x28, 0x0b, 0x01, 0x2b, 0x56, 0x2e, 0x15, 0x6f]),
-    ("source2rust_sdk_adapters_EntityClassMap_At", 3827, [0x5f, 0x07, 0x79, 0x83, 0xa2, 0x64, 0xe5, 0x2b, 0xfe, 0x9c, 0x4e, 0xef, 0x22, 0xad, 0xf8, 0x89, 0x34, 0x57, 0x05, 0xc8, 0x91, 0x56, 0xe7, 0x6c, 0x13, 0x9a, 0xa6, 0x19, 0xb3, 0xa4, 0xa5, 0x4b]),
-    ("source2rust_sdk_adapters_EntityClassMap_AtMut", 3828, [0x1a, 0xb7, 0x5e, 0x10, 0xa3, 0x72, 0xd3, 0xdf, 0x86, 0x5a, 0xa3, 0x72, 0x63, 0xf6, 0x1e, 0x08, 0x49, 0x81, 0xa8, 0xfb, 0xca, 0x6a, 0xe3, 0xb5, 0xda, 0xa5, 0x7e, 0xcf, 0xb7, 0x22, 0x4a, 0xe8]),
-    ("source2rust_sdk_adapters_EntityClassMap_Count", 3829, [0x2b, 0x32, 0x1f, 0x2a, 0xa4, 0xd5, 0x07, 0x9c, 0x4c, 0x44, 0x47, 0x34, 0x16, 0xc1, 0xb3, 0xd2, 0x7a, 0x11, 0x2c, 0x82, 0x2d, 0x2b, 0xb8, 0xf0, 0x33, 0x34, 0x6f, 0x22, 0x0f, 0xb8, 0x45, 0xae]),
-    ("source2rust_sdk_adapters_EntityClassMap_Find", 3830, [0x42, 0xb0, 0xe7, 0x25, 0xb4, 0x7c, 0x0b, 0xd0, 0x63, 0xea, 0xe3, 0x8f, 0x33, 0x59, 0xaa, 0x3e, 0x6b, 0x63, 0x8d, 0x87, 0x09, 0x01, 0xa7, 0x1b, 0xfd, 0x87, 0xa8, 0x9f, 0x89, 0x3e, 0x51, 0x2c]),
-    ("source2rust_sdk_adapters_EntityClassMap_First", 3831, [0xb7, 0xac, 0xba, 0x33, 0x4d, 0x7d, 0x88, 0x23, 0xb3, 0x5b, 0x7c, 0x5b, 0x43, 0x6b, 0x8b, 0xa6, 0xa8, 0x34, 0xba, 0x49, 0x1d, 0x4f, 0x96, 0x5a, 0xf2, 0x79, 0x77, 0x42, 0xfe, 0xa5, 0xaa, 0x2e]),
-    ("source2rust_sdk_adapters_EntityClassMap_Insert", 3832, [0xc9, 0x9a, 0x01, 0x92, 0x4f, 0xa6, 0x91, 0xba, 0x11, 0xff, 0x77, 0x5d, 0x2e, 0xd4, 0xa5, 0x28, 0x56, 0x1b, 0x26, 0xcc, 0x6e, 0x53, 0x06, 0x72, 0xfd, 0x04, 0x40, 0x37, 0x86, 0x9c, 0x38, 0x35]),
-    ("source2rust_sdk_adapters_EntityClassMap_IsValidIndex", 3833, [0x22, 0x23, 0x81, 0x98, 0xca, 0xa0, 0x6e, 0xe5, 0x74, 0x2f, 0x27, 0xc5, 0x07, 0x60, 0x81, 0x9f, 0xfa, 0x55, 0x92, 0x09, 0x8d, 0xed, 0xf0, 0x50, 0x6e, 0x1d, 0xc1, 0xba, 0x13, 0x11, 0xd7, 0x8a]),
-    ("source2rust_sdk_adapters_EntityClassMap_Key", 3834, [0x5c, 0xdc, 0xe0, 0xcf, 0x12, 0x65, 0x88, 0xfe, 0x1f, 0x70, 0x5a, 0x20, 0x77, 0x9a, 0xe9, 0x81, 0x99, 0x34, 0x10, 0x1d, 0xeb, 0xf1, 0x3d, 0xee, 0xa0, 0xe4, 0x0a, 0xbf, 0x15, 0x7c, 0xe4, 0x42]),
-    ("source2rust_sdk_adapters_EntityClassMap_Next", 3835, [0xc2, 0xb8, 0xa8, 0x25, 0x7a, 0xef, 0x84, 0xac, 0xc0, 0x54, 0x95, 0x37, 0xc2, 0x7e, 0x90, 0x6e, 0xa4, 0xd1, 0xdf, 0x5a, 0x8b, 0x7b, 0x74, 0x9f, 0xc9, 0x25, 0x54, 0xe6, 0x0f, 0xab, 0xc7, 0xef]),
-    ("source2rust_sdk_adapters_EntityClassMap_Remove", 3836, [0xfb, 0xda, 0x8d, 0x52, 0xb3, 0x93, 0x82, 0x0b, 0xe4, 0xbb, 0x26, 0x93, 0x6b, 0xfa, 0x32, 0xfe, 0x26, 0x97, 0x69, 0x3c, 0xc1, 0x8a, 0x74, 0xd9, 0x16, 0x96, 0x02, 0x93, 0x2a, 0xaf, 0x49, 0x4f]),
-    ("source2rust_sdk_adapters_EntityClassMap_RemoveAll", 3837, [0xb8, 0x34, 0x63, 0x45, 0x84, 0x13, 0xae, 0x22, 0x5e, 0xb8, 0x72, 0xdc, 0x8c, 0x9b, 0x80, 0x3f, 0x2f, 0x7b, 0xd4, 0x17, 0x60, 0x6c, 0xfb, 0x34, 0xfc, 0x79, 0x84, 0x5e, 0xd7, 0x25, 0x01, 0xfd]),
-    ("source2rust_sdk_adapters_FileFindHandle_Create", 3838, [0x2e, 0xac, 0x29, 0x91, 0xf6, 0xe9, 0xcb, 0xac, 0x7a, 0x0d, 0xad, 0x3c, 0x89, 0x16, 0xaa, 0x9a, 0x1d, 0xe5, 0xd9, 0x25, 0x26, 0xd2, 0x09, 0xf0, 0x92, 0xb2, 0x99, 0x10, 0x1f, 0xb9, 0xe9, 0x76]),
-    ("source2rust_sdk_adapters_IConVarListener_Subscribe", 3839, [0x4a, 0xd2, 0x37, 0x64, 0xea, 0x07, 0xa7, 0x0a, 0xda, 0x6e, 0xdc, 0x6d, 0xe6, 0x2c, 0x4a, 0x8d, 0xb6, 0x68, 0xd7, 0x86, 0xc0, 0x2f, 0xb1, 0xf9, 0x07, 0x09, 0x11, 0xba, 0x4d, 0xc9, 0xae, 0x52]),
-    ("source2rust_sdk_adapters_IConVarListener_Unsubscribe", 3840, [0x08, 0x6b, 0x29, 0x72, 0xaa, 0x5d, 0xac, 0x8e, 0x22, 0xc0, 0xda, 0x4a, 0xfd, 0xe0, 0xc7, 0x8e, 0x64, 0x9f, 0x09, 0x1d, 0x63, 0x8d, 0x1f, 0xb6, 0x9b, 0x2c, 0xfc, 0x22, 0x25, 0xf6, 0x7c, 0x06]),
-    ("source2rust_sdk_adapters_ICvar_InstallGlobalChangeCallback", 3841, [0xe7, 0xfb, 0x3c, 0x2a, 0x5f, 0x5b, 0x2a, 0x0a, 0xb8, 0xd3, 0xe6, 0xb6, 0xd9, 0x44, 0xa1, 0xae, 0x03, 0x69, 0x0b, 0x3f, 0xc4, 0x6a, 0x6a, 0x25, 0x9b, 0x31, 0x0f, 0x00, 0x08, 0x4c, 0xf3, 0x6d]),
-    ("source2rust_sdk_adapters_ICvar_RemoveGlobalChangeCallback", 3842, [0x34, 0x0d, 0x3b, 0x1c, 0xdc, 0x2a, 0xea, 0x1a, 0xdd, 0xc6, 0x36, 0x8b, 0x0a, 0x6c, 0xa8, 0xe8, 0x45, 0x17, 0x2d, 0x49, 0xb4, 0x97, 0x22, 0x6a, 0xdd, 0x17, 0x2c, 0x98, 0xca, 0x81, 0xa9, 0xd4]),
-    ("source2rust_sdk_adapters_IFileSystem_FPrintfText", 3843, [0xc9, 0xea, 0x8b, 0x6d, 0x95, 0xd7, 0x08, 0x24, 0x39, 0x93, 0x46, 0xa4, 0x79, 0x27, 0xc8, 0x7e, 0x7a, 0x85, 0x1e, 0x06, 0x7b, 0x88, 0x06, 0x9e, 0xac, 0x9f, 0xbc, 0x5b, 0x0f, 0xc7, 0x29, 0xae]),
-    ("source2rust_sdk_adapters_INetworkGameServer_BroadcastPrintfText", 3844, [0xff, 0x8f, 0x0f, 0x3c, 0xa0, 0x67, 0x47, 0xd9, 0xe0, 0xb9, 0xdc, 0x6d, 0x29, 0x52, 0x90, 0x25, 0xf5, 0x8b, 0xe7, 0x68, 0x71, 0xba, 0x72, 0xb5, 0x27, 0x9d, 0x79, 0x06, 0xcd, 0xea, 0x86, 0x10]),
-    ("source2rust_sdk_adapters_INetworkMessageProcessingPreFilter_Subscribe", 3845, [0x98, 0xeb, 0x1e, 0x7e, 0x98, 0xb2, 0xad, 0xef, 0x99, 0x6b, 0x80, 0x87, 0x45, 0xd8, 0x90, 0x82, 0x46, 0xf3, 0x10, 0x17, 0xcb, 0x9b, 0x25, 0xeb, 0x01, 0xca, 0xc6, 0x51, 0x44, 0x53, 0xb1, 0x7f]),
-    ("source2rust_sdk_adapters_INetworkMessageProcessingPreFilter_Unsubscribe", 3846, [0x40, 0x34, 0xc5, 0xba, 0xcb, 0x4b, 0x39, 0x9d, 0xfa, 0xc6, 0xf3, 0x02, 0x6d, 0x70, 0xee, 0xca, 0xcb, 0x0a, 0x07, 0xb8, 0xf3, 0xbb, 0x85, 0x4a, 0xaf, 0x15, 0x5e, 0x4c, 0xc4, 0xe1, 0x39, 0xae]),
-    ("source2rust_sdk_adapters_IVEngineServer2_ClientCommandText", 3847, [0xe1, 0x45, 0x9d, 0x48, 0x09, 0x70, 0x44, 0xe4, 0x38, 0x4d, 0x56, 0xba, 0xca, 0x77, 0x27, 0x9e, 0x70, 0x0a, 0xfe, 0xcb, 0x60, 0xa0, 0xd4, 0x70, 0x07, 0xab, 0x8b, 0x0d, 0x8f, 0xff, 0x6c, 0x80]),
-    ("source2rust_sdk_adapters_IntVectorBase_FindMatchWith", 3848, [0x1e, 0xe7, 0x13, 0xd7, 0x4f, 0x3a, 0xa5, 0x84, 0x33, 0x7f, 0x5f, 0x18, 0x31, 0x7d, 0x1e, 0x56, 0x4b, 0x5f, 0xc3, 0x6c, 0x2a, 0x34, 0x18, 0xb2, 0x8f, 0x25, 0x92, 0xf0, 0x1e, 0x3d, 0x88, 0x2e]),
-    ("source2rust_sdk_adapters_IntVectorBase_SortPredicateWith", 3849, [0x1d, 0x50, 0x91, 0x60, 0x72, 0x49, 0x63, 0xc6, 0x4e, 0x2a, 0x11, 0x83, 0xaa, 0xbc, 0x19, 0x20, 0xc8, 0x53, 0x20, 0xdd, 0x7a, 0xae, 0xf1, 0x56, 0xd2, 0x6b, 0xaf, 0x26, 0x39, 0x1a, 0x19, 0x03]),
-    ("source2rust_sdk_adapters_IntVectorBase_SortWith", 3850, [0x8b, 0xaa, 0x10, 0x6e, 0xf4, 0x2d, 0xad, 0xfd, 0x0f, 0xa3, 0x37, 0x6b, 0xf1, 0x44, 0x26, 0x9f, 0xe4, 0xcc, 0xe6, 0xe9, 0xb9, 0x9d, 0x63, 0xaa, 0xb0, 0xc8, 0x86, 0x29, 0x54, 0x9b, 0xb4, 0xd7]),
-    ("source2rust_sdk_adapters_IntVectorBase_SortedFindLessOrEqualRangeWith", 3851, [0x86, 0x8d, 0xbf, 0xb6, 0xf3, 0xe9, 0x7b, 0x38, 0xa3, 0xf3, 0xbb, 0xe9, 0x39, 0xc2, 0x69, 0x40, 0x4c, 0x18, 0x7a, 0x4a, 0xf0, 0x5c, 0xac, 0xcd, 0xf8, 0xef, 0x6e, 0x72, 0x27, 0x33, 0x57, 0x87]),
-    ("source2rust_sdk_adapters_IntVectorBase_SortedFindLessOrEqualWith", 3852, [0xcd, 0x35, 0x66, 0xc6, 0x1d, 0xd8, 0x40, 0x7c, 0x4b, 0xf4, 0xdd, 0x67, 0xdb, 0x0d, 0xfb, 0x5a, 0x9e, 0x36, 0x63, 0x75, 0xf6, 0x4f, 0x56, 0x61, 0x0e, 0x59, 0x30, 0xb7, 0x70, 0xcc, 0xbb, 0x2f]),
-    ("source2rust_sdk_adapters_IntVectorBase_SortedFindWith", 3853, [0x10, 0x52, 0x76, 0x53, 0x9c, 0xe6, 0xb5, 0x76, 0xcc, 0x7e, 0x8c, 0xa4, 0x23, 0x29, 0x3b, 0xb6, 0xff, 0xdc, 0xbe, 0x8d, 0x0b, 0x2f, 0xb4, 0x1d, 0x38, 0x0a, 0xb5, 0x2d, 0x39, 0x6f, 0x4b, 0x87]),
-    ("source2rust_sdk_adapters_IntVectorBase_SortedInsertWith", 3854, [0x31, 0xa7, 0x7f, 0x57, 0xd8, 0x8d, 0x83, 0x10, 0x83, 0x93, 0x11, 0xb9, 0x59, 0x01, 0x4c, 0x4f, 0x8f, 0x49, 0x44, 0x3a, 0x58, 0xcf, 0x10, 0x23, 0x6a, 0x5d, 0x97, 0x02, 0x0c, 0x91, 0x5d, 0xf7]),
-    ("source2rust_sdk_adapters_KeyValues_Delete", 3855, [0x8f, 0xf8, 0x84, 0xe0, 0x16, 0x8f, 0x97, 0x0e, 0x40, 0x70, 0x50, 0xa8, 0x2e, 0xf6, 0x78, 0x6f, 0xbd, 0xd1, 0xa6, 0x5b, 0x0e, 0xb1, 0xe4, 0x30, 0xc3, 0x7c, 0x52, 0xbd, 0x9b, 0x43, 0x0f, 0x85]),
-    ("source2rust_sdk_adapters_NetworkObserver_Dropped", 3856, [0x4a, 0xd2, 0x78, 0x09, 0x39, 0xbd, 0xba, 0x1e, 0x7e, 0xfb, 0x4b, 0xc3, 0x66, 0xf9, 0x80, 0xb1, 0x7c, 0x47, 0xab, 0x91, 0x8f, 0x37, 0xa9, 0xe4, 0x28, 0x9f, 0xfb, 0xff, 0x43, 0x33, 0x3f, 0x7e]),
-    ("source2rust_sdk_adapters_NetworkObserver_Subscribe", 3857, [0x33, 0xfa, 0x07, 0xbf, 0x34, 0x46, 0xb2, 0xdc, 0x21, 0xe7, 0x42, 0xd5, 0xc6, 0xf1, 0x36, 0x73, 0x97, 0xf5, 0x00, 0x13, 0xee, 0x27, 0x61, 0x18, 0xde, 0x72, 0xd3, 0xb5, 0xb5, 0xf2, 0x4a, 0x8a]),
-    ("source2rust_sdk_adapters_NetworkObserver_Unsubscribe", 3858, [0x3d, 0x70, 0x9d, 0x5d, 0xb2, 0x53, 0xb3, 0x0c, 0x97, 0x51, 0x1f, 0x6d, 0x8c, 0x49, 0x36, 0x89, 0x6d, 0xe1, 0x2d, 0xe4, 0xbf, 0x4f, 0x12, 0xce, 0xac, 0x2e, 0x5b, 0xb5, 0xc3, 0x65, 0xef, 0x14]),
-    ("source2rust_sdk_adapters_NetworkVarOverrides_Add", 3859, [0x84, 0xc7, 0xc1, 0x9b, 0x59, 0xbd, 0x9b, 0xeb, 0x2c, 0x24, 0x98, 0x0f, 0xa2, 0x98, 0x10, 0x5e, 0x3d, 0x37, 0xf4, 0xc3, 0x94, 0xce, 0xbf, 0xca, 0xd7, 0xef, 0x44, 0xec, 0x77, 0xaf, 0x11, 0x5a]),
-    ("source2rust_sdk_adapters_NetworkVarOverrides_At", 3860, [0xcd, 0x67, 0x81, 0xfc, 0x67, 0xb4, 0x23, 0xed, 0xcd, 0xe3, 0x52, 0xdf, 0x4c, 0x9d, 0xbd, 0x0e, 0x35, 0x50, 0x63, 0xcf, 0x4f, 0xfa, 0x09, 0x2c, 0x8f, 0x13, 0xee, 0xd6, 0x2c, 0xcf, 0xd2, 0x1d]),
-    ("source2rust_sdk_adapters_NetworkVarOverrides_AtMut", 3861, [0xa7, 0xeb, 0x8d, 0xbb, 0xd0, 0xef, 0x1f, 0x98, 0x67, 0xc7, 0xa8, 0x5a, 0xb2, 0x4c, 0x7e, 0xe3, 0x52, 0x32, 0x95, 0x88, 0xb1, 0x57, 0xfc, 0xc3, 0xe6, 0x9a, 0x3b, 0xcf, 0xe8, 0xaf, 0x09, 0x00]),
-    ("source2rust_sdk_adapters_NetworkVarOverrides_Count", 3862, [0xf1, 0x3f, 0x18, 0x21, 0x6b, 0x69, 0x8f, 0xaf, 0x6f, 0x01, 0xa7, 0x92, 0xd4, 0x02, 0x1a, 0x96, 0x82, 0x29, 0x99, 0x65, 0x6b, 0xf8, 0xb6, 0xf4, 0x60, 0xc0, 0x61, 0x93, 0xe2, 0xc9, 0x60, 0x3c]),
-    ("source2rust_sdk_adapters_NetworkVarOverrides_Remove", 3863, [0x24, 0x76, 0xf4, 0xad, 0x76, 0x89, 0x91, 0x2d, 0xa7, 0x52, 0x33, 0x83, 0xc1, 0x21, 0xd1, 0x70, 0x33, 0xc0, 0x9b, 0x99, 0xe4, 0xf4, 0x91, 0x21, 0xf6, 0x5d, 0xac, 0xe3, 0x7e, 0x35, 0x9c, 0xf1]),
-    ("source2rust_sdk_adapters_NetworkVarOverrides_RemoveAll", 3864, [0x5a, 0x6d, 0x5b, 0x16, 0x61, 0x5e, 0xef, 0x65, 0x84, 0xf1, 0x33, 0x18, 0xf2, 0x1a, 0xac, 0xf6, 0x8e, 0xae, 0x29, 0xf1, 0xdc, 0x19, 0x2d, 0x18, 0x7f, 0xc7, 0x57, 0xbb, 0xba, 0x14, 0x36, 0x01]),
-    ("source2rust_sdk_adapters_SerializerClassDict_At", 3865, [0x70, 0x50, 0xad, 0xa3, 0x30, 0x08, 0x7f, 0xf2, 0xc4, 0x2e, 0x20, 0x77, 0x4e, 0xbc, 0x14, 0xbe, 0xe9, 0x81, 0x95, 0x22, 0xb4, 0x07, 0x24, 0x36, 0x1f, 0xb8, 0xd1, 0x54, 0x0e, 0x63, 0xe4, 0x3a]),
-    ("source2rust_sdk_adapters_SerializerClassDict_AtMut", 3866, [0x0c, 0x30, 0x90, 0x7a, 0xd4, 0xb9, 0x5b, 0x85, 0x27, 0xee, 0x0d, 0x09, 0x4a, 0x18, 0xee, 0xc5, 0x8a, 0xb6, 0xe0, 0x2a, 0x5d, 0x42, 0x50, 0xd1, 0xbc, 0x2f, 0x96, 0x5a, 0x11, 0x76, 0x1c, 0xd9]),
-    ("source2rust_sdk_adapters_SerializerClassDict_Count", 3867, [0xc4, 0x08, 0x9c, 0x1f, 0x83, 0xa9, 0xb7, 0x86, 0xfc, 0x5d, 0xbe, 0xce, 0x68, 0x02, 0x11, 0x0a, 0xb7, 0x84, 0x2d, 0x9a, 0xfb, 0xfd, 0xb2, 0x1e, 0x7d, 0xde, 0xa5, 0x50, 0x69, 0x1c, 0x8e, 0xc8]),
-    ("source2rust_sdk_adapters_SerializerClassDict_Find", 3868, [0x4c, 0xdf, 0xf4, 0xd7, 0x80, 0x8b, 0x26, 0xdb, 0x62, 0x9c, 0x4c, 0x1a, 0xda, 0xa3, 0xae, 0x12, 0x51, 0x13, 0x51, 0xef, 0x84, 0xe7, 0x1a, 0x6d, 0x6d, 0x7d, 0xd4, 0xdb, 0x37, 0x45, 0x4f, 0x70]),
-    ("source2rust_sdk_adapters_SerializerClassDict_First", 3869, [0xa4, 0x8e, 0x8d, 0x2c, 0x4d, 0x03, 0x1b, 0x5d, 0x5e, 0xca, 0x8b, 0x8f, 0x65, 0x5d, 0x9b, 0x03, 0x16, 0xb8, 0x0c, 0x4a, 0x8c, 0xf3, 0xe5, 0x2b, 0x33, 0x90, 0xe6, 0x4c, 0x88, 0xca, 0x62, 0x98]),
-    ("source2rust_sdk_adapters_SerializerClassDict_Insert", 3870, [0xee, 0x78, 0xd3, 0x75, 0x6d, 0x5f, 0xa3, 0xc2, 0xae, 0xd6, 0x60, 0xfa, 0xa9, 0xce, 0xbe, 0x94, 0xd7, 0x08, 0x80, 0xbd, 0x68, 0x76, 0x92, 0xc9, 0x77, 0xcc, 0x20, 0xbc, 0xe1, 0x79, 0x44, 0x36]),
-    ("source2rust_sdk_adapters_SerializerClassDict_IsValidIndex", 3871, [0x24, 0x76, 0x87, 0x47, 0xbb, 0x53, 0xe2, 0xa0, 0x9f, 0x60, 0x97, 0x6e, 0x31, 0x6a, 0x7b, 0xed, 0x5f, 0x89, 0x75, 0x5b, 0x66, 0xda, 0x69, 0xbb, 0x8d, 0xb9, 0xe3, 0x02, 0xbb, 0x22, 0xcc, 0x35]),
-    ("source2rust_sdk_adapters_SerializerClassDict_Key", 3872, [0xae, 0xa5, 0x5e, 0x1d, 0x6b, 0x33, 0xf9, 0xdb, 0x1c, 0xfe, 0x8d, 0xa2, 0x3b, 0xaa, 0xc3, 0x13, 0xca, 0x71, 0x64, 0xea, 0x18, 0xb0, 0x09, 0xbd, 0xa3, 0xe5, 0xd1, 0x24, 0x39, 0x17, 0xf8, 0x92]),
-    ("source2rust_sdk_adapters_SerializerClassDict_Next", 3873, [0x64, 0xa3, 0x47, 0x9b, 0xc9, 0xa7, 0x5d, 0x7e, 0x56, 0xd0, 0xc4, 0x8d, 0x07, 0xf6, 0x7f, 0xf3, 0x39, 0xcf, 0x48, 0x1c, 0x73, 0xf2, 0x54, 0x1e, 0xd9, 0x11, 0x46, 0x7b, 0x12, 0xfc, 0x5a, 0x1c]),
-    ("source2rust_sdk_adapters_SerializerClassDict_Remove", 3874, [0xa7, 0xdf, 0xe1, 0x29, 0xb0, 0xe9, 0x56, 0x8f, 0xc1, 0xeb, 0xcb, 0xab, 0x01, 0xf4, 0x3f, 0x7d, 0x29, 0xe1, 0x06, 0x64, 0x98, 0x35, 0xc3, 0x66, 0x37, 0x1a, 0x1b, 0x84, 0x13, 0x35, 0x00, 0x36]),
-    ("source2rust_sdk_adapters_SerializerClassDict_RemoveAll", 3875, [0xdf, 0xda, 0xad, 0x6e, 0x20, 0xc7, 0x8b, 0xe8, 0x51, 0x9f, 0x81, 0x3d, 0x70, 0xbc, 0x43, 0x30, 0x3f, 0x71, 0x9c, 0x41, 0xca, 0xb1, 0x33, 0xfd, 0xe8, 0x94, 0x2d, 0xd2, 0xe9, 0x3d, 0x69, 0xe0]),
-    ("vec4_invalid_get", 3876, [0x9e, 0xb0, 0xae, 0xc3, 0x10, 0x29, 0xba, 0x7f, 0xb4, 0xf3, 0xbb, 0x42, 0xd2, 0x53, 0x5b, 0xdb, 0x7d, 0xa8, 0xe0, 0x4a, 0xd8, 0x9f, 0xcc, 0xd8, 0x88, 0x70, 0xc8, 0x45, 0x02, 0x83, 0x56, 0xf9]),
-    ("vec4_origin_get", 3877, [0xbf, 0xde, 0x3e, 0x4c, 0xa1, 0xaf, 0x07, 0x06, 0xba, 0x61, 0x25, 0xc0, 0x35, 0x7c, 0x6f, 0x67, 0x94, 0x9e, 0x0b, 0xa6, 0x14, 0xe6, 0x7c, 0x79, 0xdf, 0x93, 0xa3, 0x06, 0x63, 0x21, 0xb5, 0xb9]),
+    ("g_KV3Encoding_BinaryAuto_get", 3730, [0xac, 0x29, 0xd4, 0xbf, 0xd7, 0xcb, 0xdb, 0x6c, 0xed, 0x0c, 0x11, 0x63, 0x5c, 0x4c, 0xe6, 0x60, 0x1b, 0xe8, 0xd5, 0x41, 0x2d, 0xc9, 0xf9, 0xb6, 0x33, 0x43, 0xc6, 0xd2, 0x39, 0x80, 0xc4, 0x1e]),
+    ("g_KV3Encoding_BinaryBC_get", 3731, [0x65, 0xfc, 0x57, 0x38, 0x40, 0xfd, 0xdf, 0x39, 0xb7, 0x6c, 0x3f, 0xa1, 0x72, 0xcb, 0x24, 0xce, 0x8f, 0x7b, 0x6b, 0x4a, 0x1f, 0xa8, 0x27, 0x34, 0xf9, 0x4c, 0xfa, 0x0f, 0xd8, 0x38, 0x08, 0xd9]),
+    ("g_KV3Encoding_BinaryLZ4_get", 3732, [0x4d, 0x4e, 0x6d, 0xa2, 0x94, 0x66, 0xd7, 0x62, 0xef, 0x06, 0x74, 0xcf, 0x8f, 0x24, 0x5a, 0x05, 0x46, 0x79, 0x19, 0x21, 0xf8, 0x35, 0x3f, 0x39, 0xbb, 0x96, 0xb3, 0xda, 0x7f, 0x82, 0x67, 0x1d]),
+    ("g_KV3Encoding_BinaryZSTD_get", 3733, [0xfc, 0x18, 0xfa, 0x61, 0xf0, 0x4f, 0x17, 0x35, 0xde, 0x6d, 0xf5, 0xa1, 0x80, 0x5f, 0x17, 0xeb, 0x4d, 0x4b, 0x45, 0xc2, 0xa1, 0x74, 0x2e, 0x58, 0x98, 0xf5, 0x0e, 0xa0, 0x44, 0x26, 0xa7, 0x43]),
+    ("g_KV3Encoding_Binary_get", 3734, [0x89, 0xd7, 0xe0, 0x91, 0xa3, 0x62, 0x07, 0x4d, 0x31, 0xd0, 0x92, 0x4c, 0x8e, 0x75, 0x67, 0x4d, 0x99, 0x6b, 0x96, 0x6f, 0xdd, 0xa3, 0x88, 0x64, 0xa6, 0x32, 0x7f, 0x9f, 0xd0, 0xa2, 0x97, 0xda]),
+    ("g_KV3Encoding_Text_get", 3735, [0x04, 0x0f, 0x6f, 0x66, 0x72, 0xdd, 0x1d, 0xb0, 0x8d, 0xc5, 0xe7, 0xe2, 0x8a, 0xf3, 0x35, 0x9f, 0x2c, 0x49, 0x27, 0x1b, 0xcd, 0xd5, 0xe4, 0xd4, 0x71, 0x60, 0x89, 0xda, 0x16, 0x1d, 0xc5, 0x4b]),
+    ("g_KV3Format_Generic_get", 3736, [0x1e, 0x00, 0x31, 0x78, 0xb9, 0x72, 0x6a, 0xcf, 0x36, 0x60, 0x0f, 0x7b, 0xb5, 0x23, 0x8e, 0x5b, 0x79, 0x4d, 0x91, 0xd8, 0x6f, 0x6e, 0x10, 0x2e, 0xae, 0x2b, 0x4b, 0xc2, 0x54, 0x58, 0x38, 0x0a]),
+    ("g_pCVar_get", 3737, [0x32, 0x96, 0x6e, 0xd9, 0x4b, 0x4e, 0x92, 0x0f, 0x49, 0x95, 0x6a, 0x4d, 0x0a, 0x5a, 0x98, 0x93, 0x51, 0x34, 0x53, 0x18, 0x49, 0xb9, 0x47, 0x84, 0xcb, 0xe8, 0xf6, 0xdd, 0xb8, 0xcd, 0xa2, 0x4d]),
+    ("g_pCVar_set", 3738, [0x75, 0x05, 0x58, 0x22, 0xcf, 0x99, 0x88, 0x94, 0xe3, 0xd2, 0xf9, 0x6c, 0x6d, 0xcf, 0xdd, 0x59, 0x21, 0x50, 0x7b, 0x68, 0x28, 0xff, 0xd7, 0x0a, 0x5f, 0xf5, 0x23, 0x09, 0xe2, 0x1a, 0xc5, 0x41]),
+    ("g_pEngineServer_get", 3739, [0x4a, 0xf4, 0xe2, 0xa8, 0x2c, 0xf2, 0x9d, 0xa4, 0xc5, 0x1c, 0x5f, 0x23, 0x86, 0x84, 0x7b, 0xb0, 0x5b, 0x30, 0x68, 0xe7, 0x7c, 0x03, 0x47, 0x81, 0xd1, 0xbe, 0xcf, 0xc4, 0xa0, 0x68, 0xa9, 0xc7]),
+    ("g_pEngineServer_set", 3740, [0xb9, 0x69, 0x51, 0x03, 0x68, 0xbd, 0x26, 0xd5, 0x5b, 0x2e, 0x45, 0x8b, 0xeb, 0x22, 0x2e, 0x9c, 0xa4, 0x9e, 0x63, 0x15, 0x44, 0xcc, 0xb5, 0x6a, 0x86, 0x1d, 0x9a, 0x3c, 0x71, 0x9e, 0xf7, 0x40]),
+    ("g_pFullFileSystem_get", 3741, [0xb7, 0x6a, 0x67, 0x28, 0xff, 0x95, 0xec, 0x7f, 0x9c, 0x6e, 0x54, 0xeb, 0xb5, 0x65, 0x8a, 0x73, 0xa8, 0x25, 0x65, 0x49, 0x5f, 0x95, 0xe4, 0x66, 0x74, 0xb1, 0x89, 0xcf, 0xe0, 0xf9, 0x4c, 0x47]),
+    ("g_pFullFileSystem_set", 3742, [0xe6, 0x99, 0x95, 0xa8, 0xed, 0x9a, 0xfe, 0xff, 0xd7, 0x41, 0xd3, 0x73, 0x3c, 0x5c, 0x83, 0xb9, 0x5e, 0xb8, 0xe5, 0x35, 0x61, 0xe0, 0xf4, 0xd6, 0x0b, 0x0b, 0x33, 0x53, 0x33, 0x1e, 0xbd, 0x63]),
+    ("g_pNetworkMessages_get", 3743, [0xfa, 0x72, 0xe7, 0xda, 0x0a, 0xcb, 0xc6, 0xc4, 0xd8, 0x93, 0xd4, 0xcb, 0x66, 0xcc, 0x5b, 0x0a, 0xa8, 0x32, 0xe9, 0xd0, 0xd5, 0x75, 0x3d, 0x6a, 0x55, 0x87, 0x98, 0xb0, 0xa7, 0x09, 0x7e, 0x82]),
+    ("g_pNetworkMessages_set", 3744, [0x78, 0xa0, 0xbc, 0x09, 0x2b, 0xf7, 0x25, 0x54, 0xb4, 0x85, 0xe5, 0xbe, 0x7c, 0x0e, 0x73, 0x01, 0xb8, 0x8c, 0xcd, 0x58, 0x87, 0xc2, 0x37, 0xbc, 0xd8, 0x2d, 0x2f, 0xab, 0xa0, 0x86, 0xa4, 0xed]),
+    ("g_pNetworkServerService_get", 3745, [0xe8, 0xc9, 0xbe, 0x11, 0xe7, 0x5b, 0x0c, 0x45, 0xbc, 0x30, 0xa4, 0xa1, 0x03, 0x75, 0x22, 0x37, 0xc7, 0xdb, 0xc6, 0x90, 0x19, 0xdf, 0x3c, 0xe8, 0xd8, 0x15, 0x27, 0x2a, 0xf2, 0x30, 0x8a, 0x10]),
+    ("g_pNetworkServerService_set", 3746, [0xa6, 0x3a, 0x43, 0xca, 0x01, 0x56, 0xb2, 0x43, 0xf8, 0xe8, 0x5c, 0xc4, 0x60, 0x35, 0xaf, 0xf0, 0x5b, 0x0a, 0x5e, 0x75, 0xc5, 0xcc, 0x70, 0x4b, 0x9f, 0x3c, 0x03, 0x56, 0x2f, 0xad, 0x5a, 0xb2]),
+    ("g_pNetworkSystem_get", 3747, [0x59, 0xdd, 0xff, 0xf8, 0x5a, 0xed, 0x26, 0x13, 0x7c, 0x82, 0xbb, 0x25, 0xad, 0x39, 0x8b, 0x74, 0x3a, 0xd6, 0x33, 0xd9, 0xab, 0xbf, 0xf9, 0xce, 0x84, 0x40, 0x0f, 0xda, 0xde, 0x24, 0x39, 0x9d]),
+    ("g_pNetworkSystem_set", 3748, [0x2b, 0xd2, 0x3a, 0x4c, 0x89, 0xfe, 0xc0, 0x2f, 0x7e, 0xfb, 0x8c, 0x46, 0xac, 0xbf, 0x7f, 0x9b, 0xba, 0x74, 0x34, 0xa5, 0x07, 0xbd, 0x31, 0x23, 0x11, 0x0d, 0x44, 0xdf, 0xaf, 0x0c, 0x18, 0x48]),
+    ("g_pResourceSystem_get", 3749, [0x6e, 0x82, 0x63, 0xdf, 0xfc, 0xd0, 0x02, 0xf9, 0xd2, 0x4c, 0x75, 0x6f, 0x17, 0xfd, 0xbd, 0x00, 0x34, 0x27, 0xec, 0x69, 0xb5, 0x89, 0x2b, 0xd6, 0x1a, 0x0c, 0xf0, 0x42, 0x78, 0xe0, 0x64, 0x97]),
+    ("g_pResourceSystem_set", 3750, [0x9a, 0x9b, 0x9f, 0x99, 0xa0, 0x85, 0xb7, 0xc5, 0x79, 0xca, 0x75, 0x6c, 0x5d, 0xd9, 0x5c, 0x5d, 0x5e, 0xe5, 0x6f, 0xaf, 0xa5, 0x3b, 0x1a, 0x9d, 0x59, 0xb9, 0x6a, 0xe3, 0x12, 0xa1, 0xbe, 0x91]),
+    ("g_pSchemaSystem_get", 3751, [0x7f, 0x0e, 0xd4, 0xef, 0xfa, 0x9a, 0xb6, 0xba, 0xb1, 0x96, 0x4f, 0x06, 0xcc, 0xc7, 0xd8, 0x57, 0xf8, 0xa2, 0x61, 0xb3, 0xb1, 0x5f, 0x0d, 0x2e, 0xec, 0x40, 0x5f, 0xc7, 0x37, 0x78, 0x21, 0x8c]),
+    ("g_pSchemaSystem_set", 3752, [0x74, 0xd9, 0xe7, 0xd4, 0xeb, 0x56, 0x58, 0x79, 0xe8, 0x8f, 0x3c, 0x59, 0x08, 0xdf, 0x2d, 0x92, 0x3e, 0xb6, 0x90, 0x9c, 0x22, 0x0e, 0xf1, 0x65, 0x75, 0xbe, 0x32, 0x0a, 0xe6, 0x98, 0xb3, 0x14]),
+    ("source2rust_sdk_adapters_CBufferString_Create", 3753, [0x4c, 0xd3, 0x58, 0x27, 0xf2, 0xe4, 0x20, 0x0d, 0x42, 0x9a, 0xdc, 0xdf, 0x95, 0xf7, 0x8d, 0x58, 0x3b, 0x53, 0x39, 0x41, 0xf6, 0x39, 0xb9, 0xc5, 0xc5, 0xeb, 0x24, 0x6b, 0xda, 0x50, 0x40, 0x23]),
+    ("source2rust_sdk_adapters_CBufferString_Destroy", 3754, [0x8a, 0xd6, 0xc7, 0x4a, 0xfc, 0x74, 0x83, 0xeb, 0x2f, 0x35, 0xdf, 0xec, 0xf3, 0x7a, 0x15, 0xc9, 0x62, 0x2f, 0xbe, 0x81, 0x4a, 0x76, 0x85, 0x39, 0xd1, 0x7d, 0xea, 0x83, 0x18, 0x60, 0x78, 0x1c]),
+    ("source2rust_sdk_adapters_CBufferString_Text", 3755, [0xb1, 0xcc, 0x4d, 0x5b, 0xdb, 0xb5, 0x48, 0xe5, 0x8f, 0xc3, 0xa6, 0x7c, 0x71, 0xc7, 0x48, 0x27, 0x59, 0xae, 0x6c, 0x9c, 0xf7, 0x23, 0x13, 0x83, 0x1d, 0xc2, 0x96, 0x6c, 0xe9, 0xa1, 0x14, 0x12]),
+    ("source2rust_sdk_adapters_CEntitySystem_GetGlobal", 3756, [0xec, 0x08, 0x28, 0x0c, 0xc9, 0x5e, 0x3d, 0x84, 0xab, 0x41, 0x5e, 0x58, 0xc2, 0x06, 0xd1, 0x17, 0xa1, 0xd4, 0x6b, 0x28, 0xd0, 0x62, 0x0f, 0xc5, 0x6a, 0xb7, 0x1e, 0xc6, 0x75, 0x73, 0xb7, 0x1e]),
+    ("source2rust_sdk_adapters_CKV3MemberName_FromText", 3757, [0x8c, 0x01, 0x96, 0x20, 0x8b, 0x3d, 0xee, 0x66, 0x80, 0x33, 0x86, 0x9c, 0xff, 0xab, 0xba, 0x53, 0x6e, 0x8f, 0xc0, 0xc1, 0x8b, 0x21, 0x93, 0x5d, 0x28, 0x94, 0x82, 0x38, 0xc5, 0x19, 0x6b, 0xdd]),
+    ("source2rust_sdk_adapters_CSchemaType_IsA_Atomic", 3758, [0xa9, 0xbd, 0x69, 0x89, 0xc6, 0x0f, 0x3c, 0xe8, 0x52, 0x22, 0x47, 0xd1, 0xa1, 0xfa, 0x52, 0x4f, 0x20, 0xbf, 0xc1, 0xf7, 0x50, 0x17, 0xbe, 0xed, 0xcd, 0x08, 0x00, 0x6e, 0x94, 0x05, 0x14, 0xbd]),
+    ("source2rust_sdk_adapters_CSchemaType_IsA_Atomic_CollectionOfT", 3759, [0xa5, 0x92, 0xa3, 0x4c, 0x09, 0x26, 0x8b, 0x8d, 0xa8, 0x14, 0x3b, 0xb3, 0xe5, 0x5e, 0xdb, 0x96, 0xac, 0x40, 0x8c, 0xdb, 0x45, 0x53, 0x6d, 0x85, 0x58, 0xac, 0xbd, 0x48, 0xd3, 0xf6, 0xa7, 0xaf]),
+    ("source2rust_sdk_adapters_CSchemaType_IsA_Atomic_I", 3760, [0xe4, 0x01, 0x6d, 0x6c, 0x8d, 0x8e, 0x94, 0x39, 0x05, 0x2a, 0xd2, 0x24, 0x4d, 0xf4, 0xe6, 0xb4, 0x0d, 0x92, 0xdc, 0x8c, 0xcf, 0x61, 0x40, 0xe6, 0xf7, 0x77, 0x7d, 0xa8, 0xbd, 0xc4, 0x0f, 0x62]),
+    ("source2rust_sdk_adapters_CSchemaType_IsA_Atomic_T", 3761, [0x33, 0xd2, 0x67, 0xd7, 0x3c, 0x87, 0x42, 0x96, 0xaf, 0x26, 0xdc, 0x90, 0x04, 0x93, 0xe2, 0x5a, 0xeb, 0x0c, 0x69, 0x53, 0xae, 0x9a, 0x2b, 0x70, 0x12, 0xbd, 0xbf, 0x84, 0x78, 0x40, 0x00, 0x34]),
+    ("source2rust_sdk_adapters_CSchemaType_IsA_Atomic_TT", 3762, [0xb2, 0x29, 0xec, 0x92, 0xd5, 0x67, 0x8a, 0x1f, 0x63, 0x81, 0x8b, 0x87, 0x03, 0x68, 0x70, 0x90, 0x40, 0x36, 0xa6, 0x03, 0x7d, 0xeb, 0x81, 0x1e, 0x0e, 0x6b, 0x91, 0xc8, 0x29, 0xc6, 0x4f, 0x33]),
+    ("source2rust_sdk_adapters_CSchemaType_IsA_Bitfield", 3763, [0x98, 0x95, 0xa0, 0x3d, 0x67, 0x9e, 0xe1, 0x15, 0x56, 0x45, 0xad, 0x5b, 0x85, 0xb9, 0xc0, 0xb3, 0xfd, 0xcf, 0xaf, 0xa9, 0x70, 0xfe, 0x5b, 0x61, 0x97, 0xb2, 0x93, 0x7d, 0xdf, 0x8e, 0x74, 0xf8]),
+    ("source2rust_sdk_adapters_CSchemaType_IsA_Builtin", 3764, [0x95, 0x2e, 0x91, 0x5d, 0x06, 0xe4, 0x52, 0xf3, 0x90, 0xbb, 0x7a, 0x68, 0xcc, 0xfb, 0x6d, 0xd7, 0xfd, 0x18, 0x99, 0x69, 0x69, 0x5e, 0xaa, 0xf8, 0x52, 0xe2, 0x2b, 0x48, 0x33, 0xe7, 0x1a, 0x92]),
+    ("source2rust_sdk_adapters_CSchemaType_IsA_DeclaredClass", 3765, [0x92, 0xc4, 0x51, 0x9f, 0xa3, 0x08, 0x4b, 0xca, 0x5c, 0x0d, 0x91, 0xd6, 0x2b, 0x1e, 0x62, 0xe5, 0x0b, 0x46, 0x73, 0xec, 0xdc, 0x80, 0xe9, 0xeb, 0x07, 0x40, 0x41, 0x4c, 0xe3, 0x82, 0x37, 0x5c]),
+    ("source2rust_sdk_adapters_CSchemaType_IsA_DeclaredEnum", 3766, [0x51, 0xba, 0xef, 0x47, 0x4c, 0x81, 0xa2, 0x52, 0x8d, 0x0d, 0xc0, 0xa1, 0x7c, 0xa8, 0xca, 0x91, 0x6f, 0x71, 0x7b, 0xda, 0xdb, 0xe3, 0x44, 0x4a, 0x80, 0x45, 0x6c, 0x64, 0x95, 0x25, 0x0b, 0x2f]),
+    ("source2rust_sdk_adapters_CSchemaType_IsA_FixedArray", 3767, [0x11, 0xde, 0x82, 0x27, 0xab, 0xc2, 0xb8, 0x9d, 0x14, 0x49, 0x5e, 0x05, 0x2a, 0x4f, 0x75, 0x8f, 0x53, 0xe0, 0x02, 0x1f, 0x91, 0x1d, 0x79, 0xef, 0x17, 0xf9, 0x14, 0xf9, 0x1a, 0x67, 0x5e, 0xda]),
+    ("source2rust_sdk_adapters_CSchemaType_IsA_Ptr", 3768, [0x22, 0x81, 0xeb, 0x3a, 0x5c, 0xfe, 0x91, 0x73, 0x81, 0x74, 0x1b, 0x4e, 0xbb, 0xe6, 0x86, 0x1a, 0xc0, 0xc8, 0x3d, 0x97, 0x07, 0x48, 0xbf, 0xd0, 0x39, 0x62, 0xe4, 0x01, 0x83, 0xc8, 0xf6, 0x89]),
+    ("source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic", 3769, [0xb2, 0xc7, 0xac, 0x46, 0x38, 0x06, 0x8f, 0xfd, 0xed, 0x79, 0x28, 0x9e, 0x14, 0xef, 0xf6, 0x56, 0x89, 0x06, 0x0a, 0x09, 0x8d, 0x7e, 0xaa, 0xe6, 0x35, 0xdb, 0x87, 0x41, 0x5d, 0x0e, 0xff, 0x0e]),
+    ("source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_CollectionOfT", 3770, [0xb1, 0x3e, 0x1f, 0x73, 0xab, 0x28, 0x1a, 0x76, 0x1c, 0x65, 0xf3, 0x22, 0x07, 0x01, 0xb5, 0xc7, 0xd1, 0xc1, 0x91, 0xd4, 0x1b, 0x0a, 0xe7, 0x18, 0x46, 0x65, 0xcb, 0x48, 0x0b, 0x16, 0xd8, 0x51]),
+    ("source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_I", 3771, [0x38, 0x49, 0x96, 0xdb, 0xe7, 0x18, 0x83, 0x5d, 0x94, 0x00, 0x33, 0xec, 0xe8, 0x0b, 0x06, 0x38, 0xd2, 0x38, 0xbf, 0xb0, 0x58, 0xc5, 0x41, 0xaf, 0xbe, 0x36, 0x1b, 0x54, 0x2f, 0xc3, 0x3f, 0x06]),
+    ("source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_T", 3772, [0x55, 0x1c, 0x06, 0xb0, 0x9d, 0x57, 0xdb, 0x8c, 0x04, 0x58, 0x0f, 0x0a, 0xd2, 0xc7, 0x5c, 0xe0, 0x07, 0x3e, 0x1a, 0xa6, 0x50, 0x05, 0xb5, 0x29, 0xa4, 0x79, 0x3c, 0x43, 0x3f, 0x08, 0x00, 0x58]),
+    ("source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_TT", 3773, [0xb7, 0xd2, 0x7c, 0x35, 0xe9, 0x4f, 0x58, 0x7d, 0xfc, 0xf0, 0x2a, 0xa5, 0xd9, 0x80, 0x8a, 0x04, 0x3c, 0xd4, 0xc8, 0x41, 0x53, 0xc5, 0x65, 0x43, 0xb4, 0xab, 0x35, 0x32, 0x93, 0xa9, 0x40, 0xa4]),
+    ("source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Bitfield", 3774, [0xf1, 0x6e, 0x82, 0xe6, 0x0e, 0xe7, 0x83, 0x96, 0x54, 0x6c, 0x94, 0x60, 0xfc, 0x65, 0x4b, 0x70, 0x04, 0xbd, 0xc5, 0x42, 0x57, 0x27, 0x72, 0x4d, 0x95, 0x00, 0x06, 0x0f, 0x28, 0xfa, 0xe6, 0x15]),
+    ("source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Builtin", 3775, [0x5d, 0x00, 0xde, 0x83, 0x6d, 0xe1, 0x62, 0xf9, 0x24, 0x86, 0x3a, 0x9f, 0x24, 0xc7, 0x82, 0xd0, 0x59, 0xf6, 0xbe, 0x93, 0xb9, 0xd3, 0x68, 0xf5, 0x48, 0x58, 0x84, 0x19, 0xb1, 0xc3, 0x14, 0x39]),
+    ("source2rust_sdk_adapters_CSchemaType_ReinterpretAs_DeclaredClass", 3776, [0xd9, 0x5f, 0x87, 0xdc, 0x34, 0xa5, 0x6c, 0xb5, 0x50, 0xda, 0x04, 0xf8, 0x4b, 0x03, 0xe3, 0x83, 0xb6, 0x1a, 0x2a, 0xec, 0x35, 0x76, 0x48, 0x0e, 0xe3, 0x1f, 0xc8, 0xee, 0x67, 0x09, 0x67, 0x79]),
+    ("source2rust_sdk_adapters_CSchemaType_ReinterpretAs_DeclaredEnum", 3777, [0x80, 0xf9, 0xcb, 0xa0, 0x96, 0xab, 0x82, 0xe1, 0x1d, 0x98, 0xb1, 0x25, 0x23, 0xd4, 0xac, 0xd1, 0x78, 0xeb, 0x46, 0x1a, 0xe8, 0xa0, 0x55, 0x2b, 0xb9, 0x50, 0xe9, 0x4a, 0xfe, 0xe6, 0x15, 0x9b]),
+    ("source2rust_sdk_adapters_CSchemaType_ReinterpretAs_FixedArray", 3778, [0x63, 0x52, 0x2b, 0xca, 0x51, 0x31, 0xda, 0xcb, 0xd3, 0xd4, 0x1e, 0x95, 0x6d, 0xd6, 0x1e, 0x97, 0x20, 0x13, 0x90, 0xde, 0xbd, 0x8d, 0xf3, 0x76, 0x6a, 0xee, 0xb5, 0xab, 0xc4, 0x75, 0xbb, 0xd4]),
+    ("source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Ptr", 3779, [0xe3, 0xef, 0x85, 0x4e, 0x9c, 0x78, 0x41, 0x5f, 0x16, 0xdc, 0x75, 0x22, 0xe1, 0xc8, 0xa4, 0xd2, 0xba, 0x20, 0x7d, 0x31, 0x55, 0x5a, 0x54, 0x22, 0x65, 0x9b, 0xce, 0xa9, 0xa4, 0xc7, 0x40, 0xcc]),
+    ("source2rust_sdk_adapters_CServerSideClientBase_ClientPrintfText", 3780, [0x74, 0x1f, 0x7f, 0x89, 0xc3, 0xe1, 0xf1, 0x61, 0x22, 0x8c, 0x86, 0x54, 0x35, 0xb0, 0x8a, 0x23, 0xd8, 0x1a, 0xd8, 0xcf, 0x61, 0x61, 0xf7, 0x83, 0xd2, 0x4e, 0xca, 0x40, 0x92, 0x43, 0x8f, 0xb2]),
+    ("source2rust_sdk_adapters_CUtlBuffer_Create", 3781, [0x23, 0xf5, 0x78, 0xa7, 0xef, 0x84, 0xba, 0x2f, 0x7d, 0x61, 0x79, 0x04, 0x31, 0x16, 0x83, 0x8b, 0xc2, 0x9e, 0xbf, 0x82, 0x45, 0x73, 0x86, 0x58, 0x5c, 0xe1, 0x6b, 0xf2, 0xa2, 0x21, 0x88, 0x02]),
+    ("source2rust_sdk_adapters_CUtlBuffer_Data", 3782, [0x86, 0x6f, 0x81, 0xc0, 0x7a, 0x29, 0xc8, 0x32, 0x11, 0xa5, 0x7c, 0xd5, 0x46, 0x7b, 0xd7, 0x94, 0x16, 0xa1, 0x17, 0xc6, 0x96, 0xd6, 0xfe, 0x06, 0xa7, 0xf2, 0xdc, 0x0e, 0x1c, 0xfe, 0x5f, 0x8d]),
+    ("source2rust_sdk_adapters_CUtlBuffer_Destroy", 3783, [0xc4, 0x58, 0x05, 0x69, 0x2b, 0x29, 0x20, 0x7f, 0x3b, 0x89, 0x96, 0xa2, 0x19, 0x6f, 0x8d, 0x51, 0xf5, 0xf2, 0x6c, 0x7b, 0x39, 0x9a, 0x79, 0x35, 0xe0, 0x78, 0x1e, 0xb6, 0x81, 0xb7, 0x89, 0xed]),
+    ("source2rust_sdk_adapters_CUtlBuffer_Size", 3784, [0x75, 0x58, 0xa3, 0x63, 0x9b, 0xa7, 0xdb, 0xc0, 0x88, 0x6b, 0x30, 0x6e, 0x67, 0xd4, 0xe6, 0xb5, 0x76, 0xf5, 0x07, 0xe0, 0x1d, 0x50, 0x8d, 0x98, 0xb4, 0x3d, 0xad, 0x0a, 0x5c, 0x2e, 0x78, 0xf8]),
+    ("source2rust_sdk_adapters_CUtlString_Destroy", 3785, [0x77, 0x25, 0xff, 0xd1, 0x5a, 0x2d, 0xfc, 0xb0, 0x7d, 0x6b, 0x21, 0x3a, 0x17, 0xc2, 0x06, 0x78, 0x70, 0x73, 0x9f, 0xe5, 0xc9, 0x23, 0x0f, 0xb1, 0x8f, 0x0a, 0x2c, 0xb7, 0x2d, 0xed, 0x91, 0x7e]),
+    ("source2rust_sdk_adapters_CUtlString_FromText", 3786, [0x7c, 0x70, 0x6d, 0x6a, 0xe9, 0x09, 0x40, 0xbc, 0x7b, 0x5c, 0xd3, 0x21, 0x26, 0xd8, 0x12, 0x6f, 0xd2, 0x13, 0xad, 0xe4, 0x36, 0xbd, 0xbf, 0x82, 0x9f, 0x28, 0xbc, 0x5c, 0xbf, 0xfb, 0x35, 0x22]),
+    ("source2rust_sdk_adapters_CUtlString_Text", 3787, [0xf4, 0x13, 0x2f, 0x60, 0x6d, 0x0b, 0xea, 0x45, 0x01, 0x34, 0x5f, 0xde, 0x74, 0xd1, 0x71, 0xaa, 0xf0, 0x12, 0x77, 0xe9, 0x22, 0xaa, 0xf0, 0x6f, 0x9e, 0xf3, 0xc3, 0x75, 0x4a, 0xa7, 0x03, 0x07]),
+    ("source2rust_sdk_adapters_ClientVectorBase_FindMatchWith", 3788, [0x14, 0x4c, 0x08, 0x29, 0xea, 0x92, 0xf2, 0x86, 0xf0, 0x75, 0xee, 0xcf, 0x90, 0x06, 0x60, 0x5a, 0xbf, 0x39, 0x76, 0x14, 0x6f, 0xec, 0xe8, 0x2e, 0x9f, 0xf8, 0xd9, 0xd8, 0xc5, 0xfb, 0x55, 0x0b]),
+    ("source2rust_sdk_adapters_ClientVectorBase_SortPredicateWith", 3789, [0xe9, 0xfc, 0x8a, 0xda, 0x55, 0xbb, 0x6d, 0xee, 0x6c, 0xc1, 0x0c, 0xf1, 0xbf, 0xc0, 0x27, 0x70, 0x66, 0x27, 0x5d, 0x1c, 0x39, 0xd8, 0x64, 0x6f, 0x89, 0x4e, 0x02, 0xa7, 0x4c, 0x9c, 0x55, 0xb9]),
+    ("source2rust_sdk_adapters_ClientVectorBase_SortWith", 3790, [0x01, 0x30, 0xd9, 0xc2, 0xe9, 0x0c, 0xee, 0xbd, 0xf3, 0xe1, 0x47, 0xfe, 0x9d, 0x6c, 0x7a, 0x7e, 0x16, 0xa2, 0xf9, 0x72, 0xde, 0xe4, 0x49, 0xe0, 0xc5, 0xc9, 0xcd, 0xad, 0x41, 0x93, 0x6e, 0x70]),
+    ("source2rust_sdk_adapters_ClientVectorBase_SortedFindLessOrEqualRangeWith", 3791, [0x01, 0xf5, 0x9f, 0x83, 0x0f, 0x85, 0x71, 0x2f, 0x32, 0xba, 0x4b, 0x05, 0x6e, 0x9b, 0x7c, 0xad, 0xdd, 0xdb, 0x85, 0x61, 0x76, 0xd5, 0x55, 0xa0, 0xdb, 0xab, 0xec, 0x9b, 0xe9, 0xeb, 0xde, 0x16]),
+    ("source2rust_sdk_adapters_ClientVectorBase_SortedFindLessOrEqualWith", 3792, [0xcc, 0x71, 0x04, 0x4c, 0x35, 0xda, 0xe2, 0x2c, 0x38, 0x76, 0xe2, 0x08, 0xcc, 0xd3, 0x52, 0x9c, 0x39, 0x03, 0xa2, 0x74, 0x9f, 0xa9, 0xfb, 0xf6, 0xf4, 0x17, 0x37, 0x80, 0x98, 0x0a, 0x07, 0x3a]),
+    ("source2rust_sdk_adapters_ClientVectorBase_SortedFindWith", 3793, [0x9c, 0x90, 0x3f, 0x7e, 0xfb, 0xe0, 0x7b, 0xd2, 0x6e, 0x4d, 0x4a, 0xc8, 0xc5, 0x79, 0x5a, 0xbd, 0x6a, 0x24, 0xa8, 0x56, 0x80, 0x84, 0xb0, 0x9c, 0x3f, 0xed, 0xff, 0xb6, 0x4c, 0xf4, 0x7e, 0x8a]),
+    ("source2rust_sdk_adapters_ClientVectorBase_SortedInsertWith", 3794, [0x03, 0x0c, 0x64, 0xa4, 0x37, 0x44, 0x3f, 0xad, 0x52, 0x18, 0xdc, 0x11, 0x20, 0x66, 0xba, 0x62, 0x70, 0x0d, 0x6c, 0xc4, 0x37, 0x9b, 0x87, 0x53, 0x43, 0x28, 0x01, 0x62, 0x43, 0x9a, 0x00, 0xdb]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Bool", 3795, [0x9e, 0xa8, 0xc0, 0x64, 0xfe, 0xf0, 0xd4, 0x81, 0xbe, 0xda, 0x87, 0xf8, 0xd0, 0xeb, 0xeb, 0x16, 0x45, 0x2f, 0xcb, 0xc7, 0xc3, 0x34, 0xe6, 0x33, 0x13, 0x29, 0xff, 0xe1, 0xf0, 0xa0, 0x79, 0x05]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Color", 3796, [0xcc, 0x88, 0xcf, 0x25, 0x82, 0x8a, 0xd4, 0x51, 0x25, 0xf5, 0xeb, 0xc3, 0x83, 0x10, 0x21, 0xd7, 0x66, 0xad, 0xc3, 0xea, 0x85, 0x0d, 0x8f, 0x02, 0x3f, 0x48, 0xd2, 0xea, 0xd3, 0xb9, 0x0f, 0xb1]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Float32", 3797, [0x95, 0x57, 0xdb, 0xf4, 0x9b, 0xc7, 0xea, 0x6f, 0xe5, 0x5c, 0x71, 0x05, 0xf7, 0xe1, 0xb3, 0xf0, 0xf3, 0x60, 0x75, 0x7d, 0x2b, 0x75, 0x7d, 0x0a, 0x2f, 0xd4, 0xad, 0x4d, 0xc2, 0x05, 0x53, 0x8d]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Float64", 3798, [0x74, 0xdf, 0x3f, 0xcc, 0x14, 0x53, 0xe7, 0xe5, 0xa2, 0xeb, 0x43, 0x7d, 0x8c, 0x3b, 0xfb, 0xee, 0x8e, 0xe0, 0xc8, 0x1e, 0x49, 0xc2, 0x76, 0xb6, 0xd5, 0x84, 0x9c, 0x4f, 0x58, 0x81, 0x75, 0x87]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int16", 3799, [0x6a, 0x2e, 0xbb, 0x1f, 0xc5, 0xfa, 0xfd, 0x6d, 0x02, 0x0a, 0x83, 0x5d, 0x1e, 0xf8, 0xe5, 0xee, 0xc4, 0xf1, 0xde, 0xd7, 0xf8, 0x94, 0x01, 0x52, 0x23, 0xf7, 0x9f, 0x61, 0xf6, 0x72, 0x1b, 0xc4]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int32", 3800, [0xd1, 0x58, 0x15, 0x30, 0x1b, 0x5a, 0x58, 0xf8, 0xbf, 0x88, 0xea, 0xe9, 0x1b, 0x00, 0xa6, 0x02, 0xe7, 0x09, 0xde, 0x3c, 0x7f, 0x6e, 0xed, 0x22, 0x21, 0x66, 0xe7, 0xa5, 0x92, 0xe0, 0xf4, 0x7e]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int64", 3801, [0x1e, 0xde, 0xb2, 0xc6, 0x2a, 0xb9, 0x45, 0x9e, 0x3e, 0x44, 0xab, 0x42, 0x8e, 0xf1, 0x24, 0x07, 0x1d, 0x0f, 0x82, 0x53, 0x1a, 0xcd, 0xc5, 0x99, 0x2d, 0x78, 0x6c, 0x91, 0x54, 0x89, 0xc2, 0xb5]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_QAngle", 3802, [0x06, 0x07, 0xc2, 0x0f, 0x79, 0x35, 0x33, 0x2f, 0x28, 0x67, 0x16, 0xc7, 0x17, 0x31, 0xe5, 0xee, 0x1e, 0xea, 0xff, 0x22, 0xda, 0xd7, 0xf4, 0xad, 0x65, 0xa0, 0x1b, 0x66, 0xde, 0x8e, 0x77, 0x13]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_String", 3803, [0xbd, 0xcc, 0x69, 0x05, 0x55, 0x26, 0x81, 0xf8, 0xca, 0xe7, 0xaa, 0xc7, 0xe0, 0x91, 0xa5, 0x6f, 0x96, 0x88, 0xc0, 0xe1, 0x1b, 0x3f, 0x19, 0x5d, 0xe0, 0xe0, 0x01, 0x55, 0x1b, 0x8a, 0x6d, 0xb8]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt16", 3804, [0xa1, 0xbf, 0x43, 0x48, 0x95, 0x60, 0xf9, 0xa6, 0xcc, 0xfc, 0x55, 0xfe, 0xbb, 0x3f, 0xe2, 0xdc, 0xa4, 0x26, 0xba, 0xc9, 0xdf, 0x3e, 0xe0, 0xd6, 0x7e, 0xb7, 0x17, 0x02, 0x0d, 0xc4, 0xf2, 0x69]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt32", 3805, [0x63, 0x77, 0x37, 0x50, 0x2a, 0x8e, 0x53, 0x38, 0xba, 0x7b, 0x6b, 0x05, 0xba, 0xa2, 0x40, 0x78, 0xad, 0xa6, 0x17, 0x0e, 0x4c, 0x39, 0x8d, 0x9e, 0x72, 0xb6, 0x4a, 0xf5, 0x87, 0x53, 0x2d, 0xdd]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt64", 3806, [0xe7, 0xfc, 0x5f, 0x06, 0xca, 0x21, 0xcd, 0xee, 0x43, 0x4d, 0xe1, 0x6a, 0x23, 0xe0, 0x24, 0x92, 0xcf, 0x4e, 0x26, 0xc6, 0x84, 0xca, 0x42, 0xd4, 0x25, 0x8b, 0x9a, 0x9a, 0x1e, 0x27, 0x43, 0xda]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector2", 3807, [0x85, 0x74, 0xdc, 0xde, 0xbc, 0x12, 0xa7, 0xd1, 0x25, 0x5d, 0x76, 0x02, 0xb7, 0x75, 0x4c, 0xab, 0x44, 0xa6, 0x86, 0x42, 0x3d, 0xd3, 0x15, 0x08, 0x4d, 0x43, 0x10, 0xc3, 0x3d, 0x45, 0xa1, 0x9d]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector3", 3808, [0x27, 0x4b, 0xdb, 0x31, 0x1a, 0x37, 0x42, 0xe3, 0x9e, 0x7d, 0xa2, 0xe3, 0xee, 0xf1, 0xd8, 0xe4, 0x10, 0xa0, 0x18, 0x59, 0x74, 0x4b, 0x7d, 0xfb, 0x89, 0x1e, 0xf5, 0x19, 0x6e, 0x70, 0xd5, 0x3d]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector4", 3809, [0x11, 0x80, 0x57, 0xf6, 0x96, 0x23, 0xaa, 0x6e, 0xd5, 0x3c, 0xe4, 0x04, 0xd1, 0xe2, 0x90, 0x73, 0xd3, 0x58, 0xd6, 0x1e, 0xb2, 0x52, 0x67, 0x30, 0x74, 0x0a, 0xe0, 0x41, 0x4a, 0x79, 0x17, 0xe5]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_GetAs_VectorWS", 3810, [0x4f, 0x87, 0x49, 0xb5, 0x3a, 0xa5, 0x56, 0x1c, 0xd9, 0xa1, 0x64, 0x01, 0x6d, 0xf9, 0x26, 0x2c, 0xd3, 0x42, 0x35, 0xb4, 0x5d, 0xd4, 0xf5, 0x3f, 0xb2, 0x55, 0x2c, 0xac, 0x52, 0xc8, 0x64, 0xe1]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Bool", 3811, [0x2b, 0x21, 0xbf, 0x76, 0x93, 0x57, 0xc9, 0x38, 0x15, 0xa9, 0x20, 0xca, 0xc2, 0xf5, 0x06, 0xe1, 0x31, 0xce, 0x01, 0xa5, 0x32, 0x63, 0x60, 0x2f, 0x78, 0x1b, 0x99, 0x76, 0xa5, 0x63, 0x75, 0x74]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Color", 3812, [0x0a, 0x0c, 0x4e, 0x74, 0x0e, 0x4b, 0x32, 0x0a, 0x90, 0x60, 0x08, 0x25, 0x97, 0xec, 0x05, 0x9b, 0x7b, 0x21, 0x73, 0x5d, 0xaa, 0x22, 0x65, 0x30, 0x89, 0x44, 0x38, 0xe6, 0xce, 0xed, 0x13, 0xb2]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Float32", 3813, [0xbc, 0x3e, 0x1a, 0xcc, 0x23, 0x28, 0x58, 0x5e, 0xff, 0x93, 0xe5, 0xc8, 0x27, 0xd8, 0xa1, 0xef, 0x7e, 0xa2, 0x6b, 0x02, 0x69, 0xaf, 0xc5, 0x59, 0xb3, 0x5c, 0x16, 0xdd, 0x4a, 0x41, 0xaf, 0x06]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Float64", 3814, [0xad, 0xea, 0x31, 0x73, 0x17, 0xfc, 0xf1, 0x54, 0x8a, 0x2e, 0xf9, 0x0d, 0x5b, 0x33, 0xf8, 0x7e, 0x3d, 0xf9, 0x79, 0xe8, 0xa6, 0x3a, 0x20, 0x02, 0x91, 0x14, 0x09, 0x1f, 0x7c, 0xb7, 0x23, 0xe2]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Int16", 3815, [0x80, 0x8c, 0xf3, 0x83, 0x7f, 0x5b, 0xf6, 0x02, 0x6f, 0x57, 0x78, 0x06, 0xdd, 0x37, 0x36, 0x10, 0x39, 0x0a, 0x6a, 0xe1, 0x71, 0x22, 0x8e, 0x98, 0xd7, 0xeb, 0x02, 0x99, 0x5a, 0xad, 0x3b, 0x92]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Int32", 3816, [0xb1, 0x13, 0x4a, 0x4f, 0x67, 0xa8, 0x50, 0x88, 0x27, 0x9f, 0xa2, 0x60, 0xcf, 0x98, 0x47, 0xd9, 0xcb, 0x60, 0xb7, 0x95, 0x0f, 0xd6, 0x29, 0xa7, 0x57, 0x46, 0x5e, 0x55, 0xd1, 0x93, 0xb5, 0x79]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Int64", 3817, [0x18, 0xe5, 0xf1, 0x19, 0xfe, 0xcb, 0x1e, 0xb7, 0x56, 0x05, 0x60, 0xb1, 0x5d, 0x4f, 0x5b, 0x9b, 0x4d, 0x04, 0x46, 0x5b, 0x9c, 0x03, 0xbf, 0x90, 0x7d, 0x29, 0x31, 0x1d, 0x31, 0x17, 0xf5, 0x0b]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_QAngle", 3818, [0xd9, 0xeb, 0xa7, 0x4d, 0x59, 0xfa, 0xd1, 0x86, 0x68, 0x16, 0x8e, 0xde, 0x61, 0x5e, 0x84, 0x39, 0xc8, 0x42, 0x25, 0xc1, 0x35, 0x8c, 0x8a, 0xb9, 0x7d, 0x20, 0xb4, 0x0c, 0xb3, 0x5d, 0xd6, 0xcd]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_String", 3819, [0xcd, 0xbf, 0xaa, 0xd2, 0x7e, 0x75, 0x1c, 0x1b, 0x88, 0xc9, 0x4a, 0x2b, 0x09, 0xf2, 0xb8, 0xfc, 0x37, 0x84, 0x30, 0xf5, 0xc4, 0x4d, 0x8b, 0xab, 0x58, 0xbc, 0x44, 0x5b, 0xd5, 0xa8, 0x3d, 0x6f]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_UInt16", 3820, [0x98, 0x99, 0x5c, 0xe8, 0xc9, 0x72, 0xcb, 0xf5, 0xef, 0x87, 0x19, 0xaa, 0x0c, 0x06, 0xd0, 0x6e, 0xa7, 0x39, 0x67, 0x5a, 0x63, 0x98, 0x7a, 0x1b, 0x1b, 0xd4, 0xf3, 0xa7, 0xa6, 0xa2, 0x15, 0xaa]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_UInt32", 3821, [0x0c, 0xba, 0x98, 0x02, 0xda, 0xd4, 0xc2, 0x2f, 0x65, 0x8a, 0x66, 0x3d, 0x02, 0xf7, 0xe9, 0x1a, 0x4f, 0x0b, 0x90, 0x15, 0x4e, 0xae, 0xfd, 0x2a, 0xbb, 0x72, 0x15, 0xbb, 0xf5, 0xf5, 0x28, 0x37]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_UInt64", 3822, [0x4e, 0x9b, 0x3e, 0xc7, 0x29, 0xf0, 0xbe, 0xb5, 0x17, 0x52, 0xfb, 0x57, 0x6f, 0x70, 0x88, 0xff, 0x6e, 0xaf, 0x76, 0xc7, 0x76, 0x57, 0xd2, 0xe8, 0xfd, 0x3f, 0x4c, 0xa2, 0x1f, 0x22, 0xca, 0x4b]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Vector2", 3823, [0xc7, 0x68, 0x52, 0xf0, 0xfd, 0x34, 0x90, 0x40, 0x5b, 0xaa, 0x23, 0x0c, 0xb3, 0x17, 0xa2, 0xf1, 0x85, 0xa0, 0xd3, 0x41, 0xb7, 0xc5, 0x96, 0x17, 0xd7, 0xb6, 0xc8, 0xe9, 0x92, 0xb7, 0xc5, 0xd4]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Vector3", 3824, [0x5d, 0xc6, 0x22, 0x06, 0xc9, 0x24, 0xc9, 0x0c, 0x4b, 0xc6, 0xbd, 0x74, 0x6a, 0x90, 0x27, 0x75, 0x82, 0xd4, 0x09, 0xbe, 0x4f, 0x6b, 0xa2, 0x92, 0xbf, 0x9f, 0x18, 0xc6, 0xfb, 0x37, 0xde, 0xac]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Vector4", 3825, [0x70, 0x95, 0xb7, 0xf6, 0xfc, 0xa2, 0x40, 0x3a, 0x82, 0x79, 0xf2, 0xf0, 0xf9, 0xc6, 0xaf, 0x21, 0x15, 0x6a, 0x9b, 0x2c, 0xd0, 0xc4, 0xb9, 0xc8, 0xc1, 0x44, 0xdb, 0x6b, 0xff, 0x44, 0x8d, 0xe7]),
+    ("source2rust_sdk_adapters_ConVarRefAbstract_SetAs_VectorWS", 3826, [0xe4, 0x94, 0xa7, 0x06, 0x58, 0x41, 0x6b, 0x9d, 0xc8, 0x36, 0xb1, 0xa5, 0xc6, 0x50, 0x14, 0xe5, 0x1a, 0xc2, 0xa3, 0xdc, 0x8f, 0x05, 0x39, 0x25, 0x02, 0x1a, 0x1b, 0x13, 0x32, 0x53, 0x9f, 0x6f]),
+    ("source2rust_sdk_adapters_EntityClassMap_At", 3827, [0xcd, 0x74, 0x3a, 0x9e, 0xda, 0x2c, 0x67, 0xa0, 0x23, 0xf5, 0x70, 0x8c, 0x08, 0x49, 0xbe, 0xbe, 0x9c, 0x75, 0xca, 0xa1, 0x67, 0x2c, 0xbf, 0xbc, 0x6f, 0x18, 0x17, 0x35, 0x34, 0xcd, 0xc7, 0xd8]),
+    ("source2rust_sdk_adapters_EntityClassMap_AtMut", 3828, [0x5e, 0xd7, 0x76, 0x42, 0x2a, 0xa0, 0x49, 0xf4, 0x83, 0xf9, 0x43, 0x29, 0xd5, 0x18, 0x4e, 0xb1, 0x61, 0x43, 0x40, 0x1e, 0x41, 0xbf, 0x53, 0x23, 0x66, 0x09, 0x6a, 0x9d, 0xa9, 0x70, 0x39, 0x0a]),
+    ("source2rust_sdk_adapters_EntityClassMap_Count", 3829, [0xf6, 0x83, 0x4d, 0xc8, 0x73, 0x39, 0x9f, 0x48, 0x00, 0xcf, 0xab, 0x87, 0x5a, 0x45, 0x2d, 0xfb, 0xd7, 0x1b, 0xcb, 0x04, 0x9f, 0xef, 0x92, 0x21, 0xe3, 0x65, 0x35, 0x8d, 0x12, 0x7a, 0x5c, 0x4e]),
+    ("source2rust_sdk_adapters_EntityClassMap_Find", 3830, [0x7e, 0x83, 0xb2, 0x01, 0x18, 0x1b, 0xeb, 0x1d, 0x9d, 0x0d, 0x82, 0xbc, 0x1d, 0xe7, 0x83, 0x92, 0x02, 0x3b, 0x3d, 0x01, 0xb9, 0x63, 0xc9, 0x70, 0x6d, 0xf0, 0x5d, 0x20, 0x11, 0x90, 0xbf, 0x7f]),
+    ("source2rust_sdk_adapters_EntityClassMap_First", 3831, [0x8f, 0x40, 0x98, 0xd1, 0x90, 0x6a, 0x27, 0x9a, 0xb4, 0x3f, 0x72, 0x13, 0x75, 0xc1, 0x3f, 0xda, 0x59, 0xca, 0x7b, 0x3d, 0x80, 0x51, 0xf4, 0xbd, 0x57, 0x59, 0xac, 0x82, 0x4a, 0x6d, 0x2d, 0xd5]),
+    ("source2rust_sdk_adapters_EntityClassMap_Insert", 3832, [0xe3, 0x39, 0x1f, 0x58, 0x4a, 0x0d, 0xcb, 0x1e, 0x8b, 0xe1, 0xcc, 0xdf, 0xa1, 0x33, 0x3b, 0x12, 0xc3, 0x26, 0x50, 0xb3, 0xa9, 0x8d, 0xc5, 0x8f, 0x36, 0x89, 0x6d, 0x7a, 0xf9, 0x76, 0xc1, 0x9e]),
+    ("source2rust_sdk_adapters_EntityClassMap_IsValidIndex", 3833, [0xf6, 0x41, 0xd6, 0xb5, 0xb0, 0x6b, 0x4b, 0xff, 0xcb, 0x5f, 0xf8, 0x94, 0xc9, 0xd2, 0x38, 0xe5, 0x37, 0xec, 0xb2, 0xf6, 0x7c, 0x27, 0x1b, 0x70, 0xe7, 0x05, 0x20, 0xbf, 0x9d, 0x09, 0x7f, 0x7b]),
+    ("source2rust_sdk_adapters_EntityClassMap_Key", 3834, [0xfb, 0x01, 0xb1, 0x65, 0xfa, 0x0c, 0x9a, 0xf0, 0xc8, 0xf9, 0xb7, 0x1a, 0xc6, 0x22, 0x1c, 0x66, 0x38, 0xc6, 0xb3, 0xc7, 0xa9, 0xa0, 0xcb, 0xff, 0xd6, 0xdd, 0xad, 0xd9, 0x64, 0x7e, 0xd8, 0x77]),
+    ("source2rust_sdk_adapters_EntityClassMap_Next", 3835, [0x58, 0x9f, 0x78, 0x3e, 0x61, 0x1e, 0x8a, 0x82, 0xc7, 0xf9, 0xc4, 0x71, 0xed, 0x98, 0x22, 0x9e, 0x9f, 0x60, 0x2f, 0xca, 0x63, 0x83, 0x97, 0xa2, 0xff, 0x61, 0xa1, 0x8a, 0x24, 0x7e, 0xe2, 0xf4]),
+    ("source2rust_sdk_adapters_EntityClassMap_Remove", 3836, [0x42, 0x44, 0xbd, 0xad, 0x8e, 0xf6, 0x28, 0x44, 0x34, 0x8f, 0xd7, 0x4a, 0xa7, 0xea, 0x83, 0x0d, 0x64, 0xef, 0xcb, 0x4e, 0x1b, 0x4f, 0x96, 0xd6, 0x41, 0xec, 0xf8, 0x10, 0x4e, 0xa3, 0x7b, 0x7d]),
+    ("source2rust_sdk_adapters_EntityClassMap_RemoveAll", 3837, [0x4c, 0x02, 0xad, 0xca, 0xc9, 0xf3, 0x0d, 0xf4, 0x79, 0x94, 0xa9, 0x9c, 0x47, 0x27, 0x61, 0xed, 0x40, 0x02, 0xd9, 0x29, 0x98, 0x89, 0x2a, 0xab, 0x12, 0xaa, 0xa3, 0x22, 0x6f, 0xfd, 0x31, 0x3d]),
+    ("source2rust_sdk_adapters_FileFindHandle_Create", 3838, [0xc2, 0xf7, 0xc5, 0x8f, 0xc1, 0xcb, 0x74, 0x14, 0x8d, 0x27, 0x05, 0xde, 0x6f, 0x96, 0x18, 0x19, 0x7e, 0x0f, 0xd1, 0x16, 0x68, 0xda, 0xc8, 0x30, 0x60, 0x3f, 0x23, 0x7b, 0x1d, 0xcb, 0x9e, 0xfc]),
+    ("source2rust_sdk_adapters_IConVarListener_Subscribe", 3839, [0x61, 0xa2, 0xe1, 0xbd, 0xb8, 0x6e, 0xa2, 0x72, 0x0f, 0xc6, 0xd6, 0xfd, 0x0d, 0xa4, 0x3e, 0x42, 0xfb, 0xba, 0x95, 0xa6, 0x8b, 0xc2, 0x0c, 0x8a, 0x22, 0xd2, 0x49, 0xd5, 0xb3, 0xe8, 0x01, 0x65]),
+    ("source2rust_sdk_adapters_IConVarListener_Unsubscribe", 3840, [0xff, 0x4a, 0x2f, 0x21, 0x76, 0x28, 0x40, 0x2d, 0x0a, 0x43, 0x29, 0xe3, 0x77, 0x68, 0x36, 0x85, 0x69, 0x0d, 0xcb, 0x96, 0x5e, 0x37, 0xdf, 0x4e, 0x61, 0x69, 0xc5, 0x52, 0x25, 0x28, 0xaf, 0x8d]),
+    ("source2rust_sdk_adapters_ICvar_InstallGlobalChangeCallback", 3841, [0xdb, 0xf4, 0x06, 0x7b, 0x31, 0x29, 0xf8, 0x85, 0x01, 0x05, 0x69, 0xa3, 0xac, 0x87, 0xd3, 0x12, 0x3b, 0x12, 0x34, 0xd1, 0x27, 0xd7, 0xc8, 0xc8, 0x8b, 0xa2, 0x83, 0xdf, 0xd9, 0x51, 0xc7, 0x42]),
+    ("source2rust_sdk_adapters_ICvar_RemoveGlobalChangeCallback", 3842, [0x84, 0x0c, 0xb2, 0x2a, 0x4d, 0x86, 0x57, 0x0c, 0x8d, 0x26, 0x64, 0xd8, 0xf9, 0x70, 0xff, 0xcd, 0x39, 0xfe, 0x13, 0x58, 0x07, 0x91, 0x73, 0x6a, 0x7e, 0x69, 0xc3, 0x16, 0x3a, 0x7f, 0xe4, 0x2a]),
+    ("source2rust_sdk_adapters_IFileSystem_FPrintfText", 3843, [0x39, 0x20, 0x4e, 0xb2, 0x17, 0xcc, 0x52, 0x8a, 0x49, 0x34, 0xec, 0x1d, 0x79, 0x42, 0xfb, 0x93, 0x1d, 0x3f, 0x72, 0x85, 0x5c, 0xf4, 0x17, 0x42, 0xe7, 0x45, 0xa5, 0xaf, 0x2c, 0xec, 0xfb, 0x98]),
+    ("source2rust_sdk_adapters_INetworkGameServer_BroadcastPrintfText", 3844, [0xa2, 0x16, 0xbb, 0x1c, 0x4f, 0xa2, 0xde, 0x6c, 0x8e, 0x43, 0xe2, 0xca, 0x05, 0xe3, 0x37, 0xf2, 0x0f, 0x78, 0x70, 0xa2, 0xbf, 0xe0, 0xb5, 0xb8, 0x39, 0x11, 0xdd, 0xe6, 0x8a, 0x8c, 0x31, 0x1a]),
+    ("source2rust_sdk_adapters_INetworkMessageProcessingPreFilter_Subscribe", 3845, [0x39, 0xdf, 0x0d, 0x6c, 0x6f, 0xb4, 0xbf, 0x00, 0x2d, 0xf6, 0x62, 0x5e, 0xb2, 0x9d, 0x69, 0xd3, 0x0d, 0xcb, 0xf5, 0xbe, 0xac, 0x66, 0x96, 0xd7, 0x53, 0x10, 0x04, 0x89, 0x00, 0xb4, 0xf7, 0x15]),
+    ("source2rust_sdk_adapters_INetworkMessageProcessingPreFilter_Unsubscribe", 3846, [0x00, 0x42, 0x66, 0x32, 0x4a, 0x19, 0xe8, 0x1a, 0x76, 0x6b, 0x61, 0xbf, 0x4a, 0xd7, 0x6b, 0x11, 0xd1, 0x1b, 0x7b, 0x20, 0x8b, 0xf3, 0x7b, 0x05, 0xd9, 0x20, 0x6e, 0x43, 0x73, 0x3f, 0xb2, 0x78]),
+    ("source2rust_sdk_adapters_IVEngineServer2_ClientCommandText", 3847, [0x7f, 0x5e, 0x86, 0xf5, 0x37, 0xd3, 0xdd, 0xe7, 0xf2, 0x2b, 0xab, 0x0a, 0xd1, 0xff, 0x87, 0x16, 0x6e, 0x94, 0x62, 0x72, 0x56, 0xa4, 0x72, 0x89, 0x5e, 0x5c, 0x72, 0x8d, 0x85, 0xda, 0xaf, 0x51]),
+    ("source2rust_sdk_adapters_IntVectorBase_FindMatchWith", 3848, [0x6e, 0xf5, 0x59, 0xeb, 0x10, 0xdd, 0xe9, 0x91, 0xe2, 0x18, 0xd5, 0x0b, 0x71, 0x5f, 0xf8, 0x7d, 0xe9, 0x0a, 0x8e, 0x67, 0x73, 0xfa, 0xae, 0xdb, 0x62, 0xf4, 0x14, 0x15, 0x42, 0x98, 0x71, 0x9c]),
+    ("source2rust_sdk_adapters_IntVectorBase_SortPredicateWith", 3849, [0xec, 0x2d, 0x3f, 0xef, 0x28, 0xd7, 0x60, 0xa8, 0x4c, 0xa3, 0xca, 0x4e, 0xac, 0xa9, 0x28, 0x31, 0xc3, 0x6b, 0x85, 0x67, 0x7a, 0x07, 0xf4, 0x1b, 0xe6, 0xe8, 0x9f, 0x52, 0xa8, 0xb6, 0x18, 0x2c]),
+    ("source2rust_sdk_adapters_IntVectorBase_SortWith", 3850, [0x9b, 0x3c, 0x1f, 0x82, 0xa3, 0xd5, 0xdd, 0x4e, 0xa9, 0x52, 0xd4, 0x22, 0x60, 0x68, 0x48, 0xc1, 0xbd, 0xb8, 0x37, 0xc6, 0x0b, 0x2f, 0x5b, 0x46, 0x96, 0xed, 0x9b, 0x36, 0x1b, 0x9b, 0x59, 0xf2]),
+    ("source2rust_sdk_adapters_IntVectorBase_SortedFindLessOrEqualRangeWith", 3851, [0x05, 0xc9, 0xe7, 0xd8, 0x9c, 0xdc, 0xde, 0xe5, 0xd0, 0x6f, 0x1e, 0x08, 0x82, 0x1b, 0xa2, 0x89, 0x22, 0x68, 0x25, 0x48, 0xd4, 0xea, 0xce, 0xe2, 0xd5, 0x14, 0x32, 0x65, 0x7d, 0x91, 0x8a, 0x13]),
+    ("source2rust_sdk_adapters_IntVectorBase_SortedFindLessOrEqualWith", 3852, [0xf9, 0x1e, 0xcf, 0xb2, 0x6d, 0x87, 0x57, 0x05, 0xc6, 0x52, 0xdc, 0x6e, 0x30, 0x0c, 0xdb, 0x10, 0xd0, 0x77, 0x1c, 0x5e, 0x4d, 0x6c, 0x2c, 0x51, 0x72, 0x1a, 0x86, 0xd4, 0xdc, 0x48, 0xb7, 0xc0]),
+    ("source2rust_sdk_adapters_IntVectorBase_SortedFindWith", 3853, [0x97, 0x16, 0x11, 0xc4, 0xe8, 0x8f, 0xa4, 0xe3, 0x12, 0xa1, 0xc2, 0x8f, 0xcd, 0xb5, 0x49, 0xbc, 0xa6, 0x31, 0xb1, 0x17, 0x95, 0x55, 0x64, 0x1f, 0x0a, 0xe5, 0xe5, 0x3a, 0x7d, 0x8c, 0x1d, 0x15]),
+    ("source2rust_sdk_adapters_IntVectorBase_SortedInsertWith", 3854, [0x63, 0xb6, 0x4c, 0x5a, 0x78, 0x28, 0x44, 0x5e, 0x5f, 0xe3, 0xa5, 0xe3, 0xd0, 0xdc, 0xd4, 0xe2, 0xe1, 0xaa, 0x1e, 0xb6, 0xdb, 0xa5, 0x4f, 0xb6, 0x75, 0x96, 0x97, 0xee, 0x6f, 0x7a, 0x49, 0xcd]),
+    ("source2rust_sdk_adapters_KeyValues_Delete", 3855, [0x18, 0x1e, 0xea, 0xf1, 0x60, 0x27, 0x26, 0x77, 0x97, 0xaa, 0xf3, 0x6a, 0x8e, 0xab, 0xa2, 0x44, 0x9c, 0x16, 0xed, 0xd3, 0x29, 0xe7, 0xc8, 0x6a, 0x9a, 0xd9, 0xca, 0x79, 0xb5, 0x80, 0xba, 0x47]),
+    ("source2rust_sdk_adapters_NetworkObserver_Dropped", 3856, [0xb2, 0x67, 0x2a, 0x12, 0xf1, 0x77, 0x6b, 0x56, 0x9f, 0x5c, 0xc2, 0xa3, 0xf3, 0x56, 0xb6, 0x91, 0x9f, 0xd8, 0x21, 0x8f, 0x4c, 0xd4, 0xa7, 0x61, 0xf4, 0x69, 0x27, 0x1a, 0x8c, 0xd0, 0x94, 0x0d]),
+    ("source2rust_sdk_adapters_NetworkObserver_Subscribe", 3857, [0x69, 0x04, 0xaa, 0x67, 0x14, 0xef, 0x32, 0x26, 0xd7, 0x42, 0x7a, 0x70, 0xd8, 0xe2, 0x2c, 0x88, 0xad, 0x19, 0x22, 0xd7, 0x21, 0x58, 0x6a, 0x37, 0xf9, 0x27, 0x68, 0x18, 0x2d, 0x31, 0x8c, 0x3e]),
+    ("source2rust_sdk_adapters_NetworkObserver_Unsubscribe", 3858, [0x78, 0xb7, 0x53, 0x26, 0xa6, 0xca, 0x0c, 0xdc, 0xb9, 0x78, 0xd4, 0x8c, 0xa6, 0x32, 0x4c, 0xab, 0xca, 0xe3, 0x6a, 0x53, 0x9d, 0xc2, 0x69, 0xfb, 0xe8, 0x93, 0x68, 0xfe, 0x85, 0x40, 0x4d, 0xf2]),
+    ("source2rust_sdk_adapters_NetworkVarOverrides_Add", 3859, [0xb0, 0x67, 0x55, 0x1c, 0xd9, 0x81, 0x6e, 0x10, 0x1f, 0x95, 0x52, 0xfb, 0x10, 0xbe, 0xb8, 0x1b, 0x55, 0xda, 0xc4, 0x9c, 0x00, 0x06, 0x3e, 0xdf, 0x2b, 0xc2, 0x6b, 0x9b, 0x87, 0xf3, 0x04, 0x42]),
+    ("source2rust_sdk_adapters_NetworkVarOverrides_At", 3860, [0xa4, 0x46, 0x28, 0xce, 0xe1, 0xa8, 0xb6, 0x02, 0xe8, 0x33, 0xf9, 0x50, 0x87, 0x29, 0xd4, 0x31, 0x18, 0x7f, 0x99, 0x53, 0xfb, 0xe1, 0x6c, 0x30, 0x66, 0x8d, 0x12, 0x19, 0x81, 0xab, 0x64, 0xfc]),
+    ("source2rust_sdk_adapters_NetworkVarOverrides_AtMut", 3861, [0xb2, 0x6c, 0x6c, 0xe4, 0x75, 0xd4, 0x08, 0x26, 0xdb, 0xe7, 0x26, 0xae, 0xbb, 0x76, 0x21, 0x0b, 0xcc, 0xe5, 0x34, 0x7f, 0xe7, 0x16, 0xdc, 0xac, 0x9f, 0x4d, 0xc5, 0xc5, 0xa8, 0xc2, 0x98, 0x3c]),
+    ("source2rust_sdk_adapters_NetworkVarOverrides_Count", 3862, [0x9b, 0x67, 0xb9, 0x53, 0xcf, 0x58, 0xac, 0x44, 0x4b, 0x8f, 0xe8, 0xef, 0x00, 0xf3, 0x45, 0x7d, 0xe9, 0x51, 0xce, 0x83, 0x79, 0x2d, 0xb8, 0xf5, 0x73, 0x3a, 0x3d, 0xf5, 0xf1, 0xb6, 0x6c, 0xdf]),
+    ("source2rust_sdk_adapters_NetworkVarOverrides_Remove", 3863, [0x05, 0x12, 0x79, 0xb8, 0xe2, 0x13, 0xad, 0x4f, 0x91, 0x98, 0xff, 0x97, 0x0e, 0x56, 0x5a, 0xde, 0x57, 0xb6, 0x94, 0x9e, 0xf0, 0xa8, 0xac, 0x7c, 0x57, 0x42, 0x0f, 0x40, 0xeb, 0x7c, 0xa3, 0x41]),
+    ("source2rust_sdk_adapters_NetworkVarOverrides_RemoveAll", 3864, [0xa4, 0x43, 0xfc, 0x1d, 0xf8, 0x8e, 0x3d, 0xcd, 0xd5, 0xdb, 0xec, 0x3e, 0x3b, 0x9d, 0xf7, 0x8a, 0x2e, 0x23, 0x10, 0xf7, 0x9e, 0xb0, 0xa7, 0xaf, 0x95, 0xbb, 0xc4, 0x40, 0xe2, 0xf1, 0xbd, 0x62]),
+    ("source2rust_sdk_adapters_SerializerClassDict_At", 3865, [0x68, 0xf7, 0x28, 0xe0, 0x4a, 0x90, 0x76, 0xff, 0xa4, 0x2e, 0xfa, 0x58, 0x4d, 0x12, 0x98, 0x17, 0x92, 0x83, 0x1e, 0x88, 0xff, 0xa7, 0x66, 0x8e, 0x08, 0x88, 0xf7, 0xb4, 0xd4, 0xe6, 0x0a, 0x3c]),
+    ("source2rust_sdk_adapters_SerializerClassDict_AtMut", 3866, [0x09, 0xb0, 0xfe, 0xfb, 0xf2, 0xb5, 0xd1, 0x91, 0xb5, 0x33, 0x5e, 0x41, 0x32, 0x20, 0x18, 0xe2, 0x74, 0x8d, 0x3a, 0xa9, 0x44, 0xc6, 0xc0, 0x95, 0x60, 0xfd, 0x72, 0xc7, 0xf0, 0xb0, 0xc1, 0xb5]),
+    ("source2rust_sdk_adapters_SerializerClassDict_Count", 3867, [0xd8, 0xac, 0x85, 0x9e, 0x24, 0xc4, 0x10, 0xed, 0xa3, 0x76, 0x51, 0xd2, 0xb6, 0x5f, 0xde, 0x10, 0x91, 0x10, 0x20, 0x7e, 0x39, 0x15, 0xff, 0xb6, 0x76, 0x7d, 0x61, 0x6f, 0xe8, 0x82, 0x65, 0x98]),
+    ("source2rust_sdk_adapters_SerializerClassDict_Find", 3868, [0x99, 0x9c, 0xf1, 0x61, 0xe3, 0x32, 0xfa, 0xe1, 0xfb, 0x26, 0x09, 0x00, 0x6e, 0x89, 0x88, 0xc6, 0x42, 0x66, 0x88, 0xd0, 0xbc, 0x93, 0x2d, 0xb8, 0xc7, 0x4b, 0x97, 0x01, 0xee, 0x96, 0xeb, 0xd8]),
+    ("source2rust_sdk_adapters_SerializerClassDict_First", 3869, [0x6f, 0xfc, 0x0e, 0x62, 0xb1, 0x26, 0x55, 0x62, 0x03, 0x2e, 0x95, 0x1d, 0x9d, 0xa7, 0x08, 0x7e, 0x24, 0x61, 0xa4, 0x83, 0xdc, 0xd8, 0x4a, 0xc2, 0x0f, 0xfc, 0xcb, 0xa2, 0x05, 0xe6, 0x30, 0x5b]),
+    ("source2rust_sdk_adapters_SerializerClassDict_Insert", 3870, [0xcf, 0x89, 0xef, 0x6a, 0x9d, 0xe1, 0xe6, 0x7a, 0x5e, 0xc7, 0x04, 0xe2, 0xd1, 0xb0, 0x30, 0xc2, 0x22, 0xd2, 0x14, 0x61, 0x0d, 0x7d, 0xff, 0x17, 0xf6, 0x94, 0xfe, 0x41, 0x36, 0x99, 0x33, 0xee]),
+    ("source2rust_sdk_adapters_SerializerClassDict_IsValidIndex", 3871, [0xa3, 0x81, 0x49, 0x51, 0xc1, 0x5a, 0x7f, 0x80, 0x2b, 0x02, 0xa2, 0x60, 0x07, 0x2f, 0xce, 0xd3, 0x69, 0x4a, 0x83, 0xac, 0x56, 0x2f, 0xa9, 0xf6, 0x2a, 0xc7, 0x0b, 0x3a, 0x0e, 0x80, 0x07, 0xeb]),
+    ("source2rust_sdk_adapters_SerializerClassDict_Key", 3872, [0x7b, 0x74, 0xb5, 0xaa, 0xde, 0xc1, 0x04, 0xde, 0xc3, 0x1a, 0x6b, 0x98, 0x4f, 0xec, 0x6f, 0xb8, 0xd4, 0x0d, 0x9f, 0x61, 0xf3, 0xf9, 0x64, 0x65, 0x00, 0x19, 0x58, 0x17, 0x0c, 0x96, 0x40, 0x71]),
+    ("source2rust_sdk_adapters_SerializerClassDict_Next", 3873, [0x17, 0x38, 0x23, 0x4a, 0xb5, 0xe5, 0x6a, 0x52, 0x64, 0xf7, 0x86, 0x1e, 0xfa, 0x9c, 0xbc, 0x7a, 0xe8, 0x80, 0xfe, 0x3a, 0x31, 0x13, 0xe1, 0x6c, 0x74, 0x9c, 0x56, 0xb8, 0x08, 0xc0, 0x2b, 0x73]),
+    ("source2rust_sdk_adapters_SerializerClassDict_Remove", 3874, [0x7e, 0x91, 0x7d, 0x73, 0xb0, 0xb6, 0xee, 0xb5, 0xd7, 0x2b, 0xbd, 0x9e, 0xd1, 0x55, 0xa1, 0x44, 0xe2, 0x0a, 0xb5, 0x60, 0x48, 0xfb, 0x4d, 0x5b, 0x09, 0x72, 0x30, 0x22, 0xb1, 0x36, 0xc3, 0x94]),
+    ("source2rust_sdk_adapters_SerializerClassDict_RemoveAll", 3875, [0xc7, 0xb9, 0x45, 0xfa, 0x7d, 0x3c, 0xf1, 0xdd, 0xcb, 0x6b, 0xbb, 0xd4, 0xb4, 0xef, 0xce, 0x1b, 0x59, 0x8d, 0x96, 0xdb, 0x50, 0xb6, 0x21, 0xcc, 0x2c, 0x2d, 0xae, 0x5a, 0x7b, 0x19, 0x25, 0x5d]),
+    ("vec4_invalid_get", 3876, [0xd7, 0x92, 0x0f, 0xce, 0x93, 0x50, 0xac, 0x55, 0x52, 0x68, 0x6f, 0x43, 0x1a, 0x42, 0x0f, 0xf5, 0xdc, 0x8b, 0x8b, 0x0e, 0x2f, 0x11, 0x7b, 0xfe, 0x59, 0x7f, 0x5c, 0xc3, 0xfb, 0xde, 0x2f, 0x1d]),
+    ("vec4_origin_get", 3877, [0x60, 0x52, 0x81, 0xa9, 0xca, 0xd1, 0x0b, 0x73, 0xe2, 0xb2, 0x3a, 0x57, 0x18, 0xb0, 0xc6, 0x64, 0xf9, 0xaf, 0xb2, 0x6f, 0x13, 0xb6, 0xe9, 0x0d, 0xc7, 0xa5, 0x54, 0xb2, 0xe0, 0x06, 0xf8, 0x2d]),
 ];

@@ -21,8 +21,9 @@ fn package_external_bindings() {
     )).unwrap();
     let mut config = serde_json::json!({
         "extension": "test-server-config",
-        "headers": ["engine2/isource2serverconfig.h", "resourcesystem/iresourcesystem.h", "filesystem/ifilesystem.h", "networkbasetypes.pb.h", "tier0/icvar.h"],
+        "headers": ["engine2/isource2serverconfig.h", "resourcesystem/iresourcesystem.h", "filesystem/ifilesystem.h", "networkbasetypes.pb.h", "tier0/icvar.h", "mathlib/mathlib.h"],
         "types": ["ISource2ServerConfig", "IResourceSystem", "IMemoryMappedFile"],
+        "functions": ["GetBarycentricCoords2D"],
         "callbacks": {"IConVarListener": {"owner": "ICvar", "register": "RegisterCreationListeners", "unregister": "RemoveCreationListeners"}},
         "virtual_hooks": true
     });
@@ -80,6 +81,10 @@ pub unsafe fn load(sdk: Sdk, owner: *mut types::ICvar) -> Result<Option<State>, 
     assert_eq!(fs::read(&report).unwrap(), previous);
 
     let coverage: serde_json::Value = serde_json::from_slice(&previous).unwrap();
+    assert_eq!(
+        coverage["public_api"]["fn GetBarycentricCoords2D"],
+        "(*const types::Vector2D, *const types::Vector2D, *const types::Vector2D, *const types::Vector2D, *mut f32) -> ()"
+    );
     let protobuf = coverage["protobuf_inputs"].as_object().unwrap();
     assert!(protobuf.contains_key("networkbasetypes.pb.h"));
     assert!(protobuf.contains_key("network_connection.pb.h"));

@@ -262,10 +262,10 @@ pub fn callbacks(root: Entity<'_>, config: &mut Config) -> Result<String> {
             let mut native_args = Vec::new();
             let mut wire_args = vec!["void*".to_string()];
             let mut call_args = vec!["Data()".to_string()];
-            for (j, argument) in method.get_arguments().unwrap_or_default().iter().enumerate() {
-                let ty = argument.get_type().ok_or("callback argument has no type")?.get_canonical_type();
+            for (j, argument) in method.get_arguments().unwrap_or_default().into_iter().enumerate() {
+                let ty = model::parameter_type(*method, j, argument)?;
                 let native = ty.get_display_name();
-                native_args.push(format!("{native} a{j}"));
+                native_args.push(format!("std::type_identity_t<{native}> a{j}"));
                 match ty.get_kind() {
                     TypeKind::Record => {
                         wire_args.push(format!("const {native}*"));

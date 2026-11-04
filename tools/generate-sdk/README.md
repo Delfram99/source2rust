@@ -173,7 +173,8 @@ Edit `crates/source2rust-sys/bindings.json`:
   values. Strings become `&CStr`; interior NULs, function-like macros and unsupported
   expressions are rejected. Use `globals` for native record constants.
 - `linked`: out-of-line functions whose implementations are linked into the host.
-- `exclude`: declarations intentionally omitted, with an explanation.
+- `exclude`: declarations intentionally omitted, with an explanation. For global
+  variables, a qualified name selects one variable. A bare name matches across namespaces.
 - `unsafe_allow`: exact declarations from coverage to enable despite a shared safety
   exclusion. For example, `["IResourceSystem::QueueFrameUpdateCallback void (const ResourceSystemQueuedCallback_t &)"]`
   enables that overload. Keep the callback and its data alive until its final invocation
@@ -213,7 +214,8 @@ unrelated operations therefore do not change existing IDs. Opaque record interna
 are interpreted by current C++; their methods are not included in the storage contract.
 The report records IDs in `operation_contracts`; `contract` is a generation digest
 for diagnostics, not a connection requirement. The host and extension still check
-matching SDK headers, including the C++ headers produced by `protoc`. Rebuild and
+matching SDK headers from the manifest's include directories, including the
+protobuf runtime, as well as the C++ headers produced by `protoc`. Rebuild and
 deploy the host and native providers together when this fingerprint changes.
 
 The v1 operation ID format is frozen at `56745174`. Plugins built with an older
@@ -221,6 +223,12 @@ experimental Sys need one rebuild. The digest is SHA-256 of the compact UTF-8
 JSON tuple in `emit::contracts`, including its field order and null values.
 `tests/operation-contracts-v1.json` pins reference IDs for both target triples.
 Keep these vectors independent of regeneration, including `--accept-breaking`.
+
+Free functions and global accessors use absolute C++ names in v1 descriptors
+(`::Read`, `::demo::Read`). Earlier unqualified IDs could refer to different
+symbols and are retired. Rebuild plugins that call those operations. Array
+parameters use the pointer type from the C++ function prototype. Array fields
+and references to arrays retain their bounds.
 
 For incompatible ownership or behavior changes that retain the same signature,
 increment `abi_revisions` for the affected generated operation name in `bindings.json`:

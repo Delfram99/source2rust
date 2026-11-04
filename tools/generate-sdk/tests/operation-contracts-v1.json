@@ -1,7 +1,7 @@
 {
   "x86_64-unknown-linux-gnu": {
     "operations": {
-      "demo_MakeImplicit": "40f3aecdba1d5c5eb2af2ef75428126385ffb0c18ed02319cabc58be9a97d941",
+      "demo_MakeImplicit": "9b2e86ab6fced4dfc46c00028399bda8f34f5026a348c7be30fd20a507053134",
       "demo_Object_Callback": "b3f100b71b761b96bdb7285bcd6684463656f2fbe4493dddf6bd3e4a41b10c4a",
       "demo_Object_Linked": "9e4bd89bddb947f60f802ee116da11736962700ccdea0f2e4e701d49e9da5452",
       "demo_Object_ValueResult": "9f37554b67d3011eebb360eb5cbd54d1450717dcb7fee08e98b5cf15c0c9ac3a",
@@ -9,12 +9,16 @@
       "demo_Object_value_get": "04b68b2cbec331ac3d374e2db784126fca2dbd5928eab00394c9211b64f5e219"
     },
     "listeners": {
+      "source2rust_sdk_adapters_Listener_Subscribe": "89537098a7acff25d620cd4fa64a2380258218ef5e32ac9e9ce95cb1b9b985c3"
+    },
+    "retired_unqualified": {
+      "demo_MakeImplicit": "40f3aecdba1d5c5eb2af2ef75428126385ffb0c18ed02319cabc58be9a97d941",
       "source2rust_sdk_adapters_Listener_Subscribe": "951d7e1db02a009faf6ba268b082f1f3d58c337a2a9ee32b24d75beed84f9947"
     }
   },
   "x86_64-pc-windows-msvc": {
     "operations": {
-      "demo_MakeImplicit": "aef82836410b6d9c87beb05441849c9bbd176b07feb0aa5f8d4f8308d815ad08",
+      "demo_MakeImplicit": "acae695aa250d010a1d1b46d1c1b536165ab808873614df98917f58206d85fcd",
       "demo_Object_Callback": "b9c80b28c529a50057c5be15e6a1e61796245446da77b7ab0cbb3648861f6a98",
       "demo_Object_Linked": "8bc2baa15564093043dbec0a7ca5d5e25cd83c956a5dc954bd909262bb4e2a29",
       "demo_Object_ValueResult": "8762f0e3e445568e9e946862078f2e85df38a755d1ff99abb8b51b2b34771d26",
@@ -22,6 +26,10 @@
       "demo_Object_value_get": "1091c8e9d97ebe3bfe30387c5b6f55af4c12f1748164c6dd73070fbee0f0a7ca"
     },
     "listeners": {
+      "source2rust_sdk_adapters_Listener_Subscribe": "c90b1a013a79bfc7d408e5bb7b97b47c6c2c2710df216566fdd3689b5b0b469b"
+    },
+    "retired_unqualified": {
+      "demo_MakeImplicit": "aef82836410b6d9c87beb05441849c9bbd176b07feb0aa5f8d4f8308d815ad08",
       "source2rust_sdk_adapters_Listener_Subscribe": "1820e7610ffb2351e80d07b1e4dfa0d325f95017b3ec8b72ed93f6877dbc11df"
     }
   }

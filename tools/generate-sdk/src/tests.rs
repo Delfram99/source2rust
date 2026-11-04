@@ -12,13 +12,25 @@ const FIXTURE: &str = r#"
 #define DEMO_CALL(x) (x)
 #define DEMO_NUL "a\0b"
 
+inline int Read(int n) { return n; }
+inline int slot = 1;
+namespace other {
+extern "C++" { inline int Read(int n) { return n + 10; } inline int slot = 2; }
+}
 namespace demo {
+inline int Read(int n) { return n + 20; }
+inline int slot = 3;
+using Pair = int[2];
+inline int Buffers(const Pair input, int output[], int rows[][2], Pair& fixed) {
+    output[1] = input[0]; rows[0][1] = fixed[0]; return input[1];
+}
+inline int CallBuffer(int callback(const int[2]), const Pair& value) { return callback(value); }
 inline constexpr bool Enabled = true;
 inline constexpr float NegativeZero = -0.0f;
 inline constexpr double Fraction = 0.125;
 inline constexpr unsigned long NativeLong = 42;
 inline constexpr int Negative = -7;
-enum { Anonymous = 31 };
+extern "C++" { enum { Anonymous = 31 }; }
 inline int destroyed = 0;
 inline int living = 0;
 struct Lifetime {
@@ -76,7 +88,7 @@ private:
     int hidden = 0;
 };
 inline Object* global = nullptr;
-inline wchar_t Wide(wchar_t v) { return v; }
+extern "C" { inline wchar_t Wide(wchar_t v) { return v; } }
 inline int Overload(int v) { return v + 1; }
 inline double Overload(double v) { return v + 0.5; }
 inline void Variadic(int, ...) {}
@@ -119,8 +131,8 @@ fn generated_bridge_round_trip() -> Result<()> {
         "requirements": {"demo::NeedsService": ["absent_service"]},
         "headers": [], "types": ["demo::Object", "demo::Implicit", "demo::PrivateDestructor", "demo::Value"],
         "aliases": {"IntBox": "demo::Box<int>", "OwnedIntBox": "demo::ImplicitBox<int>"},
-        "functions": ["demo::Wide", "demo::Overload", "demo::Variadic", "demo::NeedsService", "demo::HiddenValue", "demo::MakeImplicit", "demo::CopyImplicit", "demo::ReadNestedInt", "demo::ReadNestedDouble"],
-        "globals": ["demo::destroyed", "demo::living", "demo::global"],
+        "functions": ["Read", "other::Read", "demo::Read", "demo::Buffers", "demo::CallBuffer", "demo::Wide", "demo::Overload", "demo::Variadic", "demo::NeedsService", "demo::HiddenValue", "demo::MakeImplicit", "demo::CopyImplicit", "demo::ReadNestedInt", "demo::ReadNestedDouble"],
+        "globals": ["slot", "other::slot", "demo::slot", "demo::destroyed", "demo::living", "demo::global"],
         "enum_headers": ["fixture-input.cpp"],
         "constants": ["DEMO_HIGH", "DEMO_TEXT", "demo::Enabled", "demo::NegativeZero", "demo::Fraction", "demo::NativeLong", "demo::Negative"],
         "linked": ["demo::Object::Linked"],
@@ -336,10 +348,18 @@ fn generated_bridge_round_trip() -> Result<()> {
     assert!(!model.functions.iter().any(|f| f.name == "demo_PrivateDestructor_destroy"));
     let excluded: Config = serde_json::from_value(serde_json::json!({
         "headers": [], "types": ["demo::Implicit"],
-        "exclude": {"demo::Implicit::~Implicit": "explicit exclusion"}
+        "globals": ["slot", "other::slot", "demo::global", "demo::destroyed"],
+        "exclude": {"demo::Implicit::~Implicit": "explicit exclusion", "slot": "all slots", "demo::global": "qualified exclusion"}
     }))?;
     let excluded = model::extract(unit.get_entity(), &excluded)?;
     assert!(!excluded.functions.iter().any(|f| f.name == "demo_Implicit_destroy"));
+    assert!(
+        !excluded
+            .functions
+            .iter()
+            .any(|f| matches!(f.name.as_str(), "slot_get" | "other_slot_get" | "demo_global_get"))
+    );
+    assert!(excluded.functions.iter().any(|f| f.name == "demo_destroyed_get"));
     assert!(serde_json::to_value(&excluded.coverage)?.to_string().contains("explicit exclusion"));
     assert!(
         !model
@@ -449,6 +469,30 @@ fn check_sdk(updated: bool, missing_destructor: bool) { unsafe {
     assert_eq!(field.cast_const(), sdk.raw().demo_Object_public_field_get_const(pointer).unwrap());
     assert_eq!(core::mem::size_of::<types::demo_Object_public_field_type>(), 4);
     assert_eq!(sdk.raw().demo_HiddenValue(pointer).unwrap(), 43);
+    let input = [7, 9];
+    let mut output = [0, 0];
+    let mut rows = [[0, 0]];
+    let mut fixed = [13, 0];
+    assert_eq!(sdk.raw().demo_Buffers(input.as_ptr(), output.as_mut_ptr(), rows.as_mut_ptr(), &mut fixed).unwrap(), 9);
+    assert_eq!(output, [0, 7]);
+    assert_eq!(rows, [[0, 13]]);
+    unsafe extern "C" fn read_pair(ptr: *const i32) -> i32 { unsafe { *ptr.add(1) } }
+    assert_eq!(sdk.raw().demo_CallBuffer(Some(read_pair), &input).unwrap(), 9);
+    assert_eq!(sdk.raw().Read(5).unwrap(), 5);
+    assert_eq!(sdk.raw().other_Read(5).unwrap(), 15);
+    assert_eq!(sdk.raw().slot_get().unwrap(), 1);
+    assert_eq!(sdk.raw().other_slot_get().unwrap(), 2);
+    if updated {
+        assert!(matches!(sdk.raw().demo_Read(5), Err(CallError::Unavailable { reason: UnavailableReason::MissingOperation, .. })));
+        assert!(sdk.raw().demo_slot_get().is_err());
+        assert!(sdk.raw().demo_slot_set(19).is_err());
+    } else {
+        assert_eq!(sdk.raw().demo_Read(5).unwrap(), 25);
+        assert_eq!(sdk.raw().demo_slot_get().unwrap(), 3);
+        sdk.raw().demo_slot_set(19).unwrap();
+    }
+    assert_eq!(sdk.raw().slot_get().unwrap(), 1);
+    assert_eq!(sdk.raw().other_slot_get().unwrap(), 2);
     sdk.raw().demo_Object_value_set(pointer, 12).unwrap();
     assert_eq!(sdk.raw().@ADD_INT@(pointer, 5).unwrap(), 17);
     assert_eq!(sdk.raw().@ADD_DOUBLE@(pointer, 0.5).unwrap(), 12.5);
@@ -693,6 +737,8 @@ fn main() {
             "int Fail() { throw 42; } int Fail(double) { return 99; } int Added() { return 7; }",
         );
     config.abi_revisions.insert("demo_Object_Linked".into(), 1);
+    config.functions.retain(|function| function != "demo::Read");
+    config.globals.retain(|global| global != "demo::slot");
     let unit = parse(&format!("{updated_fixture}\n{probes}"))?;
     check_diagnostics(&unit)?;
     let mut updated = model::extract(unit.get_entity(), &config)?;
@@ -756,6 +802,12 @@ fn check_frozen_contracts(group: &str, contracts: &BTreeMap<String, String>) -> 
             contracts.get(operation),
             Some(expected),
             "frozen v1 contract: {operation} ({TARGET})"
+        );
+    }
+    for retired in reference[TARGET]["retired_unqualified"].values() {
+        assert!(
+            !contracts.values().any(|id| id == retired),
+            "ambiguous legacy ID was reused: {retired}"
         );
     }
     Ok(())
@@ -886,6 +938,27 @@ inline bool Unsubscribe(uint64_t) { auto value = std::move(registration); value-
     let collections = adapters::collections(&mut config)?;
     let callbacks = adapters::callbacks(unit.get_entity(), &mut config)?;
     let combined = format!("{fixture}\n{collections}\n{callbacks}");
+    let array_listener = fixture.replace("Changed(const Value&, int&)", "Changed(const int input[2], int rows[][2])");
+    let array_unit = parse(&array_listener)?;
+    let mut array_config: Config = serde_json::from_value(serde_json::json!({
+        "headers": [], "types": [],
+        "callbacks": {"Listener": {"owner": "Owner", "register": "Add", "unregister": "Remove"}}
+    }))?;
+    let adapter = adapters::callbacks(array_unit.get_entity(), &mut array_config)?;
+    let array_unit = parse(&format!("{array_listener}\n{adapter}"))?;
+    check_diagnostics(&array_unit)?;
+    let array_model = model::extract(array_unit.get_entity(), &array_config)?;
+    assert!(
+        array_model
+            .functions
+            .iter()
+            .find(|f| f.name.ends_with("Listener_Subscribe"))
+            .unwrap()
+            .parameters[2]
+            .1
+            .rust
+            .contains("*const i32, *mut [i32; 2]")
+    );
     let unit = parse(&combined)?;
     check_diagnostics(&unit)?;
     let model = model::extract(unit.get_entity(), &config)?;

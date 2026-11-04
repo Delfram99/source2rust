@@ -6,21 +6,706 @@
     "safety-exclusions.json": "c977273fd9e5898bbee278222a01d462e1aca2b2032ad54d30d0cc64a74755a0"
   },
   "config_hash": "bb20809311c67dba96dde72bb87a894f433ce94b18b134a248c6cb6b8029af83",
-  "contract": "1887e4173eec0a8f1fffcb7bb501443325028567c001416c78757af674d1279a",
+  "contract": "4841bfa8468a34cd499764584c3d2d20a443f6367d7a6a558deed86e4a8fa56d",
   "declarations": [
     {
-      "declaration": "CBufferString_Create CBufferString ()",
+      "declaration": "::g_KV3Encoding_Binary",
+      "reason": "g_KV3Encoding_Binary_get",
+      "status": "generated"
+    },
+    {
+      "declaration": "::g_KV3Encoding_BinaryAuto",
+      "reason": "g_KV3Encoding_BinaryAuto_get",
+      "status": "generated"
+    },
+    {
+      "declaration": "::g_KV3Encoding_BinaryBC",
+      "reason": "g_KV3Encoding_BinaryBC_get",
+      "status": "generated"
+    },
+    {
+      "declaration": "::g_KV3Encoding_BinaryLZ4",
+      "reason": "g_KV3Encoding_BinaryLZ4_get",
+      "status": "generated"
+    },
+    {
+      "declaration": "::g_KV3Encoding_BinaryZSTD",
+      "reason": "g_KV3Encoding_BinaryZSTD_get",
+      "status": "generated"
+    },
+    {
+      "declaration": "::g_KV3Encoding_Text",
+      "reason": "g_KV3Encoding_Text_get",
+      "status": "generated"
+    },
+    {
+      "declaration": "::g_KV3Format_Generic",
+      "reason": "g_KV3Format_Generic_get",
+      "status": "generated"
+    },
+    {
+      "declaration": "::g_pCVar",
+      "reason": "g_pCVar_get, g_pCVar_set",
+      "status": "generated"
+    },
+    {
+      "declaration": "::g_pEngineServer",
+      "reason": "g_pEngineServer_get, g_pEngineServer_set",
+      "status": "generated"
+    },
+    {
+      "declaration": "::g_pFullFileSystem",
+      "reason": "g_pFullFileSystem_get, g_pFullFileSystem_set",
+      "status": "generated"
+    },
+    {
+      "declaration": "::g_pNetworkMessages",
+      "reason": "g_pNetworkMessages_get, g_pNetworkMessages_set",
+      "status": "generated"
+    },
+    {
+      "declaration": "::g_pNetworkServerService",
+      "reason": "g_pNetworkServerService_get, g_pNetworkServerService_set",
+      "status": "generated"
+    },
+    {
+      "declaration": "::g_pNetworkSystem",
+      "reason": "g_pNetworkSystem_get, g_pNetworkSystem_set",
+      "status": "generated"
+    },
+    {
+      "declaration": "::g_pResourceSystem",
+      "reason": "g_pResourceSystem_get, g_pResourceSystem_set",
+      "status": "generated"
+    },
+    {
+      "declaration": "::g_pSchemaSystem",
+      "reason": "g_pSchemaSystem_get, g_pSchemaSystem_set",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CBufferString_Create CBufferString ()",
       "reason": "source2rust_sdk_adapters_CBufferString_Create",
       "status": "generated"
     },
     {
-      "declaration": "CBufferString_Destroy void (CBufferString *)",
+      "declaration": "::source2rust::sdk_adapters::CBufferString_Destroy void (CBufferString *)",
       "reason": "source2rust_sdk_adapters_CBufferString_Destroy",
       "status": "generated"
     },
     {
-      "declaration": "CBufferString_Text const char *(const CBufferString *)",
+      "declaration": "::source2rust::sdk_adapters::CBufferString_Text const char *(const CBufferString *)",
       "reason": "source2rust_sdk_adapters_CBufferString_Text",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CEntitySystem_GetGlobal CEntitySystem *()",
+      "reason": "source2rust_sdk_adapters_CEntitySystem_GetGlobal",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CKV3MemberName_FromText CKV3MemberName (const char *, UtlSymLargeId_t)",
+      "reason": "source2rust_sdk_adapters_CKV3MemberName_FromText",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CSchemaType_IsA_Atomic bool (CSchemaType *)",
+      "reason": "source2rust_sdk_adapters_CSchemaType_IsA_Atomic",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CSchemaType_IsA_Atomic_CollectionOfT bool (CSchemaType *)",
+      "reason": "source2rust_sdk_adapters_CSchemaType_IsA_Atomic_CollectionOfT",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CSchemaType_IsA_Atomic_I bool (CSchemaType *)",
+      "reason": "source2rust_sdk_adapters_CSchemaType_IsA_Atomic_I",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CSchemaType_IsA_Atomic_T bool (CSchemaType *)",
+      "reason": "source2rust_sdk_adapters_CSchemaType_IsA_Atomic_T",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CSchemaType_IsA_Atomic_TT bool (CSchemaType *)",
+      "reason": "source2rust_sdk_adapters_CSchemaType_IsA_Atomic_TT",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CSchemaType_IsA_Bitfield bool (CSchemaType *)",
+      "reason": "source2rust_sdk_adapters_CSchemaType_IsA_Bitfield",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CSchemaType_IsA_Builtin bool (CSchemaType *)",
+      "reason": "source2rust_sdk_adapters_CSchemaType_IsA_Builtin",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CSchemaType_IsA_DeclaredClass bool (CSchemaType *)",
+      "reason": "source2rust_sdk_adapters_CSchemaType_IsA_DeclaredClass",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CSchemaType_IsA_DeclaredEnum bool (CSchemaType *)",
+      "reason": "source2rust_sdk_adapters_CSchemaType_IsA_DeclaredEnum",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CSchemaType_IsA_FixedArray bool (CSchemaType *)",
+      "reason": "source2rust_sdk_adapters_CSchemaType_IsA_FixedArray",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CSchemaType_IsA_Ptr bool (CSchemaType *)",
+      "reason": "source2rust_sdk_adapters_CSchemaType_IsA_Ptr",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Atomic CSchemaType_Atomic *(CSchemaType *)",
+      "reason": "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Atomic_CollectionOfT CSchemaType_Atomic_CollectionOfT *(CSchemaType *)",
+      "reason": "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_CollectionOfT",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Atomic_I CSchemaType_Atomic_I *(CSchemaType *)",
+      "reason": "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_I",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Atomic_T CSchemaType_Atomic_T *(CSchemaType *)",
+      "reason": "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_T",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Atomic_TT CSchemaType_Atomic_TT *(CSchemaType *)",
+      "reason": "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_TT",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Bitfield CSchemaType_Bitfield *(CSchemaType *)",
+      "reason": "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Bitfield",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Builtin CSchemaType_Builtin *(CSchemaType *)",
+      "reason": "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Builtin",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_DeclaredClass CSchemaType_DeclaredClass *(CSchemaType *)",
+      "reason": "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_DeclaredClass",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_DeclaredEnum CSchemaType_DeclaredEnum *(CSchemaType *)",
+      "reason": "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_DeclaredEnum",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_FixedArray CSchemaType_FixedArray *(CSchemaType *)",
+      "reason": "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_FixedArray",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CSchemaType_ReinterpretAs_Ptr CSchemaType_Ptr *(CSchemaType *)",
+      "reason": "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Ptr",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CServerSideClientBase_ClientPrintfText void (CServerSideClientBase *, const char *)",
+      "reason": "source2rust_sdk_adapters_CServerSideClientBase_ClientPrintfText",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CUtlBuffer_Create CUtlBuffer (int, int, CUtlBuffer::BufferFlags_t)",
+      "reason": "source2rust_sdk_adapters_CUtlBuffer_Create",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CUtlBuffer_Data const void *(const CUtlBuffer *)",
+      "reason": "source2rust_sdk_adapters_CUtlBuffer_Data",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CUtlBuffer_Destroy void (CUtlBuffer *)",
+      "reason": "source2rust_sdk_adapters_CUtlBuffer_Destroy",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CUtlBuffer_Size int (const CUtlBuffer *)",
+      "reason": "source2rust_sdk_adapters_CUtlBuffer_Size",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CUtlString_Destroy void (CUtlString *)",
+      "reason": "source2rust_sdk_adapters_CUtlString_Destroy",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CUtlString_FromText CUtlString (const char *)",
+      "reason": "source2rust_sdk_adapters_CUtlString_FromText",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CUtlString_Text const char *(const CUtlString *)",
+      "reason": "source2rust_sdk_adapters_CUtlString_Text",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ClientVectorBase_FindMatchWith int (const CUtlVectorBase<CServerSideClientBase *> *, ClientVectorBaseMatch, void *)",
+      "reason": "source2rust_sdk_adapters_ClientVectorBase_FindMatchWith",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ClientVectorBase_SortPredicateWith void (CUtlVectorBase<CServerSideClientBase *> *, ClientVectorBaseLess, void *)",
+      "reason": "source2rust_sdk_adapters_ClientVectorBase_SortPredicateWith",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ClientVectorBase_SortWith void (CUtlVectorBase<CServerSideClientBase *> *, ClientVectorBaseLess, void *)",
+      "reason": "source2rust_sdk_adapters_ClientVectorBase_SortWith",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ClientVectorBase_SortedFindLessOrEqualRangeWith int (const CUtlVectorBase<CServerSideClientBase *> *, const ClientVectorBaseElement &, ClientVectorBaseLess, void *, int, int)",
+      "reason": "source2rust_sdk_adapters_ClientVectorBase_SortedFindLessOrEqualRangeWith",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ClientVectorBase_SortedFindLessOrEqualWith int (const CUtlVectorBase<CServerSideClientBase *> *, const ClientVectorBaseElement &, ClientVectorBaseLess, void *)",
+      "reason": "source2rust_sdk_adapters_ClientVectorBase_SortedFindLessOrEqualWith",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ClientVectorBase_SortedFindWith int (const CUtlVectorBase<CServerSideClientBase *> *, const ClientVectorBaseElement &, ClientVectorBaseLess, void *)",
+      "reason": "source2rust_sdk_adapters_ClientVectorBase_SortedFindWith",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ClientVectorBase_SortedInsertWith int (CUtlVectorBase<CServerSideClientBase *> *, const ClientVectorBaseElement &, ClientVectorBaseLess, void *)",
+      "reason": "source2rust_sdk_adapters_ClientVectorBase_SortedInsertWith",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Bool bool (const ConVarRefAbstract *, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Bool",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Color Color (const ConVarRefAbstract *, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Color",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Float32 float32 (const ConVarRefAbstract *, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Float32",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Float64 float64 (const ConVarRefAbstract *, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Float64",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Int16 int16 (const ConVarRefAbstract *, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int16",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Int32 int32 (const ConVarRefAbstract *, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int32",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Int64 int64 (const ConVarRefAbstract *, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int64",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_QAngle QAngle (const ConVarRefAbstract *, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_QAngle",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_String CUtlString (const ConVarRefAbstract *, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_String",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_UInt16 uint16 (const ConVarRefAbstract *, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt16",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_UInt32 uint32 (const ConVarRefAbstract *, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt32",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_UInt64 uint64 (const ConVarRefAbstract *, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt64",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Vector2 Vector2D (const ConVarRefAbstract *, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector2",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Vector3 Vector (const ConVarRefAbstract *, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector3",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_Vector4 Vector4D (const ConVarRefAbstract *, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector4",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_GetAs_VectorWS VectorWS (const ConVarRefAbstract *, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_VectorWS",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Bool void (ConVarRefAbstract *, bool, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Bool",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Color void (ConVarRefAbstract *, const Color &, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Color",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Float32 void (ConVarRefAbstract *, float32, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Float32",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Float64 void (ConVarRefAbstract *, float64, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Float64",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Int16 void (ConVarRefAbstract *, int16, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Int16",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Int32 void (ConVarRefAbstract *, int32, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Int32",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Int64 void (ConVarRefAbstract *, int64, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Int64",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_QAngle void (ConVarRefAbstract *, const QAngle &, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_QAngle",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_String void (ConVarRefAbstract *, const CUtlString &, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_String",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_UInt16 void (ConVarRefAbstract *, uint16, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_UInt16",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_UInt32 void (ConVarRefAbstract *, uint32, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_UInt32",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_UInt64 void (ConVarRefAbstract *, uint64, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_UInt64",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Vector2 void (ConVarRefAbstract *, const Vector2D &, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Vector2",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Vector3 void (ConVarRefAbstract *, const Vector &, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Vector3",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_Vector4 void (ConVarRefAbstract *, const Vector4D &, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Vector4",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ConVarRefAbstract_SetAs_VectorWS void (ConVarRefAbstract *, const VectorWS &, int)",
+      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_VectorWS",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::EntityClassMap_At const std::remove_cvref_t<decltype(std::declval<EntityClassMap &>().Element(0))> *(const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))",
+      "reason": "source2rust_sdk_adapters_EntityClassMap_At",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::EntityClassMap_AtMut std::remove_cvref_t<decltype(std::declval<EntityClassMap &>().Element(0))> *(EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))",
+      "reason": "source2rust_sdk_adapters_EntityClassMap_AtMut",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::EntityClassMap_Count decltype(std::declval<const EntityClassMap &>().Count()) (const EntityClassMap *)",
+      "reason": "source2rust_sdk_adapters_EntityClassMap_Count",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::EntityClassMap_Find decltype(std::declval<const EntityClassMap &>().FirstInorder()) (const EntityClassMap *, const std::remove_cvref_t<decltype(std::declval<const EntityClassMap &>().Key(0))> *)",
+      "reason": "source2rust_sdk_adapters_EntityClassMap_Find",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::EntityClassMap_First decltype(std::declval<const EntityClassMap &>().FirstInorder()) (const EntityClassMap *)",
+      "reason": "source2rust_sdk_adapters_EntityClassMap_First",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::EntityClassMap_Insert decltype(std::declval<const EntityClassMap &>().FirstInorder()) (EntityClassMap *, const std::remove_cvref_t<decltype(std::declval<const EntityClassMap &>().Key(0))> *, const std::remove_cvref_t<decltype(std::declval<EntityClassMap &>().Element(0))> *)",
+      "reason": "source2rust_sdk_adapters_EntityClassMap_Insert",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::EntityClassMap_IsValidIndex bool (const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))",
+      "reason": "source2rust_sdk_adapters_EntityClassMap_IsValidIndex",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::EntityClassMap_Key const std::remove_cvref_t<decltype(std::declval<const EntityClassMap &>().Key(0))> *(const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))",
+      "reason": "source2rust_sdk_adapters_EntityClassMap_Key",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::EntityClassMap_Next decltype(std::declval<const EntityClassMap &>().FirstInorder()) (const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))",
+      "reason": "source2rust_sdk_adapters_EntityClassMap_Next",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::EntityClassMap_Remove void (EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))",
+      "reason": "source2rust_sdk_adapters_EntityClassMap_Remove",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::EntityClassMap_RemoveAll void (EntityClassMap *)",
+      "reason": "source2rust_sdk_adapters_EntityClassMap_RemoveAll",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::FileFindHandle_Create FileFindHandle_t ()",
+      "reason": "source2rust_sdk_adapters_FileFindHandle_Create",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::IConVarListener_Subscribe uint64_t (ICvar *, void *, IConVarListener_Callback0, IConVarListener_Callback1, void (*)(void *))",
+      "reason": "source2rust_sdk_adapters_IConVarListener_Subscribe",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::IConVarListener_Unsubscribe bool (uint64_t)",
+      "reason": "source2rust_sdk_adapters_IConVarListener_Unsubscribe",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ICvar_InstallGlobalChangeCallback uintptr_t (ICvar *, ConVarChangeCallback, void *, CallbackDrop)",
+      "reason": "source2rust_sdk_adapters_ICvar_InstallGlobalChangeCallback",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ICvar_RemoveGlobalChangeCallback bool (ICvar *, uintptr_t)",
+      "reason": "source2rust_sdk_adapters_ICvar_RemoveGlobalChangeCallback",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::IFileSystem_FPrintfText int (IFileSystem *, FileHandle_t, const char *)",
+      "reason": "source2rust_sdk_adapters_IFileSystem_FPrintfText",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::INetworkGameServer_BroadcastPrintfText void (INetworkGameServer *, const char *)",
+      "reason": "source2rust_sdk_adapters_INetworkGameServer_BroadcastPrintfText",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::INetworkMessageProcessingPreFilter_Subscribe uint64_t (INetChannel *, void *, INetworkMessageProcessingPreFilter_Callback0, void (*)(void *))",
+      "reason": "source2rust_sdk_adapters_INetworkMessageProcessingPreFilter_Subscribe",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::INetworkMessageProcessingPreFilter_Unsubscribe bool (uint64_t)",
+      "reason": "source2rust_sdk_adapters_INetworkMessageProcessingPreFilter_Unsubscribe",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::IVEngineServer2_ClientCommandText void (IVEngineServer2 *, int, const char *)",
+      "reason": "source2rust_sdk_adapters_IVEngineServer2_ClientCommandText",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::IntVectorBase_FindMatchWith int (const CUtlVectorBase<int> *, IntVectorBaseMatch, void *)",
+      "reason": "source2rust_sdk_adapters_IntVectorBase_FindMatchWith",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::IntVectorBase_SortPredicateWith void (CUtlVectorBase<int> *, IntVectorBaseLess, void *)",
+      "reason": "source2rust_sdk_adapters_IntVectorBase_SortPredicateWith",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::IntVectorBase_SortWith void (CUtlVectorBase<int> *, IntVectorBaseLess, void *)",
+      "reason": "source2rust_sdk_adapters_IntVectorBase_SortWith",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::IntVectorBase_SortedFindLessOrEqualRangeWith int (const CUtlVectorBase<int> *, const IntVectorBaseElement &, IntVectorBaseLess, void *, int, int)",
+      "reason": "source2rust_sdk_adapters_IntVectorBase_SortedFindLessOrEqualRangeWith",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::IntVectorBase_SortedFindLessOrEqualWith int (const CUtlVectorBase<int> *, const IntVectorBaseElement &, IntVectorBaseLess, void *)",
+      "reason": "source2rust_sdk_adapters_IntVectorBase_SortedFindLessOrEqualWith",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::IntVectorBase_SortedFindWith int (const CUtlVectorBase<int> *, const IntVectorBaseElement &, IntVectorBaseLess, void *)",
+      "reason": "source2rust_sdk_adapters_IntVectorBase_SortedFindWith",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::IntVectorBase_SortedInsertWith int (CUtlVectorBase<int> *, const IntVectorBaseElement &, IntVectorBaseLess, void *)",
+      "reason": "source2rust_sdk_adapters_IntVectorBase_SortedInsertWith",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::KeyValues_Delete void (KeyValues *)",
+      "reason": "source2rust_sdk_adapters_KeyValues_Delete",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::NetworkObserver_Dropped uint64_t (uint64_t)",
+      "reason": "source2rust_sdk_adapters_NetworkObserver_Dropped",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::NetworkObserver_Subscribe uint64_t (CServerSideClientBase *, bool, bool, bool, int, uint32_t, uint32_t, NetworkObserverCallback, void *, CallbackDrop)",
+      "reason": "source2rust_sdk_adapters_NetworkObserver_Subscribe",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::NetworkObserver_Unsubscribe bool (uint64_t)",
+      "reason": "source2rust_sdk_adapters_NetworkObserver_Unsubscribe",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::NetworkVarOverrides_Add int (NetworkVarOverrides *, const std::remove_cvref_t<decltype(std::declval<NetworkVarOverrides &>()[0])> *)",
+      "reason": "source2rust_sdk_adapters_NetworkVarOverrides_Add",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::NetworkVarOverrides_At const std::remove_cvref_t<decltype(std::declval<NetworkVarOverrides &>()[0])> *(const NetworkVarOverrides *, int)",
+      "reason": "source2rust_sdk_adapters_NetworkVarOverrides_At",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::NetworkVarOverrides_AtMut std::remove_cvref_t<decltype(std::declval<NetworkVarOverrides &>()[0])> *(NetworkVarOverrides *, int)",
+      "reason": "source2rust_sdk_adapters_NetworkVarOverrides_AtMut",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::NetworkVarOverrides_Count decltype(std::declval<const NetworkVarOverrides &>().Count()) (const NetworkVarOverrides *)",
+      "reason": "source2rust_sdk_adapters_NetworkVarOverrides_Count",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::NetworkVarOverrides_Remove void (NetworkVarOverrides *, int)",
+      "reason": "source2rust_sdk_adapters_NetworkVarOverrides_Remove",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::NetworkVarOverrides_RemoveAll void (NetworkVarOverrides *)",
+      "reason": "source2rust_sdk_adapters_NetworkVarOverrides_RemoveAll",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::SerializerClassDict_At const std::remove_cvref_t<decltype(std::declval<SerializerClassDict &>().Element(0))> *(const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))",
+      "reason": "source2rust_sdk_adapters_SerializerClassDict_At",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::SerializerClassDict_AtMut std::remove_cvref_t<decltype(std::declval<SerializerClassDict &>().Element(0))> *(SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))",
+      "reason": "source2rust_sdk_adapters_SerializerClassDict_AtMut",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::SerializerClassDict_Count decltype(std::declval<const SerializerClassDict &>().Count()) (const SerializerClassDict *)",
+      "reason": "source2rust_sdk_adapters_SerializerClassDict_Count",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::SerializerClassDict_Find decltype(std::declval<const SerializerClassDict &>().First()) (const SerializerClassDict *, const char *)",
+      "reason": "source2rust_sdk_adapters_SerializerClassDict_Find",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::SerializerClassDict_First decltype(std::declval<const SerializerClassDict &>().First()) (const SerializerClassDict *)",
+      "reason": "source2rust_sdk_adapters_SerializerClassDict_First",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::SerializerClassDict_Insert decltype(std::declval<const SerializerClassDict &>().First()) (SerializerClassDict *, const char *, const std::remove_cvref_t<decltype(std::declval<SerializerClassDict &>().Element(0))> *)",
+      "reason": "source2rust_sdk_adapters_SerializerClassDict_Insert",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::SerializerClassDict_IsValidIndex bool (const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))",
+      "reason": "source2rust_sdk_adapters_SerializerClassDict_IsValidIndex",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::SerializerClassDict_Key const char *(const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))",
+      "reason": "source2rust_sdk_adapters_SerializerClassDict_Key",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::SerializerClassDict_Next decltype(std::declval<const SerializerClassDict &>().First()) (const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))",
+      "reason": "source2rust_sdk_adapters_SerializerClassDict_Next",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::SerializerClassDict_Remove void (SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))",
+      "reason": "source2rust_sdk_adapters_SerializerClassDict_Remove",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::SerializerClassDict_RemoveAll void (SerializerClassDict *)",
+      "reason": "source2rust_sdk_adapters_SerializerClassDict_RemoveAll",
+      "status": "generated"
+    },
+    {
+      "declaration": "::vec4_invalid",
+      "reason": "vec4_invalid_get",
+      "status": "generated"
+    },
+    {
+      "declaration": "::vec4_origin",
+      "reason": "vec4_origin_get",
       "status": "generated"
     },
     {
@@ -1474,11 +2159,6 @@
       "status": "generated"
     },
     {
-      "declaration": "CEntitySystem_GetGlobal CEntitySystem *()",
-      "reason": "source2rust_sdk_adapters_CEntitySystem_GetGlobal",
-      "status": "generated"
-    },
-    {
       "declaration": "CGlobalVars::CGlobalVars void ()",
       "reason": "CGlobalVars_construct_e3b0c442",
       "status": "generated"
@@ -1661,11 +2341,6 @@
     {
       "declaration": "CKV3MemberName::GetSymId UtlSymLargeId_t () const",
       "reason": "CKV3MemberName_GetSymId",
-      "status": "generated"
-    },
-    {
-      "declaration": "CKV3MemberName_FromText CKV3MemberName (const char *, UtlSymLargeId_t)",
-      "reason": "source2rust_sdk_adapters_CKV3MemberName_FromText",
       "status": "generated"
     },
     {
@@ -3034,118 +3709,8 @@
       "status": "generated"
     },
     {
-      "declaration": "CSchemaType_IsA_Atomic bool (CSchemaType *)",
-      "reason": "source2rust_sdk_adapters_CSchemaType_IsA_Atomic",
-      "status": "generated"
-    },
-    {
-      "declaration": "CSchemaType_IsA_Atomic_CollectionOfT bool (CSchemaType *)",
-      "reason": "source2rust_sdk_adapters_CSchemaType_IsA_Atomic_CollectionOfT",
-      "status": "generated"
-    },
-    {
-      "declaration": "CSchemaType_IsA_Atomic_I bool (CSchemaType *)",
-      "reason": "source2rust_sdk_adapters_CSchemaType_IsA_Atomic_I",
-      "status": "generated"
-    },
-    {
-      "declaration": "CSchemaType_IsA_Atomic_T bool (CSchemaType *)",
-      "reason": "source2rust_sdk_adapters_CSchemaType_IsA_Atomic_T",
-      "status": "generated"
-    },
-    {
-      "declaration": "CSchemaType_IsA_Atomic_TT bool (CSchemaType *)",
-      "reason": "source2rust_sdk_adapters_CSchemaType_IsA_Atomic_TT",
-      "status": "generated"
-    },
-    {
-      "declaration": "CSchemaType_IsA_Bitfield bool (CSchemaType *)",
-      "reason": "source2rust_sdk_adapters_CSchemaType_IsA_Bitfield",
-      "status": "generated"
-    },
-    {
-      "declaration": "CSchemaType_IsA_Builtin bool (CSchemaType *)",
-      "reason": "source2rust_sdk_adapters_CSchemaType_IsA_Builtin",
-      "status": "generated"
-    },
-    {
-      "declaration": "CSchemaType_IsA_DeclaredClass bool (CSchemaType *)",
-      "reason": "source2rust_sdk_adapters_CSchemaType_IsA_DeclaredClass",
-      "status": "generated"
-    },
-    {
-      "declaration": "CSchemaType_IsA_DeclaredEnum bool (CSchemaType *)",
-      "reason": "source2rust_sdk_adapters_CSchemaType_IsA_DeclaredEnum",
-      "status": "generated"
-    },
-    {
-      "declaration": "CSchemaType_IsA_FixedArray bool (CSchemaType *)",
-      "reason": "source2rust_sdk_adapters_CSchemaType_IsA_FixedArray",
-      "status": "generated"
-    },
-    {
-      "declaration": "CSchemaType_IsA_Ptr bool (CSchemaType *)",
-      "reason": "source2rust_sdk_adapters_CSchemaType_IsA_Ptr",
-      "status": "generated"
-    },
-    {
       "declaration": "CSchemaType_Ptr::m_pObjectType",
       "reason": "CSchemaType_Ptr_m_pObjectType_get, CSchemaType_Ptr_m_pObjectType_set",
-      "status": "generated"
-    },
-    {
-      "declaration": "CSchemaType_ReinterpretAs_Atomic CSchemaType_Atomic *(CSchemaType *)",
-      "reason": "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic",
-      "status": "generated"
-    },
-    {
-      "declaration": "CSchemaType_ReinterpretAs_Atomic_CollectionOfT CSchemaType_Atomic_CollectionOfT *(CSchemaType *)",
-      "reason": "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_CollectionOfT",
-      "status": "generated"
-    },
-    {
-      "declaration": "CSchemaType_ReinterpretAs_Atomic_I CSchemaType_Atomic_I *(CSchemaType *)",
-      "reason": "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_I",
-      "status": "generated"
-    },
-    {
-      "declaration": "CSchemaType_ReinterpretAs_Atomic_T CSchemaType_Atomic_T *(CSchemaType *)",
-      "reason": "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_T",
-      "status": "generated"
-    },
-    {
-      "declaration": "CSchemaType_ReinterpretAs_Atomic_TT CSchemaType_Atomic_TT *(CSchemaType *)",
-      "reason": "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_TT",
-      "status": "generated"
-    },
-    {
-      "declaration": "CSchemaType_ReinterpretAs_Bitfield CSchemaType_Bitfield *(CSchemaType *)",
-      "reason": "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Bitfield",
-      "status": "generated"
-    },
-    {
-      "declaration": "CSchemaType_ReinterpretAs_Builtin CSchemaType_Builtin *(CSchemaType *)",
-      "reason": "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Builtin",
-      "status": "generated"
-    },
-    {
-      "declaration": "CSchemaType_ReinterpretAs_DeclaredClass CSchemaType_DeclaredClass *(CSchemaType *)",
-      "reason": "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_DeclaredClass",
-      "status": "generated"
-    },
-    {
-      "declaration": "CSchemaType_ReinterpretAs_DeclaredEnum CSchemaType_DeclaredEnum *(CSchemaType *)",
-      "reason": "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_DeclaredEnum",
-      "status": "generated"
-    },
-    {
-      "declaration": "CSchemaType_ReinterpretAs_FixedArray CSchemaType_FixedArray *(CSchemaType *)",
-      "reason": "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_FixedArray",
-      "status": "generated"
-    },
-    {
-      "declaration": "CSchemaType_ReinterpretAs_Ptr CSchemaType_Ptr *(CSchemaType *)",
-      "reason": "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Ptr",
       "status": "generated"
     },
     {
@@ -4019,11 +4584,6 @@
       "status": "generated"
     },
     {
-      "declaration": "CServerSideClientBase_ClientPrintfText void (CServerSideClientBase *, const char *)",
-      "reason": "source2rust_sdk_adapters_CServerSideClientBase_ClientPrintfText",
-      "status": "generated"
-    },
-    {
       "declaration": "CSplitScreenSlot::CSplitScreenSlot void ()",
       "reason": "CSplitScreenSlot_construct_e3b0c442",
       "status": "generated"
@@ -4264,26 +4824,6 @@
       "status": "generated"
     },
     {
-      "declaration": "CUtlBuffer_Create CUtlBuffer (int, int, CUtlBuffer::BufferFlags_t)",
-      "reason": "source2rust_sdk_adapters_CUtlBuffer_Create",
-      "status": "generated"
-    },
-    {
-      "declaration": "CUtlBuffer_Data const void *(const CUtlBuffer *)",
-      "reason": "source2rust_sdk_adapters_CUtlBuffer_Data",
-      "status": "generated"
-    },
-    {
-      "declaration": "CUtlBuffer_Destroy void (CUtlBuffer *)",
-      "reason": "source2rust_sdk_adapters_CUtlBuffer_Destroy",
-      "status": "generated"
-    },
-    {
-      "declaration": "CUtlBuffer_Size int (const CUtlBuffer *)",
-      "reason": "source2rust_sdk_adapters_CUtlBuffer_Size",
-      "status": "generated"
-    },
-    {
       "declaration": "CUtlSlot::CUtlSlot void ()",
       "reason": "deleted C++ function",
       "status": "unsupported"
@@ -4292,21 +4832,6 @@
       "declaration": "CUtlSlot::CUtlSlot void (const CUtlSlot &)",
       "reason": "deleted C++ function",
       "status": "unsupported"
-    },
-    {
-      "declaration": "CUtlString_Destroy void (CUtlString *)",
-      "reason": "source2rust_sdk_adapters_CUtlString_Destroy",
-      "status": "generated"
-    },
-    {
-      "declaration": "CUtlString_FromText CUtlString (const char *)",
-      "reason": "source2rust_sdk_adapters_CUtlString_FromText",
-      "status": "generated"
-    },
-    {
-      "declaration": "CUtlString_Text const char *(const CUtlString *)",
-      "reason": "source2rust_sdk_adapters_CUtlString_Text",
-      "status": "generated"
     },
     {
       "declaration": "CUtlSymbolLarge::CUtlSymbolLarge void ()",
@@ -5204,41 +5729,6 @@
       "status": "generated"
     },
     {
-      "declaration": "ClientVectorBase_FindMatchWith int (const CUtlVectorBase<CServerSideClientBase *> *, ClientVectorBaseMatch, void *)",
-      "reason": "source2rust_sdk_adapters_ClientVectorBase_FindMatchWith",
-      "status": "generated"
-    },
-    {
-      "declaration": "ClientVectorBase_SortPredicateWith void (CUtlVectorBase<CServerSideClientBase *> *, ClientVectorBaseLess, void *)",
-      "reason": "source2rust_sdk_adapters_ClientVectorBase_SortPredicateWith",
-      "status": "generated"
-    },
-    {
-      "declaration": "ClientVectorBase_SortWith void (CUtlVectorBase<CServerSideClientBase *> *, ClientVectorBaseLess, void *)",
-      "reason": "source2rust_sdk_adapters_ClientVectorBase_SortWith",
-      "status": "generated"
-    },
-    {
-      "declaration": "ClientVectorBase_SortedFindLessOrEqualRangeWith int (const CUtlVectorBase<CServerSideClientBase *> *, const ClientVectorBaseElement &, ClientVectorBaseLess, void *, int, int)",
-      "reason": "source2rust_sdk_adapters_ClientVectorBase_SortedFindLessOrEqualRangeWith",
-      "status": "generated"
-    },
-    {
-      "declaration": "ClientVectorBase_SortedFindLessOrEqualWith int (const CUtlVectorBase<CServerSideClientBase *> *, const ClientVectorBaseElement &, ClientVectorBaseLess, void *)",
-      "reason": "source2rust_sdk_adapters_ClientVectorBase_SortedFindLessOrEqualWith",
-      "status": "generated"
-    },
-    {
-      "declaration": "ClientVectorBase_SortedFindWith int (const CUtlVectorBase<CServerSideClientBase *> *, const ClientVectorBaseElement &, ClientVectorBaseLess, void *)",
-      "reason": "source2rust_sdk_adapters_ClientVectorBase_SortedFindWith",
-      "status": "generated"
-    },
-    {
-      "declaration": "ClientVectorBase_SortedInsertWith int (CUtlVectorBase<CServerSideClientBase *> *, const ClientVectorBaseElement &, ClientVectorBaseLess, void *)",
-      "reason": "source2rust_sdk_adapters_ClientVectorBase_SortedInsertWith",
-      "status": "generated"
-    },
-    {
       "declaration": "Color::Color void ()",
       "reason": "Color_construct_e3b0c442",
       "status": "generated"
@@ -5679,226 +6169,6 @@
       "status": "generated"
     },
     {
-      "declaration": "ConVarRefAbstract_GetAs_Bool bool (const ConVarRefAbstract *, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Bool",
-      "status": "generated"
-    },
-    {
-      "declaration": "ConVarRefAbstract_GetAs_Color Color (const ConVarRefAbstract *, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Color",
-      "status": "generated"
-    },
-    {
-      "declaration": "ConVarRefAbstract_GetAs_Float32 float32 (const ConVarRefAbstract *, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Float32",
-      "status": "generated"
-    },
-    {
-      "declaration": "ConVarRefAbstract_GetAs_Float64 float64 (const ConVarRefAbstract *, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Float64",
-      "status": "generated"
-    },
-    {
-      "declaration": "ConVarRefAbstract_GetAs_Int16 int16 (const ConVarRefAbstract *, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int16",
-      "status": "generated"
-    },
-    {
-      "declaration": "ConVarRefAbstract_GetAs_Int32 int32 (const ConVarRefAbstract *, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int32",
-      "status": "generated"
-    },
-    {
-      "declaration": "ConVarRefAbstract_GetAs_Int64 int64 (const ConVarRefAbstract *, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int64",
-      "status": "generated"
-    },
-    {
-      "declaration": "ConVarRefAbstract_GetAs_QAngle QAngle (const ConVarRefAbstract *, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_QAngle",
-      "status": "generated"
-    },
-    {
-      "declaration": "ConVarRefAbstract_GetAs_String CUtlString (const ConVarRefAbstract *, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_String",
-      "status": "generated"
-    },
-    {
-      "declaration": "ConVarRefAbstract_GetAs_UInt16 uint16 (const ConVarRefAbstract *, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt16",
-      "status": "generated"
-    },
-    {
-      "declaration": "ConVarRefAbstract_GetAs_UInt32 uint32 (const ConVarRefAbstract *, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt32",
-      "status": "generated"
-    },
-    {
-      "declaration": "ConVarRefAbstract_GetAs_UInt64 uint64 (const ConVarRefAbstract *, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt64",
-      "status": "generated"
-    },
-    {
-      "declaration": "ConVarRefAbstract_GetAs_Vector2 Vector2D (const ConVarRefAbstract *, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector2",
-      "status": "generated"
-    },
-    {
-      "declaration": "ConVarRefAbstract_GetAs_Vector3 Vector (const ConVarRefAbstract *, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector3",
-      "status": "generated"
-    },
-    {
-      "declaration": "ConVarRefAbstract_GetAs_Vector4 Vector4D (const ConVarRefAbstract *, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector4",
-      "status": "generated"
-    },
-    {
-      "declaration": "ConVarRefAbstract_GetAs_VectorWS VectorWS (const ConVarRefAbstract *, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_VectorWS",
-      "status": "generated"
-    },
-    {
-      "declaration": "ConVarRefAbstract_SetAs_Bool void (ConVarRefAbstract *, bool, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Bool",
-      "status": "generated"
-    },
-    {
-      "declaration": "ConVarRefAbstract_SetAs_Color void (ConVarRefAbstract *, const Color &, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Color",
-      "status": "generated"
-    },
-    {
-      "declaration": "ConVarRefAbstract_SetAs_Float32 void (ConVarRefAbstract *, float32, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Float32",
-      "status": "generated"
-    },
-    {
-      "declaration": "ConVarRefAbstract_SetAs_Float64 void (ConVarRefAbstract *, float64, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Float64",
-      "status": "generated"
-    },
-    {
-      "declaration": "ConVarRefAbstract_SetAs_Int16 void (ConVarRefAbstract *, int16, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Int16",
-      "status": "generated"
-    },
-    {
-      "declaration": "ConVarRefAbstract_SetAs_Int32 void (ConVarRefAbstract *, int32, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Int32",
-      "status": "generated"
-    },
-    {
-      "declaration": "ConVarRefAbstract_SetAs_Int64 void (ConVarRefAbstract *, int64, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Int64",
-      "status": "generated"
-    },
-    {
-      "declaration": "ConVarRefAbstract_SetAs_QAngle void (ConVarRefAbstract *, const QAngle &, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_QAngle",
-      "status": "generated"
-    },
-    {
-      "declaration": "ConVarRefAbstract_SetAs_String void (ConVarRefAbstract *, const CUtlString &, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_String",
-      "status": "generated"
-    },
-    {
-      "declaration": "ConVarRefAbstract_SetAs_UInt16 void (ConVarRefAbstract *, uint16, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_UInt16",
-      "status": "generated"
-    },
-    {
-      "declaration": "ConVarRefAbstract_SetAs_UInt32 void (ConVarRefAbstract *, uint32, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_UInt32",
-      "status": "generated"
-    },
-    {
-      "declaration": "ConVarRefAbstract_SetAs_UInt64 void (ConVarRefAbstract *, uint64, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_UInt64",
-      "status": "generated"
-    },
-    {
-      "declaration": "ConVarRefAbstract_SetAs_Vector2 void (ConVarRefAbstract *, const Vector2D &, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Vector2",
-      "status": "generated"
-    },
-    {
-      "declaration": "ConVarRefAbstract_SetAs_Vector3 void (ConVarRefAbstract *, const Vector &, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Vector3",
-      "status": "generated"
-    },
-    {
-      "declaration": "ConVarRefAbstract_SetAs_Vector4 void (ConVarRefAbstract *, const Vector4D &, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Vector4",
-      "status": "generated"
-    },
-    {
-      "declaration": "ConVarRefAbstract_SetAs_VectorWS void (ConVarRefAbstract *, const VectorWS &, int)",
-      "reason": "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_VectorWS",
-      "status": "generated"
-    },
-    {
-      "declaration": "EntityClassMap_At const std::remove_cvref_t<decltype(std::declval<EntityClassMap &>().Element(0))> *(const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))",
-      "reason": "source2rust_sdk_adapters_EntityClassMap_At",
-      "status": "generated"
-    },
-    {
-      "declaration": "EntityClassMap_AtMut std::remove_cvref_t<decltype(std::declval<EntityClassMap &>().Element(0))> *(EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))",
-      "reason": "source2rust_sdk_adapters_EntityClassMap_AtMut",
-      "status": "generated"
-    },
-    {
-      "declaration": "EntityClassMap_Count decltype(std::declval<const EntityClassMap &>().Count()) (const EntityClassMap *)",
-      "reason": "source2rust_sdk_adapters_EntityClassMap_Count",
-      "status": "generated"
-    },
-    {
-      "declaration": "EntityClassMap_Find decltype(std::declval<const EntityClassMap &>().FirstInorder()) (const EntityClassMap *, const std::remove_cvref_t<decltype(std::declval<const EntityClassMap &>().Key(0))> *)",
-      "reason": "source2rust_sdk_adapters_EntityClassMap_Find",
-      "status": "generated"
-    },
-    {
-      "declaration": "EntityClassMap_First decltype(std::declval<const EntityClassMap &>().FirstInorder()) (const EntityClassMap *)",
-      "reason": "source2rust_sdk_adapters_EntityClassMap_First",
-      "status": "generated"
-    },
-    {
-      "declaration": "EntityClassMap_Insert decltype(std::declval<const EntityClassMap &>().FirstInorder()) (EntityClassMap *, const std::remove_cvref_t<decltype(std::declval<const EntityClassMap &>().Key(0))> *, const std::remove_cvref_t<decltype(std::declval<EntityClassMap &>().Element(0))> *)",
-      "reason": "source2rust_sdk_adapters_EntityClassMap_Insert",
-      "status": "generated"
-    },
-    {
-      "declaration": "EntityClassMap_IsValidIndex bool (const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))",
-      "reason": "source2rust_sdk_adapters_EntityClassMap_IsValidIndex",
-      "status": "generated"
-    },
-    {
-      "declaration": "EntityClassMap_Key const std::remove_cvref_t<decltype(std::declval<const EntityClassMap &>().Key(0))> *(const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))",
-      "reason": "source2rust_sdk_adapters_EntityClassMap_Key",
-      "status": "generated"
-    },
-    {
-      "declaration": "EntityClassMap_Next decltype(std::declval<const EntityClassMap &>().FirstInorder()) (const EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))",
-      "reason": "source2rust_sdk_adapters_EntityClassMap_Next",
-      "status": "generated"
-    },
-    {
-      "declaration": "EntityClassMap_Remove void (EntityClassMap *, decltype(std::declval<const EntityClassMap &>().FirstInorder()))",
-      "reason": "source2rust_sdk_adapters_EntityClassMap_Remove",
-      "status": "generated"
-    },
-    {
-      "declaration": "EntityClassMap_RemoveAll void (EntityClassMap *)",
-      "reason": "source2rust_sdk_adapters_EntityClassMap_RemoveAll",
-      "status": "generated"
-    },
-    {
-      "declaration": "FileFindHandle_Create FileFindHandle_t ()",
-      "reason": "source2rust_sdk_adapters_FileFindHandle_Create",
-      "status": "generated"
-    },
-    {
       "declaration": "FileFindHandle_t::m_nFindDataIndex",
       "reason": "FileFindHandle_t_m_nFindDataIndex_get, FileFindHandle_t_m_nFindDataIndex_set",
       "status": "generated"
@@ -5971,16 +6241,6 @@
     {
       "declaration": "IConVarListener::OnConVarCreated void (ConVarRefAbstract *)",
       "reason": "IConVarListener_OnConVarCreated",
-      "status": "generated"
-    },
-    {
-      "declaration": "IConVarListener_Subscribe uint64_t (ICvar *, void *, IConVarListener_Callback0, IConVarListener_Callback1, void (*)(void *))",
-      "reason": "source2rust_sdk_adapters_IConVarListener_Subscribe",
-      "status": "generated"
-    },
-    {
-      "declaration": "IConVarListener_Unsubscribe bool (uint64_t)",
-      "reason": "source2rust_sdk_adapters_IConVarListener_Unsubscribe",
       "status": "generated"
     },
     {
@@ -6161,16 +6421,6 @@
     {
       "declaration": "ICvar::UnregisterConVarCallbacks void (ConVarRef)",
       "reason": "ICvar_UnregisterConVarCallbacks",
-      "status": "generated"
-    },
-    {
-      "declaration": "ICvar_InstallGlobalChangeCallback uintptr_t (ICvar *, ConVarChangeCallback, void *, CallbackDrop)",
-      "reason": "source2rust_sdk_adapters_ICvar_InstallGlobalChangeCallback",
-      "status": "generated"
-    },
-    {
-      "declaration": "ICvar_RemoveGlobalChangeCallback bool (ICvar *, uintptr_t)",
-      "reason": "source2rust_sdk_adapters_ICvar_RemoveGlobalChangeCallback",
       "status": "generated"
     },
     {
@@ -6801,11 +7051,6 @@
     {
       "declaration": "IFileSystem::WriteFileAccessLog AccesLogWriteResult_t (const char *, const char *, const char *, bool)",
       "reason": "IFileSystem_WriteFileAccessLog",
-      "status": "generated"
-    },
-    {
-      "declaration": "IFileSystem_FPrintfText int (IFileSystem *, FileHandle_t, const char *)",
-      "reason": "source2rust_sdk_adapters_IFileSystem_FPrintfText",
       "status": "generated"
     },
     {
@@ -7609,11 +7854,6 @@
       "status": "generated"
     },
     {
-      "declaration": "INetworkGameServer_BroadcastPrintfText void (INetworkGameServer *, const char *)",
-      "reason": "source2rust_sdk_adapters_INetworkGameServer_BroadcastPrintfText",
-      "status": "generated"
-    },
-    {
       "declaration": "INetworkMessageInternal::AddCategoryMask void (int, bool)",
       "reason": "INetworkMessageInternal_AddCategoryMask",
       "status": "generated"
@@ -7661,16 +7901,6 @@
     {
       "declaration": "INetworkMessageProcessingPreFilter::FilterMessage bool (const CNetMessage *, INetChannel *)",
       "reason": "INetworkMessageProcessingPreFilter_FilterMessage",
-      "status": "generated"
-    },
-    {
-      "declaration": "INetworkMessageProcessingPreFilter_Subscribe uint64_t (INetChannel *, void *, INetworkMessageProcessingPreFilter_Callback0, void (*)(void *))",
-      "reason": "source2rust_sdk_adapters_INetworkMessageProcessingPreFilter_Subscribe",
-      "status": "generated"
-    },
-    {
-      "declaration": "INetworkMessageProcessingPreFilter_Unsubscribe bool (uint64_t)",
-      "reason": "source2rust_sdk_adapters_INetworkMessageProcessingPreFilter_Unsubscribe",
       "status": "generated"
     },
     {
@@ -9639,46 +9869,6 @@
       "status": "generated"
     },
     {
-      "declaration": "IVEngineServer2_ClientCommandText void (IVEngineServer2 *, int, const char *)",
-      "reason": "source2rust_sdk_adapters_IVEngineServer2_ClientCommandText",
-      "status": "generated"
-    },
-    {
-      "declaration": "IntVectorBase_FindMatchWith int (const CUtlVectorBase<int> *, IntVectorBaseMatch, void *)",
-      "reason": "source2rust_sdk_adapters_IntVectorBase_FindMatchWith",
-      "status": "generated"
-    },
-    {
-      "declaration": "IntVectorBase_SortPredicateWith void (CUtlVectorBase<int> *, IntVectorBaseLess, void *)",
-      "reason": "source2rust_sdk_adapters_IntVectorBase_SortPredicateWith",
-      "status": "generated"
-    },
-    {
-      "declaration": "IntVectorBase_SortWith void (CUtlVectorBase<int> *, IntVectorBaseLess, void *)",
-      "reason": "source2rust_sdk_adapters_IntVectorBase_SortWith",
-      "status": "generated"
-    },
-    {
-      "declaration": "IntVectorBase_SortedFindLessOrEqualRangeWith int (const CUtlVectorBase<int> *, const IntVectorBaseElement &, IntVectorBaseLess, void *, int, int)",
-      "reason": "source2rust_sdk_adapters_IntVectorBase_SortedFindLessOrEqualRangeWith",
-      "status": "generated"
-    },
-    {
-      "declaration": "IntVectorBase_SortedFindLessOrEqualWith int (const CUtlVectorBase<int> *, const IntVectorBaseElement &, IntVectorBaseLess, void *)",
-      "reason": "source2rust_sdk_adapters_IntVectorBase_SortedFindLessOrEqualWith",
-      "status": "generated"
-    },
-    {
-      "declaration": "IntVectorBase_SortedFindWith int (const CUtlVectorBase<int> *, const IntVectorBaseElement &, IntVectorBaseLess, void *)",
-      "reason": "source2rust_sdk_adapters_IntVectorBase_SortedFindWith",
-      "status": "generated"
-    },
-    {
-      "declaration": "IntVectorBase_SortedInsertWith int (CUtlVectorBase<int> *, const IntVectorBaseElement &, IntVectorBaseLess, void *)",
-      "reason": "source2rust_sdk_adapters_IntVectorBase_SortedInsertWith",
-      "status": "generated"
-    },
-    {
       "declaration": "KV3ID_t::m_data1",
       "reason": "KV3ID_t_m_data1_get, KV3ID_t_m_data1_set",
       "status": "generated"
@@ -10509,11 +10699,6 @@
       "status": "generated"
     },
     {
-      "declaration": "KeyValues_Delete void (KeyValues *)",
-      "reason": "source2rust_sdk_adapters_KeyValues_Delete",
-      "status": "generated"
-    },
-    {
       "declaration": "NetMessageInfo_t::m_GroupId",
       "reason": "NetMessageInfo_t_m_GroupId_get, NetMessageInfo_t_m_GroupId_set",
       "status": "generated"
@@ -10561,51 +10746,6 @@
     {
       "declaration": "NetMessageInfo_t::m_unk001",
       "reason": "NetMessageInfo_t_m_unk001_get, NetMessageInfo_t_m_unk001_set",
-      "status": "generated"
-    },
-    {
-      "declaration": "NetworkObserver_Dropped uint64_t (uint64_t)",
-      "reason": "source2rust_sdk_adapters_NetworkObserver_Dropped",
-      "status": "generated"
-    },
-    {
-      "declaration": "NetworkObserver_Subscribe uint64_t (CServerSideClientBase *, bool, bool, bool, int, uint32_t, uint32_t, NetworkObserverCallback, void *, CallbackDrop)",
-      "reason": "source2rust_sdk_adapters_NetworkObserver_Subscribe",
-      "status": "generated"
-    },
-    {
-      "declaration": "NetworkObserver_Unsubscribe bool (uint64_t)",
-      "reason": "source2rust_sdk_adapters_NetworkObserver_Unsubscribe",
-      "status": "generated"
-    },
-    {
-      "declaration": "NetworkVarOverrides_Add int (NetworkVarOverrides *, const std::remove_cvref_t<decltype(std::declval<NetworkVarOverrides &>()[0])> *)",
-      "reason": "source2rust_sdk_adapters_NetworkVarOverrides_Add",
-      "status": "generated"
-    },
-    {
-      "declaration": "NetworkVarOverrides_At const std::remove_cvref_t<decltype(std::declval<NetworkVarOverrides &>()[0])> *(const NetworkVarOverrides *, int)",
-      "reason": "source2rust_sdk_adapters_NetworkVarOverrides_At",
-      "status": "generated"
-    },
-    {
-      "declaration": "NetworkVarOverrides_AtMut std::remove_cvref_t<decltype(std::declval<NetworkVarOverrides &>()[0])> *(NetworkVarOverrides *, int)",
-      "reason": "source2rust_sdk_adapters_NetworkVarOverrides_AtMut",
-      "status": "generated"
-    },
-    {
-      "declaration": "NetworkVarOverrides_Count decltype(std::declval<const NetworkVarOverrides &>().Count()) (const NetworkVarOverrides *)",
-      "reason": "source2rust_sdk_adapters_NetworkVarOverrides_Count",
-      "status": "generated"
-    },
-    {
-      "declaration": "NetworkVarOverrides_Remove void (NetworkVarOverrides *, int)",
-      "reason": "source2rust_sdk_adapters_NetworkVarOverrides_Remove",
-      "status": "generated"
-    },
-    {
-      "declaration": "NetworkVarOverrides_RemoveAll void (NetworkVarOverrides *)",
-      "reason": "source2rust_sdk_adapters_NetworkVarOverrides_RemoveAll",
       "status": "generated"
     },
     {
@@ -11436,61 +11576,6 @@
     {
       "declaration": "SchemaStaticFieldData_t::m_pType",
       "reason": "SchemaStaticFieldData_t_m_pType_get, SchemaStaticFieldData_t_m_pType_set",
-      "status": "generated"
-    },
-    {
-      "declaration": "SerializerClassDict_At const std::remove_cvref_t<decltype(std::declval<SerializerClassDict &>().Element(0))> *(const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))",
-      "reason": "source2rust_sdk_adapters_SerializerClassDict_At",
-      "status": "generated"
-    },
-    {
-      "declaration": "SerializerClassDict_AtMut std::remove_cvref_t<decltype(std::declval<SerializerClassDict &>().Element(0))> *(SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))",
-      "reason": "source2rust_sdk_adapters_SerializerClassDict_AtMut",
-      "status": "generated"
-    },
-    {
-      "declaration": "SerializerClassDict_Count decltype(std::declval<const SerializerClassDict &>().Count()) (const SerializerClassDict *)",
-      "reason": "source2rust_sdk_adapters_SerializerClassDict_Count",
-      "status": "generated"
-    },
-    {
-      "declaration": "SerializerClassDict_Find decltype(std::declval<const SerializerClassDict &>().First()) (const SerializerClassDict *, const char *)",
-      "reason": "source2rust_sdk_adapters_SerializerClassDict_Find",
-      "status": "generated"
-    },
-    {
-      "declaration": "SerializerClassDict_First decltype(std::declval<const SerializerClassDict &>().First()) (const SerializerClassDict *)",
-      "reason": "source2rust_sdk_adapters_SerializerClassDict_First",
-      "status": "generated"
-    },
-    {
-      "declaration": "SerializerClassDict_Insert decltype(std::declval<const SerializerClassDict &>().First()) (SerializerClassDict *, const char *, const std::remove_cvref_t<decltype(std::declval<SerializerClassDict &>().Element(0))> *)",
-      "reason": "source2rust_sdk_adapters_SerializerClassDict_Insert",
-      "status": "generated"
-    },
-    {
-      "declaration": "SerializerClassDict_IsValidIndex bool (const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))",
-      "reason": "source2rust_sdk_adapters_SerializerClassDict_IsValidIndex",
-      "status": "generated"
-    },
-    {
-      "declaration": "SerializerClassDict_Key const char *(const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))",
-      "reason": "source2rust_sdk_adapters_SerializerClassDict_Key",
-      "status": "generated"
-    },
-    {
-      "declaration": "SerializerClassDict_Next decltype(std::declval<const SerializerClassDict &>().First()) (const SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))",
-      "reason": "source2rust_sdk_adapters_SerializerClassDict_Next",
-      "status": "generated"
-    },
-    {
-      "declaration": "SerializerClassDict_Remove void (SerializerClassDict *, decltype(std::declval<const SerializerClassDict &>().First()))",
-      "reason": "source2rust_sdk_adapters_SerializerClassDict_Remove",
-      "status": "generated"
-    },
-    {
-      "declaration": "SerializerClassDict_RemoveAll void (SerializerClassDict *)",
-      "reason": "source2rust_sdk_adapters_SerializerClassDict_RemoveAll",
       "status": "generated"
     },
     {
@@ -12881,91 +12966,6 @@
     {
       "declaration": "color32_s::r",
       "reason": "color32_s_r_get, color32_s_r_set",
-      "status": "generated"
-    },
-    {
-      "declaration": "g_KV3Encoding_Binary",
-      "reason": "g_KV3Encoding_Binary_get",
-      "status": "generated"
-    },
-    {
-      "declaration": "g_KV3Encoding_BinaryAuto",
-      "reason": "g_KV3Encoding_BinaryAuto_get",
-      "status": "generated"
-    },
-    {
-      "declaration": "g_KV3Encoding_BinaryBC",
-      "reason": "g_KV3Encoding_BinaryBC_get",
-      "status": "generated"
-    },
-    {
-      "declaration": "g_KV3Encoding_BinaryLZ4",
-      "reason": "g_KV3Encoding_BinaryLZ4_get",
-      "status": "generated"
-    },
-    {
-      "declaration": "g_KV3Encoding_BinaryZSTD",
-      "reason": "g_KV3Encoding_BinaryZSTD_get",
-      "status": "generated"
-    },
-    {
-      "declaration": "g_KV3Encoding_Text",
-      "reason": "g_KV3Encoding_Text_get",
-      "status": "generated"
-    },
-    {
-      "declaration": "g_KV3Format_Generic",
-      "reason": "g_KV3Format_Generic_get",
-      "status": "generated"
-    },
-    {
-      "declaration": "g_pCVar",
-      "reason": "g_pCVar_get, g_pCVar_set",
-      "status": "generated"
-    },
-    {
-      "declaration": "g_pEngineServer",
-      "reason": "g_pEngineServer_get, g_pEngineServer_set",
-      "status": "generated"
-    },
-    {
-      "declaration": "g_pFullFileSystem",
-      "reason": "g_pFullFileSystem_get, g_pFullFileSystem_set",
-      "status": "generated"
-    },
-    {
-      "declaration": "g_pNetworkMessages",
-      "reason": "g_pNetworkMessages_get, g_pNetworkMessages_set",
-      "status": "generated"
-    },
-    {
-      "declaration": "g_pNetworkServerService",
-      "reason": "g_pNetworkServerService_get, g_pNetworkServerService_set",
-      "status": "generated"
-    },
-    {
-      "declaration": "g_pNetworkSystem",
-      "reason": "g_pNetworkSystem_get, g_pNetworkSystem_set",
-      "status": "generated"
-    },
-    {
-      "declaration": "g_pResourceSystem",
-      "reason": "g_pResourceSystem_get, g_pResourceSystem_set",
-      "status": "generated"
-    },
-    {
-      "declaration": "g_pSchemaSystem",
-      "reason": "g_pSchemaSystem_get, g_pSchemaSystem_set",
-      "status": "generated"
-    },
-    {
-      "declaration": "vec4_invalid",
-      "reason": "vec4_invalid_get",
-      "status": "generated"
-    },
-    {
-      "declaration": "vec4_origin",
-      "reason": "vec4_origin_get",
       "status": "generated"
     }
   ],
@@ -22882,154 +22882,154 @@
     "color32_s_not_equals": "ff3180de4dddaf4bac4c60969faeb8075454795fee0f75673bb6735035dd5036",
     "color32_s_r_get": "fa5daa6ac7c5d69d7e135b97bd6d9885de8ceea8408eb93fdf2e032b087eac3d",
     "color32_s_r_set": "cec19dc99f3701ec6a806be3bf2a8f204bda53dbaa81bde65cb5f798031c1857",
-    "g_KV3Encoding_BinaryAuto_get": "5f22ad08fd293f42db5117a0ce83fa40580e04837356a7a33f45fbd3681089d8",
-    "g_KV3Encoding_BinaryBC_get": "51cc7de9793c72a95f0a0622c537e91c0e6e80073f403ad58d53504ae49b482e",
-    "g_KV3Encoding_BinaryLZ4_get": "135253ce90ab16c5e18d2081b3beb0729687aa525098d0eeeb61811af2d78291",
-    "g_KV3Encoding_BinaryZSTD_get": "c764f6e1c73119044982a9cb45bf28958f2b582afa3a580410e0c0984ae21e05",
-    "g_KV3Encoding_Binary_get": "b1b828cb2ece13278c5c1382574bb68c4b50aae5c3f2a623b4e48661065a7317",
-    "g_KV3Encoding_Text_get": "bbc5219d2d6a71977ca3e6a8669739611107cfc21e4ca52fd579720fff75934b",
-    "g_KV3Format_Generic_get": "c21c0a4cb02f8664a6886d84551c15cecd4ad3d5d6f6f43028d5a19ecac0cc81",
-    "g_pCVar_get": "8def0bce0736ccc17ba2d3ecfd383df7084009675fd9d1191b75f5a98709c2dc",
-    "g_pCVar_set": "4d611c2072cfad3eadc54b4b2e2e5b0d40e77040f0cd3b37c58313d5fb6aa9d1",
-    "g_pEngineServer_get": "a3508ba9027eb2ee8ac77a1a265c42de6333ab3fe7d3090e43ad7bc82ccef9e6",
-    "g_pEngineServer_set": "1ec2dbb3596b0979daf10398d47762cbc2c9ffa6bcb65992f5cc1e82dc9bcaab",
-    "g_pFullFileSystem_get": "acdc3f82309ad334d5bee933aa593a99ad2412c2e2909ff2bfffd7ebe9fa514f",
-    "g_pFullFileSystem_set": "22a1be202b64f09ad149079e042cceac63c3fd858ac9b3b77d8c52d0ec02fc12",
-    "g_pNetworkMessages_get": "8a3b1f08ae0c0d9b27f7b104f9e19c19ffd394a234e162b3cda25bf2467543be",
-    "g_pNetworkMessages_set": "1ced4a9ecf9fd727ef7289f6f3c0134d7636cbc4ccdb2322f5ab652798ef3583",
-    "g_pNetworkServerService_get": "2bdb9c87d443171df000b34b08fd5ea189ad3c69023b24f987a7ca3a43c7c79a",
-    "g_pNetworkServerService_set": "badec9ca27d252ee10cb37aab1e083029fbccd3f349e9822a7e3015b9cea3745",
-    "g_pNetworkSystem_get": "d0a050dbf6d66fc69831cc2753b0917a3de3b917ae4aba05a1607295af91efb8",
-    "g_pNetworkSystem_set": "e695f6401608a37af010eb51c4fd8f454dac3b1bf3df9cbdbd7bd99d0b21df40",
-    "g_pResourceSystem_get": "3bcc46d180989839839b8b19ef31c7dd95d70d40be73d8bcbd3a68c473e83bd5",
-    "g_pResourceSystem_set": "e6bacdcdf0173df68b80d490a71755d2bacff51976cda5340a6b89bf7a2bf5d7",
-    "g_pSchemaSystem_get": "38c2dc0361cd3c111dfca3559944dd90e71df97fb45cd39b667ea1b65cb4a92e",
-    "g_pSchemaSystem_set": "3229a587cfafa72288ed4172c45f5f94f6f07036c0039197925bedec20fbc925",
-    "source2rust_sdk_adapters_CBufferString_Create": "79d8a24dbeef1a9bf0e1d15b13907297bb9cccafc278cc1e3e7699e8f8732a87",
-    "source2rust_sdk_adapters_CBufferString_Destroy": "345b2f4e64675e3ab8beef1ad83c7a0b29eb89c0f934cebae0446262ce271b4c",
-    "source2rust_sdk_adapters_CBufferString_Text": "d11a4225d4ce53d5717c4360d3b698252e6c550b4a72438784ce9a0d23b88546",
-    "source2rust_sdk_adapters_CEntitySystem_GetGlobal": "3cf924236407384c8cb4a2069ee987e008f26c6db6790ecb7b501b585bd0d25a",
-    "source2rust_sdk_adapters_CKV3MemberName_FromText": "09f00816ea93d0ffeb7e5d8c5acb667630f713008809024ea119d666b5156ab0",
-    "source2rust_sdk_adapters_CSchemaType_IsA_Atomic": "741011e802eae1c2a7e02141895f93590099eec614e9b835e3c9fb88a6444d4f",
-    "source2rust_sdk_adapters_CSchemaType_IsA_Atomic_CollectionOfT": "73ece247b0fef953115b1b2c477f8635e971931a5310cc02b497eb6bcd873c2a",
-    "source2rust_sdk_adapters_CSchemaType_IsA_Atomic_I": "94a92c1b2d4fa27cee6e98c174b48dc96417cf3d35d153c882e80625ff94f0c8",
-    "source2rust_sdk_adapters_CSchemaType_IsA_Atomic_T": "f70f02c287fa2233f020e2ef98ada5e30c7d086ae8067fc2cb1a5d102bff215c",
-    "source2rust_sdk_adapters_CSchemaType_IsA_Atomic_TT": "3f2002a6dbfd35cfe774a8c6225d3ce36569371f0ebe1ae53d0f6a3c34eae4ff",
-    "source2rust_sdk_adapters_CSchemaType_IsA_Bitfield": "7b0decb8ff9aa8291c83082456f1ae7c35be3c5d896f8195de802ed938305278",
-    "source2rust_sdk_adapters_CSchemaType_IsA_Builtin": "03f120a6e53b4aab21aed3f556c9f8843fffa8eb2799f3095d0d6ef4c80c0817",
-    "source2rust_sdk_adapters_CSchemaType_IsA_DeclaredClass": "2d67c66ca1c513a720b36845693a9527e0d5502ec7e4a6327d1cfc1a90431079",
-    "source2rust_sdk_adapters_CSchemaType_IsA_DeclaredEnum": "b3d7c3d451badc31919162e2496eeb1ea3d79beab699b4ce4231db9b5dbf5685",
-    "source2rust_sdk_adapters_CSchemaType_IsA_FixedArray": "df995b9b16a96946d44513717e109fd485b20a9ae69bb0c9e08989ae6bb37d41",
-    "source2rust_sdk_adapters_CSchemaType_IsA_Ptr": "cded9c81cc1f0778d06e7466a0f0a1749361351b7e01ad2c79f447ef671477bb",
-    "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic": "8f7f597ca068fbf45ed74a766f03bf35a3b45ed54d9a66b6d83db68ccc02deaf",
-    "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_CollectionOfT": "ede2817e6add21483f046359b2a9a373ecaf22440c6afd6fae5958470c7de0e0",
-    "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_I": "5af8bf1ac91c2fbdc56f79f0582f77928f0dfe7fc7748871586294329de503a1",
-    "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_T": "3559066a67d1db7bf860aadd5f02ca6a693f40002d2ab2ab4b7da1b51c2ca216",
-    "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_TT": "13c9d3e1200fbd62725d6fa8287a8f1c51fdccc11be4e0e77cdd13685804c62b",
-    "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Bitfield": "3e4331dbf8bf4e519e3f225fb080591b2846525014414a6b56bf9ea970420afd",
-    "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Builtin": "506b9cc9ed8ac218428510654d80528343f9e7a34c0c8691c6aec4850f9a8fc6",
-    "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_DeclaredClass": "3ec942c33a8c28dcd8d0e354126fd8270f0b2c246a0c02222df24f656cc70ed5",
-    "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_DeclaredEnum": "64883b6435c9b90024b39dd32d7b63ad2166df7bc71c347b67078e27fa25fdd1",
-    "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_FixedArray": "c557e1c4e1dc2ed9988ceb54da1a42f234420ecc98ff8d4d4644257a8c8d722f",
-    "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Ptr": "6426303243d84403a43234923782cdb3b2451144cd73e1378e2b5a670b88709f",
-    "source2rust_sdk_adapters_CServerSideClientBase_ClientPrintfText": "b16f5573a2796211c9a4396a75e3c8ed904b4593f189985b165a9f418356e97b",
-    "source2rust_sdk_adapters_CUtlBuffer_Create": "8205755a93fb0d836926cb6f16a8266eeb764057ff0a6115091b7696da4d5671",
-    "source2rust_sdk_adapters_CUtlBuffer_Data": "87ef38bdf15180c1f4ec9e069f629eca4df9a5d4db892671e3ca50b76c3e1b67",
-    "source2rust_sdk_adapters_CUtlBuffer_Destroy": "51fbeeb5e29c285ea07b244f3e4e8ac96bf5424224600bfb277f7de79c6ca2b1",
-    "source2rust_sdk_adapters_CUtlBuffer_Size": "6ee607211dfb4b1691fbf2807161ef8e4286f18ce96168bb396168d050813a45",
-    "source2rust_sdk_adapters_CUtlString_Destroy": "aa9b14dfd74756f868eeeb413cfdc0cdd4550da1e7cea62af2bcc13075503354",
-    "source2rust_sdk_adapters_CUtlString_FromText": "aaaab7847c5c8b4898ed9f771cbb9887148f94133e0cf334e99753fc12b39d6c",
-    "source2rust_sdk_adapters_CUtlString_Text": "501f5e614f84d8ae52832ab8c59afe764b1d1b6dc85e50b10bc33fb888041bd9",
-    "source2rust_sdk_adapters_ClientVectorBase_FindMatchWith": "0461eeda48c5b0b85867565f560c64105aa5f0504abd3d6c99fd08fc8415b931",
-    "source2rust_sdk_adapters_ClientVectorBase_SortPredicateWith": "6af6823ab82d03fff7dba014944fb92abdf3acb048b9fa4976f65c68233e1597",
-    "source2rust_sdk_adapters_ClientVectorBase_SortWith": "d1ac63a1468016b03417c0ccbcc16ac58bbb849e1dce9a6ae8f54bead91f85dd",
-    "source2rust_sdk_adapters_ClientVectorBase_SortedFindLessOrEqualRangeWith": "4fec71a81358954a62026fcfa899744f8d285d50041e139885b2476a2c615879",
-    "source2rust_sdk_adapters_ClientVectorBase_SortedFindLessOrEqualWith": "2a84d2f3e9f92b79dd1e292fbaea1abfbf296a4ea5aa530b8d2422e0e3b41539",
-    "source2rust_sdk_adapters_ClientVectorBase_SortedFindWith": "fd67f79c5d6447fcbf3fbfd92e0086f17d4ba23e70f1d2fb0b2e411e7679deb4",
-    "source2rust_sdk_adapters_ClientVectorBase_SortedInsertWith": "b072dbf643816a216a8c5ae5917dc3d82192d4f15d783170c83eba26cad13e84",
-    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Bool": "ec014de1ec583ec02e7c31e8e78439c32925e86ce2cc61733a8193f795df9fdf",
-    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Color": "4d5c2753dfb53f66a8df5e0bec58eaf390dd58f4bae9c7dc989e381242544e18",
-    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Float32": "dfd287499f2c936798ea894e4e38bfab6f34b685262899cf5e75594f306975ca",
-    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Float64": "f4973909e6c9cf6482aad10d2d677186bc662b3452d4460da7e27c095925b1f8",
-    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int16": "deee742f0bb621f2bd2b809d8b89ea26999fb3edcac52fa64513223bc402c6e3",
-    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int32": "d06627a8055ca1d0a9e521fb80b491289ca1eaa6c6fef617ee1f87f5a5ce922c",
-    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int64": "92c1a9969b42efe66af28cbe0df8055510fae9f1bb0874253daae3c547de617b",
-    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_QAngle": "9f95cd62e75504790654218d17fd43838c16bfb6857516708f391109aa3a0d32",
-    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_String": "1429bbe69621ada1c5c93f6f74dd7db14aad3ea361d4075152d64db6a4f1a648",
-    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt16": "a82e8048c05717f60f0e24b227c16aa86a81ecfe9ab5cea289c60844f212dc29",
-    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt32": "ac6f8940a5a1a5970fc62ef57898a09b06a8747769d87dc719480c41998c5f93",
-    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt64": "c17687762af84cb554034775c8683cfa4671734a5b46cde8d62212277f933ae5",
-    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector2": "c592b76932456ef1e139abf9731ab7212061472f8bc4a0bee6e4bd49ac71a06f",
-    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector3": "3d719882c143f419a4b12a9557da25a2e702cea7cfdbb1ef9b6cfbce8b75a23a",
-    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector4": "c0fe91dd838f5e17bce55549644a9976507e9d7b59013c426b6ae52174bafc4c",
-    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_VectorWS": "90c7ecad85412559887bb962b63c7bd2c2879f8f61181d3a7e51751f5c84de6e",
-    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Bool": "0cb2291c88e4cb9326bfe9759d618f7f90df8badd75bf33bfd040c882e979541",
-    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Color": "c10819b997f026ece9ed473ed1131b2c72fb5c92b4534085d9ee12bc0e14e56b",
-    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Float32": "69e489771974a492d05a149fd7ddd6db3e3ba1386a8d41925f191b10d9ec4dba",
-    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Float64": "f8ad3f28e262875b74a586ab5c99366532cc1987ad4cbec0f12fe7dbd84b613d",
-    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Int16": "e508e7c1a3c2e26679264a656e75f1434c4dc0120419c4b802a1b9254228cb50",
-    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Int32": "f4334f1a0113236ac07840a36932c1fd7be716f5b4c2ea3ec1c936b333f251ce",
-    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Int64": "d75d2c307cc7e395797c66beb9f585fd8d944e1153420b73a7ece88c5dcab192",
-    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_QAngle": "9f8a9ddd25bdd1d04b5c4d3396195f56a852f39a26502dcc38fff660f532ab2a",
-    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_String": "0659e924a096db2d3d25dffd2763af2e169f13b682965ea8ef38d0e43c1e8522",
-    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_UInt16": "e9309e133925cf20b7269eb9aa1d364ede80494f7fc099691bbe8bc7d7a7fd77",
-    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_UInt32": "a4f87c34ceed70b3e71eacac30ad2313c686be10240de5fc0198d6aaabc45209",
-    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_UInt64": "3e3752299ba590317f0e69380314aa6869761dd2b527a178f2474e183896febb",
-    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Vector2": "9b9d9d72e7812acc12ccc101d3c2b4f140fee978e54ad06bdb1f3def320ce29b",
-    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Vector3": "2fc180da21e920eae1a98d385a294f2008800cf8d40fb8c971ef5dc45fb81d1c",
-    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Vector4": "7df0581df02f9e0e6f02d54f84498301740211bafbc3ea8430e11122137ed855",
-    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_VectorWS": "8034c816740df9800ba239e52ac6b854eb09d1d02cb7c25fefc1799812fe1cc8",
-    "source2rust_sdk_adapters_EntityClassMap_At": "f472b545e9dc812d9236908f534d53af1dbd117e017d6e3d3a02a0850e1fa663",
-    "source2rust_sdk_adapters_EntityClassMap_AtMut": "45f511d5675fa914a0eb25b995e0f169a1e134b9832a5117ff2f1b64ae38a90d",
-    "source2rust_sdk_adapters_EntityClassMap_Count": "d78195749bc6c44780cbd123fb92a4603182e6f9b5f99d883cb94451b4a2cc8c",
-    "source2rust_sdk_adapters_EntityClassMap_Find": "706ab8c9ca5aae8ec32b3f5c45f227e7351f5bacdfe62b074b3f940a9a3b1eb0",
-    "source2rust_sdk_adapters_EntityClassMap_First": "8046dfa13f4cdc3de987fe5e1f3b18f319c01d14016988b1dc7688919d4d94ea",
-    "source2rust_sdk_adapters_EntityClassMap_Insert": "dcc8f0eebd322a82bf270823dd432be4c3bb11536c59ae15901a0d5256241cdc",
-    "source2rust_sdk_adapters_EntityClassMap_IsValidIndex": "ad3216f09d0d1b43fc27da7e0691f6b24389322a7177ef770afc9218ed338e72",
-    "source2rust_sdk_adapters_EntityClassMap_Key": "75ddb08ed8fcdc1bc8caf742a6f61d5422d1b833bafc357fdad4b0dd1485fe91",
-    "source2rust_sdk_adapters_EntityClassMap_Next": "85675b9c6eea0a1dafb5f14549a5eb6b94f8a12c3b578e1ed73034f362d737d5",
-    "source2rust_sdk_adapters_EntityClassMap_Remove": "2778912a182fc231bdcef126edaa65352030099e1b3c192cdb380957d2c294ac",
-    "source2rust_sdk_adapters_EntityClassMap_RemoveAll": "3e89d0c96d994f077d03a042f3d9f09dc41db80a3dbae426c7e5eb851cb0ba9b",
-    "source2rust_sdk_adapters_FileFindHandle_Create": "a4dcfc128aa0e612f4fb55b4130a95451d30518fd46b90e28bbd3261bda1ac7d",
-    "source2rust_sdk_adapters_IConVarListener_Subscribe": "c010db135b617d8669645568bd5ef8dbd966a7569933c79fac191d26f008df3e",
-    "source2rust_sdk_adapters_IConVarListener_Unsubscribe": "b78a675bc8d5291fd5918cf77fcd3858a49495e17ad3484be5551539ac608fd0",
-    "source2rust_sdk_adapters_ICvar_InstallGlobalChangeCallback": "96140ca6062cbdce7948b84865ff1be5979931ace9a6b365fdc88cbdadcfc95f",
-    "source2rust_sdk_adapters_ICvar_RemoveGlobalChangeCallback": "505eb89e2266e6474d08f56d6f9d449b0987419bfaed2fccf8c37ae4c02d2566",
-    "source2rust_sdk_adapters_IFileSystem_FPrintfText": "fff9aca1e6a138b884087888566fe1d3aad68ab0346f5667b4b575404285117a",
-    "source2rust_sdk_adapters_INetworkGameServer_BroadcastPrintfText": "12763da71b551e232e35ae2bf46965b0b2ce3abe5aa3ac669bbd0192a4f93d22",
-    "source2rust_sdk_adapters_INetworkMessageProcessingPreFilter_Subscribe": "fb09f96bb07b215c50be45075eb44cedfa3973d6ba7d17be52e34a37f062a28f",
-    "source2rust_sdk_adapters_INetworkMessageProcessingPreFilter_Unsubscribe": "4934c857ae2fda85dc7157e388591649271ee447257cef41342fd5a930770add",
-    "source2rust_sdk_adapters_IVEngineServer2_ClientCommandText": "8d7a25b58b042557f67f4f024d40ca24849153966031200a0603e99e04d78c01",
-    "source2rust_sdk_adapters_IntVectorBase_FindMatchWith": "a0be168fb9a1e8dd29c95710fa0b138d7d0c2f0c1d660f93b9175765fcc35c4f",
-    "source2rust_sdk_adapters_IntVectorBase_SortPredicateWith": "12bf4ecd6874f275f23410f17ec69b9b7be68d321e794c8f1c37accf57db9add",
-    "source2rust_sdk_adapters_IntVectorBase_SortWith": "41ed2b61ceef53e19134addc916c977f9736e6386a2611920dc742d39ba45be3",
-    "source2rust_sdk_adapters_IntVectorBase_SortedFindLessOrEqualRangeWith": "0392a19cdaa5779de60d430a0c1df5753e1ff7afd429416274908b70e396706c",
-    "source2rust_sdk_adapters_IntVectorBase_SortedFindLessOrEqualWith": "5cfff3096d88c5e62e68a9765e218003592b71dcd4c163793db1c744b8305a4a",
-    "source2rust_sdk_adapters_IntVectorBase_SortedFindWith": "3faadc49e9c6071ddc2f29b1087d84ab32e4e7fc35dc6fc2cd7503c87aa7b768",
-    "source2rust_sdk_adapters_IntVectorBase_SortedInsertWith": "51987b6fedd33df1b5c560edeab8c39568a41e676d39e7929e77cd703172c3c8",
-    "source2rust_sdk_adapters_KeyValues_Delete": "e9257332333737e662b810be6a51d6a852f44e2a240465f7fd0e1ff428cf520a",
-    "source2rust_sdk_adapters_NetworkObserver_Dropped": "b3ec948ed7bd2c5084b49fba6e36b62b3d2bb624114a62738da2f211ca513531",
-    "source2rust_sdk_adapters_NetworkObserver_Subscribe": "e6978379fabf6492ef4a5f3bc00bd37a42332335e07ffc1d94172fa1e6563458",
-    "source2rust_sdk_adapters_NetworkObserver_Unsubscribe": "14402cc8a865ac8d10600365a3b0d726af99f7f3b15b34fef2ad2d59b9c0a586",
-    "source2rust_sdk_adapters_NetworkVarOverrides_Add": "af3f367783618862f15910a31d72c397a1c5ee0b94c2911f2d418fba1840c965",
-    "source2rust_sdk_adapters_NetworkVarOverrides_At": "e2ee491479840b7f42ef32de6c18d6b55405bc97e4aa73242c2252fef60022dc",
-    "source2rust_sdk_adapters_NetworkVarOverrides_AtMut": "4917268c4d56ca0443e09c411f9e4c4247a52ed9c9faa99d41081698273761dd",
-    "source2rust_sdk_adapters_NetworkVarOverrides_Count": "292c7138b0ac9059812b33d7ddce9f34ae6c181ffd6577738825507ed6f0264c",
-    "source2rust_sdk_adapters_NetworkVarOverrides_Remove": "ed1a3480af36debc521f4b5a1d10e1f56c411f64313906e3e810c48faae317ab",
-    "source2rust_sdk_adapters_NetworkVarOverrides_RemoveAll": "d77a46a693863fd45f924238b4225530d06dcdfdc231c9bc242b3654e3f643c2",
-    "source2rust_sdk_adapters_SerializerClassDict_At": "ddb132717afeab7ff8b30911354baec07b14127fcec61a7b839ead69e75428f2",
-    "source2rust_sdk_adapters_SerializerClassDict_AtMut": "5cd5a8a57fcb00687a89f86aff287151becf93e58ef107eccec73dd5802507bb",
-    "source2rust_sdk_adapters_SerializerClassDict_Count": "94555a5a2a1b0cdccde5aa42678c44d642e5eaac9b836a4b0407073f3ea30eac",
-    "source2rust_sdk_adapters_SerializerClassDict_Find": "d5ac9da1ba3cb28095206e6d6bf440dec55b303049d97e4725c5b445bb1534af",
-    "source2rust_sdk_adapters_SerializerClassDict_First": "9f35d9cda51a124307414e7c17d03d044e4d35cc683128c3f0f6e4401453f3d3",
-    "source2rust_sdk_adapters_SerializerClassDict_Insert": "ff785d510aa72191fda5b5bad2a3a324e582b18a15857554a29e4b1760c8c966",
-    "source2rust_sdk_adapters_SerializerClassDict_IsValidIndex": "fe16afe3d3cccec08b143e061d03e943e28886460a0a690799bf1b715c83edb4",
-    "source2rust_sdk_adapters_SerializerClassDict_Key": "08308b5d3b5eed327c8794fd594c853127380903280d800dd1d3d29e36cbfb19",
-    "source2rust_sdk_adapters_SerializerClassDict_Next": "a0b81682fbcbe7dca0a73a0a200762686b6d8e14a6502b98e01b62a00ae99888",
-    "source2rust_sdk_adapters_SerializerClassDict_Remove": "51d4747a3060105fa8dfab685ab54b60755ccf28cfa7de82e0571ab5313adec0",
-    "source2rust_sdk_adapters_SerializerClassDict_RemoveAll": "32318238aca78e7ed2af87324a805410c6e2fb2383a9fb32fc7f5dca53d30b67",
-    "vec4_invalid_get": "0455b9b9b9b1768da788b26981e181c75a4030da0ce899aaa69e7d00263aa649",
-    "vec4_origin_get": "140b522fd41a33c6a468b8800c471104bf77112a7ed9350ff07a7e7a1ca2c393"
+    "g_KV3Encoding_BinaryAuto_get": "276ba9076f9fb13e28092915264a67486b65c9f7c98195396b62c1564f8ffb9e",
+    "g_KV3Encoding_BinaryBC_get": "ec8d2edba63c549f2c4877b19a5baadc871202489e88dc9c57608eb9f262522c",
+    "g_KV3Encoding_BinaryLZ4_get": "0e5718fe717edbe087c2bef8c1c15499de975ebfccb3883fd6edf7e1ce692c74",
+    "g_KV3Encoding_BinaryZSTD_get": "7c7a6a899617a41b32cb8b5fa86c356bc106ca646d5314cbdd28ad8f7f4fadc9",
+    "g_KV3Encoding_Binary_get": "0edd2624f59a643b8456dbf035a76c018a31d9eec389ec5b7fd74982d6cc3b37",
+    "g_KV3Encoding_Text_get": "a7236db337d9acc99d9724f6a11b2b9b6d0e7f184f60e8dc6d73c0e946b50b18",
+    "g_KV3Format_Generic_get": "4275525387e8b05ffa7f6088e976bbce8f50726500d8bfdaafd13916791d3d96",
+    "g_pCVar_get": "5f56812e617344fc0b9e97cdc1e620760383d4dade19a934c211d93ca1a64e27",
+    "g_pCVar_set": "f1d4509ce460325b83be156b3d14a07e4a894acc21bf103b3d8cbd7324a92c89",
+    "g_pEngineServer_get": "37cd07f618f8440cdb0c4244d9ec13c6265bdd16eabae2f6a2fce928f94f6cc0",
+    "g_pEngineServer_set": "4eae29e846a3f3a4db265d062b7f26d45ce00c9afabb697aaacf968d3d4bf006",
+    "g_pFullFileSystem_get": "e127b8ae501ac1e5090ab0f99d45b8ca0240987ac741c9d9b52f66f058c3c561",
+    "g_pFullFileSystem_set": "6865622d85d5cc667bb75e5148d8ce79f0d6a86b7d3ec7e557fd3ae586d6584a",
+    "g_pNetworkMessages_get": "d2b12dcab83bc3f0f1c18ffb5de8edce412d3e01289bd502597ce1abffac7370",
+    "g_pNetworkMessages_set": "8c54372aa74161a2ba2df5ce4f20897e479ce391d3d407f00de1f1ba5dcbbdcb",
+    "g_pNetworkServerService_get": "76aa4f7a7136e54771c1c7c0fe8d22fb4a6afb0d214481a4a3d954dbb9fac7e5",
+    "g_pNetworkServerService_set": "a0bd91d4f5301af531a518a9654a8e1fe186b32ab3f4ec6962bbd7f1fc133e14",
+    "g_pNetworkSystem_get": "6c70c810c1af89ead64b9e04488507fc6ab3be25608626b86a41dd1d6444bcb6",
+    "g_pNetworkSystem_set": "f490852627a408459c7edc996650919cf1a76ba42d4cdeb10928c1886db76652",
+    "g_pResourceSystem_get": "e007c7a97ffb01b96034d3f4c711a20ec49a238cc272b8cb0d85b6c081b4bd4a",
+    "g_pResourceSystem_set": "3fc3626529fe88f98e37f857494e216217771886850a0d5173c12ab4b84343f5",
+    "g_pSchemaSystem_get": "e00cdf407f0d75e6244bb251db241c831cac171909a232b1c5e5f92805ddca01",
+    "g_pSchemaSystem_set": "b935fb8930fb5858afdfc94bff98768606bb43e5555e61d751632149041e9700",
+    "source2rust_sdk_adapters_CBufferString_Create": "91490c6d1dcbb9c7c619049bf772ed93bd7e0b98a9bfbeacc6b64d3a0c0b8419",
+    "source2rust_sdk_adapters_CBufferString_Destroy": "9e4a57e6004203e2366f9b64bcb421faaf301a81d7646b4e79800b3e3a7f2832",
+    "source2rust_sdk_adapters_CBufferString_Text": "306204593458e6699eba90d6525a0d64f38a2ceba860e312b23d042d543e628f",
+    "source2rust_sdk_adapters_CEntitySystem_GetGlobal": "f8459996e38e1cc00f9ff939df0dfff5ff1e84a9fa06667a7e321e1c5ca2f281",
+    "source2rust_sdk_adapters_CKV3MemberName_FromText": "6196e7a3ee0b644d71b908606061332b1dcc54c051fb5d128f0a4c4573ef35f4",
+    "source2rust_sdk_adapters_CSchemaType_IsA_Atomic": "e1cf7c010845369ff1184b6d7baed2ad9ed83bf397aed122fd43773eecedc85d",
+    "source2rust_sdk_adapters_CSchemaType_IsA_Atomic_CollectionOfT": "af397b022e016f3e37a6b4e3c67c2f22f05c65941b4f82905f5cb29b21890f37",
+    "source2rust_sdk_adapters_CSchemaType_IsA_Atomic_I": "fd8688168d9ccfc2967bcbe2037ed8b8196881d626e257ff71bdb38b18c4ed38",
+    "source2rust_sdk_adapters_CSchemaType_IsA_Atomic_T": "a96379e70741586e98fd0fd0eeab65f22b6a84e0fc246483bd643cbee6caae4b",
+    "source2rust_sdk_adapters_CSchemaType_IsA_Atomic_TT": "d3f0c1c2a93c2bc67cb92612665cd6ada6f132d2201c73d2e52627f1c4e49ac5",
+    "source2rust_sdk_adapters_CSchemaType_IsA_Bitfield": "b1ec047a1b3896f2269e2e7475d6f7acf4db9aa875b2e810d6b34e7afc29ad59",
+    "source2rust_sdk_adapters_CSchemaType_IsA_Builtin": "bb3fe82e4ce00b43ae88efb0fb69ea1120f1917a98538d5ac6faf88c0cfcb573",
+    "source2rust_sdk_adapters_CSchemaType_IsA_DeclaredClass": "a3b882d1728ce5f7818d524a14128e822f267c7380ecdd928592222cfebf2e91",
+    "source2rust_sdk_adapters_CSchemaType_IsA_DeclaredEnum": "c41f4b4c48e69ad1b6c9ad9d7ca9a93f57d1a043112dc1cea2ea87c8924f349d",
+    "source2rust_sdk_adapters_CSchemaType_IsA_FixedArray": "665f433e2d2d99228626d08951a3d2aa32af1645d186d7f4acd3ed4798722718",
+    "source2rust_sdk_adapters_CSchemaType_IsA_Ptr": "4ab501467a168156f6ff9eed48e044baa4ac9f2c8788c1dd5e8bf931a3c9908d",
+    "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic": "efe5e095ab45d82b76d5989cba44d5b3a4000a9aef47bc658155a7fa52aadb76",
+    "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_CollectionOfT": "18f09db446e5f2d7edb3aad851e817b9a6f3148939f9b25b624e8bcaa5d9b2e2",
+    "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_I": "37b2e5d2163945a7afa7c70dd9b54f46df40370e94dda656de11ce9ebeb93d1f",
+    "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_T": "c5e528526e3488745ba7fb18b5cf55f4e9dc31e0a1c2ea7885ec91aa44579457",
+    "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Atomic_TT": "885a921ae6a5173fd3d17eacdcb20cfad8fd4295fdbdbef74ad733c32db0c246",
+    "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Bitfield": "53d8c13ee543cf62a9ac25759b0e5c98f4cf8460a7b9c651601c2e6c5a2e0967",
+    "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Builtin": "6673494ab8486f6aeace5887a1f31052d9f48ab2825e1d6d00cdd3b4777c06fa",
+    "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_DeclaredClass": "3c4aaf70f529f6644062e5652bf6761b2b8b6cf827f4459b6b972b95a149bae1",
+    "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_DeclaredEnum": "9f28e9646477147cb2bee59b4a7e564d199ed38277ed19a96a9fbdc72b6d3521",
+    "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_FixedArray": "964701a3ded64bd79f85d7961a73507a928051a294bdf558a7ab9a43a455b0f4",
+    "source2rust_sdk_adapters_CSchemaType_ReinterpretAs_Ptr": "92ece92a87b2385d59ab52b3aec82791df9062e236aaae06eb0d93faa1b0d3ca",
+    "source2rust_sdk_adapters_CServerSideClientBase_ClientPrintfText": "668533a02975a537d80b3bfba78fd4a373934c40eb142b1341e256a0b9d5e763",
+    "source2rust_sdk_adapters_CUtlBuffer_Create": "728a60f4c5151a6b7435e70c4892ccc320db6565c43090036f65943109104dc7",
+    "source2rust_sdk_adapters_CUtlBuffer_Data": "1b665b80692c0b9696ade3b82f3985ccdb73d2cfc5e25c6ef8fd1fbde317bbd8",
+    "source2rust_sdk_adapters_CUtlBuffer_Destroy": "2485ba37bb243671313b23570486fcbf5de346dfad78af278816f206056b0571",
+    "source2rust_sdk_adapters_CUtlBuffer_Size": "023ef37c70e50c74535624a02c5655707df7c357c17179000a37ff179ad79faa",
+    "source2rust_sdk_adapters_CUtlString_Destroy": "1599ae76c6bc41480fe3a2ab81be742edec0255f76bf44ed68c7086ca268a777",
+    "source2rust_sdk_adapters_CUtlString_FromText": "43d647ef7b478355ec2daf16d388002288277fb5580cf85b80dbc4f5fb785c7a",
+    "source2rust_sdk_adapters_CUtlString_Text": "41342cf0ee09add26f94264765cd16b2a204d311819103df1474b7a17b2d5dc7",
+    "source2rust_sdk_adapters_ClientVectorBase_FindMatchWith": "5c065dc1cf8e131969633142aba1286c19f9e790951a8da7e20339205d439367",
+    "source2rust_sdk_adapters_ClientVectorBase_SortPredicateWith": "5acd267dc11bb56d952d0efd78891ce6da11e8d2a6d84ed1b20e7f918549c03f",
+    "source2rust_sdk_adapters_ClientVectorBase_SortWith": "de3420fd885c6d7c18f54a09529a52899d6c4548a30b40f57f506880bc3bd24f",
+    "source2rust_sdk_adapters_ClientVectorBase_SortedFindLessOrEqualRangeWith": "5175cda034fd2c3b080f12d369901759b9e935402e1476c8dfac5f444f9b1cfc",
+    "source2rust_sdk_adapters_ClientVectorBase_SortedFindLessOrEqualWith": "7e62850a82536766054d803183a612b046658da35f481b9e15569e565471ea01",
+    "source2rust_sdk_adapters_ClientVectorBase_SortedFindWith": "5f4e8f1b211a82d33c9f37c2360a71c6970046d77984a3a1757f308679028f65",
+    "source2rust_sdk_adapters_ClientVectorBase_SortedInsertWith": "31b7b27d4382a89c6c8165d5696b05d4e96b222afdbd88ad819bd197a19b04ac",
+    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Bool": "908b86412a3d66e3303bb710f00256ed836aa7a3ddf11fb86f6fe5c014b8dbef",
+    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Color": "53a9e4b764340177a165450edd9a7be848e6737d4a4560d3bae6c43db54805e6",
+    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Float32": "9d4ed1acbe5393186fd7d08c8761075eec13d1eb658101192da2e43c359337e2",
+    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Float64": "8e92a8a8802e3df8bfcaa396e6d0e55bcb2e13d31ba9cecc749be9e3b1889069",
+    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int16": "64c6e055bf27e741d75d5501dc22552a8bcb9866a648af772d10c90efa0f7b6a",
+    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int32": "2bff47a647a50a84dde591ae557cbc0103385955ca5ded84bfcb4dfdef86a393",
+    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Int64": "e0b281ca57047e488751240a5b73d76847034135d6e8e1e098c03b30d15f138c",
+    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_QAngle": "fd9726fe51e7b5dafe3b13da2349468d65acc5c6afb0c6a18cf59a5b737e05c3",
+    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_String": "a5b4acacc9f4c103b0e1514d2dc8b57ac818417a29eb843015dc8067157e5808",
+    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt16": "56867934bbcb8e7622c985293072659cd307e451fc1bd0775c054163086cc658",
+    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt32": "a3376973ad03736597031fb0502f6b7614abd1a8d380ee7fe1714975a8408489",
+    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_UInt64": "ecf11f1f3945877d79a3c178b1fa2fa47b5d80a4e0d73aca3656bd216f9d2659",
+    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector2": "7f411a91678589595306afa7f811df5817b414e1cab498dbc1afb0d51b068e31",
+    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector3": "2d6870a184e2ea759cb0dabe09cc2ef40ee7d73b3c405e68e1dc27af4994fede",
+    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_Vector4": "341e7c9404d9af5cf2513c7bb2167db819399c9acee5b1ba8c1df61093fb7a73",
+    "source2rust_sdk_adapters_ConVarRefAbstract_GetAs_VectorWS": "c54a43ae320857cf4d11c6905629eb053f1d02fd36e81e0d88573a5af30d9d68",
+    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Bool": "75e04cf7f21c02488e52ec827c1bb98243c414ff334836cc6224060cd8b84fd6",
+    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Color": "cd84509fa908cd8dd5e4182958fe91b3b3be308cec6f45b381d1094d235eab11",
+    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Float32": "2828be3940940598a1f07efa80a805dd6fe622d6cda6d5d6f238520c8f3a0d99",
+    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Float64": "6a3e82ba310e7346d55ba27ea741934a44bab8c9d3ec8d19c0970f75226489df",
+    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Int16": "07b1eb3ebdb5d4b5290ef74d78407e2555de3e43739bee0d5496b7c7a7103134",
+    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Int32": "f8492c305a93b46f37c14fd7828341650956bb8c51687b9809701021acdfd225",
+    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Int64": "be41914d2d464f3fb94f864ed400187eebf3ced4374b1a7bdb46843c0d41ed18",
+    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_QAngle": "3d55e4081d35bad4c59175056ce286a664131939493f032dd44262337fd2ea7b",
+    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_String": "af6dc5b3f34416f84632d229ceb31fd25a9b53a7c75bb6324bb951d3f35e2141",
+    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_UInt16": "f2efe9fbf0a6ae79c993c51a87179da54719f0777106f64be11a5f444780824c",
+    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_UInt32": "d69226877b2aa3204bf90906c14e5533bff40309916ce7a4b45706b035717d67",
+    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_UInt64": "e67bae1c4dfb59bd860dfb01fc218d1e773b7ea29863c04f5204f09c4d8a217c",
+    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Vector2": "1644daf9a6795d1f449b32c6db5c257ed394f3f0c1818dfacb167a51698f3331",
+    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Vector3": "f2098dbf013a3d026d3f0dc4fa0445814cd95e3e8aa86711a8da4c5a0ed7e486",
+    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_Vector4": "d984a5021b74bb21a19e1aa3cf882a3fcfedf01cb30585779b6a0b993aa512c0",
+    "source2rust_sdk_adapters_ConVarRefAbstract_SetAs_VectorWS": "a248484208e7caf528427fddaa15eaada5723969c25cd50eb523809ffb747799",
+    "source2rust_sdk_adapters_EntityClassMap_At": "5f0cb83b87c36c02817690871516794c98d469251fc6fe0863f73e4ca259ac3d",
+    "source2rust_sdk_adapters_EntityClassMap_AtMut": "57ce8d9ec7fb449e265b553476be221633ac7a2660dfd933f81495a4e8370301",
+    "source2rust_sdk_adapters_EntityClassMap_Count": "d8e83bd960644ae520183fde11866f25b8aea1cf35c3e949dc4f2fc9dae5e5e8",
+    "source2rust_sdk_adapters_EntityClassMap_Find": "9a1bbf8c4547f97ef639e54d17c236724a87826fee3c4d1af9a7627d2c7f45f9",
+    "source2rust_sdk_adapters_EntityClassMap_First": "a71fae4f4facc5209a06c898df3e60ad4552085661a920521b722666c6a03200",
+    "source2rust_sdk_adapters_EntityClassMap_Insert": "aaa31199daec90ff6d6e4b59ba91e2d42f739666a68d7c953f156fb19ff6175e",
+    "source2rust_sdk_adapters_EntityClassMap_IsValidIndex": "cfb1e0d8ed7a9efb7905a4d8b622f4338bfb58965ade775dba032cb9dd91f970",
+    "source2rust_sdk_adapters_EntityClassMap_Key": "2df79a7c50033a8f6d765452b40e9cfe0c11c9ac2f2979b7cb6daf25c741bb38",
+    "source2rust_sdk_adapters_EntityClassMap_Next": "4b55a88fb3e01116744ea7c1ed098f37c1cd392e332241374996cb93731be389",
+    "source2rust_sdk_adapters_EntityClassMap_Remove": "eccfcf8ec4d71cde76d2542012faf2c29eb0096b3d954c10b01c77d8a6bb84a6",
+    "source2rust_sdk_adapters_EntityClassMap_RemoveAll": "16dcb4912c99c91cf057aa80f048d35dd93484d3911bdb487ef70e15b023e670",
+    "source2rust_sdk_adapters_FileFindHandle_Create": "d391b9c75b89ed6e8511218332f93021402c328fcde56bb2875e757fd5994ac6",
+    "source2rust_sdk_adapters_IConVarListener_Subscribe": "3544ede01d44f94f9caa375ef53964ba400d595ca43582031e050076427d39a4",
+    "source2rust_sdk_adapters_IConVarListener_Unsubscribe": "89193e4022762de66407ef89ccac5c8c814fae70b735f3c9f0940cbabc48884e",
+    "source2rust_sdk_adapters_ICvar_InstallGlobalChangeCallback": "0700c17e87ce4b69bc7b743fefc3049483e516785d7ffceb1e32fb77d8d4b30b",
+    "source2rust_sdk_adapters_ICvar_RemoveGlobalChangeCallback": "84130137ddd1464390a5fbaf2d40b7ef1041ea124bda55a087fddcc532f9a9fd",
+    "source2rust_sdk_adapters_IFileSystem_FPrintfText": "363cb6764e4589f48a1ee0a803cac63ba1f04779e2630dfcf84cdb0cb1ae757f",
+    "source2rust_sdk_adapters_INetworkGameServer_BroadcastPrintfText": "e912eb78c99f5cf0fa3a02b9add948848d074a46db8d7e65f1482f877344af28",
+    "source2rust_sdk_adapters_INetworkMessageProcessingPreFilter_Subscribe": "085adc3ebb54272fe9ffb4502b34aa3b7db675ed4d7f5f260bc8bd2b45603253",
+    "source2rust_sdk_adapters_INetworkMessageProcessingPreFilter_Unsubscribe": "7f6ea480cfcab6d43dac51724abb841cc7193bbc691ee8fe7e3545d6307ffe9c",
+    "source2rust_sdk_adapters_IVEngineServer2_ClientCommandText": "7a5a12289a90aeb4c02d577945fc5daeb7030a901fb7633da22c1b1311cef7eb",
+    "source2rust_sdk_adapters_IntVectorBase_FindMatchWith": "3f9e39a1430759e64c7287025381a7731d20accb85322bb892d3b29e4ad4b88e",
+    "source2rust_sdk_adapters_IntVectorBase_SortPredicateWith": "26b64b63a99477de4fa3de2b3e1c57ca9e581557d2a0cafc244a8ca5540afb81",
+    "source2rust_sdk_adapters_IntVectorBase_SortWith": "bf5bef198b1f31b75c479d309189c449192c6c8c3f3d5dbbb496e09ac4dfc5b6",
+    "source2rust_sdk_adapters_IntVectorBase_SortedFindLessOrEqualRangeWith": "276dd0fd5aad41d1785abb3a3771633afe9dfb12c73a3fb612f2f03e1b06cdbf",
+    "source2rust_sdk_adapters_IntVectorBase_SortedFindLessOrEqualWith": "10f9ad2be6ae099cde2b20c4e0cf15142383bbcb13fa8b3e58a0a5436f4a335c",
+    "source2rust_sdk_adapters_IntVectorBase_SortedFindWith": "89c32db26e7c89ff6ab301221386c33ea08f18dbb75786f8e941c19b8988cc59",
+    "source2rust_sdk_adapters_IntVectorBase_SortedInsertWith": "e1af776b9cdcf4f9e006668a87d22679aaf863f73f19c869ec8fab6378536211",
+    "source2rust_sdk_adapters_KeyValues_Delete": "a1fe320fb8973485c57bfe5099bced64361ec21fc5a909280ef3d1a64399d322",
+    "source2rust_sdk_adapters_NetworkObserver_Dropped": "8eeb554432e7f1bf68ff596419a62c67a8da33d454eb0dd3bdd9b76c36228e06",
+    "source2rust_sdk_adapters_NetworkObserver_Subscribe": "14d641800798cdfbb9f58852ba7fa6657fe7f642d036195d0ade7e73fafa08f6",
+    "source2rust_sdk_adapters_NetworkObserver_Unsubscribe": "8dfb6920a764f4872f7ccd2605ee73422ddf9433dc47c088568a0d27d4a77a5f",
+    "source2rust_sdk_adapters_NetworkVarOverrides_Add": "c7c60a203b7163737435d600e51b47bcbfdcbb5b8818809a6435f6044ed78365",
+    "source2rust_sdk_adapters_NetworkVarOverrides_At": "47cf9a18153b908411b815797cbc84b16c5970474273516fee5c885a46c6f2be",
+    "source2rust_sdk_adapters_NetworkVarOverrides_AtMut": "78bf05234d941ee454a342da7fbf701c70ab87d493066d290824cb5136cce739",
+    "source2rust_sdk_adapters_NetworkVarOverrides_Count": "e2090bf188a55c1a1771eb0e47e844f72cb9d088995cac77f904a4d80a47c41f",
+    "source2rust_sdk_adapters_NetworkVarOverrides_Remove": "5ad3f3189fecee95e0fc7033f746dee11036642ec16745341c266b2b8e53a36d",
+    "source2rust_sdk_adapters_NetworkVarOverrides_RemoveAll": "e1db4c2814ffcc9b4ad2efdffc4ebd635444d76f496d2996964cc0550f0af1e4",
+    "source2rust_sdk_adapters_SerializerClassDict_At": "43b14edca81f011eccb09db407de31494b3aa9b48fc7c860e864a5403b6974e3",
+    "source2rust_sdk_adapters_SerializerClassDict_AtMut": "aefb7b02054a9546242cdf3db2e55fed2b8b67c297b5c91125a0dee8bdd1e122",
+    "source2rust_sdk_adapters_SerializerClassDict_Count": "5c3af0e52e4083c2b1128f06c1cc44365cdf22dcd487fbb82a1d0e61e78124d0",
+    "source2rust_sdk_adapters_SerializerClassDict_Find": "f72c4230f606accbe7ba83abf97c7b27ac8a2e91fb8749c703085bd3f8c4261b",
+    "source2rust_sdk_adapters_SerializerClassDict_First": "b5b0c7e062d511850605b21edaf064e2092f31f8ffd7824665696fad0d72a241",
+    "source2rust_sdk_adapters_SerializerClassDict_Insert": "8400b97992689a5d286e59168b8bcf9fc5b3166519f8aad80a380a6013053796",
+    "source2rust_sdk_adapters_SerializerClassDict_IsValidIndex": "b46cdd25ea67abc61ebf22e4704e7810d0e366060612c85de310c0f6e5b90ddb",
+    "source2rust_sdk_adapters_SerializerClassDict_Key": "9f29bf16ddba87cfbc80cbb0e710de607283231157f52a39e86fddb09f10bcb9",
+    "source2rust_sdk_adapters_SerializerClassDict_Next": "7ade61b998d2139dc62d441392e97de144b8485890c9c1a8c19df7ef9e9b2ec0",
+    "source2rust_sdk_adapters_SerializerClassDict_Remove": "f20c60a12752612f6df56bcc6a2d6d7fba9032d6cf54997f52bc24a1643f340a",
+    "source2rust_sdk_adapters_SerializerClassDict_RemoveAll": "a1dfaa3fd0f380989ee8110dde0e1ea01dca4183a51440f942d3d54b86daf38d",
+    "vec4_invalid_get": "d5ec9439be5de39aad884d4784cc1bf6bac23f8e9615b34a8e4c1453cae02342",
+    "vec4_origin_get": "68a397aa53754db3d9a407685e1ffb0b4fa15ff594a25735b8e14b8cde7f2646"
   },
   "protobuf_inputs": {
     "netmessages.pb.h": "ec480d25a69efab4624f5565edb6fa2c5b11e55f6a6d652418affdd67cd86dd0",

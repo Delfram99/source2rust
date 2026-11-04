@@ -10,9 +10,9 @@ use std::process::Command;
 fn native_abi_tracks_protoc_output_independently_of_build_directory() {
     let temp = tempfile::tempdir().unwrap();
     let sdk = temp.path().join("sdk");
-    fs::create_dir(&sdk).unwrap();
-    let header = sdk.join("client.h");
-    fs::write(&header, "#include \"client.pb.h\"\n").unwrap();
+    fs::create_dir_all(sdk.join("public")).unwrap();
+    fs::create_dir(sdk.join("game")).unwrap();
+    fs::write(sdk.join("public/client.h"), "#include \"client.pb.h\"\n").unwrap();
     let protoc = Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../../external/s2sdk/devtools/bin")
         .join(if cfg!(windows) { "protoc.exe" } else { "linux/protoc" });
@@ -27,11 +27,34 @@ fn native_abi_tracks_protoc_output_independently_of_build_directory() {
             .status()
             .unwrap();
         assert!(status.success());
-        sdk_abi::fingerprint("same-target", &sdk, vec![header.clone()], &out, vec![out.join("client.pb.h")]).unwrap()
+        sdk_abi::fingerprint("same-target", &sdk, &[], &out, vec![out.join("client.pb.h")]).unwrap()
     };
     let provider = build("provider", "optional int32 id = 1;");
     assert_eq!(build("host", "optional int32 id = 1;"), provider);
     assert_ne!(build("host", "optional int32 id = 1; optional fixed64 token = 2;"), provider);
+}
+
+#[test]
+fn native_abi_tracks_runtime_headers_from_the_sdk_manifest() {
+    let sdk = tempfile::tempdir().unwrap();
+    let root = sdk.path();
+    let runtime = "thirdparty/runtime/src";
+    for directory in ["public", "game", "thirdparty/runtime/src/google/protobuf"] {
+        fs::create_dir_all(root.join(directory)).unwrap();
+    }
+    let header = root.join(runtime).join("google/protobuf/message_lite.h");
+    let options = header.with_file_name("port_def.inc");
+    fs::write(&header, "#include \"port_def.inc\"\nstruct MessageLite {};").unwrap();
+    fs::write(&options, "#define ALIGN 8").unwrap();
+    let abi = |includes: &[String]| sdk_abi::fingerprint("same-target", root, includes, root, vec![]).unwrap();
+    let includes = [runtime.to_owned()];
+    let original = abi(&includes);
+    assert_eq!(original, abi(&[format!("{runtime}/google"), runtime.to_owned(), "public".into()]));
+    fs::write(&header, "#include \"port_def.inc\"\nstruct MessageLite { long long extra; };").unwrap();
+    let changed = abi(&includes);
+    assert_ne!(original, changed);
+    fs::write(&options, "#define ALIGN 16").unwrap();
+    assert_ne!(changed, abi(&includes));
 }
 
 #[test]

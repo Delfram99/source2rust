@@ -26,10 +26,24 @@ pub fn validate_protobuf_inputs(
 pub fn fingerprint(
     target: &str,
     sdk: &Path,
-    sdk_headers: Vec<PathBuf>,
+    include_paths: &[String],
     protobuf: &Path,
     protobuf_headers: Vec<PathBuf>,
 ) -> Result<String, Box<dyn std::error::Error>> {
+    let mut sdk_headers = Vec::new();
+    let mut roots: Vec<_> = ["public", "game"]
+        .into_iter()
+        .chain(include_paths.iter().map(String::as_str))
+        .map(|relative| sdk.join(relative))
+        .collect();
+    roots.sort();
+    let mut last_root: Option<&Path> = None;
+    for root in &roots {
+        if last_root.is_none_or(|parent| !root.starts_with(parent)) {
+            collect_headers(root, &mut sdk_headers)?;
+            last_root = Some(root);
+        }
+    }
     let mut abi = Sha256::new();
     abi.update(target);
     for (prefix, root, mut headers) in [("", sdk, sdk_headers), ("protobuf/", protobuf, protobuf_headers)] {
@@ -50,4 +64,19 @@ pub fn fingerprint(
         }
     }
     Ok(format!("{:x}", abi.finalize()))
+}
+
+fn collect_headers(directory: &Path, headers: &mut Vec<PathBuf>) -> std::io::Result<()> {
+    for entry in fs::read_dir(directory)? {
+        let path = entry?.path();
+        if path.is_dir() {
+            collect_headers(&path, headers)?;
+        } else if matches!(
+            path.extension().and_then(|ext| ext.to_str()),
+            Some("h" | "hh" | "hpp" | "hxx" | "inl" | "inc" | "ipp" | "tcc")
+        ) {
+            headers.push(path);
+        }
+    }
+    Ok(())
 }

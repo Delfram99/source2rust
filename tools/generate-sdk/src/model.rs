@@ -150,19 +150,22 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
             .class(definition, ty, config, &mut visited, &probes)
             .map_err(|e| format!("type {name}: {e}"))?;
     }
-    let adapter_names = config.adapters.values().flatten().collect::<BTreeSet<_>>();
-    for name in config
+    let adapter_names = config.adapters.values().flatten().map(String::as_str).collect::<BTreeSet<_>>();
+    let mut functions: BTreeMap<_, _> = config
         .functions
         .iter()
+        .map(String::as_str)
         .chain(adapter_names.iter().copied())
-        .collect::<BTreeSet<_>>()
-    {
-        let mut overloads = BTreeMap::new();
-        find_functions(root, name, &mut overloads);
+        .map(|name| (name, BTreeMap::new()))
+        .collect();
+    if !functions.is_empty() {
+        find_functions(root, &mut functions);
+    }
+    for (name, overloads) in functions {
         if overloads.is_empty() {
             return Err(format!("function {name} not found").into());
         }
-        model.function_overloads.insert(name.clone(), overloads.len());
+        model.function_overloads.insert(name.to_owned(), overloads.len());
         for entity in overloads.values() {
             model.operation(*entity, None, config);
             if adapter_names.contains(name) && model.coverage.last().is_none_or(|c| c.status != "generated") {
@@ -331,13 +334,9 @@ pub fn discover_types(root: Entity<'_>, config: &mut Config) -> Result<()> {
         }
         if matches!(
             entity.get_kind(),
-            EntityKind::TranslationUnit
-                | EntityKind::Namespace
-                | EntityKind::LinkageSpec
-                | EntityKind::ClassDecl
-                | EntityKind::StructDecl
-                | EntityKind::UnionDecl
-        ) {
+            EntityKind::TranslationUnit | EntityKind::Namespace | EntityKind::ClassDecl | EntityKind::StructDecl | EntityKind::UnionDecl
+        ) || is_linkage_spec(entity)
+        {
             for child in entity.get_children() {
                 visit(child, headers, found, matched);
             }
@@ -659,27 +658,45 @@ pub(crate) fn index<'tu>(entity: Entity<'tu>, out: &mut BTreeMap<String, Entity<
         }
         if matches!(
             child.get_kind(),
-            EntityKind::Namespace | EntityKind::LinkageSpec | EntityKind::ClassDecl | EntityKind::StructDecl | EntityKind::EnumDecl
-        ) {
+            EntityKind::Namespace | EntityKind::ClassDecl | EntityKind::StructDecl | EntityKind::EnumDecl
+        ) || is_linkage_spec(child)
+        {
             index(child, out);
         }
     }
 }
 
-fn find_functions<'tu>(entity: Entity<'tu>, name: &str, out: &mut BTreeMap<String, Entity<'tu>>) {
+fn find_functions<'tu>(entity: Entity<'tu>, selected: &mut BTreeMap<&str, BTreeMap<String, Entity<'tu>>>) {
     for child in entity.get_children() {
-        if child.get_kind() == EntityKind::FunctionDecl && qualified(child).as_deref() == Some(name) {
+        if child.get_kind() == EntityKind::FunctionDecl
+            && let Some(name) = qualified(child)
+            && let Some(overloads) = selected.get_mut(name.as_str())
+        {
             let signature = child
                 .get_type()
                 .map(|t| t.get_canonical_type().get_display_name())
                 .unwrap_or_default();
-            if child.is_definition() || !out.contains_key(&signature) {
-                out.insert(signature, child);
+            if child.is_definition() || !overloads.contains_key(&signature) {
+                overloads.insert(signature, child);
             }
         }
-        if matches!(child.get_kind(), EntityKind::Namespace | EntityKind::LinkageSpec) {
-            find_functions(child, name, out);
+        if child.get_kind() == EntityKind::Namespace || is_linkage_spec(child) {
+            find_functions(child, selected);
         }
+    }
+}
+
+fn is_linkage_spec(entity: Entity<'_>) -> bool {
+    match entity.get_kind() {
+        EntityKind::LinkageSpec => true,
+        // Older libclang exposes extern language blocks as UnexposedDecl.
+        EntityKind::UnexposedDecl => entity.get_range().is_some_and(|range| {
+            let start = range.get_start().get_spelling_location();
+            let Some(file) = start.file else { return false };
+            let first = clang::source::SourceRange::new(file.get_offset_location(start.offset), file.get_offset_location(start.offset + 1));
+            first.tokenize().first().is_some_and(|token| token.get_spelling() == "extern")
+        }),
+        _ => false,
     }
 }
 
@@ -688,12 +705,11 @@ pub(crate) fn qualified(entity: Entity<'_>) -> Option<String> {
     if name.is_empty() {
         return None;
     }
-    let parent = entity.get_semantic_parent()?;
-    if parent.get_kind() == EntityKind::EnumDecl && (parent.is_anonymous() || parent.get_name().is_none_or(|name| name.is_empty())) {
-        return Some(match parent.get_semantic_parent().and_then(qualified) {
-            Some(scope) => format!("{scope}::{name}"),
-            None => name,
-        });
+    let mut parent = entity.get_semantic_parent()?;
+    while is_linkage_spec(parent)
+        || (parent.get_kind() == EntityKind::EnumDecl && (parent.is_anonymous() || parent.get_name().is_none_or(|name| name.is_empty())))
+    {
+        parent = parent.get_semantic_parent()?;
     }
     if matches!(
         parent.get_kind(),
@@ -780,8 +796,9 @@ impl Model {
             }
             if matches!(
                 entity.get_kind(),
-                EntityKind::Namespace | EntityKind::LinkageSpec | EntityKind::ClassDecl | EntityKind::StructDecl
-            ) {
+                EntityKind::Namespace | EntityKind::ClassDecl | EntityKind::StructDecl
+            ) || is_linkage_spec(entity)
+            {
                 self.header_enums(entity, config)?;
             }
         }
@@ -1081,15 +1098,12 @@ impl Model {
     }
 
     fn operation(&mut self, entity: Entity<'_>, owner: Option<Type<'_>>, config: &Config) {
-        let declaration = format!(
-            "{}{}{}",
-            owner.map(|t| format!("{}::", t.get_display_name())).unwrap_or_default(),
-            entity.get_name().unwrap_or_default(),
-            entity.get_type().map(|t| format!(" {}", t.get_display_name())).unwrap_or_default()
-        );
-        let key = owner
-            .map(|ty| format!("{}::{}", ty.get_display_name(), entity.get_name().unwrap_or_default()))
-            .unwrap_or_else(|| qualified(entity).unwrap_or_default());
+        let (key, symbol) = operation_symbol(entity, owner);
+        let Some(ty) = entity.get_type() else {
+            self.unsupported(symbol, &key, "function has no type".into(), config);
+            return;
+        };
+        let declaration = format!("{symbol} {}", ty.get_display_name());
         if let Some(reason) = config.exclusion(&key, &declaration) {
             self.coverage.push(Coverage {
                 declaration,
@@ -1230,7 +1244,7 @@ impl Model {
         let mut original_args = Vec::new();
         let mut value_guards = String::new();
         for (i, argument) in entity.get_arguments().unwrap_or_default().into_iter().enumerate() {
-            let ty = argument.get_type().ok_or("argument has no type")?.get_canonical_type();
+            let ty = parameter_type(entity, i, argument)?;
             let name = format!("arg{i}");
             let mut wire = self.wire(ty)?;
             original_args.push(ty.get_display_name());
@@ -1394,12 +1408,11 @@ impl Model {
 
     fn field(&mut self, entity: Entity<'_>, owner: Option<Type<'_>>, config: &Config) {
         let name = entity.get_name().unwrap_or_default();
-        let declaration = format!(
-            "{}{}",
-            owner.map(|t| format!("{}::", t.get_display_name())).unwrap_or_default(),
-            name
-        );
-        if let Some(reason) = config.exclusion(&declaration, &declaration) {
+        let (key, declaration) = operation_symbol(entity, owner);
+        let exclusion = config
+            .exclusion(&key, &declaration)
+            .or_else(|| if owner.is_none() { config.exclude.get(&name) } else { None });
+        if let Some(reason) = exclusion {
             self.coverage.push(Coverage {
                 declaration,
                 status: "excluded",
@@ -1535,6 +1548,38 @@ impl Model {
         }
         Ok(functions)
     }
+}
+
+fn operation_symbol(entity: Entity<'_>, owner: Option<Type<'_>>) -> (String, String) {
+    if let Some(owner) = owner {
+        let name = format!("{}::{}", owner.get_display_name(), entity.get_name().unwrap_or_default());
+        (name.clone(), name)
+    } else {
+        let name = qualified(entity).expect("selected namespace-scope symbol");
+        let absolute = format!("::{name}");
+        (name, absolute)
+    }
+}
+
+pub(crate) fn parameter_type<'tu>(function: Entity<'tu>, index: usize, argument: Entity<'tu>) -> Result<Type<'tu>> {
+    let ty = argument.get_type().ok_or("argument has no type")?.get_canonical_type();
+    if matches!(
+        ty.get_kind(),
+        TypeKind::ConstantArray
+            | TypeKind::IncompleteArray
+            | TypeKind::VariableArray
+            | TypeKind::DependentSizedArray
+            | TypeKind::FunctionPrototype
+            | TypeKind::FunctionNoPrototype
+    ) {
+        return function
+            .get_type()
+            .and_then(|t| t.get_canonical_type().get_argument_types())
+            .and_then(|args| args.get(index).copied())
+            .filter(|t| t.get_kind() == TypeKind::Pointer)
+            .ok_or_else(|| format!("missing adjusted pointer type for parameter {index}").into());
+    }
+    Ok(ty)
 }
 
 fn public_type(ty: Type<'_>, depth: usize) -> Result<()> {
