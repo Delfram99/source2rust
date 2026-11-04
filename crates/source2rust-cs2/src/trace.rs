@@ -100,6 +100,7 @@ impl TraceResult {
     pub fn is_all_solid(&self) -> bool {
         self.start_solid
     }
+
     /// Whether the engine marks the hit point as exact.
     pub fn has_exact_hit_point(&self) -> bool {
         self.exact_hit_point
@@ -115,18 +116,22 @@ impl TraceResult {
     pub fn entity_ptr(&self) -> *const c_void {
         self.entity
     }
+
     /// Returns the opaque engine-owned hitbox pointer. It may be null or become stale; no ownership is transferred.
     pub fn hitbox(&self) -> *const c_void {
         self.hitbox
     }
+
     /// Returns the opaque engine-owned physics body pointer. It may be null or become stale; no ownership is transferred.
     pub fn body(&self) -> *const c_void {
         self.body
     }
+
     /// Returns the opaque engine-owned shape pointer. It may be null or become stale; no ownership is transferred.
     pub fn shape(&self) -> *const c_void {
         self.shape
     }
+
     /// Returns the opaque engine-owned surface pointer. It may be null or become stale; no ownership is transferred.
     pub fn surface(&self) -> *const c_void {
         self.surface
@@ -140,6 +145,7 @@ fn vector(value: [f32; 3]) -> Vector {
         z: value[2],
     }
 }
+
 fn components(value: &Vector) -> [f32; 3] {
     [value.x, value.y, value.z]
 }

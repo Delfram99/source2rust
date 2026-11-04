@@ -25,11 +25,9 @@ bool GetGamePlayerCount(int32_t team, int32_t* count);
 bool GetGameTotalRoundsPlayed(int32_t* rounds);
 bool TerminateRound(float delay, int32_t reason);
 bool EmitSound(const S2RSchemaObject* object, const char* soundName, int32_t pitch, float volume, float delay);
-bool DispatchParticle(const S2RSchemaObject* object, const char* name, int32_t attachment, int8_t attachmentPoint,
-                      const char* attachmentName, uint64_t recipients);
+bool DispatchParticle(const S2RSchemaObject* object, const char* name, int32_t attachment, int8_t attachmentPoint, const char* attachmentName, uint64_t recipients);
 bool StopSound(const S2RSchemaObject* object, const char* soundName);
-bool EmitSoundToClient(int32_t slot, const char* soundName, float volume, int32_t flags, int32_t pitch, float x, float y, float z,
-                       float soundTime);
+bool EmitSoundToClient(int32_t slot, const char* soundName, float volume, int32_t flags, int32_t pitch, float x, float y, float z, float soundTime);
 const char* GetPublicAddress(bool onlyBase);
 const char* GetLocalAddress(bool onlyBase);
 void* QueryInterface(const char* moduleName, const char* interfaceName);
@@ -39,4 +37,4 @@ double GetTickInterval();
 bool IsDedicatedServer();
 const char* GetServerLanguage();
 bool GetFollowCS2Guidelines();
-}
+}  // namespace source2rust

@@ -9,6 +9,7 @@ impl NavArea {
     pub(crate) fn raw(&self) -> &S2RNavArea {
         &self.0
     }
+
     pub fn data(&self) -> Result<S2RNavAreaData, ApiError> {
         let function = host::nav_mesh_api()?.get_nav_area_data.ok_or(ApiError::FunctionNotAvailable)?;
         let mut result = S2RNavAreaData::default();
@@ -18,6 +19,7 @@ impl NavArea {
             Err(ApiError::NavAreaUnavailable)
         }
     }
+
     pub fn is_valid(&self) -> bool {
         self.data().is_ok()
     }

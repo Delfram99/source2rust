@@ -191,6 +191,7 @@ impl NativeHook {
         Ok(unsafe { remove(id) })
     }
 }
+
 impl Drop for NativeHook {
     fn drop(&mut self) {
         if self.id != 0
@@ -213,6 +214,7 @@ impl<A: NativeArguments, R: NativeValue> HookContext<'_, A, R> {
     pub fn parameters(&self) -> A {
         A::decode(unsafe { std::slice::from_raw_parts(self.frame.arguments, A::TYPES.len()) })
     }
+
     /// Replaces parameters in Pre, making them visible to subsequent hooks and the original.
     /// Returns false in Post, where changing already-consumed arguments has no effect.
     pub fn set_parameters(&mut self, arguments: A) -> bool {
@@ -224,10 +226,12 @@ impl<A: NativeArguments, R: NativeValue> HookContext<'_, A, R> {
         self.frame.arguments_changed = true;
         true
     }
+
     /// Current result in Post, or a result explicitly written by a preceding Pre callback.
     pub fn return_value(&self) -> Option<R> {
         (self.frame.post || self.frame.return_changed).then(|| R::decode(self.frame.result))
     }
+
     /// Requests a result override. In Pre the original still runs unless Handled or Stop is returned.
     /// KHook keeps the first result at the strongest action priority across phases and consumers;
     /// a Post override at equal priority does not replace an earlier Pre override.
@@ -235,6 +239,7 @@ impl<A: NativeArguments, R: NativeValue> HookContext<'_, A, R> {
         self.frame.result = result.encode();
         self.frame.return_changed = true;
     }
+
     /// Current hook phase.
     pub fn mode(&self) -> HookMode {
         if self.frame.post { HookMode::Post } else { HookMode::Pre }
@@ -303,6 +308,7 @@ macro_rules! integer {
         }
     )*};
 }
+
 integer!(i8 => Int8, u8 => UInt8, i16 => Int16, u16 => UInt16, i32 => Int32, u32 => UInt32,
          i64 => Int64, u64 => UInt64, isize => Int64, usize => UInt64);
 
@@ -312,18 +318,22 @@ impl NativeValue for bool {
     fn encode(self) -> S2RNativeValue {
         S2RNativeValue { bits: u64::from(self) }
     }
+
     fn decode(value: S2RNativeValue) -> Self {
         value.bits as u8 != 0
     }
 }
+
 impl sealed::Value for () {}
 impl NativeValue for () {
     const TYPE: S2RNativeType = S2RNativeType::Void;
     fn encode(self) -> S2RNativeValue {
         S2RNativeValue::default()
     }
+
     fn decode(_: S2RNativeValue) -> Self {}
 }
+
 macro_rules! float {
     ($ty:ty, $bits:ty, $kind:ident) => {
         impl sealed::Value for $ty {}
@@ -340,6 +350,7 @@ macro_rules! float {
         }
     };
 }
+
 float!(f32, u32, Float32);
 float!(f64, u64, Float64);
 macro_rules! pointer {
@@ -352,6 +363,7 @@ macro_rules! pointer {
         }
     };
 }
+
 pointer!(const);
 pointer!(mut);
 
@@ -361,6 +373,7 @@ impl NativeArguments for () {
     fn encode(self) -> [S2RNativeValue; NATIVE_MAX_ARGUMENTS] {
         [S2RNativeValue::default(); NATIVE_MAX_ARGUMENTS]
     }
+
     fn decode(_: &[S2RNativeValue]) -> Self {}
 }
 
@@ -378,6 +391,7 @@ macro_rules! arguments {
         }
     };
 }
+
 arguments!(A:0);
 arguments!(A:0,B:1);
 arguments!(A:0,B:1,C:2);

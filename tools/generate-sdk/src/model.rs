@@ -56,6 +56,7 @@ pub struct Model {
 pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
     let mut declarations = BTreeMap::new();
     index(root, &mut declarations);
+
     let mut model = Model {
         requirements: config
             .requirements
@@ -90,6 +91,7 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
         native_names: BTreeMap::new(),
         function_overloads: BTreeMap::new(),
     };
+
     for (original, adapters) in &config.adapters {
         for adapter in adapters {
             model.native_origins.entry(identifier(adapter)).or_default().push(original.clone());
@@ -126,6 +128,7 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
             }
         }
     }
+
     let mut visited = BTreeSet::new();
     for name in config.types.iter().chain(config.aliases.keys()) {
         let entity = declarations
@@ -150,6 +153,7 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
             .class(definition, ty, config, &mut visited, &probes)
             .map_err(|e| format!("type {name}: {e}"))?;
     }
+
     let adapter_names = config.adapters.values().flatten().map(String::as_str).collect::<BTreeSet<_>>();
     let mut functions: BTreeMap<_, _> = config
         .functions
@@ -161,6 +165,7 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
     if !functions.is_empty() {
         find_functions(root, &mut functions);
     }
+
     for (name, overloads) in functions {
         if overloads.is_empty() {
             return Err(format!("function {name} not found").into());
@@ -173,6 +178,7 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
             }
         }
     }
+
     for name in &config.globals {
         let entity = declarations.get(name).ok_or_else(|| format!("global {name} not found"))?;
         model.field(*entity, None, config);
@@ -305,6 +311,7 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
             return Err(format!("subscription {subscribe} requires a u64 token and {unsubscribe}(u64) -> bool").into());
         }
     }
+
     model.coverage.sort_by(|a, b| a.declaration.cmp(&b.declaration));
     Ok(model)
 }
@@ -1240,6 +1247,7 @@ impl Model {
                 },
             ));
         }
+
         let mut call_args = Vec::new();
         let mut original_args = Vec::new();
         let mut value_guards = String::new();
@@ -1265,6 +1273,7 @@ impl Model {
             });
             parameters.push((name, wire));
         }
+
         if matches!(kind, EntityKind::Constructor | EntityKind::Destructor) {
             if kind == EntityKind::Constructor {
                 require_layout(owner.ok_or("constructor without class")?)?;
@@ -1291,6 +1300,7 @@ impl Model {
                 declaration: declaration.into(),
             });
         }
+
         let result_ty = entity.get_result_type().ok_or("function has no result type")?.get_canonical_type();
         let record_result = result_ty.get_kind() == TypeKind::Record;
         if record_result {
@@ -1306,6 +1316,7 @@ impl Model {
         } else {
             qualified(entity).ok_or("unnamed function")?
         };
+
         let ref_qualifier = match entity.get_type().and_then(|t| t.get_ref_qualifier()) {
             Some(clang::RefQualifier::LValue) => " &",
             Some(clang::RefQualifier::RValue) => return Err("rvalue-qualified method requires a consuming adapter".into()),
@@ -1317,6 +1328,7 @@ impl Model {
         } else {
             ""
         };
+
         let cast = if is_method {
             format!(
                 "{} ({}::*)({}){}{restrict}{ref_qualifier}",
@@ -1328,6 +1340,7 @@ impl Model {
         } else {
             format!("{} (*)({})", result_ty.get_display_name(), original_args.join(", "))
         };
+
         let call = if is_method {
             format!("(this_->*method)({})", call_args.join(", "))
         } else {
@@ -1344,6 +1357,7 @@ impl Model {
                 _ => format!("*result = {call};"),
             }
         );
+
         let overloads = if owner.is_none() {
             self.function_overloads.get(&function_name).copied().unwrap_or(0)
         } else {
@@ -1358,6 +1372,7 @@ impl Model {
                 })
                 .unwrap_or(0)
         };
+
         let member_name = match cpp_name.as_str() {
             "operator[]" => "index",
             "operator=" => "assign",

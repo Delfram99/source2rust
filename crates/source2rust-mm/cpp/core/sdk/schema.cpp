@@ -83,8 +83,8 @@ bool schema::CanAccessField(const SchemaKey& key)
     if (!key.restricted || !source2rust::g_CoreConfig.FollowCS2ServerGuidelines())
         return true;
 
-    source2rust::logger::Write(LOG_WARN, (std::string("Schema access to '") + key.owner->m_pName + "::" + key.field->m_pName +
-                                        "' is blocked by follow_cs2_server_guidelines").c_str());
+    source2rust::logger::Write(LOG_WARN,
+                               (std::string("Schema access to '") + key.owner->m_pName + "::" + key.field->m_pName + "' is blocked by follow_cs2_server_guidelines").c_str());
     return false;
 }
 
@@ -152,8 +152,7 @@ static void InitSchemaKeyValueMap(SchemaClassInfoData_t* pClassInfo, SchemaKeyVa
         SchemaClassFieldData_t& field = pFields[i];
 
 #ifdef _DEBUG
-        Message("%s::%s found at -> 0x%X - %p\n", pClassInfo->m_pName, field.m_pName, field.m_nSingleInheritanceOffset,
-                static_cast<void*>(&field));
+        Message("%s::%s found at -> 0x%X - %p\n", pClassInfo->m_pName, field.m_pName, field.m_nSingleInheritanceOffset, static_cast<void*>(&field));
 #endif
 
         std::pair<uint32_t, SchemaKey> keyValuePair;
@@ -233,8 +232,7 @@ SchemaKey schema::GetOffset(const char* className, uint32_t classKey, const char
     if (memberEntry == tableMap.end())
     {
         if (memberKey != g_ChainKey)
-            source2rust::logger::Write(LOG_WARN,
-                                      (std::string("schema::GetOffset(): '") + memberName + "' was not found in '" + className + "'!").c_str());
+            source2rust::logger::Write(LOG_WARN, (std::string("schema::GetOffset(): '") + memberName + "' was not found in '" + className + "'!").c_str());
 
         return {0, 0};
     }

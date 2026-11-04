@@ -30,15 +30,18 @@ pub struct Callback {
 
 pub fn collections(config: &mut Config) -> Result<String> {
     let mut source = String::from("#include <type_traits>\n#include <utility>\n#include <memory>\n#include <stdexcept>\n");
+
     for (alias, collection) in &config.collections {
         if model::identifier(alias) != *alias || config.aliases.contains_key(alias) {
             return Err(format!("invalid or conflicting collection name {alias}").into());
         }
-        writeln!(source, "using {alias} = {};", collection.cpp)?;
-        writeln!(source, "namespace source2rust::sdk_adapters {{")?;
+
+        writeln!(source, "\nusing {alias} = {};", collection.cpp)?;
+        writeln!(source, "\nnamespace source2rust::sdk_adapters\n{{")?;
+
         let mut add = |name: &str, result: &str, args: &str, body: &str| -> Result<()> {
             let name = format!("{alias}_{name}");
-            writeln!(source, "inline {result} {name}({args}) {{ {body} }}")?;
+            writeln!(source, "\ninline {result} {name}({args})\n{{\n    {body}\n}}")?;
             config.functions.push(format!("source2rust::sdk_adapters::{name}"));
             Ok(())
         };
@@ -48,7 +51,8 @@ pub fn collections(config: &mut Config) -> Result<String> {
             &format!("const {alias}* self"),
             "return self->Count();",
         )?;
-        let check = "if (!self->IsValidIndex(index)) throw std::out_of_range(\"collection index\");";
+
+        let check = "if (!self->IsValidIndex(index))\n        throw std::out_of_range(\"collection index\");";
         match collection.kind {
             CollectionKind::Vector => {
                 let value = format!("std::remove_cvref_t<decltype(std::declval<{alias}&>()[0])>");
@@ -56,13 +60,13 @@ pub fn collections(config: &mut Config) -> Result<String> {
                     "At",
                     &format!("const {value}*"),
                     &format!("const {alias}* self, int index"),
-                    &format!("{check} return std::addressof((*self)[index]);"),
+                    &format!("{check}\n\n    return std::addressof((*self)[index]);"),
                 )?;
                 add(
                     "AtMut",
                     &format!("{value}*"),
                     &format!("{alias}* self, int index"),
-                    &format!("{check} return std::addressof((*self)[index]);"),
+                    &format!("{check}\n\n    return std::addressof((*self)[index]);"),
                 )?;
                 add(
                     "Add",
@@ -74,7 +78,7 @@ pub fn collections(config: &mut Config) -> Result<String> {
                     "Remove",
                     "void",
                     &format!("{alias}* self, int index"),
-                    &format!("{check} self->Remove(index);"),
+                    &format!("{check}\n\n    self->Remove(index);"),
                 )?;
             }
             CollectionKind::Map => {
@@ -86,7 +90,7 @@ pub fn collections(config: &mut Config) -> Result<String> {
                     "Next",
                     &index,
                     &format!("const {alias}* self, {index} index"),
-                    &format!("{check} return self->NextInorder(index);"),
+                    &format!("{check}\n\n    return self->NextInorder(index);"),
                 )?;
                 add(
                     "IsValidIndex",
@@ -98,19 +102,19 @@ pub fn collections(config: &mut Config) -> Result<String> {
                     "Key",
                     &format!("const {key}*"),
                     &format!("const {alias}* self, {index} index"),
-                    &format!("{check} return std::addressof(self->Key(index));"),
+                    &format!("{check}\n\n    return std::addressof(self->Key(index));"),
                 )?;
                 add(
                     "At",
                     &format!("const {value}*"),
                     &format!("const {alias}* self, {index} index"),
-                    &format!("{check} return std::addressof(self->Element(index));"),
+                    &format!("{check}\n\n    return std::addressof(self->Element(index));"),
                 )?;
                 add(
                     "AtMut",
                     &format!("{value}*"),
                     &format!("{alias}* self, {index} index"),
-                    &format!("{check} return std::addressof(self->Element(index));"),
+                    &format!("{check}\n\n    return std::addressof(self->Element(index));"),
                 )?;
                 add(
                     "Find",
@@ -128,7 +132,7 @@ pub fn collections(config: &mut Config) -> Result<String> {
                     "Remove",
                     "void",
                     &format!("{alias}* self, {index} index"),
-                    &format!("{check} self->RemoveAt(index);"),
+                    &format!("{check}\n\n    self->RemoveAt(index);"),
                 )?;
             }
             CollectionKind::Dict => {
@@ -139,7 +143,7 @@ pub fn collections(config: &mut Config) -> Result<String> {
                     "Next",
                     &index,
                     &format!("const {alias}* self, {index} index"),
-                    &format!("{check} return self->Next(index);"),
+                    &format!("{check}\n\n    return self->Next(index);"),
                 )?;
                 add(
                     "IsValidIndex",
@@ -151,19 +155,19 @@ pub fn collections(config: &mut Config) -> Result<String> {
                     "Key",
                     "const char*",
                     &format!("const {alias}* self, {index} index"),
-                    &format!("{check} return self->GetElementName(index);"),
+                    &format!("{check}\n\n    return self->GetElementName(index);"),
                 )?;
                 add(
                     "At",
                     &format!("const {value}*"),
                     &format!("const {alias}* self, {index} index"),
-                    &format!("{check} return std::addressof(self->Element(index));"),
+                    &format!("{check}\n\n    return std::addressof(self->Element(index));"),
                 )?;
                 add(
                     "AtMut",
                     &format!("{value}*"),
                     &format!("{alias}* self, {index} index"),
-                    &format!("{check} return std::addressof(self->Element(index));"),
+                    &format!("{check}\n\n    return std::addressof(self->Element(index));"),
                 )?;
                 add(
                     "Find",
@@ -181,10 +185,11 @@ pub fn collections(config: &mut Config) -> Result<String> {
                     "Remove",
                     "void",
                     &format!("{alias}* self, {index} index"),
-                    &format!("{check} self->RemoveAt(index);"),
+                    &format!("{check}\n\n    self->RemoveAt(index);"),
                 )?;
             }
         }
+
         add("RemoveAll", "void", &format!("{alias}* self"), "self->RemoveAll();")?;
         writeln!(source, "}}")?;
     }
@@ -198,6 +203,7 @@ pub fn callbacks(root: Entity<'_>, config: &mut Config) -> Result<String> {
     if !config.callbacks.is_empty() {
         source.push_str("#include \"callbacks.hpp\"\n");
     }
+
     for (interface, callback) in &config.callbacks {
         if callback.register == callback.unregister {
             return Err(format!(
@@ -206,6 +212,7 @@ pub fn callbacks(root: Entity<'_>, config: &mut Config) -> Result<String> {
             )
             .into());
         }
+
         let entity = *declarations
             .get(interface)
             .ok_or_else(|| format!("callback interface {interface} not found"))?;
@@ -213,6 +220,7 @@ pub fn callbacks(root: Entity<'_>, config: &mut Config) -> Result<String> {
         if methods.is_empty() {
             return Err(format!("{interface} has no callback methods").into());
         }
+
         let owner = declarations
             .get(&callback.owner)
             .ok_or_else(|| format!("callback owner {} not found", callback.owner))?;
@@ -242,13 +250,15 @@ pub fn callbacks(root: Entity<'_>, config: &mut Config) -> Result<String> {
                 .into());
             }
         }
+
         let id = model::identifier(interface);
         let mut parameters = vec![format!("{}* owner", callback.owner), "void* data".into()];
         let mut initializers = vec!["owner(owner)".into()];
         let mut fields = String::new();
         let mut overrides = String::new();
         let mut callback_names = Vec::new();
-        writeln!(source, "namespace source2rust::sdk_adapters {{")?;
+        writeln!(source, "\nnamespace source2rust::sdk_adapters\n{{")?;
+
         for (i, method) in methods.iter().enumerate() {
             let name = method.get_name().ok_or("unnamed callback method")?;
             let result = method.get_result_type().ok_or("callback without result")?.get_canonical_type();
@@ -258,10 +268,12 @@ pub fn callbacks(root: Entity<'_>, config: &mut Config) -> Result<String> {
             ) {
                 return Err(format!("{interface}::{name}: callback results require a scalar, pointer or void type").into());
             }
+
             let native_result = result.get_display_name();
             let mut native_args = Vec::new();
             let mut wire_args = vec!["void*".to_string()];
             let mut call_args = vec!["Data()".to_string()];
+
             for (j, argument) in method.get_arguments().unwrap_or_default().into_iter().enumerate() {
                 let ty = model::parameter_type(*method, j, argument)?;
                 let native = ty.get_display_name();
@@ -287,6 +299,7 @@ pub fn callbacks(root: Entity<'_>, config: &mut Config) -> Result<String> {
                     }
                 }
             }
+
             let alias = format!("{id}_Callback{i}");
             writeln!(source, "using {alias} = {native_result} (*)({});", wire_args.join(", "))?;
             let parameter = if methods.iter().filter(|m| m.get_name().as_deref() == Some(&name)).count() > 1 {
@@ -297,51 +310,82 @@ pub fn callbacks(root: Entity<'_>, config: &mut Config) -> Result<String> {
             parameters.push(format!("{alias} {parameter}"));
             initializers.push(format!("callback{i}({parameter})"));
             callback_names.push(parameter);
-            writeln!(fields, "{alias} callback{i};")?;
-            let is_void = result.get_kind() == TypeKind::Void;
-            let body = format!(
-                "if (callback{i}) Dispatch([&] {{ {}callback{i}({}); }});",
-                if is_void { "" } else { "result = " },
-                call_args.join(", ")
-            );
+            writeln!(fields, "    {alias} callback{i};")?;
+
+            let qualifier = if method.is_const_method() { " const" } else { "" };
             writeln!(
                 overrides,
-                "{native_result} {name}({}){} override {{ {}{body}{} }}",
-                native_args.join(", "),
-                if method.is_const_method() { " const" } else { "" },
-                if is_void {
-                    String::new()
-                } else {
-                    format!("{native_result} result{{}}; ")
-                },
-                if is_void { "" } else { " return result;" }
+                "\n    {native_result} {name}({}){qualifier} override\n    {{",
+                native_args.join(", ")
             )?;
+
+            let is_void = result.get_kind() == TypeKind::Void;
+            if !is_void {
+                writeln!(overrides, "        {native_result} result{{}};\n")?;
+            }
+
+            let assign = if is_void { "" } else { "result = " };
+            writeln!(
+                overrides,
+                "        if (callback{i})
+            Dispatch([&] {{ {assign}callback{i}({}); }});",
+                call_args.join(", ")
+            )?;
+            if !is_void {
+                writeln!(overrides, "\n        return result;")?;
+            }
+            writeln!(overrides, "    }}")?;
         }
+
         parameters.push("void (*release)(void*)".into());
         let args = callback_names.join(", ");
         writeln!(
             source,
-            "struct {id}_Proxy final : {interface}, source2rust::raw_sdk::Callback {{
+            "
+struct {id}_Proxy final : {interface}, source2rust::raw_sdk::Callback
+{{
     {}* owner;
-    {fields}
-    {id}_Proxy({}) : Callback(data, release), {} {{}}
-    void Attach() override {{ owner->{}(this); }}
-    void Detach() noexcept override {{ owner->{}(this); }}
-    {overrides}
-}};
-inline uint64_t {id}_Subscribe({}) {{
-    if (!owner) return 0;
+{fields}
+    {id}_Proxy(
+        {})
+        : Callback(data, release),
+          {}
+    {{
+    }}
+
+    void Attach() override
+    {{
+        owner->{}(this);
+    }}
+
+    void Detach() noexcept override
+    {{
+        owner->{}(this);
+    }}
+{overrides}}};
+
+inline uint64_t {id}_Subscribe(
+    {})
+{{
+    if (!owner)
+        return 0;
+
     return source2rust::raw_sdk::Subscribe(std::make_shared<{id}_Proxy>(owner, data, {args}, release));
 }}
-inline bool {id}_Unsubscribe(uint64_t token) {{ return source2rust::raw_sdk::Unsubscribe(token); }}
+
+inline bool {id}_Unsubscribe(uint64_t token)
+{{
+    return source2rust::raw_sdk::Unsubscribe(token);
+}}
 }}",
             callback.owner,
-            parameters.join(", "),
-            initializers.join(", "),
+            parameters.join(",\n        "),
+            initializers.join(",\n          "),
             callback.register,
             callback.unregister,
-            parameters.join(", ")
+            parameters.join(",\n    ")
         )?;
+
         for suffix in ["Subscribe", "Unsubscribe"] {
             let operation = format!("source2rust::sdk_adapters::{id}_{suffix}");
             let required = config.requirements.entry(operation.clone()).or_default();
@@ -350,6 +394,7 @@ inline bool {id}_Unsubscribe(uint64_t token) {{ return source2rust::raw_sdk::Uns
             }
             config.functions.push(operation);
         }
+
         config.generated_adapters.insert(
             format!("source2rust::sdk_adapters::{id}_Subscribe"),
             serde_json::to_string(&(

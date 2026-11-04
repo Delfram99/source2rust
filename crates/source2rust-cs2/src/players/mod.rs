@@ -269,9 +269,11 @@ impl Player for CCSPlayerController {
     fn from_slot(slot: i32) -> Option<Self> {
         Self::from_slot(slot)
     }
+
     fn slot(&self) -> i32 {
         self.slot
     }
+
     fn handle(&self) -> i32 {
         self.handle
     }

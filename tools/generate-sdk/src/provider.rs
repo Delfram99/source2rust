@@ -19,6 +19,7 @@ impl Provider {
         {
             return Err("extension must contain 1–55 lowercase ASCII letters, digits, hyphens or underscores".into());
         }
+
         Ok(Self {
             name: format!("bindings-{id}"),
             interface: format!("S2R.Bindings.{id}.Api001"),
@@ -42,15 +43,28 @@ impl Provider {
             (
                 directory.join("src/lib.rs"),
                 format!(
-                    "//! Generated S2SDK bindings for `{}`.\n#![allow(dead_code, unused_imports, reason = \"The selected SDK surface may use only part of the generated runtime.\")]\nconst DIAGNOSTICS_INTERFACE: &core::ffi::CStr = c{:?};\n{}",
+                    r#"//! Generated S2SDK bindings for `{}`.
+#![allow(dead_code, unused_imports, reason = "The selected SDK surface may use only part of the generated runtime.")]
+
+const DIAGNOSTICS_INTERFACE: &core::ffi::CStr = c{:?};
+
+{}"#,
                     self.name,
                     self.diagnostics,
                     include_str!("../../../crates/source2rust-sys/src/client.rs").replace("\r\n", "\n"),
                 ),
             ),
             (
+                directory.join("src/error.rs"),
+                include_str!("../../../crates/source2rust-sys/src/error.rs").replace("\r\n", "\n"),
+            ),
+            (
                 directory.join("src/object.rs"),
                 include_str!("../../../crates/source2rust-sys/src/object.rs").replace("\r\n", "\n"),
+            ),
+            (
+                directory.join("src/subscription.rs"),
+                include_str!("../../../crates/source2rust-sys/src/subscription.rs").replace("\r\n", "\n"),
             ),
         ]
     }
@@ -61,9 +75,11 @@ impl Provider {
             Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(()),
             Err(error) => return Err(error.into()),
         };
+
         if manifest["name"].as_str() != Some(&self.name) {
             return Err("extension name changed; use a fresh generated directory for the new provider on both platforms".into());
         }
+
         Ok(())
     }
 
@@ -86,22 +102,28 @@ impl Provider {
                 ])
                 .arg(&target),
         )?;
+
         let library = library.ok_or("Cargo did not produce the provider library")?;
         let manifest = out.join("extension.json");
         if serde_json::from_slice::<serde_json::Value>(&fs::read(&manifest)?)? != self.manifest() {
             return Err("native build produced a different provider manifest; check the Source2Rust toolchain revision".into());
         }
+
         let (platform, suffix) = if cfg!(windows) {
             ("win64", "dll")
         } else {
             ("linuxsteamrt64", "so")
         };
+
         let package = project.join("target/package").join(platform).join("extensions");
         let binary = package.join(platform);
+
         fs::create_dir_all(&binary)?;
         fs::copy(library, binary.join(format!("{}.{suffix}", self.name)))?;
         fs::copy(manifest, package.join(format!("{}.json", self.name)))?;
+
         println!("{}: {}", self.name, package.display());
+
         Ok(())
     }
 }

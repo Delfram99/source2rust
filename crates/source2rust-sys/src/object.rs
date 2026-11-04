@@ -1,64 +1,9 @@
-use core::marker::PhantomData;
 use core::mem::MaybeUninit;
 use core::ops::Deref;
 use core::pin::Pin;
 use core::ptr::NonNull;
-use std::rc::Rc;
 
 use crate::{CallError, Sdk};
-
-/// An owned native registration. It can be stored alongside or independently of the SDK.
-/// Cancel live registrations in the owning plugin's game-thread context. The native owner must
-/// remain alive until removal, including across map changes. A forgotten registration
-/// is removed before its plugin unloads. Callbacks run on the game thread.
-#[must_use = "keep the subscription alive to retain the registration"]
-pub struct Subscription {
-    epoch: u64,
-    token: u64,
-    cancel: unsafe extern "C" fn(u64, *mut bool) -> bool,
-    _thread: PhantomData<Rc<()>>,
-}
-
-impl Subscription {
-    pub(crate) fn new(sdk: &Sdk, token: u64, cancel: unsafe extern "C" fn(u64, *mut bool) -> bool) -> Option<Self> {
-        if token == 0 {
-            return None;
-        }
-        Some(Self {
-            epoch: sdk.epoch,
-            token,
-            cancel,
-            _thread: PhantomData,
-        })
-    }
-
-    /// Cancels this registration in its owning plugin's game-thread context.
-    /// An exception leaves the token available for retry. Returns `false` if the
-    /// registration was already absent or its host session has ended.
-    pub fn unsubscribe(&mut self) -> Result<bool, CallError> {
-        if self.token == 0 || self.epoch != crate::host_epoch() {
-            self.token = 0;
-            return Ok(false);
-        }
-        let mut removed = false;
-        if !unsafe { (self.cancel)(self.token, &mut removed) } {
-            return Err(CallError::NativeException);
-        }
-        self.token = 0;
-        Ok(removed)
-    }
-
-    /// Identifies the registration for native diagnostics; it is not an owned handle.
-    pub fn token(&self) -> u64 {
-        self.token
-    }
-}
-
-impl Drop for Subscription {
-    fn drop(&mut self) {
-        let _ = self.unsubscribe();
-    }
-}
 
 mod sealed {
     pub trait Sealed {}
@@ -146,7 +91,9 @@ impl<'sdk, T> Owned<'sdk, T> {
     ) -> Result<Self, CallError> {
         let mut storage = Box::pin(MaybeUninit::<T>::uninit());
         let pointer = unsafe { storage.as_mut().get_unchecked_mut().as_mut_ptr() };
+
         initialize(pointer)?;
+
         Ok(Self {
             object: Object {
                 sdk,
@@ -183,21 +130,25 @@ impl<T> AsNative<T> for Object<'_, T> {
         self.pointer.as_ptr()
     }
 }
+
 impl<T> AsNativeMut<T> for Object<'_, T> {
     fn as_mut_ptr(&self) -> *mut T {
         self.pointer.as_ptr()
     }
 }
+
 impl<T> AsNative<T> for ConstObject<'_, T> {
     fn as_ptr(&self) -> *const T {
         self.pointer.as_ptr()
     }
 }
+
 impl<T> AsNative<T> for Owned<'_, T> {
     fn as_ptr(&self) -> *const T {
         self.object.pointer.as_ptr()
     }
 }
+
 impl<T> AsNativeMut<T> for Owned<'_, T> {
     fn as_mut_ptr(&self) -> *mut T {
         self.object.pointer.as_ptr()

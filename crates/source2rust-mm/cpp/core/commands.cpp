@@ -85,8 +85,7 @@ ConCommand s2r("s2r", PluginCommand, "Source2Rust plugin management (server cons
 CommandManager g_Commands;
 
 CommandManager::CommandManager()
-    : m_DispatchHook(&ICvar::DispatchConCommand, this, &CommandManager::Hook_DispatchConCommand,
-                     &CommandManager::Hook_DispatchConCommandPost),
+    : m_DispatchHook(&ICvar::DispatchConCommand, this, &CommandManager::Hook_DispatchConCommand, &CommandManager::Hook_DispatchConCommandPost),
       m_ClientHook(&IServerGameClients::ClientCommand, this, &CommandManager::Hook_ClientCommand, &CommandManager::Hook_ClientCommandPost)
 {
 }
@@ -193,18 +192,10 @@ bool CommandManager::RemoveListener(const char* name, int32_t mode, S2RCommandLi
 
 void CommandManager::ClearPlugin(uintptr_t pluginId)
 {
-    std::erase_if(m_Commands,
-                  [pluginId](const auto& entry)
-                  {
-                      return entry.second.owner == pluginId;
-                  });
+    std::erase_if(m_Commands, [pluginId](const auto& entry) { return entry.second.owner == pluginId; });
     for (auto iterator = m_Listeners.begin(); iterator != m_Listeners.end();)
     {
-        std::erase_if(iterator->second,
-                      [pluginId](const auto& entry)
-                      {
-                          return entry.owner == pluginId;
-                      });
+        std::erase_if(iterator->second, [pluginId](const auto& entry) { return entry.owner == pluginId; });
         if (iterator->second.empty())
             iterator = m_Listeners.erase(iterator);
         else
@@ -294,11 +285,7 @@ std::unique_ptr<CCommand> CommandManager::ParseChatCommand(const CCommand& args,
 KHook::Return<void> CommandManager::Pre(const CCommandContext& context, const CCommand& args)
 {
     const auto slot = context.GetPlayerSlot().Get();
-    const bool nested = std::any_of(m_Frames.begin(), m_Frames.end(),
-                                    [&](const auto& frame)
-                                    {
-                                        return frame.args == &args && frame.slot == slot;
-                                    });
+    const bool nested = std::any_of(m_Frames.begin(), m_Frames.end(), [&](const auto& frame) { return frame.args == &args && frame.slot == slot; });
     const auto frameIndex = m_Frames.size();
     m_Frames.push_back({&args, slot, nested, nullptr});
     if (nested || !args.ArgC())

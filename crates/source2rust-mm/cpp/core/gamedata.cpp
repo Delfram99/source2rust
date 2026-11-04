@@ -74,8 +74,7 @@ bool NormalizeSignature(std::string& pattern)
     {
         if (token == "?" || token == "??")
             token = "?";
-        else if (token.size() == 2 && std::isxdigit(static_cast<unsigned char>(token[0])) &&
-                 std::isxdigit(static_cast<unsigned char>(token[1])))
+        else if (token.size() == 2 && std::isxdigit(static_cast<unsigned char>(token[0])) && std::isxdigit(static_cast<unsigned char>(token[1])))
             hasByte = true;
         else
             return false;
@@ -184,9 +183,8 @@ private:
         if (first != '"')
         {
             const auto start = m_Position - 1;
-            while (m_Position < m_Text.size() && !std::isspace(static_cast<unsigned char>(m_Text[m_Position])) &&
-                   m_Text[m_Position] != '{' && m_Text[m_Position] != '}' && m_Text[m_Position] != '"' &&
-                   m_Text.substr(m_Position, 2) != "//" && m_Text.substr(m_Position, 2) != "/*")
+            while (m_Position < m_Text.size() && !std::isspace(static_cast<unsigned char>(m_Text[m_Position])) && m_Text[m_Position] != '{' && m_Text[m_Position] != '}' &&
+                   m_Text[m_Position] != '"' && m_Text.substr(m_Position, 2) != "//" && m_Text.substr(m_Position, 2) != "/*")
                 ++m_Position;
             return {Kind::Text, std::string(m_Text.substr(start, m_Position - start))};
         }
@@ -348,8 +346,8 @@ bool CGameData::LoadFile(const char* gameDirectory, const std::filesystem::path&
                         char* end;
                         errno = 0;
                         const auto offset = std::strtoll(text.c_str(), &end, 0);
-                        if (text.empty() || end != text.c_str() + text.size() || errno == ERANGE ||
-                            offset < (std::numeric_limits<int>::min)() || offset > (std::numeric_limits<int>::max)())
+                        if (text.empty() || end != text.c_str() + text.size() || errno == ERANGE || offset < (std::numeric_limits<int>::min)() ||
+                            offset > (std::numeric_limits<int>::max)())
                             return fail("offset '" + name + "' must be an int32");
                         gamedata.m_Offsets.insert_or_assign(name, static_cast<int>(offset));
                         continue;
@@ -361,8 +359,7 @@ bool CGameData::LoadFile(const char* gameDirectory, const std::filesystem::path&
                         if (value->get<uint64_t>() > static_cast<uint64_t>((std::numeric_limits<int>::max)()))
                             return fail("offset '" + name + "' is outside the int32 range");
                     }
-                    else if (const auto offset = value->get<int64_t>();
-                             offset < (std::numeric_limits<int>::min)() || offset > (std::numeric_limits<int>::max)())
+                    else if (const auto offset = value->get<int64_t>(); offset < (std::numeric_limits<int>::min)() || offset > (std::numeric_limits<int>::max)())
                         return fail("offset '" + name + "' is outside the int32 range");
                     gamedata.m_Offsets.insert_or_assign(name, value->get<int>());
                 }
@@ -377,8 +374,7 @@ bool CGameData::LoadFile(const char* gameDirectory, const std::filesystem::path&
                     auto pattern = value->get<std::string>();
                     if (!NormalizeSignature(pattern))
                         return fail("signature '" + name + "' must contain hex bytes and ? wildcards, or an @symbol");
-                    gamedata.m_Signatures.insert_or_assign(
-                        name, Signature{library == entry.end() ? "server" : library->get<std::string>(), std::move(pattern)});
+                    gamedata.m_Signatures.insert_or_assign(name, Signature{library == entry.end() ? "server" : library->get<std::string>(), std::move(pattern)});
                 }
             }
         }
@@ -432,23 +428,19 @@ void* CGameData::ResolveSignature(std::string_view name, char* error, std::size_
     const auto& signature = found->second;
     if (signature.address)
         return signature.address;
-    const auto directory = signature.library == "server" || signature.library == "client" ? m_GameDirectory
-                                                                                          : (m_GameDirectory / "..").lexically_normal();
+    const auto directory = signature.library == "server" || signature.library == "client" ? m_GameDirectory : (m_GameDirectory / "..").lexically_normal();
     const auto library = signature.library == "engine" ? "engine2" : signature.library;
     auto path = directory / MODULE_DIR / (MODULE_PREFIX + library + MODULE_EXT);
     const auto modulePath = path.make_preferred().string();
     utils::SigError status = utils::SIG_NOT_FOUND;
-    void* address = signature.pattern.starts_with('@')
-                        ? utils::CModule::FindSymbol(modulePath.c_str(), signature.pattern.c_str() + 1)
-                        : utils::CModule(modulePath.c_str()).FindSignature(signature.pattern.c_str(), status);
+    void* address = signature.pattern.starts_with('@') ? utils::CModule::FindSymbol(modulePath.c_str(), signature.pattern.c_str() + 1)
+                                                       : utils::CModule(modulePath.c_str()).FindSignature(signature.pattern.c_str(), status);
     if (status == utils::SIG_FOUND_MULTIPLE)
-        logger::Write(LOG_WARN,
-                      ("Signature '" + found->first + "' occurs multiple times in '" + modulePath + "'; using the first match").c_str());
+        logger::Write(LOG_WARN, ("Signature '" + found->first + "' occurs multiple times in '" + modulePath + "'; using the first match").c_str());
     if (!address)
     {
-        const auto message = status == utils::SIG_MODULE_NOT_FOUND
-                                 ? "Source2Rust could not find loaded module '" + modulePath + "'"
-                                 : "Source2Rust could not find signature '" + found->first + "' in '" + modulePath + "'";
+        const auto message = status == utils::SIG_MODULE_NOT_FOUND ? "Source2Rust could not find loaded module '" + modulePath + "'"
+                                                                   : "Source2Rust could not find signature '" + found->first + "' in '" + modulePath + "'";
         utils::SetError(error, maxlen, message.c_str());
     }
     signature.address = address;

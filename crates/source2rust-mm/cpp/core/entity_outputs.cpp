@@ -57,11 +57,7 @@ void EntityOutputManager::ClearPlugin(uintptr_t owner)
         for (auto it = outputs.begin(); it != outputs.end();)
         {
             auto subscriptions = std::make_shared<Subscriptions>(*it->second->subscriptions);
-            std::erase_if(*subscriptions,
-                          [owner](const auto& entry)
-                          {
-                              return entry.owner == owner;
-                          });
+            std::erase_if(*subscriptions, [owner](const auto& entry) { return entry.owner == owner; });
             it->second->subscriptions = std::move(subscriptions);
             if (it->second->subscriptions->empty())
                 it = outputs.erase(it);
@@ -106,11 +102,7 @@ int32_t EntityOutputManager::Dispatch(const S2REntityOutput& output, int32_t mod
             if (found == classIt->second.end())
                 continue;
             const auto& group = found->second;
-            if (std::any_of(matches.begin(), matches.begin() + count,
-                            [&](const auto& match)
-                            {
-                                return match.group == group;
-                            }))
+            if (std::any_of(matches.begin(), matches.begin() + count, [&](const auto& match) { return match.group == group; }))
                 continue;
             matches[count++] = {group, group->subscriptions};
         }

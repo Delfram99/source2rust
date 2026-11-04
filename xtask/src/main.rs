@@ -535,6 +535,8 @@ fn format_cpp(root: &Path) -> TaskResult<()> {
     ];
     let mut files = Vec::new();
     collect_cpp_files(&plugin_crate(root).join("cpp"), &mut files)?;
+    collect_cpp_files(&root.join("crates/source2rust-sys/native"), &mut files)?;
+
     for formatter in FORMATTERS {
         match Command::new(formatter).args(["-i", "--style=file"]).args(&files).status() {
             Ok(status) if status.success() => return Ok(()),

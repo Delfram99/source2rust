@@ -27,6 +27,11 @@ uses the shared native build configuration, rejects modified SDK files and
 validates generated C++ before writing output. `--check` verifies committed output
 without rewriting it. Unchanged generated files keep their timestamps.
 
+Each target has four Rust modules under `src/generated/<platform>/`. Start with
+`api.rs` for typed methods, `raw.rs` for pointer-based calls and `types.rs` for
+native types and constants. `operations.rs` contains the resolver's ABI keys.
+Generation formats the Rust code with the workspace's pinned `rustfmt`.
+
 To update the pinned SDK:
 
 ```text

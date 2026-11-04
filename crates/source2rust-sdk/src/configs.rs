@@ -174,6 +174,7 @@ impl<T> Deref for Config<T> {
         &self.value
     }
 }
+
 impl<T> DerefMut for Config<T> {
     fn deref_mut(&mut self) -> &mut T {
         &mut self.value

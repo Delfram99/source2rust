@@ -52,7 +52,9 @@ int32_t FindEntity(int32_t& cached, const char* classname, int team = -1)
         const auto handle = static_cast<int32_t>(entity->GetRefEHandle().ToInt());
         if (team >= 0)
         {
-            const S2RSchemaField path[]{{"CBaseEntity", "m_iTeamNum", -1}};
+            const S2RSchemaField path[]{
+                {"CBaseEntity", "m_iTeamNum", -1}
+            };
             const S2RSchemaObject object{handle, path, 1};
             uint8_t number = 0;
             if (!schema_access::ReadValue(&object, S2RSchemaValueType::UInt8, &number, sizeof(number)) || number != team)
@@ -64,27 +66,23 @@ int32_t FindEntity(int32_t& cached, const char* classname, int team = -1)
     cached = INVALID_EHANDLE_INDEX;
     return cached;
 }
-}
+}  // namespace
 
 bool Initialize(char* error, std::size_t maxlen)
 {
-    g_TerminateRound =
-        reinterpret_cast<decltype(g_TerminateRound)>(g_GameData.ResolveSignature("CGameRules_TerminateRound", error, maxlen));
+    g_TerminateRound = reinterpret_cast<decltype(g_TerminateRound)>(g_GameData.ResolveSignature("CGameRules_TerminateRound", error, maxlen));
     if (!g_TerminateRound)
         return false;
-    g_EmitSoundFilter =
-        reinterpret_cast<decltype(g_EmitSoundFilter)>(g_GameData.ResolveSignature("CBaseEntity_EmitSoundFilter", error, maxlen));
+    g_EmitSoundFilter = reinterpret_cast<decltype(g_EmitSoundFilter)>(g_GameData.ResolveSignature("CBaseEntity_EmitSoundFilter", error, maxlen));
     if (!g_EmitSoundFilter)
         return false;
-    g_DispatchParticle =
-        reinterpret_cast<decltype(g_DispatchParticle)>(g_GameData.ResolveSignature("DispatchParticleEffect", error, maxlen));
+    g_DispatchParticle = reinterpret_cast<decltype(g_DispatchParticle)>(g_GameData.ResolveSignature("DispatchParticleEffect", error, maxlen));
     return g_DispatchParticle != nullptr;
 }
 
 // Adapted from CS2Fixes. Copyright (C) 2023-2026 Source2ZE.
 // GPL-3.0-only; see LICENSE.
-void DispatchParticle(CEntityInstance* entity, const char* name, int attachment, int8_t attachmentPoint, const char* attachmentName,
-                      uint64_t recipients)
+void DispatchParticle(CEntityInstance* entity, const char* name, int attachment, int8_t attachmentPoint, const char* attachmentName, uint64_t recipients)
 {
     CRecipientFilter filter;
     filter.MakeReliable();
@@ -93,8 +91,7 @@ void DispatchParticle(CEntityInstance* entity, const char* name, int attachment,
         filter.AddRecipient(CPlayerSlot(std::countr_zero(recipients)));
         recipients &= recipients - 1;
     }
-    g_DispatchParticle(name, attachment, entity, static_cast<char>(attachmentPoint), CUtlSymbolLarge(attachmentName), false, 0, &filter,
-                       nullptr);
+    g_DispatchParticle(name, attachment, entity, static_cast<char>(attachmentPoint), CUtlSymbolLarge(attachmentName), false, 0, &filter, nullptr);
 }
 
 void* GetTerminateRoundAddress()
@@ -170,7 +167,9 @@ int32_t GameRulesProxy()
 
 S2RSchemaObject GameRulesObject()
 {
-    static const S2RSchemaField path[]{{"CCSGameRulesProxy", "m_pGameRules", -1}};
+    static const S2RSchemaField path[]{
+        {"CCSGameRulesProxy", "m_pGameRules", -1}
+    };
     return {GameRulesProxy(), path, 1};
 }
 
@@ -197,8 +196,8 @@ bool TerminateRound(float delay, int32_t reason)
 // GPL-3.0-only; see LICENSE.
 bool EmitSoundToClient(int32_t slot, const char* name, float volume, int32_t flags, int32_t pitch, float x, float y, float z, float time)
 {
-    if (slot < 0 || slot >= ABSOLUTE_PLAYER_LIMIT || !name || !*name || pitch < (std::numeric_limits<int16_t>::min)() ||
-        pitch > (std::numeric_limits<int16_t>::max)() || flags < 0 || flags > 255)
+    if (slot < 0 || slot >= ABSOLUTE_PLAYER_LIMIT || !name || !*name || pitch < (std::numeric_limits<int16_t>::min)() || pitch > (std::numeric_limits<int16_t>::max)() ||
+        flags < 0 || flags > 255)
         return false;
     CReliableSingleUserRecipientFilter filter{CPlayerSlot(slot)};
     EmitSound_t params;
@@ -215,4 +214,4 @@ bool EmitSoundToClient(int32_t slot, const char* name, float volume, int32_t fla
     g_EmitSoundFilter(filter, CEntityIndex(slot + 1), params);
     return true;
 }
-}
+}  // namespace source2rust::engine

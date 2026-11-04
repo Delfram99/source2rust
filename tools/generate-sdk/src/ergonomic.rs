@@ -83,21 +83,26 @@ fn probe_id(name: &str) -> String {
     format!("S2ROwnership_{:x}", Sha256::digest(name.as_bytes()))
 }
 
-pub fn generate(model: &Model, contracts: &BTreeMap<String, String>) -> Result<(String, BTreeMap<String, String>)> {
+pub fn generate(model: &Model) -> Result<(String, BTreeMap<String, String>)> {
     let names = type_names(model)?;
     let methods = methods(model, &names)?;
-    let mut source =
-        String::from("\n/// Generated native views. Every native call remains unsafe.\npub mod api {\n    use super::types;\n");
+    let mut module = String::from("//! Generated native views. Every native call remains unsafe.\n\nuse super::types;\n");
+
+    let mut blocks = BTreeMap::new();
     let mut snapshot = BTreeMap::new();
+
     for (raw, name) in &names {
         writeln!(
-            source,
-            "    /// C++: `{}`. Non-owning view; native lifetime rules apply.\n    pub type {name}<'sdk> = crate::Object<'sdk, types::{raw}>;",
+            module,
+            r#"
+    /// C++: `{}`. Non-owning view; native lifetime rules apply.
+    pub type {name}<'sdk> = crate::Object<'sdk, types::{raw}>;"#,
             model.types[raw].cpp
         )?;
         snapshot.insert(format!("type {name}"), raw.clone());
     }
-    for method in methods {
+
+    for method in &methods {
         let function = method.function;
         let owner = method.owner.as_deref();
         let targets = if method.receiver && method.is_const {
@@ -105,10 +110,13 @@ pub fn generate(model: &Model, contracts: &BTreeMap<String, String>) -> Result<(
         } else {
             vec!["Object"]
         };
+
         for view in targets {
-            if let Some(owner) = owner {
-                writeln!(source, "    impl<'sdk> crate::{view}<'sdk, types::{owner}> {{")?;
+            let source = blocks.entry((owner, view)).or_insert_with(String::new);
+            if !source.is_empty() {
+                source.push('\n');
             }
+
             let sdk = if method.receiver { "self.sdk" } else { "sdk" };
             let lifetime = if method.receiver { "'_" } else { "'sdk" };
             let mut parameters = if method.receiver {
@@ -118,6 +126,7 @@ pub fn generate(model: &Model, contracts: &BTreeMap<String, String>) -> Result<(
             };
             let mut arguments = Vec::new();
             let mut argument_names = BTreeSet::from(["sdk".to_owned(), "self".to_owned(), "output".to_owned()]);
+
             for (index, (name, ty)) in function.parameters.iter().enumerate() {
                 if index == 0 && method.receiver {
                     arguments.push("self.as_ptr()".into());
@@ -137,6 +146,7 @@ pub fn generate(model: &Model, contracts: &BTreeMap<String, String>) -> Result<(
                     arguments.push(argument);
                 }
             }
+
             let mut name = method.name.clone();
             let mut prelude = String::new();
             let mut result = function.result.as_ref().map(|ty| ty.rust.clone()).unwrap_or("()".into());
@@ -146,16 +156,18 @@ pub fn generate(model: &Model, contracts: &BTreeMap<String, String>) -> Result<(
                 if !method.receiver {
                     parameters[0] = "sdk: &crate::Sdk".into();
                 }
+
                 let index = model
                     .functions
                     .iter()
                     .position(|f| &f.name == unsubscribe)
                     .ok_or("missing callback unsubscribe operation")?;
-                let key = crate::emit::key_bytes(&contracts[unsubscribe]);
                 writeln!(
                     prelude,
-                    "let cancel: unsafe extern \"C\" fn(u64, *mut bool) -> bool = unsafe {{ core::mem::transmute({sdk}.resolve({index}, &[{key}], {unsubscribe:?})?) }};"
+                    r#"let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe {{ core::mem::transmute({sdk}.resolve_operation({index})?) }};
+"#
                 )?;
+
                 result = "Option<crate::Subscription>".into();
                 body = format!("let token = unsafe {{ {call}? }};\nOk(crate::Subscription::new({sdk}, token, cancel))");
             } else if function.record_result {
@@ -163,11 +175,10 @@ pub fn generate(model: &Model, contracts: &BTreeMap<String, String>) -> Result<(
                 if let Some(destructor) = destructor(model, raw)? {
                     let drop = if let Some(destructor) = destructor {
                         let index = model.functions.iter().position(|f| f.name == destructor.name).unwrap();
-                        let key = crate::emit::key_bytes(&contracts[&destructor.name]);
                         writeln!(
                             prelude,
-                            "let destroy: unsafe extern \"C\" fn(*mut types::{raw}) -> bool = unsafe {{ core::mem::transmute({sdk}.resolve({index}, &[{key}], {:?})?) }};",
-                            destructor.name
+                            r#"let destroy: unsafe extern "C" fn(*mut types::{raw}) -> bool = unsafe {{ core::mem::transmute({sdk}.resolve_operation({index})?) }};
+"#
                         )?;
                         "Some(destroy)"
                     } else {
@@ -200,7 +211,8 @@ pub fn generate(model: &Model, contracts: &BTreeMap<String, String>) -> Result<(
                 result = if required { handle } else { format!("Option<{handle}>") };
                 body = if required {
                     format!(
-                        "let pointer = unsafe {{ {call}? }};\nunsafe {{ crate::{wrapper}::from_raw({sdk}, pointer) }}.ok_or(crate::CallError::NullPointer {{ operation: {:?} }})",
+                        r#"let pointer = unsafe {{ {call}? }};
+unsafe {{ crate::{wrapper}::from_raw({sdk}, pointer) }}.ok_or(crate::CallError::NullPointer {{ operation: {:?} }})"#,
                         function.declaration
                     )
                 } else {
@@ -209,6 +221,7 @@ pub fn generate(model: &Model, contracts: &BTreeMap<String, String>) -> Result<(
             } else {
                 body = format!("unsafe {{ {call} }}");
             }
+
             let name = identifier(&name);
             let named_lifetime = owner.is_none() && result.contains("'sdk") && parameters.iter().skip(1).any(|p| p.contains(": &"));
             if owner.is_none() && !named_lifetime {
@@ -220,6 +233,7 @@ pub fn generate(model: &Model, contracts: &BTreeMap<String, String>) -> Result<(
                 "pub unsafe fn {name}{generics}({}) -> Result<{result}, crate::CallError>",
                 parameters.join(", ")
             );
+
             if let Some(originals) = model.native_origins.get(&function.name) {
                 writeln!(
                     source,
@@ -233,24 +247,40 @@ pub fn generate(model: &Model, contracts: &BTreeMap<String, String>) -> Result<(
             if name == "new" {
                 source.push_str("        #[allow(clippy::new_ret_no_self, reason = \"Native constructors return pinned ownership, not a borrowed view.\")]\n");
             }
+
             let ownership = if model.subscriptions.contains_key(&function.name) {
-                "Registration owns userdata only on success. Keep retained native owners alive until\n        /// explicit unsubscribe or plugin cleanup; cancel before its destruction or a map change.\n        /// Callbacks and release must not unwind. Use unsubscribe() to observe cancellation errors."
+                r#"Registration owns userdata only on success. Keep retained native owners alive until
+        /// explicit unsubscribe or plugin cleanup; cancel before its destruction or a map change.
+        /// Callbacks and release must not unwind. Use unsubscribe() to observe cancellation errors."#
             } else if result.starts_with("crate::Owned") {
-                "Returns a pinned owned value. Its destructor and retained resources must remain\n        /// valid until Drop; never pass this storage to native delete or Release."
+                r#"Returns a pinned owned value. Its destructor and retained resources must remain
+        /// valid until Drop; never pass this storage to native delete or Release."#
             } else if function.record_result {
-                "Constructs a native value in caller-provided, aligned, uninitialized storage.\n        /// Keep it pinned and perform native destruction before freeing the storage."
+                r#"Constructs a native value in caller-provided, aligned, uninitialized storage.
+        /// Keep it pinned and perform native destruction before freeing the storage."#
             } else if function.result.as_ref().and_then(|ty| record_pointer(&ty.rust, model)).is_some() {
-                "Returns a non-owning Rust view. Follow the native allocation/release contract;\n        /// this wrapper does not free the object. The engine or mutation may invalidate it."
+                r#"Returns a non-owning Rust view. Follow the native allocation/release contract;
+        /// this wrapper does not free the object. The engine or mutation may invalidate it."#
             } else {
                 "Follow the original operation's aliasing, ownership and retained-pointer contracts."
             };
             writeln!(
                 source,
-                "        /// C++: `{}`.\n        ///\n        /// # Safety\n        /// Keep the host and all native objects alive on the game thread. Follow the\n        /// original operation's threading and callback contracts.\n        /// {ownership}\n        #[inline]\n        {declaration} {{\n            {}{}\n        }}",
+                r#"        /// C++: `{}`.
+        ///
+        /// # Safety
+        /// Keep the host and all native objects alive on the game thread. Follow the
+        /// original operation's threading and callback contracts.
+        /// {ownership}
+        #[inline]
+        {declaration} {{
+            {}{}
+        }}"#,
                 function.declaration.replace('`', "'"),
                 prelude,
                 body
             )?;
+
             let scope = owner.map(|raw| names[raw].as_str()).unwrap_or("functions");
             let key = format!("{scope}{}::{name}", if view == "ConstObject" { " (const)" } else { "" });
             let signature = format!(
@@ -264,6 +294,7 @@ pub fn generate(model: &Model, contracts: &BTreeMap<String, String>) -> Result<(
             if snapshot.insert(key.clone(), signature).is_some() {
                 return Err(format!("ergonomic API collision: {key}").into());
             }
+
             if method.receiver
                 && let Some(slot) = model.virtual_hooks.get(&function.name)
             {
@@ -280,7 +311,17 @@ pub fn generate(model: &Model, contracts: &BTreeMap<String, String>) -> Result<(
                 let native_name = identifier(&format!("{}_function", method.name));
                 writeln!(
                     source,
-                    "        /// Binds C++ `{}` using its compiler-derived virtual slot.\n        ///\n        /// # Safety\n        /// Keep the native object alive until all instance hooks are removed. Calls and\n        /// hooks retain the NativeFunction game-thread, signature and ownership contracts.\n        pub unsafe fn {native_name}(&self, scope: source2rust_host::native_functions::VirtualScope) -> Result<source2rust_host::native_functions::NativeFunction<{args}, {ret}>, crate::NativeAccessError> {{\n            let index = unsafe {{ self.sdk.raw().{slot}()? }};\n            Ok(unsafe {{ source2rust_host::native_functions::NativeFunction::from_virtual(self.as_ptr() as *mut core::ffi::c_void, index as usize, scope)? }})\n        }}",
+                    r#"
+        /// Binds C++ `{}` using its compiler-derived virtual slot.
+        ///
+        /// # Safety
+        /// Keep the native object alive until all instance hooks are removed. Calls and
+        /// hooks retain the NativeFunction game-thread, signature and ownership contracts.
+        pub unsafe fn {native_name}(&self, scope: source2rust_host::native_functions::VirtualScope) -> Result<source2rust_host::native_functions::NativeFunction<{args}, {ret}>, crate::NativeAccessError> {{
+            let index = unsafe {{ self.sdk.raw().{slot}()? }};
+
+            Ok(unsafe {{ source2rust_host::native_functions::NativeFunction::from_virtual(self.as_ptr() as *mut core::ffi::c_void, index as usize, scope)? }})
+        }}"#,
                     function.declaration
                 )?;
                 let key = format!("{scope}{}::{native_name}", if view == "ConstObject" { " (const)" } else { "" });
@@ -291,13 +332,17 @@ pub fn generate(model: &Model, contracts: &BTreeMap<String, String>) -> Result<(
                     return Err(format!("ergonomic API collision: {key}").into());
                 }
             }
-            if owner.is_some() {
-                source.push_str("    }\n");
-            }
         }
     }
-    source.push_str("}\n");
-    Ok((source, snapshot))
+
+    for ((owner, view), methods) in blocks {
+        if let Some(owner) = owner {
+            writeln!(module, "\nimpl<'sdk> crate::{view}<'sdk, types::{owner}> {{\n{methods}}}")?;
+        } else {
+            writeln!(module, "\n{methods}")?;
+        }
+    }
+    Ok((module, snapshot))
 }
 
 fn type_names(model: &Model) -> Result<BTreeMap<String, String>> {

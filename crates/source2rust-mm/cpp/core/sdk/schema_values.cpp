@@ -31,16 +31,15 @@ bool CompatibleValue(const Value& value, S2RSchemaValueType kind, uint32_t size)
         case S2RSchemaValueType::Int8:
             return size == 1 && (type->IsBuiltinType(SCHEMA_BUILTIN_TYPE_INT8) || type->IsTypeByName("AttachmentHandle_t"));
         case S2RSchemaValueType::UInt8:
-            return size == 1 && (type->IsBuiltinType(SCHEMA_BUILTIN_TYPE_UINT8) || type->IsTypeByName("AmmoIndex_t") ||
-                                 type->IsTypeByName("CBitVec< 64 >") || type->IsTypeByName("CTypedBitVec< 64 >"));
+            return size == 1 && (type->IsBuiltinType(SCHEMA_BUILTIN_TYPE_UINT8) || type->IsTypeByName("AmmoIndex_t") || type->IsTypeByName("CBitVec< 64 >") ||
+                                 type->IsTypeByName("CTypedBitVec< 64 >"));
         case S2RSchemaValueType::Int16:
             return size == 2 && (type->IsBuiltinType(SCHEMA_BUILTIN_TYPE_INT16));
         case S2RSchemaValueType::UInt16:
             return size == 2 && (type->IsBuiltinType(SCHEMA_BUILTIN_TYPE_UINT16));
         case S2RSchemaValueType::Int32:
-            return size == 4 &&
-                   (type->IsBuiltinType(SCHEMA_BUILTIN_TYPE_INT32) || type->IsTypeByName("GameTick_t") ||
-                    type->IsTypeByName("CPlayerSlot") || type->IsTypeByName("CSplitScreenSlot") || type->IsTypeByName("HSequence"));
+            return size == 4 && (type->IsBuiltinType(SCHEMA_BUILTIN_TYPE_INT32) || type->IsTypeByName("GameTick_t") || type->IsTypeByName("CPlayerSlot") ||
+                                 type->IsTypeByName("CSplitScreenSlot") || type->IsTypeByName("HSequence"));
         case S2RSchemaValueType::UInt32:
             return size == 4 && (type->IsBuiltinType(SCHEMA_BUILTIN_TYPE_UINT32));
         case S2RSchemaValueType::Int64:
@@ -91,8 +90,7 @@ bool CompatibleValue(const Value& value, S2RSchemaValueType kind, uint32_t size)
         {
             const char* name = type->m_sTypeName.String();
             return size == 8 && name &&
-                   (std::strncmp(name, "CStrongHandle<", 14) == 0 || std::strncmp(name, "CStrongHandleCopyable<", 21) == 0 ||
-                    std::strncmp(name, "CWeakHandle<", 12) == 0);
+                   (std::strncmp(name, "CStrongHandle<", 14) == 0 || std::strncmp(name, "CStrongHandleCopyable<", 21) == 0 || std::strncmp(name, "CWeakHandle<", 12) == 0);
         }
         default:
             return false;
@@ -203,8 +201,8 @@ StringStorage Storage(const Value& value)
     if (value.size == sizeof(CUtlString) && type->IsTypeByName("CUtlString"))
         return StringStorage::UtlString;
 
-    if (value.size == sizeof(CUtlSymbolLarge) && (type->IsTypeByName("CUtlSymbolLarge") || type->IsTypeByName("CGlobalSymbol") ||
-                                                  type->IsTypeByName("CGameSoundEventName") || type->IsTypeByName("string_t")))
+    if (value.size == sizeof(CUtlSymbolLarge) &&
+        (type->IsTypeByName("CUtlSymbolLarge") || type->IsTypeByName("CGlobalSymbol") || type->IsTypeByName("CGameSoundEventName") || type->IsTypeByName("string_t")))
         return StringStorage::Symbol;
 
     return StringStorage::Invalid;

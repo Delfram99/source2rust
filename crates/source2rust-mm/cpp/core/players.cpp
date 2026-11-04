@@ -26,8 +26,7 @@ void* WeaponServices(CEntityInstance* controller)
     auto* pawn = Pawn(controller);
     if (!pawn)
         return nullptr;
-    static const auto field = schema::GetOffset("CBasePlayerPawn", hash_32_fnv1a_const("CBasePlayerPawn"), "m_pWeaponServices",
-                                                hash_32_fnv1a_const("m_pWeaponServices"));
+    static const auto field = schema::GetOffset("CBasePlayerPawn", hash_32_fnv1a_const("CBasePlayerPawn"), "m_pWeaponServices", hash_32_fnv1a_const("m_pWeaponServices"));
     return field.field ? *reinterpret_cast<void**>(reinterpret_cast<char*>(pawn) + field.offset) : nullptr;
 }
 
@@ -36,8 +35,7 @@ void* ItemServices(CEntityInstance* controller)
     auto* pawn = Pawn(controller);
     if (!pawn)
         return nullptr;
-    static const auto field = schema::GetOffset("CBasePlayerPawn", hash_32_fnv1a_const("CBasePlayerPawn"), "m_pItemServices",
-                                                hash_32_fnv1a_const("m_pItemServices"));
+    static const auto field = schema::GetOffset("CBasePlayerPawn", hash_32_fnv1a_const("CBasePlayerPawn"), "m_pItemServices", hash_32_fnv1a_const("m_pItemServices"));
     return field.field ? *reinterpret_cast<void**>(reinterpret_cast<char*>(pawn) + field.offset) : nullptr;
 }
 }  // namespace
@@ -54,19 +52,16 @@ bool Initialize(char* error, std::size_t maxlen)
     if (!g_RemoveItem)
         return false;
 
-    g_EquipWeapon =
-        reinterpret_cast<decltype(g_EquipWeapon)>(g_GameData.ResolveSignature("CCSPlayer_WeaponServices_EquipWeapon", error, maxlen));
+    g_EquipWeapon = reinterpret_cast<decltype(g_EquipWeapon)>(g_GameData.ResolveSignature("CCSPlayer_WeaponServices_EquipWeapon", error, maxlen));
     if (!g_EquipWeapon)
         return false;
-    g_SnapViewAngles =
-        reinterpret_cast<decltype(g_SnapViewAngles)>(g_GameData.ResolveSignature("CBasePlayerPawn_SnapViewAngles", error, maxlen));
+    g_SnapViewAngles = reinterpret_cast<decltype(g_SnapViewAngles)>(g_GameData.ResolveSignature("CBasePlayerPawn_SnapViewAngles", error, maxlen));
     if (!g_SnapViewAngles)
         return false;
 
-    for (const char* name :
-         {"CGameRules_FindPickerEntity", "CCSPlayerController_Respawn", "CBasePlayerPawn_CommitSuicide", "Teleport",
-          "CCSPlayer_WeaponServices::CanUse", "CCSPlayer_WeaponServices::DropWeapon", "CCSPlayer_WeaponServices::SelectItem",
-          "CCSPlayer_WeaponServices::SwitchWeapon", "CCSPlayer_ItemServices::GiveNamedItem", "CCSPlayer_ItemServices::RemoveAllItems"})
+    for (const char* name : {"CGameRules_FindPickerEntity", "CCSPlayerController_Respawn", "CBasePlayerPawn_CommitSuicide", "Teleport", "CCSPlayer_WeaponServices::CanUse",
+                             "CCSPlayer_WeaponServices::DropWeapon", "CCSPlayer_WeaponServices::SelectItem", "CCSPlayer_WeaponServices::SwitchWeapon",
+                             "CCSPlayer_ItemServices::GiveNamedItem", "CCSPlayer_ItemServices::RemoveAllItems"})
         if (g_GameData.GetOffset(name) < 0)
         {
             utils::SetError(error, maxlen, "Source2Rust gamedata is missing a player operation offset");
@@ -79,10 +74,8 @@ CEntityInstance* Pawn(CEntityInstance* controller, bool current)
 {
     if (!controller)
         return nullptr;
-    static const auto playerPawn = schema::GetOffset("CCSPlayerController", hash_32_fnv1a_const("CCSPlayerController"), "m_hPlayerPawn",
-                                                     hash_32_fnv1a_const("m_hPlayerPawn"));
-    static const auto currentPawn = schema::GetOffset("CBasePlayerController", hash_32_fnv1a_const("CBasePlayerController"), "m_hPawn",
-                                                      hash_32_fnv1a_const("m_hPawn"));
+    static const auto playerPawn = schema::GetOffset("CCSPlayerController", hash_32_fnv1a_const("CCSPlayerController"), "m_hPlayerPawn", hash_32_fnv1a_const("m_hPlayerPawn"));
+    static const auto currentPawn = schema::GetOffset("CBasePlayerController", hash_32_fnv1a_const("CBasePlayerController"), "m_hPawn", hash_32_fnv1a_const("m_hPawn"));
     const auto& field = current ? currentPawn : playerPawn;
     if (!field.field)
         return nullptr;
@@ -115,8 +108,7 @@ bool Respawn(CEntityInstance* controller)
     auto* pawn = Pawn(controller);
     if (!pawn)
         return false;
-    static const auto lifeState = schema::GetOffset("CBaseEntity", hash_32_fnv1a_const("CBaseEntity"), "m_lifeState",
-                                                    hash_32_fnv1a_const("m_lifeState"));
+    static const auto lifeState = schema::GetOffset("CBaseEntity", hash_32_fnv1a_const("CBaseEntity"), "m_lifeState", hash_32_fnv1a_const("m_lifeState"));
     if (!lifeState.field)
         return false;
     if (*reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(pawn) + lifeState.offset) == 0)

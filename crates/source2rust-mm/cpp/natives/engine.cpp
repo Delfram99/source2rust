@@ -41,7 +41,9 @@ void* GetGlobal(const char* name)
         static S2RNativePluginContextApi api{&s2r_plugin_get_active, &s2r_plugin_can_register, &InvokePlugin};
         return &api;
     }
-#define S2R_GLOBAL(variable) if (std::strcmp(name, #variable) == 0) return variable
+#define S2R_GLOBAL(variable)               \
+    if (std::strcmp(name, #variable) == 0) \
+    return variable
     S2R_GLOBAL(g_pCVar);
     S2R_GLOBAL(g_pSchemaSystem);
     S2R_GLOBAL(g_pEngineServer);
@@ -175,7 +177,9 @@ bool GetGamePlayerCount(int32_t team, int32_t* count)
 {
     if (!count)
         return false;
-    const S2RSchemaField path[]{{"CTeam", "m_aPlayerControllers", -1}};
+    const S2RSchemaField path[]{
+        {"CTeam", "m_aPlayerControllers", -1}
+    };
     const S2RSchemaObject object{engine::TeamManager(team), path, 1};
     uint32_t size = 0;
     if (!schema_access::CollectionCount(&object, &size))
@@ -206,8 +210,7 @@ bool EmitSound(const S2RSchemaObject* object, const char* soundName, int32_t pit
     return true;
 }
 
-bool DispatchParticle(const S2RSchemaObject* object, const char* name, int32_t attachment, int8_t attachmentPoint,
-                      const char* attachmentName, uint64_t recipients)
+bool DispatchParticle(const S2RSchemaObject* object, const char* name, int32_t attachment, int8_t attachmentPoint, const char* attachmentName, uint64_t recipients)
 {
     auto* entity = static_cast<CEntityInstance*>(schema_access::ResolveObjectPointer(object, "CBaseEntity"));
     if (!entity || !name || !*name || !attachmentName)
@@ -227,8 +230,7 @@ bool StopSound(const S2RSchemaObject* object, const char* soundName)
     return true;
 }
 
-bool EmitSoundToClient(int32_t slot, const char* soundName, float volume, int32_t flags, int32_t pitch, float x, float y, float z,
-                       float soundTime)
+bool EmitSoundToClient(int32_t slot, const char* soundName, float volume, int32_t flags, int32_t pitch, float x, float y, float z, float soundTime)
 {
     return engine::EmitSoundToClient(slot, soundName, volume, flags, pitch, x, y, z, soundTime);
 }
@@ -267,7 +269,10 @@ S2RCreateInterfaceFn GetInterfaceFactory(const char* moduleName, bool synthetic)
         const auto path = (directory / MODULE_DIR / (MODULE_PREFIX + std::string(name) + MODULE_EXT)).make_preferred().string();
         return reinterpret_cast<S2RCreateInterfaceFn>(utils::CModule::FindSymbol(path.c_str(), "CreateInterface"));
     }
-    catch (...) { return nullptr; }
+    catch (...)
+    {
+        return nullptr;
+    }
 }
 
 void* MatchInterface(S2RCreateInterfaceFn factory, const char* name, int32_t minimum)
@@ -300,4 +305,4 @@ bool IsDedicatedServer()
 {
     return g_pEngineServer->IsDedicatedServer();
 }
-}
+}  // namespace source2rust

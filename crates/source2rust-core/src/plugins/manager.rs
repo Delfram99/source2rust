@@ -676,6 +676,7 @@ mod tests {
     unsafe extern "C" fn interface(_: *const c_char, _: i32) -> *const c_void {
         std::ptr::null()
     }
+
     unsafe extern "C" fn log(_: u32, _: *const c_char) {}
 
     #[test]

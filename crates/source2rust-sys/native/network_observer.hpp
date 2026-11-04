@@ -9,4 +9,4 @@ bool InitializeNetworkObservers(const S2RHostApi* host, const S2RNativeEngineApi
 bool NetworkObserversAvailable() noexcept;
 void CollectNetworkObservers();
 void ShutdownNetworkObservers();
-}
+}  // namespace source2rust::raw_sdk

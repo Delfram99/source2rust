@@ -38,8 +38,7 @@ static bool UnregisterListener(int32_t listenerId, const void* callback)
 static bool RegisterListenerWithPriority(int32_t listenerId, const void* callback, int32_t priority)
 {
     const bool registered = s2r_listener_register_with_priority(listenerId, callback, priority);
-    if (registered && (listenerId == LISTENER_ON_ENTITY_START_TOUCH || listenerId == LISTENER_ON_ENTITY_END_TOUCH) &&
-        s2r_listener_count(listenerId) == 1)
+    if (registered && (listenerId == LISTENER_ON_ENTITY_START_TOUCH || listenerId == LISTENER_ON_ENTITY_END_TOUCH) && s2r_listener_count(listenerId) == 1)
         g_ListenerHooks.RefreshEntities();
     return registered;
 }
@@ -56,31 +55,31 @@ const void* Source2RustPlugin::GetInterface(const char* name, int version) noexc
         return nullptr;
 
     static const InterfaceEntry kInterfaces[] = {
-        {"S2RNativeEngineApi001", NativeEngineApi()},
-        {"S2RNativeConVarApi001", NativeConVarApi()},
-        {"S2RPlayerApi",         &gPlugin.m_PlayerApi        },
-        {"S2RListenerApi",       &gPlugin.m_ListenerApi      },
-        {"S2RSchemaApi",         &gPlugin.m_schemaApi        },
-        {"S2REventApi",          &gPlugin.m_EventApi         },
-        {"S2RCommandApi",        &gPlugin.m_CommandApi       },
-        {"S2RAdminApi",          &gPlugin.m_AdminApi         },
-        {"S2RConsoleApi",        &gPlugin.m_ConsoleApi       },
-        {"S2RTimerApi",          &gPlugin.m_TimerApi         },
-        {"S2RConVarApi",         &gPlugin.m_ConVarApi        },
-        {"S2REntityApi",         &gPlugin.m_EntityApi        },
-        {"S2RTransmitApi",       &gPlugin.m_TransmitApi      },
-        {"S2RUserMessageApi",    &gPlugin.m_UserMessageApi   },
-        {"S2REngineApi",         &gPlugin.m_EngineApi        },
-        {"S2RKeyValuesApi",      &gPlugin.m_KeyValuesApi     },
-        {"S2RCustomHudApi",      &gPlugin.m_CustomHudApi     },
-        {"S2RTraceApi",          &gPlugin.m_TraceApi         },
-        {"S2RNavMeshApi",        &gPlugin.m_NavMeshApi       },
-        {"S2RTranslationApi",    &gPlugin.m_TranslationApi   },
-        {"S2RMenuApi",           &gPlugin.m_MenuApi          },
-        {"S2RGameDataApi",       &gPlugin.m_GameDataApi      },
-        {"S2RInterfaceApi",      &gPlugin.m_InterfaceApi     },
-        {"S2RNativeFunctionApi", &gPlugin.m_NativeFunctionApi},
-        {"S2RTypedHookApi", &gPlugin.m_TypedHookApi},
+        {"S2RNativeEngineApi001", NativeEngineApi()           },
+        {"S2RNativeConVarApi001", NativeConVarApi()           },
+        {"S2RPlayerApi",          &gPlugin.m_PlayerApi        },
+        {"S2RListenerApi",        &gPlugin.m_ListenerApi      },
+        {"S2RSchemaApi",          &gPlugin.m_schemaApi        },
+        {"S2REventApi",           &gPlugin.m_EventApi         },
+        {"S2RCommandApi",         &gPlugin.m_CommandApi       },
+        {"S2RAdminApi",           &gPlugin.m_AdminApi         },
+        {"S2RConsoleApi",         &gPlugin.m_ConsoleApi       },
+        {"S2RTimerApi",           &gPlugin.m_TimerApi         },
+        {"S2RConVarApi",          &gPlugin.m_ConVarApi        },
+        {"S2REntityApi",          &gPlugin.m_EntityApi        },
+        {"S2RTransmitApi",        &gPlugin.m_TransmitApi      },
+        {"S2RUserMessageApi",     &gPlugin.m_UserMessageApi   },
+        {"S2REngineApi",          &gPlugin.m_EngineApi        },
+        {"S2RKeyValuesApi",       &gPlugin.m_KeyValuesApi     },
+        {"S2RCustomHudApi",       &gPlugin.m_CustomHudApi     },
+        {"S2RTraceApi",           &gPlugin.m_TraceApi         },
+        {"S2RNavMeshApi",         &gPlugin.m_NavMeshApi       },
+        {"S2RTranslationApi",     &gPlugin.m_TranslationApi   },
+        {"S2RMenuApi",            &gPlugin.m_MenuApi          },
+        {"S2RGameDataApi",        &gPlugin.m_GameDataApi      },
+        {"S2RInterfaceApi",       &gPlugin.m_InterfaceApi     },
+        {"S2RNativeFunctionApi",  &gPlugin.m_NativeFunctionApi},
+        {"S2RTypedHookApi",       &gPlugin.m_TypedHookApi     },
     };
 
     for (const auto& entry : kInterfaces)

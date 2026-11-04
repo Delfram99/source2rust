@@ -3,8 +3,10 @@
 #include "bridge.hpp"
 #include "rust_abi.hpp"
 #include "sdk_abi.hpp"
+
 #include <khook.hpp>
 #include <google/protobuf/message.h>
+
 #include <algorithm>
 #include <array>
 #include <atomic>
@@ -30,6 +32,7 @@ namespace source2rust::raw_sdk
 namespace
 {
 using namespace sdk_adapters;
+
 constexpr size_t max_subscribers = 64;
 const S2RTimerApi* timers = nullptr;
 uint64_t next_token = 0;
@@ -76,8 +79,8 @@ struct Event
 class Observer
 {
 public:
-    Observer(bool incoming, bool outgoing, bool payload, int message_id, uint32_t max_events, uint32_t max_bytes,
-             NetworkObserverCallback callback, void* data, CallbackDrop release)
+    Observer(bool incoming, bool outgoing, bool payload, int message_id, uint32_t max_events, uint32_t max_bytes, NetworkObserverCallback callback, void* data,
+             CallbackDrop release)
         : m_Incoming(incoming),
           m_Outgoing(outgoing),
           m_Payload(payload),
@@ -114,14 +117,17 @@ public:
     {
         if (!Active())
             return false;
+
         auto budget = m_Budget.load(std::memory_order_relaxed);
         for (unsigned attempt = 0; attempt < 8; ++attempt)
         {
             if (static_cast<uint32_t>(budget) >= m_MaxEvents || bytes > m_MaxBytes - (budget >> 32))
                 break;
+
             if (m_Budget.compare_exchange_weak(budget, budget + (uint64_t(bytes) << 32) + 1, std::memory_order_relaxed))
                 return true;
         }
+
         Drop();
         return false;
     }
@@ -145,6 +151,7 @@ public:
         catch (...)
         {
         }
+
         ReleaseBudget(reserved);
         if (Active())
             Drop();
@@ -160,12 +167,14 @@ public:
     void Release()
     {
         m_Active.store(false, std::memory_order_release);
+
         {
             std::lock_guard lock(m_Mutex);
             for (const auto& event : m_Queue)
                 ReleaseBudget(event.Bytes());
             m_Queue.clear();
         }
+
         if (std::exchange(m_Owned, false))
         {
             m_Callback = nullptr;
@@ -197,6 +206,7 @@ public:
     bool Drain()
     {
         CallScope scope;
+
         for (size_t i = 0; i < 256 && Active(); ++i)
         {
             Event event;
@@ -204,6 +214,7 @@ public:
                 std::lock_guard lock(m_Mutex);
                 if (m_Queue.empty())
                     break;
+
                 event = std::move(m_Queue.front());
                 m_Queue.pop_front();
             }
@@ -220,9 +231,10 @@ public:
             } budget{this, event.Bytes()};
 
             const auto& m = *event.metadata;
-            m_Callback(m_Data, m.slot, m.user_id, m.steam_id, m.message, m.outgoing, m.buffer, m.time_ns, m.worker, m.name.c_str(),
-                       event.payload ? event.payload->data() : nullptr, event.payload ? event.payload->size() : 0, Dropped());
+            m_Callback(m_Data, m.slot, m.user_id, m.steam_id, m.message, m.outgoing, m.buffer, m.time_ns, m.worker, m.name.c_str(), event.payload ? event.payload->data() : nullptr,
+                       event.payload ? event.payload->size() : 0, Dropped());
         }
+
         return Active();
     }
 
@@ -233,14 +245,17 @@ private:
     const int m_Message;
     const size_t m_MaxEvents;
     const size_t m_MaxBytes;
+
     NetworkObserverCallback m_Callback;
     void* m_Data;
     CallbackDrop m_Release;
+
     std::atomic<bool> m_Active{false};
     std::atomic<uint64_t> m_Dropped{0};
     std::mutex m_Mutex;
     std::deque<Event> m_Queue;
     std::atomic<uint64_t> m_Budget{0};
+
     uintptr_t m_Timer = 0;
     bool m_Owned = false;
 };
@@ -264,14 +279,18 @@ public:
             for (const auto& entry : *current)
                 if (entry->Active())
                     next->push_back(entry);
+
         if (next->size() >= max_subscribers)
             return false;
+
         if (incoming && !m_Incoming.Installed())
             m_Incoming.AddGlobal(static_cast<INetworkMessageProcessingPreFilter*>(sample));
         if (outgoing && !m_Outgoing.Installed())
             m_Outgoing.AddGlobal(sample);
+
         if ((incoming && !m_Incoming.Installed()) || (outgoing && !m_Outgoing.Installed()))
             return false;
+
         next->push_back(observer);
         std::atomic_store_explicit(&m_Observers, std::shared_ptr<const Observers>(std::move(next)), std::memory_order_release);
         return true;
@@ -282,16 +301,14 @@ public:
         try
         {
             auto current = std::atomic_load(&m_Observers);
-            if (!current || std::all_of(current->begin(), current->end(),
-                                        [](const auto& observer)
-                                        {
-                                            return observer->Active();
-                                        }))
+            if (!current || std::all_of(current->begin(), current->end(), [](const auto& observer) { return observer->Active(); }))
                 return;
+
             auto next = std::make_shared<Observers>();
             for (const auto& observer : *current)
                 if (observer->Active())
                     next->push_back(observer);
+
             std::atomic_store(&m_Observers, next->empty() ? std::shared_ptr<const Observers>{} : std::move(next));
         }
         catch (...)
@@ -338,36 +355,44 @@ private:
 
         std::array<Reservation, max_subscribers> reservations;
         size_t count = 0;
+
         try
         {
             const int id = message->GetMessageId();
             bool wants_payload = false;
             bool interested = false;
+
             for (const auto& observer : *snapshot)
                 if (observer->Matches(outgoing, id))
                 {
                     interested = true;
                     wants_payload |= observer->WantsPayload();
                 }
+
             if (!interested)
                 return;
+
             const char* name = message->GetName();
             size_t name_size = 0;
             if (name)
                 while (name_size < 256 && name[name_size])
                     ++name_size;
+
             const auto* proto = wants_payload ? static_cast<const google::protobuf::Message*>(message->AsProto()) : nullptr;
             const size_t payload_size = proto ? proto->ByteSizeLong() : 0;
             bool capture_payload = false;
+
             for (const auto& observer : *snapshot)
             {
                 if (!observer->Matches(outgoing, id))
                     continue;
+
                 if (name_size == 256 || (observer->WantsPayload() && (!proto || payload_size > 1024 * 1024)))
                 {
                     observer->Drop();
                     continue;
                 }
+
                 const size_t bytes = sizeof(Event) + sizeof(Metadata) + name_size + 1 + (observer->WantsPayload() ? payload_size : 0);
                 if (observer->Reserve(bytes))
                 {
@@ -376,14 +401,15 @@ private:
                     capture_payload |= observer->WantsPayload();
                 }
             }
+
             if (!count)
                 return;
-            auto metadata = std::make_shared<Metadata>(Metadata{
-                client->GetPlayerSlot().Get(), client->GetUserID().Get(), client->GetClientSteamID().ConvertToUint64(), id, outgoing,
-                buffer,
-                static_cast<uint64_t>(
-                    std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count()),
-                std::this_thread::get_id() != m_Thread, std::string(name ? name : "", name_size)});
+
+            auto metadata = std::make_shared<Metadata>(
+                Metadata{client->GetPlayerSlot().Get(), client->GetUserID().Get(), client->GetClientSteamID().ConvertToUint64(), id, outgoing, buffer,
+                         static_cast<uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count()),
+                         std::this_thread::get_id() != m_Thread, std::string(name ? name : "", name_size)});
+
             std::shared_ptr<std::vector<uint8_t>> payload;
             if (capture_payload)
             {
@@ -391,6 +417,7 @@ private:
                 if (payload_size && !proto->SerializePartialToArray(payload->data(), static_cast<int>(payload_size)))
                     payload.reset();
             }
+
             for (size_t i = 0; i < count; ++i)
             {
                 auto& reservation = reservations[i];
@@ -437,6 +464,7 @@ bool InitializeNetworkObservers(const S2RHostApi* host, const S2RNativeEngineApi
     auto* api = static_cast<const S2RTimerApi*>(host->get_interface("S2RTimerApi", API_VERSION));
     if (!hook || !api || !api->create_timer || !api->kill_timer)
         return false;
+
     timers = api;
     KHook::__exported__khook = hook;
     return true;
@@ -449,11 +477,8 @@ bool NetworkObserversAvailable() noexcept
 
 void CollectNetworkObservers()
 {
-    std::erase_if(observers,
-                  [](auto& entry)
-                  {
-                      return !entry.second->Owned();
-                  });
+    std::erase_if(observers, [](auto& entry) { return !entry.second->Owned(); });
+
     for (const auto& [_, source] : sources)
         source->Collect();
 }
@@ -463,6 +488,7 @@ void ShutdownNetworkObservers()
     // KHook removal waits for the complete native invocation, including its return adapter.
     sources.clear();
     observers.clear();
+
     timers = nullptr;
     KHook::__exported__khook = nullptr;
 }
@@ -470,34 +496,38 @@ void ShutdownNetworkObservers()
 
 namespace source2rust::sdk_adapters
 {
-uint64_t NetworkObserver_Subscribe(CServerSideClientBase* sample, bool incoming, bool outgoing, bool payload, int message_id,
-                                   uint32_t max_events, uint32_t max_bytes, NetworkObserverCallback callback, void* data,
-                                   CallbackDrop release)
+uint64_t NetworkObserver_Subscribe(CServerSideClientBase* sample, bool incoming, bool outgoing, bool payload, int message_id, uint32_t max_events, uint32_t max_bytes,
+                                   NetworkObserverCallback callback, void* data, CallbackDrop release)
 {
     using namespace raw_sdk;
+
     CollectNetworkObservers();
-    if (!NetworkObserversAvailable() || !sample || (!incoming && !outgoing) || !callback || !release || next_token == UINT64_MAX ||
-        message_id < -1 || !max_events || max_events > 65536 || max_bytes < 256 || max_bytes > 64 * 1024 * 1024)
+    if (!NetworkObserversAvailable() || !sample || (!incoming && !outgoing) || !callback || !release || next_token == UINT64_MAX || message_id < -1 || !max_events ||
+        max_events > 65536 || max_bytes < 256 || max_bytes > 64 * 1024 * 1024)
         return 0;
-    const auto key =
-        std::pair(reinterpret_cast<uintptr_t>(*reinterpret_cast<void***>(static_cast<INetworkMessageProcessingPreFilter*>(sample))),
-                  reinterpret_cast<uintptr_t>(*reinterpret_cast<void***>(sample)));
+
+    const auto key = std::pair(reinterpret_cast<uintptr_t>(*reinterpret_cast<void***>(static_cast<INetworkMessageProcessingPreFilter*>(sample))),
+                               reinterpret_cast<uintptr_t>(*reinterpret_cast<void***>(sample)));
     auto found_source = sources.find(key);
     if (found_source == sources.end())
     {
         auto source = std::make_unique<Source>();
         found_source = sources.emplace(key, std::move(source)).first;
     }
+
     auto& source = found_source->second;
     auto observer = std::make_shared<Observer>(incoming, outgoing, payload, message_id, max_events, max_bytes, callback, data, release);
     auto retained = std::make_unique<std::shared_ptr<Observer>>(observer);
+
     const auto token = ++next_token;
     observers.emplace(token, observer);
     if (!source->Add(sample, incoming, outgoing, observer))
         return 0;
+
     const auto timer = timers->create_timer(0, &Drain, retained.get(), TIMER_FLAG_REPEAT, &Release);
     if (!timer)
         return 0;
+
     retained.release();
     observer->Activate(timer);
     return token;
@@ -506,12 +536,15 @@ uint64_t NetworkObserver_Subscribe(CServerSideClientBase* sample, bool incoming,
 bool NetworkObserver_Unsubscribe(uint64_t token)
 {
     using namespace raw_sdk;
+
     const auto found = observers.find(token);
     if (found == observers.end() || !timers || !found->second->Owned())
         return false;
+
     auto observer = found->second;
     if (!timers->kill_timer(observer->Timer()))
         throw std::logic_error("subscription belongs to another plugin or is already cancelling");
+
     observer->Stop();
     return true;
 }

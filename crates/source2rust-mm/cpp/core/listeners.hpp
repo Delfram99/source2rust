@@ -31,20 +31,19 @@ private:
     KHook::Return<int64_t> TakeDamage(CEntityInstance* entity, CTakeDamageInfo* info, CTakeDamageResult* result);
     KHook::Return<int64_t> TakeDamagePost(CEntityInstance* entity, CTakeDamageInfo* info, CTakeDamageResult* result);
     KHook::Return<int> CanAcquire(void* services, void* item, int method, uint64_t unknown);
-    KHook::Return<void> FireOutput(CEntityIOOutput* output, CEntityInstance* activator, CEntityInstance* caller, CPulseArgumentPack* arguments,
-                                   float delay, CPulseInputParamMap* parameterMap, const CVariant* value);
-    KHook::Return<void> FireOutputPost(CEntityIOOutput* output, CEntityInstance* activator, CEntityInstance* caller,
-                                       CPulseArgumentPack* arguments, float delay, CPulseInputParamMap* parameterMap, const CVariant* value);
+    KHook::Return<void> FireOutput(CEntityIOOutput* output, CEntityInstance* activator, CEntityInstance* caller, CPulseArgumentPack* arguments, float delay,
+                                   CPulseInputParamMap* parameterMap, const CVariant* value);
+    KHook::Return<void> FireOutputPost(CEntityIOOutput* output, CEntityInstance* activator, CEntityInstance* caller, CPulseArgumentPack* arguments, float delay,
+                                       CPulseInputParamMap* parameterMap, const CVariant* value);
     KHook::Return<void> TerminateRound(void*, float delay, int reason, int64_t);
     KHook::Return<void*> ProcessUsercmds(CEntityInstance* controller, CUserCmd* commands, int count, bool paused, float margin);
     KHook::Return<void> BuildManifest(IGameSystem*, const EventBuildGameSessionManifest_t* message);
-    KHook::Return<void> CheckTransmit(ISource2GameEntities*, CCheckTransmitInfo** infos, int count, CBitVec<16384>&, CBitVec<16384>&,
-                                      const Entity2Networkable_t**, const uint16*, int);
+    KHook::Return<void> CheckTransmit(ISource2GameEntities*, CCheckTransmitInfo** infos, int count, CBitVec<16384>&, CBitVec<16384>&, const Entity2Networkable_t**, const uint16*,
+                                      int);
 
     using TouchHook = KHook::Virtual<CEntityInstance, void, CEntityInstance*>;
     using DamageHook = KHook::Function<int64_t, CEntityInstance*, CTakeDamageInfo*, CTakeDamageResult*>;
-    using OutputHook = KHook::Function<void, CEntityIOOutput*, CEntityInstance*, CEntityInstance*, CPulseArgumentPack*, float,
-                                       CPulseInputParamMap*, const CVariant*>;
+    using OutputHook = KHook::Function<void, CEntityIOOutput*, CEntityInstance*, CEntityInstance*, CPulseArgumentPack*, float, CPulseInputParamMap*, const CVariant*>;
     std::unique_ptr<TouchHook> m_StartTouch;
     std::unique_ptr<TouchHook> m_EndTouch;
     std::unordered_set<void*> m_EntityTables;
@@ -55,8 +54,7 @@ private:
     std::unique_ptr<KHook::Function<void, void*, float, int, int64_t>> m_TerminateRound;
     std::unique_ptr<KHook::Function<void*, CEntityInstance*, CUserCmd*, int, bool, float>> m_ProcessUsercmds;
     std::unique_ptr<KHook::Function<void, IGameSystem*, const EventBuildGameSessionManifest_t*>> m_BuildManifest;
-    std::unique_ptr<KHook::Virtual<ISource2GameEntities, void, CCheckTransmitInfo**, int, CBitVec<16384>&, CBitVec<16384>&,
-                                   const Entity2Networkable_t**, const uint16*, int>>
+    std::unique_ptr<KHook::Virtual<ISource2GameEntities, void, CCheckTransmitInfo**, int, CBitVec<16384>&, CBitVec<16384>&, const Entity2Networkable_t**, const uint16*, int>>
         m_CheckTransmit;
 };
 

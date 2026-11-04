@@ -49,8 +49,7 @@ int FindOrAdd(CUtlVector<CUtlString>& strings, const char* value)
 
 bool InitializeCustomHud(char* error, std::size_t maxlen)
 {
-    g_DialogVariableVTable = utils::CModule::FindVirtualTable(*reinterpret_cast<void**>(g_pSource2Server),
-                                                              "HUDPanelDialogVariableString_t");
+    g_DialogVariableVTable = utils::CModule::FindVirtualTable(*reinterpret_cast<void**>(g_pSource2Server), "HUDPanelDialogVariableString_t");
     if (!g_DialogVariableVTable)
     {
         utils::SetError(error, maxlen, "Source2Rust could not find HUDPanelDialogVariableString_t vtable");
@@ -59,8 +58,7 @@ bool InitializeCustomHud(char* error, std::size_t maxlen)
     return true;
 }
 
-HUDPanelDialogVariableString_t::HUDPanelDialogVariableString_t(uint16 nPanelIdIndex, uint16 nDialogVariableIndex, CUtlString sValue,
-                                                               bool bIsSet)
+HUDPanelDialogVariableString_t::HUDPanelDialogVariableString_t(uint16 nPanelIdIndex, uint16 nDialogVariableIndex, CUtlString sValue, bool bIsSet)
     : m_nPanelIdIndex(nPanelIdIndex),
       m_nDialogVariableIndex(nDialogVariableIndex),
       m_sValue(sValue),
@@ -101,13 +99,11 @@ CCSCustomHudLayoutState* CCSCustomHudLayout::GetLayoutState(int slot)
         return nullptr;
 
     auto* states = m_vecPlayerLayoutStates.Get();
-    const auto count =
-        reinterpret_cast<uintptr_t>(collection->m_pfnManipulator(SCHEMA_COLLECTION_MANIPULATOR_ACTION_GET_COUNT, states, 0, 0));
+    const auto count = reinterpret_cast<uintptr_t>(collection->m_pfnManipulator(SCHEMA_COLLECTION_MANIPULATOR_ACTION_GET_COUNT, states, 0, 0));
     if (slot < 0 || static_cast<uintptr_t>(slot) >= count)
         return nullptr;
 
-    return static_cast<CCSCustomHudLayoutState*>(
-        collection->m_pfnManipulator(SCHEMA_COLLECTION_MANIPULATOR_ACTION_GET_ELEMENT, states, slot, 0));
+    return static_cast<CCSCustomHudLayoutState*>(collection->m_pfnManipulator(SCHEMA_COLLECTION_MANIPULATOR_ACTION_GET_ELEMENT, states, slot, 0));
 }
 
 bool CCSCustomHudLayout::SetHasClass(const char* panelId, const char* className, bool hasClassValue, int slot)

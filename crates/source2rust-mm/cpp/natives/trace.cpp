@@ -45,14 +45,11 @@ bool BuildFilter(CEntityInstance* ignore, const S2RTraceOptions& options, CTrace
 
     if (ignore)
     {
-        static const auto ownerField = schema::GetOffset("CBaseEntity", hash_32_fnv1a_const("CBaseEntity"), "m_hOwnerEntity",
-                                                         hash_32_fnv1a_const("m_hOwnerEntity"));
-        static const auto collisionField = schema::GetOffset("CBaseEntity", hash_32_fnv1a_const("CBaseEntity"), "m_pCollision",
-                                                             hash_32_fnv1a_const("m_pCollision"));
-        static const auto attributeField = schema::GetOffset("CCollisionProperty", hash_32_fnv1a_const("CCollisionProperty"),
-                                                             "m_collisionAttribute", hash_32_fnv1a_const("m_collisionAttribute"));
-        static const auto hierarchyField = schema::GetOffset("VPhysicsCollisionAttribute_t",
-                                                             hash_32_fnv1a_const("VPhysicsCollisionAttribute_t"), "m_nHierarchyId",
+        static const auto ownerField = schema::GetOffset("CBaseEntity", hash_32_fnv1a_const("CBaseEntity"), "m_hOwnerEntity", hash_32_fnv1a_const("m_hOwnerEntity"));
+        static const auto collisionField = schema::GetOffset("CBaseEntity", hash_32_fnv1a_const("CBaseEntity"), "m_pCollision", hash_32_fnv1a_const("m_pCollision"));
+        static const auto attributeField = schema::GetOffset("CCollisionProperty", hash_32_fnv1a_const("CCollisionProperty"), "m_collisionAttribute",
+                                                             hash_32_fnv1a_const("m_collisionAttribute"));
+        static const auto hierarchyField = schema::GetOffset("VPhysicsCollisionAttribute_t", hash_32_fnv1a_const("VPhysicsCollisionAttribute_t"), "m_nHierarchyId",
                                                              hash_32_fnv1a_const("m_nHierarchyId"));
         if (!ownerField.field || !collisionField.field || !attributeField.field || !hierarchyField.field)
             return false;
@@ -80,8 +77,7 @@ bool Trace(const Ray_t& ray, const Vector& start, const Vector& end, const S2RTr
     if (!options || !result || !IsTraceAvailable())
         return false;
 
-    auto* ignore = options->ignore ? static_cast<CEntityInstance*>(schema_access::ResolveObjectPointer(options->ignore, "CBaseEntity"))
-                                   : nullptr;
+    auto* ignore = options->ignore ? static_cast<CEntityInstance*>(schema_access::ResolveObjectPointer(options->ignore, "CBaseEntity")) : nullptr;
     if (options->ignore && !ignore)
         return false;
 
@@ -137,8 +133,7 @@ bool TraceEndShape(const float* start, const float* end, const S2RTraceOptions* 
     return Trace(Ray_t(), from, to, options, result);
 }
 
-bool TraceHullShape(const float* start, const float* end, const float* mins, const float* maxs, const S2RTraceOptions* options,
-                    S2RTraceResult* result) noexcept
+bool TraceHullShape(const float* start, const float* end, const float* mins, const float* maxs, const S2RTraceOptions* options, S2RTraceResult* result) noexcept
 {
     Vector from, to, minimum, maximum;
     if (!ReadVector(start, from) || !ReadVector(end, to) || !ReadVector(mins, minimum) || !ReadVector(maxs, maximum))
@@ -157,8 +152,7 @@ bool TracePointContents(const float* position, uint64_t mask, uint64_t* result) 
     return true;
 }
 
-bool TraceCheckAreaOverlappingEntity(const S2RNavArea* area, const S2RSchemaObject* object, bool extrudeHullHeight,
-                                     uint8_t* result) noexcept
+bool TraceCheckAreaOverlappingEntity(const S2RNavArea* area, const S2RSchemaObject* object, bool extrudeHullHeight, uint8_t* result) noexcept
 {
     if (!result || !INavPhysicsInterface::vTable)
         return false;

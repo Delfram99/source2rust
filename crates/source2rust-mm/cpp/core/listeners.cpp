@@ -44,8 +44,7 @@ int32_t DispatchOutput(int32_t listener, void* output, CEntityInstance* activato
 
     const char* name = static_cast<CEntityIOOutput*>(output)->m_pDesc->m_pName;
     const bool pre = listener == LISTENER_ON_ENTITY_OUTPUT_PRE;
-    const S2REntityOutput context{
-        output, caller ? caller->GetClassname() : "", name, Handle(activator), Handle(caller), const_cast<void*>(value), delay};
+    const S2REntityOutput context{output, caller ? caller->GetClassname() : "", name, Handle(activator), Handle(caller), const_cast<void*>(value), delay};
     const auto result = g_EntityOutputs.Dispatch(context, pre ? EVENT_HOOK_PRE : EVENT_HOOK_POST);
     if (!generic || result >= HOOK_STOP)
         return result;
@@ -55,11 +54,10 @@ int32_t DispatchOutput(int32_t listener, void* output, CEntityInstance* activato
         const_cast<CVariant*>(static_cast<const CVariant*>(value))->AssignTo(text);
 
     if (pre)
-        return (std::max) (result, S2RDispatchHook<int32_t (*)(int32_t, int32_t, const char*, const char*, float)>(
-                                       listener, context.caller, context.activator, name, text.Get(), delay));
+        return (std::max) (result,
+                           S2RDispatchHook<int32_t (*)(int32_t, int32_t, const char*, const char*, float)>(listener, context.caller, context.activator, name, text.Get(), delay));
 
-    S2RDispatchListeners<void (*)(int32_t, int32_t, const char*, const char*, float)>(listener, context.caller, context.activator, name,
-                                                                                      text.Get(), delay);
+    S2RDispatchListeners<void (*)(int32_t, int32_t, const char*, const char*, float)>(listener, context.caller, context.activator, name, text.Get(), delay);
     return HOOK_CONTINUE;
 }
 
@@ -144,36 +142,31 @@ bool ListenerHooks::Initialize(char* error, std::size_t maxlen)
     m_StartTouch = std::make_unique<TouchHook>(start, this, &ListenerHooks::StartTouch, nullptr);
     m_EndTouch = std::make_unique<TouchHook>(end, this, &ListenerHooks::EndTouch, nullptr);
 
-    m_PostThink = std::make_unique<KHook::Function<void, CEntityInstance*>>(reinterpret_cast<void (*)(CEntityInstance*)>(think), this,
-                                                                            nullptr, &ListenerHooks::PostThink);
+    m_PostThink = std::make_unique<KHook::Function<void, CEntityInstance*>>(reinterpret_cast<void (*)(CEntityInstance*)>(think), this, nullptr, &ListenerHooks::PostThink);
 
-    m_TakeDamage =
-        std::make_unique<DamageHook>(reinterpret_cast<int64_t (*)(CEntityInstance*, CTakeDamageInfo*, CTakeDamageResult*)>(damage), this,
-                                     &ListenerHooks::TakeDamage, &ListenerHooks::TakeDamagePost);
+    m_TakeDamage = std::make_unique<DamageHook>(reinterpret_cast<int64_t (*)(CEntityInstance*, CTakeDamageInfo*, CTakeDamageResult*)>(damage), this, &ListenerHooks::TakeDamage,
+                                                &ListenerHooks::TakeDamagePost);
 
-    m_CanAcquire = std::make_unique<KHook::Function<int, void*, void*, int, uint64_t>>(
-        reinterpret_cast<int (*)(void*, void*, int, uint64_t)>(acquire), this, nullptr, &ListenerHooks::CanAcquire);
+    m_CanAcquire = std::make_unique<KHook::Function<int, void*, void*, int, uint64_t>>(reinterpret_cast<int (*)(void*, void*, int, uint64_t)>(acquire), this, nullptr,
+                                                                                       &ListenerHooks::CanAcquire);
 
-    m_FireOutput =
-        std::make_unique<OutputHook>(reinterpret_cast<void (*)(CEntityIOOutput*, CEntityInstance*, CEntityInstance*, CPulseArgumentPack*,
-                                                               float, CPulseInputParamMap*, const CVariant*)>(output),
-                                     this, &ListenerHooks::FireOutput, &ListenerHooks::FireOutputPost);
+    m_FireOutput = std::make_unique<OutputHook>(
+        reinterpret_cast<void (*)(CEntityIOOutput*, CEntityInstance*, CEntityInstance*, CPulseArgumentPack*, float, CPulseInputParamMap*, const CVariant*)>(output), this,
+        &ListenerHooks::FireOutput, &ListenerHooks::FireOutputPost);
 
-    m_TerminateRound = std::make_unique<KHook::Function<void, void*, float, int, int64_t>>(
-        reinterpret_cast<void (*)(void*, float, int, int64_t)>(round), this, nullptr, &ListenerHooks::TerminateRound);
+    m_TerminateRound = std::make_unique<KHook::Function<void, void*, float, int, int64_t>>(reinterpret_cast<void (*)(void*, float, int, int64_t)>(round), this, nullptr,
+                                                                                           &ListenerHooks::TerminateRound);
 
     m_ProcessUsercmds = std::make_unique<KHook::Function<void*, CEntityInstance*, CUserCmd*, int, bool, float>>(
-        reinterpret_cast<void* (*) (CEntityInstance*, CUserCmd*, int, bool, float)>(commands), this, &ListenerHooks::ProcessUsercmds,
-        nullptr);
+        reinterpret_cast<void* (*) (CEntityInstance*, CUserCmd*, int, bool, float)>(commands), this, &ListenerHooks::ProcessUsercmds, nullptr);
 
     const auto manifestIndex = KHook::GetVtableIndex(&IGameSystem::OnBuildGameSessionManifest);
     m_BuildManifest = std::make_unique<KHook::Function<void, IGameSystem*, const EventBuildGameSessionManifest_t*>>(
-        reinterpret_cast<void (*)(IGameSystem*, const EventBuildGameSessionManifest_t*)>(gameSystem[manifestIndex]), this,
-        &ListenerHooks::BuildManifest, nullptr);
+        reinterpret_cast<void (*)(IGameSystem*, const EventBuildGameSessionManifest_t*)>(gameSystem[manifestIndex]), this, &ListenerHooks::BuildManifest, nullptr);
 
-    m_CheckTransmit = std::make_unique<KHook::Virtual<ISource2GameEntities, void, CCheckTransmitInfo**, int, CBitVec<16384>&,
-                                                      CBitVec<16384>&, const Entity2Networkable_t**, const uint16*, int>>(
-        &ISource2GameEntities::CheckTransmit, this, nullptr, &ListenerHooks::CheckTransmit);
+    m_CheckTransmit =
+        std::make_unique<KHook::Virtual<ISource2GameEntities, void, CCheckTransmitInfo**, int, CBitVec<16384>&, CBitVec<16384>&, const Entity2Networkable_t**, const uint16*, int>>(
+            &ISource2GameEntities::CheckTransmit, this, nullptr, &ListenerHooks::CheckTransmit);
     m_CheckTransmit->Add(g_pSource2GameEntities);
 
     return true;
@@ -259,8 +252,7 @@ KHook::Return<int64_t> ListenerHooks::TakeDamage(CEntityInstance* entity, CTakeD
         int32_t action = S2RDispatchHook<int32_t (*)(int32_t, S2RDamageInfo*)>(LISTENER_ON_ENTITY_TAKE_DAMAGE_PRE, Handle(entity), &data);
 
         if (action != HOOK_STOP && s2r_listener_count(LISTENER_ON_PLAYER_TAKE_DAMAGE_PRE) && vscript::IsPlayerPawn(entity))
-            action = (std::max) (action, S2RDispatchHook<int32_t (*)(int32_t, S2RDamageInfo*)>(LISTENER_ON_PLAYER_TAKE_DAMAGE_PRE,
-                                                                                               Handle(entity), &data));
+            action = (std::max) (action, S2RDispatchHook<int32_t (*)(int32_t, S2RDamageInfo*)>(LISTENER_ON_PLAYER_TAKE_DAMAGE_PRE, Handle(entity), &data));
 
         WriteDamage(*info, data);
         if (action >= HOOK_HANDLED)
@@ -276,8 +268,7 @@ KHook::Return<int64_t> ListenerHooks::TakeDamage(CEntityInstance* entity, CTakeD
             return {KHook::Action::Supersede, 1};
 
         CTakeDamageResult damageResult(info);
-        return KHook::Recall<int64_t (*)(CEntityInstance*, CTakeDamageInfo*, CTakeDamageResult*)>(nullptr, {KHook::Action::Ignore}, entity,
-                                                                                                  info, &damageResult);
+        return KHook::Recall<int64_t (*)(CEntityInstance*, CTakeDamageInfo*, CTakeDamageResult*)>(nullptr, {KHook::Action::Ignore}, entity, info, &damageResult);
     }
 
     return {KHook::Action::Ignore};
@@ -291,14 +282,11 @@ KHook::Return<int64_t> ListenerHooks::TakeDamagePost(CEntityInstance* entity, CT
         return {KHook::Action::Ignore};
 
     const auto data = ReadDamage(*info);
-    const S2RDamageResult outcome{result->m_nHealthLost,         result->m_nHealthBefore,       result->m_flDamageDealt,
-                                  result->m_flPreModifiedDamage, result->m_nTotalledHealthLost, result->m_flTotalledDamageDealt,
-                                  result->m_bWasDamageSuppressed};
-    S2RDispatchListeners<void (*)(int32_t, const S2RDamageInfo*, const S2RDamageResult*)>(LISTENER_ON_ENTITY_TAKE_DAMAGE_POST,
-                                                                                          Handle(entity), &data, &outcome);
+    const S2RDamageResult outcome{result->m_nHealthLost,         result->m_nHealthBefore,         result->m_flDamageDealt,       result->m_flPreModifiedDamage,
+                                  result->m_nTotalledHealthLost, result->m_flTotalledDamageDealt, result->m_bWasDamageSuppressed};
+    S2RDispatchListeners<void (*)(int32_t, const S2RDamageInfo*, const S2RDamageResult*)>(LISTENER_ON_ENTITY_TAKE_DAMAGE_POST, Handle(entity), &data, &outcome);
     if (s2r_listener_count(LISTENER_ON_PLAYER_TAKE_DAMAGE_POST) && vscript::IsPlayerPawn(entity))
-        S2RDispatchListeners<void (*)(int32_t, const S2RDamageInfo*, const S2RDamageResult*)>(LISTENER_ON_PLAYER_TAKE_DAMAGE_POST,
-                                                                                              Handle(entity), &data, &outcome);
+        S2RDispatchListeners<void (*)(int32_t, const S2RDamageInfo*, const S2RDamageResult*)>(LISTENER_ON_PLAYER_TAKE_DAMAGE_POST, Handle(entity), &data, &outcome);
     return {KHook::Action::Ignore};
 }
 
@@ -307,8 +295,7 @@ KHook::Return<int> ListenerHooks::CanAcquire(void* services, void* item, int met
     if (!s2r_listener_count(LISTENER_ON_CAN_ACQUIRE))
         return {KHook::Action::Ignore};
 
-    static const auto chain = schema::GetOffset("CPlayerPawnComponent", hash_32_fnv1a_const("CPlayerPawnComponent"), "__m_pChainEntity",
-                                                hash_32_fnv1a_const("__m_pChainEntity"));
+    static const auto chain = schema::GetOffset("CPlayerPawnComponent", hash_32_fnv1a_const("CPlayerPawnComponent"), "__m_pChainEntity", hash_32_fnv1a_const("__m_pChainEntity"));
     static const auto definition = schema::GetOffset("CEconItemView", hash_32_fnv1a_const("CEconItemView"), "m_iItemDefinitionIndex",
                                                      hash_32_fnv1a_const("m_iItemDefinitionIndex"));
     if (!chain.field || !definition.field)
@@ -317,8 +304,7 @@ KHook::Return<int> ListenerHooks::CanAcquire(void* services, void* item, int met
     auto* pawn = reinterpret_cast<CNetworkVarChainer*>(static_cast<char*>(services) + chain.offset)->GetObject();
     const uint16_t itemDefinition = *reinterpret_cast<uint16_t*>(static_cast<char*>(item) + definition.offset);
     int32_t result = KHook::GetCurrentReturn<int>();
-    const auto action = S2RDispatchHook<int32_t (*)(int32_t, uint16_t, int32_t, int32_t*)>(LISTENER_ON_CAN_ACQUIRE, Handle(pawn),
-                                                                                           itemDefinition, method, &result);
+    const auto action = S2RDispatchHook<int32_t (*)(int32_t, uint16_t, int32_t, int32_t*)>(LISTENER_ON_CAN_ACQUIRE, Handle(pawn), itemDefinition, method, &result);
     if (action >= HOOK_CHANGED)
         return {KHook::Action::Override, result};
     return {KHook::Action::Ignore};
@@ -327,16 +313,16 @@ KHook::Return<int> ListenerHooks::CanAcquire(void* services, void* item, int met
 // Adapted from CS2Fixes. Copyright (C) 2023-2026 Source2ZE.
 // GPL-3.0-only; see LICENSE.
 // FireOutputInternal passes Pulse arguments fourth and the optional variant last.
-KHook::Return<void> ListenerHooks::FireOutput(CEntityIOOutput* output, CEntityInstance* activator, CEntityInstance* caller,
-                                              CPulseArgumentPack*, float delay, CPulseInputParamMap*, const CVariant* value)
+KHook::Return<void> ListenerHooks::FireOutput(CEntityIOOutput* output, CEntityInstance* activator, CEntityInstance* caller, CPulseArgumentPack*, float delay, CPulseInputParamMap*,
+                                              const CVariant* value)
 {
     if (DispatchOutput(LISTENER_ON_ENTITY_OUTPUT_PRE, output, activator, caller, value, delay) >= HOOK_HANDLED)
         return {KHook::Action::Supersede};
     return {KHook::Action::Ignore};
 }
 
-KHook::Return<void> ListenerHooks::FireOutputPost(CEntityIOOutput* output, CEntityInstance* activator, CEntityInstance* caller,
-                                                  CPulseArgumentPack*, float delay, CPulseInputParamMap*, const CVariant* value)
+KHook::Return<void> ListenerHooks::FireOutputPost(CEntityIOOutput* output, CEntityInstance* activator, CEntityInstance* caller, CPulseArgumentPack*, float delay,
+                                                  CPulseInputParamMap*, const CVariant* value)
 {
     if (!KHook::WasOriginalFunctionSkipped())
         DispatchOutput(LISTENER_ON_ENTITY_OUTPUT_POST, output, activator, caller, value, delay);
@@ -364,8 +350,8 @@ KHook::Return<void> ListenerHooks::BuildManifest(IGameSystem*, const EventBuildG
     return {KHook::Action::Ignore};
 }
 
-KHook::Return<void> ListenerHooks::CheckTransmit(ISource2GameEntities*, CCheckTransmitInfo** infos, int count, CBitVec<16384>&,
-                                                 CBitVec<16384>&, const Entity2Networkable_t**, const uint16*, int)
+KHook::Return<void> ListenerHooks::CheckTransmit(ISource2GameEntities*, CCheckTransmitInfo** infos, int count, CBitVec<16384>&, CBitVec<16384>&, const Entity2Networkable_t**,
+                                                 const uint16*, int)
 {
     if (!s2r_listener_count(LISTENER_ON_CHECK_TRANSMIT))
         return {KHook::Action::Ignore};

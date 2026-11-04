@@ -105,8 +105,7 @@ bool KeyValuesGetBool(uint64_t handle, const char* key, bool defaultValue)
 S2RColor KeyValuesGetColor(uint64_t handle, const char* key, S2RColor defaultValue)
 {
     const auto value = Node(handle)->GetColor(key, Color(defaultValue.r, defaultValue.g, defaultValue.b, defaultValue.a));
-    return {static_cast<uint8_t>(value.r()), static_cast<uint8_t>(value.g()), static_cast<uint8_t>(value.b()),
-            static_cast<uint8_t>(value.a())};
+    return {static_cast<uint8_t>(value.r()), static_cast<uint8_t>(value.g()), static_cast<uint8_t>(value.b()), static_cast<uint8_t>(value.a())};
 }
 
 void* KeyValuesGetPtr(uint64_t handle, const char* key, void* defaultValue)

@@ -22,7 +22,6 @@ int32_t GameRulesProxy();
 S2RSchemaObject GameRulesObject();
 int32_t TeamManager(int32_t team);
 bool TerminateRound(float delay, int32_t reason);
-void DispatchParticle(CEntityInstance* entity, const char* name, int attachment, int8_t attachmentPoint, const char* attachmentName,
-                      uint64_t recipients);
+void DispatchParticle(CEntityInstance* entity, const char* name, int attachment, int8_t attachmentPoint, const char* attachmentName, uint64_t recipients);
 bool EmitSoundToClient(int32_t slot, const char* name, float volume, int32_t flags, int32_t pitch, float x, float y, float z, float time);
-}
+}  // namespace source2rust::engine

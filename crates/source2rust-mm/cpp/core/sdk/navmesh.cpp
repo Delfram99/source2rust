@@ -72,9 +72,8 @@ Vector ClosestPoint(const Area& area, const Vector& position)
 {
     const float x = std::clamp(position.x, (std::min) (area.min.x, area.max.x), (std::max) (area.min.x, area.max.x));
     const float y = std::clamp(position.y, (std::min) (area.min.y, area.max.y), (std::max) (area.min.y, area.max.y));
-    const float z = std::abs(area.normal.z) <= 0.0001f
-                        ? area.center.z
-                        : area.center.z - (area.normal.x * (x - area.center.x) + area.normal.y * (y - area.center.y)) / area.normal.z;
+    const float z = std::abs(area.normal.z) <= 0.0001f ? area.center.z
+                                                       : area.center.z - (area.normal.x * (x - area.center.x) + area.normal.y * (y - area.center.y)) / area.normal.z;
     return Vector(x, y, z);
 }
 }  // namespace

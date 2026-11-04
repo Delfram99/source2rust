@@ -243,6 +243,7 @@ pub unsafe fn clear_plugin(plugin_id: usize) {
 pub struct CommandRegistration {
     pub register: fn() -> Result<(), ApiError>,
 }
+
 inventory::collect!(CommandRegistration);
 
 pub fn register_all() -> Result<(), ApiError> {

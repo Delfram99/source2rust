@@ -164,7 +164,7 @@ fn generated_bridge_round_trip() -> Result<()> {
     crate::ergonomic::read_ownership(&mut model, ownership.get_entity())?;
     let contracts = emit::contracts(&model, TARGET)?;
     check_frozen_contracts("operations", &contracts)?;
-    let (_, ergonomic_snapshot) = ergonomic::generate(&model, &contracts)?;
+    let (_, ergonomic_snapshot) = ergonomic::generate(&model)?;
     let overloaded_adapter = parse(&format!(
         "{FIXTURE}\n{probes}\nnamespace demo {{ inline void WriteIntBox(IntBox* self, short value) {{ self->Write(value); }} }}"
     ))?;
@@ -189,45 +189,30 @@ fn generated_bridge_round_trip() -> Result<()> {
         .ergonomic
         .method_names
         .insert("demo_Object_Fail".into(), "try_operation".into());
-    let (renamed, renamed_snapshot) = ergonomic::generate(&model, &contracts)?;
+    let (renamed, renamed_snapshot) = ergonomic::generate(&model)?;
     assert!(renamed.contains("pub unsafe fn try_operation("));
     assert_ne!(ergonomic_snapshot, renamed_snapshot);
     assert_eq!(contracts, emit::contracts(&model, TARGET)?);
     model.ergonomic.method_names.insert("demo_Object_Fail".into(), "type".into());
-    assert!(ergonomic::generate(&model, &contracts)?.0.contains("pub unsafe fn r#type("));
+    assert!(ergonomic::generate(&model)?.0.contains("pub unsafe fn r#type("));
     model.ergonomic.method_names.insert("demo_Object_Fail".into(), "from_raw".into());
-    assert!(
-        ergonomic::generate(&model, &contracts)
-            .unwrap_err()
-            .to_string()
-            .contains("collision")
-    );
+    assert!(ergonomic::generate(&model).unwrap_err().to_string().contains("collision"));
     model.ergonomic.method_names.clear();
     model.ergonomic.type_names.insert("demo_Object".into(), "type".into());
-    assert!(ergonomic::generate(&model, &contracts).unwrap_err().to_string().contains("keyword"));
+    assert!(ergonomic::generate(&model).unwrap_err().to_string().contains("keyword"));
     model.ergonomic.type_names.insert("demo_Object".into(), "A".repeat(121));
-    assert!(
-        ergonomic::generate(&model, &contracts)
-            .unwrap_err()
-            .to_string()
-            .contains("too long")
-    );
+    assert!(ergonomic::generate(&model).unwrap_err().to_string().contains("too long"));
     model.ergonomic.type_names.clear();
     model
         .ergonomic
         .type_names
         .insert("demo_PrivateDestr*".into(), "PrivateObject".into());
-    assert!(ergonomic::generate(&model, &contracts)?.1.contains_key("type PrivateObject"));
+    assert!(ergonomic::generate(&model)?.1.contains_key("type PrivateObject"));
     model
         .ergonomic
         .type_names
         .insert("demo_PrivateDestructor".into(), "PrivateObject".into());
-    assert!(
-        ergonomic::generate(&model, &contracts)
-            .unwrap_err()
-            .to_string()
-            .contains("multiple")
-    );
+    assert!(ergonomic::generate(&model).unwrap_err().to_string().contains("multiple"));
     model.ergonomic.type_names.clear();
     let relocated = directory.path().join("relocated/fixture-input.cpp");
     let relocated_unit = index
@@ -381,7 +366,21 @@ fn generated_bridge_round_trip() -> Result<()> {
     }
 
     let (rust, cpp) = emit::generate(&model, FIXTURE, TARGET)?;
-    fs::write(directory.path().join("generated.rs"), rust.replace("@REVISION@", "test"))?;
+    let format_config = directory.path().join("rustfmt.toml");
+    fs::write(&format_config, "hard_tabs = true\n")?;
+
+    let generated = directory.path().join("generated");
+    for (path, contents) in rust.files(std::env::consts::OS, "test", &format_config)? {
+        let path = generated.join(path);
+        fs::create_dir_all(path.parent().unwrap())?;
+        fs::write(path, contents)?;
+    }
+    let raw = fs::read_to_string(generated.join(std::env::consts::OS).join("raw.rs"))?;
+    assert!(
+        raw.lines().any(|line| line.starts_with("\tpub unsafe fn ")),
+        "expected the supplied rustfmt configuration"
+    );
+
     let bridge = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../crates/source2rust-sys/native/bridge.hpp");
     let cpp = format!(
         "#include \"{}\"\n{cpp}\nnamespace source2rust::raw_sdk {{ bool Available(const char*) noexcept {{ return false; }} }}\nint demo::Object::Linked() {{ return 19; }}\n#ifdef _WIN32\n#define EXPORT __declspec(dllexport)\n#else\n#define EXPORT\n#endif\nextern \"C\" EXPORT const void* fixture_interface(const char* name) {{ return source2rust::raw_sdk::GetInterface(name); }}\nextern \"C\" EXPORT bool fixture_dispatching() {{ return source2rust::raw_sdk::Dispatching(); }}\n",
@@ -427,13 +426,13 @@ fn generated_bridge_round_trip() -> Result<()> {
     let harness = r#"
 use std::mem::MaybeUninit;
 const DIAGNOSTICS_INTERFACE: &core::ffi::CStr = c"S2RSdkDiagnostics001";
-mod source2rust_host {
-    pub type ApiError = std::io::Error;
-    pub fn host_epoch() -> u64 { 0 }
-    pub fn query_host_interface(name: &core::ffi::CStr) -> Result<Option<core::ptr::NonNull<core::ffi::c_void>>, ()> {
-        Ok(core::ptr::NonNull::new(unsafe { super::fixture_interface(name.as_ptr()) }))
-    }
+extern crate self as source2rust_host;
+pub type ApiError = std::io::Error;
+pub fn host_epoch() -> u64 { 0 }
+pub fn query_host_interface(name: &core::ffi::CStr) -> Result<Option<core::ptr::NonNull<core::ffi::c_void>>, ()> {
+    Ok(core::ptr::NonNull::new(unsafe { fixture_interface(name.as_ptr()) }))
 }
+
 unsafe extern "C" {
     fn fixture_interface(name: *const core::ffi::c_char) -> *mut core::ffi::c_void;
     fn fixture_dispatching() -> bool;
@@ -628,13 +627,11 @@ fn check_sdk(updated: bool, missing_destructor: bool) { unsafe {
         ("IMPLICIT_CONSTRUCT", name("demo_Implicit_construct_", None)),
         ("OWNED_BOX_CONSTRUCT", name("OwnedIntBox_construct_", None)),
     ];
-    let runtime = fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../crates/source2rust-sys/src/client.rs"))?
-        .replace("generated/windows.rs", "generated.rs")
-        .replace("generated/linux.rs", "generated.rs");
-    fs::copy(
-        Path::new(env!("CARGO_MANIFEST_DIR")).join("../../crates/source2rust-sys/src/object.rs"),
-        directory.path().join("object.rs"),
-    )?;
+    let runtime_dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../crates/source2rust-sys/src");
+    let runtime = fs::read_to_string(runtime_dir.join("client.rs"))?;
+    for file in ["error.rs", "object.rs", "subscription.rs"] {
+        fs::copy(runtime_dir.join(file), directory.path().join(file))?;
+    }
     let harness = format!("{runtime}\n{harness}");
     let harness = replacements
         .into_iter()

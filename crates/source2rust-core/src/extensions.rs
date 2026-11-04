@@ -50,6 +50,7 @@ impl CallScope {
         Self
     }
 }
+
 impl Drop for CallScope {
     fn drop(&mut self) {
         CALL_DEPTH.set(CALL_DEPTH.get() - 1);
@@ -309,9 +310,11 @@ mod tests {
     unsafe extern "C" fn query(name: *const c_char, _: i32) -> *const c_void {
         find(unsafe { CStr::from_ptr(name) }.to_str().unwrap())
     }
+
     unsafe extern "C" fn log(_: u32, text: *const c_char) {
         EVENTS.with_borrow_mut(|events| events.push((unsafe { CStr::from_ptr(text) }.to_string_lossy().into_owned(), busy())));
     }
+
     fn host() -> S2RHostApi {
         S2RHostApi {
             version: 1,

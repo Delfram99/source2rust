@@ -32,17 +32,16 @@ void Source2RustPlugin::QueryClientLanguage(int slot)
     if (!client.connected || client.fake || client.languagePending)
         return;
     client.languagePending = g_ConVars.QueryClientLanguage(slot,
-        [](int32_t slot, int32_t status, const char*, const char* value, void*)
-        {
-            auto& client = gPlugin.m_Clients[slot];
-            client.languagePending = false;
-            if (status == 0 && client.connected && value)
-                client.language = FindLanguageCode(value);
-        });
+                                                           [](int32_t slot, int32_t status, const char*, const char* value, void*)
+                                                           {
+                                                               auto& client = gPlugin.m_Clients[slot];
+                                                               client.languagePending = false;
+                                                               if (status == 0 && client.connected && value)
+                                                                   client.language = FindLanguageCode(value);
+                                                           });
 }
 
-KHook::Return<void> Source2RustPlugin::Hook_OnClientConnected(IServerGameClients*, CPlayerSlot slot, const char*, uint64, const char*,
-                                                              const char*, bool fakePlayer)
+KHook::Return<void> Source2RustPlugin::Hook_OnClientConnected(IServerGameClients*, CPlayerSlot slot, const char*, uint64, const char*, const char*, bool fakePlayer)
 {
     m_PendingAuthentications -= m_Clients[slot.Get()].pendingAuth;
     voice::ClearClient(slot.Get());
@@ -65,8 +64,7 @@ KHook::Return<void> Source2RustPlugin::Hook_ClientPutInServer(IServerGameClients
     return {KHook::Action::Ignore};
 }
 
-KHook::Return<void> Source2RustPlugin::Hook_ClientDisconnect(IServerGameClients*, CPlayerSlot slot, ENetworkDisconnectionReason reason,
-                                                             const char*, uint64, const char*)
+KHook::Return<void> Source2RustPlugin::Hook_ClientDisconnect(IServerGameClients*, CPlayerSlot slot, ENetworkDisconnectionReason reason, const char*, uint64, const char*)
 {
     S2RDispatchListeners<void (*)(int32_t, int32_t)>(LISTENER_ON_CLIENT_DISCONNECT, slot.Get(), static_cast<int32_t>(reason));
     g_UserMessages.DisconnectClient(slot.Get());
@@ -79,8 +77,8 @@ KHook::Return<void> Source2RustPlugin::Hook_ClientDisconnect(IServerGameClients*
     return {KHook::Action::Ignore};
 }
 
-KHook::Return<bool> Source2RustPlugin::Hook_ClientConnect(IServerGameClients*, CPlayerSlot slot, const char* name, uint64 xuid,
-                                                          const char* networkId, bool, CBufferString* rejectReason)
+KHook::Return<bool> Source2RustPlugin::Hook_ClientConnect(IServerGameClients*, CPlayerSlot slot, const char* name, uint64 xuid, const char* networkId, bool,
+                                                          CBufferString* rejectReason)
 {
     if (!s2r_listener_count(LISTENER_ON_CLIENT_CONNECT))
         return {KHook::Action::Ignore};
@@ -89,8 +87,7 @@ KHook::Return<bool> Source2RustPlugin::Hook_ClientConnect(IServerGameClients*, C
     for (std::size_t i = 0; i < listeners.total; ++i)
     {
         ActivePluginScope scope(listeners.owners[i]);
-        if (!reinterpret_cast<bool (*)(int32_t, const char*, uint64_t, const char*)>(listeners.callbacks[i])(slot.Get(), name, xuid,
-                                                                                                             networkId))
+        if (!reinterpret_cast<bool (*)(int32_t, const char*, uint64_t, const char*)>(listeners.callbacks[i])(slot.Get(), name, xuid, networkId))
         {
             rejectReason->Clear();
             const auto* reason = FindTranslation("core", nullptr, "connection.rejected");
@@ -101,15 +98,13 @@ KHook::Return<bool> Source2RustPlugin::Hook_ClientConnect(IServerGameClients*, C
     return {KHook::Action::Ignore};
 }
 
-KHook::Return<bool> Source2RustPlugin::Hook_ClientConnectPost(IServerGameClients*, CPlayerSlot slot, const char*, uint64, const char*, bool,
-                                                              CBufferString*)
+KHook::Return<bool> Source2RustPlugin::Hook_ClientConnectPost(IServerGameClients*, CPlayerSlot slot, const char*, uint64, const char*, bool, CBufferString*)
 {
     S2RDispatchListeners<void (*)(int32_t, bool)>(LISTENER_ON_CLIENT_CONNECT_POST, slot.Get(), KHook::GetCurrentReturn<bool>());
     return {KHook::Action::Ignore};
 }
 
-KHook::Return<void> Source2RustPlugin::Hook_ClientDisconnectPost(IServerGameClients*, CPlayerSlot slot, ENetworkDisconnectionReason reason,
-                                                                 const char*, uint64, const char*)
+KHook::Return<void> Source2RustPlugin::Hook_ClientDisconnectPost(IServerGameClients*, CPlayerSlot slot, ENetworkDisconnectionReason reason, const char*, uint64, const char*)
 {
     S2RDispatchListeners<void (*)(int32_t, int32_t)>(LISTENER_ON_CLIENT_DISCONNECT_POST, slot.Get(), static_cast<int32_t>(reason));
     return {KHook::Action::Ignore};
@@ -143,8 +138,7 @@ KHook::Return<void> Source2RustPlugin::Hook_ClientVoice(IServerGameClients*, CPl
 
 // Adapted from CS2Fixes. Copyright (C) 2023-2026 Source2ZE.
 // GPL-3.0-only; see LICENSE.
-KHook::Return<void> Source2RustPlugin::Hook_ClientSvcUserMessage(IServerGameClients*, CPlayerSlot slot, int type, uint32 size,
-                                                               const void* buffer)
+KHook::Return<void> Source2RustPlugin::Hook_ClientSvcUserMessage(IServerGameClients*, CPlayerSlot slot, int type, uint32 size, const void* buffer)
 {
     if (type != CS_UM_CustomHudClicked || !s2r_listener_count(LISTENER_ON_CUSTOM_HUD_CLICKED))
         return {KHook::Action::Ignore};
@@ -155,8 +149,7 @@ KHook::Return<void> Source2RustPlugin::Hook_ClientSvcUserMessage(IServerGameClie
 
     const auto handle = CEntityHandle::FromPackedInt(message.custom_hud_layout());
     if (handle.IsValid())
-        S2RDispatchListeners<void (*)(int32_t, int32_t, const char*)>(LISTENER_ON_CUSTOM_HUD_CLICKED, slot.Get(), handle.ToInt(),
-                                                                    message.button_id().c_str());
+        S2RDispatchListeners<void (*)(int32_t, int32_t, const char*)>(LISTENER_ON_CUSTOM_HUD_CLICKED, slot.Get(), handle.ToInt(), message.button_id().c_str());
     return {KHook::Action::Ignore};
 }
 
@@ -191,14 +184,12 @@ void Source2RustPlugin::UpdateClientListeners(bool simulating)
         if (!buttons || !system)
             continue;
 
-        static const auto pawnField = schema::GetOffset("CCSPlayerController", hash_32_fnv1a_const("CCSPlayerController"), "m_hPlayerPawn",
-                                                        hash_32_fnv1a_const("m_hPlayerPawn"));
-        static const auto movementField = schema::GetOffset("CBasePlayerPawn", hash_32_fnv1a_const("CBasePlayerPawn"),
-                                                            "m_pMovementServices", hash_32_fnv1a_const("m_pMovementServices"));
-        static const auto buttonsField = schema::GetOffset("CPlayer_MovementServices", hash_32_fnv1a_const("CPlayer_MovementServices"),
-                                                           "m_nButtons", hash_32_fnv1a_const("m_nButtons"));
-        static const auto statesField = schema::GetOffset("CInButtonState", hash_32_fnv1a_const("CInButtonState"), "m_pButtonStates",
-                                                          hash_32_fnv1a_const("m_pButtonStates"));
+        static const auto pawnField = schema::GetOffset("CCSPlayerController", hash_32_fnv1a_const("CCSPlayerController"), "m_hPlayerPawn", hash_32_fnv1a_const("m_hPlayerPawn"));
+        static const auto movementField = schema::GetOffset("CBasePlayerPawn", hash_32_fnv1a_const("CBasePlayerPawn"), "m_pMovementServices",
+                                                            hash_32_fnv1a_const("m_pMovementServices"));
+        static const auto buttonsField = schema::GetOffset("CPlayer_MovementServices", hash_32_fnv1a_const("CPlayer_MovementServices"), "m_nButtons",
+                                                           hash_32_fnv1a_const("m_nButtons"));
+        static const auto statesField = schema::GetOffset("CInButtonState", hash_32_fnv1a_const("CInButtonState"), "m_pButtonStates", hash_32_fnv1a_const("m_pButtonStates"));
         if (!pawnField.field || !movementField.field || !buttonsField.field || !statesField.field)
             continue;
 
@@ -224,8 +215,7 @@ void Source2RustPlugin::UpdateClientListeners(bool simulating)
         client.pawn = handle.ToInt();
         client.buttons = current;
         if (current != previous)
-            S2RDispatchListeners<void (*)(int32_t, uint64_t, uint64_t)>(LISTENER_ON_PLAYER_BUTTONS_CHANGED, slot, current & ~previous,
-                                                                        previous & ~current);
+            S2RDispatchListeners<void (*)(int32_t, uint64_t, uint64_t)>(LISTENER_ON_PLAYER_BUTTONS_CHANGED, slot, current & ~previous, previous & ~current);
     }
     m_ButtonsPolling = buttons;
 }

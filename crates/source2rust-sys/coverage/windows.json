@@ -1,12 +1,15 @@
 {
   "binding_inputs": {
-    "adapters.hpp": "1d39ce67bd8ecf82cce53f8925aa0464b70c3c78c46388ad5e7ba47107f9ec25",
-    "bridge.hpp": "d366cf5ecc8b0b94d900cef5792fb850055503da7189d3402306a076f62727c4",
-    "callbacks.hpp": "a92d148e35ddf40bcc0604f7abab09a4deee5a2a22a3c1ebb401b70944785171",
+    "adapters.hpp": "806b9e587449d69cf7cea6cf2d384358e7090980b3828007f4f68d13477becdf",
+    "adapters/convar.hpp": "4cd0a84bc9aab03f6b2d056e80419cf8b39c5752476d5608d1556e5068e63688",
+    "adapters/schema.hpp": "4fd196ceb80d4faf0a0d7e7a4243d7ec22f4505544bda4d5eb8ec05730b801b8",
+    "adapters/vector.hpp": "49eb8034db1ee1eb8df989e0d1d94b427b5238c1613a765163ccf8e4966bde92",
+    "bridge.hpp": "de71f703c06062d6eb3e9e4e1ff3858689d830c50ad6cce7b6a99b76efd38918",
+    "callbacks.hpp": "bd7ac370a9e072031171bd8e8341fa965be556311087b042c6fdfb295017430f",
     "safety-exclusions.json": "c977273fd9e5898bbee278222a01d462e1aca2b2032ad54d30d0cc64a74755a0"
   },
   "config_hash": "bb20809311c67dba96dde72bb87a894f433ce94b18b134a248c6cb6b8029af83",
-  "contract": "4841bfa8468a34cd499764584c3d2d20a443f6367d7a6a558deed86e4a8fa56d",
+  "contract": "9ce0237df81ca06d000dba0c2ac9cd5f780d9bf14a1d2a1a1962c7d87b96b74c",
   "declarations": [
     {
       "declaration": "::g_KV3Encoding_Binary",

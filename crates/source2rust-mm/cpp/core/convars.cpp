@@ -41,8 +41,7 @@ bool ConVarManager::Initialize(char* error, std::size_t maxlen)
         return false;
     }
 
-    m_ResponseHook = std::make_unique<KHook::Virtual<CServerSideClient, bool, const CNetMessagePB<CCLCMsg_RespondCvarValue>&>>(
-        index, this, nullptr, &ConVarManager::OnResponse);
+    m_ResponseHook = std::make_unique<KHook::Virtual<CServerSideClient, bool, const CNetMessagePB<CCLCMsg_RespondCvarValue>&>>(index, this, nullptr, &ConVarManager::OnResponse);
     m_ResponseHook->AddGlobal(reinterpret_cast<CServerSideClient*>(&vtable));
     g_pCVar->InstallGlobalChangeCallback(&OnChanged);
     m_Initialized = true;
@@ -67,8 +66,7 @@ void ConVarManager::Shutdown()
 
 bool ConVarManager::Replicate(int32_t slot, const char* const* names, const char* const* values, uint32_t count)
 {
-    if (!m_Initialized || !names || !values || slot < 0 || slot >= ABSOLUTE_PLAYER_LIMIT ||
-        !g_pEngineServer->GetPlayerNetInfo(CPlayerSlot(slot)))
+    if (!m_Initialized || !names || !values || slot < 0 || slot >= ABSOLUTE_PLAYER_LIMIT || !g_pEngineServer->GetPlayerNetInfo(CPlayerSlot(slot)))
         return false;
     for (uint32_t i = 0; i < count; ++i)
         if (!names[i] || !*names[i] || !values[i])
@@ -93,8 +91,7 @@ bool ConVarManager::Replicate(int32_t slot, const char* const* names, const char
 
     CPlayerBitVec recipients;
     recipients.Set(slot);
-    g_pGameEventSystem->PostEventAbstract(-1, false, ABSOLUTE_PLAYER_LIMIT, reinterpret_cast<const uint64*>(recipients.Base()),
-                                          m_ReplicationType, message.get(), 0, BUF_RELIABLE);
+    g_pGameEventSystem->PostEventAbstract(-1, false, ABSOLUTE_PLAYER_LIMIT, reinterpret_cast<const uint64*>(recipients.Base()), m_ReplicationType, message.get(), 0, BUF_RELIABLE);
     message->Clear();
     m_ReplicationMessage = std::move(message);
     return true;
@@ -120,8 +117,7 @@ uint64_t ConVarManager::Find(const char* name)
     return handle;
 }
 
-uint64_t ConVarManager::Create(const char* name, const char* description, EConVarType type, const CVValue_t& value,
-                                uint64_t flags, const CVValue_t* min, const CVValue_t* max)
+uint64_t ConVarManager::Create(const char* name, const char* description, EConVarType type, const CVValue_t& value, uint64_t flags, const CVValue_t* min, const CVValue_t* max)
 {
     if (!m_Initialized || !s2r_plugin_can_register(s2r_plugin_get_active()) || !name || !*name)
         return 0;
@@ -135,9 +131,8 @@ uint64_t ConVarManager::Create(const char* name, const char* description, EConVa
     std::shared_ptr<ConVarRefAbstract> ref;
     const auto create = [&]<typename T>()
     {
-        return std::make_shared<CConVar<T>>(name, flags | FCVAR_RELEASE, description ? description : "", static_cast<const T&>(value),
-                                           min != nullptr, min ? static_cast<const T&>(*min) : T{},
-                                           max != nullptr, max ? static_cast<const T&>(*max) : T{});
+        return std::make_shared<CConVar<T>>(name, flags | FCVAR_RELEASE, description ? description : "", static_cast<const T&>(value), min != nullptr,
+                                            min ? static_cast<const T&>(*min) : T{}, max != nullptr, max ? static_cast<const T&>(*max) : T{});
     };
     switch (type)
     {
@@ -199,13 +194,15 @@ void ConVarManager::Update()
             continue;
         }
 
-        std::visit([ref](const auto& stored)
-        {
-            if constexpr (std::is_same_v<std::decay_t<decltype(stored)>, std::string>)
-                ref->SetString(stored.c_str());
-            else
-                ref->SetAs(stored);
-        }, value);
+        std::visit(
+            [ref](const auto& stored)
+            {
+                if constexpr (std::is_same_v<std::decay_t<decltype(stored)>, std::string>)
+                    ref->SetString(stored.c_str());
+                else
+                    ref->SetAs(stored);
+            },
+            value);
     }
 }
 
@@ -291,11 +288,10 @@ bool ConVarManager::QueryClientLanguage(int32_t slot, S2RConVarQueryCallback cal
 
 // Adapted from ClientCvarValue, written by Phoenix (komashchenko), 2026.
 // GPL-3.0-only; original notice in THIRD_PARTY_NOTICES.md.
-bool ConVarManager::StartQuery(int32_t slot, const char* name, S2RConVarQueryCallback callback, void* data, S2RConVarDrop release,
-                              uintptr_t owner)
+bool ConVarManager::StartQuery(int32_t slot, const char* name, S2RConVarQueryCallback callback, void* data, S2RConVarDrop release, uintptr_t owner)
 {
-    if (!m_Initialized || m_CancellingQueries || !callback || !release || !name || !*name || slot < 0 || slot >= ABSOLUTE_PLAYER_LIMIT
-        || !g_pEngineServer->GetPlayerNetInfo(CPlayerSlot(slot)))
+    if (!m_Initialized || m_CancellingQueries || !callback || !release || !name || !*name || slot < 0 || slot >= ABSOLUTE_PLAYER_LIMIT ||
+        !g_pEngineServer->GetPlayerNetInfo(CPlayerSlot(slot)))
         return false;
 
     auto* messageType = g_pNetworkMessages->FindNetworkMessagePartial("CSVCMsg_GetCvarValue");
@@ -321,8 +317,7 @@ bool ConVarManager::StartQuery(int32_t slot, const char* name, S2RConVarQueryCal
 
     CPlayerBitVec recipients;
     recipients.Set(slot);
-    g_pGameEventSystem->PostEventAbstract(-1, false, ABSOLUTE_PLAYER_LIMIT, reinterpret_cast<const uint64*>(recipients.Base()),
-                                          messageType, message.get(), 0, BUF_RELIABLE);
+    g_pGameEventSystem->PostEventAbstract(-1, false, ABSOLUTE_PLAYER_LIMIT, reinterpret_cast<const uint64*>(recipients.Base()), messageType, message.get(), 0, BUF_RELIABLE);
     return true;
 }
 
@@ -365,13 +360,14 @@ void ConVarManager::ClearClient(int32_t slot)
     const bool wasCancelling = m_CancellingQueries;
     m_CancellingQueries = true;
     std::vector<std::shared_ptr<QueryRequest>> removed;
-    std::erase_if(m_Queries, [&](const auto& pair)
-    {
-        if (slot >= 0 && pair.second->slot != slot)
-            return false;
-        removed.push_back(pair.second);
-        return true;
-    });
+    std::erase_if(m_Queries,
+                  [&](const auto& pair)
+                  {
+                      if (slot >= 0 && pair.second->slot != slot)
+                          return false;
+                      removed.push_back(pair.second);
+                      return true;
+                  });
     for (const auto& entry : removed)
     {
         ActivePluginScope scope(entry->owner);

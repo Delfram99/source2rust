@@ -1,6 +1,7 @@
 #pragma once
 
 #include "bridge.hpp"
+
 #include <cstdint>
 #include <memory>
 #include <thread>
@@ -42,26 +43,24 @@ public:
     template <class F>
     void Dispatch(F&& invoke) const
     {
-        DispatchCall(
-            [](void* data)
-            {
-                (*static_cast<std::remove_reference_t<F>*>(data))();
-            },
-            std::addressof(invoke));
+        DispatchCall([](void* data) { (*static_cast<std::remove_reference_t<F>*>(data))(); }, std::addressof(invoke));
     }
 
 private:
     friend uint64_t Subscribe(std::shared_ptr<Callback> callback);
     friend bool Unsubscribe(uint64_t token);
     friend void ClearCallbacks(uintptr_t owner) noexcept;
+
     void DispatchCall(void (*invoke)(void*), void* data) const;
     void Release();
+
     void* m_Data;
     void (*m_Release)(void*);
     std::thread::id m_Thread;
     uintptr_t m_Owner = 0;
     uint64_t m_Token = 0;
     unsigned m_Depth = 0;
+
     bool m_Active = false;
     bool m_Attached = false;
     bool m_Owned = false;

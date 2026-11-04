@@ -78,8 +78,7 @@ pub mod prelude {
 }
 
 pub use source2rust_macros::{
-    command_helper, command_listener, console_command, hook_command_listener, on_command, on_command_listener,
-    register_command,
+    command_helper, command_listener, console_command, hook_command_listener, on_command, on_command_listener, register_command,
 };
 
 /// Game facade cleanup called by the plugin lifecycle macro.

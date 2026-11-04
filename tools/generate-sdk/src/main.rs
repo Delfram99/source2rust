@@ -127,6 +127,7 @@ fn run() -> Result<()> {
             _ => return Err(format!("unknown argument: {arg}").into()),
         }
     }
+
     if check && accept_breaking {
         return Err("--check cannot be combined with --accept-breaking".into());
     }
@@ -136,6 +137,7 @@ fn run() -> Result<()> {
     if plugin.is_some() && (database.is_some() || !extra.is_empty()) {
         return Err("plugin bindings use the native extension compiler settings".into());
     }
+
     let root = std::path::absolute(root)?;
     let sys = root.join("crates/source2rust-sys");
     let project = plugin.as_deref().unwrap_or(&sys);
@@ -143,18 +145,21 @@ fn run() -> Result<()> {
     let mut config: Config = serde_json::from_slice(&config_bytes)?;
     let safety_policy = fs::read(sys.join("native/safety-exclusions.json"))?;
     config.safety_exclusions = serde_json::from_slice(&safety_policy)?;
+
     let provider = match (plugin.as_ref(), config.extension.as_deref()) {
         (Some(_), Some(name)) => Some(provider::Provider::new(name)?),
         (Some(_), None) => return Err("plugin bindings.json must specify a unique extension name".into()),
         (None, Some(_)) => return Err("use --plugin for a named extension".into()),
         (None, None) => None,
     };
+
     let target = target.unwrap_or_else(|| std::env::consts::OS.to_owned());
     let triple = match target.as_str() {
         "linux" => "x86_64-unknown-linux-gnu",
         "windows" => "x86_64-pc-windows-msvc",
         _ => return Err("target must be linux or windows".into()),
     };
+
     let database = match database {
         Some(path) => path,
         None => prepare_database(&root, triple)?,
@@ -172,6 +177,7 @@ fn run() -> Result<()> {
     if target == "windows" {
         clang_args.extend(["-fms-extensions".into(), "-fms-compatibility".into()]);
     }
+
     let directory = if provider.is_some() {
         project.join("generated")
     } else {
@@ -189,10 +195,12 @@ fn run() -> Result<()> {
     if provider.is_some() {
         source.insert_str(0, "#include \"bridge.hpp\"\n");
     }
+
     for (name, cpp) in &config.aliases {
         source.push_str(&format!("using {name} = {cpp};\nstatic_assert(sizeof({name}) > 0);\n"));
     }
     source.push_str(&adapters::collections(&mut config)?);
+
     let clang = Clang::new()?;
     if !extra.iter().any(|arg| arg.starts_with("-resource-dir"))
         && let Some(resource) = clang_resource_directory()
@@ -203,6 +211,7 @@ fn run() -> Result<()> {
     // libclang installs TLS destructors; keep the DLL loaded until process exit.
     #[cfg(windows)]
     std::mem::forget(clang_sys::get_library());
+
     let index = Index::new(&clang, false, false);
     let input = project.join("bindings-input.cpp");
     let mut unit = index
@@ -213,6 +222,7 @@ fn run() -> Result<()> {
         .parse()?;
     check_diagnostics(&unit)?;
     model::discover_types(unit.get_entity(), &mut config)?;
+
     let callbacks = adapters::callbacks(unit.get_entity(), &mut config)?;
     if !callbacks.is_empty() {
         source.push_str(&callbacks);
@@ -224,6 +234,7 @@ fn run() -> Result<()> {
             .parse()?;
         check_diagnostics(&unit)?;
     }
+
     let headers = included_headers(&unit);
     let sdk_inputs = input_hashes(&headers, &root.join("external/s2sdk"), "/external/s2sdk/")?;
     let mut binding_inputs = input_hashes(&headers, &sys.join("native"), "/crates/source2rust-sys/native/")?;
@@ -240,11 +251,13 @@ fn run() -> Result<()> {
             .unsaved(&[Unsaved::new(&input, &parse_source)])
             .parse()?;
         check_diagnostics(&unit)?;
+
         let additions = model::template_bases(unit.get_entity(), &config);
         if additions.is_empty() {
             complete = true;
             break;
         }
+
         for (name, cpp) in additions {
             source.push_str(&format!("using {name} = {cpp};\nstatic_assert(sizeof({name}) > 0);\n"));
             config.aliases.insert(name, cpp);
@@ -253,6 +266,7 @@ fn run() -> Result<()> {
     if !complete {
         return Err("template base discovery did not converge".into());
     }
+
     let bytes = model::constant_bytes(unit.get_entity(), &config)?;
     if !bytes.is_empty() {
         source.push_str(&bytes);
@@ -264,11 +278,13 @@ fn run() -> Result<()> {
             .parse()?;
         check_diagnostics(&unit)?;
     }
+
     let sdk = root.join("external/s2sdk");
     let revision = git(&sdk, &["rev-parse", "HEAD"])?;
     if !git(&sdk, &["status", "--porcelain", "--untracked-files=no"])?.is_empty() {
         return Err("s2sdk has local changes; bindings must be generated from a pinned SDK revision".into());
     }
+
     let mut model = model::extract(unit.get_entity(), &config)?;
     let probes = model::template_probes(unit.get_entity(), &config)?;
     let ownership = index
@@ -281,7 +297,8 @@ fn run() -> Result<()> {
         .parse()?;
     check_diagnostics(&ownership)?;
     ergonomic::read_ownership(&mut model, ownership.get_entity())?;
-    let (rust, cpp) = match &provider {
+
+    let (mut rust, cpp) = match &provider {
         Some(provider) => {
             if model.functions.is_empty() {
                 return Err("the selected headers and declarations produced no SDK operations".into());
@@ -290,6 +307,7 @@ fn run() -> Result<()> {
         }
         None => emit::generate(&model, &source, triple)?,
     };
+
     let validation_source = format!(
         "#include \"{}\"\n{cpp}",
         sys.join("native/bridge.hpp").display().to_string().replace('\\', "/")
@@ -315,16 +333,23 @@ fn run() -> Result<()> {
         )
         .into());
     }
-    let contract = format!(
-        "{:x}",
-        Sha256::digest(format!(
-            "{triple}\n{revision}\n{}\n{}\n{}\n{rust}\n{cpp}",
-            serde_json::to_string(&sdk_inputs)?,
-            serde_json::to_string(&binding_inputs)?,
-            serde_json::to_string(&protobuf_inputs)?
-        ))
-    );
-    let rust = rust.replace("@REVISION@", &revision);
+
+    let ergonomic_api = std::mem::take(&mut rust.ergonomic_api);
+    let rust = rust.files(&target, &revision, &root.join("rustfmt.toml"))?;
+    let mut digest = Sha256::new();
+    for (name, contents) in &rust {
+        digest.update(name);
+        digest.update([0]);
+        digest.update(contents);
+    }
+    for input in [&sdk_inputs, &binding_inputs, &protobuf_inputs] {
+        digest.update(serde_json::to_vec(input)?);
+    }
+    digest.update(triple);
+    digest.update(&revision);
+    digest.update(&cpp);
+    let contract = format!("{:x}", digest.finalize());
+
     let report = serde_json::to_string_pretty(&serde_json::json!({
         "sdk_revision": revision,
         "target": triple,
@@ -337,9 +362,10 @@ fn run() -> Result<()> {
         "types": model.types.len(),
         "declarations": model.coverage,
         "public_api": model.public_api(),
-        "ergonomic_api": ergonomic::generate(&model, &emit::contracts(&model, triple)?)?.1,
+        "ergonomic_api": ergonomic_api,
         "operation_contracts": emit::contracts(&model, triple)?,
     }))? + "\n";
+
     let report_path = directory.join(format!("coverage/{target}.json"));
     if report_path.exists() {
         let changes = coverage_changes(&fs::read_to_string(&report_path)?, &report)?;
@@ -351,13 +377,17 @@ fn run() -> Result<()> {
         }
     }
     let mut files = vec![
-        (directory.join(format!("src/generated/{target}.rs")), rust),
         (directory.join(format!("native/generated/{target}.inc")), cpp),
         (report_path, report),
     ];
+    files.extend(
+        rust.into_iter()
+            .map(|(path, contents)| (directory.join("src/generated").join(path), contents)),
+    );
     if let Some(provider) = &provider {
         files.extend(provider.files(&directory));
     }
+
     for (path, contents) in files {
         let existing = match fs::read_to_string(&path) {
             Ok(contents) => Some(contents.replace("\r\n", "\n")),

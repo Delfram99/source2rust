@@ -112,10 +112,7 @@ struct Frame
     S2RTypedHookCall call;
     bool dispatched = false;
 
-    Frame(uint32_t point, int32_t entity, int32_t other = -1)
-        : point(point),
-          previous(g_Frames[point]),
-          call{entity, other, -1, -1, nullptr, nullptr, false, false, false}
+    Frame(uint32_t point, int32_t entity, int32_t other = -1) : point(point), previous(g_Frames[point]), call{entity, other, -1, -1, nullptr, nullptr, false, false, false}
     {
         g_Frames[point] = this;
     }
@@ -173,9 +170,8 @@ int32_t Dispatch(Frame& frame)
 
 KHook::Action PreAction(Frame& frame, int32_t action)
 {
-    if (frame.dispatched &&
-        (!Live(frame.call.entity) || (frame.call.other != -1 && !Live(frame.call.other)) ||
-         (frame.call.activator != -1 && !Live(frame.call.activator)) || (frame.call.caller != -1 && !Live(frame.call.caller))))
+    if (frame.dispatched && (!Live(frame.call.entity) || (frame.call.other != -1 && !Live(frame.call.other)) || (frame.call.activator != -1 && !Live(frame.call.activator)) ||
+                             (frame.call.caller != -1 && !Live(frame.call.caller))))
     {
         frame.call.result = false;
         return KHook::Action::Supersede;
@@ -195,11 +191,10 @@ Frame* PostFrame(uint32_t point)
     return frame;
 }
 
-using InputFunction = bool (*)(CEntityIdentity*, CUtlSymbolLarge*, CEntityInstance*, CEntityInstance*, variant_t*, CPulseArgumentPack*,
-                               CPulseInputParamMap*);
+using InputFunction = bool (*)(CEntityIdentity*, CUtlSymbolLarge*, CEntityInstance*, CEntityInstance*, variant_t*, CPulseArgumentPack*, CPulseInputParamMap*);
 
-KHook::Return<bool> AcceptInput(CEntityIdentity* identity, CUtlSymbolLarge* name, CEntityInstance* activator, CEntityInstance* caller,
-                                variant_t* value, CPulseArgumentPack* arguments, CPulseInputParamMap* map)
+KHook::Return<bool> AcceptInput(CEntityIdentity* identity, CUtlSymbolLarge* name, CEntityInstance* activator, CEntityInstance* caller, variant_t* value,
+                                CPulseArgumentPack* arguments, CPulseInputParamMap* map)
 {
     if (!GameThread())
         return {KHook::Action::Ignore, false};
@@ -213,8 +208,7 @@ KHook::Return<bool> AcceptInput(CEntityIdentity* identity, CUtlSymbolLarge* name
     return KHook::Recall<InputFunction>(nullptr, {action, frame.call.result}, identity, name, activator, caller, value, arguments, map);
 }
 
-KHook::Return<bool> AcceptInputPost(CEntityIdentity*, CUtlSymbolLarge*, CEntityInstance*, CEntityInstance*, variant_t*, CPulseArgumentPack*,
-                                    CPulseInputParamMap*)
+KHook::Return<bool> AcceptInputPost(CEntityIdentity*, CUtlSymbolLarge*, CEntityInstance*, CEntityInstance*, variant_t*, CPulseArgumentPack*, CPulseInputParamMap*)
 {
     auto* frame = PostFrame(TYPED_HOOK_ACCEPT_INPUT);
     if (!frame)
@@ -278,8 +272,7 @@ struct CheckedHook : KHook::Function<R, Args...>
     }
 };
 
-using InputHook = CheckedHook<bool, CEntityIdentity*, CUtlSymbolLarge*, CEntityInstance*, CEntityInstance*, variant_t*, CPulseArgumentPack*,
-                              CPulseInputParamMap*>;
+using InputHook = CheckedHook<bool, CEntityIdentity*, CUtlSymbolLarge*, CEntityInstance*, CEntityInstance*, variant_t*, CPulseArgumentPack*, CPulseInputParamMap*>;
 std::unique_ptr<InputHook> g_Input;
 std::unique_ptr<CheckedHook<bool, void*, CEntityInstance*>> g_CanUse;
 std::unique_ptr<CheckedHook<void, void*, CEntityInstance*>> g_Equip;
@@ -290,14 +283,12 @@ bool EnsureHook(uint32_t point)
         return true;
     if (point != TYPED_HOOK_ACCEPT_INPUT && g_ChainOffset < 0)
     {
-        const auto chain = schema::GetOffset("CPlayerPawnComponent", hash_32_fnv1a_const("CPlayerPawnComponent"), "__m_pChainEntity",
-                                             hash_32_fnv1a_const("__m_pChainEntity"));
+        const auto chain = schema::GetOffset("CPlayerPawnComponent", hash_32_fnv1a_const("CPlayerPawnComponent"), "__m_pChainEntity", hash_32_fnv1a_const("__m_pChainEntity"));
         if (!chain.field)
             return false;
         g_ChainOffset = chain.offset;
     }
-    constexpr const char* names[] = {"CEntityIdentity_AcceptInput", "CCSPlayer_WeaponServices_CanUse",
-                                     "CCSPlayer_WeaponServices_EquipWeapon"};
+    constexpr const char* names[] = {"CEntityIdentity_AcceptInput", "CCSPlayer_WeaponServices_CanUse", "CCSPlayer_WeaponServices_EquipWeapon"};
     char error[256]{};
     void* address = g_GameData.ResolveSignature(names[point], error, sizeof(error));
     if (!address)
@@ -314,15 +305,13 @@ bool EnsureHook(uint32_t point)
             g_Input.reset();
             break;
         case TYPED_HOOK_WEAPON_CAN_USE:
-            g_CanUse = std::make_unique<CheckedHook<bool, void*, CEntityInstance*>>(
-                reinterpret_cast<bool (*)(void*, CEntityInstance*)>(address), &WeaponCanUse, &WeaponCanUsePost);
+            g_CanUse = std::make_unique<CheckedHook<bool, void*, CEntityInstance*>>(reinterpret_cast<bool (*)(void*, CEntityInstance*)>(address), &WeaponCanUse, &WeaponCanUsePost);
             if (g_CanUse->Valid())
                 return true;
             g_CanUse.reset();
             break;
         case TYPED_HOOK_WEAPON_EQUIP:
-            g_Equip = std::make_unique<CheckedHook<void, void*, CEntityInstance*>>(
-                reinterpret_cast<void (*)(void*, CEntityInstance*)>(address), &WeaponEquip, &WeaponEquipPost);
+            g_Equip = std::make_unique<CheckedHook<void, void*, CEntityInstance*>>(reinterpret_cast<void (*)(void*, CEntityInstance*)>(address), &WeaponEquip, &WeaponEquipPost);
             if (g_Equip->Valid())
                 return true;
             g_Equip.reset();
@@ -331,8 +320,7 @@ bool EnsureHook(uint32_t point)
     return false;
 }
 
-uint64_t Hook(uint32_t point, uint32_t target, int32_t entity, const char* classname, bool post, void* data, S2RTypedHookCallback callback,
-              S2RTypedHookDrop release)
+uint64_t Hook(uint32_t point, uint32_t target, int32_t entity, const char* classname, bool post, void* data, S2RTypedHookCallback callback, S2RTypedHookDrop release)
 {
     if (!GameThread() || g_ShuttingDown || point >= PointCount || target > HOOK_TARGET_CLASSNAME || !callback || !release)
         return 0;
@@ -415,11 +403,7 @@ bool Unhook(uint64_t id)
     if (!GameThread())
         return false;
     const auto owner = s2r_plugin_get_active();
-    return Remove(
-        [=](const auto& subscription)
-        {
-            return subscription->id == id && subscription->owner == owner;
-        });
+    return Remove([=](const auto& subscription) { return subscription->id == id && subscription->owner == owner; });
 }
 
 void ClearPlugin(uintptr_t owner)
@@ -428,11 +412,7 @@ void ClearPlugin(uintptr_t owner)
         return;
     const auto previous = g_Unloading;
     g_Unloading = owner;
-    Remove(
-        [=](const auto& subscription)
-        {
-            return subscription->owner == owner;
-        });
+    Remove([=](const auto& subscription) { return subscription->owner == owner; });
     g_Unloading = previous;
 }
 }  // namespace
@@ -449,11 +429,7 @@ void Initialize(S2RTypedHookApi& api)
 
 bool Dispatching()
 {
-    return std::any_of(g_Frames.begin(), g_Frames.end(),
-                       [](const auto* frame)
-                       {
-                           return frame != nullptr;
-                       });
+    return std::any_of(g_Frames.begin(), g_Frames.end(), [](const auto* frame) { return frame != nullptr; });
 }
 
 void Collect()
@@ -472,22 +448,14 @@ void EntityDeleted(int32_t handle)
 {
     const auto previous = g_Deleting;
     g_Deleting = handle;
-    Remove(
-        [=](const auto& subscription)
-        {
-            return subscription->target == HOOK_TARGET_ENTITY && subscription->entity == handle;
-        });
+    Remove([=](const auto& subscription) { return subscription->target == HOOK_TARGET_ENTITY && subscription->entity == handle; });
     g_Deleting = previous;
 }
 
 void MapEnd()
 {
     g_MapEnding = true;
-    Remove(
-        [](const auto& subscription)
-        {
-            return subscription->target == HOOK_TARGET_ENTITY;
-        });
+    Remove([](const auto& subscription) { return subscription->target == HOOK_TARGET_ENTITY; });
 }
 
 void MapStart()
@@ -499,11 +467,7 @@ void Shutdown()
 {
     g_ShuttingDown = true;
     MapEnd();
-    Remove(
-        [](const auto&)
-        {
-            return true;
-        });
+    Remove([](const auto&) { return true; });
     Collect();
     g_Subscribers = {};
     g_ChainOffset = -1;

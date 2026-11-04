@@ -62,7 +62,7 @@ void* CModule::FindSymbol(const char* path, const char* name)
 
 void* CModule::GetInterface(const char* path, const char* name)
 {
-    using Factory = void* (*)(const char*, int*);
+    using Factory = void* (*) (const char*, int*);
 #ifdef _WIN32
     auto module = GetModuleHandleA(path);
     if (!module)
@@ -137,8 +137,7 @@ void* CModule::FindVirtualTable(const void* address, const char* name)
     std::vector<Region> regions;
 #ifdef _WIN32
     HMODULE module = nullptr;
-    if (!GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
-                            reinterpret_cast<LPCSTR>(address), &module))
+    if (!GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, reinterpret_cast<LPCSTR>(address), &module))
         return nullptr;
 
     auto* base = reinterpret_cast<const uint8_t*>(module);

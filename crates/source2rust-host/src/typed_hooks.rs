@@ -65,34 +65,43 @@ impl HookCall<'_> {
     pub fn entity(&self) -> i32 {
         self.raw.entity
     }
+
     pub fn other(&self) -> i32 {
         self.raw.other
     }
+
     pub fn activator(&self) -> i32 {
         self.raw.activator
     }
+
     pub fn caller(&self) -> i32 {
         self.raw.caller
     }
+
     pub fn input(&self) -> Cow<'_, str> {
         unsafe { crate::string_from_c_ptr(self.raw.input) }
     }
+
     pub fn mode(&self) -> HookMode {
         if self.raw.post { HookMode::Post } else { HookMode::Pre }
     }
+
     pub fn return_value(&self) -> Option<bool> {
         (self.raw.post || self.raw.result_changed).then_some(self.raw.result)
     }
+
     pub fn set_return(&mut self, value: bool) {
         self.raw.result = value;
         self.raw.result_changed = true;
     }
+
     pub fn value<T: VariantValue>(&self) -> Result<T, ApiError> {
         if self.raw.value.is_null() {
             return Err(ApiError::EntityOperationFailed);
         }
         unsafe { Variant::borrowed(self.raw.value.cast_mut()) }.get()
     }
+
     pub fn value_type(&self) -> Result<i32, ApiError> {
         if self.raw.value.is_null() {
             return Err(ApiError::EntityOperationFailed);

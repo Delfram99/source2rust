@@ -36,8 +36,8 @@ public:
 
     ConVarRefAbstract* Get(uint64_t handle);
     uint64_t Find(const char* name);
-    uint64_t Create(const char* name, const char* description, EConVarType type, const CVValue_t& value, uint64_t flags,
-                    const CVValue_t* min = nullptr, const CVValue_t* max = nullptr);
+    uint64_t Create(const char* name, const char* description, EConVarType type, const CVValue_t& value, uint64_t flags, const CVValue_t* min = nullptr,
+                    const CVValue_t* max = nullptr);
     bool Set(uint64_t handle, const char* value);
     bool QueueSet(uint64_t handle, Value value);
     uintptr_t Hook(uint64_t handle, S2RConVarChangeCallback callback, void* data, S2RConVarDrop release);

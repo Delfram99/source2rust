@@ -94,6 +94,7 @@ macro_rules! point {
         }
     };
 }
+
 point!(
     AcceptInput,
     ACCEPT_INPUT,
@@ -123,35 +124,43 @@ impl AcceptInputContext<'_> {
     pub fn entity(&self) -> CEntityInstance {
         CEntityInstance::new(SchemaObject::from_entity(self.0.entity()))
     }
+
     /// Input name, borrowing engine text when it is UTF-8.
     pub fn input(&self) -> Cow<'_, str> {
         self.0.input()
     }
+
     /// Activator, if supplied and valid when input dispatch began.
     /// It can become invalid if another operation removes it.
     pub fn activator(&self) -> Option<CEntityInstance> {
         entity(self.0.activator())
     }
+
     /// Caller, if supplied and valid when input dispatch began.
     pub fn caller(&self) -> Option<CEntityInstance> {
         entity(self.0.caller())
     }
+
     /// Reads the input value with the same checked conversions as entity-output variants.
     pub fn value<T: VariantValue>(&self) -> Result<T, ApiError> {
         self.0.value()
     }
+
     /// Native type of the input variant.
     pub fn value_type(&self) -> Result<fieldtype_t, ApiError> {
         self.0.value_type().map(|kind| fieldtype_t(kind as u8))
     }
+
     /// Whether this runs before or after engine processing.
     pub fn mode(&self) -> HookMode {
         self.0.mode()
     }
+
     /// Result in Post, or a result explicitly written by an earlier Pre callback.
     pub fn return_value(&self) -> Option<bool> {
         self.0.return_value()
     }
+
     /// Overrides the result. Return Handled/Stop in Pre to also block processing.
     pub fn set_return(&mut self, result: bool) {
         self.0.set_return(result);
@@ -185,6 +194,7 @@ macro_rules! weapon_context {
         }
     };
 }
+
 weapon_context!(WeaponCanUseContext);
 weapon_context!(WeaponEquipContext);
 impl WeaponCanUseContext<'_> {
@@ -192,6 +202,7 @@ impl WeaponCanUseContext<'_> {
     pub fn return_value(&self) -> Option<bool> {
         self.0.return_value()
     }
+
     /// Overrides eligibility. Return Handled/Stop in Pre to skip the engine check.
     pub fn set_return(&mut self, result: bool) {
         self.0.set_return(result);

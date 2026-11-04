@@ -6,7 +6,9 @@
 #include "sdk_bindings.hpp"
 #include "callbacks.hpp"
 #include "network_observer.hpp"
+
 #include <interfaces/interfaces.h>
+
 #include <algorithm>
 #include <cstring>
 #include <memory>
@@ -24,6 +26,7 @@ struct ConVarCallback
 
 const S2RNativeConVarApi* native_convars = nullptr;
 const S2RNativePluginContextApi* plugin_context = nullptr;
+
 std::unordered_map<uint64_t, std::shared_ptr<source2rust::raw_sdk::Callback>> callbacks;
 uint64_t next_callback = 0;
 
@@ -37,8 +40,7 @@ void ConVarChanged(void* context, void* ref, int32_t slot, const char* value, co
 {
     source2rust::raw_sdk::CallScope scope;
     auto* callback = static_cast<ConVarCallback*>(context);
-    callback->call(callback->data, static_cast<ConVarRefAbstract*>(ref), slot, value, oldValue,
-                   static_cast<ConVarUserInfoSet_t*>(userInfo));
+    callback->call(callback->data, static_cast<ConVarRefAbstract*>(ref), slot, value, oldValue, static_cast<ConVarUserInfoSet_t*>(userInfo));
 }
 
 void DropConVarCallback(void* context)
@@ -52,13 +54,14 @@ bool Load(const S2RHostApi* host)
 {
     if (!host || host->version != static_cast<int>(API_VERSION))
         return false;
+
     auto* api = static_cast<const S2RNativeEngineApi*>(host->get_interface("S2RNativeEngineApi001", API_VERSION));
     if (!api || !api->get_global || !api->sdk_abi || std::strcmp(api->sdk_abi, S2R_SDK_ABI) != 0)
     {
-        host->log(LOG_ERROR,
-                  "SDK extension: host and extension were built against different SDK headers or the native engine service is missing");
+        host->log(LOG_ERROR, "SDK extension: host and extension were built against different SDK headers or the native engine service is missing");
         return false;
     }
+
 #define S2R_GLOBAL(variable) variable = static_cast<decltype(variable)>(api->get_global(#variable))
     S2R_GLOBAL(g_pCVar);
     S2R_GLOBAL(g_pSchemaSystem);
@@ -70,17 +73,23 @@ bool Load(const S2RHostApi* host)
     S2R_GLOBAL(g_pResourceSystem);
     S2R_GLOBAL(g_pGameResourceServiceServer);
 #undef S2R_GLOBAL
+
     plugin_context = static_cast<const S2RNativePluginContextApi*>(api->get_global("S2RNativePluginContextApi"));
+
     if constexpr (kBuiltinAdapters)
     {
         native_convars = static_cast<const S2RNativeConVarApi*>(host->get_interface("S2RNativeConVarApi001", API_VERSION));
+
         if (!source2rust::raw_sdk::InitializeNetworkObservers(host, api))
             host->log(LOG_WARN, "SDK extension: network observers unavailable (KHook or timers missing)");
+
         if (!source2rust::raw_sdk::Available("convar_callbacks"))
             host->log(LOG_WARN, "SDK extension: global ConVar callbacks unavailable (native ConVar service missing)");
     }
+
     if (kGeneratedListeners && !source2rust::raw_sdk::Available("callbacks"))
         host->log(LOG_WARN, "SDK extension: generated listeners unavailable (plugin context missing)");
+
     return true;
 }
 
@@ -88,6 +97,7 @@ void Unload()
 {
     if constexpr (kBuiltinAdapters)
         source2rust::raw_sdk::ShutdownNetworkObservers();
+
     callbacks.clear();
     plugin_context = nullptr;
     native_convars = nullptr;
@@ -96,6 +106,7 @@ void Unload()
 void ClearPlugin(uintptr_t owner)
 {
     source2rust::raw_sdk::ClearCallbacks(owner);
+
     if constexpr (kBuiltinAdapters)
         source2rust::raw_sdk::CollectNetworkObservers();
 }
@@ -112,10 +123,12 @@ uintptr_t ICvar_InstallGlobalChangeCallback(ICvar* self, ConVarChangeCallback ca
 {
     if (!native_convars || !native_convars->hook_global || !self || !callback || !release)
         return 0;
+
     auto context = std::make_unique<ConVarCallback>(ConVarCallback{callback, data, release});
     const auto token = native_convars->hook_global(self, &ConVarChanged, context.get(), &DropConVarCallback);
     if (token)
         context.release();
+
     return token;
 }
 
@@ -133,10 +146,13 @@ bool Available(const char* service) noexcept
 {
     if (std::strcmp(service, "network_observer") == 0)
         return kBuiltinAdapters && NetworkObserversAvailable();
+
     if (std::strcmp(service, "callbacks") == 0)
         return plugin_context && plugin_context->active && plugin_context->can_register && plugin_context->invoke;
+
     if (std::strcmp(service, "convar_callbacks") == 0)
         return native_convars && native_convars->hook_global && native_convars->unhook;
+
     return false;
 }
 
@@ -144,14 +160,18 @@ uint64_t Subscribe(std::shared_ptr<Callback> callback)
 {
     if (!Available("callbacks") || !callback->m_Release || next_callback == UINT64_MAX)
         return 0;
+
     const auto owner = plugin_context->active();
     if (!plugin_context->can_register(owner))
         return 0;
+
     const auto token = ++next_callback;
     callbacks.emplace(token, callback);
+
     callback->m_Token = token;
     callback->m_Owner = owner;
     callback->m_Attached = true;
+
     try
     {
         callback->Attach();
@@ -171,11 +191,14 @@ bool Unsubscribe(uint64_t token)
     const auto found = callbacks.find(token);
     if (found == callbacks.end())
         return false;
+
     auto callback = found->second;
     if (plugin_context->active() != callback->m_Owner)
         throw std::logic_error("subscription belongs to another plugin");
+
     if (!callback->Active())
         return false;
+
     callback->Close();
     return true;
 }
@@ -184,13 +207,10 @@ void ClearCallbacks(uintptr_t owner) noexcept
 {
     while (true)
     {
-        const auto found = std::find_if(callbacks.begin(), callbacks.end(),
-                                        [owner](const auto& entry)
-                                        {
-                                            return entry.second->m_Owner == owner;
-                                        });
+        const auto found = std::find_if(callbacks.begin(), callbacks.end(), [owner](const auto& entry) { return entry.second->m_Owner == owner; });
         if (found == callbacks.end())
             return;
+
         auto callback = found->second;
         callback->Close();
     }
@@ -199,10 +219,13 @@ void ClearCallbacks(uintptr_t owner) noexcept
 void Callback::Close() noexcept
 {
     CallScope scope;
+
     m_Active = false;
     if (std::exchange(m_Attached, false))
         Detach();
+
     callbacks.erase(m_Token);
+
     if (!m_Depth)
         Release();
 }
@@ -221,8 +244,10 @@ void Callback::DispatchCall(void (*invoke)(void*), void* data) const
 {
     if (std::this_thread::get_id() != m_Thread || !Active())
         return;
+
     const auto keep_alive = shared_from_this();
     CallScope scope;
+
     const CallbackCall call{invoke, data};
     const_cast<Callback*>(this)->Invoke(call);
 }
@@ -231,6 +256,7 @@ void Callback::Invoke(const CallbackCall& call)
 {
     if (!m_Active)
         return;
+
     ++m_Depth;
     try
     {
@@ -242,6 +268,7 @@ void Callback::Invoke(const CallbackCall& call)
             Release();
         throw;
     }
+
     if (!--m_Depth && !m_Active)
         Release();
 }
@@ -251,7 +278,7 @@ void Callback::Invoke(const CallbackCall& call)
 
 extern "C" const S2RExtensionApi* s2r_sdk_extension_api(uint32_t version)
 {
-    static const S2RExtensionApi api{
-        sizeof(S2RExtensionApi), EXTENSION_ABI_VERSION, &Load, &Unload, &source2rust::raw_sdk::GetInterface, &Busy, &ClearPlugin};
+    static const S2RExtensionApi api{sizeof(S2RExtensionApi), EXTENSION_ABI_VERSION, &Load, &Unload, &source2rust::raw_sdk::GetInterface, &Busy, &ClearPlugin};
+
     return version == EXTENSION_ABI_VERSION ? &api : nullptr;
 }

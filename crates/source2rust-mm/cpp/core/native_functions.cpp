@@ -29,8 +29,15 @@ thread_local unsigned g_DispatchDepth;
 
 struct DispatchScope
 {
-    DispatchScope() { ++g_DispatchDepth; }
-    ~DispatchScope() { --g_DispatchDepth; }
+    DispatchScope()
+    {
+        ++g_DispatchDepth;
+    }
+
+    ~DispatchScope()
+    {
+        --g_DispatchDepth;
+    }
 };
 
 size_t TypeSize(S2RNativeType type)
@@ -137,9 +144,7 @@ struct State
         std::atomic<bool> enabled{true};
         std::atomic<bool> removed{false};
 
-        explicit Installation(State* state)
-            : state(state),
-              signature(s2r_native_signature_create(state->types.data(), state->types.size(), state->result))
+        explicit Installation(State* state) : state(state), signature(s2r_native_signature_create(state->types.data(), state->types.size(), state->result))
         {
         }
 
@@ -159,10 +164,7 @@ struct State
     size_t references = 0;
     std::shared_ptr<const Subscribers> subscribers = std::make_shared<Subscribers>();
 
-    State(void* address, const S2RNativeType* arguments, size_t count, S2RNativeType result)
-        : address(address),
-          result(result),
-          signature(nullptr)
+    State(void* address, const S2RNativeType* arguments, size_t count, S2RNativeType result) : address(address), result(result), signature(nullptr)
     {
         if (count)
             types.assign(arguments, arguments + count);
@@ -174,7 +176,10 @@ struct State
         s2r_native_signature_destroy(signature);
     }
 
-    auto Key() const { return std::pair(reinterpret_cast<uintptr_t>(vtable ? static_cast<void*>(vtable + index) : address), vtable != nullptr); }
+    auto Key() const
+    {
+        return std::pair(reinterpret_cast<uintptr_t>(vtable ? static_cast<void*>(vtable + index) : address), vtable != nullptr);
+    }
 
     S2RNativeValue Call(void* target, const S2RNativeValue* values)
     {
@@ -197,8 +202,7 @@ struct State
         int32_t action = HOOK_CONTINUE;
         for (const auto& subscription : *snapshot)
         {
-            if (!subscription->enabled || subscription->post != frame.post ||
-                (subscription->instance && instance != reinterpret_cast<uintptr_t>(subscription->instance)))
+            if (!subscription->enabled || subscription->post != frame.post || (subscription->instance && instance != reinterpret_cast<uintptr_t>(subscription->instance)))
                 continue;
             ActivePluginScope active(subscription->owner);
             action = (std::max) (action, subscription->callback(subscription->data, &frame));
@@ -243,9 +247,7 @@ struct State
                     std::memcpy(&frame.result, current, returnSize);
 
             const auto action = installation.enabled.load(std::memory_order_relaxed) ? state.Dispatch(frame) : HOOK_CONTINUE;
-            const auto nativeAction = action >= HOOK_HANDLED ? KHook::Action::Supersede
-                                      : frame.return_changed ? KHook::Action::Override
-                                                             : KHook::Action::Ignore;
+            const auto nativeAction = action >= HOOK_HANDLED ? KHook::Action::Supersede : frame.return_changed ? KHook::Action::Override : KHook::Action::Ignore;
             if (!frame.post)
             {
                 // Another installation may own KHook's return callback; keep our scope through Post with recall.
@@ -280,11 +282,10 @@ struct State
 #else
         const unsigned stackSize = static_cast<unsigned>(types.size()) * 8;
 #endif
-        installation->id = vtable
-            ? KHook::SetupVirtualHook(vtable, static_cast<int>(index), installation.get(), reinterpret_cast<void*>(&Removed),
-                                     callbacks[Pre], callbacks[Post], callbacks[Return], callbacks[Original], stackSize, true)
-            : KHook::SetupHook(address, installation.get(), reinterpret_cast<void*>(&Removed), callbacks[Pre], callbacks[Post],
-                               callbacks[Return], callbacks[Original], stackSize, true);
+        installation->id = vtable ? KHook::SetupVirtualHook(vtable, static_cast<int>(index), installation.get(), reinterpret_cast<void*>(&Removed), callbacks[Pre], callbacks[Post],
+                                                            callbacks[Return], callbacks[Original], stackSize, true)
+                                  : KHook::SetupHook(address, installation.get(), reinterpret_cast<void*>(&Removed), callbacks[Pre], callbacks[Post], callbacks[Return],
+                                                     callbacks[Original], stackSize, true);
         if (installation->id == KHook::INVALID_HOOK)
             return false;
         hook = std::move(installation);
@@ -352,8 +353,7 @@ bool Dispatching()
     return g_DispatchDepth != 0;
 }
 
-static uint64_t CreateFunction(void* address, const S2RNativeType* arguments, size_t count, S2RNativeType result,
-                               void** vtable, size_t index, void* instance)
+static uint64_t CreateFunction(void* address, const S2RNativeType* arguments, size_t count, S2RNativeType result, void** vtable, size_t index, void* instance)
 {
     const auto owner = s2r_plugin_get_active();
     if (!s2r_plugin_can_register(owner) || owner == g_UnloadingPlugin || !address || count > NATIVE_MAX_ARGUMENTS || (count && !arguments) ||
@@ -370,8 +370,7 @@ static uint64_t CreateFunction(void* address, const S2RNativeType* arguments, si
         if (it != g_States.end())
         {
             state = it->second;
-            if (state->result != result || state->types.size() != count ||
-                (count && !std::equal(state->types.begin(), state->types.end(), arguments)))
+            if (state->result != result || state->types.size() != count || (count && !std::equal(state->types.begin(), state->types.end(), arguments)))
                 return 0;
         }
         else
@@ -402,8 +401,7 @@ uint64_t Create(void* address, const S2RNativeType* arguments, size_t count, S2R
 
 uint64_t CreateVirtual(void** vtable, size_t index, void* instance, const S2RNativeType* arguments, size_t count, S2RNativeType result)
 {
-    if (!vtable || index > static_cast<size_t>((std::numeric_limits<int>::max)()) ||
-        count == 0 || !arguments || arguments[0] != S2RNativeType::Pointer)
+    if (!vtable || index > static_cast<size_t>((std::numeric_limits<int>::max)()) || count == 0 || !arguments || arguments[0] != S2RNativeType::Pointer)
         return 0;
     return CreateFunction(vtable[index], arguments, count, result, vtable, index, instance);
 }
@@ -422,11 +420,7 @@ void Close(uint64_t handle)
         Retire(state);
     }
     // Remove ownership before releasing captures: destructors can close handles or create new functions.
-    RemoveSubscribers(state,
-                      [handle](const auto& subscription)
-                      {
-                          return subscription->function == handle;
-                      });
+    RemoveSubscribers(state, [handle](const auto& subscription) { return subscription->function == handle; });
 }
 
 bool Invoke(uint64_t handle, const S2RNativeValue* arguments, S2RNativeValue* result, bool bypass)
@@ -437,9 +431,8 @@ bool Invoke(uint64_t handle, const S2RNativeValue* arguments, S2RNativeValue* re
     const auto state = function->state;
     if (function->instance && arguments[0].bits != reinterpret_cast<uintptr_t>(function->instance))
         return false;
-    void* target = state->vtable
-        ? (bypass ? KHook::FindOriginalVirtual(state->vtable, static_cast<int>(state->index)) : state->vtable[state->index])
-        : (bypass ? KHook::FindOriginal(state->address) : state->address);
+    void* target = state->vtable ? (bypass ? KHook::FindOriginalVirtual(state->vtable, static_cast<int>(state->index)) : state->vtable[state->index])
+                                 : (bypass ? KHook::FindOriginal(state->address) : state->address);
     *result = state->Call(target, arguments);
     return true;
 }
@@ -515,11 +508,7 @@ void Initialize()
 
 void CollectRetired()
 {
-    std::erase_if(g_Retired,
-                  [](const auto& retired)
-                  {
-                      return retired.installation->removed.load(std::memory_order_acquire);
-                  });
+    std::erase_if(g_Retired, [](const auto& retired) { return retired.installation->removed.load(std::memory_order_acquire); });
 }
 
 void Shutdown()

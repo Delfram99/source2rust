@@ -12,7 +12,7 @@ NamespaceIndentation: None
 ContinuationIndentWidth: 4
 LambdaBodyIndentation: Signature
 
-ColumnLimit: 140
+ColumnLimit: 180
 
 BreakBeforeBraces: Allman
 InsertBraces: false
@@ -25,7 +25,7 @@ AllowShortCaseLabelsOnASingleLine: false
 AllowShortFunctionsOnASingleLine: None
 AllowShortIfStatementsOnASingleLine: Never
 AllowShortLoopsOnASingleLine: false
-AllowShortLambdasOnASingleLine: None
+AllowShortLambdasOnASingleLine: Inline
 AllowShortEnumsOnASingleLine: false
 
 BinPackArguments: true

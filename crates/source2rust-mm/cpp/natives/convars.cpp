@@ -16,7 +16,9 @@ namespace
 class ConVarWriteRef : public ConVarRefAbstract
 {
 public:
-    explicit ConVarWriteRef(const ConVarRefAbstract& ref) : ConVarRefAbstract(ref) {}
+    explicit ConVarWriteRef(const ConVarRefAbstract& ref) : ConVarRefAbstract(ref)
+    {
+    }
 
     template <typename T>
     void Set(T value)
@@ -162,8 +164,7 @@ bool GetConVarVector(uint64_t handle, float* value)
 bool SetConVarVector(uint64_t handle, const float* value)
 {
     auto* ref = g_ConVars.Get(handle);
-    if (!ref || !value || ref->GetType() != EConVarType_Vector3 || !std::isfinite(value[0]) || !std::isfinite(value[1]) ||
-        !std::isfinite(value[2]))
+    if (!ref || !value || ref->GetType() != EConVarType_Vector3 || !std::isfinite(value[0]) || !std::isfinite(value[1]) || !std::isfinite(value[2]))
         return false;
     const Vector vector(value[0], value[1], value[2]);
     if (ref->IsFlagSet(FCVAR_PERFORMING_CALLBACKS))

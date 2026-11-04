@@ -191,8 +191,7 @@ bool UserMessageManager::Send(uint64_t handle)
     if (!message->Proto().IsInitialized())
         return false;
 
-    g_pGameEventSystem->PostEventAbstract(CSplitScreenSlot(-1), false, ABSOLUTE_PLAYER_LIMIT, &message->recipients,
-                                         message->type, message->data, 0, message->buffer);
+    g_pGameEventSystem->PostEventAbstract(CSplitScreenSlot(-1), false, ABSOLUTE_PLAYER_LIMIT, &message->recipients, message->type, message->data, 0, message->buffer);
     return true;
 }
 
@@ -281,8 +280,7 @@ int32_t UserMessageManager::Dispatch(MessageContext& message, int32_t mode)
         if (current == entries.end())
             break;
 
-        if (current->second != snapshot &&
-            std::find(current->second->begin(), current->second->end(), subscription) == current->second->end())
+        if (current->second != snapshot && std::find(current->second->begin(), current->second->end(), subscription) == current->second->end())
             continue;
 
         ActivePluginScope scope(subscription.owner);
@@ -291,7 +289,7 @@ int32_t UserMessageManager::Dispatch(MessageContext& message, int32_t mode)
         const auto action = subscription.callback(message.handle);
         message.owner = 0;
 
-        result = (std::max)(result, action);
+        result = (std::max) (result, action);
 
         if (mode == EVENT_HOOK_PRE && action >= HOOK_STOP)
             break;
@@ -299,33 +297,29 @@ int32_t UserMessageManager::Dispatch(MessageContext& message, int32_t mode)
     return result;
 }
 
-KHook::Return<void> UserMessageManager::Hook_PostEvent(IGameEventSystem* system, CSplitScreenSlot slot, bool localOnly,
-                                                     int clientCount, const uint64* clients, INetworkMessageInternal* type,
-                                                     const CNetMessage* data, unsigned long size, NetChannelBufType_t buffer)
+KHook::Return<void> UserMessageManager::Hook_PostEvent(IGameEventSystem* system, CSplitScreenSlot slot, bool localOnly, int clientCount, const uint64* clients,
+                                                       INetworkMessageInternal* type, const CNetMessage* data, unsigned long size, NetChannelBufType_t buffer)
 {
     auto& manager = g_UserMessages;
     if (!manager.m_Current && !manager.m_Subscriptions[0].contains(type->GetNetMessageInfo()->m_MessageId))
         return {KHook::Action::Ignore};
 
     const uint64 recipients = RecipientMask(clientCount, clients);
-    MessageContext message{manager.NextHandle(), 0, type, const_cast<CNetMessage*>(data), recipients, buffer,
-                           false, false, manager.m_Current};
+    MessageContext message{manager.NextHandle(), 0, type, const_cast<CNetMessage*>(data), recipients, buffer, false, false, manager.m_Current};
     manager.m_Current = &message;
     const auto action = manager.Dispatch(message, EVENT_HOOK_PRE);
 
     const bool changedRecipients = message.recipients != recipients;
     const auto hookAction = action >= HOOK_HANDLED ? KHook::Action::Supersede : KHook::Action::Ignore;
-    const auto result = KHook::Recall(kPostEvent, KHook::Return<void>{hookAction}, system, slot, localOnly,
-                                      changedRecipients ? ABSOLUTE_PLAYER_LIMIT : clientCount,
+    const auto result = KHook::Recall(kPostEvent, KHook::Return<void>{hookAction}, system, slot, localOnly, changedRecipients ? ABSOLUTE_PLAYER_LIMIT : clientCount,
                                       changedRecipients ? &message.recipients : clients, type, data, size, message.buffer);
     manager.m_Current = message.previous;
 
     return result;
 }
 
-KHook::Return<void> UserMessageManager::Hook_PostEventPost(IGameEventSystem*, CSplitScreenSlot, bool, int clientCount,
-                                                         const uint64* clients, INetworkMessageInternal* type,
-                                                         const CNetMessage* data, unsigned long, NetChannelBufType_t buffer)
+KHook::Return<void> UserMessageManager::Hook_PostEventPost(IGameEventSystem*, CSplitScreenSlot, bool, int clientCount, const uint64* clients, INetworkMessageInternal* type,
+                                                           const CNetMessage* data, unsigned long, NetChannelBufType_t buffer)
 {
     auto& manager = g_UserMessages;
     auto* message = manager.m_Current;
