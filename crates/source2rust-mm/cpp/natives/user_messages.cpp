@@ -144,7 +144,13 @@ bool UserMessageClearField(uint64_t handle, const char* field)
 bool UserMessageDebugString(uint64_t handle, uint8_t* output, uint32_t capacity, uint32_t* length)
 {
     auto* message = g_UserMessages.Find(handle);
-    return message && protobuf::CopyBytes(message->Proto().DebugString(), output, capacity, length);
+    const auto* info = message && message->type ? message->type->GetNetMessageInfo() : nullptr;
+    if (!info || !info->m_pBinding)
+        return false;
+
+    CUtlString text;
+    info->m_pBinding->ToString(message->data, text);
+    return protobuf::CopyBytes(text.String(), output, capacity, length);
 }
 
 bool UserMessageHook(int32_t messageId, int32_t mode, bool incoming, S2RUserMessageCallback callback)

@@ -1,10 +1,12 @@
 #pragma once
 
+#include "protobuf_reflection.hpp"
 #include <google/protobuf/message.h>
-#include <networksystem/inetworkmessages.h>
 #include <tier0/utlbuffer.h>
 #include <limits>
 #include <stdexcept>
+#include <unordered_set>
+#include <vector>
 
 #ifdef GetMessage
 #pragma push_macro("GetMessage")
@@ -20,6 +22,8 @@ inline void CheckField(const google::protobuf::Message* message, const google::p
 {
     if (!message || !field || field->containing_type() != message->GetDescriptor())
         throw std::invalid_argument("field does not belong to this protobuf message");
+    if (!protobuf::PrepareFields(*message) || (field->is_extension() && field->file()->pool() != google::protobuf::DescriptorPool::generated_pool()))
+        throw std::invalid_argument("unsupported foreign protobuf reflection schema");
 }
 
 inline void CheckValue(const google::protobuf::Message* message, const google::protobuf::FieldDescriptor* field, int type, int index, bool append)
@@ -39,13 +43,37 @@ inline void CheckValue(const google::protobuf::Message* message, const google::p
 }
 }  // namespace protobuf_detail
 
-inline google::protobuf::Message* CNetMessage_Message(CNetMessage* message)
-{
-    return message ? static_cast<google::protobuf::Message*>(message->AsProto()) : nullptr;
-}
-
 inline const google::protobuf::Descriptor* ProtobufMessage_Descriptor(const google::protobuf::Message* message)
 {
+    if (!message)
+        throw std::invalid_argument("null protobuf message");
+
+    // Field and descriptor handles can outlive this call. Prepare every reachable type
+    // before exposing them, without retaining pointers to the caller's descriptor pool.
+    std::vector<const google::protobuf::Message*> pending{message};
+    std::unordered_set<const google::protobuf::Descriptor*> visited;
+    while (!pending.empty())
+    {
+        const auto* current = pending.back();
+        pending.pop_back();
+        const auto* descriptor = current->GetDescriptor();
+        if (!visited.insert(descriptor).second)
+            continue;
+        if (!protobuf::PrepareFields(*current))
+            throw std::invalid_argument("unsupported foreign protobuf reflection schema");
+
+        auto* factory = current->GetReflection()->GetMessageFactory();
+        for (int i = 0; i < descriptor->field_count(); ++i)
+        {
+            const auto* field = descriptor->field(i);
+            if (field->cpp_type() != google::protobuf::FieldDescriptor::CPPTYPE_MESSAGE)
+                continue;
+            const auto* prototype = factory->GetPrototype(field->message_type());
+            if (!prototype)
+                throw std::invalid_argument("protobuf message prototype is unavailable");
+            pending.push_back(prototype);
+        }
+    }
     return message->GetDescriptor();
 }
 
@@ -66,12 +94,12 @@ inline size_t ProtobufMessage_ByteSize(const google::protobuf::Message* message)
 
 inline bool ProtobufMessage_Serialize(const google::protobuf::Message* message, void* output, size_t capacity)
 {
-    return capacity <= static_cast<size_t>(std::numeric_limits<int>::max()) && (output || !capacity) && message->SerializeToArray(output, static_cast<int>(capacity));
+    return capacity <= static_cast<size_t>((std::numeric_limits<int>::max)()) && (output || !capacity) && message->SerializeToArray(output, static_cast<int>(capacity));
 }
 
 inline bool ProtobufMessage_Parse(google::protobuf::Message* message, const void* input, size_t size)
 {
-    return size <= static_cast<size_t>(std::numeric_limits<int>::max()) && (input || !size) && message->ParseFromArray(input, static_cast<int>(size));
+    return size <= static_cast<size_t>((std::numeric_limits<int>::max)()) && (input || !size) && message->ParseFromArray(input, static_cast<int>(size));
 }
 
 inline void ProtobufMessage_Clear(google::protobuf::Message* message)
@@ -125,7 +153,7 @@ inline void ProtobufMessage_GetString(const google::protobuf::Message* message, 
     protobuf_detail::CheckValue(message, field, google::protobuf::FieldDescriptor::CPPTYPE_STRING, index, false);
     const auto* reflection = message->GetReflection();
     const auto value = field->is_repeated() ? reflection->GetRepeatedString(*message, field, index) : reflection->GetString(*message, field);
-    if (value.size() > static_cast<size_t>(std::numeric_limits<int>::max()))
+    if (value.size() > static_cast<size_t>((std::numeric_limits<int>::max)()))
         throw std::length_error("protobuf string exceeds CUtlBuffer capacity");
     output->Clear();
     output->Put(value.data(), static_cast<int>(value.size()));

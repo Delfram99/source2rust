@@ -1,17 +1,18 @@
 {
   "binding_inputs": {
-    "adapters.hpp": "9588aec2578f9af6abd9c773568c7d9775ca97ba952b3f4d78fad0d64010ddf1",
+    "adapters.hpp": "d645cb71cfcba8644a53eb380c386383220d9a543a8a96f570b20d1389426bcd",
     "adapters/convar.hpp": "4cd0a84bc9aab03f6b2d056e80419cf8b39c5752476d5608d1556e5068e63688",
-    "adapters/protobuf.hpp": "3c5e5be9fb655c9672169c7a5b4161c5d7ce79611173796f8d8406749d849d8a",
+    "adapters/protobuf.hpp": "797eee33828e68d588ee06aa1b5f25e40d76f6a0e3a9e6c92e0978d24ac29bf5",
     "adapters/schema.hpp": "4fd196ceb80d4faf0a0d7e7a4243d7ec22f4505544bda4d5eb8ec05730b801b8",
     "adapters/vector.hpp": "49eb8034db1ee1eb8df989e0d1d94b427b5238c1613a765163ccf8e4966bde92",
     "bridge.hpp": "a2987f411c9a5c42004bcb9a557365e1348f4e8f3e9e256e5b931bcb2a92e400",
     "callbacks.hpp": "86cc2b40f9efcd65b7cb4a4c9fe53198404c8b3e2ecc70fd78157a77cf71891f",
     "hooks.hpp": "89f5d1d81036b97b1dec74d8f50ce7f9df4e95e91d6a270cbcbbee5488fdf014",
+    "protobuf_reflection.hpp": "46dcafeb8d214cd9fea824d7641b1c66e158a9188bf195e5f7ed9c844ea1a1fe",
     "safety-exclusions.json": "c6354578e6da1c1a4011e1d20252fb969c208df1e7052ef63678214b01caf3aa"
   },
   "config_hash": "3653f08a04b361c48a9ed4e87cf802d4f7a4a2594a2d9b55fddfbccdfa4ea249",
-  "contract": "b7a567b077980ce2c3a98378d5f471e2d370d1cde810059e9b5bf5265dcf803b",
+  "contract": "bcd16fd351838ce1460957ea6474c7385d01d865e6eaa37dd03aa1f5c48c8cf9",
   "declarations": [
     {
       "declaration": "::LoggingSystem_FindChannel LoggingChannelID_t (const char *)",

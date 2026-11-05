@@ -10,6 +10,7 @@
 #include <tier0/utlbuffer.h>
 #include <tier0/keyvalues.h>
 #include <tier0/logging.h>
+#include <networksystem/inetworkmessages.h>
 #include <memory>
 
 #include "adapters/convar.hpp"
@@ -67,6 +68,11 @@ inline CKV3MemberName CKV3MemberName_FromText(const char* text, UtlSymLargeId_t 
 inline void CServerSideClientBase_ClientPrintfText(CServerSideClientBase* self, const char* text)
 {
     self->ClientPrintf("%s", text);
+}
+
+inline google::protobuf::Message* CNetMessage_Message(CNetMessage* message)
+{
+    return message ? static_cast<google::protobuf::Message*>(message->AsProto()) : nullptr;
 }
 
 inline void INetworkGameServer_BroadcastPrintfText(INetworkGameServer* self, const char* text)

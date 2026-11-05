@@ -497,6 +497,10 @@ fn emit_rerun_directives(paths: &ProjectPaths, project_sources: &[PathBuf], depe
         }
     }
     println!("cargo::rerun-if-changed={}", paths.cpp_dir.display());
+    println!(
+        "cargo::rerun-if-changed={}",
+        paths.root.join("crates/source2rust-sys/native/protobuf_reflection.hpp").display()
+    );
     for file in [&paths.plugin_metadata, &paths.build_config, &paths.manifest] {
         println!("cargo::rerun-if-changed={}", file.display());
     }

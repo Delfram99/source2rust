@@ -23,6 +23,8 @@
 //! Indices are zero-based. Nested paths can address fields such as `items[0].name`;
 //! [`OwnedUserMessage::add_message`] appends a nested repeated message and returns
 //! its index. Unknown names, wrong types and invalid indices are errors, not defaults.
+//! Field reflection rejects engine schemas with `oneof`, weak fields or maps.
+//! [`UserMessage::debug_string`] uses the engine's formatter and remains available.
 //!
 //! | Protobuf field | Rust value / method suffix | Example getter |
 //! | --- | --- | --- |

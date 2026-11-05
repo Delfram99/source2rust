@@ -1,4 +1,5 @@
 #include "protobuf.hpp"
+#include "../../../../source2rust-sys/native/protobuf_reflection.hpp"
 
 #include <charconv>
 #include <cstring>
@@ -42,6 +43,8 @@ Field<T> Find(T& root, const char* path)
     std::string_view remaining(path);
     for (;;)
     {
+        if (!PrepareFields(*message))
+            return {};
         const auto dot = remaining.find('.');
         const auto segment = remaining.substr(0, dot);
         const auto bracket = segment.find('[');
@@ -93,6 +96,8 @@ bool Store(T value, uint8_t* output, uint32_t size)
 
 bool Components(const Message& message, S2RUserMessageValueType kind, const FieldDescriptor** fields, int& count)
 {
+    if (!PrepareFields(message))
+        return false;
     const bool color = kind == S2RUserMessageValueType::Color;
     count = color ? 4 : kind == S2RUserMessageValueType::Vector2D ? 2 : 3;
     const char* names[] = {color ? "r" : "x", color ? "g" : "y", color ? "b" : "z", "a"};
