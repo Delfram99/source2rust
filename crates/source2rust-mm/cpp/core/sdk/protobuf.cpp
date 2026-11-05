@@ -164,8 +164,10 @@ bool Read(const Message& message, const char* path, int32_t index, S2RUserMessag
 #undef READ_VALUE
 }
 
-bool Write(Message& message, const char* path, int32_t index, S2RUserMessageValueType kind, const uint8_t* input, uint32_t size)
+bool Write(Message& root, const char* path, int32_t index, S2RUserMessageValueType kind, const uint8_t* input, uint32_t size)
 {
+    Mutation mutation(root);
+    auto& message = mutation.Get();
     const auto field = Find(std::as_const(message), path);
     if (!field || !field.Accepts(index, true) || !input)
         return false;
@@ -186,6 +188,7 @@ bool Write(Message& message, const char* path, int32_t index, S2RUserMessageValu
             reflection->Set##Method(object, descriptor, value);                         \
         else                                                                            \
             reflection->SetRepeated##Method(object, descriptor, index, value);          \
+        mutation.Commit();                                                              \
         return true;                                                                    \
     }
 
@@ -204,6 +207,7 @@ bool Write(Message& message, const char* path, int32_t index, S2RUserMessageValu
             reflection->SetEnumValue(object, descriptor, value);
         else
             reflection->SetRepeatedEnumValue(object, descriptor, index, value);
+        mutation.Commit();
         return true;
     }
 
@@ -247,6 +251,7 @@ bool Write(Message& message, const char* path, int32_t index, S2RUserMessageValu
                     nested->GetReflection()->SetFloat(nested, fields[i], value);
                 }
             }
+            mutation.Commit();
             return true;
         }
     }
@@ -278,20 +283,19 @@ bool ReadString(const Message& message, const char* path, int32_t index, uint8_t
     return CopyBytes(text, output, capacity, length);
 }
 
-bool WriteString(Message& message, const char* path, int32_t index, const uint8_t* input, uint32_t length)
+bool WriteString(Message& root, const char* path, int32_t index, const uint8_t* input, uint32_t length)
 {
+    Mutation mutation(root);
+    auto& message = mutation.Get();
     const auto field = Find(std::as_const(message), path);
     if (!field || !field.Accepts(index, true) || field.descriptor->cpp_type() != FieldDescriptor::CPPTYPE_STRING || (!input && length))
         return false;
-    std::string text(input ? reinterpret_cast<const char*>(input) : "", length);
     const auto* reflection = field.message->GetReflection();
     auto* object = MutableParent(message, path, field);
-    if (index == -2)
-        reflection->AddString(object, field.descriptor, std::move(text));
-    else if (index == -1)
-        reflection->SetString(object, field.descriptor, std::move(text));
-    else
-        reflection->SetRepeatedString(object, field.descriptor, index, std::move(text));
+    const int position = index == -2 ? reflection->FieldSize(*object, field.descriptor) : index;
+    if (!EditString(*object, field.descriptor, position, StringEdit::Set, {input ? reinterpret_cast<const char*>(input) : "", length}))
+        return false;
+    mutation.Commit();
     return true;
 }
 
@@ -314,40 +318,66 @@ bool RepeatedCount(const Message& message, const char* path, int32_t* output)
     return true;
 }
 
-bool RemoveRepeated(Message& message, const char* path, int32_t index)
+bool RemoveRepeated(Message& root, const char* path, int32_t index)
 {
+    Mutation mutation(root);
+    auto& message = mutation.Get();
     const auto field = Find(std::as_const(message), path);
     if (!field || index < 0 || !field.Accepts(index))
         return false;
     const auto* reflection = field.message->GetReflection();
     const int count = reflection->FieldSize(*field.message, field.descriptor);
     auto* object = MutableParent(message, path, field);
-    for (int i = index; i + 1 < count; ++i)
-        reflection->SwapElements(object, field.descriptor, i, i + 1);
-    reflection->RemoveLast(object, field.descriptor);
+    if (field.descriptor->cpp_type() == FieldDescriptor::CPPTYPE_STRING)
+    {
+        if (!EditString(*object, field.descriptor, index, StringEdit::Remove))
+            return false;
+    }
+    else
+    {
+        for (int i = index; i + 1 < count; ++i)
+            reflection->SwapElements(object, field.descriptor, i, i + 1);
+        reflection->RemoveLast(object, field.descriptor);
+    }
+    mutation.Commit();
     return true;
 }
 
-bool AddMessage(Message& message, const char* path, int32_t* index)
+bool AddMessage(Message& root, const char* path, int32_t* index)
 {
+    Mutation mutation(root);
+    auto& message = mutation.Get();
     const auto field = Find(std::as_const(message), path);
     if (!field || !field.descriptor->is_repeated() || field.descriptor->cpp_type() != FieldDescriptor::CPPTYPE_MESSAGE || !index)
         return false;
     const auto* reflection = field.message->GetReflection();
     *index = reflection->FieldSize(*field.message, field.descriptor);
     reflection->AddMessage(MutableParent(message, path, field), field.descriptor);
+    mutation.Commit();
     return true;
 }
 
-bool ClearField(Message& message, const char* path)
+bool ClearField(Message& root, const char* path)
 {
+    Mutation mutation(root);
+    auto& message = mutation.Get();
     const auto field = Find(std::as_const(message), path);
     if (!field)
         return false;
     const auto* reflection = field.message->GetReflection();
     const bool present = field.descriptor->is_repeated() ? reflection->FieldSize(*field.message, field.descriptor) > 0 : reflection->HasField(*field.message, field.descriptor);
     if (present)
-        reflection->ClearField(MutableParent(message, path, field), field.descriptor);
+    {
+        auto* object = MutableParent(message, path, field);
+        if (field.descriptor->cpp_type() == FieldDescriptor::CPPTYPE_STRING)
+        {
+            if (!EditString(*object, field.descriptor, -1, StringEdit::Clear))
+                return false;
+        }
+        else
+            reflection->ClearField(object, field.descriptor);
+        mutation.Commit();
+    }
     return true;
 }
 

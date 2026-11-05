@@ -116,7 +116,16 @@ inline int ProtobufMessage_Count(const google::protobuf::Message* message, const
 inline void ProtobufMessage_ClearField(google::protobuf::Message* message, const google::protobuf::FieldDescriptor* field)
 {
     protobuf_detail::CheckField(message, field);
-    message->GetReflection()->ClearField(message, field);
+    protobuf::Mutation mutation(*message);
+    auto& target = mutation.Get();
+    if (field->cpp_type() == google::protobuf::FieldDescriptor::CPPTYPE_STRING)
+    {
+        if (!protobuf::EditString(target, field, -1, protobuf::StringEdit::Clear))
+            throw std::invalid_argument("protobuf string field could not be cleared");
+    }
+    else
+        target.GetReflection()->ClearField(&target, field);
+    mutation.Commit();
 }
 
 #define S2R_PROTOBUF_VALUE(Name, Type, Kind)                                                                                                         \
@@ -129,6 +138,8 @@ inline void ProtobufMessage_ClearField(google::protobuf::Message* message, const
     inline void ProtobufMessage_Set##Name(google::protobuf::Message* message, const google::protobuf::FieldDescriptor* field, int index, Type value) \
     {                                                                                                                                                \
         protobuf_detail::CheckValue(message, field, google::protobuf::FieldDescriptor::CPPTYPE_##Kind, index, true);                                 \
+        protobuf::Mutation mutation(*message);                                                                                                       \
+        message = &mutation.Get();                                                                                                                   \
         const auto* reflection = message->GetReflection();                                                                                           \
         if (!field->is_repeated())                                                                                                                   \
             reflection->Set##Name(message, field, value);                                                                                            \
@@ -136,6 +147,7 @@ inline void ProtobufMessage_ClearField(google::protobuf::Message* message, const
             reflection->Add##Name(message, field, value);                                                                                            \
         else                                                                                                                                         \
             reflection->SetRepeated##Name(message, field, index, value);                                                                             \
+        mutation.Commit();                                                                                                                           \
     }
 
 S2R_PROTOBUF_VALUE(Int32, int32_t, INT32)
@@ -152,7 +164,8 @@ inline void ProtobufMessage_GetString(const google::protobuf::Message* message, 
 {
     protobuf_detail::CheckValue(message, field, google::protobuf::FieldDescriptor::CPPTYPE_STRING, index, false);
     const auto* reflection = message->GetReflection();
-    const auto value = field->is_repeated() ? reflection->GetRepeatedString(*message, field, index) : reflection->GetString(*message, field);
+    std::string scratch;
+    const auto& value = field->is_repeated() ? reflection->GetRepeatedStringReference(*message, field, index, &scratch) : reflection->GetStringReference(*message, field, &scratch);
     if (value.size() > static_cast<size_t>((std::numeric_limits<int>::max)()))
         throw std::length_error("protobuf string exceeds CUtlBuffer capacity");
     output->Clear();
@@ -164,14 +177,10 @@ inline void ProtobufMessage_SetString(google::protobuf::Message* message, const 
     protobuf_detail::CheckValue(message, field, google::protobuf::FieldDescriptor::CPPTYPE_STRING, index, true);
     if (!data && size)
         throw std::invalid_argument("null protobuf string");
-    const std::string value(data ? data : "", size);
-    const auto* reflection = message->GetReflection();
-    if (!field->is_repeated())
-        reflection->SetString(message, field, value);
-    else if (index == reflection->FieldSize(*message, field))
-        reflection->AddString(message, field, value);
-    else
-        reflection->SetRepeatedString(message, field, index, value);
+    protobuf::Mutation mutation(*message);
+    if (!protobuf::EditString(mutation.Get(), field, index, protobuf::StringEdit::Set, {data ? data : "", size}))
+        throw std::invalid_argument("protobuf string field could not be written");
+    mutation.Commit();
 }
 
 inline const google::protobuf::Message* ProtobufMessage_GetMessage(const google::protobuf::Message* message, const google::protobuf::FieldDescriptor* field, int index)
@@ -185,9 +194,20 @@ inline google::protobuf::Message* ProtobufMessage_MutableMessage(google::protobu
 {
     protobuf_detail::CheckValue(message, field, google::protobuf::FieldDescriptor::CPPTYPE_MESSAGE, index, true);
     const auto* reflection = message->GetReflection();
-    if (!field->is_repeated())
+    if (!field->is_repeated() && reflection->HasField(*message, field))
         return reflection->MutableMessage(message, field);
-    return index == reflection->FieldSize(*message, field) ? reflection->AddMessage(message, field) : reflection->MutableRepeatedMessage(message, field, index);
+    if (field->is_repeated() && index < reflection->FieldSize(*message, field))
+        return reflection->MutableRepeatedMessage(message, field, index);
+
+    protobuf::Mutation mutation(*message);
+    auto& target = mutation.Get();
+    if (field->is_repeated())
+        target.GetReflection()->AddMessage(&target, field);
+    else
+        target.GetReflection()->MutableMessage(&target, field);
+    mutation.Commit();
+
+    return field->is_repeated() ? reflection->MutableRepeatedMessage(message, field, index) : reflection->MutableMessage(message, field);
 }
 
 inline const char* ProtobufDescriptor_Name(const google::protobuf::Descriptor* descriptor)

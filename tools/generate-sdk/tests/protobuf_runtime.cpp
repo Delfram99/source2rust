@@ -16,6 +16,8 @@
 #if defined(OWNER)
 #include "parent.pb.h"
 
+google::protobuf::Arena arena;
+
 EXPORT google::protobuf::Message* create_message(int kind)
 {
     if (kind == 1)
@@ -30,7 +32,13 @@ EXPORT google::protobuf::Message* create_message(int kind)
         options->set_map_entry(true);
         return options;
     }
-    return new Root;
+    auto* root = kind == 4 ? google::protobuf::Arena::CreateMessage<Root>(&arena) : new Root;
+    auto* unknown = root->GetReflection()->MutableUnknownFields(root);
+    unknown->AddVarint(100, 777);
+    unknown->AddVarint(10, 888);
+    unknown->AddGroup(101)->AddLengthDelimited(1, "opaque");
+    unknown->AddLengthDelimited(102, "");
+    return root;
 }
 
 EXPORT bool verify_owner()
@@ -40,7 +48,25 @@ EXPORT bool verify_owner()
 
 EXPORT void destroy_message(google::protobuf::Message* message)
 {
-    delete message;
+    if (message->GetArena())
+        arena.Reset();
+    else
+        delete message;
+}
+
+EXPORT bool verify_message(const google::protobuf::Message* message, const char* mode)
+{
+    if (std::strncmp(mode, "lifetime-", 9) != 0 && std::strncmp(mode, "arena-", 6) != 0)
+        return true;
+
+    const auto& root = *static_cast<const Root*>(message);
+    const auto& unknown = root.GetReflection()->GetUnknownFields(root);
+    return !root.has_text() && root.text().empty() && !root.has_caption() && root.caption() == "fallback" && !root.has_blob() && root.blob().empty() && root.labels_size() == 2 &&
+           root.labels(0).empty() && root.labels(1) == "kept" && root.scores_size() == 1 && root.scores(0) == 42 && root.direction().text().empty() &&
+           !root.direction().has_text() && root.direction().next().text() == "retained" && root.samples_size() == 1 && root.samples(0).text() == "sample" &&
+           unknown.field_count() == 4 && unknown.field(0).number() == 100 && unknown.field(0).varint() == 777 && unknown.field(1).number() == 10 &&
+           unknown.field(1).varint() == 888 && unknown.field(2).number() == 101 && unknown.field(2).group().field(0).length_delimited() == "opaque" &&
+           unknown.field(3).number() == 102 && unknown.field(3).length_delimited().empty();
 }
 
 EXPORT void shutdown_owner()
@@ -92,7 +118,7 @@ void Sys(google::protobuf::Message& message)
     const auto* descriptor = ProtobufMessage_Descriptor(&message);
     const auto* direction = ProtobufDescriptor_Find(descriptor, "direction");
     const auto* child = ProtobufField_MessageType(direction);
-    Check(ProtobufDescriptor_FieldCount(child) == 4);
+    Check(ProtobufDescriptor_FieldCount(child) == 5);
     const auto* next = ProtobufDescriptor_Find(child, "next");
     Check(ProtobufField_MessageType(next) == child);
     const auto* status = ProtobufDescriptor_Find(descriptor, "status");
@@ -130,6 +156,79 @@ void Sys(google::protobuf::Message& message)
     ProtobufMessage_ClearField(&message, direction);
     Check(ProtobufMessage_Count(&message, direction) == 0);
 }
+
+void Lifetime(google::protobuf::Message& message, bool sys)
+{
+    using namespace source2rust::sdk_adapters;
+    const auto* descriptor = ProtobufMessage_Descriptor(&message);
+    auto field = [&](const char* name)
+    {
+        return ProtobufDescriptor_Find(descriptor, name);
+    };
+    auto write = [&](const char* name, int index, const char* value, size_t length)
+    {
+        if (sys)
+        {
+            const auto* target = field(name);
+            if (index == -2)
+                index = ProtobufMessage_Count(&message, target);
+            ProtobufMessage_SetString(&message, target, index, value, length);
+        }
+        else
+            Check(source2rust::protobuf::WriteString(message, name, index, reinterpret_cast<const uint8_t*>(value), static_cast<uint32_t>(length)));
+    };
+    auto clear = [&](const char* name)
+    {
+        if (sys)
+            ProtobufMessage_ClearField(&message, field(name));
+        else
+            Check(source2rust::protobuf::ClearField(message, name));
+    };
+
+    for (const auto* name : {"text", "caption", "blob"})
+    {
+        write(name, -1, "changed", 7);
+        clear(name);
+    }
+    write("blob", -1, "a\0b", 3);
+    clear("blob");
+    write("labels", -2, "discard", 7);
+    clear("labels");
+    write("labels", -2, "", 0);
+    write("labels", -2, "replace", 7);
+    write("labels", 1, "kept", 4);
+
+    if (sys)
+    {
+        ProtobufMessage_SetInt32(&message, field("scores"), 0, 42);
+        auto* direction = ProtobufMessage_MutableMessage(&message, field("direction"), -1);
+        const auto* child = ProtobufMessage_Descriptor(direction);
+        const auto* text = ProtobufDescriptor_Find(child, "text");
+        ProtobufMessage_SetString(direction, text, -1, "clear", 5);
+        ProtobufMessage_ClearField(direction, text);
+        auto* next = ProtobufMessage_MutableMessage(direction, ProtobufDescriptor_Find(child, "next"), -1);
+        ProtobufMessage_SetString(next, text, -1, "retained", 8);
+        auto* sample = ProtobufMessage_MutableMessage(&message, field("samples"), 0);
+        ProtobufMessage_SetString(sample, text, -1, "sample", 6);
+    }
+    else
+    {
+        const int32_t score = 42;
+        Check(source2rust::protobuf::Write(message, "scores", -2, S2RUserMessageValueType::Int32, reinterpret_cast<const uint8_t*>(&score), sizeof(score)));
+        write("direction.text", -1, "clear", 5);
+        clear("direction.text");
+        write("direction.next.text", -1, "retained", 8);
+        int32_t index = -1;
+        Check(source2rust::protobuf::AddMessage(message, "samples", &index) && index == 0);
+        write("samples[0].text", -1, "sample", 6);
+        write("labels", -2, "remove", 6);
+        Check(source2rust::protobuf::RemoveRepeated(message, "labels", 2));
+
+        const auto before = message.SerializePartialAsString();
+        Check(!source2rust::protobuf::WriteString(message, "missing", -1, nullptr, 0));
+        Check(before == message.SerializePartialAsString());
+    }
+}
 }  // namespace
 
 EXPORT bool consume(google::protobuf::Message* message, const char* mode)
@@ -142,6 +241,8 @@ EXPORT bool consume(google::protobuf::Message* message, const char* mode)
             Safe(*message);
         else if (std::strcmp(mode, "sys") == 0)
             Sys(*message);
+        else if (std::strncmp(mode, "lifetime-", 9) == 0 || std::strncmp(mode, "arena-", 6) == 0)
+            Lifetime(*message, std::strstr(mode, "sys") != nullptr);
         else if (std::strcmp(mode, "oneof-safe") == 0)
         {
             float output[3]{};
@@ -234,18 +335,24 @@ int main(int argc, char** argv)
     const auto create = reinterpret_cast<google::protobuf::Message* (*) (int)>(Symbol(owner, "create_message"));
     const auto destroy = reinterpret_cast<void (*)(google::protobuf::Message*)>(Symbol(owner, "destroy_message"));
     const auto verify = reinterpret_cast<bool (*)()>(Symbol(owner, "verify_owner"));
+    const auto verify_message = reinterpret_cast<bool (*)(const google::protobuf::Message*, const char*)>(Symbol(owner, "verify_message"));
     const auto shutdown = reinterpret_cast<void (*)()>(Symbol(owner, "shutdown_owner"));
     const auto consume = reinterpret_cast<bool (*)(google::protobuf::Message*, const char*)>(Symbol(consumer, "consume"));
-    if (!create || !destroy || !verify || !shutdown || !consume)
+    if (!create || !destroy || !verify || !verify_message || !shutdown || !consume)
         return 3;
-    const int kind = std::strncmp(argv[3], "oneof-", 6) == 0 ? 1 : std::strncmp(argv[3], "map-", 4) == 0 ? 2 : std::strcmp(argv[3], "options") == 0 ? 3 : 0;
+    const int kind = std::strncmp(argv[3], "oneof-", 6) == 0   ? 1
+                     : std::strncmp(argv[3], "map-", 4) == 0   ? 2
+                     : std::strcmp(argv[3], "options") == 0    ? 3
+                     : std::strncmp(argv[3], "arena-", 6) == 0 ? 4
+                                                               : 0;
     auto* message = create(kind);
     if (!consume(message, argv[3]))
         return 4;
     if (std::strcmp(argv[3], "control") == 0)
         // The control intentionally taints the pool; do not run its destructor.
         std::_Exit(verify() ? 5 : 0);
-    destroy(message);
+    if (!verify_message(message, argv[3]))
+        return 8;
     Close(consumer);
 #ifdef _WIN32
     if (GetModuleHandleA(argv[2]))
@@ -257,6 +364,9 @@ int main(int argc, char** argv)
         return 7;
     }
 #endif
+    if (!verify_message(message, argv[3]))
+        return 9;
+    destroy(message);
     if (!verify())
         return 6;
     shutdown();

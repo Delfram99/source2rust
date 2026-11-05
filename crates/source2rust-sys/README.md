@@ -54,6 +54,7 @@ must remain valid until the corresponding native operation releases them.
 Obtain descriptor/field handles through `descriptor()`. Reflection rejects foreign
 schemas with `oneof`, weak fields or maps, and foreign extension fields;
 wire serialization remains available.
+Writing a foreign message can invalidate its other nested views; reacquire them afterwards.
 Use index `-1` for singular fields; a repeated-field write at `count()` appends.
 Only messages returned by `new` may be freed with `delete`.
 

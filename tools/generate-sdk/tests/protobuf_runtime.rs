@@ -30,6 +30,7 @@ message Child {
     optional float y = 2;
     optional float z = 3;
     optional Child next = 4;
+    optional string text = 5;
 }
 enum Status { FIRST = 7; SECOND = 9; }
 "#,
@@ -44,6 +45,11 @@ message Root {
     optional Child direction = 1;
     repeated Child samples = 2;
     optional Status status = 3;
+    optional string text = 10;
+    repeated string labels = 11;
+    optional bytes blob = 12;
+    optional string caption = 13 [default = "fallback"];
+    repeated int32 scores = 14 [packed = true];
 }
 message OneofRoot { oneof choice { Child direction = 1; Status status = 2; } }
 message MapRoot { map<string, Child> children = 1; }
@@ -163,7 +169,13 @@ message ForeignOptions {
     let owner = build(
         "owner",
         Some("OWNER"),
-        &["create_message", "verify_owner", "destroy_message", "shutdown_owner"],
+        &[
+            "create_message",
+            "verify_owner",
+            "verify_message",
+            "destroy_message",
+            "shutdown_owner",
+        ],
     );
     let consumer = build("consumer", Some("CONSUMER"), &["consume"]);
     let runner = build("runner", None, &[]);
@@ -176,6 +188,10 @@ message ForeignOptions {
         "map-safe",
         "map-sys",
         "options",
+        "lifetime-safe",
+        "lifetime-sys",
+        "arena-safe",
+        "arena-sys",
     ] {
         run(Command::new(&runner).current_dir(out).arg(&owner).arg(&consumer).arg(mode));
     }
