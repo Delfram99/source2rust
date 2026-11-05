@@ -998,6 +998,7 @@ fn general_adapters(index: &Index<'_>, directory: &Path) -> Result<()> {
 #include <vector>
 struct Value { int number; };
 class Hidden { struct Private {}; public: struct Public { int field; }; };
+struct AnonymousMembers { union { int number; float fraction; }; struct { int number; } nested; };
 struct ListenerBase { virtual void Changed(const Value&, int&) = 0; };
 struct Listener : ListenerBase { virtual bool Filter(Value) const = 0; };
 enum class Width : unsigned char { First, Second };
@@ -1060,6 +1061,13 @@ inline bool Unsubscribe(uint64_t) { auto value = std::move(registration); value-
     model::discover_types(unit.get_entity(), &mut config)?;
     assert!(config.types.contains(&"Hidden::Public".into()));
     assert!(!config.types.contains(&"Hidden::Private".into()));
+    assert!(config.types.contains(&"AnonymousMembers".into()));
+    assert!(
+        !config
+            .types
+            .iter()
+            .any(|name| name.contains("(anonymous") || name.contains("(unnamed"))
+    );
     let collections = adapters::collections(&mut config)?;
     let callbacks = adapters::callbacks(unit.get_entity(), &mut config)?;
     let combined = format!("{fixture}\n{collections}\n{callbacks}");

@@ -21,9 +21,17 @@ fn package_external_bindings() {
     )).unwrap();
     let mut config = serde_json::json!({
         "extension": "test-server-config",
-        "headers": ["engine2/isource2serverconfig.h", "resourcesystem/iresourcesystem.h", "filesystem/ifilesystem.h", "networkbasetypes.pb.h", "tier0/icvar.h", "mathlib/mathlib.h", "steam/steam_gameserver.h", "steam/steam_api_flat.h"],
-        "types": ["ISource2ServerConfig", "IResourceSystem", "IMemoryMappedFile", "CheckFileSignature_t", "CPlayerSlot"],
-        "functions": ["GetBarycentricCoords2D", "SteamGameServer", "SteamAPI_ISteamGameServer_BUpdateUserData"],
+        "headers": ["engine2/isource2serverconfig.h", "resourcesystem/iresourcesystem.h", "filesystem/ifilesystem.h", "networkbasetypes.pb.h", "tier0/icvar.h", "mathlib/mathlib.h", "steam/steam_gameserver.h", "steam/steam_api_flat.h",
+            "matchmaking/igametypes.h", "resourcesystem/imanifestregistry.h", "engine2/iengineservicemgr.h"
+        ],
+        "types": ["ISource2ServerConfig", "IResourceSystem", "IMemoryMappedFile", "CheckFileSignature_t", "CPlayerSlot",
+            "IGameTypes", "IResourceManifestRegistry", "IEngineServiceMgr", "IEngineService", "ILocalize",
+            "ISteamInventory", "ISteamNetworkingSockets", "ISteamNetworkingMessages", "ISteamNetworkingUtils",
+            "SteamNetworkingMessage_t", "SteamInventoryResultReady_t", "SteamNetConnectionStatusChangedCallback_t"
+        ],
+        "functions": ["GetBarycentricCoords2D", "SteamGameServer", "SteamAPI_ISteamGameServer_BUpdateUserData",
+            "SteamGameServerInventory", "SteamGameServerNetworkingSockets", "SteamGameServerNetworkingMessages", "SteamNetworkingUtils"
+        ],
         "linked": ["SteamAPI_ISteamGameServer_BUpdateUserData"],
         "sdk_libraries": {"windows": ["steam_api64.lib"], "linux": ["libsteam_api.so"]},
         "callbacks": {"IConVarListener": {"owner": "ICvar", "register": "RegisterCreationListeners", "unregister": "RemoveCreationListeners"}},
@@ -108,7 +116,34 @@ pub unsafe fn load(sdk: Sdk, owner: *mut types::ICvar) -> Result<Option<State>, 
     };
     let callback = restricted("IResourceSystem::QueueFrameUpdateCallback ");
     let destructor = restricted("IMemoryMappedFile::~IMemoryMappedFile ");
+    restricted("ILocalize::~ILocalize ");
+    restricted("IGameTypes::~IGameTypes ");
+    restricted("IEngineService::~IEngineService ");
     let operations = coverage["operation_contracts"].as_object().unwrap();
+    for name in [
+        "IGameTypes_GetCurrentGameMode",
+        "IGameTypes_CreateOrUpdateWorkshopMapGroup",
+        "IGameTypes_GetMapGroupMapList",
+        "IResourceManifestRegistry_RegisterNamedManifest",
+        "IResourceManifestRegistry_UnregisterNamedManifest",
+        "IEngineServiceMgr_FindService",
+        "ISteamNetworkingSockets_CreateSocketPair",
+        "ISteamNetworkingMessages_ReceiveMessagesOnChannel",
+        "SteamNetworkingMessage_t_Release",
+        "ISteamInventory_DestroyResult",
+        "SteamGameServerInventory",
+        "SteamGameServerNetworkingSockets",
+        "SteamGameServerNetworkingMessages",
+        "SteamNetworkingUtils",
+        "source2rust::sdk_adapters::SteamInventoryResultReady_t_Subscribe",
+        "source2rust::sdk_adapters::SteamNetConnectionStatusChangedCallback_t_Subscribe",
+    ] {
+        assert!(operations.contains_key(name), "missing SDK operation: {name}");
+    }
+    assert!(!operations.contains_key("SteamNetworkingMessage_t_destroy"));
+    assert!(!operations.contains_key("ILocalize_destroy"));
+    assert!(!operations.contains_key("IGameTypes_destroy"));
+    assert!(!operations.contains_key("IEngineService_destroy"));
     assert!(
         operations
             .keys()

@@ -87,6 +87,14 @@ bool Load(const S2RHostApi* host)
         g_pSource2GameClients = static_cast<ISource2GameClients*>(engine->query_interface("server", SOURCE2GAMECLIENTS_INTERFACE_VERSION));
         g_pSource2GameEntities = static_cast<ISource2GameEntities*>(engine->query_interface("server", SOURCE2GAMEENTITIES_INTERFACE_VERSION));
         g_pSource2ServerConfig = static_cast<ISource2ServerConfig*>(engine->query_interface("server", SOURCE2SERVERCONFIG_INTERFACE_VERSION));
+        g_pGameTypes = static_cast<IGameTypes*>(engine->query_interface("engine", GAMETYPES_INTERFACE_VERSION));
+        g_pResourceManifestRegistry = static_cast<IResourceManifestRegistry*>(engine->query_interface("engine", RESOURCEMANIFESTREGISTRY_INTERFACE_VERSION));
+        g_pResourceHandleUtils = static_cast<IResourceHandleUtils*>(engine->query_interface("engine", RESOURCEHANDLEUTILS_INTERFACE_VERSION));
+        g_pEngineServiceMgr = static_cast<IEngineServiceMgr*>(engine->query_interface("engine", ENGINESERVICEMGR_INTERFACE_VERSION));
+        g_pHostStateMgr = static_cast<IHostStateMgr*>(engine->query_interface("engine", HOSTSTATEMGR_INTERFACE_VERSION));
+        g_pScriptManager = static_cast<IScriptManager*>(engine->query_interface("vscript", SCRIPTMANAGER_INTERFACE_VERSION));
+        g_pLocalize = static_cast<ILocalize*>(engine->query_interface("localize", LOCALIZE_INTERFACE_VERSION));
+        g_pFlattenedSerializers = static_cast<IFlattenedSerializers*>(engine->query_interface("networksystem", FLATTENEDSERIALIZERS_INTERFACE_VERSION));
     }
 
     plugin_context = static_cast<const S2RNativePluginContextApi*>(api->get_global("S2RNativePluginContextApi"));

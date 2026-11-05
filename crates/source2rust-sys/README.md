@@ -46,6 +46,9 @@ KHook may finish installation asynchronously when the vtable is already hooked.
 Worker callbacks require synchronized data and cannot call game-thread APIs.
 Steam subscriptions and call results use the engine's GameServer callbacks;
 keep their `Subscription` until cancellation or unload.
+Release received Steam messages with `release()` and inventory results with
+`destroy_result()`. Raw callback pointers and resources retained by native code
+must remain valid until the corresponding native operation releases them.
 
 `ProtobufMessage` provides reflection, field access and wire serialization.
 Use index `-1` for singular fields; a repeated-field write at `count()` appends.

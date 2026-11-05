@@ -331,7 +331,7 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
 
 pub fn discover_types(root: Entity<'_>, config: &mut Config) -> Result<()> {
     fn visit(entity: Entity<'_>, headers: &[String], found: &mut BTreeSet<String>, matched: &mut BTreeSet<String>) {
-        if matches!(entity.get_accessibility(), Some(Accessibility::Private | Accessibility::Protected)) {
+        if entity.is_anonymous() || matches!(entity.get_accessibility(), Some(Accessibility::Private | Accessibility::Protected)) {
             return;
         }
         if entity.is_definition()

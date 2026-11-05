@@ -1,5 +1,29 @@
 //! Native storage types, constants and aliases.
 
+/// C++: `AABBWS_t`. Incomplete native type; use only behind a pointer.
+#[repr(C)]
+pub struct AABBWS_t {
+    _opaque: [u8; 0],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `AABB_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(4))]
+pub struct AABB_t {
+    _storage: [core::mem::MaybeUninit<u8>; 24],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `ActiveLoop_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct ActiveLoop_t {
+    _storage: [core::mem::MaybeUninit<u8>; 40],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
 /// C++: `AddAppDependencyResult_t`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(8))]
 pub struct AddAppDependencyResult_t {
@@ -36,6 +60,14 @@ pub struct AppSystemInfo_t {
 #[repr(C, align(4))]
 pub struct AssociateWithClanResult_t {
     _storage: [core::mem::MaybeUninit<u8>; 4],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `BuildFlattenedSerializerInfo_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct BuildFlattenedSerializerInfo_t {
+    _storage: [core::mem::MaybeUninit<u8>; 48],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
@@ -84,6 +116,14 @@ pub struct CBaseSpawnGroup {
 #[repr(C, align(4))]
 pub struct CBitVec_16384_bc930745 {
     _storage: [core::mem::MaybeUninit<u8>; 2048],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `CBitVec<4096>`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(4))]
+pub struct CBitVec_4096_1e2efb91 {
+    _storage: [core::mem::MaybeUninit<u8>; 512],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
@@ -427,6 +467,14 @@ pub struct CFrameSnapshot {
 /// C++: `CFrameSnapshotManager`. Incomplete native type; use only behind a pointer.
 #[repr(C)]
 pub struct CFrameSnapshotManager {
+    _opaque: [u8; 0],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `CFrustum`. Incomplete native type; use only behind a pointer.
+#[repr(C)]
+pub struct CFrustum {
     _opaque: [u8; 0],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
@@ -992,6 +1040,14 @@ pub struct CResourceName {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
+/// C++: `CSVCMsg_FlattenedSerializer`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct CSVCMsg_FlattenedSerializer {
+    _storage: [core::mem::MaybeUninit<u8>; 104],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
 /// C++: `CSVCMsg_ServerInfo_t`. Incomplete native type; use only behind a pointer.
 #[repr(C)]
 pub struct CSVCMsg_ServerInfo_t {
@@ -1240,6 +1296,22 @@ pub struct CScriptComponent {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
+/// C++: `CSendProxyDataList`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct CSendProxyDataList {
+    _storage: [core::mem::MaybeUninit<u8>; 40],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `CSerializedEntity`. Incomplete native type; use only behind a pointer.
+#[repr(C)]
+pub struct CSerializedEntity {
+    _opaque: [u8; 0],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
 /// C++: `CServerChangelevelState`. Incomplete native type; use only behind a pointer.
 #[repr(C)]
 pub struct CServerChangelevelState {
@@ -1336,6 +1408,14 @@ pub struct CSteamID {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
+/// C++: `CStrongHandleVoid`. Incomplete native type; use only behind a pointer.
+#[repr(C)]
+pub struct CStrongHandleVoid {
+    _opaque: [u8; 0],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
 /// C++: `CTSQueue<CDelayedCallBase<CServerSideClientBase> *>`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(16))]
 pub struct CTSQueue_CDelayedCallBase_CServerSideClientBase_cd18da72 {
@@ -1420,6 +1500,14 @@ pub struct CUtlBuffer {
 #[repr(C, align(8))]
 pub struct CUtlCharConversion {
     _storage: [core::mem::MaybeUninit<u8>; 4376],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `CUtlDelegate<CUtlString (int, const char *, int)>`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct CUtlDelegate_CUtlString_int_const_char_int_386a4891 {
+    _storage: [core::mem::MaybeUninit<u8>; 16],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
@@ -1516,6 +1604,14 @@ pub struct CUtlHashtable_CUtlString_void_b4afc6e8 {
 #[repr(C, align(8))]
 pub struct CUtlHashtable_ServerClass_CounterInstanceBaselines_t_PointerHashFunctor_f4ea1cdb {
     _storage: [core::mem::MaybeUninit<u8>; 32],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `CUtlLeanVectorFixedGrowable<unsigned int>`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct CUtlLeanVectorFixedGrowable_unsigned_int_e9813322 {
+    _storage: [core::mem::MaybeUninit<u8>; 24],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
@@ -1656,6 +1752,14 @@ pub struct CUtlTSHash_CSchemaEnumInfo_256_unsigned_int_3f125e12 {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
+/// C++: `CUtlVectorAutoPurge<char *>`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct CUtlVectorAutoPurge_char_3ed01500 {
+    _storage: [core::mem::MaybeUninit<u8>; 24],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
 /// C++: `CUtlVectorFixedGrowable<CNetworkSerializerClassInfo *, 1>`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(8))]
 pub struct CUtlVectorFixedGrowable_CNetworkSerializerClassInfo_1_7c56d405 {
@@ -1691,6 +1795,14 @@ pub struct CUtlVector_CDelayedCallBase_CNetworkGameServerBase_c7600f67 {
 /// C++: `CUtlVector<CDelayedCallBase<CServerSideClientBase> *>`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(8))]
 pub struct CUtlVector_CDelayedCallBase_CServerSideClientBase_e882cdfc {
+    _storage: [core::mem::MaybeUninit<u8>; 24],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `CUtlVector<CFieldPath>`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct CUtlVector_CFieldPath_843157a6 {
     _storage: [core::mem::MaybeUninit<u8>; 24],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
@@ -1792,6 +1904,14 @@ pub struct CUtlVector_SerializedFieldTypeMapping_t_f97ec19e {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
+/// C++: `CUtlVector<SerializerMatchInfo_t>`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct CUtlVector_SerializerMatchInfo_t_52d32960 {
+    _storage: [core::mem::MaybeUninit<u8>; 24],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
 /// C++: `CUtlVector<ServerClass *>`. Incomplete native type; use only behind a pointer.
 #[repr(C)]
 pub struct CUtlVector_ServerClass_5342ceaa {
@@ -1876,6 +1996,14 @@ pub struct CVarTypeTraits {
 #[repr(C, align(8))]
 pub struct CVariantBase_21083d4d {
     _storage: [core::mem::MaybeUninit<u8>; 16],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `CVoxelVisibility`. Incomplete native type; use only behind a pointer.
+#[repr(C)]
+pub struct CVoxelVisibility {
+    _opaque: [u8; 0],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
@@ -2220,6 +2348,14 @@ pub struct EventClientFullySignedOn_t {
 #[repr(C, align(8))]
 pub struct EventClientGamePostSimulate_t {
     _storage: [core::mem::MaybeUninit<u8>; 48],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `EventClientOutput_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct EventClientOutput_t {
+    _storage: [core::mem::MaybeUninit<u8>; 56],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
@@ -2792,6 +2928,14 @@ pub struct GetAppDependenciesResult_t {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
+/// C++: `GetAuthSessionTicketResponse_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(4))]
+pub struct GetAuthSessionTicketResponse_t {
+    _storage: [core::mem::MaybeUninit<u8>; 8],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
 /// C++: `GetUserItemVoteResult_t`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(8))]
 pub struct GetUserItemVoteResult_t {
@@ -2880,10 +3024,26 @@ pub struct IAchievementMgr {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
+/// C++: `IAddonListChangeNotify`. Incomplete native type; use only behind a pointer.
+#[repr(C)]
+pub struct IAddonListChangeNotify {
+    _opaque: [u8; 0],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
 /// C++: `IAppSystem`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(8))]
 pub struct IAppSystem {
     _storage: [core::mem::MaybeUninit<u8>; 8],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `IAsyncResourceDataRequest`. Incomplete native type; use only behind a pointer.
+#[repr(C)]
+pub struct IAsyncResourceDataRequest {
+    _opaque: [u8; 0],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
@@ -2952,10 +3112,34 @@ pub struct IEngineService {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
+/// C++: `IEngineServiceMgr`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct IEngineServiceMgr {
+    _storage: [core::mem::MaybeUninit<u8>; 8],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `IEntity2Networkables`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct IEntity2Networkables {
+    _storage: [core::mem::MaybeUninit<u8>; 8],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
 /// C++: `IEntityDataInstantiator`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(8))]
 pub struct IEntityDataInstantiator {
     _storage: [core::mem::MaybeUninit<u8>; 8],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `IEntityKeyComplex`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct IEntityKeyComplex {
+    _storage: [core::mem::MaybeUninit<u8>; 16],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
@@ -3000,6 +3184,14 @@ pub struct IEntityVisitor {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
+/// C++: `IErrorListener`. Incomplete native type; use only behind a pointer.
+#[repr(C)]
+pub struct IErrorListener {
+    _opaque: [u8; 0],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
 /// C++: `IFieldChangeLimitSpew`. Incomplete native type; use only behind a pointer.
 #[repr(C)]
 pub struct IFieldChangeLimitSpew {
@@ -3011,6 +3203,30 @@ pub struct IFieldChangeLimitSpew {
 /// C++: `IFileSystem`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(8))]
 pub struct IFileSystem {
+    _storage: [core::mem::MaybeUninit<u8>; 8],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `IFlattenedSerializerSpewFunc`. Incomplete native type; use only behind a pointer.
+#[repr(C)]
+pub struct IFlattenedSerializerSpewFunc {
+    _opaque: [u8; 0],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `IFlattenedSerializerSpewListener`. Incomplete native type; use only behind a pointer.
+#[repr(C)]
+pub struct IFlattenedSerializerSpewListener {
+    _opaque: [u8; 0],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `IFlattenedSerializers`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct IFlattenedSerializers {
     _storage: [core::mem::MaybeUninit<u8>; 8],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
@@ -3088,6 +3304,22 @@ pub struct IGameSystem {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
+/// C++: `IGameTypes`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct IGameTypes {
+    _storage: [core::mem::MaybeUninit<u8>; 8],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `IGameTypes::WeaponProgression`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct IGameTypes_WeaponProgression {
+    _storage: [core::mem::MaybeUninit<u8>; 16],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
 /// C++: `IHLTVDirector`. Incomplete native type; use only behind a pointer.
 #[repr(C)]
 pub struct IHLTVDirector {
@@ -3099,6 +3331,14 @@ pub struct IHLTVDirector {
 /// C++: `IHLTVServer`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(8))]
 pub struct IHLTVServer {
+    _storage: [core::mem::MaybeUninit<u8>; 8],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `IHostStateMgr`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct IHostStateMgr {
     _storage: [core::mem::MaybeUninit<u8>; 8],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
@@ -3144,9 +3384,65 @@ pub struct ILoadingSpawnGroup {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
+/// C++: `ILocVariableSource`. Incomplete native type; use only behind a pointer.
+#[repr(C)]
+pub struct ILocVariableSource {
+    _opaque: [u8; 0],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `ILocalizationChangeCallback`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct ILocalizationChangeCallback {
+    _storage: [core::mem::MaybeUninit<u8>; 8],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `ILocalize`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct ILocalize {
+    _storage: [core::mem::MaybeUninit<u8>; 8],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `ILocalizeCompiledString`. Incomplete native type; use only behind a pointer.
+#[repr(C)]
+pub struct ILocalizeCompiledString {
+    _opaque: [u8; 0],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `ILocalizeTextQuery`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct ILocalizeTextQuery {
+    _storage: [core::mem::MaybeUninit<u8>; 8],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `ILocalize_EconProvider`. Incomplete native type; use only behind a pointer.
+#[repr(C)]
+pub struct ILocalize_EconProvider {
+    _opaque: [u8; 0],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
 /// C++: `ILoggingListener`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(8))]
 pub struct ILoggingListener {
+    _storage: [core::mem::MaybeUninit<u8>; 8],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `ILoopModeFactory`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct ILoopModeFactory {
     _storage: [core::mem::MaybeUninit<u8>; 8],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
@@ -3304,10 +3600,10 @@ pub struct IPCountry_t {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
-/// C++: `IPVS`. Incomplete native type; use only behind a pointer.
-#[repr(C)]
+/// C++: `IPVS`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
 pub struct IPVS {
-    _opaque: [u8; 0],
+    _storage: [core::mem::MaybeUninit<u8>; 8],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
@@ -3328,10 +3624,34 @@ pub struct IPhysicsShape {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
+/// C++: `IPolymorphicMetadataHelper`. Incomplete native type; use only behind a pointer.
+#[repr(C)]
+pub struct IPolymorphicMetadataHelper {
+    _opaque: [u8; 0],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `IPrerequisite`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct IPrerequisite {
+    _storage: [core::mem::MaybeUninit<u8>; 16],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
 /// C++: `IProtobufBinding`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(8))]
 pub struct IProtobufBinding {
     _storage: [core::mem::MaybeUninit<u8>; 8],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `IRD_RegisterResourceDataUtils`. Incomplete native type; use only behind a pointer.
+#[repr(C)]
+pub struct IRD_RegisterResourceDataUtils {
+    _opaque: [u8; 0],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
@@ -3344,6 +3664,14 @@ pub struct IRecipientFilter {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
+/// C++: `IResourceDeallocatorUtils`. Incomplete native type; use only behind a pointer.
+#[repr(C)]
+pub struct IResourceDeallocatorUtils {
+    _opaque: [u8; 0],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
 /// C++: `IResourceEventListener`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(8))]
 pub struct IResourceEventListener {
@@ -3352,10 +3680,18 @@ pub struct IResourceEventListener {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
-/// C++: `IResourceManifestRegistry`. Incomplete native type; use only behind a pointer.
-#[repr(C)]
+/// C++: `IResourceHandleUtils`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct IResourceHandleUtils {
+    _storage: [core::mem::MaybeUninit<u8>; 8],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `IResourceManifestRegistry`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
 pub struct IResourceManifestRegistry {
-    _opaque: [u8; 0],
+    _storage: [core::mem::MaybeUninit<u8>; 8],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
@@ -3380,6 +3716,14 @@ pub struct IResourceSystemLeakTracker {
 #[repr(C)]
 pub struct IResourceSystemProfiler {
     _opaque: [u8; 0],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `IResourceSystemUtils`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct IResourceSystemUtils {
+    _storage: [core::mem::MaybeUninit<u8>; 8],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
@@ -3443,6 +3787,22 @@ pub struct ISchemaSystemTypeScope {
 /// C++: `IScreenshotCallback`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(8))]
 pub struct IScreenshotCallback {
+    _storage: [core::mem::MaybeUninit<u8>; 8],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `IScriptDebugger`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct IScriptDebugger {
+    _storage: [core::mem::MaybeUninit<u8>; 8],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `IScriptManager`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct IScriptManager {
     _storage: [core::mem::MaybeUninit<u8>; 8],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
@@ -3552,10 +3912,42 @@ pub struct ISteamHTTP {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
+/// C++: `ISteamInventory`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct ISteamInventory {
+    _storage: [core::mem::MaybeUninit<u8>; 8],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `ISteamNetworkingConnectionSignaling`. Incomplete native type; use only behind a pointer.
+#[repr(C)]
+pub struct ISteamNetworkingConnectionSignaling {
+    _opaque: [u8; 0],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `ISteamNetworkingFakeUDPPort`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct ISteamNetworkingFakeUDPPort {
+    _storage: [core::mem::MaybeUninit<u8>; 8],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
 /// C++: `ISteamNetworkingMessages`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(8))]
 pub struct ISteamNetworkingMessages {
     _storage: [core::mem::MaybeUninit<u8>; 8],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `ISteamNetworkingSignalingRecvContext`. Incomplete native type; use only behind a pointer.
+#[repr(C)]
+pub struct ISteamNetworkingSignalingRecvContext {
+    _opaque: [u8; 0],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
@@ -3624,6 +4016,14 @@ pub struct IToolsResourcePreReloadListener {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
+/// C++: `ITraceListData`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct ITraceListData {
+    _storage: [core::mem::MaybeUninit<u8>; 8],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
 /// C++: `ITvStreamSink`. Incomplete native type; use only behind a pointer.
 #[repr(C)]
 pub struct ITvStreamSink {
@@ -3667,6 +4067,14 @@ pub struct IWorld {
 /// C++: `IWorldReference`. Incomplete native type; use only behind a pointer.
 #[repr(C)]
 pub struct IWorldReference {
+    _opaque: [u8; 0],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `InputContextHandle_t__`. Incomplete native type; use only behind a pointer.
+#[repr(C)]
+pub struct InputContextHandle_t {
     _opaque: [u8; 0],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
@@ -3740,6 +4148,22 @@ pub struct KeyValues3 {
 #[repr(C, align(8))]
 pub struct KeyValuesUnpackStructure {
     _storage: [core::mem::MaybeUninit<u8>; 40],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `LocalizeInstanceIndex_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(4))]
+pub struct LocalizeInstanceIndex_t {
+    _storage: [core::mem::MaybeUninit<u8>; 4],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `LocalizeStringIndex_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(4))]
+pub struct LocalizeStringIndex_t {
+    _storage: [core::mem::MaybeUninit<u8>; 4],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
@@ -3824,10 +4248,42 @@ pub struct NetworkableDataType_t {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
+/// C++: `OBB_t`. Incomplete native type; use only behind a pointer.
+#[repr(C)]
+pub struct OBB_t {
+    _opaque: [u8; 0],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `OffsetIgnore_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct OffsetIgnore_t {
+    _storage: [core::mem::MaybeUninit<u8>; 40],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `PlatWindow_t__`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(4))]
+pub struct PlatWindow_t {
+    _storage: [core::mem::MaybeUninit<u8>; 4],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
 /// C++: `PlayerCommandStatus_t`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(4))]
 pub struct PlayerCommandStatus_t {
     _storage: [core::mem::MaybeUninit<u8>; 60],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `PolymorphicMetadata_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct PolymorphicMetadata_t {
+    _storage: [core::mem::MaybeUninit<u8>; 24],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
@@ -3896,6 +4352,14 @@ pub struct RemoveUGCDependencyResult_t {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
+/// C++: `RenderDeviceInfo_t`. Incomplete native type; use only behind a pointer.
+#[repr(C)]
+pub struct RenderDeviceInfo_t {
+    _opaque: [u8; 0],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
 /// C++: `ResourceBindingBase_t`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(8))]
 pub struct ResourceBindingBase_t {
@@ -3924,6 +4388,30 @@ pub struct ResourceId_t {
 #[repr(C, align(8))]
 pub struct ResourceManifestCreationInfo_t {
     _storage: [core::mem::MaybeUninit<u8>; 56],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `ResourceManifestDesc_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct ResourceManifestDesc_t {
+    _storage: [core::mem::MaybeUninit<u8>; 40],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `ResourceManifestEntry_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct ResourceManifestEntry_t {
+    _storage: [core::mem::MaybeUninit<u8>; 40],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `ResourceSerialHandle_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct ResourceSerialHandle_t {
+    _storage: [core::mem::MaybeUninit<u8>; 8],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
@@ -4176,6 +4664,14 @@ pub struct SecondaryPrecacheMemberCallback_t {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
+/// C++: `SendProxyRecipientsDelta_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct SendProxyRecipientsDelta_t {
+    _storage: [core::mem::MaybeUninit<u8>; 72],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
 /// C++: `CUtlDict<CNetworkSerializerClassInfo *>`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(8))]
 pub struct SerializerClassDict {
@@ -4232,10 +4728,98 @@ pub struct SteamAPICallCompleted_t {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
+/// C++: `SteamDatagramGameCoordinatorServerLogin`. Incomplete native type; use only behind a pointer.
+#[repr(C)]
+pub struct SteamDatagramGameCoordinatorServerLogin {
+    _opaque: [u8; 0],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `SteamDatagramHostedAddress`. Incomplete native type; use only behind a pointer.
+#[repr(C)]
+pub struct SteamDatagramHostedAddress {
+    _opaque: [u8; 0],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `SteamDatagramRelayAuthTicket`. Incomplete native type; use only behind a pointer.
+#[repr(C)]
+pub struct SteamDatagramRelayAuthTicket {
+    _opaque: [u8; 0],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
 /// C++: `SteamIPAddress_t`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(1))]
 pub struct SteamIPAddress_t {
     _storage: [core::mem::MaybeUninit<u8>; 20],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `SteamInventoryDefinitionUpdate_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(1))]
+pub struct SteamInventoryDefinitionUpdate_t {
+    _storage: [core::mem::MaybeUninit<u8>; 1],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `SteamInventoryEligiblePromoItemDefIDs_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(4))]
+pub struct SteamInventoryEligiblePromoItemDefIDs_t {
+    _storage: [core::mem::MaybeUninit<u8>; 20],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `SteamInventoryFullUpdate_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(4))]
+pub struct SteamInventoryFullUpdate_t {
+    _storage: [core::mem::MaybeUninit<u8>; 4],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `SteamInventoryRequestPricesResult_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(4))]
+pub struct SteamInventoryRequestPricesResult_t {
+    _storage: [core::mem::MaybeUninit<u8>; 8],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `SteamInventoryResultReady_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(4))]
+pub struct SteamInventoryResultReady_t {
+    _storage: [core::mem::MaybeUninit<u8>; 8],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `SteamInventoryStartPurchaseResult_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct SteamInventoryStartPurchaseResult_t {
+    _storage: [core::mem::MaybeUninit<u8>; 24],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `SteamItemDetails_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct SteamItemDetails_t {
+    _storage: [core::mem::MaybeUninit<u8>; 16],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `SteamNetAuthenticationStatus_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(4))]
+pub struct SteamNetAuthenticationStatus_t {
+    _storage: [core::mem::MaybeUninit<u8>; 260],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
@@ -4248,6 +4832,86 @@ pub struct SteamNetConnectionInfo_t {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
+/// C++: `SteamNetConnectionRealTimeLaneStatus_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct SteamNetConnectionRealTimeLaneStatus_t {
+    _storage: [core::mem::MaybeUninit<u8>; 64],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `SteamNetConnectionRealTimeStatus_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct SteamNetConnectionRealTimeStatus_t {
+    _storage: [core::mem::MaybeUninit<u8>; 120],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `SteamNetConnectionStatusChangedCallback_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct SteamNetConnectionStatusChangedCallback_t {
+    _storage: [core::mem::MaybeUninit<u8>; 712],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `SteamNetworkPingLocation_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(1))]
+pub struct SteamNetworkPingLocation_t {
+    _storage: [core::mem::MaybeUninit<u8>; 512],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `SteamNetworkingConfigValue_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct SteamNetworkingConfigValue_t {
+    _storage: [core::mem::MaybeUninit<u8>; 16],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `std::remove_reference_t<decltype(std::declval<SteamNetworkingConfigValue_t>().m_val)>`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct SteamNetworkingConfigValue_t_m_val_type {
+    _storage: [core::mem::MaybeUninit<u8>; 8],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `SteamNetworkingFakeIPResult_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(4))]
+pub struct SteamNetworkingFakeIPResult_t {
+    _storage: [core::mem::MaybeUninit<u8>; 160],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `SteamNetworkingIPAddr`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(1))]
+pub struct SteamNetworkingIPAddr {
+    _storage: [core::mem::MaybeUninit<u8>; 18],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `SteamNetworkingIPAddrRender`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(1))]
+pub struct SteamNetworkingIPAddrRender {
+    _storage: [core::mem::MaybeUninit<u8>; 48],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `SteamNetworkingIPAddr::IPv4MappedAddress`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(1))]
+pub struct SteamNetworkingIPAddr_IPv4MappedAddress {
+    _storage: [core::mem::MaybeUninit<u8>; 16],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
 /// C++: `SteamNetworkingIdentity`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(1))]
 pub struct SteamNetworkingIdentity {
@@ -4256,10 +4920,82 @@ pub struct SteamNetworkingIdentity {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
+/// C++: `SteamNetworkingIdentityRender`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(1))]
+pub struct SteamNetworkingIdentityRender {
+    _storage: [core::mem::MaybeUninit<u8>; 128],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `SteamNetworkingMessage_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct SteamNetworkingMessage_t {
+    _storage: [core::mem::MaybeUninit<u8>; 216],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `SteamNetworkingMessagesSessionFailed_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(1))]
+pub struct SteamNetworkingMessagesSessionFailed_t {
+    _storage: [core::mem::MaybeUninit<u8>; 696],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `SteamNetworkingMessagesSessionRequest_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(1))]
+pub struct SteamNetworkingMessagesSessionRequest_t {
+    _storage: [core::mem::MaybeUninit<u8>; 136],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `SteamNetworkingPOPIDRender`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(1))]
+pub struct SteamNetworkingPOPIDRender {
+    _storage: [core::mem::MaybeUninit<u8>; 8],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
 /// C++: `SteamParamStringArray_t`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(8))]
 pub struct SteamParamStringArray_t {
     _storage: [core::mem::MaybeUninit<u8>; 16],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `SteamRelayNetworkStatus_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(4))]
+pub struct SteamRelayNetworkStatus_t {
+    _storage: [core::mem::MaybeUninit<u8>; 272],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `SteamServerConnectFailure_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(4))]
+pub struct SteamServerConnectFailure_t {
+    _storage: [core::mem::MaybeUninit<u8>; 8],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `SteamServersConnected_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(1))]
+pub struct SteamServersConnected_t {
+    _storage: [core::mem::MaybeUninit<u8>; 1],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `SteamServersDisconnected_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(4))]
+pub struct SteamServersDisconnected_t {
+    _storage: [core::mem::MaybeUninit<u8>; 4],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
@@ -4304,6 +5040,14 @@ pub struct StopPlaytimeTrackingResult_t {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
+/// C++: `CUtlStringList`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct StringList {
+    _storage: [core::mem::MaybeUninit<u8>; 24],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
 /// C++: `StringTableInit_t`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(8))]
 pub struct StringTableInit_t {
@@ -4336,6 +5080,14 @@ pub struct SubmitItemUpdateResult_t {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
+/// C++: `SwapChainHandle_t__`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(4))]
+pub struct SwapChainHandle_t {
+    _storage: [core::mem::MaybeUninit<u8>; 4],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
 /// C++: `UserFavoriteItemsListChanged_t`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(8))]
 pub struct UserFavoriteItemsListChanged_t {
@@ -4348,6 +5100,22 @@ pub struct UserFavoriteItemsListChanged_t {
 #[repr(C, align(4))]
 pub struct UserSubscribedItemsListChanged_t {
     _storage: [core::mem::MaybeUninit<u8>; 4],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `ValidateAuthTicketResponse_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(4))]
+pub struct ValidateAuthTicketResponse_t {
+    _storage: [core::mem::MaybeUninit<u8>; 20],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `VarChangeList_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct VarChangeList_t {
+    _storage: [core::mem::MaybeUninit<u8>; 776],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
@@ -4396,6 +5164,30 @@ pub struct VectorByValue {
 #[repr(C, align(4))]
 pub struct VectorWS {
     _storage: [core::mem::MaybeUninit<u8>; 12],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `VideoModeChange_t`. Incomplete native type; use only behind a pointer.
+#[repr(C)]
+pub struct VideoModeChange_t {
+    _opaque: [u8; 0],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `VisClusterWord_t`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(4))]
+pub struct VisClusterWord_t {
+    _storage: [core::mem::MaybeUninit<u8>; 8],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `CUtlVector<IGameTypes::WeaponProgression>`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct WeaponProgressionVector {
+    _storage: [core::mem::MaybeUninit<u8>; 24],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
@@ -4560,10 +5352,42 @@ pub struct std_initializer_list_const_char_22f3262e {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
+/// C++: `std::initializer_list<std::initializer_list<ResourceManifestEntry_t>>`. Incomplete native type; use only behind a pointer.
+#[repr(C)]
+pub struct std_initializer_list_std_initializer_list_ResourceManifestEntry_t_6c1a2796 {
+    _opaque: [u8; 0],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `std::shared_ptr<IAsyncResourceDataRequest>`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct std_shared_ptr_IAsyncResourceDataRequest_b6f9fa47 {
+    _storage: [core::mem::MaybeUninit<u8>; 16],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `std::unique_ptr<IAsyncProcessedDataResult>`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(8))]
+pub struct std_unique_ptr_IAsyncProcessedDataResult_05be7d16 {
+    _storage: [core::mem::MaybeUninit<u8>; 8],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
 /// C++: `string_t`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(8))]
 pub struct string_t {
     _storage: [core::mem::MaybeUninit<u8>; 8],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `tm`. Opaque storage; initialize and destroy through native operations.
+#[repr(C, align(4))]
+pub struct tm {
+    _storage: [core::mem::MaybeUninit<u8>; 36],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
@@ -4682,6 +5506,10 @@ pub const ClientPutInServerType_t_CLIENT_PUT_IN_SERVER_PLAYER: i32 = 0;
 pub const ClientSendJobState_t_CLIENT_SEND_JOB_FINISHED: u8 = 2;
 pub const ClientSendJobState_t_CLIENT_SEND_JOB_IDLE: u8 = 0;
 pub const ClientSendJobState_t_CLIENT_SEND_JOB_RUNNING: u8 = 1;
+pub const ClientServerMode_t_CLIENTSERVERMODE_CLIENT: i32 = 2;
+pub const ClientServerMode_t_CLIENTSERVERMODE_LISTENSERVER: i32 = 3;
+pub const ClientServerMode_t_CLIENTSERVERMODE_NONE: i32 = 0;
+pub const ClientServerMode_t_CLIENTSERVERMODE_SERVER: i32 = 1;
 pub const ClientSlotReservation_t_CLIENT_SLOT_CREATED: i32 = 2;
 pub const ClientSlotReservation_t_CLIENT_SLOT_NOT_RECYCLABLE: i32 = 1;
 pub const ClientSlotReservation_t_CLIENT_SLOT_RECYCLABLE: i32 = 0;
@@ -4954,6 +5782,38 @@ pub const EItemUpdateStatus_k_EItemUpdateStatusPreparingConfig: i32 = 1;
 pub const EItemUpdateStatus_k_EItemUpdateStatusPreparingContent: i32 = 2;
 pub const EItemUpdateStatus_k_EItemUpdateStatusUploadingContent: i32 = 3;
 pub const EItemUpdateStatus_k_EItemUpdateStatusUploadingPreviewFile: i32 = 4;
+pub const ELanguage_k_Lang_Brazilian: i32 = 22;
+pub const ELanguage_k_Lang_Bulgarian: i32 = 23;
+pub const ELanguage_k_Lang_Czech: i32 = 19;
+pub const ELanguage_k_Lang_Danish: i32 = 13;
+pub const ELanguage_k_Lang_Dutch: i32 = 14;
+pub const ELanguage_k_Lang_English: i32 = 0;
+pub const ELanguage_k_Lang_Finnish: i32 = 15;
+pub const ELanguage_k_Lang_First: i32 = 0;
+pub const ELanguage_k_Lang_French: i32 = 2;
+pub const ELanguage_k_Lang_German: i32 = 1;
+pub const ELanguage_k_Lang_Greek: i32 = 24;
+pub const ELanguage_k_Lang_Hungarian: i32 = 18;
+pub const ELanguage_k_Lang_Indonesian: i32 = 28;
+pub const ELanguage_k_Lang_Italian: i32 = 3;
+pub const ELanguage_k_Lang_Japanese: i32 = 10;
+pub const ELanguage_k_Lang_Korean: i32 = 4;
+pub const ELanguage_k_Lang_Latam_Spanish: i32 = 26;
+pub const ELanguage_k_Lang_MAX: i32 = 29;
+pub const ELanguage_k_Lang_None: i32 = -1;
+pub const ELanguage_k_Lang_Norwegian: i32 = 16;
+pub const ELanguage_k_Lang_Polish: i32 = 12;
+pub const ELanguage_k_Lang_Portuguese: i32 = 11;
+pub const ELanguage_k_Lang_Romanian: i32 = 20;
+pub const ELanguage_k_Lang_Russian: i32 = 8;
+pub const ELanguage_k_Lang_Simplified_Chinese: i32 = 6;
+pub const ELanguage_k_Lang_Spanish: i32 = 5;
+pub const ELanguage_k_Lang_Swedish: i32 = 17;
+pub const ELanguage_k_Lang_Thai: i32 = 9;
+pub const ELanguage_k_Lang_Traditional_Chinese: i32 = 7;
+pub const ELanguage_k_Lang_Turkish: i32 = 21;
+pub const ELanguage_k_Lang_Ukrainian: i32 = 25;
+pub const ELanguage_k_Lang_Vietnamese: i32 = 27;
 pub const EMarketNotAllowedReasonFlags_k_EMarketNotAllowedReason_AcceptedWalletGift: i32 = 32768;
 pub const EMarketNotAllowedReasonFlags_k_EMarketNotAllowedReason_AccountDisabled: i32 = 2;
 pub const EMarketNotAllowedReasonFlags_k_EMarketNotAllowedReason_AccountLimited: i32 = 8;
@@ -4972,6 +5832,8 @@ pub const EMarketNotAllowedReasonFlags_k_EMarketNotAllowedReason_TemporaryFailur
 pub const EMarketNotAllowedReasonFlags_k_EMarketNotAllowedReason_TradeBanned: i32 = 16;
 pub const EMarketNotAllowedReasonFlags_k_EMarketNotAllowedReason_TradeCooldown: i32 = 65536;
 pub const EMarketNotAllowedReasonFlags_k_EMarketNotAllowedReason_UsingNewDevice: i32 = 2048;
+pub const ENGINESERVICEMGR_INTERFACE_VERSION: &core::ffi::CStr =
+    c"\x45\x6e\x67\x69\x6e\x65\x53\x65\x72\x76\x69\x63\x65\x4d\x67\x72\x30\x30\x31";
 pub const ENT_ENTRY_MASK: i32 = 131071;
 pub const ENetworkDisconnectionReason_NETWORK_DISCONNECT_BADDELTATICK: i32 = 27;
 pub const ENetworkDisconnectionReason_NETWORK_DISCONNECT_BADRELAYPASSWORD: i32 = 33;
@@ -5254,6 +6116,140 @@ pub const ESteamIPv6ConnectivityProtocol_k_ESteamIPv6ConnectivityProtocol_UDP: i
 pub const ESteamIPv6ConnectivityState_k_ESteamIPv6ConnectivityState_Bad: i32 = 2;
 pub const ESteamIPv6ConnectivityState_k_ESteamIPv6ConnectivityState_Good: i32 = 1;
 pub const ESteamIPv6ConnectivityState_k_ESteamIPv6ConnectivityState_Unknown: i32 = 0;
+pub const ESteamItemFlags_k_ESteamItemConsumed: i32 = 512;
+pub const ESteamItemFlags_k_ESteamItemNoTrade: i32 = 1;
+pub const ESteamItemFlags_k_ESteamItemRemoved: i32 = 256;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_AppException_Generic: i32 = 2000;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_AppException_Max: i32 = 2999;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_AppException_Min: i32 = 2000;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_App_Generic: i32 = 1000;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_App_Max: i32 = 1999;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_App_Min: i32 = 1000;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_Invalid: i32 = 0;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_Local_HostedServerPrimaryRelay: i32 = 3003;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_Local_ManyRelayConnectivity: i32 = 3002;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_Local_Max: i32 = 3999;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_Local_Min: i32 = 3000;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_Local_NetworkConfig: i32 = 3004;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_Local_OfflineMode: i32 = 3001;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_Local_P2P_ICE_NoPublicAddresses: i32 = 3006;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_Local_Rights: i32 = 3005;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_Misc_Generic: i32 = 5001;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_Misc_InternalError: i32 = 5002;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_Misc_Max: i32 = 5999;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_Misc_Min: i32 = 5000;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_Misc_NoRelaySessionsToClient: i32 = 5006;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_Misc_P2P_NAT_Firewall: i32 = 5009;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_Misc_P2P_Rendezvous: i32 = 5008;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_Misc_PeerSentNoConnection: i32 = 5010;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_Misc_SteamConnectivity: i32 = 5005;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_Misc_Timeout: i32 = 5003;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_Remote_BadCert: i32 = 4003;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_Remote_BadCrypt: i32 = 4002;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_Remote_BadProtocolVersion: i32 = 4006;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_Remote_Max: i32 = 4999;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_Remote_Min: i32 = 4000;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_Remote_P2P_ICE_NoPublicAddresses: i32 = 4007;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd_Remote_Timeout: i32 = 4001;
+pub const ESteamNetConnectionEnd_k_ESteamNetConnectionEnd__Force32Bit: i32 = 2147483647;
+pub const ESteamNetworkingAvailability_k_ESteamNetworkingAvailability_Attempting: i32 = 3;
+pub const ESteamNetworkingAvailability_k_ESteamNetworkingAvailability_CannotTry: i32 = -102;
+pub const ESteamNetworkingAvailability_k_ESteamNetworkingAvailability_Current: i32 = 100;
+pub const ESteamNetworkingAvailability_k_ESteamNetworkingAvailability_Failed: i32 = -101;
+pub const ESteamNetworkingAvailability_k_ESteamNetworkingAvailability_NeverTried: i32 = 1;
+pub const ESteamNetworkingAvailability_k_ESteamNetworkingAvailability_Previously: i32 = -100;
+pub const ESteamNetworkingAvailability_k_ESteamNetworkingAvailability_Retrying: i32 = -10;
+pub const ESteamNetworkingAvailability_k_ESteamNetworkingAvailability_Unknown: i32 = 0;
+pub const ESteamNetworkingAvailability_k_ESteamNetworkingAvailability_Waiting: i32 = 2;
+pub const ESteamNetworkingAvailability_k_ESteamNetworkingAvailability__Force32bit: i32 = 2147483647;
+pub const ESteamNetworkingConfigDataType_k_ESteamNetworkingConfigDataType__Force32Bit: i32 = 2147483647;
+pub const ESteamNetworkingConfigDataType_k_ESteamNetworkingConfig_Float: i32 = 3;
+pub const ESteamNetworkingConfigDataType_k_ESteamNetworkingConfig_Int32: i32 = 1;
+pub const ESteamNetworkingConfigDataType_k_ESteamNetworkingConfig_Int64: i32 = 2;
+pub const ESteamNetworkingConfigDataType_k_ESteamNetworkingConfig_Ptr: i32 = 5;
+pub const ESteamNetworkingConfigDataType_k_ESteamNetworkingConfig_String: i32 = 4;
+pub const ESteamNetworkingConfigScope_k_ESteamNetworkingConfigScope__Force32Bit: i32 = 2147483647;
+pub const ESteamNetworkingConfigScope_k_ESteamNetworkingConfig_Connection: i32 = 4;
+pub const ESteamNetworkingConfigScope_k_ESteamNetworkingConfig_Global: i32 = 1;
+pub const ESteamNetworkingConfigScope_k_ESteamNetworkingConfig_ListenSocket: i32 = 3;
+pub const ESteamNetworkingConfigScope_k_ESteamNetworkingConfig_SocketsInterface: i32 = 2;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfigValue__Force32Bit: i32 = 2147483647;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_Callback_AuthStatusChanged: i32 = 202;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_Callback_ConnectionStatusChanged: i32 = 201;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_Callback_CreateConnectionSignaling: i32 = 206;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_Callback_FakeIPResult: i32 = 207;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_Callback_MessagesSessionFailed: i32 = 205;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_Callback_MessagesSessionRequest: i32 = 204;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_Callback_RelayNetworkStatusChanged: i32 = 203;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_ConnectionUserData: i32 = 40;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_DELETED_EnumerateDevVars: i32 = 35;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_DualWifi_Enable: i32 = 39;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_ECN: i32 = 999;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_EnableDiagnosticsUI: i32 = 46;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_FakePacketDup_Recv: i32 = 27;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_FakePacketDup_Send: i32 = 26;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_FakePacketDup_TimeMax: i32 = 28;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_FakePacketJitter_Recv_Avg: i32 = 56;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_FakePacketJitter_Recv_Max: i32 = 57;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_FakePacketJitter_Recv_Pct: i32 = 58;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_FakePacketJitter_Send_Avg: i32 = 53;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_FakePacketJitter_Send_Max: i32 = 54;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_FakePacketJitter_Send_Pct: i32 = 55;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_FakePacketLag_Recv: i32 = 5;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_FakePacketLag_Send: i32 = 4;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_FakePacketLoss_Recv: i32 = 3;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_FakePacketLoss_Send: i32 = 2;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_FakePacketReorder_Recv: i32 = 7;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_FakePacketReorder_Send: i32 = 6;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_FakePacketReorder_Time: i32 = 8;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_FakeRateLimit_Recv_Burst: i32 = 45;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_FakeRateLimit_Recv_Rate: i32 = 44;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_FakeRateLimit_Send_Burst: i32 = 43;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_FakeRateLimit_Send_Rate: i32 = 42;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_IPLocalHost_AllowWithoutAuth: i32 = 52;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_IP_AllowWithoutAuth: i32 = 23;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_Invalid: i32 = 0;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_LocalVirtualPort: i32 = 38;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_LogLevel_AckRTT: i32 = 13;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_LogLevel_Message: i32 = 15;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_LogLevel_P2PRendezvous: i32 = 17;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_LogLevel_PacketDecode: i32 = 14;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_LogLevel_PacketGaps: i32 = 16;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_LogLevel_SDRRelayPings: i32 = 18;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_MTU_DataSize: i32 = 33;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_MTU_PacketSize: i32 = 32;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_NagleTime: i32 = 12;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_OutOfOrderCorrectionWindowMicroseconds: i32 = 51;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_P2P_STUN_ServerList: i32 = 103;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_P2P_TURN_PassList: i32 = 109;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_P2P_TURN_ServerList: i32 = 107;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_P2P_TURN_UserList: i32 = 108;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_P2P_Transport_ICE_Enable: i32 = 104;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_P2P_Transport_ICE_Implementation: i32 = 110;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_P2P_Transport_ICE_Penalty: i32 = 105;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_P2P_Transport_SDR_Penalty: i32 = 106;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_PacketTraceMaxBytes: i32 = 41;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_RecvBufferMessages: i32 = 48;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_RecvBufferSize: i32 = 47;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_RecvMaxMessageSize: i32 = 49;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_RecvMaxSegmentsPerPacket: i32 = 50;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_SDRClient_ConsecutitivePingTimeoutsFail: i32 = 20;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_SDRClient_ConsecutitivePingTimeoutsFailInitial: i32 = 19;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_SDRClient_DevTicket: i32 = 30;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_SDRClient_FakeClusterPing: i32 = 36;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_SDRClient_ForceProxyAddr: i32 = 31;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_SDRClient_ForceRelayCluster: i32 = 29;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_SDRClient_LimitPingProbesToNearestN: i32 = 60;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_SDRClient_MinPingsBeforePingAccurate: i32 = 21;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_SDRClient_SingleSocket: i32 = 22;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_SendBufferSize: i32 = 9;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_SendRateMax: i32 = 11;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_SendRateMin: i32 = 10;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_SendTimeSincePreviousPacket: i32 = 59;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_SymmetricConnect: i32 = 37;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_TimeoutConnected: i32 = 25;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_TimeoutInitial: i32 = 24;
+pub const ESteamNetworkingConfigValue_k_ESteamNetworkingConfig_Unencrypted: i32 = 34;
 pub const ESteamNetworkingConnectionState_k_ESteamNetworkingConnectionState_ClosedByPeer: i32 = 4;
 pub const ESteamNetworkingConnectionState_k_ESteamNetworkingConnectionState_Connected: i32 = 3;
 pub const ESteamNetworkingConnectionState_k_ESteamNetworkingConnectionState_Connecting: i32 = 1;
@@ -5264,6 +6260,36 @@ pub const ESteamNetworkingConnectionState_k_ESteamNetworkingConnectionState_Ling
 pub const ESteamNetworkingConnectionState_k_ESteamNetworkingConnectionState_None: i32 = 0;
 pub const ESteamNetworkingConnectionState_k_ESteamNetworkingConnectionState_ProblemDetectedLocally: i32 = 5;
 pub const ESteamNetworkingConnectionState_k_ESteamNetworkingConnectionState__Force32Bit: i32 = 2147483647;
+pub const ESteamNetworkingFakeIPType_k_ESteamNetworkingFakeIPType_GlobalIPv4: i32 = 2;
+pub const ESteamNetworkingFakeIPType_k_ESteamNetworkingFakeIPType_Invalid: i32 = 0;
+pub const ESteamNetworkingFakeIPType_k_ESteamNetworkingFakeIPType_LocalIPv4: i32 = 3;
+pub const ESteamNetworkingFakeIPType_k_ESteamNetworkingFakeIPType_NotFake: i32 = 1;
+pub const ESteamNetworkingFakeIPType_k_ESteamNetworkingFakeIPType__Force32Bit: i32 = 2147483647;
+pub const ESteamNetworkingGetConfigValueResult_k_ESteamNetworkingGetConfigValueResult__Force32Bit: i32 = 2147483647;
+pub const ESteamNetworkingGetConfigValueResult_k_ESteamNetworkingGetConfigValue_BadScopeObj: i32 = -2;
+pub const ESteamNetworkingGetConfigValueResult_k_ESteamNetworkingGetConfigValue_BadValue: i32 = -1;
+pub const ESteamNetworkingGetConfigValueResult_k_ESteamNetworkingGetConfigValue_BufferTooSmall: i32 = -3;
+pub const ESteamNetworkingGetConfigValueResult_k_ESteamNetworkingGetConfigValue_OK: i32 = 1;
+pub const ESteamNetworkingGetConfigValueResult_k_ESteamNetworkingGetConfigValue_OKInherited: i32 = 2;
+pub const ESteamNetworkingIdentityType_k_ESteamNetworkingIdentityType_GenericBytes: i32 = 3;
+pub const ESteamNetworkingIdentityType_k_ESteamNetworkingIdentityType_GenericString: i32 = 2;
+pub const ESteamNetworkingIdentityType_k_ESteamNetworkingIdentityType_IPAddress: i32 = 1;
+pub const ESteamNetworkingIdentityType_k_ESteamNetworkingIdentityType_Invalid: i32 = 0;
+pub const ESteamNetworkingIdentityType_k_ESteamNetworkingIdentityType_SonyPSN: i32 = 18;
+pub const ESteamNetworkingIdentityType_k_ESteamNetworkingIdentityType_SteamID: i32 = 16;
+pub const ESteamNetworkingIdentityType_k_ESteamNetworkingIdentityType_UnknownType: i32 = 4;
+pub const ESteamNetworkingIdentityType_k_ESteamNetworkingIdentityType_XboxPairwiseID: i32 = 17;
+pub const ESteamNetworkingIdentityType_k_ESteamNetworkingIdentityType__Force32bit: i32 = 2147483647;
+pub const ESteamNetworkingSocketsDebugOutputType_k_ESteamNetworkingSocketsDebugOutputType_Bug: i32 = 1;
+pub const ESteamNetworkingSocketsDebugOutputType_k_ESteamNetworkingSocketsDebugOutputType_Debug: i32 = 7;
+pub const ESteamNetworkingSocketsDebugOutputType_k_ESteamNetworkingSocketsDebugOutputType_Error: i32 = 2;
+pub const ESteamNetworkingSocketsDebugOutputType_k_ESteamNetworkingSocketsDebugOutputType_Everything: i32 = 8;
+pub const ESteamNetworkingSocketsDebugOutputType_k_ESteamNetworkingSocketsDebugOutputType_Important: i32 = 3;
+pub const ESteamNetworkingSocketsDebugOutputType_k_ESteamNetworkingSocketsDebugOutputType_Msg: i32 = 5;
+pub const ESteamNetworkingSocketsDebugOutputType_k_ESteamNetworkingSocketsDebugOutputType_None: i32 = 0;
+pub const ESteamNetworkingSocketsDebugOutputType_k_ESteamNetworkingSocketsDebugOutputType_Verbose: i32 = 6;
+pub const ESteamNetworkingSocketsDebugOutputType_k_ESteamNetworkingSocketsDebugOutputType_Warning: i32 = 4;
+pub const ESteamNetworkingSocketsDebugOutputType_k_ESteamNetworkingSocketsDebugOutputType__Force32Bit: i32 = 2147483647;
 pub const EStringConvertErrorPolicy_STRINGCONVERT_ASSERT_FAIL: i32 = 6;
 pub const EStringConvertErrorPolicy_STRINGCONVERT_ASSERT_REPLACE: i32 = 4;
 pub const EStringConvertErrorPolicy_STRINGCONVERT_ASSERT_SKIP: i32 = 5;
@@ -5467,6 +6493,8 @@ pub const FCVAR_VCONSOLE_SET_FOCUS: u64 = 134217728;
 pub const FILESYSTEM_INTERFACE_VERSION: &core::ffi::CStr = c"\x56\x46\x69\x6c\x65\x53\x79\x73\x74\x65\x6d\x30\x31\x37";
 pub const FILESYSTEM_INVALID_FIND_HANDLE: i32 = -1;
 pub const FILESYSTEM_MAX_SEARCH_PATHS: i32 = 128;
+pub const FLATTENEDSERIALIZERS_INTERFACE_VERSION: &core::ffi::CStr =
+    c"\x46\x6c\x61\x74\x74\x65\x6e\x65\x64\x53\x65\x72\x69\x61\x6c\x69\x7a\x65\x72\x73\x56\x65\x72\x73\x69\x6f\x6e\x30\x30\x31";
 pub const FSAsyncFlags_t_FSASYNC_FLAGS_ALLOCNOFREE: i32 = 1;
 pub const FSAsyncFlags_t_FSASYNC_FLAGS_FREEDATAPTR: i32 = 2;
 pub const FSAsyncFlags_t_FSASYNC_FLAGS_NULLTERMINATE: i32 = 8;
@@ -5525,6 +6553,7 @@ pub const Flags_t_FL_TRANSRAGDOLL: u32 = 536870912;
 pub const Flags_t_FL_UNBLOCKABLE_BY_PLAYER: u32 = 1073741824;
 pub const Flags_t_FL_WATERJUMP: u32 = 4;
 pub const FloatingGamepadTextInputDismissed_t_k_iCallback: i32 = 738;
+pub const GAMETYPES_INTERFACE_VERSION: &core::ffi::CStr = c"\x47\x61\x6d\x65\x54\x79\x70\x65\x73\x30\x30\x31";
 pub const GSClientAchievementStatus_t_k_iCallback: i32 = 206;
 pub const GSClientApprove_t_k_iCallback: i32 = 201;
 pub const GSClientDeny_t_k_iCallback: i32 = 202;
@@ -5538,12 +6567,14 @@ pub const GSStatsStored_t_k_iCallback: i32 = 1801;
 pub const GSStatsUnloaded_t_k_iCallback: i32 = 1108;
 pub const GamepadTextInputDismissed_t_k_iCallback: i32 = 714;
 pub const GetAppDependenciesResult_t_k_iCallback: i32 = 3416;
+pub const GetAuthSessionTicketResponse_t_k_iCallback: i32 = 163;
 pub const GetSearchPathTypes_t_GET_SEARCH_PATH_ALL: i32 = 2;
 pub const GetSearchPathTypes_t_GET_SEARCH_PATH_NO_AUTO_MOUNTED: i32 = 1;
 pub const GetSearchPathTypes_t_GET_SEARCH_PATH_NO_PACK_FILES: i32 = 0;
 pub const GetUserItemVoteResult_t_k_iCallback: i32 = 3409;
 pub const GlobalVarsUsageWarning_t_GV_CURTIME_CALLED_DURING_RENDERING: i32 = 1;
 pub const GlobalVarsUsageWarning_t_GV_RENDERTIME_CALLED_DURING_SIMULATION: i32 = 0;
+pub const HOSTSTATEMGR_INTERFACE_VERSION: &core::ffi::CStr = c"\x48\x6f\x73\x74\x53\x74\x61\x74\x65\x4d\x67\x72\x30\x30\x31";
 pub const HTTPRequestCompleted_t_k_iCallback: i32 = 2101;
 pub const HTTPRequestDataReceived_t_k_iCallback: i32 = 2103;
 pub const HTTPRequestHeadersReceived_t_k_iCallback: i32 = 2102;
@@ -5612,6 +6643,8 @@ pub const IPCountry_t_k_iCallback: i32 = 701;
 pub const InitReturnVal_t_INIT_FAILED: i32 = 0;
 pub const InitReturnVal_t_INIT_LAST_VAL: i32 = 2;
 pub const InitReturnVal_t_INIT_OK: i32 = 1;
+pub const InputHandlerResult_t_IHR_INPUT_CONSUMED: i32 = 1;
+pub const InputHandlerResult_t_IHR_INPUT_IGNORED: i32 = 0;
 pub const ItemInstalled_t_k_iCallback: i32 = 3405;
 pub const KV1TextEscapeBehavior_t_KV1_HAS_ESCAPE_SEQUENCES: i32 = 1;
 pub const KV1TextEscapeBehavior_t_KV1_NO_ESCAPE_SEQUENCES: i32 = 0;
@@ -5742,6 +6775,45 @@ pub const LIGHT_INDEX_LOW_PRIORITY: i32 = 1677721600;
 pub const LIGHT_INDEX_MUZZLEFLASH: i32 = 1073741824;
 pub const LIGHT_INDEX_PLAYER_BRIGHT: i32 = 536870912;
 pub const LIGHT_INDEX_TE_DYNAMIC: i32 = 268435456;
+pub const LOCALIZE_INTERFACE_VERSION: &core::ffi::CStr = c"\x4c\x6f\x63\x61\x6c\x69\x7a\x65\x5f\x30\x30\x31";
+pub const LOC_DATE_FORMAT_LOC_DATE_DAY_MONTH: i32 = 7;
+pub const LOC_DATE_FORMAT_LOC_DATE_DAY_MONTH_NUMERIC: i32 = 1;
+pub const LOC_DATE_FORMAT_LOC_DATE_DAY_MONTH_SHORT: i32 = 14;
+pub const LOC_DATE_FORMAT_LOC_DATE_DAY_MONTH_YEAR: i32 = 8;
+pub const LOC_DATE_FORMAT_LOC_DATE_DAY_MONTH_YEAR_HOUR_MINUTE: i32 = 9;
+pub const LOC_DATE_FORMAT_LOC_DATE_DAY_MONTH_YEAR_HOUR_MINUTE_SECOND: i32 = 10;
+pub const LOC_DATE_FORMAT_LOC_DATE_DAY_MONTH_YEAR_NUMERIC: i32 = 0;
+pub const LOC_DATE_FORMAT_LOC_DATE_DAY_OF_WEEK: i32 = 12;
+pub const LOC_DATE_FORMAT_LOC_DATE_DAY_OF_WEEK_DAY_MONTH_HOUR_MINUTE: i32 = 13;
+pub const LOC_DATE_FORMAT_LOC_DATE_DAY_OF_WEEK_MONTH_DAY_YEAR: i32 = 3;
+pub const LOC_DATE_FORMAT_LOC_DATE_DAY_OF_WEEK_MONTH_DAY_YEAR_HOUR_MINUTE_SECOND: i32 = 6;
+pub const LOC_DATE_FORMAT_LOC_DATE_DAY_OF_WEEK_SHORT_MONTH_SHORT_DAY_HOUR_MINUTE_SECOND: i32 = 11;
+pub const LOC_DATE_FORMAT_LOC_DATE_ECON_MONTH_SHORT_DAY_YEAR_HOUR_MINUTE_SECOND: i32 = 15;
+pub const LOC_DATE_FORMAT_LOC_DATE_ECON_MONTH_SHORT_DAY_YEAR_HOUR_MINUTE_SECOND_GMT: i32 = 16;
+pub const LOC_DATE_FORMAT_LOC_DATE_HOUR_MINUTE: i32 = 4;
+pub const LOC_DATE_FORMAT_LOC_DATE_HOUR_MINUTE_SECOND: i32 = 5;
+pub const LOC_DATE_FORMAT_LOC_DATE_MONTH_DAY_YEAR: i32 = 2;
+pub const LOC_DATE_FORMAT_LOC_DATE_NEUTRAL_TIMESTAMP: i32 = 17;
+pub const LOC_DURATION_FORMAT_LOC_DURATION_DAYS: i32 = 5;
+pub const LOC_DURATION_FORMAT_LOC_DURATION_DAYS_HOURS_MINUTES_SECONDS: i32 = 1;
+pub const LOC_DURATION_FORMAT_LOC_DURATION_DAYS_SHORTEST_OPT_HOURS_MINUTES_SECONDS: i32 = 0;
+pub const LOC_DURATION_FORMAT_LOC_DURATION_HOURS_MINUTES_SECONDS: i32 = 2;
+pub const LOC_DURATION_FORMAT_LOC_DURATION_HOURS_OPT_MINUTES_SECONDS: i32 = 3;
+pub const LOC_DURATION_FORMAT_LOC_DURATION_LARGEST_NEEDED_DAYS_HOURS_MINUTES_SECONDS_SUFFIXED: i32 = 6;
+pub const LOC_DURATION_FORMAT_LOC_DURATION_LARGEST_NEEDED_DAYS_HOURS_MINUTES_SUFFIXED: i32 = 7;
+pub const LOC_DURATION_FORMAT_LOC_DURATION_LARGEST_NEEDED_HOURS_MINUTES_SECONDS_SUFFIXED: i32 = 8;
+pub const LOC_DURATION_FORMAT_LOC_DURATION_LARGEST_NEEDED_HOURS_MINUTES_SUFFIXED: i32 = 9;
+pub const LOC_DURATION_FORMAT_LOC_DURATION_MINUTES_SECONDS: i32 = 4;
+pub const LOC_DURATION_FORMAT_LOC_DURATION_NONZERO_DAYS_HOURS_MINUTES: i32 = 13;
+pub const LOC_DURATION_FORMAT_LOC_DURATION_NONZERO_DAYS_HOURS_MINUTES_SECONDS: i32 = 14;
+pub const LOC_DURATION_FORMAT_LOC_DURATION_NONZERO_DAYS_HOURS_MINUTES_SECONDS_EXTRA: i32 = 15;
+pub const LOC_DURATION_FORMAT_LOC_DURATION_NONZERO_HOURS_MINUTES: i32 = 10;
+pub const LOC_DURATION_FORMAT_LOC_DURATION_NONZERO_HOURS_MINUTES_SECONDS: i32 = 11;
+pub const LOC_DURATION_FORMAT_LOC_DURATION_NONZERO_HOURS_MINUTES_SECONDS_EXTRA: i32 = 12;
+pub const LOC_NUMBER_FORMAT_LOC_NUMBER_MONEY: i32 = 3;
+pub const LOC_NUMBER_FORMAT_LOC_NUMBER_SIGNED: i32 = 0;
+pub const LOC_NUMBER_FORMAT_LOC_NUMBER_SIGNED_PREFER_INTEGRAL: i32 = 2;
+pub const LOC_NUMBER_FORMAT_LOC_NUMBER_UNSIGNED: i32 = 1;
 pub const LifeState_t_LIFE_ALIVE: i32 = 0;
 pub const LifeState_t_LIFE_DEAD: i32 = 2;
 pub const LifeState_t_LIFE_DYING: i32 = 1;
@@ -5765,6 +6837,12 @@ pub const LoggingVerbosity_t_LV_DETAILED: i32 = 3;
 pub const LoggingVerbosity_t_LV_ESSENTIAL: i32 = 1;
 pub const LoggingVerbosity_t_LV_MAX: i32 = 4;
 pub const LoggingVerbosity_t_LV_OFF: i32 = 0;
+pub const LoopModeType_t_LOOP_MODE_TYPE_CLIENT: i32 = 1;
+pub const LoopModeType_t_LOOP_MODE_TYPE_COUNT: i32 = 4;
+pub const LoopModeType_t_LOOP_MODE_TYPE_HOST: i32 = 3;
+pub const LoopModeType_t_LOOP_MODE_TYPE_INVALID: i32 = -1;
+pub const LoopModeType_t_LOOP_MODE_TYPE_SERVER: i32 = 2;
+pub const LoopModeType_t_LOOP_MODE_TYPE_SIMPLE: i32 = 0;
 pub const LowBatteryPower_t_k_iCallback: i32 = 702;
 pub const MAXIMUM_TICK_INTERVAL: f64 = f64::from_bits(4591870180066957722);
 pub const MAX_MAP_NAME: i32 = 32;
@@ -5852,6 +6930,10 @@ pub const PathTypeFilter_t_FILTER_CULLPACK: i32 = 2;
 pub const PathTypeFilter_t_FILTER_NONE: i32 = 0;
 pub const ProceduralResourceType_t_PROCEDURAL_RESOURCE_ANONYMOUS: i32 = 0;
 pub const ProceduralResourceType_t_PROCEDURAL_RESOURCE_NAMED: i32 = 1;
+pub const RESOURCEHANDLEUTILS_INTERFACE_VERSION: &core::ffi::CStr =
+    c"\x52\x65\x73\x6f\x75\x72\x63\x65\x48\x61\x6e\x64\x6c\x65\x55\x74\x69\x6c\x73\x30\x30\x31";
+pub const RESOURCEMANIFESTREGISTRY_INTERFACE_VERSION: &core::ffi::CStr =
+    c"\x52\x65\x73\x6f\x75\x72\x63\x65\x4d\x61\x6e\x69\x66\x65\x73\x74\x52\x65\x67\x69\x73\x74\x72\x79\x30\x30\x31";
 pub const RESOURCESYSTEM_INTERFACE_VERSION: &core::ffi::CStr = c"\x52\x65\x73\x6f\x75\x72\x63\x65\x53\x79\x73\x74\x65\x6d\x30\x31\x33";
 pub const RayType_t_RAY_TYPE_CAPSULE: u8 = 3;
 pub const RayType_t_RAY_TYPE_HULL: u8 = 2;
@@ -5949,6 +7031,7 @@ pub const RnQueryObjectSet_RNQUERY_OBJECTS_DYNAMIC: i32 = 4;
 pub const RnQueryObjectSet_RNQUERY_OBJECTS_KEYFRAMED: i32 = 2;
 pub const RnQueryObjectSet_RNQUERY_OBJECTS_LOCATABLE: i32 = 8;
 pub const RnQueryObjectSet_RNQUERY_OBJECTS_STATIC: i32 = 1;
+pub const SCRIPTMANAGER_INTERFACE_VERSION: &core::ffi::CStr = c"\x56\x53\x63\x72\x69\x70\x74\x4d\x61\x6e\x61\x67\x65\x72\x30\x31\x30";
 pub const SOURCE2GAMECLIENTS_INTERFACE_VERSION: &core::ffi::CStr =
     c"\x53\x6f\x75\x72\x63\x65\x32\x47\x61\x6d\x65\x43\x6c\x69\x65\x6e\x74\x73\x30\x30\x31";
 pub const SOURCE2GAMEENTITIES_INTERFACE_VERSION: &core::ffi::CStr =
@@ -5961,6 +7044,14 @@ pub const STEAMGAMESERVERSTATS_INTERFACE_VERSION: &core::ffi::CStr =
 pub const STEAMGAMESERVER_INTERFACE_VERSION: &core::ffi::CStr = c"\x53\x74\x65\x61\x6d\x47\x61\x6d\x65\x53\x65\x72\x76\x65\x72\x30\x31\x35";
 pub const STEAMHTTP_INTERFACE_VERSION: &core::ffi::CStr =
     c"\x53\x54\x45\x41\x4d\x48\x54\x54\x50\x5f\x49\x4e\x54\x45\x52\x46\x41\x43\x45\x5f\x56\x45\x52\x53\x49\x4f\x4e\x30\x30\x33";
+pub const STEAMINVENTORY_INTERFACE_VERSION: &core::ffi::CStr =
+    c"\x53\x54\x45\x41\x4d\x49\x4e\x56\x45\x4e\x54\x4f\x52\x59\x5f\x49\x4e\x54\x45\x52\x46\x41\x43\x45\x5f\x56\x30\x30\x33";
+pub const STEAMNETWORKINGMESSAGES_INTERFACE_VERSION: &core::ffi::CStr =
+    c"\x53\x74\x65\x61\x6d\x4e\x65\x74\x77\x6f\x72\x6b\x69\x6e\x67\x4d\x65\x73\x73\x61\x67\x65\x73\x30\x30\x32";
+pub const STEAMNETWORKINGSOCKETS_INTERFACE_VERSION: &core::ffi::CStr =
+    c"\x53\x74\x65\x61\x6d\x4e\x65\x74\x77\x6f\x72\x6b\x69\x6e\x67\x53\x6f\x63\x6b\x65\x74\x73\x30\x31\x32";
+pub const STEAMNETWORKINGUTILS_INTERFACE_VERSION: &core::ffi::CStr =
+    c"\x53\x74\x65\x61\x6d\x4e\x65\x74\x77\x6f\x72\x6b\x69\x6e\x67\x55\x74\x69\x6c\x73\x30\x30\x34";
 pub const STEAMUGC_INTERFACE_VERSION: &core::ffi::CStr =
     c"\x53\x54\x45\x41\x4d\x55\x47\x43\x5f\x49\x4e\x54\x45\x52\x46\x41\x43\x45\x5f\x56\x45\x52\x53\x49\x4f\x4e\x30\x32\x31";
 pub const STEAMUTILS_INTERFACE_VERSION: &core::ffi::CStr = c"\x53\x74\x65\x61\x6d\x55\x74\x69\x6c\x73\x30\x31\x30";
@@ -6157,6 +7248,27 @@ pub const StandardInteractionLayers_t_LAYER_INDEX_CONTENTS_WORLD_GEOMETRY: i32 =
 pub const StandardInteractionLayers_t_LAYER_INDEX_FIRST_MOD_SPECIFIC: i32 = 31;
 pub const StartPlaytimeTrackingResult_t_k_iCallback: i32 = 3410;
 pub const SteamAPICallCompleted_t_k_iCallback: i32 = 703;
+pub const SteamInventoryDefinitionUpdate_t_k_iCallback: i32 = 4702;
+pub const SteamInventoryEligiblePromoItemDefIDs_t_k_iCallback: i32 = 4703;
+pub const SteamInventoryFullUpdate_t_k_iCallback: i32 = 4701;
+pub const SteamInventoryRequestPricesResult_t_k_iCallback: i32 = 4705;
+pub const SteamInventoryResultReady_t_k_iCallback: i32 = 4700;
+pub const SteamInventoryStartPurchaseResult_t_k_iCallback: i32 = 4704;
+pub const SteamNetAuthenticationStatus_t_k_iCallback: i32 = 1222;
+pub const SteamNetConnectionStatusChangedCallback_t_k_iCallback: i32 = 1221;
+pub const SteamNetworkingFakeIPResult_t_k_iCallback: i32 = 1223;
+pub const SteamNetworkingFakeIPResult_t_k_nMaxReturnPorts: i32 = 8;
+pub const SteamNetworkingIPAddr_k_cchMaxString: i32 = 48;
+pub const SteamNetworkingIdentity_k_cbMaxGenericBytes: i32 = 32;
+pub const SteamNetworkingIdentity_k_cchMaxGenericString: i32 = 32;
+pub const SteamNetworkingIdentity_k_cchMaxString: i32 = 128;
+pub const SteamNetworkingIdentity_k_cchMaxXboxPairwiseID: i32 = 33;
+pub const SteamNetworkingMessagesSessionFailed_t_k_iCallback: i32 = 1252;
+pub const SteamNetworkingMessagesSessionRequest_t_k_iCallback: i32 = 1251;
+pub const SteamRelayNetworkStatus_t_k_iCallback: i32 = 1281;
+pub const SteamServerConnectFailure_t_k_iCallback: i32 = 102;
+pub const SteamServersConnected_t_k_iCallback: i32 = 101;
+pub const SteamServersDisconnected_t_k_iCallback: i32 = 103;
 pub const SteamShutdown_t_k_iCallback: i32 = 704;
 pub const SteamUGCQueryCompleted_t_k_iCallback: i32 = 3401;
 pub const SteamUGCRequestUGCDetailsResult_t_k_iCallback: i32 = 3402;
@@ -6169,8 +7281,37 @@ pub const USE_TYPE_USE_TOGGLE: i32 = 3;
 pub const UTL_INVAL_SYMBOL_LARGE: u32 = 4294967295;
 pub const UserFavoriteItemsListChanged_t_k_iCallback: i32 = 3407;
 pub const UserSubscribedItemsListChanged_t_k_iCallback: i32 = 3418;
+pub const ValidateAuthTicketResponse_t_k_iCallback: i32 = 143;
 pub const WorkshopEULAStatus_t_k_iCallback: i32 = 3420;
 pub const base_vector_t_IsUtlVector: i32 = 1;
+pub const k_HSteamListenSocket_Invalid: u32 = 0;
+pub const k_HSteamNetConnection_Invalid: u32 = 0;
+pub const k_HSteamNetPollGroup_Invalid: u32 = 0;
+pub const k_SteamInventoryResultInvalid: i32 = -1;
+pub const k_SteamInventoryUpdateHandleInvalid: u64 = 18446744073709551615;
+pub const k_SteamItemInstanceIDInvalid: u64 = 18446744073709551615;
+pub const k_cbSteamNetworkingSocketsFakeUDPPortMaxMessageSize: i32 = 4096;
+pub const k_cbSteamNetworkingSocketsFakeUDPPortRecommendedMTU: i32 = 1200;
+pub const k_cchSteamNetworkingMaxConnectionAppName: i32 = 32;
+pub const k_cchSteamNetworkingMaxConnectionCloseReason: i32 = 128;
+pub const k_cchSteamNetworkingMaxConnectionDescription: i32 = 128;
+pub const k_nSteamNetworkingConfig_P2P_Transport_ICE_Enable_All: i32 = 2147483647;
+pub const k_nSteamNetworkingConfig_P2P_Transport_ICE_Enable_Default: i32 = -1;
+pub const k_nSteamNetworkingConfig_P2P_Transport_ICE_Enable_Disable: i32 = 0;
+pub const k_nSteamNetworkingConfig_P2P_Transport_ICE_Enable_Private: i32 = 2;
+pub const k_nSteamNetworkingConfig_P2P_Transport_ICE_Enable_Public: i32 = 4;
+pub const k_nSteamNetworkingConfig_P2P_Transport_ICE_Enable_Relay: i32 = 1;
+pub const k_nSteamNetworkingPing_Failed: i32 = -1;
+pub const k_nSteamNetworkingPing_Unknown: i32 = -2;
+pub const k_nSteamNetworkingSend_AutoRestartBrokenSession: i32 = 32;
+pub const k_nSteamNetworkingSend_NoDelay: i32 = 4;
+pub const k_nSteamNetworkingSend_NoNagle: i32 = 1;
+pub const k_nSteamNetworkingSend_Reliable: i32 = 8;
+pub const k_nSteamNetworkingSend_ReliableNoNagle: i32 = 9;
+pub const k_nSteamNetworkingSend_Unreliable: i32 = 0;
+pub const k_nSteamNetworkingSend_UnreliableNoDelay: i32 = 5;
+pub const k_nSteamNetworkingSend_UnreliableNoNagle: i32 = 1;
+pub const k_nSteamNetworkingSend_UseCurrentThread: i32 = 16;
 pub const k_uAPICallInvalid: u64 = 0;
 pub const server_state_t_SS_Active: i32 = 3;
 pub const server_state_t_SS_Dead: i32 = 0;
