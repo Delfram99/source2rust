@@ -7,6 +7,9 @@
 #include <thread>
 #include <type_traits>
 #include <utility>
+#include <atomic>
+#include <mutex>
+#include <condition_variable>
 
 namespace source2rust::raw_sdk
 {
@@ -19,7 +22,7 @@ struct CallbackCall
 class Callback : public std::enable_shared_from_this<Callback>
 {
 public:
-    Callback(void* data, void (*release)(void*)) : m_Data(data), m_Release(release), m_Thread(std::this_thread::get_id())
+    Callback(void* data, void (*release)(void*), bool any_thread = false) : m_Data(data), m_Release(release), m_Thread(std::this_thread::get_id()), m_AnyThread(any_thread)
     {
     }
 
@@ -61,9 +64,13 @@ private:
     uint64_t m_Token = 0;
     unsigned m_Depth = 0;
 
-    bool m_Active = false;
+    std::atomic<bool> m_Active{false};
     bool m_Attached = false;
     bool m_Owned = false;
+    const bool m_AnyThread;
+    mutable std::mutex m_WorkerMutex;
+    mutable std::condition_variable m_WorkerDone;
+    mutable unsigned m_Workers = 0;
 };
 
 // On success the registration owns data. The native owner must outlive it.

@@ -24,8 +24,8 @@ compile_error!("source2rust-sys supports Windows MSVC x64 and Linux GNU x64");
 
 pub use error::{CallError, ConnectError, NativeAccessError, UnavailableReason};
 pub use generated::{SDK_REVISION, api, raw, types};
-pub use object::{AsNative, AsNativeMut, ConstObject, Object, Owned};
-pub use subscription::Subscription;
+pub use object::{AsNative, AsNativeMut, ConstObject, Object, Owned, Value};
+pub use subscription::{HookAction, Subscription};
 
 /// Generated native objects. Calls retain the safety contracts of s2sdk.
 pub mod prelude {

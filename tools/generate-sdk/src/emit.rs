@@ -452,8 +452,14 @@ pub fn contracts(model: &Model, target: &str) -> Result<BTreeMap<String, String>
     let mut contracts = BTreeMap::new();
 
     for function in &model.functions {
+        let mut adapter_contract = model.adapter_contracts.get(&function.name).cloned();
         let destruction = if function.record_result {
             let name = function.result.as_ref().unwrap().rust.trim_start_matches("types::");
+            let movable = model
+                .movable
+                .get(name)
+                .ok_or_else(|| format!("missing storage traits for {name}"))?;
+            adapter_contract = Some(serde_json::to_string(&("record-storage-v1", movable, adapter_contract))?);
             Some(
                 model
                     .destruction
@@ -472,7 +478,7 @@ pub fn contracts(model: &Model, target: &str) -> Result<BTreeMap<String, String>
             function.result.as_ref().map(wire),
             function.record_result,
             destruction,
-            model.adapter_contracts.get(&function.name),
+            adapter_contract,
             model.abi_revisions.get(&function.name).copied().unwrap_or(0),
         ))?;
 

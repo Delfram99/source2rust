@@ -5,6 +5,30 @@ use core::ptr::NonNull;
 
 use crate::{CallError, Sdk};
 
+/// An explicitly selected, trivially copyable native value stored without a heap allocation.
+/// Native code must not retain its address across moves or after it is dropped.
+pub struct Value<'sdk, T> {
+    pub(crate) sdk: &'sdk Sdk,
+    storage: core::cell::UnsafeCell<MaybeUninit<T>>,
+}
+
+impl<'sdk, T> Value<'sdk, T> {
+    pub(crate) unsafe fn construct(sdk: &'sdk Sdk, initialize: impl FnOnce(*mut T) -> Result<(), CallError>) -> Result<Self, CallError> {
+        let mut storage = MaybeUninit::<T>::uninit();
+        initialize(storage.as_mut_ptr())?;
+        Ok(Self { sdk, storage: core::cell::UnsafeCell::new(storage) })
+    }
+
+    /// The pointer is invalidated when this value moves or is dropped.
+    pub fn as_ptr(&self) -> *mut T {
+        self.storage.get().cast()
+    }
+
+    pub fn as_const(&self) -> ConstObject<'_, T> {
+        ConstObject { sdk: self.sdk, pointer: NonNull::new(self.as_ptr()).expect("inline storage is nonnull") }
+    }
+}
+
 mod sealed {
     pub trait Sealed {}
 }
@@ -124,6 +148,19 @@ impl<T> Drop for Owned<'_, T> {
 impl<T> sealed::Sealed for Object<'_, T> {}
 impl<T> sealed::Sealed for ConstObject<'_, T> {}
 impl<T> sealed::Sealed for Owned<'_, T> {}
+impl<T> sealed::Sealed for Value<'_, T> {}
+
+impl<T> AsNative<T> for Value<'_, T> {
+    fn as_ptr(&self) -> *const T {
+        self.as_ptr()
+    }
+}
+
+impl<T> AsNativeMut<T> for Value<'_, T> {
+    fn as_mut_ptr(&self) -> *mut T {
+        self.as_ptr()
+    }
+}
 
 impl<T> AsNative<T> for Object<'_, T> {
     fn as_ptr(&self) -> *const T {

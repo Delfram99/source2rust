@@ -31,6 +31,8 @@ struct Config {
     requirements: BTreeMap<String, Vec<String>>,
     #[serde(skip)]
     generated_adapters: BTreeMap<String, String>,
+    #[serde(skip)]
+    unsupported_adapters: BTreeMap<String, String>,
     headers: Vec<String>,
     #[serde(default)]
     ergonomic: ergonomic::Config,
@@ -47,6 +49,10 @@ struct Config {
     subscriptions: BTreeMap<String, String>,
     #[serde(default)]
     virtual_hooks: bool,
+    #[serde(default)]
+    steam_callbacks: bool,
+    #[serde(default)]
+    typed_virtual_hooks: bool,
     #[serde(default)]
     aliases: BTreeMap<String, String>,
     #[serde(default)]
@@ -75,7 +81,7 @@ struct Config {
 
 impl Config {
     fn exclusion(&self, name: &str, declaration: &str) -> Option<&String> {
-        self.exclude.get(name).or_else(|| {
+        self.exclude.get(declaration).or_else(|| self.exclude.get(name)).or_else(|| {
             self.safety_exclusions
                 .get(name)
                 .filter(|_| !self.unsafe_allow.contains(declaration))
@@ -231,7 +237,22 @@ fn run() -> Result<()> {
     check_diagnostics(&unit)?;
     model::discover_types(unit.get_entity(), &mut config)?;
 
-    let callbacks = adapters::callbacks(unit.get_entity(), &mut config)?;
+    let hook_probes = adapters::native_hook_probes(unit.get_entity(), &config)?;
+    if !hook_probes.is_empty() {
+        source.push_str(&hook_probes);
+        unit = index
+            .parser(&input)
+            .arguments(&clang_args)
+            .detailed_preprocessing_record(true)
+            .unsaved(&[Unsaved::new(&input, &source)])
+            .parse()?;
+        check_diagnostics(&unit)?;
+    }
+
+    let mut callbacks = adapters::callbacks(unit.get_entity(), &mut config)?;
+    callbacks.push_str(&adapters::steam_callbacks(unit.get_entity(), &mut config)?);
+    callbacks.push_str(&adapters::native_hooks(unit.get_entity(), &mut config)?);
+    clang_args.push("-DS2R_BINDINGS_PARSE".into());
     if !callbacks.is_empty() {
         source.push_str(&callbacks);
         unit = index
@@ -322,7 +343,7 @@ fn run() -> Result<()> {
     );
     let validation = index
         .parser(&input)
-        .arguments(&clang_args)
+        .arguments(&clang_args.iter().filter(|arg| *arg != "-DS2R_BINDINGS_PARSE").collect::<Vec<_>>())
         .unsaved(&[Unsaved::new(&input, &validation_source)])
         .parse()?;
     let errors = validation

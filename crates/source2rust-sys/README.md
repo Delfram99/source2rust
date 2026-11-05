@@ -34,9 +34,22 @@ A missing or ABI-incompatible operation returns `CallError::Unavailable`.
   `Object` or `ConstObject` while the Rust handle still exists.
 - `Owned` keeps native values pinned and handles destruction on drop. Drop owned
   values while the host and any resources they use are still alive.
+- Small, explicitly selected trivial types use `Value` without a heap allocation;
+  their pointers are invalidated when the value moves.
 - Keep listener `Subscription` handles in plugin state. Unsubscribe in the owning
   plugin's game-thread context before the native owner is destroyed. Keep callback
   data alive until release and contain Rust panics inside callbacks.
+
+Generated `hook_*` methods support instance/vtable selection, Pre/Post and typed
+arguments, including supported C++ values. Return `HookAction` as `i32`.
+KHook may finish installation asynchronously when the vtable is already hooked.
+Worker callbacks require synchronized data and cannot call game-thread APIs.
+Steam subscriptions and call results use the engine's GameServer callbacks;
+keep their `Subscription` until cancellation or unload.
+
+`ProtobufMessage` provides reflection, field access and wire serialization.
+Use index `-1` for singular fields; a repeated-field write at `count()` appends.
+Only messages returned by `new` may be freed with `delete`.
 
 For an interface missing from the bundled bindings, see the
 [plugin bindings guide](../../tools/generate-sdk/README.md#bindings-owned-by-a-plugin).

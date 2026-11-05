@@ -5,6 +5,7 @@
 #include "sdk_abi.hpp"
 #include "sdk_bindings.hpp"
 #include "callbacks.hpp"
+#include "hooks.hpp"
 #include "network_observer.hpp"
 
 #include <interfaces/interfaces.h>
@@ -14,6 +15,11 @@
 #include <memory>
 #include <unordered_map>
 #include <stdexcept>
+
+namespace KHook
+{
+IKHook* __exported__khook = nullptr;
+}
 
 namespace
 {
@@ -74,7 +80,17 @@ bool Load(const S2RHostApi* host)
     S2R_GLOBAL(g_pGameResourceServiceServer);
 #undef S2R_GLOBAL
 
+    const auto* engine = static_cast<const S2REngineApi*>(host->get_interface("S2REngineApi", API_VERSION));
+    if (engine && engine->query_interface)
+    {
+        g_pSource2Server = static_cast<ISource2Server*>(engine->query_interface("server", SOURCE2SERVER_INTERFACE_VERSION));
+        g_pSource2GameClients = static_cast<ISource2GameClients*>(engine->query_interface("server", SOURCE2GAMECLIENTS_INTERFACE_VERSION));
+        g_pSource2GameEntities = static_cast<ISource2GameEntities*>(engine->query_interface("server", SOURCE2GAMEENTITIES_INTERFACE_VERSION));
+        g_pSource2ServerConfig = static_cast<ISource2ServerConfig*>(engine->query_interface("server", SOURCE2SERVERCONFIG_INTERFACE_VERSION));
+    }
+
     plugin_context = static_cast<const S2RNativePluginContextApi*>(api->get_global("S2RNativePluginContextApi"));
+    KHook::__exported__khook = static_cast<KHook::IKHook*>(api->get_global("KHook::IKHook/" S2R_KHOOK_ABI));
 
     if constexpr (kBuiltinAdapters)
     {
@@ -95,17 +111,20 @@ bool Load(const S2RHostApi* host)
 
 void Unload()
 {
+    source2rust::raw_sdk::NativeHooks().clear();
     if constexpr (kBuiltinAdapters)
         source2rust::raw_sdk::ShutdownNetworkObservers();
 
     callbacks.clear();
     plugin_context = nullptr;
     native_convars = nullptr;
+    KHook::__exported__khook = nullptr;
 }
 
 void ClearPlugin(uintptr_t owner)
 {
     source2rust::raw_sdk::ClearCallbacks(owner);
+    source2rust::raw_sdk::CollectNativeHooks();
 
     if constexpr (kBuiltinAdapters)
         source2rust::raw_sdk::CollectNetworkObservers();
@@ -144,6 +163,8 @@ thread_local unsigned call_depth = 0;
 
 bool Available(const char* service) noexcept
 {
+    if (std::strcmp(service, "typed_hooks") == 0)
+        return KHook::__exported__khook && Available("callbacks");
     if (std::strcmp(service, "network_observer") == 0)
         return kBuiltinAdapters && NetworkObserversAvailable();
 
@@ -224,6 +245,11 @@ void Callback::Close() noexcept
     if (std::exchange(m_Attached, false))
         Detach();
 
+    {
+        std::unique_lock lock(m_WorkerMutex);
+        m_WorkerDone.wait(lock, [&] { return m_Workers == 0; });
+    }
+
     callbacks.erase(m_Token);
 
     if (!m_Depth)
@@ -242,11 +268,38 @@ void Callback::Release()
 
 void Callback::DispatchCall(void (*invoke)(void*), void* data) const
 {
-    if (std::this_thread::get_id() != m_Thread || !Active())
+    if (!Active())
         return;
 
     const auto keep_alive = shared_from_this();
     CallScope scope;
+
+    if (std::this_thread::get_id() != m_Thread)
+    {
+        if (!m_AnyThread)
+            return;
+        {
+            std::lock_guard lock(m_WorkerMutex);
+            if (!Active())
+                return;
+            ++m_Workers;
+        }
+
+        struct WorkerScope
+        {
+            const Callback* owner;
+
+            ~WorkerScope()
+            {
+                std::lock_guard lock(owner->m_WorkerMutex);
+                if (!--owner->m_Workers)
+                    owner->m_WorkerDone.notify_all();
+            }
+        } worker{this};
+
+        invoke(data);
+        return;
+    }
 
     const CallbackCall call{invoke, data};
     const_cast<Callback*>(this)->Invoke(call);

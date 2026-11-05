@@ -1,5 +1,9 @@
 #pragma once
 
+#if defined(__GNUC__) && !defined(__clang__) && __GNUC__ < 12
+#error "SDK bindings require GCC 12+ or Clang: older GCC has incompatible derived-class layouts."
+#endif
+
 namespace source2rust::raw_sdk
 {
 using Function = void (*)();

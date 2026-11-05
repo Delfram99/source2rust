@@ -22,12 +22,15 @@ fn package_external_bindings() {
     let mut config = serde_json::json!({
         "extension": "test-server-config",
         "headers": ["engine2/isource2serverconfig.h", "resourcesystem/iresourcesystem.h", "filesystem/ifilesystem.h", "networkbasetypes.pb.h", "tier0/icvar.h", "mathlib/mathlib.h", "steam/steam_gameserver.h", "steam/steam_api_flat.h"],
-        "types": ["ISource2ServerConfig", "IResourceSystem", "IMemoryMappedFile"],
+        "types": ["ISource2ServerConfig", "IResourceSystem", "IMemoryMappedFile", "CheckFileSignature_t", "CPlayerSlot"],
         "functions": ["GetBarycentricCoords2D", "SteamGameServer", "SteamAPI_ISteamGameServer_BUpdateUserData"],
         "linked": ["SteamAPI_ISteamGameServer_BUpdateUserData"],
         "sdk_libraries": {"windows": ["steam_api64.lib"], "linux": ["libsteam_api.so"]},
         "callbacks": {"IConVarListener": {"owner": "ICvar", "register": "RegisterCreationListeners", "unregister": "RemoveCreationListeners"}},
-        "virtual_hooks": true
+        "virtual_hooks": true,
+        "typed_virtual_hooks": true,
+        "steam_callbacks": true,
+        "ergonomic": {"inline_values": ["CPlayerSlot"]}
     });
     let config_path = project.join("bindings.json");
     fs::write(&config_path, config.to_string()).unwrap();
@@ -106,6 +109,19 @@ pub unsafe fn load(sdk: Sdk, owner: *mut types::ICvar) -> Result<Option<State>, 
     let callback = restricted("IResourceSystem::QueueFrameUpdateCallback ");
     let destructor = restricted("IMemoryMappedFile::~IMemoryMappedFile ");
     let operations = coverage["operation_contracts"].as_object().unwrap();
+    assert!(
+        operations
+            .keys()
+            .any(|op| op.starts_with("source2rust::sdk_adapters::ISource2ServerConfig_HookGetNetworkVersion"))
+    );
+    assert!(operations.contains_key("source2rust::sdk_adapters::CheckFileSignature_t_CallResult"));
+    assert!(
+        coverage["ergonomic_api"]
+            .as_object()
+            .unwrap()
+            .values()
+            .any(|signature| { signature.as_str().unwrap().contains("Value<'sdk, types::CPlayerSlot>") })
+    );
     assert!(
         !operations
             .keys()

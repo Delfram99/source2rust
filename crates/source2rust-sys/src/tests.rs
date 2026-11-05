@@ -128,3 +128,22 @@ fn expired_registration_never_calls_its_provider() {
 fn connection_requires_initialized_host() {
     assert!(matches!(Sdk::connect(), Err(ConnectError::HostUnavailable)));
 }
+
+#[test]
+fn inline_values_keep_their_contents_after_a_move() {
+    let sdk = sdk();
+    let value = unsafe {
+        Value::<i32>::construct(&sdk, |output| {
+            output.write(42);
+            Ok(())
+        })
+    }
+    .unwrap();
+    let moved = [value];
+    unsafe {
+        assert_eq!(*moved[0].as_ptr(), 42);
+        *AsNativeMut::as_mut_ptr(&moved[0]) = 91;
+        assert_eq!(*AsNative::as_ptr(&moved[0]), 91);
+        assert_eq!(*moved[0].as_const().as_ptr(), 91);
+    }
+}

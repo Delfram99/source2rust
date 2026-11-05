@@ -3,10 +3,20 @@ use std::rc::Rc;
 
 use crate::{CallError, Sdk};
 
+/// The action returned by a generated virtual-hook callback.
+#[repr(i32)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum HookAction {
+    Ignore = 0,
+    Override = 1,
+    Supersede = 2,
+}
+
 /// An owned native registration. It can be stored alongside or independently of the SDK.
 /// Cancel live registrations in the owning plugin's game-thread context. The native owner must
 /// remain alive until removal, including across map changes. A forgotten registration
-/// is removed before its plugin unloads. Callbacks run on the game thread.
+/// is removed before its plugin unloads. Registrations explicitly allowing worker callbacks
+/// require synchronized userdata; those callbacks must not call game-thread APIs.
 #[must_use = "keep the subscription alive to retain the registration"]
 pub struct Subscription {
     epoch: u64,

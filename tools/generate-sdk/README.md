@@ -2,7 +2,7 @@
 
 `cargo sdk` generates Rust bindings and their native C++ adapters from S2SDK headers.
 Run it from the Source2Rust checkout with submodules initialized, the pinned Rust
-toolchain (including `rustfmt`), libclang and a C++20 compiler. Set `LIBCLANG_PATH`
+toolchain (including `rustfmt`), libclang and a C++20 compiler (GCC 12+, Clang or MSVC). Set `LIBCLANG_PATH`
 if libclang is outside its default search path. When running the generator binary
 from another directory, `--root <checkout>` selects the workspace and its `rustfmt.toml`.
 
@@ -46,6 +46,9 @@ After an SDK update, rebuild and deploy the host and native providers together.
    To name an overload, map its exact C++ declaration from the coverage report to
    a Rust method name in `ergonomic.method_names`. A trailing `*` matches a prefix
    that must identify exactly one operation on each target.
+   `typed_virtual_hooks: true` generates native `hook_*` adapters for supported
+   virtual methods; `steam_callbacks: true` adds subscriptions/call results for
+   selected Steam callback structs. Coverage lists unsupported signatures.
 
 3. From the Source2Rust checkout, generate the bindings and build the provider
    on each platform you support.

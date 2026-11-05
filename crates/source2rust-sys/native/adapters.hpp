@@ -9,14 +9,36 @@
 #include <filesystem/ifilesystem.h>
 #include <tier0/utlbuffer.h>
 #include <tier0/keyvalues.h>
+#include <tier0/logging.h>
 #include <memory>
 
 #include "adapters/convar.hpp"
 #include "adapters/schema.hpp"
 #include "adapters/vector.hpp"
+#include "adapters/protobuf.hpp"
 
 namespace source2rust::sdk_adapters
 {
+class LoggingRegistry
+{
+public:
+    void Register(ILoggingListener* listener)
+    {
+        LoggingSystem_RegisterLoggingListener(listener);
+    }
+
+    void Unregister(ILoggingListener* listener)
+    {
+        LoggingSystem_UnregisterLoggingListener(listener);
+    }
+};
+
+inline LoggingRegistry* LoggingRegistry_Global()
+{
+    static LoggingRegistry registry;
+    return &registry;
+}
+
 inline CUtlString CUtlString_FromText(const char* text)
 {
     return CUtlString(text);

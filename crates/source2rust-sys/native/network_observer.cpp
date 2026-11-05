@@ -22,11 +22,6 @@
 #include <utility>
 #include <vector>
 
-namespace KHook
-{
-IKHook* __exported__khook = nullptr;
-}
-
 namespace source2rust::raw_sdk
 {
 namespace

@@ -16,6 +16,8 @@ pub struct Config {
     pub method_names: BTreeMap<String, String>,
     #[serde(default)]
     pub destructors: BTreeMap<String, String>,
+    #[serde(default)]
+    pub inline_values: BTreeSet<String>,
 }
 
 struct Method<'a> {
@@ -40,6 +42,7 @@ pub fn ownership_probes(model: &Model) -> String {
                 ty.cpp
             )
             .unwrap();
+            writeln!(source, "inline constexpr bool {id}_movable = std::is_trivially_copyable_v<{}> && std::is_trivially_destructible_v<{}> && std::is_standard_layout_v<{}>;", ty.cpp, ty.cpp, ty.cpp).unwrap();
             writeln!(
                 source,
                 "inline constexpr bool {id}_nothrow = std::is_nothrow_destructible_v<{}>;",
@@ -52,6 +55,7 @@ pub fn ownership_probes(model: &Model) -> String {
 }
 
 pub fn read_ownership(model: &mut Model, root: clang::Entity<'_>) -> Result<()> {
+    let mut invalid_inline = Vec::new();
     let values: BTreeMap<_, _> = root
         .get_children()
         .into_iter()
@@ -73,8 +77,20 @@ pub fn read_ownership(model: &mut Model, root: clang::Entity<'_>) -> Result<()> 
             let id = probe_id(name);
             let trivial = *values.get(&format!("{id}_trivial")).ok_or("missing trivial destructor probe")?;
             let nothrow = *values.get(&format!("{id}_nothrow")).ok_or("missing noexcept destructor probe")?;
+            let movable = *values.get(&format!("{id}_movable")).ok_or("missing movable storage probe")?;
             model.destruction.insert(name.clone(), (trivial, nothrow));
+            model.movable.insert(name.clone(), movable);
+            if model.ergonomic.inline_values.contains(&ty.cpp) && !movable {
+                invalid_inline.push(ty.cpp.clone());
+            }
         }
+    }
+    if !invalid_inline.is_empty() {
+        return Err(format!(
+            "{} cannot be stored as an inline value: requires trivial copy/destruction and standard layout",
+            invalid_inline.join(", ")
+        )
+        .into());
     }
     Ok(())
 }
@@ -121,11 +137,14 @@ pub fn generate(model: &Model) -> Result<Api> {
     for method in &methods {
         let function = method.function;
         let owner = method.owner.as_deref();
-        let targets = if method.receiver && method.is_const {
+        let mut targets = if method.receiver && method.is_const {
             vec!["Object", "ConstObject"]
         } else {
             vec!["Object"]
         };
+        if method.receiver && owner.is_some_and(|owner| model.ergonomic.inline_values.contains(&model.types[owner].cpp)) {
+            targets.push("Value");
+        }
 
         for view in targets {
             let path = &raw[&function.name].path;
@@ -193,7 +212,11 @@ pub fn generate(model: &Model) -> Result<Api> {
                 body = format!("let token = unsafe {{ {call}? }};\nOk(crate::Subscription::new({sdk}, token, cancel))");
             } else if function.record_result {
                 let record = function.result.as_ref().unwrap().rust.trim_start_matches("types::");
-                if let Some(destructor) = destructor(model, record)? {
+                if model.ergonomic.inline_values.contains(&model.types[record].cpp) {
+                    result = format!("crate::Value<{lifetime}, types::{record}>");
+                    arguments.push("output".into());
+                    body = format!("unsafe {{ crate::Value::construct({sdk}, |output| {}) }}", raw_call(&arguments));
+                } else if let Some(destructor) = destructor(model, record)? {
                     let drop = if let Some(destructor) = destructor {
                         let index = raw[&destructor.name].index;
                         writeln!(
@@ -277,10 +300,26 @@ unsafe {{ crate::{wrapper}::from_raw({sdk}, pointer) }}.ok_or(crate::CallError::
                 source.push_str("        #[allow(clippy::new_ret_no_self, reason = \"Native constructors return pinned ownership, not a borrowed view.\")]\n");
             }
 
+            if model
+                .adapter_contracts
+                .get(&function.name)
+                .is_some_and(|contract| contract.starts_with("typed-virtual-hook-v1:"))
+            {
+                source.push_str("        /// Hooks this instance, or its entire vtable when `whole_vtable` is true.\n        /// Installation may finish asynchronously when the vtable is already hooked.\n        /// `post` selects after/before the original call. Return `HookAction` as `i32`;\n        /// arguments and the result pointer are borrowed only for this callback.\n        /// With `any_thread`, synchronize userdata and never call game-thread APIs or wait for the game thread.\n");
+            } else if model
+                .adapter_contracts
+                .get(&function.name)
+                .is_some_and(|contract| contract.ends_with("any-thread-v1"))
+            {
+                source.push_str("        /// Callbacks may run on worker threads. Synchronize userdata and never call\n        /// game-thread APIs or wait for the game thread; cancellation waits for workers.\n");
+            }
+
             let ownership = if model.subscriptions.contains_key(&function.name) {
                 r#"Registration owns userdata only on success. Keep retained native owners alive until
         /// explicit unsubscribe or plugin cleanup; cancel before its destruction or a map change.
         /// Callbacks and release must not unwind. Use unsubscribe() to observe cancellation errors."#
+            } else if result.starts_with("crate::Value") {
+                "Returns movable inline storage. Do not retain its address across moves or pass it to native delete or Release."
             } else if result.starts_with("crate::Owned") {
                 r#"Returns a pinned owned value. Its destructor and retained resources must remain
         /// valid until Drop; never pass this storage to native delete or Release."#
@@ -311,7 +350,12 @@ unsafe {{ crate::{wrapper}::from_raw({sdk}, pointer) }}.ok_or(crate::CallError::
             )?;
 
             let scope = owner.map(|raw| names[raw].as_str()).or(free_module).unwrap_or("functions");
-            let key = format!("{scope}{}::{name}", if view == "ConstObject" { " (const)" } else { "" });
+            let qualifier = match view {
+                "ConstObject" => " (const)",
+                "Value" => " (value)",
+                _ => "",
+            };
+            let key = format!("{scope}{qualifier}::{name}");
             let signature = format!(
                 "({}) -> {result}",
                 parameters
@@ -770,7 +814,7 @@ fn without_hash(value: &str) -> &str {
         .unwrap_or(value)
 }
 
-fn snake(value: &str) -> String {
+pub(crate) fn snake(value: &str) -> String {
     let chars: Vec<_> = value.chars().collect();
     let mut result = String::new();
     for (i, &c) in chars.iter().enumerate() {

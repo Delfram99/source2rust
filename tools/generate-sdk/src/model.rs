@@ -41,6 +41,7 @@ pub struct Model {
     pub virtual_hooks: BTreeMap<String, String>,
     pub ergonomic: crate::ergonomic::Config,
     pub destruction: BTreeMap<String, (bool, bool)>,
+    pub movable: BTreeMap<String, bool>,
     pub native_origins: BTreeMap<String, Vec<String>>,
     pub parameter_names: BTreeMap<String, Vec<String>>,
     pub abi_revisions: BTreeMap<String, u32>,
@@ -80,6 +81,7 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
             .collect(),
         ergonomic: config.ergonomic.clone(),
         destruction: BTreeMap::new(),
+        movable: BTreeMap::new(),
         native_origins: BTreeMap::new(),
         parameter_names: BTreeMap::new(),
         abi_revisions: config.abi_revisions.clone(),
@@ -316,6 +318,13 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
         }
     }
 
+    model
+        .coverage
+        .extend(config.unsupported_adapters.iter().map(|(declaration, reason)| Coverage {
+            declaration: declaration.clone(),
+            status: "unsupported",
+            reason: reason.clone(),
+        }));
     model.coverage.sort_by(|a, b| a.declaration.cmp(&b.declaration));
     Ok(model)
 }
@@ -742,6 +751,25 @@ pub(crate) fn qualified(entity: Entity<'_>) -> Option<String> {
     }
 }
 
+fn constant_name(entity: Entity<'_>) -> Option<String> {
+    let name = qualified(entity)?;
+    let mut parent = entity.get_semantic_parent();
+    while let Some(owner) = parent {
+        if matches!(owner.get_kind(), EntityKind::ClassDecl | EntityKind::StructDecl) && owner.get_template().is_some() {
+            let prefix = qualified(owner)?;
+            let concrete = owner
+                .get_type()?
+                .get_canonical_type()
+                .get_display_name()
+                .replace('*', " ptr ")
+                .replace('&', " ref ");
+            return Some(name.replacen(&prefix, &concrete, 1));
+        }
+        parent = owner.get_semantic_parent();
+    }
+    Some(name)
+}
+
 fn is_deleted(entity: Entity<'_>) -> bool {
     entity.get_range().is_some_and(|range| {
         let tokens = range.tokenize();
@@ -895,6 +923,9 @@ impl Model {
             return Err("volatile type requires a dedicated adapter".into());
         }
         let cpp = ty.get_display_name();
+        if cpp.contains("__va_list_tag") {
+            return Err("compiler va_list arguments require a native variadic adapter".into());
+        }
         let rust = match ty.get_kind() {
             TypeKind::Void => "core::ffi::c_void".into(),
             TypeKind::Bool => "bool".into(),
@@ -971,7 +1002,7 @@ impl Model {
                 let underlying = self.wire(entity.get_enum_underlying_type().ok_or("enum without underlying type")?)?;
                 for constant in entity.get_children() {
                     if let Some((signed, unsigned)) = constant.get_enum_constant_value() {
-                        let name = identifier(&qualified(constant).ok_or("anonymous enum constant")?);
+                        let name = identifier(&constant_name(constant).ok_or("anonymous enum constant")?);
                         let value = if underlying.rust.starts_with('u') || underlying.rust.contains("c_ulong") {
                             unsigned as i128
                         } else {

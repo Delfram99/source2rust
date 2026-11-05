@@ -7,6 +7,37 @@ const TARGET: &str = if cfg!(windows) {
 };
 
 #[test]
+fn native_hooks_initialize_return_storage() -> Result<()> {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let directory = tempfile::tempdir()?;
+    let executable = directory
+        .path()
+        .join(if cfg!(windows) { "native-hooks.exe" } else { "native-hooks" });
+    let compiler = cc::Build::new()
+        .cpp(true)
+        .target(TARGET)
+        .host(TARGET)
+        .opt_level(0)
+        .cargo_metadata(false)
+        .include(root.join("crates/source2rust-sys/native"))
+        .include(root.join("external/metamod-source/third_party/khook/include"))
+        .get_compiler();
+    let mut command = compiler.to_command();
+    command.current_dir(directory.path());
+    let source = root.join("tools/generate-sdk/tests/native_hooks.cpp");
+    if compiler.is_like_msvc() {
+        command
+            .args(["/nologo", "/std:c++20", "/EHsc", "/MD"])
+            .arg(source)
+            .arg(format!("/Fe:{}", executable.display()));
+    } else {
+        command.args(["-std=c++20", "-pthread"]).arg(source).arg("-o").arg(&executable);
+    }
+    successful(&mut command)?;
+    successful(&mut Command::new(executable))
+}
+
+#[test]
 fn configured_sdk_libraries_select_only_target_files_in_link_order() -> Result<()> {
     let sdk = tempfile::tempdir()?;
     let sdk = sdk.path();
@@ -77,6 +108,10 @@ DEMO_EXPORT { inline int Read(int n) { return n + 10; } inline int slot = 2; }
 }
 namespace demo {
 inline int Read(int n) { return n + 20; }
+template<class T> struct Deducer;
+template<> struct Deducer<int> { enum { Kind = 1 }; };
+template<> struct Deducer<double> { enum { Kind = 2 }; };
+template<> struct Deducer<int*> { enum { Kind = 3 }; };
 inline int slot = 3;
 using Pair = int[2];
 inline int Buffers(const Pair input, int output[], int rows[][2], Pair& fixed) {
@@ -115,6 +150,14 @@ inline Implicit MakeImplicit(int value) { return Implicit(value); }
 inline Implicit CopyImplicit(Implicit value) { return Implicit(value.member.value); }
 enum class Mode : unsigned short { First = 3, Second = 9 };
 struct Value { int value; };
+inline int movable_constructed = 0;
+struct Movable {
+    int value;
+    int* pointer;
+    Movable(int v) : value(v), pointer(nullptr) { ++movable_constructed; }
+    int Read() const { return pointer ? *pointer : value; }
+};
+inline Movable MakeMovable(int value) { return Movable(value); }
 template<class T> struct Shadow { int Value() const; };
 template<class T> int Shadow<T>::Value() const { return 1; }
 struct Left { int left = 5; virtual int ReadLeft() const { return left; } virtual ~Left() {} };
@@ -183,14 +226,16 @@ fn generated_bridge_round_trip() -> Result<()> {
     let directory = tempfile::tempdir()?;
     abi_lifecycle(&index, directory.path())?;
     general_adapters(&index, directory.path())?;
+    extended_adapters(&index, directory.path())?;
     manual_subscriptions(&index, directory.path())?;
     let input = directory.path().join("fixture-input.cpp");
     let mut config: Config = serde_json::from_value(serde_json::json!({
         "requirements": {"demo::NeedsService": ["absent_service"]},
-        "headers": [], "types": ["demo::Object", "demo::Implicit", "demo::PrivateDestructor", "demo::Value"],
+        "headers": [], "types": ["demo::Object", "demo::Implicit", "demo::PrivateDestructor", "demo::Value", "demo::Movable"],
         "aliases": {"IntBox": "demo::Box<int>", "OwnedIntBox": "demo::ImplicitBox<int>"},
-        "functions": ["source2rust::sdk_adapters::Probe_Read", "Read", "other::Read", "demo::Read", "demo::Buffers", "demo::CallBuffer", "demo::Wide", "demo::Overload", "demo::Variadic", "demo::NeedsService", "demo::HiddenValue", "demo::MakeImplicit", "demo::CopyImplicit", "demo::ReadNestedInt", "demo::ReadNestedDouble"],
-        "globals": ["slot", "other::slot", "demo::slot", "demo::destroyed", "demo::living", "demo::global"],
+        "functions": ["source2rust::sdk_adapters::Probe_Read", "Read", "other::Read", "demo::Read", "demo::Buffers", "demo::CallBuffer", "demo::Wide", "demo::Overload", "demo::Variadic", "demo::NeedsService", "demo::HiddenValue", "demo::MakeImplicit", "demo::CopyImplicit", "demo::MakeMovable", "demo::ReadNestedInt", "demo::ReadNestedDouble"],
+        "globals": ["slot", "other::slot", "demo::slot", "demo::destroyed", "demo::living", "demo::global", "demo::movable_constructed"],
+        "ergonomic": {"inline_values": ["demo::Movable"]},
         "enum_headers": ["fixture-input.cpp"],
         "constants": ["DEMO_HIGH", "DEMO_TEXT", "demo::Enabled", "demo::NegativeZero", "demo::Fraction", "demo::NativeLong", "demo::Negative"],
         "linked": ["demo::Object::Linked"],
@@ -290,6 +335,7 @@ fn generated_bridge_round_trip() -> Result<()> {
     check_diagnostics(&relocated_unit)?;
     let mut relocated_model = model::extract(relocated_unit.get_entity(), &config)?;
     relocated_model.destruction = model.destruction.clone();
+    relocated_model.movable = model.movable.clone();
     assert_eq!(emit::contracts(&model, TARGET)?, emit::contracts(&relocated_model, TARGET)?);
     assert_eq!(
         model
@@ -308,6 +354,9 @@ fn generated_bridge_round_trip() -> Result<()> {
     assert_eq!(model.constants["demo_NegativeZero"].1, "f32::from_bits(2147483648)");
     assert_eq!(model.constants["demo_NativeLong"].0, "core::ffi::c_ulong");
     assert_eq!(model.constants["demo_Anonymous"].1, "31");
+    assert_eq!(model.constants["demo_Deducer_int_Kind"].1, "1");
+    assert_eq!(model.constants["demo_Deducer_double_Kind"].1, "2");
+    assert_eq!(model.constants["demo_Deducer_int_ptr_Kind"].1, "3");
     assert!(model.constants["DEMO_TEXT"].1.contains("\\x22\\x0a"));
     for (source, names) in [
         (
@@ -524,6 +573,17 @@ fn check_sdk(updated: bool, missing_destructor: bool) { unsafe {
         assert!(matches!(api::DemoImplicit::new(&sdk, 1), Err(CallError::Unavailable { .. })));
         assert_eq!(raw::demo::living(&sdk).unwrap(), 0);
         return;
+    }
+    if updated {
+        assert!(matches!(api::DemoMovable::new(&sdk, 5), Err(CallError::Unavailable { reason: UnavailableReason::IncompatibleAbi, .. })));
+        assert!(matches!(api::demo::make_movable(&sdk, 5), Err(CallError::Unavailable { reason: UnavailableReason::IncompatibleAbi, .. })));
+        assert_eq!(raw::demo::movable_constructed(&sdk).unwrap(), 0);
+    } else {
+        let value = api::DemoMovable::new(&sdk, 5).unwrap();
+        let moved = [value];
+        assert_eq!(moved[0].read().unwrap(), 5);
+        assert_eq!(api::demo::make_movable(&sdk, 7).unwrap().read().unwrap(), 7);
+        assert_eq!(raw::demo::movable_constructed(&sdk).unwrap(), 2);
     }
     let mut object = Box::pin(MaybeUninit::<types::demo_Object>::uninit());
     let pointer = object.as_mut().get_unchecked_mut().as_mut_ptr();
@@ -773,6 +833,11 @@ fn main() {
         );
     }
     let updated_fixture = FIXTURE
+        .replace("pointer(nullptr)", "pointer(&value)")
+        .replace(
+            "int Read() const { return pointer",
+            "Movable(const Movable& other) : value(other.value), pointer(&value) {} int Read() const { return pointer",
+        )
         .replace("Probe_Read(int value)", "Probe_Read(short value)")
         .replace("struct Value { int value; };", "struct Value { int value; int extra; };")
         .replace("First = 3", "First = 4")
@@ -788,6 +853,7 @@ fn main() {
     config.abi_revisions.insert("demo_Object_Linked".into(), 1);
     config.functions.retain(|function| function != "demo::Read");
     config.globals.retain(|global| global != "demo::slot");
+    config.ergonomic.inline_values.clear();
     let unit = parse(&format!("{updated_fixture}\n{probes}"))?;
     check_diagnostics(&unit)?;
     let mut updated = model::extract(unit.get_entity(), &config)?;
@@ -795,6 +861,13 @@ fn main() {
     ergonomic::read_ownership(&mut updated, ownership.get_entity())?;
     let old_contracts = emit::contracts(&model, TARGET)?;
     let new_contracts = emit::contracts(&updated, TARGET)?;
+    assert_eq!(model.types["demo_Movable"].size, updated.types["demo_Movable"].size);
+    assert_eq!(model.types["demo_Movable"].align, updated.types["demo_Movable"].align);
+    assert_eq!(model.destruction["demo_Movable"], updated.destruction["demo_Movable"]);
+    assert!(model.movable["demo_Movable"]);
+    assert!(!updated.movable["demo_Movable"]);
+    assert_ne!(old_contracts["demo_MakeMovable"], new_contracts["demo_MakeMovable"]);
+    assert_eq!(old_contracts["demo_Movable_Read"], new_contracts["demo_Movable_Read"]);
     assert_eq!(old_contracts["demo_Object_value_get"], new_contracts["demo_Object_value_get"]);
     assert_ne!(old_contracts["demo_Object_ValueResult"], new_contracts["demo_Object_ValueResult"]);
     assert_ne!(old_contracts["demo_Object_mode_get"], new_contracts["demo_Object_mode_get"]);
@@ -966,6 +1039,7 @@ inline std::shared_ptr<Callback> registration;
 inline uint64_t Subscribe(std::shared_ptr<Callback> value) { registration = value; value->Attach(); return 1; }
 inline bool Unsubscribe(uint64_t) { auto value = std::move(registration); value->Detach(); value->release(value->data); return true; }
 }
+
 "#;
     fs::write(directory.join("callbacks.hpp"), callback_header)?;
     let parse = |source: &str| {
@@ -1222,10 +1296,22 @@ fn abi_lifecycle(index: &Index<'_>, directory: &Path) -> Result<()> {
     let mut old = extract(base)?;
     let changed = extract(&base.replace("int Read()", "~Value() noexcept {} int Read()"))?;
     let grown = extract(&base.replace("long long value;", "long long value; long long extra;"))?;
+    let copy_source = base.replace("int Read()", "Value(const Value& other) : value(other.value) {} int Read()");
+    let mut copied = extract(&copy_source)?;
     let before = emit::contracts(&old, TARGET)?;
     let after = emit::contracts(&changed, TARGET)?;
     let larger = emit::contracts(&grown, TARGET)?;
     let ctor = old.functions.iter().find(|f| f.record_result).unwrap().name.clone();
+    let copy_contracts = emit::contracts(&copied, TARGET)?;
+    assert_eq!(old.types["Value"].size, copied.types["Value"].size);
+    assert_eq!(old.types["Value"].align, copied.types["Value"].align);
+    assert_eq!(old.destruction, copied.destruction);
+    assert_ne!(
+        before[&ctor], copy_contracts[&ctor],
+        "loss of bytewise relocation must invalidate construction"
+    );
+    assert_eq!(before["Value_Read"], copy_contracts["Value_Read"]);
+    assert_eq!(before["Fill"], copy_contracts["Fill"]);
     assert_ne!(
         before[&ctor], after[&ctor],
         "new destruction requirements must invalidate construction"
@@ -1241,5 +1327,101 @@ fn abi_lifecycle(index: &Index<'_>, directory: &Path) -> Result<()> {
     );
     old.functions.iter_mut().find(|f| f.name == "Value_Read").unwrap().body.push('\n');
     assert_eq!(before, emit::contracts(&old, TARGET)?, "adapter formatting is not ABI");
+    old.ergonomic.inline_values.insert("Value".into());
+    let ownership = parse(&format!("{base}\n{}", ergonomic::ownership_probes(&old)))?;
+    ergonomic::read_ownership(&mut old, ownership.get_entity())?;
+    let api = ergonomic::generate(&old)?;
+    assert!(api.code.contains("crate::Value::construct"));
+    assert!(api.code.contains("impl<'sdk> crate::Value<'sdk, types::Value>"));
+    assert_eq!(before, emit::contracts(&old, TARGET)?, "Rust storage must not change native ABI");
+    copied.ergonomic.inline_values.insert("Value".into());
+    let ownership = parse(&format!("{copy_source}\n{}", ergonomic::ownership_probes(&copied)))?;
+    check_diagnostics(&ownership)?;
+    assert!(ergonomic::read_ownership(&mut copied, ownership.get_entity()).is_err());
+    let mut nontrivial = changed;
+    nontrivial.ergonomic.inline_values.insert("Value".into());
+    let ownership = parse(&format!(
+        "{}\n{}",
+        base.replace("int Read()", "~Value() noexcept {} int Read()"),
+        ergonomic::ownership_probes(&nontrivial)
+    ))?;
+    assert!(ergonomic::read_ownership(&mut nontrivial, ownership.get_entity()).is_err());
+    Ok(())
+}
+
+fn extended_adapters(index: &Index<'_>, directory: &Path) -> Result<()> {
+    let input = directory.join("extended-input.cpp");
+    let parse = |source: &str| {
+        index
+            .parser(&input)
+            .arguments(&["-x", "c++", "-std=c++20", "-DS2R_BINDINGS_PARSE"])
+            .unsaved(&[Unsaved::new(&input, source)])
+            .parse()
+    };
+    let fixture = r#"
+#include <type_traits>
+struct Value { int number; };
+using CallbackFunction = int (*)(int);
+struct Interface {
+    virtual Value Transform(const Value) = 0;
+    virtual int Read() const = 0;
+    virtual CallbackFunction GetCallback() = 0;
+    virtual int& Reference() = 0;
+    virtual void Nested(void (*)(Value)) = 0;
+};
+struct Reply { enum { k_iCallback = 1001 }; int number; };
+"#;
+    let unit = parse(fixture)?;
+    check_diagnostics(&unit)?;
+    let mut config: Config = serde_json::from_value(serde_json::json!({
+        "headers": [], "types": ["Interface", "Reply"], "typed_virtual_hooks": true, "steam_callbacks": true,
+        "ergonomic": {"method_names": {"source2rust::sdk_adapters::Interface_HookTransform*": "hook_transform_value"}}
+    }))?;
+    fs::write(directory.join("hooks.hpp"), "#pragma once\n#include \"callbacks.hpp\"\n")?;
+    let probes = adapters::native_hook_probes(unit.get_entity(), &config)?;
+    let prepared = format!("{fixture}\n{probes}");
+    let unit = parse(&prepared)?;
+    check_diagnostics(&unit)?;
+    let hooks = adapters::native_hooks(unit.get_entity(), &mut config)?;
+    assert_eq!(config.unsupported_adapters.len(), 2);
+    let combined = format!("{prepared}\n{hooks}");
+    let hooked = parse(&combined)?;
+    check_diagnostics(&hooked)?;
+    let mut model = model::extract(hooked.get_entity(), &config)?;
+    let ownership = parse(&format!("{combined}\n{}", ergonomic::ownership_probes(&model)))?;
+    ergonomic::read_ownership(&mut model, ownership.get_entity())?;
+    let hook = model.functions.iter().find(|f| f.name.contains("HookTransform")).unwrap();
+    assert!(hook.parameters[4].1.rust.contains("*mut types::Value, *mut types::Value"));
+    assert!(model.subscriptions.contains_key(&hook.name));
+    assert!(model.native_origins[&hook.name].contains(&"Interface::Transform".into()));
+    assert!(ergonomic::generate(&model)?.code.contains("fn hook_transform_value("));
+    assert!(ergonomic::generate(&model)?.code.contains("fn hook_get_callback("));
+    let changed = parse(&combined.replace("int number;", "long long number;"))?;
+    check_diagnostics(&changed)?;
+    let mut changed = model::extract(changed.get_entity(), &config)?;
+    let ownership = parse(&format!(
+        "{}\n{}",
+        combined.replace("int number;", "long long number;"),
+        ergonomic::ownership_probes(&changed)
+    ))?;
+    ergonomic::read_ownership(&mut changed, ownership.get_entity())?;
+    assert_ne!(
+        emit::contracts(&model, TARGET)?[&hook.name],
+        emit::contracts(&changed, TARGET)?[&hook.name]
+    );
+
+    let mut original: Config = serde_json::from_value(serde_json::json!({
+        "headers": [], "types": ["Reply"], "steam_callbacks": true
+    }))?;
+    let source = adapters::steam_callbacks(unit.get_entity(), &mut original)?;
+    assert!(source.contains("CCallbackManual<Reply_SteamProxy, Reply, true>"));
+    assert!(source.contains("result.SetGameserverFlag()"));
+    assert_eq!(original.subscriptions.len(), 2);
+    let changed = parse(&fixture.replace("1001", "1002"))?;
+    let mut replacement: Config = serde_json::from_value(serde_json::json!({
+        "headers": [], "types": ["Reply"], "steam_callbacks": true
+    }))?;
+    adapters::steam_callbacks(changed.get_entity(), &mut replacement)?;
+    assert_ne!(original.generated_adapters, replacement.generated_adapters);
     Ok(())
 }
