@@ -49758,7 +49758,7 @@ pub mod entity_system {
         }
     }
 
-    /// `CEntitySystem::CreateEntityKeyValues CEntityKeyValues *()`
+    /// `CEntitySystem::CreateEntityKeyValues CEntityKeyValues *(const char *, const Vector *, const QAngle *)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -49768,12 +49768,20 @@ pub mod entity_system {
     pub unsafe fn create_entity_key_values(
         sdk: &crate::Sdk,
         this_: *mut types::CEntitySystem,
+        arg0: *const core::ffi::c_char,
+        arg1: *const types::Vector,
+        arg2: *const types::QAngle,
     ) -> Result<*mut types::CEntityKeyValues, crate::CallError> {
-        let function: unsafe extern "C" fn(*mut types::CEntitySystem, *mut *mut types::CEntityKeyValues) -> bool =
-            unsafe { core::mem::transmute(sdk.resolve_operation(1910)?) };
+        let function: unsafe extern "C" fn(
+            *mut types::CEntitySystem,
+            *const core::ffi::c_char,
+            *const types::Vector,
+            *const types::QAngle,
+            *mut *mut types::CEntityKeyValues,
+        ) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(1910)?) };
         let mut result = core::mem::MaybeUninit::uninit();
 
-        if unsafe { function(this_, result.as_mut_ptr()) } {
+        if unsafe { function(this_, arg0, arg1, arg2, result.as_mut_ptr()) } {
             Ok(unsafe { result.assume_init() })
         } else {
             Err(crate::CallError::NativeException)

@@ -24033,7 +24033,7 @@ impl<'sdk> crate::Object<'sdk, types::CEntitySystem> {
 
     /// SDK: `CEntitySystem::CreateEntityKeyValues`.
     #[doc(alias = "CreateEntityKeyValues")]
-    /// C++: `CEntitySystem::CreateEntityKeyValues CEntityKeyValues *()`.
+    /// C++: `CEntitySystem::CreateEntityKeyValues CEntityKeyValues *(const char *, const Vector *, const QAngle *)`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -24041,8 +24041,14 @@ impl<'sdk> crate::Object<'sdk, types::CEntitySystem> {
     /// Returns a non-owning Rust view. Follow the native allocation/release contract;
     /// this wrapper does not free the object. The engine or mutation may invalidate it.
     #[inline]
-    pub unsafe fn create_entity_key_values(&self) -> Result<Option<EntityKeyValues<'_>>, crate::CallError> {
-        let pointer = unsafe { crate::raw::entity_system::create_entity_key_values(self.sdk, self.as_ptr())? };
+    pub unsafe fn create_entity_key_values(
+        &self,
+        psz_class_name: *const core::ffi::c_char,
+        p_origin: *const types::Vector,
+        p_angles: *const types::QAngle,
+    ) -> Result<Option<EntityKeyValues<'_>>, crate::CallError> {
+        let pointer =
+            unsafe { crate::raw::entity_system::create_entity_key_values(self.sdk, self.as_ptr(), psz_class_name, p_origin, p_angles)? };
         Ok(unsafe { crate::Object::from_raw(self.sdk, pointer) })
     }
 

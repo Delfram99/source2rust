@@ -7,7 +7,7 @@
     clippy::type_complexity,
 )]
 
-pub const SDK_REVISION: &str = "66c5b37c33d5f8204af5829d1bcbc6f3093b451d";
+pub const SDK_REVISION: &str = "a9863cf0c9acf828cb113afa5e7ac514e2a82be1";
 pub(crate) const INTERFACE_NAME: &core::ffi::CStr = c"S2RSdkApi001";
 
 #[path = "windows/types.rs"]
