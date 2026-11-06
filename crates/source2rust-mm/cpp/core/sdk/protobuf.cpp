@@ -34,8 +34,10 @@ struct Field
 };
 
 template <typename T>
-Field<T> Find(T& root, const char* path)
+Field<T> Find(T& root, const char* path, bool* materialized = nullptr)
 {
+    if (materialized)
+        *materialized = true;
     if (!path || !*path)
         return {};
 
@@ -72,6 +74,8 @@ Field<T> Find(T& root, const char* path)
             return {};
 
         const auto* reflection = message->GetReflection();
+        if (materialized && index < 0 && !reflection->HasField(*message, field))
+            *materialized = false;
         if constexpr (std::is_const_v<T>)
             message = index < 0 ? &reflection->GetMessage(*message, field) : &reflection->GetRepeatedMessage(*message, field, index);
         else
@@ -166,13 +170,16 @@ bool Read(const Message& message, const char* path, int32_t index, S2RUserMessag
 
 bool Write(Message& root, const char* path, int32_t index, S2RUserMessageValueType kind, const uint8_t* input, uint32_t size)
 {
-    Mutation mutation(root);
-    auto& message = mutation.Get();
-    const auto field = Find(std::as_const(message), path);
+    bool materialized;
+    const auto field = Find(std::as_const(root), path, &materialized);
     if (!field || !field.Accepts(index, true) || !input)
         return false;
     const auto* descriptor = field.descriptor;
     const auto* reflection = field.message->GetReflection();
+    const bool scalar = descriptor->cpp_type() != FieldDescriptor::CPPTYPE_MESSAGE && descriptor->cpp_type() != FieldDescriptor::CPPTYPE_STRING &&
+                        descriptor->cpp_type() != FieldDescriptor::CPPTYPE_ENUM;
+    Mutation mutation(root, !materialized || index == -2 || !scalar);
+    auto& message = mutation.Get();
 
 #define WRITE_VALUE(Kind, Type, Method, CppType)                                        \
     case S2RUserMessageValueType::Kind:                                                 \
@@ -285,11 +292,12 @@ bool ReadString(const Message& message, const char* path, int32_t index, uint8_t
 
 bool WriteString(Message& root, const char* path, int32_t index, const uint8_t* input, uint32_t length)
 {
-    Mutation mutation(root);
-    auto& message = mutation.Get();
-    const auto field = Find(std::as_const(message), path);
+    bool materialized;
+    const auto field = Find(std::as_const(root), path, &materialized);
     if (!field || !field.Accepts(index, true) || field.descriptor->cpp_type() != FieldDescriptor::CPPTYPE_STRING || (!input && length))
         return false;
+    Mutation mutation(root, !materialized);
+    auto& message = mutation.Get();
     const auto* reflection = field.message->GetReflection();
     auto* object = MutableParent(message, path, field);
     const int position = index == -2 ? reflection->FieldSize(*object, field.descriptor) : index;
@@ -320,11 +328,12 @@ bool RepeatedCount(const Message& message, const char* path, int32_t* output)
 
 bool RemoveRepeated(Message& root, const char* path, int32_t index)
 {
-    Mutation mutation(root);
-    auto& message = mutation.Get();
-    const auto field = Find(std::as_const(message), path);
+    bool materialized;
+    const auto field = Find(std::as_const(root), path, &materialized);
     if (!field || index < 0 || !field.Accepts(index))
         return false;
+    Mutation mutation(root, !materialized || field.descriptor->cpp_type() != FieldDescriptor::CPPTYPE_STRING);
+    auto& message = mutation.Get();
     const auto* reflection = field.message->GetReflection();
     const int count = reflection->FieldSize(*field.message, field.descriptor);
     auto* object = MutableParent(message, path, field);
@@ -359,15 +368,16 @@ bool AddMessage(Message& root, const char* path, int32_t* index)
 
 bool ClearField(Message& root, const char* path)
 {
-    Mutation mutation(root);
-    auto& message = mutation.Get();
-    const auto field = Find(std::as_const(message), path);
+    bool materialized;
+    const auto field = Find(std::as_const(root), path, &materialized);
     if (!field)
         return false;
     const auto* reflection = field.message->GetReflection();
     const bool present = field.descriptor->is_repeated() ? reflection->FieldSize(*field.message, field.descriptor) > 0 : reflection->HasField(*field.message, field.descriptor);
     if (present)
     {
+        Mutation mutation(root, !materialized || field.descriptor->cpp_type() != FieldDescriptor::CPPTYPE_STRING);
+        auto& message = mutation.Get();
         auto* object = MutableParent(message, path, field);
         if (field.descriptor->cpp_type() == FieldDescriptor::CPPTYPE_STRING)
         {

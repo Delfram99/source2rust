@@ -50,6 +50,11 @@ message Root {
     optional bytes blob = 12;
     optional string caption = 13 [default = "fallback"];
     repeated int32 scores = 14 [packed = true];
+    optional uint32 count = 15;
+    optional int64 signed_value = 16;
+    optional uint64 unsigned_value = 17;
+    optional bool enabled = 18;
+    optional double ratio = 19;
 }
 message OneofRoot { oneof choice { Child direction = 1; Status status = 2; } }
 message MapRoot { map<string, Child> children = 1; }
@@ -66,6 +71,18 @@ message ForeignOptions {
 "#,
     )
     .unwrap();
+    fs::write(
+        out.join("implicit.proto"),
+        r#"syntax = "proto3";
+message Implicit {
+    string text = 1;
+    bytes blob = 2;
+    repeated string labels = 3;
+    uint32 count = 4;
+}
+"#,
+    )
+    .unwrap();
     let protoc = sdk.join(if cfg!(windows) {
         "devtools/bin/protoc.exe"
     } else {
@@ -73,7 +90,7 @@ message ForeignOptions {
     });
     run(Command::new(protoc)
         .current_dir(out)
-        .args(["-I.", "--cpp_out=.", "child.proto", "parent.proto"]));
+        .args(["-I.", "--cpp_out=.", "child.proto", "parent.proto", "implicit.proto"]));
 
     let abi = root.join("crates/source2rust-abi");
     cbindgen::Builder::new()
@@ -153,7 +170,7 @@ message ForeignOptions {
         }
         command.arg(&source);
         if define.is_some() {
-            command.args([out.join("parent.pb.cc"), out.join("child.pb.cc")]);
+            command.args([out.join("parent.pb.cc"), out.join("child.pb.cc"), out.join("implicit.pb.cc")]);
         }
         if define == Some("CONSUMER") {
             command.arg(root.join("crates/source2rust-mm/cpp/core/sdk/protobuf.cpp"));
@@ -189,6 +206,7 @@ message ForeignOptions {
         "control",
         "safe",
         "sys",
+        "scalar-direct",
         "oneof-safe",
         "oneof-sys",
         "map-safe",
@@ -201,6 +219,10 @@ message ForeignOptions {
         "lifetime-sys",
         "arena-safe",
         "arena-sys",
+        "implicit-safe",
+        "implicit-sys",
+        "implicit-arena-safe",
+        "implicit-arena-sys",
     ] {
         run(Command::new(&runner).current_dir(out).arg(&owner).arg(&consumer).arg(mode));
     }

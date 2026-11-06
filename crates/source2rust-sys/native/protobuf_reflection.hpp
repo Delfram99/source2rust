@@ -13,9 +13,9 @@ namespace source2rust::protobuf
 class Mutation
 {
 public:
-    explicit Mutation(google::protobuf::Message& message) : m_Message(message)
+    explicit Mutation(google::protobuf::Message& message, bool stage = true) : m_Message(message)
     {
-        if (message.GetDescriptor()->file()->pool() != google::protobuf::DescriptorPool::generated_pool())
+        if (stage && message.GetDescriptor()->file()->pool() != google::protobuf::DescriptorPool::generated_pool())
         {
             m_Copy.reset(message.New());
             m_Copy->MergeFrom(message);
@@ -76,10 +76,8 @@ inline bool EditString(google::protobuf::Message& message, const google::protobu
     using google::protobuf::internal::WireFormatLite;
     using google::protobuf::io::CodedInputStream;
     using google::protobuf::io::CodedOutputStream;
-    std::string input;
-    if (!message.SerializePartialToString(&input) || input.size() > INT_MAX || value.size() > INT_MAX)
+    if (value.size() > INT_MAX)
         return false;
-    CodedInputStream reader(reinterpret_cast<const uint8_t*>(input.data()), static_cast<int>(input.size()));
     const auto target = WireFormatLite::MakeTag(field->number(), WireFormatLite::WIRETYPE_LENGTH_DELIMITED);
     std::string output;
     int occurrence = 0;
@@ -94,29 +92,41 @@ inline bool EditString(google::protobuf::Message& message, const google::protobu
             output.append(value.data(), value.size());
         written = true;
     };
-    while (reader.CurrentPosition() < static_cast<int>(input.size()))
-    {
-        const int start = reader.CurrentPosition();
-        const auto tag = reader.ReadTag();
-        if (!tag || !WireFormatLite::SkipField(&reader, tag))
-            return false;
-        if (tag == target && (edit == StringEdit::Clear || !field->is_repeated() || occurrence++ == index))
-        {
-            if (edit == StringEdit::Set && !written)
-                append();
-        }
-        else
-            output.append(input, start, reader.CurrentPosition() - start);
-    }
-    if (edit == StringEdit::Set && !written)
+    // Merge only the supplied field. An empty proto3 singular string has no presence.
+    const bool merge = edit == StringEdit::Set && (field->is_repeated() ? index == reflection->FieldSize(message, field) : field->has_presence() || !value.empty());
+    if (merge)
         append();
+    else
+    {
+        std::string input;
+        if (!message.SerializePartialToString(&input) || input.size() > INT_MAX)
+            return false;
+        CodedInputStream reader(reinterpret_cast<const uint8_t*>(input.data()), static_cast<int>(input.size()));
+        while (reader.CurrentPosition() < static_cast<int>(input.size()))
+        {
+            const int start = reader.CurrentPosition();
+            const auto tag = reader.ReadTag();
+            if (!tag || !WireFormatLite::SkipField(&reader, tag))
+                return false;
+            if (tag == target && (edit == StringEdit::Clear || !field->is_repeated() || occurrence++ == index))
+            {
+                if (edit == StringEdit::Set && !written)
+                    append();
+            }
+            else
+                output.append(input, start, reader.CurrentPosition() - start);
+        }
+        if (edit == StringEdit::Set && !written)
+            append();
+    }
     if (output.size() > INT_MAX)
         return false;
 
     std::unique_ptr<google::protobuf::Message> replacement(message.New());
     if (!replacement->ParsePartialFromArray(output.data(), static_cast<int>(output.size())))
         return false;
-    message.Clear();
+    if (!merge)
+        message.Clear();
     message.MergeFrom(*replacement);
     return true;
 }
@@ -124,6 +134,12 @@ inline bool EditString(google::protobuf::Message& message, const google::protobu
 template <typename Options>
 inline bool CopyOptions(const google::protobuf::Message& source, Options& destination)
 {
+    if (!source.ByteSizeLong())
+    {
+        destination.Clear();
+        return true;
+    }
+
     // Generated option objects can have a different C++ layout in the engine.
     // Serialize through Message's virtual implementation before reading local fields.
     std::string bytes;

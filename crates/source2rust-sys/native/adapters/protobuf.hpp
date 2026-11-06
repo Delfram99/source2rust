@@ -26,7 +26,7 @@ inline void CheckField(const google::protobuf::Message* message, const google::p
         throw std::invalid_argument("unsupported foreign protobuf reflection schema");
 }
 
-inline void CheckValue(const google::protobuf::Message* message, const google::protobuf::FieldDescriptor* field, int type, int index, bool append)
+inline int CheckValue(const google::protobuf::Message* message, const google::protobuf::FieldDescriptor* field, int type, int index, bool append)
 {
     CheckField(message, field);
     if (field->cpp_type() != type)
@@ -37,9 +37,11 @@ inline void CheckValue(const google::protobuf::Message* message, const google::p
         const int count = message->GetReflection()->FieldSize(*message, field);
         if (index < 0 || index > count || (index == count && !append))
             throw std::out_of_range("protobuf repeated index");
+        return count;
     }
     else if (index != -1)
         throw std::out_of_range("singular protobuf fields require index -1");
+    return -1;
 }
 }  // namespace protobuf_detail
 
@@ -116,15 +118,16 @@ inline int ProtobufMessage_Count(const google::protobuf::Message* message, const
 inline void ProtobufMessage_ClearField(google::protobuf::Message* message, const google::protobuf::FieldDescriptor* field)
 {
     protobuf_detail::CheckField(message, field);
-    protobuf::Mutation mutation(*message);
-    auto& target = mutation.Get();
     if (field->cpp_type() == google::protobuf::FieldDescriptor::CPPTYPE_STRING)
     {
-        if (!protobuf::EditString(target, field, -1, protobuf::StringEdit::Clear))
+        if (!protobuf::EditString(*message, field, -1, protobuf::StringEdit::Clear))
             throw std::invalid_argument("protobuf string field could not be cleared");
+        return;
     }
-    else
-        target.GetReflection()->ClearField(&target, field);
+
+    protobuf::Mutation mutation(*message);
+    auto& target = mutation.Get();
+    target.GetReflection()->ClearField(&target, field);
     mutation.Commit();
 }
 
@@ -137,13 +140,14 @@ inline void ProtobufMessage_ClearField(google::protobuf::Message* message, const
     }                                                                                                                                                \
     inline void ProtobufMessage_Set##Name(google::protobuf::Message* message, const google::protobuf::FieldDescriptor* field, int index, Type value) \
     {                                                                                                                                                \
-        protobuf_detail::CheckValue(message, field, google::protobuf::FieldDescriptor::CPPTYPE_##Kind, index, true);                                 \
-        protobuf::Mutation mutation(*message);                                                                                                       \
+        const int count = protobuf_detail::CheckValue(message, field, google::protobuf::FieldDescriptor::CPPTYPE_##Kind, index, true);               \
+        const bool stage = field->cpp_type() == google::protobuf::FieldDescriptor::CPPTYPE_ENUM || (field->is_repeated() && index == count);         \
+        protobuf::Mutation mutation(*message, stage);                                                                                                \
         message = &mutation.Get();                                                                                                                   \
         const auto* reflection = message->GetReflection();                                                                                           \
         if (!field->is_repeated())                                                                                                                   \
             reflection->Set##Name(message, field, value);                                                                                            \
-        else if (index == reflection->FieldSize(*message, field))                                                                                    \
+        else if (index == count)                                                                                                                     \
             reflection->Add##Name(message, field, value);                                                                                            \
         else                                                                                                                                         \
             reflection->SetRepeated##Name(message, field, index, value);                                                                             \
@@ -177,10 +181,8 @@ inline void ProtobufMessage_SetString(google::protobuf::Message* message, const 
     protobuf_detail::CheckValue(message, field, google::protobuf::FieldDescriptor::CPPTYPE_STRING, index, true);
     if (!data && size)
         throw std::invalid_argument("null protobuf string");
-    protobuf::Mutation mutation(*message);
-    if (!protobuf::EditString(mutation.Get(), field, index, protobuf::StringEdit::Set, {data ? data : "", size}))
+    if (!protobuf::EditString(*message, field, index, protobuf::StringEdit::Set, {data ? data : "", size}))
         throw std::invalid_argument("protobuf string field could not be written");
-    mutation.Commit();
 }
 
 inline const google::protobuf::Message* ProtobufMessage_GetMessage(const google::protobuf::Message* message, const google::protobuf::FieldDescriptor* field, int index)
@@ -192,11 +194,11 @@ inline const google::protobuf::Message* ProtobufMessage_GetMessage(const google:
 
 inline google::protobuf::Message* ProtobufMessage_MutableMessage(google::protobuf::Message* message, const google::protobuf::FieldDescriptor* field, int index)
 {
-    protobuf_detail::CheckValue(message, field, google::protobuf::FieldDescriptor::CPPTYPE_MESSAGE, index, true);
+    const int count = protobuf_detail::CheckValue(message, field, google::protobuf::FieldDescriptor::CPPTYPE_MESSAGE, index, true);
     const auto* reflection = message->GetReflection();
     if (!field->is_repeated() && reflection->HasField(*message, field))
         return reflection->MutableMessage(message, field);
-    if (field->is_repeated() && index < reflection->FieldSize(*message, field))
+    if (field->is_repeated() && index < count)
         return reflection->MutableRepeatedMessage(message, field, index);
 
     protobuf::Mutation mutation(*message);

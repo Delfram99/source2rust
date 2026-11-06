@@ -8,6 +8,7 @@
 
 #if defined(OWNER) || defined(CONSUMER)
 #include "parent.pb.h"
+#include "implicit.pb.h"
 #endif
 
 #ifdef _WIN32
@@ -23,6 +24,15 @@ google::protobuf::Arena arena;
 
 EXPORT google::protobuf::Message* create_message(int kind)
 {
+    if (kind == 6 || kind == 7)
+    {
+        auto* root = kind == 7 ? google::protobuf::Arena::CreateMessage<Implicit>(&arena) : new Implicit;
+        root->set_text("original");
+        root->set_blob("original");
+        root->set_count(123);
+        root->GetReflection()->MutableUnknownFields(root)->AddVarint(100, 777);
+        return root;
+    }
     if (kind == 1)
     {
         auto* root = new OneofRoot;
@@ -76,6 +86,15 @@ EXPORT void destroy_message(google::protobuf::Message* message)
 
 EXPORT bool verify_message(const google::protobuf::Message* message, const char* mode)
 {
+    if (std::strcmp(mode, "scalar-direct") == 0)
+        return static_cast<const Root*>(message)->count() == 456;
+    if (std::strncmp(mode, "implicit-", 9) == 0)
+    {
+        const auto& root = *static_cast<const Implicit*>(message);
+        const auto& unknown = root.GetReflection()->GetUnknownFields(root);
+        return root.text().empty() && root.blob().empty() && root.count() == 123 && root.labels_size() == 3 && root.labels(0) == "first" && root.labels(1).empty() &&
+               root.labels(2) == "last" && unknown.field_count() == 1 && unknown.field(0).varint() == 777;
+    }
     if (std::strstr(mode, "-wire"))
     {
         const auto& unknown = message->GetReflection()->GetUnknownFields(*message);
@@ -105,11 +124,12 @@ EXPORT bool verify_message(const google::protobuf::Message* message, const char*
     const auto& root = *static_cast<const Root*>(message);
     const auto& unknown = root.GetReflection()->GetUnknownFields(root);
     return !root.has_text() && root.text().empty() && !root.has_caption() && root.caption() == "fallback" && !root.has_blob() && root.blob().empty() && root.labels_size() == 2 &&
-           root.labels(0).empty() && root.labels(1) == "kept" && root.scores_size() == 1 && root.scores(0) == 42 && root.direction().text().empty() &&
-           !root.direction().has_text() && root.direction().next().text() == "retained" && root.samples_size() == 1 && root.samples(0).text() == "sample" &&
-           unknown.field_count() == 4 && unknown.field(0).number() == 100 && unknown.field(0).varint() == 777 && unknown.field(1).number() == 10 &&
-           unknown.field(1).varint() == 888 && unknown.field(2).number() == 101 && unknown.field(2).group().field(0).length_delimited() == "opaque" &&
-           unknown.field(3).number() == 102 && unknown.field(3).length_delimited().empty();
+           root.labels(0).empty() && root.labels(1) == "kept" && root.scores_size() == 1 && root.scores(0) == 42 && root.count() == 234 &&
+           root.signed_value() == -1234567890123LL && root.unsigned_value() == 12345678901234ULL && root.enabled() && root.ratio() == 1.25 && root.direction().x() == 12 &&
+           root.direction().text().empty() && !root.direction().has_text() && root.direction().next().text() == "retained" && root.samples_size() == 1 &&
+           root.samples(0).text() == "sample" && unknown.field_count() == 4 && unknown.field(0).number() == 100 && unknown.field(0).varint() == 777 &&
+           unknown.field(1).number() == 10 && unknown.field(1).varint() == 888 && unknown.field(2).number() == 101 &&
+           unknown.field(2).group().field(0).length_delimited() == "opaque" && unknown.field(3).number() == 102 && unknown.field(3).length_delimited().empty();
 }
 
 EXPORT void shutdown_owner()
@@ -255,6 +275,10 @@ void Lifetime(google::protobuf::Message& message, bool sys)
     for (const auto* name : {"text", "caption", "blob"})
     {
         write(name, -1, "changed", 7);
+        write(name, -1, "", 0);
+        Check(ProtobufMessage_Count(&message, field(name)) == 1);
+        std::string scratch;
+        Check(message.GetReflection()->GetStringReference(message, field(name), &scratch).empty());
         clear(name);
     }
     write("blob", -1, "a\0b", 3);
@@ -267,6 +291,7 @@ void Lifetime(google::protobuf::Message& message, bool sys)
 
     if (sys)
     {
+        ProtobufMessage_SetInt32(&message, field("scores"), 0, 1);
         ProtobufMessage_SetInt32(&message, field("scores"), 0, 42);
         auto* direction = ProtobufMessage_MutableMessage(&message, field("direction"), -1);
         const auto* child = ProtobufMessage_Descriptor(direction);
@@ -277,6 +302,14 @@ void Lifetime(google::protobuf::Message& message, bool sys)
         ProtobufMessage_SetString(next, text, -1, "retained", 8);
         auto* sample = ProtobufMessage_MutableMessage(&message, field("samples"), 0);
         ProtobufMessage_SetString(sample, text, -1, "sample", 6);
+        ProtobufMessage_SetUInt32(&message, field("count"), -1, 234);
+        ProtobufMessage_SetInt64(&message, field("signed_value"), -1, -1234567890123LL);
+        ProtobufMessage_SetUInt64(&message, field("unsigned_value"), -1, 12345678901234ULL);
+        ProtobufMessage_SetBool(&message, field("enabled"), -1, true);
+        ProtobufMessage_SetDouble(&message, field("ratio"), -1, 1.25);
+        // Reacquire after operations that can replace nested messages.
+        direction = ProtobufMessage_MutableMessage(&message, field("direction"), -1);
+        ProtobufMessage_SetFloat(direction, ProtobufDescriptor_Find(child, "x"), -1, 12.0f);
     }
     else
     {
@@ -294,7 +327,50 @@ void Lifetime(google::protobuf::Message& message, bool sys)
         const auto before = message.SerializePartialAsString();
         Check(!source2rust::protobuf::WriteString(message, "missing", -1, nullptr, 0));
         Check(before == message.SerializePartialAsString());
+        auto scalar = [&]<class T>(const char* name, S2RUserMessageValueType kind, T value)
+        {
+            Check(source2rust::protobuf::Write(message, name, -1, kind, reinterpret_cast<const uint8_t*>(&value), sizeof(value)));
+        };
+        scalar("count", S2RUserMessageValueType::UInt32, uint32_t{234});
+        scalar("signed_value", S2RUserMessageValueType::Int64, int64_t{-1234567890123LL});
+        scalar("unsigned_value", S2RUserMessageValueType::UInt64, uint64_t{12345678901234ULL});
+        scalar("enabled", S2RUserMessageValueType::Bool, uint8_t{1});
+        scalar("ratio", S2RUserMessageValueType::Float64, 1.25);
+        scalar("direction.x", S2RUserMessageValueType::Float32, 12.0f);
+        Check(source2rust::protobuf::Write(message, "scores", 0, S2RUserMessageValueType::Int32, reinterpret_cast<const uint8_t*>(&score), sizeof(score)));
     }
+}
+
+void ImplicitStrings(google::protobuf::Message& message, bool sys)
+{
+    using namespace source2rust::sdk_adapters;
+    auto write = [&](const char* name, int index, std::string_view value)
+    {
+        if (!sys)
+            return source2rust::protobuf::WriteString(message, name, index, reinterpret_cast<const uint8_t*>(value.data()), static_cast<uint32_t>(value.size()));
+        const auto* field = ProtobufDescriptor_Find(ProtobufMessage_Descriptor(&message), name);
+        if (index == -2)
+            index = ProtobufMessage_Count(&message, field);
+        try
+        {
+            ProtobufMessage_SetString(&message, field, index, value.data(), value.size());
+            return true;
+        }
+        catch (const std::invalid_argument&)
+        {
+            return false;
+        }
+    };
+    Check(write("text", -1, "changed"));
+    const auto before = message.SerializePartialAsString();
+    Check(!write("text", -1, std::string_view("\xff", 1)));
+    Check(message.SerializePartialAsString() == before);
+    Check(write("text", -1, ""));
+    Check(write("blob", -1, std::string_view("a\0b", 3)));
+    Check(write("blob", -1, ""));
+    Check(write("labels", -2, "first"));
+    Check(write("labels", -2, ""));
+    Check(write("labels", -2, "last"));
 }
 }  // namespace
 
@@ -308,6 +384,14 @@ EXPORT bool consume(google::protobuf::Message* message, const char* mode)
             Safe(*message);
         else if (std::strcmp(mode, "sys") == 0)
             Sys(*message);
+        else if (std::strcmp(mode, "scalar-direct") == 0)
+        {
+            const auto* field = message->GetDescriptor()->FindFieldByName("count");
+            source2rust::sdk_adapters::ProtobufMessage_SetUInt32(message, field, -1, 456);
+            Check(source2rust::sdk_adapters::ProtobufMessage_GetUInt32(message, field, -1) == 456);
+        }
+        else if (std::strncmp(mode, "implicit-", 9) == 0)
+            ImplicitStrings(*message, std::strstr(mode, "sys") != nullptr);
         else if (std::strcmp(mode, "oneof-wire") == 0)
             Wire<OneofRoot>(*message,
                             [](auto& local)
@@ -430,7 +514,8 @@ int main(int argc, char** argv)
     const auto consume = reinterpret_cast<bool (*)(google::protobuf::Message*, const char*)>(Symbol(consumer, "consume"));
     if (!create || !destroy || !verify || !verify_message || !shutdown || !consume)
         return 3;
-    const int kind = std::strncmp(argv[3], "oneof-", 6) == 0       ? 1
+    const int kind = std::strncmp(argv[3], "implicit-", 9) == 0    ? (std::strstr(argv[3], "arena") ? 7 : 6)
+                     : std::strncmp(argv[3], "oneof-", 6) == 0     ? 1
                      : std::strncmp(argv[3], "map-", 4) == 0       ? 2
                      : std::strcmp(argv[3], "extension-wire") == 0 ? 5
                      : std::strcmp(argv[3], "options") == 0        ? 3
