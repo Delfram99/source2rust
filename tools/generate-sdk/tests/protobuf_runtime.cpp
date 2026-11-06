@@ -4,6 +4,11 @@
 #include <cstdlib>
 #include <cstring>
 #include <stdexcept>
+#include <vector>
+
+#if defined(OWNER) || defined(CONSUMER)
+#include "parent.pb.h"
+#endif
 
 #ifdef _WIN32
 #include <windows.h>
@@ -14,16 +19,31 @@
 #endif
 
 #if defined(OWNER)
-#include "parent.pb.h"
-
 google::protobuf::Arena arena;
 
 EXPORT google::protobuf::Message* create_message(int kind)
 {
     if (kind == 1)
-        return new OneofRoot;
+    {
+        auto* root = new OneofRoot;
+        root->mutable_direction()->set_text("original");
+        root->GetReflection()->MutableUnknownFields(root)->AddVarint(400, 777);
+        return root;
+    }
     if (kind == 2)
-        return new MapRoot;
+    {
+        auto* root = new MapRoot;
+        (*root->mutable_children())["old"].set_text("original");
+        root->GetReflection()->MutableUnknownFields(root)->AddVarint(400, 777);
+        return root;
+    }
+    if (kind == 5)
+    {
+        auto* root = new ExtendedRoot;
+        root->SetExtension(label, "original");
+        root->GetReflection()->MutableUnknownFields(root)->AddVarint(400, 777);
+        return root;
+    }
     if (kind == 3)
     {
         auto* options = new ForeignOptions;
@@ -56,6 +76,29 @@ EXPORT void destroy_message(google::protobuf::Message* message)
 
 EXPORT bool verify_message(const google::protobuf::Message* message, const char* mode)
 {
+    if (std::strstr(mode, "-wire"))
+    {
+        const auto& unknown = message->GetReflection()->GetUnknownFields(*message);
+        if (unknown.field_count() != 1 || unknown.field(0).number() != 400 || unknown.field(0).varint() != 777)
+            return false;
+    }
+
+    if (std::strcmp(mode, "oneof-wire") == 0)
+    {
+        const auto& root = *static_cast<const OneofRoot*>(message);
+        return root.has_status() && root.status() == SECOND && !root.has_direction();
+    }
+    if (std::strcmp(mode, "map-wire") == 0)
+    {
+        const auto& children = static_cast<const MapRoot*>(message)->children();
+        const auto found = children.find("entry");
+        return children.size() == 1 && found != children.end() && found->second.text() == "mapped";
+    }
+    if (std::strcmp(mode, "extension-wire") == 0)
+    {
+        const auto& root = *static_cast<const ExtendedRoot*>(message);
+        return root.HasExtension(label) && root.GetExtension(label) == "extended" && root.HasExtension(detail) && root.GetExtension(detail).text() == "extension child";
+    }
     if (std::strncmp(mode, "lifetime-", 9) != 0 && std::strncmp(mode, "arena-", 6) != 0)
         return true;
 
@@ -84,6 +127,30 @@ void Check(bool condition)
 {
     if (!condition)
         throw std::runtime_error("protobuf regression assertion failed");
+}
+
+template <class T, class Edit>
+void Wire(google::protobuf::Message& foreign, Edit edit)
+{
+    using namespace source2rust::sdk_adapters;
+    std::vector<uint8_t> bytes(ProtobufMessage_ByteSize(&foreign));
+    Check(ProtobufMessage_Serialize(&foreign, bytes.data(), bytes.size()));
+
+    T local;
+    Check(local.ParseFromArray(bytes.data(), static_cast<int>(bytes.size())));
+    const auto& unknown = local.GetReflection()->GetUnknownFields(local);
+    Check(unknown.field_count() == 1 && unknown.field(0).number() == 400 && unknown.field(0).varint() == 777);
+    edit(local);
+
+    bytes.resize(local.ByteSizeLong());
+    Check(local.SerializeToArray(bytes.data(), static_cast<int>(bytes.size())));
+    Check(ProtobufMessage_Parse(&foreign, bytes.data(), bytes.size()));
+
+    bytes.resize(ProtobufMessage_ByteSize(&foreign));
+    Check(ProtobufMessage_Serialize(&foreign, bytes.data(), bytes.size()));
+    T restored;
+    Check(restored.ParseFromArray(bytes.data(), static_cast<int>(bytes.size())));
+    Check(restored.SerializeAsString() == local.SerializeAsString());
 }
 
 void Safe(google::protobuf::Message& message)
@@ -241,6 +308,29 @@ EXPORT bool consume(google::protobuf::Message* message, const char* mode)
             Safe(*message);
         else if (std::strcmp(mode, "sys") == 0)
             Sys(*message);
+        else if (std::strcmp(mode, "oneof-wire") == 0)
+            Wire<OneofRoot>(*message,
+                            [](auto& local)
+                            {
+                                Check(local.has_direction() && local.direction().text() == "original");
+                                local.set_status(SECOND);
+                            });
+        else if (std::strcmp(mode, "map-wire") == 0)
+            Wire<MapRoot>(*message,
+                          [](auto& local)
+                          {
+                              Check(local.children().size() == 1 && local.children().at("old").text() == "original");
+                              local.clear_children();
+                              (*local.mutable_children())["entry"].set_text("mapped");
+                          });
+        else if (std::strcmp(mode, "extension-wire") == 0)
+            Wire<ExtendedRoot>(*message,
+                               [](auto& local)
+                               {
+                                   Check(local.HasExtension(label) && local.GetExtension(label) == "original");
+                                   local.SetExtension(label, "extended");
+                                   local.MutableExtension(detail)->set_text("extension child");
+                               });
         else if (std::strncmp(mode, "lifetime-", 9) == 0 || std::strncmp(mode, "arena-", 6) == 0)
             Lifetime(*message, std::strstr(mode, "sys") != nullptr);
         else if (std::strcmp(mode, "oneof-safe") == 0)
@@ -340,11 +430,12 @@ int main(int argc, char** argv)
     const auto consume = reinterpret_cast<bool (*)(google::protobuf::Message*, const char*)>(Symbol(consumer, "consume"));
     if (!create || !destroy || !verify || !verify_message || !shutdown || !consume)
         return 3;
-    const int kind = std::strncmp(argv[3], "oneof-", 6) == 0   ? 1
-                     : std::strncmp(argv[3], "map-", 4) == 0   ? 2
-                     : std::strcmp(argv[3], "options") == 0    ? 3
-                     : std::strncmp(argv[3], "arena-", 6) == 0 ? 4
-                                                               : 0;
+    const int kind = std::strncmp(argv[3], "oneof-", 6) == 0       ? 1
+                     : std::strncmp(argv[3], "map-", 4) == 0       ? 2
+                     : std::strcmp(argv[3], "extension-wire") == 0 ? 5
+                     : std::strcmp(argv[3], "options") == 0        ? 3
+                     : std::strncmp(argv[3], "arena-", 6) == 0     ? 4
+                                                                   : 0;
     auto* message = create(kind);
     if (!consume(message, argv[3]))
         return 4;

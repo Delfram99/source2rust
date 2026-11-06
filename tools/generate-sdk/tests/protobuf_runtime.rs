@@ -53,6 +53,11 @@ message Root {
 }
 message OneofRoot { oneof choice { Child direction = 1; Status status = 2; } }
 message MapRoot { map<string, Child> children = 1; }
+message ExtendedRoot { extensions 100 to max; }
+extend ExtendedRoot {
+    optional string label = 100;
+    optional Child detail = 101;
+}
 message ForeignOptions {
     optional bytes padding = 100;
     optional bool weak = 10;
@@ -147,9 +152,10 @@ message ForeignOptions {
             command.arg("-o").arg(&output);
         }
         command.arg(&source);
-        if define == Some("OWNER") {
+        if define.is_some() {
             command.args([out.join("parent.pb.cc"), out.join("child.pb.cc")]);
-        } else if define == Some("CONSUMER") {
+        }
+        if define == Some("CONSUMER") {
             command.arg(root.join("crates/source2rust-mm/cpp/core/sdk/protobuf.cpp"));
         }
         if define.is_some() {
@@ -187,6 +193,9 @@ message ForeignOptions {
         "oneof-sys",
         "map-safe",
         "map-sys",
+        "oneof-wire",
+        "map-wire",
+        "extension-wire",
         "options",
         "lifetime-safe",
         "lifetime-sys",
