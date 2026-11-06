@@ -119,7 +119,7 @@ bool Load(const S2RHostApi* host)
 
 void Unload()
 {
-    source2rust::raw_sdk::NativeHooks().clear();
+    source2rust::raw_sdk::ClearNativeHooks();
     if constexpr (kBuiltinAdapters)
         source2rust::raw_sdk::ShutdownNetworkObservers();
 

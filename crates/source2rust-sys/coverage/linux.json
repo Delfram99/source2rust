@@ -7,12 +7,12 @@
     "adapters/vector.hpp": "49eb8034db1ee1eb8df989e0d1d94b427b5238c1613a765163ccf8e4966bde92",
     "bridge.hpp": "a2987f411c9a5c42004bcb9a557365e1348f4e8f3e9e256e5b931bcb2a92e400",
     "callbacks.hpp": "86cc2b40f9efcd65b7cb4a4c9fe53198404c8b3e2ecc70fd78157a77cf71891f",
-    "hooks.hpp": "89f5d1d81036b97b1dec74d8f50ce7f9df4e95e91d6a270cbcbbee5488fdf014",
+    "hooks.hpp": "12702712c2ca889d8dbc303cec3d23c8f1fbabfbd41a65f6b5a451494d747e8c",
     "protobuf_reflection.hpp": "e7096a25b78b7bcc094f2deaf366129506005baf149dc57fa6ee1ee1bfd466ad",
     "safety-exclusions.json": "c6354578e6da1c1a4011e1d20252fb969c208df1e7052ef63678214b01caf3aa"
   },
   "config_hash": "3653f08a04b361c48a9ed4e87cf802d4f7a4a2594a2d9b55fddfbccdfa4ea249",
-  "contract": "080ef1ce7487d163d06c50648ad45efc94a46fc02e7a40d20d5e56e95d8064d7",
+  "contract": "70f5cd1c8dac0761cbcd35a9ebc499cdfdc55af4cf366d6eb49b326b56ddf494",
   "declarations": [
     {
       "declaration": "::LoggingSystem_FindChannel LoggingChannelID_t (const char *)",

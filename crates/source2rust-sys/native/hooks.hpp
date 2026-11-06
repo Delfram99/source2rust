@@ -8,27 +8,48 @@
 
 namespace source2rust::raw_sdk
 {
-inline std::vector<std::shared_ptr<Callback>>& NativeHooks()
+class NativeHookRegistration : public Callback
 {
-    static std::vector<std::shared_ptr<Callback>> hooks;
+public:
+    using Callback::Callback;
+    virtual void Remove() noexcept = 0;
+};
+
+inline std::vector<std::shared_ptr<NativeHookRegistration>>& NativeHooks()
+{
+    static std::vector<std::shared_ptr<NativeHookRegistration>> hooks;
     return hooks;
 }
 
 inline void CollectNativeHooks(bool inside_call = false)
 {
     if (call_depth <= static_cast<unsigned>(inside_call))
-        std::erase_if(NativeHooks(), [](const auto& hook) { return !hook->Active(); });
+        std::erase_if(NativeHooks(),
+                      [](const auto& hook)
+                      {
+                          if (hook->Active())
+                              return false;
+                          hook->Remove();
+                          return true;
+                      });
+}
+
+inline void ClearNativeHooks()
+{
+    for (const auto& hook : NativeHooks())
+        hook->Remove();
+    NativeHooks().clear();
 }
 
 template <class C, class R, class Method, class... Args>
-class NativeHookImpl final : public Callback
+class NativeHookImpl final : public NativeHookRegistration
 {
     using Hook = KHook::Virtual<C, R, Args...>;
 
     class Installation : public Hook
     {
     public:
-        explicit Installation(uint32_t index) : Hook(index, static_cast<typename Hook::fnCallback>(nullptr), static_cast<typename Hook::fnCallback>(nullptr))
+        Installation(uint32_t index, NativeHookImpl* owner, bool post) : Hook(index, &Pre, post ? &Post : nullptr), m_Owner(owner)
         {
             if constexpr (!std::is_void_v<R>)
                 *this->_fake_return = R{};
@@ -39,6 +60,43 @@ class NativeHookImpl final : public Callback
             std::lock_guard lock(this->_hooks_stored);
             return !this->_addr_hook_ids.empty();
         }
+
+        void Remove() noexcept
+        {
+            while (true)
+            {
+                KHook::HookID_t id;
+                void* address;
+                {
+                    std::lock_guard lock(this->_hooks_stored);
+                    if (this->_hook_ids_addr.empty())
+                        return;
+                    id = this->_hook_ids_addr.begin()->first;
+                    address = this->_hook_ids_addr.begin()->second;
+                }
+
+                KHook::RemoveHook(id, false);
+
+                std::lock_guard lock(this->_hooks_stored);
+                this->_addr_hook_ids.erase(address);
+                this->_hook_ids_addr.erase(id);
+            }
+        }
+
+    private:
+        static KHook::Return<R> Pre(C* self, Args... args)
+        {
+            auto& owner = *KHook::GetContext<Installation>()->m_Owner;
+            CallScope scope;
+            return KHook::Recall(owner.m_Method, owner.Invoke(false, self, args...), self, args...);
+        }
+
+        static KHook::Return<R> Post(C* self, Args... args)
+        {
+            return KHook::GetContext<Installation>()->m_Owner->Invoke(true, self, args...);
+        }
+
+        NativeHookImpl* m_Owner;
     };
 
 public:
@@ -47,15 +105,14 @@ public:
     using Function = int (*)(void*, bool, C*, std::add_pointer_t<std::remove_reference_t<Args>>..., R*);
 
     NativeHookImpl(Method method, C* sample, bool global, bool post, bool any_thread, Function function, void* data, void (*release)(void*))
-        : Callback(data, release, any_thread),
+        : NativeHookRegistration(data, release, any_thread),
           m_Method(method),
           m_Sample(sample),
           m_Global(global),
           m_Post(post),
           m_Function(function),
-          m_Hook(KHook::GetVtableIndex(method))
+          m_Hook(KHook::GetVtableIndex(method), this, post)
     {
-        m_Hook.AddContext(this, &NativeHookImpl::Pre, &NativeHookImpl::Post);
     }
 
     void Attach() override
@@ -71,6 +128,12 @@ public:
     void Detach() noexcept override
     {
         m_Hook.ClearHooks();
+    }
+
+    void Remove() noexcept override
+    {
+        m_Hook.ClearHooks();
+        m_Hook.Remove();
     }
 
 private:
@@ -99,17 +162,6 @@ private:
                         result.action = static_cast<KHook::Action>(action);
                 });
         return result;
-    }
-
-    KHook::Return<R> Pre(C* self, Args... args)
-    {
-        CallScope scope;
-        return KHook::Recall(m_Method, Invoke(false, self, args...), self, args...);
-    }
-
-    KHook::Return<R> Post(C* self, Args... args)
-    {
-        return Invoke(true, self, args...);
     }
 
     Method m_Method;
@@ -155,18 +207,7 @@ uint64_t SubscribeNativeHook(Method method, typename NativeHookTraits<Method>::C
         auto hook = std::make_shared<NativeHook<Method>>(method, sample, global, post, any_thread, function, data, release);
         auto& hooks = NativeHooks();
         hooks.push_back(hook);
-        try
-        {
-            const auto token = Subscribe(hook);
-            if (!token)
-                std::erase(hooks, hook);
-            return token;
-        }
-        catch (...)
-        {
-            std::erase(hooks, hook);
-            throw;
-        }
+        return Subscribe(std::move(hook));
     }
     return 0;
 }

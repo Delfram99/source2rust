@@ -7,7 +7,7 @@ const TARGET: &str = if cfg!(windows) {
 };
 
 #[test]
-fn native_hooks_initialize_return_storage() -> Result<()> {
+fn native_hooks_preserve_dispatch_and_cleanup() -> Result<()> {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
     let directory = tempfile::tempdir()?;
     let executable = directory
