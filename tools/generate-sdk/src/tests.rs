@@ -6,6 +6,118 @@ const TARGET: &str = if cfg!(windows) {
     "x86_64-unknown-linux-gnu"
 };
 
+fn field_accessor_names(index: &Index<'_>, directory: &Path) -> Result<()> {
+    let fixture = r#"
+        struct Vector { float x, y, z; };
+        struct HandleTag {};
+        struct Handler { int value; };
+        using HBody = HandleTag*;
+        enum RayType { Line, Sphere };
+        struct Fields {
+            bool m_bVisible;
+            float m_flFraction, m_fWeight, m_flower;
+            int m_nCount, m_iIndex, m_bMask, m_fFlags;
+            unsigned m_unBits;
+            RayType m_eRayType;
+            void* m_pEnt;
+            void** m_ppItems;
+            const char* m_pszName;
+            HBody m_hBody;
+            HBody m_pHandle;
+            Handler m_hCallback;
+            Vector m_vHitPoint;
+            int m_nIds[2];
+            static int m_nTotal;
+            float m_flValue;
+            int m_nValue, m_nMFlValue;
+            int m_nLimit, m_nSetLimit;
+            int m_nType, m_nSelf, m_nAsPtr;
+            int m_nReadFunction;
+            int GetCount() const { return m_nCount; }
+            virtual int Read() const { return 0; }
+        };
+    "#;
+    let input = directory.join("field-names.cpp");
+    let unit = index
+        .parser(&input)
+        .arguments(&["-x", "c++", "-std=c++20"])
+        .unsaved(&[Unsaved::new(&input, fixture)])
+        .parse()?;
+    check_diagnostics(&unit)?;
+    let config: Config = serde_json::from_value(serde_json::json!({
+        "headers": [], "types": ["Fields"], "virtual_hooks": true,
+        "ergonomic": {"method_names": {"Fields_m_bVisible_set": "write_visible"}}
+    }))?;
+    let mut model = model::extract(unit.get_entity(), &config)?;
+    let api = ergonomic::generate(&model)?;
+    for name in [
+        "visible",
+        "write_visible",
+        "fraction",
+        "set_fraction",
+        "weight",
+        "flower",
+        "index",
+        "b_mask",
+        "f_flags",
+        "bits",
+        "ray_type",
+        "ent",
+        "items",
+        "name",
+        "body",
+        "handle",
+        "h_callback",
+        "h_callback_mut",
+        "hit_point",
+        "hit_point_mut",
+        "ids",
+        "ids_mut",
+        "total",
+        "r#type",
+        "set_type",
+        "count",
+        "m_n_count",
+        "set_m_n_count",
+        "m_fl_value",
+        "set_m_fl_value",
+        "m_n_value",
+        "m_n_m_fl_value",
+        "m_n_limit",
+        "m_n_set_limit",
+        "m_n_self",
+        "m_n_as_ptr",
+        "m_n_read_function",
+    ] {
+        assert!(api.snapshot.contains_key(&format!("Fields::{name}")), "missing accessor {name}");
+    }
+    assert!(api.code.contains("#[doc(alias = \"m_flFraction\")]"));
+    assert!(api.code.contains("pub unsafe fn fraction("));
+    assert!(api.snapshot.contains_key("Fields (const)::fraction"));
+
+    model.functions.reverse();
+    assert_eq!(
+        api.snapshot,
+        ergonomic::generate(&model)?.snapshot,
+        "naming must not depend on traversal order"
+    );
+    let contracts = emit::contracts(&model, TARGET)?;
+    let (normalized, cpp) = emit::generate(&model, fixture, TARGET)?;
+    model.field_names.clear();
+    let (original, original_cpp) = emit::generate(&model, fixture, TARGET)?;
+    assert_eq!(contracts, emit::contracts(&model, TARGET)?);
+    assert_eq!(cpp, original_cpp);
+    assert_eq!(normalized.public_api, original.public_api);
+    let config = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../rustfmt.toml");
+    let normalized: BTreeMap<_, _> = normalized.files("test", "test", &config)?.into_iter().collect();
+    for (file, contents) in original.files("test", "test", &config)? {
+        if !file.ends_with("/api.rs") {
+            assert_eq!(normalized[&file], contents, "field normalization changed {file}");
+        }
+    }
+    Ok(())
+}
+
 #[test]
 fn native_hooks_preserve_dispatch_and_cleanup() -> Result<()> {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
@@ -224,6 +336,7 @@ fn generated_bridge_round_trip() -> Result<()> {
     std::mem::forget(clang_sys::get_library());
     let index = Index::new(&clang, false, false);
     let directory = tempfile::tempdir()?;
+    field_accessor_names(&index, directory.path())?;
     abi_lifecycle(&index, directory.path())?;
     general_adapters(&index, directory.path())?;
     extended_adapters(&index, directory.path())?;

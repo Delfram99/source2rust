@@ -116,8 +116,9 @@ pub struct Api {
 
 pub fn generate(model: &Model) -> Result<Api> {
     let names = type_names(model)?;
-    let methods = methods(model, &names)?;
+    let mut methods = methods(model, &names)?;
     let raw = raw_names(model, &methods, &names)?;
+    normalize_field_methods(model, &mut methods);
     let mut module = String::from("//! Generated native views. Every native call remains unsafe.\n\nuse super::types;\n");
 
     let mut blocks = BTreeMap::new();
@@ -731,6 +732,56 @@ fn methods<'a>(model: &'a Model, names: &BTreeMap<String, String>) -> Result<Vec
         }
     }
     Ok(result)
+}
+
+fn normalize_field_methods(model: &Model, methods: &mut [Method<'_>]) {
+    let original: Vec<_> = methods.iter().map(|method| method.name.clone()).collect();
+    for method in methods.iter_mut() {
+        let Some(field) = model.field_names.get(&method.function.declaration) else {
+            continue;
+        };
+        if method.explicit_name || method.owner.is_none() {
+            continue;
+        }
+        method.name = if method.function.name.ends_with("_set") {
+            format!("set_{field}")
+        } else if method.receiver && !method.is_const {
+            format!("{field}_mut")
+        } else {
+            field.clone()
+        };
+    }
+
+    // Resolve a field's accessors together. Reverting one family can expose another collision.
+    loop {
+        let mut names = BTreeMap::<_, Vec<usize>>::new();
+        let mut conflicts = BTreeSet::new();
+        for (index, method) in methods.iter().enumerate() {
+            names.entry((method.owner.as_deref(), method.name.clone())).or_default().push(index);
+            if method.receiver && model.virtual_hooks.contains_key(&method.function.name) {
+                names
+                    .entry((method.owner.as_deref(), format!("{}_function", method.name)))
+                    .or_default()
+                    .push(index);
+            }
+            if validate_identifier(&method.name).is_err() || matches!(method.name.as_str(), "as_ptr" | "as_const" | "from_raw") {
+                conflicts.insert(method.function.declaration.as_str());
+            }
+        }
+        for group in names.values().filter(|group| group.len() > 1) {
+            conflicts.extend(group.iter().map(|&index| methods[index].function.declaration.as_str()));
+        }
+        let mut changed = false;
+        for (method, original) in methods.iter_mut().zip(&original) {
+            if conflicts.contains(method.function.declaration.as_str()) && method.name != *original {
+                method.name.clone_from(original);
+                changed = true;
+            }
+        }
+        if !changed {
+            break;
+        }
+    }
 }
 
 fn destructor<'a>(model: &'a Model, raw: &str) -> Result<Option<Option<&'a Function>>> {

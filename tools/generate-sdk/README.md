@@ -23,6 +23,10 @@ with `--accept-breaking`. Commit the generated Rust, C++ and
 [coverage reports](../../crates/source2rust-sys/coverage) for both platforms.
 After an SDK update, rebuild and deploy the host and native providers together.
 
+Rust field accessors omit `m_` and recognized type prefixes: `m_flFraction` becomes
+`fraction` / `set_fraction`. Name conflicts keep the original accessor names.
+Raw names, C++ doc aliases and ABI contracts stay unchanged.
+
 ## Bindings owned by a plugin
 
 1. Create a library crate named `acme-bindings` in your plugin's `bindings/`

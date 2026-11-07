@@ -44,6 +44,7 @@ pub struct Model {
     pub movable: BTreeMap<String, bool>,
     pub native_origins: BTreeMap<String, Vec<String>>,
     pub parameter_names: BTreeMap<String, Vec<String>>,
+    pub field_names: BTreeMap<String, String>,
     pub abi_revisions: BTreeMap<String, u32>,
     pub types: BTreeMap<String, NativeType>,
     pub functions: Vec<Function>,
@@ -84,6 +85,7 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
         movable: BTreeMap::new(),
         native_origins: BTreeMap::new(),
         parameter_names: BTreeMap::new(),
+        field_names: BTreeMap::new(),
         abi_revisions: config.abi_revisions.clone(),
         types: BTreeMap::new(),
         functions: Vec::new(),
@@ -1614,8 +1616,98 @@ impl Model {
                 declaration: declaration.into(),
             });
         }
+        if owner.is_some()
+            && let Some(name) = ergonomic_field_name(field, entity.get_type().unwrap())
+        {
+            self.field_names.insert(declaration.into(), name);
+        }
         Ok(functions)
     }
+}
+
+fn ergonomic_field_name(field: &str, original: Type<'_>) -> Option<String> {
+    let member = field.strip_prefix("m_").filter(|name| !name.is_empty())?;
+    let mut ty = original.get_canonical_type();
+    while let Some(element) = ty.get_element_type() {
+        ty = element.get_canonical_type();
+    }
+    let kind = ty.get_kind();
+    let integer = matches!(
+        kind,
+        TypeKind::CharS
+            | TypeKind::CharU
+            | TypeKind::SChar
+            | TypeKind::UChar
+            | TypeKind::Short
+            | TypeKind::UShort
+            | TypeKind::Int
+            | TypeKind::UInt
+            | TypeKind::Long
+            | TypeKind::ULong
+            | TypeKind::LongLong
+            | TypeKind::ULongLong
+    );
+    let named = |name: &str| {
+        [original.get_display_name(), ty.get_display_name()].iter().any(|cpp| {
+            let cpp = cpp.trim_start_matches("const ");
+            cpp == name || cpp.strip_prefix(name).is_some_and(|tail| tail.starts_with('<'))
+        })
+    };
+    let handle = [original.get_display_name(), ty.get_display_name()].iter().any(|cpp| {
+        let cpp = cpp
+            .trim_start_matches("const ")
+            .split('<')
+            .next()
+            .unwrap()
+            .rsplit("::")
+            .next()
+            .unwrap();
+        cpp.ends_with("Handle")
+            || cpp.ends_with("Handle_t")
+            || cpp
+                .strip_prefix('H')
+                .is_some_and(|tail| tail.as_bytes().first().is_some_and(u8::is_ascii_uppercase))
+    });
+    let character = |ty: Type<'_>| matches!(ty.get_canonical_type().get_kind(), TypeKind::CharS | TypeKind::CharU);
+    let string = named("CUtlString") || character(ty) || ty.get_pointee_type().is_some_and(character);
+    let vector = ["Vector", "Vector2D", "Vector4D", "VectorAligned", "CUtlVector"]
+        .iter()
+        .any(|name| named(name));
+    let pointer = kind == TypeKind::Pointer;
+    let float = matches!(kind, TypeKind::Float | TypeKind::Double);
+    let prefixes = [
+        ("psz", pointer && string),
+        (
+            "pp",
+            pointer && ty.get_pointee_type().is_some_and(|ty| ty.get_kind() == TypeKind::Pointer),
+        ),
+        ("p", pointer),
+        ("h", handle),
+        ("b", kind == TypeKind::Bool),
+        ("fl", float),
+        ("f", float),
+        ("e", kind == TypeKind::Enum),
+        ("sz", string),
+        ("s", string),
+        ("ull", integer),
+        ("ul", integer),
+        ("un", integer),
+        ("n", integer),
+        ("i", integer),
+        ("u", integer),
+        ("vec", vector),
+        ("v", vector),
+    ];
+    let name = prefixes
+        .iter()
+        .filter(|(_, matches_type)| *matches_type)
+        .find_map(|(prefix, _)| {
+            member
+                .strip_prefix(prefix)
+                .filter(|tail| tail.as_bytes().first().is_some_and(u8::is_ascii_uppercase))
+        })
+        .unwrap_or(member);
+    Some(crate::ergonomic::snake(name))
 }
 
 fn operation_symbol(entity: Entity<'_>, owner: Option<Type<'_>>) -> (String, String) {
