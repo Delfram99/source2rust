@@ -21,6 +21,7 @@ unsafe fn is_recording(sdk: &Sdk) -> Result<bool, CallError> {
 
 `api` provides typed views, `raw` exposes pointer-based calls, and `types` contains
 native storage and constants. Rustdoc includes C++ names and safety contracts.
+Enum constants are grouped, for example `api::hit_group::HEAD`, and retain their native integer types.
 Missing or incompatible operations return `CallError::Unavailable`.
 
 Keep native objects alive and follow their ownership and threading rules.

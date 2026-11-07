@@ -118,6 +118,136 @@ fn field_accessor_names(index: &Index<'_>, directory: &Path) -> Result<()> {
     Ok(())
 }
 
+fn enum_constant_modules(index: &Index<'_>, directory: &Path) -> Result<()> {
+    let fixture = r#"
+        enum HitGroup_t : int { HITGROUP_INVALID = -1, HITGROUP_HEAD = 1, HITGROUP_ALIAS = 1 };
+        enum class HitboxShapeType_t : unsigned char { HITBOX_SHAPE_HULL = 0, HITBOX_SHAPE_CAPSULE = 255 };
+        enum class Flags : unsigned long long { FLAGS_LOW = 1, FLAGS_HIGH = 0x8000000000000000ULL };
+        enum class Case { Case_Value = 1, VALUE = 2, Value = 3 };
+        enum class Merge { A = 1, A_ = 1 };
+        enum class Mode_t { FIRST }; enum class Mode { SECOND };
+        enum class type { ITEM }; enum class Self { ITEM }; enum class Types { ITEM };
+        namespace one { enum class Mode { ITEM }; }
+        namespace two { enum class Mode { ITEM }; }
+        enum { ANONYMOUS_VALUE = 7 };
+    "#;
+    let input = directory.join("enum-names.cpp");
+    let parse = |source: &str| {
+        index
+            .parser(&input)
+            .arguments(&["-x", "c++", "-std=c++20"])
+            .unsaved(&[Unsaved::new(&input, source)])
+            .parse()
+    };
+    let unit = parse(fixture)?;
+    check_diagnostics(&unit)?;
+    let config: Config = serde_json::from_value(serde_json::json!({
+        "headers": [], "types": [], "enum_headers": ["enum-names.cpp"]
+    }))?;
+    let mut model = model::extract(unit.get_entity(), &config)?;
+    let api = ergonomic::generate(&model)?;
+    assert_eq!(api.snapshot["const hit_group::INVALID"], "i32 = -1");
+    assert_eq!(api.snapshot["const hit_group::HEAD"], "i32 = 1");
+    assert_eq!(api.snapshot["const hit_group::ALIAS"], "i32 = 1");
+    assert_eq!(api.snapshot["const hitbox_shape_type::CAPSULE"], "u8 = 255");
+    assert_eq!(api.snapshot["const flags::HIGH"], "u64 = 9223372036854775808");
+    assert!(model.constants.contains_key("ANONYMOUS_VALUE"));
+    assert!(!api.code.contains("ANONYMOUS_VALUE"));
+    for name in [
+        "case::Case_Case_Value",
+        "case::Case_VALUE",
+        "case::Case_Value",
+        "mode::SECOND",
+        "mode_t::FIRST",
+        "r#type::ITEM",
+        "self_enum::ITEM",
+        "types_enum::ITEM",
+        "one_mode::ITEM",
+        "two_mode::ITEM",
+    ] {
+        assert!(api.snapshot.contains_key(&format!("const {name}")), "missing constant {name}");
+    }
+    assert!(api.code.contains("/// C++: `HitGroup_t::HITGROUP_HEAD`."));
+    assert_eq!(api.code.matches("pub const Merge_A:").count(), 1);
+    assert!(api.code.contains("/// C++: `Merge::A`."));
+    assert!(api.code.contains("/// C++: `Merge::A_`."));
+
+    let contracts = emit::contracts(&model, TARGET)?;
+    let (normalized, cpp) = emit::generate(&model, fixture, TARGET)?;
+    model.enum_values.clear();
+    let (original, original_cpp) = emit::generate(&model, fixture, TARGET)?;
+    assert_eq!(contracts, emit::contracts(&model, TARGET)?);
+    assert_eq!(cpp, original_cpp);
+    assert_eq!(normalized.public_api, original.public_api);
+    let rustfmt = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../rustfmt.toml");
+    let normalized: BTreeMap<_, _> = normalized.files("test", "test", &rustfmt)?.into_iter().collect();
+    for (file, contents) in original.files("test", "test", &rustfmt)? {
+        if !file.ends_with("/api.rs") {
+            assert_eq!(normalized[&file], contents, "enum modules changed {file}");
+        }
+    }
+
+    let harness = directory.join("enum-harness.rs");
+    fs::write(
+        &harness,
+        format!(
+            r#"
+#![allow(dead_code, unused_imports, non_upper_case_globals)]
+mod types {{}}
+mod api {{
+{}
+}}
+fn main() {{
+    assert_eq!(api::hit_group::HEAD, api::hit_group::ALIAS);
+    let value: i32 = api::hit_group::INVALID;
+    assert_eq!(value, -1);
+    assert_eq!(api::hitbox_shape_type::CAPSULE, u8::MAX);
+    let flags: u64 = api::flags::LOW | api::flags::HIGH;
+    assert_eq!(flags, (1u64 << 63) | 1);
+    let unknown: i32 = 123456;
+    assert!(matches!(unknown, api::hit_group::HEAD | api::hit_group::INVALID) == false);
+}}
+"#,
+            api.code
+        ),
+    )?;
+    let executable = directory.join(if cfg!(windows) { "enum-harness.exe" } else { "enum-harness" });
+    successful(
+        Command::new("rustc")
+            .args(["--edition=2024", "--crate-name=enum_fixture"])
+            .arg(harness)
+            .arg("-o")
+            .arg(&executable),
+    )?;
+    successful(&mut Command::new(executable))?;
+
+    let collision = parse("enum class FooBar { FIRST }; enum class Foo_Bar { SECOND };")?;
+    let mut model = model::extract(collision.get_entity(), &config)?;
+    assert!(
+        ergonomic::generate(&model)
+            .unwrap_err()
+            .to_string()
+            .contains("enum module collision")
+    );
+    model.ergonomic.enum_modules.insert("FooBar".into(), "first_mode".into());
+    assert!(ergonomic::generate(&model)?.snapshot.contains_key("const first_mode::FIRST"));
+    model.ergonomic.enum_modules.insert("FooBar".into(), "types".into());
+    assert!(
+        ergonomic::generate(&model)
+            .unwrap_err()
+            .to_string()
+            .contains("enum module collision")
+    );
+    model.ergonomic.enum_modules.insert("Missing".into(), "missing".into());
+    assert!(
+        ergonomic::generate(&model)
+            .unwrap_err()
+            .to_string()
+            .contains("unknown ergonomic enum")
+    );
+    Ok(())
+}
+
 #[test]
 fn native_hooks_preserve_dispatch_and_cleanup() -> Result<()> {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
@@ -337,6 +467,7 @@ fn generated_bridge_round_trip() -> Result<()> {
     let index = Index::new(&clang, false, false);
     let directory = tempfile::tempdir()?;
     field_accessor_names(&index, directory.path())?;
+    enum_constant_modules(&index, directory.path())?;
     abi_lifecycle(&index, directory.path())?;
     general_adapters(&index, directory.path())?;
     extended_adapters(&index, directory.path())?;

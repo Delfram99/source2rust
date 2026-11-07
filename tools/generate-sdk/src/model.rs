@@ -50,6 +50,7 @@ pub struct Model {
     pub functions: Vec<Function>,
     pub coverage: Vec<Coverage>,
     pub constants: BTreeMap<String, (String, String)>,
+    pub enum_values: BTreeMap<String, BTreeMap<String, String>>,
     pub aliases: BTreeMap<String, String>,
     native_names: BTreeMap<String, String>,
     function_overloads: BTreeMap<String, usize>,
@@ -91,6 +92,7 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
         functions: Vec::new(),
         coverage: Vec::new(),
         constants: BTreeMap::new(),
+        enum_values: BTreeMap::new(),
         aliases: BTreeMap::new(),
         native_names: BTreeMap::new(),
         function_overloads: BTreeMap::new(),
@@ -1004,13 +1006,20 @@ impl Model {
                 let underlying = self.wire(entity.get_enum_underlying_type().ok_or("enum without underlying type")?)?;
                 for constant in entity.get_children() {
                     if let Some((signed, unsigned)) = constant.get_enum_constant_value() {
-                        let name = identifier(&constant_name(constant).ok_or("anonymous enum constant")?);
+                        let native = constant_name(constant).ok_or("anonymous enum constant")?;
+                        let name = identifier(&native);
                         let value = if underlying.rust.starts_with('u') || underlying.rust.contains("c_ulong") {
                             unsigned as i128
                         } else {
                             signed as i128
                         };
-                        self.add_constant(name, (underlying.rust.clone(), value.to_string()))?;
+                        self.add_constant(name.clone(), (underlying.rust.clone(), value.to_string()))?;
+                        if !entity.is_anonymous()
+                            && entity.get_name().is_some_and(|name| !name.is_empty())
+                            && let Some((owner, member)) = native.rsplit_once("::")
+                        {
+                            self.enum_values.entry(owner.into()).or_default().insert(member.into(), name);
+                        }
                     }
                 }
                 return Ok(WireType {

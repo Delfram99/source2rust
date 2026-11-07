@@ -15,6 +15,8 @@ pub struct Config {
     #[serde(default)]
     pub method_names: BTreeMap<String, String>,
     #[serde(default)]
+    pub enum_modules: BTreeMap<String, String>,
+    #[serde(default)]
     pub destructors: BTreeMap<String, String>,
     #[serde(default)]
     pub inline_values: BTreeSet<String>,
@@ -410,21 +412,130 @@ unsafe {{ crate::{wrapper}::from_raw({sdk}, pointer) }}.ok_or(crate::CallError::
         }
     }
 
+    let mut reserved_modules = BTreeSet::from(["types".to_owned()]);
+    reserved_modules.extend(names.values().cloned());
     for ((owner, view, free_module), methods) in blocks {
         if let Some(owner) = owner {
             writeln!(module, "\nimpl<'sdk> crate::{view}<'sdk, types::{owner}> {{\n{methods}}}")?;
         } else if let Some(group) = free_module {
+            reserved_modules.insert(group.trim_start_matches("r#").into());
             let imports = if methods.contains("types::") { "use crate::types;\n" } else { "" };
             writeln!(module, "\npub mod {group} {{\n{imports}{methods}}}")?;
         } else {
             writeln!(module, "\n{methods}")?;
         }
     }
+    write_enum_modules(model, &reserved_modules, &mut module, &mut snapshot)?;
     Ok(Api {
         code: module,
         snapshot,
         raw,
     })
+}
+
+fn write_enum_modules(
+    model: &Model,
+    reserved: &BTreeSet<String>,
+    output: &mut String,
+    snapshot: &mut BTreeMap<String, String>,
+) -> Result<()> {
+    for native in model.ergonomic.enum_modules.keys() {
+        if !model.enum_values.contains_key(native) {
+            return Err(format!("unknown ergonomic enum {native}").into());
+        }
+    }
+    let mut modules: BTreeMap<_, _> = model
+        .enum_values
+        .keys()
+        .map(|native| {
+            let name = model
+                .ergonomic
+                .enum_modules
+                .get(native)
+                .cloned()
+                .unwrap_or_else(|| snake(native.trim_end_matches("_t")));
+            (native, name)
+        })
+        .collect();
+    let mut counts = BTreeMap::<_, usize>::new();
+    for name in modules.values() {
+        *counts.entry(name.clone()).or_default() += 1;
+    }
+    for (&native, name) in &mut modules {
+        if !model.ergonomic.enum_modules.contains_key(native) {
+            if counts[name] > 1 {
+                *name = snake(native);
+            }
+            if reserved.contains(name) || validate_identifier(name).is_err() {
+                name.push_str("_enum");
+            }
+        }
+    }
+    let mut seen = reserved.clone();
+    for (native, module) in modules {
+        validate_identifier(&module)?;
+        if !seen.insert(module.clone()) {
+            return Err(format!("ergonomic enum module collision: {module} ({native}); set ergonomic.enum_modules").into());
+        }
+        let values = &model.enum_values[native];
+        let mut names: BTreeMap<_, _> = values
+            .iter()
+            .map(|(member, raw)| (member, enum_value_name(native, member, raw)))
+            .collect();
+        loop {
+            let mut counts = BTreeMap::<_, usize>::new();
+            for name in names.values() {
+                *counts.entry(name.clone()).or_default() += 1;
+            }
+            let mut changed = false;
+            for (&member, name) in &mut names {
+                if counts[name] > 1 && *name != values[member] {
+                    name.clone_from(&values[member]);
+                    changed = true;
+                }
+            }
+            if !changed {
+                break;
+            }
+        }
+        let module = identifier(&module);
+        writeln!(
+            output,
+            "\n/// C++: `{native}`. Enum constants with the native integer type.\npub mod {module} {{"
+        )?;
+        let mut constants = BTreeMap::<_, Vec<_>>::new();
+        for (member, name) in names {
+            constants.entry(name).or_default().push(member);
+        }
+        for (name, members) in constants {
+            let (ty, value) = &model.constants[&values[members[0]]];
+            for member in members {
+                writeln!(output, "    /// C++: `{native}::{member}`.")?;
+                if member != &name {
+                    writeln!(output, "    #[doc(alias = {member:?})]")?;
+                }
+            }
+            writeln!(output, "    pub const {name}: {ty} = {value};\n")?;
+            snapshot.insert(format!("const {module}::{name}"), format!("{ty} = {value}"));
+        }
+        writeln!(output, "}}")?;
+    }
+    Ok(())
+}
+
+fn enum_value_name(owner: &str, member: &str, raw: &str) -> String {
+    let owner = snake(owner.rsplit("::").next().unwrap().trim_end_matches("_t")).to_ascii_uppercase();
+    let name = snake(member).to_ascii_uppercase();
+    let bases = [owner.replace('_', ""), owner.trim_end_matches("_TYPE").replace('_', "")];
+    let short = name
+        .match_indices('_')
+        .find_map(|(index, _)| bases.contains(&name[..index].replace('_', "")).then_some(&name[index + 1..]))
+        .unwrap_or(&name);
+    if validate_identifier(short).is_ok() {
+        short.into()
+    } else {
+        raw.into()
+    }
 }
 
 fn raw_names(model: &Model, methods: &[Method<'_>], types: &BTreeMap<String, String>) -> Result<RawNames> {

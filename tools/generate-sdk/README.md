@@ -26,6 +26,8 @@ After an SDK update, rebuild and deploy the host and native providers together.
 Rust field accessors omit `m_` and recognized type prefixes: `m_flFraction` becomes
 `fraction` / `set_fraction`. Name conflicts keep the original accessor names.
 Raw names, C++ doc aliases and ABI contracts stay unchanged.
+Named enums expose grouped constants such as `api::hit_group::HEAD`, keeping their
+native integer types. Use `ergonomic.enum_modules` to resolve ambiguous module names.
 
 ## Bindings owned by a plugin
 

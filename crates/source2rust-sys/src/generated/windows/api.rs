@@ -268519,3 +268519,6739 @@ impl<'sdk> crate::Object<'sdk, types::source2rust_sdk_adapters_LoggingRegistry> 
         unsafe { crate::raw::logging_registry::unregister(self.sdk, self.as_ptr(), listener) }
     }
 }
+
+/// C++: `AcceptInputResult_t`. Enum constants with the native integer type.
+pub mod accept_input_result {
+    /// C++: `AcceptInputResult_t::ACCEPT_INPUT_HANDLED`.
+    pub const ACCEPT_INPUT_HANDLED: i32 = 2;
+
+    /// C++: `AcceptInputResult_t::ACCEPT_INPUT_NONE`.
+    pub const ACCEPT_INPUT_NONE: i32 = 0;
+
+    /// C++: `AcceptInputResult_t::ACCEPT_INPUT_UNHANDLED`.
+    pub const ACCEPT_INPUT_UNHANDLED: i32 = 1;
+}
+
+/// C++: `ActivateType_t`. Enum constants with the native integer type.
+pub mod activate_type {
+    /// C++: `ActivateType_t::ACTIVATE_TYPE_DATAUPDATE_CREATION`.
+    #[doc(alias = "ACTIVATE_TYPE_DATAUPDATE_CREATION")]
+    pub const TYPE_DATAUPDATE_CREATION: i32 = 1;
+
+    /// C++: `ActivateType_t::ACTIVATE_TYPE_INITIAL_CREATION`.
+    #[doc(alias = "ACTIVATE_TYPE_INITIAL_CREATION")]
+    pub const TYPE_INITIAL_CREATION: i32 = 0;
+
+    /// C++: `ActivateType_t::ACTIVATE_TYPE_ONRESTORE`.
+    #[doc(alias = "ACTIVATE_TYPE_ONRESTORE")]
+    pub const TYPE_ONRESTORE: i32 = 2;
+}
+
+/// C++: `AppSystemTier_t`. Enum constants with the native integer type.
+pub mod app_system_tier {
+    /// C++: `AppSystemTier_t::APP_SYSTEM_TIER0`.
+    pub const APP_SYSTEM_TIER0: i32 = 0;
+
+    /// C++: `AppSystemTier_t::APP_SYSTEM_TIER1`.
+    pub const APP_SYSTEM_TIER1: i32 = 1;
+
+    /// C++: `AppSystemTier_t::APP_SYSTEM_TIER2`.
+    pub const APP_SYSTEM_TIER2: i32 = 2;
+
+    /// C++: `AppSystemTier_t::APP_SYSTEM_TIER3`.
+    pub const APP_SYSTEM_TIER3: i32 = 3;
+
+    /// C++: `AppSystemTier_t::APP_SYSTEM_TIER4`.
+    pub const APP_SYSTEM_TIER4: i32 = 4;
+
+    /// C++: `AppSystemTier_t::APP_SYSTEM_TIER5`.
+    pub const APP_SYSTEM_TIER5: i32 = 5;
+
+    /// C++: `AppSystemTier_t::APP_SYSTEM_TIER_OTHER`.
+    #[doc(alias = "APP_SYSTEM_TIER_OTHER")]
+    pub const OTHER: i32 = 6;
+}
+
+/// C++: `AsyncRequestPriority_t`. Enum constants with the native integer type.
+pub mod async_request_priority {
+    /// C++: `AsyncRequestPriority_t::ASYNC_REQUEST_PRIORITY_COUNT`.
+    #[doc(alias = "ASYNC_REQUEST_PRIORITY_COUNT")]
+    pub const COUNT: i32 = 4;
+
+    /// C++: `AsyncRequestPriority_t::ASYNC_REQUEST_PRIORITY_DEFAULT`.
+    #[doc(alias = "ASYNC_REQUEST_PRIORITY_DEFAULT")]
+    pub const DEFAULT: i32 = 1;
+
+    /// C++: `AsyncRequestPriority_t::ASYNC_REQUEST_PRIORITY_HIGH`.
+    #[doc(alias = "ASYNC_REQUEST_PRIORITY_HIGH")]
+    pub const HIGH: i32 = 2;
+
+    /// C++: `AsyncRequestPriority_t::ASYNC_REQUEST_PRIORITY_IMMEDIATE`.
+    #[doc(alias = "ASYNC_REQUEST_PRIORITY_IMMEDIATE")]
+    pub const IMMEDIATE: i32 = 3;
+
+    /// C++: `AsyncRequestPriority_t::ASYNC_REQUEST_PRIORITY_INVALID`.
+    #[doc(alias = "ASYNC_REQUEST_PRIORITY_INVALID")]
+    pub const INVALID: i32 = -1;
+
+    /// C++: `AsyncRequestPriority_t::ASYNC_REQUEST_PRIORITY_LOW`.
+    #[doc(alias = "ASYNC_REQUEST_PRIORITY_LOW")]
+    pub const LOW: i32 = 0;
+
+    /// C++: `AsyncRequestPriority_t::ASYNC_REQUEST_PRIORITY_MEDIUM`.
+    #[doc(alias = "ASYNC_REQUEST_PRIORITY_MEDIUM")]
+    pub const MEDIUM: i32 = 1;
+}
+
+/// C++: `BuildType_t`. Enum constants with the native integer type.
+pub mod build_type {
+    /// C++: `BuildType_t::kBuildTypeRelease`.
+    #[doc(alias = "kBuildTypeRelease")]
+    pub const K_BUILD_TYPE_RELEASE: i32 = 2;
+}
+
+/// C++: `BuiltInCollisionGroup_t`. Enum constants with the native integer type.
+pub mod built_in_collision_group {
+    /// C++: `BuiltInCollisionGroup_t::COLLISION_GROUPS_MAX_ALLOWED`.
+    pub const COLLISION_GROUPS_MAX_ALLOWED: i32 = 64;
+
+    /// C++: `BuiltInCollisionGroup_t::COLLISION_GROUP_ALWAYS`.
+    pub const COLLISION_GROUP_ALWAYS: i32 = 0;
+
+    /// C++: `BuiltInCollisionGroup_t::COLLISION_GROUP_CONDITIONALLY_SOLID`.
+    pub const COLLISION_GROUP_CONDITIONALLY_SOLID: i32 = 3;
+
+    /// C++: `BuiltInCollisionGroup_t::COLLISION_GROUP_FIRST_USER`.
+    pub const COLLISION_GROUP_FIRST_USER: i32 = 4;
+
+    /// C++: `BuiltInCollisionGroup_t::COLLISION_GROUP_NONPHYSICAL`.
+    pub const COLLISION_GROUP_NONPHYSICAL: i32 = 1;
+
+    /// C++: `BuiltInCollisionGroup_t::COLLISION_GROUP_TRIGGER`.
+    pub const COLLISION_GROUP_TRIGGER: i32 = 2;
+}
+
+/// C++: `BuiltInInteractionLayer_t`. Enum constants with the native integer type.
+pub mod built_in_interaction_layer {
+    /// C++: `BuiltInInteractionLayer_t::LAYER_INDEX_CONTENTS_HITBOX`.
+    pub const LAYER_INDEX_CONTENTS_HITBOX: i32 = 1;
+
+    /// C++: `BuiltInInteractionLayer_t::LAYER_INDEX_CONTENTS_SKY`.
+    pub const LAYER_INDEX_CONTENTS_SKY: i32 = 3;
+
+    /// C++: `BuiltInInteractionLayer_t::LAYER_INDEX_CONTENTS_SOLID`.
+    pub const LAYER_INDEX_CONTENTS_SOLID: i32 = 0;
+
+    /// C++: `BuiltInInteractionLayer_t::LAYER_INDEX_CONTENTS_TRIGGER`.
+    pub const LAYER_INDEX_CONTENTS_TRIGGER: i32 = 2;
+
+    /// C++: `BuiltInInteractionLayer_t::LAYER_INDEX_FIRST_USER`.
+    pub const LAYER_INDEX_FIRST_USER: i32 = 4;
+
+    /// C++: `BuiltInInteractionLayer_t::LAYER_INDEX_MAX_ALLOWED`.
+    pub const LAYER_INDEX_MAX_ALLOWED: i32 = 64;
+
+    /// C++: `BuiltInInteractionLayer_t::LAYER_INDEX_NOT_FOUND`.
+    pub const LAYER_INDEX_NOT_FOUND: i32 = -1;
+}
+
+/// C++: `CBufferString::EAllocationFlags_t`. Enum constants with the native integer type.
+pub mod c_buffer_string_e_allocation_flags {
+    /// C++: `CBufferString::EAllocationFlags_t::ALLOW_HEAP_ALLOCATION`.
+    pub const ALLOW_HEAP_ALLOCATION: i32 = -2147483648;
+
+    /// C++: `CBufferString::EAllocationFlags_t::FLAGS_MASK`.
+    pub const FLAGS_MASK: i32 = -1073741824;
+
+    /// C++: `CBufferString::EAllocationFlags_t::FREE_HEAP_MARKER`.
+    pub const FREE_HEAP_MARKER: i32 = -2147483648;
+
+    /// C++: `CBufferString::EAllocationFlags_t::LENGTH_MASK`.
+    pub const LENGTH_MASK: i32 = 1073741823;
+
+    /// C++: `CBufferString::EAllocationFlags_t::OVERFLOWED_MARKER`.
+    pub const OVERFLOWED_MARKER: i32 = 1073741824;
+
+    /// C++: `CBufferString::EAllocationFlags_t::STACK_ALLOCATED_MARKER`.
+    pub const STACK_ALLOCATED_MARKER: i32 = 1073741824;
+}
+
+/// C++: `CBufferString::EAllocationOption_t`. Enum constants with the native integer type.
+pub mod c_buffer_string_e_allocation_option {
+    /// C++: `CBufferString::EAllocationOption_t::UNK1`.
+    pub const UNK1: i32 = -1;
+
+    /// C++: `CBufferString::EAllocationOption_t::UNK2`.
+    pub const UNK2: i32 = 0;
+
+    /// C++: `CBufferString::EAllocationOption_t::UNK3`.
+    pub const UNK3: i32 = 2;
+
+    /// C++: `CBufferString::EAllocationOption_t::UNK4`.
+    pub const UNK4: i32 = 256;
+
+    /// C++: `CBufferString::EAllocationOption_t::UNK5`.
+    pub const UNK5: i32 = 512;
+}
+
+/// C++: `CGameID::EGameIDType`. Enum constants with the native integer type.
+pub mod c_game_id_e_game_id_type {
+    /// C++: `CGameID::EGameIDType::k_EGameIDTypeApp`.
+    #[doc(alias = "k_EGameIDTypeApp")]
+    pub const K_E_GAME_ID_TYPE_APP: i32 = 0;
+
+    /// C++: `CGameID::EGameIDType::k_EGameIDTypeGameMod`.
+    #[doc(alias = "k_EGameIDTypeGameMod")]
+    pub const K_E_GAME_ID_TYPE_GAME_MOD: i32 = 1;
+
+    /// C++: `CGameID::EGameIDType::k_EGameIDTypeP2P`.
+    #[doc(alias = "k_EGameIDTypeP2P")]
+    pub const K_E_GAME_ID_TYPE_P2_P: i32 = 3;
+
+    /// C++: `CGameID::EGameIDType::k_EGameIDTypeShortcut`.
+    #[doc(alias = "k_EGameIDTypeShortcut")]
+    pub const K_E_GAME_ID_TYPE_SHORTCUT: i32 = 2;
+}
+
+/// C++: `CKeyValues_Data::types_t`. Enum constants with the native integer type.
+pub mod c_key_values_data_types {
+    /// C++: `CKeyValues_Data::types_t::TYPE_COLOR`.
+    pub const TYPE_COLOR: i32 = 6;
+
+    /// C++: `CKeyValues_Data::types_t::TYPE_COMPILED_INT_0`.
+    pub const TYPE_COMPILED_INT_0: i32 = 9;
+
+    /// C++: `CKeyValues_Data::types_t::TYPE_COMPILED_INT_1`.
+    pub const TYPE_COMPILED_INT_1: i32 = 10;
+
+    /// C++: `CKeyValues_Data::types_t::TYPE_COMPILED_INT_BYTE`.
+    pub const TYPE_COMPILED_INT_BYTE: i32 = 8;
+
+    /// C++: `CKeyValues_Data::types_t::TYPE_FLOAT`.
+    pub const TYPE_FLOAT: i32 = 3;
+
+    /// C++: `CKeyValues_Data::types_t::TYPE_INT`.
+    pub const TYPE_INT: i32 = 2;
+
+    /// C++: `CKeyValues_Data::types_t::TYPE_NONE`.
+    pub const TYPE_NONE: i32 = 0;
+
+    /// C++: `CKeyValues_Data::types_t::TYPE_NUMTYPES`.
+    pub const TYPE_NUMTYPES: i32 = 11;
+
+    /// C++: `CKeyValues_Data::types_t::TYPE_PTR`.
+    pub const TYPE_PTR: i32 = 4;
+
+    /// C++: `CKeyValues_Data::types_t::TYPE_STRING`.
+    pub const TYPE_STRING: i32 = 1;
+
+    /// C++: `CKeyValues_Data::types_t::TYPE_UINT64`.
+    pub const TYPE_UINT64: i32 = 7;
+
+    /// C++: `CKeyValues_Data::types_t::TYPE_WSTRING`.
+    pub const TYPE_WSTRING: i32 = 5;
+}
+
+/// C++: `CUtlBuffer::BufferFlags_t`. Enum constants with the native integer type.
+pub mod c_utl_buffer_buffer_flags {
+    /// C++: `CUtlBuffer::BufferFlags_t::AUTO_TABS_DISABLED`.
+    pub const AUTO_TABS_DISABLED: i32 = 16;
+
+    /// C++: `CUtlBuffer::BufferFlags_t::BF_NONE`.
+    pub const BF_NONE: i32 = 0;
+
+    /// C++: `CUtlBuffer::BufferFlags_t::CONTAINS_CRLF`.
+    pub const CONTAINS_CRLF: i32 = 4;
+
+    /// C++: `CUtlBuffer::BufferFlags_t::EXTERNAL_GROWABLE`.
+    pub const EXTERNAL_GROWABLE: i32 = 2;
+
+    /// C++: `CUtlBuffer::BufferFlags_t::READ_ONLY`.
+    pub const READ_ONLY: i32 = 8;
+
+    /// C++: `CUtlBuffer::BufferFlags_t::TEXT_BUFFER`.
+    pub const TEXT_BUFFER: i32 = 1;
+}
+
+/// C++: `CUtlBuffer::SeekType_t`. Enum constants with the native integer type.
+pub mod c_utl_buffer_seek_type {
+    /// C++: `CUtlBuffer::SeekType_t::SEEK_CURRENT`.
+    #[doc(alias = "SEEK_CURRENT")]
+    pub const CURRENT: i32 = 1;
+
+    /// C++: `CUtlBuffer::SeekType_t::SEEK_HEAD`.
+    #[doc(alias = "SEEK_HEAD")]
+    pub const HEAD: i32 = 0;
+
+    /// C++: `CUtlBuffer::SeekType_t::SEEK_TAIL`.
+    #[doc(alias = "SEEK_TAIL")]
+    pub const TAIL: i32 = 2;
+}
+
+/// C++: `CUtlString::TUtlStringPattern`. Enum constants with the native integer type.
+pub mod c_utl_string_t_utl_string_pattern {
+    /// C++: `CUtlString::TUtlStringPattern::PATTERN_DIRECTORY`.
+    pub const PATTERN_DIRECTORY: i32 = 1;
+
+    /// C++: `CUtlString::TUtlStringPattern::PATTERN_NONE`.
+    pub const PATTERN_NONE: i32 = 0;
+}
+
+/// C++: `ChallengeType_t`. Enum constants with the native integer type.
+pub mod challenge_type {
+    /// C++: `ChallengeType_t::PROTOCOL_HASHEDCDKEY`.
+    pub const PROTOCOL_HASHEDCDKEY: i32 = 2;
+
+    /// C++: `ChallengeType_t::PROTOCOL_STEAM`.
+    pub const PROTOCOL_STEAM: i32 = 3;
+}
+
+/// C++: `ClearEntityDatabaseMode_t`. Enum constants with the native integer type.
+pub mod clear_entity_database_mode {
+    /// C++: `ClearEntityDatabaseMode_t::CED_NETWORKEDONLY_AND_DONTCLEARSTRINGPOOL`.
+    pub const CED_NETWORKEDONLY_AND_DONTCLEARSTRINGPOOL: i32 = 1;
+
+    /// C++: `ClearEntityDatabaseMode_t::CED_NORMAL`.
+    pub const CED_NORMAL: i32 = 0;
+}
+
+/// C++: `ClientPutInServerType_t`. Enum constants with the native integer type.
+pub mod client_put_in_server_type {
+    /// C++: `ClientPutInServerType_t::CLIENT_PUT_IN_SERVER_FAKE_PLAYER`.
+    #[doc(alias = "CLIENT_PUT_IN_SERVER_FAKE_PLAYER")]
+    pub const FAKE_PLAYER: i32 = 1;
+
+    /// C++: `ClientPutInServerType_t::CLIENT_PUT_IN_SERVER_HLTV`.
+    #[doc(alias = "CLIENT_PUT_IN_SERVER_HLTV")]
+    pub const HLTV: i32 = 2;
+
+    /// C++: `ClientPutInServerType_t::CLIENT_PUT_IN_SERVER_PLAYER`.
+    #[doc(alias = "CLIENT_PUT_IN_SERVER_PLAYER")]
+    pub const PLAYER: i32 = 0;
+}
+
+/// C++: `ClientSendJobState_t`. Enum constants with the native integer type.
+pub mod client_send_job_state {
+    /// C++: `ClientSendJobState_t::CLIENT_SEND_JOB_FINISHED`.
+    pub const CLIENT_SEND_JOB_FINISHED: u8 = 2;
+
+    /// C++: `ClientSendJobState_t::CLIENT_SEND_JOB_IDLE`.
+    pub const CLIENT_SEND_JOB_IDLE: u8 = 0;
+
+    /// C++: `ClientSendJobState_t::CLIENT_SEND_JOB_RUNNING`.
+    pub const CLIENT_SEND_JOB_RUNNING: u8 = 1;
+}
+
+/// C++: `ClientServerMode_t`. Enum constants with the native integer type.
+pub mod client_server_mode {
+    /// C++: `ClientServerMode_t::CLIENTSERVERMODE_CLIENT`.
+    #[doc(alias = "CLIENTSERVERMODE_CLIENT")]
+    pub const CLIENT: i32 = 2;
+
+    /// C++: `ClientServerMode_t::CLIENTSERVERMODE_LISTENSERVER`.
+    #[doc(alias = "CLIENTSERVERMODE_LISTENSERVER")]
+    pub const LISTENSERVER: i32 = 3;
+
+    /// C++: `ClientServerMode_t::CLIENTSERVERMODE_NONE`.
+    #[doc(alias = "CLIENTSERVERMODE_NONE")]
+    pub const NONE: i32 = 0;
+
+    /// C++: `ClientServerMode_t::CLIENTSERVERMODE_SERVER`.
+    #[doc(alias = "CLIENTSERVERMODE_SERVER")]
+    pub const SERVER: i32 = 1;
+}
+
+/// C++: `ClientSlotReservation_t`. Enum constants with the native integer type.
+pub mod client_slot_reservation {
+    /// C++: `ClientSlotReservation_t::CLIENT_SLOT_CREATED`.
+    pub const CLIENT_SLOT_CREATED: i32 = 2;
+
+    /// C++: `ClientSlotReservation_t::CLIENT_SLOT_NOT_RECYCLABLE`.
+    pub const CLIENT_SLOT_NOT_RECYCLABLE: i32 = 1;
+
+    /// C++: `ClientSlotReservation_t::CLIENT_SLOT_RECYCLABLE`.
+    pub const CLIENT_SLOT_RECYCLABLE: i32 = 0;
+}
+
+/// C++: `CollisionFunctionMask_t`. Enum constants with the native integer type.
+pub mod collision_function_mask {
+    /// C++: `CollisionFunctionMask_t::FCOLLISION_FUNC_ENABLE_SELF_COLLISIONS`.
+    pub const FCOLLISION_FUNC_ENABLE_SELF_COLLISIONS: i32 = 8;
+
+    /// C++: `CollisionFunctionMask_t::FCOLLISION_FUNC_ENABLE_SOLID_CONTACT`.
+    pub const FCOLLISION_FUNC_ENABLE_SOLID_CONTACT: i32 = 1;
+
+    /// C++: `CollisionFunctionMask_t::FCOLLISION_FUNC_ENABLE_TOUCH_EVENT`.
+    pub const FCOLLISION_FUNC_ENABLE_TOUCH_EVENT: i32 = 4;
+
+    /// C++: `CollisionFunctionMask_t::FCOLLISION_FUNC_ENABLE_TOUCH_PERSISTS`.
+    pub const FCOLLISION_FUNC_ENABLE_TOUCH_PERSISTS: i32 = 32;
+
+    /// C++: `CollisionFunctionMask_t::FCOLLISION_FUNC_ENABLE_TRACE_QUERY`.
+    pub const FCOLLISION_FUNC_ENABLE_TRACE_QUERY: i32 = 2;
+
+    /// C++: `CollisionFunctionMask_t::FCOLLISION_FUNC_IGNORE_FOR_HITBOX_TEST`.
+    pub const FCOLLISION_FUNC_IGNORE_FOR_HITBOX_TEST: i32 = 16;
+}
+
+/// C++: `CommandTarget_t`. Enum constants with the native integer type.
+pub mod command_target {
+    /// C++: `CommandTarget_t::CT_FIRST_SPLITSCREEN_CLIENT`.
+    pub const CT_FIRST_SPLITSCREEN_CLIENT: i32 = 0;
+
+    /// C++: `CommandTarget_t::CT_LAST_SPLITSCREEN_CLIENT`.
+    pub const CT_LAST_SPLITSCREEN_CLIENT: i32 = 3;
+
+    /// C++: `CommandTarget_t::CT_NO_TARGET`.
+    pub const CT_NO_TARGET: i32 = -1;
+}
+
+/// C++: `DVDMode_t`. Enum constants with the native integer type.
+pub mod dvd_mode {
+    /// C++: `DVDMode_t::DVDMODE_DEV`.
+    #[doc(alias = "DVDMODE_DEV")]
+    pub const DEV: i32 = 2;
+
+    /// C++: `DVDMode_t::DVDMODE_DEV_VISTA`.
+    #[doc(alias = "DVDMODE_DEV_VISTA")]
+    pub const DEV_VISTA: i32 = 3;
+
+    /// C++: `DVDMode_t::DVDMODE_OFF`.
+    #[doc(alias = "DVDMODE_OFF")]
+    pub const OFF: i32 = 0;
+
+    /// C++: `DVDMode_t::DVDMODE_STRICT`.
+    #[doc(alias = "DVDMODE_STRICT")]
+    pub const STRICT: i32 = 1;
+}
+
+/// C++: `EAccountType`. Enum constants with the native integer type.
+pub mod e_account_type {
+    /// C++: `EAccountType::k_EAccountTypeAnonGameServer`.
+    #[doc(alias = "k_EAccountTypeAnonGameServer")]
+    pub const K_E_ACCOUNT_TYPE_ANON_GAME_SERVER: i32 = 4;
+
+    /// C++: `EAccountType::k_EAccountTypeAnonUser`.
+    #[doc(alias = "k_EAccountTypeAnonUser")]
+    pub const K_E_ACCOUNT_TYPE_ANON_USER: i32 = 10;
+
+    /// C++: `EAccountType::k_EAccountTypeChat`.
+    #[doc(alias = "k_EAccountTypeChat")]
+    pub const K_E_ACCOUNT_TYPE_CHAT: i32 = 8;
+
+    /// C++: `EAccountType::k_EAccountTypeClan`.
+    #[doc(alias = "k_EAccountTypeClan")]
+    pub const K_E_ACCOUNT_TYPE_CLAN: i32 = 7;
+
+    /// C++: `EAccountType::k_EAccountTypeConsoleUser`.
+    #[doc(alias = "k_EAccountTypeConsoleUser")]
+    pub const K_E_ACCOUNT_TYPE_CONSOLE_USER: i32 = 9;
+
+    /// C++: `EAccountType::k_EAccountTypeContentServer`.
+    #[doc(alias = "k_EAccountTypeContentServer")]
+    pub const K_E_ACCOUNT_TYPE_CONTENT_SERVER: i32 = 6;
+
+    /// C++: `EAccountType::k_EAccountTypeGameServer`.
+    #[doc(alias = "k_EAccountTypeGameServer")]
+    pub const K_E_ACCOUNT_TYPE_GAME_SERVER: i32 = 3;
+
+    /// C++: `EAccountType::k_EAccountTypeIndividual`.
+    #[doc(alias = "k_EAccountTypeIndividual")]
+    pub const K_E_ACCOUNT_TYPE_INDIVIDUAL: i32 = 1;
+
+    /// C++: `EAccountType::k_EAccountTypeInvalid`.
+    #[doc(alias = "k_EAccountTypeInvalid")]
+    pub const K_E_ACCOUNT_TYPE_INVALID: i32 = 0;
+
+    /// C++: `EAccountType::k_EAccountTypeMax`.
+    #[doc(alias = "k_EAccountTypeMax")]
+    pub const K_E_ACCOUNT_TYPE_MAX: i32 = 11;
+
+    /// C++: `EAccountType::k_EAccountTypeMultiseat`.
+    #[doc(alias = "k_EAccountTypeMultiseat")]
+    pub const K_E_ACCOUNT_TYPE_MULTISEAT: i32 = 2;
+
+    /// C++: `EAccountType::k_EAccountTypePending`.
+    #[doc(alias = "k_EAccountTypePending")]
+    pub const K_E_ACCOUNT_TYPE_PENDING: i32 = 5;
+}
+
+/// C++: `EAuthSessionResponse`. Enum constants with the native integer type.
+pub mod e_auth_session_response {
+    /// C++: `EAuthSessionResponse::k_EAuthSessionResponseAuthTicketCanceled`.
+    #[doc(alias = "k_EAuthSessionResponseAuthTicketCanceled")]
+    pub const K_E_AUTH_SESSION_RESPONSE_AUTH_TICKET_CANCELED: i32 = 6;
+
+    /// C++: `EAuthSessionResponse::k_EAuthSessionResponseAuthTicketInvalid`.
+    #[doc(alias = "k_EAuthSessionResponseAuthTicketInvalid")]
+    pub const K_E_AUTH_SESSION_RESPONSE_AUTH_TICKET_INVALID: i32 = 8;
+
+    /// C++: `EAuthSessionResponse::k_EAuthSessionResponseAuthTicketInvalidAlreadyUsed`.
+    #[doc(alias = "k_EAuthSessionResponseAuthTicketInvalidAlreadyUsed")]
+    pub const K_E_AUTH_SESSION_RESPONSE_AUTH_TICKET_INVALID_ALREADY_USED: i32 = 7;
+
+    /// C++: `EAuthSessionResponse::k_EAuthSessionResponseAuthTicketNetworkIdentityFailure`.
+    #[doc(alias = "k_EAuthSessionResponseAuthTicketNetworkIdentityFailure")]
+    pub const K_E_AUTH_SESSION_RESPONSE_AUTH_TICKET_NETWORK_IDENTITY_FAILURE: i32 = 10;
+
+    /// C++: `EAuthSessionResponse::k_EAuthSessionResponseLoggedInElseWhere`.
+    #[doc(alias = "k_EAuthSessionResponseLoggedInElseWhere")]
+    pub const K_E_AUTH_SESSION_RESPONSE_LOGGED_IN_ELSE_WHERE: i32 = 4;
+
+    /// C++: `EAuthSessionResponse::k_EAuthSessionResponseNoLicenseOrExpired`.
+    #[doc(alias = "k_EAuthSessionResponseNoLicenseOrExpired")]
+    pub const K_E_AUTH_SESSION_RESPONSE_NO_LICENSE_OR_EXPIRED: i32 = 2;
+
+    /// C++: `EAuthSessionResponse::k_EAuthSessionResponseOK`.
+    #[doc(alias = "k_EAuthSessionResponseOK")]
+    pub const K_E_AUTH_SESSION_RESPONSE_OK: i32 = 0;
+
+    /// C++: `EAuthSessionResponse::k_EAuthSessionResponsePublisherIssuedBan`.
+    #[doc(alias = "k_EAuthSessionResponsePublisherIssuedBan")]
+    pub const K_E_AUTH_SESSION_RESPONSE_PUBLISHER_ISSUED_BAN: i32 = 9;
+
+    /// C++: `EAuthSessionResponse::k_EAuthSessionResponseUserNotConnectedToSteam`.
+    #[doc(alias = "k_EAuthSessionResponseUserNotConnectedToSteam")]
+    pub const K_E_AUTH_SESSION_RESPONSE_USER_NOT_CONNECTED_TO_STEAM: i32 = 1;
+
+    /// C++: `EAuthSessionResponse::k_EAuthSessionResponseVACBanned`.
+    #[doc(alias = "k_EAuthSessionResponseVACBanned")]
+    pub const K_E_AUTH_SESSION_RESPONSE_VAC_BANNED: i32 = 3;
+
+    /// C++: `EAuthSessionResponse::k_EAuthSessionResponseVACCheckTimedOut`.
+    #[doc(alias = "k_EAuthSessionResponseVACCheckTimedOut")]
+    pub const K_E_AUTH_SESSION_RESPONSE_VAC_CHECK_TIMED_OUT: i32 = 5;
+}
+
+/// C++: `EBeginAuthSessionResult`. Enum constants with the native integer type.
+pub mod e_begin_auth_session_result {
+    /// C++: `EBeginAuthSessionResult::k_EBeginAuthSessionResultDuplicateRequest`.
+    #[doc(alias = "k_EBeginAuthSessionResultDuplicateRequest")]
+    pub const K_E_BEGIN_AUTH_SESSION_RESULT_DUPLICATE_REQUEST: i32 = 2;
+
+    /// C++: `EBeginAuthSessionResult::k_EBeginAuthSessionResultExpiredTicket`.
+    #[doc(alias = "k_EBeginAuthSessionResultExpiredTicket")]
+    pub const K_E_BEGIN_AUTH_SESSION_RESULT_EXPIRED_TICKET: i32 = 5;
+
+    /// C++: `EBeginAuthSessionResult::k_EBeginAuthSessionResultGameMismatch`.
+    #[doc(alias = "k_EBeginAuthSessionResultGameMismatch")]
+    pub const K_E_BEGIN_AUTH_SESSION_RESULT_GAME_MISMATCH: i32 = 4;
+
+    /// C++: `EBeginAuthSessionResult::k_EBeginAuthSessionResultInvalidTicket`.
+    #[doc(alias = "k_EBeginAuthSessionResultInvalidTicket")]
+    pub const K_E_BEGIN_AUTH_SESSION_RESULT_INVALID_TICKET: i32 = 1;
+
+    /// C++: `EBeginAuthSessionResult::k_EBeginAuthSessionResultInvalidVersion`.
+    #[doc(alias = "k_EBeginAuthSessionResultInvalidVersion")]
+    pub const K_E_BEGIN_AUTH_SESSION_RESULT_INVALID_VERSION: i32 = 3;
+
+    /// C++: `EBeginAuthSessionResult::k_EBeginAuthSessionResultOK`.
+    #[doc(alias = "k_EBeginAuthSessionResultOK")]
+    pub const K_E_BEGIN_AUTH_SESSION_RESULT_OK: i32 = 0;
+}
+
+/// C++: `EBetaBranchFlags`. Enum constants with the native integer type.
+pub mod e_beta_branch_flags {
+    /// C++: `EBetaBranchFlags::k_EBetaBranch_Available`.
+    #[doc(alias = "k_EBetaBranch_Available")]
+    pub const K_E_BETA_BRANCH_AVAILABLE: i32 = 2;
+
+    /// C++: `EBetaBranchFlags::k_EBetaBranch_Default`.
+    #[doc(alias = "k_EBetaBranch_Default")]
+    pub const K_E_BETA_BRANCH_DEFAULT: i32 = 1;
+
+    /// C++: `EBetaBranchFlags::k_EBetaBranch_Installed`.
+    #[doc(alias = "k_EBetaBranch_Installed")]
+    pub const K_E_BETA_BRANCH_INSTALLED: i32 = 16;
+
+    /// C++: `EBetaBranchFlags::k_EBetaBranch_None`.
+    #[doc(alias = "k_EBetaBranch_None")]
+    pub const K_E_BETA_BRANCH_NONE: i32 = 0;
+
+    /// C++: `EBetaBranchFlags::k_EBetaBranch_Private`.
+    #[doc(alias = "k_EBetaBranch_Private")]
+    pub const K_E_BETA_BRANCH_PRIVATE: i32 = 4;
+
+    /// C++: `EBetaBranchFlags::k_EBetaBranch_Selected`.
+    #[doc(alias = "k_EBetaBranch_Selected")]
+    pub const K_E_BETA_BRANCH_SELECTED: i32 = 8;
+}
+
+/// C++: `EBroadcastUploadResult`. Enum constants with the native integer type.
+pub mod e_broadcast_upload_result {
+    /// C++: `EBroadcastUploadResult::k_EBroadcastUploadResultAlreadyActive`.
+    #[doc(alias = "k_EBroadcastUploadResultAlreadyActive")]
+    pub const K_E_BROADCAST_UPLOAD_RESULT_ALREADY_ACTIVE: i32 = 17;
+
+    /// C++: `EBroadcastUploadResult::k_EBroadcastUploadResultAudioBehind`.
+    #[doc(alias = "k_EBroadcastUploadResultAudioBehind")]
+    pub const K_E_BROADCAST_UPLOAD_RESULT_AUDIO_BEHIND: i32 = 19;
+
+    /// C++: `EBroadcastUploadResult::k_EBroadcastUploadResultAudioInitFailed`.
+    #[doc(alias = "k_EBroadcastUploadResultAudioInitFailed")]
+    pub const K_E_BROADCAST_UPLOAD_RESULT_AUDIO_INIT_FAILED: i32 = 23;
+
+    /// C++: `EBroadcastUploadResult::k_EBroadcastUploadResultBandwidthExceeded`.
+    #[doc(alias = "k_EBroadcastUploadResultBandwidthExceeded")]
+    pub const K_E_BROADCAST_UPLOAD_RESULT_BANDWIDTH_EXCEEDED: i32 = 5;
+
+    /// C++: `EBroadcastUploadResult::k_EBroadcastUploadResultBanned`.
+    #[doc(alias = "k_EBroadcastUploadResultBanned")]
+    pub const K_E_BROADCAST_UPLOAD_RESULT_BANNED: i32 = 16;
+
+    /// C++: `EBroadcastUploadResult::k_EBroadcastUploadResultBusy`.
+    #[doc(alias = "k_EBroadcastUploadResultBusy")]
+    pub const K_E_BROADCAST_UPLOAD_RESULT_BUSY: i32 = 15;
+
+    /// C++: `EBroadcastUploadResult::k_EBroadcastUploadResultDisconnect`.
+    #[doc(alias = "k_EBroadcastUploadResultDisconnect")]
+    pub const K_E_BROADCAST_UPLOAD_RESULT_DISCONNECT: i32 = 21;
+
+    /// C++: `EBroadcastUploadResult::k_EBroadcastUploadResultForcedOff`.
+    #[doc(alias = "k_EBroadcastUploadResultForcedOff")]
+    pub const K_E_BROADCAST_UPLOAD_RESULT_FORCED_OFF: i32 = 18;
+
+    /// C++: `EBroadcastUploadResult::k_EBroadcastUploadResultFrameFailed`.
+    #[doc(alias = "k_EBroadcastUploadResultFrameFailed")]
+    pub const K_E_BROADCAST_UPLOAD_RESULT_FRAME_FAILED: i32 = 3;
+
+    /// C++: `EBroadcastUploadResult::k_EBroadcastUploadResultInitFailed`.
+    #[doc(alias = "k_EBroadcastUploadResultInitFailed")]
+    pub const K_E_BROADCAST_UPLOAD_RESULT_INIT_FAILED: i32 = 2;
+
+    /// C++: `EBroadcastUploadResult::k_EBroadcastUploadResultLowFPS`.
+    #[doc(alias = "k_EBroadcastUploadResultLowFPS")]
+    pub const K_E_BROADCAST_UPLOAD_RESULT_LOW_FPS: i32 = 6;
+
+    /// C++: `EBroadcastUploadResult::k_EBroadcastUploadResultMissingAudio`.
+    #[doc(alias = "k_EBroadcastUploadResultMissingAudio")]
+    pub const K_E_BROADCAST_UPLOAD_RESULT_MISSING_AUDIO: i32 = 11;
+
+    /// C++: `EBroadcastUploadResult::k_EBroadcastUploadResultMissingKeyFrames`.
+    #[doc(alias = "k_EBroadcastUploadResultMissingKeyFrames")]
+    pub const K_E_BROADCAST_UPLOAD_RESULT_MISSING_KEY_FRAMES: i32 = 7;
+
+    /// C++: `EBroadcastUploadResult::k_EBroadcastUploadResultNone`.
+    #[doc(alias = "k_EBroadcastUploadResultNone")]
+    pub const K_E_BROADCAST_UPLOAD_RESULT_NONE: i32 = 0;
+
+    /// C++: `EBroadcastUploadResult::k_EBroadcastUploadResultNotAllowedToPlay`.
+    #[doc(alias = "k_EBroadcastUploadResultNotAllowedToPlay")]
+    pub const K_E_BROADCAST_UPLOAD_RESULT_NOT_ALLOWED_TO_PLAY: i32 = 14;
+
+    /// C++: `EBroadcastUploadResult::k_EBroadcastUploadResultNoConnection`.
+    #[doc(alias = "k_EBroadcastUploadResultNoConnection")]
+    pub const K_E_BROADCAST_UPLOAD_RESULT_NO_CONNECTION: i32 = 8;
+
+    /// C++: `EBroadcastUploadResult::k_EBroadcastUploadResultOK`.
+    #[doc(alias = "k_EBroadcastUploadResultOK")]
+    pub const K_E_BROADCAST_UPLOAD_RESULT_OK: i32 = 1;
+
+    /// C++: `EBroadcastUploadResult::k_EBroadcastUploadResultRelayFailed`.
+    #[doc(alias = "k_EBroadcastUploadResultRelayFailed")]
+    pub const K_E_BROADCAST_UPLOAD_RESULT_RELAY_FAILED: i32 = 9;
+
+    /// C++: `EBroadcastUploadResult::k_EBroadcastUploadResultSettingsChanged`.
+    #[doc(alias = "k_EBroadcastUploadResultSettingsChanged")]
+    pub const K_E_BROADCAST_UPLOAD_RESULT_SETTINGS_CHANGED: i32 = 10;
+
+    /// C++: `EBroadcastUploadResult::k_EBroadcastUploadResultShutdown`.
+    #[doc(alias = "k_EBroadcastUploadResultShutdown")]
+    pub const K_E_BROADCAST_UPLOAD_RESULT_SHUTDOWN: i32 = 20;
+
+    /// C++: `EBroadcastUploadResult::k_EBroadcastUploadResultTimeout`.
+    #[doc(alias = "k_EBroadcastUploadResultTimeout")]
+    pub const K_E_BROADCAST_UPLOAD_RESULT_TIMEOUT: i32 = 4;
+
+    /// C++: `EBroadcastUploadResult::k_EBroadcastUploadResultTooFarBehind`.
+    #[doc(alias = "k_EBroadcastUploadResultTooFarBehind")]
+    pub const K_E_BROADCAST_UPLOAD_RESULT_TOO_FAR_BEHIND: i32 = 12;
+
+    /// C++: `EBroadcastUploadResult::k_EBroadcastUploadResultTranscodeBehind`.
+    #[doc(alias = "k_EBroadcastUploadResultTranscodeBehind")]
+    pub const K_E_BROADCAST_UPLOAD_RESULT_TRANSCODE_BEHIND: i32 = 13;
+
+    /// C++: `EBroadcastUploadResult::k_EBroadcastUploadResultVideoInitFailed`.
+    #[doc(alias = "k_EBroadcastUploadResultVideoInitFailed")]
+    pub const K_E_BROADCAST_UPLOAD_RESULT_VIDEO_INIT_FAILED: i32 = 22;
+}
+
+/// C++: `ECacheCRCType`. Enum constants with the native integer type.
+pub mod e_cache_crc_type {
+    /// C++: `ECacheCRCType::k_eCacheCRCType_Directory`.
+    #[doc(alias = "k_eCacheCRCType_Directory")]
+    pub const K_E_CACHE_CRC_TYPE_DIRECTORY: i32 = 1;
+
+    /// C++: `ECacheCRCType::k_eCacheCRCType_Directory_Recursive`.
+    #[doc(alias = "k_eCacheCRCType_Directory_Recursive")]
+    pub const K_E_CACHE_CRC_TYPE_DIRECTORY_RECURSIVE: i32 = 2;
+
+    /// C++: `ECacheCRCType::k_eCacheCRCType_SingleFile`.
+    #[doc(alias = "k_eCacheCRCType_SingleFile")]
+    pub const K_E_CACHE_CRC_TYPE_SINGLE_FILE: i32 = 0;
+}
+
+/// C++: `EChatEntryType`. Enum constants with the native integer type.
+pub mod e_chat_entry_type {
+    /// C++: `EChatEntryType::k_EChatEntryTypeChatMsg`.
+    #[doc(alias = "k_EChatEntryTypeChatMsg")]
+    pub const K_E_CHAT_ENTRY_TYPE_CHAT_MSG: i32 = 1;
+
+    /// C++: `EChatEntryType::k_EChatEntryTypeDisconnected`.
+    #[doc(alias = "k_EChatEntryTypeDisconnected")]
+    pub const K_E_CHAT_ENTRY_TYPE_DISCONNECTED: i32 = 10;
+
+    /// C++: `EChatEntryType::k_EChatEntryTypeEmote`.
+    #[doc(alias = "k_EChatEntryTypeEmote")]
+    pub const K_E_CHAT_ENTRY_TYPE_EMOTE: i32 = 4;
+
+    /// C++: `EChatEntryType::k_EChatEntryTypeEntered`.
+    #[doc(alias = "k_EChatEntryTypeEntered")]
+    pub const K_E_CHAT_ENTRY_TYPE_ENTERED: i32 = 7;
+
+    /// C++: `EChatEntryType::k_EChatEntryTypeHistoricalChat`.
+    #[doc(alias = "k_EChatEntryTypeHistoricalChat")]
+    pub const K_E_CHAT_ENTRY_TYPE_HISTORICAL_CHAT: i32 = 11;
+
+    /// C++: `EChatEntryType::k_EChatEntryTypeInvalid`.
+    #[doc(alias = "k_EChatEntryTypeInvalid")]
+    pub const K_E_CHAT_ENTRY_TYPE_INVALID: i32 = 0;
+
+    /// C++: `EChatEntryType::k_EChatEntryTypeInviteGame`.
+    #[doc(alias = "k_EChatEntryTypeInviteGame")]
+    pub const K_E_CHAT_ENTRY_TYPE_INVITE_GAME: i32 = 3;
+
+    /// C++: `EChatEntryType::k_EChatEntryTypeLeftConversation`.
+    #[doc(alias = "k_EChatEntryTypeLeftConversation")]
+    pub const K_E_CHAT_ENTRY_TYPE_LEFT_CONVERSATION: i32 = 6;
+
+    /// C++: `EChatEntryType::k_EChatEntryTypeLinkBlocked`.
+    #[doc(alias = "k_EChatEntryTypeLinkBlocked")]
+    pub const K_E_CHAT_ENTRY_TYPE_LINK_BLOCKED: i32 = 14;
+
+    /// C++: `EChatEntryType::k_EChatEntryTypeTyping`.
+    #[doc(alias = "k_EChatEntryTypeTyping")]
+    pub const K_E_CHAT_ENTRY_TYPE_TYPING: i32 = 2;
+
+    /// C++: `EChatEntryType::k_EChatEntryTypeWasBanned`.
+    #[doc(alias = "k_EChatEntryTypeWasBanned")]
+    pub const K_E_CHAT_ENTRY_TYPE_WAS_BANNED: i32 = 9;
+
+    /// C++: `EChatEntryType::k_EChatEntryTypeWasKicked`.
+    #[doc(alias = "k_EChatEntryTypeWasKicked")]
+    pub const K_E_CHAT_ENTRY_TYPE_WAS_KICKED: i32 = 8;
+}
+
+/// C++: `EChatRoomEnterResponse`. Enum constants with the native integer type.
+pub mod e_chat_room_enter_response {
+    /// C++: `EChatRoomEnterResponse::k_EChatRoomEnterResponseBanned`.
+    #[doc(alias = "k_EChatRoomEnterResponseBanned")]
+    pub const K_E_CHAT_ROOM_ENTER_RESPONSE_BANNED: i32 = 6;
+
+    /// C++: `EChatRoomEnterResponse::k_EChatRoomEnterResponseClanDisabled`.
+    #[doc(alias = "k_EChatRoomEnterResponseClanDisabled")]
+    pub const K_E_CHAT_ROOM_ENTER_RESPONSE_CLAN_DISABLED: i32 = 8;
+
+    /// C++: `EChatRoomEnterResponse::k_EChatRoomEnterResponseCommunityBan`.
+    #[doc(alias = "k_EChatRoomEnterResponseCommunityBan")]
+    pub const K_E_CHAT_ROOM_ENTER_RESPONSE_COMMUNITY_BAN: i32 = 9;
+
+    /// C++: `EChatRoomEnterResponse::k_EChatRoomEnterResponseDoesntExist`.
+    #[doc(alias = "k_EChatRoomEnterResponseDoesntExist")]
+    pub const K_E_CHAT_ROOM_ENTER_RESPONSE_DOESNT_EXIST: i32 = 2;
+
+    /// C++: `EChatRoomEnterResponse::k_EChatRoomEnterResponseError`.
+    #[doc(alias = "k_EChatRoomEnterResponseError")]
+    pub const K_E_CHAT_ROOM_ENTER_RESPONSE_ERROR: i32 = 5;
+
+    /// C++: `EChatRoomEnterResponse::k_EChatRoomEnterResponseFull`.
+    #[doc(alias = "k_EChatRoomEnterResponseFull")]
+    pub const K_E_CHAT_ROOM_ENTER_RESPONSE_FULL: i32 = 4;
+
+    /// C++: `EChatRoomEnterResponse::k_EChatRoomEnterResponseLimited`.
+    #[doc(alias = "k_EChatRoomEnterResponseLimited")]
+    pub const K_E_CHAT_ROOM_ENTER_RESPONSE_LIMITED: i32 = 7;
+
+    /// C++: `EChatRoomEnterResponse::k_EChatRoomEnterResponseMemberBlockedYou`.
+    #[doc(alias = "k_EChatRoomEnterResponseMemberBlockedYou")]
+    pub const K_E_CHAT_ROOM_ENTER_RESPONSE_MEMBER_BLOCKED_YOU: i32 = 10;
+
+    /// C++: `EChatRoomEnterResponse::k_EChatRoomEnterResponseNotAllowed`.
+    #[doc(alias = "k_EChatRoomEnterResponseNotAllowed")]
+    pub const K_E_CHAT_ROOM_ENTER_RESPONSE_NOT_ALLOWED: i32 = 3;
+
+    /// C++: `EChatRoomEnterResponse::k_EChatRoomEnterResponseRatelimitExceeded`.
+    #[doc(alias = "k_EChatRoomEnterResponseRatelimitExceeded")]
+    pub const K_E_CHAT_ROOM_ENTER_RESPONSE_RATELIMIT_EXCEEDED: i32 = 15;
+
+    /// C++: `EChatRoomEnterResponse::k_EChatRoomEnterResponseSuccess`.
+    #[doc(alias = "k_EChatRoomEnterResponseSuccess")]
+    pub const K_E_CHAT_ROOM_ENTER_RESPONSE_SUCCESS: i32 = 1;
+
+    /// C++: `EChatRoomEnterResponse::k_EChatRoomEnterResponseYouBlockedMember`.
+    #[doc(alias = "k_EChatRoomEnterResponseYouBlockedMember")]
+    pub const K_E_CHAT_ROOM_ENTER_RESPONSE_YOU_BLOCKED_MEMBER: i32 = 11;
+}
+
+/// C++: `EChatSteamIDInstanceFlags`. Enum constants with the native integer type.
+pub mod e_chat_steam_id_instance_flags {
+    /// C++: `EChatSteamIDInstanceFlags::k_EChatAccountInstanceMask`.
+    #[doc(alias = "k_EChatAccountInstanceMask")]
+    pub const K_E_CHAT_ACCOUNT_INSTANCE_MASK: i32 = 4095;
+
+    /// C++: `EChatSteamIDInstanceFlags::k_EChatInstanceFlagClan`.
+    #[doc(alias = "k_EChatInstanceFlagClan")]
+    pub const K_E_CHAT_INSTANCE_FLAG_CLAN: i32 = 524288;
+
+    /// C++: `EChatSteamIDInstanceFlags::k_EChatInstanceFlagLobby`.
+    #[doc(alias = "k_EChatInstanceFlagLobby")]
+    pub const K_E_CHAT_INSTANCE_FLAG_LOBBY: i32 = 262144;
+
+    /// C++: `EChatSteamIDInstanceFlags::k_EChatInstanceFlagMMSLobby`.
+    #[doc(alias = "k_EChatInstanceFlagMMSLobby")]
+    pub const K_E_CHAT_INSTANCE_FLAG_MMS_LOBBY: i32 = 131072;
+}
+
+/// C++: `ECheckFileSignature`. Enum constants with the native integer type.
+pub mod e_check_file_signature {
+    /// C++: `ECheckFileSignature::k_ECheckFileSignatureFileNotFound`.
+    #[doc(alias = "k_ECheckFileSignatureFileNotFound")]
+    pub const K_E_CHECK_FILE_SIGNATURE_FILE_NOT_FOUND: i32 = 2;
+
+    /// C++: `ECheckFileSignature::k_ECheckFileSignatureInvalidSignature`.
+    #[doc(alias = "k_ECheckFileSignatureInvalidSignature")]
+    pub const K_E_CHECK_FILE_SIGNATURE_INVALID_SIGNATURE: i32 = 0;
+
+    /// C++: `ECheckFileSignature::k_ECheckFileSignatureNoSignaturesFoundForThisApp`.
+    #[doc(alias = "k_ECheckFileSignatureNoSignaturesFoundForThisApp")]
+    pub const K_E_CHECK_FILE_SIGNATURE_NO_SIGNATURES_FOUND_FOR_THIS_APP: i32 = 3;
+
+    /// C++: `ECheckFileSignature::k_ECheckFileSignatureNoSignaturesFoundForThisFile`.
+    #[doc(alias = "k_ECheckFileSignatureNoSignaturesFoundForThisFile")]
+    pub const K_E_CHECK_FILE_SIGNATURE_NO_SIGNATURES_FOUND_FOR_THIS_FILE: i32 = 4;
+
+    /// C++: `ECheckFileSignature::k_ECheckFileSignatureValidSignature`.
+    #[doc(alias = "k_ECheckFileSignatureValidSignature")]
+    pub const K_E_CHECK_FILE_SIGNATURE_VALID_SIGNATURE: i32 = 1;
+}
+
+/// C++: `EConVarType`. Enum constants with the native integer type.
+pub mod e_con_var_type {
+    /// C++: `EConVarType::EConVarType_Bool`.
+    #[doc(alias = "EConVarType_Bool")]
+    pub const TYPE_BOOL: i16 = 0;
+
+    /// C++: `EConVarType::EConVarType_Color`.
+    #[doc(alias = "EConVarType_Color")]
+    pub const TYPE_COLOR: i16 = 10;
+
+    /// C++: `EConVarType::EConVarType_Float32`.
+    #[doc(alias = "EConVarType_Float32")]
+    pub const TYPE_FLOAT32: i16 = 7;
+
+    /// C++: `EConVarType::EConVarType_Float64`.
+    #[doc(alias = "EConVarType_Float64")]
+    pub const TYPE_FLOAT64: i16 = 8;
+
+    /// C++: `EConVarType::EConVarType_Int16`.
+    #[doc(alias = "EConVarType_Int16")]
+    pub const TYPE_INT16: i16 = 1;
+
+    /// C++: `EConVarType::EConVarType_Int32`.
+    #[doc(alias = "EConVarType_Int32")]
+    pub const TYPE_INT32: i16 = 3;
+
+    /// C++: `EConVarType::EConVarType_Int64`.
+    #[doc(alias = "EConVarType_Int64")]
+    pub const TYPE_INT64: i16 = 5;
+
+    /// C++: `EConVarType::EConVarType_Invalid`.
+    #[doc(alias = "EConVarType_Invalid")]
+    pub const TYPE_INVALID: i16 = -1;
+
+    /// C++: `EConVarType::EConVarType_MAX`.
+    #[doc(alias = "EConVarType_MAX")]
+    pub const TYPE_MAX: i16 = 16;
+
+    /// C++: `EConVarType::EConVarType_Qangle`.
+    #[doc(alias = "EConVarType_Qangle")]
+    pub const TYPE_QANGLE: i16 = 14;
+
+    /// C++: `EConVarType::EConVarType_String`.
+    #[doc(alias = "EConVarType_String")]
+    pub const TYPE_STRING: i16 = 9;
+
+    /// C++: `EConVarType::EConVarType_UInt16`.
+    #[doc(alias = "EConVarType_UInt16")]
+    pub const TYPE_U_INT16: i16 = 2;
+
+    /// C++: `EConVarType::EConVarType_UInt32`.
+    #[doc(alias = "EConVarType_UInt32")]
+    pub const TYPE_U_INT32: i16 = 4;
+
+    /// C++: `EConVarType::EConVarType_UInt64`.
+    #[doc(alias = "EConVarType_UInt64")]
+    pub const TYPE_U_INT64: i16 = 6;
+
+    /// C++: `EConVarType::EConVarType_Vector2`.
+    #[doc(alias = "EConVarType_Vector2")]
+    pub const TYPE_VECTOR2: i16 = 11;
+
+    /// C++: `EConVarType::EConVarType_Vector3`.
+    #[doc(alias = "EConVarType_Vector3")]
+    pub const TYPE_VECTOR3: i16 = 12;
+
+    /// C++: `EConVarType::EConVarType_Vector4`.
+    #[doc(alias = "EConVarType_Vector4")]
+    pub const TYPE_VECTOR4: i16 = 13;
+
+    /// C++: `EConVarType::EConVarType_VectorWS`.
+    #[doc(alias = "EConVarType_VectorWS")]
+    pub const TYPE_VECTOR_WS: i16 = 15;
+}
+
+/// C++: `EDenyReason`. Enum constants with the native integer type.
+pub mod e_deny_reason {
+    /// C++: `EDenyReason::k_EDenyCheater`.
+    #[doc(alias = "k_EDenyCheater")]
+    pub const K_E_DENY_CHEATER: i32 = 5;
+
+    /// C++: `EDenyReason::k_EDenyGeneric`.
+    #[doc(alias = "k_EDenyGeneric")]
+    pub const K_E_DENY_GENERIC: i32 = 2;
+
+    /// C++: `EDenyReason::k_EDenyIncompatibleAnticheat`.
+    #[doc(alias = "k_EDenyIncompatibleAnticheat")]
+    pub const K_E_DENY_INCOMPATIBLE_ANTICHEAT: i32 = 8;
+
+    /// C++: `EDenyReason::k_EDenyIncompatibleSoftware`.
+    #[doc(alias = "k_EDenyIncompatibleSoftware")]
+    pub const K_E_DENY_INCOMPATIBLE_SOFTWARE: i32 = 10;
+
+    /// C++: `EDenyReason::k_EDenyInvalid`.
+    #[doc(alias = "k_EDenyInvalid")]
+    pub const K_E_DENY_INVALID: i32 = 0;
+
+    /// C++: `EDenyReason::k_EDenyInvalidVersion`.
+    #[doc(alias = "k_EDenyInvalidVersion")]
+    pub const K_E_DENY_INVALID_VERSION: i32 = 1;
+
+    /// C++: `EDenyReason::k_EDenyLoggedInElseWhere`.
+    #[doc(alias = "k_EDenyLoggedInElseWhere")]
+    pub const K_E_DENY_LOGGED_IN_ELSE_WHERE: i32 = 6;
+
+    /// C++: `EDenyReason::k_EDenyMemoryCorruption`.
+    #[doc(alias = "k_EDenyMemoryCorruption")]
+    pub const K_E_DENY_MEMORY_CORRUPTION: i32 = 9;
+
+    /// C++: `EDenyReason::k_EDenyNotLoggedOn`.
+    #[doc(alias = "k_EDenyNotLoggedOn")]
+    pub const K_E_DENY_NOT_LOGGED_ON: i32 = 3;
+
+    /// C++: `EDenyReason::k_EDenyNoLicense`.
+    #[doc(alias = "k_EDenyNoLicense")]
+    pub const K_E_DENY_NO_LICENSE: i32 = 4;
+
+    /// C++: `EDenyReason::k_EDenySteamConnectionError`.
+    #[doc(alias = "k_EDenySteamConnectionError")]
+    pub const K_E_DENY_STEAM_CONNECTION_ERROR: i32 = 12;
+
+    /// C++: `EDenyReason::k_EDenySteamConnectionLost`.
+    #[doc(alias = "k_EDenySteamConnectionLost")]
+    pub const K_E_DENY_STEAM_CONNECTION_LOST: i32 = 11;
+
+    /// C++: `EDenyReason::k_EDenySteamOwnerLeftGuestUser`.
+    #[doc(alias = "k_EDenySteamOwnerLeftGuestUser")]
+    pub const K_E_DENY_STEAM_OWNER_LEFT_GUEST_USER: i32 = 15;
+
+    /// C++: `EDenyReason::k_EDenySteamResponseTimedOut`.
+    #[doc(alias = "k_EDenySteamResponseTimedOut")]
+    pub const K_E_DENY_STEAM_RESPONSE_TIMED_OUT: i32 = 13;
+
+    /// C++: `EDenyReason::k_EDenySteamValidationStalled`.
+    #[doc(alias = "k_EDenySteamValidationStalled")]
+    pub const K_E_DENY_STEAM_VALIDATION_STALLED: i32 = 14;
+
+    /// C++: `EDenyReason::k_EDenyUnknownText`.
+    #[doc(alias = "k_EDenyUnknownText")]
+    pub const K_E_DENY_UNKNOWN_TEXT: i32 = 7;
+}
+
+/// C++: `EDurationControlNotification`. Enum constants with the native integer type.
+pub mod e_duration_control_notification {
+    /// C++: `EDurationControlNotification::k_EDurationControlNotification_1Hour`.
+    #[doc(alias = "k_EDurationControlNotification_1Hour")]
+    pub const K_E_DURATION_CONTROL_NOTIFICATION_1_HOUR: i32 = 1;
+
+    /// C++: `EDurationControlNotification::k_EDurationControlNotification_3Hours`.
+    #[doc(alias = "k_EDurationControlNotification_3Hours")]
+    pub const K_E_DURATION_CONTROL_NOTIFICATION_3_HOURS: i32 = 2;
+
+    /// C++: `EDurationControlNotification::k_EDurationControlNotification_ExitSoon_3h`.
+    #[doc(alias = "k_EDurationControlNotification_ExitSoon_3h")]
+    pub const K_E_DURATION_CONTROL_NOTIFICATION_EXIT_SOON_3H: i32 = 5;
+
+    /// C++: `EDurationControlNotification::k_EDurationControlNotification_ExitSoon_5h`.
+    #[doc(alias = "k_EDurationControlNotification_ExitSoon_5h")]
+    pub const K_E_DURATION_CONTROL_NOTIFICATION_EXIT_SOON_5H: i32 = 6;
+
+    /// C++: `EDurationControlNotification::k_EDurationControlNotification_ExitSoon_Night`.
+    #[doc(alias = "k_EDurationControlNotification_ExitSoon_Night")]
+    pub const K_E_DURATION_CONTROL_NOTIFICATION_EXIT_SOON_NIGHT: i32 = 7;
+
+    /// C++: `EDurationControlNotification::k_EDurationControlNotification_HalfProgress`.
+    #[doc(alias = "k_EDurationControlNotification_HalfProgress")]
+    pub const K_E_DURATION_CONTROL_NOTIFICATION_HALF_PROGRESS: i32 = 3;
+
+    /// C++: `EDurationControlNotification::k_EDurationControlNotification_None`.
+    #[doc(alias = "k_EDurationControlNotification_None")]
+    pub const K_E_DURATION_CONTROL_NOTIFICATION_NONE: i32 = 0;
+
+    /// C++: `EDurationControlNotification::k_EDurationControlNotification_NoProgress`.
+    #[doc(alias = "k_EDurationControlNotification_NoProgress")]
+    pub const K_E_DURATION_CONTROL_NOTIFICATION_NO_PROGRESS: i32 = 4;
+}
+
+/// C++: `EDurationControlOnlineState`. Enum constants with the native integer type.
+pub mod e_duration_control_online_state {
+    /// C++: `EDurationControlOnlineState::k_EDurationControlOnlineState_Invalid`.
+    #[doc(alias = "k_EDurationControlOnlineState_Invalid")]
+    pub const K_E_DURATION_CONTROL_ONLINE_STATE_INVALID: i32 = 0;
+
+    /// C++: `EDurationControlOnlineState::k_EDurationControlOnlineState_Offline`.
+    #[doc(alias = "k_EDurationControlOnlineState_Offline")]
+    pub const K_E_DURATION_CONTROL_ONLINE_STATE_OFFLINE: i32 = 1;
+
+    /// C++: `EDurationControlOnlineState::k_EDurationControlOnlineState_Online`.
+    #[doc(alias = "k_EDurationControlOnlineState_Online")]
+    pub const K_E_DURATION_CONTROL_ONLINE_STATE_ONLINE: i32 = 2;
+
+    /// C++: `EDurationControlOnlineState::k_EDurationControlOnlineState_OnlineHighPri`.
+    #[doc(alias = "k_EDurationControlOnlineState_OnlineHighPri")]
+    pub const K_E_DURATION_CONTROL_ONLINE_STATE_ONLINE_HIGH_PRI: i32 = 3;
+}
+
+/// C++: `EDurationControlProgress`. Enum constants with the native integer type.
+pub mod e_duration_control_progress {
+    /// C++: `EDurationControlProgress::k_EDurationControl_ExitSoon_3h`.
+    #[doc(alias = "k_EDurationControl_ExitSoon_3h")]
+    pub const K_E_DURATION_CONTROL_EXIT_SOON_3H: i32 = 3;
+
+    /// C++: `EDurationControlProgress::k_EDurationControl_ExitSoon_5h`.
+    #[doc(alias = "k_EDurationControl_ExitSoon_5h")]
+    pub const K_E_DURATION_CONTROL_EXIT_SOON_5H: i32 = 4;
+
+    /// C++: `EDurationControlProgress::k_EDurationControl_ExitSoon_Night`.
+    #[doc(alias = "k_EDurationControl_ExitSoon_Night")]
+    pub const K_E_DURATION_CONTROL_EXIT_SOON_NIGHT: i32 = 5;
+
+    /// C++: `EDurationControlProgress::k_EDurationControlProgress_Full`.
+    #[doc(alias = "k_EDurationControlProgress_Full")]
+    pub const K_E_DURATION_CONTROL_PROGRESS_FULL: i32 = 0;
+
+    /// C++: `EDurationControlProgress::k_EDurationControlProgress_Half`.
+    #[doc(alias = "k_EDurationControlProgress_Half")]
+    pub const K_E_DURATION_CONTROL_PROGRESS_HALF: i32 = 1;
+
+    /// C++: `EDurationControlProgress::k_EDurationControlProgress_None`.
+    #[doc(alias = "k_EDurationControlProgress_None")]
+    pub const K_E_DURATION_CONTROL_PROGRESS_NONE: i32 = 2;
+}
+
+/// C++: `EFileCRCStatus`. Enum constants with the native integer type.
+pub mod e_file_crc_status {
+    /// C++: `EFileCRCStatus::k_eFileCRCStatus_CantOpenFile`.
+    #[doc(alias = "k_eFileCRCStatus_CantOpenFile")]
+    pub const K_E_FILE_CRC_STATUS_CANT_OPEN_FILE: i32 = 0;
+
+    /// C++: `EFileCRCStatus::k_eFileCRCStatus_GotCRC`.
+    #[doc(alias = "k_eFileCRCStatus_GotCRC")]
+    pub const K_E_FILE_CRC_STATUS_GOT_CRC: i32 = 1;
+}
+
+/// C++: `EFloatingGamepadTextInputMode`. Enum constants with the native integer type.
+pub mod e_floating_gamepad_text_input_mode {
+    /// C++: `EFloatingGamepadTextInputMode::k_EFloatingGamepadTextInputModeModeEmail`.
+    #[doc(alias = "k_EFloatingGamepadTextInputModeModeEmail")]
+    pub const K_E_FLOATING_GAMEPAD_TEXT_INPUT_MODE_MODE_EMAIL: i32 = 2;
+
+    /// C++: `EFloatingGamepadTextInputMode::k_EFloatingGamepadTextInputModeModeMultipleLines`.
+    #[doc(alias = "k_EFloatingGamepadTextInputModeModeMultipleLines")]
+    pub const K_E_FLOATING_GAMEPAD_TEXT_INPUT_MODE_MODE_MULTIPLE_LINES: i32 = 1;
+
+    /// C++: `EFloatingGamepadTextInputMode::k_EFloatingGamepadTextInputModeModeNumeric`.
+    #[doc(alias = "k_EFloatingGamepadTextInputModeModeNumeric")]
+    pub const K_E_FLOATING_GAMEPAD_TEXT_INPUT_MODE_MODE_NUMERIC: i32 = 3;
+
+    /// C++: `EFloatingGamepadTextInputMode::k_EFloatingGamepadTextInputModeModeSingleLine`.
+    #[doc(alias = "k_EFloatingGamepadTextInputModeModeSingleLine")]
+    pub const K_E_FLOATING_GAMEPAD_TEXT_INPUT_MODE_MODE_SINGLE_LINE: i32 = 0;
+}
+
+/// C++: `EGamepadTextInputLineMode`. Enum constants with the native integer type.
+pub mod e_gamepad_text_input_line_mode {
+    /// C++: `EGamepadTextInputLineMode::k_EGamepadTextInputLineModeMultipleLines`.
+    #[doc(alias = "k_EGamepadTextInputLineModeMultipleLines")]
+    pub const K_E_GAMEPAD_TEXT_INPUT_LINE_MODE_MULTIPLE_LINES: i32 = 1;
+
+    /// C++: `EGamepadTextInputLineMode::k_EGamepadTextInputLineModeSingleLine`.
+    #[doc(alias = "k_EGamepadTextInputLineModeSingleLine")]
+    pub const K_E_GAMEPAD_TEXT_INPUT_LINE_MODE_SINGLE_LINE: i32 = 0;
+}
+
+/// C++: `EGamepadTextInputMode`. Enum constants with the native integer type.
+pub mod e_gamepad_text_input_mode {
+    /// C++: `EGamepadTextInputMode::k_EGamepadTextInputModeNormal`.
+    #[doc(alias = "k_EGamepadTextInputModeNormal")]
+    pub const K_E_GAMEPAD_TEXT_INPUT_MODE_NORMAL: i32 = 0;
+
+    /// C++: `EGamepadTextInputMode::k_EGamepadTextInputModePassword`.
+    #[doc(alias = "k_EGamepadTextInputModePassword")]
+    pub const K_E_GAMEPAD_TEXT_INPUT_MODE_PASSWORD: i32 = 1;
+}
+
+/// C++: `EHTTPMethod`. Enum constants with the native integer type.
+pub mod ehttp_method {
+    /// C++: `EHTTPMethod::k_EHTTPMethodDELETE`.
+    #[doc(alias = "k_EHTTPMethodDELETE")]
+    pub const K_EHTTP_METHOD_DELETE: i32 = 5;
+
+    /// C++: `EHTTPMethod::k_EHTTPMethodGET`.
+    #[doc(alias = "k_EHTTPMethodGET")]
+    pub const K_EHTTP_METHOD_GET: i32 = 1;
+
+    /// C++: `EHTTPMethod::k_EHTTPMethodHEAD`.
+    #[doc(alias = "k_EHTTPMethodHEAD")]
+    pub const K_EHTTP_METHOD_HEAD: i32 = 2;
+
+    /// C++: `EHTTPMethod::k_EHTTPMethodInvalid`.
+    #[doc(alias = "k_EHTTPMethodInvalid")]
+    pub const K_EHTTP_METHOD_INVALID: i32 = 0;
+
+    /// C++: `EHTTPMethod::k_EHTTPMethodOPTIONS`.
+    #[doc(alias = "k_EHTTPMethodOPTIONS")]
+    pub const K_EHTTP_METHOD_OPTIONS: i32 = 6;
+
+    /// C++: `EHTTPMethod::k_EHTTPMethodPATCH`.
+    #[doc(alias = "k_EHTTPMethodPATCH")]
+    pub const K_EHTTP_METHOD_PATCH: i32 = 7;
+
+    /// C++: `EHTTPMethod::k_EHTTPMethodPOST`.
+    #[doc(alias = "k_EHTTPMethodPOST")]
+    pub const K_EHTTP_METHOD_POST: i32 = 3;
+
+    /// C++: `EHTTPMethod::k_EHTTPMethodPUT`.
+    #[doc(alias = "k_EHTTPMethodPUT")]
+    pub const K_EHTTP_METHOD_PUT: i32 = 4;
+}
+
+/// C++: `EHTTPStatusCode`. Enum constants with the native integer type.
+pub mod ehttp_status_code {
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode100Continue`.
+    #[doc(alias = "k_EHTTPStatusCode100Continue")]
+    pub const K_EHTTP_STATUS_CODE100_CONTINUE: i32 = 100;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode101SwitchingProtocols`.
+    #[doc(alias = "k_EHTTPStatusCode101SwitchingProtocols")]
+    pub const K_EHTTP_STATUS_CODE101_SWITCHING_PROTOCOLS: i32 = 101;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode200OK`.
+    #[doc(alias = "k_EHTTPStatusCode200OK")]
+    pub const K_EHTTP_STATUS_CODE200_OK: i32 = 200;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode201Created`.
+    #[doc(alias = "k_EHTTPStatusCode201Created")]
+    pub const K_EHTTP_STATUS_CODE201_CREATED: i32 = 201;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode202Accepted`.
+    #[doc(alias = "k_EHTTPStatusCode202Accepted")]
+    pub const K_EHTTP_STATUS_CODE202_ACCEPTED: i32 = 202;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode203NonAuthoritative`.
+    #[doc(alias = "k_EHTTPStatusCode203NonAuthoritative")]
+    pub const K_EHTTP_STATUS_CODE203_NON_AUTHORITATIVE: i32 = 203;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode204NoContent`.
+    #[doc(alias = "k_EHTTPStatusCode204NoContent")]
+    pub const K_EHTTP_STATUS_CODE204_NO_CONTENT: i32 = 204;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode205ResetContent`.
+    #[doc(alias = "k_EHTTPStatusCode205ResetContent")]
+    pub const K_EHTTP_STATUS_CODE205_RESET_CONTENT: i32 = 205;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode206PartialContent`.
+    #[doc(alias = "k_EHTTPStatusCode206PartialContent")]
+    pub const K_EHTTP_STATUS_CODE206_PARTIAL_CONTENT: i32 = 206;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode300MultipleChoices`.
+    #[doc(alias = "k_EHTTPStatusCode300MultipleChoices")]
+    pub const K_EHTTP_STATUS_CODE300_MULTIPLE_CHOICES: i32 = 300;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode301MovedPermanently`.
+    #[doc(alias = "k_EHTTPStatusCode301MovedPermanently")]
+    pub const K_EHTTP_STATUS_CODE301_MOVED_PERMANENTLY: i32 = 301;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode302Found`.
+    #[doc(alias = "k_EHTTPStatusCode302Found")]
+    pub const K_EHTTP_STATUS_CODE302_FOUND: i32 = 302;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode303SeeOther`.
+    #[doc(alias = "k_EHTTPStatusCode303SeeOther")]
+    pub const K_EHTTP_STATUS_CODE303_SEE_OTHER: i32 = 303;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode304NotModified`.
+    #[doc(alias = "k_EHTTPStatusCode304NotModified")]
+    pub const K_EHTTP_STATUS_CODE304_NOT_MODIFIED: i32 = 304;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode305UseProxy`.
+    #[doc(alias = "k_EHTTPStatusCode305UseProxy")]
+    pub const K_EHTTP_STATUS_CODE305_USE_PROXY: i32 = 305;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode307TemporaryRedirect`.
+    #[doc(alias = "k_EHTTPStatusCode307TemporaryRedirect")]
+    pub const K_EHTTP_STATUS_CODE307_TEMPORARY_REDIRECT: i32 = 307;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode308PermanentRedirect`.
+    #[doc(alias = "k_EHTTPStatusCode308PermanentRedirect")]
+    pub const K_EHTTP_STATUS_CODE308_PERMANENT_REDIRECT: i32 = 308;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode400BadRequest`.
+    #[doc(alias = "k_EHTTPStatusCode400BadRequest")]
+    pub const K_EHTTP_STATUS_CODE400_BAD_REQUEST: i32 = 400;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode401Unauthorized`.
+    #[doc(alias = "k_EHTTPStatusCode401Unauthorized")]
+    pub const K_EHTTP_STATUS_CODE401_UNAUTHORIZED: i32 = 401;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode402PaymentRequired`.
+    #[doc(alias = "k_EHTTPStatusCode402PaymentRequired")]
+    pub const K_EHTTP_STATUS_CODE402_PAYMENT_REQUIRED: i32 = 402;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode403Forbidden`.
+    #[doc(alias = "k_EHTTPStatusCode403Forbidden")]
+    pub const K_EHTTP_STATUS_CODE403_FORBIDDEN: i32 = 403;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode404NotFound`.
+    #[doc(alias = "k_EHTTPStatusCode404NotFound")]
+    pub const K_EHTTP_STATUS_CODE404_NOT_FOUND: i32 = 404;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode405MethodNotAllowed`.
+    #[doc(alias = "k_EHTTPStatusCode405MethodNotAllowed")]
+    pub const K_EHTTP_STATUS_CODE405_METHOD_NOT_ALLOWED: i32 = 405;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode406NotAcceptable`.
+    #[doc(alias = "k_EHTTPStatusCode406NotAcceptable")]
+    pub const K_EHTTP_STATUS_CODE406_NOT_ACCEPTABLE: i32 = 406;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode407ProxyAuthRequired`.
+    #[doc(alias = "k_EHTTPStatusCode407ProxyAuthRequired")]
+    pub const K_EHTTP_STATUS_CODE407_PROXY_AUTH_REQUIRED: i32 = 407;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode408RequestTimeout`.
+    #[doc(alias = "k_EHTTPStatusCode408RequestTimeout")]
+    pub const K_EHTTP_STATUS_CODE408_REQUEST_TIMEOUT: i32 = 408;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode409Conflict`.
+    #[doc(alias = "k_EHTTPStatusCode409Conflict")]
+    pub const K_EHTTP_STATUS_CODE409_CONFLICT: i32 = 409;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode410Gone`.
+    #[doc(alias = "k_EHTTPStatusCode410Gone")]
+    pub const K_EHTTP_STATUS_CODE410_GONE: i32 = 410;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode411LengthRequired`.
+    #[doc(alias = "k_EHTTPStatusCode411LengthRequired")]
+    pub const K_EHTTP_STATUS_CODE411_LENGTH_REQUIRED: i32 = 411;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode412PreconditionFailed`.
+    #[doc(alias = "k_EHTTPStatusCode412PreconditionFailed")]
+    pub const K_EHTTP_STATUS_CODE412_PRECONDITION_FAILED: i32 = 412;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode413RequestEntityTooLarge`.
+    #[doc(alias = "k_EHTTPStatusCode413RequestEntityTooLarge")]
+    pub const K_EHTTP_STATUS_CODE413_REQUEST_ENTITY_TOO_LARGE: i32 = 413;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode414RequestURITooLong`.
+    #[doc(alias = "k_EHTTPStatusCode414RequestURITooLong")]
+    pub const K_EHTTP_STATUS_CODE414_REQUEST_URI_TOO_LONG: i32 = 414;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode415UnsupportedMediaType`.
+    #[doc(alias = "k_EHTTPStatusCode415UnsupportedMediaType")]
+    pub const K_EHTTP_STATUS_CODE415_UNSUPPORTED_MEDIA_TYPE: i32 = 415;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode416RequestedRangeNotSatisfiable`.
+    #[doc(alias = "k_EHTTPStatusCode416RequestedRangeNotSatisfiable")]
+    pub const K_EHTTP_STATUS_CODE416_REQUESTED_RANGE_NOT_SATISFIABLE: i32 = 416;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode417ExpectationFailed`.
+    #[doc(alias = "k_EHTTPStatusCode417ExpectationFailed")]
+    pub const K_EHTTP_STATUS_CODE417_EXPECTATION_FAILED: i32 = 417;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode421MisdirectedRequest`.
+    #[doc(alias = "k_EHTTPStatusCode421MisdirectedRequest")]
+    pub const K_EHTTP_STATUS_CODE421_MISDIRECTED_REQUEST: i32 = 421;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode422UnprocessableContent`.
+    #[doc(alias = "k_EHTTPStatusCode422UnprocessableContent")]
+    pub const K_EHTTP_STATUS_CODE422_UNPROCESSABLE_CONTENT: i32 = 422;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode423Locked`.
+    #[doc(alias = "k_EHTTPStatusCode423Locked")]
+    pub const K_EHTTP_STATUS_CODE423_LOCKED: i32 = 423;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode424FailedDependency`.
+    #[doc(alias = "k_EHTTPStatusCode424FailedDependency")]
+    pub const K_EHTTP_STATUS_CODE424_FAILED_DEPENDENCY: i32 = 424;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode425TooEarly`.
+    #[doc(alias = "k_EHTTPStatusCode425TooEarly")]
+    pub const K_EHTTP_STATUS_CODE425_TOO_EARLY: i32 = 425;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode426UpgradeRequired`.
+    #[doc(alias = "k_EHTTPStatusCode426UpgradeRequired")]
+    pub const K_EHTTP_STATUS_CODE426_UPGRADE_REQUIRED: i32 = 426;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode428PreconditionRequired`.
+    #[doc(alias = "k_EHTTPStatusCode428PreconditionRequired")]
+    pub const K_EHTTP_STATUS_CODE428_PRECONDITION_REQUIRED: i32 = 428;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode429TooManyRequests`.
+    #[doc(alias = "k_EHTTPStatusCode429TooManyRequests")]
+    pub const K_EHTTP_STATUS_CODE429_TOO_MANY_REQUESTS: i32 = 429;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode431RequestHeaderFieldsTooLarge`.
+    #[doc(alias = "k_EHTTPStatusCode431RequestHeaderFieldsTooLarge")]
+    pub const K_EHTTP_STATUS_CODE431_REQUEST_HEADER_FIELDS_TOO_LARGE: i32 = 431;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode444ConnectionClosed`.
+    #[doc(alias = "k_EHTTPStatusCode444ConnectionClosed")]
+    pub const K_EHTTP_STATUS_CODE444_CONNECTION_CLOSED: i32 = 444;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode451UnavailableForLegalReasons`.
+    #[doc(alias = "k_EHTTPStatusCode451UnavailableForLegalReasons")]
+    pub const K_EHTTP_STATUS_CODE451_UNAVAILABLE_FOR_LEGAL_REASONS: i32 = 451;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode4xxUnknown`.
+    #[doc(alias = "k_EHTTPStatusCode4xxUnknown")]
+    pub const K_EHTTP_STATUS_CODE4XX_UNKNOWN: i32 = 418;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode500InternalServerError`.
+    #[doc(alias = "k_EHTTPStatusCode500InternalServerError")]
+    pub const K_EHTTP_STATUS_CODE500_INTERNAL_SERVER_ERROR: i32 = 500;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode501NotImplemented`.
+    #[doc(alias = "k_EHTTPStatusCode501NotImplemented")]
+    pub const K_EHTTP_STATUS_CODE501_NOT_IMPLEMENTED: i32 = 501;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode502BadGateway`.
+    #[doc(alias = "k_EHTTPStatusCode502BadGateway")]
+    pub const K_EHTTP_STATUS_CODE502_BAD_GATEWAY: i32 = 502;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode503ServiceUnavailable`.
+    #[doc(alias = "k_EHTTPStatusCode503ServiceUnavailable")]
+    pub const K_EHTTP_STATUS_CODE503_SERVICE_UNAVAILABLE: i32 = 503;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode504GatewayTimeout`.
+    #[doc(alias = "k_EHTTPStatusCode504GatewayTimeout")]
+    pub const K_EHTTP_STATUS_CODE504_GATEWAY_TIMEOUT: i32 = 504;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode505HTTPVersionNotSupported`.
+    #[doc(alias = "k_EHTTPStatusCode505HTTPVersionNotSupported")]
+    pub const K_EHTTP_STATUS_CODE505_HTTP_VERSION_NOT_SUPPORTED: i32 = 505;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode506VariantAlsoNegotiates`.
+    #[doc(alias = "k_EHTTPStatusCode506VariantAlsoNegotiates")]
+    pub const K_EHTTP_STATUS_CODE506_VARIANT_ALSO_NEGOTIATES: i32 = 506;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode507InsufficientStorage`.
+    #[doc(alias = "k_EHTTPStatusCode507InsufficientStorage")]
+    pub const K_EHTTP_STATUS_CODE507_INSUFFICIENT_STORAGE: i32 = 507;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode508LoopDetected`.
+    #[doc(alias = "k_EHTTPStatusCode508LoopDetected")]
+    pub const K_EHTTP_STATUS_CODE508_LOOP_DETECTED: i32 = 508;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode510NotExtended`.
+    #[doc(alias = "k_EHTTPStatusCode510NotExtended")]
+    pub const K_EHTTP_STATUS_CODE510_NOT_EXTENDED: i32 = 510;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode511NetworkAuthenticationRequired`.
+    #[doc(alias = "k_EHTTPStatusCode511NetworkAuthenticationRequired")]
+    pub const K_EHTTP_STATUS_CODE511_NETWORK_AUTHENTICATION_REQUIRED: i32 = 511;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCode5xxUnknown`.
+    #[doc(alias = "k_EHTTPStatusCode5xxUnknown")]
+    pub const K_EHTTP_STATUS_CODE5XX_UNKNOWN: i32 = 599;
+
+    /// C++: `EHTTPStatusCode::k_EHTTPStatusCodeInvalid`.
+    #[doc(alias = "k_EHTTPStatusCodeInvalid")]
+    pub const K_EHTTP_STATUS_CODE_INVALID: i32 = 0;
+}
+
+/// C++: `EItemPreviewType`. Enum constants with the native integer type.
+pub mod e_item_preview_type {
+    /// C++: `EItemPreviewType::k_EItemPreviewType_Clip`.
+    #[doc(alias = "k_EItemPreviewType_Clip")]
+    pub const K_E_ITEM_PREVIEW_TYPE_CLIP: i32 = 5;
+
+    /// C++: `EItemPreviewType::k_EItemPreviewType_EnvironmentMap_HorizontalCross`.
+    #[doc(alias = "k_EItemPreviewType_EnvironmentMap_HorizontalCross")]
+    pub const K_E_ITEM_PREVIEW_TYPE_ENVIRONMENT_MAP_HORIZONTAL_CROSS: i32 = 3;
+
+    /// C++: `EItemPreviewType::k_EItemPreviewType_EnvironmentMap_LatLong`.
+    #[doc(alias = "k_EItemPreviewType_EnvironmentMap_LatLong")]
+    pub const K_E_ITEM_PREVIEW_TYPE_ENVIRONMENT_MAP_LAT_LONG: i32 = 4;
+
+    /// C++: `EItemPreviewType::k_EItemPreviewType_Image`.
+    #[doc(alias = "k_EItemPreviewType_Image")]
+    pub const K_E_ITEM_PREVIEW_TYPE_IMAGE: i32 = 0;
+
+    /// C++: `EItemPreviewType::k_EItemPreviewType_ReservedMax`.
+    #[doc(alias = "k_EItemPreviewType_ReservedMax")]
+    pub const K_E_ITEM_PREVIEW_TYPE_RESERVED_MAX: i32 = 255;
+
+    /// C++: `EItemPreviewType::k_EItemPreviewType_Sketchfab`.
+    #[doc(alias = "k_EItemPreviewType_Sketchfab")]
+    pub const K_E_ITEM_PREVIEW_TYPE_SKETCHFAB: i32 = 2;
+
+    /// C++: `EItemPreviewType::k_EItemPreviewType_YouTubeVideo`.
+    #[doc(alias = "k_EItemPreviewType_YouTubeVideo")]
+    pub const K_E_ITEM_PREVIEW_TYPE_YOU_TUBE_VIDEO: i32 = 1;
+}
+
+/// C++: `EItemStatistic`. Enum constants with the native integer type.
+pub mod e_item_statistic {
+    /// C++: `EItemStatistic::k_EItemStatistic_NumComments`.
+    #[doc(alias = "k_EItemStatistic_NumComments")]
+    pub const K_E_ITEM_STATISTIC_NUM_COMMENTS: i32 = 10;
+
+    /// C++: `EItemStatistic::k_EItemStatistic_NumFavorites`.
+    #[doc(alias = "k_EItemStatistic_NumFavorites")]
+    pub const K_E_ITEM_STATISTIC_NUM_FAVORITES: i32 = 1;
+
+    /// C++: `EItemStatistic::k_EItemStatistic_NumFollowers`.
+    #[doc(alias = "k_EItemStatistic_NumFollowers")]
+    pub const K_E_ITEM_STATISTIC_NUM_FOLLOWERS: i32 = 2;
+
+    /// C++: `EItemStatistic::k_EItemStatistic_NumPlaytimeSessions`.
+    #[doc(alias = "k_EItemStatistic_NumPlaytimeSessions")]
+    pub const K_E_ITEM_STATISTIC_NUM_PLAYTIME_SESSIONS: i32 = 9;
+
+    /// C++: `EItemStatistic::k_EItemStatistic_NumPlaytimeSessionsDuringTimePeriod`.
+    #[doc(alias = "k_EItemStatistic_NumPlaytimeSessionsDuringTimePeriod")]
+    pub const K_E_ITEM_STATISTIC_NUM_PLAYTIME_SESSIONS_DURING_TIME_PERIOD: i32 = 12;
+
+    /// C++: `EItemStatistic::k_EItemStatistic_NumSecondsPlayed`.
+    #[doc(alias = "k_EItemStatistic_NumSecondsPlayed")]
+    pub const K_E_ITEM_STATISTIC_NUM_SECONDS_PLAYED: i32 = 8;
+
+    /// C++: `EItemStatistic::k_EItemStatistic_NumSecondsPlayedDuringTimePeriod`.
+    #[doc(alias = "k_EItemStatistic_NumSecondsPlayedDuringTimePeriod")]
+    pub const K_E_ITEM_STATISTIC_NUM_SECONDS_PLAYED_DURING_TIME_PERIOD: i32 = 11;
+
+    /// C++: `EItemStatistic::k_EItemStatistic_NumSubscriptions`.
+    #[doc(alias = "k_EItemStatistic_NumSubscriptions")]
+    pub const K_E_ITEM_STATISTIC_NUM_SUBSCRIPTIONS: i32 = 0;
+
+    /// C++: `EItemStatistic::k_EItemStatistic_NumUniqueFavorites`.
+    #[doc(alias = "k_EItemStatistic_NumUniqueFavorites")]
+    pub const K_E_ITEM_STATISTIC_NUM_UNIQUE_FAVORITES: i32 = 4;
+
+    /// C++: `EItemStatistic::k_EItemStatistic_NumUniqueFollowers`.
+    #[doc(alias = "k_EItemStatistic_NumUniqueFollowers")]
+    pub const K_E_ITEM_STATISTIC_NUM_UNIQUE_FOLLOWERS: i32 = 5;
+
+    /// C++: `EItemStatistic::k_EItemStatistic_NumUniqueSubscriptions`.
+    #[doc(alias = "k_EItemStatistic_NumUniqueSubscriptions")]
+    pub const K_E_ITEM_STATISTIC_NUM_UNIQUE_SUBSCRIPTIONS: i32 = 3;
+
+    /// C++: `EItemStatistic::k_EItemStatistic_NumUniqueWebsiteViews`.
+    #[doc(alias = "k_EItemStatistic_NumUniqueWebsiteViews")]
+    pub const K_E_ITEM_STATISTIC_NUM_UNIQUE_WEBSITE_VIEWS: i32 = 6;
+
+    /// C++: `EItemStatistic::k_EItemStatistic_ReportScore`.
+    #[doc(alias = "k_EItemStatistic_ReportScore")]
+    pub const K_E_ITEM_STATISTIC_REPORT_SCORE: i32 = 7;
+}
+
+/// C++: `EItemUpdateStatus`. Enum constants with the native integer type.
+pub mod e_item_update_status {
+    /// C++: `EItemUpdateStatus::k_EItemUpdateStatusCommittingChanges`.
+    #[doc(alias = "k_EItemUpdateStatusCommittingChanges")]
+    pub const K_E_ITEM_UPDATE_STATUS_COMMITTING_CHANGES: i32 = 5;
+
+    /// C++: `EItemUpdateStatus::k_EItemUpdateStatusInvalid`.
+    #[doc(alias = "k_EItemUpdateStatusInvalid")]
+    pub const K_E_ITEM_UPDATE_STATUS_INVALID: i32 = 0;
+
+    /// C++: `EItemUpdateStatus::k_EItemUpdateStatusPreparingConfig`.
+    #[doc(alias = "k_EItemUpdateStatusPreparingConfig")]
+    pub const K_E_ITEM_UPDATE_STATUS_PREPARING_CONFIG: i32 = 1;
+
+    /// C++: `EItemUpdateStatus::k_EItemUpdateStatusPreparingContent`.
+    #[doc(alias = "k_EItemUpdateStatusPreparingContent")]
+    pub const K_E_ITEM_UPDATE_STATUS_PREPARING_CONTENT: i32 = 2;
+
+    /// C++: `EItemUpdateStatus::k_EItemUpdateStatusUploadingContent`.
+    #[doc(alias = "k_EItemUpdateStatusUploadingContent")]
+    pub const K_E_ITEM_UPDATE_STATUS_UPLOADING_CONTENT: i32 = 3;
+
+    /// C++: `EItemUpdateStatus::k_EItemUpdateStatusUploadingPreviewFile`.
+    #[doc(alias = "k_EItemUpdateStatusUploadingPreviewFile")]
+    pub const K_E_ITEM_UPDATE_STATUS_UPLOADING_PREVIEW_FILE: i32 = 4;
+}
+
+/// C++: `ELanguage`. Enum constants with the native integer type.
+pub mod e_language {
+    /// C++: `ELanguage::k_Lang_Brazilian`.
+    #[doc(alias = "k_Lang_Brazilian")]
+    pub const K_LANG_BRAZILIAN: i32 = 22;
+
+    /// C++: `ELanguage::k_Lang_Bulgarian`.
+    #[doc(alias = "k_Lang_Bulgarian")]
+    pub const K_LANG_BULGARIAN: i32 = 23;
+
+    /// C++: `ELanguage::k_Lang_Czech`.
+    #[doc(alias = "k_Lang_Czech")]
+    pub const K_LANG_CZECH: i32 = 19;
+
+    /// C++: `ELanguage::k_Lang_Danish`.
+    #[doc(alias = "k_Lang_Danish")]
+    pub const K_LANG_DANISH: i32 = 13;
+
+    /// C++: `ELanguage::k_Lang_Dutch`.
+    #[doc(alias = "k_Lang_Dutch")]
+    pub const K_LANG_DUTCH: i32 = 14;
+
+    /// C++: `ELanguage::k_Lang_English`.
+    #[doc(alias = "k_Lang_English")]
+    pub const K_LANG_ENGLISH: i32 = 0;
+
+    /// C++: `ELanguage::k_Lang_Finnish`.
+    #[doc(alias = "k_Lang_Finnish")]
+    pub const K_LANG_FINNISH: i32 = 15;
+
+    /// C++: `ELanguage::k_Lang_First`.
+    #[doc(alias = "k_Lang_First")]
+    pub const K_LANG_FIRST: i32 = 0;
+
+    /// C++: `ELanguage::k_Lang_French`.
+    #[doc(alias = "k_Lang_French")]
+    pub const K_LANG_FRENCH: i32 = 2;
+
+    /// C++: `ELanguage::k_Lang_German`.
+    #[doc(alias = "k_Lang_German")]
+    pub const K_LANG_GERMAN: i32 = 1;
+
+    /// C++: `ELanguage::k_Lang_Greek`.
+    #[doc(alias = "k_Lang_Greek")]
+    pub const K_LANG_GREEK: i32 = 24;
+
+    /// C++: `ELanguage::k_Lang_Hungarian`.
+    #[doc(alias = "k_Lang_Hungarian")]
+    pub const K_LANG_HUNGARIAN: i32 = 18;
+
+    /// C++: `ELanguage::k_Lang_Indonesian`.
+    #[doc(alias = "k_Lang_Indonesian")]
+    pub const K_LANG_INDONESIAN: i32 = 28;
+
+    /// C++: `ELanguage::k_Lang_Italian`.
+    #[doc(alias = "k_Lang_Italian")]
+    pub const K_LANG_ITALIAN: i32 = 3;
+
+    /// C++: `ELanguage::k_Lang_Japanese`.
+    #[doc(alias = "k_Lang_Japanese")]
+    pub const K_LANG_JAPANESE: i32 = 10;
+
+    /// C++: `ELanguage::k_Lang_Korean`.
+    #[doc(alias = "k_Lang_Korean")]
+    pub const K_LANG_KOREAN: i32 = 4;
+
+    /// C++: `ELanguage::k_Lang_Latam_Spanish`.
+    #[doc(alias = "k_Lang_Latam_Spanish")]
+    pub const K_LANG_LATAM_SPANISH: i32 = 26;
+
+    /// C++: `ELanguage::k_Lang_MAX`.
+    #[doc(alias = "k_Lang_MAX")]
+    pub const K_LANG_MAX: i32 = 29;
+
+    /// C++: `ELanguage::k_Lang_None`.
+    #[doc(alias = "k_Lang_None")]
+    pub const K_LANG_NONE: i32 = -1;
+
+    /// C++: `ELanguage::k_Lang_Norwegian`.
+    #[doc(alias = "k_Lang_Norwegian")]
+    pub const K_LANG_NORWEGIAN: i32 = 16;
+
+    /// C++: `ELanguage::k_Lang_Polish`.
+    #[doc(alias = "k_Lang_Polish")]
+    pub const K_LANG_POLISH: i32 = 12;
+
+    /// C++: `ELanguage::k_Lang_Portuguese`.
+    #[doc(alias = "k_Lang_Portuguese")]
+    pub const K_LANG_PORTUGUESE: i32 = 11;
+
+    /// C++: `ELanguage::k_Lang_Romanian`.
+    #[doc(alias = "k_Lang_Romanian")]
+    pub const K_LANG_ROMANIAN: i32 = 20;
+
+    /// C++: `ELanguage::k_Lang_Russian`.
+    #[doc(alias = "k_Lang_Russian")]
+    pub const K_LANG_RUSSIAN: i32 = 8;
+
+    /// C++: `ELanguage::k_Lang_Simplified_Chinese`.
+    #[doc(alias = "k_Lang_Simplified_Chinese")]
+    pub const K_LANG_SIMPLIFIED_CHINESE: i32 = 6;
+
+    /// C++: `ELanguage::k_Lang_Spanish`.
+    #[doc(alias = "k_Lang_Spanish")]
+    pub const K_LANG_SPANISH: i32 = 5;
+
+    /// C++: `ELanguage::k_Lang_Swedish`.
+    #[doc(alias = "k_Lang_Swedish")]
+    pub const K_LANG_SWEDISH: i32 = 17;
+
+    /// C++: `ELanguage::k_Lang_Thai`.
+    #[doc(alias = "k_Lang_Thai")]
+    pub const K_LANG_THAI: i32 = 9;
+
+    /// C++: `ELanguage::k_Lang_Traditional_Chinese`.
+    #[doc(alias = "k_Lang_Traditional_Chinese")]
+    pub const K_LANG_TRADITIONAL_CHINESE: i32 = 7;
+
+    /// C++: `ELanguage::k_Lang_Turkish`.
+    #[doc(alias = "k_Lang_Turkish")]
+    pub const K_LANG_TURKISH: i32 = 21;
+
+    /// C++: `ELanguage::k_Lang_Ukrainian`.
+    #[doc(alias = "k_Lang_Ukrainian")]
+    pub const K_LANG_UKRAINIAN: i32 = 25;
+
+    /// C++: `ELanguage::k_Lang_Vietnamese`.
+    #[doc(alias = "k_Lang_Vietnamese")]
+    pub const K_LANG_VIETNAMESE: i32 = 27;
+}
+
+/// C++: `EMarketNotAllowedReasonFlags`. Enum constants with the native integer type.
+pub mod e_market_not_allowed_reason_flags {
+    /// C++: `EMarketNotAllowedReasonFlags::k_EMarketNotAllowedReason_AcceptedWalletGift`.
+    #[doc(alias = "k_EMarketNotAllowedReason_AcceptedWalletGift")]
+    pub const K_E_MARKET_NOT_ALLOWED_REASON_ACCEPTED_WALLET_GIFT: i32 = 32768;
+
+    /// C++: `EMarketNotAllowedReasonFlags::k_EMarketNotAllowedReason_AccountDisabled`.
+    #[doc(alias = "k_EMarketNotAllowedReason_AccountDisabled")]
+    pub const K_E_MARKET_NOT_ALLOWED_REASON_ACCOUNT_DISABLED: i32 = 2;
+
+    /// C++: `EMarketNotAllowedReasonFlags::k_EMarketNotAllowedReason_AccountLimited`.
+    #[doc(alias = "k_EMarketNotAllowedReason_AccountLimited")]
+    pub const K_E_MARKET_NOT_ALLOWED_REASON_ACCOUNT_LIMITED: i32 = 8;
+
+    /// C++: `EMarketNotAllowedReasonFlags::k_EMarketNotAllowedReason_AccountLockedDown`.
+    #[doc(alias = "k_EMarketNotAllowedReason_AccountLockedDown")]
+    pub const K_E_MARKET_NOT_ALLOWED_REASON_ACCOUNT_LOCKED_DOWN: i32 = 4;
+
+    /// C++: `EMarketNotAllowedReasonFlags::k_EMarketNotAllowedReason_AccountNotTrusted`.
+    #[doc(alias = "k_EMarketNotAllowedReason_AccountNotTrusted")]
+    pub const K_E_MARKET_NOT_ALLOWED_REASON_ACCOUNT_NOT_TRUSTED: i32 = 32;
+
+    /// C++: `EMarketNotAllowedReasonFlags::k_EMarketNotAllowedReason_InvalidCookie`.
+    #[doc(alias = "k_EMarketNotAllowedReason_InvalidCookie")]
+    pub const K_E_MARKET_NOT_ALLOWED_REASON_INVALID_COOKIE: i32 = 1024;
+
+    /// C++: `EMarketNotAllowedReasonFlags::k_EMarketNotAllowedReason_NewPaymentMethod`.
+    #[doc(alias = "k_EMarketNotAllowedReason_NewPaymentMethod")]
+    pub const K_E_MARKET_NOT_ALLOWED_REASON_NEW_PAYMENT_METHOD: i32 = 512;
+
+    /// C++: `EMarketNotAllowedReasonFlags::k_EMarketNotAllowedReason_NewPaymentMethodCannotBeVerified`.
+    #[doc(alias = "k_EMarketNotAllowedReason_NewPaymentMethodCannotBeVerified")]
+    pub const K_E_MARKET_NOT_ALLOWED_REASON_NEW_PAYMENT_METHOD_CANNOT_BE_VERIFIED: i32 = 8192;
+
+    /// C++: `EMarketNotAllowedReasonFlags::k_EMarketNotAllowedReason_None`.
+    #[doc(alias = "k_EMarketNotAllowedReason_None")]
+    pub const K_E_MARKET_NOT_ALLOWED_REASON_NONE: i32 = 0;
+
+    /// C++: `EMarketNotAllowedReasonFlags::k_EMarketNotAllowedReason_NoRecentPurchases`.
+    #[doc(alias = "k_EMarketNotAllowedReason_NoRecentPurchases")]
+    pub const K_E_MARKET_NOT_ALLOWED_REASON_NO_RECENT_PURCHASES: i32 = 16384;
+
+    /// C++: `EMarketNotAllowedReasonFlags::k_EMarketNotAllowedReason_RecentPasswordReset`.
+    #[doc(alias = "k_EMarketNotAllowedReason_RecentPasswordReset")]
+    pub const K_E_MARKET_NOT_ALLOWED_REASON_RECENT_PASSWORD_RESET: i32 = 256;
+
+    /// C++: `EMarketNotAllowedReasonFlags::k_EMarketNotAllowedReason_RecentSelfRefund`.
+    #[doc(alias = "k_EMarketNotAllowedReason_RecentSelfRefund")]
+    pub const K_E_MARKET_NOT_ALLOWED_REASON_RECENT_SELF_REFUND: i32 = 4096;
+
+    /// C++: `EMarketNotAllowedReasonFlags::k_EMarketNotAllowedReason_SteamGuardNotEnabled`.
+    #[doc(alias = "k_EMarketNotAllowedReason_SteamGuardNotEnabled")]
+    pub const K_E_MARKET_NOT_ALLOWED_REASON_STEAM_GUARD_NOT_ENABLED: i32 = 64;
+
+    /// C++: `EMarketNotAllowedReasonFlags::k_EMarketNotAllowedReason_SteamGuardOnlyRecentlyEnabled`.
+    #[doc(alias = "k_EMarketNotAllowedReason_SteamGuardOnlyRecentlyEnabled")]
+    pub const K_E_MARKET_NOT_ALLOWED_REASON_STEAM_GUARD_ONLY_RECENTLY_ENABLED: i32 = 128;
+
+    /// C++: `EMarketNotAllowedReasonFlags::k_EMarketNotAllowedReason_TemporaryFailure`.
+    #[doc(alias = "k_EMarketNotAllowedReason_TemporaryFailure")]
+    pub const K_E_MARKET_NOT_ALLOWED_REASON_TEMPORARY_FAILURE: i32 = 1;
+
+    /// C++: `EMarketNotAllowedReasonFlags::k_EMarketNotAllowedReason_TradeBanned`.
+    #[doc(alias = "k_EMarketNotAllowedReason_TradeBanned")]
+    pub const K_E_MARKET_NOT_ALLOWED_REASON_TRADE_BANNED: i32 = 16;
+
+    /// C++: `EMarketNotAllowedReasonFlags::k_EMarketNotAllowedReason_TradeCooldown`.
+    #[doc(alias = "k_EMarketNotAllowedReason_TradeCooldown")]
+    pub const K_E_MARKET_NOT_ALLOWED_REASON_TRADE_COOLDOWN: i32 = 65536;
+
+    /// C++: `EMarketNotAllowedReasonFlags::k_EMarketNotAllowedReason_UsingNewDevice`.
+    #[doc(alias = "k_EMarketNotAllowedReason_UsingNewDevice")]
+    pub const K_E_MARKET_NOT_ALLOWED_REASON_USING_NEW_DEVICE: i32 = 2048;
+}
+
+/// C++: `ENetworkDisconnectionReason`. Enum constants with the native integer type.
+pub mod e_network_disconnection_reason {
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_BADDELTATICK`.
+    pub const NETWORK_DISCONNECT_BADDELTATICK: i32 = 27;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_BADRELAYPASSWORD`.
+    pub const NETWORK_DISCONNECT_BADRELAYPASSWORD: i32 = 33;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_BADSPECTATORPASSWORD`.
+    pub const NETWORK_DISCONNECT_BADSPECTATORPASSWORD: i32 = 34;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_BAD_SERVER_PASSWORD`.
+    pub const NETWORK_DISCONNECT_BAD_SERVER_PASSWORD: i32 = 49;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_BANADDED`.
+    pub const NETWORK_DISCONNECT_BANADDED: i32 = 40;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_CLIENT_CONSISTENCY_FAIL`.
+    pub const NETWORK_DISCONNECT_CLIENT_CONSISTENCY_FAIL: i32 = 62;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_CLIENT_DIFFERENT_MAP`.
+    pub const NETWORK_DISCONNECT_CLIENT_DIFFERENT_MAP: i32 = 65;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_CLIENT_NO_MAP`.
+    pub const NETWORK_DISCONNECT_CLIENT_NO_MAP: i32 = 64;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_CLIENT_UNABLE_TO_CRC_MAP`.
+    pub const NETWORK_DISCONNECT_CLIENT_UNABLE_TO_CRC_MAP: i32 = 63;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_CONNECTION_FAILURE`.
+    pub const NETWORK_DISCONNECT_CONNECTION_FAILURE: i32 = 51;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_CONNECT_REQUEST_TIMEDOUT`.
+    pub const NETWORK_DISCONNECT_CONNECT_REQUEST_TIMEDOUT: i32 = 72;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_CREATE_SERVER_FAILED`.
+    pub const NETWORK_DISCONNECT_CREATE_SERVER_FAILED: i32 = 58;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_DELTAENTMSG_OVERFLOW`.
+    pub const NETWORK_DISCONNECT_DELTAENTMSG_OVERFLOW: i32 = 21;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_DIFFERENTCLASSTABLES`.
+    pub const NETWORK_DISCONNECT_DIFFERENTCLASSTABLES: i32 = 32;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_DIRECT_CONNECT_RESERVATION`.
+    pub const NETWORK_DISCONNECT_DIRECT_CONNECT_RESERVATION: i32 = 50;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_DISCONNECTED`.
+    pub const NETWORK_DISCONNECT_DISCONNECTED: i32 = 30;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_DISCONNECT_BY_SERVER`.
+    pub const NETWORK_DISCONNECT_DISCONNECT_BY_SERVER: i32 = 3;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_DISCONNECT_BY_USER`.
+    pub const NETWORK_DISCONNECT_DISCONNECT_BY_USER: i32 = 2;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_EXITING`.
+    pub const NETWORK_DISCONNECT_EXITING: i32 = 59;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_HLTVDIRECT`.
+    pub const NETWORK_DISCONNECT_HLTVDIRECT: i32 = 42;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_HLTVRESTRICTED`.
+    pub const NETWORK_DISCONNECT_HLTVRESTRICTED: i32 = 35;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_HLTVSTOP`.
+    pub const NETWORK_DISCONNECT_HLTVSTOP: i32 = 38;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_HLTVUNAVAILABLE`.
+    pub const NETWORK_DISCONNECT_HLTVUNAVAILABLE: i32 = 37;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_HOST_ENDGAME`.
+    pub const NETWORK_DISCONNECT_HOST_ENDGAME: i32 = 56;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_INTERNAL_ERROR`.
+    pub const NETWORK_DISCONNECT_INTERNAL_ERROR: i32 = 85;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_INVALID`.
+    pub const NETWORK_DISCONNECT_INVALID: i32 = 0;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_INVALID_MESSAGE_ERROR`.
+    pub const NETWORK_DISCONNECT_INVALID_MESSAGE_ERROR: i32 = 48;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_KICKBANADDED`.
+    pub const NETWORK_DISCONNECT_KICKBANADDED: i32 = 41;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_KICKED`.
+    pub const NETWORK_DISCONNECT_KICKED: i32 = 39;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_KICKED_COMPETITIVECOOLDOWN`.
+    pub const NETWORK_DISCONNECT_KICKED_COMPETITIVECOOLDOWN: i32 = 154;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_KICKED_CONVICTEDACCOUNT`.
+    pub const NETWORK_DISCONNECT_KICKED_CONVICTEDACCOUNT: i32 = 153;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_KICKED_HOSTAGEKILLING`.
+    pub const NETWORK_DISCONNECT_KICKED_HOSTAGEKILLING: i32 = 156;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_KICKED_IDLE`.
+    pub const NETWORK_DISCONNECT_KICKED_IDLE: i32 = 158;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_KICKED_INPUTAUTOMATION`.
+    pub const NETWORK_DISCONNECT_KICKED_INPUTAUTOMATION: i32 = 162;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_KICKED_INSECURECLIENT`.
+    pub const NETWORK_DISCONNECT_KICKED_INSECURECLIENT: i32 = 164;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_KICKED_NOSTEAMLOGIN`.
+    pub const NETWORK_DISCONNECT_KICKED_NOSTEAMLOGIN: i32 = 160;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_KICKED_NOSTEAMTICKET`.
+    pub const NETWORK_DISCONNECT_KICKED_NOSTEAMTICKET: i32 = 161;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_KICKED_SUICIDE`.
+    pub const NETWORK_DISCONNECT_KICKED_SUICIDE: i32 = 159;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_KICKED_TEAMHURTING`.
+    pub const NETWORK_DISCONNECT_KICKED_TEAMHURTING: i32 = 155;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_KICKED_TEAMKILLING`.
+    pub const NETWORK_DISCONNECT_KICKED_TEAMKILLING: i32 = 150;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_KICKED_TK_START`.
+    pub const NETWORK_DISCONNECT_KICKED_TK_START: i32 = 151;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_KICKED_UNTRUSTEDACCOUNT`.
+    pub const NETWORK_DISCONNECT_KICKED_UNTRUSTEDACCOUNT: i32 = 152;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_KICKED_VACNETABNORMALBEHAVIOR`.
+    pub const NETWORK_DISCONNECT_KICKED_VACNETABNORMALBEHAVIOR: i32 = 163;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_KICKED_VOTEDOFF`.
+    pub const NETWORK_DISCONNECT_KICKED_VOTEDOFF: i32 = 157;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_LEAVINGSPLIT`.
+    pub const NETWORK_DISCONNECT_LEAVINGSPLIT: i32 = 31;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_LOCALPROBLEM_HOSTEDSERVERPRIMARYRELAY`.
+    pub const NETWORK_DISCONNECT_LOCALPROBLEM_HOSTEDSERVERPRIMARYRELAY: i32 = 75;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_LOCALPROBLEM_MANYRELAYS`.
+    pub const NETWORK_DISCONNECT_LOCALPROBLEM_MANYRELAYS: i32 = 74;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_LOCALPROBLEM_NETWORKCONFIG`.
+    pub const NETWORK_DISCONNECT_LOCALPROBLEM_NETWORKCONFIG: i32 = 76;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_LOCALPROBLEM_OTHER`.
+    pub const NETWORK_DISCONNECT_LOCALPROBLEM_OTHER: i32 = 77;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_LOOPDEACTIVATE`.
+    pub const NETWORK_DISCONNECT_LOOPDEACTIVATE: i32 = 55;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_LOOPSHUTDOWN`.
+    pub const NETWORK_DISCONNECT_LOOPSHUTDOWN: i32 = 54;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_LOOP_LEVELLOAD_ACTIVATE`.
+    pub const NETWORK_DISCONNECT_LOOP_LEVELLOAD_ACTIVATE: i32 = 57;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_LOST`.
+    pub const NETWORK_DISCONNECT_LOST: i32 = 4;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_MESSAGE_PARSE_ERROR`.
+    pub const NETWORK_DISCONNECT_MESSAGE_PARSE_ERROR: i32 = 47;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_NOMORESPLITS`.
+    pub const NETWORK_DISCONNECT_NOMORESPLITS: i32 = 28;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_NOSPECTATORS`.
+    pub const NETWORK_DISCONNECT_NOSPECTATORS: i32 = 36;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_NO_PEER_GROUP_HANDLERS`.
+    pub const NETWORK_DISCONNECT_NO_PEER_GROUP_HANDLERS: i32 = 52;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_OVERFLOW`.
+    pub const NETWORK_DISCONNECT_OVERFLOW: i32 = 5;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_PURESERVER_CLIENTEXTRA`.
+    pub const NETWORK_DISCONNECT_PURESERVER_CLIENTEXTRA: i32 = 43;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_PURESERVER_MISMATCH`.
+    pub const NETWORK_DISCONNECT_PURESERVER_MISMATCH: i32 = 44;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_RECONNECTION`.
+    pub const NETWORK_DISCONNECT_RECONNECTION: i32 = 53;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_REJECTED_BY_GAME`.
+    pub const NETWORK_DISCONNECT_REJECTED_BY_GAME: i32 = 46;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_REJECT_BACKGROUND_MAP`.
+    pub const NETWORK_DISCONNECT_REJECT_BACKGROUND_MAP: i32 = 130;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_REJECT_BADCHALLENGE`.
+    pub const NETWORK_DISCONNECT_REJECT_BADCHALLENGE: i32 = 128;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_REJECT_BADPASSWORD`.
+    pub const NETWORK_DISCONNECT_REJECT_BADPASSWORD: i32 = 134;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_REJECT_BANNED`.
+    pub const NETWORK_DISCONNECT_REJECT_BANNED: i32 = 149;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_REJECT_CONNECT_FROM_LOBBY`.
+    pub const NETWORK_DISCONNECT_REJECT_CONNECT_FROM_LOBBY: i32 = 138;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_REJECT_FAILEDCHANNEL`.
+    pub const NETWORK_DISCONNECT_REJECT_FAILEDCHANNEL: i32 = 137;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_REJECT_HIDDEN_GAME`.
+    pub const NETWORK_DISCONNECT_REJECT_HIDDEN_GAME: i32 = 132;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_REJECT_INVALIDCERTLEN`.
+    pub const NETWORK_DISCONNECT_REJECT_INVALIDCERTLEN: i32 = 144;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_REJECT_INVALIDCONNECTION`.
+    pub const NETWORK_DISCONNECT_REJECT_INVALIDCONNECTION: i32 = 143;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_REJECT_INVALIDKEYLENGTH`.
+    pub const NETWORK_DISCONNECT_REJECT_INVALIDKEYLENGTH: i32 = 140;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_REJECT_INVALIDRESERVATION`.
+    pub const NETWORK_DISCONNECT_REJECT_INVALIDRESERVATION: i32 = 136;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_REJECT_INVALIDSTEAMCERTLEN`.
+    pub const NETWORK_DISCONNECT_REJECT_INVALIDSTEAMCERTLEN: i32 = 145;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_REJECT_LANRESTRICT`.
+    pub const NETWORK_DISCONNECT_REJECT_LANRESTRICT: i32 = 133;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_REJECT_NEWPROTOCOL`.
+    pub const NETWORK_DISCONNECT_REJECT_NEWPROTOCOL: i32 = 142;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_REJECT_NOLOBBY`.
+    pub const NETWORK_DISCONNECT_REJECT_NOLOBBY: i32 = 129;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_REJECT_OLDPROTOCOL`.
+    pub const NETWORK_DISCONNECT_REJECT_OLDPROTOCOL: i32 = 141;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_REJECT_RESERVED_FOR_LOBBY`.
+    pub const NETWORK_DISCONNECT_REJECT_RESERVED_FOR_LOBBY: i32 = 139;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_REJECT_SERVERAUTHDISABLED`.
+    pub const NETWORK_DISCONNECT_REJECT_SERVERAUTHDISABLED: i32 = 147;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_REJECT_SERVERCDKEYAUTHINVALID`.
+    pub const NETWORK_DISCONNECT_REJECT_SERVERCDKEYAUTHINVALID: i32 = 148;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_REJECT_SERVERFULL`.
+    pub const NETWORK_DISCONNECT_REJECT_SERVERFULL: i32 = 135;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_REJECT_SINGLE_PLAYER`.
+    pub const NETWORK_DISCONNECT_REJECT_SINGLE_PLAYER: i32 = 131;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_REJECT_STEAM`.
+    pub const NETWORK_DISCONNECT_REJECT_STEAM: i32 = 146;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_RELIABLEOVERFLOW`.
+    pub const NETWORK_DISCONNECT_RELIABLEOVERFLOW: i32 = 26;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_REMOTE_BADCRYPT`.
+    pub const NETWORK_DISCONNECT_REMOTE_BADCRYPT: i32 = 82;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_REMOTE_CERTNOTTRUSTED`.
+    pub const NETWORK_DISCONNECT_REMOTE_CERTNOTTRUSTED: i32 = 83;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_REMOTE_OTHER`.
+    pub const NETWORK_DISCONNECT_REMOTE_OTHER: i32 = 81;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_REMOTE_TIMEOUT`.
+    pub const NETWORK_DISCONNECT_REMOTE_TIMEOUT: i32 = 79;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_REMOTE_TIMEOUT_CONNECTING`.
+    pub const NETWORK_DISCONNECT_REMOTE_TIMEOUT_CONNECTING: i32 = 80;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_REPLAY_INCOMPATIBLE`.
+    pub const NETWORK_DISCONNECT_REPLAY_INCOMPATIBLE: i32 = 71;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_REQUEST_HOSTSTATE_HLTVRELAY`.
+    pub const NETWORK_DISCONNECT_REQUEST_HOSTSTATE_HLTVRELAY: i32 = 61;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_REQUEST_HOSTSTATE_IDLE`.
+    pub const NETWORK_DISCONNECT_REQUEST_HOSTSTATE_IDLE: i32 = 60;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_SERVERINFO_OVERFLOW`.
+    pub const NETWORK_DISCONNECT_SERVERINFO_OVERFLOW: i32 = 18;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_SERVER_INCOMPATIBLE`.
+    pub const NETWORK_DISCONNECT_SERVER_INCOMPATIBLE: i32 = 73;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_SERVER_REQUIRES_STEAM`.
+    pub const NETWORK_DISCONNECT_SERVER_REQUIRES_STEAM: i32 = 66;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_SERVER_SHUTDOWN`.
+    pub const NETWORK_DISCONNECT_SERVER_SHUTDOWN: i32 = 69;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_SHUTDOWN`.
+    pub const NETWORK_DISCONNECT_SHUTDOWN: i32 = 1;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_SNAPSHOTERROR`.
+    pub const NETWORK_DISCONNECT_SNAPSHOTERROR: i32 = 25;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_SNAPSHOTOVERFLOW`.
+    pub const NETWORK_DISCONNECT_SNAPSHOTOVERFLOW: i32 = 24;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_SOUNDSMSG_OVERFLOW`.
+    pub const NETWORK_DISCONNECT_SOUNDSMSG_OVERFLOW: i32 = 23;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_STEAM_AUTHALREADYUSED`.
+    pub const NETWORK_DISCONNECT_STEAM_AUTHALREADYUSED: i32 = 11;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_STEAM_AUTHCANCELLED`.
+    pub const NETWORK_DISCONNECT_STEAM_AUTHCANCELLED: i32 = 10;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_STEAM_AUTHINVALID`.
+    pub const NETWORK_DISCONNECT_STEAM_AUTHINVALID: i32 = 12;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_STEAM_BANNED`.
+    pub const NETWORK_DISCONNECT_STEAM_BANNED: i32 = 6;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_STEAM_DENY_BAD_ANTI_CHEAT`.
+    pub const NETWORK_DISCONNECT_STEAM_DENY_BAD_ANTI_CHEAT: i32 = 68;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_STEAM_DENY_MISC`.
+    pub const NETWORK_DISCONNECT_STEAM_DENY_MISC: i32 = 67;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_STEAM_DROPPED`.
+    pub const NETWORK_DISCONNECT_STEAM_DROPPED: i32 = 16;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_STEAM_INUSE`.
+    pub const NETWORK_DISCONNECT_STEAM_INUSE: i32 = 7;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_STEAM_LOGGED_IN_ELSEWHERE`.
+    pub const NETWORK_DISCONNECT_STEAM_LOGGED_IN_ELSEWHERE: i32 = 14;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_STEAM_LOGON`.
+    pub const NETWORK_DISCONNECT_STEAM_LOGON: i32 = 9;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_STEAM_OWNERSHIP`.
+    pub const NETWORK_DISCONNECT_STEAM_OWNERSHIP: i32 = 17;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_STEAM_TICKET`.
+    pub const NETWORK_DISCONNECT_STEAM_TICKET: i32 = 8;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_STEAM_VACBANSTATE`.
+    pub const NETWORK_DISCONNECT_STEAM_VACBANSTATE: i32 = 13;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_STEAM_VAC_CHECK_TIMEDOUT`.
+    pub const NETWORK_DISCONNECT_STEAM_VAC_CHECK_TIMEDOUT: i32 = 15;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_STRINGTABLEMSG_OVERFLOW`.
+    pub const NETWORK_DISCONNECT_STRINGTABLEMSG_OVERFLOW: i32 = 20;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_TEMPENTMSG_OVERFLOW`.
+    pub const NETWORK_DISCONNECT_TEMPENTMSG_OVERFLOW: i32 = 22;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_TICKMSG_OVERFLOW`.
+    pub const NETWORK_DISCONNECT_TICKMSG_OVERFLOW: i32 = 19;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_TIMEDOUT`.
+    pub const NETWORK_DISCONNECT_TIMEDOUT: i32 = 29;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_UNUSUAL`.
+    pub const NETWORK_DISCONNECT_UNUSUAL: i32 = 84;
+
+    /// C++: `ENetworkDisconnectionReason::NETWORK_DISCONNECT_USERCMD`.
+    pub const NETWORK_DISCONNECT_USERCMD: i32 = 45;
+}
+
+/// C++: `ENetworkStringtableFlags`. Enum constants with the native integer type.
+pub mod e_network_stringtable_flags {
+    /// C++: `ENetworkStringtableFlags::NSF_DICTIONARY_ENABLED`.
+    pub const NSF_DICTIONARY_ENABLED: i32 = 1;
+
+    /// C++: `ENetworkStringtableFlags::NSF_NONE`.
+    pub const NSF_NONE: i32 = 0;
+}
+
+/// C++: `ENotificationPosition`. Enum constants with the native integer type.
+pub mod e_notification_position {
+    /// C++: `ENotificationPosition::k_EPositionBottomLeft`.
+    #[doc(alias = "k_EPositionBottomLeft")]
+    pub const K_E_POSITION_BOTTOM_LEFT: i32 = 2;
+
+    /// C++: `ENotificationPosition::k_EPositionBottomRight`.
+    #[doc(alias = "k_EPositionBottomRight")]
+    pub const K_E_POSITION_BOTTOM_RIGHT: i32 = 3;
+
+    /// C++: `ENotificationPosition::k_EPositionInvalid`.
+    #[doc(alias = "k_EPositionInvalid")]
+    pub const K_E_POSITION_INVALID: i32 = -1;
+
+    /// C++: `ENotificationPosition::k_EPositionTopLeft`.
+    #[doc(alias = "k_EPositionTopLeft")]
+    pub const K_E_POSITION_TOP_LEFT: i32 = 0;
+
+    /// C++: `ENotificationPosition::k_EPositionTopRight`.
+    #[doc(alias = "k_EPositionTopRight")]
+    pub const K_E_POSITION_TOP_RIGHT: i32 = 1;
+}
+
+/// C++: `ERemoteStoragePublishedFileVisibility`. Enum constants with the native integer type.
+pub mod e_remote_storage_published_file_visibility {
+    /// C++: `ERemoteStoragePublishedFileVisibility::k_ERemoteStoragePublishedFileVisibilityFriendsOnly`.
+    #[doc(alias = "k_ERemoteStoragePublishedFileVisibilityFriendsOnly")]
+    pub const K_E_REMOTE_STORAGE_PUBLISHED_FILE_VISIBILITY_FRIENDS_ONLY: i32 = 1;
+
+    /// C++: `ERemoteStoragePublishedFileVisibility::k_ERemoteStoragePublishedFileVisibilityPrivate`.
+    #[doc(alias = "k_ERemoteStoragePublishedFileVisibilityPrivate")]
+    pub const K_E_REMOTE_STORAGE_PUBLISHED_FILE_VISIBILITY_PRIVATE: i32 = 2;
+
+    /// C++: `ERemoteStoragePublishedFileVisibility::k_ERemoteStoragePublishedFileVisibilityPublic`.
+    #[doc(alias = "k_ERemoteStoragePublishedFileVisibilityPublic")]
+    pub const K_E_REMOTE_STORAGE_PUBLISHED_FILE_VISIBILITY_PUBLIC: i32 = 0;
+
+    /// C++: `ERemoteStoragePublishedFileVisibility::k_ERemoteStoragePublishedFileVisibilityUnlisted`.
+    #[doc(alias = "k_ERemoteStoragePublishedFileVisibilityUnlisted")]
+    pub const K_E_REMOTE_STORAGE_PUBLISHED_FILE_VISIBILITY_UNLISTED: i32 = 3;
+}
+
+/// C++: `EResult`. Enum constants with the native integer type.
+pub mod e_result {
+    /// C++: `EResult::k_EResultAccessDenied`.
+    #[doc(alias = "k_EResultAccessDenied")]
+    pub const K_E_RESULT_ACCESS_DENIED: i32 = 15;
+
+    /// C++: `EResult::k_EResultAccountActivityLimitExceeded`.
+    #[doc(alias = "k_EResultAccountActivityLimitExceeded")]
+    pub const K_E_RESULT_ACCOUNT_ACTIVITY_LIMIT_EXCEEDED: i32 = 96;
+
+    /// C++: `EResult::k_EResultAccountAssociatedToMultiplePartners`.
+    #[doc(alias = "k_EResultAccountAssociatedToMultiplePartners")]
+    pub const K_E_RESULT_ACCOUNT_ASSOCIATED_TO_MULTIPLE_PARTNERS: i32 = 90;
+
+    /// C++: `EResult::k_EResultAccountDeleted`.
+    #[doc(alias = "k_EResultAccountDeleted")]
+    pub const K_E_RESULT_ACCOUNT_DELETED: i32 = 114;
+
+    /// C++: `EResult::k_EResultAccountDisabled`.
+    #[doc(alias = "k_EResultAccountDisabled")]
+    pub const K_E_RESULT_ACCOUNT_DISABLED: i32 = 43;
+
+    /// C++: `EResult::k_EResultAccountLimitExceeded`.
+    #[doc(alias = "k_EResultAccountLimitExceeded")]
+    pub const K_E_RESULT_ACCOUNT_LIMIT_EXCEEDED: i32 = 95;
+
+    /// C++: `EResult::k_EResultAccountLockedDown`.
+    #[doc(alias = "k_EResultAccountLockedDown")]
+    pub const K_E_RESULT_ACCOUNT_LOCKED_DOWN: i32 = 73;
+
+    /// C++: `EResult::k_EResultAccountLoginDeniedNeedTwoFactor`.
+    #[doc(alias = "k_EResultAccountLoginDeniedNeedTwoFactor")]
+    pub const K_E_RESULT_ACCOUNT_LOGIN_DENIED_NEED_TWO_FACTOR: i32 = 85;
+
+    /// C++: `EResult::k_EResultAccountLoginDeniedThrottle`.
+    #[doc(alias = "k_EResultAccountLoginDeniedThrottle")]
+    pub const K_E_RESULT_ACCOUNT_LOGIN_DENIED_THROTTLE: i32 = 87;
+
+    /// C++: `EResult::k_EResultAccountLogonDenied`.
+    #[doc(alias = "k_EResultAccountLogonDenied")]
+    pub const K_E_RESULT_ACCOUNT_LOGON_DENIED: i32 = 63;
+
+    /// C++: `EResult::k_EResultAccountLogonDeniedNoMail`.
+    #[doc(alias = "k_EResultAccountLogonDeniedNoMail")]
+    pub const K_E_RESULT_ACCOUNT_LOGON_DENIED_NO_MAIL: i32 = 66;
+
+    /// C++: `EResult::k_EResultAccountLogonDeniedVerifiedEmailRequired`.
+    #[doc(alias = "k_EResultAccountLogonDeniedVerifiedEmailRequired")]
+    pub const K_E_RESULT_ACCOUNT_LOGON_DENIED_VERIFIED_EMAIL_REQUIRED: i32 = 74;
+
+    /// C++: `EResult::k_EResultAccountNotFeatured`.
+    #[doc(alias = "k_EResultAccountNotFeatured")]
+    pub const K_E_RESULT_ACCOUNT_NOT_FEATURED: i32 = 45;
+
+    /// C++: `EResult::k_EResultAccountNotFound`.
+    #[doc(alias = "k_EResultAccountNotFound")]
+    pub const K_E_RESULT_ACCOUNT_NOT_FOUND: i32 = 18;
+
+    /// C++: `EResult::k_EResultAccountNotFriends`.
+    #[doc(alias = "k_EResultAccountNotFriends")]
+    pub const K_E_RESULT_ACCOUNT_NOT_FRIENDS: i32 = 111;
+
+    /// C++: `EResult::k_EResultAdministratorOK`.
+    #[doc(alias = "k_EResultAdministratorOK")]
+    pub const K_E_RESULT_ADMINISTRATOR_OK: i32 = 46;
+
+    /// C++: `EResult::k_EResultAlreadyLoggedInElsewhere`.
+    #[doc(alias = "k_EResultAlreadyLoggedInElsewhere")]
+    pub const K_E_RESULT_ALREADY_LOGGED_IN_ELSEWHERE: i32 = 50;
+
+    /// C++: `EResult::k_EResultAlreadyOwned`.
+    #[doc(alias = "k_EResultAlreadyOwned")]
+    pub const K_E_RESULT_ALREADY_OWNED: i32 = 30;
+
+    /// C++: `EResult::k_EResultAlreadyRedeemed`.
+    #[doc(alias = "k_EResultAlreadyRedeemed")]
+    pub const K_E_RESULT_ALREADY_REDEEMED: i32 = 28;
+
+    /// C++: `EResult::k_EResultBadResponse`.
+    #[doc(alias = "k_EResultBadResponse")]
+    pub const K_E_RESULT_BAD_RESPONSE: i32 = 76;
+
+    /// C++: `EResult::k_EResultBanned`.
+    #[doc(alias = "k_EResultBanned")]
+    pub const K_E_RESULT_BANNED: i32 = 17;
+
+    /// C++: `EResult::k_EResultBlocked`.
+    #[doc(alias = "k_EResultBlocked")]
+    pub const K_E_RESULT_BLOCKED: i32 = 40;
+
+    /// C++: `EResult::k_EResultBusy`.
+    #[doc(alias = "k_EResultBusy")]
+    pub const K_E_RESULT_BUSY: i32 = 10;
+
+    /// C++: `EResult::k_EResultCachedCredentialInvalid`.
+    #[doc(alias = "k_EResultCachedCredentialInvalid")]
+    pub const K_E_RESULT_CACHED_CREDENTIAL_INVALID: i32 = 126;
+
+    /// C++: `EResult::k_EResultCancelled`.
+    #[doc(alias = "k_EResultCancelled")]
+    pub const K_E_RESULT_CANCELLED: i32 = 52;
+
+    /// C++: `EResult::k_EResultCannotUseOldPassword`.
+    #[doc(alias = "k_EResultCannotUseOldPassword")]
+    pub const K_E_RESULT_CANNOT_USE_OLD_PASSWORD: i32 = 64;
+
+    /// C++: `EResult::k_EResultCantRemoveItem`.
+    #[doc(alias = "k_EResultCantRemoveItem")]
+    pub const K_E_RESULT_CANT_REMOVE_ITEM: i32 = 113;
+
+    /// C++: `EResult::k_EResultChargerRequired`.
+    #[doc(alias = "k_EResultChargerRequired")]
+    pub const K_E_RESULT_CHARGER_REQUIRED: i32 = 125;
+
+    /// C++: `EResult::k_EResultCommunityCooldown`.
+    #[doc(alias = "k_EResultCommunityCooldown")]
+    pub const K_E_RESULT_COMMUNITY_COOLDOWN: i32 = 116;
+
+    /// C++: `EResult::k_EResultConnectFailed`.
+    #[doc(alias = "k_EResultConnectFailed")]
+    pub const K_E_RESULT_CONNECT_FAILED: i32 = 35;
+
+    /// C++: `EResult::k_EResultContentVersion`.
+    #[doc(alias = "k_EResultContentVersion")]
+    pub const K_E_RESULT_CONTENT_VERSION: i32 = 47;
+
+    /// C++: `EResult::k_EResultDataCorruption`.
+    #[doc(alias = "k_EResultDataCorruption")]
+    pub const K_E_RESULT_DATA_CORRUPTION: i32 = 53;
+
+    /// C++: `EResult::k_EResultDisabled`.
+    #[doc(alias = "k_EResultDisabled")]
+    pub const K_E_RESULT_DISABLED: i32 = 80;
+
+    /// C++: `EResult::k_EResultDiskFull`.
+    #[doc(alias = "k_EResultDiskFull")]
+    pub const K_E_RESULT_DISK_FULL: i32 = 54;
+
+    /// C++: `EResult::k_EResultDuplicateName`.
+    #[doc(alias = "k_EResultDuplicateName")]
+    pub const K_E_RESULT_DUPLICATE_NAME: i32 = 14;
+
+    /// C++: `EResult::k_EResultDuplicateRequest`.
+    #[doc(alias = "k_EResultDuplicateRequest")]
+    pub const K_E_RESULT_DUPLICATE_REQUEST: i32 = 29;
+
+    /// C++: `EResult::k_EResultEmailSendFailure`.
+    #[doc(alias = "k_EResultEmailSendFailure")]
+    pub const K_E_RESULT_EMAIL_SEND_FAILURE: i32 = 99;
+
+    /// C++: `EResult::k_EResultEncryptionFailure`.
+    #[doc(alias = "k_EResultEncryptionFailure")]
+    pub const K_E_RESULT_ENCRYPTION_FAILURE: i32 = 23;
+
+    /// C++: `EResult::k_EResultExistingUserCancelledLicense`.
+    #[doc(alias = "k_EResultExistingUserCancelledLicense")]
+    pub const K_E_RESULT_EXISTING_USER_CANCELLED_LICENSE: i32 = 115;
+
+    /// C++: `EResult::k_EResultExpired`.
+    #[doc(alias = "k_EResultExpired")]
+    pub const K_E_RESULT_EXPIRED: i32 = 27;
+
+    /// C++: `EResult::k_EResultExpiredLoginAuthCode`.
+    #[doc(alias = "k_EResultExpiredLoginAuthCode")]
+    pub const K_E_RESULT_EXPIRED_LOGIN_AUTH_CODE: i32 = 71;
+
+    /// C++: `EResult::k_EResultExternalAccountAlreadyLinked`.
+    #[doc(alias = "k_EResultExternalAccountAlreadyLinked")]
+    pub const K_E_RESULT_EXTERNAL_ACCOUNT_ALREADY_LINKED: i32 = 59;
+
+    /// C++: `EResult::k_EResultExternalAccountUnlinked`.
+    #[doc(alias = "k_EResultExternalAccountUnlinked")]
+    pub const K_E_RESULT_EXTERNAL_ACCOUNT_UNLINKED: i32 = 57;
+
+    /// C++: `EResult::k_EResultFacebookQueryError`.
+    #[doc(alias = "k_EResultFacebookQueryError")]
+    pub const K_E_RESULT_FACEBOOK_QUERY_ERROR: i32 = 70;
+
+    /// C++: `EResult::k_EResultFail`.
+    #[doc(alias = "k_EResultFail")]
+    pub const K_E_RESULT_FAIL: i32 = 2;
+
+    /// C++: `EResult::k_EResultFamilySizeLimitExceeded`.
+    #[doc(alias = "k_EResultFamilySizeLimitExceeded")]
+    pub const K_E_RESULT_FAMILY_SIZE_LIMIT_EXCEEDED: i32 = 129;
+
+    /// C++: `EResult::k_EResultFileNotFound`.
+    #[doc(alias = "k_EResultFileNotFound")]
+    pub const K_E_RESULT_FILE_NOT_FOUND: i32 = 9;
+
+    /// C++: `EResult::k_EResultGSLTDenied`.
+    #[doc(alias = "k_EResultGSLTDenied")]
+    pub const K_E_RESULT_GSLT_DENIED: i32 = 102;
+
+    /// C++: `EResult::k_EResultGSLTExpired`.
+    #[doc(alias = "k_EResultGSLTExpired")]
+    pub const K_E_RESULT_GSLT_EXPIRED: i32 = 106;
+
+    /// C++: `EResult::k_EResultGSOwnerDenied`.
+    #[doc(alias = "k_EResultGSOwnerDenied")]
+    pub const K_E_RESULT_GS_OWNER_DENIED: i32 = 103;
+
+    /// C++: `EResult::k_EResultHandshakeFailed`.
+    #[doc(alias = "k_EResultHandshakeFailed")]
+    pub const K_E_RESULT_HANDSHAKE_FAILED: i32 = 36;
+
+    /// C++: `EResult::k_EResultHardwareNotCapableOfIPT`.
+    #[doc(alias = "k_EResultHardwareNotCapableOfIPT")]
+    pub const K_E_RESULT_HARDWARE_NOT_CAPABLE_OF_IPT: i32 = 67;
+
+    /// C++: `EResult::k_EResultIgnored`.
+    #[doc(alias = "k_EResultIgnored")]
+    pub const K_E_RESULT_IGNORED: i32 = 41;
+
+    /// C++: `EResult::k_EResultIllegalPassword`.
+    #[doc(alias = "k_EResultIllegalPassword")]
+    pub const K_E_RESULT_ILLEGAL_PASSWORD: i32 = 61;
+
+    /// C++: `EResult::k_EResultInsufficientBattery`.
+    #[doc(alias = "k_EResultInsufficientBattery")]
+    pub const K_E_RESULT_INSUFFICIENT_BATTERY: i32 = 124;
+
+    /// C++: `EResult::k_EResultInsufficientFunds`.
+    #[doc(alias = "k_EResultInsufficientFunds")]
+    pub const K_E_RESULT_INSUFFICIENT_FUNDS: i32 = 107;
+
+    /// C++: `EResult::k_EResultInsufficientPrivilege`.
+    #[doc(alias = "k_EResultInsufficientPrivilege")]
+    pub const K_E_RESULT_INSUFFICIENT_PRIVILEGE: i32 = 24;
+
+    /// C++: `EResult::k_EResultInvalidCEGSubmission`.
+    #[doc(alias = "k_EResultInvalidCEGSubmission")]
+    pub const K_E_RESULT_INVALID_CEG_SUBMISSION: i32 = 81;
+
+    /// C++: `EResult::k_EResultInvalidEmail`.
+    #[doc(alias = "k_EResultInvalidEmail")]
+    pub const K_E_RESULT_INVALID_EMAIL: i32 = 13;
+
+    /// C++: `EResult::k_EResultInvalidItemType`.
+    #[doc(alias = "k_EResultInvalidItemType")]
+    pub const K_E_RESULT_INVALID_ITEM_TYPE: i32 = 104;
+
+    /// C++: `EResult::k_EResultInvalidLoginAuthCode`.
+    #[doc(alias = "k_EResultInvalidLoginAuthCode")]
+    pub const K_E_RESULT_INVALID_LOGIN_AUTH_CODE: i32 = 65;
+
+    /// C++: `EResult::k_EResultInvalidName`.
+    #[doc(alias = "k_EResultInvalidName")]
+    pub const K_E_RESULT_INVALID_NAME: i32 = 12;
+
+    /// C++: `EResult::k_EResultInvalidParam`.
+    #[doc(alias = "k_EResultInvalidParam")]
+    pub const K_E_RESULT_INVALID_PARAM: i32 = 8;
+
+    /// C++: `EResult::k_EResultInvalidPassword`.
+    #[doc(alias = "k_EResultInvalidPassword")]
+    pub const K_E_RESULT_INVALID_PASSWORD: i32 = 5;
+
+    /// C++: `EResult::k_EResultInvalidProtocolVer`.
+    #[doc(alias = "k_EResultInvalidProtocolVer")]
+    pub const K_E_RESULT_INVALID_PROTOCOL_VER: i32 = 7;
+
+    /// C++: `EResult::k_EResultInvalidSignature`.
+    #[doc(alias = "k_EResultInvalidSignature")]
+    pub const K_E_RESULT_INVALID_SIGNATURE: i32 = 121;
+
+    /// C++: `EResult::k_EResultInvalidState`.
+    #[doc(alias = "k_EResultInvalidState")]
+    pub const K_E_RESULT_INVALID_STATE: i32 = 11;
+
+    /// C++: `EResult::k_EResultInvalidSteamID`.
+    #[doc(alias = "k_EResultInvalidSteamID")]
+    pub const K_E_RESULT_INVALID_STEAM_ID: i32 = 19;
+
+    /// C++: `EResult::k_EResultIOFailure`.
+    #[doc(alias = "k_EResultIOFailure")]
+    pub const K_E_RESULT_IO_FAILURE: i32 = 37;
+
+    /// C++: `EResult::k_EResultIPTInitError`.
+    #[doc(alias = "k_EResultIPTInitError")]
+    pub const K_E_RESULT_IPT_INIT_ERROR: i32 = 68;
+
+    /// C++: `EResult::k_EResultIPBanned`.
+    #[doc(alias = "k_EResultIPBanned")]
+    pub const K_E_RESULT_IP_BANNED: i32 = 105;
+
+    /// C++: `EResult::k_EResultIPLoginRestrictionFailed`.
+    #[doc(alias = "k_EResultIPLoginRestrictionFailed")]
+    pub const K_E_RESULT_IP_LOGIN_RESTRICTION_FAILED: i32 = 72;
+
+    /// C++: `EResult::k_EResultIPNotFound`.
+    #[doc(alias = "k_EResultIPNotFound")]
+    pub const K_E_RESULT_IP_NOT_FOUND: i32 = 31;
+
+    /// C++: `EResult::k_EResultItemDeleted`.
+    #[doc(alias = "k_EResultItemDeleted")]
+    pub const K_E_RESULT_ITEM_DELETED: i32 = 86;
+
+    /// C++: `EResult::k_EResultLauncherMigrated`.
+    #[doc(alias = "k_EResultLauncherMigrated")]
+    pub const K_E_RESULT_LAUNCHER_MIGRATED: i32 = 119;
+
+    /// C++: `EResult::k_EResultLimitedUserAccount`.
+    #[doc(alias = "k_EResultLimitedUserAccount")]
+    pub const K_E_RESULT_LIMITED_USER_ACCOUNT: i32 = 112;
+
+    /// C++: `EResult::k_EResultLimitExceeded`.
+    #[doc(alias = "k_EResultLimitExceeded")]
+    pub const K_E_RESULT_LIMIT_EXCEEDED: i32 = 25;
+
+    /// C++: `EResult::k_EResultLockingFailed`.
+    #[doc(alias = "k_EResultLockingFailed")]
+    pub const K_E_RESULT_LOCKING_FAILED: i32 = 33;
+
+    /// C++: `EResult::k_EResultLoggedInElsewhere`.
+    #[doc(alias = "k_EResultLoggedInElsewhere")]
+    pub const K_E_RESULT_LOGGED_IN_ELSEWHERE: i32 = 6;
+
+    /// C++: `EResult::k_EResultLogonSessionReplaced`.
+    #[doc(alias = "k_EResultLogonSessionReplaced")]
+    pub const K_E_RESULT_LOGON_SESSION_REPLACED: i32 = 34;
+
+    /// C++: `EResult::k_EResultMustAgreeToSSA`.
+    #[doc(alias = "k_EResultMustAgreeToSSA")]
+    pub const K_E_RESULT_MUST_AGREE_TO_SSA: i32 = 118;
+
+    /// C++: `EResult::k_EResultNeedCaptcha`.
+    #[doc(alias = "k_EResultNeedCaptcha")]
+    pub const K_E_RESULT_NEED_CAPTCHA: i32 = 101;
+
+    /// C++: `EResult::k_EResultNone`.
+    #[doc(alias = "k_EResultNone")]
+    pub const K_E_RESULT_NONE: i32 = 0;
+
+    /// C++: `EResult::k_EResultNotLoggedOn`.
+    #[doc(alias = "k_EResultNotLoggedOn")]
+    pub const K_E_RESULT_NOT_LOGGED_ON: i32 = 21;
+
+    /// C++: `EResult::k_EResultNotModified`.
+    #[doc(alias = "k_EResultNotModified")]
+    pub const K_E_RESULT_NOT_MODIFIED: i32 = 91;
+
+    /// C++: `EResult::k_EResultNotSettled`.
+    #[doc(alias = "k_EResultNotSettled")]
+    pub const K_E_RESULT_NOT_SETTLED: i32 = 100;
+
+    /// C++: `EResult::k_EResultNotSupported`.
+    #[doc(alias = "k_EResultNotSupported")]
+    pub const K_E_RESULT_NOT_SUPPORTED: i32 = 128;
+
+    /// C++: `EResult::k_EResultNoConnection`.
+    #[doc(alias = "k_EResultNoConnection")]
+    pub const K_E_RESULT_NO_CONNECTION: i32 = 3;
+
+    /// C++: `EResult::k_EResultNoLauncherSpecified`.
+    #[doc(alias = "k_EResultNoLauncherSpecified")]
+    pub const K_E_RESULT_NO_LAUNCHER_SPECIFIED: i32 = 117;
+
+    /// C++: `EResult::k_EResultNoMatch`.
+    #[doc(alias = "k_EResultNoMatch")]
+    pub const K_E_RESULT_NO_MATCH: i32 = 42;
+
+    /// C++: `EResult::k_EResultNoMatchingURL`.
+    #[doc(alias = "k_EResultNoMatchingURL")]
+    pub const K_E_RESULT_NO_MATCHING_URL: i32 = 75;
+
+    /// C++: `EResult::k_EResultNoMobileDevice`.
+    #[doc(alias = "k_EResultNoMobileDevice")]
+    pub const K_E_RESULT_NO_MOBILE_DEVICE: i32 = 92;
+
+    /// C++: `EResult::k_EResultNoSiteLicensesFound`.
+    #[doc(alias = "k_EResultNoSiteLicensesFound")]
+    pub const K_E_RESULT_NO_SITE_LICENSES_FOUND: i32 = 109;
+
+    /// C++: `EResult::k_EResultNoVerifiedPhone`.
+    #[doc(alias = "k_EResultNoVerifiedPhone")]
+    pub const K_E_RESULT_NO_VERIFIED_PHONE: i32 = 123;
+
+    /// C++: `EResult::k_EResultOfflineAppCacheInvalid`.
+    #[doc(alias = "k_EResultOfflineAppCacheInvalid")]
+    pub const K_E_RESULT_OFFLINE_APP_CACHE_INVALID: i32 = 130;
+
+    /// C++: `EResult::k_EResultOK`.
+    #[doc(alias = "k_EResultOK")]
+    pub const K_E_RESULT_OK: i32 = 1;
+
+    /// C++: `EResult::k_EResultParentalControlRestricted`.
+    #[doc(alias = "k_EResultParentalControlRestricted")]
+    pub const K_E_RESULT_PARENTAL_CONTROL_RESTRICTED: i32 = 69;
+
+    /// C++: `EResult::k_EResultParseFailure`.
+    #[doc(alias = "k_EResultParseFailure")]
+    pub const K_E_RESULT_PARSE_FAILURE: i32 = 122;
+
+    /// C++: `EResult::k_EResultPasswordRequiredToKickSession`.
+    #[doc(alias = "k_EResultPasswordRequiredToKickSession")]
+    pub const K_E_RESULT_PASSWORD_REQUIRED_TO_KICK_SESSION: i32 = 49;
+
+    /// C++: `EResult::k_EResultPasswordUnset`.
+    #[doc(alias = "k_EResultPasswordUnset")]
+    pub const K_E_RESULT_PASSWORD_UNSET: i32 = 56;
+
+    /// C++: `EResult::k_EResultPending`.
+    #[doc(alias = "k_EResultPending")]
+    pub const K_E_RESULT_PENDING: i32 = 22;
+
+    /// C++: `EResult::k_EResultPersistFailed`.
+    #[doc(alias = "k_EResultPersistFailed")]
+    pub const K_E_RESULT_PERSIST_FAILED: i32 = 32;
+
+    /// C++: `EResult::k_EResultPhoneActivityLimitExceeded`.
+    #[doc(alias = "k_EResultPhoneActivityLimitExceeded")]
+    pub const K_E_RESULT_PHONE_ACTIVITY_LIMIT_EXCEEDED: i32 = 97;
+
+    /// C++: `EResult::K_EResultPhoneNumberIsVOIP`.
+    #[doc(alias = "K_EResultPhoneNumberIsVOIP")]
+    pub const K_E_RESULT_PHONE_NUMBER_IS_VOIP: i32 = 127;
+
+    /// C++: `EResult::k_EResultPSNTicketInvalid`.
+    #[doc(alias = "k_EResultPSNTicketInvalid")]
+    pub const K_E_RESULT_PSN_TICKET_INVALID: i32 = 58;
+
+    /// C++: `EResult::k_EResultRateLimitExceeded`.
+    #[doc(alias = "k_EResultRateLimitExceeded")]
+    pub const K_E_RESULT_RATE_LIMIT_EXCEEDED: i32 = 84;
+
+    /// C++: `EResult::k_EResultRefundToWallet`.
+    #[doc(alias = "k_EResultRefundToWallet")]
+    pub const K_E_RESULT_REFUND_TO_WALLET: i32 = 98;
+
+    /// C++: `EResult::k_EResultRegionLocked`.
+    #[doc(alias = "k_EResultRegionLocked")]
+    pub const K_E_RESULT_REGION_LOCKED: i32 = 83;
+
+    /// C++: `EResult::k_EResultRemoteCallFailed`.
+    #[doc(alias = "k_EResultRemoteCallFailed")]
+    pub const K_E_RESULT_REMOTE_CALL_FAILED: i32 = 55;
+
+    /// C++: `EResult::k_EResultRemoteDisconnect`.
+    #[doc(alias = "k_EResultRemoteDisconnect")]
+    pub const K_E_RESULT_REMOTE_DISCONNECT: i32 = 38;
+
+    /// C++: `EResult::k_EResultRemoteFileConflict`.
+    #[doc(alias = "k_EResultRemoteFileConflict")]
+    pub const K_E_RESULT_REMOTE_FILE_CONFLICT: i32 = 60;
+
+    /// C++: `EResult::k_EResultRequirePasswordReEntry`.
+    #[doc(alias = "k_EResultRequirePasswordReEntry")]
+    pub const K_E_RESULT_REQUIRE_PASSWORD_RE_ENTRY: i32 = 77;
+
+    /// C++: `EResult::k_EResultRestrictedDevice`.
+    #[doc(alias = "k_EResultRestrictedDevice")]
+    pub const K_E_RESULT_RESTRICTED_DEVICE: i32 = 82;
+
+    /// C++: `EResult::k_EResultRevoked`.
+    #[doc(alias = "k_EResultRevoked")]
+    pub const K_E_RESULT_REVOKED: i32 = 26;
+
+    /// C++: `EResult::k_EResultSameAsPreviousValue`.
+    #[doc(alias = "k_EResultSameAsPreviousValue")]
+    pub const K_E_RESULT_SAME_AS_PREVIOUS_VALUE: i32 = 62;
+
+    /// C++: `EResult::k_EResultServiceReadOnly`.
+    #[doc(alias = "k_EResultServiceReadOnly")]
+    pub const K_E_RESULT_SERVICE_READ_ONLY: i32 = 44;
+
+    /// C++: `EResult::k_EResultServiceUnavailable`.
+    #[doc(alias = "k_EResultServiceUnavailable")]
+    pub const K_E_RESULT_SERVICE_UNAVAILABLE: i32 = 20;
+
+    /// C++: `EResult::k_EResultShoppingCartNotFound`.
+    #[doc(alias = "k_EResultShoppingCartNotFound")]
+    pub const K_E_RESULT_SHOPPING_CART_NOT_FOUND: i32 = 39;
+
+    /// C++: `EResult::k_EResultSmsCodeFailed`.
+    #[doc(alias = "k_EResultSmsCodeFailed")]
+    pub const K_E_RESULT_SMS_CODE_FAILED: i32 = 94;
+
+    /// C++: `EResult::k_EResultSteamRealmMismatch`.
+    #[doc(alias = "k_EResultSteamRealmMismatch")]
+    pub const K_E_RESULT_STEAM_REALM_MISMATCH: i32 = 120;
+
+    /// C++: `EResult::k_EResultSuspended`.
+    #[doc(alias = "k_EResultSuspended")]
+    pub const K_E_RESULT_SUSPENDED: i32 = 51;
+
+    /// C++: `EResult::k_EResultTimeout`.
+    #[doc(alias = "k_EResultTimeout")]
+    pub const K_E_RESULT_TIMEOUT: i32 = 16;
+
+    /// C++: `EResult::k_EResultTimeNotSynced`.
+    #[doc(alias = "k_EResultTimeNotSynced")]
+    pub const K_E_RESULT_TIME_NOT_SYNCED: i32 = 93;
+
+    /// C++: `EResult::k_EResultTooManyPending`.
+    #[doc(alias = "k_EResultTooManyPending")]
+    pub const K_E_RESULT_TOO_MANY_PENDING: i32 = 108;
+
+    /// C++: `EResult::k_EResultTryAnotherCM`.
+    #[doc(alias = "k_EResultTryAnotherCM")]
+    pub const K_E_RESULT_TRY_ANOTHER_CM: i32 = 48;
+
+    /// C++: `EResult::k_EResultTryLater`.
+    #[doc(alias = "k_EResultTryLater")]
+    pub const K_E_RESULT_TRY_LATER: i32 = 131;
+
+    /// C++: `EResult::k_EResultTwoFactorActivationCodeMismatch`.
+    #[doc(alias = "k_EResultTwoFactorActivationCodeMismatch")]
+    pub const K_E_RESULT_TWO_FACTOR_ACTIVATION_CODE_MISMATCH: i32 = 89;
+
+    /// C++: `EResult::k_EResultTwoFactorCodeMismatch`.
+    #[doc(alias = "k_EResultTwoFactorCodeMismatch")]
+    pub const K_E_RESULT_TWO_FACTOR_CODE_MISMATCH: i32 = 88;
+
+    /// C++: `EResult::k_EResultUnexpectedError`.
+    #[doc(alias = "k_EResultUnexpectedError")]
+    pub const K_E_RESULT_UNEXPECTED_ERROR: i32 = 79;
+
+    /// C++: `EResult::k_EResultValueOutOfRange`.
+    #[doc(alias = "k_EResultValueOutOfRange")]
+    pub const K_E_RESULT_VALUE_OUT_OF_RANGE: i32 = 78;
+
+    /// C++: `EResult::k_EResultWGNetworkSendExceeded`.
+    #[doc(alias = "k_EResultWGNetworkSendExceeded")]
+    pub const K_E_RESULT_WG_NETWORK_SEND_EXCEEDED: i32 = 110;
+}
+
+/// C++: `EServerMode`. Enum constants with the native integer type.
+pub mod e_server_mode {
+    /// C++: `EServerMode::eServerModeAuthentication`.
+    #[doc(alias = "eServerModeAuthentication")]
+    pub const AUTHENTICATION: i32 = 2;
+
+    /// C++: `EServerMode::eServerModeAuthenticationAndSecure`.
+    #[doc(alias = "eServerModeAuthenticationAndSecure")]
+    pub const AUTHENTICATION_AND_SECURE: i32 = 3;
+
+    /// C++: `EServerMode::eServerModeInvalid`.
+    #[doc(alias = "eServerModeInvalid")]
+    pub const INVALID: i32 = 0;
+
+    /// C++: `EServerMode::eServerModeNoAuthentication`.
+    #[doc(alias = "eServerModeNoAuthentication")]
+    pub const NO_AUTHENTICATION: i32 = 1;
+}
+
+/// C++: `ESpawnGroupUnloadOption`. Enum constants with the native integer type.
+pub mod e_spawn_group_unload_option {
+    /// C++: `ESpawnGroupUnloadOption::kSGUO_MergedIntoOwner`.
+    #[doc(alias = "kSGUO_MergedIntoOwner")]
+    pub const K_SGUO_MERGED_INTO_OWNER: i32 = 2;
+
+    /// C++: `ESpawnGroupUnloadOption::kSGUO_None`.
+    #[doc(alias = "kSGUO_None")]
+    pub const K_SGUO_NONE: i32 = 0;
+
+    /// C++: `ESpawnGroupUnloadOption::kSGUO_SaveEntities`.
+    #[doc(alias = "kSGUO_SaveEntities")]
+    pub const K_SGUO_SAVE_ENTITIES: i32 = 1;
+}
+
+/// C++: `ESteamAPICallFailure`. Enum constants with the native integer type.
+pub mod e_steam_api_call_failure {
+    /// C++: `ESteamAPICallFailure::k_ESteamAPICallFailureInvalidHandle`.
+    #[doc(alias = "k_ESteamAPICallFailureInvalidHandle")]
+    pub const K_E_STEAM_API_CALL_FAILURE_INVALID_HANDLE: i32 = 2;
+
+    /// C++: `ESteamAPICallFailure::k_ESteamAPICallFailureMismatchedCallback`.
+    #[doc(alias = "k_ESteamAPICallFailureMismatchedCallback")]
+    pub const K_E_STEAM_API_CALL_FAILURE_MISMATCHED_CALLBACK: i32 = 3;
+
+    /// C++: `ESteamAPICallFailure::k_ESteamAPICallFailureNetworkFailure`.
+    #[doc(alias = "k_ESteamAPICallFailureNetworkFailure")]
+    pub const K_E_STEAM_API_CALL_FAILURE_NETWORK_FAILURE: i32 = 1;
+
+    /// C++: `ESteamAPICallFailure::k_ESteamAPICallFailureNone`.
+    #[doc(alias = "k_ESteamAPICallFailureNone")]
+    pub const K_E_STEAM_API_CALL_FAILURE_NONE: i32 = -1;
+
+    /// C++: `ESteamAPICallFailure::k_ESteamAPICallFailureSteamGone`.
+    #[doc(alias = "k_ESteamAPICallFailureSteamGone")]
+    pub const K_E_STEAM_API_CALL_FAILURE_STEAM_GONE: i32 = 0;
+}
+
+/// C++: `ESteamIPv6ConnectivityProtocol`. Enum constants with the native integer type.
+pub mod e_steam_i_pv6_connectivity_protocol {
+    /// C++: `ESteamIPv6ConnectivityProtocol::k_ESteamIPv6ConnectivityProtocol_HTTP`.
+    #[doc(alias = "k_ESteamIPv6ConnectivityProtocol_HTTP")]
+    pub const K_E_STEAM_I_PV6_CONNECTIVITY_PROTOCOL_HTTP: i32 = 1;
+
+    /// C++: `ESteamIPv6ConnectivityProtocol::k_ESteamIPv6ConnectivityProtocol_Invalid`.
+    #[doc(alias = "k_ESteamIPv6ConnectivityProtocol_Invalid")]
+    pub const K_E_STEAM_I_PV6_CONNECTIVITY_PROTOCOL_INVALID: i32 = 0;
+
+    /// C++: `ESteamIPv6ConnectivityProtocol::k_ESteamIPv6ConnectivityProtocol_UDP`.
+    #[doc(alias = "k_ESteamIPv6ConnectivityProtocol_UDP")]
+    pub const K_E_STEAM_I_PV6_CONNECTIVITY_PROTOCOL_UDP: i32 = 2;
+}
+
+/// C++: `ESteamIPv6ConnectivityState`. Enum constants with the native integer type.
+pub mod e_steam_i_pv6_connectivity_state {
+    /// C++: `ESteamIPv6ConnectivityState::k_ESteamIPv6ConnectivityState_Bad`.
+    #[doc(alias = "k_ESteamIPv6ConnectivityState_Bad")]
+    pub const K_E_STEAM_I_PV6_CONNECTIVITY_STATE_BAD: i32 = 2;
+
+    /// C++: `ESteamIPv6ConnectivityState::k_ESteamIPv6ConnectivityState_Good`.
+    #[doc(alias = "k_ESteamIPv6ConnectivityState_Good")]
+    pub const K_E_STEAM_I_PV6_CONNECTIVITY_STATE_GOOD: i32 = 1;
+
+    /// C++: `ESteamIPv6ConnectivityState::k_ESteamIPv6ConnectivityState_Unknown`.
+    #[doc(alias = "k_ESteamIPv6ConnectivityState_Unknown")]
+    pub const K_E_STEAM_I_PV6_CONNECTIVITY_STATE_UNKNOWN: i32 = 0;
+}
+
+/// C++: `ESteamItemFlags`. Enum constants with the native integer type.
+pub mod e_steam_item_flags {
+    /// C++: `ESteamItemFlags::k_ESteamItemConsumed`.
+    #[doc(alias = "k_ESteamItemConsumed")]
+    pub const K_E_STEAM_ITEM_CONSUMED: i32 = 512;
+
+    /// C++: `ESteamItemFlags::k_ESteamItemNoTrade`.
+    #[doc(alias = "k_ESteamItemNoTrade")]
+    pub const K_E_STEAM_ITEM_NO_TRADE: i32 = 1;
+
+    /// C++: `ESteamItemFlags::k_ESteamItemRemoved`.
+    #[doc(alias = "k_ESteamItemRemoved")]
+    pub const K_E_STEAM_ITEM_REMOVED: i32 = 256;
+}
+
+/// C++: `ESteamNetConnectionEnd`. Enum constants with the native integer type.
+pub mod e_steam_net_connection_end {
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_AppException_Generic`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_AppException_Generic")]
+    pub const K_E_STEAM_NET_CONNECTION_END_APP_EXCEPTION_GENERIC: i32 = 2000;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_AppException_Max`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_AppException_Max")]
+    pub const K_E_STEAM_NET_CONNECTION_END_APP_EXCEPTION_MAX: i32 = 2999;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_AppException_Min`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_AppException_Min")]
+    pub const K_E_STEAM_NET_CONNECTION_END_APP_EXCEPTION_MIN: i32 = 2000;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_App_Generic`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_App_Generic")]
+    pub const K_E_STEAM_NET_CONNECTION_END_APP_GENERIC: i32 = 1000;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_App_Max`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_App_Max")]
+    pub const K_E_STEAM_NET_CONNECTION_END_APP_MAX: i32 = 1999;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_App_Min`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_App_Min")]
+    pub const K_E_STEAM_NET_CONNECTION_END_APP_MIN: i32 = 1000;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd__Force32Bit`.
+    #[doc(alias = "k_ESteamNetConnectionEnd__Force32Bit")]
+    pub const K_E_STEAM_NET_CONNECTION_END_FORCE32_BIT: i32 = 2147483647;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_Invalid`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_Invalid")]
+    pub const K_E_STEAM_NET_CONNECTION_END_INVALID: i32 = 0;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_Local_HostedServerPrimaryRelay`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_Local_HostedServerPrimaryRelay")]
+    pub const K_E_STEAM_NET_CONNECTION_END_LOCAL_HOSTED_SERVER_PRIMARY_RELAY: i32 = 3003;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_Local_ManyRelayConnectivity`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_Local_ManyRelayConnectivity")]
+    pub const K_E_STEAM_NET_CONNECTION_END_LOCAL_MANY_RELAY_CONNECTIVITY: i32 = 3002;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_Local_Max`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_Local_Max")]
+    pub const K_E_STEAM_NET_CONNECTION_END_LOCAL_MAX: i32 = 3999;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_Local_Min`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_Local_Min")]
+    pub const K_E_STEAM_NET_CONNECTION_END_LOCAL_MIN: i32 = 3000;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_Local_NetworkConfig`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_Local_NetworkConfig")]
+    pub const K_E_STEAM_NET_CONNECTION_END_LOCAL_NETWORK_CONFIG: i32 = 3004;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_Local_OfflineMode`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_Local_OfflineMode")]
+    pub const K_E_STEAM_NET_CONNECTION_END_LOCAL_OFFLINE_MODE: i32 = 3001;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_Local_P2P_ICE_NoPublicAddresses`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_Local_P2P_ICE_NoPublicAddresses")]
+    pub const K_E_STEAM_NET_CONNECTION_END_LOCAL_P2_P_ICE_NO_PUBLIC_ADDRESSES: i32 = 3006;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_Local_Rights`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_Local_Rights")]
+    pub const K_E_STEAM_NET_CONNECTION_END_LOCAL_RIGHTS: i32 = 3005;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_Misc_Generic`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_Misc_Generic")]
+    pub const K_E_STEAM_NET_CONNECTION_END_MISC_GENERIC: i32 = 5001;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_Misc_InternalError`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_Misc_InternalError")]
+    pub const K_E_STEAM_NET_CONNECTION_END_MISC_INTERNAL_ERROR: i32 = 5002;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_Misc_Max`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_Misc_Max")]
+    pub const K_E_STEAM_NET_CONNECTION_END_MISC_MAX: i32 = 5999;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_Misc_Min`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_Misc_Min")]
+    pub const K_E_STEAM_NET_CONNECTION_END_MISC_MIN: i32 = 5000;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_Misc_NoRelaySessionsToClient`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_Misc_NoRelaySessionsToClient")]
+    pub const K_E_STEAM_NET_CONNECTION_END_MISC_NO_RELAY_SESSIONS_TO_CLIENT: i32 = 5006;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_Misc_P2P_NAT_Firewall`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_Misc_P2P_NAT_Firewall")]
+    pub const K_E_STEAM_NET_CONNECTION_END_MISC_P2_P_NAT_FIREWALL: i32 = 5009;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_Misc_P2P_Rendezvous`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_Misc_P2P_Rendezvous")]
+    pub const K_E_STEAM_NET_CONNECTION_END_MISC_P2_P_RENDEZVOUS: i32 = 5008;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_Misc_PeerSentNoConnection`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_Misc_PeerSentNoConnection")]
+    pub const K_E_STEAM_NET_CONNECTION_END_MISC_PEER_SENT_NO_CONNECTION: i32 = 5010;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_Misc_SteamConnectivity`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_Misc_SteamConnectivity")]
+    pub const K_E_STEAM_NET_CONNECTION_END_MISC_STEAM_CONNECTIVITY: i32 = 5005;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_Misc_Timeout`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_Misc_Timeout")]
+    pub const K_E_STEAM_NET_CONNECTION_END_MISC_TIMEOUT: i32 = 5003;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_Remote_BadCert`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_Remote_BadCert")]
+    pub const K_E_STEAM_NET_CONNECTION_END_REMOTE_BAD_CERT: i32 = 4003;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_Remote_BadCrypt`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_Remote_BadCrypt")]
+    pub const K_E_STEAM_NET_CONNECTION_END_REMOTE_BAD_CRYPT: i32 = 4002;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_Remote_BadProtocolVersion`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_Remote_BadProtocolVersion")]
+    pub const K_E_STEAM_NET_CONNECTION_END_REMOTE_BAD_PROTOCOL_VERSION: i32 = 4006;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_Remote_Max`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_Remote_Max")]
+    pub const K_E_STEAM_NET_CONNECTION_END_REMOTE_MAX: i32 = 4999;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_Remote_Min`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_Remote_Min")]
+    pub const K_E_STEAM_NET_CONNECTION_END_REMOTE_MIN: i32 = 4000;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_Remote_P2P_ICE_NoPublicAddresses`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_Remote_P2P_ICE_NoPublicAddresses")]
+    pub const K_E_STEAM_NET_CONNECTION_END_REMOTE_P2_P_ICE_NO_PUBLIC_ADDRESSES: i32 = 4007;
+
+    /// C++: `ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_Remote_Timeout`.
+    #[doc(alias = "k_ESteamNetConnectionEnd_Remote_Timeout")]
+    pub const K_E_STEAM_NET_CONNECTION_END_REMOTE_TIMEOUT: i32 = 4001;
+}
+
+/// C++: `ESteamNetworkingAvailability`. Enum constants with the native integer type.
+pub mod e_steam_networking_availability {
+    /// C++: `ESteamNetworkingAvailability::k_ESteamNetworkingAvailability_Attempting`.
+    #[doc(alias = "k_ESteamNetworkingAvailability_Attempting")]
+    pub const K_E_STEAM_NETWORKING_AVAILABILITY_ATTEMPTING: i32 = 3;
+
+    /// C++: `ESteamNetworkingAvailability::k_ESteamNetworkingAvailability_CannotTry`.
+    #[doc(alias = "k_ESteamNetworkingAvailability_CannotTry")]
+    pub const K_E_STEAM_NETWORKING_AVAILABILITY_CANNOT_TRY: i32 = -102;
+
+    /// C++: `ESteamNetworkingAvailability::k_ESteamNetworkingAvailability_Current`.
+    #[doc(alias = "k_ESteamNetworkingAvailability_Current")]
+    pub const K_E_STEAM_NETWORKING_AVAILABILITY_CURRENT: i32 = 100;
+
+    /// C++: `ESteamNetworkingAvailability::k_ESteamNetworkingAvailability_Failed`.
+    #[doc(alias = "k_ESteamNetworkingAvailability_Failed")]
+    pub const K_E_STEAM_NETWORKING_AVAILABILITY_FAILED: i32 = -101;
+
+    /// C++: `ESteamNetworkingAvailability::k_ESteamNetworkingAvailability__Force32bit`.
+    #[doc(alias = "k_ESteamNetworkingAvailability__Force32bit")]
+    pub const K_E_STEAM_NETWORKING_AVAILABILITY_FORCE32BIT: i32 = 2147483647;
+
+    /// C++: `ESteamNetworkingAvailability::k_ESteamNetworkingAvailability_NeverTried`.
+    #[doc(alias = "k_ESteamNetworkingAvailability_NeverTried")]
+    pub const K_E_STEAM_NETWORKING_AVAILABILITY_NEVER_TRIED: i32 = 1;
+
+    /// C++: `ESteamNetworkingAvailability::k_ESteamNetworkingAvailability_Previously`.
+    #[doc(alias = "k_ESteamNetworkingAvailability_Previously")]
+    pub const K_E_STEAM_NETWORKING_AVAILABILITY_PREVIOUSLY: i32 = -100;
+
+    /// C++: `ESteamNetworkingAvailability::k_ESteamNetworkingAvailability_Retrying`.
+    #[doc(alias = "k_ESteamNetworkingAvailability_Retrying")]
+    pub const K_E_STEAM_NETWORKING_AVAILABILITY_RETRYING: i32 = -10;
+
+    /// C++: `ESteamNetworkingAvailability::k_ESteamNetworkingAvailability_Unknown`.
+    #[doc(alias = "k_ESteamNetworkingAvailability_Unknown")]
+    pub const K_E_STEAM_NETWORKING_AVAILABILITY_UNKNOWN: i32 = 0;
+
+    /// C++: `ESteamNetworkingAvailability::k_ESteamNetworkingAvailability_Waiting`.
+    #[doc(alias = "k_ESteamNetworkingAvailability_Waiting")]
+    pub const K_E_STEAM_NETWORKING_AVAILABILITY_WAITING: i32 = 2;
+}
+
+/// C++: `ESteamNetworkingConfigDataType`. Enum constants with the native integer type.
+pub mod e_steam_networking_config_data_type {
+    /// C++: `ESteamNetworkingConfigDataType::k_ESteamNetworkingConfigDataType__Force32Bit`.
+    #[doc(alias = "k_ESteamNetworkingConfigDataType__Force32Bit")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_DATA_TYPE_FORCE32_BIT: i32 = 2147483647;
+
+    /// C++: `ESteamNetworkingConfigDataType::k_ESteamNetworkingConfig_Float`.
+    #[doc(alias = "k_ESteamNetworkingConfig_Float")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_FLOAT: i32 = 3;
+
+    /// C++: `ESteamNetworkingConfigDataType::k_ESteamNetworkingConfig_Int32`.
+    #[doc(alias = "k_ESteamNetworkingConfig_Int32")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_INT32: i32 = 1;
+
+    /// C++: `ESteamNetworkingConfigDataType::k_ESteamNetworkingConfig_Int64`.
+    #[doc(alias = "k_ESteamNetworkingConfig_Int64")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_INT64: i32 = 2;
+
+    /// C++: `ESteamNetworkingConfigDataType::k_ESteamNetworkingConfig_Ptr`.
+    #[doc(alias = "k_ESteamNetworkingConfig_Ptr")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_PTR: i32 = 5;
+
+    /// C++: `ESteamNetworkingConfigDataType::k_ESteamNetworkingConfig_String`.
+    #[doc(alias = "k_ESteamNetworkingConfig_String")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_STRING: i32 = 4;
+}
+
+/// C++: `ESteamNetworkingConfigScope`. Enum constants with the native integer type.
+pub mod e_steam_networking_config_scope {
+    /// C++: `ESteamNetworkingConfigScope::k_ESteamNetworkingConfig_Connection`.
+    #[doc(alias = "k_ESteamNetworkingConfig_Connection")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_CONNECTION: i32 = 4;
+
+    /// C++: `ESteamNetworkingConfigScope::k_ESteamNetworkingConfig_Global`.
+    #[doc(alias = "k_ESteamNetworkingConfig_Global")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_GLOBAL: i32 = 1;
+
+    /// C++: `ESteamNetworkingConfigScope::k_ESteamNetworkingConfig_ListenSocket`.
+    #[doc(alias = "k_ESteamNetworkingConfig_ListenSocket")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_LISTEN_SOCKET: i32 = 3;
+
+    /// C++: `ESteamNetworkingConfigScope::k_ESteamNetworkingConfigScope__Force32Bit`.
+    #[doc(alias = "k_ESteamNetworkingConfigScope__Force32Bit")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_SCOPE_FORCE32_BIT: i32 = 2147483647;
+
+    /// C++: `ESteamNetworkingConfigScope::k_ESteamNetworkingConfig_SocketsInterface`.
+    #[doc(alias = "k_ESteamNetworkingConfig_SocketsInterface")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_SOCKETS_INTERFACE: i32 = 2;
+}
+
+/// C++: `ESteamNetworkingConfigValue`. Enum constants with the native integer type.
+pub mod e_steam_networking_config_value {
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_Callback_AuthStatusChanged`.
+    #[doc(alias = "k_ESteamNetworkingConfig_Callback_AuthStatusChanged")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_CALLBACK_AUTH_STATUS_CHANGED: i32 = 202;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_Callback_ConnectionStatusChanged`.
+    #[doc(alias = "k_ESteamNetworkingConfig_Callback_ConnectionStatusChanged")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_CALLBACK_CONNECTION_STATUS_CHANGED: i32 = 201;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_Callback_CreateConnectionSignaling`.
+    #[doc(alias = "k_ESteamNetworkingConfig_Callback_CreateConnectionSignaling")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_CALLBACK_CREATE_CONNECTION_SIGNALING: i32 = 206;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_Callback_FakeIPResult`.
+    #[doc(alias = "k_ESteamNetworkingConfig_Callback_FakeIPResult")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_CALLBACK_FAKE_IP_RESULT: i32 = 207;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_Callback_MessagesSessionFailed`.
+    #[doc(alias = "k_ESteamNetworkingConfig_Callback_MessagesSessionFailed")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_CALLBACK_MESSAGES_SESSION_FAILED: i32 = 205;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_Callback_MessagesSessionRequest`.
+    #[doc(alias = "k_ESteamNetworkingConfig_Callback_MessagesSessionRequest")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_CALLBACK_MESSAGES_SESSION_REQUEST: i32 = 204;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_Callback_RelayNetworkStatusChanged`.
+    #[doc(alias = "k_ESteamNetworkingConfig_Callback_RelayNetworkStatusChanged")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_CALLBACK_RELAY_NETWORK_STATUS_CHANGED: i32 = 203;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_ConnectionUserData`.
+    #[doc(alias = "k_ESteamNetworkingConfig_ConnectionUserData")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_CONNECTION_USER_DATA: i32 = 40;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_DELETED_EnumerateDevVars`.
+    #[doc(alias = "k_ESteamNetworkingConfig_DELETED_EnumerateDevVars")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_DELETED_ENUMERATE_DEV_VARS: i32 = 35;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_DualWifi_Enable`.
+    #[doc(alias = "k_ESteamNetworkingConfig_DualWifi_Enable")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_DUAL_WIFI_ENABLE: i32 = 39;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_ECN`.
+    #[doc(alias = "k_ESteamNetworkingConfig_ECN")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_ECN: i32 = 999;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_EnableDiagnosticsUI`.
+    #[doc(alias = "k_ESteamNetworkingConfig_EnableDiagnosticsUI")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_ENABLE_DIAGNOSTICS_UI: i32 = 46;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_FakePacketDup_Recv`.
+    #[doc(alias = "k_ESteamNetworkingConfig_FakePacketDup_Recv")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_FAKE_PACKET_DUP_RECV: i32 = 27;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_FakePacketDup_Send`.
+    #[doc(alias = "k_ESteamNetworkingConfig_FakePacketDup_Send")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_FAKE_PACKET_DUP_SEND: i32 = 26;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_FakePacketDup_TimeMax`.
+    #[doc(alias = "k_ESteamNetworkingConfig_FakePacketDup_TimeMax")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_FAKE_PACKET_DUP_TIME_MAX: i32 = 28;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_FakePacketJitter_Recv_Avg`.
+    #[doc(alias = "k_ESteamNetworkingConfig_FakePacketJitter_Recv_Avg")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_FAKE_PACKET_JITTER_RECV_AVG: i32 = 56;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_FakePacketJitter_Recv_Max`.
+    #[doc(alias = "k_ESteamNetworkingConfig_FakePacketJitter_Recv_Max")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_FAKE_PACKET_JITTER_RECV_MAX: i32 = 57;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_FakePacketJitter_Recv_Pct`.
+    #[doc(alias = "k_ESteamNetworkingConfig_FakePacketJitter_Recv_Pct")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_FAKE_PACKET_JITTER_RECV_PCT: i32 = 58;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_FakePacketJitter_Send_Avg`.
+    #[doc(alias = "k_ESteamNetworkingConfig_FakePacketJitter_Send_Avg")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_FAKE_PACKET_JITTER_SEND_AVG: i32 = 53;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_FakePacketJitter_Send_Max`.
+    #[doc(alias = "k_ESteamNetworkingConfig_FakePacketJitter_Send_Max")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_FAKE_PACKET_JITTER_SEND_MAX: i32 = 54;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_FakePacketJitter_Send_Pct`.
+    #[doc(alias = "k_ESteamNetworkingConfig_FakePacketJitter_Send_Pct")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_FAKE_PACKET_JITTER_SEND_PCT: i32 = 55;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_FakePacketLag_Recv`.
+    #[doc(alias = "k_ESteamNetworkingConfig_FakePacketLag_Recv")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_FAKE_PACKET_LAG_RECV: i32 = 5;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_FakePacketLag_Send`.
+    #[doc(alias = "k_ESteamNetworkingConfig_FakePacketLag_Send")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_FAKE_PACKET_LAG_SEND: i32 = 4;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_FakePacketLoss_Recv`.
+    #[doc(alias = "k_ESteamNetworkingConfig_FakePacketLoss_Recv")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_FAKE_PACKET_LOSS_RECV: i32 = 3;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_FakePacketLoss_Send`.
+    #[doc(alias = "k_ESteamNetworkingConfig_FakePacketLoss_Send")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_FAKE_PACKET_LOSS_SEND: i32 = 2;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_FakePacketReorder_Recv`.
+    #[doc(alias = "k_ESteamNetworkingConfig_FakePacketReorder_Recv")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_FAKE_PACKET_REORDER_RECV: i32 = 7;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_FakePacketReorder_Send`.
+    #[doc(alias = "k_ESteamNetworkingConfig_FakePacketReorder_Send")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_FAKE_PACKET_REORDER_SEND: i32 = 6;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_FakePacketReorder_Time`.
+    #[doc(alias = "k_ESteamNetworkingConfig_FakePacketReorder_Time")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_FAKE_PACKET_REORDER_TIME: i32 = 8;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_FakeRateLimit_Recv_Burst`.
+    #[doc(alias = "k_ESteamNetworkingConfig_FakeRateLimit_Recv_Burst")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_FAKE_RATE_LIMIT_RECV_BURST: i32 = 45;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_FakeRateLimit_Recv_Rate`.
+    #[doc(alias = "k_ESteamNetworkingConfig_FakeRateLimit_Recv_Rate")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_FAKE_RATE_LIMIT_RECV_RATE: i32 = 44;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_FakeRateLimit_Send_Burst`.
+    #[doc(alias = "k_ESteamNetworkingConfig_FakeRateLimit_Send_Burst")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_FAKE_RATE_LIMIT_SEND_BURST: i32 = 43;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_FakeRateLimit_Send_Rate`.
+    #[doc(alias = "k_ESteamNetworkingConfig_FakeRateLimit_Send_Rate")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_FAKE_RATE_LIMIT_SEND_RATE: i32 = 42;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_Invalid`.
+    #[doc(alias = "k_ESteamNetworkingConfig_Invalid")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_INVALID: i32 = 0;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_IP_AllowWithoutAuth`.
+    #[doc(alias = "k_ESteamNetworkingConfig_IP_AllowWithoutAuth")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_IP_ALLOW_WITHOUT_AUTH: i32 = 23;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_IPLocalHost_AllowWithoutAuth`.
+    #[doc(alias = "k_ESteamNetworkingConfig_IPLocalHost_AllowWithoutAuth")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_IP_LOCAL_HOST_ALLOW_WITHOUT_AUTH: i32 = 52;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_LocalVirtualPort`.
+    #[doc(alias = "k_ESteamNetworkingConfig_LocalVirtualPort")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_LOCAL_VIRTUAL_PORT: i32 = 38;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_LogLevel_AckRTT`.
+    #[doc(alias = "k_ESteamNetworkingConfig_LogLevel_AckRTT")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_LOG_LEVEL_ACK_RTT: i32 = 13;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_LogLevel_Message`.
+    #[doc(alias = "k_ESteamNetworkingConfig_LogLevel_Message")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_LOG_LEVEL_MESSAGE: i32 = 15;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_LogLevel_P2PRendezvous`.
+    #[doc(alias = "k_ESteamNetworkingConfig_LogLevel_P2PRendezvous")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_LOG_LEVEL_P2_P_RENDEZVOUS: i32 = 17;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_LogLevel_PacketDecode`.
+    #[doc(alias = "k_ESteamNetworkingConfig_LogLevel_PacketDecode")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_LOG_LEVEL_PACKET_DECODE: i32 = 14;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_LogLevel_PacketGaps`.
+    #[doc(alias = "k_ESteamNetworkingConfig_LogLevel_PacketGaps")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_LOG_LEVEL_PACKET_GAPS: i32 = 16;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_LogLevel_SDRRelayPings`.
+    #[doc(alias = "k_ESteamNetworkingConfig_LogLevel_SDRRelayPings")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_LOG_LEVEL_SDR_RELAY_PINGS: i32 = 18;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_MTU_DataSize`.
+    #[doc(alias = "k_ESteamNetworkingConfig_MTU_DataSize")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_MTU_DATA_SIZE: i32 = 33;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_MTU_PacketSize`.
+    #[doc(alias = "k_ESteamNetworkingConfig_MTU_PacketSize")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_MTU_PACKET_SIZE: i32 = 32;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_NagleTime`.
+    #[doc(alias = "k_ESteamNetworkingConfig_NagleTime")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_NAGLE_TIME: i32 = 12;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_OutOfOrderCorrectionWindowMicroseconds`.
+    #[doc(alias = "k_ESteamNetworkingConfig_OutOfOrderCorrectionWindowMicroseconds")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_OUT_OF_ORDER_CORRECTION_WINDOW_MICROSECONDS: i32 = 51;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_P2P_STUN_ServerList`.
+    #[doc(alias = "k_ESteamNetworkingConfig_P2P_STUN_ServerList")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_P2_P_STUN_SERVER_LIST: i32 = 103;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_P2P_Transport_ICE_Enable`.
+    #[doc(alias = "k_ESteamNetworkingConfig_P2P_Transport_ICE_Enable")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_P2_P_TRANSPORT_ICE_ENABLE: i32 = 104;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_P2P_Transport_ICE_Implementation`.
+    #[doc(alias = "k_ESteamNetworkingConfig_P2P_Transport_ICE_Implementation")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_P2_P_TRANSPORT_ICE_IMPLEMENTATION: i32 = 110;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_P2P_Transport_ICE_Penalty`.
+    #[doc(alias = "k_ESteamNetworkingConfig_P2P_Transport_ICE_Penalty")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_P2_P_TRANSPORT_ICE_PENALTY: i32 = 105;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_P2P_Transport_SDR_Penalty`.
+    #[doc(alias = "k_ESteamNetworkingConfig_P2P_Transport_SDR_Penalty")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_P2_P_TRANSPORT_SDR_PENALTY: i32 = 106;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_P2P_TURN_PassList`.
+    #[doc(alias = "k_ESteamNetworkingConfig_P2P_TURN_PassList")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_P2_P_TURN_PASS_LIST: i32 = 109;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_P2P_TURN_ServerList`.
+    #[doc(alias = "k_ESteamNetworkingConfig_P2P_TURN_ServerList")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_P2_P_TURN_SERVER_LIST: i32 = 107;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_P2P_TURN_UserList`.
+    #[doc(alias = "k_ESteamNetworkingConfig_P2P_TURN_UserList")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_P2_P_TURN_USER_LIST: i32 = 108;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_PacketTraceMaxBytes`.
+    #[doc(alias = "k_ESteamNetworkingConfig_PacketTraceMaxBytes")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_PACKET_TRACE_MAX_BYTES: i32 = 41;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_RecvBufferMessages`.
+    #[doc(alias = "k_ESteamNetworkingConfig_RecvBufferMessages")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_RECV_BUFFER_MESSAGES: i32 = 48;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_RecvBufferSize`.
+    #[doc(alias = "k_ESteamNetworkingConfig_RecvBufferSize")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_RECV_BUFFER_SIZE: i32 = 47;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_RecvMaxMessageSize`.
+    #[doc(alias = "k_ESteamNetworkingConfig_RecvMaxMessageSize")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_RECV_MAX_MESSAGE_SIZE: i32 = 49;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_RecvMaxSegmentsPerPacket`.
+    #[doc(alias = "k_ESteamNetworkingConfig_RecvMaxSegmentsPerPacket")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_RECV_MAX_SEGMENTS_PER_PACKET: i32 = 50;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_SDRClient_ConsecutitivePingTimeoutsFail`.
+    #[doc(alias = "k_ESteamNetworkingConfig_SDRClient_ConsecutitivePingTimeoutsFail")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_SDR_CLIENT_CONSECUTITIVE_PING_TIMEOUTS_FAIL: i32 = 20;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_SDRClient_ConsecutitivePingTimeoutsFailInitial`.
+    #[doc(alias = "k_ESteamNetworkingConfig_SDRClient_ConsecutitivePingTimeoutsFailInitial")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_SDR_CLIENT_CONSECUTITIVE_PING_TIMEOUTS_FAIL_INITIAL: i32 = 19;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_SDRClient_DevTicket`.
+    #[doc(alias = "k_ESteamNetworkingConfig_SDRClient_DevTicket")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_SDR_CLIENT_DEV_TICKET: i32 = 30;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_SDRClient_FakeClusterPing`.
+    #[doc(alias = "k_ESteamNetworkingConfig_SDRClient_FakeClusterPing")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_SDR_CLIENT_FAKE_CLUSTER_PING: i32 = 36;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_SDRClient_ForceProxyAddr`.
+    #[doc(alias = "k_ESteamNetworkingConfig_SDRClient_ForceProxyAddr")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_SDR_CLIENT_FORCE_PROXY_ADDR: i32 = 31;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_SDRClient_ForceRelayCluster`.
+    #[doc(alias = "k_ESteamNetworkingConfig_SDRClient_ForceRelayCluster")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_SDR_CLIENT_FORCE_RELAY_CLUSTER: i32 = 29;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_SDRClient_LimitPingProbesToNearestN`.
+    #[doc(alias = "k_ESteamNetworkingConfig_SDRClient_LimitPingProbesToNearestN")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_SDR_CLIENT_LIMIT_PING_PROBES_TO_NEAREST_N: i32 = 60;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_SDRClient_MinPingsBeforePingAccurate`.
+    #[doc(alias = "k_ESteamNetworkingConfig_SDRClient_MinPingsBeforePingAccurate")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_SDR_CLIENT_MIN_PINGS_BEFORE_PING_ACCURATE: i32 = 21;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_SDRClient_SingleSocket`.
+    #[doc(alias = "k_ESteamNetworkingConfig_SDRClient_SingleSocket")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_SDR_CLIENT_SINGLE_SOCKET: i32 = 22;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_SendBufferSize`.
+    #[doc(alias = "k_ESteamNetworkingConfig_SendBufferSize")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_SEND_BUFFER_SIZE: i32 = 9;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_SendRateMax`.
+    #[doc(alias = "k_ESteamNetworkingConfig_SendRateMax")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_SEND_RATE_MAX: i32 = 11;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_SendRateMin`.
+    #[doc(alias = "k_ESteamNetworkingConfig_SendRateMin")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_SEND_RATE_MIN: i32 = 10;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_SendTimeSincePreviousPacket`.
+    #[doc(alias = "k_ESteamNetworkingConfig_SendTimeSincePreviousPacket")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_SEND_TIME_SINCE_PREVIOUS_PACKET: i32 = 59;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_SymmetricConnect`.
+    #[doc(alias = "k_ESteamNetworkingConfig_SymmetricConnect")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_SYMMETRIC_CONNECT: i32 = 37;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_TimeoutConnected`.
+    #[doc(alias = "k_ESteamNetworkingConfig_TimeoutConnected")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_TIMEOUT_CONNECTED: i32 = 25;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_TimeoutInitial`.
+    #[doc(alias = "k_ESteamNetworkingConfig_TimeoutInitial")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_TIMEOUT_INITIAL: i32 = 24;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfig_Unencrypted`.
+    #[doc(alias = "k_ESteamNetworkingConfig_Unencrypted")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_UNENCRYPTED: i32 = 34;
+
+    /// C++: `ESteamNetworkingConfigValue::k_ESteamNetworkingConfigValue__Force32Bit`.
+    #[doc(alias = "k_ESteamNetworkingConfigValue__Force32Bit")]
+    pub const K_E_STEAM_NETWORKING_CONFIG_VALUE_FORCE32_BIT: i32 = 2147483647;
+}
+
+/// C++: `ESteamNetworkingConnectionState`. Enum constants with the native integer type.
+pub mod e_steam_networking_connection_state {
+    /// C++: `ESteamNetworkingConnectionState::k_ESteamNetworkingConnectionState_ClosedByPeer`.
+    #[doc(alias = "k_ESteamNetworkingConnectionState_ClosedByPeer")]
+    pub const K_E_STEAM_NETWORKING_CONNECTION_STATE_CLOSED_BY_PEER: i32 = 4;
+
+    /// C++: `ESteamNetworkingConnectionState::k_ESteamNetworkingConnectionState_Connected`.
+    #[doc(alias = "k_ESteamNetworkingConnectionState_Connected")]
+    pub const K_E_STEAM_NETWORKING_CONNECTION_STATE_CONNECTED: i32 = 3;
+
+    /// C++: `ESteamNetworkingConnectionState::k_ESteamNetworkingConnectionState_Connecting`.
+    #[doc(alias = "k_ESteamNetworkingConnectionState_Connecting")]
+    pub const K_E_STEAM_NETWORKING_CONNECTION_STATE_CONNECTING: i32 = 1;
+
+    /// C++: `ESteamNetworkingConnectionState::k_ESteamNetworkingConnectionState_Dead`.
+    #[doc(alias = "k_ESteamNetworkingConnectionState_Dead")]
+    pub const K_E_STEAM_NETWORKING_CONNECTION_STATE_DEAD: i32 = -3;
+
+    /// C++: `ESteamNetworkingConnectionState::k_ESteamNetworkingConnectionState_FindingRoute`.
+    #[doc(alias = "k_ESteamNetworkingConnectionState_FindingRoute")]
+    pub const K_E_STEAM_NETWORKING_CONNECTION_STATE_FINDING_ROUTE: i32 = 2;
+
+    /// C++: `ESteamNetworkingConnectionState::k_ESteamNetworkingConnectionState_FinWait`.
+    #[doc(alias = "k_ESteamNetworkingConnectionState_FinWait")]
+    pub const K_E_STEAM_NETWORKING_CONNECTION_STATE_FIN_WAIT: i32 = -1;
+
+    /// C++: `ESteamNetworkingConnectionState::k_ESteamNetworkingConnectionState__Force32Bit`.
+    #[doc(alias = "k_ESteamNetworkingConnectionState__Force32Bit")]
+    pub const K_E_STEAM_NETWORKING_CONNECTION_STATE_FORCE32_BIT: i32 = 2147483647;
+
+    /// C++: `ESteamNetworkingConnectionState::k_ESteamNetworkingConnectionState_Linger`.
+    #[doc(alias = "k_ESteamNetworkingConnectionState_Linger")]
+    pub const K_E_STEAM_NETWORKING_CONNECTION_STATE_LINGER: i32 = -2;
+
+    /// C++: `ESteamNetworkingConnectionState::k_ESteamNetworkingConnectionState_None`.
+    #[doc(alias = "k_ESteamNetworkingConnectionState_None")]
+    pub const K_E_STEAM_NETWORKING_CONNECTION_STATE_NONE: i32 = 0;
+
+    /// C++: `ESteamNetworkingConnectionState::k_ESteamNetworkingConnectionState_ProblemDetectedLocally`.
+    #[doc(alias = "k_ESteamNetworkingConnectionState_ProblemDetectedLocally")]
+    pub const K_E_STEAM_NETWORKING_CONNECTION_STATE_PROBLEM_DETECTED_LOCALLY: i32 = 5;
+}
+
+/// C++: `ESteamNetworkingFakeIPType`. Enum constants with the native integer type.
+pub mod e_steam_networking_fake_ip_type {
+    /// C++: `ESteamNetworkingFakeIPType::k_ESteamNetworkingFakeIPType__Force32Bit`.
+    #[doc(alias = "k_ESteamNetworkingFakeIPType__Force32Bit")]
+    pub const K_E_STEAM_NETWORKING_FAKE_IP_TYPE_FORCE32_BIT: i32 = 2147483647;
+
+    /// C++: `ESteamNetworkingFakeIPType::k_ESteamNetworkingFakeIPType_GlobalIPv4`.
+    #[doc(alias = "k_ESteamNetworkingFakeIPType_GlobalIPv4")]
+    pub const K_E_STEAM_NETWORKING_FAKE_IP_TYPE_GLOBAL_I_PV4: i32 = 2;
+
+    /// C++: `ESteamNetworkingFakeIPType::k_ESteamNetworkingFakeIPType_Invalid`.
+    #[doc(alias = "k_ESteamNetworkingFakeIPType_Invalid")]
+    pub const K_E_STEAM_NETWORKING_FAKE_IP_TYPE_INVALID: i32 = 0;
+
+    /// C++: `ESteamNetworkingFakeIPType::k_ESteamNetworkingFakeIPType_LocalIPv4`.
+    #[doc(alias = "k_ESteamNetworkingFakeIPType_LocalIPv4")]
+    pub const K_E_STEAM_NETWORKING_FAKE_IP_TYPE_LOCAL_I_PV4: i32 = 3;
+
+    /// C++: `ESteamNetworkingFakeIPType::k_ESteamNetworkingFakeIPType_NotFake`.
+    #[doc(alias = "k_ESteamNetworkingFakeIPType_NotFake")]
+    pub const K_E_STEAM_NETWORKING_FAKE_IP_TYPE_NOT_FAKE: i32 = 1;
+}
+
+/// C++: `ESteamNetworkingGetConfigValueResult`. Enum constants with the native integer type.
+pub mod e_steam_networking_get_config_value_result {
+    /// C++: `ESteamNetworkingGetConfigValueResult::k_ESteamNetworkingGetConfigValue_BadScopeObj`.
+    #[doc(alias = "k_ESteamNetworkingGetConfigValue_BadScopeObj")]
+    pub const K_E_STEAM_NETWORKING_GET_CONFIG_VALUE_BAD_SCOPE_OBJ: i32 = -2;
+
+    /// C++: `ESteamNetworkingGetConfigValueResult::k_ESteamNetworkingGetConfigValue_BadValue`.
+    #[doc(alias = "k_ESteamNetworkingGetConfigValue_BadValue")]
+    pub const K_E_STEAM_NETWORKING_GET_CONFIG_VALUE_BAD_VALUE: i32 = -1;
+
+    /// C++: `ESteamNetworkingGetConfigValueResult::k_ESteamNetworkingGetConfigValue_BufferTooSmall`.
+    #[doc(alias = "k_ESteamNetworkingGetConfigValue_BufferTooSmall")]
+    pub const K_E_STEAM_NETWORKING_GET_CONFIG_VALUE_BUFFER_TOO_SMALL: i32 = -3;
+
+    /// C++: `ESteamNetworkingGetConfigValueResult::k_ESteamNetworkingGetConfigValue_OK`.
+    #[doc(alias = "k_ESteamNetworkingGetConfigValue_OK")]
+    pub const K_E_STEAM_NETWORKING_GET_CONFIG_VALUE_OK: i32 = 1;
+
+    /// C++: `ESteamNetworkingGetConfigValueResult::k_ESteamNetworkingGetConfigValue_OKInherited`.
+    #[doc(alias = "k_ESteamNetworkingGetConfigValue_OKInherited")]
+    pub const K_E_STEAM_NETWORKING_GET_CONFIG_VALUE_OK_INHERITED: i32 = 2;
+
+    /// C++: `ESteamNetworkingGetConfigValueResult::k_ESteamNetworkingGetConfigValueResult__Force32Bit`.
+    #[doc(alias = "k_ESteamNetworkingGetConfigValueResult__Force32Bit")]
+    pub const K_E_STEAM_NETWORKING_GET_CONFIG_VALUE_RESULT_FORCE32_BIT: i32 = 2147483647;
+}
+
+/// C++: `ESteamNetworkingIdentityType`. Enum constants with the native integer type.
+pub mod e_steam_networking_identity_type {
+    /// C++: `ESteamNetworkingIdentityType::k_ESteamNetworkingIdentityType__Force32bit`.
+    #[doc(alias = "k_ESteamNetworkingIdentityType__Force32bit")]
+    pub const K_E_STEAM_NETWORKING_IDENTITY_TYPE_FORCE32BIT: i32 = 2147483647;
+
+    /// C++: `ESteamNetworkingIdentityType::k_ESteamNetworkingIdentityType_GenericBytes`.
+    #[doc(alias = "k_ESteamNetworkingIdentityType_GenericBytes")]
+    pub const K_E_STEAM_NETWORKING_IDENTITY_TYPE_GENERIC_BYTES: i32 = 3;
+
+    /// C++: `ESteamNetworkingIdentityType::k_ESteamNetworkingIdentityType_GenericString`.
+    #[doc(alias = "k_ESteamNetworkingIdentityType_GenericString")]
+    pub const K_E_STEAM_NETWORKING_IDENTITY_TYPE_GENERIC_STRING: i32 = 2;
+
+    /// C++: `ESteamNetworkingIdentityType::k_ESteamNetworkingIdentityType_Invalid`.
+    #[doc(alias = "k_ESteamNetworkingIdentityType_Invalid")]
+    pub const K_E_STEAM_NETWORKING_IDENTITY_TYPE_INVALID: i32 = 0;
+
+    /// C++: `ESteamNetworkingIdentityType::k_ESteamNetworkingIdentityType_IPAddress`.
+    #[doc(alias = "k_ESteamNetworkingIdentityType_IPAddress")]
+    pub const K_E_STEAM_NETWORKING_IDENTITY_TYPE_IP_ADDRESS: i32 = 1;
+
+    /// C++: `ESteamNetworkingIdentityType::k_ESteamNetworkingIdentityType_SonyPSN`.
+    #[doc(alias = "k_ESteamNetworkingIdentityType_SonyPSN")]
+    pub const K_E_STEAM_NETWORKING_IDENTITY_TYPE_SONY_PSN: i32 = 18;
+
+    /// C++: `ESteamNetworkingIdentityType::k_ESteamNetworkingIdentityType_SteamID`.
+    #[doc(alias = "k_ESteamNetworkingIdentityType_SteamID")]
+    pub const K_E_STEAM_NETWORKING_IDENTITY_TYPE_STEAM_ID: i32 = 16;
+
+    /// C++: `ESteamNetworkingIdentityType::k_ESteamNetworkingIdentityType_UnknownType`.
+    #[doc(alias = "k_ESteamNetworkingIdentityType_UnknownType")]
+    pub const K_E_STEAM_NETWORKING_IDENTITY_TYPE_UNKNOWN_TYPE: i32 = 4;
+
+    /// C++: `ESteamNetworkingIdentityType::k_ESteamNetworkingIdentityType_XboxPairwiseID`.
+    #[doc(alias = "k_ESteamNetworkingIdentityType_XboxPairwiseID")]
+    pub const K_E_STEAM_NETWORKING_IDENTITY_TYPE_XBOX_PAIRWISE_ID: i32 = 17;
+}
+
+/// C++: `ESteamNetworkingSocketsDebugOutputType`. Enum constants with the native integer type.
+pub mod e_steam_networking_sockets_debug_output_type {
+    /// C++: `ESteamNetworkingSocketsDebugOutputType::k_ESteamNetworkingSocketsDebugOutputType_Bug`.
+    #[doc(alias = "k_ESteamNetworkingSocketsDebugOutputType_Bug")]
+    pub const K_E_STEAM_NETWORKING_SOCKETS_DEBUG_OUTPUT_TYPE_BUG: i32 = 1;
+
+    /// C++: `ESteamNetworkingSocketsDebugOutputType::k_ESteamNetworkingSocketsDebugOutputType_Debug`.
+    #[doc(alias = "k_ESteamNetworkingSocketsDebugOutputType_Debug")]
+    pub const K_E_STEAM_NETWORKING_SOCKETS_DEBUG_OUTPUT_TYPE_DEBUG: i32 = 7;
+
+    /// C++: `ESteamNetworkingSocketsDebugOutputType::k_ESteamNetworkingSocketsDebugOutputType_Error`.
+    #[doc(alias = "k_ESteamNetworkingSocketsDebugOutputType_Error")]
+    pub const K_E_STEAM_NETWORKING_SOCKETS_DEBUG_OUTPUT_TYPE_ERROR: i32 = 2;
+
+    /// C++: `ESteamNetworkingSocketsDebugOutputType::k_ESteamNetworkingSocketsDebugOutputType_Everything`.
+    #[doc(alias = "k_ESteamNetworkingSocketsDebugOutputType_Everything")]
+    pub const K_E_STEAM_NETWORKING_SOCKETS_DEBUG_OUTPUT_TYPE_EVERYTHING: i32 = 8;
+
+    /// C++: `ESteamNetworkingSocketsDebugOutputType::k_ESteamNetworkingSocketsDebugOutputType__Force32Bit`.
+    #[doc(alias = "k_ESteamNetworkingSocketsDebugOutputType__Force32Bit")]
+    pub const K_E_STEAM_NETWORKING_SOCKETS_DEBUG_OUTPUT_TYPE_FORCE32_BIT: i32 = 2147483647;
+
+    /// C++: `ESteamNetworkingSocketsDebugOutputType::k_ESteamNetworkingSocketsDebugOutputType_Important`.
+    #[doc(alias = "k_ESteamNetworkingSocketsDebugOutputType_Important")]
+    pub const K_E_STEAM_NETWORKING_SOCKETS_DEBUG_OUTPUT_TYPE_IMPORTANT: i32 = 3;
+
+    /// C++: `ESteamNetworkingSocketsDebugOutputType::k_ESteamNetworkingSocketsDebugOutputType_Msg`.
+    #[doc(alias = "k_ESteamNetworkingSocketsDebugOutputType_Msg")]
+    pub const K_E_STEAM_NETWORKING_SOCKETS_DEBUG_OUTPUT_TYPE_MSG: i32 = 5;
+
+    /// C++: `ESteamNetworkingSocketsDebugOutputType::k_ESteamNetworkingSocketsDebugOutputType_None`.
+    #[doc(alias = "k_ESteamNetworkingSocketsDebugOutputType_None")]
+    pub const K_E_STEAM_NETWORKING_SOCKETS_DEBUG_OUTPUT_TYPE_NONE: i32 = 0;
+
+    /// C++: `ESteamNetworkingSocketsDebugOutputType::k_ESteamNetworkingSocketsDebugOutputType_Verbose`.
+    #[doc(alias = "k_ESteamNetworkingSocketsDebugOutputType_Verbose")]
+    pub const K_E_STEAM_NETWORKING_SOCKETS_DEBUG_OUTPUT_TYPE_VERBOSE: i32 = 6;
+
+    /// C++: `ESteamNetworkingSocketsDebugOutputType::k_ESteamNetworkingSocketsDebugOutputType_Warning`.
+    #[doc(alias = "k_ESteamNetworkingSocketsDebugOutputType_Warning")]
+    pub const K_E_STEAM_NETWORKING_SOCKETS_DEBUG_OUTPUT_TYPE_WARNING: i32 = 4;
+}
+
+/// C++: `EStringConvertErrorPolicy`. Enum constants with the native integer type.
+pub mod e_string_convert_error_policy {
+    /// C++: `EStringConvertErrorPolicy::_STRINGCONVERTFLAG_ASSERT`.
+    #[doc(alias = "_STRINGCONVERTFLAG_ASSERT")]
+    pub const STRINGCONVERTFLAG_ASSERT: i32 = 4;
+
+    /// C++: `EStringConvertErrorPolicy::_STRINGCONVERTFLAG_FAIL`.
+    #[doc(alias = "_STRINGCONVERTFLAG_FAIL")]
+    pub const STRINGCONVERTFLAG_FAIL: i32 = 2;
+
+    /// C++: `EStringConvertErrorPolicy::_STRINGCONVERTFLAG_SKIP`.
+    #[doc(alias = "_STRINGCONVERTFLAG_SKIP")]
+    pub const STRINGCONVERTFLAG_SKIP: i32 = 1;
+
+    /// C++: `EStringConvertErrorPolicy::_STRINGCONVERTFLAG_TOTALSIZE`.
+    #[doc(alias = "_STRINGCONVERTFLAG_TOTALSIZE")]
+    pub const STRINGCONVERTFLAG_TOTALSIZE: i32 = 8;
+
+    /// C++: `EStringConvertErrorPolicy::STRINGCONVERT_ASSERT_FAIL`.
+    pub const STRINGCONVERT_ASSERT_FAIL: i32 = 6;
+
+    /// C++: `EStringConvertErrorPolicy::STRINGCONVERT_ASSERT_REPLACE`.
+    pub const STRINGCONVERT_ASSERT_REPLACE: i32 = 4;
+
+    /// C++: `EStringConvertErrorPolicy::STRINGCONVERT_ASSERT_SKIP`.
+    pub const STRINGCONVERT_ASSERT_SKIP: i32 = 5;
+
+    /// C++: `EStringConvertErrorPolicy::STRINGCONVERT_FAIL`.
+    pub const STRINGCONVERT_FAIL: i32 = 2;
+
+    /// C++: `EStringConvertErrorPolicy::STRINGCONVERT_REPLACE`.
+    pub const STRINGCONVERT_REPLACE: i32 = 0;
+
+    /// C++: `EStringConvertErrorPolicy::STRINGCONVERT_SKIP`.
+    pub const STRINGCONVERT_SKIP: i32 = 1;
+}
+
+/// C++: `ETextFilteringContext`. Enum constants with the native integer type.
+pub mod e_text_filtering_context {
+    /// C++: `ETextFilteringContext::k_ETextFilteringContextChat`.
+    #[doc(alias = "k_ETextFilteringContextChat")]
+    pub const K_E_TEXT_FILTERING_CONTEXT_CHAT: i32 = 2;
+
+    /// C++: `ETextFilteringContext::k_ETextFilteringContextGameContent`.
+    #[doc(alias = "k_ETextFilteringContextGameContent")]
+    pub const K_E_TEXT_FILTERING_CONTEXT_GAME_CONTENT: i32 = 1;
+
+    /// C++: `ETextFilteringContext::k_ETextFilteringContextName`.
+    #[doc(alias = "k_ETextFilteringContextName")]
+    pub const K_E_TEXT_FILTERING_CONTEXT_NAME: i32 = 3;
+
+    /// C++: `ETextFilteringContext::k_ETextFilteringContextUnknown`.
+    #[doc(alias = "k_ETextFilteringContextUnknown")]
+    pub const K_E_TEXT_FILTERING_CONTEXT_UNKNOWN: i32 = 0;
+}
+
+/// C++: `EUGCContentDescriptorID`. Enum constants with the native integer type.
+pub mod eugc_content_descriptor_id {
+    /// C++: `EUGCContentDescriptorID::k_EUGCContentDescriptor_AdultOnlySexualContent`.
+    #[doc(alias = "k_EUGCContentDescriptor_AdultOnlySexualContent")]
+    pub const K_EUGC_CONTENT_DESCRIPTOR_ADULT_ONLY_SEXUAL_CONTENT: i32 = 3;
+
+    /// C++: `EUGCContentDescriptorID::k_EUGCContentDescriptor_AnyMatureContent`.
+    #[doc(alias = "k_EUGCContentDescriptor_AnyMatureContent")]
+    pub const K_EUGC_CONTENT_DESCRIPTOR_ANY_MATURE_CONTENT: i32 = 5;
+
+    /// C++: `EUGCContentDescriptorID::k_EUGCContentDescriptor_FrequentViolenceOrGore`.
+    #[doc(alias = "k_EUGCContentDescriptor_FrequentViolenceOrGore")]
+    pub const K_EUGC_CONTENT_DESCRIPTOR_FREQUENT_VIOLENCE_OR_GORE: i32 = 2;
+
+    /// C++: `EUGCContentDescriptorID::k_EUGCContentDescriptor_GratuitousSexualContent`.
+    #[doc(alias = "k_EUGCContentDescriptor_GratuitousSexualContent")]
+    pub const K_EUGC_CONTENT_DESCRIPTOR_GRATUITOUS_SEXUAL_CONTENT: i32 = 4;
+
+    /// C++: `EUGCContentDescriptorID::k_EUGCContentDescriptor_NudityOrSexualContent`.
+    #[doc(alias = "k_EUGCContentDescriptor_NudityOrSexualContent")]
+    pub const K_EUGC_CONTENT_DESCRIPTOR_NUDITY_OR_SEXUAL_CONTENT: i32 = 1;
+}
+
+/// C++: `EUGCMatchingUGCType`. Enum constants with the native integer type.
+pub mod eugc_matching_ugc_type {
+    /// C++: `EUGCMatchingUGCType::k_EUGCMatchingUGCType_All`.
+    #[doc(alias = "k_EUGCMatchingUGCType_All")]
+    pub const K_EUGC_MATCHING_UGC_TYPE_ALL: i32 = -1;
+
+    /// C++: `EUGCMatchingUGCType::k_EUGCMatchingUGCType_AllGuides`.
+    #[doc(alias = "k_EUGCMatchingUGCType_AllGuides")]
+    pub const K_EUGC_MATCHING_UGC_TYPE_ALL_GUIDES: i32 = 7;
+
+    /// C++: `EUGCMatchingUGCType::k_EUGCMatchingUGCType_Artwork`.
+    #[doc(alias = "k_EUGCMatchingUGCType_Artwork")]
+    pub const K_EUGC_MATCHING_UGC_TYPE_ARTWORK: i32 = 4;
+
+    /// C++: `EUGCMatchingUGCType::k_EUGCMatchingUGCType_Collections`.
+    #[doc(alias = "k_EUGCMatchingUGCType_Collections")]
+    pub const K_EUGC_MATCHING_UGC_TYPE_COLLECTIONS: i32 = 3;
+
+    /// C++: `EUGCMatchingUGCType::k_EUGCMatchingUGCType_ControllerBindings`.
+    #[doc(alias = "k_EUGCMatchingUGCType_ControllerBindings")]
+    pub const K_EUGC_MATCHING_UGC_TYPE_CONTROLLER_BINDINGS: i32 = 11;
+
+    /// C++: `EUGCMatchingUGCType::k_EUGCMatchingUGCType_GameManagedItems`.
+    #[doc(alias = "k_EUGCMatchingUGCType_GameManagedItems")]
+    pub const K_EUGC_MATCHING_UGC_TYPE_GAME_MANAGED_ITEMS: i32 = 12;
+
+    /// C++: `EUGCMatchingUGCType::k_EUGCMatchingUGCType_IntegratedGuides`.
+    #[doc(alias = "k_EUGCMatchingUGCType_IntegratedGuides")]
+    pub const K_EUGC_MATCHING_UGC_TYPE_INTEGRATED_GUIDES: i32 = 9;
+
+    /// C++: `EUGCMatchingUGCType::k_EUGCMatchingUGCType_Items`.
+    #[doc(alias = "k_EUGCMatchingUGCType_Items")]
+    pub const K_EUGC_MATCHING_UGC_TYPE_ITEMS: i32 = 0;
+
+    /// C++: `EUGCMatchingUGCType::k_EUGCMatchingUGCType_Items_Mtx`.
+    #[doc(alias = "k_EUGCMatchingUGCType_Items_Mtx")]
+    pub const K_EUGC_MATCHING_UGC_TYPE_ITEMS_MTX: i32 = 1;
+
+    /// C++: `EUGCMatchingUGCType::k_EUGCMatchingUGCType_Items_ReadyToUse`.
+    #[doc(alias = "k_EUGCMatchingUGCType_Items_ReadyToUse")]
+    pub const K_EUGC_MATCHING_UGC_TYPE_ITEMS_READY_TO_USE: i32 = 2;
+
+    /// C++: `EUGCMatchingUGCType::k_EUGCMatchingUGCType_Screenshots`.
+    #[doc(alias = "k_EUGCMatchingUGCType_Screenshots")]
+    pub const K_EUGC_MATCHING_UGC_TYPE_SCREENSHOTS: i32 = 6;
+
+    /// C++: `EUGCMatchingUGCType::k_EUGCMatchingUGCType_UsableInGame`.
+    #[doc(alias = "k_EUGCMatchingUGCType_UsableInGame")]
+    pub const K_EUGC_MATCHING_UGC_TYPE_USABLE_IN_GAME: i32 = 10;
+
+    /// C++: `EUGCMatchingUGCType::k_EUGCMatchingUGCType_Videos`.
+    #[doc(alias = "k_EUGCMatchingUGCType_Videos")]
+    pub const K_EUGC_MATCHING_UGC_TYPE_VIDEOS: i32 = 5;
+
+    /// C++: `EUGCMatchingUGCType::k_EUGCMatchingUGCType_WebGuides`.
+    #[doc(alias = "k_EUGCMatchingUGCType_WebGuides")]
+    pub const K_EUGC_MATCHING_UGC_TYPE_WEB_GUIDES: i32 = 8;
+}
+
+/// C++: `EUGCQuery`. Enum constants with the native integer type.
+pub mod eugc_query {
+    /// C++: `EUGCQuery::k_EUGCQuery_AcceptedForGameRankedByAcceptanceDate`.
+    #[doc(alias = "k_EUGCQuery_AcceptedForGameRankedByAcceptanceDate")]
+    pub const K_EUGC_QUERY_ACCEPTED_FOR_GAME_RANKED_BY_ACCEPTANCE_DATE: i32 = 2;
+
+    /// C++: `EUGCQuery::k_EUGCQuery_CreatedByFollowedUsersRankedByPublicationDate`.
+    #[doc(alias = "k_EUGCQuery_CreatedByFollowedUsersRankedByPublicationDate")]
+    pub const K_EUGC_QUERY_CREATED_BY_FOLLOWED_USERS_RANKED_BY_PUBLICATION_DATE: i32 = 7;
+
+    /// C++: `EUGCQuery::k_EUGCQuery_CreatedByFriendsRankedByPublicationDate`.
+    #[doc(alias = "k_EUGCQuery_CreatedByFriendsRankedByPublicationDate")]
+    pub const K_EUGC_QUERY_CREATED_BY_FRIENDS_RANKED_BY_PUBLICATION_DATE: i32 = 5;
+
+    /// C++: `EUGCQuery::k_EUGCQuery_FavoritedByFriendsRankedByPublicationDate`.
+    #[doc(alias = "k_EUGCQuery_FavoritedByFriendsRankedByPublicationDate")]
+    pub const K_EUGC_QUERY_FAVORITED_BY_FRIENDS_RANKED_BY_PUBLICATION_DATE: i32 = 4;
+
+    /// C++: `EUGCQuery::k_EUGCQuery_NotYetRated`.
+    #[doc(alias = "k_EUGCQuery_NotYetRated")]
+    pub const K_EUGC_QUERY_NOT_YET_RATED: i32 = 8;
+
+    /// C++: `EUGCQuery::k_EUGCQuery_RankedByAveragePlaytimeTrend`.
+    #[doc(alias = "k_EUGCQuery_RankedByAveragePlaytimeTrend")]
+    pub const K_EUGC_QUERY_RANKED_BY_AVERAGE_PLAYTIME_TREND: i32 = 15;
+
+    /// C++: `EUGCQuery::k_EUGCQuery_RankedByLastUpdatedDate`.
+    #[doc(alias = "k_EUGCQuery_RankedByLastUpdatedDate")]
+    pub const K_EUGC_QUERY_RANKED_BY_LAST_UPDATED_DATE: i32 = 19;
+
+    /// C++: `EUGCQuery::k_EUGCQuery_RankedByLifetimeAveragePlaytime`.
+    #[doc(alias = "k_EUGCQuery_RankedByLifetimeAveragePlaytime")]
+    pub const K_EUGC_QUERY_RANKED_BY_LIFETIME_AVERAGE_PLAYTIME: i32 = 16;
+
+    /// C++: `EUGCQuery::k_EUGCQuery_RankedByLifetimePlaytimeSessions`.
+    #[doc(alias = "k_EUGCQuery_RankedByLifetimePlaytimeSessions")]
+    pub const K_EUGC_QUERY_RANKED_BY_LIFETIME_PLAYTIME_SESSIONS: i32 = 18;
+
+    /// C++: `EUGCQuery::k_EUGCQuery_RankedByNumTimesReported`.
+    #[doc(alias = "k_EUGCQuery_RankedByNumTimesReported")]
+    pub const K_EUGC_QUERY_RANKED_BY_NUM_TIMES_REPORTED: i32 = 6;
+
+    /// C++: `EUGCQuery::k_EUGCQuery_RankedByPlaytimeSessionsTrend`.
+    #[doc(alias = "k_EUGCQuery_RankedByPlaytimeSessionsTrend")]
+    pub const K_EUGC_QUERY_RANKED_BY_PLAYTIME_SESSIONS_TREND: i32 = 17;
+
+    /// C++: `EUGCQuery::k_EUGCQuery_RankedByPlaytimeTrend`.
+    #[doc(alias = "k_EUGCQuery_RankedByPlaytimeTrend")]
+    pub const K_EUGC_QUERY_RANKED_BY_PLAYTIME_TREND: i32 = 13;
+
+    /// C++: `EUGCQuery::k_EUGCQuery_RankedByPublicationDate`.
+    #[doc(alias = "k_EUGCQuery_RankedByPublicationDate")]
+    pub const K_EUGC_QUERY_RANKED_BY_PUBLICATION_DATE: i32 = 1;
+
+    /// C++: `EUGCQuery::k_EUGCQuery_RankedByTextSearch`.
+    #[doc(alias = "k_EUGCQuery_RankedByTextSearch")]
+    pub const K_EUGC_QUERY_RANKED_BY_TEXT_SEARCH: i32 = 11;
+
+    /// C++: `EUGCQuery::k_EUGCQuery_RankedByTotalPlaytime`.
+    #[doc(alias = "k_EUGCQuery_RankedByTotalPlaytime")]
+    pub const K_EUGC_QUERY_RANKED_BY_TOTAL_PLAYTIME: i32 = 14;
+
+    /// C++: `EUGCQuery::k_EUGCQuery_RankedByTotalUniqueSubscriptions`.
+    #[doc(alias = "k_EUGCQuery_RankedByTotalUniqueSubscriptions")]
+    pub const K_EUGC_QUERY_RANKED_BY_TOTAL_UNIQUE_SUBSCRIPTIONS: i32 = 12;
+
+    /// C++: `EUGCQuery::k_EUGCQuery_RankedByTotalVotesAsc`.
+    #[doc(alias = "k_EUGCQuery_RankedByTotalVotesAsc")]
+    pub const K_EUGC_QUERY_RANKED_BY_TOTAL_VOTES_ASC: i32 = 9;
+
+    /// C++: `EUGCQuery::k_EUGCQuery_RankedByTrend`.
+    #[doc(alias = "k_EUGCQuery_RankedByTrend")]
+    pub const K_EUGC_QUERY_RANKED_BY_TREND: i32 = 3;
+
+    /// C++: `EUGCQuery::k_EUGCQuery_RankedByVote`.
+    #[doc(alias = "k_EUGCQuery_RankedByVote")]
+    pub const K_EUGC_QUERY_RANKED_BY_VOTE: i32 = 0;
+
+    /// C++: `EUGCQuery::k_EUGCQuery_RankedByVotesUp`.
+    #[doc(alias = "k_EUGCQuery_RankedByVotesUp")]
+    pub const K_EUGC_QUERY_RANKED_BY_VOTES_UP: i32 = 10;
+}
+
+/// C++: `EUniverse`. Enum constants with the native integer type.
+pub mod e_universe {
+    /// C++: `EUniverse::k_EUniverseBeta`.
+    #[doc(alias = "k_EUniverseBeta")]
+    pub const K_E_UNIVERSE_BETA: i32 = 2;
+
+    /// C++: `EUniverse::k_EUniverseDev`.
+    #[doc(alias = "k_EUniverseDev")]
+    pub const K_E_UNIVERSE_DEV: i32 = 4;
+
+    /// C++: `EUniverse::k_EUniverseInternal`.
+    #[doc(alias = "k_EUniverseInternal")]
+    pub const K_E_UNIVERSE_INTERNAL: i32 = 3;
+
+    /// C++: `EUniverse::k_EUniverseInvalid`.
+    #[doc(alias = "k_EUniverseInvalid")]
+    pub const K_E_UNIVERSE_INVALID: i32 = 0;
+
+    /// C++: `EUniverse::k_EUniverseMax`.
+    #[doc(alias = "k_EUniverseMax")]
+    pub const K_E_UNIVERSE_MAX: i32 = 5;
+
+    /// C++: `EUniverse::k_EUniversePublic`.
+    #[doc(alias = "k_EUniversePublic")]
+    pub const K_E_UNIVERSE_PUBLIC: i32 = 1;
+}
+
+/// C++: `EUserHasLicenseForAppResult`. Enum constants with the native integer type.
+pub mod e_user_has_license_for_app_result {
+    /// C++: `EUserHasLicenseForAppResult::k_EUserHasLicenseResultDoesNotHaveLicense`.
+    #[doc(alias = "k_EUserHasLicenseResultDoesNotHaveLicense")]
+    pub const K_E_USER_HAS_LICENSE_RESULT_DOES_NOT_HAVE_LICENSE: i32 = 1;
+
+    /// C++: `EUserHasLicenseForAppResult::k_EUserHasLicenseResultHasLicense`.
+    #[doc(alias = "k_EUserHasLicenseResultHasLicense")]
+    pub const K_E_USER_HAS_LICENSE_RESULT_HAS_LICENSE: i32 = 0;
+
+    /// C++: `EUserHasLicenseForAppResult::k_EUserHasLicenseResultNoAuth`.
+    #[doc(alias = "k_EUserHasLicenseResultNoAuth")]
+    pub const K_E_USER_HAS_LICENSE_RESULT_NO_AUTH: i32 = 2;
+}
+
+/// C++: `EUserUGCList`. Enum constants with the native integer type.
+pub mod e_user_ugc_list {
+    /// C++: `EUserUGCList::k_EUserUGCList_Favorited`.
+    #[doc(alias = "k_EUserUGCList_Favorited")]
+    pub const K_E_USER_UGC_LIST_FAVORITED: i32 = 5;
+
+    /// C++: `EUserUGCList::k_EUserUGCList_Followed`.
+    #[doc(alias = "k_EUserUGCList_Followed")]
+    pub const K_E_USER_UGC_LIST_FOLLOWED: i32 = 8;
+
+    /// C++: `EUserUGCList::k_EUserUGCList_Published`.
+    #[doc(alias = "k_EUserUGCList_Published")]
+    pub const K_E_USER_UGC_LIST_PUBLISHED: i32 = 0;
+
+    /// C++: `EUserUGCList::k_EUserUGCList_Subscribed`.
+    #[doc(alias = "k_EUserUGCList_Subscribed")]
+    pub const K_E_USER_UGC_LIST_SUBSCRIBED: i32 = 6;
+
+    /// C++: `EUserUGCList::k_EUserUGCList_UsedOrPlayed`.
+    #[doc(alias = "k_EUserUGCList_UsedOrPlayed")]
+    pub const K_E_USER_UGC_LIST_USED_OR_PLAYED: i32 = 7;
+
+    /// C++: `EUserUGCList::k_EUserUGCList_VotedDown`.
+    #[doc(alias = "k_EUserUGCList_VotedDown")]
+    pub const K_E_USER_UGC_LIST_VOTED_DOWN: i32 = 3;
+
+    /// C++: `EUserUGCList::k_EUserUGCList_VotedOn`.
+    #[doc(alias = "k_EUserUGCList_VotedOn")]
+    pub const K_E_USER_UGC_LIST_VOTED_ON: i32 = 1;
+
+    /// C++: `EUserUGCList::k_EUserUGCList_VotedUp`.
+    #[doc(alias = "k_EUserUGCList_VotedUp")]
+    pub const K_E_USER_UGC_LIST_VOTED_UP: i32 = 2;
+
+    /// C++: `EUserUGCList::k_EUserUGCList_WillVoteLater`.
+    #[doc(alias = "k_EUserUGCList_WillVoteLater")]
+    pub const K_E_USER_UGC_LIST_WILL_VOTE_LATER: i32 = 4;
+}
+
+/// C++: `EUserUGCListSortOrder`. Enum constants with the native integer type.
+pub mod e_user_ugc_list_sort_order {
+    /// C++: `EUserUGCListSortOrder::k_EUserUGCListSortOrder_CreationOrderAsc`.
+    #[doc(alias = "k_EUserUGCListSortOrder_CreationOrderAsc")]
+    pub const K_E_USER_UGC_LIST_SORT_ORDER_CREATION_ORDER_ASC: i32 = 1;
+
+    /// C++: `EUserUGCListSortOrder::k_EUserUGCListSortOrder_CreationOrderDesc`.
+    #[doc(alias = "k_EUserUGCListSortOrder_CreationOrderDesc")]
+    pub const K_E_USER_UGC_LIST_SORT_ORDER_CREATION_ORDER_DESC: i32 = 0;
+
+    /// C++: `EUserUGCListSortOrder::k_EUserUGCListSortOrder_ForModeration`.
+    #[doc(alias = "k_EUserUGCListSortOrder_ForModeration")]
+    pub const K_E_USER_UGC_LIST_SORT_ORDER_FOR_MODERATION: i32 = 6;
+
+    /// C++: `EUserUGCListSortOrder::k_EUserUGCListSortOrder_LastUpdatedDesc`.
+    #[doc(alias = "k_EUserUGCListSortOrder_LastUpdatedDesc")]
+    pub const K_E_USER_UGC_LIST_SORT_ORDER_LAST_UPDATED_DESC: i32 = 3;
+
+    /// C++: `EUserUGCListSortOrder::k_EUserUGCListSortOrder_SubscriptionDateDesc`.
+    #[doc(alias = "k_EUserUGCListSortOrder_SubscriptionDateDesc")]
+    pub const K_E_USER_UGC_LIST_SORT_ORDER_SUBSCRIPTION_DATE_DESC: i32 = 4;
+
+    /// C++: `EUserUGCListSortOrder::k_EUserUGCListSortOrder_TitleAsc`.
+    #[doc(alias = "k_EUserUGCListSortOrder_TitleAsc")]
+    pub const K_E_USER_UGC_LIST_SORT_ORDER_TITLE_ASC: i32 = 2;
+
+    /// C++: `EUserUGCListSortOrder::k_EUserUGCListSortOrder_VoteScoreDesc`.
+    #[doc(alias = "k_EUserUGCListSortOrder_VoteScoreDesc")]
+    pub const K_E_USER_UGC_LIST_SORT_ORDER_VOTE_SCORE_DESC: i32 = 5;
+}
+
+/// C++: `EVoiceResult`. Enum constants with the native integer type.
+pub mod e_voice_result {
+    /// C++: `EVoiceResult::k_EVoiceResultBufferTooSmall`.
+    #[doc(alias = "k_EVoiceResultBufferTooSmall")]
+    pub const K_E_VOICE_RESULT_BUFFER_TOO_SMALL: i32 = 4;
+
+    /// C++: `EVoiceResult::k_EVoiceResultDataCorrupted`.
+    #[doc(alias = "k_EVoiceResultDataCorrupted")]
+    pub const K_E_VOICE_RESULT_DATA_CORRUPTED: i32 = 5;
+
+    /// C++: `EVoiceResult::k_EVoiceResultNotInitialized`.
+    #[doc(alias = "k_EVoiceResultNotInitialized")]
+    pub const K_E_VOICE_RESULT_NOT_INITIALIZED: i32 = 1;
+
+    /// C++: `EVoiceResult::k_EVoiceResultNotRecording`.
+    #[doc(alias = "k_EVoiceResultNotRecording")]
+    pub const K_E_VOICE_RESULT_NOT_RECORDING: i32 = 2;
+
+    /// C++: `EVoiceResult::k_EVoiceResultNoData`.
+    #[doc(alias = "k_EVoiceResultNoData")]
+    pub const K_E_VOICE_RESULT_NO_DATA: i32 = 3;
+
+    /// C++: `EVoiceResult::k_EVoiceResultOK`.
+    #[doc(alias = "k_EVoiceResultOK")]
+    pub const K_E_VOICE_RESULT_OK: i32 = 0;
+
+    /// C++: `EVoiceResult::k_EVoiceResultReceiverDidNotAnswer`.
+    #[doc(alias = "k_EVoiceResultReceiverDidNotAnswer")]
+    pub const K_E_VOICE_RESULT_RECEIVER_DID_NOT_ANSWER: i32 = 9;
+
+    /// C++: `EVoiceResult::k_EVoiceResultReceiverOutOfDate`.
+    #[doc(alias = "k_EVoiceResultReceiverOutOfDate")]
+    pub const K_E_VOICE_RESULT_RECEIVER_OUT_OF_DATE: i32 = 8;
+
+    /// C++: `EVoiceResult::k_EVoiceResultRestricted`.
+    #[doc(alias = "k_EVoiceResultRestricted")]
+    pub const K_E_VOICE_RESULT_RESTRICTED: i32 = 6;
+
+    /// C++: `EVoiceResult::k_EVoiceResultUnsupportedCodec`.
+    #[doc(alias = "k_EVoiceResultUnsupportedCodec")]
+    pub const K_E_VOICE_RESULT_UNSUPPORTED_CODEC: i32 = 7;
+}
+
+/// C++: `EWorkshopFileType`. Enum constants with the native integer type.
+pub mod e_workshop_file_type {
+    /// C++: `EWorkshopFileType::k_EWorkshopFileTypeArt`.
+    #[doc(alias = "k_EWorkshopFileTypeArt")]
+    pub const K_E_WORKSHOP_FILE_TYPE_ART: i32 = 3;
+
+    /// C++: `EWorkshopFileType::k_EWorkshopFileTypeClip`.
+    #[doc(alias = "k_EWorkshopFileTypeClip")]
+    pub const K_E_WORKSHOP_FILE_TYPE_CLIP: i32 = 16;
+
+    /// C++: `EWorkshopFileType::k_EWorkshopFileTypeCollection`.
+    #[doc(alias = "k_EWorkshopFileTypeCollection")]
+    pub const K_E_WORKSHOP_FILE_TYPE_COLLECTION: i32 = 2;
+
+    /// C++: `EWorkshopFileType::k_EWorkshopFileTypeCommunity`.
+    #[doc(alias = "k_EWorkshopFileTypeCommunity")]
+    pub const K_E_WORKSHOP_FILE_TYPE_COMMUNITY: i32 = 0;
+
+    /// C++: `EWorkshopFileType::k_EWorkshopFileTypeConcept`.
+    #[doc(alias = "k_EWorkshopFileTypeConcept")]
+    pub const K_E_WORKSHOP_FILE_TYPE_CONCEPT: i32 = 8;
+
+    /// C++: `EWorkshopFileType::k_EWorkshopFileTypeControllerBinding`.
+    #[doc(alias = "k_EWorkshopFileTypeControllerBinding")]
+    pub const K_E_WORKSHOP_FILE_TYPE_CONTROLLER_BINDING: i32 = 12;
+
+    /// C++: `EWorkshopFileType::k_EWorkshopFileTypeFirst`.
+    #[doc(alias = "k_EWorkshopFileTypeFirst")]
+    pub const K_E_WORKSHOP_FILE_TYPE_FIRST: i32 = 0;
+
+    /// C++: `EWorkshopFileType::k_EWorkshopFileTypeGame`.
+    #[doc(alias = "k_EWorkshopFileTypeGame")]
+    pub const K_E_WORKSHOP_FILE_TYPE_GAME: i32 = 6;
+
+    /// C++: `EWorkshopFileType::k_EWorkshopFileTypeGameManagedItem`.
+    #[doc(alias = "k_EWorkshopFileTypeGameManagedItem")]
+    pub const K_E_WORKSHOP_FILE_TYPE_GAME_MANAGED_ITEM: i32 = 15;
+
+    /// C++: `EWorkshopFileType::k_EWorkshopFileTypeIntegratedGuide`.
+    #[doc(alias = "k_EWorkshopFileTypeIntegratedGuide")]
+    pub const K_E_WORKSHOP_FILE_TYPE_INTEGRATED_GUIDE: i32 = 10;
+
+    /// C++: `EWorkshopFileType::k_EWorkshopFileTypeMax`.
+    #[doc(alias = "k_EWorkshopFileTypeMax")]
+    pub const K_E_WORKSHOP_FILE_TYPE_MAX: i32 = 17;
+
+    /// C++: `EWorkshopFileType::k_EWorkshopFileTypeMerch`.
+    #[doc(alias = "k_EWorkshopFileTypeMerch")]
+    pub const K_E_WORKSHOP_FILE_TYPE_MERCH: i32 = 11;
+
+    /// C++: `EWorkshopFileType::k_EWorkshopFileTypeMicrotransaction`.
+    #[doc(alias = "k_EWorkshopFileTypeMicrotransaction")]
+    pub const K_E_WORKSHOP_FILE_TYPE_MICROTRANSACTION: i32 = 1;
+
+    /// C++: `EWorkshopFileType::k_EWorkshopFileTypeScreenshot`.
+    #[doc(alias = "k_EWorkshopFileTypeScreenshot")]
+    pub const K_E_WORKSHOP_FILE_TYPE_SCREENSHOT: i32 = 5;
+
+    /// C++: `EWorkshopFileType::k_EWorkshopFileTypeSoftware`.
+    #[doc(alias = "k_EWorkshopFileTypeSoftware")]
+    pub const K_E_WORKSHOP_FILE_TYPE_SOFTWARE: i32 = 7;
+
+    /// C++: `EWorkshopFileType::k_EWorkshopFileTypeSteamworksAccessInvite`.
+    #[doc(alias = "k_EWorkshopFileTypeSteamworksAccessInvite")]
+    pub const K_E_WORKSHOP_FILE_TYPE_STEAMWORKS_ACCESS_INVITE: i32 = 13;
+
+    /// C++: `EWorkshopFileType::k_EWorkshopFileTypeSteamVideo`.
+    #[doc(alias = "k_EWorkshopFileTypeSteamVideo")]
+    pub const K_E_WORKSHOP_FILE_TYPE_STEAM_VIDEO: i32 = 14;
+
+    /// C++: `EWorkshopFileType::k_EWorkshopFileTypeVideo`.
+    #[doc(alias = "k_EWorkshopFileTypeVideo")]
+    pub const K_E_WORKSHOP_FILE_TYPE_VIDEO: i32 = 4;
+
+    /// C++: `EWorkshopFileType::k_EWorkshopFileTypeWebGuide`.
+    #[doc(alias = "k_EWorkshopFileTypeWebGuide")]
+    pub const K_E_WORKSHOP_FILE_TYPE_WEB_GUIDE: i32 = 9;
+}
+
+/// C++: `EncryptedMessageKeyType_t`. Enum constants with the native integer type.
+pub mod encrypted_message_key_type {
+    /// C++: `EncryptedMessageKeyType_t::kEncryptedMessageKeyType_None`.
+    #[doc(alias = "kEncryptedMessageKeyType_None")]
+    pub const K_ENCRYPTED_MESSAGE_KEY_TYPE_NONE: i32 = 0;
+
+    /// C++: `EncryptedMessageKeyType_t::kEncryptedMessageKeyType_Private`.
+    #[doc(alias = "kEncryptedMessageKeyType_Private")]
+    pub const K_ENCRYPTED_MESSAGE_KEY_TYPE_PRIVATE: i32 = 1;
+
+    /// C++: `EncryptedMessageKeyType_t::kEncryptedMessageKeyType_Public`.
+    #[doc(alias = "kEncryptedMessageKeyType_Public")]
+    pub const K_ENCRYPTED_MESSAGE_KEY_TYPE_PUBLIC: i32 = 2;
+}
+
+/// C++: `EngineServiceActivateType_t`. Enum constants with the native integer type.
+pub mod engine_service_activate_type {
+    /// C++: `EngineServiceActivateType_t::ENGINE_SERVICE_ACTIVATE_ALWAYS`.
+    #[doc(alias = "ENGINE_SERVICE_ACTIVATE_ALWAYS")]
+    pub const ALWAYS: i32 = 1;
+
+    /// C++: `EngineServiceActivateType_t::ENGINE_SERVICE_ACTIVATE_IF_ADDED_BY_LOOP_MODE`.
+    #[doc(alias = "ENGINE_SERVICE_ACTIVATE_IF_ADDED_BY_LOOP_MODE")]
+    pub const IF_ADDED_BY_LOOP_MODE: i32 = 2;
+
+    /// C++: `EngineServiceActivateType_t::ENGINE_SERVICE_ACTIVATE_NEVER`.
+    #[doc(alias = "ENGINE_SERVICE_ACTIVATE_NEVER")]
+    pub const NEVER: i32 = 0;
+}
+
+/// C++: `EntityClassFlags_t`. Enum constants with the native integer type.
+pub mod entity_class_flags {
+    /// C++: `EntityClassFlags_t::ECF_ALIAS`.
+    pub const ECF_ALIAS: i32 = 2;
+
+    /// C++: `EntityClassFlags_t::ECF_ALTERNATE_BASELINES_USE_RECIPIENTS_FILTERS`.
+    pub const ECF_ALTERNATE_BASELINES_USE_RECIPIENTS_FILTERS: i32 = 512;
+
+    /// C++: `EntityClassFlags_t::ECF_ALWAYS_SPAWN_ON_CLIENT`.
+    pub const ECF_ALWAYS_SPAWN_ON_CLIENT: i32 = 16;
+
+    /// C++: `EntityClassFlags_t::ECF_ANONYMOUS_ENTITY`.
+    pub const ECF_ANONYMOUS_ENTITY: i32 = 64;
+
+    /// C++: `EntityClassFlags_t::ECF_BECOME_SUSPENDED_INSTEAD_OF_DORMANT`.
+    pub const ECF_BECOME_SUSPENDED_INSTEAD_OF_DORMANT: i32 = 32;
+
+    /// C++: `EntityClassFlags_t::ECF_FORCE_WORLDGROUPID`.
+    pub const ECF_FORCE_WORLDGROUPID: i32 = 1024;
+
+    /// C++: `EntityClassFlags_t::ECF_HAS_ALTERNATE_BASELINES`.
+    pub const ECF_HAS_ALTERNATE_BASELINES: i32 = 256;
+
+    /// C++: `EntityClassFlags_t::ECF_HAS_REQUIRED_ENTITY_HANDLE`.
+    pub const ECF_HAS_REQUIRED_ENTITY_HANDLE: i32 = 8;
+
+    /// C++: `EntityClassFlags_t::ECF_NOT_NETWORKED`.
+    pub const ECF_NOT_NETWORKED: i32 = 1;
+
+    /// C++: `EntityClassFlags_t::ECF_PRECACHE_NETWORKED_ENTITY_ON_CLIENT`.
+    pub const ECF_PRECACHE_NETWORKED_ENTITY_ON_CLIENT: i32 = 128;
+
+    /// C++: `EntityClassFlags_t::ECF_SPAWN_GROUP_HANDLE_INVALID`.
+    pub const ECF_SPAWN_GROUP_HANDLE_INVALID: i32 = 4;
+}
+
+/// C++: `EntityClassInfoFlags_t`. Enum constants with the native integer type.
+pub mod entity_class_info_flags {
+    /// C++: `EntityClassInfoFlags_t::ECIF_NOT_SPAWNABLE`.
+    pub const ECIF_NOT_SPAWNABLE: i32 = 1;
+}
+
+/// C++: `EntityEffects_t`. Enum constants with the native integer type.
+pub mod entity_effects {
+    /// C++: `EntityEffects_t::DEPRICATED_EF_NOINTERP`.
+    pub const DEPRICATED_EF_NOINTERP: u16 = 8;
+
+    /// C++: `EntityEffects_t::EF_MAX_BITS`.
+    pub const EF_MAX_BITS: u16 = 10;
+
+    /// C++: `EntityEffects_t::EF_NODRAW`.
+    pub const EF_NODRAW: u16 = 32;
+
+    /// C++: `EntityEffects_t::EF_NODRAW_BUT_TRANSMIT`.
+    pub const EF_NODRAW_BUT_TRANSMIT: u16 = 1024;
+
+    /// C++: `EntityEffects_t::EF_NORECEIVESHADOW`.
+    pub const EF_NORECEIVESHADOW: u16 = 64;
+
+    /// C++: `EntityEffects_t::EF_NOSHADOW`.
+    pub const EF_NOSHADOW: u16 = 16;
+
+    /// C++: `EntityEffects_t::EF_PARENT_ANIMATES`.
+    pub const EF_PARENT_ANIMATES: u16 = 512;
+}
+
+/// C++: `EntityFlags_t`. Enum constants with the native integer type.
+pub mod entity_flags {
+    /// C++: `EntityFlags_t::EF_DELETE_IN_PROGRESS`.
+    pub const EF_DELETE_IN_PROGRESS: u32 = 16;
+
+    /// C++: `EntityFlags_t::EF_HAS_BEEN_UNSERIALIZED`.
+    pub const EF_HAS_BEEN_UNSERIALIZED: u32 = 4096;
+
+    /// C++: `EntityFlags_t::EF_IN_POST_DATA_UPDATE`.
+    pub const EF_IN_POST_DATA_UPDATE: u32 = 8;
+
+    /// C++: `EntityFlags_t::EF_IN_STAGING_LIST`.
+    pub const EF_IN_STAGING_LIST: u32 = 4;
+
+    /// C++: `EntityFlags_t::EF_IN_STASIS`.
+    pub const EF_IN_STASIS: u32 = 32;
+
+    /// C++: `EntityFlags_t::EF_IS_ANONYMOUS_ALLOCATION`.
+    pub const EF_IS_ANONYMOUS_ALLOCATION: u32 = 16384;
+
+    /// C++: `EntityFlags_t::EF_IS_CONSTRUCTION_IN_PROGRESS`.
+    pub const EF_IS_CONSTRUCTION_IN_PROGRESS: u32 = 1024;
+
+    /// C++: `EntityFlags_t::EF_IS_DORMANT`.
+    pub const EF_IS_DORMANT: u32 = 128;
+
+    /// C++: `EntityFlags_t::EF_IS_INVALID_EHANDLE`.
+    pub const EF_IS_INVALID_EHANDLE: u32 = 1;
+
+    /// C++: `EntityFlags_t::EF_IS_ISOLATED_ALLOCATION`.
+    pub const EF_IS_ISOLATED_ALLOCATION: u32 = 2048;
+
+    /// C++: `EntityFlags_t::EF_IS_ISOLATED_ALLOCATION_NETWORKABLE`.
+    pub const EF_IS_ISOLATED_ALLOCATION_NETWORKABLE: u32 = 64;
+
+    /// C++: `EntityFlags_t::EF_IS_PRE_SPAWN`.
+    pub const EF_IS_PRE_SPAWN: u32 = 256;
+
+    /// C++: `EntityFlags_t::EF_IS_SUSPENDED`.
+    pub const EF_IS_SUSPENDED: u32 = 8192;
+
+    /// C++: `EntityFlags_t::EF_MARKED_FOR_DELETE`.
+    pub const EF_MARKED_FOR_DELETE: u32 = 512;
+
+    /// C++: `EntityFlags_t::EF_SPAWN_IN_PROGRESS`.
+    pub const EF_SPAWN_IN_PROGRESS: u32 = 2;
+
+    /// C++: `EntityFlags_t::EF_SUSPEND_OUTSIDE_PVS`.
+    pub const EF_SUSPEND_OUTSIDE_PVS: u32 = 32768;
+}
+
+/// C++: `EntityIOTargetType_t`. Enum constants with the native integer type.
+pub mod entity_io_target_type {
+    /// C++: `EntityIOTargetType_t::ENTITY_IO_TARGET_EHANDLE`.
+    #[doc(alias = "ENTITY_IO_TARGET_EHANDLE")]
+    pub const EHANDLE: i32 = 6;
+
+    /// C++: `EntityIOTargetType_t::ENTITY_IO_TARGET_ENTITYNAME`.
+    #[doc(alias = "ENTITY_IO_TARGET_ENTITYNAME")]
+    pub const ENTITYNAME: i32 = 2;
+
+    /// C++: `EntityIOTargetType_t::ENTITY_IO_TARGET_ENTITYNAME_OR_CLASSNAME`.
+    #[doc(alias = "ENTITY_IO_TARGET_ENTITYNAME_OR_CLASSNAME")]
+    pub const ENTITYNAME_OR_CLASSNAME: i32 = 7;
+
+    /// C++: `EntityIOTargetType_t::ENTITY_IO_TARGET_INVALID`.
+    #[doc(alias = "ENTITY_IO_TARGET_INVALID")]
+    pub const INVALID: i32 = -1;
+}
+
+/// C++: `EntityKVAllocatorType_t`. Enum constants with the native integer type.
+pub mod entity_kv_allocator_type {
+    /// C++: `EntityKVAllocatorType_t::EKV_ALLOCATOR_ENTSYSTEM_1`.
+    pub const EKV_ALLOCATOR_ENTSYSTEM_1: u8 = 1;
+
+    /// C++: `EntityKVAllocatorType_t::EKV_ALLOCATOR_ENTSYSTEM_2`.
+    pub const EKV_ALLOCATOR_ENTSYSTEM_2: u8 = 2;
+
+    /// C++: `EntityKVAllocatorType_t::EKV_ALLOCATOR_EXTERNAL`.
+    pub const EKV_ALLOCATOR_EXTERNAL: u8 = 3;
+
+    /// C++: `EntityKVAllocatorType_t::EKV_ALLOCATOR_NORMAL`.
+    pub const EKV_ALLOCATOR_NORMAL: u8 = 0;
+}
+
+/// C++: `EventMapRegistrationType_t`. Enum constants with the native integer type.
+pub mod event_map_registration_type {
+    /// C++: `EventMapRegistrationType_t::EVENT_MAP_REGISTER`.
+    pub const EVENT_MAP_REGISTER: i32 = 0;
+
+    /// C++: `EventMapRegistrationType_t::EVENT_MAP_UNREGISTER`.
+    pub const EVENT_MAP_UNREGISTER: i32 = 1;
+}
+
+/// C++: `FSAsyncFlags_t`. Enum constants with the native integer type.
+pub mod fs_async_flags {
+    /// C++: `FSAsyncFlags_t::FSASYNC_FLAGS_ALLOCNOFREE`.
+    #[doc(alias = "FSASYNC_FLAGS_ALLOCNOFREE")]
+    pub const ALLOCNOFREE: i32 = 1;
+
+    /// C++: `FSAsyncFlags_t::FSASYNC_FLAGS_FREEDATAPTR`.
+    #[doc(alias = "FSASYNC_FLAGS_FREEDATAPTR")]
+    pub const FREEDATAPTR: i32 = 2;
+
+    /// C++: `FSAsyncFlags_t::FSASYNC_FLAGS_NULLTERMINATE`.
+    #[doc(alias = "FSASYNC_FLAGS_NULLTERMINATE")]
+    pub const NULLTERMINATE: i32 = 8;
+
+    /// C++: `FSAsyncFlags_t::FSASYNC_FLAGS_SYNC`.
+    #[doc(alias = "FSASYNC_FLAGS_SYNC")]
+    pub const SYNC: i32 = 4;
+}
+
+/// C++: `FSAsyncStatus_t`. Enum constants with the native integer type.
+pub mod fs_async_status {
+    /// C++: `FSAsyncStatus_t::FSASYNC_STATUS_ABORTED`.
+    #[doc(alias = "FSASYNC_STATUS_ABORTED")]
+    pub const ABORTED: i32 = 3;
+
+    /// C++: `FSAsyncStatus_t::FSASYNC_ERR_ALIGNMENT`.
+    pub const FSASYNC_ERR_ALIGNMENT: i32 = -6;
+
+    /// C++: `FSAsyncStatus_t::FSASYNC_ERR_FAILURE`.
+    pub const FSASYNC_ERR_FAILURE: i32 = -5;
+
+    /// C++: `FSAsyncStatus_t::FSASYNC_ERR_FILEOPEN`.
+    pub const FSASYNC_ERR_FILEOPEN: i32 = -1;
+
+    /// C++: `FSAsyncStatus_t::FSASYNC_ERR_NOMEMORY`.
+    pub const FSASYNC_ERR_NOMEMORY: i32 = -3;
+
+    /// C++: `FSAsyncStatus_t::FSASYNC_ERR_READING`.
+    pub const FSASYNC_ERR_READING: i32 = -4;
+
+    /// C++: `FSAsyncStatus_t::FSASYNC_ERR_UNKNOWNID`.
+    pub const FSASYNC_ERR_UNKNOWNID: i32 = -2;
+
+    /// C++: `FSAsyncStatus_t::FSASYNC_OK`.
+    pub const FSASYNC_OK: i32 = 0;
+
+    /// C++: `FSAsyncStatus_t::FSASYNC_STATUS_INPROGRESS`.
+    #[doc(alias = "FSASYNC_STATUS_INPROGRESS")]
+    pub const INPROGRESS: i32 = 2;
+
+    /// C++: `FSAsyncStatus_t::FSASYNC_STATUS_PENDING`.
+    #[doc(alias = "FSASYNC_STATUS_PENDING")]
+    pub const PENDING: i32 = 1;
+
+    /// C++: `FSAsyncStatus_t::FSASYNC_STATUS_UNSERVICED`.
+    #[doc(alias = "FSASYNC_STATUS_UNSERVICED")]
+    pub const UNSERVICED: i32 = 4;
+}
+
+/// C++: `FileSystemSeek_t`. Enum constants with the native integer type.
+pub mod file_system_seek {
+    /// C++: `FileSystemSeek_t::FILESYSTEM_SEEK_CURRENT`.
+    #[doc(alias = "FILESYSTEM_SEEK_CURRENT")]
+    pub const CURRENT: i32 = 1;
+
+    /// C++: `FileSystemSeek_t::FILESYSTEM_SEEK_HEAD`.
+    #[doc(alias = "FILESYSTEM_SEEK_HEAD")]
+    pub const HEAD: i32 = 0;
+
+    /// C++: `FileSystemSeek_t::FILESYSTEM_SEEK_TAIL`.
+    #[doc(alias = "FILESYSTEM_SEEK_TAIL")]
+    pub const TAIL: i32 = 2;
+}
+
+/// C++: `FileWarningLevel_t`. Enum constants with the native integer type.
+pub mod file_warning_level {
+    /// C++: `FileWarningLevel_t::FILESYSTEM_WARNING`.
+    pub const FILESYSTEM_WARNING: i32 = -1;
+
+    /// C++: `FileWarningLevel_t::FILESYSTEM_WARNING_QUIET`.
+    pub const FILESYSTEM_WARNING_QUIET: i32 = 0;
+
+    /// C++: `FileWarningLevel_t::FILESYSTEM_WARNING_REPORTALLACCESSES`.
+    pub const FILESYSTEM_WARNING_REPORTALLACCESSES: i32 = 3;
+
+    /// C++: `FileWarningLevel_t::FILESYSTEM_WARNING_REPORTALLACCESSES_ASYNC`.
+    pub const FILESYSTEM_WARNING_REPORTALLACCESSES_ASYNC: i32 = 6;
+
+    /// C++: `FileWarningLevel_t::FILESYSTEM_WARNING_REPORTALLACCESSES_READ`.
+    pub const FILESYSTEM_WARNING_REPORTALLACCESSES_READ: i32 = 4;
+
+    /// C++: `FileWarningLevel_t::FILESYSTEM_WARNING_REPORTALLACCESSES_READWRITE`.
+    pub const FILESYSTEM_WARNING_REPORTALLACCESSES_READWRITE: i32 = 5;
+
+    /// C++: `FileWarningLevel_t::FILESYSTEM_WARNING_REPORTUNCLOSED`.
+    pub const FILESYSTEM_WARNING_REPORTUNCLOSED: i32 = 1;
+
+    /// C++: `FileWarningLevel_t::FILESYSTEM_WARNING_REPORTUSAGE`.
+    pub const FILESYSTEM_WARNING_REPORTUSAGE: i32 = 2;
+}
+
+/// C++: `FilesystemMountRetval_t`. Enum constants with the native integer type.
+pub mod filesystem_mount_retval {
+    /// C++: `FilesystemMountRetval_t::FILESYSTEM_MOUNT_FAILED`.
+    pub const FILESYSTEM_MOUNT_FAILED: i32 = 1;
+
+    /// C++: `FilesystemMountRetval_t::FILESYSTEM_MOUNT_OK`.
+    pub const FILESYSTEM_MOUNT_OK: i32 = 0;
+}
+
+/// C++: `FilesystemOpenExFlags_t`. Enum constants with the native integer type.
+pub mod filesystem_open_ex_flags {
+    /// C++: `FilesystemOpenExFlags_t::FSOPEN_FORCE_TRACK_CRC`.
+    pub const FSOPEN_FORCE_TRACK_CRC: i32 = 2;
+
+    /// C++: `FilesystemOpenExFlags_t::FSOPEN_NEVERINPACK`.
+    pub const FSOPEN_NEVERINPACK: i32 = 4;
+
+    /// C++: `FilesystemOpenExFlags_t::FSOPEN_UNBUFFERED`.
+    pub const FSOPEN_UNBUFFERED: i32 = 1;
+}
+
+/// C++: `Flags_t`. Enum constants with the native integer type.
+pub mod flags {
+    /// C++: `Flags_t::FL_AIMTARGET`.
+    pub const FL_AIMTARGET: u32 = 65536;
+
+    /// C++: `Flags_t::FL_ATCONTROLS`.
+    pub const FL_ATCONTROLS: u32 = 64;
+
+    /// C++: `Flags_t::FL_BASEVELOCITY`.
+    pub const FL_BASEVELOCITY: u32 = 8388608;
+
+    /// C++: `Flags_t::FL_BOT`.
+    pub const FL_BOT: u32 = 16;
+
+    /// C++: `Flags_t::FL_CLIENT`.
+    pub const FL_CLIENT: u32 = 128;
+
+    /// C++: `Flags_t::FL_CONVEYOR`.
+    pub const FL_CONVEYOR: u32 = 16777216;
+
+    /// C++: `Flags_t::FL_DISSOLVING`.
+    pub const FL_DISSOLVING: u32 = 268435456;
+
+    /// C++: `Flags_t::FL_DONTTOUCH`.
+    pub const FL_DONTTOUCH: u32 = 4194304;
+
+    /// C++: `Flags_t::FL_DUCKING`.
+    pub const FL_DUCKING: u32 = 2;
+
+    /// C++: `Flags_t::FL_FAKECLIENT`.
+    pub const FL_FAKECLIENT: u32 = 256;
+
+    /// C++: `Flags_t::FL_FLY`.
+    pub const FL_FLY: u32 = 1024;
+
+    /// C++: `Flags_t::FL_FROZEN`.
+    pub const FL_FROZEN: u32 = 32;
+
+    /// C++: `Flags_t::FL_GODMODE`.
+    pub const FL_GODMODE: u32 = 16384;
+
+    /// C++: `Flags_t::FL_GRENADE`.
+    pub const FL_GRENADE: u32 = 1048576;
+
+    /// C++: `Flags_t::FL_IN_VEHICLE`.
+    pub const FL_IN_VEHICLE: u32 = 4096;
+
+    /// C++: `Flags_t::FL_NOTARGET`.
+    pub const FL_NOTARGET: u32 = 32768;
+
+    /// C++: `Flags_t::FL_OBJECT`.
+    pub const FL_OBJECT: u32 = 33554432;
+
+    /// C++: `Flags_t::FL_ONFIRE`.
+    pub const FL_ONFIRE: u32 = 134217728;
+
+    /// C++: `Flags_t::FL_ONGROUND`.
+    pub const FL_ONGROUND: u32 = 1;
+
+    /// C++: `Flags_t::FL_SUPPRESS_SAVE`.
+    pub const FL_SUPPRESS_SAVE: u32 = 2048;
+
+    /// C++: `Flags_t::FL_TRANSRAGDOLL`.
+    pub const FL_TRANSRAGDOLL: u32 = 536870912;
+
+    /// C++: `Flags_t::FL_UNBLOCKABLE_BY_PLAYER`.
+    pub const FL_UNBLOCKABLE_BY_PLAYER: u32 = 1073741824;
+
+    /// C++: `Flags_t::FL_WATERJUMP`.
+    pub const FL_WATERJUMP: u32 = 4;
+}
+
+/// C++: `GetSearchPathTypes_t`. Enum constants with the native integer type.
+pub mod get_search_path_types {
+    /// C++: `GetSearchPathTypes_t::GET_SEARCH_PATH_ALL`.
+    pub const GET_SEARCH_PATH_ALL: i32 = 2;
+
+    /// C++: `GetSearchPathTypes_t::GET_SEARCH_PATH_NO_AUTO_MOUNTED`.
+    pub const GET_SEARCH_PATH_NO_AUTO_MOUNTED: i32 = 1;
+
+    /// C++: `GetSearchPathTypes_t::GET_SEARCH_PATH_NO_PACK_FILES`.
+    pub const GET_SEARCH_PATH_NO_PACK_FILES: i32 = 0;
+}
+
+/// C++: `GlobalVarsUsageWarning_t`. Enum constants with the native integer type.
+pub mod global_vars_usage_warning {
+    /// C++: `GlobalVarsUsageWarning_t::GV_CURTIME_CALLED_DURING_RENDERING`.
+    pub const GV_CURTIME_CALLED_DURING_RENDERING: i32 = 1;
+
+    /// C++: `GlobalVarsUsageWarning_t::GV_RENDERTIME_CALLED_DURING_SIMULATION`.
+    pub const GV_RENDERTIME_CALLED_DURING_SIMULATION: i32 = 0;
+}
+
+/// C++: `HitGroup_t`. Enum constants with the native integer type.
+pub mod hit_group {
+    /// C++: `HitGroup_t::HITGROUP_CHEST`.
+    #[doc(alias = "HITGROUP_CHEST")]
+    pub const CHEST: i32 = 2;
+
+    /// C++: `HitGroup_t::HITGROUP_COUNT`.
+    #[doc(alias = "HITGROUP_COUNT")]
+    pub const COUNT: i32 = 12;
+
+    /// C++: `HitGroup_t::HITGROUP_GEAR`.
+    #[doc(alias = "HITGROUP_GEAR")]
+    pub const GEAR: i32 = 10;
+
+    /// C++: `HitGroup_t::HITGROUP_GENERIC`.
+    #[doc(alias = "HITGROUP_GENERIC")]
+    pub const GENERIC: i32 = 0;
+
+    /// C++: `HitGroup_t::HITGROUP_HEAD`.
+    #[doc(alias = "HITGROUP_HEAD")]
+    pub const HEAD: i32 = 1;
+
+    /// C++: `HitGroup_t::HITGROUP_INVALID`.
+    #[doc(alias = "HITGROUP_INVALID")]
+    pub const INVALID: i32 = -1;
+
+    /// C++: `HitGroup_t::HITGROUP_LEFTARM`.
+    #[doc(alias = "HITGROUP_LEFTARM")]
+    pub const LEFTARM: i32 = 4;
+
+    /// C++: `HitGroup_t::HITGROUP_LEFTLEG`.
+    #[doc(alias = "HITGROUP_LEFTLEG")]
+    pub const LEFTLEG: i32 = 6;
+
+    /// C++: `HitGroup_t::HITGROUP_NECK`.
+    #[doc(alias = "HITGROUP_NECK")]
+    pub const NECK: i32 = 8;
+
+    /// C++: `HitGroup_t::HITGROUP_RIGHTARM`.
+    #[doc(alias = "HITGROUP_RIGHTARM")]
+    pub const RIGHTARM: i32 = 5;
+
+    /// C++: `HitGroup_t::HITGROUP_RIGHTLEG`.
+    #[doc(alias = "HITGROUP_RIGHTLEG")]
+    pub const RIGHTLEG: i32 = 7;
+
+    /// C++: `HitGroup_t::HITGROUP_SPECIAL`.
+    #[doc(alias = "HITGROUP_SPECIAL")]
+    pub const SPECIAL: i32 = 11;
+
+    /// C++: `HitGroup_t::HITGROUP_STOMACH`.
+    #[doc(alias = "HITGROUP_STOMACH")]
+    pub const STOMACH: i32 = 3;
+
+    /// C++: `HitGroup_t::HITGROUP_UNUSED`.
+    #[doc(alias = "HITGROUP_UNUSED")]
+    pub const UNUSED: i32 = 9;
+}
+
+/// C++: `HitboxShapeType_t`. Enum constants with the native integer type.
+pub mod hitbox_shape_type {
+    /// C++: `HitboxShapeType_t::HITBOX_SHAPE_CAPSULE`.
+    #[doc(alias = "HITBOX_SHAPE_CAPSULE")]
+    pub const CAPSULE: i32 = 2;
+
+    /// C++: `HitboxShapeType_t::HITBOX_SHAPE_HULL`.
+    #[doc(alias = "HITBOX_SHAPE_HULL")]
+    pub const HULL: i32 = 0;
+
+    /// C++: `HitboxShapeType_t::HITBOX_SHAPE_SPHERE`.
+    #[doc(alias = "HITBOX_SHAPE_SPHERE")]
+    pub const SPHERE: i32 = 1;
+}
+
+/// C++: `HostStateLoopModeType_t`. Enum constants with the native integer type.
+pub mod host_state_loop_mode_type {
+    /// C++: `HostStateLoopModeType_t::HOST_STATE_LOOP_MODE_COUNT`.
+    #[doc(alias = "HOST_STATE_LOOP_MODE_COUNT")]
+    pub const COUNT: i32 = 3;
+
+    /// C++: `HostStateLoopModeType_t::HOST_STATE_LOOP_MODE_GAME`.
+    #[doc(alias = "HOST_STATE_LOOP_MODE_GAME")]
+    pub const GAME: i32 = 1;
+
+    /// C++: `HostStateLoopModeType_t::HOST_STATE_LOOP_MODE_IDLE`.
+    #[doc(alias = "HOST_STATE_LOOP_MODE_IDLE")]
+    pub const IDLE: i32 = 0;
+
+    /// C++: `HostStateLoopModeType_t::HOST_STATE_LOOP_MODE_SOURCETV_RELAY`.
+    #[doc(alias = "HOST_STATE_LOOP_MODE_SOURCETV_RELAY")]
+    pub const SOURCETV_RELAY: i32 = 2;
+}
+
+/// C++: `HostStateRequestMode_t`. Enum constants with the native integer type.
+pub mod host_state_request_mode {
+    /// C++: `HostStateRequestMode_t::HM_ADDON_DOWNLOAD`.
+    pub const HM_ADDON_DOWNLOAD: i32 = 8;
+
+    /// C++: `HostStateRequestMode_t::HM_CHANGE_LEVEL`.
+    pub const HM_CHANGE_LEVEL: i32 = 3;
+
+    /// C++: `HostStateRequestMode_t::HM_CONNECT`.
+    pub const HM_CONNECT: i32 = 2;
+
+    /// C++: `HostStateRequestMode_t::HM_LEVEL_LOAD_LISTEN`.
+    pub const HM_LEVEL_LOAD_LISTEN: i32 = 4;
+
+    /// C++: `HostStateRequestMode_t::HM_LEVEL_LOAD_SERVER`.
+    pub const HM_LEVEL_LOAD_SERVER: i32 = 1;
+
+    /// C++: `HostStateRequestMode_t::HM_LOAD_SAVE`.
+    pub const HM_LOAD_SAVE: i32 = 5;
+
+    /// C++: `HostStateRequestMode_t::HM_PLAY_DEMO`.
+    pub const HM_PLAY_DEMO: i32 = 6;
+
+    /// C++: `HostStateRequestMode_t::HM_SOURCETV_RELAY`.
+    pub const HM_SOURCETV_RELAY: i32 = 7;
+}
+
+/// C++: `HostStateRequestType_t`. Enum constants with the native integer type.
+pub mod host_state_request_type {
+    /// C++: `HostStateRequestType_t::HSR_GAME`.
+    pub const HSR_GAME: i32 = 2;
+
+    /// C++: `HostStateRequestType_t::HSR_IDLE`.
+    pub const HSR_IDLE: i32 = 1;
+
+    /// C++: `HostStateRequestType_t::HSR_QUIT`.
+    pub const HSR_QUIT: i32 = 4;
+
+    /// C++: `HostStateRequestType_t::HSR_SOURCETV_RELAY`.
+    pub const HSR_SOURCETV_RELAY: i32 = 3;
+}
+
+/// C++: `IFileSystem::AccesLogWriteResult_t`. Enum constants with the native integer type.
+pub mod i_file_system_acces_log_write_result {
+    /// C++: `IFileSystem::AccesLogWriteResult_t::ACCESS_LOG_WRITE_FAILED`.
+    pub const ACCESS_LOG_WRITE_FAILED: i32 = 1;
+
+    /// C++: `IFileSystem::AccesLogWriteResult_t::ACCESS_LOG_WRITE_NO_LOG`.
+    pub const ACCESS_LOG_WRITE_NO_LOG: i32 = 0;
+
+    /// C++: `IFileSystem::AccesLogWriteResult_t::ACCESS_LOG_WRITE_SUCCESS`.
+    pub const ACCESS_LOG_WRITE_SUCCESS: i32 = 2;
+}
+
+/// C++: `IFileSystem::KeyValuesPreloadType_t`. Enum constants with the native integer type.
+pub mod i_file_system_key_values_preload_type {
+    /// C++: `IFileSystem::KeyValuesPreloadType_t::NUM_PRELOAD_TYPES`.
+    pub const NUM_PRELOAD_TYPES: i32 = 4;
+
+    /// C++: `IFileSystem::KeyValuesPreloadType_t::TYPE_SOUNDEMITTER`.
+    pub const TYPE_SOUNDEMITTER: i32 = 1;
+
+    /// C++: `IFileSystem::KeyValuesPreloadType_t::TYPE_SOUNDOPERATORS`.
+    pub const TYPE_SOUNDOPERATORS: i32 = 3;
+
+    /// C++: `IFileSystem::KeyValuesPreloadType_t::TYPE_SOUNDSCAPE`.
+    pub const TYPE_SOUNDSCAPE: i32 = 2;
+
+    /// C++: `IFileSystem::KeyValuesPreloadType_t::TYPE_VMT`.
+    pub const TYPE_VMT: i32 = 0;
+}
+
+/// C++: `InitReturnVal_t`. Enum constants with the native integer type.
+pub mod init_return_val {
+    /// C++: `InitReturnVal_t::INIT_FAILED`.
+    pub const INIT_FAILED: i32 = 0;
+
+    /// C++: `InitReturnVal_t::INIT_LAST_VAL`.
+    pub const INIT_LAST_VAL: i32 = 2;
+
+    /// C++: `InitReturnVal_t::INIT_OK`.
+    pub const INIT_OK: i32 = 1;
+}
+
+/// C++: `InputHandlerResult_t`. Enum constants with the native integer type.
+pub mod input_handler_result {
+    /// C++: `InputHandlerResult_t::IHR_INPUT_CONSUMED`.
+    pub const IHR_INPUT_CONSUMED: i32 = 1;
+
+    /// C++: `InputHandlerResult_t::IHR_INPUT_IGNORED`.
+    pub const IHR_INPUT_IGNORED: i32 = 0;
+}
+
+/// C++: `KV1TextEscapeBehavior_t`. Enum constants with the native integer type.
+pub mod kv1_text_escape_behavior {
+    /// C++: `KV1TextEscapeBehavior_t::KV1_HAS_ESCAPE_SEQUENCES`.
+    pub const KV1_HAS_ESCAPE_SEQUENCES: i32 = 1;
+
+    /// C++: `KV1TextEscapeBehavior_t::KV1_NO_ESCAPE_SEQUENCES`.
+    pub const KV1_NO_ESCAPE_SEQUENCES: i32 = 0;
+}
+
+/// C++: `KV3ArrayAllocType_t`. Enum constants with the native integer type.
+pub mod kv3_array_alloc_type {
+    /// C++: `KV3ArrayAllocType_t::KV3_ARRAY_ALLOC_EXTERN`.
+    #[doc(alias = "KV3_ARRAY_ALLOC_EXTERN")]
+    pub const EXTERN: i32 = 0;
+
+    /// C++: `KV3ArrayAllocType_t::KV3_ARRAY_ALLOC_EXTERN_FREE`.
+    #[doc(alias = "KV3_ARRAY_ALLOC_EXTERN_FREE")]
+    pub const EXTERN_FREE: i32 = 2;
+
+    /// C++: `KV3ArrayAllocType_t::KV3_ARRAY_ALLOC_NORMAL`.
+    #[doc(alias = "KV3_ARRAY_ALLOC_NORMAL")]
+    pub const NORMAL: i32 = 1;
+}
+
+/// C++: `KV3LoadTextFlags_t`. Enum constants with the native integer type.
+pub mod kv3_load_text_flags {
+    /// C++: `KV3LoadTextFlags_t::KV3_LOAD_TEXT_NONE`.
+    pub const KV3_LOAD_TEXT_NONE: i32 = 0;
+
+    /// C++: `KV3LoadTextFlags_t::KV3_LOAD_TEXT_OBJECT_REFERENCES_AS_STRINGS`.
+    pub const KV3_LOAD_TEXT_OBJECT_REFERENCES_AS_STRINGS: i32 = 1;
+}
+
+/// C++: `KV3MetaDataFlags_t`. Enum constants with the native integer type.
+pub mod kv3_meta_data_flags {
+    /// C++: `KV3MetaDataFlags_t::KV3_METADATA_MULTILINE_STRING`.
+    pub const KV3_METADATA_MULTILINE_STRING: i32 = 1;
+
+    /// C++: `KV3MetaDataFlags_t::KV3_METADATA_SINGLE_QUOTED_STRING`.
+    pub const KV3_METADATA_SINGLE_QUOTED_STRING: i32 = 2;
+}
+
+/// C++: `KV3SaveTextFlags_t`. Enum constants with the native integer type.
+pub mod kv3_save_text_flags {
+    /// C++: `KV3SaveTextFlags_t::KV3_SAVE_TEXT_NONE`.
+    pub const KV3_SAVE_TEXT_NONE: i32 = 0;
+
+    /// C++: `KV3SaveTextFlags_t::KV3_SAVE_TEXT_TAGGED`.
+    pub const KV3_SAVE_TEXT_TAGGED: i32 = 1;
+}
+
+/// C++: `KV3SubType_t`. Enum constants with the native integer type.
+pub mod kv3_sub_type {
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_ARRAY`.
+    #[doc(alias = "KV3_SUBTYPE_ARRAY")]
+    pub const ARRAY: u8 = 11;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_BINARY_BLOB`.
+    #[doc(alias = "KV3_SUBTYPE_BINARY_BLOB")]
+    pub const BINARY_BLOB: u8 = 10;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_BOOL8`.
+    #[doc(alias = "KV3_SUBTYPE_BOOL8")]
+    pub const BOOL8: u8 = 13;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_CHAR8`.
+    #[doc(alias = "KV3_SUBTYPE_CHAR8")]
+    pub const CHAR8: u8 = 14;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_COLOR32`.
+    #[doc(alias = "KV3_SUBTYPE_COLOR32")]
+    pub const COLOR32: u8 = 28;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_COUNT`.
+    #[doc(alias = "KV3_SUBTYPE_COUNT")]
+    pub const COUNT: u8 = 39;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_EHANDLE`.
+    #[doc(alias = "KV3_SUBTYPE_EHANDLE")]
+    pub const EHANDLE: u8 = 38;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_ENTITY_NAME`.
+    #[doc(alias = "KV3_SUBTYPE_ENTITY_NAME")]
+    pub const ENTITY_NAME: u8 = 6;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_FLOAT32`.
+    #[doc(alias = "KV3_SUBTYPE_FLOAT32")]
+    pub const FLOAT32: u8 = 24;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_FLOAT64`.
+    #[doc(alias = "KV3_SUBTYPE_FLOAT64")]
+    pub const FLOAT64: u8 = 25;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_INT16`.
+    #[doc(alias = "KV3_SUBTYPE_INT16")]
+    pub const INT16: u8 = 18;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_INT32`.
+    #[doc(alias = "KV3_SUBTYPE_INT32")]
+    pub const INT32: u8 = 20;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_INT64`.
+    #[doc(alias = "KV3_SUBTYPE_INT64")]
+    pub const INT64: u8 = 22;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_INT8`.
+    #[doc(alias = "KV3_SUBTYPE_INT8")]
+    pub const INT8: u8 = 16;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_INVALID`.
+    #[doc(alias = "KV3_SUBTYPE_INVALID")]
+    pub const INVALID: u8 = 0;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_LOCALIZE`.
+    #[doc(alias = "KV3_SUBTYPE_LOCALIZE")]
+    pub const LOCALIZE: u8 = 7;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_MATRIX3X4`.
+    #[doc(alias = "KV3_SUBTYPE_MATRIX3X4")]
+    pub const MATRIX3_X4: u8 = 35;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_NULL`.
+    #[doc(alias = "KV3_SUBTYPE_NULL")]
+    pub const NULL: u8 = 9;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_PANORAMA`.
+    #[doc(alias = "KV3_SUBTYPE_PANORAMA")]
+    pub const PANORAMA: u8 = 3;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_POINTER`.
+    #[doc(alias = "KV3_SUBTYPE_POINTER")]
+    pub const POINTER: u8 = 27;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_QANGLE`.
+    #[doc(alias = "KV3_SUBTYPE_QANGLE")]
+    pub const QANGLE: u8 = 34;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_QUATERNION`.
+    #[doc(alias = "KV3_SUBTYPE_QUATERNION")]
+    pub const QUATERNION: u8 = 33;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_RESOURCE`.
+    #[doc(alias = "KV3_SUBTYPE_RESOURCE")]
+    pub const RESOURCE: u8 = 1;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_RESOURCE_NAME`.
+    #[doc(alias = "KV3_SUBTYPE_RESOURCE_NAME")]
+    pub const RESOURCE_NAME: u8 = 2;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_ROTATION_VECTOR`.
+    #[doc(alias = "KV3_SUBTYPE_ROTATION_VECTOR")]
+    pub const ROTATION_VECTOR: u8 = 32;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_SOUNDEVENT`.
+    #[doc(alias = "KV3_SUBTYPE_SOUNDEVENT")]
+    pub const SOUNDEVENT: u8 = 4;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_STRING`.
+    #[doc(alias = "KV3_SUBTYPE_STRING")]
+    pub const STRING: u8 = 26;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_STRING_TOKEN`.
+    #[doc(alias = "KV3_SUBTYPE_STRING_TOKEN")]
+    pub const STRING_TOKEN: u8 = 37;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_SUBCLASS`.
+    #[doc(alias = "KV3_SUBTYPE_SUBCLASS")]
+    pub const SUBCLASS: u8 = 5;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_TABLE`.
+    #[doc(alias = "KV3_SUBTYPE_TABLE")]
+    pub const TABLE: u8 = 12;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_TRANSFORM`.
+    #[doc(alias = "KV3_SUBTYPE_TRANSFORM")]
+    pub const TRANSFORM: u8 = 36;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_UCHAR32`.
+    #[doc(alias = "KV3_SUBTYPE_UCHAR32")]
+    pub const UCHAR32: u8 = 15;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_UINT16`.
+    #[doc(alias = "KV3_SUBTYPE_UINT16")]
+    pub const UINT16: u8 = 19;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_UINT32`.
+    #[doc(alias = "KV3_SUBTYPE_UINT32")]
+    pub const UINT32: u8 = 21;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_UINT64`.
+    #[doc(alias = "KV3_SUBTYPE_UINT64")]
+    pub const UINT64: u8 = 23;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_UINT8`.
+    #[doc(alias = "KV3_SUBTYPE_UINT8")]
+    pub const UINT8: u8 = 17;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_UNSPECIFIED`.
+    #[doc(alias = "KV3_SUBTYPE_UNSPECIFIED")]
+    pub const UNSPECIFIED: u8 = 8;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_VECTOR`.
+    #[doc(alias = "KV3_SUBTYPE_VECTOR")]
+    pub const VECTOR: u8 = 29;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_VECTOR2D`.
+    #[doc(alias = "KV3_SUBTYPE_VECTOR2D")]
+    pub const VECTOR2_D: u8 = 30;
+
+    /// C++: `KV3SubType_t::KV3_SUBTYPE_VECTOR4D`.
+    #[doc(alias = "KV3_SUBTYPE_VECTOR4D")]
+    pub const VECTOR4_D: u8 = 31;
+}
+
+/// C++: `KV3ToStringFlags_t`. Enum constants with the native integer type.
+pub mod kv3_to_string_flags {
+    /// C++: `KV3ToStringFlags_t::KV3_TO_STRING_APPEND_ONLY_NUMERICS`.
+    pub const KV3_TO_STRING_APPEND_ONLY_NUMERICS: i32 = 4;
+
+    /// C++: `KV3ToStringFlags_t::KV3_TO_STRING_DONT_APPEND_STRINGS`.
+    pub const KV3_TO_STRING_DONT_APPEND_STRINGS: i32 = 2;
+
+    /// C++: `KV3ToStringFlags_t::KV3_TO_STRING_DONT_CLEAR_BUFF`.
+    pub const KV3_TO_STRING_DONT_CLEAR_BUFF: i32 = 1;
+
+    /// C++: `KV3ToStringFlags_t::KV3_TO_STRING_NONE`.
+    pub const KV3_TO_STRING_NONE: i32 = 0;
+
+    /// C++: `KV3ToStringFlags_t::KV3_TO_STRING_RETURN_NON_NUMERICS`.
+    pub const KV3_TO_STRING_RETURN_NON_NUMERICS: i32 = 8;
+}
+
+/// C++: `KV3TypeEx_t`. Enum constants with the native integer type.
+pub mod kv3_type_ex {
+    /// C++: `KV3TypeEx_t::KV3_TYPEEX_ARRAY`.
+    #[doc(alias = "KV3_TYPEEX_ARRAY")]
+    pub const ARRAY: u8 = 8;
+
+    /// C++: `KV3TypeEx_t::KV3_TYPEEX_ARRAY_FLOAT32`.
+    #[doc(alias = "KV3_TYPEEX_ARRAY_FLOAT32")]
+    pub const ARRAY_FLOAT32: u8 = 72;
+
+    /// C++: `KV3TypeEx_t::KV3_TYPEEX_ARRAY_FLOAT64`.
+    #[doc(alias = "KV3_TYPEEX_ARRAY_FLOAT64")]
+    pub const ARRAY_FLOAT64: u8 = 88;
+
+    /// C++: `KV3TypeEx_t::KV3_TYPEEX_ARRAY_INT16`.
+    #[doc(alias = "KV3_TYPEEX_ARRAY_INT16")]
+    pub const ARRAY_INT16: u8 = 104;
+
+    /// C++: `KV3TypeEx_t::KV3_TYPEEX_ARRAY_INT16_SHORT`.
+    #[doc(alias = "KV3_TYPEEX_ARRAY_INT16_SHORT")]
+    pub const ARRAY_INT16_SHORT: u8 = 152;
+
+    /// C++: `KV3TypeEx_t::KV3_TYPEEX_ARRAY_INT32`.
+    #[doc(alias = "KV3_TYPEEX_ARRAY_INT32")]
+    pub const ARRAY_INT32: u8 = 120;
+
+    /// C++: `KV3TypeEx_t::KV3_TYPEEX_ARRAY_UINT32`.
+    #[doc(alias = "KV3_TYPEEX_ARRAY_UINT32")]
+    pub const ARRAY_UINT32: u8 = 184;
+
+    /// C++: `KV3TypeEx_t::KV3_TYPEEX_ARRAY_UINT64`.
+    #[doc(alias = "KV3_TYPEEX_ARRAY_UINT64")]
+    pub const ARRAY_UINT64: u8 = 200;
+
+    /// C++: `KV3TypeEx_t::KV3_TYPEEX_ARRAY_UINT8_SHORT`.
+    #[doc(alias = "KV3_TYPEEX_ARRAY_UINT8_SHORT")]
+    pub const ARRAY_UINT8_SHORT: u8 = 136;
+
+    /// C++: `KV3TypeEx_t::KV3_TYPEEX_BINARY_BLOB`.
+    #[doc(alias = "KV3_TYPEEX_BINARY_BLOB")]
+    pub const BINARY_BLOB: u8 = 7;
+
+    /// C++: `KV3TypeEx_t::KV3_TYPEEX_BINARY_BLOB_EXTERN`.
+    #[doc(alias = "KV3_TYPEEX_BINARY_BLOB_EXTERN")]
+    pub const BINARY_BLOB_EXTERN: u8 = 55;
+
+    /// C++: `KV3TypeEx_t::KV3_TYPEEX_BOOL`.
+    #[doc(alias = "KV3_TYPEEX_BOOL")]
+    pub const BOOL: u8 = 2;
+
+    /// C++: `KV3TypeEx_t::KV3_TYPEEX_DOUBLE`.
+    #[doc(alias = "KV3_TYPEEX_DOUBLE")]
+    pub const DOUBLE: u8 = 5;
+
+    /// C++: `KV3TypeEx_t::KV3_TYPEEX_INT`.
+    #[doc(alias = "KV3_TYPEEX_INT")]
+    pub const INT: u8 = 3;
+
+    /// C++: `KV3TypeEx_t::KV3_TYPEEX_INVALID`.
+    #[doc(alias = "KV3_TYPEEX_INVALID")]
+    pub const INVALID: u8 = 0;
+
+    /// C++: `KV3TypeEx_t::KV3_TYPEEX_NULL`.
+    #[doc(alias = "KV3_TYPEEX_NULL")]
+    pub const NULL: u8 = 1;
+
+    /// C++: `KV3TypeEx_t::KV3_TYPEEX_STRING`.
+    #[doc(alias = "KV3_TYPEEX_STRING")]
+    pub const STRING: u8 = 6;
+
+    /// C++: `KV3TypeEx_t::KV3_TYPEEX_STRING_EXTERN`.
+    #[doc(alias = "KV3_TYPEEX_STRING_EXTERN")]
+    pub const STRING_EXTERN: u8 = 38;
+
+    /// C++: `KV3TypeEx_t::KV3_TYPEEX_STRING_SHORT`.
+    #[doc(alias = "KV3_TYPEEX_STRING_SHORT")]
+    pub const STRING_SHORT: u8 = 22;
+
+    /// C++: `KV3TypeEx_t::KV3_TYPEEX_STRING_SYMBOL`.
+    #[doc(alias = "KV3_TYPEEX_STRING_SYMBOL")]
+    pub const STRING_SYMBOL: u8 = 166;
+
+    /// C++: `KV3TypeEx_t::KV3_TYPEEX_TABLE`.
+    #[doc(alias = "KV3_TYPEEX_TABLE")]
+    pub const TABLE: u8 = 9;
+
+    /// C++: `KV3TypeEx_t::KV3_TYPEEX_UINT`.
+    #[doc(alias = "KV3_TYPEEX_UINT")]
+    pub const UINT: u8 = 4;
+}
+
+/// C++: `KV3TypeOpt_t`. Enum constants with the native integer type.
+pub mod kv3_type_opt {
+    /// C++: `KV3TypeOpt_t::KV3_TYPEOPT_ARRAY_FLOAT32`.
+    #[doc(alias = "KV3_TYPEOPT_ARRAY_FLOAT32")]
+    pub const ARRAY_FLOAT32: u8 = 4;
+
+    /// C++: `KV3TypeOpt_t::KV3_TYPEOPT_ARRAY_FLOAT64`.
+    #[doc(alias = "KV3_TYPEOPT_ARRAY_FLOAT64")]
+    pub const ARRAY_FLOAT64: u8 = 5;
+
+    /// C++: `KV3TypeOpt_t::KV3_TYPEOPT_ARRAY_INT16`.
+    #[doc(alias = "KV3_TYPEOPT_ARRAY_INT16")]
+    pub const ARRAY_INT16: u8 = 6;
+
+    /// C++: `KV3TypeOpt_t::KV3_TYPEOPT_ARRAY_INT16_SHORT`.
+    #[doc(alias = "KV3_TYPEOPT_ARRAY_INT16_SHORT")]
+    pub const ARRAY_INT16_SHORT: u8 = 9;
+
+    /// C++: `KV3TypeOpt_t::KV3_TYPEOPT_ARRAY_INT32`.
+    #[doc(alias = "KV3_TYPEOPT_ARRAY_INT32")]
+    pub const ARRAY_INT32: u8 = 7;
+
+    /// C++: `KV3TypeOpt_t::KV3_TYPEOPT_ARRAY_UINT32`.
+    #[doc(alias = "KV3_TYPEOPT_ARRAY_UINT32")]
+    pub const ARRAY_UINT32: u8 = 11;
+
+    /// C++: `KV3TypeOpt_t::KV3_TYPEOPT_ARRAY_UINT64`.
+    #[doc(alias = "KV3_TYPEOPT_ARRAY_UINT64")]
+    pub const ARRAY_UINT64: u8 = 12;
+
+    /// C++: `KV3TypeOpt_t::KV3_TYPEOPT_ARRAY_UINT8_SHORT`.
+    #[doc(alias = "KV3_TYPEOPT_ARRAY_UINT8_SHORT")]
+    pub const ARRAY_UINT8_SHORT: u8 = 8;
+
+    /// C++: `KV3TypeOpt_t::KV3_TYPEOPT_BINARY_BLOB_EXTERN`.
+    #[doc(alias = "KV3_TYPEOPT_BINARY_BLOB_EXTERN")]
+    pub const BINARY_BLOB_EXTERN: u8 = 3;
+
+    /// C++: `KV3TypeOpt_t::KV3_TYPEOPT_NONE`.
+    #[doc(alias = "KV3_TYPEOPT_NONE")]
+    pub const NONE: u8 = 0;
+
+    /// C++: `KV3TypeOpt_t::KV3_TYPEOPT_STRING_EXTERN`.
+    #[doc(alias = "KV3_TYPEOPT_STRING_EXTERN")]
+    pub const STRING_EXTERN: u8 = 2;
+
+    /// C++: `KV3TypeOpt_t::KV3_TYPEOPT_STRING_SHORT`.
+    #[doc(alias = "KV3_TYPEOPT_STRING_SHORT")]
+    pub const STRING_SHORT: u8 = 1;
+
+    /// C++: `KV3TypeOpt_t::KV3_TYPEOPT_STRING_SYMBOL`.
+    #[doc(alias = "KV3_TYPEOPT_STRING_SYMBOL")]
+    pub const STRING_SYMBOL: u8 = 10;
+}
+
+/// C++: `KV3Type_t`. Enum constants with the native integer type.
+pub mod kv3_type {
+    /// C++: `KV3Type_t::KV3_TYPE_ARRAY`.
+    #[doc(alias = "KV3_TYPE_ARRAY")]
+    pub const TYPE_ARRAY: u8 = 8;
+
+    /// C++: `KV3Type_t::KV3_TYPE_BINARY_BLOB`.
+    #[doc(alias = "KV3_TYPE_BINARY_BLOB")]
+    pub const TYPE_BINARY_BLOB: u8 = 7;
+
+    /// C++: `KV3Type_t::KV3_TYPE_BOOL`.
+    #[doc(alias = "KV3_TYPE_BOOL")]
+    pub const TYPE_BOOL: u8 = 2;
+
+    /// C++: `KV3Type_t::KV3_TYPE_COUNT`.
+    #[doc(alias = "KV3_TYPE_COUNT")]
+    pub const TYPE_COUNT: u8 = 10;
+
+    /// C++: `KV3Type_t::KV3_TYPE_DOUBLE`.
+    #[doc(alias = "KV3_TYPE_DOUBLE")]
+    pub const TYPE_DOUBLE: u8 = 5;
+
+    /// C++: `KV3Type_t::KV3_TYPE_INT`.
+    #[doc(alias = "KV3_TYPE_INT")]
+    pub const TYPE_INT: u8 = 3;
+
+    /// C++: `KV3Type_t::KV3_TYPE_INVALID`.
+    #[doc(alias = "KV3_TYPE_INVALID")]
+    pub const TYPE_INVALID: u8 = 0;
+
+    /// C++: `KV3Type_t::KV3_TYPE_NULL`.
+    #[doc(alias = "KV3_TYPE_NULL")]
+    pub const TYPE_NULL: u8 = 1;
+
+    /// C++: `KV3Type_t::KV3_TYPE_STRING`.
+    #[doc(alias = "KV3_TYPE_STRING")]
+    pub const TYPE_STRING: u8 = 6;
+
+    /// C++: `KV3Type_t::KV3_TYPE_TABLE`.
+    #[doc(alias = "KV3_TYPE_TABLE")]
+    pub const TYPE_TABLE: u8 = 9;
+
+    /// C++: `KV3Type_t::KV3_TYPE_UINT`.
+    #[doc(alias = "KV3_TYPE_UINT")]
+    pub const TYPE_UINT: u8 = 4;
+}
+
+/// C++: `KeyValues3Flag_t`. Enum constants with the native integer type.
+pub mod key_values3_flag {
+    /// C++: `KeyValues3Flag_t::KEYVALUES3_FLAG_LAST_VALUE`.
+    #[doc(alias = "KEYVALUES3_FLAG_LAST_VALUE")]
+    pub const LAST_VALUE: u8 = 4;
+
+    /// C++: `KeyValues3Flag_t::KEYVALUES3_FLAG_MULTILINE_STRING`.
+    #[doc(alias = "KEYVALUES3_FLAG_MULTILINE_STRING")]
+    pub const MULTILINE_STRING: u8 = 2;
+
+    /// C++: `KeyValues3Flag_t::KEYVALUES3_FLAG_NONE`.
+    #[doc(alias = "KEYVALUES3_FLAG_NONE")]
+    pub const NONE: u8 = 0;
+
+    /// C++: `KeyValues3Flag_t::KEYVALUES3_FLAG_RESOURCE_REFERENCE`.
+    #[doc(alias = "KEYVALUES3_FLAG_RESOURCE_REFERENCE")]
+    pub const RESOURCE_REFERENCE: u8 = 1;
+}
+
+/// C++: `KeyValues::MergeKeyValuesOp_t`. Enum constants with the native integer type.
+pub mod key_values_merge_key_values_op {
+    /// C++: `KeyValues::MergeKeyValuesOp_t::MERGE_KV_ADD_ONLY`.
+    pub const MERGE_KV_ADD_ONLY: i32 = 4;
+
+    /// C++: `KeyValues::MergeKeyValuesOp_t::MERGE_KV_ALL`.
+    pub const MERGE_KV_ALL: i32 = 0;
+
+    /// C++: `KeyValues::MergeKeyValuesOp_t::MERGE_KV_BORROW`.
+    pub const MERGE_KV_BORROW: i32 = 3;
+
+    /// C++: `KeyValues::MergeKeyValuesOp_t::MERGE_KV_DELETE`.
+    pub const MERGE_KV_DELETE: i32 = 2;
+
+    /// C++: `KeyValues::MergeKeyValuesOp_t::MERGE_KV_UPDATE`.
+    pub const MERGE_KV_UPDATE: i32 = 1;
+}
+
+/// C++: `KeyValuesUnpackDestinationTypes_t`. Enum constants with the native integer type.
+pub mod key_values_unpack_destination_types {
+    /// C++: `KeyValuesUnpackDestinationTypes_t::UNPACK_TYPE_FLOAT`.
+    pub const UNPACK_TYPE_FLOAT: i32 = 0;
+
+    /// C++: `KeyValuesUnpackDestinationTypes_t::UNPACK_TYPE_FOUR_FLOATS`.
+    pub const UNPACK_TYPE_FOUR_FLOATS: i32 = 5;
+
+    /// C++: `KeyValuesUnpackDestinationTypes_t::UNPACK_TYPE_INT`.
+    pub const UNPACK_TYPE_INT: i32 = 4;
+
+    /// C++: `KeyValuesUnpackDestinationTypes_t::UNPACK_TYPE_STRING`.
+    pub const UNPACK_TYPE_STRING: i32 = 3;
+
+    /// C++: `KeyValuesUnpackDestinationTypes_t::UNPACK_TYPE_TWO_FLOATS`.
+    pub const UNPACK_TYPE_TWO_FLOATS: i32 = 6;
+
+    /// C++: `KeyValuesUnpackDestinationTypes_t::UNPACK_TYPE_VECTOR`.
+    pub const UNPACK_TYPE_VECTOR: i32 = 1;
+
+    /// C++: `KeyValuesUnpackDestinationTypes_t::UNPACK_TYPE_VECTOR_COLOR`.
+    pub const UNPACK_TYPE_VECTOR_COLOR: i32 = 2;
+}
+
+/// C++: `LOC_DATE_FORMAT`. Enum constants with the native integer type.
+pub mod loc_date_format {
+    /// C++: `LOC_DATE_FORMAT::LOC_DATE_DAY_MONTH`.
+    pub const LOC_DATE_DAY_MONTH: i32 = 7;
+
+    /// C++: `LOC_DATE_FORMAT::LOC_DATE_DAY_MONTH_NUMERIC`.
+    pub const LOC_DATE_DAY_MONTH_NUMERIC: i32 = 1;
+
+    /// C++: `LOC_DATE_FORMAT::LOC_DATE_DAY_MONTH_SHORT`.
+    pub const LOC_DATE_DAY_MONTH_SHORT: i32 = 14;
+
+    /// C++: `LOC_DATE_FORMAT::LOC_DATE_DAY_MONTH_YEAR`.
+    pub const LOC_DATE_DAY_MONTH_YEAR: i32 = 8;
+
+    /// C++: `LOC_DATE_FORMAT::LOC_DATE_DAY_MONTH_YEAR_HOUR_MINUTE`.
+    pub const LOC_DATE_DAY_MONTH_YEAR_HOUR_MINUTE: i32 = 9;
+
+    /// C++: `LOC_DATE_FORMAT::LOC_DATE_DAY_MONTH_YEAR_HOUR_MINUTE_SECOND`.
+    pub const LOC_DATE_DAY_MONTH_YEAR_HOUR_MINUTE_SECOND: i32 = 10;
+
+    /// C++: `LOC_DATE_FORMAT::LOC_DATE_DAY_MONTH_YEAR_NUMERIC`.
+    pub const LOC_DATE_DAY_MONTH_YEAR_NUMERIC: i32 = 0;
+
+    /// C++: `LOC_DATE_FORMAT::LOC_DATE_DAY_OF_WEEK`.
+    pub const LOC_DATE_DAY_OF_WEEK: i32 = 12;
+
+    /// C++: `LOC_DATE_FORMAT::LOC_DATE_DAY_OF_WEEK_DAY_MONTH_HOUR_MINUTE`.
+    pub const LOC_DATE_DAY_OF_WEEK_DAY_MONTH_HOUR_MINUTE: i32 = 13;
+
+    /// C++: `LOC_DATE_FORMAT::LOC_DATE_DAY_OF_WEEK_MONTH_DAY_YEAR`.
+    pub const LOC_DATE_DAY_OF_WEEK_MONTH_DAY_YEAR: i32 = 3;
+
+    /// C++: `LOC_DATE_FORMAT::LOC_DATE_DAY_OF_WEEK_MONTH_DAY_YEAR_HOUR_MINUTE_SECOND`.
+    pub const LOC_DATE_DAY_OF_WEEK_MONTH_DAY_YEAR_HOUR_MINUTE_SECOND: i32 = 6;
+
+    /// C++: `LOC_DATE_FORMAT::LOC_DATE_DAY_OF_WEEK_SHORT_MONTH_SHORT_DAY_HOUR_MINUTE_SECOND`.
+    pub const LOC_DATE_DAY_OF_WEEK_SHORT_MONTH_SHORT_DAY_HOUR_MINUTE_SECOND: i32 = 11;
+
+    /// C++: `LOC_DATE_FORMAT::LOC_DATE_ECON_MONTH_SHORT_DAY_YEAR_HOUR_MINUTE_SECOND`.
+    pub const LOC_DATE_ECON_MONTH_SHORT_DAY_YEAR_HOUR_MINUTE_SECOND: i32 = 15;
+
+    /// C++: `LOC_DATE_FORMAT::LOC_DATE_ECON_MONTH_SHORT_DAY_YEAR_HOUR_MINUTE_SECOND_GMT`.
+    pub const LOC_DATE_ECON_MONTH_SHORT_DAY_YEAR_HOUR_MINUTE_SECOND_GMT: i32 = 16;
+
+    /// C++: `LOC_DATE_FORMAT::LOC_DATE_HOUR_MINUTE`.
+    pub const LOC_DATE_HOUR_MINUTE: i32 = 4;
+
+    /// C++: `LOC_DATE_FORMAT::LOC_DATE_HOUR_MINUTE_SECOND`.
+    pub const LOC_DATE_HOUR_MINUTE_SECOND: i32 = 5;
+
+    /// C++: `LOC_DATE_FORMAT::LOC_DATE_MONTH_DAY_YEAR`.
+    pub const LOC_DATE_MONTH_DAY_YEAR: i32 = 2;
+
+    /// C++: `LOC_DATE_FORMAT::LOC_DATE_NEUTRAL_TIMESTAMP`.
+    pub const LOC_DATE_NEUTRAL_TIMESTAMP: i32 = 17;
+}
+
+/// C++: `LOC_DURATION_FORMAT`. Enum constants with the native integer type.
+pub mod loc_duration_format {
+    /// C++: `LOC_DURATION_FORMAT::LOC_DURATION_DAYS`.
+    pub const LOC_DURATION_DAYS: i32 = 5;
+
+    /// C++: `LOC_DURATION_FORMAT::LOC_DURATION_DAYS_HOURS_MINUTES_SECONDS`.
+    pub const LOC_DURATION_DAYS_HOURS_MINUTES_SECONDS: i32 = 1;
+
+    /// C++: `LOC_DURATION_FORMAT::LOC_DURATION_DAYS_SHORTEST_OPT_HOURS_MINUTES_SECONDS`.
+    pub const LOC_DURATION_DAYS_SHORTEST_OPT_HOURS_MINUTES_SECONDS: i32 = 0;
+
+    /// C++: `LOC_DURATION_FORMAT::LOC_DURATION_HOURS_MINUTES_SECONDS`.
+    pub const LOC_DURATION_HOURS_MINUTES_SECONDS: i32 = 2;
+
+    /// C++: `LOC_DURATION_FORMAT::LOC_DURATION_HOURS_OPT_MINUTES_SECONDS`.
+    pub const LOC_DURATION_HOURS_OPT_MINUTES_SECONDS: i32 = 3;
+
+    /// C++: `LOC_DURATION_FORMAT::LOC_DURATION_LARGEST_NEEDED_DAYS_HOURS_MINUTES_SECONDS_SUFFIXED`.
+    pub const LOC_DURATION_LARGEST_NEEDED_DAYS_HOURS_MINUTES_SECONDS_SUFFIXED: i32 = 6;
+
+    /// C++: `LOC_DURATION_FORMAT::LOC_DURATION_LARGEST_NEEDED_DAYS_HOURS_MINUTES_SUFFIXED`.
+    pub const LOC_DURATION_LARGEST_NEEDED_DAYS_HOURS_MINUTES_SUFFIXED: i32 = 7;
+
+    /// C++: `LOC_DURATION_FORMAT::LOC_DURATION_LARGEST_NEEDED_HOURS_MINUTES_SECONDS_SUFFIXED`.
+    pub const LOC_DURATION_LARGEST_NEEDED_HOURS_MINUTES_SECONDS_SUFFIXED: i32 = 8;
+
+    /// C++: `LOC_DURATION_FORMAT::LOC_DURATION_LARGEST_NEEDED_HOURS_MINUTES_SUFFIXED`.
+    pub const LOC_DURATION_LARGEST_NEEDED_HOURS_MINUTES_SUFFIXED: i32 = 9;
+
+    /// C++: `LOC_DURATION_FORMAT::LOC_DURATION_MINUTES_SECONDS`.
+    pub const LOC_DURATION_MINUTES_SECONDS: i32 = 4;
+
+    /// C++: `LOC_DURATION_FORMAT::LOC_DURATION_NONZERO_DAYS_HOURS_MINUTES`.
+    pub const LOC_DURATION_NONZERO_DAYS_HOURS_MINUTES: i32 = 13;
+
+    /// C++: `LOC_DURATION_FORMAT::LOC_DURATION_NONZERO_DAYS_HOURS_MINUTES_SECONDS`.
+    pub const LOC_DURATION_NONZERO_DAYS_HOURS_MINUTES_SECONDS: i32 = 14;
+
+    /// C++: `LOC_DURATION_FORMAT::LOC_DURATION_NONZERO_DAYS_HOURS_MINUTES_SECONDS_EXTRA`.
+    pub const LOC_DURATION_NONZERO_DAYS_HOURS_MINUTES_SECONDS_EXTRA: i32 = 15;
+
+    /// C++: `LOC_DURATION_FORMAT::LOC_DURATION_NONZERO_HOURS_MINUTES`.
+    pub const LOC_DURATION_NONZERO_HOURS_MINUTES: i32 = 10;
+
+    /// C++: `LOC_DURATION_FORMAT::LOC_DURATION_NONZERO_HOURS_MINUTES_SECONDS`.
+    pub const LOC_DURATION_NONZERO_HOURS_MINUTES_SECONDS: i32 = 11;
+
+    /// C++: `LOC_DURATION_FORMAT::LOC_DURATION_NONZERO_HOURS_MINUTES_SECONDS_EXTRA`.
+    pub const LOC_DURATION_NONZERO_HOURS_MINUTES_SECONDS_EXTRA: i32 = 12;
+}
+
+/// C++: `LOC_NUMBER_FORMAT`. Enum constants with the native integer type.
+pub mod loc_number_format {
+    /// C++: `LOC_NUMBER_FORMAT::LOC_NUMBER_MONEY`.
+    pub const LOC_NUMBER_MONEY: i32 = 3;
+
+    /// C++: `LOC_NUMBER_FORMAT::LOC_NUMBER_SIGNED`.
+    pub const LOC_NUMBER_SIGNED: i32 = 0;
+
+    /// C++: `LOC_NUMBER_FORMAT::LOC_NUMBER_SIGNED_PREFER_INTEGRAL`.
+    pub const LOC_NUMBER_SIGNED_PREFER_INTEGRAL: i32 = 2;
+
+    /// C++: `LOC_NUMBER_FORMAT::LOC_NUMBER_UNSIGNED`.
+    pub const LOC_NUMBER_UNSIGNED: i32 = 1;
+}
+
+/// C++: `LifeState_t`. Enum constants with the native integer type.
+pub mod life_state {
+    /// C++: `LifeState_t::LIFE_ALIVE`.
+    pub const LIFE_ALIVE: i32 = 0;
+
+    /// C++: `LifeState_t::LIFE_DEAD`.
+    pub const LIFE_DEAD: i32 = 2;
+
+    /// C++: `LifeState_t::LIFE_DYING`.
+    pub const LIFE_DYING: i32 = 1;
+
+    /// C++: `LifeState_t::LIFE_RESPAWNABLE`.
+    pub const LIFE_RESPAWNABLE: i32 = 3;
+
+    /// C++: `LifeState_t::LIFE_RESPAWNING`.
+    pub const LIFE_RESPAWNING: i32 = 4;
+
+    /// C++: `LifeState_t::NUM_LIFESTATES`.
+    pub const NUM_LIFESTATES: i32 = 5;
+}
+
+/// C++: `LoggingChannelFlags_t`. Enum constants with the native integer type.
+pub mod logging_channel_flags {
+    /// C++: `LoggingChannelFlags_t::LCF_CONSOLE_ONLY`.
+    pub const LCF_CONSOLE_ONLY: i32 = 1;
+
+    /// C++: `LoggingChannelFlags_t::LCF_DO_NOT_ECHO`.
+    pub const LCF_DO_NOT_ECHO: i32 = 2;
+}
+
+/// C++: `LoggingResponse_t`. Enum constants with the native integer type.
+pub mod logging_response {
+    /// C++: `LoggingResponse_t::LR_ABORT`.
+    pub const LR_ABORT: i32 = 2;
+
+    /// C++: `LoggingResponse_t::LR_CONTINUE`.
+    pub const LR_CONTINUE: i32 = 0;
+
+    /// C++: `LoggingResponse_t::LR_DEBUGGER`.
+    pub const LR_DEBUGGER: i32 = 1;
+}
+
+/// C++: `LoggingSeverity_t`. Enum constants with the native integer type.
+pub mod logging_severity {
+    /// C++: `LoggingSeverity_t::LS_ASSERT`.
+    pub const LS_ASSERT: i32 = 4;
+
+    /// C++: `LoggingSeverity_t::LS_DETAILED`.
+    pub const LS_DETAILED: i32 = 1;
+
+    /// C++: `LoggingSeverity_t::LS_ERROR`.
+    pub const LS_ERROR: i32 = 5;
+
+    /// C++: `LoggingSeverity_t::LS_HIGHEST_SEVERITY`.
+    pub const LS_HIGHEST_SEVERITY: i32 = 6;
+
+    /// C++: `LoggingSeverity_t::LS_MESSAGE`.
+    pub const LS_MESSAGE: i32 = 2;
+
+    /// C++: `LoggingSeverity_t::LS_MORE_DETAILED`.
+    pub const LS_MORE_DETAILED: i32 = 0;
+
+    /// C++: `LoggingSeverity_t::LS_WARNING`.
+    pub const LS_WARNING: i32 = 3;
+}
+
+/// C++: `LoggingVerbosity_t`. Enum constants with the native integer type.
+pub mod logging_verbosity {
+    /// C++: `LoggingVerbosity_t::LV_DEFAULT`.
+    pub const LV_DEFAULT: i32 = 2;
+
+    /// C++: `LoggingVerbosity_t::LV_DETAILED`.
+    pub const LV_DETAILED: i32 = 3;
+
+    /// C++: `LoggingVerbosity_t::LV_ESSENTIAL`.
+    pub const LV_ESSENTIAL: i32 = 1;
+
+    /// C++: `LoggingVerbosity_t::LV_MAX`.
+    pub const LV_MAX: i32 = 4;
+
+    /// C++: `LoggingVerbosity_t::LV_OFF`.
+    pub const LV_OFF: i32 = 0;
+}
+
+/// C++: `LoopModeType_t`. Enum constants with the native integer type.
+pub mod loop_mode_type {
+    /// C++: `LoopModeType_t::LOOP_MODE_TYPE_CLIENT`.
+    #[doc(alias = "LOOP_MODE_TYPE_CLIENT")]
+    pub const TYPE_CLIENT: i32 = 1;
+
+    /// C++: `LoopModeType_t::LOOP_MODE_TYPE_COUNT`.
+    #[doc(alias = "LOOP_MODE_TYPE_COUNT")]
+    pub const TYPE_COUNT: i32 = 4;
+
+    /// C++: `LoopModeType_t::LOOP_MODE_TYPE_HOST`.
+    #[doc(alias = "LOOP_MODE_TYPE_HOST")]
+    pub const TYPE_HOST: i32 = 3;
+
+    /// C++: `LoopModeType_t::LOOP_MODE_TYPE_INVALID`.
+    #[doc(alias = "LOOP_MODE_TYPE_INVALID")]
+    pub const TYPE_INVALID: i32 = -1;
+
+    /// C++: `LoopModeType_t::LOOP_MODE_TYPE_SERVER`.
+    #[doc(alias = "LOOP_MODE_TYPE_SERVER")]
+    pub const TYPE_SERVER: i32 = 2;
+
+    /// C++: `LoopModeType_t::LOOP_MODE_TYPE_SIMPLE`.
+    #[doc(alias = "LOOP_MODE_TYPE_SIMPLE")]
+    pub const TYPE_SIMPLE: i32 = 0;
+}
+
+/// C++: `MapLoadType_t`. Enum constants with the native integer type.
+pub mod map_load_type {
+    /// C++: `MapLoadType_t::MapLoad_Background`.
+    #[doc(alias = "MapLoad_Background")]
+    pub const BACKGROUND: i32 = 3;
+
+    /// C++: `MapLoadType_t::MapLoad_LoadGame`.
+    #[doc(alias = "MapLoad_LoadGame")]
+    pub const LOAD_GAME: i32 = 1;
+
+    /// C++: `MapLoadType_t::MapLoad_NewGame`.
+    #[doc(alias = "MapLoad_NewGame")]
+    pub const NEW_GAME: i32 = 0;
+
+    /// C++: `MapLoadType_t::MapLoad_Transition`.
+    #[doc(alias = "MapLoad_Transition")]
+    pub const TRANSITION: i32 = 2;
+}
+
+/// C++: `MatrixAxisType_t`. Enum constants with the native integer type.
+pub mod matrix_axis_type {
+    /// C++: `MatrixAxisType_t::FORWARD_AXIS`.
+    pub const FORWARD_AXIS: i32 = 0;
+
+    /// C++: `MatrixAxisType_t::LEFT_AXIS`.
+    pub const LEFT_AXIS: i32 = 1;
+
+    /// C++: `MatrixAxisType_t::ORIGIN`.
+    pub const ORIGIN: i32 = 3;
+
+    /// C++: `MatrixAxisType_t::PROJECTIVE`.
+    pub const PROJECTIVE: i32 = 3;
+
+    /// C++: `MatrixAxisType_t::UP_AXIS`.
+    pub const UP_AXIS: i32 = 2;
+
+    /// C++: `MatrixAxisType_t::X_AXIS`.
+    pub const X_AXIS: i32 = 0;
+
+    /// C++: `MatrixAxisType_t::Y_AXIS`.
+    pub const Y_AXIS: i32 = 1;
+
+    /// C++: `MatrixAxisType_t::Z_AXIS`.
+    pub const Z_AXIS: i32 = 2;
+}
+
+/// C++: `MemoryMappedFileFlags_t`. Enum constants with the native integer type.
+pub mod memory_mapped_file_flags {
+    /// C++: `MemoryMappedFileFlags_t::MMF_READ`.
+    pub const MMF_READ: i32 = 1;
+
+    /// C++: `MemoryMappedFileFlags_t::MMF_WRITE`.
+    pub const MMF_WRITE: i32 = 2;
+}
+
+/// C++: `ModSpecificInteractionLayers_t`. Enum constants with the native integer type.
+pub mod mod_specific_interaction_layers {
+    /// C++: `ModSpecificInteractionLayers_t::LAYER_INDEX_CONTENTS_CSGO_DRONE_CLIP`.
+    pub const LAYER_INDEX_CONTENTS_CSGO_DRONE_CLIP: i32 = 34;
+
+    /// C++: `ModSpecificInteractionLayers_t::LAYER_INDEX_CONTENTS_CSGO_GRENADE_CLIP`.
+    pub const LAYER_INDEX_CONTENTS_CSGO_GRENADE_CLIP: i32 = 33;
+
+    /// C++: `ModSpecificInteractionLayers_t::LAYER_INDEX_CONTENTS_CSGO_MONSTER`.
+    pub const LAYER_INDEX_CONTENTS_CSGO_MONSTER: i32 = 37;
+
+    /// C++: `ModSpecificInteractionLayers_t::LAYER_INDEX_CONTENTS_CSGO_MOVEABLE`.
+    pub const LAYER_INDEX_CONTENTS_CSGO_MOVEABLE: i32 = 35;
+
+    /// C++: `ModSpecificInteractionLayers_t::LAYER_INDEX_CONTENTS_CSGO_OPAQUE`.
+    pub const LAYER_INDEX_CONTENTS_CSGO_OPAQUE: i32 = 36;
+
+    /// C++: `ModSpecificInteractionLayers_t::LAYER_INDEX_CONTENTS_CSGO_TEAM1`.
+    pub const LAYER_INDEX_CONTENTS_CSGO_TEAM1: i32 = 31;
+
+    /// C++: `ModSpecificInteractionLayers_t::LAYER_INDEX_CONTENTS_CSGO_TEAM2`.
+    pub const LAYER_INDEX_CONTENTS_CSGO_TEAM2: i32 = 32;
+
+    /// C++: `ModSpecificInteractionLayers_t::LAYER_INDEX_CONTENTS_CSGO_THROWN_GRENADE`.
+    pub const LAYER_INDEX_CONTENTS_CSGO_THROWN_GRENADE: i32 = 39;
+
+    /// C++: `ModSpecificInteractionLayers_t::LAYER_INDEX_CONTENTS_CSGO_UNUSED_LAYER`.
+    pub const LAYER_INDEX_CONTENTS_CSGO_UNUSED_LAYER: i32 = 38;
+}
+
+/// C++: `MoveCollide_t`. Enum constants with the native integer type.
+pub mod move_collide {
+    /// C++: `MoveCollide_t::MOVECOLLIDE_COUNT`.
+    #[doc(alias = "MOVECOLLIDE_COUNT")]
+    pub const COUNT: u8 = 4;
+
+    /// C++: `MoveCollide_t::MOVECOLLIDE_DEFAULT`.
+    #[doc(alias = "MOVECOLLIDE_DEFAULT")]
+    pub const DEFAULT: u8 = 0;
+
+    /// C++: `MoveCollide_t::MOVECOLLIDE_FLY_BOUNCE`.
+    #[doc(alias = "MOVECOLLIDE_FLY_BOUNCE")]
+    pub const FLY_BOUNCE: u8 = 1;
+
+    /// C++: `MoveCollide_t::MOVECOLLIDE_FLY_CUSTOM`.
+    #[doc(alias = "MOVECOLLIDE_FLY_CUSTOM")]
+    pub const FLY_CUSTOM: u8 = 2;
+
+    /// C++: `MoveCollide_t::MOVECOLLIDE_FLY_SLIDE`.
+    #[doc(alias = "MOVECOLLIDE_FLY_SLIDE")]
+    pub const FLY_SLIDE: u8 = 3;
+
+    /// C++: `MoveCollide_t::MOVECOLLIDE_MAX_BITS`.
+    #[doc(alias = "MOVECOLLIDE_MAX_BITS")]
+    pub const MAX_BITS: u8 = 3;
+}
+
+/// C++: `MoveType_t`. Enum constants with the native integer type.
+pub mod move_type {
+    /// C++: `MoveType_t::MOVETYPE_CUSTOM`.
+    #[doc(alias = "MOVETYPE_CUSTOM")]
+    pub const CUSTOM: u8 = 10;
+
+    /// C++: `MoveType_t::MOVETYPE_FLY`.
+    #[doc(alias = "MOVETYPE_FLY")]
+    pub const FLY: u8 = 3;
+
+    /// C++: `MoveType_t::MOVETYPE_FLYGRAVITY`.
+    #[doc(alias = "MOVETYPE_FLYGRAVITY")]
+    pub const FLYGRAVITY: u8 = 4;
+
+    /// C++: `MoveType_t::MOVETYPE_INVALID`.
+    #[doc(alias = "MOVETYPE_INVALID")]
+    pub const INVALID: u8 = 11;
+
+    /// C++: `MoveType_t::MOVETYPE_LADDER`.
+    #[doc(alias = "MOVETYPE_LADDER")]
+    pub const LADDER: u8 = 9;
+
+    /// C++: `MoveType_t::MOVETYPE_LAST`.
+    #[doc(alias = "MOVETYPE_LAST")]
+    pub const LAST: u8 = 11;
+
+    /// C++: `MoveType_t::MOVETYPE_MAX_BITS`.
+    #[doc(alias = "MOVETYPE_MAX_BITS")]
+    pub const MAX_BITS: u8 = 5;
+
+    /// C++: `MoveType_t::MOVETYPE_NOCLIP`.
+    #[doc(alias = "MOVETYPE_NOCLIP")]
+    pub const NOCLIP: u8 = 7;
+
+    /// C++: `MoveType_t::MOVETYPE_NONE`.
+    #[doc(alias = "MOVETYPE_NONE")]
+    pub const NONE: u8 = 0;
+
+    /// C++: `MoveType_t::MOVETYPE_OBSERVER`.
+    #[doc(alias = "MOVETYPE_OBSERVER")]
+    pub const OBSERVER: u8 = 8;
+
+    /// C++: `MoveType_t::MOVETYPE_OBSOLETE`.
+    #[doc(alias = "MOVETYPE_OBSOLETE")]
+    pub const OBSOLETE: u8 = 1;
+
+    /// C++: `MoveType_t::MOVETYPE_PUSH`.
+    #[doc(alias = "MOVETYPE_PUSH")]
+    pub const PUSH: u8 = 6;
+
+    /// C++: `MoveType_t::MOVETYPE_VPHYSICS`.
+    #[doc(alias = "MOVETYPE_VPHYSICS")]
+    pub const VPHYSICS: u8 = 5;
+
+    /// C++: `MoveType_t::MOVETYPE_WALK`.
+    #[doc(alias = "MOVETYPE_WALK")]
+    pub const WALK: u8 = 2;
+}
+
+/// C++: `NetChannelBufType_t`. Enum constants with the native integer type.
+pub mod net_channel_buf_type {
+    /// C++: `NetChannelBufType_t::BUF_DEFAULT`.
+    pub const BUF_DEFAULT: i8 = -1;
+
+    /// C++: `NetChannelBufType_t::BUF_RELIABLE`.
+    pub const BUF_RELIABLE: i8 = 1;
+
+    /// C++: `NetChannelBufType_t::BUF_UNRELIABLE`.
+    pub const BUF_UNRELIABLE: i8 = 0;
+
+    /// C++: `NetChannelBufType_t::BUF_VOICE`.
+    pub const BUF_VOICE: i8 = 2;
+}
+
+/// C++: `NetworkClassKind_t`. Enum constants with the native integer type.
+pub mod network_class_kind {
+    /// C++: `NetworkClassKind_t::ClassKind_Abstract`.
+    #[doc(alias = "ClassKind_Abstract")]
+    pub const CLASS_KIND_ABSTRACT: i32 = 4;
+
+    /// C++: `NetworkClassKind_t::ClassKind_Polymorphic`.
+    #[doc(alias = "ClassKind_Polymorphic")]
+    pub const CLASS_KIND_POLYMORPHIC: i32 = 2;
+
+    /// C++: `NetworkClassKind_t::ClassKind_PolymorphicWithStaticClassInfo`.
+    #[doc(alias = "ClassKind_PolymorphicWithStaticClassInfo")]
+    pub const CLASS_KIND_POLYMORPHIC_WITH_STATIC_CLASS_INFO: i32 = 3;
+
+    /// C++: `NetworkClassKind_t::ClassKind_Struct`.
+    #[doc(alias = "ClassKind_Struct")]
+    pub const CLASS_KIND_STRUCT: i32 = 1;
+}
+
+/// C++: `NetworkFieldChangeCallbackPerformType_t`. Enum constants with the native integer type.
+pub mod network_field_change_callback_perform_type {
+    /// C++: `NetworkFieldChangeCallbackPerformType_t::NETWORK_FIELD_CHANGE_CALLBACK_PERFORM_ON_CHANGE`.
+    #[doc(alias = "NETWORK_FIELD_CHANGE_CALLBACK_PERFORM_ON_CHANGE")]
+    pub const ON_CHANGE: i32 = 0;
+
+    /// C++: `NetworkFieldChangeCallbackPerformType_t::NETWORK_FIELD_CHANGE_CALLBACK_PERFORM_ON_CHANGE_OR_CREATE`.
+    #[doc(alias = "NETWORK_FIELD_CHANGE_CALLBACK_PERFORM_ON_CHANGE_OR_CREATE")]
+    pub const ON_CHANGE_OR_CREATE: i32 = 1;
+}
+
+/// C++: `NetworkFieldChangedDelegateType_t`. Enum constants with the native integer type.
+pub mod network_field_changed_delegate_type {
+    /// C++: `NetworkFieldChangedDelegateType_t::NETWORK_FIELD_CHANGED_ARRAY_NO_VALUE`.
+    pub const NETWORK_FIELD_CHANGED_ARRAY_NO_VALUE: i32 = 5;
+
+    /// C++: `NetworkFieldChangedDelegateType_t::NETWORK_FIELD_CHANGED_ARRAY_WITH_VALUE`.
+    pub const NETWORK_FIELD_CHANGED_ARRAY_WITH_VALUE: i32 = 4;
+
+    /// C++: `NetworkFieldChangedDelegateType_t::NETWORK_FIELD_CHANGED_COUNT_TYPE`.
+    pub const NETWORK_FIELD_CHANGED_COUNT_TYPE: i32 = 8;
+
+    /// C++: `NetworkFieldChangedDelegateType_t::NETWORK_FIELD_CHANGED_NO_VALUE`.
+    pub const NETWORK_FIELD_CHANGED_NO_VALUE: i32 = 1;
+
+    /// C++: `NetworkFieldChangedDelegateType_t::NETWORK_FIELD_CHANGED_NO_VALUE_NO_CONTEXT`.
+    pub const NETWORK_FIELD_CHANGED_NO_VALUE_NO_CONTEXT: i32 = 3;
+
+    /// C++: `NetworkFieldChangedDelegateType_t::NETWORK_FIELD_CHANGED_REPLAY_COMPAT`.
+    pub const NETWORK_FIELD_CHANGED_REPLAY_COMPAT: i32 = 6;
+
+    /// C++: `NetworkFieldChangedDelegateType_t::NETWORK_FIELD_CHANGED_TAG`.
+    pub const NETWORK_FIELD_CHANGED_TAG: i32 = 7;
+
+    /// C++: `NetworkFieldChangedDelegateType_t::NETWORK_FIELD_CHANGED_TYPE_NONE`.
+    pub const NETWORK_FIELD_CHANGED_TYPE_NONE: i32 = 0;
+
+    /// C++: `NetworkFieldChangedDelegateType_t::NETWORK_FIELD_CHANGED_WITH_VALUE`.
+    pub const NETWORK_FIELD_CHANGED_WITH_VALUE: i32 = 2;
+}
+
+/// C++: `NetworkSerializationMode_t`. Enum constants with the native integer type.
+pub mod network_serialization_mode {
+    /// C++: `NetworkSerializationMode_t::NET_SERIALIZATION_MODE_0`.
+    pub const NET_SERIALIZATION_MODE_0: i32 = 0;
+
+    /// C++: `NetworkSerializationMode_t::NET_SERIALIZATION_MODE_1`.
+    pub const NET_SERIALIZATION_MODE_1: i32 = 1;
+
+    /// C++: `NetworkSerializationMode_t::NET_SERIALIZATION_MODE_CLIENT`.
+    pub const NET_SERIALIZATION_MODE_CLIENT: i32 = 1;
+
+    /// C++: `NetworkSerializationMode_t::NET_SERIALIZATION_MODE_COUNT`.
+    pub const NET_SERIALIZATION_MODE_COUNT: i32 = 2;
+
+    /// C++: `NetworkSerializationMode_t::NET_SERIALIZATION_MODE_DEFAULT`.
+    pub const NET_SERIALIZATION_MODE_DEFAULT: i32 = 0;
+
+    /// C++: `NetworkSerializationMode_t::NET_SERIALIZATION_MODE_SERVER`.
+    pub const NET_SERIALIZATION_MODE_SERVER: i32 = 0;
+}
+
+/// C++: `OOPVSUpdates_t`. Enum constants with the native integer type.
+pub mod oopvs_updates {
+    /// C++: `OOPVSUpdates_t::OOPVSUpdates_Default`.
+    #[doc(alias = "OOPVSUpdates_Default")]
+    pub const DEFAULT: i32 = 2;
+
+    /// C++: `OOPVSUpdates_t::OOPVSUpdates_OptIn`.
+    #[doc(alias = "OOPVSUpdates_OptIn")]
+    pub const OPT_IN: i32 = 1;
+
+    /// C++: `OOPVSUpdates_t::OOPVSUpdates_OptOut`.
+    #[doc(alias = "OOPVSUpdates_OptOut")]
+    pub const OPT_OUT: i32 = 0;
+}
+
+/// C++: `PathTypeFilter_t`. Enum constants with the native integer type.
+pub mod path_type_filter {
+    /// C++: `PathTypeFilter_t::FILTER_CULLLOCALIZED`.
+    pub const FILTER_CULLLOCALIZED: i32 = 1;
+
+    /// C++: `PathTypeFilter_t::FILTER_CULLNONPACK`.
+    pub const FILTER_CULLNONPACK: i32 = 3;
+
+    /// C++: `PathTypeFilter_t::FILTER_CULLPACK`.
+    pub const FILTER_CULLPACK: i32 = 2;
+
+    /// C++: `PathTypeFilter_t::FILTER_NONE`.
+    pub const FILTER_NONE: i32 = 0;
+}
+
+/// C++: `ProceduralResourceType_t`. Enum constants with the native integer type.
+pub mod procedural_resource_type {
+    /// C++: `ProceduralResourceType_t::PROCEDURAL_RESOURCE_ANONYMOUS`.
+    #[doc(alias = "PROCEDURAL_RESOURCE_ANONYMOUS")]
+    pub const ANONYMOUS: i32 = 0;
+
+    /// C++: `ProceduralResourceType_t::PROCEDURAL_RESOURCE_NAMED`.
+    #[doc(alias = "PROCEDURAL_RESOURCE_NAMED")]
+    pub const NAMED: i32 = 1;
+}
+
+/// C++: `RayType_t`. Enum constants with the native integer type.
+pub mod ray_type {
+    /// C++: `RayType_t::RAY_TYPE_CAPSULE`.
+    #[doc(alias = "RAY_TYPE_CAPSULE")]
+    pub const TYPE_CAPSULE: u8 = 3;
+
+    /// C++: `RayType_t::RAY_TYPE_HULL`.
+    #[doc(alias = "RAY_TYPE_HULL")]
+    pub const TYPE_HULL: u8 = 2;
+
+    /// C++: `RayType_t::RAY_TYPE_LINE`.
+    #[doc(alias = "RAY_TYPE_LINE")]
+    pub const TYPE_LINE: u8 = 0;
+
+    /// C++: `RayType_t::RAY_TYPE_MESH`.
+    #[doc(alias = "RAY_TYPE_MESH")]
+    pub const TYPE_MESH: u8 = 4;
+
+    /// C++: `RayType_t::RAY_TYPE_SPHERE`.
+    #[doc(alias = "RAY_TYPE_SPHERE")]
+    pub const TYPE_SPHERE: u8 = 1;
+}
+
+/// C++: `RenderFx_t`. Enum constants with the native integer type.
+pub mod render_fx {
+    /// C++: `RenderFx_t::kRenderFxFadeFast`.
+    #[doc(alias = "kRenderFxFadeFast")]
+    pub const K_RENDER_FX_FADE_FAST: u8 = 6;
+
+    /// C++: `RenderFx_t::kRenderFxFadeIn`.
+    #[doc(alias = "kRenderFxFadeIn")]
+    pub const K_RENDER_FX_FADE_IN: u8 = 15;
+
+    /// C++: `RenderFx_t::kRenderFxFadeOut`.
+    #[doc(alias = "kRenderFxFadeOut")]
+    pub const K_RENDER_FX_FADE_OUT: u8 = 14;
+
+    /// C++: `RenderFx_t::kRenderFxFadeSlow`.
+    #[doc(alias = "kRenderFxFadeSlow")]
+    pub const K_RENDER_FX_FADE_SLOW: u8 = 5;
+
+    /// C++: `RenderFx_t::kRenderFxFlickerFast`.
+    #[doc(alias = "kRenderFxFlickerFast")]
+    pub const K_RENDER_FX_FLICKER_FAST: u8 = 13;
+
+    /// C++: `RenderFx_t::kRenderFxFlickerSlow`.
+    #[doc(alias = "kRenderFxFlickerSlow")]
+    pub const K_RENDER_FX_FLICKER_SLOW: u8 = 12;
+
+    /// C++: `RenderFx_t::kRenderFxMax`.
+    #[doc(alias = "kRenderFxMax")]
+    pub const K_RENDER_FX_MAX: u8 = 17;
+
+    /// C++: `RenderFx_t::kRenderFxNone`.
+    #[doc(alias = "kRenderFxNone")]
+    pub const K_RENDER_FX_NONE: u8 = 0;
+
+    /// C++: `RenderFx_t::kRenderFxPulseFast`.
+    #[doc(alias = "kRenderFxPulseFast")]
+    pub const K_RENDER_FX_PULSE_FAST: u8 = 2;
+
+    /// C++: `RenderFx_t::kRenderFxPulseFastWide`.
+    #[doc(alias = "kRenderFxPulseFastWide")]
+    pub const K_RENDER_FX_PULSE_FAST_WIDE: u8 = 4;
+
+    /// C++: `RenderFx_t::kRenderFxPulseFastWider`.
+    #[doc(alias = "kRenderFxPulseFastWider")]
+    pub const K_RENDER_FX_PULSE_FAST_WIDER: u8 = 16;
+
+    /// C++: `RenderFx_t::kRenderFxPulseSlow`.
+    #[doc(alias = "kRenderFxPulseSlow")]
+    pub const K_RENDER_FX_PULSE_SLOW: u8 = 1;
+
+    /// C++: `RenderFx_t::kRenderFxPulseSlowWide`.
+    #[doc(alias = "kRenderFxPulseSlowWide")]
+    pub const K_RENDER_FX_PULSE_SLOW_WIDE: u8 = 3;
+
+    /// C++: `RenderFx_t::kRenderFxSolidFast`.
+    #[doc(alias = "kRenderFxSolidFast")]
+    pub const K_RENDER_FX_SOLID_FAST: u8 = 8;
+
+    /// C++: `RenderFx_t::kRenderFxSolidSlow`.
+    #[doc(alias = "kRenderFxSolidSlow")]
+    pub const K_RENDER_FX_SOLID_SLOW: u8 = 7;
+
+    /// C++: `RenderFx_t::kRenderFxStrobeFast`.
+    #[doc(alias = "kRenderFxStrobeFast")]
+    pub const K_RENDER_FX_STROBE_FAST: u8 = 10;
+
+    /// C++: `RenderFx_t::kRenderFxStrobeFaster`.
+    #[doc(alias = "kRenderFxStrobeFaster")]
+    pub const K_RENDER_FX_STROBE_FASTER: u8 = 11;
+
+    /// C++: `RenderFx_t::kRenderFxStrobeSlow`.
+    #[doc(alias = "kRenderFxStrobeSlow")]
+    pub const K_RENDER_FX_STROBE_SLOW: u8 = 9;
+}
+
+/// C++: `RenderMode_t`. Enum constants with the native integer type.
+pub mod render_mode {
+    /// C++: `RenderMode_t::kRenderModeCount`.
+    #[doc(alias = "kRenderModeCount")]
+    pub const K_RENDER_MODE_COUNT: u8 = 3;
+
+    /// C++: `RenderMode_t::kRenderNone`.
+    #[doc(alias = "kRenderNone")]
+    pub const K_RENDER_NONE: u8 = 2;
+
+    /// C++: `RenderMode_t::kRenderNormal`.
+    #[doc(alias = "kRenderNormal")]
+    pub const K_RENDER_NORMAL: u8 = 0;
+
+    /// C++: `RenderMode_t::kRenderTransAlpha`.
+    #[doc(alias = "kRenderTransAlpha")]
+    pub const K_RENDER_TRANS_ALPHA: u8 = 1;
+}
+
+/// C++: `ResourceBindingFlags_t`. Enum constants with the native integer type.
+pub mod resource_binding_flags {
+    /// C++: `ResourceBindingFlags_t::RESOURCE_BINDING_ANONYMOUS`.
+    pub const RESOURCE_BINDING_ANONYMOUS: i32 = 256;
+
+    /// C++: `ResourceBindingFlags_t::RESOURCE_BINDING_ERROR`.
+    pub const RESOURCE_BINDING_ERROR: i32 = 2;
+
+    /// C++: `ResourceBindingFlags_t::RESOURCE_BINDING_FIRST_UNUSED_FLAG`.
+    pub const RESOURCE_BINDING_FIRST_UNUSED_FLAG: i32 = 512;
+
+    /// C++: `ResourceBindingFlags_t::RESOURCE_BINDING_HAS_EVER_BEEN_LOADED`.
+    pub const RESOURCE_BINDING_HAS_EVER_BEEN_LOADED: i32 = 128;
+
+    /// C++: `ResourceBindingFlags_t::RESOURCE_BINDING_IS_ERROR_BINDING_FOR_TYPE`.
+    pub const RESOURCE_BINDING_IS_ERROR_BINDING_FOR_TYPE: i32 = 64;
+
+    /// C++: `ResourceBindingFlags_t::RESOURCE_BINDING_LOADED`.
+    pub const RESOURCE_BINDING_LOADED: i32 = 1;
+
+    /// C++: `ResourceBindingFlags_t::RESOURCE_BINDING_PROCEDURAL`.
+    pub const RESOURCE_BINDING_PROCEDURAL: i32 = 8;
+
+    /// C++: `ResourceBindingFlags_t::RESOURCE_BINDING_TRACKLEAKS`.
+    pub const RESOURCE_BINDING_TRACKLEAKS: i32 = 32;
+
+    /// C++: `ResourceBindingFlags_t::RESOURCE_BINDING_UNLOADABLE`.
+    pub const RESOURCE_BINDING_UNLOADABLE: i32 = 4;
+}
+
+/// C++: `ResourceEvent_t`. Enum constants with the native integer type.
+pub mod resource_event {
+    /// C++: `ResourceEvent_t::RESOURCE_EVENT_DATA_LOADED`.
+    #[doc(alias = "RESOURCE_EVENT_DATA_LOADED")]
+    pub const DATA_LOADED: i32 = 0;
+
+    /// C++: `ResourceEvent_t::RESOURCE_EVENT_DEALLOCATING`.
+    #[doc(alias = "RESOURCE_EVENT_DEALLOCATING")]
+    pub const DEALLOCATING: i32 = 3;
+
+    /// C++: `ResourceEvent_t::RESOURCE_EVENT_LOADED`.
+    #[doc(alias = "RESOURCE_EVENT_LOADED")]
+    pub const LOADED: i32 = 2;
+
+    /// C++: `ResourceEvent_t::RESOURCE_EVENT_MANIFEST_LOADED`.
+    #[doc(alias = "RESOURCE_EVENT_MANIFEST_LOADED")]
+    pub const MANIFEST_LOADED: i32 = 5;
+
+    /// C++: `ResourceEvent_t::RESOURCE_EVENT_MANIFEST_LOAD_STARTED`.
+    #[doc(alias = "RESOURCE_EVENT_MANIFEST_LOAD_STARTED")]
+    pub const MANIFEST_LOAD_STARTED: i32 = 4;
+
+    /// C++: `ResourceEvent_t::RESOURCE_EVENT_MANIFEST_PRIORITY_RAISED`.
+    #[doc(alias = "RESOURCE_EVENT_MANIFEST_PRIORITY_RAISED")]
+    pub const MANIFEST_PRIORITY_RAISED: i32 = 6;
+
+    /// C++: `ResourceEvent_t::RESOURCE_EVENT_STREAMING_DATA_REQUESTED`.
+    #[doc(alias = "RESOURCE_EVENT_STREAMING_DATA_REQUESTED")]
+    pub const STREAMING_DATA_REQUESTED: i32 = 1;
+}
+
+/// C++: `ResourceLeakTrackingGroup_t`. Enum constants with the native integer type.
+pub mod resource_leak_tracking_group {
+    /// C++: `ResourceLeakTrackingGroup_t::RLTG_GENERAL_REFERENCE`.
+    pub const RLTG_GENERAL_REFERENCE: i32 = 0;
+
+    /// C++: `ResourceLeakTrackingGroup_t::RLTG_MANIFEST_REFERENCE`.
+    pub const RLTG_MANIFEST_REFERENCE: i32 = 1;
+
+    /// C++: `ResourceLeakTrackingGroup_t::RLTG_SCHEMA_REFERENCE`.
+    pub const RLTG_SCHEMA_REFERENCE: i32 = 3;
+
+    /// C++: `ResourceLeakTrackingGroup_t::RLTG_STRONGHANDLE`.
+    pub const RLTG_STRONGHANDLE: i32 = 2;
+}
+
+/// C++: `ResourceLoadType_t`. Enum constants with the native integer type.
+pub mod resource_load_type {
+    /// C++: `ResourceLoadType_t::RESOURCE_LOAD_FAIL`.
+    #[doc(alias = "RESOURCE_LOAD_FAIL")]
+    pub const FAIL: i32 = 1;
+
+    /// C++: `ResourceLoadType_t::RESOURCE_LOAD_INVALID`.
+    #[doc(alias = "RESOURCE_LOAD_INVALID")]
+    pub const INVALID: i32 = -1;
+
+    /// C++: `ResourceLoadType_t::RESOURCE_LOAD_PRE_RELOAD`.
+    #[doc(alias = "RESOURCE_LOAD_PRE_RELOAD")]
+    pub const PRE_RELOAD: i32 = 3;
+
+    /// C++: `ResourceLoadType_t::RESOURCE_LOAD_RELOAD`.
+    #[doc(alias = "RESOURCE_LOAD_RELOAD")]
+    pub const RELOAD: i32 = 2;
+
+    /// C++: `ResourceLoadType_t::RESOURCE_LOAD_SUCCESS`.
+    #[doc(alias = "RESOURCE_LOAD_SUCCESS")]
+    pub const SUCCESS: i32 = 0;
+}
+
+/// C++: `ResourceManifestLoadBehavior_t`. Enum constants with the native integer type.
+pub mod resource_manifest_load_behavior {
+    /// C++: `ResourceManifestLoadBehavior_t::RESOURCE_MANIFEST_INITIALLY_USE_FALLBACKS`.
+    pub const RESOURCE_MANIFEST_INITIALLY_USE_FALLBACKS: i8 = 1;
+
+    /// C++: `ResourceManifestLoadBehavior_t::RESOURCE_MANIFEST_LOAD_DEFAULT`.
+    pub const RESOURCE_MANIFEST_LOAD_DEFAULT: i8 = -1;
+
+    /// C++: `ResourceManifestLoadBehavior_t::RESOURCE_MANIFEST_LOAD_STREAMING_DATA`.
+    pub const RESOURCE_MANIFEST_LOAD_STREAMING_DATA: i8 = 0;
+}
+
+/// C++: `ResourceManifestLoadPriority_t`. Enum constants with the native integer type.
+pub mod resource_manifest_load_priority {
+    /// C++: `ResourceManifestLoadPriority_t::RESOURCE_MANIFEST_LOAD_PRIORITY_COUNT`.
+    #[doc(alias = "RESOURCE_MANIFEST_LOAD_PRIORITY_COUNT")]
+    pub const COUNT: i8 = 4;
+
+    /// C++: `ResourceManifestLoadPriority_t::RESOURCE_MANIFEST_LOAD_PRIORITY_DEFAULT`.
+    #[doc(alias = "RESOURCE_MANIFEST_LOAD_PRIORITY_DEFAULT")]
+    pub const DEFAULT: i8 = -1;
+
+    /// C++: `ResourceManifestLoadPriority_t::RESOURCE_MANIFEST_LOAD_PRIORITY_HIGH`.
+    #[doc(alias = "RESOURCE_MANIFEST_LOAD_PRIORITY_HIGH")]
+    pub const HIGH: i8 = 2;
+
+    /// C++: `ResourceManifestLoadPriority_t::RESOURCE_MANIFEST_LOAD_PRIORITY_IMMEDIATE`.
+    #[doc(alias = "RESOURCE_MANIFEST_LOAD_PRIORITY_IMMEDIATE")]
+    pub const IMMEDIATE: i8 = 3;
+
+    /// C++: `ResourceManifestLoadPriority_t::RESOURCE_MANIFEST_LOAD_PRIORITY_LOW`.
+    #[doc(alias = "RESOURCE_MANIFEST_LOAD_PRIORITY_LOW")]
+    pub const LOW: i8 = 0;
+
+    /// C++: `ResourceManifestLoadPriority_t::RESOURCE_MANIFEST_LOAD_PRIORITY_MEDIUM`.
+    #[doc(alias = "RESOURCE_MANIFEST_LOAD_PRIORITY_MEDIUM")]
+    pub const MEDIUM: i8 = 1;
+}
+
+/// C++: `ResourceManifestPriority_t`. Enum constants with the native integer type.
+pub mod resource_manifest_priority {
+    /// C++: `ResourceManifestPriority_t::RESOURCE_TYPE_MANIFEST_PRIORITY_DEFAULT`.
+    pub const RESOURCE_TYPE_MANIFEST_PRIORITY_DEFAULT: i32 = 0;
+
+    /// C++: `ResourceManifestPriority_t::RESOURCE_TYPE_MANIFEST_PRIORITY_LOAD_FIRST`.
+    pub const RESOURCE_TYPE_MANIFEST_PRIORITY_LOAD_FIRST: i32 = -1;
+
+    /// C++: `ResourceManifestPriority_t::RESOURCE_TYPE_MANIFEST_PRIORITY_LOAD_LAST`.
+    pub const RESOURCE_TYPE_MANIFEST_PRIORITY_LOAD_LAST: i32 = 1;
+}
+
+/// C++: `ResourceManifestType_t`. Enum constants with the native integer type.
+pub mod resource_manifest_type {
+    /// C++: `ResourceManifestType_t::RESOURCE_MANIFEST_TYPE_BLOCKING_LOAD`.
+    #[doc(alias = "RESOURCE_MANIFEST_TYPE_BLOCKING_LOAD")]
+    pub const TYPE_BLOCKING_LOAD: i8 = 1;
+
+    /// C++: `ResourceManifestType_t::RESOURCE_MANIFEST_TYPE_BLOCKING_RELOAD`.
+    #[doc(alias = "RESOURCE_MANIFEST_TYPE_BLOCKING_RELOAD")]
+    pub const TYPE_BLOCKING_RELOAD: i8 = 2;
+
+    /// C++: `ResourceManifestType_t::RESOURCE_MANIFEST_TYPE_DEFAULT`.
+    #[doc(alias = "RESOURCE_MANIFEST_TYPE_DEFAULT")]
+    pub const TYPE_DEFAULT: i8 = 0;
+}
+
+/// C++: `ResourceStatus_t`. Enum constants with the native integer type.
+pub mod resource_status {
+    /// C++: `ResourceStatus_t::RESOURCE_STATUS_KNOWN_BUT_NOT_RESIDENT`.
+    #[doc(alias = "RESOURCE_STATUS_KNOWN_BUT_NOT_RESIDENT")]
+    pub const KNOWN_BUT_NOT_RESIDENT: i32 = 1;
+
+    /// C++: `ResourceStatus_t::RESOURCE_STATUS_PARTIALLY_RESIDENT`.
+    #[doc(alias = "RESOURCE_STATUS_PARTIALLY_RESIDENT")]
+    pub const PARTIALLY_RESIDENT: i32 = 2;
+
+    /// C++: `ResourceStatus_t::RESOURCE_STATUS_RESIDENT`.
+    #[doc(alias = "RESOURCE_STATUS_RESIDENT")]
+    pub const RESIDENT: i32 = 3;
+
+    /// C++: `ResourceStatus_t::RESOURCE_STATUS_UNKNOWN`.
+    #[doc(alias = "RESOURCE_STATUS_UNKNOWN")]
+    pub const UNKNOWN: i32 = 0;
+}
+
+/// C++: `ResourceStreamingType_t`. Enum constants with the native integer type.
+pub mod resource_streaming_type {
+    /// C++: `ResourceStreamingType_t::RESOURCE_STREAMING_TYPE_HAS_DATA`.
+    #[doc(alias = "RESOURCE_STREAMING_TYPE_HAS_DATA")]
+    pub const TYPE_HAS_DATA: u8 = 1;
+
+    /// C++: `ResourceStreamingType_t::RESOURCE_STREAMING_TYPE_HAS_DATA_ALWAYS_LOAD`.
+    #[doc(alias = "RESOURCE_STREAMING_TYPE_HAS_DATA_ALWAYS_LOAD")]
+    pub const TYPE_HAS_DATA_ALWAYS_LOAD: u8 = 2;
+
+    /// C++: `ResourceStreamingType_t::RESOURCE_STREAMING_TYPE_NO_DATA`.
+    #[doc(alias = "RESOURCE_STREAMING_TYPE_NO_DATA")]
+    pub const TYPE_NO_DATA: u8 = 0;
+
+    /// C++: `ResourceStreamingType_t::RESOURCE_STREAMING_TYPE_STREAM_DATA_FROM_ALLOCATE`.
+    #[doc(alias = "RESOURCE_STREAMING_TYPE_STREAM_DATA_FROM_ALLOCATE")]
+    pub const TYPE_STREAM_DATA_FROM_ALLOCATE: u8 = 3;
+}
+
+/// C++: `ResourceSystemDebugMode_t`. Enum constants with the native integer type.
+pub mod resource_system_debug_mode {
+    /// C++: `ResourceSystemDebugMode_t::RESOURCE_SYSTEM_DEBUG_MODE_COUNT`.
+    #[doc(alias = "RESOURCE_SYSTEM_DEBUG_MODE_COUNT")]
+    pub const COUNT: i32 = 3;
+
+    /// C++: `ResourceSystemDebugMode_t::RESOURCE_SYSTEM_DEBUG_MODE_DEFER_MANIFEST_FINALIZATION`.
+    #[doc(alias = "RESOURCE_SYSTEM_DEBUG_MODE_DEFER_MANIFEST_FINALIZATION")]
+    pub const DEFER_MANIFEST_FINALIZATION: i32 = 0;
+
+    /// C++: `ResourceSystemDebugMode_t::RESOURCE_SYSTEM_DEBUG_MODE_IGNORE_DUPLICATE_TYPE_MANAGERS`.
+    #[doc(alias = "RESOURCE_SYSTEM_DEBUG_MODE_IGNORE_DUPLICATE_TYPE_MANAGERS")]
+    pub const IGNORE_DUPLICATE_TYPE_MANAGERS: i32 = 2;
+
+    /// C++: `ResourceSystemDebugMode_t::RESOURCE_SYSTEM_DEBUG_MODE_SKIP_EXTREF_DEPTH_ASSERTIONS`.
+    #[doc(alias = "RESOURCE_SYSTEM_DEBUG_MODE_SKIP_EXTREF_DEPTH_ASSERTIONS")]
+    pub const SKIP_EXTREF_DEPTH_ASSERTIONS: i32 = 1;
+}
+
+/// C++: `ResourceSystemGetResourcesFlags_t`. Enum constants with the native integer type.
+pub mod resource_system_get_resources_flags {
+    /// C++: `ResourceSystemGetResourcesFlags_t::RESOURCE_SYSTEM_INCLUDE_ALL_RESOURCES`.
+    pub const RESOURCE_SYSTEM_INCLUDE_ALL_RESOURCES: i32 = 7;
+
+    /// C++: `ResourceSystemGetResourcesFlags_t::RESOURCE_SYSTEM_INCLUDE_ANONYMOUS_RESOURCES`.
+    pub const RESOURCE_SYSTEM_INCLUDE_ANONYMOUS_RESOURCES: i32 = 4;
+
+    /// C++: `ResourceSystemGetResourcesFlags_t::RESOURCE_SYSTEM_INCLUDE_NAMED_AND_ANONYMOUS_RESOURCES`.
+    pub const RESOURCE_SYSTEM_INCLUDE_NAMED_AND_ANONYMOUS_RESOURCES: i32 = 6;
+
+    /// C++: `ResourceSystemGetResourcesFlags_t::RESOURCE_SYSTEM_INCLUDE_NAMED_RESOURCES`.
+    pub const RESOURCE_SYSTEM_INCLUDE_NAMED_RESOURCES: i32 = 2;
+
+    /// C++: `ResourceSystemGetResourcesFlags_t::RESOURCE_SYSTEM_INCLUDE_PENDING_RESOURCES`.
+    pub const RESOURCE_SYSTEM_INCLUDE_PENDING_RESOURCES: i32 = 1;
+}
+
+/// C++: `ResourceSystemUpdateMode_t`. Enum constants with the native integer type.
+pub mod resource_system_update_mode {
+    /// C++: `ResourceSystemUpdateMode_t::RESOURCE_SYSTEM_UPDATE_RETURN_QUICKLY`.
+    pub const RESOURCE_SYSTEM_UPDATE_RETURN_QUICKLY: i32 = 0;
+
+    /// C++: `ResourceSystemUpdateMode_t::RESOURCE_SYSTEM_UPDATE_SYNCHRONOUSLY_LOADING`.
+    pub const RESOURCE_SYSTEM_UPDATE_SYNCHRONOUSLY_LOADING: i32 = 3;
+
+    /// C++: `ResourceSystemUpdateMode_t::RESOURCE_SYSTEM_UPDATE_USE_ALL_TIME`.
+    pub const RESOURCE_SYSTEM_UPDATE_USE_ALL_TIME: i32 = 1;
+
+    /// C++: `ResourceSystemUpdateMode_t::RESOURCE_SYSTEM_UPDATE_USE_ALL_TIME_EXACT`.
+    pub const RESOURCE_SYSTEM_UPDATE_USE_ALL_TIME_EXACT: i32 = 2;
+}
+
+/// C++: `RnQueryObjectSet`. Enum constants with the native integer type.
+pub mod rn_query_object_set {
+    /// C++: `RnQueryObjectSet::RNQUERY_OBJECTS_ALL`.
+    pub const RNQUERY_OBJECTS_ALL: i32 = 15;
+
+    /// C++: `RnQueryObjectSet::RNQUERY_OBJECTS_ALL_GAME_ENTITIES`.
+    pub const RNQUERY_OBJECTS_ALL_GAME_ENTITIES: i32 = 14;
+
+    /// C++: `RnQueryObjectSet::RNQUERY_OBJECTS_DYNAMIC`.
+    pub const RNQUERY_OBJECTS_DYNAMIC: i32 = 4;
+
+    /// C++: `RnQueryObjectSet::RNQUERY_OBJECTS_KEYFRAMED`.
+    pub const RNQUERY_OBJECTS_KEYFRAMED: i32 = 2;
+
+    /// C++: `RnQueryObjectSet::RNQUERY_OBJECTS_LOCATABLE`.
+    pub const RNQUERY_OBJECTS_LOCATABLE: i32 = 8;
+
+    /// C++: `RnQueryObjectSet::RNQUERY_OBJECTS_STATIC`.
+    pub const RNQUERY_OBJECTS_STATIC: i32 = 1;
+}
+
+/// C++: `SchemaAtomicCategory_t`. Enum constants with the native integer type.
+pub mod schema_atomic_category {
+    /// C++: `SchemaAtomicCategory_t::SCHEMA_ATOMIC_COLLECTION_OF_T`.
+    pub const SCHEMA_ATOMIC_COLLECTION_OF_T: u8 = 2;
+
+    /// C++: `SchemaAtomicCategory_t::SCHEMA_ATOMIC_I`.
+    pub const SCHEMA_ATOMIC_I: u8 = 4;
+
+    /// C++: `SchemaAtomicCategory_t::SCHEMA_ATOMIC_INVALID`.
+    pub const SCHEMA_ATOMIC_INVALID: u8 = 5;
+
+    /// C++: `SchemaAtomicCategory_t::SCHEMA_ATOMIC_PLAIN`.
+    pub const SCHEMA_ATOMIC_PLAIN: u8 = 0;
+
+    /// C++: `SchemaAtomicCategory_t::SCHEMA_ATOMIC_T`.
+    pub const SCHEMA_ATOMIC_T: u8 = 1;
+
+    /// C++: `SchemaAtomicCategory_t::SCHEMA_ATOMIC_TT`.
+    pub const SCHEMA_ATOMIC_TT: u8 = 3;
+}
+
+/// C++: `SchemaBuiltinType_t`. Enum constants with the native integer type.
+pub mod schema_builtin_type {
+    /// C++: `SchemaBuiltinType_t::SCHEMA_BUILTIN_TYPE_BOOL`.
+    #[doc(alias = "SCHEMA_BUILTIN_TYPE_BOOL")]
+    pub const TYPE_BOOL: i32 = 13;
+
+    /// C++: `SchemaBuiltinType_t::SCHEMA_BUILTIN_TYPE_CHAR`.
+    #[doc(alias = "SCHEMA_BUILTIN_TYPE_CHAR")]
+    pub const TYPE_CHAR: i32 = 2;
+
+    /// C++: `SchemaBuiltinType_t::SCHEMA_BUILTIN_TYPE_COUNT`.
+    #[doc(alias = "SCHEMA_BUILTIN_TYPE_COUNT")]
+    pub const TYPE_COUNT: i32 = 14;
+
+    /// C++: `SchemaBuiltinType_t::SCHEMA_BUILTIN_TYPE_FLOAT32`.
+    #[doc(alias = "SCHEMA_BUILTIN_TYPE_FLOAT32")]
+    pub const TYPE_FLOAT32: i32 = 11;
+
+    /// C++: `SchemaBuiltinType_t::SCHEMA_BUILTIN_TYPE_FLOAT64`.
+    #[doc(alias = "SCHEMA_BUILTIN_TYPE_FLOAT64")]
+    pub const TYPE_FLOAT64: i32 = 12;
+
+    /// C++: `SchemaBuiltinType_t::SCHEMA_BUILTIN_TYPE_INT16`.
+    #[doc(alias = "SCHEMA_BUILTIN_TYPE_INT16")]
+    pub const TYPE_INT16: i32 = 5;
+
+    /// C++: `SchemaBuiltinType_t::SCHEMA_BUILTIN_TYPE_INT32`.
+    #[doc(alias = "SCHEMA_BUILTIN_TYPE_INT32")]
+    pub const TYPE_INT32: i32 = 7;
+
+    /// C++: `SchemaBuiltinType_t::SCHEMA_BUILTIN_TYPE_INT64`.
+    #[doc(alias = "SCHEMA_BUILTIN_TYPE_INT64")]
+    pub const TYPE_INT64: i32 = 9;
+
+    /// C++: `SchemaBuiltinType_t::SCHEMA_BUILTIN_TYPE_INT8`.
+    #[doc(alias = "SCHEMA_BUILTIN_TYPE_INT8")]
+    pub const TYPE_INT8: i32 = 3;
+
+    /// C++: `SchemaBuiltinType_t::SCHEMA_BUILTIN_TYPE_INVALID`.
+    #[doc(alias = "SCHEMA_BUILTIN_TYPE_INVALID")]
+    pub const TYPE_INVALID: i32 = 0;
+
+    /// C++: `SchemaBuiltinType_t::SCHEMA_BUILTIN_TYPE_UINT16`.
+    #[doc(alias = "SCHEMA_BUILTIN_TYPE_UINT16")]
+    pub const TYPE_UINT16: i32 = 6;
+
+    /// C++: `SchemaBuiltinType_t::SCHEMA_BUILTIN_TYPE_UINT32`.
+    #[doc(alias = "SCHEMA_BUILTIN_TYPE_UINT32")]
+    pub const TYPE_UINT32: i32 = 8;
+
+    /// C++: `SchemaBuiltinType_t::SCHEMA_BUILTIN_TYPE_UINT64`.
+    #[doc(alias = "SCHEMA_BUILTIN_TYPE_UINT64")]
+    pub const TYPE_UINT64: i32 = 10;
+
+    /// C++: `SchemaBuiltinType_t::SCHEMA_BUILTIN_TYPE_UINT8`.
+    #[doc(alias = "SCHEMA_BUILTIN_TYPE_UINT8")]
+    pub const TYPE_UINT8: i32 = 4;
+
+    /// C++: `SchemaBuiltinType_t::SCHEMA_BUILTIN_TYPE_VOID`.
+    #[doc(alias = "SCHEMA_BUILTIN_TYPE_VOID")]
+    pub const TYPE_VOID: i32 = 1;
+}
+
+/// C++: `SchemaClassFlags1_t`. Enum constants with the native integer type.
+pub mod schema_class_flags1 {
+    /// C++: `SchemaClassFlags1_t::SCHEMA_CF1_CONSTRUCT_ALLOWED`.
+    pub const SCHEMA_CF1_CONSTRUCT_ALLOWED: u32 = 256;
+
+    /// C++: `SchemaClassFlags1_t::SCHEMA_CF1_CONSTRUCT_DISALLOWED`.
+    pub const SCHEMA_CF1_CONSTRUCT_DISALLOWED: u32 = 512;
+
+    /// C++: `SchemaClassFlags1_t::SCHEMA_CF1_GLOBAL_TYPE_SCOPE`.
+    pub const SCHEMA_CF1_GLOBAL_TYPE_SCOPE: u32 = 128;
+
+    /// C++: `SchemaClassFlags1_t::SCHEMA_CF1_HAS_TRIVIAL_CONSTRUCTOR`.
+    pub const SCHEMA_CF1_HAS_TRIVIAL_CONSTRUCTOR: u32 = 4;
+
+    /// C++: `SchemaClassFlags1_t::SCHEMA_CF1_HAS_TRIVIAL_DESTRUCTOR`.
+    pub const SCHEMA_CF1_HAS_TRIVIAL_DESTRUCTOR: u32 = 8;
+
+    /// C++: `SchemaClassFlags1_t::SCHEMA_CF1_HAS_VIRTUAL_MEMBERS`.
+    pub const SCHEMA_CF1_HAS_VIRTUAL_MEMBERS: u32 = 1;
+
+    /// C++: `SchemaClassFlags1_t::SCHEMA_CF1_INFO_IS_INITIALIZED`.
+    pub const SCHEMA_CF1_INFO_IS_INITIALIZED: u32 = 32;
+
+    /// C++: `SchemaClassFlags1_t::SCHEMA_CF1_INFO_TAG_MClassHasCustomAlignedNewDelete`.
+    #[doc(alias = "SCHEMA_CF1_INFO_TAG_MClassHasCustomAlignedNewDelete")]
+    pub const SCHEMA_CF1_INFO_TAG_M_CLASS_HAS_CUSTOM_ALIGNED_NEW_DELETE: u32 = 32768;
+
+    /// C++: `SchemaClassFlags1_t::SCHEMA_CF1_INFO_TAG_MClassHasEntityLimitedDataDesc`.
+    #[doc(alias = "SCHEMA_CF1_INFO_TAG_MClassHasEntityLimitedDataDesc")]
+    pub const SCHEMA_CF1_INFO_TAG_M_CLASS_HAS_ENTITY_LIMITED_DATA_DESC: u32 = 16384;
+
+    /// C++: `SchemaClassFlags1_t::SCHEMA_CF1_INFO_TAG_MConstructibleClassBase`.
+    #[doc(alias = "SCHEMA_CF1_INFO_TAG_MConstructibleClassBase")]
+    pub const SCHEMA_CF1_INFO_TAG_M_CONSTRUCTIBLE_CLASS_BASE: u32 = 131072;
+
+    /// C++: `SchemaClassFlags1_t::SCHEMA_CF1_INFO_TAG_MDisableDataDescValidation`.
+    #[doc(alias = "SCHEMA_CF1_INFO_TAG_MDisableDataDescValidation")]
+    pub const SCHEMA_CF1_INFO_TAG_M_DISABLE_DATA_DESC_VALIDATION: u32 = 8192;
+
+    /// C++: `SchemaClassFlags1_t::SCHEMA_CF1_INFO_TAG_MHasKV3TransferPolymorphicClassname`.
+    #[doc(alias = "SCHEMA_CF1_INFO_TAG_MHasKV3TransferPolymorphicClassname")]
+    pub const SCHEMA_CF1_INFO_TAG_M_HAS_KV3_TRANSFER_POLYMORPHIC_CLASSNAME: u32 = 262144;
+
+    /// C++: `SchemaClassFlags1_t::SCHEMA_CF1_INFO_TAG_MIgnoreTypeScopeMetaChecks`.
+    #[doc(alias = "SCHEMA_CF1_INFO_TAG_MIgnoreTypeScopeMetaChecks")]
+    pub const SCHEMA_CF1_INFO_TAG_M_IGNORE_TYPE_SCOPE_META_CHECKS: u32 = 4096;
+
+    /// C++: `SchemaClassFlags1_t::SCHEMA_CF1_INFO_TAG_MNetworkAssumeNotNetworkable`.
+    #[doc(alias = "SCHEMA_CF1_INFO_TAG_MNetworkAssumeNotNetworkable")]
+    pub const SCHEMA_CF1_INFO_TAG_M_NETWORK_ASSUME_NOT_NETWORKABLE: u32 = 1024;
+
+    /// C++: `SchemaClassFlags1_t::SCHEMA_CF1_INFO_TAG_MNetworkNoBase`.
+    #[doc(alias = "SCHEMA_CF1_INFO_TAG_MNetworkNoBase")]
+    pub const SCHEMA_CF1_INFO_TAG_M_NETWORK_NO_BASE: u32 = 2048;
+
+    /// C++: `SchemaClassFlags1_t::SCHEMA_CF1_INFO_TAG_MNonConstructibleClassBase`.
+    #[doc(alias = "SCHEMA_CF1_INFO_TAG_MNonConstructibleClassBase")]
+    pub const SCHEMA_CF1_INFO_TAG_M_NON_CONSTRUCTIBLE_CLASS_BASE: u32 = 65536;
+
+    /// C++: `SchemaClassFlags1_t::SCHEMA_CF1_IS_ABSTRACT`.
+    pub const SCHEMA_CF1_IS_ABSTRACT: u32 = 2;
+
+    /// C++: `SchemaClassFlags1_t::SCHEMA_CF1_LIMITED_METADATA`.
+    pub const SCHEMA_CF1_LIMITED_METADATA: u32 = 16;
+
+    /// C++: `SchemaClassFlags1_t::SCHEMA_CF1_MODULE_LOCAL_TYPE_SCOPE`.
+    pub const SCHEMA_CF1_MODULE_LOCAL_TYPE_SCOPE: u32 = 64;
+}
+
+/// C++: `SchemaClassManipulatorAction_t`. Enum constants with the native integer type.
+pub mod schema_class_manipulator_action {
+    /// C++: `SchemaClassManipulatorAction_t::SCHEMA_CLASS_MANIPULATOR_ACTION_ALLOCATE`.
+    #[doc(alias = "SCHEMA_CLASS_MANIPULATOR_ACTION_ALLOCATE")]
+    pub const ALLOCATE: i32 = 2;
+
+    /// C++: `SchemaClassManipulatorAction_t::SCHEMA_CLASS_MANIPULATOR_ACTION_CONSTRUCT_IN_PLACE`.
+    #[doc(alias = "SCHEMA_CLASS_MANIPULATOR_ACTION_CONSTRUCT_IN_PLACE")]
+    pub const CONSTRUCT_IN_PLACE: i32 = 4;
+
+    /// C++: `SchemaClassManipulatorAction_t::SCHEMA_CLASS_MANIPULATOR_ACTION_DEALLOCATE`.
+    #[doc(alias = "SCHEMA_CLASS_MANIPULATOR_ACTION_DEALLOCATE")]
+    pub const DEALLOCATE: i32 = 3;
+
+    /// C++: `SchemaClassManipulatorAction_t::SCHEMA_CLASS_MANIPULATOR_ACTION_DESCTRUCT_IN_PLACE`.
+    #[doc(alias = "SCHEMA_CLASS_MANIPULATOR_ACTION_DESCTRUCT_IN_PLACE")]
+    pub const DESCTRUCT_IN_PLACE: i32 = 5;
+
+    /// C++: `SchemaClassManipulatorAction_t::SCHEMA_CLASS_MANIPULATOR_ACTION_GET_SCHEMA_BINDING`.
+    #[doc(alias = "SCHEMA_CLASS_MANIPULATOR_ACTION_GET_SCHEMA_BINDING")]
+    pub const GET_SCHEMA_BINDING: i32 = 6;
+
+    /// C++: `SchemaClassManipulatorAction_t::SCHEMA_CLASS_MANIPULATOR_ACTION_REGISTER`.
+    #[doc(alias = "SCHEMA_CLASS_MANIPULATOR_ACTION_REGISTER")]
+    pub const REGISTER: i32 = 0;
+
+    /// C++: `SchemaClassManipulatorAction_t::SCHEMA_CLASS_MANIPULATOR_ACTION_REGISTER_PRE`.
+    #[doc(alias = "SCHEMA_CLASS_MANIPULATOR_ACTION_REGISTER_PRE")]
+    pub const REGISTER_PRE: i32 = 1;
+}
+
+/// C++: `SchemaCollectionManipulatorAction_t`. Enum constants with the native integer type.
+pub mod schema_collection_manipulator_action {
+    /// C++: `SchemaCollectionManipulatorAction_t::SCHEMA_COLLECTION_MANIPULATOR_ACTION_GET_COUNT`.
+    #[doc(alias = "SCHEMA_COLLECTION_MANIPULATOR_ACTION_GET_COUNT")]
+    pub const GET_COUNT: i32 = 0;
+
+    /// C++: `SchemaCollectionManipulatorAction_t::SCHEMA_COLLECTION_MANIPULATOR_ACTION_GET_ELEMENT`.
+    #[doc(alias = "SCHEMA_COLLECTION_MANIPULATOR_ACTION_GET_ELEMENT")]
+    pub const GET_ELEMENT: i32 = 2;
+
+    /// C++: `SchemaCollectionManipulatorAction_t::SCHEMA_COLLECTION_MANIPULATOR_ACTION_GET_ELEMENT_CONST`.
+    #[doc(alias = "SCHEMA_COLLECTION_MANIPULATOR_ACTION_GET_ELEMENT_CONST")]
+    pub const GET_ELEMENT_CONST: i32 = 1;
+
+    /// C++: `SchemaCollectionManipulatorAction_t::SCHEMA_COLLECTION_MANIPULATOR_ACTION_INSERT_BEFORE`.
+    #[doc(alias = "SCHEMA_COLLECTION_MANIPULATOR_ACTION_INSERT_BEFORE")]
+    pub const INSERT_BEFORE: i32 = 4;
+
+    /// C++: `SchemaCollectionManipulatorAction_t::SCHEMA_COLLECTION_MANIPULATOR_ACTION_REMOVE_MULTIPLE`.
+    #[doc(alias = "SCHEMA_COLLECTION_MANIPULATOR_ACTION_REMOVE_MULTIPLE")]
+    pub const REMOVE_MULTIPLE: i32 = 5;
+
+    /// C++: `SchemaCollectionManipulatorAction_t::SCHEMA_COLLECTION_MANIPULATOR_ACTION_SET_COUNT`.
+    #[doc(alias = "SCHEMA_COLLECTION_MANIPULATOR_ACTION_SET_COUNT")]
+    pub const SET_COUNT: i32 = 6;
+
+    /// C++: `SchemaCollectionManipulatorAction_t::SCHEMA_COLLECTION_MANIPULATOR_ACTION_SWAP_ELEMENTS`.
+    #[doc(alias = "SCHEMA_COLLECTION_MANIPULATOR_ACTION_SWAP_ELEMENTS")]
+    pub const SWAP_ELEMENTS: i32 = 3;
+}
+
+/// C++: `SchemaHierarchyIteration_t`. Enum constants with the native integer type.
+pub mod schema_hierarchy_iteration {
+    /// C++: `SchemaHierarchyIteration_t::SCHEMA_ITER_MULTI_PARENT`.
+    pub const SCHEMA_ITER_MULTI_PARENT: i32 = 2;
+
+    /// C++: `SchemaHierarchyIteration_t::SCHEMA_ITER_NONE`.
+    pub const SCHEMA_ITER_NONE: i32 = 0;
+
+    /// C++: `SchemaHierarchyIteration_t::SCHEMA_ITER_SINGLE_PARENT`.
+    pub const SCHEMA_ITER_SINGLE_PARENT: i32 = 1;
+}
+
+/// C++: `SchemaSubclassTraversalDepth_t`. Enum constants with the native integer type.
+pub mod schema_subclass_traversal_depth {
+    /// C++: `SchemaSubclassTraversalDepth_t::TRAVERSE_DEEP_NO_ABSTRACT`.
+    pub const TRAVERSE_DEEP_NO_ABSTRACT: i32 = 2;
+
+    /// C++: `SchemaSubclassTraversalDepth_t::TRAVERSE_DEEP_WITH_ABSTRACT`.
+    pub const TRAVERSE_DEEP_WITH_ABSTRACT: i32 = 3;
+
+    /// C++: `SchemaSubclassTraversalDepth_t::TRAVERSE_SHALLOW_NO_ABSTRACT`.
+    pub const TRAVERSE_SHALLOW_NO_ABSTRACT: i32 = 0;
+
+    /// C++: `SchemaSubclassTraversalDepth_t::TRAVERSE_SHALLOW_WITH_ABSTRACT`.
+    pub const TRAVERSE_SHALLOW_WITH_ABSTRACT: i32 = 1;
+}
+
+/// C++: `SchemaTypeCategory_t`. Enum constants with the native integer type.
+pub mod schema_type_category {
+    /// C++: `SchemaTypeCategory_t::SCHEMA_TYPE_ATOMIC`.
+    pub const SCHEMA_TYPE_ATOMIC: u8 = 4;
+
+    /// C++: `SchemaTypeCategory_t::SCHEMA_TYPE_BITFIELD`.
+    pub const SCHEMA_TYPE_BITFIELD: u8 = 2;
+
+    /// C++: `SchemaTypeCategory_t::SCHEMA_TYPE_BUILTIN`.
+    pub const SCHEMA_TYPE_BUILTIN: u8 = 0;
+
+    /// C++: `SchemaTypeCategory_t::SCHEMA_TYPE_DECLARED_CLASS`.
+    pub const SCHEMA_TYPE_DECLARED_CLASS: u8 = 5;
+
+    /// C++: `SchemaTypeCategory_t::SCHEMA_TYPE_DECLARED_ENUM`.
+    pub const SCHEMA_TYPE_DECLARED_ENUM: u8 = 6;
+
+    /// C++: `SchemaTypeCategory_t::SCHEMA_TYPE_FIXED_ARRAY`.
+    pub const SCHEMA_TYPE_FIXED_ARRAY: u8 = 3;
+
+    /// C++: `SchemaTypeCategory_t::SCHEMA_TYPE_INVALID`.
+    pub const SCHEMA_TYPE_INVALID: u8 = 7;
+
+    /// C++: `SchemaTypeCategory_t::SCHEMA_TYPE_POINTER`.
+    pub const SCHEMA_TYPE_POINTER: u8 = 1;
+}
+
+/// C++: `SchemaTypeScope_t`. Enum constants with the native integer type.
+pub mod schema_type_scope {
+    /// C++: `SchemaTypeScope_t::SCHEMA_DEFAULT_TYPE_SCOPE`.
+    pub const SCHEMA_DEFAULT_TYPE_SCOPE: u8 = 2;
+
+    /// C++: `SchemaTypeScope_t::SCHEMA_GLOBAL_TYPE_SCOPE`.
+    pub const SCHEMA_GLOBAL_TYPE_SCOPE: u8 = 0;
+
+    /// C++: `SchemaTypeScope_t::SCHEMA_MODULE_LOCAL_TYPE_SCOPE`.
+    pub const SCHEMA_MODULE_LOCAL_TYPE_SCOPE: u8 = 1;
+}
+
+/// C++: `ScriptErrorLevel_t`. Enum constants with the native integer type.
+pub mod script_error_level {
+    /// C++: `ScriptErrorLevel_t::SCRIPT_LEVEL_ERROR`.
+    pub const SCRIPT_LEVEL_ERROR: i32 = 1;
+
+    /// C++: `ScriptErrorLevel_t::SCRIPT_LEVEL_WARNING`.
+    pub const SCRIPT_LEVEL_WARNING: i32 = 0;
+}
+
+/// C++: `ScriptFuncBindingFlags_t`. Enum constants with the native integer type.
+pub mod script_func_binding_flags {
+    /// C++: `ScriptFuncBindingFlags_t::SF_MEMBER_FUNC`.
+    pub const SF_MEMBER_FUNC: i32 = 1;
+}
+
+/// C++: `ScriptLanguage_t`. Enum constants with the native integer type.
+pub mod script_language {
+    /// C++: `ScriptLanguage_t::SL_DEFAULT`.
+    pub const SL_DEFAULT: i32 = 1;
+
+    /// C++: `ScriptLanguage_t::SL_LUA`.
+    pub const SL_LUA: i32 = 1;
+
+    /// C++: `ScriptLanguage_t::SL_NONE`.
+    pub const SL_NONE: i32 = 0;
+
+    /// C++: `ScriptLanguage_t::SL_NOP`.
+    pub const SL_NOP: i32 = 2;
+}
+
+/// C++: `ScriptStatus_t`. Enum constants with the native integer type.
+pub mod script_status {
+    /// C++: `ScriptStatus_t::SCRIPT_DONE`.
+    pub const SCRIPT_DONE: i32 = 0;
+
+    /// C++: `ScriptStatus_t::SCRIPT_ERROR`.
+    pub const SCRIPT_ERROR: i32 = -1;
+
+    /// C++: `ScriptStatus_t::SCRIPT_RUNNING`.
+    pub const SCRIPT_RUNNING: i32 = 1;
+}
+
+/// C++: `SearchPathAdd_t`. Enum constants with the native integer type.
+pub mod search_path_add {
+    /// C++: `SearchPathAdd_t::PATH_ADD_TO_HEAD`.
+    pub const PATH_ADD_TO_HEAD: i32 = 0;
+
+    /// C++: `SearchPathAdd_t::PATH_ADD_TO_TAIL`.
+    pub const PATH_ADD_TO_TAIL: i32 = 1;
+
+    /// C++: `SearchPathAdd_t::PATH_ADD_TO_TAIL_ATINDEX`.
+    pub const PATH_ADD_TO_TAIL_ATINDEX: i32 = 2;
+}
+
+/// C++: `SearchPathPriority_t`. Enum constants with the native integer type.
+pub mod search_path_priority {
+    /// C++: `SearchPathPriority_t::SEARCH_PATH_PRIORITY_DEFAULT`.
+    #[doc(alias = "SEARCH_PATH_PRIORITY_DEFAULT")]
+    pub const DEFAULT: i32 = 0;
+
+    /// C++: `SearchPathPriority_t::SEARCH_PATH_PRIORITY_LOOSE_FILES`.
+    #[doc(alias = "SEARCH_PATH_PRIORITY_LOOSE_FILES")]
+    pub const LOOSE_FILES: i32 = 1;
+
+    /// C++: `SearchPathPriority_t::SEARCH_PATH_PRIORITY_VPK`.
+    #[doc(alias = "SEARCH_PATH_PRIORITY_VPK")]
+    pub const VPK: i32 = 2;
+}
+
+/// C++: `SignonState_t`. Enum constants with the native integer type.
+pub mod signon_state {
+    /// C++: `SignonState_t::SIGNONSTATE_CHALLENGE`.
+    #[doc(alias = "SIGNONSTATE_CHALLENGE")]
+    pub const CHALLENGE: i32 = 1;
+
+    /// C++: `SignonState_t::SIGNONSTATE_CHANGELEVEL`.
+    #[doc(alias = "SIGNONSTATE_CHANGELEVEL")]
+    pub const CHANGELEVEL: i32 = 7;
+
+    /// C++: `SignonState_t::SIGNONSTATE_CONNECTED`.
+    #[doc(alias = "SIGNONSTATE_CONNECTED")]
+    pub const CONNECTED: i32 = 2;
+
+    /// C++: `SignonState_t::SIGNONSTATE_FULL`.
+    #[doc(alias = "SIGNONSTATE_FULL")]
+    pub const FULL: i32 = 6;
+
+    /// C++: `SignonState_t::SIGNONSTATE_NEW`.
+    #[doc(alias = "SIGNONSTATE_NEW")]
+    pub const NEW: i32 = 3;
+
+    /// C++: `SignonState_t::SIGNONSTATE_NONE`.
+    #[doc(alias = "SIGNONSTATE_NONE")]
+    pub const NONE: i32 = 0;
+
+    /// C++: `SignonState_t::SIGNONSTATE_PRESPAWN`.
+    #[doc(alias = "SIGNONSTATE_PRESPAWN")]
+    pub const PRESPAWN: i32 = 4;
+
+    /// C++: `SignonState_t::SIGNONSTATE_SPAWN`.
+    #[doc(alias = "SIGNONSTATE_SPAWN")]
+    pub const SPAWN: i32 = 5;
+}
+
+/// C++: `SolidFlags_t`. Enum constants with the native integer type.
+pub mod solid_flags {
+    /// C++: `SolidFlags_t::FSOLID_MAX_BITS`.
+    pub const FSOLID_MAX_BITS: i32 = 3;
+
+    /// C++: `SolidFlags_t::FSOLID_NOT_SOLID`.
+    pub const FSOLID_NOT_SOLID: i32 = 4;
+
+    /// C++: `SolidFlags_t::FSOLID_NOT_STANDABLE`.
+    pub const FSOLID_NOT_STANDABLE: i32 = 1;
+
+    /// C++: `SolidFlags_t::FSOLID_USE_TRIGGER_BOUNDS`.
+    pub const FSOLID_USE_TRIGGER_BOUNDS: i32 = 2;
+}
+
+/// C++: `SolidType_t`. Enum constants with the native integer type.
+pub mod solid_type {
+    /// C++: `SolidType_t::SOLID_BBOX`.
+    #[doc(alias = "SOLID_BBOX")]
+    pub const BBOX: u8 = 2;
+
+    /// C++: `SolidType_t::SOLID_BSP`.
+    #[doc(alias = "SOLID_BSP")]
+    pub const BSP: u8 = 1;
+
+    /// C++: `SolidType_t::SOLID_CAPSULE`.
+    #[doc(alias = "SOLID_CAPSULE")]
+    pub const CAPSULE: u8 = 7;
+
+    /// C++: `SolidType_t::SOLID_CYLINDER`.
+    #[doc(alias = "SOLID_CYLINDER")]
+    pub const CYLINDER: u8 = 8;
+
+    /// C++: `SolidType_t::SOLID_LAST`.
+    #[doc(alias = "SOLID_LAST")]
+    pub const LAST: u8 = 9;
+
+    /// C++: `SolidType_t::SOLID_NONE`.
+    #[doc(alias = "SOLID_NONE")]
+    pub const NONE: u8 = 0;
+
+    /// C++: `SolidType_t::SOLID_OBB`.
+    #[doc(alias = "SOLID_OBB")]
+    pub const OBB: u8 = 3;
+
+    /// C++: `SolidType_t::SOLID_POINT`.
+    #[doc(alias = "SOLID_POINT")]
+    pub const POINT: u8 = 5;
+
+    /// C++: `SolidType_t::SOLID_SPHERE`.
+    #[doc(alias = "SOLID_SPHERE")]
+    pub const SPHERE: u8 = 4;
+
+    /// C++: `SolidType_t::SOLID_VPHYSICS`.
+    #[doc(alias = "SOLID_VPHYSICS")]
+    pub const VPHYSICS: u8 = 6;
+}
+
+/// C++: `SoundFlags_t`. Enum constants with the native integer type.
+pub mod sound_flags {
+    /// C++: `SoundFlags_t::SOUND_FLAGS_NONE`.
+    #[doc(alias = "SOUND_FLAGS_NONE")]
+    pub const NONE: u16 = 0;
+
+    /// C++: `SoundFlags_t::SOUND_FLAG_ALLIES_ONLY`.
+    pub const SOUND_FLAG_ALLIES_ONLY: u16 = 64;
+
+    /// C++: `SoundFlags_t::SOUND_FLAG_COMBINE_ONLY`.
+    pub const SOUND_FLAG_COMBINE_ONLY: u16 = 2;
+
+    /// C++: `SoundFlags_t::SOUND_FLAG_DANGER_APPROACH`.
+    pub const SOUND_FLAG_DANGER_APPROACH: u16 = 32;
+
+    /// C++: `SoundFlags_t::SOUND_FLAG_EXCLUDE_COMBINE`.
+    pub const SOUND_FLAG_EXCLUDE_COMBINE: u16 = 16;
+
+    /// C++: `SoundFlags_t::SOUND_FLAG_EXPLOSION`.
+    pub const SOUND_FLAG_EXPLOSION: u16 = 8;
+
+    /// C++: `SoundFlags_t::SOUND_FLAG_GUNFIRE`.
+    pub const SOUND_FLAG_GUNFIRE: u16 = 1;
+
+    /// C++: `SoundFlags_t::SOUND_FLAG_PANIC_NPCS`.
+    pub const SOUND_FLAG_PANIC_NPCS: u16 = 128;
+
+    /// C++: `SoundFlags_t::SOUND_FLAG_REACT_TO_SOURCE`.
+    pub const SOUND_FLAG_REACT_TO_SOURCE: u16 = 4;
+
+    /// C++: `SoundFlags_t::SOUND_FLAG_SQUAD_ONLY`.
+    pub const SOUND_FLAG_SQUAD_ONLY: u16 = 256;
+}
+
+/// C++: `SpawnGroupState_t`. Enum constants with the native integer type.
+pub mod spawn_group_state {
+    /// C++: `SpawnGroupState_t::SPAWN_GROUP_ALLOCATED`.
+    pub const SPAWN_GROUP_ALLOCATED: i32 = 0;
+
+    /// C++: `SpawnGroupState_t::SPAWN_GROUP_ENTITIES_ALLOCATED`.
+    pub const SPAWN_GROUP_ENTITIES_ALLOCATED: i32 = 2;
+
+    /// C++: `SpawnGroupState_t::SPAWN_GROUP_ENTITIES_SPAWNED`.
+    pub const SPAWN_GROUP_ENTITIES_SPAWNED: i32 = 8;
+
+    /// C++: `SpawnGroupState_t::SPAWN_GROUP_ENTITY_PRECACHE_END`.
+    pub const SPAWN_GROUP_ENTITY_PRECACHE_END: i32 = 6;
+
+    /// C++: `SpawnGroupState_t::SPAWN_GROUP_ENTITY_PRECACHE_START`.
+    pub const SPAWN_GROUP_ENTITY_PRECACHE_START: i32 = 5;
+
+    /// C++: `SpawnGroupState_t::SPAWN_GROUP_GAMESYSTEMS_PRECACHE_END`.
+    pub const SPAWN_GROUP_GAMESYSTEMS_PRECACHE_END: i32 = 4;
+
+    /// C++: `SpawnGroupState_t::SPAWN_GROUP_GAMESYSTEMS_PRECACHE_START`.
+    pub const SPAWN_GROUP_GAMESYSTEMS_PRECACHE_START: i32 = 3;
+
+    /// C++: `SpawnGroupState_t::SPAWN_GROUP_READY_TO_SPAWN_ENTITIES`.
+    pub const SPAWN_GROUP_READY_TO_SPAWN_ENTITIES: i32 = 7;
+
+    /// C++: `SpawnGroupState_t::SPAWN_GROUP_WORLD_LOADED`.
+    pub const SPAWN_GROUP_WORLD_LOADED: i32 = 1;
+}
+
+/// C++: `StandardCollisionGroups_t`. Enum constants with the native integer type.
+pub mod standard_collision_groups {
+    /// C++: `StandardCollisionGroups_t::COLLISION_GROUP_BREAKABLE_GLASS`.
+    pub const COLLISION_GROUP_BREAKABLE_GLASS: i32 = 9;
+
+    /// C++: `StandardCollisionGroups_t::COLLISION_GROUP_DEBRIS`.
+    pub const COLLISION_GROUP_DEBRIS: i32 = 5;
+
+    /// C++: `StandardCollisionGroups_t::COLLISION_GROUP_DEFAULT`.
+    pub const COLLISION_GROUP_DEFAULT: i32 = 4;
+
+    /// C++: `StandardCollisionGroups_t::COLLISION_GROUP_DISSOLVING`.
+    pub const COLLISION_GROUP_DISSOLVING: i32 = 19;
+
+    /// C++: `StandardCollisionGroups_t::COLLISION_GROUP_DOOR_BLOCKER`.
+    pub const COLLISION_GROUP_DOOR_BLOCKER: i32 = 17;
+
+    /// C++: `StandardCollisionGroups_t::COLLISION_GROUP_INTERACTIVE`.
+    pub const COLLISION_GROUP_INTERACTIVE: i32 = 7;
+
+    /// C++: `StandardCollisionGroups_t::COLLISION_GROUP_INTERACTIVE_DEBRIS`.
+    pub const COLLISION_GROUP_INTERACTIVE_DEBRIS: i32 = 6;
+
+    /// C++: `StandardCollisionGroups_t::COLLISION_GROUP_IN_VEHICLE`.
+    pub const COLLISION_GROUP_IN_VEHICLE: i32 = 13;
+
+    /// C++: `StandardCollisionGroups_t::COLLISION_GROUP_NPC`.
+    pub const COLLISION_GROUP_NPC: i32 = 12;
+
+    /// C++: `StandardCollisionGroups_t::COLLISION_GROUP_NPC_ACTOR`.
+    pub const COLLISION_GROUP_NPC_ACTOR: i32 = 21;
+
+    /// C++: `StandardCollisionGroups_t::COLLISION_GROUP_NPC_SCRIPTED`.
+    pub const COLLISION_GROUP_NPC_SCRIPTED: i32 = 22;
+
+    /// C++: `StandardCollisionGroups_t::COLLISION_GROUP_PASSABLE_DOOR`.
+    pub const COLLISION_GROUP_PASSABLE_DOOR: i32 = 18;
+
+    /// C++: `StandardCollisionGroups_t::COLLISION_GROUP_PLAYER`.
+    pub const COLLISION_GROUP_PLAYER: i32 = 8;
+
+    /// C++: `StandardCollisionGroups_t::COLLISION_GROUP_PLAYER_MOVEMENT`.
+    pub const COLLISION_GROUP_PLAYER_MOVEMENT: i32 = 11;
+
+    /// C++: `StandardCollisionGroups_t::COLLISION_GROUP_PROJECTILE`.
+    pub const COLLISION_GROUP_PROJECTILE: i32 = 16;
+
+    /// C++: `StandardCollisionGroups_t::COLLISION_GROUP_PROPS`.
+    pub const COLLISION_GROUP_PROPS: i32 = 24;
+
+    /// C++: `StandardCollisionGroups_t::COLLISION_GROUP_PUSHAWAY`.
+    pub const COLLISION_GROUP_PUSHAWAY: i32 = 20;
+
+    /// C++: `StandardCollisionGroups_t::COLLISION_GROUP_PZ_CLIP`.
+    pub const COLLISION_GROUP_PZ_CLIP: i32 = 23;
+
+    /// C++: `StandardCollisionGroups_t::COLLISION_GROUP_VEHICLE`.
+    pub const COLLISION_GROUP_VEHICLE: i32 = 10;
+
+    /// C++: `StandardCollisionGroups_t::COLLISION_GROUP_VEHICLE_CLIP`.
+    pub const COLLISION_GROUP_VEHICLE_CLIP: i32 = 15;
+
+    /// C++: `StandardCollisionGroups_t::COLLISION_GROUP_WEAPON`.
+    pub const COLLISION_GROUP_WEAPON: i32 = 14;
+
+    /// C++: `StandardCollisionGroups_t::LAST_SHARED_COLLISION_GROUP`.
+    pub const LAST_SHARED_COLLISION_GROUP: i32 = 25;
+}
+
+/// C++: `StandardInteractionLayers_t`. Enum constants with the native integer type.
+pub mod standard_interaction_layers {
+    /// C++: `StandardInteractionLayers_t::LAYER_INDEX_CONTENTS_BLOCK_LIGHT`.
+    pub const LAYER_INDEX_CONTENTS_BLOCK_LIGHT: i32 = 7;
+
+    /// C++: `StandardInteractionLayers_t::LAYER_INDEX_CONTENTS_BLOCK_LOS`.
+    pub const LAYER_INDEX_CONTENTS_BLOCK_LOS: i32 = 6;
+
+    /// C++: `StandardInteractionLayers_t::LAYER_INDEX_CONTENTS_BLOCK_SOUND`.
+    pub const LAYER_INDEX_CONTENTS_BLOCK_SOUND: i32 = 10;
+
+    /// C++: `StandardInteractionLayers_t::LAYER_INDEX_CONTENTS_CARRIED_OBJECT`.
+    pub const LAYER_INDEX_CONTENTS_CARRIED_OBJECT: i32 = 26;
+
+    /// C++: `StandardInteractionLayers_t::LAYER_INDEX_CONTENTS_CARRIED_WEAPON`.
+    pub const LAYER_INDEX_CONTENTS_CARRIED_WEAPON: i32 = 29;
+
+    /// C++: `StandardInteractionLayers_t::LAYER_INDEX_CONTENTS_DEBRIS`.
+    pub const LAYER_INDEX_CONTENTS_DEBRIS: i32 = 20;
+
+    /// C++: `StandardInteractionLayers_t::LAYER_INDEX_CONTENTS_LADDER`.
+    pub const LAYER_INDEX_CONTENTS_LADDER: i32 = 8;
+
+    /// C++: `StandardInteractionLayers_t::LAYER_INDEX_CONTENTS_NAV_IGNORE`.
+    pub const LAYER_INDEX_CONTENTS_NAV_IGNORE: i32 = 22;
+
+    /// C++: `StandardInteractionLayers_t::LAYER_INDEX_CONTENTS_NAV_LOCAL_IGNORE`.
+    pub const LAYER_INDEX_CONTENTS_NAV_LOCAL_IGNORE: i32 = 23;
+
+    /// C++: `StandardInteractionLayers_t::LAYER_INDEX_CONTENTS_NODRAW`.
+    pub const LAYER_INDEX_CONTENTS_NODRAW: i32 = 11;
+
+    /// C++: `StandardInteractionLayers_t::LAYER_INDEX_CONTENTS_NPC`.
+    pub const LAYER_INDEX_CONTENTS_NPC: i32 = 19;
+
+    /// C++: `StandardInteractionLayers_t::LAYER_INDEX_CONTENTS_NPC_CLIP`.
+    pub const LAYER_INDEX_CONTENTS_NPC_CLIP: i32 = 5;
+
+    /// C++: `StandardInteractionLayers_t::LAYER_INDEX_CONTENTS_PASS_BULLETS`.
+    pub const LAYER_INDEX_CONTENTS_PASS_BULLETS: i32 = 13;
+
+    /// C++: `StandardInteractionLayers_t::LAYER_INDEX_CONTENTS_PHYSICS_PROP`.
+    pub const LAYER_INDEX_CONTENTS_PHYSICS_PROP: i32 = 21;
+
+    /// C++: `StandardInteractionLayers_t::LAYER_INDEX_CONTENTS_PICKUP`.
+    pub const LAYER_INDEX_CONTENTS_PICKUP: i32 = 9;
+
+    /// C++: `StandardInteractionLayers_t::LAYER_INDEX_CONTENTS_PLAYER`.
+    pub const LAYER_INDEX_CONTENTS_PLAYER: i32 = 18;
+
+    /// C++: `StandardInteractionLayers_t::LAYER_INDEX_CONTENTS_PLAYER_CLIP`.
+    pub const LAYER_INDEX_CONTENTS_PLAYER_CLIP: i32 = 4;
+
+    /// C++: `StandardInteractionLayers_t::LAYER_INDEX_CONTENTS_POST_PROCESSING_VOLUME`.
+    pub const LAYER_INDEX_CONTENTS_POST_PROCESSING_VOLUME: i32 = 24;
+
+    /// C++: `StandardInteractionLayers_t::LAYER_INDEX_CONTENTS_PUSHAWAY`.
+    pub const LAYER_INDEX_CONTENTS_PUSHAWAY: i32 = 27;
+
+    /// C++: `StandardInteractionLayers_t::LAYER_INDEX_CONTENTS_SERVER_ENTITY_ON_CLIENT`.
+    pub const LAYER_INDEX_CONTENTS_SERVER_ENTITY_ON_CLIENT: i32 = 28;
+
+    /// C++: `StandardInteractionLayers_t::LAYER_INDEX_CONTENTS_SLIME`.
+    pub const LAYER_INDEX_CONTENTS_SLIME: i32 = 16;
+
+    /// C++: `StandardInteractionLayers_t::LAYER_INDEX_CONTENTS_STATIC_LEVEL`.
+    pub const LAYER_INDEX_CONTENTS_STATIC_LEVEL: i32 = 30;
+
+    /// C++: `StandardInteractionLayers_t::LAYER_INDEX_CONTENTS_TOUCH_ALL`.
+    pub const LAYER_INDEX_CONTENTS_TOUCH_ALL: i32 = 17;
+
+    /// C++: `StandardInteractionLayers_t::LAYER_INDEX_CONTENTS_VEHICLE_CLIP`.
+    pub const LAYER_INDEX_CONTENTS_VEHICLE_CLIP: i32 = 25;
+
+    /// C++: `StandardInteractionLayers_t::LAYER_INDEX_CONTENTS_WATER`.
+    pub const LAYER_INDEX_CONTENTS_WATER: i32 = 15;
+
+    /// C++: `StandardInteractionLayers_t::LAYER_INDEX_CONTENTS_WINDOW`.
+    pub const LAYER_INDEX_CONTENTS_WINDOW: i32 = 12;
+
+    /// C++: `StandardInteractionLayers_t::LAYER_INDEX_CONTENTS_WORLD_GEOMETRY`.
+    pub const LAYER_INDEX_CONTENTS_WORLD_GEOMETRY: i32 = 14;
+
+    /// C++: `StandardInteractionLayers_t::LAYER_INDEX_FIRST_MOD_SPECIFIC`.
+    pub const LAYER_INDEX_FIRST_MOD_SPECIFIC: i32 = 31;
+}
+
+/// C++: `USE_TYPE`. Enum constants with the native integer type.
+pub mod use_type {
+    /// C++: `USE_TYPE::USE_OFF`.
+    #[doc(alias = "USE_OFF")]
+    pub const OFF: i32 = 0;
+
+    /// C++: `USE_TYPE::USE_ON`.
+    #[doc(alias = "USE_ON")]
+    pub const ON: i32 = 1;
+
+    /// C++: `USE_TYPE::USE_SET`.
+    #[doc(alias = "USE_SET")]
+    pub const SET: i32 = 2;
+
+    /// C++: `USE_TYPE::USE_TOGGLE`.
+    #[doc(alias = "USE_TOGGLE")]
+    pub const TOGGLE: i32 = 3;
+}
+
+/// C++: `server_state_t`. Enum constants with the native integer type.
+pub mod server_state {
+    /// C++: `server_state_t::SS_Active`.
+    #[doc(alias = "SS_Active")]
+    pub const SS_ACTIVE: i32 = 3;
+
+    /// C++: `server_state_t::SS_Dead`.
+    #[doc(alias = "SS_Dead")]
+    pub const SS_DEAD: i32 = 0;
+
+    /// C++: `server_state_t::SS_Loading`.
+    #[doc(alias = "SS_Loading")]
+    pub const SS_LOADING: i32 = 2;
+
+    /// C++: `server_state_t::SS_Paused`.
+    #[doc(alias = "SS_Paused")]
+    pub const SS_PAUSED: i32 = 4;
+
+    /// C++: `server_state_t::SS_WaitingForGameSessionManifest`.
+    #[doc(alias = "SS_WaitingForGameSessionManifest")]
+    pub const SS_WAITING_FOR_GAME_SESSION_MANIFEST: i32 = 1;
+}
+
+/// C++: `soundlevel_t`. Enum constants with the native integer type.
+pub mod soundlevel {
+    /// C++: `soundlevel_t::SNDLVL_100dB`.
+    #[doc(alias = "SNDLVL_100dB")]
+    pub const SNDLVL_100D_B: i32 = 100;
+
+    /// C++: `soundlevel_t::SNDLVL_105dB`.
+    #[doc(alias = "SNDLVL_105dB")]
+    pub const SNDLVL_105D_B: i32 = 105;
+
+    /// C++: `soundlevel_t::SNDLVL_110dB`.
+    #[doc(alias = "SNDLVL_110dB")]
+    pub const SNDLVL_110D_B: i32 = 110;
+
+    /// C++: `soundlevel_t::SNDLVL_120dB`.
+    #[doc(alias = "SNDLVL_120dB")]
+    pub const SNDLVL_120D_B: i32 = 120;
+
+    /// C++: `soundlevel_t::SNDLVL_130dB`.
+    #[doc(alias = "SNDLVL_130dB")]
+    pub const SNDLVL_130D_B: i32 = 130;
+
+    /// C++: `soundlevel_t::SNDLVL_140dB`.
+    #[doc(alias = "SNDLVL_140dB")]
+    pub const SNDLVL_140D_B: i32 = 140;
+
+    /// C++: `soundlevel_t::SNDLVL_150dB`.
+    #[doc(alias = "SNDLVL_150dB")]
+    pub const SNDLVL_150D_B: i32 = 150;
+
+    /// C++: `soundlevel_t::SNDLVL_180dB`.
+    #[doc(alias = "SNDLVL_180dB")]
+    pub const SNDLVL_180D_B: i32 = 180;
+
+    /// C++: `soundlevel_t::SNDLVL_20dB`.
+    #[doc(alias = "SNDLVL_20dB")]
+    pub const SNDLVL_20D_B: i32 = 20;
+
+    /// C++: `soundlevel_t::SNDLVL_25dB`.
+    #[doc(alias = "SNDLVL_25dB")]
+    pub const SNDLVL_25D_B: i32 = 25;
+
+    /// C++: `soundlevel_t::SNDLVL_30dB`.
+    #[doc(alias = "SNDLVL_30dB")]
+    pub const SNDLVL_30D_B: i32 = 30;
+
+    /// C++: `soundlevel_t::SNDLVL_35dB`.
+    #[doc(alias = "SNDLVL_35dB")]
+    pub const SNDLVL_35D_B: i32 = 35;
+
+    /// C++: `soundlevel_t::SNDLVL_40dB`.
+    #[doc(alias = "SNDLVL_40dB")]
+    pub const SNDLVL_40D_B: i32 = 40;
+
+    /// C++: `soundlevel_t::SNDLVL_45dB`.
+    #[doc(alias = "SNDLVL_45dB")]
+    pub const SNDLVL_45D_B: i32 = 45;
+
+    /// C++: `soundlevel_t::SNDLVL_50dB`.
+    #[doc(alias = "SNDLVL_50dB")]
+    pub const SNDLVL_50D_B: i32 = 50;
+
+    /// C++: `soundlevel_t::SNDLVL_55dB`.
+    #[doc(alias = "SNDLVL_55dB")]
+    pub const SNDLVL_55D_B: i32 = 55;
+
+    /// C++: `soundlevel_t::SNDLVL_60dB`.
+    #[doc(alias = "SNDLVL_60dB")]
+    pub const SNDLVL_60D_B: i32 = 60;
+
+    /// C++: `soundlevel_t::SNDLVL_65dB`.
+    #[doc(alias = "SNDLVL_65dB")]
+    pub const SNDLVL_65D_B: i32 = 65;
+
+    /// C++: `soundlevel_t::SNDLVL_70dB`.
+    #[doc(alias = "SNDLVL_70dB")]
+    pub const SNDLVL_70D_B: i32 = 70;
+
+    /// C++: `soundlevel_t::SNDLVL_75dB`.
+    #[doc(alias = "SNDLVL_75dB")]
+    pub const SNDLVL_75D_B: i32 = 75;
+
+    /// C++: `soundlevel_t::SNDLVL_80dB`.
+    #[doc(alias = "SNDLVL_80dB")]
+    pub const SNDLVL_80D_B: i32 = 80;
+
+    /// C++: `soundlevel_t::SNDLVL_85dB`.
+    #[doc(alias = "SNDLVL_85dB")]
+    pub const SNDLVL_85D_B: i32 = 85;
+
+    /// C++: `soundlevel_t::SNDLVL_90dB`.
+    #[doc(alias = "SNDLVL_90dB")]
+    pub const SNDLVL_90D_B: i32 = 90;
+
+    /// C++: `soundlevel_t::SNDLVL_95dB`.
+    #[doc(alias = "SNDLVL_95dB")]
+    pub const SNDLVL_95D_B: i32 = 95;
+
+    /// C++: `soundlevel_t::SNDLVL_GUNFIRE`.
+    pub const SNDLVL_GUNFIRE: i32 = 140;
+
+    /// C++: `soundlevel_t::SNDLVL_IDLE`.
+    pub const SNDLVL_IDLE: i32 = 60;
+
+    /// C++: `soundlevel_t::SNDLVL_NONE`.
+    pub const SNDLVL_NONE: i32 = 0;
+
+    /// C++: `soundlevel_t::SNDLVL_NORM`.
+    pub const SNDLVL_NORM: i32 = 75;
+
+    /// C++: `soundlevel_t::SNDLVL_STATIC`.
+    pub const SNDLVL_STATIC: i32 = 66;
+
+    /// C++: `soundlevel_t::SNDLVL_TALKING`.
+    pub const SNDLVL_TALKING: i32 = 80;
+}
