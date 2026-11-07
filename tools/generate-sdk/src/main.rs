@@ -23,6 +23,8 @@ type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 
 #[derive(Deserialize)]
 struct Config {
+    #[serde(default = "default_game")]
+    game: String,
     #[serde(default)]
     extension: Option<String>,
     #[serde(default)]
@@ -80,6 +82,13 @@ struct Config {
 }
 
 impl Config {
+    fn validate_game(&self) -> Result<()> {
+        if self.game != "cs2" {
+            return Err(format!("unsupported SDK game {:?}; currently supported: cs2", self.game).into());
+        }
+        Ok(())
+    }
+
     fn exclusion(&self, name: &str, declaration: &str) -> Option<&String> {
         self.exclude.get(declaration).or_else(|| self.exclude.get(name)).or_else(|| {
             self.safety_exclusions
@@ -87,6 +96,10 @@ impl Config {
                 .filter(|_| !self.unsafe_allow.contains(declaration))
         })
     }
+}
+
+fn default_game() -> String {
+    "cs2".into()
 }
 
 #[derive(Deserialize)]
@@ -155,11 +168,17 @@ fn run() -> Result<()> {
     let project = plugin.as_deref().unwrap_or(&sys);
     let config_bytes = fs::read(project.join("bindings.json"))?;
     let mut config: Config = serde_json::from_slice(&config_bytes)?;
+    config.validate_game()?;
+    if let Some(sdk) = std::env::var_os("SOURCE2RUST_SDK")
+        && sdk != config.game.as_str()
+    {
+        return Err("SOURCE2RUST_SDK must match the game in bindings.json".into());
+    }
     let safety_policy = fs::read(sys.join("native/safety-exclusions.json"))?;
     config.safety_exclusions = serde_json::from_slice(&safety_policy)?;
 
     let provider = match (plugin.as_ref(), config.extension.as_deref()) {
-        (Some(_), Some(name)) => Some(provider::Provider::new(name)?),
+        (Some(_), Some(name)) => Some(provider::Provider::new(name, &config.game)?),
         (Some(_), None) => return Err("plugin bindings.json must specify a unique extension name".into()),
         (None, Some(_)) => return Err("use --plugin for a named extension".into()),
         (None, None) => None,
@@ -176,7 +195,7 @@ fn run() -> Result<()> {
 
     let database = match database {
         Some(path) => path,
-        None => prepare_database(&root, triple)?,
+        None => prepare_database(&root, triple, &config.game)?,
     };
     let commands: Vec<CompileCommand> = serde_json::from_slice(&fs::read(database)?)?;
     let command = commands.first().ok_or("empty compilation database")?;
@@ -209,6 +228,10 @@ fn run() -> Result<()> {
     if provider.is_some() {
         source.insert_str(0, "#include \"bridge.hpp\"\n");
     }
+    source.insert_str(
+        0,
+        "#if !defined(SOURCE_ENGINE) || !defined(SE_CS2) || SOURCE_ENGINE != SE_CS2\n#error bindings.json game does not match the native compiler settings\n#endif\n",
+    );
 
     for (name, cpp) in &config.aliases {
         source.push_str(&format!("using {name} = {cpp};\nstatic_assert(sizeof({name}) > 0);\n"));
@@ -365,7 +388,7 @@ fn run() -> Result<()> {
 
     let public_api = std::mem::take(&mut rust.public_api);
     let ergonomic_api = std::mem::take(&mut rust.ergonomic_api);
-    let rust = rust.files(&target, &revision, &root.join("rustfmt.toml"))?;
+    let rust = rust.files(&target, &revision, &config.game, &root.join("rustfmt.toml"))?;
     let mut digest = Sha256::new();
     for (name, contents) in &rust {
         digest.update(name);
@@ -381,6 +404,7 @@ fn run() -> Result<()> {
     let contract = format!("{:x}", digest.finalize());
 
     let report = serde_json::to_string_pretty(&serde_json::json!({
+        "game": config.game,
         "sdk_revision": revision,
         "target": triple,
         "contract": contract,
@@ -445,7 +469,7 @@ fn run() -> Result<()> {
     Ok(())
 }
 
-fn prepare_database(root: &Path, triple: &str) -> Result<PathBuf> {
+fn prepare_database(root: &Path, triple: &str, game: &str) -> Result<PathBuf> {
     let native = if cfg!(all(target_os = "windows", target_env = "msvc", target_arch = "x86_64")) {
         "x86_64-pc-windows-msvc"
     } else if cfg!(all(target_os = "linux", target_env = "gnu", target_arch = "x86_64")) {
@@ -461,7 +485,17 @@ fn prepare_database(root: &Path, triple: &str) -> Result<PathBuf> {
             .current_dir(root)
             .env_remove("SOURCE2RUST_PLUGIN_BINDINGS")
             .env("SOURCE2RUST_PREPARE_SDK", "1")
-            .args(["check", "-p", "source2rust-sys-extension", "--target", triple]),
+            .env("SOURCE2RUST_SDK", game)
+            .args([
+                "check",
+                "-p",
+                "source2rust-sys-extension",
+                "--no-default-features",
+                "--features",
+                game,
+                "--target",
+                triple,
+            ]),
     )?;
     let database = out.join("compile_commands.json");
     if !database.is_file() {

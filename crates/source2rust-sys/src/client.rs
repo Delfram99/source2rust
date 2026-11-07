@@ -23,7 +23,7 @@ mod generated;
 compile_error!("source2rust-sys supports Windows MSVC x64 and Linux GNU x64");
 
 pub use error::{CallError, ConnectError, NativeAccessError, UnavailableReason};
-pub use generated::{SDK_REVISION, api, raw, types};
+pub use generated::{SDK_GAME, SDK_REVISION, api, raw, types};
 pub use object::{AsNative, AsNativeMut, ConstObject, Object, Owned, Value};
 pub use subscription::{HookAction, Subscription};
 
@@ -69,7 +69,7 @@ impl Sdk {
             .map_err(|_| ConnectError::HostUnavailable)?
             .ok_or(ConnectError::ExtensionUnavailable)?;
 
-        let diagnostics = source2rust_host::query_host_interface(DIAGNOSTICS_INTERFACE)
+        let diagnostics = source2rust_host::query_host_interface(generated::DIAGNOSTICS_INTERFACE)
             .map_err(|_| ConnectError::HostUnavailable)?
             .ok_or(ConnectError::IncompatibleBindings)?;
 

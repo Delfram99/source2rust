@@ -15,15 +15,27 @@ use paths::ProjectPaths;
 
 pub type BuildResult<T> = Result<T, Box<dyn Error>>;
 
-pub fn run(extension_sources: Option<&[PathBuf]>, protobuf_inputs: Option<&BTreeMap<String, String>>) -> BuildResult<()> {
+pub fn run(
+    extension_sources: Option<&[PathBuf]>,
+    protobuf_inputs: Option<&BTreeMap<String, String>>,
+    expected_sdk: Option<&str>,
+) -> BuildResult<()> {
     let directory = PathBuf::from(env::var_os("CARGO_MANIFEST_DIR").ok_or("CARGO_MANIFEST_DIR is not set")?);
     let root = directory
         .parent()
         .and_then(std::path::Path::parent)
         .ok_or("crate is outside the workspace")?;
-    let mut config: BuildConfig = load_json(&root.join("crates/source2rust-mm/build_config.json"))?;
+    let config_path = root.join("crates/source2rust-mm/build_config.json");
+    println!("cargo::rerun-if-changed={}", config_path.display());
+    println!("cargo::rerun-if-env-changed=SOURCE2RUST_SDK");
+    let mut config: BuildConfig = load_json(&config_path)?;
     config.validate().map_err(|error| -> Box<dyn Error> { error.into() })?;
     let sdk_name = env::var("SOURCE2RUST_SDK").unwrap_or_else(|_| config.sdk.clone());
+    if let Some(game) = expected_sdk
+        && sdk_name != game
+    {
+        return Err(format!("native SDK {sdk_name:?} does not match the selected game feature ({game})").into());
+    }
     let paths = ProjectPaths::discover(&sdk_name)?;
     let manifest: SdkManifest = load_json(&paths.manifest)?;
     if manifest.name != sdk_name || manifest.extension.is_empty() {

@@ -1,13 +1,17 @@
 # source2rust-sys
 
-Unsafe S2SDK bindings for Source2Rust plugins. Use alongside `source2rust-cs2`.
+Unsafe S2SDK bindings for Source2Rust plugins. CS2 is the default game.
 
 ```toml
 [dependencies]
-source2rust-sys = "=0.0.1"
+source2rust-sys = { version = "=0.0.1", default-features = false, features = ["cs2"] }
 ```
 
-Install the bundled `sdk` extension. Call `Sdk::connect()?` on the game thread
+Choose one game at compile time. Only `cs2` is currently supported; Dota 2 and
+Deadlock bindings will be added to this crate as separate features. Disabled game
+bindings are excluded from compilation. `SDK_GAME` identifies the selected game.
+
+Install the matching `sdk-cs2` extension. Call `Sdk::connect()?` on the game thread
 to load it on demand, then reuse the connection.
 
 ```rust no_run

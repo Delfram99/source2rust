@@ -8,6 +8,10 @@ license.workspace = true
 repository.workspace = true
 publish = false
 
+[features]
+default = ["cs2"]
+cs2 = []
+
 [package.metadata.source2rust-extension]
 generated-manifest = "extension.json"
 

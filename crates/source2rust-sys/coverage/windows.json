@@ -11,8 +11,8 @@
     "protobuf_reflection.hpp": "e7096a25b78b7bcc094f2deaf366129506005baf149dc57fa6ee1ee1bfd466ad",
     "safety-exclusions.json": "c6354578e6da1c1a4011e1d20252fb969c208df1e7052ef63678214b01caf3aa"
   },
-  "config_hash": "3653f08a04b361c48a9ed4e87cf802d4f7a4a2594a2d9b55fddfbccdfa4ea249",
-  "contract": "122e06ccc051cbca31bfad9a3800ff2fbbc12cb3385c81254d8bc81eadafcf9e",
+  "config_hash": "a4d34a351e9d2b9521604c0742a0a2ef2dc55f1c985a7803b7c02612f4187bbe",
+  "contract": "eeb7a2ae64d3b98804e8076b62a02060dc54a5cbee023177d4bab89677cc7d84",
   "declarations": [
     {
       "declaration": "::LoggingSystem_FindChannel LoggingChannelID_t (const char *)",
@@ -51132,6 +51132,7 @@
     "type WorldReference": "IWorldReference"
   },
   "functions": 10038,
+  "game": "cs2",
   "operation_contracts": {
     "AABB_t_CreatePlanesFrom": "bc5d9bdb5d4175cc685e75291fdbad839332dea6b2523974932b87d049654a32",
     "AABB_t_GetCenter": "8e41e27b7cfaa88f1cb57e69701674cf3e6e6b2751b60033c2be547508a1588c",

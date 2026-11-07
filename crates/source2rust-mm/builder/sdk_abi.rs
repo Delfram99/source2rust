@@ -24,6 +24,7 @@ pub fn validate_protobuf_inputs(
 
 pub fn fingerprint(
     target: &str,
+    engine: &str,
     sdk: &Path,
     include_paths: &[String],
     protobuf: &Path,
@@ -45,6 +46,9 @@ pub fn fingerprint(
     }
     let mut abi = Sha256::new();
     abi.update(target);
+    abi.update([0]);
+    abi.update(engine);
+    abi.update([0]);
     for (prefix, root, mut headers) in [("", sdk, sdk_headers), ("protobuf/", protobuf, protobuf_headers)] {
         headers.sort();
         for path in headers {

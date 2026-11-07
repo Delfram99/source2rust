@@ -1,6 +1,9 @@
 # S2SDK bindings generator
 
 `cargo sdk` generates Rust bindings and their native C++ adapters from S2SDK headers.
+`bindings.json` selects `"game": "cs2"` (the default and currently supported game).
+The native provider uses the matching Cargo feature; conflicting native compiler
+settings are rejected. Provider interfaces and native ABI checks are game-specific.
 Run it from the Source2Rust checkout with submodules initialized, the pinned Rust
 toolchain (including `rustfmt`), libclang and a C++20 compiler (GCC 12+, Clang or MSVC). Set `LIBCLANG_PATH`
 if libclang is outside its default search path. When running the generator binary
@@ -38,6 +41,7 @@ native integer types. Use `ergonomic.enum_modules` to resolve ambiguous module n
 
    ```json
    {
+     "game": "cs2",
      "extension": "acme-steam",
      "headers": ["steam/steam_gameserver.h"],
      "types": ["ISteamGameServer"],

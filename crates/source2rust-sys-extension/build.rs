@@ -19,6 +19,11 @@ fn main() {
 }
 
 fn run() -> BuildResult<()> {
+    if !cfg!(feature = "cs2") {
+        return Err("select exactly one game feature; currently supported: cs2".into());
+    }
+    let game = "cs2";
+
     let crate_dir = PathBuf::from(env::var_os("CARGO_MANIFEST_DIR").ok_or("CARGO_MANIFEST_DIR is not set")?);
     let root = crate_dir
         .parent()
@@ -45,7 +50,7 @@ fn run() -> BuildResult<()> {
     let report = if preparing {
         None
     } else {
-        Some(bindings::validate(root, project, bindings_dir, platform)?)
+        Some(bindings::validate(root, project, bindings_dir, platform, game)?)
     };
 
     let uses_header = |name: &str| report.as_ref().is_none_or(|r| r["binding_inputs"].get(name).is_some());
@@ -83,7 +88,7 @@ fn run() -> BuildResult<()> {
         })
         .transpose()?;
 
-    builder::run(Some(&sources), protobuf_inputs.as_ref())?;
+    builder::run(Some(&sources), protobuf_inputs.as_ref(), Some(game))?;
 
     if preparing {
         return Ok(());
@@ -95,8 +100,8 @@ fn run() -> BuildResult<()> {
         fs::copy(manifest, out.join("extension.json"))?;
     } else {
         let manifest = serde_json::json!({
-            "name": "sdk",
-            "interfaces": ["S2RSdkApi001", "S2RSdkDiagnostics001"],
+            "name": format!("sdk-{game}"),
+            "interfaces": [format!("S2R.Sdk.{game}.Api001"), format!("S2R.Sdk.{game}.Diagnostics001")],
             "dependencies": [],
         });
         fs::write(out.join("extension.json"), serde_json::to_vec_pretty(&manifest)?)?;

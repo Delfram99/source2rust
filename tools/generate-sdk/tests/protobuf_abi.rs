@@ -51,7 +51,7 @@ fn native_abi_tracks_protoc_output_independently_of_build_directory() {
             .status()
             .unwrap();
         assert!(status.success());
-        sdk_abi::fingerprint("same-target", &sdk, &[], &out, vec![out.join("client.pb.h")]).unwrap()
+        sdk_abi::fingerprint("same-target", "cs2:25", &sdk, &[], &out, vec![out.join("client.pb.h")]).unwrap()
     };
     let provider = build("provider", "optional int32 id = 1;");
     assert_eq!(build("host", "optional int32 id = 1;"), provider);
@@ -70,9 +70,15 @@ fn native_abi_tracks_runtime_headers_from_the_sdk_manifest() {
     let options = header.with_file_name("port_def.inc");
     fs::write(&header, "#include \"port_def.inc\"\nstruct MessageLite {};").unwrap();
     fs::write(&options, "#define ALIGN 8").unwrap();
-    let abi = |includes: &[String]| sdk_abi::fingerprint("same-target", root, includes, root, vec![]).unwrap();
+    let abi = |includes: &[String]| sdk_abi::fingerprint("same-target", "cs2:25", root, includes, root, vec![]).unwrap();
     let includes = [runtime.to_owned()];
     let original = abi(&includes);
+    for game in ["dota:24", "deadlock:27"] {
+        assert_ne!(
+            original,
+            sdk_abi::fingerprint("same-target", game, root, &includes, root, vec![]).unwrap()
+        );
+    }
     assert_eq!(original, abi(&[format!("{runtime}/google"), runtime.to_owned(), "public".into()]));
     fs::write(&header, "#include \"port_def.inc\"\nstruct MessageLite { long long extra; };").unwrap();
     let changed = abi(&includes);

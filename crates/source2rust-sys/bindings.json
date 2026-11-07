@@ -1,4 +1,5 @@
 {
+  "game": "cs2",
   "requirements": {
     "source2rust::sdk_adapters::NetworkObserver_Subscribe": ["network_observer"],
     "source2rust::sdk_adapters::NetworkObserver_Unsubscribe": ["network_observer"],

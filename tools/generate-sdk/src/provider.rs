@@ -5,25 +5,29 @@ use std::process::Command;
 
 pub struct Provider {
     name: String,
+    game: String,
     pub interface: String,
     pub diagnostics: String,
 }
 
 impl Provider {
-    pub fn new(id: &str) -> Result<Self> {
+    pub fn new(id: &str, game: &str) -> Result<Self> {
         if id.is_empty()
-            || id.len() > 55
+            || id.len() + game.len() > 54
             || !id
                 .bytes()
                 .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-' || b == b'_')
         {
-            return Err("extension must contain 1–55 lowercase ASCII letters, digits, hyphens or underscores".into());
+            return Err(
+                "extension ID must contain lowercase ASCII letters, digits, hyphens or underscores and fit a 64-byte provider name".into(),
+            );
         }
 
         Ok(Self {
-            name: format!("bindings-{id}"),
-            interface: format!("S2R.Bindings.{id}.Api001"),
-            diagnostics: format!("S2R.Bindings.{id}.Diagnostics001"),
+            name: format!("bindings-{game}-{id}"),
+            game: game.into(),
+            interface: format!("S2R.Bindings.{game}.{id}.Api001"),
+            diagnostics: format!("S2R.Bindings.{game}.{id}.Diagnostics001"),
         })
     }
 
@@ -46,11 +50,8 @@ impl Provider {
                     r#"//! Generated S2SDK bindings for `{}`.
 #![allow(dead_code, unused_imports, reason = "The selected SDK surface may use only part of the generated runtime.")]
 
-const DIAGNOSTICS_INTERFACE: &core::ffi::CStr = c{:?};
-
 {}"#,
                     self.name,
-                    self.diagnostics,
                     include_str!("../../../crates/source2rust-sys/src/client.rs").replace("\r\n", "\n"),
                 ),
             ),
@@ -90,12 +91,16 @@ const DIAGNOSTICS_INTERFACE: &core::ffi::CStr = c{:?};
                 .current_dir(root)
                 .env("SOURCE2RUST_PLUGIN_BINDINGS", project)
                 .env_remove("SOURCE2RUST_PREPARE_SDK")
+                .env("SOURCE2RUST_SDK", &self.game)
                 .args([
                     "build",
                     "--locked",
                     "--release",
                     "-p",
                     "source2rust-sys-extension",
+                    "--no-default-features",
+                    "--features",
+                    &self.game,
                     "--target",
                     triple,
                     "--target-dir",

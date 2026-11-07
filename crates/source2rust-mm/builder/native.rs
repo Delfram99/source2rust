@@ -75,6 +75,7 @@ pub fn build(
     }
     let abi = sdk_abi::fingerprint(
         &std::env::var("TARGET")?,
+        &format!("{}:{}", sdk.name, sdk.code),
         &paths.sdk,
         &sdk.include_paths,
         &paths.protobuf,
@@ -501,7 +502,7 @@ fn emit_rerun_directives(paths: &ProjectPaths, project_sources: &[PathBuf], depe
         "cargo::rerun-if-changed={}",
         paths.root.join("crates/source2rust-sys/native/protobuf_reflection.hpp").display()
     );
-    for file in [&paths.plugin_metadata, &paths.build_config, &paths.manifest] {
+    for file in [&paths.plugin_metadata, &paths.manifest] {
         println!("cargo::rerun-if-changed={}", file.display());
     }
     for proto in proto_inputs {
@@ -512,7 +513,6 @@ fn emit_rerun_directives(paths: &ProjectPaths, project_sources: &[PathBuf], depe
     println!("cargo::rerun-if-changed={}", paths.khook_include.display());
     println!("cargo::rerun-if-changed={}", paths.manifests.display());
     println!("cargo::rerun-if-changed={}", paths.root.join("external/nlohmann").display());
-    println!("cargo::rerun-if-env-changed=SOURCE2RUST_SDK");
 }
 
 #[derive(Serialize)]

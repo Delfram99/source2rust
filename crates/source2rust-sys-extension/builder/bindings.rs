@@ -5,17 +5,21 @@ use std::{fs, path::Path};
 
 #[derive(Deserialize)]
 struct LinkConfig {
+    game: Option<String>,
     #[serde(default)]
     sdk_libraries: SdkLibraries,
 }
 
-pub(super) fn validate(root: &Path, project: &Path, directory: &Path, platform: &str) -> BuildResult<serde_json::Value> {
+pub(super) fn validate(root: &Path, project: &Path, directory: &Path, platform: &str, game: &str) -> BuildResult<serde_json::Value> {
     let report_path = directory.join(format!("coverage/{platform}.json"));
     let config_path = project.join("bindings.json");
     println!("cargo:rerun-if-changed={}", report_path.display());
     println!("cargo:rerun-if-changed={}", config_path.display());
 
     let report: serde_json::Value = serde_json::from_slice(&fs::read(report_path)?)?;
+    if report["game"].as_str() != Some(game) {
+        return Err(format!("SDK bindings must target {game}; regenerate bindings for the selected game").into());
+    }
 
     if report["operation_contracts"]
         .as_object()
@@ -57,6 +61,9 @@ pub(super) fn validate(root: &Path, project: &Path, directory: &Path, platform: 
     }
 
     let config: LinkConfig = serde_json::from_slice(&config)?;
+    if config.game.as_deref().unwrap_or("cs2") != game {
+        return Err("bindings.json game does not match the selected game feature".into());
+    }
     for library in config.sdk_libraries.resolve(&root.join("external/s2sdk"), platform)? {
         println!("cargo::rerun-if-changed={}", library.display());
         if is_linux_shared(&library) {

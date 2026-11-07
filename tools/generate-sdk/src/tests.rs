@@ -109,8 +109,8 @@ fn field_accessor_names(index: &Index<'_>, directory: &Path) -> Result<()> {
     assert_eq!(cpp, original_cpp);
     assert_eq!(normalized.public_api, original.public_api);
     let config = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../rustfmt.toml");
-    let normalized: BTreeMap<_, _> = normalized.files("test", "test", &config)?.into_iter().collect();
-    for (file, contents) in original.files("test", "test", &config)? {
+    let normalized: BTreeMap<_, _> = normalized.files("test", "test", "cs2", &config)?.into_iter().collect();
+    for (file, contents) in original.files("test", "test", "cs2", &config)? {
         if !file.ends_with("/api.rs") {
             assert_eq!(normalized[&file], contents, "field normalization changed {file}");
         }
@@ -180,8 +180,8 @@ fn enum_constant_modules(index: &Index<'_>, directory: &Path) -> Result<()> {
     assert_eq!(cpp, original_cpp);
     assert_eq!(normalized.public_api, original.public_api);
     let rustfmt = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../rustfmt.toml");
-    let normalized: BTreeMap<_, _> = normalized.files("test", "test", &rustfmt)?.into_iter().collect();
-    for (file, contents) in original.files("test", "test", &rustfmt)? {
+    let normalized: BTreeMap<_, _> = normalized.files("test", "test", "cs2", &rustfmt)?.into_iter().collect();
+    for (file, contents) in original.files("test", "test", "cs2", &rustfmt)? {
         if !file.ends_with("/api.rs") {
             assert_eq!(normalized[&file], contents, "enum modules changed {file}");
         }
@@ -245,6 +245,25 @@ fn main() {{
             .to_string()
             .contains("unknown ergonomic enum")
     );
+    Ok(())
+}
+
+#[test]
+fn game_selection_and_provider_identity() -> Result<()> {
+    let config: Config = serde_json::from_str(r#"{"headers": [], "types": []}"#)?;
+    assert_eq!(config.game, "cs2");
+    config.validate_game()?;
+    for game in ["deadlock", "dota2", "cs2,deadlock", ""] {
+        let config: Config = serde_json::from_value(serde_json::json!({"headers": [], "types": [], "game": game}))?;
+        assert!(config.validate_game().is_err());
+    }
+
+    let cs2 = crate::provider::Provider::new("example", "cs2")?;
+    let other = crate::provider::Provider::new("example", "deadlock")?;
+    assert_ne!(cs2.interface, other.interface);
+    assert_ne!(cs2.diagnostics, other.diagnostics);
+    assert!(crate::provider::Provider::new(&"x".repeat(51), "cs2").is_ok());
+    assert!(crate::provider::Provider::new(&"x".repeat(52), "cs2").is_err());
     Ok(())
 }
 
@@ -731,7 +750,7 @@ fn generated_bridge_round_trip() -> Result<()> {
     fs::write(&format_config, "hard_tabs = true\n")?;
 
     let generated = directory.path().join("generated");
-    for (path, contents) in rust.files(std::env::consts::OS, "test", &format_config)? {
+    for (path, contents) in rust.files(std::env::consts::OS, "test", "cs2", &format_config)? {
         let path = generated.join(path);
         fs::create_dir_all(path.parent().unwrap())?;
         fs::write(path, contents)?;
@@ -777,7 +796,6 @@ fn generated_bridge_round_trip() -> Result<()> {
 
     let harness = r#"
 use std::mem::MaybeUninit;
-const DIAGNOSTICS_INTERFACE: &core::ffi::CStr = c"S2RSdkDiagnostics001";
 extern crate self as source2rust_host;
 pub type ApiError = std::io::Error;
 pub fn host_epoch() -> u64 { 0 }
@@ -801,7 +819,10 @@ pub extern "C" fn run_sdk_client(updated: bool, missing_destructor: bool) -> boo
     std::panic::catch_unwind(|| check_sdk(updated, missing_destructor)).is_ok()
 }
 fn check_sdk(updated: bool, missing_destructor: bool) { unsafe {
-    assert!(fixture_interface(c"S2RSdkApi002".as_ptr()).is_null());
+    assert!(fixture_interface(c"S2R.Sdk.cs2.Api002".as_ptr()).is_null());
+    assert!(fixture_interface(c"S2R.Sdk.deadlock.Api001".as_ptr()).is_null());
+    assert!(fixture_interface(c"S2R.Sdk.dota2.Api001".as_ptr()).is_null());
+    assert_eq!(SDK_GAME, "cs2");
     assert!(!fixture_dispatching());
     let sdk = Sdk::connect().unwrap();
     assert!(matches!(sdk.check("demo::needs_service"), Err(CallError::Unavailable { reason: UnavailableReason::MissingService, .. })));
