@@ -83,6 +83,7 @@ mod tests {
         CLOSED.set(active_plugin());
         release(slot, controller);
     }
+
     unsafe extern "C" fn close_during_unload(slot: i32, controller: i32) {
         assert!(!acquire(slot, controller, close));
         unsafe { close(slot, controller) };

@@ -16,7 +16,9 @@ namespace
 class ConVarWriteRef : public ConVarRefAbstract
 {
 public:
-    explicit ConVarWriteRef(const ConVarRefAbstract& ref) : ConVarRefAbstract(ref) {}
+    explicit ConVarWriteRef(const ConVarRefAbstract& ref) : ConVarRefAbstract(ref)
+    {
+    }
 
     template <typename T>
     void Set(T value)
@@ -71,7 +73,23 @@ bool Write(uint64_t handle, T value)
     ConVarWriteRef(*ref).Set(value);
     return true;
 }
+
+uintptr_t HookConVar(void* self, S2RNativeConVarCallback callback, void* data, void (*release)(void*))
+{
+    return self && self == g_pCVar ? g_ConVars.HookGlobal(callback, data, release) : 0;
+}
+
+bool UnhookConVar(void* self, uintptr_t token)
+{
+    return self && self == g_pCVar && g_ConVars.Unhook(token);
+}
 }  // namespace
+
+const S2RNativeConVarApi* NativeConVarApi() noexcept
+{
+    static const S2RNativeConVarApi api{&HookConVar, &UnhookConVar};
+    return &api;
+}
 
 uint64_t CreateConVarBool(const char* name, const char* description, bool value, uint64_t flags)
 {
@@ -146,8 +164,7 @@ bool GetConVarVector(uint64_t handle, float* value)
 bool SetConVarVector(uint64_t handle, const float* value)
 {
     auto* ref = g_ConVars.Get(handle);
-    if (!ref || !value || ref->GetType() != EConVarType_Vector3 || !std::isfinite(value[0]) || !std::isfinite(value[1]) ||
-        !std::isfinite(value[2]))
+    if (!ref || !value || ref->GetType() != EConVarType_Vector3 || !std::isfinite(value[0]) || !std::isfinite(value[1]) || !std::isfinite(value[2]))
         return false;
     const Vector vector(value[0], value[1], value[2]);
     if (ref->IsFlagSet(FCVAR_PERFORMING_CALLBACKS))

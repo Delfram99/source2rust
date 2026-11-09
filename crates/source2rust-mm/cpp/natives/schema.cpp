@@ -76,8 +76,7 @@ bool SchemaCollectionCount(const S2RSchemaObject* value, uint32_t* count) noexce
     return schema_access::CollectionCount(value, count);
 }
 
-bool SchemaCollectionEdit(const S2RSchemaObject* value, S2RSchemaCollectionAction action, uint32_t index, uint32_t count,
-                          bool changeState) noexcept
+bool SchemaCollectionEdit(const S2RSchemaObject* value, S2RSchemaCollectionAction action, uint32_t index, uint32_t count, bool changeState) noexcept
 {
     return schema_access::CollectionEdit(value, action, index, count, changeState);
 }

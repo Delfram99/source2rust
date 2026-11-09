@@ -74,8 +74,7 @@ void TranslationManager::Load(const std::filesystem::path& directory)
             bool valid = true;
             for (const auto& [key, value] : data.items())
             {
-                if (!value.is_string() || key.find('\0') != std::string::npos ||
-                    value.get_ref<const std::string&>().find('\0') != std::string::npos)
+                if (!value.is_string() || key.find('\0') != std::string::npos || value.get_ref<const std::string&>().find('\0') != std::string::npos)
                 {
                     warn(path, "phrases must be strings without NUL bytes");
                     valid = false;
@@ -101,8 +100,7 @@ void TranslationManager::Clear()
     m_Catalogs.clear();
 }
 
-const char* TranslationManager::Find(std::string_view catalog, std::string_view language, std::string_view key,
-                                     std::string_view serverLanguage) const
+const char* TranslationManager::Find(std::string_view catalog, std::string_view language, std::string_view key, std::string_view serverLanguage) const
 {
     const auto found = m_Catalogs.find(catalog);
     if (found == m_Catalogs.end())

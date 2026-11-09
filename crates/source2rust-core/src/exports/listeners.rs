@@ -6,11 +6,6 @@ use source2rust_runtime::panic_guard;
 use crate::dispatch::listener_dispatch::{self, LISTENER_DISPATCHER};
 
 #[unsafe(no_mangle)]
-pub extern "C" fn s2r_listener_register(listener_id: i32, callback: *const c_void) -> bool {
-    s2r_listener_register_with_priority(listener_id, callback, 0)
-}
-
-#[unsafe(no_mangle)]
 pub extern "C" fn s2r_listener_register_with_priority(listener_id: i32, callback: *const c_void, priority: i32) -> bool {
     panic_guard::catch_or_default("listener_register", || {
         LISTENER_DISPATCHER.write().unwrap_or_else(|error| error.into_inner()).register(

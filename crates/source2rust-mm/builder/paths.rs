@@ -29,6 +29,7 @@ impl ProjectPaths {
             .and_then(Path::parent)
             .ok_or_else(|| format!("cannot resolve workspace root from {}", crate_root.display()))?
             .to_path_buf();
+        let crate_root = root.join("crates/source2rust-mm");
         let external = root.join("external");
         let sdk = external.join("s2sdk");
         let metamod = external.join("metamod-source");

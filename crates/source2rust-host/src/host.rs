@@ -44,6 +44,7 @@ struct InterfaceTable {
 
 thread_local! {
     static INTERFACES: Cell<Option<InterfaceTable>> = const { Cell::new(None) };
+    static HOST_EPOCH: Cell<u64> = const { Cell::new(0) };
 }
 
 // Only immutable schema metadata is shared. Entity access and all other host APIs
@@ -54,10 +55,11 @@ static SCHEMA_METADATA: RwLock<Option<S2RSchemaApi>> = RwLock::new(None);
 /// # Safety
 ///
 /// `host` must provide valid ABI tables and callbacks until `clear_host`.
-/// Initialize and clear on the game thread. The five schema layout callbacks
-/// must support concurrent calls from background threads.
+/// Initialize and clear on the game thread. A custom plugin entry point must call
+/// `clear_host` during finalization, before native providers unload. The five
+/// schema layout callbacks must support concurrent calls from background threads.
 pub unsafe fn init_host(host: &S2RHostApi) -> bool {
-    if host.version != API_VERSION as i32 || INTERFACES.with(|interfaces| interfaces.get().is_some()) {
+    if host.version != API_VERSION as i32 || is_initialized() || host_epoch() == u64::MAX {
         return false;
     }
 
@@ -187,12 +189,26 @@ pub unsafe fn init_host(host: &S2RHostApi) -> bool {
 
 pub fn clear_host() {
     if INTERFACES.with(|interfaces| interfaces.replace(None).is_some()) {
+        HOST_EPOCH.set(host_epoch() + 1);
         *SCHEMA_METADATA.write().unwrap_or_else(std::sync::PoisonError::into_inner) = None;
     }
 }
 
+/// Changes when this plugin's host tables are cleared. Compare only on the same thread.
+pub fn host_epoch() -> u64 {
+    HOST_EPOCH.get()
+}
+
 pub fn is_initialized() -> bool {
     INTERFACES.with(|interfaces| interfaces.get().is_some())
+}
+
+/// Resolves an optional host extension on the game thread.
+/// The returned pointer is borrowed and becomes invalid when the host unloads.
+pub fn query_host_interface(name: &CStr) -> Result<Option<std::ptr::NonNull<core::ffi::c_void>>, ApiError> {
+    let host = INTERFACES.with(|interfaces| interfaces.get().map(|table| table.host).ok_or(ApiError::NotInitialized))?;
+    let pointer = unsafe { (host.get_interface)(name.as_ptr(), API_VERSION as i32) };
+    Ok(std::ptr::NonNull::new(pointer.cast_mut()))
 }
 
 pub(crate) fn player_api() -> Result<S2RPlayerApi, ApiError> {

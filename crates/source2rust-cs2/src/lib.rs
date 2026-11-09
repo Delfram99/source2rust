@@ -56,9 +56,9 @@ pub mod prelude {
 
     pub use crate::{listener, listeners, register_listener};
 
+    pub use crate::hooks::{self, HookPoint, HookTarget, TypedHook};
     pub use crate::math::{QAngle, Vector, Vector2D, Vector4D};
     pub use crate::native_functions::{self, NativeFunction, NativeHook};
-    pub use crate::hooks::{self, HookPoint, HookTarget, TypedHook};
     pub use crate::schema;
     pub use crate::schema::wrappers;
 
@@ -67,7 +67,7 @@ pub mod prelude {
 
     pub use crate::commands::{CommandArgs, CommandCallingContext, CommandInfo, CommandUsage, TargetError, TargetFlags, Targets};
     pub use crate::{
-        command_helper, command_listener, commands, console_command, hook_command, hook_command_listener, on_command, on_command_listener,
+        command_helper, command_listener, commands, console_command, hook_command_listener, on_command, on_command_listener,
         register_command,
     };
 
@@ -109,8 +109,7 @@ pub mod prelude {
 }
 
 pub use source2rust_macros::{
-    command_helper, command_listener, console_command, hook_command, hook_command_listener, on_command, on_command_listener,
-    register_command,
+    command_helper, command_listener, console_command, hook_command_listener, on_command, on_command_listener, register_command,
 };
 
 /// Game facade cleanup called by the plugin lifecycle macro.

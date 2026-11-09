@@ -24,12 +24,14 @@ pub struct CCSNavArea(host::NavArea);
 fn vector(v: [f32; 3]) -> Vector {
     Vector { x: v[0], y: v[1], z: v[2] }
 }
+
 fn height_at(data: &S2RNavAreaData, x: f32, y: f32) -> f32 {
     if data.normal[2].abs() <= 0.0001 {
         return data.center[2];
     }
     data.center[2] - (data.normal[0] * (x - data.center[0]) + data.normal[1] * (y - data.center[1])) / data.normal[2]
 }
+
 fn closest_point(data: &S2RNavAreaData, position: &Vector) -> Vector {
     let x = position.x.clamp(data.min[0], data.max[0]);
     let y = position.y.clamp(data.min[1], data.max[1]);
@@ -44,6 +46,7 @@ impl CCSNavArea {
     pub(crate) fn host(&self) -> &host::NavArea {
         &self.0
     }
+
     #[track_caller]
     fn data(&self) -> S2RNavAreaData {
         expect_api(self.0.data(), "nav_area")
@@ -53,36 +56,44 @@ impl CCSNavArea {
     pub fn is_valid(&self) -> bool {
         self.0.is_valid()
     }
+
     /// Returns the engine area ID, scoped to this map.
     pub fn id(&self) -> u32 {
         self.data().id
     }
+
     /// Returns the world-space area center.
     pub fn center(&self) -> Vector {
         vector(self.data().center)
     }
+
     /// Returns the area plane normal.
     pub fn normal(&self) -> Vector {
         vector(self.data().normal)
     }
+
     /// Returns the minimum world-space bounds.
     pub fn min(&self) -> Vector {
         vector(self.data().min)
     }
+
     /// Returns the maximum world-space bounds.
     pub fn max(&self) -> Vector {
         vector(self.data().max)
     }
+
     /// Returns X extent in world units.
     pub fn width(&self) -> f32 {
         let data = self.data();
         (data.max[0] - data.min[0]).abs()
     }
+
     /// Returns Y extent in world units, not vertical Z height.
     pub fn height(&self) -> f32 {
         let data = self.data();
         (data.max[1] - data.min[1]).abs()
     }
+
     /// Returns the area of the XY bounds in squared world units.
     pub fn area_2d(&self) -> f32 {
         let data = self.data();
@@ -141,6 +152,7 @@ impl CCSNavArea {
     pub fn get_closest_point(&self, position: &Vector) -> Vector {
         closest_point(&self.data(), position)
     }
+
     /// Returns Euclidean distance to the projected closest point.
     pub fn get_distance_to_point(&self, position: &Vector) -> f32 {
         let point = self.get_closest_point(position);
@@ -152,6 +164,7 @@ impl CCSNavArea {
     pub fn get_closest_nav_area(position: &Vector, maximum_distance: f32) -> Option<Self> {
         Self::get_closest_nav_area_with_distance(position, maximum_distance).map(|(area, _)| area)
     }
+
     /// Finds the closest area and distance in world units; a nonpositive limit disables the distance bound.
     #[track_caller]
     pub fn get_closest_nav_area_with_distance(position: &Vector, maximum_distance: f32) -> Option<(Self, f32)> {
@@ -161,6 +174,7 @@ impl CCSNavArea {
         )
         .map(|(area, distance)| (Self(area), distance))
     }
+
     /// Allocates a vector of current map area handles. Cache it per map rather than querying every frame.
     #[track_caller]
     pub fn get_all_nav_areas() -> Vec<Self> {

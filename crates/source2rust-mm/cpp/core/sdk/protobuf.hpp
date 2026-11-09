@@ -7,12 +7,9 @@
 namespace source2rust::protobuf
 {
 
-bool Read(const google::protobuf::Message& message, const char* path, int32_t index, S2RUserMessageValueType kind,
-          uint8_t* output, uint32_t size);
-bool Write(google::protobuf::Message& message, const char* path, int32_t index, S2RUserMessageValueType kind,
-           const uint8_t* input, uint32_t size);
-bool ReadString(const google::protobuf::Message& message, const char* path, int32_t index, uint8_t* output,
-                uint32_t capacity, uint32_t* length);
+bool Read(const google::protobuf::Message& message, const char* path, int32_t index, S2RUserMessageValueType kind, uint8_t* output, uint32_t size);
+bool Write(google::protobuf::Message& message, const char* path, int32_t index, S2RUserMessageValueType kind, const uint8_t* input, uint32_t size);
+bool ReadString(const google::protobuf::Message& message, const char* path, int32_t index, uint8_t* output, uint32_t capacity, uint32_t* length);
 bool WriteString(google::protobuf::Message& message, const char* path, int32_t index, const uint8_t* input, uint32_t length);
 bool HasField(const google::protobuf::Message& message, const char* path, uint8_t* output);
 bool RepeatedCount(const google::protobuf::Message& message, const char* path, int32_t* output);

@@ -6,9 +6,7 @@ use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant, SystemTime};
 
 use libloading::Library;
-use source2rust_abi::{
-    API_VERSION, S2RGetPluginApi, S2RGetPluginDependency, S2RGetPluginLifecycleApi, S2RHostApi, S2RPluginApi, S2RPluginLifecycleApi,
-};
+use source2rust_abi::{API_VERSION, S2RGetPluginApi, S2RGetPluginDependency, S2RHostApi, S2RPluginApi};
 use unicode_width::UnicodeWidthStr;
 
 use super::{ActivePlugin, dependencies, discovery};
@@ -23,7 +21,6 @@ struct LoadedPlugin {
     description: String,
     path: PathBuf,
     api: S2RPluginApi,
-    lifecycle: Option<S2RPluginLifecycleApi>,
     library: Library,
     _shadow: tempfile::TempPath,
     dependencies: Vec<String>,
@@ -33,26 +30,17 @@ struct LoadedPlugin {
 impl LoadedPlugin {
     fn load(&self, host: &S2RHostApi, hot_reload: bool) -> bool {
         let _active = ActivePlugin::enter(self.id);
-        unsafe {
-            match self.lifecycle {
-                Some(api) => api.on_load.expect("validated lifecycle on_load")(host, hot_reload),
-                None => self.api.on_load.expect("validated on_load")(host),
-            }
-        }
+        unsafe { self.api.on_load.expect("validated on_load")(host, hot_reload) }
     }
 
     fn unload(self, hot_reload: bool) {
         crate::interfaces::begin_unload(self.id);
         {
             let _active = ActivePlugin::enter(self.id);
-            unsafe {
-                match self.lifecycle {
-                    Some(api) => api.on_unload.expect("validated lifecycle on_unload")(hot_reload),
-                    None => self.api.on_unload.expect("validated on_unload")(),
-                }
-            };
+            unsafe { self.api.on_unload.expect("validated on_unload")(hot_reload) };
         }
 
+        crate::extensions::clear_plugin(self.id);
         crate::interfaces::clear_plugin(self.id);
         crate::timers::clear_plugin(self.id);
         crate::menus::clear_plugin(self.id);
@@ -67,6 +55,10 @@ impl LoadedPlugin {
         source2rust_host::gamedata::clear_plugin(self.id);
         source2rust_host::native_functions::clear_plugin(self.id);
         source2rust_host::typed_hooks::clear_plugin(self.id);
+        {
+            let _active = ActivePlugin::enter(self.id);
+            unsafe { self.api.on_finalize.expect("validated on_finalize")() };
+        }
         match self.library.close() {
             Ok(()) => log::info!("Unloaded plugin '{}'", self.name),
             Err(error) => log::error!("Cannot close plugin '{}': {error}", self.path.display()),
@@ -275,32 +267,11 @@ impl PluginManager {
 
         let api = unsafe { pointer.read() };
         api.on_load.ok_or("missing on_load callback")?;
-        if api.on_unload.is_none() {
-            return Err("missing on_unload callback".into());
-        }
+        api.on_unload.ok_or("missing on_unload callback")?;
+        api.on_finalize.ok_or("missing on_finalize callback")?;
         if api.info.name.is_null() {
             return Err("missing plugin name".into());
         }
-
-        let lifecycle = match unsafe { library.get::<S2RGetPluginLifecycleApi>(b"s2r_get_plugin_lifecycle_api\0") } {
-            Ok(entry) => {
-                let pointer = unsafe { entry(API_VERSION) };
-                if pointer.is_null() {
-                    return Err("plugin does not support the lifecycle API version".into());
-                }
-                let version = unsafe { (&raw const (*pointer).version).read() };
-                let size = unsafe { (&raw const (*pointer).struct_size).read() };
-                if version != API_VERSION || size as usize != size_of::<S2RPluginLifecycleApi>() {
-                    return Err(format!("incompatible lifecycle API (version {version}, size {size})"));
-                }
-                let api = unsafe { pointer.read() };
-                if api.on_load.is_none() || api.on_unload.is_none() {
-                    return Err("missing lifecycle callback".into());
-                }
-                Some(api)
-            }
-            Err(_) => None,
-        };
 
         let name = unsafe { CStr::from_ptr(api.info.name) }
             .to_str()
@@ -347,7 +318,6 @@ impl PluginManager {
             description,
             path: path.to_owned(),
             api,
-            lifecycle,
             library,
             _shadow: shadow,
             dependencies,
@@ -706,6 +676,7 @@ mod tests {
     unsafe extern "C" fn interface(_: *const c_char, _: i32) -> *const c_void {
         std::ptr::null()
     }
+
     unsafe extern "C" fn log(_: u32, _: *const c_char) {}
 
     #[test]

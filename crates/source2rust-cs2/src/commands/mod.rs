@@ -37,10 +37,12 @@ impl<'a> CommandInfo<'a> {
     pub fn new(slot: i32, context: i32, arguments: CommandArgs<'a>) -> Self {
         Self(source2rust_sdk::commands::TypedCommandInfo::new(slot, context, arguments))
     }
+
     /// Consumes this context and returns its borrowed parsed arguments.
     pub fn into_arguments(self) -> CommandArgs<'a> {
         self.0.into_arguments()
     }
+
     /// Resolves an argument (zero is the first one) and replies with a localized
     /// error on failure. Immunity is checked unless NO_IMMUNITY is explicitly set.
     pub fn targets(&self, index: usize, flags: TargetFlags) -> Option<Targets> {
@@ -85,12 +87,14 @@ impl<'a> CommandInfo<'a> {
         });
     }
 }
+
 impl<'a> core::ops::Deref for CommandInfo<'a> {
     type Target = source2rust_sdk::commands::TypedCommandInfo<'a, CCSPlayerController>;
     fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
+
 /// Replies using the same destination and formatting as `CommandInfo::reply`.
 #[track_caller]
 pub fn reply_to_command<'a>(info: &CommandInfo<'_>, message: impl Into<crate::console::Message<'a>>) {

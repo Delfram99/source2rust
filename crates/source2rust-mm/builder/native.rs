@@ -1,13 +1,13 @@
 use serde::Serialize;
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-use super::BuildResult;
 use super::config::{ArchitectureSdk, BuildConfig, PlatformSdk, SdkManifest};
 use super::headers::write_if_changed;
 use super::paths::{ProjectPaths, validate_relative};
+use super::{BuildResult, sdk_abi};
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 enum Target {
@@ -43,11 +43,22 @@ impl Target {
     }
 }
 
-pub fn build(paths: &ProjectPaths, config: &BuildConfig, sdk: &SdkManifest, engine_defines: &[String]) -> BuildResult<()> {
+pub fn build(
+    paths: &ProjectPaths,
+    config: &BuildConfig,
+    sdk: &SdkManifest,
+    engine_defines: &[String],
+    extension_sources: Option<&[PathBuf]>,
+    protobuf_inputs: Option<&BTreeMap<String, String>>,
+) -> BuildResult<()> {
     let target = Target::from_environment()?;
     let platform = target.platform(sdk)?;
     let architecture = target.architecture(platform, &sdk.name)?;
-    let project_sources = resolve_sources(&paths.crate_root, &config.project_sources, "project source")?;
+    let project_sources = if let Some(sources) = extension_sources {
+        sources.to_vec()
+    } else {
+        resolve_sources(&paths.crate_root, &config.project_sources, "project source")?
+    };
     let sdk_sources = resolve_sources(&paths.sdk, &config.sdk_sources, "SDK source")?;
     let mut proto_roots = config
         .proto_include_paths
@@ -58,11 +69,39 @@ pub fn build(paths: &ProjectPaths, config: &BuildConfig, sdk: &SdkManifest, engi
     let proto_inputs = resolve_proto_sources(&proto_roots, &config.proto_files, false)?;
     let optional_proto_inputs = resolve_proto_sources(&proto_roots, &config.proto_optional_files, true)?;
     let all_proto_inputs = proto_inputs.into_iter().chain(optional_proto_inputs).collect::<Vec<_>>();
-    let protobuf_sources = generate_protobuf(paths, sdk, platform, &proto_roots, &all_proto_inputs)?;
+    let (protobuf_sources, protobuf_headers) = generate_protobuf(paths, sdk, platform, &proto_roots, &all_proto_inputs)?;
+    if let Some(expected) = protobuf_inputs {
+        sdk_abi::validate_protobuf_inputs(&paths.protobuf, &protobuf_headers, expected)?;
+    }
+    let abi = sdk_abi::fingerprint(
+        &std::env::var("TARGET")?,
+        &format!("{}:{}", sdk.name, sdk.code),
+        &paths.sdk,
+        &sdk.include_paths,
+        &paths.protobuf,
+        protobuf_headers,
+    )?;
+    write_if_changed(
+        &paths.generated.join("sdk_abi.hpp"),
+        format!(
+            "#pragma once\n#define S2R_SDK_ABI \"{abi}\"\n#define S2R_KHOOK_ABI \"{}\"\n",
+            super::input_hash::digest(&fs::read(paths.khook_include.join("khook.hpp"))?)
+        )
+        .as_bytes(),
+    )?;
 
     let mut dependency_sources = sdk_sources;
-    dependency_sources.extend(protobuf_sources);
-    let includes = collect_includes(paths, config, sdk)?;
+    if extension_sources.is_none() {
+        dependency_sources.extend(protobuf_sources);
+    }
+    let mut includes = collect_includes(paths, config, sdk)?;
+    if let Some(sources) = extension_sources {
+        let directories: BTreeSet<_> = sources.iter().filter_map(|p| p.parent()).collect();
+        for directory in directories {
+            includes.project.push(directory.to_path_buf());
+            println!("cargo::rerun-if-changed={}", directory.display());
+        }
+    }
     let defines = collect_defines(config, platform, engine_defines, target);
 
     compile_cpp(paths, config, target, &project_sources, &dependency_sources, &includes, &defines)?;
@@ -97,9 +136,9 @@ fn generate_protobuf(
     platform: &PlatformSdk,
     roots: &[PathBuf],
     inputs: &[ProtoInput],
-) -> BuildResult<Vec<PathBuf>> {
+) -> BuildResult<(Vec<PathBuf>, Vec<PathBuf>)> {
     if inputs.is_empty() {
-        return Ok(Vec::new());
+        return Ok((Vec::new(), Vec::new()));
     }
     let protoc_relative = platform
         .protoc_path
@@ -137,7 +176,7 @@ fn generate_protobuf(
             return Err(format!("protoc did not generate expected output: {}", output.display()).into());
         }
     }
-    Ok(sources)
+    Ok((sources, headers))
 }
 
 fn protobuf_outputs(inputs: &[ProtoInput], output: &Path, extension: &str) -> BuildResult<Vec<PathBuf>> {
@@ -272,7 +311,6 @@ fn compile_cpp(
     }
     project.files(project_sources);
     let compiler = project.get_compiler();
-    project.try_compile("source2rust_native")?;
 
     let mut dependencies = base_build(config, target, defines);
     dependencies.warnings(false);
@@ -281,13 +319,19 @@ fn compile_cpp(
     }
     dependencies.files(dependency_sources);
     let dependency_compiler = dependencies.get_compiler();
-    dependencies.try_compile("source2rust_dependencies")?;
 
     write_compilation_database(
         &paths.out_dir.join("compile_commands.json"),
         &paths.root,
         [(&compiler, project_sources), (&dependency_compiler, dependency_sources)],
-    )
+    )?;
+    println!("cargo::rerun-if-env-changed=SOURCE2RUST_PREPARE_SDK");
+    if std::env::var_os("SOURCE2RUST_PREPARE_SDK").as_deref() == Some(std::ffi::OsStr::new("1")) {
+        return Ok(());
+    }
+    project.try_compile("source2rust_native")?;
+    dependencies.try_compile("source2rust_dependencies")?;
+    Ok(())
 }
 
 fn base_build(config: &BuildConfig, target: Target, defines: &[(String, Option<String>)]) -> cc::Build {
@@ -371,6 +415,7 @@ fn emit_linker_configuration(
             }
         }
         Target::LinuxX64 => {
+            println!("cargo::rustc-link-arg-cdylib=-Wl,-z,defs");
             for library in ["dl", "pthread", "m"] {
                 println!("cargo::rustc-link-lib=dylib={library}");
             }
@@ -452,10 +497,12 @@ fn emit_rerun_directives(paths: &ProjectPaths, project_sources: &[PathBuf], depe
             println!("cargo::rerun-if-changed={}", source.display());
         }
     }
-    for header in walk_headers(&paths.cpp_dir) {
-        println!("cargo::rerun-if-changed={}", header.display());
-    }
-    for file in [&paths.plugin_metadata, &paths.build_config, &paths.manifest] {
+    println!("cargo::rerun-if-changed={}", paths.cpp_dir.display());
+    println!(
+        "cargo::rerun-if-changed={}",
+        paths.root.join("crates/source2rust-sys/native/protobuf_reflection.hpp").display()
+    );
+    for file in [&paths.plugin_metadata, &paths.manifest] {
         println!("cargo::rerun-if-changed={}", file.display());
     }
     for proto in proto_inputs {
@@ -466,22 +513,6 @@ fn emit_rerun_directives(paths: &ProjectPaths, project_sources: &[PathBuf], depe
     println!("cargo::rerun-if-changed={}", paths.khook_include.display());
     println!("cargo::rerun-if-changed={}", paths.manifests.display());
     println!("cargo::rerun-if-changed={}", paths.root.join("external/nlohmann").display());
-    println!("cargo::rerun-if-env-changed=SOURCE2RUST_SDK");
-}
-
-fn walk_headers(directory: &Path) -> Vec<PathBuf> {
-    let mut headers = Vec::new();
-    if let Ok(entries) = fs::read_dir(directory) {
-        for entry in entries.flatten() {
-            let path = entry.path();
-            if path.is_dir() {
-                headers.extend(walk_headers(&path));
-            } else if matches!(path.extension().and_then(|extension| extension.to_str()), Some("h" | "hpp" | "inl")) {
-                headers.push(path);
-            }
-        }
-    }
-    headers
 }
 
 #[derive(Serialize)]
@@ -496,6 +527,16 @@ fn write_compilation_database(path: &Path, root: &Path, groups: [(&cc::Tool, &[P
     for (compiler, sources) in groups {
         let mut common = vec![compiler.path().display().to_string()];
         common.extend(compiler.args().iter().map(|argument| argument.to_string_lossy().into_owned()));
+        if compiler.is_like_msvc() {
+            let includes = compiler
+                .get_envs()
+                .find(|(name, _)| name.eq_ignore_ascii_case("INCLUDE"))
+                .map(|(_, value)| value.to_owned())
+                .or_else(|| std::env::var_os("INCLUDE"));
+            if let Some(includes) = includes {
+                common.extend(std::env::split_paths(&includes).map(|path| format!("/I{}", path.display())));
+            }
+        }
         common.push(if compiler.is_like_msvc() { "/c" } else { "-c" }.to_owned());
         for source in sources {
             let mut arguments = common.clone();

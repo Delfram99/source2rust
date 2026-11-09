@@ -68,7 +68,7 @@ pub mod prelude {
     pub use crate::user_messages::{self, OwnedUserMessage, UserMessage, UserMessageHook};
     pub use crate::{ApiError, Client, Player, error, info, plugin, warn};
     pub use crate::{
-        command_helper, command_listener, commands, console_command, hook_command, hook_command_listener, on_command, on_command_listener,
+        command_helper, command_listener, commands, console_command, hook_command_listener, on_command, on_command_listener,
         register_command,
     };
     pub use crate::{events, game_event_handler, register_event};
@@ -78,8 +78,7 @@ pub mod prelude {
 }
 
 pub use source2rust_macros::{
-    command_helper, command_listener, console_command, hook_command, hook_command_listener, on_command, on_command_listener,
-    register_command,
+    command_helper, command_listener, console_command, hook_command_listener, on_command, on_command_listener, register_command,
 };
 
 /// Game facade cleanup called by the plugin lifecycle macro.

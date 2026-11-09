@@ -20,6 +20,8 @@ libloading.workspace = true
 libffi-sys.workspace = true
 tempfile.workspace = true
 unicode-width.workspace = true
+serde.workspace = true
+serde_json.workspace = true
 source2rust-abi.workspace = true
 source2rust-host.workspace = true
 source2rust-runtime.workspace = true
@@ -28,6 +30,7 @@ source2rust-runtime.workspace = true
 cbindgen.workspace = true
 
 [dev-dependencies]
+cc.workspace = true
 source2rust-sdk.workspace = true
 
 [lints]

@@ -11,6 +11,7 @@
     "cpp/core/entity_listener.cpp",
     "cpp/core/entity_outputs.cpp",
     "cpp/core/events.cpp",
+    "cpp/core/extensions.cpp",
     "cpp/core/gamedata.cpp",
     "cpp/core/host_api_init.cpp",
     "cpp/core/input.cpp",

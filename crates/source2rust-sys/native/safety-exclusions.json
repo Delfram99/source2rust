@@ -1,0 +1,7 @@
+{
+  "IResourceSystem::QueueFrameUpdateCallback": "The SDK provides no cancellation or drain operation; a callback in an unloadable plugin cannot be kept alive safely.",
+  "IMemoryMappedFile::~IMemoryMappedFile": "Engine-owned mappings must be released with Release, not destroyed in place.",
+  "ILocalize::~ILocalize": "The engine owns the localization service; plugins must not destroy it in place.",
+  "IGameTypes::~IGameTypes": "The engine owns the game types service; plugins must not destroy it in place.",
+  "IEngineService::~IEngineService": "Registered engine services are owned by their provider; consumers must not destroy them in place."
+}

@@ -159,6 +159,7 @@ pub enum AdminFlag {
     /// Provider-defined custom permission 6; default flag letter `t`.
     Custom6 = 20,
 }
+
 impl AdminFlag {
     /// All supported flag indices in bit order.
     pub const ALL: [Self; 21] = [
@@ -230,6 +231,7 @@ pub enum AccessMode {
     /// Flags used for access, including flags copied from groups.
     Effective,
 }
+
 #[repr(u32)]
 /// Whether an override addresses one command or a command group.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -239,6 +241,7 @@ pub enum OverrideType {
     /// Override a command group.
     CommandGroup = 2,
 }
+
 /// A group-specific permission decision.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum OverrideRule {
@@ -247,6 +250,7 @@ pub enum OverrideRule {
     /// Grant access through this group rule.
     Allow,
 }
+
 /// SourceMod immunity modes: levels disabled, higher level, equal or higher,
 /// and equal or higher except when both levels are zero.
 #[repr(u32)]
@@ -279,21 +283,25 @@ impl AdminId {
     pub fn create(name: &str) -> Self {
         Self::from_raw(expect_api(host::create_admin(name), "admin.create")).expect("admin.create: cache allocation failed")
     }
+
     /// Looks up a record by its authentication method and identity.
     #[track_caller]
     pub fn find(method: &str, identity: &str) -> Option<Self> {
         Self::from_raw(expect_api(host::find_admin(method, identity), "admin.find"))
     }
+
     /// Removes this admin record and invalidates references to it; returns whether it existed.
     #[track_caller]
     pub fn remove(self) -> bool {
         expect_api(host::remove_admin(self.0), "admin.remove")
     }
+
     /// Copies the display name, or returns `None` if the record is unavailable.
     #[track_caller]
     pub fn name(self) -> Option<String> {
         expect_api(host::admin_name(self.0), "admin.name")
     }
+
     /// Binds an authentication identity; returns false if it cannot be bound.
     ///
     /// Binding is not proof that a connected player owns the identity.
@@ -301,28 +309,33 @@ impl AdminId {
     pub fn bind_identity(self, method: &str, identity: &str) -> bool {
         expect_api(host::bind_identity(self.0, method, identity), "admin.bind_identity")
     }
+
     /// Password storage for authentication providers; this does not check a player's password.
     /// None or an empty string removes the password.
     #[track_caller]
     pub fn set_password(self, password: Option<&str>) {
         expect_api(host::set_admin_password(self.0, password), "admin.set_password");
     }
+
     /// Copies the provider-managed password, if one is stored.
     #[track_caller]
     pub fn password(self) -> Option<String> {
         expect_api(host::admin_password(self.0), "admin.password")
     }
+
     /// Returns the record's real or effective flag bits.
     #[track_caller]
     pub fn flags(self, mode: AccessMode) -> AdminFlags {
         AdminFlags::from_bits_retain(expect_api(host::admin_flags(self.0, mode == AccessMode::Effective), "admin.flags"))
     }
+
     /// Tests one flag; effective root access satisfies any flag.
     #[track_caller]
     pub fn has_flag(self, flag: AdminFlag, mode: AccessMode) -> bool {
         let flags = self.flags(mode);
         (mode == AccessMode::Effective && flags.contains(AdminFlags::ROOT)) || flags.contains(flag.flags())
     }
+
     /// Setting real flags also replaces effective flags, as in SourceMod.
     #[track_caller]
     pub fn set_flags(self, flags: AdminFlags, mode: AccessMode) {
@@ -331,38 +344,45 @@ impl AdminId {
             "admin.set_flags",
         );
     }
+
     /// Changes both real and effective bits, as in SourceMod SetAdminFlag.
     /// Enables or disables the selected flag on this cache record.
     #[track_caller]
     pub fn set_flag(self, flag: AdminFlag, enabled: bool) {
         expect_api(host::change_admin_flags(self.0, flag.flags().bits(), enabled), "admin.set_flag");
     }
+
     /// Returns the cached numeric immunity level.
     #[track_caller]
     pub fn immunity(self) -> u32 {
         expect_api(host::admin_immunity(self.0), "admin.immunity")
     }
+
     /// Returns the previous immunity level.
     /// Sets the numeric immunity level and returns its previous value.
     #[track_caller]
     pub fn set_immunity(self, value: u32) -> u32 {
         expect_api(host::set_admin_immunity(self.0, value), "admin.set_immunity")
     }
+
     /// Copies flags and maximum immunity once. Returns false for duplicate inheritance.
     #[track_caller]
     pub fn inherit_group(self, group: GroupId) -> bool {
         expect_api(host::inherit_group(self.0, group.0), "admin.inherit_group")
     }
+
     /// Returns the number of inherited groups.
     #[track_caller]
     pub fn group_count(self) -> usize {
         expect_api(host::admin_group_count(self.0), "admin.group_count")
     }
+
     /// Looks up an inherited group by zero-based index.
     #[track_caller]
     pub fn group(self, index: usize) -> Option<GroupId> {
         GroupId::from_raw(expect_api(host::admin_group(self.0, index), "admin.group"))
     }
+
     /// A missing target admin means a player without an admin record.
     #[track_caller]
     pub fn can_target<P: Player>(self, target: Option<AdminId>) -> bool {
@@ -377,21 +397,25 @@ impl GroupId {
     fn from_raw(value: u64) -> Option<Self> {
         (value != 0).then_some(Self(value))
     }
+
     /// Returns None if this case-sensitive group name already exists.
     #[track_caller]
     pub fn create(name: &str) -> Option<Self> {
         Self::from_raw(expect_api(host::create_group(name), "admin.create_group"))
     }
+
     /// Finds a group by its case-sensitive name.
     #[track_caller]
     pub fn find(name: &str) -> Option<Self> {
         Self::from_raw(expect_api(host::find_group(name), "admin.find_group"))
     }
+
     /// Copies the display name, or returns `None` if the record is unavailable.
     #[track_caller]
     pub fn name(self) -> Option<String> {
         expect_api(host::group_name(self.0), "admin.group_name")
     }
+
     /// Returns this group's literal flag bits.
     #[track_caller]
     pub fn flags(self) -> AdminFlags {
@@ -403,6 +427,7 @@ impl GroupId {
     pub fn has_flag(self, flag: AdminFlag) -> bool {
         self.flags().contains(flag.flags())
     }
+
     /// Enables or disables the selected flag on this cache record.
     #[track_caller]
     pub fn set_flag(self, flag: AdminFlag, enabled: bool) {
@@ -411,41 +436,49 @@ impl GroupId {
             "admin.group_set_flag",
         );
     }
+
     /// Adds flag bits to the group; existing inherited admin flags are not recomputed.
     #[track_caller]
     pub fn add_flags(self, flags: AdminFlags) {
         expect_api(host::change_group_flags(self.0, flags.bits(), true), "admin.group_add_flags");
     }
+
     /// Removes flag bits from the group; existing inherited admin flags are not recomputed.
     #[track_caller]
     pub fn remove_flags(self, flags: AdminFlags) {
         expect_api(host::change_group_flags(self.0, flags.bits(), false), "admin.group_remove_flags");
     }
+
     /// Returns the cached numeric immunity level.
     #[track_caller]
     pub fn immunity(self) -> u32 {
         expect_api(host::group_immunity(self.0), "admin.group_immunity")
     }
+
     /// Sets the numeric immunity level and returns its previous value.
     #[track_caller]
     pub fn set_immunity(self, value: u32) -> u32 {
         expect_api(host::set_group_immunity(self.0, value), "admin.group_set_immunity")
     }
+
     /// Members of this group are immune to members of the supplied group.
     #[track_caller]
     pub fn add_immunity_from(self, other: GroupId) {
         expect_api(host::add_group_immunity(self.0, other.0), "admin.add_group_immunity");
     }
+
     /// Returns the number of explicit group-immunity relationships.
     #[track_caller]
     pub fn immunity_count(self) -> usize {
         expect_api(host::group_immunity_count(self.0), "admin.group_immunity_count")
     }
+
     /// Returns the group whose members cannot target this group, by zero-based index.
     #[track_caller]
     pub fn immunity_from(self, index: usize) -> Option<GroupId> {
         Self::from_raw(expect_api(host::group_immunity_at(self.0, index), "admin.group_immunity_at"))
     }
+
     /// Adds or replaces this group's allow/deny rule for a command or command group.
     #[track_caller]
     pub fn set_override(self, name: &str, kind: OverrideType, rule: OverrideRule) {
@@ -454,6 +487,7 @@ impl GroupId {
             "admin.set_group_override",
         );
     }
+
     /// Returns this group's explicit rule, or `None` if there is no rule.
     #[track_caller]
     pub fn get_override(self, name: &str, kind: OverrideType) -> Option<OverrideRule> {
@@ -467,26 +501,31 @@ impl GroupId {
 pub fn create_auth_method(name: &str) -> bool {
     expect_api(host::create_auth_method(name), "admin.create_auth_method")
 }
+
 /// Clearing Groups also clears Admins. Rebuild dispatches OnRebuildAdminCache synchronously.
 #[track_caller]
 pub fn dump_cache(part: AdminCachePart, rebuild: bool) {
     expect_api(host::dump_cache(part as u32, rebuild), "admin.dump_cache");
 }
+
 /// Replaces the global required flags for a command or command group.
 #[track_caller]
 pub fn set_override(name: &str, kind: OverrideType, flags: AdminFlags) {
     expect_api(host::set_override(name, kind as u32, flags.bits()), "admin.set_override");
 }
+
 /// Returns a global flag override, or `None` when no override exists.
 #[track_caller]
 pub fn get_override(name: &str, kind: OverrideType) -> Option<AdminFlags> {
     expect_api(host::get_override(name, kind as u32), "admin.get_override").map(AdminFlags::from_bits_retain)
 }
+
 /// Removes a global override so registered/default requirements apply again.
 #[track_caller]
 pub fn unset_override(name: &str, kind: OverrideType) {
     expect_api(host::unset_override(name, kind as u32), "admin.unset_override");
 }
+
 /// Returns the current numeric-immunity comparison policy.
 #[track_caller]
 pub fn immunity_mode() -> ImmunityMode {
@@ -497,16 +536,19 @@ pub fn immunity_mode() -> ImmunityMode {
         _ => ImmunityMode::EqualOrHigherExceptZero,
     }
 }
+
 /// Changes the numeric-immunity policy used by target checks.
 #[track_caller]
 pub fn set_immunity_mode(mode: ImmunityMode) {
     expect_api(host::set_immunity_mode(mode as u32), "admin.set_immunity_mode");
 }
+
 /// Changes the letter mapping used when parsing flag strings.
 #[track_caller]
 pub fn set_flag_char(flag: AdminFlag, letter: u8) {
     expect_api(host::set_flag_char(flag as u32, letter), "admin.set_flag_char");
 }
+
 /// Looks up the flag currently mapped to this byte.
 #[track_caller]
 pub fn find_flag(letter: u8) -> Option<AdminFlag> {
@@ -514,23 +556,27 @@ pub fn find_flag(letter: u8) -> Option<AdminFlag> {
         .get(expect_api(host::find_flag(letter), "admin.find_flag") as usize)
         .copied()
 }
+
 /// Returns the byte mapped to this flag, or `None` if unmapped.
 #[track_caller]
 pub fn flag_char(flag: AdminFlag) -> Option<u8> {
     let letter = expect_api(host::flag_char(flag as u32), "admin.flag_char");
     (letter != 0).then_some(letter)
 }
+
 /// Reads valid letters up to the first unknown letter, like SourceMod ReadFlagString.
 #[track_caller]
 pub fn read_flags(text: &str) -> AdminFlags {
     read_flags_with_length(text).0
 }
+
 /// Also returns the number of bytes consumed, so a provider can reject malformed input.
 #[track_caller]
 pub fn read_flags_with_length(text: &str) -> (AdminFlags, usize) {
     let (flags, consumed) = expect_api(host::read_flags(text), "admin.read_flags");
     (AdminFlags::from_bits_retain(flags), consumed)
 }
+
 /// Returns the valid player's assigned admin record, if any.
 #[track_caller]
 pub fn get_player_admin(player: &impl Player) -> Option<AdminId> {
@@ -539,6 +585,7 @@ pub fn get_player_admin(player: &impl Player) -> Option<AdminId> {
         "admin.get_player_admin",
     ))
 }
+
 /// Temporary records are removed when the assignment is replaced or the player disconnects.
 #[track_caller]
 pub fn set_player_admin(player: &impl Player, admin: Option<AdminId>, temporary: bool) {
@@ -549,11 +596,13 @@ pub fn set_player_admin(player: &impl Player, admin: Option<AdminId>, temporary:
         "admin.set_player_admin",
     );
 }
+
 /// Whether the player has an admin record; this does not test any specific permission.
 #[track_caller]
 pub fn is_admin(player: &impl Player) -> bool {
     get_player_admin(player).is_some()
 }
+
 /// Returns the player's effective flag bits.
 #[track_caller]
 pub fn get_flags(player: &impl Player) -> AdminFlags {
@@ -562,6 +611,7 @@ pub fn get_flags(player: &impl Player) -> AdminFlags {
         "admin.get_flags",
     ))
 }
+
 /// Returns the player's directly assigned flag bits.
 #[track_caller]
 pub fn get_real_flags(player: &impl Player) -> AdminFlags {
@@ -570,6 +620,7 @@ pub fn get_real_flags(player: &impl Player) -> AdminFlags {
         "admin.get_real_flags",
     ))
 }
+
 /// Like SetUserFlagBits, creates a temporary record if necessary and sets effective flags.
 #[track_caller]
 pub fn set_flags(player: &impl Player, flags: AdminFlags) {
@@ -578,6 +629,7 @@ pub fn set_flags(player: &impl Player, flags: AdminFlags) {
         "admin.set_flags",
     );
 }
+
 /// Adds effective player flags, creating a temporary admin record if necessary.
 #[track_caller]
 pub fn add_flags(player: &impl Player, flags: AdminFlags) {
@@ -588,6 +640,7 @@ pub fn add_flags(player: &impl Player, flags: AdminFlags) {
         "admin.add_flags",
     );
 }
+
 /// Removes effective player flags.
 #[track_caller]
 pub fn remove_flags(player: &impl Player, flags: AdminFlags) {
@@ -598,33 +651,39 @@ pub fn remove_flags(player: &impl Player, flags: AdminFlags) {
         "admin.remove_flags",
     );
 }
+
 /// Tests all required bits, with root bypass. This does not evaluate named overrides.
 #[track_caller]
 pub fn check_flags(player: &impl Player, required: AdminFlags) -> bool {
     let flags = get_flags(player);
     flags.contains(AdminFlags::ROOT) || flags.contains(required)
 }
+
 /// Tests any requested bit, with root bypass; an empty requirement is false without root.
 #[track_caller]
 pub fn check_any_flag(player: &impl Player, required: AdminFlags) -> bool {
     let flags = get_flags(player);
     flags.contains(AdminFlags::ROOT) || flags.intersects(required)
 }
+
 /// Checks registered command requirements, global overrides and inherited group rules.
 #[track_caller]
 pub fn check_access_for<P: Player>(player: Option<&P>, command: &str, default_flags: AdminFlags) -> bool {
     access(player, command, default_flags, false)
 }
+
 /// Checks a custom permission without using registered command requirements.
 #[track_caller]
 pub fn check_override_for<P: Player>(player: Option<&P>, name: &str, default_flags: AdminFlags) -> bool {
     access(player, name, default_flags, true)
 }
+
 #[track_caller]
 fn access<P: Player>(player: Option<&P>, name: &str, flags: AdminFlags, override_only: bool) -> bool {
     let slot = expect_api(player.map_or(Ok(-1), Player::checked_slot), "admin.check_access");
     expect_api(host::check_access(slot, name, flags.bits(), override_only), "admin.check_access")
 }
+
 /// Checks numeric and group immunity for two valid players; `None` is the server console.
 #[track_caller]
 pub fn can_target<P: Player>(source: Option<&P>, target: &P) -> bool {
@@ -634,11 +693,13 @@ pub fn can_target<P: Player>(source: Option<&P>, target: &P) -> bool {
         "admin.can_target",
     )
 }
+
 /// Rechecks verified Steam identities; explicit existing assignments take precedence.
 #[track_caller]
 pub fn recheck_player(player: &impl Player) -> bool {
     expect_api(player.checked_slot().and_then(host::recheck_player), "admin.recheck_player")
 }
+
 /// Rechecks connected players against verified identities, preserving explicit assignments.
 #[track_caller]
 pub fn recheck_players() {
@@ -650,6 +711,7 @@ pub fn recheck_players() {
 pub fn check_access(player: Option<&Client>, command: &str, default_flags: AdminFlags) -> bool {
     check_access_for(player, command, default_flags)
 }
+
 /// Checks a custom permission for a schema-independent client.
 #[track_caller]
 pub fn check_override(player: Option<&Client>, name: &str, default_flags: AdminFlags) -> bool {

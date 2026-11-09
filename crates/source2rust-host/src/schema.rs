@@ -56,6 +56,7 @@ impl PartialEq for PathStep {
         self.0.index == other.0.index && self.names() == other.names()
     }
 }
+
 impl Eq for PathStep {}
 impl Hash for PathStep {
     fn hash<H: Hasher>(&self, state: &mut H) {
@@ -63,6 +64,7 @@ impl Hash for PathStep {
         self.names().hash(state);
     }
 }
+
 impl fmt::Debug for PathStep {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self.names() {

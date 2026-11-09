@@ -114,7 +114,6 @@ static PLAYER: std::sync::LazyLock<S2RPlayerApi> = std::sync::LazyLock::new(|| S
 });
 
 static LISTENER: S2RListenerApi = S2RListenerApi {
-    register_listener: None,
     unregister_listener: None,
     register_listener_with_priority: None,
 };

@@ -1,4 +1,5 @@
 #include "protobuf.hpp"
+#include "../../../../source2rust-sys/native/protobuf_reflection.hpp"
 
 #include <charconv>
 #include <cstring>
@@ -19,7 +20,10 @@ struct Field
     T* message = nullptr;
     const FieldDescriptor* descriptor = nullptr;
 
-    explicit operator bool() const { return descriptor != nullptr; }
+    explicit operator bool() const
+    {
+        return descriptor != nullptr;
+    }
 
     bool Accepts(int32_t index, bool writing = false) const
     {
@@ -30,8 +34,10 @@ struct Field
 };
 
 template <typename T>
-Field<T> Find(T& root, const char* path)
+Field<T> Find(T& root, const char* path, bool* materialized = nullptr)
 {
+    if (materialized)
+        *materialized = true;
     if (!path || !*path)
         return {};
 
@@ -39,6 +45,8 @@ Field<T> Find(T& root, const char* path)
     std::string_view remaining(path);
     for (;;)
     {
+        if (!PrepareFields(*message))
+            return {};
         const auto dot = remaining.find('.');
         const auto segment = remaining.substr(0, dot);
         const auto bracket = segment.find('[');
@@ -66,6 +74,8 @@ Field<T> Find(T& root, const char* path)
             return {};
 
         const auto* reflection = message->GetReflection();
+        if (materialized && index < 0 && !reflection->HasField(*message, field))
+            *materialized = false;
         if constexpr (std::is_const_v<T>)
             message = index < 0 ? &reflection->GetMessage(*message, field) : &reflection->GetRepeatedMessage(*message, field, index);
         else
@@ -90,14 +100,15 @@ bool Store(T value, uint8_t* output, uint32_t size)
 
 bool Components(const Message& message, S2RUserMessageValueType kind, const FieldDescriptor** fields, int& count)
 {
+    if (!PrepareFields(message))
+        return false;
     const bool color = kind == S2RUserMessageValueType::Color;
     count = color ? 4 : kind == S2RUserMessageValueType::Vector2D ? 2 : 3;
     const char* names[] = {color ? "r" : "x", color ? "g" : "y", color ? "b" : "z", "a"};
     for (int i = 0; i < count; ++i)
     {
         fields[i] = message.GetDescriptor()->FindFieldByName(names[i]);
-        if (!fields[i] || fields[i]->is_repeated() ||
-            fields[i]->cpp_type() != (color ? FieldDescriptor::CPPTYPE_INT32 : FieldDescriptor::CPPTYPE_FLOAT))
+        if (!fields[i] || fields[i]->is_repeated() || fields[i]->cpp_type() != (color ? FieldDescriptor::CPPTYPE_INT32 : FieldDescriptor::CPPTYPE_FLOAT))
             return false;
     }
     return true;
@@ -110,12 +121,10 @@ bool ReadComponents(const Message& message, S2RUserMessageValueType kind, uint8_
     if (!Components(message, kind, fields, count) || !output || size != count * sizeof(uint32_t))
         return false;
     for (int i = 0; i < count; ++i)
-    {
         if (kind == S2RUserMessageValueType::Color)
             Store(message.GetReflection()->GetInt32(message, fields[i]), output + i * 4, 4);
         else
             Store(message.GetReflection()->GetFloat(message, fields[i]), output + i * 4, 4);
-    }
     return true;
 }
 }  // namespace
@@ -129,16 +138,14 @@ bool Read(const Message& message, const char* path, int32_t index, S2RUserMessag
     const auto* descriptor = field.descriptor;
     const auto* reflection = object.GetReflection();
 
-#define READ_VALUE(Kind, Type, Method, CppType) \
-    case S2RUserMessageValueType::Kind: \
+#define READ_VALUE(Kind, Type, Method, CppType)                 \
+    case S2RUserMessageValueType::Kind:                         \
         if (descriptor->cpp_type() != FieldDescriptor::CppType) \
-            return false; \
-        return Store<Type>(index < 0 ? reflection->Get##Method(object, descriptor) : \
-                                      reflection->GetRepeated##Method(object, descriptor, index), output, size);
+            return false;                                       \
+        return Store<Type>(index < 0 ? reflection->Get##Method(object, descriptor) : reflection->GetRepeated##Method(object, descriptor, index), output, size);
 
     if (kind == S2RUserMessageValueType::Int32 && descriptor->cpp_type() == FieldDescriptor::CPPTYPE_ENUM)
-        return Store<int32_t>(index < 0 ? reflection->GetEnumValue(object, descriptor) :
-                                         reflection->GetRepeatedEnumValue(object, descriptor, index), output, size);
+        return Store<int32_t>(index < 0 ? reflection->GetEnumValue(object, descriptor) : reflection->GetRepeatedEnumValue(object, descriptor, index), output, size);
 
     switch (kind)
     {
@@ -155,35 +162,41 @@ bool Read(const Message& message, const char* path, int32_t index, S2RUserMessag
         case S2RUserMessageValueType::Color:
             if (descriptor->cpp_type() != FieldDescriptor::CPPTYPE_MESSAGE)
                 return false;
-            return ReadComponents(index < 0 ? reflection->GetMessage(object, descriptor) :
-                                              reflection->GetRepeatedMessage(object, descriptor, index), kind, output, size);
+            return ReadComponents(index < 0 ? reflection->GetMessage(object, descriptor) : reflection->GetRepeatedMessage(object, descriptor, index), kind, output, size);
     }
     return false;
 #undef READ_VALUE
 }
 
-bool Write(Message& message, const char* path, int32_t index, S2RUserMessageValueType kind, const uint8_t* input, uint32_t size)
+bool Write(Message& root, const char* path, int32_t index, S2RUserMessageValueType kind, const uint8_t* input, uint32_t size)
 {
-    const auto field = Find(std::as_const(message), path);
+    bool materialized;
+    const auto field = Find(std::as_const(root), path, &materialized);
     if (!field || !field.Accepts(index, true) || !input)
         return false;
     const auto* descriptor = field.descriptor;
     const auto* reflection = field.message->GetReflection();
+    const bool scalar = descriptor->cpp_type() != FieldDescriptor::CPPTYPE_MESSAGE && descriptor->cpp_type() != FieldDescriptor::CPPTYPE_STRING &&
+                        descriptor->cpp_type() != FieldDescriptor::CPPTYPE_ENUM;
+    Mutation mutation(root, !materialized || index == -2 || !scalar);
+    auto& message = mutation.Get();
 
-#define WRITE_VALUE(Kind, Type, Method, CppType) \
-    case S2RUserMessageValueType::Kind: { \
+#define WRITE_VALUE(Kind, Type, Method, CppType)                                        \
+    case S2RUserMessageValueType::Kind:                                                 \
+    {                                                                                   \
         if (descriptor->cpp_type() != FieldDescriptor::CppType || size != sizeof(Type)) \
-            return false; \
-        Type value; \
-        std::memcpy(&value, input, sizeof(value)); \
-        auto* object = MutableParent(message, path, field); \
-        if (index == -2) \
-            reflection->Add##Method(object, descriptor, value); \
-        else if (index == -1) \
-            reflection->Set##Method(object, descriptor, value); \
-        else \
-            reflection->SetRepeated##Method(object, descriptor, index, value); \
-        return true; \
+            return false;                                                               \
+        Type value;                                                                     \
+        std::memcpy(&value, input, sizeof(value));                                      \
+        auto* object = MutableParent(message, path, field);                             \
+        if (index == -2)                                                                \
+            reflection->Add##Method(object, descriptor, value);                         \
+        else if (index == -1)                                                           \
+            reflection->Set##Method(object, descriptor, value);                         \
+        else                                                                            \
+            reflection->SetRepeated##Method(object, descriptor, index, value);          \
+        mutation.Commit();                                                              \
+        return true;                                                                    \
     }
 
     if (kind == S2RUserMessageValueType::Int32 && descriptor->cpp_type() == FieldDescriptor::CPPTYPE_ENUM)
@@ -201,6 +214,7 @@ bool Write(Message& message, const char* path, int32_t index, S2RUserMessageValu
             reflection->SetEnumValue(object, descriptor, value);
         else
             reflection->SetRepeatedEnumValue(object, descriptor, index, value);
+        mutation.Commit();
         return true;
     }
 
@@ -226,9 +240,9 @@ bool Write(Message& message, const char* path, int32_t index, S2RUserMessageValu
             if (!prototype || !Components(*prototype, kind, fields, count) || size != count * sizeof(uint32_t))
                 return false;
             auto* object = MutableParent(message, path, field);
-            Message* nested = index == -2 ? reflection->AddMessage(object, descriptor) :
-                              index == -1 ? reflection->MutableMessage(object, descriptor) :
-                                            reflection->MutableRepeatedMessage(object, descriptor, index);
+            Message* nested = index == -2   ? reflection->AddMessage(object, descriptor)
+                              : index == -1 ? reflection->MutableMessage(object, descriptor)
+                                            : reflection->MutableRepeatedMessage(object, descriptor, index);
             for (int i = 0; i < count; ++i)
             {
                 if (kind == S2RUserMessageValueType::Color)
@@ -244,6 +258,7 @@ bool Write(Message& message, const char* path, int32_t index, S2RUserMessageValu
                     nested->GetReflection()->SetFloat(nested, fields[i], value);
                 }
             }
+            mutation.Commit();
             return true;
         }
     }
@@ -270,25 +285,25 @@ bool ReadString(const Message& message, const char* path, int32_t index, uint8_t
         return false;
     const auto* reflection = field.message->GetReflection();
     std::string scratch;
-    const auto& text = index < 0 ? reflection->GetStringReference(*field.message, field.descriptor, &scratch) :
-                                  reflection->GetRepeatedStringReference(*field.message, field.descriptor, index, &scratch);
+    const auto& text = index < 0 ? reflection->GetStringReference(*field.message, field.descriptor, &scratch)
+                                 : reflection->GetRepeatedStringReference(*field.message, field.descriptor, index, &scratch);
     return CopyBytes(text, output, capacity, length);
 }
 
-bool WriteString(Message& message, const char* path, int32_t index, const uint8_t* input, uint32_t length)
+bool WriteString(Message& root, const char* path, int32_t index, const uint8_t* input, uint32_t length)
 {
-    const auto field = Find(std::as_const(message), path);
+    bool materialized;
+    const auto field = Find(std::as_const(root), path, &materialized);
     if (!field || !field.Accepts(index, true) || field.descriptor->cpp_type() != FieldDescriptor::CPPTYPE_STRING || (!input && length))
         return false;
-    std::string text(input ? reinterpret_cast<const char*>(input) : "", length);
+    Mutation mutation(root, !materialized);
+    auto& message = mutation.Get();
     const auto* reflection = field.message->GetReflection();
     auto* object = MutableParent(message, path, field);
-    if (index == -2)
-        reflection->AddString(object, field.descriptor, std::move(text));
-    else if (index == -1)
-        reflection->SetString(object, field.descriptor, std::move(text));
-    else
-        reflection->SetRepeatedString(object, field.descriptor, index, std::move(text));
+    const int position = index == -2 ? reflection->FieldSize(*object, field.descriptor) : index;
+    if (!EditString(*object, field.descriptor, position, StringEdit::Set, {input ? reinterpret_cast<const char*>(input) : "", length}))
+        return false;
+    mutation.Commit();
     return true;
 }
 
@@ -298,8 +313,7 @@ bool HasField(const Message& message, const char* path, uint8_t* output)
     if (!field || !output)
         return false;
     const auto* reflection = field.message->GetReflection();
-    *output = field.descriptor->is_repeated() ? reflection->FieldSize(*field.message, field.descriptor) > 0 :
-                                              reflection->HasField(*field.message, field.descriptor);
+    *output = field.descriptor->is_repeated() ? reflection->FieldSize(*field.message, field.descriptor) > 0 : reflection->HasField(*field.message, field.descriptor);
     return true;
 }
 
@@ -312,41 +326,68 @@ bool RepeatedCount(const Message& message, const char* path, int32_t* output)
     return true;
 }
 
-bool RemoveRepeated(Message& message, const char* path, int32_t index)
+bool RemoveRepeated(Message& root, const char* path, int32_t index)
 {
-    const auto field = Find(std::as_const(message), path);
+    bool materialized;
+    const auto field = Find(std::as_const(root), path, &materialized);
     if (!field || index < 0 || !field.Accepts(index))
         return false;
+    Mutation mutation(root, !materialized || field.descriptor->cpp_type() != FieldDescriptor::CPPTYPE_STRING);
+    auto& message = mutation.Get();
     const auto* reflection = field.message->GetReflection();
     const int count = reflection->FieldSize(*field.message, field.descriptor);
     auto* object = MutableParent(message, path, field);
-    for (int i = index; i + 1 < count; ++i)
-        reflection->SwapElements(object, field.descriptor, i, i + 1);
-    reflection->RemoveLast(object, field.descriptor);
+    if (field.descriptor->cpp_type() == FieldDescriptor::CPPTYPE_STRING)
+    {
+        if (!EditString(*object, field.descriptor, index, StringEdit::Remove))
+            return false;
+    }
+    else
+    {
+        for (int i = index; i + 1 < count; ++i)
+            reflection->SwapElements(object, field.descriptor, i, i + 1);
+        reflection->RemoveLast(object, field.descriptor);
+    }
+    mutation.Commit();
     return true;
 }
 
-bool AddMessage(Message& message, const char* path, int32_t* index)
+bool AddMessage(Message& root, const char* path, int32_t* index)
 {
+    Mutation mutation(root);
+    auto& message = mutation.Get();
     const auto field = Find(std::as_const(message), path);
     if (!field || !field.descriptor->is_repeated() || field.descriptor->cpp_type() != FieldDescriptor::CPPTYPE_MESSAGE || !index)
         return false;
     const auto* reflection = field.message->GetReflection();
     *index = reflection->FieldSize(*field.message, field.descriptor);
     reflection->AddMessage(MutableParent(message, path, field), field.descriptor);
+    mutation.Commit();
     return true;
 }
 
-bool ClearField(Message& message, const char* path)
+bool ClearField(Message& root, const char* path)
 {
-    const auto field = Find(std::as_const(message), path);
+    bool materialized;
+    const auto field = Find(std::as_const(root), path, &materialized);
     if (!field)
         return false;
     const auto* reflection = field.message->GetReflection();
-    const bool present = field.descriptor->is_repeated() ? reflection->FieldSize(*field.message, field.descriptor) > 0 :
-                                                         reflection->HasField(*field.message, field.descriptor);
+    const bool present = field.descriptor->is_repeated() ? reflection->FieldSize(*field.message, field.descriptor) > 0 : reflection->HasField(*field.message, field.descriptor);
     if (present)
-        reflection->ClearField(MutableParent(message, path, field), field.descriptor);
+    {
+        Mutation mutation(root, !materialized || field.descriptor->cpp_type() != FieldDescriptor::CPPTYPE_STRING);
+        auto& message = mutation.Get();
+        auto* object = MutableParent(message, path, field);
+        if (field.descriptor->cpp_type() == FieldDescriptor::CPPTYPE_STRING)
+        {
+            if (!EditString(*object, field.descriptor, -1, StringEdit::Clear))
+                return false;
+        }
+        else
+            reflection->ClearField(object, field.descriptor);
+        mutation.Commit();
+    }
     return true;
 }
 

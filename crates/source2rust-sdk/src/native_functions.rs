@@ -61,12 +61,13 @@
 //! # Safety
 //!
 //! Constructors, invocation and hook registration are explicitly unsafe: the
-//! address, ABI, pointee lifetime and engine invariants must match. Vtable hooks
-//! affect the implementation globally, not only the object used for lookup.
+//! address, ABI, pointee lifetime and engine invariants must match. `from_virtual`
+//! selects one instance or every instance sharing its vtable; `from_vtable` selects
+//! the whole vtable slot. `from_address` detours the implementation itself.
 //! Hook targets must remain mapped until Metamod shuts down: KHook retains its
 //! shared detour infrastructure after individual subscriptions are removed.
 //! For a call that must bypass installed KHook callbacks use `invoke_original`.
 
 pub use source2rust_host::native_functions::{
-    HookContext, HookMode, HookResult, NativeArguments, NativeFunction, NativeHook, NativeValue, find_vtable,
+    HookContext, HookMode, HookResult, NativeArguments, NativeFunction, NativeHook, NativeValue, VirtualScope, find_vtable,
 };

@@ -106,7 +106,6 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         b"S2RListenerApi" => api!(
             S2RListenerApi,
             S2RListenerApi {
-                register_listener: None,
                 register_listener_with_priority: Some(register),
                 unregister_listener: Some(unregister)
             }

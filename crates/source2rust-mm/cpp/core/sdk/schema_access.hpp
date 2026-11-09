@@ -7,8 +7,7 @@ namespace source2rust::schema_access
 {
 
 bool Read(const S2RSchemaObject* object, const char* className, const char* fieldName, SchemaBuiltinType_t type, int size, void* outValue);
-bool Write(const S2RSchemaObject* object, const char* className, const char* fieldName, SchemaBuiltinType_t type, int size,
-           const void* value, bool changeState);
+bool Write(const S2RSchemaObject* object, const char* className, const char* fieldName, SchemaBuiltinType_t type, int size, const void* value, bool changeState);
 bool ReadHandle(const S2RSchemaObject* object, const char* className, const char* fieldName, int32_t* outValue);
 bool WriteHandle(const S2RSchemaObject* object, const char* className, const char* fieldName, int32_t value, bool changeState);
 bool IsValid(const S2RSchemaObject* object, const char* className);

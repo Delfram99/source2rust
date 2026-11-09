@@ -32,16 +32,14 @@ int32_t CreateCustomHud(const char* layout, const char* targetName)
     return CCSCustomHudLayout::Create(layout, targetName);
 }
 
-bool CustomHudSetHasClass(const S2RSchemaObject* object, const S2RSchemaObject* player, const char* panel, const char* className,
-                          bool enabled)
+bool CustomHudSetHasClass(const S2RSchemaObject* object, const S2RSchemaObject* player, const char* panel, const char* className, bool enabled)
 {
     int slot;
     auto* layout = ResolveTarget(object, player, slot);
     return layout && panel && className && layout->SetHasClass(panel, className, enabled, slot);
 }
 
-bool CustomHudSetDialogVariableString(const S2RSchemaObject* object, const S2RSchemaObject* player, const char* panel, const char* variable,
-                                      const char* value)
+bool CustomHudSetDialogVariableString(const S2RSchemaObject* object, const S2RSchemaObject* player, const char* panel, const char* variable, const char* value)
 {
     int slot;
     auto* layout = ResolveTarget(object, player, slot);

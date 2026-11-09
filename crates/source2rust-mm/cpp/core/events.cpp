@@ -44,8 +44,7 @@ namespace source2rust
 
 EventManager g_Events;
 
-EventManager::EventManager()
-    : m_FireHook(&IGameEventManager2::FireEvent, this, &EventManager::Hook_FireEvent, &EventManager::Hook_FireEventPost)
+EventManager::EventManager() : m_FireHook(&IGameEventManager2::FireEvent, this, &EventManager::Hook_FireEvent, &EventManager::Hook_FireEventPost)
 {
 }
 
@@ -137,8 +136,7 @@ int32_t EventManager::Dispatch(IGameEvent* event, S2REventContext& context, int3
         if (subscription.mode != mode)
             continue;
         const auto current = m_Subscriptions.find(event->GetName());
-        if (current == m_Subscriptions.end() ||
-            std::find(current->second.begin(), current->second.end(), subscription) == current->second.end())
+        if (current == m_Subscriptions.end() || std::find(current->second.begin(), current->second.end(), subscription) == current->second.end())
             continue;
 
         ActivePluginScope scope(subscription.owner);
@@ -163,11 +161,8 @@ KHook::Return<bool> EventManager::Hook_FireEvent(IGameEventManager2* manager, IG
     S2REventContext context{dontBroadcast};
     const auto result = Dispatch(event, context, EVENT_HOOK_PRE);
     const auto found = m_Subscriptions.find(event->GetName());
-    const bool hasPost = found != m_Subscriptions.end() && std::any_of(found->second.begin(), found->second.end(),
-                                                                       [](const auto& subscription)
-                                                                       {
-                                                                           return subscription.mode == EVENT_HOOK_POST;
-                                                                       });
+    const bool hasPost = found != m_Subscriptions.end() &&
+                         std::any_of(found->second.begin(), found->second.end(), [](const auto& subscription) { return subscription.mode == EVENT_HOOK_POST; });
     m_Pending.push_back({hasPost ? manager->DuplicateEvent(event) : nullptr, context});
 
     if (result >= HOOK_HANDLED)
@@ -176,8 +171,7 @@ KHook::Return<bool> EventManager::Hook_FireEvent(IGameEventManager2* manager, IG
         return {KHook::Action::Supersede, false};
     }
     if (context.dont_broadcast != dontBroadcast)
-        return KHook::Recall(&IGameEventManager2::FireEvent, KHook::Return<bool>{KHook::Action::Ignore, true}, manager, event,
-                             context.dont_broadcast);
+        return KHook::Recall(&IGameEventManager2::FireEvent, KHook::Return<bool>{KHook::Action::Ignore, true}, manager, event, context.dont_broadcast);
     return {KHook::Action::Ignore, true};
 }
 
@@ -251,16 +245,8 @@ int EventManager::LoadFromFile(const char* path, bool searchAll)
 void EventManager::ClearPlugin(uintptr_t pluginId)
 {
     for (auto& [name, subscriptions] : m_Subscriptions)
-        std::erase_if(subscriptions,
-                      [pluginId](const auto& subscription)
-                      {
-                          return subscription.owner == pluginId;
-                      });
-    std::erase_if(m_Subscriptions,
-                  [](const auto& entry)
-                  {
-                      return entry.second.empty();
-                  });
+        std::erase_if(subscriptions, [pluginId](const auto& subscription) { return subscription.owner == pluginId; });
+    std::erase_if(m_Subscriptions, [](const auto& entry) { return entry.second.empty(); });
 
     for (auto it = m_OwnedEvents.begin(); it != m_OwnedEvents.end();)
         if (it->second == pluginId)

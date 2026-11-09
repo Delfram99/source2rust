@@ -26,11 +26,13 @@ pub use source2rust_sdk::admin::*;
 pub fn check_access(player: Option<&CCSPlayerController>, command: &str, flags: AdminFlags) -> bool {
     source2rust_sdk::admin::check_access_for(player, command, flags)
 }
+
 /// Checks a named permission without using a registered command's requirements.
 #[track_caller]
 pub fn check_override(player: Option<&CCSPlayerController>, name: &str, flags: AdminFlags) -> bool {
     source2rust_sdk::admin::check_override_for(player, name, flags)
 }
+
 /// Checks immunity for a CS2 target; `None` denotes the server console.
 #[track_caller]
 pub fn can_target(source: Option<&CCSPlayerController>, target: &CCSPlayerController) -> bool {

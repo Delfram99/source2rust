@@ -5,6 +5,83 @@ use std::ptr::NonNull;
 use crate::{ApiError, host, schema::SchemaObject};
 use source2rust_abi::{INVALID_ENTITY_HANDLE, LOG_ERROR};
 
+/// Version selection follows Metamod's `VInterfaceMatch`, not a highest-version search.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum InterfaceMatch {
+    Exact,
+    /// `GET_V_IFACE_CURRENT`: start at the version in the supplied name.
+    Current,
+    /// `GET_V_IFACE_ANY`: search from version 001, including older versions.
+    Any,
+    AtLeast(u16),
+}
+
+/// Borrowed `CreateInterface` function. Neither its module nor its results are owned.
+pub struct Factory {
+    function: source2rust_abi::S2RCreateInterfaceFn,
+    _thread: std::marker::PhantomData<std::rc::Rc<()>>,
+}
+
+impl Factory {
+    /// Looks up a loaded module's factory. Engine/server support Metamod synthetic factories.
+    pub fn get(module: &str, synthetic: bool) -> Result<Option<Self>, ApiError> {
+        let factory = host::engine_api()?.get_factory.ok_or(ApiError::FunctionNotAvailable)?;
+        host::with_c_str(module, |module| {
+            Ok(unsafe { factory(module.as_ptr(), synthetic) }.map(|function| Self {
+                function,
+                _thread: std::marker::PhantomData,
+            }))
+        })
+    }
+
+    /// Metamod `GetEngineFactory()` with synthetic interfaces enabled.
+    pub fn engine() -> Result<Self, ApiError> {
+        Self::get("engine", true)?.ok_or(ApiError::FunctionNotAvailable)
+    }
+
+    /// Metamod `GetServerFactory()` with synthetic interfaces enabled.
+    pub fn server() -> Result<Self, ApiError> {
+        Self::get("server", true)?.ok_or(ApiError::FunctionNotAvailable)
+    }
+
+    /// # Safety
+    /// The function must implement Valve's `CreateInterface` C ABI and remain loaded when used.
+    pub unsafe fn from_raw(function: source2rust_abi::S2RCreateInterfaceFn) -> Self {
+        Self {
+            function,
+            _thread: std::marker::PhantomData,
+        }
+    }
+
+    pub fn as_raw(&self) -> source2rust_abi::S2RCreateInterfaceFn {
+        self.function
+    }
+
+    /// Returns a borrowed interface or `None`. A matched version does not prove Rust/C++ ABI compatibility.
+    ///
+    /// # Safety
+    /// Call on the game thread while this factory's module and the host remain loaded.
+    /// Verify the selected interface's actual layout before invoking its methods.
+    pub unsafe fn query(&self, name: &std::ffi::CStr, selection: InterfaceMatch) -> Result<Option<NonNull<c_void>>, ApiError> {
+        let api = host::engine_api()?;
+        if name.is_empty() {
+            return Err(ApiError::InvalidString);
+        }
+        let minimum = match selection {
+            InterfaceMatch::Exact => {
+                let mut status = 0;
+                return Ok(NonNull::new(unsafe { (self.function)(name.as_ptr(), &mut status) }));
+            }
+            InterfaceMatch::Current => -1,
+            InterfaceMatch::Any => 0,
+            InterfaceMatch::AtLeast(version) if version <= 999 => i32::from(version),
+            InterfaceMatch::AtLeast(_) => return Err(ApiError::EngineOperationFailed),
+        };
+        let matching = api.match_interface.ok_or(ApiError::FunctionNotAvailable)?;
+        Ok(NonNull::new(unsafe { matching(self.function, name.as_ptr(), minimum) }))
+    }
+}
+
 fn check(success: bool) -> Result<(), ApiError> {
     if success { Ok(()) } else { Err(ApiError::EngineOperationFailed) }
 }

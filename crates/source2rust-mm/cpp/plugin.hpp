@@ -101,21 +101,19 @@ private:
     void RemoveEntityListener();
 
     KHook::Return<void> Hook_GameFrame(IServerGameDLL*, bool simulating, bool bFirstTick, bool bLastTick);
-    KHook::Return<void> Hook_StartupServer(INetworkServerService*, const GameSessionConfiguration_t& config, ISource2WorldSession* pSession,
-                                           const char* pszMapName);
-    KHook::Return<void> Hook_OnClientConnected(IServerGameClients*, CPlayerSlot slot, const char* pszName, uint64 xuid,
-                                               const char* pszNetworkID, const char* pszAddress, bool bFakePlayer);
-    KHook::Return<void> Hook_ClientPutInServer(IServerGameClients*, CPlayerSlot slot, const char* pszName, int type, uint64 xuid);
-    KHook::Return<void> Hook_ClientDisconnect(IServerGameClients*, CPlayerSlot slot, ENetworkDisconnectionReason reason,
-                                              const char* pszName, uint64 xuid, const char* pszNetworkID);
+    KHook::Return<void> Hook_StartupServer(INetworkServerService*, const GameSessionConfiguration_t& config, ISource2WorldSession* pSession, const char* pszMapName);
+    KHook::Return<void> Hook_OnClientConnected(IServerGameClients*, CPlayerSlot slot, const char* pszName, uint64 xuid, const char* pszNetworkID, const char* pszAddress,
+                                               bool bFakePlayer);
+    KHook::Return<void> Hook_ClientPutInServer(IServerGameClients*, CPlayerSlot slot, const char* pszName, ClientPutInServerType_t type, uint64 xuid);
+    KHook::Return<void> Hook_ClientDisconnect(IServerGameClients*, CPlayerSlot slot, ENetworkDisconnectionReason reason, const char* pszName, uint64 xuid,
+                                              const char* pszNetworkID);
 
     KHook::Return<void> Hook_ClientActive(IServerGameClients*, CPlayerSlot slot, bool loadGame, const char*, uint64);
     KHook::Return<void> Hook_ClientFullyConnect(IServerGameClients*, CPlayerSlot slot);
     KHook::Return<void> Hook_ClientSettingsChanged(IServerGameClients*, CPlayerSlot slot);
     KHook::Return<void> Hook_ClientVoice(IServerGameClients*, CPlayerSlot slot);
     KHook::Return<void> Hook_ClientSvcUserMessage(IServerGameClients*, CPlayerSlot slot, int type, uint32 size, const void* buffer);
-    KHook::Return<bool> Hook_ClientConnect(IServerGameClients*, CPlayerSlot slot, const char* name, uint64 xuid, const char* networkId,
-                                           bool, CBufferString* rejectReason);
+    KHook::Return<bool> Hook_ClientConnect(IServerGameClients*, CPlayerSlot slot, const char* name, uint64 xuid, const char* networkId, bool, CBufferString* rejectReason);
     KHook::Return<void> Hook_PreWorldUpdate(IServerGameDLL*, bool simulating);
     KHook::Return<void> Hook_UpdateWhenNotInGame(IServerGameDLL*, float frameTime);
     KHook::Return<void> Hook_OnHostNameChanged(IServerGameDLL*, const char* hostname);
@@ -123,10 +121,8 @@ private:
     KHook::Return<void> Hook_GameServerSteamAPIDeactivated(IServerGameDLL*);
     KHook::Return<void> Hook_PreFatalShutdown(const IServerGameDLL*);
     KHook::Return<void> Hook_ServerHibernationUpdate(IServerGameDLL*, bool hibernating);
-    KHook::Return<bool> Hook_ClientConnectPost(IServerGameClients*, CPlayerSlot slot, const char*, uint64, const char*, bool,
-                                               CBufferString*);
-    KHook::Return<void> Hook_ClientDisconnectPost(IServerGameClients*, CPlayerSlot slot, ENetworkDisconnectionReason reason, const char*,
-                                                  uint64, const char*);
+    KHook::Return<bool> Hook_ClientConnectPost(IServerGameClients*, CPlayerSlot slot, const char*, uint64, const char*, bool, CBufferString*);
+    KHook::Return<void> Hook_ClientDisconnectPost(IServerGameClients*, CPlayerSlot slot, ENetworkDisconnectionReason reason, const char*, uint64, const char*);
     KHook::Return<bool> Hook_SpawnServer(INetworkGameServer*, const char* mapName);
     KHook::Return<bool> Hook_ActivateServer(INetworkGameServer*);
     void UpdateClientListeners(bool simulating);
@@ -136,7 +132,7 @@ private:
     KHook::Virtual<IServerGameDLL, void, bool, bool, bool> m_GameFrame;
     KHook::Virtual<INetworkServerService, void, const GameSessionConfiguration_t&, ISource2WorldSession*, const char*> m_StartupServer;
     KHook::Virtual<IServerGameClients, void, CPlayerSlot, const char*, uint64, const char*, const char*, bool> m_OnClientConnected;
-    KHook::Virtual<IServerGameClients, void, CPlayerSlot, const char*, int, uint64> m_ClientPutInServer;
+    KHook::Virtual<IServerGameClients, void, CPlayerSlot, const char*, ClientPutInServerType_t, uint64> m_ClientPutInServer;
     KHook::Virtual<IServerGameClients, void, CPlayerSlot, ENetworkDisconnectionReason, const char*, uint64, const char*> m_ClientDisconnect;
 
     KHook::Virtual<IServerGameClients, void, CPlayerSlot, bool, const char*, uint64> m_ClientActive;

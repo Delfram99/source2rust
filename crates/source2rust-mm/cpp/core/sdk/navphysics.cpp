@@ -49,15 +49,14 @@ class CBaseEntity;
 
 bool INavPhysicsInterface::Initialize(char* error, std::size_t maxlen)
 {
-    vTable = reinterpret_cast<void**>(
-        source2rust::utils::CModule::FindVirtualTable(*reinterpret_cast<void**>(g_pSource2Server), "CNavPhysicsInterface"));
+    vTable = reinterpret_cast<void**>(source2rust::utils::CModule::FindVirtualTable(*reinterpret_cast<void**>(g_pSource2Server), "CNavPhysicsInterface"));
     if (!vTable)
         source2rust::utils::SetError(error, maxlen, "Source2Rust could not resolve CNavPhysicsInterface");
     return vTable != nullptr;
 }
 
-void INavPhysicsInterface::TraceLine(const Vector& vStart, const Vector& vEnd, CBaseEntity* pIgnore, uint64 nInteractsWith,
-                                     uint8 nCollisionGroup, uint8 nObjectSetMask, CGameTrace* trace)
+void INavPhysicsInterface::TraceLine(const Vector& vStart, const Vector& vEnd, CBaseEntity* pIgnore, uint64 nInteractsWith, uint8 nCollisionGroup, uint8 nObjectSetMask,
+                                     CGameTrace* trace)
 {
     assert(vTable);
     auto* iface = reinterpret_cast<INavPhysicsInterface*>(&vTable);
@@ -71,8 +70,8 @@ void INavPhysicsInterface::TraceLine(const Vector& vStart, const Vector& vEnd, C
     iface->Nav_TraceLine(vStart, vEnd, pFilter, trace);
 }
 
-void INavPhysicsInterface::TraceShape(const Ray_t& ray, const Vector& vStart, const Vector& vEnd, CBaseEntity* pIgnore,
-                                      uint64 nInteractsWith, uint8 nCollisionGroup, uint8 nObjectSetMask, CGameTrace* trace)
+void INavPhysicsInterface::TraceShape(const Ray_t& ray, const Vector& vStart, const Vector& vEnd, CBaseEntity* pIgnore, uint64 nInteractsWith, uint8 nCollisionGroup,
+                                      uint8 nObjectSetMask, CGameTrace* trace)
 {
     assert(vTable);
     auto* iface = reinterpret_cast<INavPhysicsInterface*>(&vTable);

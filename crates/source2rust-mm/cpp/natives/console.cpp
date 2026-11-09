@@ -47,7 +47,9 @@ float g_NextHtmlHudFixUpdate = 0;
 
 S2RSchemaObject GameRules()
 {
-    static const S2RSchemaField path[] = {{"CCSGameRulesProxy", "m_pGameRules", -1}};
+    static const S2RSchemaField path[] = {
+        {"CCSGameRulesProxy", "m_pGameRules", -1}
+    };
     return {g_GameRulesProxy, path, 1};
 }
 
@@ -71,8 +73,7 @@ void PostMessage(int32_t slot, INetworkMessageInternal* pNetMsg, const CNetMessa
         recipients.Set(slot);
 
     g_pGameEventSystem->PostEventAbstract(CSplitScreenSlot(-1), false, slot >= 0 ? ABSOLUTE_PLAYER_LIMIT : -1,
-                                          slot >= 0 ? reinterpret_cast<const uint64*>(recipients.Base()) : nullptr, pNetMsg, data, 0,
-                                          NetChannelBufType_t::BUF_RELIABLE);
+                                          slot >= 0 ? reinterpret_cast<const uint64*>(recipients.Base()) : nullptr, pNetMsg, data, 0, NetChannelBufType_t::BUF_RELIABLE);
 }
 
 void PrintText(int32_t slot, int32_t destination, const char* message)
@@ -190,8 +191,7 @@ void UpdateHtmlHudFix()
     float restartTime = 0;
     if (!schema_access::Read(&rules, "CCSGameRules", "m_bWarmupPeriod", SCHEMA_BUILTIN_TYPE_BOOL, sizeof(warmup), &warmup) ||
         !schema_access::Read(&rules, "CCSGameRules", "m_iRoundWinStatus", SCHEMA_BUILTIN_TYPE_INT32, sizeof(winner), &winner) ||
-        !schema_access::Read(&rules, "CCSGameRules", "m_flRestartRoundTime", SCHEMA_BUILTIN_TYPE_FLOAT32, sizeof(restartTime),
-                             &restartTime))
+        !schema_access::Read(&rules, "CCSGameRules", "m_flRestartRoundTime", SCHEMA_BUILTIN_TYPE_FLOAT32, sizeof(restartTime), &restartTime))
         return;
 
     if (warmup || winner > 0 || restartTime != 0.0f)
@@ -201,13 +201,11 @@ void UpdateHtmlHudFix()
     }
 
     bool restarting = false;
-    if (!schema_access::Read(&rules, "CCSGameRules", "m_bGameRestart", SCHEMA_BUILTIN_TYPE_BOOL, sizeof(restarting), &restarting) ||
-        restarting)
+    if (!schema_access::Read(&rules, "CCSGameRules", "m_bGameRestart", SCHEMA_BUILTIN_TYPE_BOOL, sizeof(restarting), &restarting) || restarting)
         return;
 
     restarting = true;
-    g_ForcedGameRestart = schema_access::Write(&rules, "CCSGameRules", "m_bGameRestart", SCHEMA_BUILTIN_TYPE_BOOL, sizeof(restarting),
-                                               &restarting, true);
+    g_ForcedGameRestart = schema_access::Write(&rules, "CCSGameRules", "m_bGameRestart", SCHEMA_BUILTIN_TYPE_BOOL, sizeof(restarting), &restarting, true);
 }
 
 void OnHtmlHudGameEvent(const char* name)

@@ -320,9 +320,11 @@ impl Player for Client {
             handle: host::get_controller_handle(slot).ok()??,
         })
     }
+
     fn slot(&self) -> i32 {
         self.slot
     }
+
     fn handle(&self) -> i32 {
         self.handle
     }

@@ -1,8 +1,11 @@
 #include "engine.hpp"
+#include "sdk_abi.hpp"
 #include "source2rust_ffi.hpp"
 
 #include "../plugin.hpp"
 #include "../core/engine.hpp"
+#include "../core/dispatch.hpp"
+#include "../core/extensions.hpp"
 #include "../core/core_config.hpp"
 #include "../core/memory.hpp"
 #include "../core/sdk/schema_access.hpp"
@@ -11,12 +14,56 @@
 #include <entity2/entityinstance.h>
 #include <interfaces/interfaces.h>
 #include <networksystem/inetworksystem.h>
+#include <cstring>
 #include <filesystem>
 #include <string>
 #include <string_view>
 
 namespace source2rust
 {
+namespace
+{
+void InvokePlugin(uintptr_t owner, void (*callback)(void*), void* data)
+{
+    extensions::CallScope call;
+    ActivePluginScope active(owner);
+    callback(data);
+}
+
+void* GetGlobal(const char* name)
+{
+    if (!name)
+        return nullptr;
+    if (std::strcmp(name, "KHook::IKHook/" S2R_KHOOK_ABI) == 0)
+        return KHook::__exported__khook;
+    if (std::strcmp(name, "S2RNativePluginContextApi") == 0)
+    {
+        static S2RNativePluginContextApi api{&s2r_plugin_get_active, &s2r_plugin_can_register, &InvokePlugin};
+        return &api;
+    }
+#define S2R_GLOBAL(variable)               \
+    if (std::strcmp(name, #variable) == 0) \
+    return variable
+    S2R_GLOBAL(g_pCVar);
+    S2R_GLOBAL(g_pSchemaSystem);
+    S2R_GLOBAL(g_pEngineServer);
+    S2R_GLOBAL(g_pNetworkServerService);
+    S2R_GLOBAL(g_pNetworkMessages);
+    S2R_GLOBAL(g_pNetworkSystem);
+    S2R_GLOBAL(g_pFullFileSystem);
+    S2R_GLOBAL(g_pResourceSystem);
+    S2R_GLOBAL(g_pGameResourceServiceServer);
+#undef S2R_GLOBAL
+    return nullptr;
+}
+}  // namespace
+
+const S2RNativeEngineApi* NativeEngineApi() noexcept
+{
+    static const S2RNativeEngineApi api{S2R_SDK_ABI, &GetGlobal};
+    return &api;
+}
+
 const char* GetServerLanguage()
 {
     return g_CoreConfig.ServerLanguage();
@@ -130,7 +177,9 @@ bool GetGamePlayerCount(int32_t team, int32_t* count)
 {
     if (!count)
         return false;
-    const S2RSchemaField path[]{{"CTeam", "m_aPlayerControllers", -1}};
+    const S2RSchemaField path[]{
+        {"CTeam", "m_aPlayerControllers", -1}
+    };
     const S2RSchemaObject object{engine::TeamManager(team), path, 1};
     uint32_t size = 0;
     if (!schema_access::CollectionCount(&object, &size))
@@ -161,8 +210,7 @@ bool EmitSound(const S2RSchemaObject* object, const char* soundName, int32_t pit
     return true;
 }
 
-bool DispatchParticle(const S2RSchemaObject* object, const char* name, int32_t attachment, int8_t attachmentPoint,
-                      const char* attachmentName, uint64_t recipients)
+bool DispatchParticle(const S2RSchemaObject* object, const char* name, int32_t attachment, int8_t attachmentPoint, const char* attachmentName, uint64_t recipients)
 {
     auto* entity = static_cast<CEntityInstance*>(schema_access::ResolveObjectPointer(object, "CBaseEntity"));
     if (!entity || !name || !*name || !attachmentName)
@@ -182,8 +230,7 @@ bool StopSound(const S2RSchemaObject* object, const char* soundName)
     return true;
 }
 
-bool EmitSoundToClient(int32_t slot, const char* soundName, float volume, int32_t flags, int32_t pitch, float x, float y, float z,
-                       float soundTime)
+bool EmitSoundToClient(int32_t slot, const char* soundName, float volume, int32_t flags, int32_t pitch, float x, float y, float z, float soundTime)
 {
     return engine::EmitSoundToClient(slot, soundName, volume, flags, pitch, x, y, z, soundTime);
 }
@@ -202,19 +249,51 @@ const char* GetLocalAddress(bool onlyBase)
     return text;
 }
 
-void* QueryInterface(const char* moduleName, const char* interfaceName)
+S2RCreateInterfaceFn GetInterfaceFactory(const char* moduleName, bool synthetic)
 {
-    if (!moduleName || !*moduleName || !interfaceName || !*interfaceName)
+    if (!moduleName || !*moduleName)
         return nullptr;
     const std::string_view name(moduleName);
     if (name == "server")
-        return g_SMAPI->GetServerFactory()(interfaceName, nullptr);
+        return g_SMAPI->GetServerFactory(synthetic);
     if (name == "engine" || name == "engine2")
-        return g_SMAPI->GetEngineFactory()(interfaceName, nullptr);
-    const auto gameDirectory = std::filesystem::path(g_SMAPI->GetBaseDir());
-    const auto directory = name == "client" ? gameDirectory : (gameDirectory / "..").lexically_normal();
-    const auto path = (directory / MODULE_DIR / (MODULE_PREFIX + std::string(name) + MODULE_EXT)).make_preferred().string();
-    return utils::CModule::GetInterface(path.c_str(), interfaceName);
+        return g_SMAPI->GetEngineFactory(synthetic);
+    if (name == "filesystem")
+        return g_SMAPI->GetFileSystemFactory(synthetic);
+    if (name == "physics")
+        return g_SMAPI->GetPhysicsFactory(synthetic);
+    try
+    {
+        const auto gameDirectory = std::filesystem::path(g_SMAPI->GetBaseDir());
+        const auto directory = name == "client" ? gameDirectory : (gameDirectory / "..").lexically_normal();
+        const auto path = (directory / MODULE_DIR / (MODULE_PREFIX + std::string(name) + MODULE_EXT)).make_preferred().string();
+        return reinterpret_cast<S2RCreateInterfaceFn>(utils::CModule::FindSymbol(path.c_str(), "CreateInterface"));
+    }
+    catch (...)
+    {
+        return nullptr;
+    }
+}
+
+void* MatchInterface(S2RCreateInterfaceFn factory, const char* name, int32_t minimum)
+{
+    if (!factory || !name || !*name || minimum < -1 || minimum > 999)
+        return nullptr;
+    const auto length = std::strlen(name);
+    if (length > 252 || std::strspn(name, "0123456789") == length)
+        return nullptr;
+    for (size_t i = 0; i < length; ++i)
+        if (static_cast<unsigned char>(name[i]) > 0x7f)
+            return nullptr;
+    return g_SMAPI->VInterfaceMatch(factory, name, minimum);
+}
+
+void* QueryInterface(const char* moduleName, const char* interfaceName)
+{
+    if (!interfaceName || !*interfaceName)
+        return nullptr;
+    auto factory = GetInterfaceFactory(moduleName, true);
+    return factory ? factory(interfaceName, nullptr) : nullptr;
 }
 
 double GetTickInterval()
@@ -226,4 +305,4 @@ bool IsDedicatedServer()
 {
     return g_pEngineServer->IsDedicatedServer();
 }
-}
+}  // namespace source2rust

@@ -104,10 +104,6 @@ void* GameDataResolveSignature(uint64_t handle, const char* name, char* error, s
 
 void GameDataClearPlugin(size_t plugin)
 {
-    std::erase_if(g_PluginGameData,
-                  [plugin](const auto& entry)
-                  {
-                      return entry.second.owner == plugin;
-                  });
+    std::erase_if(g_PluginGameData, [plugin](const auto& entry) { return entry.second.owner == plugin; });
 }
 }  // namespace source2rust

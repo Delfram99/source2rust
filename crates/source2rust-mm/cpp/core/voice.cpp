@@ -44,31 +44,24 @@ bool SameTeam(int receiver, int sender)
     auto* senderController = system->GetPlayerController(CPlayerSlot(sender));
     if (!receiverController || !senderController)
         return false;
-    static const auto team = schema::GetOffset("CBaseEntity", hash_32_fnv1a_const("CBaseEntity"), "m_iTeamNum",
-                                               hash_32_fnv1a_const("m_iTeamNum"));
+    static const auto team = schema::GetOffset("CBaseEntity", hash_32_fnv1a_const("CBaseEntity"), "m_iTeamNum", hash_32_fnv1a_const("m_iTeamNum"));
     if (!team.field)
         return false;
-    return *(reinterpret_cast<const uint8_t*>(receiverController) + team.offset) ==
-           *(reinterpret_cast<const uint8_t*>(senderController) + team.offset);
+    return *(reinterpret_cast<const uint8_t*>(receiverController) + team.offset) == *(reinterpret_cast<const uint8_t*>(senderController) + team.offset);
 }
 
 KHook::Return<bool> SetClientListening(IVEngineServer2* engine, CPlayerSlot receiver, CPlayerSlot sender, bool listen)
 {
     const auto receiverSlot = receiver.Get();
     const auto senderSlot = sender.Get();
-    if (receiverSlot < 0 || receiverSlot >= ABSOLUTE_PLAYER_LIMIT || senderSlot < 0 || senderSlot >= ABSOLUTE_PLAYER_LIMIT ||
-        !gPlugin.IsClientConnected(receiverSlot) || !gPlugin.IsClientConnected(senderSlot))
+    if (receiverSlot < 0 || receiverSlot >= ABSOLUTE_PLAYER_LIMIT || senderSlot < 0 || senderSlot >= ABSOLUTE_PLAYER_LIMIT || !gPlugin.IsClientConnected(receiverSlot) ||
+        !gPlugin.IsClientConnected(senderSlot))
         return {KHook::Action::Ignore};
 
-    const bool result = g_State.ShouldListen(receiverSlot, senderSlot, listen,
-                                             [=]
-                                             {
-                                                 return SameTeam(receiverSlot, senderSlot);
-                                             });
+    const bool result = g_State.ShouldListen(receiverSlot, senderSlot, listen, [=] { return SameTeam(receiverSlot, senderSlot); });
     if (result == listen)
         return {KHook::Action::Ignore};
-    return KHook::Recall(&IVEngineServer2::SetClientListening, KHook::Return<bool>{KHook::Action::Ignore}, engine, receiver, sender,
-                         result);
+    return KHook::Recall(&IVEngineServer2::SetClientListening, KHook::Return<bool>{KHook::Action::Ignore}, engine, receiver, sender, result);
 }
 
 using ListenHook = KHook::Virtual<IVEngineServer2, bool, CPlayerSlot, CPlayerSlot, bool>;

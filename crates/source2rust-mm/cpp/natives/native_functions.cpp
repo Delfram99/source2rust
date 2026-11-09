@@ -19,6 +19,7 @@ void InitializeNativeFunctionApi(S2RNativeFunctionApi& api)
 {
     native_functions::Initialize();
     api.create = &native_functions::Create;
+    api.create_virtual = &native_functions::CreateVirtual;
     api.close = &native_functions::Close;
     api.invoke = &native_functions::Invoke;
     api.hook = &native_functions::Hook;

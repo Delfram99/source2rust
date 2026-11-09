@@ -60,6 +60,7 @@ pub(crate) fn expand(arguments: TokenStream, item: ItemTrait) -> syn::Result<Tok
     let sdk = crate::sdk_path();
     let mut name = None;
     let mut version = None;
+
     syn::meta::parser(|meta| {
         if meta.path.is_ident("name") && name.is_none() {
             name = Some(meta.value()?.parse::<LitStr>()?);
@@ -71,13 +72,16 @@ pub(crate) fn expand(arguments: TokenStream, item: ItemTrait) -> syn::Result<Tok
         Ok(())
     })
     .parse2(arguments)?;
+
     let name = name.ok_or_else(|| syn::Error::new_spanned(&item.ident, "missing interface name"))?;
     if name.value().is_empty() || name.value().contains('\0') {
         return Err(syn::Error::new_spanned(name, "interface name must be nonempty without null bytes"));
     }
+
     let version = version
         .ok_or_else(|| syn::Error::new_spanned(&item.ident, "missing interface version"))?
         .base10_parse::<u32>()?;
+
     if item.unsafety.is_some()
         || item.modifiers.auto_token.is_some()
         || !item.generics.params.is_empty()
@@ -89,18 +93,22 @@ pub(crate) fn expand(arguments: TokenStream, item: ItemTrait) -> syn::Result<Tok
             "interfaces must be plain traits without generics or supertraits",
         ));
     }
+
     let trait_name = &item.ident;
     if item.items.is_empty() {
         return Err(syn::Error::new_spanned(trait_name, "an interface must declare at least one method"));
     }
+
     let visibility = &item.vis;
     let client = format_ident!("{trait_name}Client");
     let registrar = format_ident!("{trait_name}Registrar");
     let module = format_ident!("__s2r_interface_{trait_name}");
+
     let mut contract = String::from("s2r-interface/1;");
     let mut structures = Vec::new();
     let mut arms = Vec::new();
     let mut methods = Vec::new();
+
     for (index, member) in item.items.iter().enumerate() {
         let TraitItem::Fn(method) = member else {
             return Err(syn::Error::new_spanned(member, "interfaces contain only methods"));
@@ -232,8 +240,10 @@ pub(crate) fn expand(arguments: TokenStream, item: ItemTrait) -> syn::Result<Tok
             #receive
         }));
     }
+
     let mut definition = item.clone();
     definition.vis = syn::parse_quote!(pub);
+
     Ok(quote! {
         #visibility use #module::{#trait_name, #client, #registrar};
         #[doc(hidden)]

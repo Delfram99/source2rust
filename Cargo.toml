@@ -7,9 +7,12 @@ members = [
     "crates/source2rust-mm",
     "crates/source2rust-runtime",
     "crates/source2rust-sdk",
+    "crates/source2rust-sys",
+    "crates/source2rust-sys-extension",
     "crates/source2rust-cs2",
     "tools/generate-schema",
     "tools/generate-events",
+    "tools/generate-sdk",
     "xtask",
     "external/keyvalues-serde",
 ]
@@ -48,6 +51,7 @@ source2rust-macros = { version = "=0.0.1", path = "crates/source2rust-macros" }
 source2rust-runtime = { version = "=0.0.1", path = "crates/source2rust-runtime" }
 source2rust-sdk = { version = "=0.0.1", path = "crates/source2rust-sdk" }
 source2rust-cs2 = { version = "=0.0.1", path = "crates/source2rust-cs2" }
+source2rust-sys = { version = "=0.0.1", path = "crates/source2rust-sys" }
 
 [profile.dev]
 panic = "unwind"

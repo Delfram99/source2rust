@@ -13,8 +13,7 @@ void CEntityListener::OnEntityCreated(CEntityInstance* pEntity)
     g_ListenerHooks.AddEntity(pEntity);
     if (!s2r_listener_count(LISTENER_ON_ENTITY_CREATED))
         return;
-    S2RDispatchListeners<void (*)(int32_t, const char*)>(LISTENER_ON_ENTITY_CREATED, pEntity->GetRefEHandle().ToInt(),
-                                                         pEntity->GetClassname());
+    S2RDispatchListeners<void (*)(int32_t, const char*)>(LISTENER_ON_ENTITY_CREATED, pEntity->GetRefEHandle().ToInt(), pEntity->GetClassname());
 }
 
 void CEntityListener::OnEntitySpawned(CEntityInstance* pEntity)
@@ -22,8 +21,7 @@ void CEntityListener::OnEntitySpawned(CEntityInstance* pEntity)
     g_ListenerHooks.AddEntity(pEntity);
     if (!s2r_listener_count(LISTENER_ON_ENTITY_SPAWNED))
         return;
-    S2RDispatchListeners<void (*)(int32_t, const char*)>(LISTENER_ON_ENTITY_SPAWNED, pEntity->GetRefEHandle().ToInt(),
-                                                         pEntity->GetClassname());
+    S2RDispatchListeners<void (*)(int32_t, const char*)>(LISTENER_ON_ENTITY_SPAWNED, pEntity->GetRefEHandle().ToInt(), pEntity->GetClassname());
 }
 
 void CEntityListener::OnEntityDeleted(CEntityInstance* pEntity)
@@ -31,8 +29,7 @@ void CEntityListener::OnEntityDeleted(CEntityInstance* pEntity)
     typed_hooks::EntityDeleted(pEntity->GetRefEHandle().ToInt());
     if (!s2r_listener_count(LISTENER_ON_ENTITY_DELETED))
         return;
-    S2RDispatchListeners<void (*)(int32_t, const char*)>(LISTENER_ON_ENTITY_DELETED, pEntity->GetRefEHandle().ToInt(),
-                                                         pEntity->GetClassname());
+    S2RDispatchListeners<void (*)(int32_t, const char*)>(LISTENER_ON_ENTITY_DELETED, pEntity->GetRefEHandle().ToInt(), pEntity->GetClassname());
 }
 
 void CEntityListener::OnEntityParentChanged(CEntityInstance* pEntity, CEntityInstance* pNewParent)

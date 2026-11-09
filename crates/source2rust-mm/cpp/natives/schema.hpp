@@ -22,8 +22,7 @@ bool SchemaWrite(const S2RSchemaObject* value, S2RSchemaValueType kind, const ui
 bool SchemaReadString(const S2RSchemaObject* value, uint8_t* output, uint32_t capacity, uint32_t* length) noexcept;
 bool SchemaWriteString(const S2RSchemaObject* value, const char* input, bool changeState) noexcept;
 bool SchemaCollectionCount(const S2RSchemaObject* value, uint32_t* count) noexcept;
-bool SchemaCollectionEdit(const S2RSchemaObject* value, S2RSchemaCollectionAction action, uint32_t index, uint32_t count,
-                          bool changeState) noexcept;
+bool SchemaCollectionEdit(const S2RSchemaObject* value, S2RSchemaCollectionAction action, uint32_t index, uint32_t count, bool changeState) noexcept;
 bool SchemaStateChanged(const S2RSchemaObject* value) noexcept;
 
 bool SchemaGetOffset(const char* className, const char* fieldName, int32_t* output) noexcept;

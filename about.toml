@@ -34,3 +34,6 @@ accepted = ["GPL-3.0-only"]
 
 [source2rust-cs2]
 accepted = ["GPL-3.0-only"]
+
+[source2rust-sys]
+accepted = ["GPL-3.0-only"]

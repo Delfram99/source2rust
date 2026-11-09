@@ -182,7 +182,6 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         b"S2RTranslationApi" => table!(S2RTranslationApi, find_for_player: Some(translate)),
         b"S2RListenerApi" => {
             static TABLE: S2RListenerApi = S2RListenerApi {
-                register_listener: None,
                 unregister_listener: None,
                 register_listener_with_priority: None,
             };

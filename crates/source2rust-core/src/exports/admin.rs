@@ -64,10 +64,12 @@ pub extern "C" fn s2r_admin_dump_cache(part: u32, rebuild: bool) -> bool {
 pub extern "C" fn s2r_admin_connect(slot: i32, fake: bool) {
     panic_guard::catch_or_default("admin.connect", || admin::connect(slot, fake))
 }
+
 #[unsafe(no_mangle)]
 pub extern "C" fn s2r_admin_authenticate(slot: i32, steam_id: u64) {
     panic_guard::catch_or_default("admin.authenticate", || admin::authenticate(slot, steam_id))
 }
+
 #[unsafe(no_mangle)]
 pub extern "C" fn s2r_admin_disconnect(slot: i32) {
     panic_guard::catch_or_default("admin.disconnect", || admin::disconnect(slot))

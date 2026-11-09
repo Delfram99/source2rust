@@ -32,8 +32,7 @@ void* GetVScriptFunction(ScriptClassDesc_t* pScriptDesc, const char* pszFuncName
 template <typename Ret, class Class, typename... Args>
 class CVScriptFunction
 {
-    static_assert(std::is_void_v<Ret> || std::is_scalar_v<Ret> || std::is_reference_v<Ret>,
-                  "VScript object returns require a member-call ABI adapter");
+    static_assert(std::is_void_v<Ret> || std::is_scalar_v<Ret> || std::is_reference_v<Ret>, "VScript object returns require a member-call ABI adapter");
 
 public:
     CVScriptFunction() : m_pFunction(nullptr), m_bVirtual(false)

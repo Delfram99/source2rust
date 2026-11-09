@@ -13,6 +13,8 @@ static STOP: Mutex<Option<mpsc::Sender<()>>> = Mutex::new(None);
 static STOP_RECEIVED: AtomicBool = AtomicBool::new(false);
 static WORK_FINISHED: AtomicBool = AtomicBool::new(false);
 static LOAD_SUCCEEDS: AtomicBool = AtomicBool::new(true);
+static LOAD_HOT: AtomicBool = AtomicBool::new(false);
+static UNLOAD_HOT: AtomicBool = AtomicBool::new(false);
 
 type Queued = (S2REngineTaskFn, *mut c_void, S2REngineTaskFn);
 thread_local! {
@@ -60,7 +62,8 @@ plugin! {
     author: "Source2Rust",
     description: "Exercises plugin task cleanup",
 
-    fn on_load() -> bool {
+    fn on_load(hot_reload: bool) -> bool {
+        LOAD_HOT.store(hot_reload, Ordering::SeqCst);
         let (sender, receiver) = mpsc::channel();
         *STOP.lock().unwrap() = Some(sender);
         tasks::run_blocking(move || {
@@ -70,7 +73,8 @@ plugin! {
         LOAD_SUCCEEDS.load(Ordering::SeqCst)
     }
 
-    fn on_unload() {
+    fn on_unload(hot_reload: bool) {
+        UNLOAD_HOT.store(hot_reload, Ordering::SeqCst);
         let _ = STOP.lock().unwrap().take().unwrap().send(());
         // Runtime cleanup must still run if the user's unload callback panics.
         panic!("test unload panic");
@@ -92,7 +96,6 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
     if name == b"S2RListenerApi" {
         static API: LazyLock<S2RListenerApi> = LazyLock::new(|| S2RListenerApi {
             register_listener_with_priority: Some(register),
-            register_listener: None,
             unregister_listener: None,
         });
         return std::ptr::from_ref(&*API).cast();
@@ -141,18 +144,28 @@ fn unload_can_signal_blocking_work_and_joins_it_even_after_failed_load_or_panic(
         log,
     };
     let api = unsafe { &*s2r_get_plugin_api(API_VERSION) };
-    // Reuse the same library state, as Linux can do after dlclose, without clearing its host tables.
-    for success in [true, false] {
+    // Reuse the same library state, as Linux can do after dlclose.
+    for (success, hot_reload) in [(true, false), (false, false), (true, true), (false, true)] {
         STOP_RECEIVED.store(false, Ordering::SeqCst);
         WORK_FINISHED.store(false, Ordering::SeqCst);
         LOAD_SUCCEEDS.store(success, Ordering::SeqCst);
-        assert_eq!(unsafe { api.on_load.unwrap()(&host) }, success);
+        LOAD_HOT.store(!hot_reload, Ordering::SeqCst);
+        UNLOAD_HOT.store(!hot_reload, Ordering::SeqCst);
+        assert_eq!(unsafe { api.on_load.unwrap()(&host, hot_reload) }, success);
+        assert_eq!(LOAD_HOT.load(Ordering::SeqCst), hot_reload);
         if success {
             check_game_thread_scheduling();
         }
-        unsafe { api.on_unload.unwrap()() };
+        unsafe { api.on_unload.unwrap()(hot_reload) };
+        assert_eq!(UNLOAD_HOT.load(Ordering::SeqCst), hot_reload);
         assert!(STOP_RECEIVED.load(Ordering::SeqCst));
         assert!(WORK_FINISHED.load(Ordering::SeqCst));
+        assert!(source2rust_sdk::__host::is_initialized(), "Capture destructors still need the host");
+        unsafe { api.on_finalize.unwrap()() };
+        assert!(!source2rust_sdk::__host::is_initialized());
+        assert_eq!(
+            source2rust_sdk::__host::schema::schema_get_class_size("Example"),
+            Err(source2rust_sdk::ApiError::NotInitialized)
+        );
     }
-    source2rust_sdk::__host::clear_host();
 }

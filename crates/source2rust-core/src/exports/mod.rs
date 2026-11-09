@@ -57,6 +57,26 @@ pub extern "C" fn s2r_core_stop() -> bool {
 }
 
 #[unsafe(no_mangle)]
+/// # Safety
+/// `name` must be a valid null-terminated UTF-8 interface name. Call on the game thread.
+pub unsafe extern "C" fn s2r_extension_find(name: *const c_char) -> *const core::ffi::c_void {
+    panic_guard::catch_or_default("extension.find", || {
+        if name.is_null() {
+            return core::ptr::null();
+        }
+        let Ok(name) = (unsafe { CStr::from_ptr(name) }).to_str() else {
+            return core::ptr::null();
+        };
+        crate::extensions::find(name)
+    })
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn s2r_extensions_busy() -> bool {
+    panic_guard::catch_or_default("extensions.busy", || Some(crate::extensions::busy())).unwrap_or(true)
+}
+
+#[unsafe(no_mangle)]
 pub extern "C" fn s2r_plugin_set_active(plugin_id: usize) -> usize {
     crate::plugins::set_active(plugin_id)
 }

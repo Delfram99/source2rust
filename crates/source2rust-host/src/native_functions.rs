@@ -22,6 +22,13 @@ pub enum HookMode {
     Post,
 }
 
+/// Scope of a virtual slot subscription. The vtable is shared even for an instance filter.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum VirtualScope {
+    Instance,
+    Vtable,
+}
+
 /// Controls the Source2Rust callback chain for this function.
 #[repr(i32)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -71,28 +78,47 @@ impl<A: NativeArguments, R: NativeValue> NativeFunction<A, R> {
         })
     }
 
-    /// Resolves an entry from a vtable. The hook affects calls to that implementation globally.
+    /// Prepares a virtual slot shared by every instance using this vtable.
     ///
     /// # Safety
     /// Vtable must contain `index + 1` entries. The selected method must satisfy
     /// `from_address`'s signature contract; use the correct subobject for multiple inheritance.
+    /// The vtable and native module must remain mapped until Metamod shuts down.
     pub unsafe fn from_vtable(vtable: *const *mut c_void, index: usize) -> Result<Self, ApiError> {
-        if vtable.is_null() {
-            return Err(ApiError::NativeFunctionFailed);
-        }
-        unsafe { Self::from_address(*vtable.add(index)) }
+        unsafe { Self::prepare_virtual(vtable.cast_mut(), index, std::ptr::null_mut()) }
     }
 
-    /// Resolves a method through an object's vtable; does not retain or bind the object.
+    /// Uses `KHook::SetupVirtualHook` to intercept the vtable slot. Include `this` first in `A`.
+    /// `Instance` filters callbacks and explicit calls by the supplied subobject address.
     ///
     /// # Safety
-    /// Object must start with a valid vtable pointer, and the selected method must
-    /// satisfy `from_vtable`'s contract. Include `this` in the argument tuple when calling.
-    pub unsafe fn from_virtual(object: *const c_void, index: usize) -> Result<Self, ApiError> {
+    /// The object must expose the selected vtable slot with exactly this scalar/pointer ABI.
+    /// Use the adjusted subobject for multiple inheritance. Keep the vtable and native module
+    /// mapped until Metamod shuts down, and the instance alive while its subscription is active.
+    /// Address reuse is not tracked; remove an instance subscription before destroying its object.
+    pub unsafe fn from_virtual(object: *mut c_void, index: usize, scope: VirtualScope) -> Result<Self, ApiError> {
         if object.is_null() {
             return Err(ApiError::NativeFunctionFailed);
         }
-        unsafe { Self::from_vtable(*object.cast::<*const *mut c_void>(), index) }
+        let vtable = unsafe { *object.cast::<*mut *mut c_void>() };
+        let instance = if scope == VirtualScope::Instance {
+            object
+        } else {
+            std::ptr::null_mut()
+        };
+        unsafe { Self::prepare_virtual(vtable, index, instance) }
+    }
+
+    unsafe fn prepare_virtual(vtable: *mut *mut c_void, index: usize, instance: *mut c_void) -> Result<Self, ApiError> {
+        let create = host::native_function_api()?.create_virtual.ok_or(ApiError::FunctionNotAvailable)?;
+        let handle = unsafe { create(vtable, index, instance, A::TYPES.as_ptr(), A::TYPES.len(), R::TYPE) };
+        if handle == 0 {
+            return Err(ApiError::NativeFunctionFailed);
+        }
+        Ok(Self {
+            handle: Rc::new(FunctionHandle(handle)),
+            _types: PhantomData,
+        })
     }
 
     /// Invokes the function through its installed hooks.
@@ -165,6 +191,7 @@ impl NativeHook {
         Ok(unsafe { remove(id) })
     }
 }
+
 impl Drop for NativeHook {
     fn drop(&mut self) {
         if self.id != 0
@@ -187,6 +214,7 @@ impl<A: NativeArguments, R: NativeValue> HookContext<'_, A, R> {
     pub fn parameters(&self) -> A {
         A::decode(unsafe { std::slice::from_raw_parts(self.frame.arguments, A::TYPES.len()) })
     }
+
     /// Replaces parameters in Pre, making them visible to subsequent hooks and the original.
     /// Returns false in Post, where changing already-consumed arguments has no effect.
     pub fn set_parameters(&mut self, arguments: A) -> bool {
@@ -198,10 +226,12 @@ impl<A: NativeArguments, R: NativeValue> HookContext<'_, A, R> {
         self.frame.arguments_changed = true;
         true
     }
+
     /// Current result in Post, or a result explicitly written by a preceding Pre callback.
     pub fn return_value(&self) -> Option<R> {
         (self.frame.post || self.frame.return_changed).then(|| R::decode(self.frame.result))
     }
+
     /// Requests a result override. In Pre the original still runs unless Handled or Stop is returned.
     /// KHook keeps the first result at the strongest action priority across phases and consumers;
     /// a Post override at equal priority does not replace an earlier Pre override.
@@ -209,6 +239,7 @@ impl<A: NativeArguments, R: NativeValue> HookContext<'_, A, R> {
         self.frame.result = result.encode();
         self.frame.return_changed = true;
     }
+
     /// Current hook phase.
     pub fn mode(&self) -> HookMode {
         if self.frame.post { HookMode::Post } else { HookMode::Pre }
@@ -277,6 +308,7 @@ macro_rules! integer {
         }
     )*};
 }
+
 integer!(i8 => Int8, u8 => UInt8, i16 => Int16, u16 => UInt16, i32 => Int32, u32 => UInt32,
          i64 => Int64, u64 => UInt64, isize => Int64, usize => UInt64);
 
@@ -286,18 +318,22 @@ impl NativeValue for bool {
     fn encode(self) -> S2RNativeValue {
         S2RNativeValue { bits: u64::from(self) }
     }
+
     fn decode(value: S2RNativeValue) -> Self {
         value.bits as u8 != 0
     }
 }
+
 impl sealed::Value for () {}
 impl NativeValue for () {
     const TYPE: S2RNativeType = S2RNativeType::Void;
     fn encode(self) -> S2RNativeValue {
         S2RNativeValue::default()
     }
+
     fn decode(_: S2RNativeValue) -> Self {}
 }
+
 macro_rules! float {
     ($ty:ty, $bits:ty, $kind:ident) => {
         impl sealed::Value for $ty {}
@@ -314,6 +350,7 @@ macro_rules! float {
         }
     };
 }
+
 float!(f32, u32, Float32);
 float!(f64, u64, Float64);
 macro_rules! pointer {
@@ -326,6 +363,7 @@ macro_rules! pointer {
         }
     };
 }
+
 pointer!(const);
 pointer!(mut);
 
@@ -335,6 +373,7 @@ impl NativeArguments for () {
     fn encode(self) -> [S2RNativeValue; NATIVE_MAX_ARGUMENTS] {
         [S2RNativeValue::default(); NATIVE_MAX_ARGUMENTS]
     }
+
     fn decode(_: &[S2RNativeValue]) -> Self {}
 }
 
@@ -352,6 +391,7 @@ macro_rules! arguments {
         }
     };
 }
+
 arguments!(A:0);
 arguments!(A:0,B:1);
 arguments!(A:0,B:1,C:2);

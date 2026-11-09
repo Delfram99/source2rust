@@ -36,11 +36,12 @@ public:
 
     ConVarRefAbstract* Get(uint64_t handle);
     uint64_t Find(const char* name);
-    uint64_t Create(const char* name, const char* description, EConVarType type, const CVValue_t& value, uint64_t flags,
-                    const CVValue_t* min = nullptr, const CVValue_t* max = nullptr);
+    uint64_t Create(const char* name, const char* description, EConVarType type, const CVValue_t& value, uint64_t flags, const CVValue_t* min = nullptr,
+                    const CVValue_t* max = nullptr);
     bool Set(uint64_t handle, const char* value);
     bool QueueSet(uint64_t handle, Value value);
     uintptr_t Hook(uint64_t handle, S2RConVarChangeCallback callback, void* data, S2RConVarDrop release);
+    uintptr_t HookGlobal(S2RNativeConVarCallback callback, void* data, S2RConVarDrop release);
     bool Unhook(uintptr_t id);
     bool Query(int32_t slot, const char* name, S2RConVarQueryCallback callback, void* data, S2RConVarDrop release);
     bool QueryClientLanguage(int32_t slot, S2RConVarQueryCallback callback);
@@ -62,6 +63,7 @@ private:
     {
         uint64_t handle;
         S2RConVarChangeCallback call;
+        S2RNativeConVarCallback globalCall = nullptr;
     };
 
     struct QueryRequest : Callback

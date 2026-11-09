@@ -9,6 +9,8 @@ mod dispatch;
 #[allow(unsafe_code)]
 mod exports;
 #[allow(unsafe_code)]
+mod extensions;
+#[allow(unsafe_code)]
 mod interfaces;
 #[allow(unsafe_code)]
 mod logging;
@@ -29,9 +31,11 @@ pub(crate) fn start(host: &S2RHostApi, base_dir: &Path, late: bool) -> bool {
     log::info!("Rust core loaded successfully.");
 
     admin::initialize();
+    extensions::initialize(host, base_dir);
 
     if let Err(error) = plugins::load(host, base_dir, late) {
         log::error!("Cannot load Rust plugins: {error}");
+        extensions::shutdown();
         return false;
     }
 
@@ -40,11 +44,12 @@ pub(crate) fn start(host: &S2RHostApi, base_dir: &Path, late: bool) -> bool {
 }
 
 pub(crate) fn stop() -> bool {
-    if plugins::active_plugin() != 0 {
+    if plugins::active_plugin() != 0 || extensions::busy() {
         return false;
     }
 
     plugins::unload();
+    extensions::shutdown();
     admin::shutdown();
     interfaces::finish_shutdown();
     tasks::clear_all();

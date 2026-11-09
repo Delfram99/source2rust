@@ -129,6 +129,7 @@ struct CommandAttribute {
     name: LitStr,
     description: LitStr,
 }
+
 impl Parse for CommandAttribute {
     fn parse(input: ParseStream<'_>) -> syn::Result<Self> {
         let name = input.parse()?;
@@ -277,6 +278,7 @@ struct ListenerAttribute {
     name: LitStr,
     mode: Ident,
 }
+
 impl Parse for ListenerAttribute {
     fn parse(input: ParseStream<'_>) -> syn::Result<Self> {
         let name = input.parse()?;

@@ -79,8 +79,7 @@ bool CoreConfig::Load(const char* gameDirectory, char* error, std::size_t maxlen
         return true;
     };
 
-    if (!readTriggers("public_chat_trigger", config.m_PublicChatTriggers) ||
-        !readTriggers("silent_chat_trigger", config.m_SilentChatTriggers))
+    if (!readTriggers("public_chat_trigger", config.m_PublicChatTriggers) || !readTriggers("silent_chat_trigger", config.m_SilentChatTriggers))
         return false;
 
     auto readBool = [&](const char* key, bool& value)
@@ -94,9 +93,8 @@ bool CoreConfig::Load(const char* gameDirectory, char* error, std::size_t maxlen
         return true;
     };
 
-    if (!readBool("follow_cs2_server_guidelines", config.m_FollowCS2ServerGuidelines) ||
-        !readBool("unlock_con_commands", config.m_UnlockConCommands) || !readBool("unlock_con_vars", config.m_UnlockConVars) ||
-        !readBool("plugin_hot_reload", config.m_PluginHotReload))
+    if (!readBool("follow_cs2_server_guidelines", config.m_FollowCS2ServerGuidelines) || !readBool("unlock_con_commands", config.m_UnlockConCommands) ||
+        !readBool("unlock_con_vars", config.m_UnlockConVars) || !readBool("plugin_hot_reload", config.m_PluginHotReload))
         return false;
 
     if (const auto language = data.find("server_language"); language != data.end())

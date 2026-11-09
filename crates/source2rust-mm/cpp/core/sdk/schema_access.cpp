@@ -169,24 +169,24 @@ static bool FindNotificationLayout(const SchemaClassInfoData_t* info, Notificati
     };
 
     static constexpr NetworkClass classes[] = {
-        {"CEntityInstance", 0},
-        {"CGameSceneNode", 0},
-        {"CModelState", 0},
-        {"CEntitySubclassVDataBase", 0},
-        {"CPlayerControllerComponent", 0},
-        {"CPlayerPawnComponent", 0},
-        {"CGlowProperty", 4},
-        {"CAttributeContainer", 1},
-        {"CSPerRoundStats_t", 1},
-        {"CSMatchStats_t", 1},
-        {"WeaponPurchaseTracker_t", 1},
-        {"CNetworkVelocityVector", 1},
-        {"CNetworkOriginCellCoordQuantizedVector", 1},
-        {"CInButtonState", 1},
-        {"VPhysicsCollisionAttribute_t", 1},
-        {"CCollisionProperty", 1},
+        {"CEntityInstance",                        0 },
+        {"CGameSceneNode",                         0 },
+        {"CModelState",                            0 },
+        {"CEntitySubclassVDataBase",               0 },
+        {"CPlayerControllerComponent",             0 },
+        {"CPlayerPawnComponent",                   0 },
+        {"CGlowProperty",                          4 },
+        {"CAttributeContainer",                    1 },
+        {"CSPerRoundStats_t",                      1 },
+        {"CSMatchStats_t",                         1 },
+        {"WeaponPurchaseTracker_t",                1 },
+        {"CNetworkVelocityVector",                 1 },
+        {"CNetworkOriginCellCoordQuantizedVector", 1 },
+        {"CInButtonState",                         1 },
+        {"VPhysicsCollisionAttribute_t",           1 },
+        {"CCollisionProperty",                     1 },
 #ifdef _WIN32
-        {"CEconItemView", 27},
+        {"CEconItemView",                          27},
 #else
         {"CEconItemView", 28},
 #endif
@@ -195,8 +195,7 @@ static bool FindNotificationLayout(const SchemaClassInfoData_t* info, Notificati
     if (!info)
         return false;
 
-    auto chain = schema::GetOffset(info->m_pName, hash_32_fnv1a_const(info->m_pName), "__m_pChainEntity",
-                                   hash_32_fnv1a_const("__m_pChainEntity"));
+    auto chain = schema::GetOffset(info->m_pName, hash_32_fnv1a_const(info->m_pName), "__m_pChainEntity", hash_32_fnv1a_const("__m_pChainEntity"));
     if (chain.field && chain.owner)
     {
         size_t baseOffset = 0;
@@ -204,8 +203,7 @@ static bool FindNotificationLayout(const SchemaClassInfoData_t* info, Notificati
             return false;
 
         const size_t offset = baseOffset + chain.offset;
-        if (info->m_nSizeOf < static_cast<int>(sizeof(CNetworkVarChainer)) ||
-            offset > static_cast<size_t>(info->m_nSizeOf) - sizeof(CNetworkVarChainer))
+        if (info->m_nSizeOf < static_cast<int>(sizeof(CNetworkVarChainer)) || offset > static_cast<size_t>(info->m_nSizeOf) - sizeof(CNetworkVarChainer))
             return false;
 
         layout = {offset, -1, true};
@@ -243,13 +241,12 @@ bool FindNotification(uint8_t* pointer, const SchemaClassInfoData_t* info, uint8
     }
 
     const auto& layout = found->second;
-    if (layout.chained && (info->m_nSizeOf < static_cast<int>(sizeof(CNetworkVarChainer)) ||
-                          layout.objectOffset > static_cast<size_t>(info->m_nSizeOf) - sizeof(CNetworkVarChainer)))
+    if (layout.chained &&
+        (info->m_nSizeOf < static_cast<int>(sizeof(CNetworkVarChainer)) || layout.objectOffset > static_cast<size_t>(info->m_nSizeOf) - sizeof(CNetworkVarChainer)))
         return false;
 
     auto* target = pointer + layout.objectOffset;
-    notification = {reinterpret_cast<uintptr_t>(target),
-                    static_cast<uint32_t>(address - (layout.chained ? pointer : target)), layout.virtualIndex, layout.chained};
+    notification = {reinterpret_cast<uintptr_t>(target), static_cast<uint32_t>(address - (layout.chained ? pointer : target)), layout.virtualIndex, layout.chained};
     return true;
 }
 
@@ -495,12 +492,10 @@ static S2RSchemaValueType ScalarKind(SchemaBuiltinType_t type)
 bool Read(const S2RSchemaObject* object, const char* className, const char* fieldName, SchemaBuiltinType_t type, int size, void* outValue)
 {
     Value value;
-    return ResolveValue(object, value) && ResolveMember(value, className, fieldName) &&
-           ReadResolved(value, ScalarKind(type), static_cast<uint8_t*>(outValue), size);
+    return ResolveValue(object, value) && ResolveMember(value, className, fieldName) && ReadResolved(value, ScalarKind(type), static_cast<uint8_t*>(outValue), size);
 }
 
-bool Write(const S2RSchemaObject* object, const char* className, const char* fieldName, SchemaBuiltinType_t type, int size,
-           const void* input, bool changeState)
+bool Write(const S2RSchemaObject* object, const char* className, const char* fieldName, SchemaBuiltinType_t type, int size, const void* input, bool changeState)
 {
     Value value;
     value.trackNotifications = changeState;

@@ -54,8 +54,7 @@ bool SetEntityCollisionGroup(const S2RSchemaObject* object, uint8_t group) noexc
 
     auto* entity = value.owner.pointer;
     Value collisionGroup = value;
-    if (!ResolveMember(collisionGroup, "CCollisionProperty", "m_CollisionGroup") ||
-        !ResolveMember(value, "CCollisionProperty", "m_collisionAttribute") ||
+    if (!ResolveMember(collisionGroup, "CCollisionProperty", "m_CollisionGroup") || !ResolveMember(value, "CCollisionProperty", "m_collisionAttribute") ||
         !ResolveMember(value, "VPhysicsCollisionAttribute_t", "m_nCollisionGroup"))
         return false;
 
@@ -238,8 +237,8 @@ bool RemoveEntity(const S2RSchemaObject* object) noexcept
     return entity && entities::Remove(entity);
 }
 
-bool AcceptEntityInput(const S2RSchemaObject* object, const char* inputName, const S2RSchemaObject* activatorObject,
-                       const S2RSchemaObject* callerObject, const char* value) noexcept
+bool AcceptEntityInput(const S2RSchemaObject* object, const char* inputName, const S2RSchemaObject* activatorObject, const S2RSchemaObject* callerObject,
+                       const char* value) noexcept
 {
     auto* entity = Instance(object);
     if (!entity || !inputName || !*inputName || !value)
@@ -252,8 +251,8 @@ bool AcceptEntityInput(const S2RSchemaObject* object, const char* inputName, con
     return true;
 }
 
-bool QueueEntityInput(const S2RSchemaObject* object, const char* inputName, const S2RSchemaObject* activatorObject,
-                      const S2RSchemaObject* callerObject, const char* value, float delay) noexcept
+bool QueueEntityInput(const S2RSchemaObject* object, const char* inputName, const S2RSchemaObject* activatorObject, const S2RSchemaObject* callerObject, const char* value,
+                      float delay) noexcept
 {
     auto* entity = Instance(object);
     if (!entity || !inputName || !*inputName || !value || !std::isfinite(delay))
@@ -276,8 +275,8 @@ bool SetEntityOwner(const S2RSchemaObject* object, const S2RSchemaObject* ownerO
     return true;
 }
 
-bool TakeEntityDamage(const S2RSchemaObject* object, const S2RSchemaObject* inflictorObject, const S2RSchemaObject* attackerObject,
-                      const S2RSchemaObject* abilityObject, const S2RDamageParams* params) noexcept
+bool TakeEntityDamage(const S2RSchemaObject* object, const S2RSchemaObject* inflictorObject, const S2RSchemaObject* attackerObject, const S2RSchemaObject* abilityObject,
+                      const S2RDamageParams* params) noexcept
 {
     // CTakeDamageResult also stores integer damage. Reject values that cannot be converted safely.
     if (!params || !std::isfinite(params->damage) || params->damage < -2147483648.0f || params->damage >= 2147483648.0f)
@@ -328,8 +327,7 @@ bool EntityPassesTriggerFilters(const S2RSchemaObject* object, const S2RSchemaOb
     return true;
 }
 
-bool UseEntity(const S2RSchemaObject* object, const S2RSchemaObject* activatorObject, const S2RSchemaObject* callerObject,
-               const char* value, int32_t outputId) noexcept
+bool UseEntity(const S2RSchemaObject* object, const S2RSchemaObject* activatorObject, const S2RSchemaObject* callerObject, const char* value, int32_t outputId) noexcept
 {
     auto* entity = Instance(object, "CBaseEntity");
     auto* activator = activatorObject ? Instance(activatorObject, "CBaseEntity") : nullptr;

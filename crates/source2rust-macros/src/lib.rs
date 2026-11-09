@@ -125,8 +125,7 @@ pub fn register_entity_output(input: TokenStream) -> TokenStream {
 ///
 /// `hot_reload` is true for individual load/unload/reload operations (manual or automatic)
 /// and late host loading, false for normal startup and full host shutdown. Failed-load
-/// cleanup receives the same flag as `on_load`. Signatures without the boolean remain
-/// supported. Older hosts always supply false through the legacy entry point.
+/// cleanup receives the same flag as `on_load`.
 /// Do not also register the same work
 /// through listener attributes. See the SDK crate's introduction for a complete
 /// plugin example, and its `listeners` module for the full lifecycle catalog.
@@ -257,12 +256,6 @@ pub fn on_command_listener(input: TokenStream) -> TokenStream {
 #[proc_macro]
 pub fn register_command(input: TokenStream) -> TokenStream {
     command_gen::register(parse_macro_input!(input as command_gen::Registration)).into()
-}
-
-/// Alias of [`register_command!`] with the same arguments and handler signature.
-#[proc_macro]
-pub fn hook_command(input: TokenStream) -> TokenStream {
-    register_command(input)
 }
 
 /// Registers a listener at runtime and returns its `CommandHook`.

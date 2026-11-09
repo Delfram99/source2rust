@@ -6,7 +6,7 @@
 //! ```no_run
 //! use source2rust_sdk::prelude::*;
 //!
-//! fn on_load() -> bool {
+//! fn on_load(_hot_reload: bool) -> bool {
 //!     precache_resources();
 //!     true
 //! }
@@ -38,6 +38,8 @@
 use crate::expect_api;
 use source2rust_host::engine as host;
 use std::{ffi::c_void, ptr::NonNull};
+
+pub use source2rust_host::engine::{Factory, InterfaceMatch};
 
 /// Copies the current map name.
 #[track_caller]

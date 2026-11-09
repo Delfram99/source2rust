@@ -8,6 +8,56 @@ pub struct S2RHostApi {
     pub log: unsafe extern "C" fn(level: u32, message: *const c_char),
 }
 
+/// Native extensions are retained until host shutdown, after all plugins unload.
+/// Callbacks must not unwind. A failed on_load must leave no registered resources.
+/// The on_load host pointer is borrowed for that call; copy the table to retain it.
+/// Lifecycle callbacks have no active plugin. is_busy must be a side-effect-free query.
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct S2RExtensionApi {
+    pub size: u32,
+    pub version: u32,
+    pub on_load: Option<unsafe extern "C" fn(host: *const S2RHostApi) -> bool>,
+    pub on_unload: Option<unsafe extern "C" fn()>,
+    pub get_interface: Option<unsafe extern "C" fn(name: *const c_char) -> *const c_void>,
+    pub is_busy: Option<unsafe extern "C" fn() -> bool>,
+    pub clear_plugin: Option<unsafe extern "C" fn(owner: usize)>,
+}
+
+pub type S2RGetExtensionApi = unsafe extern "C" fn(version: u32) -> *const S2RExtensionApi;
+
+/// Borrowed engine globals, available to any native extension. Check sdk_abi before use.
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct S2RNativeEngineApi {
+    pub sdk_abi: *const c_char,
+    pub get_global: unsafe extern "C" fn(name: *const c_char) -> *mut c_void,
+}
+
+/// Game-thread context for native extensions. Registration and userdata remain
+/// owned by the extension and must be released before the plugin unloads.
+/// Use plugin-owned host registrations or the extension clear_plugin callback.
+/// invoke requires a live owner obtained from active; callbacks must not unwind.
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct S2RNativePluginContextApi {
+    pub active: unsafe extern "C" fn() -> usize,
+    pub can_register: unsafe extern "C" fn(usize) -> bool,
+    pub invoke: unsafe extern "C" fn(usize, unsafe extern "C" fn(*mut c_void), *mut c_void),
+}
+
+pub type S2RNativeConVarCallback = unsafe extern "C" fn(*mut c_void, *mut c_void, i32, *const c_char, *const c_char, *mut c_void);
+
+/// Raw ConVar subscriptions owned by the calling plugin, with deferred callback cleanup.
+/// A nonzero token transfers data ownership; failure leaves it with the caller.
+/// Callback arguments are borrowed for that invocation. release runs once after the last active callback.
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct S2RNativeConVarApi {
+    pub hook_global: unsafe extern "C" fn(*mut c_void, S2RNativeConVarCallback, *mut c_void, unsafe extern "C" fn(*mut c_void)) -> usize,
+    pub unhook: unsafe extern "C" fn(*mut c_void, usize) -> bool,
+}
+
 pub const IFACE_PLAYER: &[u8] = b"S2RPlayerApi\0";
 pub const IFACE_LISTENER: &[u8] = b"S2RListenerApi\0";
 pub const IFACE_SCHEMA: &[u8] = b"S2RSchemaApi\0";
@@ -101,9 +151,8 @@ pub struct S2RPlayerApi {
 #[repr(C)]
 #[derive(Clone, Copy)]
 pub struct S2RListenerApi {
-    pub register_listener: Option<unsafe extern "C" fn(listener_id: i32, callback: *const c_void) -> bool>,
-    pub unregister_listener: Option<unsafe extern "C" fn(listener_id: i32, callback: *const c_void) -> bool>,
     pub register_listener_with_priority: Option<unsafe extern "C" fn(listener_id: i32, callback: *const c_void, priority: i32) -> bool>,
+    pub unregister_listener: Option<unsafe extern "C" fn(listener_id: i32, callback: *const c_void) -> bool>,
 }
 
 /// Value layouts accepted by schema field accessors.
@@ -738,6 +787,7 @@ pub struct S2RUserMessageApi {
 }
 
 pub type S2REngineTaskFn = unsafe extern "C" fn(user_data: *mut c_void);
+pub type S2RCreateInterfaceFn = unsafe extern "C" fn(name: *const c_char, status: *mut i32) -> *mut c_void;
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
@@ -791,6 +841,13 @@ pub struct S2REngineApi {
     pub get_public_address: Option<unsafe extern "C" fn(only_base: bool) -> *const c_char>,
     pub get_local_address: Option<unsafe extern "C" fn(only_base: bool) -> *const c_char>,
     pub query_interface: Option<unsafe extern "C" fn(module_name: *const c_char, interface_name: *const c_char) -> *mut c_void>,
+    pub get_factory: Option<
+        unsafe extern "C" fn(
+            module: *const c_char,
+            synthetic: bool,
+        ) -> Option<unsafe extern "C" fn(name: *const c_char, status: *mut i32) -> *mut c_void>,
+    >,
+    pub match_interface: Option<unsafe extern "C" fn(factory: S2RCreateInterfaceFn, name: *const c_char, minimum: i32) -> *mut c_void>,
     pub get_tick_interval: Option<unsafe extern "C" fn() -> f64>,
     pub get_ticked_time: Option<unsafe extern "C" fn() -> f64>,
     pub is_dedicated_server: Option<unsafe extern "C" fn() -> bool>,
@@ -1076,6 +1133,16 @@ pub type S2RNativeHookDrop = unsafe extern "C" fn(data: *mut c_void);
 pub struct S2RNativeFunctionApi {
     pub create:
         Option<unsafe extern "C" fn(address: *mut c_void, arguments: *const S2RNativeType, count: usize, result: S2RNativeType) -> u64>,
+    pub create_virtual: Option<
+        unsafe extern "C" fn(
+            vtable: *mut *mut c_void,
+            index: usize,
+            instance: *mut c_void,
+            arguments: *const S2RNativeType,
+            count: usize,
+            result: S2RNativeType,
+        ) -> u64,
+    >,
     pub close: Option<unsafe extern "C" fn(function: u64)>,
     pub invoke:
         Option<unsafe extern "C" fn(function: u64, arguments: *const S2RNativeValue, result: *mut S2RNativeValue, bypass: bool) -> bool>,

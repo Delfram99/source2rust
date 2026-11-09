@@ -137,6 +137,7 @@ mod tests {
     unsafe extern "C" fn timer(_: usize, _: *mut c_void) -> bool {
         false
     }
+
     unsafe extern "C" fn menu(_: i32, _: i32) {}
 
     #[test]
@@ -148,7 +149,11 @@ mod tests {
         assert!(!crate::tasks::add_on_tick(10, callback, std::ptr::null_mut(), callback));
         assert_eq!(crate::timers::create(1.0, timer, std::ptr::null_mut(), 0, callback), 0);
         assert!(!crate::menus::acquire(0, 1, menu));
-        assert!(!crate::exports::listeners::s2r_listener_register(0, callback as *const c_void));
+        assert!(!crate::exports::listeners::s2r_listener_register_with_priority(
+            0,
+            callback as *const c_void,
+            0
+        ));
         crate::interfaces::finish_unload(999);
         assert!(can_register(999));
     }
