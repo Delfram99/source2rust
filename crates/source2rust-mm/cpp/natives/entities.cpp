@@ -5,7 +5,9 @@
 #include "../core/sdk/vscript.hpp"
 #include "../core/gamedata.hpp"
 #include "../core/entities.hpp"
+#include "entity2/entitykeyvalues.h"
 #include "entity2/entitysystem.h"
+#include "gameentitysystem.h"
 
 #include <cmath>
 
@@ -220,6 +222,17 @@ int32_t CreateEntityByName(const char* classname) noexcept
     if (!classname || !*classname || !entities::System())
         return INVALID_EHANDLE_INDEX;
     return entities::Handle(entities::Create(classname));
+}
+
+int32_t SpawnEntityByClassname(const char* classname, uint64_t keyValues) noexcept
+{
+    auto* system = entities::System();
+    auto* keys = reinterpret_cast<CEntityKeyValues*>(keyValues);
+    // A queued key set is read-only, so the SDK cannot replace its classname.
+    if (!system || !classname || !*classname || (keys && keys->IsQueuedForSpawn()))
+        return INVALID_EHANDLE_INDEX;
+
+    return entities::Handle(system->SpawnEntityByClassname(classname, keys));
 }
 
 bool DispatchEntitySpawn(const S2RSchemaObject* object, uint64_t keyValues) noexcept

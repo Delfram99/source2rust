@@ -126,12 +126,13 @@ fn version_one_layouts_match_native_tables() {
     assert_eq!(offset_of!(S2RConVarApi, get_convar_vector), 208);
     assert_eq!(offset_of!(S2RConVarApi, set_convar_vector), 216);
 
-    assert_eq!(size_of::<S2REntityApi>(), 384);
+    assert_eq!(size_of::<S2REntityApi>(), 392);
     assert_eq!(offset_of!(S2REntityApi, set_model), 0);
     assert_eq!(offset_of!(S2REntityApi, is_entity_player_controller), 32);
     assert_eq!(offset_of!(S2REntityApi, set_collision_group), 40);
     assert_eq!(offset_of!(S2REntityApi, collision_rules_changed), 48);
     assert_eq!(offset_of!(S2REntityApi, take_damage), 160);
+    assert_eq!(offset_of!(S2REntityApi, spawn_entity_by_classname), 384);
     assert_eq!(size_of::<S2RDamageParams>(), 40);
     assert_eq!(offset_of!(S2RDamageParams, damage_flags), 8);
     assert_eq!(offset_of!(S2RDamageParams, force), 16);

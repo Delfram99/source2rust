@@ -324,6 +324,7 @@ void Source2RustPlugin::InitializeHostApi()
     m_EntityApi.get_first_active_entity = &GetFirstActiveEntity;
     m_EntityApi.get_next_active_entity = &GetNextActiveEntity;
     m_EntityApi.create_entity_by_name = &CreateEntityByName;
+    m_EntityApi.spawn_entity_by_classname = &SpawnEntityByClassname;
     m_EntityApi.dispatch_spawn = &DispatchEntitySpawn;
     m_EntityApi.remove_entity = &RemoveEntity;
     m_EntityApi.queue_entity_input = &QueueEntityInput;

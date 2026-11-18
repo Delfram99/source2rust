@@ -24,6 +24,7 @@
 #include "../utils/module.hpp"
 #include "../utils/utils.hpp"
 #include "entity2/entitykeyvalues.h"
+#include "gameentitysystem.h"
 #include "interfaces/interfaces.h"
 #include "schemasystem/schemasystem.h"
 
@@ -70,21 +71,17 @@ HUDPanelDialogVariableString_t::HUDPanelDialogVariableString_t(uint16 nPanelIdIn
 
 int32_t CCSCustomHudLayout::Create(const char* layout, const char* targetName)
 {
-    auto* pLayout = entities::Create("custom_hud_layout");
-    if (!pLayout)
+    auto* system = entities::System();
+    if (!system)
         return INVALID_EHANDLE_INDEX;
 
-    const int32_t handle = entities::Handle(pLayout);
-    auto* pKeyValues = new CEntityKeyValues();
-    pKeyValues->AddRef();
-    std::string sLayoutPath = "panorama/layout/custom_game/" + std::string(layout) + ".vxml_c";
+    const std::string sLayoutPath = "panorama/layout/custom_game/" + std::string(layout) + ".vxml_c";
+    auto* pKeyValues = system->CreateEntityKeyValues("custom_hud_layout");
     pKeyValues->SetString("layout", sLayoutPath.c_str());
     if (*targetName)
         pKeyValues->SetString("targetname", targetName);
 
-    entities::DispatchSpawn(pLayout, pKeyValues);
-    pKeyValues->Release();
-    return handle;
+    return entities::Handle(system->SpawnEntity(pKeyValues));
 }
 
 CCSCustomHudLayoutState* CCSCustomHudLayout::GetLayoutState(int slot)

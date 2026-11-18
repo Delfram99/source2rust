@@ -635,6 +635,10 @@ fn lifecycle_and_thread_binding() {
     }
     assert!(unsafe { init_host(&host()) });
     assert_eq!(get_controller_handle(0), Err(ApiError::FunctionNotAvailable));
+    assert_eq!(
+        source2rust_host::entities::spawn_entity_by_classname("info_target", None),
+        Err(ApiError::FunctionNotAvailable)
+    );
     assert!(!unsafe { init_host(&host()) });
     std::thread::spawn(|| {
         assert_eq!(get_controller_handle(0), Err(ApiError::NotInitialized));

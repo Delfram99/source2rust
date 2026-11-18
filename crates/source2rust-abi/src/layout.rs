@@ -351,6 +351,7 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         variant_write,
         variant_get_string,
         variant_set_string,
+        spawn_entity_by_classname,
     }),
     abi_struct!(S2RDamageParams {
         damage,

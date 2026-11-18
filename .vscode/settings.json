@@ -5,5 +5,6 @@
     "C_Cpp.default.compilerArgs": ["/Zc:__cplusplus"],
     "C_Cpp.default.browse.limitSymbolsToIncludedHeaders": true,
     "rust-analyzer.check.command": "clippy",
-    "rust-analyzer.cargo.buildScripts.enable": true
+    "rust-analyzer.cargo.buildScripts.enable": true,
+    "cmake.sourceDirectory": "C:/Projects/Personal/Rust/source2rust/build/console-audit-plugify"
 }

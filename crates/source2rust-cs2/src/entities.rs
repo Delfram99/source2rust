@@ -31,15 +31,14 @@
 //! let mut keys = EntityKeyValues::new();
 //! keys.set_string("targetname", "my_plugin_marker");
 //! keys.set_vector("origin", Vector::new(0.0, 0.0, 64.0));
-//! if let Some(entity) = entities::create_entity_by_name("info_target") {
-//!     entity.dispatch_spawn(Some(&keys));
+//! if let Some(entity) = entities::spawn_entity_by_classname("info_target", Some(keys)) {
 //!     // Store its full handle if needed; dropping the wrapper does not remove it.
 //!     entity.remove(); // Remove this illustrative entity when finished with it.
 //! }
 //! ```
 //!
-//! Creation and spawning are separate operations. Spawn parameters are copied by
-//! the engine; the caller still owns the [`crate::entity_keyvalues::EntityKeyValues`].
+//! Use [`create_entity_by_name`] followed by [`CEntityInstance::dispatch_spawn`] when
+//! you need to edit the entity itself before spawning and its resources are already precached.
 //!
 //! # Inputs and touch callbacks
 //!
@@ -185,6 +184,18 @@ pub fn iter() -> impl Iterator<Item = CEntityInstance> {
 pub fn create_entity_by_name(classname: &str) -> Option<CEntityInstance> {
     expect_api(host::create_entity_by_name(classname), "entities::create_entity_by_name")
         .map(|handle| CEntityInstance::new(SchemaObject::from_entity(handle)))
+}
+
+/// Precaches and spawns an entity in the active spawn group. Pass `None` for default parameters.
+/// The classname argument overrides any classname in the supplied values. Values still queued for an earlier spawn are rejected.
+/// Returns `None` when the SDK cannot return an entity, including asynchronous prefabs and name fixups.
+#[track_caller]
+pub fn spawn_entity_by_classname(classname: &str, key_values: Option<crate::entity_keyvalues::EntityKeyValues>) -> Option<CEntityInstance> {
+    expect_api(
+        host::spawn_entity_by_classname(classname, key_values.map(crate::entity_keyvalues::EntityKeyValues::into_host)),
+        "entities::spawn_entity_by_classname",
+    )
+    .map(|handle| CEntityInstance::new(SchemaObject::from_entity(handle)))
 }
 
 /// Engine-owned VData. The pointer does not keep the data alive; prefer `weapon.v_data()` for schema access.

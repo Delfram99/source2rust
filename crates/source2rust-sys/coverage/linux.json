@@ -1,6 +1,6 @@
 {
   "binding_inputs": {
-    "adapters.hpp": "429421a72ba220b2462cdc6d6ba0f7a6d5dbd7b0de8f12eae613c8bfc2ba30e8",
+    "adapters.hpp": "61c624161be6b0e3cb36e4eb2063bca317b22483865612239280ab8a45a91527",
     "adapters/convar.hpp": "4cd0a84bc9aab03f6b2d056e80419cf8b39c5752476d5608d1556e5068e63688",
     "adapters/protobuf.hpp": "14ab428c4f303904ecd938e550c51538b9c8b0b29b878bbd2fd01c9ed44f9a76",
     "adapters/schema.hpp": "4fd196ceb80d4faf0a0d7e7a4243d7ec22f4505544bda4d5eb8ec05730b801b8",
@@ -11,8 +11,8 @@
     "protobuf_reflection.hpp": "e7096a25b78b7bcc094f2deaf366129506005baf149dc57fa6ee1ee1bfd466ad",
     "safety-exclusions.json": "f6f914f643bf07e9f8d1d117fd216a991ea80db3043f48a4bf7ea2a81478e2c6"
   },
-  "config_hash": "8aa3951086dde9e309bae719e12e428256acb503e105bd9938e21dfa6c4145f2",
-  "contract": "edec2796c9c050abbeb0ac5b1df3c0aac7b4212f27199ef0ef39f296b9bc9888",
+  "config_hash": "dd7c05e7831f6839f2833c402933faa0e69bc056e0b8954b4b39d2cefb2a5c09",
+  "contract": "a013a2fc2dcc74fb47a74d9bf828574eddc375c1e5a886e886d2787162946408",
   "declarations": [
     {
       "declaration": "::LoggingSystem_FindChannel LoggingChannelID_t (const char *)",
@@ -1007,6 +1007,11 @@
     {
       "declaration": "::source2rust::sdk_adapters::CEntitySystem_HookUpdateOnRemove_74102422 uint64_t (CEntitySystem *, bool, bool, bool, source2rust::sdk_adapters::CEntitySystem_HookUpdateOnRemove_74102422_Callback, void *, void (*)(void *))",
       "reason": "source2rust::sdk_adapters::CEntitySystem_HookUpdateOnRemove_74102422",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::CEntitySystem_SpawnEntityByClassname CEntityInstance *(const char *, CEntityKeyValues *, SpawnGroupHandle_t)",
+      "reason": "source2rust::sdk_adapters::CEntitySystem_SpawnEntityByClassname",
       "status": "generated"
     },
     {
@@ -38840,6 +38845,7 @@
     "EntitySystem::sort_entities": "(&self, i32, *mut types::EntitySpawnInfo_t) -> ()",
     "EntitySystem::sort_entities_function": "(VirtualScope) -> NativeFunction<(*mut types::CEntitySystem, i32, *mut types::EntitySpawnInfo_t,), ()>",
     "EntitySystem::spawn": "(&self, i32, *const types::EntitySpawnInfo_t) -> ()",
+    "EntitySystem::spawn_entity_by_classname": "(&'sdk crate::Sdk, *const core::ffi::c_char, *mut types::CEntityKeyValues, u32) -> Option<EntityInstance<'sdk>>",
     "EntitySystem::spawn_function": "(VirtualScope) -> NativeFunction<(*mut types::CEntitySystem, i32, *const types::EntitySpawnInfo_t,), ()>",
     "EntitySystem::spawn_group_world_id": "(&self, u32) -> crate::Owned<'_, types::WorldGroupId_t>",
     "EntitySystem::suppress_auto_deletion_execution_count": "(&self) -> i32",
@@ -50970,7 +50976,7 @@
     "type WorldGroupIdT": "WorldGroupId_t",
     "type WorldReference": "IWorldReference"
   },
-  "functions": 9986,
+  "functions": 9987,
   "game": "cs2",
   "operation_contracts": {
     "AABB_t_CreatePlanesFrom": "023211419958b58a437d5e41016fbc02608b29c67c341c8997991af24e373a77",
@@ -58699,6 +58705,7 @@
     "source2rust::sdk_adapters::CEntitySystem_HookSortEntities_d40b438e": "b23df576ff7e88ae2360f084c4493de498c26a75601421fb7ad703e9a46602b3",
     "source2rust::sdk_adapters::CEntitySystem_HookSpawn_0a00d098": "20e4188d94319a5f149516081f6d2b0501e13fc9b72d8a220bfeaeccc4511fc3",
     "source2rust::sdk_adapters::CEntitySystem_HookUpdateOnRemove_74102422": "8fd1f4ce39f568f9982199d24e6208fe50c8854f22cab16ed75d7a344b4ff9b0",
+    "source2rust::sdk_adapters::CEntitySystem_SpawnEntityByClassname": "f80f5ffe1b0b4ad9025b134ba80839a690d45ca0300bdef428f9f9e57e220d35",
     "source2rust::sdk_adapters::CKV3MemberName_FromText": "d90bf3d601db35f16a56c22bba445245fb22757ffe450966f8529c26b51eb837",
     "source2rust::sdk_adapters::CNetMessage_Delete": "94b24e9636aebd59d8e807b8b5bf4de8171386e4d178333013a02ab69c817efe",
     "source2rust::sdk_adapters::CNetMessage_HookAsProto2_69fbe9bc": "1832a8d06dee0b0bcaa0c78f3589df2a97c914e758dc1b22ec0b74f60be629bc",
@@ -62607,6 +62614,7 @@
     "const SOURCE2GAMEENTITIES_INTERFACE_VERSION": "&core::ffi::CStr = c\"\\x53\\x6f\\x75\\x72\\x63\\x65\\x32\\x47\\x61\\x6d\\x65\\x45\\x6e\\x74\\x69\\x74\\x69\\x65\\x73\\x30\\x30\\x31\"",
     "const SOURCE2SERVERCONFIG_INTERFACE_VERSION": "&core::ffi::CStr = c\"\\x53\\x6f\\x75\\x72\\x63\\x65\\x32\\x53\\x65\\x72\\x76\\x65\\x72\\x43\\x6f\\x6e\\x66\\x69\\x67\\x30\\x30\\x31\"",
     "const SOURCE2SERVER_INTERFACE_VERSION": "&core::ffi::CStr = c\"\\x53\\x6f\\x75\\x72\\x63\\x65\\x32\\x53\\x65\\x72\\x76\\x65\\x72\\x30\\x30\\x31\"",
+    "const SPAWN_GROUP_HANDLE_DEFAULT": "u32 = 4294967295",
     "const STEAMGAMESERVERSTATS_INTERFACE_VERSION": "&core::ffi::CStr = c\"\\x53\\x74\\x65\\x61\\x6d\\x47\\x61\\x6d\\x65\\x53\\x65\\x72\\x76\\x65\\x72\\x53\\x74\\x61\\x74\\x73\\x30\\x30\\x31\"",
     "const STEAMGAMESERVER_INTERFACE_VERSION": "&core::ffi::CStr = c\"\\x53\\x74\\x65\\x61\\x6d\\x47\\x61\\x6d\\x65\\x53\\x65\\x72\\x76\\x65\\x72\\x30\\x31\\x35\"",
     "const STEAMHTTP_INTERFACE_VERSION": "&core::ffi::CStr = c\"\\x53\\x54\\x45\\x41\\x4d\\x48\\x54\\x54\\x50\\x5f\\x49\\x4e\\x54\\x45\\x52\\x46\\x41\\x43\\x45\\x5f\\x56\\x45\\x52\\x53\\x49\\x4f\\x4e\\x30\\x30\\x33\"",
@@ -64947,6 +64955,7 @@
     "fn entity_system::sort_entities": "(&crate::Sdk, *mut types::CEntitySystem, i32, *mut types::EntitySpawnInfo_t) -> ()",
     "fn entity_system::sort_entities_virtual_index": "(&crate::Sdk) -> u32",
     "fn entity_system::spawn": "(&crate::Sdk, *mut types::CEntitySystem, i32, *const types::EntitySpawnInfo_t) -> ()",
+    "fn entity_system::spawn_entity_by_classname": "(&crate::Sdk, *const core::ffi::c_char, *mut types::CEntityKeyValues, u32) -> *mut types::CEntityInstance",
     "fn entity_system::spawn_group_world_id": "(&crate::Sdk, *mut types::CEntitySystem, u32, *mut types::WorldGroupId_t) -> ()",
     "fn entity_system::spawn_virtual_index": "(&crate::Sdk) -> u32",
     "fn entity_system::update_on_remove": "(&crate::Sdk, *mut types::CEntitySystem, i32, *const types::EntityDeletion_t) -> ()",

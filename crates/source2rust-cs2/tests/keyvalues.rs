@@ -81,6 +81,7 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         b"S2REntityApi" => {
             static API: LazyLock<S2REntityApi> = LazyLock::new(|| S2REntityApi {
                 create_entity_by_name: Some(create_entity),
+                spawn_entity_by_classname: Some(spawn_by_classname),
                 dispatch_spawn: Some(spawn),
                 ..Default::default()
             });
@@ -146,6 +147,17 @@ unsafe extern "C" fn create_entity(_: *const c_char) -> i32 {
     17
 }
 
+unsafe extern "C" fn spawn_by_classname(classname: *const c_char, keys: u64) -> i32 {
+    if unsafe { CStr::from_ptr(classname) } != c"info_target" {
+        return INVALID_ENTITY_HANDLE;
+    }
+    if keys != 0 {
+        assert_eq!(keys, 7);
+        assert_eq!(ENTITY_REFS.replace(2), 1);
+    }
+    -2
+}
+
 unsafe extern "C" fn spawn(object: *const S2RSchemaObject, keys: u64) -> bool {
     assert_eq!(unsafe { (*object).entity_handle }, 17);
     if keys != 0 {
@@ -163,6 +175,25 @@ unsafe extern "C" fn set_entity_value(handle: u64, key: *const c_char, kind: S2R
     assert_eq!(kind, S2REntityKeyValueType::Vector);
     assert_eq!(unsafe { *value.cast::<[f32; 3]>() }, [1.0, 2.0, 3.0]);
     true
+}
+
+#[test]
+fn spawn_by_classname_releases_the_callers_reference_on_success_and_failure() {
+    use source2rust_cs2::{entities, entity_keyvalues::EntityKeyValues};
+
+    let host = S2RHostApi {
+        version: API_VERSION as i32,
+        get_interface: interface,
+        log,
+    };
+    assert!(unsafe { source2rust_host::init_host(&host) });
+    assert!(entities::spawn_entity_by_classname("info_target", None).is_some());
+    assert!(entities::spawn_entity_by_classname("info_target", Some(EntityKeyValues::new())).is_some());
+    assert_eq!(ENTITY_REFS.get(), 1);
+    unsafe { release_entity_keys(7) };
+    assert!(entities::spawn_entity_by_classname("no_such_class", Some(EntityKeyValues::new())).is_none());
+    assert_eq!(ENTITY_REFS.get(), 0);
+    source2rust_host::clear_host();
 }
 
 #[test]

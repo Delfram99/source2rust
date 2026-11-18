@@ -107,6 +107,17 @@ pub fn create_entity_by_name(classname: &str) -> Result<Option<i32>, ApiError> {
     host::with_c_str(classname, |text| Ok(optional_handle(unsafe { function(text.as_ptr()) })))
 }
 
+pub fn spawn_entity_by_classname(
+    classname: &str,
+    key_values: Option<crate::entity_keyvalues::EntityKeyValues>,
+) -> Result<Option<i32>, ApiError> {
+    let function = host::entity_api()?
+        .spawn_entity_by_classname
+        .ok_or(ApiError::FunctionNotAvailable)?;
+    let keys = key_values.as_ref().map_or(0, crate::entity_keyvalues::EntityKeyValues::handle);
+    host::with_c_str(classname, |text| Ok(optional_handle(unsafe { function(text.as_ptr(), keys) })))
+}
+
 pub fn get_entity_handle(object: &SchemaObject) -> Result<i32, ApiError> {
     let function = host::entity_api()?.get_entity_handle.ok_or(ApiError::FunctionNotAvailable)?;
     object.with_object(|object| Ok(unsafe { function(object) }))

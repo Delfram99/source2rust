@@ -812,6 +812,7 @@
   ],
   "adapters": {
     "GameEntitySystem": ["source2rust::sdk_adapters::CEntitySystem_GetGlobal"],
+    "CGameEntitySystem::SpawnEntityByClassname": ["source2rust::sdk_adapters::CEntitySystem_SpawnEntityByClassname"],
     "CKV3MemberName::CKV3MemberName": ["source2rust::sdk_adapters::CKV3MemberName_FromText"],
     "CSchemaType::IsA": [
       "source2rust::sdk_adapters::CSchemaType_IsA_Builtin",
@@ -1011,6 +1012,7 @@
     "MAX_PLAYER_NAME_LENGTH",
     "MAX_MAP_NAME",
     "INVALID_EHANDLE_INDEX",
+    "SPAWN_GROUP_HANDLE_DEFAULT",
     "INVALID_NETWORKED_EHANDLE_VALUE",
     "NUM_ENT_ENTRIES",
     "ENT_ENTRY_MASK",

@@ -72,6 +72,11 @@ impl EntityKeyValues {
         &self.0
     }
 
+    #[doc(hidden)]
+    pub fn into_host(self) -> host::EntityKeyValues {
+        self.0
+    }
+
     /// Allocates an empty engine entity-keyvalue object.
     #[track_caller]
     pub fn new() -> Self {

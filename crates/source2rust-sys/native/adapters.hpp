@@ -60,6 +60,12 @@ inline CEntitySystem* CEntitySystem_GetGlobal()
     return GameEntitySystem();
 }
 
+inline CEntityInstance* CEntitySystem_SpawnEntityByClassname(const char* classname, CEntityKeyValues* keyValues, SpawnGroupHandle_t spawnGroup)
+{
+    auto* system = GameEntitySystem();
+    return system && classname && *classname ? system->SpawnEntityByClassname(classname, keyValues, spawnGroup) : nullptr;
+}
+
 inline CKV3MemberName CKV3MemberName_FromText(const char* text, UtlSymLargeId_t symbol)
 {
     return CKV3MemberName(text, symbol);

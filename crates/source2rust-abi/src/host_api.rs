@@ -692,6 +692,8 @@ pub struct S2REntityApi {
     pub variant_get_string:
         Option<unsafe extern "C" fn(value: *const c_void, output: *mut u8, capacity: usize, length: *mut usize) -> bool>,
     pub variant_set_string: Option<unsafe extern "C" fn(value: *mut c_void, text: *const c_char) -> bool>,
+    /// Borrows the caller's key-values reference for this call. Zero selects SDK defaults.
+    pub spawn_entity_by_classname: Option<unsafe extern "C" fn(classname: *const c_char, key_values: u64) -> i32>,
 }
 
 #[repr(C)]
