@@ -220,7 +220,7 @@ impl crate::schema::wrappers::CCSPlayerController {
         );
     }
 
-    /// Returns whether the engine accepted the weapon switch.
+    /// Requests a switch and returns whether this weapon is active when the call completes.
     #[track_caller]
     pub fn switch_weapon(&self, weapon: &CBasePlayerWeapon) -> bool {
         expect_api(

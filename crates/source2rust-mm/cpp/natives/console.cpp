@@ -66,7 +66,7 @@ void RestoreGameRestart()
 
 // PostMessage and PrintText are adapted from CounterStrikeSharp.
 // GPL-3.0-or-later; original notice in THIRD_PARTY_NOTICES.md.
-void PostMessage(int32_t slot, INetworkMessageInternal* pNetMsg, const CNetMessage* data)
+void PostMessage(int32_t slot, NetMessageInfo_t* pNetMsg, const CNetMessage* data)
 {
     CPlayerBitVec recipients;
     if (slot >= 0)
@@ -81,7 +81,7 @@ void PrintText(int32_t slot, int32_t destination, const char* message)
     if (!message)
         return;
 
-    INetworkMessageInternal* pNetMsg = g_pNetworkMessages->FindNetworkMessagePartial("TextMsg");
+    NetMessageInfo_t* pNetMsg = g_pNetworkMessages->FindNetworkMessagePartial("TextMsg");
     if (!pNetMsg)
         return;
 

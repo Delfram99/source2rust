@@ -75,6 +75,11 @@ inline google::protobuf::Message* CNetMessage_Message(CNetMessage* message)
     return message ? static_cast<google::protobuf::Message*>(message->AsProto()) : nullptr;
 }
 
+inline void CNetMessage_Delete(CNetMessage* message)
+{
+    delete message;
+}
+
 inline void INetworkGameServer_BroadcastPrintfText(INetworkGameServer* self, const char* text)
 {
     self->BroadcastPrintf("%s", text);

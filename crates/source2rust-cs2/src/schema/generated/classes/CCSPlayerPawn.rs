@@ -116,7 +116,7 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_wasNotKilledNaturally", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_fImmuneToGunGameDamageTime", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bGunGameImmunity", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
-        SchemaFieldInfo { name: "m_flModifier0", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_flBigHeadScale", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_fMolotovDamageTime", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_angEyeAngles", ty: SchemaType { name: "QAngle", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
     ],
@@ -431,8 +431,8 @@ pub const F_IMMUNE_TO_GUN_GAME_DAMAGE_TIME: crate::schema::SchemaField<f32> = cr
 /// Typed descriptor for `CCSPlayerPawn::m_bGunGameImmunity`; offsets are resolved at runtime.
 pub const B_GUN_GAME_IMMUNITY: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CCSPlayerPawn", c"m_bGunGameImmunity");
 
-/// Typed descriptor for `CCSPlayerPawn::m_flModifier0`; offsets are resolved at runtime.
-pub const FL_MODIFIER0: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CCSPlayerPawn", c"m_flModifier0");
+/// Typed descriptor for `CCSPlayerPawn::m_flBigHeadScale`; offsets are resolved at runtime.
+pub const FL_BIG_HEAD_SCALE: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CCSPlayerPawn", c"m_flBigHeadScale");
 
 /// Typed descriptor for `CCSPlayerPawn::m_fMolotovDamageTime`; offsets are resolved at runtime.
 pub const F_MOLOTOV_DAMAGE_TIME: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CCSPlayerPawn", c"m_fMolotovDamageTime");

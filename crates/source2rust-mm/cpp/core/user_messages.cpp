@@ -14,7 +14,7 @@ namespace source2rust
 {
 namespace
 {
-INetworkMessageInternal* FindMessage(const char* name)
+NetMessageInfo_t* FindMessage(const char* name)
 {
     if (!name || !*name || !g_pNetworkMessages)
         return nullptr;
@@ -90,7 +90,7 @@ void UserMessageManager::DisconnectClient(int slot)
     filter.channel = nullptr;
 }
 
-KHook::Return<void> UserMessageManager::Hook_ChannelShutdown(INetChannel* channel, ENetworkDisconnectionReason)
+KHook::Return<void> UserMessageManager::Hook_ChannelShutdown(INetChannel* channel, ENetworkDisconnectionReason, const char*)
 {
     // Full server shutdown can destroy channels without a game-DLL ClientDisconnect callback.
     // Detach while the channel is still alive, before the engine frees its filters.
@@ -108,7 +108,7 @@ bool UserMessageManager::ClientFilter::FilterMessage(const CNetMessage* data, IN
         return false;
 
     auto* type = data->GetNetMessage();
-    if (!type || !manager.m_Subscriptions[1].contains(type->GetNetMessageInfo()->m_MessageId))
+    if (!type || !manager.m_Subscriptions[1].contains(type->GetMessageId()))
         return false;
 
     MessageContext message;
@@ -129,8 +129,7 @@ bool UserMessageManager::ClientFilter::FilterMessage(const CNetMessage* data, IN
 
 UserMessageManager::OwnedMessage::~OwnedMessage()
 {
-    if (data)
-        g_pNetworkMessages->DeallocateNetMessageAbstract(type, data);
+    delete data;
 }
 
 uint64_t UserMessageManager::NextHandle()
@@ -152,7 +151,7 @@ uint64_t UserMessageManager::CreateById(int32_t messageId)
     return Create(g_pNetworkMessages->FindNetworkMessageById(messageId));
 }
 
-uint64_t UserMessageManager::Create(INetworkMessageInternal* type)
+uint64_t UserMessageManager::Create(NetMessageInfo_t* type)
 {
     const auto owner = s2r_plugin_get_active();
     if (!type || !s2r_plugin_can_register(owner))
@@ -262,7 +261,7 @@ void UserMessageManager::ClearPlugin(uintptr_t owner)
 
 int32_t UserMessageManager::Dispatch(MessageContext& message, int32_t mode)
 {
-    const auto id = message.type->GetNetMessageInfo()->m_MessageId;
+    const auto id = message.type->GetMessageId();
     auto& entries = m_Subscriptions[message.sender >= 0];
     const auto found = entries.find(id);
     if (found == entries.end())
@@ -298,10 +297,10 @@ int32_t UserMessageManager::Dispatch(MessageContext& message, int32_t mode)
 }
 
 KHook::Return<void> UserMessageManager::Hook_PostEvent(IGameEventSystem* system, CSplitScreenSlot slot, bool localOnly, int clientCount, const uint64* clients,
-                                                       INetworkMessageInternal* type, const CNetMessage* data, unsigned long size, NetChannelBufType_t buffer)
+                                                       NetMessageInfo_t* type, const CNetMessage* data, unsigned long size, NetChannelBufType_t buffer)
 {
     auto& manager = g_UserMessages;
-    if (!manager.m_Current && !manager.m_Subscriptions[0].contains(type->GetNetMessageInfo()->m_MessageId))
+    if (!manager.m_Current && !manager.m_Subscriptions[0].contains(type->GetMessageId()))
         return {KHook::Action::Ignore};
 
     const uint64 recipients = RecipientMask(clientCount, clients);
@@ -318,7 +317,7 @@ KHook::Return<void> UserMessageManager::Hook_PostEvent(IGameEventSystem* system,
     return result;
 }
 
-KHook::Return<void> UserMessageManager::Hook_PostEventPost(IGameEventSystem*, CSplitScreenSlot, bool, int clientCount, const uint64* clients, INetworkMessageInternal* type,
+KHook::Return<void> UserMessageManager::Hook_PostEventPost(IGameEventSystem*, CSplitScreenSlot, bool, int clientCount, const uint64* clients, NetMessageInfo_t* type,
                                                            const CNetMessage* data, unsigned long, NetChannelBufType_t buffer)
 {
     auto& manager = g_UserMessages;

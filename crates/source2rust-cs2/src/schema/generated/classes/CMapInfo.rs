@@ -28,6 +28,7 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_flEnvPuddleRippleDirection", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flEnvWetnessCoverage", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flEnvWetnessDryingAmount", ty: SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_bFrostEnabled", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
     ],
 };
 
@@ -75,3 +76,6 @@ pub const FL_ENV_WETNESS_COVERAGE: crate::schema::SchemaField<f32> = crate::sche
 
 /// Typed descriptor for `CMapInfo::m_flEnvWetnessDryingAmount`; offsets are resolved at runtime.
 pub const FL_ENV_WETNESS_DRYING_AMOUNT: crate::schema::SchemaField<f32> = crate::schema::SchemaField::new(c"CMapInfo", c"m_flEnvWetnessDryingAmount");
+
+/// Typed descriptor for `CMapInfo::m_bFrostEnabled`; offsets are resolved at runtime.
+pub const B_FROST_ENABLED: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CMapInfo", c"m_bFrostEnabled");

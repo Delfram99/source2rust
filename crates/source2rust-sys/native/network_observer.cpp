@@ -367,7 +367,8 @@ private:
             if (!interested)
                 return;
 
-            const char* name = message->GetName();
+            const auto* info = message->GetNetMessage();
+            const char* name = info ? info->GetName() : nullptr;
             size_t name_size = 0;
             if (name)
                 while (name_size < 256 && name[name_size])

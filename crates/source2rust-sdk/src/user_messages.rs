@@ -24,7 +24,8 @@
 //! [`OwnedUserMessage::add_message`] appends a nested repeated message and returns
 //! its index. Unknown names, wrong types and invalid indices are errors, not defaults.
 //! Field reflection rejects engine schemas with `oneof`, weak fields or maps.
-//! [`UserMessage::debug_string`] uses the engine's formatter and remains available.
+//! [`UserMessage::debug_string`] formats a serialized snapshot. Messages without a
+//! bundled protobuf descriptor display numeric field tags.
 //! Writes to engine-owned messages are copied back through the engine's protobuf runtime.
 //!
 //! | Protobuf field | Rust value / method suffix | Example getter |

@@ -8,7 +8,7 @@
 )]
 
 pub const SDK_GAME: &str = "cs2";
-pub const SDK_REVISION: &str = "a9863cf0c9acf828cb113afa5e7ac514e2a82be1";
+pub const SDK_REVISION: &str = "58bebeb6e4aa342159638a88f6e4c05bd493e246";
 pub(crate) const INTERFACE_NAME: &core::ffi::CStr = c"S2R.Sdk.cs2.Api001";
 pub(crate) const DIAGNOSTICS_INTERFACE: &core::ffi::CStr = c"S2R.Sdk.cs2.Diagnostics001";
 

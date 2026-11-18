@@ -207,9 +207,7 @@
     "SetStringUserDataRequest_t",
     "StringUserData_t",
     "CNetMessage",
-    "INetworkMessageInternal",
     "NetMessageInfo_t",
-    "IProtobufBinding",
     "IConVarListener",
     "INetworkMessageProcessingPreFilter",
     "bf_read",
@@ -319,6 +317,7 @@
   "functions": [
     "source2rust::sdk_adapters::LoggingRegistry_Global",
     "source2rust::sdk_adapters::CNetMessage_Message",
+    "source2rust::sdk_adapters::CNetMessage_Delete",
     "source2rust::sdk_adapters::ProtobufDescriptor_Field",
     "source2rust::sdk_adapters::ProtobufDescriptor_FieldCount",
     "source2rust::sdk_adapters::ProtobufDescriptor_Find",

@@ -193,9 +193,9 @@ pub struct CCommand {
 }
 
 /// C++: `CCommandContext`. Opaque storage; initialize and destroy through native operations.
-#[repr(C, align(4))]
+#[repr(C, align(8))]
 pub struct CCommandContext {
-    _storage: [core::mem::MaybeUninit<u8>; 8],
+    _storage: [core::mem::MaybeUninit<u8>; 16],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
@@ -228,14 +228,6 @@ pub struct CConCommandMemberAccessor_CSchemaSystem_5550d0d0 {
 #[repr(C, align(8))]
 pub struct CConCommandMemberAccessor_CSpawnGroupMgrGameSystem_409c5ed6 {
     _storage: [core::mem::MaybeUninit<u8>; 64],
-    _pin: core::marker::PhantomPinned,
-    _thread: core::marker::PhantomData<*mut ()>,
-}
-
-/// C++: `CConVar<int>`. Incomplete native type; use only behind a pointer.
-#[repr(C)]
-pub struct CConVar_int_01713f26 {
-    _opaque: [u8; 0],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
@@ -1499,7 +1491,7 @@ pub struct CUtlBuffer {
 /// C++: `CUtlCharConversion`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(8))]
 pub struct CUtlCharConversion {
-    _storage: [core::mem::MaybeUninit<u8>; 4376],
+    _storage: [core::mem::MaybeUninit<u8>; 4392],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
@@ -1956,6 +1948,14 @@ pub struct CUtlVector_const_CSchemaClassInfo_40baf2f8 {
 #[repr(C, align(8))]
 pub struct CUtlVector_const_ResourceBindingBase_t_f4150040 {
     _storage: [core::mem::MaybeUninit<u8>; 24],
+    _pin: core::marker::PhantomPinned,
+    _thread: core::marker::PhantomData<*mut ()>,
+}
+
+/// C++: `CUtlVector<unsigned char>`. Incomplete native type; use only behind a pointer.
+#[repr(C)]
+pub struct CUtlVector_unsigned_char_dacfa2b3 {
+    _opaque: [u8; 0],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
@@ -3520,14 +3520,6 @@ pub struct INetworkGameServer {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
-/// C++: `INetworkMessageInternal`. Opaque storage; initialize and destroy through native operations.
-#[repr(C, align(8))]
-pub struct INetworkMessageInternal {
-    _storage: [core::mem::MaybeUninit<u8>; 8],
-    _pin: core::marker::PhantomPinned,
-    _thread: core::marker::PhantomData<*mut ()>,
-}
-
 /// C++: `INetworkMessageProcessingPreFilter`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(8))]
 pub struct INetworkMessageProcessingPreFilter {
@@ -3540,14 +3532,6 @@ pub struct INetworkMessageProcessingPreFilter {
 #[repr(C, align(8))]
 pub struct INetworkMessages {
     _storage: [core::mem::MaybeUninit<u8>; 8],
-    _pin: core::marker::PhantomPinned,
-    _thread: core::marker::PhantomData<*mut ()>,
-}
-
-/// C++: `INetworkSerializerBindingBuildFilter`. Incomplete native type; use only behind a pointer.
-#[repr(C)]
-pub struct INetworkSerializerBindingBuildFilter {
-    _opaque: [u8; 0],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
@@ -3628,14 +3612,6 @@ pub struct IPolymorphicMetadataHelper {
 #[repr(C, align(8))]
 pub struct IPrerequisite {
     _storage: [core::mem::MaybeUninit<u8>; 16],
-    _pin: core::marker::PhantomPinned,
-    _thread: core::marker::PhantomData<*mut ()>,
-}
-
-/// C++: `IProtobufBinding`. Opaque storage; initialize and destroy through native operations.
-#[repr(C, align(8))]
-pub struct IProtobufBinding {
-    _storage: [core::mem::MaybeUninit<u8>; 8],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
@@ -6881,6 +6857,11 @@ pub const NetChannelBufType_t_BUF_DEFAULT: i8 = -1;
 pub const NetChannelBufType_t_BUF_RELIABLE: i8 = 1;
 pub const NetChannelBufType_t_BUF_UNRELIABLE: i8 = 0;
 pub const NetChannelBufType_t_BUF_VOICE: i8 = 2;
+pub const NetRecvLimitMode_t_NET_RECV_LIMIT_MODE_CLIENT: u32 = 1;
+pub const NetRecvLimitMode_t_NET_RECV_LIMIT_MODE_DEFAULT: u32 = 0;
+pub const NetRecvLimitMode_t_NET_RECV_LIMIT_MODE_DEMO: u32 = 4;
+pub const NetRecvLimitMode_t_NET_RECV_LIMIT_MODE_P2P: u32 = 3;
+pub const NetRecvLimitMode_t_NET_RECV_LIMIT_MODE_SERVER: u32 = 2;
 pub const NetworkClassKind_t_ClassKind_Abstract: u32 = 4;
 pub const NetworkClassKind_t_ClassKind_Polymorphic: u32 = 2;
 pub const NetworkClassKind_t_ClassKind_PolymorphicWithStaticClassInfo: u32 = 3;

@@ -85,6 +85,7 @@ use source2rust_host::schema::SchemaObject;
 /// | `m_iMatchStats_PlayersAlive_CT` | `int32[30]` | [`match_stats_players_alive_ct()`](Self::match_stats_players_alive_ct) → `SchemaArray<i32>` | Through supported collection operations |
 /// | `m_iMatchStats_PlayersAlive_T` | `int32[30]` | [`match_stats_players_alive_t()`](Self::match_stats_players_alive_t) → `SchemaArray<i32>` | Through supported collection operations |
 /// | `m_TeamRespawnWaveTimes` | `float32[32]` | [`team_respawn_wave_times()`](Self::team_respawn_wave_times) → `SchemaArray<f32>` | Through supported collection operations |
+/// | `m_nActiveMutators` | `int32` | [`active_mutators()`](Self::active_mutators) → `i32` | [`set_active_mutators()`](Self::set_active_mutators) |
 /// | `m_flNextRespawnWave` | `float32[32]` | [`next_respawn_wave()`](Self::next_respawn_wave) → `SchemaArray<f32>` | Through supported collection operations |
 /// | `m_vMinimapMins` | `Vector` | [`minimap_mins()`](Self::minimap_mins) → `Vector` | [`set_minimap_mins()`](Self::set_minimap_mins) |
 /// | `m_vMinimapMaxs` | `Vector` | [`minimap_maxs()`](Self::minimap_maxs) → `Vector` | [`set_minimap_maxs()`](Self::set_minimap_maxs) |
@@ -123,6 +124,7 @@ use source2rust_host::schema::SchemaObject;
 /// | `m_numSpectatorsCountMax` | `uint32` | [`num_spectators_count_max()`](Self::num_spectators_count_max) → `u32` | [`set_num_spectators_count_max()`](Self::set_num_spectators_count_max) |
 /// | `m_numSpectatorsCountMaxTV` | `uint32` | [`num_spectators_count_max_tv()`](Self::num_spectators_count_max_tv) → `u32` | [`set_num_spectators_count_max_tv()`](Self::set_num_spectators_count_max_tv) |
 /// | `m_numSpectatorsCountMaxLnk` | `uint32` | [`num_spectators_count_max_lnk()`](Self::num_spectators_count_max_lnk) → `u32` | [`set_num_spectators_count_max_lnk()`](Self::set_num_spectators_count_max_lnk) |
+/// | `m_bQueuedMatchmakingReportedRoundStatsPendingSend` | `bool` | [`queued_matchmaking_reported_round_stats_pending_send()`](Self::queued_matchmaking_reported_round_stats_pending_send) → `bool` | [`set_queued_matchmaking_reported_round_stats_pending_send()`](Self::set_queued_matchmaking_reported_round_stats_pending_send) |
 /// | `m_nCTsAliveAtFreezetimeEnd` | `int32` | [`c_ts_alive_at_freezetime_end()`](Self::c_ts_alive_at_freezetime_end) → `i32` | [`set_c_ts_alive_at_freezetime_end()`](Self::set_c_ts_alive_at_freezetime_end) |
 /// | `m_nTerroristsAliveAtFreezetimeEnd` | `int32` | [`terrorists_alive_at_freezetime_end()`](Self::terrorists_alive_at_freezetime_end) → `i32` | [`set_terrorists_alive_at_freezetime_end()`](Self::set_terrorists_alive_at_freezetime_end) |
 /// | `m_bForceTeamChangeSilent` | `bool` | [`force_team_change_silent()`](Self::force_team_change_silent) → `bool` | [`set_force_team_change_silent()`](Self::set_force_team_change_silent) |
@@ -1843,6 +1845,34 @@ impl CCSGameRules {
         <crate::schema::SchemaArray<f32>>::new(self.object().follow(field.class, field.field))
     }
 
+    /// Accesses engine field `CCSGameRules::m_nActiveMutators` (`int32`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_active_mutators` to handle errors.
+    #[track_caller]
+    pub fn active_mutators(&self) -> i32 {
+        crate::schema::expect_access(self.try_active_mutators(), "CCSGameRules::m_nActiveMutators")
+    }
+
+    /// Reads `active_mutators`, returning an error for an invalid object or incompatible schema.
+    pub fn try_active_mutators(&self) -> Result<i32, crate::ApiError> {
+        let field = &fields::N_ACTIVE_MUTATORS;
+        self.object().get_int(field.class, field.field)
+    }
+
+    /// Writes `active_mutators` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_active_mutators` to handle errors.
+    #[track_caller]
+    pub fn set_active_mutators(&self, value: i32) {
+        crate::schema::expect_access(self.try_set_active_mutators(value), "CCSGameRules::m_nActiveMutators");
+    }
+
+    /// Writes `active_mutators` with network notification, returning access errors to the caller.
+    pub fn try_set_active_mutators(&self, value: i32) -> Result<(), crate::ApiError> {
+        let field = &fields::N_ACTIVE_MUTATORS;
+        self.object().set_int(field.class, field.field, value, true)
+    }
+
     /// Accesses engine field `CCSGameRules::m_flNextRespawnWave` (`float32[32]`).
     pub fn next_respawn_wave(&self) -> crate::schema::SchemaArray<f32> {
         let field = &fields::FL_NEXT_RESPAWN_WAVE;
@@ -2759,6 +2789,34 @@ impl CCSGameRules {
     pub fn try_set_num_spectators_count_max_lnk(&self, value: u32) -> Result<(), crate::ApiError> {
         let field = &fields::NUM_SPECTATORS_COUNT_MAX_LNK;
         crate::schema::SchemaWrite::write_schema(&value, &self.object().follow(field.class, field.field))
+    }
+
+    /// Accesses engine field `CCSGameRules::m_bQueuedMatchmakingReportedRoundStatsPendingSend` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_queued_matchmaking_reported_round_stats_pending_send` to handle errors.
+    #[track_caller]
+    pub fn queued_matchmaking_reported_round_stats_pending_send(&self) -> bool {
+        crate::schema::expect_access(self.try_queued_matchmaking_reported_round_stats_pending_send(), "CCSGameRules::m_bQueuedMatchmakingReportedRoundStatsPendingSend")
+    }
+
+    /// Reads `queued_matchmaking_reported_round_stats_pending_send`, returning an error for an invalid object or incompatible schema.
+    pub fn try_queued_matchmaking_reported_round_stats_pending_send(&self) -> Result<bool, crate::ApiError> {
+        let field = &fields::B_QUEUED_MATCHMAKING_REPORTED_ROUND_STATS_PENDING_SEND;
+        self.object().get_bool(field.class, field.field)
+    }
+
+    /// Writes `queued_matchmaking_reported_round_stats_pending_send` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_queued_matchmaking_reported_round_stats_pending_send` to handle errors.
+    #[track_caller]
+    pub fn set_queued_matchmaking_reported_round_stats_pending_send(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_queued_matchmaking_reported_round_stats_pending_send(value), "CCSGameRules::m_bQueuedMatchmakingReportedRoundStatsPendingSend");
+    }
+
+    /// Writes `queued_matchmaking_reported_round_stats_pending_send` with network notification, returning access errors to the caller.
+    pub fn try_set_queued_matchmaking_reported_round_stats_pending_send(&self, value: bool) -> Result<(), crate::ApiError> {
+        let field = &fields::B_QUEUED_MATCHMAKING_REPORTED_ROUND_STATS_PENDING_SEND;
+        self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// Accesses engine field `CCSGameRules::m_nCTsAliveAtFreezetimeEnd` (`int32`).

@@ -36,6 +36,8 @@ pub const ENUM: SchemaEnum = SchemaEnum {
         SchemaEnumItem { name: "WPN_ANIMSTATE_SILENCER_REMOVE", value: 0x259 },
         SchemaEnumItem { name: "WPN_ANIMSTATE_RELOAD", value: 0x320 },
         SchemaEnumItem { name: "WPN_ANIMSTATE_RELOAD_OUTRO", value: 0x321 },
+        SchemaEnumItem { name: "WPN_ANIMSTATE_RELOAD_SILENT", value: 0x322 },
+        SchemaEnumItem { name: "WPN_ANIMSTATE_RELOAD_OUTRO_SILENT", value: 0x323 },
         SchemaEnumItem { name: "WPN_ANIMSTATE_INSPECT", value: 0x3E8 },
         SchemaEnumItem { name: "WPN_ANIMSTATE_INSPECT_OUTRO", value: 0x3E9 },
         SchemaEnumItem { name: "WPN_ANIMSTATE_INVENTORY_UI_TUMBLE", value: 0x5DC },
@@ -79,6 +81,8 @@ pub const ENUM: SchemaEnum = SchemaEnum {
 /// | [`WPN_ANIMSTATE_SILENCER_REMOVE`](Self::WPN_ANIMSTATE_SILENCER_REMOVE) | `0x0259` |
 /// | [`WPN_ANIMSTATE_RELOAD`](Self::WPN_ANIMSTATE_RELOAD) | `0x0320` |
 /// | [`WPN_ANIMSTATE_RELOAD_OUTRO`](Self::WPN_ANIMSTATE_RELOAD_OUTRO) | `0x0321` |
+/// | [`WPN_ANIMSTATE_RELOAD_SILENT`](Self::WPN_ANIMSTATE_RELOAD_SILENT) | `0x0322` |
+/// | [`WPN_ANIMSTATE_RELOAD_OUTRO_SILENT`](Self::WPN_ANIMSTATE_RELOAD_OUTRO_SILENT) | `0x0323` |
 /// | [`WPN_ANIMSTATE_INSPECT`](Self::WPN_ANIMSTATE_INSPECT) | `0x03E8` |
 /// | [`WPN_ANIMSTATE_INSPECT_OUTRO`](Self::WPN_ANIMSTATE_INSPECT_OUTRO) | `0x03E9` |
 /// | [`WPN_ANIMSTATE_INVENTORY_UI_TUMBLE`](Self::WPN_ANIMSTATE_INVENTORY_UI_TUMBLE) | `0x05DC` |
@@ -141,6 +145,10 @@ impl WeaponGameplayAnimState {
     pub const WPN_ANIMSTATE_RELOAD: Self = Self(800i64 as u16);
     /// Engine constant `WPN_ANIMSTATE_RELOAD_OUTRO` (value `801`).
     pub const WPN_ANIMSTATE_RELOAD_OUTRO: Self = Self(801i64 as u16);
+    /// Engine constant `WPN_ANIMSTATE_RELOAD_SILENT` (value `802`).
+    pub const WPN_ANIMSTATE_RELOAD_SILENT: Self = Self(802i64 as u16);
+    /// Engine constant `WPN_ANIMSTATE_RELOAD_OUTRO_SILENT` (value `803`).
+    pub const WPN_ANIMSTATE_RELOAD_OUTRO_SILENT: Self = Self(803i64 as u16);
     /// Engine constant `WPN_ANIMSTATE_INSPECT` (value `1000`).
     pub const WPN_ANIMSTATE_INSPECT: Self = Self(1000i64 as u16);
     /// Engine constant `WPN_ANIMSTATE_INSPECT_OUTRO` (value `1001`).

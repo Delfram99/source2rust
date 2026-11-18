@@ -38,6 +38,7 @@ use source2rust_host::schema::SchemaObject;
 /// | `m_flEnvPuddleRippleDirection` | `float32` | [`env_puddle_ripple_direction()`](Self::env_puddle_ripple_direction) → `f32` | [`set_env_puddle_ripple_direction()`](Self::set_env_puddle_ripple_direction) |
 /// | `m_flEnvWetnessCoverage` | `float32` | [`env_wetness_coverage()`](Self::env_wetness_coverage) → `f32` | [`set_env_wetness_coverage()`](Self::set_env_wetness_coverage) |
 /// | `m_flEnvWetnessDryingAmount` | `float32` | [`env_wetness_drying_amount()`](Self::env_wetness_drying_amount) → `f32` | [`set_env_wetness_drying_amount()`](Self::set_env_wetness_drying_amount) |
+/// | `m_bFrostEnabled` | `bool` | [`frost_enabled()`](Self::frost_enabled) → `bool` | [`set_frost_enabled()`](Self::set_frost_enabled) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CMapInfo(pub(crate) super::CPointEntity);
 
@@ -490,6 +491,34 @@ impl CMapInfo {
     pub fn try_set_env_wetness_drying_amount(&self, value: f32) -> Result<(), crate::ApiError> {
         let field = &fields::FL_ENV_WETNESS_DRYING_AMOUNT;
         self.object().set_float(field.class, field.field, value, true)
+    }
+
+    /// Accesses engine field `CMapInfo::m_bFrostEnabled` (`bool`).
+    ///
+    /// Panics on invalid object or incompatible schema; use `try_frost_enabled` to handle errors.
+    #[track_caller]
+    pub fn frost_enabled(&self) -> bool {
+        crate::schema::expect_access(self.try_frost_enabled(), "CMapInfo::m_bFrostEnabled")
+    }
+
+    /// Reads `frost_enabled`, returning an error for an invalid object or incompatible schema.
+    pub fn try_frost_enabled(&self) -> Result<bool, crate::ApiError> {
+        let field = &fields::B_FROST_ENABLED;
+        self.object().get_bool(field.class, field.field)
+    }
+
+    /// Writes `frost_enabled` and notifies networking when applicable.
+    ///
+    /// Panics on failure; use `try_set_frost_enabled` to handle errors.
+    #[track_caller]
+    pub fn set_frost_enabled(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_frost_enabled(value), "CMapInfo::m_bFrostEnabled");
+    }
+
+    /// Writes `frost_enabled` with network notification, returning access errors to the caller.
+    pub fn try_set_frost_enabled(&self, value: bool) -> Result<(), crate::ApiError> {
+        let field = &fields::B_FROST_ENABLED;
+        self.object().set_bool(field.class, field.field, value, true)
     }
 
     /// Views the same checked path as its `CPointEntity` base class.

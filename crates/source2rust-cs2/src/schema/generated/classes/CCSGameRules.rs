@@ -75,6 +75,7 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_iMatchStats_PlayersAlive_CT", ty: SchemaType { name: "int32[30]", category: TypeCategory::FixedArray, atomic: None, inner: Some(&SchemaType { name: "int32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None }), array_size: Some(30) } },
         SchemaFieldInfo { name: "m_iMatchStats_PlayersAlive_T", ty: SchemaType { name: "int32[30]", category: TypeCategory::FixedArray, atomic: None, inner: Some(&SchemaType { name: "int32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None }), array_size: Some(30) } },
         SchemaFieldInfo { name: "m_TeamRespawnWaveTimes", ty: SchemaType { name: "float32[32]", category: TypeCategory::FixedArray, atomic: None, inner: Some(&SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None }), array_size: Some(32) } },
+        SchemaFieldInfo { name: "m_nActiveMutators", ty: SchemaType { name: "int32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_flNextRespawnWave", ty: SchemaType { name: "float32[32]", category: TypeCategory::FixedArray, atomic: None, inner: Some(&SchemaType { name: "float32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None }), array_size: Some(32) } },
         SchemaFieldInfo { name: "m_vMinimapMins", ty: SchemaType { name: "Vector", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_vMinimapMaxs", ty: SchemaType { name: "Vector", category: TypeCategory::Atomic, atomic: Some(AtomicCategory::Basic), inner: None, array_size: None } },
@@ -113,6 +114,7 @@ pub const CLASS: SchemaClass = SchemaClass {
         SchemaFieldInfo { name: "m_numSpectatorsCountMax", ty: SchemaType { name: "uint32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_numSpectatorsCountMaxTV", ty: SchemaType { name: "uint32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_numSpectatorsCountMaxLnk", ty: SchemaType { name: "uint32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
+        SchemaFieldInfo { name: "m_bQueuedMatchmakingReportedRoundStatsPendingSend", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_nCTsAliveAtFreezetimeEnd", ty: SchemaType { name: "int32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_nTerroristsAliveAtFreezetimeEnd", ty: SchemaType { name: "int32", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
         SchemaFieldInfo { name: "m_bForceTeamChangeSilent", ty: SchemaType { name: "bool", category: TypeCategory::Builtin, atomic: None, inner: None, array_size: None } },
@@ -390,6 +392,9 @@ pub const I_MATCH_STATS_PLAYERS_ALIVE_T: crate::schema::SchemaField<crate::schem
 /// Typed descriptor for `CCSGameRules::m_TeamRespawnWaveTimes`; offsets are resolved at runtime.
 pub const TEAM_RESPAWN_WAVE_TIMES: crate::schema::SchemaField<crate::schema::SchemaArray<f32>> = crate::schema::SchemaField::new(c"CCSGameRules", c"m_TeamRespawnWaveTimes");
 
+/// Typed descriptor for `CCSGameRules::m_nActiveMutators`; offsets are resolved at runtime.
+pub const N_ACTIVE_MUTATORS: crate::schema::SchemaField<i32> = crate::schema::SchemaField::new(c"CCSGameRules", c"m_nActiveMutators");
+
 /// Typed descriptor for `CCSGameRules::m_flNextRespawnWave`; offsets are resolved at runtime.
 pub const FL_NEXT_RESPAWN_WAVE: crate::schema::SchemaField<crate::schema::SchemaArray<f32>> = crate::schema::SchemaField::new(c"CCSGameRules", c"m_flNextRespawnWave");
 
@@ -503,6 +508,9 @@ pub const NUM_SPECTATORS_COUNT_MAX_TV: crate::schema::SchemaField<u32> = crate::
 
 /// Typed descriptor for `CCSGameRules::m_numSpectatorsCountMaxLnk`; offsets are resolved at runtime.
 pub const NUM_SPECTATORS_COUNT_MAX_LNK: crate::schema::SchemaField<u32> = crate::schema::SchemaField::new(c"CCSGameRules", c"m_numSpectatorsCountMaxLnk");
+
+/// Typed descriptor for `CCSGameRules::m_bQueuedMatchmakingReportedRoundStatsPendingSend`; offsets are resolved at runtime.
+pub const B_QUEUED_MATCHMAKING_REPORTED_ROUND_STATS_PENDING_SEND: crate::schema::SchemaField<bool> = crate::schema::SchemaField::new(c"CCSGameRules", c"m_bQueuedMatchmakingReportedRoundStatsPendingSend");
 
 /// Typed descriptor for `CCSGameRules::m_nCTsAliveAtFreezetimeEnd`; offsets are resolved at runtime.
 pub const N_C_TS_ALIVE_AT_FREEZETIME_END: crate::schema::SchemaField<i32> = crate::schema::SchemaField::new(c"CCSGameRules", c"m_nCTsAliveAtFreezetimeEnd");

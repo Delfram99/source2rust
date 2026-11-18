@@ -3,6 +3,9 @@
 #include "../core/user_messages.hpp"
 #include "../core/sdk/protobuf.hpp"
 
+#include <google/protobuf/text_format.h>
+#include <google/protobuf/unknown_field_set.h>
+
 namespace source2rust
 {
 
@@ -29,7 +32,7 @@ bool UserMessageSend(uint64_t handle)
 const char* UserMessageGetName(uint64_t handle)
 {
     auto* message = g_UserMessages.Find(handle);
-    return message ? message->type->GetUnscopedName() : nullptr;
+    return message ? message->type->GetName() : nullptr;
 }
 
 const char* UserMessageGetTypeName(uint64_t handle)
@@ -42,7 +45,7 @@ const char* UserMessageGetTypeName(uint64_t handle)
 int32_t UserMessageGetId(uint64_t handle)
 {
     auto* message = g_UserMessages.Find(handle);
-    return message ? message->type->GetNetMessageInfo()->m_MessageId : -1;
+    return message ? message->type->GetMessageId() : -1;
 }
 
 int32_t UserMessageGetSender(uint64_t handle)
@@ -144,13 +147,25 @@ bool UserMessageClearField(uint64_t handle, const char* field)
 bool UserMessageDebugString(uint64_t handle, uint8_t* output, uint32_t capacity, uint32_t* length)
 {
     auto* message = g_UserMessages.Find(handle);
-    const auto* info = message && message->type ? message->type->GetNetMessageInfo() : nullptr;
-    if (!info || !info->m_pBinding)
+    if (!message)
         return false;
 
-    CUtlString text;
-    info->m_pBinding->ToString(message->data, text);
-    return protobuf::CopyBytes(text.String(), output, capacity, length);
+    const auto& proto = message->Proto();
+    std::string bytes;
+    if (!proto.SerializePartialToString(&bytes))
+        return false;
+
+    const auto* descriptor = google::protobuf::DescriptorPool::generated_pool()->FindMessageTypeByName(proto.GetDescriptor()->full_name());
+    const auto* prototype = descriptor ? google::protobuf::MessageFactory::generated_factory()->GetPrototype(descriptor) : nullptr;
+    if (!prototype)
+    {
+        google::protobuf::UnknownFieldSet fields;
+        std::string text;
+        return fields.ParseFromString(bytes) && google::protobuf::TextFormat::PrintUnknownFieldsToString(fields, &text) && protobuf::CopyBytes(text, output, capacity, length);
+    }
+
+    std::unique_ptr<google::protobuf::Message> local(prototype->New());
+    return local->ParsePartialFromString(bytes) && protobuf::CopyBytes(local->DebugString(), output, capacity, length);
 }
 
 bool UserMessageHook(int32_t messageId, int32_t mode, bool incoming, S2RUserMessageCallback callback)

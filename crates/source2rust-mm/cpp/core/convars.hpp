@@ -14,7 +14,7 @@
 class CServerSideClient;
 class CCLCMsg_RespondCvarValue;
 class CNETMsg_SetConVar;
-class INetworkMessageInternal;
+struct NetMessageInfo_t;
 template <typename T>
 class CNetMessagePB;
 
@@ -91,7 +91,7 @@ private:
     uintptr_t m_NextHook = 1;
     uint32_t m_NextCookie = 0;
     std::unique_ptr<KHook::Virtual<CServerSideClient, bool, const CNetMessagePB<CCLCMsg_RespondCvarValue>&>> m_ResponseHook;
-    INetworkMessageInternal* m_ReplicationType = nullptr;
+    NetMessageInfo_t* m_ReplicationType = nullptr;
     std::unique_ptr<CNetMessagePB<CNETMsg_SetConVar>> m_ReplicationMessage;
     bool m_Initialized = false;
     bool m_CancellingQueries = false;

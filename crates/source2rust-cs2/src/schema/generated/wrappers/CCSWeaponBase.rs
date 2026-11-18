@@ -53,11 +53,10 @@ use source2rust_host::schema::SchemaObject;
 /// | `m_bIsHauledBack` | `bool` | [`is_hauled_back()`](Self::is_hauled_back) → `bool` | [`set_is_hauled_back()`](Self::set_is_hauled_back) |
 /// | `m_bSilencerOn` | `bool` | [`silencer_on()`](Self::silencer_on) → `bool` | [`set_silencer_on()`](Self::set_silencer_on) |
 /// | `m_flTimeSilencerSwitchComplete` | `float32` | [`time_silencer_switch_complete()`](Self::time_silencer_switch_complete) → `f32` | [`set_time_silencer_switch_complete()`](Self::set_time_silencer_switch_complete) |
-/// | `m_bStealthy` | `bool` | [`stealthy()`](Self::stealthy) → `bool` | [`set_stealthy()`](Self::set_stealthy) |
+/// | `m_bIsInStealthReload` | `bool` | [`is_in_stealth_reload()`](Self::is_in_stealth_reload) → `bool` | [`set_is_in_stealth_reload()`](Self::set_is_in_stealth_reload) |
 /// | `m_bInSilentReloadSection` | `bool` | [`in_silent_reload_section()`](Self::in_silent_reload_section) → `bool` | [`set_in_silent_reload_section()`](Self::set_in_silent_reload_section) |
-/// | `m_bSilentReloadStatCounted` | `bool` | [`silent_reload_stat_counted()`](Self::silent_reload_stat_counted) → `bool` | [`set_silent_reload_stat_counted()`](Self::set_silent_reload_stat_counted) |
 /// | `m_bSilentReloadStatPending` | `bool` | [`silent_reload_stat_pending()`](Self::silent_reload_stat_pending) → `bool` | [`set_silent_reload_stat_pending()`](Self::set_silent_reload_stat_pending) |
-/// | `m_flStealthHoldStartTime` | `float32` | [`stealth_hold_start_time()`](Self::stealth_hold_start_time) → `f32` | [`set_stealth_hold_start_time()`](Self::set_stealth_hold_start_time) |
+/// | `m_flStealthReloadHoldStartTime` | `float32` | [`stealth_reload_hold_start_time()`](Self::stealth_reload_hold_start_time) → `f32` | [`set_stealth_reload_hold_start_time()`](Self::set_stealth_reload_hold_start_time) |
 /// | `m_bReloadHeldSinceStart` | `bool` | [`reload_held_since_start()`](Self::reload_held_since_start) → `bool` | [`set_reload_held_since_start()`](Self::set_reload_held_since_start) |
 /// | `m_flWeaponActionPlaybackRate` | `float32` | [`weapon_action_playback_rate()`](Self::weapon_action_playback_rate) → `f32` | [`set_weapon_action_playback_rate()`](Self::set_weapon_action_playback_rate) |
 /// | `m_iOriginalTeamNumber` | `int32` | [`original_team_number()`](Self::original_team_number) → `i32` | [`set_original_team_number()`](Self::set_original_team_number) |
@@ -934,31 +933,31 @@ impl CCSWeaponBase {
         self.object().set_float(field.class, field.field, value, true)
     }
 
-    /// Accesses engine field `CCSWeaponBase::m_bStealthy` (`bool`).
+    /// Accesses engine field `CCSWeaponBase::m_bIsInStealthReload` (`bool`).
     ///
-    /// Panics on invalid object or incompatible schema; use `try_stealthy` to handle errors.
+    /// Panics on invalid object or incompatible schema; use `try_is_in_stealth_reload` to handle errors.
     #[track_caller]
-    pub fn stealthy(&self) -> bool {
-        crate::schema::expect_access(self.try_stealthy(), "CCSWeaponBase::m_bStealthy")
+    pub fn is_in_stealth_reload(&self) -> bool {
+        crate::schema::expect_access(self.try_is_in_stealth_reload(), "CCSWeaponBase::m_bIsInStealthReload")
     }
 
-    /// Reads `stealthy`, returning an error for an invalid object or incompatible schema.
-    pub fn try_stealthy(&self) -> Result<bool, crate::ApiError> {
-        let field = &fields::B_STEALTHY;
+    /// Reads `is_in_stealth_reload`, returning an error for an invalid object or incompatible schema.
+    pub fn try_is_in_stealth_reload(&self) -> Result<bool, crate::ApiError> {
+        let field = &fields::B_IS_IN_STEALTH_RELOAD;
         self.object().get_bool(field.class, field.field)
     }
 
-    /// Writes `stealthy` and notifies networking when applicable.
+    /// Writes `is_in_stealth_reload` and notifies networking when applicable.
     ///
-    /// Panics on failure; use `try_set_stealthy` to handle errors.
+    /// Panics on failure; use `try_set_is_in_stealth_reload` to handle errors.
     #[track_caller]
-    pub fn set_stealthy(&self, value: bool) {
-        crate::schema::expect_access(self.try_set_stealthy(value), "CCSWeaponBase::m_bStealthy");
+    pub fn set_is_in_stealth_reload(&self, value: bool) {
+        crate::schema::expect_access(self.try_set_is_in_stealth_reload(value), "CCSWeaponBase::m_bIsInStealthReload");
     }
 
-    /// Writes `stealthy` with network notification, returning access errors to the caller.
-    pub fn try_set_stealthy(&self, value: bool) -> Result<(), crate::ApiError> {
-        let field = &fields::B_STEALTHY;
+    /// Writes `is_in_stealth_reload` with network notification, returning access errors to the caller.
+    pub fn try_set_is_in_stealth_reload(&self, value: bool) -> Result<(), crate::ApiError> {
+        let field = &fields::B_IS_IN_STEALTH_RELOAD;
         self.object().set_bool(field.class, field.field, value, true)
     }
 
@@ -990,34 +989,6 @@ impl CCSWeaponBase {
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// Accesses engine field `CCSWeaponBase::m_bSilentReloadStatCounted` (`bool`).
-    ///
-    /// Panics on invalid object or incompatible schema; use `try_silent_reload_stat_counted` to handle errors.
-    #[track_caller]
-    pub fn silent_reload_stat_counted(&self) -> bool {
-        crate::schema::expect_access(self.try_silent_reload_stat_counted(), "CCSWeaponBase::m_bSilentReloadStatCounted")
-    }
-
-    /// Reads `silent_reload_stat_counted`, returning an error for an invalid object or incompatible schema.
-    pub fn try_silent_reload_stat_counted(&self) -> Result<bool, crate::ApiError> {
-        let field = &fields::B_SILENT_RELOAD_STAT_COUNTED;
-        self.object().get_bool(field.class, field.field)
-    }
-
-    /// Writes `silent_reload_stat_counted` and notifies networking when applicable.
-    ///
-    /// Panics on failure; use `try_set_silent_reload_stat_counted` to handle errors.
-    #[track_caller]
-    pub fn set_silent_reload_stat_counted(&self, value: bool) {
-        crate::schema::expect_access(self.try_set_silent_reload_stat_counted(value), "CCSWeaponBase::m_bSilentReloadStatCounted");
-    }
-
-    /// Writes `silent_reload_stat_counted` with network notification, returning access errors to the caller.
-    pub fn try_set_silent_reload_stat_counted(&self, value: bool) -> Result<(), crate::ApiError> {
-        let field = &fields::B_SILENT_RELOAD_STAT_COUNTED;
-        self.object().set_bool(field.class, field.field, value, true)
-    }
-
     /// Accesses engine field `CCSWeaponBase::m_bSilentReloadStatPending` (`bool`).
     ///
     /// Panics on invalid object or incompatible schema; use `try_silent_reload_stat_pending` to handle errors.
@@ -1046,31 +1017,31 @@ impl CCSWeaponBase {
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// Accesses engine field `CCSWeaponBase::m_flStealthHoldStartTime` (`float32`).
+    /// Accesses engine field `CCSWeaponBase::m_flStealthReloadHoldStartTime` (`float32`).
     ///
-    /// Panics on invalid object or incompatible schema; use `try_stealth_hold_start_time` to handle errors.
+    /// Panics on invalid object or incompatible schema; use `try_stealth_reload_hold_start_time` to handle errors.
     #[track_caller]
-    pub fn stealth_hold_start_time(&self) -> f32 {
-        crate::schema::expect_access(self.try_stealth_hold_start_time(), "CCSWeaponBase::m_flStealthHoldStartTime")
+    pub fn stealth_reload_hold_start_time(&self) -> f32 {
+        crate::schema::expect_access(self.try_stealth_reload_hold_start_time(), "CCSWeaponBase::m_flStealthReloadHoldStartTime")
     }
 
-    /// Reads `stealth_hold_start_time`, returning an error for an invalid object or incompatible schema.
-    pub fn try_stealth_hold_start_time(&self) -> Result<f32, crate::ApiError> {
-        let field = &fields::FL_STEALTH_HOLD_START_TIME;
+    /// Reads `stealth_reload_hold_start_time`, returning an error for an invalid object or incompatible schema.
+    pub fn try_stealth_reload_hold_start_time(&self) -> Result<f32, crate::ApiError> {
+        let field = &fields::FL_STEALTH_RELOAD_HOLD_START_TIME;
         self.object().get_float(field.class, field.field)
     }
 
-    /// Writes `stealth_hold_start_time` and notifies networking when applicable.
+    /// Writes `stealth_reload_hold_start_time` and notifies networking when applicable.
     ///
-    /// Panics on failure; use `try_set_stealth_hold_start_time` to handle errors.
+    /// Panics on failure; use `try_set_stealth_reload_hold_start_time` to handle errors.
     #[track_caller]
-    pub fn set_stealth_hold_start_time(&self, value: f32) {
-        crate::schema::expect_access(self.try_set_stealth_hold_start_time(value), "CCSWeaponBase::m_flStealthHoldStartTime");
+    pub fn set_stealth_reload_hold_start_time(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_stealth_reload_hold_start_time(value), "CCSWeaponBase::m_flStealthReloadHoldStartTime");
     }
 
-    /// Writes `stealth_hold_start_time` with network notification, returning access errors to the caller.
-    pub fn try_set_stealth_hold_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
-        let field = &fields::FL_STEALTH_HOLD_START_TIME;
+    /// Writes `stealth_reload_hold_start_time` with network notification, returning access errors to the caller.
+    pub fn try_set_stealth_reload_hold_start_time(&self, value: f32) -> Result<(), crate::ApiError> {
+        let field = &fields::FL_STEALTH_RELOAD_HOLD_START_TIME;
         self.object().set_float(field.class, field.field, value, true)
     }
 

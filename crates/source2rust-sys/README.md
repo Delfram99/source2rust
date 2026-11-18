@@ -34,5 +34,7 @@ is destroyed. Unmanaged callbacks must be unregistered and drained before unload
 
 Foreign protobuf reflection excludes `oneof`, maps, weak and extension fields.
 Use `serialize`/`parse` for those schemas; reacquire nested views after mutation.
+Call `NetMessage::delete` once for each owned result of `allocate_message` or
+`copy_construct`. Network callbacks borrow their messages for the duration of the call.
 
 Missing an interface? See the [plugin bindings guide](../../tools/generate-sdk/README.md#bindings-owned-by-a-plugin).

@@ -126,7 +126,7 @@ use source2rust_host::schema::SchemaObject;
 /// | `m_wasNotKilledNaturally` | `bool` | [`was_not_killed_naturally()`](Self::was_not_killed_naturally) → `bool` | [`set_was_not_killed_naturally()`](Self::set_was_not_killed_naturally) |
 /// | `m_fImmuneToGunGameDamageTime` | `float32` | [`immune_to_gun_game_damage_time()`](Self::immune_to_gun_game_damage_time) → `f32` | [`set_immune_to_gun_game_damage_time()`](Self::set_immune_to_gun_game_damage_time) |
 /// | `m_bGunGameImmunity` | `bool` | [`gun_game_immunity()`](Self::gun_game_immunity) → `bool` | [`set_gun_game_immunity()`](Self::set_gun_game_immunity) |
-/// | `m_flModifier0` | `float32` | [`modifier0()`](Self::modifier0) → `f32` | [`set_modifier0()`](Self::set_modifier0) |
+/// | `m_flBigHeadScale` | `float32` | [`big_head_scale()`](Self::big_head_scale) → `f32` | [`set_big_head_scale()`](Self::set_big_head_scale) |
 /// | `m_fMolotovDamageTime` | `float32` | [`molotov_damage_time()`](Self::molotov_damage_time) → `f32` | [`set_molotov_damage_time()`](Self::set_molotov_damage_time) |
 /// | `m_angEyeAngles` | `QAngle` | [`eye_angles()`](Self::eye_angles) → `QAngle` | [`set_eye_angles()`](Self::set_eye_angles) |
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
@@ -2783,31 +2783,31 @@ impl CCSPlayerPawn {
         self.object().set_bool(field.class, field.field, value, true)
     }
 
-    /// Accesses engine field `CCSPlayerPawn::m_flModifier0` (`float32`).
+    /// Accesses engine field `CCSPlayerPawn::m_flBigHeadScale` (`float32`).
     ///
-    /// Panics on invalid object or incompatible schema; use `try_modifier0` to handle errors.
+    /// Panics on invalid object or incompatible schema; use `try_big_head_scale` to handle errors.
     #[track_caller]
-    pub fn modifier0(&self) -> f32 {
-        crate::schema::expect_access(self.try_modifier0(), "CCSPlayerPawn::m_flModifier0")
+    pub fn big_head_scale(&self) -> f32 {
+        crate::schema::expect_access(self.try_big_head_scale(), "CCSPlayerPawn::m_flBigHeadScale")
     }
 
-    /// Reads `modifier0`, returning an error for an invalid object or incompatible schema.
-    pub fn try_modifier0(&self) -> Result<f32, crate::ApiError> {
-        let field = &fields::FL_MODIFIER0;
+    /// Reads `big_head_scale`, returning an error for an invalid object or incompatible schema.
+    pub fn try_big_head_scale(&self) -> Result<f32, crate::ApiError> {
+        let field = &fields::FL_BIG_HEAD_SCALE;
         self.object().get_float(field.class, field.field)
     }
 
-    /// Writes `modifier0` and notifies networking when applicable.
+    /// Writes `big_head_scale` and notifies networking when applicable.
     ///
-    /// Panics on failure; use `try_set_modifier0` to handle errors.
+    /// Panics on failure; use `try_set_big_head_scale` to handle errors.
     #[track_caller]
-    pub fn set_modifier0(&self, value: f32) {
-        crate::schema::expect_access(self.try_set_modifier0(value), "CCSPlayerPawn::m_flModifier0");
+    pub fn set_big_head_scale(&self, value: f32) {
+        crate::schema::expect_access(self.try_set_big_head_scale(value), "CCSPlayerPawn::m_flBigHeadScale");
     }
 
-    /// Writes `modifier0` with network notification, returning access errors to the caller.
-    pub fn try_set_modifier0(&self, value: f32) -> Result<(), crate::ApiError> {
-        let field = &fields::FL_MODIFIER0;
+    /// Writes `big_head_scale` with network notification, returning access errors to the caller.
+    pub fn try_set_big_head_scale(&self, value: f32) -> Result<(), crate::ApiError> {
+        let field = &fields::FL_BIG_HEAD_SCALE;
         self.object().set_float(field.class, field.field, value, true)
     }
 

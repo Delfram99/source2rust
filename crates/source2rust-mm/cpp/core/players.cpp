@@ -183,8 +183,20 @@ bool SwitchWeapon(CEntityInstance* controller, CEntityInstance* weapon)
     auto* services = WeaponServices(controller);
     if (!services)
         return false;
+
+    static const auto activeWeapon = schema::GetOffset("CPlayer_WeaponServices", hash_32_fnv1a_const("CPlayer_WeaponServices"), "m_hActiveWeapon",
+                                                       hash_32_fnv1a_const("m_hActiveWeapon"));
+    if (!activeWeapon.field)
+        return false;
+
+    const auto controllerHandle = entities::Handle(controller);
+    const auto weaponHandle = weapon->GetRefEHandle();
     static const int offset = g_GameData.GetOffset("CCSPlayer_WeaponServices::SwitchWeapon");
-    return CALL_VIRTUAL(bool, offset, services, weapon, 0);
+    CALL_VIRTUAL(void, offset, services, weapon, 0);
+
+    // Hooks can replace the pawn or remove entities during the switch.
+    const auto* currentServices = static_cast<const char*>(WeaponServices(entities::FromHandle(controllerHandle)));
+    return currentServices && *reinterpret_cast<const CEntityHandle*>(currentServices + activeWeapon.offset) == weaponHandle;
 }
 
 CEntityInstance* GiveNamedItem(CEntityInstance* controller, const char* name)
