@@ -117,12 +117,14 @@ static_assert((sizeof(wchar_t) == 2 && !std::is_signed_v<wchar_t>) || (sizeof(wc
     let api = crate::ergonomic::generate(model)?;
     let public_api = model.public_api(&api.raw);
     let mut modules = BTreeMap::new();
+
     for (index, function) in model.functions.iter().enumerate() {
         write_native_function(&mut cpp, index, function)?;
         let operation = &api.raw[&function.name];
         let (module, name) = operation.path.split_once("::").unwrap();
         write_raw_method(modules.entry(module).or_insert_with(String::new), name, operation.index, function)?;
     }
+
     let mut raw = String::from("//! Pointer-based SDK calls grouped by native type.\n");
     for (module, methods) in modules {
         let imports = if methods.contains("types::") { "use crate::types;\n" } else { "" };
@@ -314,10 +316,12 @@ pub(crate) static OPERATIONS: &[(&str, &str, [u8; 32])] = &[
 
     let mut ordered: Vec<_> = names.iter().collect();
     ordered.sort_by_key(|(_, op)| op.index);
+
     for (native, op) in ordered {
         let key = key_bytes(&contracts[native]);
         writeln!(operations, "    ({:?}, {native:?}, [{key}]),", op.path)?;
     }
+
     operations.push_str("];\n");
 
     Ok(operations)
@@ -370,6 +374,7 @@ struct Entry
             function.name
         )?;
     }
+
     cpp.push_str(
         r#"};
 
@@ -435,6 +440,7 @@ const void* GetInterface(const char* name) noexcept
         "    if (std::strcmp(name, {diagnostics:?}) == 0)\n        return &diagnostics;"
     )?;
     cpp.push_str("    return nullptr;\n}\n}\n");
+
     Ok(())
 }
 
@@ -465,6 +471,7 @@ pub fn contracts(model: &Model, target: &str) -> Result<BTreeMap<String, String>
                 .get(name)
                 .ok_or_else(|| format!("missing storage traits for {name}"))?;
             adapter_contract = Some(serde_json::to_string(&("record-storage-v1", movable, adapter_contract))?);
+
             Some(
                 model
                     .destruction
@@ -491,6 +498,7 @@ pub fn contracts(model: &Model, target: &str) -> Result<BTreeMap<String, String>
         if let Some(previous) = seen.insert(key.clone(), &function.name) {
             return Err(format!("duplicate operation contract: {previous}, {}", function.name).into());
         }
+
         contracts.insert(function.name.clone(), key);
     }
 

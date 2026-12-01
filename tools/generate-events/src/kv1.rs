@@ -21,6 +21,7 @@ impl Event {
         if !other.description.is_empty() {
             self.description = other.description;
         }
+
         for (name, mut field) in other.fields {
             if field.description.is_empty()
                 && let Some(previous) = self.fields.get(&name)
@@ -51,6 +52,7 @@ fn tokenize(text: &str) -> Result<Vec<LocatedToken>> {
     let mut chars = text.trim_start_matches('\u{feff}').chars().peekable();
     let mut tokens = Vec::new();
     let mut line = 1;
+
     while let Some(ch) = chars.next() {
         let start = line;
         let token = match ch {
@@ -62,29 +64,35 @@ fn tokenize(text: &str) -> Result<Vec<LocatedToken>> {
             '/' if chars.peek() == Some(&'/') => {
                 chars.next();
                 let mut value = String::new();
-                while chars.peek().is_some_and(|ch| *ch != '\n') {
-                    value.push(chars.next().unwrap());
+
+                while let Some(ch) = chars.next_if(|ch| *ch != '\n') {
+                    value.push(ch);
                 }
+
                 Token::Comment(value.trim().to_owned())
             }
             '/' if chars.peek() == Some(&'*') => {
                 chars.next();
                 let mut closed = false;
                 let mut value = String::new();
+
                 while let Some(ch) = chars.next() {
                     if ch == '*' && chars.peek() == Some(&'/') {
                         chars.next();
                         closed = true;
                         break;
                     }
+
                     if ch == '\n' {
                         line += 1;
                     }
                     value.push(ch);
                 }
+
                 if !closed {
                     return Err("unterminated comment".into());
                 }
+
                 Token::Comment(value.trim().to_owned())
             }
             '{' => Token::Open,
@@ -103,22 +111,26 @@ fn tokenize(text: &str) -> Result<Vec<LocatedToken>> {
                         }
                     }
                 }
+
                 Token::Text(value)
             }
             ch => {
                 let mut value = String::from(ch);
-                while chars.peek().is_some_and(|ch| !ch.is_whitespace() && !['{', '}', '"'].contains(ch)) {
-                    value.push(chars.next().unwrap());
+                while let Some(ch) = chars.next_if(|ch| !ch.is_whitespace() && !['{', '}', '"'].contains(ch)) {
+                    value.push(ch);
                 }
+
                 Token::Text(value)
             }
         };
+
         tokens.push(LocatedToken {
             token,
             line: start,
             end_line: line,
         });
     }
+
     Ok(tokens)
 }
 
@@ -126,9 +138,10 @@ type Tokens = std::iter::Peekable<std::vec::IntoIter<LocatedToken>>;
 
 fn comments(tokens: &mut Tokens) -> Vec<LocatedToken> {
     let mut result = Vec::new();
-    while tokens.peek().is_some_and(|item| matches!(item.token, Token::Comment(_))) {
-        result.push(tokens.next().unwrap());
+    while let Some(comment) = tokens.next_if(|item| matches!(item.token, Token::Comment(_))) {
+        result.push(comment);
     }
+
     result
 }
 
@@ -154,28 +167,30 @@ fn open(tokens: &mut Tokens) -> Result<()> {
 }
 
 fn trailing_description(tokens: &mut Tokens, line: usize) -> String {
-    if tokens
-        .peek()
-        .is_some_and(|item| item.line == line && matches!(item.token, Token::Comment(_)))
-        && let Token::Comment(description) = tokens.next().unwrap().token
-    {
-        return description;
+    match tokens.next_if(|item| item.line == line && matches!(item.token, Token::Comment(_))) {
+        Some(LocatedToken {
+            token: Token::Comment(text),
+            ..
+        }) => text,
+        _ => String::new(),
     }
-    String::new()
 }
 
 fn leading_description(comments: Vec<LocatedToken>, line: usize) -> String {
     let mut next_line = line;
     let mut lines = Vec::new();
+
     for item in comments.into_iter().rev() {
         let Token::Comment(text) = item.token else { break };
         // Ignore section separators and commented-out event declarations.
         if item.end_line + 1 != next_line || text.is_empty() || text.contains(['/', '{', '}', '"']) {
             break;
         }
+
         next_line = item.line;
         lines.push(text);
     }
+
     lines.reverse();
     lines.join(" ")
 }
@@ -184,42 +199,53 @@ pub fn parse(input: &str) -> Result<Events> {
     let mut tokens = tokenize(input)?.into_iter().peekable();
     text(&mut tokens)?;
     open(&mut tokens)?;
+
     let mut events = Events::new();
     loop {
         let leading = comments(&mut tokens);
-        if tokens.peek().is_some_and(|item| item.token == Token::Close) {
+        if tokens.next_if(|item| item.token == Token::Close).is_some() {
             break;
         }
-        let (name, line) = text(&mut tokens)?;
-        let mut description = trailing_description(&mut tokens, line);
-        if description.is_empty() {
-            description = leading_description(leading, line);
-        }
-        open(&mut tokens)?;
-        let mut event = Event {
-            description,
-            ..Event::default()
-        };
-        loop {
-            comments(&mut tokens);
-            if tokens.peek().is_some_and(|item| item.token == Token::Close) {
-                break;
-            }
-            let (key, _) = text(&mut tokens)?;
-            let (kind, line) = text(&mut tokens)?;
-            let description = trailing_description(&mut tokens, line);
-            let metadata = matches!(key.as_str(), "local" | "reliable" | "unreliable") && matches!(kind.as_str(), "0" | "1");
-            if !metadata {
-                event.fields.insert(key, Field { kind, description });
-            }
-        }
-        tokens.next();
+
+        let (name, event) = parse_event(&mut tokens, leading)?;
         events.entry(name).or_default().merge(event);
     }
-    tokens.next();
+
     comments(&mut tokens);
     if tokens.next().is_some() {
         return Err("unexpected data after event definitions".into());
     }
+
     Ok(events)
+}
+
+fn parse_event(tokens: &mut Tokens, leading: Vec<LocatedToken>) -> Result<(String, Event)> {
+    let (name, line) = text(tokens)?;
+    let mut description = trailing_description(tokens, line);
+    if description.is_empty() {
+        description = leading_description(leading, line);
+    }
+
+    open(tokens)?;
+    let mut event = Event {
+        description,
+        ..Event::default()
+    };
+
+    loop {
+        comments(tokens);
+        if tokens.next_if(|item| item.token == Token::Close).is_some() {
+            break;
+        }
+
+        let (key, _) = text(tokens)?;
+        let (kind, line) = text(tokens)?;
+        let description = trailing_description(tokens, line);
+        let metadata = matches!(key.as_str(), "local" | "reliable" | "unreliable") && matches!(kind.as_str(), "0" | "1");
+        if !metadata {
+            event.fields.insert(key, Field { kind, description });
+        }
+    }
+
+    Ok((name, event))
 }

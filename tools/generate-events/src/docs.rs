@@ -18,24 +18,29 @@ fn prose(value: &str) -> String {
         .collect::<Vec<_>>()
         .join(" ");
     let mut result = String::new();
+
     for (index, ch) in value.chars().enumerate() {
         if "\\`*_[]<>#|".contains(ch) {
             result.push('\\');
         }
+
         if index == 0 {
             result.extend(ch.to_uppercase());
         } else {
             result.push(ch);
         }
     }
+
     if !result.is_empty() && !result.ends_with(['.', '?', '!']) {
         result.push('.');
     }
+
     result
 }
 
 pub fn event(out: &mut String, name: &str, class: &str, event: &Event) -> Result<()> {
     writeln!(out, "/// Typed snapshot of the `{name}` engine event.\n///")?;
+
     // This is a file-format note, not a description of player_death.
     if name == "achievement_earned" {
         writeln!(out, "/// Reports an achievement awarded to a player.\n///")?;
@@ -47,6 +52,7 @@ pub fn event(out: &mut String, name: &str, class: &str, event: &Event) -> Result
     } else if !event.description.is_empty() && !event.description.contains("name may be 32 characters") {
         writeln!(out, "/// {}\n///", prose(&event.description))?;
     }
+
     writeln!(
         out,
         "/// # Handle this event\n///\n/// ```no_run\n/// use source2rust_cs2::prelude::*;\n///\n/// #[game_event_handler]\n/// fn on_{}(event: {class}) {{",
@@ -67,6 +73,7 @@ pub fn event(out: &mut String, name: &str, class: &str, event: &Event) -> Result
             super::emit::identifier(player)
         )?;
     }
+
     let value = event.fields.iter().find(|(_, field)| {
         matches!(
             field.kind.as_str(),
@@ -94,10 +101,12 @@ pub fn event(out: &mut String, name: &str, class: &str, event: &Event) -> Result
         )?;
         return Ok(());
     }
+
     writeln!(
         out,
         "/// Fields below show the Rust type, engine key and declared engine type. Integer\n/// payloads retain the engine's numeric values; they are not automatically converted\n/// to enums. Player/entity fields resolve to typed wrappers and may be `None`.\n///\n/// Values are copied when the handler runs. Changing this struct does not modify\n/// the live event; use [`GameEventInfo`](crate::events::GameEventInfo) in a Pre hook.\n/// See the [event guide](crate::events) for modification, ownership and callback lifetimes."
     )?;
+
     Ok(())
 }
 
@@ -132,10 +141,12 @@ pub fn field(out: &mut String, event: &str, key: &str, field: &Field) -> Result<
             _ => "Numeric value supplied by the event.".to_owned(),
         },
     };
+
     writeln!(
         out,
         "    /// {description}\n    ///\n    /// Engine key: `{key}`. Declared type: `{kind}`."
     )?;
+
     match kind {
         "byte" => writeln!(
             out,
@@ -163,6 +174,7 @@ pub fn field(out: &mut String, event: &str, key: &str, field: &Field) -> Result<
         )?,
         _ => {}
     }
+
     let clarified = matches!(
         (event, key),
         ("player_team", "silent")
@@ -183,6 +195,7 @@ pub fn field(out: &mut String, event: &str, key: &str, field: &Field) -> Result<
             "    /// See [`HitGroup_t`](crate::schema::enums::HitGroup_t) for named hit-group values."
         )?;
     }
+
     Ok(())
 }
 

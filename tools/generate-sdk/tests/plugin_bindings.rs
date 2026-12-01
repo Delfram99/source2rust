@@ -25,16 +25,19 @@ fn game_features_require_a_supported_selection() {
     };
     run(&mut check("source2rust-sys"));
     run(check("source2rust-sys").args(["--no-default-features", "--features", "cs2"]));
+
     for package in ["source2rust-sys", "source2rust-sys-extension"] {
         let rejected = check(package).arg("--no-default-features").output().unwrap();
         assert!(!rejected.status.success());
         assert!(String::from_utf8_lossy(&rejected.stderr).contains("select exactly one game feature"));
     }
+
     let rejected = check("source2rust-sys-extension")
         .env("SOURCE2RUST_SDK", "deadlock")
         .arg("--message-format=json")
         .output()
         .unwrap();
+
     assert!(!rejected.status.success());
     assert!(String::from_utf8_lossy(&rejected.stderr).contains("does not match the selected game feature (cs2)"));
 
@@ -65,6 +68,7 @@ fn game_features_require_a_supported_selection() {
         workspace.join("crates/source2rust-mm/cpp").display()
     )
     .replace('\\', "/");
+
     for (configured, override_sdk, valid) in [
         (None, None, true),
         (Some("cs2"), None, true),
@@ -93,8 +97,10 @@ fn game_features_require_a_supported_selection() {
         if let Some(sdk) = override_sdk {
             command.env("SOURCE2RUST_SDK", sdk);
         }
+
         let output = command.output().unwrap();
         assert!(!output.status.success());
+
         let stderr = String::from_utf8_lossy(&output.stderr).replace('\\', "/");
         let expected = if valid {
             missing_sources.as_str()
@@ -109,6 +115,7 @@ fn game_features_require_a_supported_selection() {
 fn rejects_unavailable_games_and_conflicting_native_selection() {
     let temp = tempfile::tempdir().unwrap();
     let config = temp.path().join("bindings.json");
+
     for game in ["deadlock", "dota2"] {
         fs::write(
             &config,
@@ -121,9 +128,11 @@ fn rejects_unavailable_games_and_conflicting_native_selection() {
             .arg("--build")
             .output()
             .unwrap();
+
         assert!(!output.status.success());
         assert!(String::from_utf8_lossy(&output.stderr).contains("unsupported SDK game"));
     }
+
     fs::write(config, r#"{"extension":"selection","headers":[],"types":[],"game":"cs2"}"#).unwrap();
     let output = Command::new(env!("CARGO_BIN_EXE_generate-sdk"))
         .env("SOURCE2RUST_SDK", "deadlock")
@@ -132,6 +141,7 @@ fn rejects_unavailable_games_and_conflicting_native_selection() {
         .arg("--build")
         .output()
         .unwrap();
+
     assert!(!output.status.success());
     assert!(String::from_utf8_lossy(&output.stderr).contains("SOURCE2RUST_SDK must match"));
     assert!(!temp.path().join("generated").exists());
@@ -185,6 +195,7 @@ fn package_external_bindings() {
     let package = project.join("target/package").join(platform).join("extensions");
     let name = "bindings-cs2-test-server-config";
     assert!(package.join(platform).join(format!("{name}.{suffix}")).is_file());
+
     let manifest: serde_json::Value = serde_json::from_slice(&fs::read(package.join(format!("{name}.json"))).unwrap()).unwrap();
     assert_eq!(
         manifest["interfaces"],
@@ -218,6 +229,7 @@ pub unsafe fn load(sdk: Sdk, owner: *mut types::ICvar) -> Result<Option<State>, 
     config["abi_revisions"] = serde_json::json!({"ISource2ServerConfig_GetNetworkVersion": 1});
     fs::write(&config_path, config.to_string()).unwrap();
     let rejected = sdk().output().unwrap();
+
     assert!(!rejected.status.success());
     assert!(String::from_utf8_lossy(&rejected.stderr).contains("binding compatibility requires review"));
     assert_eq!(fs::read(&report).unwrap(), previous);
@@ -230,16 +242,19 @@ pub unsafe fn load(sdk: Sdk, owner: *mut types::ICvar) -> Result<Option<State>, 
         coverage["public_api"]["fn functions::barycentric_coords2_d"],
         "(&crate::Sdk, *const types::Vector2D, *const types::Vector2D, *const types::Vector2D, *const types::Vector2D, *mut f32) -> ()"
     );
+
     let protobuf = coverage["protobuf_inputs"].as_object().unwrap();
     assert!(protobuf.contains_key("networkbasetypes.pb.h"));
     assert!(protobuf.contains_key("network_connection.pb.h"));
     assert!(!protobuf.contains_key("cs/cs_usercmd.pb.h"));
+
     let entries = coverage["declarations"].as_array().unwrap();
     let restricted = |name: &str| {
         let entry = entries
             .iter()
             .find(|e| e["declaration"].as_str().unwrap().starts_with(name))
             .unwrap();
+
         assert_eq!(entry["status"], "excluded");
         assert!(!entry["reason"].as_str().unwrap().is_empty());
         entry["declaration"].as_str().unwrap()
@@ -250,6 +265,7 @@ pub unsafe fn load(sdk: Sdk, owner: *mut types::ICvar) -> Result<Option<State>, 
     restricted("IGameTypes::~IGameTypes ");
     restricted("IEngineService::~IEngineService ");
     let operations = coverage["operation_contracts"].as_object().unwrap();
+
     for name in [
         "IGameTypes_GetCurrentGameMode",
         "IGameTypes_CreateOrUpdateWorkshopMapGroup",
@@ -270,6 +286,7 @@ pub unsafe fn load(sdk: Sdk, owner: *mut types::ICvar) -> Result<Option<State>, 
     ] {
         assert!(operations.contains_key(name), "missing SDK operation: {name}");
     }
+
     assert!(!operations.contains_key("SteamNetworkingMessage_t_destroy"));
     assert!(!operations.contains_key("ILocalize_destroy"));
     assert!(!operations.contains_key("IGameTypes_destroy"));
@@ -298,6 +315,7 @@ pub unsafe fn load(sdk: Sdk, owner: *mut types::ICvar) -> Result<Option<State>, 
     config["unsafe_allow"] = serde_json::json!(["IResourceSystem::QueueFrameUpdateCallback"]);
     fs::write(&config_path, config.to_string()).unwrap();
     let rejected = sdk().output().unwrap();
+
     assert!(!rejected.status.success());
     assert!(String::from_utf8_lossy(&rejected.stderr).contains("invalid unsafe_allow entry"));
     assert_eq!(fs::read(&report).unwrap(), previous);
@@ -307,12 +325,14 @@ pub unsafe fn load(sdk: Sdk, owner: *mut types::ICvar) -> Result<Option<State>, 
     run(&mut sdk());
     let updated: serde_json::Value = serde_json::from_slice(&fs::read(&report).unwrap()).unwrap();
     let entries = updated["declarations"].as_array().unwrap();
+
     assert!(entries.iter().any(|e| e["declaration"] == callback && e["status"] == "generated"));
     assert!(entries.iter().any(|e| e["declaration"] == destructor && e["status"] == "excluded"));
 
     config["exclude"] = serde_json::json!({"IResourceSystem::QueueFrameUpdateCallback": "Disabled for this provider."});
     fs::write(&config_path, config.to_string()).unwrap();
     let rejected = sdk().output().unwrap();
+
     assert!(!rejected.status.success());
     assert!(String::from_utf8_lossy(&rejected.stderr).contains("invalid unsafe_allow entry"));
 }

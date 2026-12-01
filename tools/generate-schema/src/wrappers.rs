@@ -55,6 +55,7 @@ fn type_access(ty: &FieldType, schema: &Schema) -> Result<Option<Access>> {
     if ty.category == Category::DeclaredClass && schema.classes.contains_key(&ty.name) {
         return Ok(Some(Access::Object(identifier(&ty.name)?)));
     }
+
     if let Some(inner) = &ty.inner {
         if matches!(ty.category, Category::FixedArray | Category::Pointer) && inner.name == "char" {
             return Ok(Some(Access::String(ty.category != Category::Pointer)));
@@ -64,6 +65,7 @@ fn type_access(ty: &FieldType, schema: &Schema) -> Result<Option<Access>> {
                 type_access(inner, schema)?.map(|element| Access::Collection(element.rust_type(), ty.atomic == Some(Atomic::Collection)))
             );
         }
+
         if inner.category == Category::DeclaredClass && schema.classes.contains_key(&inner.name) {
             if ty.category == Category::Pointer {
                 return Ok(Some(Access::Object(identifier(&inner.name)?)));
@@ -73,6 +75,7 @@ fn type_access(ty: &FieldType, schema: &Schema) -> Result<Option<Access>> {
             }
         }
     }
+
     let primitive = match ty.name.as_str() {
         "AttachmentHandle_t" => return Ok(Some(Access::Value("i8".into(), true))),
         "CUtlSymbolLarge" | "CUtlString" | "CGlobalSymbol" | "CGameSoundEventName" | "string_t" => return Ok(Some(Access::String(true))),
@@ -98,6 +101,7 @@ fn type_access(ty: &FieldType, schema: &Schema) -> Result<Option<Access>> {
         }
         _ => return Ok(None),
     };
+
     Ok(Some(Access::Value(format!("crate::schema::{primitive}"), true)))
 }
 
@@ -127,37 +131,44 @@ pub fn method_name(field: &str) -> String {
             break;
         }
     }
+
     snake_case(name)
 }
 
 fn snake_case(name: &str) -> String {
     let chars: Vec<_> = name.chars().collect();
     let mut out = String::new();
-    for (i, &c) in chars.iter().enumerate() {
-        if c.is_ascii_uppercase()
-            && i > 0
-            && chars[i - 1] != '_'
-            && (chars[i - 1].is_ascii_lowercase()
-                || chars[i - 1].is_ascii_digit()
-                || (chars[i - 1].is_ascii_uppercase() && chars.get(i + 1).is_some_and(char::is_ascii_lowercase)))
-        {
-            out.push('_');
+
+    for (index, &ch) in chars.iter().enumerate() {
+        if ch.is_ascii_uppercase() && index > 0 {
+            let previous = chars[index - 1];
+            let follows_word = previous.is_ascii_lowercase() || previous.is_ascii_digit();
+            let follows_acronym = previous.is_ascii_uppercase() && chars.get(index + 1).is_some_and(char::is_ascii_lowercase);
+
+            if follows_word || follows_acronym {
+                out.push('_');
+            }
         }
-        out.push(c.to_ascii_lowercase());
+
+        out.push(ch.to_ascii_lowercase());
     }
+
     out
 }
 
 fn unique(base: String, names: &mut BTreeSet<String>, prefixes: &[&str]) -> String {
     let mut candidate = base.clone();
     let mut index = 2;
+
     while prefixes.iter().any(|prefix| names.contains(&format!("{prefix}{candidate}"))) {
         candidate = format!("{base}_{index}");
         index += 1;
     }
+
     for prefix in prefixes {
         names.insert(format!("{prefix}{candidate}"));
     }
+
     candidate
 }
 
@@ -191,8 +202,10 @@ fn is_entity(name: &str, schema: &Schema) -> bool {
         if current == "CEntityInstance" {
             return true;
         }
+
         name = schema.classes.get(current).and_then(|class| class.parent.as_deref());
     }
+
     false
 }
 
@@ -239,6 +252,7 @@ pub fn generate(schema: &Schema, files: &mut BTreeMap<String, String>) -> Result
                 "/// The table lists fields declared by this class and selected by the generator.\n/// Read methods returning values and write methods also have fallible `try_*`\n/// variants. Object, handle and collection navigation returns a lazy path;\n/// validation happens when that path is accessed.\n///\n/// | Engine field | Schema type | Read / navigate | Write |\n/// | --- | --- | --- | --- |\n",
             );
         }
+
         let mut out = String::from(HEADER);
         out.push_str("use source2rust_host::schema::SchemaObject;\n\n");
         let docs_position = out.len();
@@ -281,6 +295,7 @@ pub fn generate(schema: &Schema, files: &mut BTreeMap<String, String>) -> Result
             .collect();
         let mut constants: BTreeSet<String> = ["CLASS"].into_iter().map(str::to_owned).collect();
         let mut descriptors = String::new();
+
         for field in &class.fields {
             let access = access(field, schema)?;
             let prefixes: &[&str] = match &access {
@@ -305,6 +320,7 @@ pub fn generate(schema: &Schema, files: &mut BTreeMap<String, String>) -> Result
                 eprintln!("Warning: no accessor for {}::{} ({})", name, field.name, field.ty.name);
                 continue;
             };
+
             let marker = access.rust_type();
             let read_type = match &access {
                 Access::Handle(target) => format!("crate::schema::wrappers::{target}"),
@@ -320,6 +336,7 @@ pub fn generate(schema: &Schema, files: &mut BTreeMap<String, String>) -> Result
                 Access::Collection(_, _) => "Through supported collection operations".into(),
                 Access::Value(_, false) | Access::String(false) => "Read only".into(),
             };
+
             writeln!(
                 docs,
                 "/// | `{}` | `{}` | [`{method}()`](Self::{method}) → `{}` | {write} |",
@@ -428,6 +445,7 @@ pub fn generate(schema: &Schema, files: &mut BTreeMap<String, String>) -> Result
                 }
             }
         }
+
         if let Some(parent) = &parent {
             writeln!(
                 out,
@@ -456,10 +474,12 @@ pub fn generate(schema: &Schema, files: &mut BTreeMap<String, String>) -> Result
             .push_str(&descriptors);
         insert(files, format!("wrappers/{ident}.rs"), out)?;
     }
+
     insert(files, "wrappers/mod.rs".into(), module)?;
     files
         .get_mut("mod.rs")
         .ok_or("schema module missing")?
         .push_str("\n/// Typed, checked accessors for engine schema classes.\npub mod wrappers;\n");
+
     Ok(())
 }

@@ -81,6 +81,7 @@ impl FieldType {
                 self.name = "int8".into();
                 self.category = Category::Builtin;
             }
+
             "CBitVec< 64 >" | "CTypedBitVec< 64 >" => {
                 self.name = "uint8[8]".into();
                 self.category = Category::FixedArray;
@@ -95,6 +96,7 @@ impl FieldType {
             }
             _ => {}
         }
+
         self
     }
 }

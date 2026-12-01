@@ -14,8 +14,10 @@ fn header_hash_preserves_arbitrary_bytes_and_normalizes_crlf() {
 
     let bytes = b"// \xa9\n\rZ\n";
     let expected = format!("{:x}", Sha256::digest(bytes));
+
     assert_eq!(input_hash::digest(bytes), expected);
     assert_eq!(input_hash::digest(b"// \xa9\r\n\rZ\r\n"), expected);
+
     for binary in [b"\xff\xfe\r\n".as_slice(), b"\xfe\xff\r\n", b"\0\0\xfe\xff\r\n", b"x\0\r\n"] {
         assert_eq!(input_hash::digest(binary), format!("{:x}", Sha256::digest(binary)));
     }
@@ -27,6 +29,7 @@ fn header_hash_preserves_arbitrary_bytes_and_normalizes_crlf() {
     fs::write(&header, bytes).unwrap();
     sdk_abi::validate_protobuf_inputs(temp.path(), generated, &hashes).unwrap();
     fs::write(&header, b"// \xae\n\rZ\n").unwrap();
+
     assert!(sdk_abi::validate_protobuf_inputs(temp.path(), generated, &hashes).is_err());
 }
 
@@ -54,6 +57,7 @@ fn native_abi_tracks_protoc_output_independently_of_build_directory() {
         sdk_abi::fingerprint("same-target", "cs2:25", &sdk, &[], &out, vec![out.join("client.pb.h")]).unwrap()
     };
     let provider = build("provider", "optional int32 id = 1;");
+
     assert_eq!(build("host", "optional int32 id = 1;"), provider);
     assert_ne!(build("host", "optional int32 id = 1; optional fixed64 token = 2;"), provider);
 }
@@ -63,9 +67,11 @@ fn native_abi_tracks_runtime_headers_from_the_sdk_manifest() {
     let sdk = tempfile::tempdir().unwrap();
     let root = sdk.path();
     let runtime = "thirdparty/runtime/src";
+
     for directory in ["public", "game", "thirdparty/runtime/src/google/protobuf"] {
         fs::create_dir_all(root.join(directory)).unwrap();
     }
+
     let header = root.join(runtime).join("google/protobuf/message_lite.h");
     let options = header.with_file_name("port_def.inc");
     fs::write(&header, "#include \"port_def.inc\"\nstruct MessageLite {};").unwrap();
@@ -73,17 +79,20 @@ fn native_abi_tracks_runtime_headers_from_the_sdk_manifest() {
     let abi = |includes: &[String]| sdk_abi::fingerprint("same-target", "cs2:25", root, includes, root, vec![]).unwrap();
     let includes = [runtime.to_owned()];
     let original = abi(&includes);
+
     for game in ["dota:24", "deadlock:27"] {
         assert_ne!(
             original,
             sdk_abi::fingerprint("same-target", game, root, &includes, root, vec![]).unwrap()
         );
     }
+
     assert_eq!(original, abi(&[format!("{runtime}/google"), runtime.to_owned(), "public".into()]));
     fs::write(&header, "#include \"port_def.inc\"\nstruct MessageLite { long long extra; };").unwrap();
     let changed = abi(&includes);
     assert_ne!(original, changed);
     fs::write(&options, "#define ALIGN 16").unwrap();
+
     assert_ne!(changed, abi(&includes));
 }
 
@@ -115,9 +124,11 @@ fn provider_rejects_changed_protobuf_enum_without_regeneration() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).ancestors().nth(2).unwrap();
     let temp = tempfile::tempdir().unwrap();
     let workspace = temp.path();
+
     for name in ["Cargo.toml", "Cargo.lock", "rust-toolchain.toml", ".cargo", "tools", "xtask"] {
         symlink(root.join(name), workspace.join(name)).unwrap();
     }
+
     for (dir, skip) in [
         ("crates", "source2rust-sys-extension"),
         ("crates/source2rust-sys-extension", ""),
@@ -161,6 +172,7 @@ fn provider_rejects_changed_protobuf_enum_without_regeneration() {
     assert_ne!(changed, schema);
     fs::write(file, changed).unwrap();
     let stale = build();
+
     assert!(!stale.status.success());
     assert!(
         String::from_utf8_lossy(&stale.stderr).contains("protobuf header networkbasetypes.pb.h changed"),

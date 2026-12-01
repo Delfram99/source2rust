@@ -46,8 +46,10 @@ pub fn collections(config: &mut Config) -> Result<String> {
             let name = format!("{alias}_{name}");
             writeln!(source, "\ninline {result} {name}({args})\n{{\n    {body}\n}}")?;
             config.functions.push(format!("source2rust::sdk_adapters::{name}"));
+
             Ok(())
         };
+
         add(
             "Count",
             &format!("decltype(std::declval<const {alias}&>().Count())"),
@@ -196,6 +198,7 @@ pub fn collections(config: &mut Config) -> Result<String> {
         add("RemoveAll", "void", &format!("{alias}* self"), "self->RemoveAll();")?;
         writeln!(source, "}}")?;
     }
+
     Ok(source)
 }
 
@@ -227,6 +230,7 @@ pub fn callbacks(root: Entity<'_>, config: &mut Config) -> Result<String> {
         let owner = declarations
             .get(&callback.owner)
             .ok_or_else(|| format!("callback owner {} not found", callback.owner))?;
+
         for method_name in [&callback.register, &callback.unregister] {
             let valid = owner
                 .get_children()
@@ -416,6 +420,7 @@ inline bool {id}_Unsubscribe(uint64_t token)
             .generated_adapters
             .insert(format!("source2rust::sdk_adapters::{id}_Subscribe"), contract);
     }
+
     Ok(source)
 }
 
@@ -428,6 +433,7 @@ fn hook_methods<'tu>(root: Entity<'tu>, config: &Config) -> BTreeMap<String, Ent
         if !seen.insert(owner.clone()) {
             return;
         }
+
         for child in entity.get_children() {
             if child.get_kind() == EntityKind::BaseSpecifier {
                 if let Some(base) = child.get_type().and_then(|ty| ty.get_declaration()) {
@@ -450,12 +456,14 @@ fn hook_methods<'tu>(root: Entity<'tu>, config: &Config) -> BTreeMap<String, Ent
             }
         }
     }
+
     let mut seen = BTreeSet::new();
     for name in &config.types {
         if let Some(entity) = declarations.get(name) {
             visit(*entity, &mut methods, &mut seen);
         }
     }
+
     methods
 }
 
@@ -463,6 +471,7 @@ pub fn native_hook_probes(root: Entity<'_>, config: &Config) -> Result<String> {
     if !config.typed_virtual_hooks {
         return Ok(String::new());
     }
+
     let mut source = String::from(
         r#"
 #include <type_traits>
@@ -473,6 +482,7 @@ template<class T> struct RSHookType<T, std::void_t<decltype(sizeof(T))>> {
 };
 "#,
     );
+
     for (declaration, method) in hook_methods(root, config) {
         let hash = format!("{:x}", Sha256::digest(declaration.as_bytes()));
         let result = method.get_result_type().unwrap().get_canonical_type();
@@ -483,6 +493,7 @@ template<class T> struct RSHookType<T, std::void_t<decltype(sizeof(T))>> {
                 result.get_display_name()
             )?;
         }
+
         for (i, arg) in method.get_arguments().unwrap_or_default().into_iter().enumerate() {
             let ty = model::parameter_type(method, i, arg)?;
             if matches!(ty.get_kind(), TypeKind::Record | TypeKind::LValueReference) && template_arguments_complete(ty) {
@@ -494,6 +505,7 @@ template<class T> struct RSHookType<T, std::void_t<decltype(sizeof(T))>> {
             }
         }
     }
+
     Ok(source)
 }
 
@@ -502,6 +514,7 @@ fn template_arguments_complete(ty: clang::Type<'_>) -> bool {
     if ty.get_kind() == TypeKind::LValueReference {
         return ty.get_pointee_type().is_some_and(template_arguments_complete);
     }
+
     ty.get_template_argument_types().is_none_or(|args| {
         args.into_iter().flatten().all(|arg| {
             let arg = arg.get_canonical_type();
@@ -517,19 +530,23 @@ pub fn native_hooks(root: Entity<'_>, config: &mut Config) -> Result<String> {
     if !config.typed_virtual_hooks {
         return Ok(String::new());
     }
+
     let methods = hook_methods(root, config);
     let mut declarations = BTreeMap::new();
     model::index(root, &mut declarations);
     let mut source = String::from("#include \"hooks.hpp\"\n");
     let mut names = BTreeMap::<String, usize>::new();
+
     for method in methods.values() {
         *names.entry(model::qualified(*method).unwrap()).or_default() += 1;
     }
+
     for (declaration, method) in methods {
         let qualified = model::qualified(method).ok_or("unnamed virtual method")?;
         if config.exclusion(&qualified, &declaration).is_some() {
             continue;
         }
+
         let owner = model::qualified(method.get_semantic_parent().ok_or("method without owner")?).ok_or("unnamed owner")?;
         let result = method.get_result_type().ok_or("method without return")?.get_canonical_type();
         if matches!(result.get_kind(), TypeKind::LValueReference | TypeKind::RValueReference)
@@ -541,6 +558,7 @@ pub fn native_hooks(root: Entity<'_>, config: &mut Config) -> Result<String> {
             );
             continue;
         }
+
         let args = method
             .get_arguments()
             .unwrap_or_default()
@@ -573,6 +591,7 @@ pub fn native_hooks(root: Entity<'_>, config: &mut Config) -> Result<String> {
             );
             continue;
         }
+
         let name = method.get_name().unwrap();
         let signature = args.iter().map(|ty| ty.get_display_name()).collect::<Vec<_>>().join(", ");
         let callback_args = args.iter().map(|ty| {
@@ -597,6 +616,7 @@ pub fn native_hooks(root: Entity<'_>, config: &mut Config) -> Result<String> {
                 continue;
             }
         }
+
         let id = format!("{}_Hook{}_{}", model::identifier(&owner), model::identifier(&name), &hash[..8]);
         let result = result.get_display_name();
         writeln!(
@@ -647,8 +667,10 @@ inline uint64_t {id}({owner}* sample, bool whole_vtable, bool post, bool any_thr
             format!("typed-virtual-hook-v1:{declaration}:borrowed-arguments:actions-0-2"),
         );
     }
+
     source.push_str("\nnamespace source2rust::sdk_adapters { inline bool NativeHook_Unsubscribe(uint64_t token) { return source2rust::raw_sdk::Unsubscribe(token); } }\n");
     config.functions.push("source2rust::sdk_adapters::NativeHook_Unsubscribe".into());
+
     Ok(source)
 }
 
@@ -678,11 +700,14 @@ pub fn steam_callbacks(root: Entity<'_>, config: &mut Config) -> Result<String> 
     if !config.steam_callbacks {
         return Ok(String::new());
     }
+
     let mut declarations = BTreeMap::new();
     model::index(root, &mut declarations);
     let mut source = String::from("#include <steam/steam_api_common.h>\n#include \"callbacks.hpp\"\n");
+
     for name in config.types.clone() {
         let Some(entity) = declarations.get(&name) else { continue };
+
         let callback_id = entity
             .get_children()
             .into_iter()
@@ -691,6 +716,7 @@ pub fn steam_callbacks(root: Entity<'_>, config: &mut Config) -> Result<String> 
             .find(|value| value.get_name().as_deref() == Some("k_iCallback"))
             .and_then(|value| value.get_enum_constant_value());
         let Some((callback_id, _)) = callback_id else { continue };
+
         let id = model::identifier(&name);
         writeln!(
             source,
@@ -760,6 +786,7 @@ inline bool {id}_Unsubscribe(uint64_t token)
 "#
         )?;
         let cancel = format!("source2rust::sdk_adapters::{id}_Unsubscribe");
+
         for suffix in ["Subscribe", "CallResult", "Unsubscribe"] {
             let operation = format!("source2rust::sdk_adapters::{id}_{suffix}");
             config.functions.push(operation.clone());
@@ -772,6 +799,7 @@ inline bool {id}_Unsubscribe(uint64_t token)
             }
         }
     }
+
     Ok(source)
 }
 
@@ -780,6 +808,7 @@ fn virtual_methods(entity: Entity<'_>) -> Result<Vec<Entity<'_>>> {
         if !visited.insert(model::qualified(entity).ok_or("unnamed interface")?) {
             return Ok(());
         }
+
         for base in entity
             .get_children()
             .into_iter()
@@ -791,6 +820,7 @@ fn virtual_methods(entity: Entity<'_>) -> Result<Vec<Entity<'_>>> {
                 .ok_or("incomplete callback base")?;
             visit(base, found, visited)?;
         }
+
         for method in entity
             .get_children()
             .into_iter()
@@ -802,12 +832,16 @@ fn virtual_methods(entity: Entity<'_>) -> Result<Vec<Entity<'_>>> {
             {
                 return Err("callback interfaces require public, non-variadic, unqualified virtual methods".into());
             }
+
             let key = format!("{}:{}", method.get_name().unwrap(), method.get_type().unwrap().get_display_name());
             found.insert(key, method);
         }
+
         Ok(())
     }
+
     let mut found = BTreeMap::new();
     visit(entity, &mut found, &mut BTreeSet::new())?;
+
     Ok(found.into_values().collect())
 }

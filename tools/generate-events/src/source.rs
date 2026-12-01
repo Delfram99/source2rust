@@ -11,6 +11,7 @@ pub fn fetch(workspace: &Path, offline: bool) -> Result<[PathBuf; 3]> {
         if offline {
             return Err("no cached event definitions; run cargo events first".into());
         }
+
         std::fs::create_dir_all(cache.parent().unwrap())?;
         let status = Command::new("git")
             .args(["clone", "--depth", "1", "--filter=blob:none", "--sparse", REPOSITORY])
@@ -19,6 +20,7 @@ pub fn fetch(workspace: &Path, offline: bool) -> Result<[PathBuf; 3]> {
         if !status.success() {
             return Err("could not clone GameTracking-CS2".into());
         }
+
         git(
             &cache,
             &[
@@ -35,11 +37,13 @@ pub fn fetch(workspace: &Path, offline: bool) -> Result<[PathBuf; 3]> {
         if !git(&cache, &["status", "--porcelain"])?.is_empty() {
             return Err("event cache contains local changes".into());
         }
+
         if !offline {
             git(&cache, &["fetch", "--depth", "1", "origin", "master"])?;
             git(&cache, &["checkout", "--detach", "FETCH_HEAD"])?;
         }
     }
+
     println!("GameTracking-CS2 {}", git(&cache, &["rev-parse", "HEAD"])?);
     Ok([
         cache.join("game/core/pak01_dir/resource/core.gameevents"),
@@ -53,5 +57,6 @@ fn git(path: &Path, args: &[&str]) -> Result<String> {
     if !output.status.success() {
         return Err(String::from_utf8_lossy_owned(output.stderr).into());
     }
+
     Ok(String::from_utf8(output.stdout)?.trim().to_owned())
 }

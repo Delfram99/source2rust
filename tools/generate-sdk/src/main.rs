@@ -1,4 +1,6 @@
 mod adapters;
+mod compiler;
+mod coverage;
 mod emit;
 mod ergonomic;
 #[path = "../../../crates/source2rust-mm/builder/input_hash.rs"]
@@ -10,14 +12,17 @@ mod provider;
 #[cfg(test)]
 mod tests;
 
-use clang::{Clang, Index, Unsaved};
-use serde::Deserialize;
-use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
-use std::io::{BufRead, BufReader};
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
+use std::process::Command;
+
+use clang::{Clang, Index, TranslationUnit, Unsaved};
+use serde::Deserialize;
+use sha2::{Digest, Sha256};
+
+use compiler::{CompileCommand, compilation_args, prepare_database};
+use coverage::coverage_changes;
 
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 
@@ -86,6 +91,7 @@ impl Config {
         if self.game != "cs2" {
             return Err(format!("unsupported SDK game {:?}; currently supported: cs2", self.game).into());
         }
+
         Ok(())
     }
 
@@ -100,12 +106,6 @@ impl Config {
 
 fn default_game() -> String {
     "cs2".into()
-}
-
-#[derive(Deserialize)]
-struct CompileCommand {
-    directory: PathBuf,
-    arguments: Vec<String>,
 }
 
 fn main() -> std::process::ExitCode {
@@ -128,6 +128,7 @@ fn run() -> Result<()> {
     let mut plugin = None;
     let mut build = false;
     let mut extra = Vec::new();
+
     let mut args = std::env::args().skip(1);
     while let Some(arg) = args.next() {
         match arg.as_str() {
@@ -166,6 +167,7 @@ fn run() -> Result<()> {
     let root = std::path::absolute(root)?;
     let sys = root.join("crates/source2rust-sys");
     let project = plugin.as_deref().unwrap_or(&sys);
+
     let config_bytes = fs::read(project.join("bindings.json"))?;
     let mut config: Config = serde_json::from_slice(&config_bytes)?;
     config.validate_game()?;
@@ -174,6 +176,7 @@ fn run() -> Result<()> {
     {
         return Err("SOURCE2RUST_SDK must match the game in bindings.json".into());
     }
+
     let safety_policy = fs::read(sys.join("native/safety-exclusions.json"))?;
     config.safety_exclusions = serde_json::from_slice(&safety_policy)?;
 
@@ -199,6 +202,7 @@ fn run() -> Result<()> {
     };
     let commands: Vec<CompileCommand> = serde_json::from_slice(&fs::read(database)?)?;
     let command = commands.first().ok_or("empty compilation database")?;
+
     let mut clang_args = compilation_args(command);
     clang_args.extend([
         "-x".into(),
@@ -207,6 +211,7 @@ fn run() -> Result<()> {
         format!("--target={triple}"),
         "-ferror-limit=10".into(),
     ]);
+
     if target == "windows" {
         clang_args.extend(["-fms-extensions".into(), "-fms-compatibility".into()]);
     }
@@ -219,6 +224,7 @@ fn run() -> Result<()> {
     if let Some(provider) = &provider {
         provider.check_identity(&directory)?;
     }
+
     clang_args.insert(0, format!("-I{}", sys.join("native").display()));
     let mut source = config
         .headers
@@ -236,6 +242,7 @@ fn run() -> Result<()> {
     for (name, cpp) in &config.aliases {
         source.push_str(&format!("using {name} = {cpp};\nstatic_assert(sizeof({name}) > 0);\n"));
     }
+
     source.push_str(&adapters::collections(&mut config)?);
 
     let clang = Clang::new()?;
@@ -245,31 +252,20 @@ fn run() -> Result<()> {
         clang_args.push(format!("-resource-dir={}", resource.display()));
     }
     clang_args.extend(extra);
+
     // libclang installs TLS destructors; keep the DLL loaded until process exit.
     #[cfg(windows)]
     std::mem::forget(clang_sys::get_library());
 
     let index = Index::new(&clang, false, false);
     let input = project.join("bindings-input.cpp");
-    let mut unit = index
-        .parser(&input)
-        .arguments(&clang_args)
-        .detailed_preprocessing_record(true)
-        .unsaved(&[Unsaved::new(&input, &source)])
-        .parse()?;
-    check_diagnostics(&unit)?;
+    let mut unit = parse_bindings(&index, &input, &clang_args, &source, true)?;
     model::discover_types(unit.get_entity(), &mut config)?;
 
     let hook_probes = adapters::native_hook_probes(unit.get_entity(), &config)?;
     if !hook_probes.is_empty() {
         source.push_str(&hook_probes);
-        unit = index
-            .parser(&input)
-            .arguments(&clang_args)
-            .detailed_preprocessing_record(true)
-            .unsaved(&[Unsaved::new(&input, &source)])
-            .parse()?;
-        check_diagnostics(&unit)?;
+        unit = parse_bindings(&index, &input, &clang_args, &source, true)?;
     }
 
     let mut callbacks = adapters::callbacks(unit.get_entity(), &mut config)?;
@@ -278,13 +274,7 @@ fn run() -> Result<()> {
     clang_args.push("-DRS_BINDINGS_PARSE".into());
     if !callbacks.is_empty() {
         source.push_str(&callbacks);
-        unit = index
-            .parser(&input)
-            .arguments(&clang_args)
-            .detailed_preprocessing_record(true)
-            .unsaved(&[Unsaved::new(&input, &source)])
-            .parse()?;
-        check_diagnostics(&unit)?;
+        unit = parse_bindings(&index, &input, &clang_args, &source, true)?;
     }
 
     let headers = included_headers(&unit);
@@ -292,17 +282,14 @@ fn run() -> Result<()> {
     let mut binding_inputs = input_hashes(&headers, &sys.join("native"), "/crates/source2rust-sys/native/")?;
     let protobuf_inputs = protobuf_input_hashes(&headers, &root.join("crates/source2rust-mm/build_config.json"))?;
     binding_inputs.insert("safety-exclusions.json".into(), input_hash::digest(&safety_policy));
+
     source.push_str(&model::constant_probes(unit.get_entity(), &mut config)?);
+
     let mut complete = false;
     for _ in 0..16 {
         let probes = model::template_probes(unit.get_entity(), &config)?;
         let parse_source = format!("{source}\n{probes}");
-        unit = index
-            .parser(&input)
-            .arguments(&clang_args)
-            .unsaved(&[Unsaved::new(&input, &parse_source)])
-            .parse()?;
-        check_diagnostics(&unit)?;
+        unit = parse_bindings(&index, &input, &clang_args, &parse_source, false)?;
 
         let additions = model::template_bases(unit.get_entity(), &config);
         if additions.is_empty() {
@@ -315,6 +302,7 @@ fn run() -> Result<()> {
             config.aliases.insert(name, cpp);
         }
     }
+
     if !complete {
         return Err("template base discovery did not converge".into());
     }
@@ -323,12 +311,7 @@ fn run() -> Result<()> {
     if !bytes.is_empty() {
         source.push_str(&bytes);
         let probes = model::template_probes(unit.get_entity(), &config)?;
-        unit = index
-            .parser(&input)
-            .arguments(&clang_args)
-            .unsaved(&[Unsaved::new(&input, format!("{source}\n{probes}"))])
-            .parse()?;
-        check_diagnostics(&unit)?;
+        unit = parse_bindings(&index, &input, &clang_args, &format!("{source}\n{probes}"), false)?;
     }
 
     let sdk = root.join("external/s2sdk");
@@ -339,15 +322,8 @@ fn run() -> Result<()> {
 
     let mut model = model::extract(unit.get_entity(), &config)?;
     let probes = model::template_probes(unit.get_entity(), &config)?;
-    let ownership = index
-        .parser(&input)
-        .arguments(&clang_args)
-        .unsaved(&[Unsaved::new(
-            &input,
-            format!("{source}\n{probes}\n{}", ergonomic::ownership_probes(&model)),
-        )])
-        .parse()?;
-    check_diagnostics(&ownership)?;
+    let ownership_source = format!("{source}\n{probes}\n{}", ergonomic::ownership_probes(&model));
+    let ownership = parse_bindings(&index, &input, &clang_args, &ownership_source, false)?;
     ergonomic::read_ownership(&mut model, ownership.get_entity())?;
 
     let (mut rust, cpp) = match &provider {
@@ -355,6 +331,7 @@ fn run() -> Result<()> {
             if model.functions.is_empty() {
                 return Err("the selected headers and declarations produced no SDK operations".into());
             }
+
             emit::generate_named(&model, &source, triple, &provider.interface, &provider.diagnostics)?
         }
         None => emit::generate(&model, &source, triple)?,
@@ -389,15 +366,18 @@ fn run() -> Result<()> {
     let public_api = std::mem::take(&mut rust.public_api);
     let ergonomic_api = std::mem::take(&mut rust.ergonomic_api);
     let rust = rust.files(&target, &revision, &config.game, &root.join("rustfmt.toml"))?;
+
     let mut digest = Sha256::new();
     for (name, contents) in &rust {
         digest.update(name);
         digest.update([0]);
         digest.update(contents);
     }
+
     for input in [&sdk_inputs, &binding_inputs, &protobuf_inputs] {
         digest.update(serde_json::to_vec(input)?);
     }
+
     digest.update(triple);
     digest.update(&revision);
     digest.update(&cpp);
@@ -426,10 +406,12 @@ fn run() -> Result<()> {
         for change in &changes.messages {
             println!("{change}");
         }
+
         if changes.breaking && !accept_breaking {
             return Err("binding compatibility requires review; check the reported changes and rerun with --accept-breaking".into());
         }
     }
+
     let mut files = vec![
         (directory.join(format!("native/generated/{target}.inc")), cpp),
         (report_path, report),
@@ -451,6 +433,7 @@ fn run() -> Result<()> {
         if existing.as_deref() == Some(&contents) {
             continue;
         }
+
         if check {
             return Err(format!("{} is out of date", path.display()).into());
         } else {
@@ -458,99 +441,18 @@ fn run() -> Result<()> {
             fs::write(path, contents)?;
         }
     }
+
     println!(
         "{target}: {} operations, {} types; contract {contract}",
         model.functions.len(),
         model.types.len()
     );
+
     if build {
         provider.unwrap().package(&root, project, triple)?;
     }
+
     Ok(())
-}
-
-fn prepare_database(root: &Path, triple: &str, game: &str) -> Result<PathBuf> {
-    let native = if cfg!(all(target_os = "windows", target_env = "msvc", target_arch = "x86_64")) {
-        "x86_64-pc-windows-msvc"
-    } else if cfg!(all(target_os = "linux", target_env = "gnu", target_arch = "x86_64")) {
-        "x86_64-unknown-linux-gnu"
-    } else {
-        ""
-    };
-    if triple != native {
-        return Err("automatic preparation requires the native target; provide --compile-commands for cross generation".into());
-    }
-    let (out, _) = run_extension_cargo(
-        Command::new(std::env::var_os("CARGO").unwrap_or_else(|| "cargo".into()))
-            .current_dir(root)
-            .env_remove("SOURCE2RUST_PLUGIN_BINDINGS")
-            .env("SOURCE2RUST_PREPARE_SDK", "1")
-            .env("SOURCE2RUST_SDK", game)
-            .args([
-                "check",
-                "-p",
-                "source2rust-sys-extension",
-                "--no-default-features",
-                "--features",
-                game,
-                "--target",
-                triple,
-            ]),
-    )?;
-    let database = out.join("compile_commands.json");
-    if !database.is_file() {
-        return Err("native build did not provide compile_commands.json".into());
-    }
-    Ok(database)
-}
-
-fn run_extension_cargo(command: &mut Command) -> Result<(PathBuf, Option<PathBuf>)> {
-    let mut child = command
-        .arg("--message-format=json-render-diagnostics")
-        .stdout(Stdio::piped())
-        .spawn()?;
-    let stdout = child.stdout.take().ok_or("failed to capture Cargo output")?;
-    let mut build_output = None;
-    let mut library = None;
-    for line in BufReader::new(stdout).lines() {
-        let line = line?;
-        let Ok(message) = serde_json::from_str::<serde_json::Value>(&line) else {
-            eprintln!("{line}");
-            continue;
-        };
-        if message["reason"] == "compiler-message"
-            && let Some(rendered) = message["message"]["rendered"].as_str()
-        {
-            eprint!("{rendered}");
-        }
-        if message["reason"] == "build-script-executed"
-            && let Some(out) = message["out_dir"].as_str()
-            && Path::new(out)
-                .parent()
-                .and_then(Path::file_name)
-                .and_then(|name| name.to_str())
-                .is_some_and(|name| {
-                    name.strip_prefix("source2rust-sys-extension-")
-                        .is_some_and(|hash| !hash.is_empty() && hash.bytes().all(|byte| byte.is_ascii_hexdigit()))
-                })
-        {
-            build_output = Some(PathBuf::from(out));
-        }
-        if message["reason"] == "compiler-artifact"
-            && message["target"]["name"] == "source2rust_sys_extension"
-            && let Some(files) = message["filenames"].as_array()
-        {
-            library = files
-                .iter()
-                .filter_map(|file| file.as_str())
-                .map(PathBuf::from)
-                .find(|file| matches!(file.extension().and_then(|suffix| suffix.to_str()), Some("dll" | "so")));
-        }
-    }
-    if !child.wait()?.success() {
-        return Err("Cargo could not build the native SDK extension".into());
-    }
-    Ok((build_output.ok_or("missing SDK extension build output")?, library))
 }
 
 fn clang_resource_directory() -> Option<PathBuf> {
@@ -566,82 +468,22 @@ fn clang_resource_directory() -> Option<PathBuf> {
         .find(|path| path.join("include/stddef.h").is_file())
 }
 
-struct CoverageChanges {
-    messages: Vec<String>,
-    breaking: bool,
-}
+fn parse_bindings<'idx>(
+    index: &'idx Index<'_>,
+    input: &Path,
+    args: &[String],
+    source: &str,
+    record_preprocessing: bool,
+) -> Result<TranslationUnit<'idx>> {
+    let unit = index
+        .parser(input)
+        .arguments(args)
+        .detailed_preprocessing_record(record_preprocessing)
+        .unsaved(&[Unsaved::new(input, source)])
+        .parse()?;
+    check_diagnostics(&unit)?;
 
-fn coverage_changes(previous: &str, current: &str) -> Result<CoverageChanges> {
-    #[derive(Deserialize)]
-    struct Declaration {
-        declaration: String,
-        status: String,
-        reason: String,
-    }
-    #[derive(Deserialize)]
-    struct Report {
-        declarations: Vec<Declaration>,
-        public_api: BTreeMap<String, String>,
-        operation_contracts: BTreeMap<String, String>,
-        ergonomic_api: BTreeMap<String, String>,
-    }
-    let declarations =
-        |entries: Vec<Declaration>| -> BTreeMap<String, Declaration> { entries.into_iter().map(|d| (d.declaration.clone(), d)).collect() };
-    let previous: Report = serde_json::from_str(previous)?;
-    let current: Report = serde_json::from_str(current)?;
-    let mut changes = CoverageChanges {
-        messages: Vec::new(),
-        breaking: false,
-    };
-    for (name, signature) in &previous.ergonomic_api {
-        if current.ergonomic_api.get(name) != Some(signature) {
-            changes.messages.push(format!("~ ergonomic API: {name}"));
-            changes.breaking = true;
-        }
-    }
-    for (name, signature) in &previous.public_api {
-        match current.public_api.get(name) {
-            Some(new) if new == signature => {}
-            new => {
-                changes
-                    .messages
-                    .push(format!("~ {name}: {signature} -> {}", new.map_or("removed", String::as_str)));
-                changes.breaking = true;
-            }
-        }
-    }
-    let available_contracts: BTreeSet<_> = current.operation_contracts.values().collect();
-    for (name, id) in &previous.operation_contracts {
-        if !available_contracts.contains(id) {
-            changes.messages.push(format!("~ operation ABI: {name}"));
-            changes.breaking = true;
-        }
-    }
-    let previous = declarations(previous.declarations);
-    let current = declarations(current.declarations);
-    let supported = |status: &str| matches!(status, "generated" | "adapted");
-    for (name, old) in &previous {
-        match current.get(name) {
-            None => {
-                changes.messages.push(format!("- {}: {name}", old.status));
-                changes.breaking |= supported(&old.status);
-            }
-            Some(new) if old.status != new.status || old.reason != new.reason => {
-                changes
-                    .messages
-                    .push(format!("~ {name}: {} -> {} ({})", old.status, new.status, new.reason));
-                changes.breaking |= supported(&old.status) || new.status == "unsupported";
-            }
-            _ => {}
-        }
-    }
-    for (name, new) in &current {
-        if !previous.contains_key(name) {
-            changes.messages.push(format!("+ {}: {name} ({})", new.status, new.reason));
-            changes.breaking |= new.status == "unsupported";
-        }
-    }
-    Ok(changes)
+    Ok(unit)
 }
 
 fn check_diagnostics(unit: &clang::TranslationUnit<'_>) -> Result<()> {
@@ -654,6 +496,7 @@ fn check_diagnostics(unit: &clang::TranslationUnit<'_>) -> Result<()> {
     if !errors.is_empty() {
         return Err(errors.join("\n").into());
     }
+
     Ok(())
 }
 
@@ -668,20 +511,25 @@ fn included_headers(unit: &clang::TranslationUnit<'_>) -> BTreeSet<PathBuf> {
 
 fn input_hashes(headers: &BTreeSet<PathBuf>, directory: &Path, prefix: &str) -> Result<BTreeMap<String, String>> {
     let mut inputs = BTreeMap::new();
+
     for path in headers {
         let spelling = path.to_string_lossy().replace('\\', "/");
         let Some((_, relative)) = spelling.split_once(prefix) else {
             continue;
         };
+
         let hash = input_hash::digest(&fs::read(path)?);
         if hash != input_hash::digest(&fs::read(directory.join(relative))?) {
             return Err(format!("compilation database uses different headers: {}", path.display()).into());
         }
+
         inputs.insert(relative.to_owned(), hash);
     }
+
     if inputs.is_empty() {
         return Err(format!("no headers found for {prefix} in the compilation database").into());
     }
+
     Ok(inputs)
 }
 
@@ -693,6 +541,7 @@ fn protobuf_input_hashes(headers: &BTreeSet<PathBuf>, build_config: &Path) -> Re
         #[serde(default)]
         proto_optional_files: Vec<PathBuf>,
     }
+
     let sources: ProtobufSources = serde_json::from_slice(&fs::read(build_config)?)?;
     let mut outputs: Vec<_> = sources
         .proto_files
@@ -702,6 +551,7 @@ fn protobuf_input_hashes(headers: &BTreeSet<PathBuf>, build_config: &Path) -> Re
         .collect();
     outputs.sort_by_key(|name| std::cmp::Reverse(name.components().count()));
     let mut inputs = BTreeMap::new();
+
     for path in headers {
         let spelling = path.to_string_lossy().replace('\\', "/");
         if !spelling.ends_with(".pb.h") {
@@ -713,13 +563,16 @@ fn protobuf_input_hashes(headers: &BTreeSet<PathBuf>, build_config: &Path) -> Re
             }
             return Err(format!("protobuf header is not provided by the SDK build: {}", path.display()).into());
         };
+
         let name = relative.to_string_lossy().replace('\\', "/");
         let hash = input_hash::digest(&fs::read(path)?);
         if inputs.get(&name).is_some_and(|previous| previous != &hash) {
             return Err(format!("ambiguous protobuf header: {name}").into());
         }
+
         inputs.insert(name, hash);
     }
+
     Ok(inputs)
 }
 
@@ -728,25 +581,6 @@ fn git(root: &Path, args: &[&str]) -> Result<String> {
     if !output.status.success() {
         return Err(String::from_utf8_lossy(&output.stderr).into_owned().into());
     }
-    Ok(String::from_utf8(output.stdout)?.trim().to_owned())
-}
 
-fn compilation_args(command: &CompileCommand) -> Vec<String> {
-    let mut result = vec![format!("-working-directory={}", command.directory.display())];
-    let mut args = command.arguments.iter().skip(1);
-    while let Some(arg) = args.next() {
-        if matches!(arg.as_str(), "-I" | "-D" | "-isystem" | "-include") {
-            result.push(arg.clone());
-            if let Some(value) = args.next() {
-                result.push(value.clone());
-            }
-        } else if arg.starts_with("-I") || arg.starts_with("-D") {
-            result.push(arg.clone());
-        } else if let Some(value) = arg.strip_prefix("/external:I").or_else(|| arg.strip_prefix("/I")) {
-            result.push(format!("-I{value}"));
-        } else if let Some(value) = arg.strip_prefix("/D") {
-            result.push(format!("-D{value}"));
-        }
-    }
-    result
+    Ok(String::from_utf8(output.stdout)?.trim().to_owned())
 }

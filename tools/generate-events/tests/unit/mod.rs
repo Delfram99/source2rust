@@ -4,6 +4,7 @@ use crate::{emit, kv1};
 fn parses_fields_and_rejects_truncated_input() {
     let input = r#"events { test { "local" "1" userid player_pawn /* field */ amount long } }"#;
     let events = kv1::parse(input).unwrap();
+
     assert_eq!(events["test"].fields.len(), 2);
     assert_eq!(events["test"].fields["userid"].kind, "player_pawn");
     assert!(kv1::parse(&input[..input.len() - 1]).is_err());
@@ -15,12 +16,14 @@ fn parses_fields_and_rejects_truncated_input() {
 fn preserves_player_kinds_and_reserved_fields() {
     let events = kv1::parse("events { sample { pawn player_pawn userid player_controller_and_pawn type int } }").unwrap();
     let output = emit::generate(&events).unwrap();
+
     assert!(output.contains("pub pawn: Option<CCSPlayerPawn>"));
     assert!(output.contains("pub userid: Option<CCSPlayerController>"));
     assert!(output.contains("pub userid_pawn: Option<CCSPlayerPawn>"));
     assert!(output.contains("pub r#type: i32"));
     assert!(output.contains("let r#type: i32 = event.r#type;"));
     assert!(emit::field_type("unknown").is_err());
+
     let duplicate = kv1::parse("events { sample { userid player_controller_and_pawn userid_pawn int } }").unwrap();
     assert!(emit::generate(&duplicate).is_err());
 }
@@ -48,6 +51,7 @@ fn associates_descriptions_with_the_correct_definition() {
     )
     .unwrap();
     let event = &events["achievement_earned"];
+
     assert_eq!(event.description, "A player earned an achievement.");
     assert_eq!(event.fields["achievement"].description, "achievement ID");
     assert_eq!(event.fields["player"].description, "entindex of the player");
@@ -61,9 +65,11 @@ fn associates_descriptions_with_the_correct_definition() {
 fn merges_extensions_without_attaching_stale_type_descriptions() {
     let mut base = kv1::parse("events { sample { id short // Numeric identifier\n text string // Display text\n } }").unwrap();
     let extension = kv1::parse("events { sample { id player_controller text string } }").unwrap();
+
     for (name, event) in extension {
         base.entry(name).or_default().merge(event);
     }
+
     assert_eq!(base["sample"].fields["id"].kind, "player_controller");
     assert!(base["sample"].fields["id"].description.is_empty());
     assert_eq!(base["sample"].fields["text"].description, "Display text");
@@ -85,6 +91,7 @@ fn renders_typed_usage_and_semantics_without_treating_comments_as_markdown() {
     )
     .unwrap();
     let output = emit::generate(&events).unwrap();
+
     assert_eq!(output.matches("/// # Handle this event").count(), 3);
     assert!(output.contains("fn on_achievement_earned(event: AchievementEarnedEvent)"));
     assert!(output.contains("let achievement: i32 = event.achievement;"));
@@ -94,6 +101,7 @@ fn renders_typed_usage_and_semantics_without_treating_comments_as_markdown() {
     assert!(output.contains("not a numeric user ID or slot"));
     assert!(output.contains("signed 16-bit payload"));
     assert!(output.contains("This notification has no declared payload fields."));
+
     let empty = emit::generate(&kv1::parse("events { empty {} }").unwrap()).unwrap();
     assert!(!empty.contains("Fields below"));
     assert!(output.contains(r"\<script\> \[link\](url) \`code\` \*text\*"));

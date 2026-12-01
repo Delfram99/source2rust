@@ -50,6 +50,7 @@ fn field_accessor_names(index: &Index<'_>, directory: &Path) -> Result<()> {
     }))?;
     let mut model = model::extract(unit.get_entity(), &config)?;
     let api = ergonomic::generate(&model)?;
+
     for name in [
         "visible",
         "write_visible",
@@ -91,6 +92,7 @@ fn field_accessor_names(index: &Index<'_>, directory: &Path) -> Result<()> {
     ] {
         assert!(api.snapshot.contains_key(&format!("Fields::{name}")), "missing accessor {name}");
     }
+
     assert!(api.code.contains("#[doc(alias = \"m_flFraction\")]"));
     assert!(api.code.contains("pub unsafe fn fraction("));
     assert!(api.snapshot.contains_key("Fields (const)::fraction"));
@@ -101,20 +103,25 @@ fn field_accessor_names(index: &Index<'_>, directory: &Path) -> Result<()> {
         ergonomic::generate(&model)?.snapshot,
         "naming must not depend on traversal order"
     );
+
     let contracts = emit::contracts(&model, TARGET)?;
     let (normalized, cpp) = emit::generate(&model, fixture, TARGET)?;
     model.field_names.clear();
     let (original, original_cpp) = emit::generate(&model, fixture, TARGET)?;
+
     assert_eq!(contracts, emit::contracts(&model, TARGET)?);
     assert_eq!(cpp, original_cpp);
     assert_eq!(normalized.public_api, original.public_api);
+
     let config = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../rustfmt.toml");
     let normalized: BTreeMap<_, _> = normalized.files("test", "test", "cs2", &config)?.into_iter().collect();
+
     for (file, contents) in original.files("test", "test", "cs2", &config)? {
         if !file.ends_with("/api.rs") {
             assert_eq!(normalized[&file], contents, "field normalization changed {file}");
         }
     }
+
     Ok(())
 }
 
@@ -146,6 +153,7 @@ fn enum_constant_modules(index: &Index<'_>, directory: &Path) -> Result<()> {
     }))?;
     let mut model = model::extract(unit.get_entity(), &config)?;
     let api = ergonomic::generate(&model)?;
+
     assert_eq!(api.snapshot["const hit_group::INVALID"], "i32 = -1");
     assert_eq!(api.snapshot["const hit_group::HEAD"], "i32 = 1");
     assert_eq!(api.snapshot["const hit_group::ALIAS"], "i32 = 1");
@@ -153,6 +161,7 @@ fn enum_constant_modules(index: &Index<'_>, directory: &Path) -> Result<()> {
     assert_eq!(api.snapshot["const flags::HIGH"], "u64 = 9223372036854775808");
     assert!(model.constants.contains_key("ANONYMOUS_VALUE"));
     assert!(!api.code.contains("ANONYMOUS_VALUE"));
+
     for name in [
         "case::Case_Case_Value",
         "case::Case_VALUE",
@@ -167,6 +176,7 @@ fn enum_constant_modules(index: &Index<'_>, directory: &Path) -> Result<()> {
     ] {
         assert!(api.snapshot.contains_key(&format!("const {name}")), "missing constant {name}");
     }
+
     assert!(api.code.contains("/// C++: `HitGroup_t::HITGROUP_HEAD`."));
     assert_eq!(api.code.matches("pub const Merge_A:").count(), 1);
     assert!(api.code.contains("/// C++: `Merge::A`."));
@@ -176,11 +186,14 @@ fn enum_constant_modules(index: &Index<'_>, directory: &Path) -> Result<()> {
     let (normalized, cpp) = emit::generate(&model, fixture, TARGET)?;
     model.enum_values.clear();
     let (original, original_cpp) = emit::generate(&model, fixture, TARGET)?;
+
     assert_eq!(contracts, emit::contracts(&model, TARGET)?);
     assert_eq!(cpp, original_cpp);
     assert_eq!(normalized.public_api, original.public_api);
+
     let rustfmt = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../rustfmt.toml");
     let normalized: BTreeMap<_, _> = normalized.files("test", "test", "cs2", &rustfmt)?.into_iter().collect();
+
     for (file, contents) in original.files("test", "test", "cs2", &rustfmt)? {
         if !file.ends_with("/api.rs") {
             assert_eq!(normalized[&file], contents, "enum modules changed {file}");
@@ -230,8 +243,10 @@ fn main() {{
             .contains("enum module collision")
     );
     model.ergonomic.enum_modules.insert("FooBar".into(), "first_mode".into());
+
     assert!(ergonomic::generate(&model)?.snapshot.contains_key("const first_mode::FIRST"));
     model.ergonomic.enum_modules.insert("FooBar".into(), "types".into());
+
     assert!(
         ergonomic::generate(&model)
             .unwrap_err()
@@ -239,6 +254,7 @@ fn main() {{
             .contains("enum module collision")
     );
     model.ergonomic.enum_modules.insert("Missing".into(), "missing".into());
+
     assert!(
         ergonomic::generate(&model)
             .unwrap_err()
@@ -253,6 +269,7 @@ fn game_selection_and_provider_identity() -> Result<()> {
     let config: Config = serde_json::from_str(r#"{"headers": [], "types": []}"#)?;
     assert_eq!(config.game, "cs2");
     config.validate_game()?;
+
     for game in ["deadlock", "dota2", "cs2,deadlock", ""] {
         let config: Config = serde_json::from_value(serde_json::json!({"headers": [], "types": [], "game": game}))?;
         assert!(config.validate_game().is_err());
@@ -260,6 +277,7 @@ fn game_selection_and_provider_identity() -> Result<()> {
 
     let cs2 = crate::provider::Provider::new("example", "cs2")?;
     let other = crate::provider::Provider::new("example", "deadlock")?;
+
     assert_ne!(cs2.interface, other.interface);
     assert_ne!(cs2.diagnostics, other.diagnostics);
     assert!(crate::provider::Provider::new(&"x".repeat(51), "cs2").is_ok());
@@ -315,6 +333,7 @@ fn configured_sdk_libraries_select_only_target_files_in_link_order() -> Result<(
         "linux": ["release/libextra.a", "libsteam_api.so.1.2"],
         "windows": ["steam_api64.lib"]
     }))?;
+
     assert_eq!(config.resolve(sdk, "windows")?, [windows.join("steam_api64.lib")]);
     assert_eq!(
         config.resolve(sdk, "linux")?,
@@ -543,13 +562,16 @@ fn generated_bridge_round_trip() -> Result<()> {
         .iter()
         .filter(|function| function.name.starts_with("demo_WriteIntBox_"));
     assert_eq!(adapters.clone().count(), 2);
+
     for function in adapters {
         assert_eq!(adapted.native_origins[&function.name], ["demo::Box<int>::Write"]);
     }
+
     let nested_names = ergonomic_snapshot
         .keys()
         .filter(|name| name.starts_with("type DemoNestedTemplate"))
         .collect::<Vec<_>>();
+
     assert_eq!(nested_names.len(), 2);
     assert!(nested_names.iter().any(|name| name.ends_with("Int")));
     assert!(nested_names.iter().any(|name| name.ends_with("Double")));
@@ -558,15 +580,19 @@ fn generated_bridge_round_trip() -> Result<()> {
         .method_names
         .insert("demo_Object_Fail".into(), "try_operation".into());
     let renamed = ergonomic::generate(&model)?;
+
     assert!(renamed.code.contains("pub unsafe fn try_operation("));
     assert_ne!(ergonomic_snapshot, &renamed.snapshot);
     assert_eq!(contracts, emit::contracts(&model, TARGET)?);
     model.ergonomic.method_names.insert("demo_Object_Fail".into(), "type".into());
+
     assert!(ergonomic::generate(&model)?.code.contains("pub unsafe fn r#type("));
     model.ergonomic.method_names.insert("demo_Object_Fail".into(), "from_raw".into());
+
     assert!(ergonomic::generate(&model).unwrap_err().to_string().contains("collision"));
     model.ergonomic.method_names.clear();
     model.ergonomic.method_names.insert("demo_Object_Add*".into(), "add_value".into());
+
     assert!(
         ergonomic::generate(&model)
             .unwrap_err()
@@ -575,19 +601,23 @@ fn generated_bridge_round_trip() -> Result<()> {
     );
     model.ergonomic.method_names.clear();
     model.ergonomic.type_names.insert("demo_Object".into(), "type".into());
+
     assert!(ergonomic::generate(&model).unwrap_err().to_string().contains("keyword"));
     model.ergonomic.type_names.insert("demo_Object".into(), "A".repeat(121));
+
     assert!(ergonomic::generate(&model).unwrap_err().to_string().contains("too long"));
     model.ergonomic.type_names.clear();
     model
         .ergonomic
         .type_names
         .insert("demo_PrivateDestr*".into(), "PrivateObject".into());
+
     assert!(ergonomic::generate(&model)?.snapshot.contains_key("type PrivateObject"));
     model
         .ergonomic
         .type_names
         .insert("demo_PrivateDestructor".into(), "PrivateObject".into());
+
     assert!(ergonomic::generate(&model).unwrap_err().to_string().contains("multiple"));
     model.ergonomic.type_names.clear();
     let relocated = directory.path().join("relocated/fixture-input.cpp");
@@ -600,6 +630,7 @@ fn generated_bridge_round_trip() -> Result<()> {
     let mut relocated_model = model::extract(relocated_unit.get_entity(), &config)?;
     relocated_model.destruction = model.destruction.clone();
     relocated_model.movable = model.movable.clone();
+
     assert_eq!(emit::contracts(&model, TARGET)?, emit::contracts(&relocated_model, TARGET)?);
     assert_eq!(
         model
@@ -622,6 +653,7 @@ fn generated_bridge_round_trip() -> Result<()> {
     assert_eq!(model.constants["demo_Deducer_double_Kind"].1, "2");
     assert_eq!(model.constants["demo_Deducer_int_ptr_Kind"].1, "3");
     assert!(model.constants["DEMO_TEXT"].1.contains("\\x22\\x0a"));
+
     for (source, names) in [
         (
             "inline constexpr char clash_Value[] = \"first\"; namespace clash { inline constexpr char Value[] = \"second\"; }",
@@ -652,6 +684,7 @@ fn generated_bridge_round_trip() -> Result<()> {
         })();
         assert!(result.is_err_and(|e| e.to_string().contains("constant name collision")));
     }
+
     for (name, expected) in [
         ("DEMO_CALL", "function-like"),
         ("MISSING_CONSTANT", "matched nothing"),
@@ -667,13 +700,16 @@ fn generated_bridge_round_trip() -> Result<()> {
         });
         assert!(result.unwrap_err().to_string().contains(expected));
     }
+
     let nested = model
         .types
         .keys()
         .filter(|name| name.starts_with("demo_NestedTemplate"))
         .collect::<Vec<_>>();
+
     assert_eq!(nested.len(), 2);
     assert!(nested.iter().all(|name| name.len() <= 121));
+
     let report = |model: &model::Model| -> Result<String> {
         let api = ergonomic::generate(model)?;
         Ok(serde_json::json!({
@@ -685,8 +721,10 @@ fn generated_bridge_round_trip() -> Result<()> {
         .to_string())
     };
     let original_report = report(&model)?;
+
     assert!(!coverage_changes(&original_report, &original_report)?.breaking);
     assert!(model.public_api(&layout.raw)["fn demo_object::make"].ends_with("*mut types::demo_Object) -> ()"));
+
     let changed_fixture = FIXTURE
         .replace("int values[3] = {1, 2, 3};", "long long values[4] = {1, 2, 3, 4};")
         .replace("First = 3", "First = 4");
@@ -695,15 +733,18 @@ fn generated_bridge_round_trip() -> Result<()> {
     let changed = model::extract(changed_unit.get_entity(), &config)?;
     let changes = coverage_changes(&original_report, &report(&changed)?)?;
     assert!(changes.breaking);
+
     for name in ["fn demo_object::values_mut:", "type demo_Object:", "const demo_Mode_First:"] {
         assert!(
             changes.messages.iter().any(|message| message.contains(name)),
             "missing change: {name}"
         );
     }
+
     let incomplete = serde_json::json!({"declarations": model.coverage}).to_string();
     assert!(coverage_changes(&incomplete, &original_report).is_err());
     assert!(coverage_changes(&original_report, &incomplete).is_err());
+
     let coverage = serde_json::to_value(&model.coverage)?.to_string();
     assert!(coverage.contains("deleted C++ function"));
     assert!(coverage.contains("adapted"));
@@ -712,12 +753,14 @@ fn generated_bridge_round_trip() -> Result<()> {
     assert!(model.functions.iter().any(|f| f.name == "demo_Implicit_destroy"));
     assert!(model.functions.iter().any(|f| f.name == "OwnedIntBox_destroy"));
     assert!(!model.functions.iter().any(|f| f.name == "demo_PrivateDestructor_destroy"));
+
     let excluded: Config = serde_json::from_value(serde_json::json!({
         "headers": [], "types": ["demo::Implicit"],
         "globals": ["slot", "other::slot", "demo::global", "demo::destroyed"],
         "exclude": {"demo::Implicit::~Implicit": "explicit exclusion", "slot": "all slots", "demo::global": "qualified exclusion"}
     }))?;
     let excluded = model::extract(unit.get_entity(), &excluded)?;
+
     assert!(!excluded.functions.iter().any(|f| f.name == "demo_Implicit_destroy"));
     assert!(
         !excluded
@@ -738,6 +781,7 @@ fn generated_bridge_round_trip() -> Result<()> {
         model.functions.iter().filter(|f| f.name.starts_with("IntBox_construct_")).count(),
         1
     );
+
     for target in ["demo::MissingAdapter", "demo::Variadic"] {
         let invalid: Config = serde_json::from_value(serde_json::json!({
             "headers": [], "types": [],
@@ -756,6 +800,7 @@ fn generated_bridge_round_trip() -> Result<()> {
         fs::create_dir_all(path.parent().unwrap())?;
         fs::write(path, contents)?;
     }
+
     let raw = fs::read_to_string(generated.join(std::env::consts::OS).join("raw.rs"))?;
     assert!(
         raw.lines().any(|line| line.starts_with("\tpub unsafe fn ")),
@@ -1009,9 +1054,11 @@ fn check_sdk(updated: bool, missing_destructor: bool) { unsafe {
 "#;
     let runtime_dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../crates/source2rust-sys/src");
     let runtime = fs::read_to_string(runtime_dir.join("client.rs"))?;
+
     for file in ["error.rs", "object.rs", "subscription.rs"] {
         fs::copy(runtime_dir.join(file), directory.path().join(file))?;
     }
+
     let harness = format!("{runtime}\n{harness}");
     let harness_path = directory.path().join("harness.rs");
     fs::write(&harness_path, &harness)?;
@@ -1052,6 +1099,7 @@ fn main() {
             .current_dir(directory.path())
             .env("LD_LIBRARY_PATH", directory.path()),
     )?;
+
     for (name, invalid, diagnostic) in [
         (
             "unsafe",
@@ -1098,6 +1146,7 @@ fn main() {
             String::from_utf8_lossy(&result.stderr)
         );
     }
+
     let updated_fixture = FIXTURE
         .replace("pointer(nullptr)", "pointer(&value)")
         .replace(
@@ -1127,6 +1176,7 @@ fn main() {
     ergonomic::read_ownership(&mut updated, ownership.get_entity())?;
     let old_contracts = emit::contracts(&model, TARGET)?;
     let new_contracts = emit::contracts(&updated, TARGET)?;
+
     assert_eq!(model.types["demo_Movable"].size, updated.types["demo_Movable"].size);
     assert_eq!(model.types["demo_Movable"].align, updated.types["demo_Movable"].align);
     assert_eq!(model.destruction["demo_Movable"], updated.destruction["demo_Movable"]);
@@ -1140,6 +1190,7 @@ fn main() {
     assert_ne!(old_contracts["demo_Object_Callback"], new_contracts["demo_Object_Callback"]);
     assert_ne!(old_contracts["demo_Object_Linked"], new_contracts["demo_Object_Linked"]);
     assert!(new_contracts.values().any(|key| key == &old_contracts["demo_Object_Fail"]));
+
     let old_cpp = emit::generate(&model, FIXTURE, TARGET)?.1;
     let new_cpp = emit::generate(&updated, &updated_fixture, TARGET)?.1;
     fs::write(
@@ -1179,12 +1230,14 @@ fn main() {
             .current_dir(directory.path())
             .env("LD_LIBRARY_PATH", directory.path()),
     )?;
+
     Ok(())
 }
 
 fn check_frozen_contracts(group: &str, contracts: &BTreeMap<String, String>) -> Result<()> {
     let reference: BTreeMap<String, BTreeMap<String, BTreeMap<String, String>>> =
         serde_json::from_str(include_str!("../tests/operation-contracts-v1.json"))?;
+
     for (operation, expected) in &reference[TARGET][group] {
         assert_eq!(
             contracts
@@ -1194,12 +1247,14 @@ fn check_frozen_contracts(group: &str, contracts: &BTreeMap<String, String>) -> 
             "frozen v1 contract: {operation} ({TARGET})"
         );
     }
+
     for retired in reference[TARGET]["retired_unqualified"].values() {
         assert!(
             !contracts.values().any(|id| id == retired),
             "ambiguous legacy ID was reused: {retired}"
         );
     }
+
     Ok(())
 }
 
@@ -1216,6 +1271,7 @@ fn successful(command: &mut Command) -> Result<()> {
         )
         .into());
     }
+
     Ok(())
 }
 
@@ -1236,6 +1292,7 @@ fn manual_subscriptions(index: &Index<'_>, directory: &Path) -> Result<()> {
     check_diagnostics(&unit)?;
     let model = model::extract(unit.get_entity(), &config)?;
     assert_eq!(model.subscriptions.get("Begin").map(String::as_str), Some("End"));
+
     let invalid = parse(&fixture.replace("End(uint64_t)", "End(int)"))?;
     assert!(
         model::extract(invalid.get_entity(), &config)
@@ -1244,9 +1301,11 @@ fn manual_subscriptions(index: &Index<'_>, directory: &Path) -> Result<()> {
             .to_string()
             .contains("requires a u64 token")
     );
+
     let invalid = parse(&fixture.replace("uint64_t Begin", "bool Begin"))?;
     assert!(model::extract(invalid.get_entity(), &config).is_err());
     config.subscriptions.insert("Begin".into(), "Missing".into());
+
     assert!(
         model::extract(unit.get_entity(), &config)
             .err()
@@ -1325,6 +1384,7 @@ inline bool Unsubscribe(uint64_t) { auto value = std::move(registration); value-
     let unit = parse(fixture)?;
     check_diagnostics(&unit)?;
     model::discover_types(unit.get_entity(), &mut config)?;
+
     assert!(config.types.contains(&"Hidden::Public".into()));
     assert!(!config.types.contains(&"Hidden::Private".into()));
     assert!(config.types.contains(&"AnonymousMembers".into()));
@@ -1334,6 +1394,7 @@ inline bool Unsubscribe(uint64_t) { auto value = std::move(registration); value-
             .iter()
             .any(|name| name.contains("(anonymous") || name.contains("(unnamed"))
     );
+
     let collections = adapters::collections(&mut config)?;
     let callbacks = adapters::callbacks(unit.get_entity(), &mut config)?;
     let combined = format!("{fixture}\n{collections}\n{callbacks}");
@@ -1358,15 +1419,19 @@ inline bool Unsubscribe(uint64_t) { auto value = std::move(registration); value-
             .rust
             .contains("*const i32, *mut [i32; 2]")
     );
+
     let unit = parse(&combined)?;
     check_diagnostics(&unit)?;
     let model = model::extract(unit.get_entity(), &config)?;
+
     // Scalar/reference callbacks can be hooked directly; record arguments require the proxy.
     assert!(model.virtual_hooks.contains_key("ListenerBase_Changed"));
     assert!(!model.virtual_hooks.contains_key("Listener_Filter"));
+
     let subscribe = model.functions.iter().find(|f| f.name.ends_with("Listener_Subscribe")).unwrap();
     assert!(subscribe.parameters[2].1.rust.contains("*const types::Value, *mut i32"));
     assert!(subscribe.parameters[3].1.rust.contains("*const types::Value"));
+
     let old_contracts = emit::contracts(&model, TARGET)?;
     let widened = parse(&combined.replace("Width : unsigned char", "Width : unsigned long long"))?;
     check_diagnostics(&widened)?;
@@ -1392,6 +1457,7 @@ inline bool Unsubscribe(uint64_t) { auto value = std::move(registration); value-
         old_contracts["Virtual_Stable_virtual_index"],
         revised_contracts["Virtual_Stable_virtual_index"]
     );
+
     let renamed_fixture = fixture.replace("void Changed(", "void ChangedAgain(");
     let renamed_unit = parse(&renamed_fixture)?;
     let mut renamed: Config = serde_json::from_value(serde_json::json!({
@@ -1403,12 +1469,14 @@ inline bool Unsubscribe(uint64_t) { auto value = std::move(registration); value-
     check_diagnostics(&renamed_unit)?;
     let renamed_model = model::extract(renamed_unit.get_entity(), &renamed)?;
     let renamed_contracts = emit::contracts(&renamed_model, TARGET)?;
+
     // Identical C function-pointer types must not hide a different native callback mapping.
     assert_ne!(old_contracts[&subscribe.name], renamed_contracts[&subscribe.name]);
     assert_eq!(
         old_contracts["source2rust::sdk_adapters::Listener_Unsubscribe"],
         renamed_contracts["source2rust::sdk_adapters::Listener_Unsubscribe"]
     );
+
     let mut bad = config;
     let invalid = parse(&fixture.replace("bool Filter(Value)", "Value Filter(Value)"))?;
     assert!(
@@ -1417,6 +1485,7 @@ inline bool Unsubscribe(uint64_t) { auto value = std::move(registration); value-
             .to_string()
             .contains("callback results")
     );
+
     let invalid = parse(&fixture.replace("void Remove(Listener*", "void Remove(const Listener*"))?;
     assert!(
         adapters::callbacks(invalid.get_entity(), &mut bad)
@@ -1428,6 +1497,7 @@ inline bool Unsubscribe(uint64_t) { auto value = std::move(registration); value-
         "Listener".into(),
         serde_json::from_value(serde_json::json!({"owner": "Owner", "register": "Add", "unregister": "Add"}))?,
     );
+
     assert!(
         adapters::callbacks(unit.get_entity(), &mut bad)
             .unwrap_err()
@@ -1490,6 +1560,7 @@ int main() {
     }
     successful(&mut command)?;
     successful(&mut Command::new(executable))?;
+
     Ok(())
 }
 
@@ -1509,25 +1580,31 @@ fn coverage_changes_require_review_for_losses_and_new_unsupported_declarations()
         ("Write void (...) ", "unsupported", "variadic"),
     ]);
     let identical = coverage_changes(&original, &original)?;
+
     assert!(!identical.breaking);
     assert!(identical.messages.is_empty());
+
     let mut before: serde_json::Value = serde_json::from_str(&original)?;
     before["operation_contracts"] = serde_json::json!({"old_name": "same_key"});
     let mut after = before.clone();
     after["operation_contracts"] = serde_json::json!({"new_name": "same_key"});
+
     assert!(!coverage_changes(&before.to_string(), &after.to_string())?.breaking);
     after["operation_contracts"] = serde_json::json!({"new_name": "different_key"});
+
     assert!(coverage_changes(&before.to_string(), &after.to_string())?.breaking);
     let additions = report(&[
         ("Read int ()", "generated", "Read"),
         ("Write void (...) ", "adapted", "WriteText"),
         ("New int ()", "generated", "New"),
     ]);
+
     assert!(!coverage_changes(&original, &additions)?.breaking);
     assert!(coverage_changes(&original, &report(&[]))?.breaking);
     assert!(coverage_changes(&original, &report(&[("Read int ()", "generated", "Read_new_suffix")]))?.breaking);
     assert!(coverage_changes(&original, &report(&[("Read int ()", "unsupported", "ABI changed")]))?.breaking);
     assert!(coverage_changes(&report(&[]), &report(&[("New void (...) ", "unsupported", "variadic")]))?.breaking);
+
     let with_api = |api: serde_json::Value| {
         serde_json::json!({
             "declarations": [], "public_api": {}, "operation_contracts": {}, "ergonomic_api": api
@@ -1535,10 +1612,12 @@ fn coverage_changes_require_review_for_losses_and_new_unsupported_declarations()
         .to_string()
     };
     let original = with_api(serde_json::json!({"Object::read": "(&self) -> i32"}));
+
     assert!(!coverage_changes(&original, &original)?.breaking);
     assert!(coverage_changes(&original, &with_api(serde_json::json!({})))?.breaking);
     assert!(coverage_changes(&original, &with_api(serde_json::json!({"Object::read": "(&self) -> i64"})))?.breaking);
     assert!(coverage_changes(&original, &report(&[]))?.breaking);
+
     let additions = with_api(serde_json::json!({"Object::read": "(&self) -> i32", "Object::write": "(&self, i32) -> ()"}));
     assert!(!coverage_changes(&original, &additions)?.breaking);
     assert!(!coverage_changes(&report(&[]), &original)?.breaking);
@@ -1565,6 +1644,7 @@ fn abi_lifecycle(index: &Index<'_>, directory: &Path) -> Result<()> {
         let ownership = parse(&format!("{source}\n{}", ergonomic::ownership_probes(&model)))?;
         check_diagnostics(&ownership)?;
         ergonomic::read_ownership(&mut model, ownership.get_entity())?;
+
         Ok(model)
     };
     let mut old = extract(base)?;
@@ -1577,6 +1657,7 @@ fn abi_lifecycle(index: &Index<'_>, directory: &Path) -> Result<()> {
     let larger = emit::contracts(&grown, TARGET)?;
     let ctor = old.functions.iter().find(|f| f.record_result).unwrap().name.clone();
     let copy_contracts = emit::contracts(&copied, TARGET)?;
+
     assert_eq!(old.types["Value"].size, copied.types["Value"].size);
     assert_eq!(old.types["Value"].align, copied.types["Value"].align);
     assert_eq!(old.destruction, copied.destruction);
@@ -1600,17 +1681,20 @@ fn abi_lifecycle(index: &Index<'_>, directory: &Path) -> Result<()> {
         "opaque receivers use current C++ layout"
     );
     old.functions.iter_mut().find(|f| f.name == "Value_Read").unwrap().body.push('\n');
+
     assert_eq!(before, emit::contracts(&old, TARGET)?, "adapter formatting is not ABI");
     old.ergonomic.inline_values.insert("Value".into());
     let ownership = parse(&format!("{base}\n{}", ergonomic::ownership_probes(&old)))?;
     ergonomic::read_ownership(&mut old, ownership.get_entity())?;
     let api = ergonomic::generate(&old)?;
+
     assert!(api.code.contains("crate::Value::construct"));
     assert!(api.code.contains("impl<'sdk> crate::Value<'sdk, types::Value>"));
     assert_eq!(before, emit::contracts(&old, TARGET)?, "Rust storage must not change native ABI");
     copied.ergonomic.inline_values.insert("Value".into());
     let ownership = parse(&format!("{copy_source}\n{}", ergonomic::ownership_probes(&copied)))?;
     check_diagnostics(&ownership)?;
+
     assert!(ergonomic::read_ownership(&mut copied, ownership.get_entity()).is_err());
     let mut nontrivial = changed;
     nontrivial.ergonomic.inline_values.insert("Value".into());
@@ -1658,6 +1742,7 @@ struct Reply { enum { k_iCallback = 1001 }; int number; };
     check_diagnostics(&unit)?;
     let hooks = adapters::native_hooks(unit.get_entity(), &mut config)?;
     assert_eq!(config.unsupported_adapters.len(), 2);
+
     let combined = format!("{prepared}\n{hooks}");
     let hooked = parse(&combined)?;
     check_diagnostics(&hooked)?;
@@ -1665,11 +1750,13 @@ struct Reply { enum { k_iCallback = 1001 }; int number; };
     let ownership = parse(&format!("{combined}\n{}", ergonomic::ownership_probes(&model)))?;
     ergonomic::read_ownership(&mut model, ownership.get_entity())?;
     let hook = model.functions.iter().find(|f| f.name.contains("HookTransform")).unwrap();
+
     assert!(hook.parameters[4].1.rust.contains("*mut types::Value, *mut types::Value"));
     assert!(model.subscriptions.contains_key(&hook.name));
     assert!(model.native_origins[&hook.name].contains(&"Interface::Transform".into()));
     assert!(ergonomic::generate(&model)?.code.contains("fn hook_transform_value("));
     assert!(ergonomic::generate(&model)?.code.contains("fn hook_get_callback("));
+
     let changed = parse(&combined.replace("int number;", "long long number;"))?;
     check_diagnostics(&changed)?;
     let mut changed = model::extract(changed.get_entity(), &config)?;
@@ -1679,6 +1766,7 @@ struct Reply { enum { k_iCallback = 1001 }; int number; };
         ergonomic::ownership_probes(&changed)
     ))?;
     ergonomic::read_ownership(&mut changed, ownership.get_entity())?;
+
     assert_ne!(
         emit::contracts(&model, TARGET)?[&hook.name],
         emit::contracts(&changed, TARGET)?[&hook.name]
@@ -1688,14 +1776,17 @@ struct Reply { enum { k_iCallback = 1001 }; int number; };
         "headers": [], "types": ["Reply"], "steam_callbacks": true
     }))?;
     let source = adapters::steam_callbacks(unit.get_entity(), &mut original)?;
+
     assert!(source.contains("CCallbackManual<Reply_SteamProxy, Reply, true>"));
     assert!(source.contains("result.SetGameserverFlag()"));
     assert_eq!(original.subscriptions.len(), 2);
+
     let changed = parse(&fixture.replace("1001", "1002"))?;
     let mut replacement: Config = serde_json::from_value(serde_json::json!({
         "headers": [], "types": ["Reply"], "steam_callbacks": true
     }))?;
     adapters::steam_callbacks(changed.get_entity(), &mut replacement)?;
+
     assert_ne!(original.generated_adapters, replacement.generated_adapters);
     Ok(())
 }

@@ -202,6 +202,7 @@ message Implicit {
     );
     let consumer = build("consumer", Some("CONSUMER"), &["consume"]);
     let runner = build("runner", None, &[]);
+
     for mode in [
         "control",
         "safe",

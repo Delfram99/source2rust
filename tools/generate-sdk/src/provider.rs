@@ -1,7 +1,8 @@
-use super::Result;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
+
+use crate::Result;
 
 pub struct Provider {
     name: String,
@@ -86,7 +87,7 @@ impl Provider {
 
     pub fn package(&self, root: &Path, project: &Path, triple: &str) -> Result<()> {
         let target = project.join("target/source2rust-provider");
-        let (out, library) = super::run_extension_cargo(
+        let (out, library) = crate::compiler::run_extension_cargo(
             Command::new(std::env::var_os("CARGO").unwrap_or_else(|| "cargo".into()))
                 .current_dir(root)
                 .env("SOURCE2RUST_PLUGIN_BINDINGS", project)

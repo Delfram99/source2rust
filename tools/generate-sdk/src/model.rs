@@ -1,8 +1,13 @@
+mod probes;
+
+use std::collections::{BTreeMap, BTreeSet};
+
 use clang::{Accessibility, Entity, EntityKind, Type, TypeKind};
 use serde::Serialize;
 use sha2::{Digest, Sha256};
-use std::collections::{BTreeMap, BTreeSet};
 
+pub(super) use self::probes::{constant_bytes, constant_probes, template_bases, template_probes};
+use self::probes::{destructor_probe, probe, string_size};
 use crate::{Config, Result};
 
 #[derive(Clone)]
@@ -107,11 +112,13 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
                 .push(original.clone());
         }
     }
+
     model.header_enums(root, config)?;
     for (name, probe) in &config.constant_probes {
         let entity = declarations.get(probe).ok_or_else(|| format!("constant probe {name} not found"))?;
         if let Some(size) = string_size(&declarations, probe)? {
             let mut bytes = Vec::new();
+
             for i in 0..size {
                 let value = declarations.get(&format!("{probe}_byte_{i}")).and_then(|e| e.evaluate());
                 let byte = match value {
@@ -121,6 +128,7 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
                 };
                 bytes.push(byte);
             }
+
             std::ffi::CStr::from_bytes_with_nul(&bytes).map_err(|e| format!("constant {name}: {e}"))?;
             let escaped = bytes[..size - 1].iter().map(|b| format!("\\x{b:02x}")).collect::<String>();
             model.add_constant(identifier(name), ("&core::ffi::CStr".into(), format!("c\"{escaped}\"")))?;
@@ -128,6 +136,7 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
             model.constant(name, *entity).map_err(|e| format!("constant {name}: {e}"))?;
         }
     }
+
     let mut probes = BTreeMap::new();
     for alias in config.aliases.keys().chain(config.collections.keys()) {
         if let Some(ty) = declarations.get(alias).and_then(|e| e.get_typedef_underlying_type()) {
@@ -153,6 +162,7 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
         if config.aliases.contains_key(name) && wire.rust != format!("types::{name}") {
             model.aliases.insert(name.clone(), wire.rust.trim_start_matches("types::").into());
         }
+
         let definition = probe(&declarations, name).unwrap_or_else(|| {
             ty.get_declaration()
                 .and_then(|e| e.get_definition())
@@ -180,6 +190,7 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
         if overloads.is_empty() {
             return Err(format!("function {name} not found").into());
         }
+
         model.function_overloads.insert(name.to_owned(), overloads.len());
         for entity in overloads.values() {
             model.operation(*entity, None, config);
@@ -193,10 +204,12 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
         let entity = declarations.get(name).ok_or_else(|| format!("global {name} not found"))?;
         model.field(*entity, None, config);
     }
+
     for name in config.types.iter().chain(config.aliases.keys()) {
         let Some(trait_value) = declarations.get(&destructor_probe(name)) else {
             continue;
         };
+
         let needs_destructor = match trait_value.evaluate() {
             Some(clang::EvaluationResult::SignedInteger(value)) => value != 0,
             Some(clang::EvaluationResult::UnsignedInteger(value)) => value != 0,
@@ -205,6 +218,7 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
         if !needs_destructor {
             continue;
         }
+
         let entity = declarations[name];
         let ty = entity
             .get_typedef_underlying_type()
@@ -216,6 +230,7 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
         if declaration.get_children().iter().any(|e| e.get_kind() == EntityKind::Destructor) {
             continue;
         }
+
         let wire = model.wire(ty)?;
         let id = wire.rust.trim_start_matches("types::");
         let name = format!("{id}_destroy");
@@ -227,6 +242,7 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
         {
             continue;
         }
+
         let declaration = format!(
             "{}::~{}",
             wire.cpp,
@@ -245,6 +261,7 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
             });
             continue;
         }
+
         model.coverage.push(Coverage {
             declaration: declaration.clone(),
             status: "generated",
@@ -266,6 +283,7 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
             declaration,
         });
     }
+
     for allowed in &config.unsafe_allow {
         let restricted = config
             .safety_exclusions
@@ -280,6 +298,7 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
             return Err(format!("invalid unsafe_allow entry: {allowed}; use the exact restricted declaration from coverage and remove conflicting local exclusions").into());
         }
     }
+
     model.functions.sort_by(|a, b| a.name.cmp(&b.name));
     for (name, services) in &model.requirements {
         if !model.functions.iter().any(|f| &f.name == name)
@@ -290,16 +309,19 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
             return Err(format!("invalid operation requirements for {name}").into());
         }
     }
+
     for pair in model.functions.windows(2) {
         if pair[0].name == pair[1].name {
             return Err(format!("generated name collision: {}", pair[0].name).into());
         }
     }
+
     for name in config.abi_revisions.keys() {
         if !model.functions.iter().any(|f| &f.name == name) {
             return Err(format!("ABI revision refers to unknown operation {name}").into());
         }
     }
+
     for (subscribe, unsubscribe) in &model.subscriptions {
         let find = |name: &str| {
             model
@@ -330,6 +352,7 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
             reason: reason.clone(),
         }));
     model.coverage.sort_by(|a, b| a.declaration.cmp(&b.declaration));
+
     Ok(model)
 }
 
@@ -338,6 +361,7 @@ pub fn discover_types(root: Entity<'_>, config: &mut Config) -> Result<()> {
         if entity.is_anonymous() || matches!(entity.get_accessibility(), Some(Accessibility::Private | Accessibility::Protected)) {
             return;
         }
+
         if entity.is_definition()
             && entity.get_template().is_none()
             && matches!(
@@ -366,310 +390,27 @@ pub fn discover_types(root: Entity<'_>, config: &mut Config) -> Result<()> {
             }
         }
     }
+
     let mut found = BTreeSet::new();
     let mut matched = BTreeSet::new();
+
     for child in root.get_children() {
         visit(child, &config.type_headers, &mut found, &mut matched);
     }
+
     for header in &config.type_headers {
         if !matched.contains(header) {
             return Err(format!("type header {header} contains no public record definitions").into());
         }
     }
+
     for name in found {
         if !config.types.contains(&name) {
             config.types.push(name);
         }
     }
+
     Ok(())
-}
-
-pub fn constant_probes(root: Entity<'_>, config: &mut Config) -> Result<String> {
-    let mut declarations = BTreeMap::new();
-    index(root, &mut declarations);
-    let mut candidates = declarations;
-    for child in root.get_children() {
-        if child.get_kind() == EntityKind::MacroDefinition
-            && let Some(name) = child.get_name()
-        {
-            candidates.insert(name, child);
-        }
-    }
-    let mut source = String::new();
-    for selector in &config.constants {
-        let matches = candidates
-            .iter()
-            .filter(|(name, _)| match selector.strip_suffix('*') {
-                Some(prefix) => name.starts_with(prefix),
-                None => *name == selector,
-            })
-            .collect::<Vec<_>>();
-        if matches.is_empty() {
-            return Err(format!("constant selector {selector} matched nothing").into());
-        }
-        for (name, entity) in matches {
-            if entity.get_kind() == EntityKind::MacroDefinition && entity.is_function_like_macro() {
-                return Err(format!("{name} is a function-like macro; use a typed adapter").into());
-            }
-            if !matches!(
-                entity.get_kind(),
-                EntityKind::MacroDefinition | EntityKind::VarDecl | EntityKind::EnumConstantDecl
-            ) {
-                return Err(format!("{name} is not a constant declaration").into());
-            }
-            if config.constant_probes.contains_key(name) {
-                continue;
-            }
-            let hash = format!("{:x}", Sha256::digest(name.as_bytes()));
-            let probe = format!("RSConstant_{}", &hash[..16]);
-            source.push_str(&format!(
-                "\ninline constexpr auto {probe} = ({name});\nusing {probe}_type = decltype({name});\n"
-            ));
-            config.constant_probes.insert(name.clone(), probe);
-        }
-    }
-    Ok(source)
-}
-
-fn string_size(declarations: &BTreeMap<String, Entity<'_>>, probe: &str) -> Result<Option<usize>> {
-    let original = declarations
-        .get(&format!("{probe}_type"))
-        .and_then(|e| e.get_typedef_underlying_type())
-        .ok_or("constant has no original type")?
-        .get_canonical_type();
-    let original = original
-        .get_pointee_type()
-        .filter(|_| original.get_kind() == TypeKind::LValueReference)
-        .unwrap_or(original);
-    if original.get_kind() != TypeKind::ConstantArray {
-        return Ok(None);
-    }
-    if !original.is_const_qualified()
-        || !original
-            .get_element_type()
-            .is_some_and(|t| matches!(t.get_kind(), TypeKind::CharS | TypeKind::CharU))
-    {
-        return Err("only const narrow character arrays are supported as string constants".into());
-    }
-    let size = original.get_sizeof()?;
-    if !(1..=4096).contains(&size) {
-        return Err("string constant must contain 1..=4096 bytes".into());
-    }
-    Ok(Some(size))
-}
-
-pub fn constant_bytes(root: Entity<'_>, config: &Config) -> Result<String> {
-    let mut declarations = BTreeMap::new();
-    index(root, &mut declarations);
-    let mut source = String::new();
-    for probe in config.constant_probes.values() {
-        if let Some(size) = string_size(&declarations, probe)? {
-            for i in 0..size {
-                source.push_str(&format!(
-                    "inline constexpr unsigned char {probe}_byte_{i} = static_cast<unsigned char>({probe}[{i}]);\n"
-                ));
-            }
-        }
-    }
-    Ok(source)
-}
-
-pub fn template_probes(root: Entity<'_>, config: &Config) -> Result<String> {
-    use std::fmt::Write;
-    let mut declarations = BTreeMap::new();
-    index(root, &mut declarations);
-    let mut source = String::from("#include <type_traits>\n");
-    for name in config.types.iter().chain(config.aliases.keys()) {
-        let entity = declarations.get(name).ok_or_else(|| format!("type {name} not found"))?;
-        let ty = entity
-            .get_typedef_underlying_type()
-            .or_else(|| entity.get_type())
-            .ok_or("type has no definition")?;
-        if ty.get_sizeof().is_ok() {
-            writeln!(
-                source,
-                "inline constexpr bool {} = std::is_destructible_v<{name}> && !std::is_trivially_destructible_v<{name}>;",
-                destructor_probe(name)
-            )?;
-        }
-    }
-    for (alias, cpp) in &config.aliases {
-        let entity = declarations.get(alias).ok_or_else(|| format!("alias {alias} not found"))?;
-        let ty = entity
-            .get_typedef_underlying_type()
-            .ok_or("alias has no type")?
-            .get_canonical_type();
-        let Some(template) = ty.get_declaration().and_then(|e| e.get_template()) else {
-            continue;
-        };
-        let template_name = template.get_name().ok_or("template has no name")?;
-        let spelling = |ty: Type<'_>| qualify_injected_name(&ty.get_display_name(), &template_name, cpp);
-        let namespace = template
-            .get_semantic_parent()
-            .filter(|p| p.get_kind() == EntityKind::Namespace)
-            .and_then(qualified);
-        if let Some(namespace) = &namespace {
-            writeln!(source, "namespace {namespace} {{")?;
-        }
-        writeln!(source, "struct RSInspect_{alias} {{")?;
-        let parameters = template
-            .get_children()
-            .into_iter()
-            .filter(|e| e.get_kind() == EntityKind::TemplateTypeParameter)
-            .collect::<Vec<_>>();
-        let arguments = ty.get_template_argument_types().ok_or("template arguments are unavailable")?;
-        if parameters.len() != arguments.len() {
-            return Err(format!("{alias}: non-type template parameters need an explicit adapter").into());
-        }
-        for (parameter, argument) in parameters.iter().zip(arguments) {
-            writeln!(
-                source,
-                "using {} = {};",
-                parameter.get_name().ok_or("unnamed template parameter")?,
-                argument.ok_or("non-type template argument")?.get_display_name()
-            )?;
-        }
-        for member in template.get_children() {
-            if matches!(member.get_accessibility(), Some(Accessibility::Private | Accessibility::Protected)) {
-                continue;
-            }
-            if matches!(member.get_kind(), EntityKind::TypedefDecl | EntityKind::TypeAliasDecl) {
-                let name = member.get_name().ok_or("unnamed typedef")?;
-                writeln!(source, "using {name} = typename {cpp}::{name};")?;
-            }
-        }
-        for (i, member) in template.get_children().into_iter().enumerate() {
-            if matches!(member.get_accessibility(), Some(Accessibility::Private | Accessibility::Protected)) {
-                continue;
-            }
-            match member.get_kind() {
-                EntityKind::BaseSpecifier => {
-                    writeln!(
-                        source,
-                        "using RSBase{i} = {};",
-                        member.get_type().ok_or("template base has no type")?.get_display_name()
-                    )?;
-                }
-                EntityKind::Method | EntityKind::Constructor | EntityKind::Destructor => {
-                    if member.get_kind() == EntityKind::Method {
-                        let result = member.get_result_type().ok_or("template method has no result")?;
-                        writeln!(source, "using Result{i} = {};", spelling(result))?;
-                    }
-                    let mut args = Vec::new();
-                    for (j, argument) in member.get_arguments().unwrap_or_default().iter().enumerate() {
-                        writeln!(
-                            source,
-                            "using Arg{i}_{j} = {};",
-                            spelling(argument.get_type().ok_or("template argument has no type")?)
-                        )?;
-                        args.push(format!("Arg{i}_{j}"));
-                    }
-                    let head = match member.get_kind() {
-                        EntityKind::Constructor => format!("RSInspect_{alias}"),
-                        EntityKind::Destructor => format!("~RSInspect_{alias}"),
-                        _ => format!("Result{i} {}", member.get_name().ok_or("unnamed method")?),
-                    };
-                    let ref_qualifier = match member.get_type().and_then(|t| t.get_ref_qualifier()) {
-                        Some(clang::RefQualifier::LValue) => " &",
-                        Some(clang::RefQualifier::RValue) => " &&",
-                        _ => "",
-                    };
-                    if member.is_variadic() {
-                        args.push("...".into());
-                    }
-                    writeln!(
-                        source,
-                        "{}{}{}{head}({}){}{ref_qualifier}{};",
-                        if member.is_inline_function() || member.is_definition() || member.get_definition().is_some() {
-                            "inline "
-                        } else {
-                            ""
-                        },
-                        if member.is_static_method() { "static " } else { "" },
-                        if member.is_virtual_method() { "virtual " } else { "" },
-                        args.join(", "),
-                        if member.is_const_method() { " const" } else { "" },
-                        if is_deleted(member) { " = delete" } else { "" }
-                    )?;
-                }
-                EntityKind::FieldDecl => {
-                    writeln!(
-                        source,
-                        "using Field{i} = {};\nField{i} {};",
-                        member.get_type().ok_or("template field has no type")?.get_display_name(),
-                        member.get_name().ok_or("unnamed field")?
-                    )?;
-                }
-                _ => {}
-            }
-        }
-        source.push_str("};\n");
-        if let Some(namespace) = &namespace {
-            writeln!(source, "}}\nusing RSInspect_{alias} = {namespace}::RSInspect_{alias};")?;
-        }
-    }
-    Ok(source)
-}
-
-fn destructor_probe(name: &str) -> String {
-    format!("RSNeedsDestructor_{:x}", Sha256::digest(name.as_bytes()))
-}
-
-fn qualify_injected_name(value: &str, name: &str, specialization: &str) -> String {
-    let mut result = String::new();
-    let mut rest = value;
-    while let Some(index) = rest.find(name) {
-        result.push_str(&rest[..index]);
-        let after = &rest[index + name.len()..];
-        let boundary = |c: char| !c.is_ascii_alphanumeric() && c != '_';
-        let before_ok = index == 0 || rest[..index].chars().next_back().is_some_and(boundary);
-        let after_ok = after.chars().next().is_none_or(boundary) && !after.trim_start().starts_with('<');
-        result.push_str(if before_ok && after_ok { specialization } else { name });
-        rest = after;
-    }
-    result.push_str(rest);
-    result
-}
-
-pub fn template_bases(root: Entity<'_>, config: &Config) -> BTreeMap<String, String> {
-    let mut declarations = BTreeMap::new();
-    index(root, &mut declarations);
-    let known = config
-        .aliases
-        .keys()
-        .filter_map(|name| declarations.get(name)?.get_typedef_underlying_type())
-        .map(|t| t.get_canonical_type().get_display_name())
-        .collect::<BTreeSet<_>>();
-    let mut additions = BTreeMap::new();
-    for alias in config.aliases.keys() {
-        let Some(entity) = probe(&declarations, alias) else {
-            continue;
-        };
-        for child in entity.get_children() {
-            if !child.get_name().is_some_and(|s| s.starts_with("RSBase")) {
-                continue;
-            }
-            if let Some(ty) = child.get_typedef_underlying_type() {
-                let ty = ty.get_canonical_type();
-                let cpp = ty.get_display_name();
-                if !known.contains(&cpp) && ty.get_declaration().and_then(|e| e.get_template()).is_some() {
-                    let hash = format!("{:x}", Sha256::digest(cpp.as_bytes()));
-                    additions.insert(format!("Base_{}", &hash[..12]), cpp);
-                }
-            }
-        }
-    }
-    additions
-}
-
-fn probe<'tu>(declarations: &BTreeMap<String, Entity<'tu>>, alias: &str) -> Option<Entity<'tu>> {
-    let entity = *declarations.get(&format!("RSInspect_{alias}"))?;
-    Some(
-        entity
-            .get_typedef_underlying_type()
-            .and_then(|ty| ty.get_canonical_type().get_declaration())
-            .unwrap_or(entity),
-    )
 }
 
 pub(crate) fn index<'tu>(entity: Entity<'tu>, out: &mut BTreeMap<String, Entity<'tu>>) {
@@ -717,10 +458,12 @@ fn is_linkage_spec(entity: Entity<'_>) -> bool {
         EntityKind::UnexposedDecl => entity.get_range().is_some_and(|range| {
             let start = range.get_start().get_spelling_location();
             let Some(file) = start.file else { return false };
+
             let first = clang::source::SourceRange::new(file.get_offset_location(start.offset), file.get_offset_location(start.offset + 1));
             if first.tokenize().first().is_some_and(|token| token.get_spelling() == "extern") {
                 return true;
             }
+
             // A macro can supply the language linkage, as in Steam's S_API.
             let declaration = entity.get_pretty_printer().print();
             declaration.starts_with("extern \"C\"") || declaration.starts_with("extern \"C++\"")
@@ -734,12 +477,14 @@ pub(crate) fn qualified(entity: Entity<'_>) -> Option<String> {
     if name.is_empty() {
         return None;
     }
+
     let mut parent = entity.get_semantic_parent()?;
     while is_linkage_spec(parent)
         || (parent.get_kind() == EntityKind::EnumDecl && (parent.is_anonymous() || parent.get_name().is_none_or(|name| name.is_empty())))
     {
         parent = parent.get_semantic_parent()?;
     }
+
     if matches!(
         parent.get_kind(),
         EntityKind::Namespace
@@ -758,6 +503,7 @@ pub(crate) fn qualified(entity: Entity<'_>) -> Option<String> {
 fn constant_name(entity: Entity<'_>) -> Option<String> {
     let name = qualified(entity)?;
     let mut parent = entity.get_semantic_parent();
+
     while let Some(owner) = parent {
         if matches!(owner.get_kind(), EntityKind::ClassDecl | EntityKind::StructDecl) && owner.get_template().is_some() {
             let prefix = qualified(owner)?;
@@ -769,8 +515,10 @@ fn constant_name(entity: Entity<'_>) -> Option<String> {
                 .replace('&', " ref ");
             return Some(name.replacen(&prefix, &concrete, 1));
         }
+
         parent = owner.get_semantic_parent();
     }
+
     Some(name)
 }
 
@@ -794,6 +542,7 @@ fn operation_id(name: &str) -> String {
 
 pub fn identifier(value: &str) -> String {
     let mut result = String::new();
+
     for c in value.chars() {
         if c.is_ascii_alphanumeric() || c == '_' {
             result.push(c);
@@ -801,6 +550,7 @@ pub fn identifier(value: &str) -> String {
             result.push('_');
         }
     }
+
     let result = result.trim_matches('_');
     if result.chars().next().is_some_and(|c| c.is_ascii_digit()) {
         format!("T_{result}")
@@ -812,6 +562,7 @@ pub fn identifier(value: &str) -> String {
 impl Model {
     pub fn public_api(&self, raw: &crate::ergonomic::RawNames) -> BTreeMap<String, String> {
         let mut api = BTreeMap::new();
+
         for function in &self.functions {
             let mut parameters = vec!["&crate::Sdk".to_owned()];
             parameters.extend(function.parameters.iter().map(|(_, ty)| ty.rust.clone()));
@@ -828,18 +579,22 @@ impl Model {
                 format!("({}) -> {result}", parameters.join(", ")),
             );
         }
+
         for (name, ty) in &self.types {
             api.insert(
                 format!("type {name}"),
                 format!("{}; size={:?}; align={:?}", ty.cpp, ty.size, ty.align),
             );
         }
+
         for (name, (ty, value)) in &self.constants {
             api.insert(format!("const {name}"), format!("{ty} = {value}"));
         }
+
         for (name, target) in &self.aliases {
             api.insert(format!("alias {name}"), target.clone());
         }
+
         api
     }
 
@@ -848,6 +603,7 @@ impl Model {
             if matches!(entity.get_accessibility(), Some(Accessibility::Private | Accessibility::Protected)) {
                 continue;
             }
+
             let selected = entity.get_location().and_then(|l| l.get_file_location().file).is_some_and(|file| {
                 let path = file.get_path().to_string_lossy().replace('\\', "/");
                 config.enum_headers.iter().any(|header| path.ends_with(&format!("/{header}")))
@@ -863,11 +619,13 @@ impl Model {
                 self.header_enums(entity, config)?;
             }
         }
+
         Ok(())
     }
 
     fn constant(&mut self, name: &str, entity: Entity<'_>) -> Result<()> {
         use clang::EvaluationResult;
+
         let ty = entity.get_type().ok_or("constant has no type")?.get_canonical_type();
         let evaluation = entity.evaluate().ok_or("Clang could not evaluate the constant")?;
         let integer = matches!(
@@ -903,11 +661,13 @@ impl Model {
                 );
             }
         };
+
         self.add_constant(identifier(name), (rust, literal))
     }
 
     fn add_constant(&mut self, name: String, value: (String, String)) -> Result<()> {
         use std::collections::btree_map::Entry;
+
         match self.constants.entry(name) {
             Entry::Vacant(entry) => {
                 entry.insert(value);
@@ -917,6 +677,7 @@ impl Model {
             }
             Entry::Occupied(_) => {}
         }
+
         Ok(())
     }
 
@@ -926,10 +687,12 @@ impl Model {
         if ty.is_volatile_qualified() {
             return Err("volatile type requires a dedicated adapter".into());
         }
+
         let cpp = ty.get_display_name();
         if cpp.contains("__va_list_tag") {
             return Err("compiler va_list arguments require a native variadic adapter".into());
         }
+
         let rust = match ty.get_kind() {
             TypeKind::Void => "core::ffi::c_void".into(),
             TypeKind::Bool => "bool".into(),
@@ -957,17 +720,20 @@ impl Model {
                     if pointee.is_variadic() {
                         return Err("variadic callback requires an adapter".into());
                     }
+
                     let supported = |t: Type<'_>| {
                         !matches!(
                             t.get_canonical_type().get_kind(),
                             TypeKind::Record | TypeKind::LValueReference | TypeKind::RValueReference
                         )
                     };
+
                     let result = pointee.get_result_type().ok_or("callback has no result")?;
                     let arguments = pointee.get_argument_types().ok_or("callback has no prototype")?;
                     if !supported(result) || !arguments.iter().all(|t| supported(*t)) {
                         return Err("callback with C++ values or references requires an adapter".into());
                     }
+
                     let args = arguments
                         .into_iter()
                         .map(|t| self.wire(t).map(|w| w.rust))
@@ -989,6 +755,7 @@ impl Model {
                         abi: type_abi(ty)?,
                     });
                 }
+
                 let inner = self.wire(pointee)?;
                 format!("*{} {}", if pointee.is_const_qualified() { "const" } else { "mut" }, inner.rust)
             }
@@ -1004,6 +771,7 @@ impl Model {
             TypeKind::Enum => {
                 let entity = ty.get_declaration().ok_or("enum without declaration")?;
                 let underlying = self.wire(entity.get_enum_underlying_type().ok_or("enum without underlying type")?)?;
+
                 for constant in entity.get_children() {
                     if let Some((signed, unsigned)) = constant.get_enum_constant_value() {
                         let native = constant_name(constant).ok_or("anonymous enum constant")?;
@@ -1032,6 +800,7 @@ impl Model {
                 if name.contains("(anonymous") || name.contains("(unnamed") {
                     return Err("anonymous record".into());
                 }
+
                 let mut id = self.native_names.get(&name).cloned().unwrap_or_else(|| identifier(&name));
                 if name.contains('<') && !self.native_names.contains_key(&name) {
                     let hash = format!("{:x}", Sha256::digest(name.as_bytes()));
@@ -1052,6 +821,7 @@ impl Model {
                         },
                     );
                 }
+
                 format!("types::{id}")
             }
             TypeKind::ConstantArray => {
@@ -1060,6 +830,7 @@ impl Model {
             }
             other => return Err(format!("unsupported type {cpp} ({other:?})").into()),
         };
+
         Ok(WireType {
             cpp,
             rust,
@@ -1079,6 +850,7 @@ impl Model {
         if !visited.insert(name.clone()) {
             return Ok(());
         }
+
         if let Some(template) = ty.get_declaration().and_then(|e| e.get_template()) {
             for child in template.get_children() {
                 if matches!(
@@ -1100,11 +872,13 @@ impl Model {
                 }
             }
         }
+
         let entity = probes.get(&name).copied().unwrap_or(entity);
         for child in entity.get_children() {
             if matches!(child.get_accessibility(), Some(Accessibility::Private | Accessibility::Protected)) {
                 continue;
             }
+
             match child.get_kind() {
                 EntityKind::Method | EntityKind::Constructor | EntityKind::Destructor | EntityKind::ConversionFunction => {
                     self.operation(child, Some(ty), config)
@@ -1120,6 +894,7 @@ impl Model {
                         .get_canonical_type();
                     let from = self.wire(ty)?;
                     let to = self.wire(base)?;
+
                     for is_const in [false, true] {
                         let qualifier = if is_const { "const " } else { "" };
                         let rust_ptr = if is_const { "const" } else { "mut" };
@@ -1149,6 +924,7 @@ impl Model {
                             declaration: format!("{} -> {}", from.cpp, to.cpp),
                         });
                     }
+
                     if let Some(declaration) = base.get_declaration() {
                         self.class(declaration, base, config, visited, probes)?;
                     }
@@ -1165,6 +941,7 @@ impl Model {
                 _ => {}
             }
         }
+
         Ok(())
     }
 
@@ -1174,6 +951,7 @@ impl Model {
             self.unsupported(symbol, &key, "function has no type".into(), config);
             return;
         };
+
         let declaration = format!("{symbol} {}", ty.get_display_name());
         if let Some(reason) = config.exclusion(&key, &declaration) {
             self.coverage.push(Coverage {
@@ -1183,6 +961,7 @@ impl Model {
             });
             return;
         }
+
         match self.make_operation(entity, owner, &declaration, config.linked.contains(&key)) {
             Ok(function) => {
                 if config.virtual_hooks && entity.get_kind() == EntityKind::Method && entity.is_virtual_method() {
@@ -1228,6 +1007,7 @@ impl Model {
                         });
                     }
                 }
+
                 let origins = self
                     .native_origins
                     .get(&operation_id(&key))
@@ -1289,11 +1069,13 @@ impl Model {
         {
             return Err("out-of-line implementation must be explicitly linked before exposing this declaration".into());
         }
+
         let kind = entity.get_kind();
         let cpp_name = entity.get_name().ok_or("unnamed function")?;
         if kind == EntityKind::Constructor && owner.and_then(|t| t.get_declaration()).is_some_and(|e| e.is_abstract_record()) {
             return Err("abstract class cannot be constructed".into());
         }
+
         let mut parameters = Vec::new();
         let is_method = owner.is_some() && !entity.is_static_method() && kind != EntityKind::Constructor;
         if is_method {
@@ -1315,6 +1097,7 @@ impl Model {
         let mut call_args = Vec::new();
         let mut original_args = Vec::new();
         let mut value_guards = String::new();
+
         for (i, argument) in entity.get_arguments().unwrap_or_default().into_iter().enumerate() {
             let ty = parameter_type(entity, i, argument)?;
             let name = format!("arg{i}");
@@ -1342,6 +1125,7 @@ impl Model {
             if kind == EntityKind::Constructor {
                 require_layout(owner.ok_or("constructor without class")?)?;
             }
+
             let owner = self.wire(owner.ok_or("special member without class")?)?;
             let base_name = owner.rust.trim_start_matches("types::");
             let hash = format!("{:x}", Sha256::digest(original_args.join(",").as_bytes()));
@@ -1370,6 +1154,7 @@ impl Model {
         if record_result {
             require_layout(result_ty)?;
         }
+
         let result = if result_ty.get_kind() == TypeKind::Void {
             None
         } else {
@@ -1457,6 +1242,7 @@ impl Model {
             "operator!" => "not",
             _ => &cpp_name,
         };
+
         let mut name = if let Some(owner) = owner {
             format!(
                 "{}_{}",
@@ -1475,6 +1261,7 @@ impl Model {
             );
             name.push_str(&format!("_{:x}", Sha256::digest(signature.as_bytes()))[..9]);
         }
+
         Ok(Function {
             name,
             parameters,
@@ -1499,6 +1286,7 @@ impl Model {
             });
             return;
         }
+
         match self.make_field(entity, owner, &name, &declaration) {
             Ok(functions) => {
                 self.coverage.push(Coverage {
@@ -1533,6 +1321,7 @@ impl Model {
                         align: ty.get_alignof().ok(),
                     },
                 );
+
                 WireType {
                     cpp,
                     rust: format!("types::{name}"),
@@ -1541,6 +1330,7 @@ impl Model {
             }
             Err(error) => return Err(error),
         };
+
         let mut parameters = Vec::new();
         let mut access = qualified(entity).unwrap_or_else(|| field.to_owned());
         let mut id = identifier(&access);
@@ -1561,6 +1351,7 @@ impl Model {
                 access = format!("{}::{field}", owner.cpp);
             }
         }
+
         let record = matches!(ty.get_kind(), TypeKind::Record | TypeKind::ConstantArray);
         let result = if record {
             WireType {
@@ -1578,11 +1369,13 @@ impl Model {
         } else {
             format!("*result = {access};")
         };
+
         let mut getter_parameters = parameters.clone();
         if !record && let Some((_, this)) = getter_parameters.first_mut() {
             this.cpp = format!("const {}", this.cpp);
             this.rust = this.rust.replacen("*mut ", "*const ", 1);
         }
+
         let mut functions = vec![Function {
             name: format!("{id}_get"),
             parameters: getter_parameters,
@@ -1630,6 +1423,7 @@ impl Model {
         {
             self.field_names.insert(declaration.into(), name);
         }
+
         Ok(functions)
     }
 }
@@ -1637,9 +1431,11 @@ impl Model {
 fn ergonomic_field_name(field: &str, original: Type<'_>) -> Option<String> {
     let member = field.strip_prefix("m_").filter(|name| !name.is_empty())?;
     let mut ty = original.get_canonical_type();
+
     while let Some(element) = ty.get_element_type() {
         ty = element.get_canonical_type();
     }
+
     let kind = ty.get_kind();
     let integer = matches!(
         kind,
@@ -1656,6 +1452,7 @@ fn ergonomic_field_name(field: &str, original: Type<'_>) -> Option<String> {
             | TypeKind::LongLong
             | TypeKind::ULongLong
     );
+
     let named = |name: &str| {
         [original.get_display_name(), ty.get_display_name()].iter().any(|cpp| {
             let cpp = cpp.trim_start_matches("const ");
@@ -1677,6 +1474,7 @@ fn ergonomic_field_name(field: &str, original: Type<'_>) -> Option<String> {
                 .strip_prefix('H')
                 .is_some_and(|tail| tail.as_bytes().first().is_some_and(u8::is_ascii_uppercase))
     });
+
     let character = |ty: Type<'_>| matches!(ty.get_canonical_type().get_kind(), TypeKind::CharS | TypeKind::CharU);
     let string = named("CUtlString") || character(ty) || ty.get_pointee_type().is_some_and(character);
     let vector = ["Vector", "Vector2D", "Vector4D", "VectorAligned", "CUtlVector"]
@@ -1707,6 +1505,7 @@ fn ergonomic_field_name(field: &str, original: Type<'_>) -> Option<String> {
         ("vec", vector),
         ("v", vector),
     ];
+
     let name = prefixes
         .iter()
         .filter(|(_, matches_type)| *matches_type)
@@ -1716,6 +1515,7 @@ fn ergonomic_field_name(field: &str, original: Type<'_>) -> Option<String> {
                 .filter(|tail| tail.as_bytes().first().is_some_and(u8::is_ascii_uppercase))
         })
         .unwrap_or(member);
+
     Some(crate::ergonomic::snake(name))
 }
 
@@ -1748,6 +1548,7 @@ pub(crate) fn parameter_type<'tu>(function: Entity<'tu>, index: usize, argument:
             .filter(|t| t.get_kind() == TypeKind::Pointer)
             .ok_or_else(|| format!("missing adjusted pointer type for parameter {index}").into());
     }
+
     Ok(ty)
 }
 
@@ -1755,12 +1556,14 @@ fn public_type(ty: Type<'_>, depth: usize) -> Result<()> {
     if depth > 64 {
         return Err("type nesting exceeds the binding limit".into());
     }
+
     if let Some(declaration) = ty.get_declaration() {
         let mut current = Some(declaration);
         while let Some(entity) = current {
             if matches!(entity.get_accessibility(), Some(Accessibility::Private | Accessibility::Protected)) {
                 return Err(format!("type {} is not publicly nameable in C++", ty.get_display_name()).into());
             }
+
             current = entity.get_semantic_parent();
         }
     }
@@ -1772,6 +1575,7 @@ fn public_type(ty: Type<'_>, depth: usize) -> Result<()> {
     if let Some(inner) = ty.get_pointee_type().or_else(|| ty.get_element_type()) {
         public_type(inner, depth + 1)?;
     }
+
     Ok(())
 }
 
@@ -1779,6 +1583,7 @@ fn require_layout(ty: Type<'_>) -> Result<()> {
     if ty.get_sizeof().is_err() || ty.get_alignof().is_err() {
         return Err(format!("{} has no complete layout for output storage", ty.get_display_name()).into());
     }
+
     Ok(())
 }
 

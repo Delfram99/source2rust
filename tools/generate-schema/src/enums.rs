@@ -31,6 +31,7 @@ pub fn append(out: &mut String, name: &str, en: &Enum) -> Result<()> {
         "#[repr(transparent)]\n#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]\npub struct {ident}(\n    /// Raw engine bits, including values not named by this SDK revision.\n    pub u{bits}\n);"
     )?;
     writeln!(out, "\n#[allow(non_upper_case_globals)]\nimpl {ident} {{")?;
+
     for item in &en.items {
         let constant = identifier(&item.name)?;
         writeln!(
@@ -39,6 +40,7 @@ pub fn append(out: &mut String, name: &str, en: &Enum) -> Result<()> {
             item.name, item.value, item.value
         )?;
     }
+
     out.push_str("}\n");
     writeln!(
         out,
@@ -49,15 +51,18 @@ pub fn append(out: &mut String, name: &str, en: &Enum) -> Result<()> {
         out,
         "\nimpl crate::schema::SchemaWrite for {ident} {{\n    fn write_schema_with_state(&self, object: &source2rust_host::schema::SchemaObject, change_state: bool) -> Result<(), crate::ApiError> {{\n        use source2rust_host::schema::ValueType;\n        object.write_value(ValueType::Enum{bits}, &self.0.to_ne_bytes(), change_state)\n    }}\n}}"
     )?;
+
     for (trait_name, method, operator) in [("BitOr", "bitor", "|"), ("BitAnd", "bitand", "&"), ("BitXor", "bitxor", "^")] {
         writeln!(
             out,
             "\nimpl core::ops::{trait_name} for {ident} {{\n    type Output = Self;\n\n    fn {method}(self, rhs: Self) -> Self {{\n        Self(self.0 {operator} rhs.0)\n    }}\n}}"
         )?;
     }
+
     writeln!(
         out,
         "\nimpl core::ops::Not for {ident} {{\n    type Output = Self;\n\n    fn not(self) -> Self {{\n        Self(!self.0)\n    }}\n}}"
     )?;
+
     Ok(())
 }

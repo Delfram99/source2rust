@@ -53,6 +53,7 @@ pub fn ownership_probes(model: &Model) -> String {
             .unwrap();
         }
     }
+
     source
 }
 
@@ -66,14 +67,17 @@ pub fn read_ownership(model: &mut Model, root: clang::Entity<'_>) -> Result<()> 
             if !name.starts_with("RSOwnership_") {
                 return None;
             }
+
             let value = match entity.evaluate()? {
                 clang::EvaluationResult::SignedInteger(value) => value != 0,
                 clang::EvaluationResult::UnsignedInteger(value) => value != 0,
                 _ => return None,
             };
+
             Some((name, value))
         })
         .collect();
+
     for (name, ty) in &model.types {
         if ty.size.is_some() {
             let id = probe_id(name);
@@ -87,6 +91,7 @@ pub fn read_ownership(model: &mut Model, root: clang::Entity<'_>) -> Result<()> 
             }
         }
     }
+
     if !invalid_inline.is_empty() {
         return Err(format!(
             "{} cannot be stored as an inline value: requires trivial copy/destruction and standard layout",
@@ -94,6 +99,7 @@ pub fn read_ownership(model: &mut Model, root: clang::Entity<'_>) -> Result<()> 
         )
         .into());
     }
+
     Ok(())
 }
 
@@ -178,9 +184,11 @@ pub fn generate(model: &Model) -> Result<Api> {
                         .filter(|name| !name.is_empty())
                         .unwrap_or_else(|| name.clone());
                     let mut name = preferred;
+
                     while !argument_names.insert(name.clone()) {
                         name.push('_');
                     }
+
                     let name = identifier(&name);
                     let (declaration, argument) = argument(&name, ty);
                     parameters.push(declaration);
@@ -276,6 +284,7 @@ unsafe {{ crate::{wrapper}::from_raw({sdk}, pointer) }}.ok_or(crate::CallError::
                 parameters[0] = "sdk: &crate::Sdk".into();
                 result = result.replace("'sdk", "'_");
             }
+
             let generics = if named_lifetime { "<'sdk>" } else { "" };
             let declaration = format!(
                 "pub unsafe fn {name}{generics}({}) -> Result<{result}, crate::CallError>",
@@ -335,6 +344,7 @@ unsafe {{ crate::{wrapper}::from_raw({sdk}, pointer) }}.ok_or(crate::CallError::
             } else {
                 "Follow the original operation's aliasing, ownership and retained-pointer contracts."
             };
+
             writeln!(
                 source,
                 r#"        /// C++: `{}`.
@@ -414,6 +424,7 @@ unsafe {{ crate::{wrapper}::from_raw({sdk}, pointer) }}.ok_or(crate::CallError::
 
     let mut reserved_modules = BTreeSet::from(["types".to_owned()]);
     reserved_modules.extend(names.values().cloned());
+
     for ((owner, view, free_module), methods) in blocks {
         if let Some(owner) = owner {
             writeln!(module, "\nimpl<'sdk> crate::{view}<'sdk, types::{owner}> {{\n{methods}}}")?;
@@ -425,6 +436,7 @@ unsafe {{ crate::{wrapper}::from_raw({sdk}, pointer) }}.ok_or(crate::CallError::
             writeln!(module, "\n{methods}")?;
         }
     }
+
     write_enum_modules(model, &reserved_modules, &mut module, &mut snapshot)?;
     Ok(Api {
         code: module,
@@ -444,6 +456,7 @@ fn write_enum_modules(
             return Err(format!("unknown ergonomic enum {native}").into());
         }
     }
+
     let mut modules: BTreeMap<_, _> = model
         .enum_values
         .keys()
@@ -457,10 +470,12 @@ fn write_enum_modules(
             (native, name)
         })
         .collect();
+
     let mut counts = BTreeMap::<_, usize>::new();
     for name in modules.values() {
         *counts.entry(name.clone()).or_default() += 1;
     }
+
     for (&native, name) in &mut modules {
         if !model.ergonomic.enum_modules.contains_key(native) {
             if counts[name] > 1 {
@@ -471,56 +486,73 @@ fn write_enum_modules(
             }
         }
     }
+
     let mut seen = reserved.clone();
     for (native, module) in modules {
         validate_identifier(&module)?;
         if !seen.insert(module.clone()) {
             return Err(format!("ergonomic enum module collision: {module} ({native}); set ergonomic.enum_modules").into());
         }
+
         let values = &model.enum_values[native];
-        let mut names: BTreeMap<_, _> = values
-            .iter()
-            .map(|(member, raw)| (member, enum_value_name(native, member, raw)))
-            .collect();
-        loop {
-            let mut counts = BTreeMap::<_, usize>::new();
-            for name in names.values() {
-                *counts.entry(name.clone()).or_default() += 1;
-            }
-            let mut changed = false;
-            for (&member, name) in &mut names {
-                if counts[name] > 1 && *name != values[member] {
-                    name.clone_from(&values[member]);
-                    changed = true;
-                }
-            }
-            if !changed {
-                break;
-            }
-        }
+        let names = enum_constant_names(native, values);
         let module = identifier(&module);
         writeln!(
             output,
             "\n/// C++: `{native}`. Enum constants with the native integer type.\npub mod {module} {{"
         )?;
+
         let mut constants = BTreeMap::<_, Vec<_>>::new();
         for (member, name) in names {
             constants.entry(name).or_default().push(member);
         }
+
         for (name, members) in constants {
             let (ty, value) = &model.constants[&values[members[0]]];
+
             for member in members {
                 writeln!(output, "    /// C++: `{native}::{member}`.")?;
-                if member != &name {
+                if member != name {
                     writeln!(output, "    #[doc(alias = {member:?})]")?;
                 }
             }
             writeln!(output, "    pub const {name}: {ty} = {value};\n")?;
             snapshot.insert(format!("const {module}::{name}"), format!("{ty} = {value}"));
         }
+
         writeln!(output, "}}")?;
     }
+
     Ok(())
+}
+
+fn enum_constant_names<'a>(native: &str, values: &'a BTreeMap<String, String>) -> BTreeMap<&'a str, String> {
+    let mut names: BTreeMap<_, _> = values
+        .iter()
+        .map(|(member, raw)| (member.as_str(), enum_value_name(native, member, raw)))
+        .collect();
+
+    loop {
+        let mut counts = BTreeMap::<_, usize>::new();
+
+        for name in names.values() {
+            *counts.entry(name.clone()).or_default() += 1;
+        }
+
+        let mut changed = false;
+        for (&member, name) in &mut names {
+            if counts[name] > 1 && *name != values[member] {
+                name.clone_from(&values[member]);
+                changed = true;
+            }
+        }
+
+        if !changed {
+            break;
+        }
+    }
+
+    names
 }
 
 fn enum_value_name(owner: &str, member: &str, raw: &str) -> String {
@@ -547,6 +579,7 @@ fn raw_names(model: &Model, methods: &[Method<'_>], types: &BTreeMap<String, Str
         if let Some(previous) = paths.insert(path.clone(), id.to_owned()) {
             return Err(format!("raw API collision at {path}: {previous} and {id}").into());
         }
+
         Ok(())
     };
 
@@ -594,9 +627,11 @@ fn raw_names(model: &Model, methods: &[Method<'_>], types: &BTreeMap<String, Str
             }
         }
     }
+
     if paths.len() != model.functions.len() {
         return Err("not all SDK operations have a Rust path".into());
     }
+
     Ok(paths
         .into_iter()
         .enumerate()
@@ -608,6 +643,7 @@ fn type_names(model: &Model) -> Result<BTreeMap<String, String>> {
     let mut seen = BTreeSet::new();
     let mut used = BTreeSet::new();
     let mut names = BTreeMap::new();
+
     for (raw, ty) in &model.types {
         let mut overrides = model
             .ergonomic
@@ -621,6 +657,7 @@ fn type_names(model: &Model) -> Result<BTreeMap<String, String>> {
         if overrides.next().is_some() {
             return Err(format!("multiple ergonomic type names match {raw}").into());
         }
+
         let name = override_name.unwrap_or_else(|| {
             let template;
             let raw = if without_hash(raw) != raw && ty.cpp.contains('<') {
@@ -634,6 +671,7 @@ fn type_names(model: &Model) -> Result<BTreeMap<String, String>> {
             } else {
                 raw
             };
+
             raw.split(|c: char| !c.is_ascii_alphanumeric())
                 .filter(|s| !s.is_empty())
                 .map(|s| {
@@ -652,18 +690,22 @@ fn type_names(model: &Model) -> Result<BTreeMap<String, String>> {
         if !seen.insert(name.clone()) {
             return Err(format!("ergonomic type name collision: {name}; set ergonomic.type_names").into());
         }
+
         names.insert(raw.clone(), name);
     }
+
     for key in model.ergonomic.type_names.keys() {
         if !used.contains(key) {
             return Err(format!("unknown ergonomic type {key}").into());
         }
     }
+
     for raw in model.ergonomic.destructors.keys() {
         if !model.types.contains_key(raw) {
             return Err(format!("unknown ergonomic type {raw}").into());
         }
     }
+
     for (raw, name) in &model.ergonomic.destructors {
         let function = model
             .functions
@@ -674,6 +716,7 @@ fn type_names(model: &Model) -> Result<BTreeMap<String, String>> {
             return Err(format!("invalid in-place destructor {name}").into());
         }
     }
+
     Ok(names)
 }
 
@@ -681,10 +724,12 @@ fn methods<'a>(model: &'a Model, names: &BTreeMap<String, String>) -> Result<Vec
     let mut result = Vec::new();
     let mut used_names = BTreeSet::new();
     let slots: BTreeSet<_> = model.virtual_hooks.values().collect();
+
     for function in &model.functions {
         if slots.contains(&function.name) {
             continue;
         }
+
         let adapter = function.name.strip_prefix(ADAPTER_NAMESPACE);
         let base = adapter.unwrap_or(&function.name);
         let owner_prefix = names
@@ -708,6 +753,7 @@ fn methods<'a>(model: &'a Model, names: &BTreeMap<String, String>) -> Result<Vec
         if native_destructor {
             continue;
         }
+
         let receiver = !constructor
             && owner.as_ref().is_some_and(|owner| {
                 function.parameters.first().is_some_and(|(name, ty)| {
@@ -728,6 +774,7 @@ fn methods<'a>(model: &'a Model, names: &BTreeMap<String, String>) -> Result<Vec
         } else {
             owner
         };
+
         let name = if constructor {
             "new".into()
         } else if global {
@@ -749,6 +796,7 @@ fn methods<'a>(model: &'a Model, names: &BTreeMap<String, String>) -> Result<Vec
                 .unwrap_or(tail);
             snake(tail)
         };
+
         let mut overrides = model.ergonomic.method_names.iter().filter(|(key, _)| {
             if let Some(prefix) = key.strip_suffix('*') {
                 function.name.starts_with(prefix) || function.declaration.starts_with(prefix)
@@ -760,15 +808,18 @@ fn methods<'a>(model: &'a Model, names: &BTreeMap<String, String>) -> Result<Vec
         if overrides.next().is_some() {
             return Err(format!("multiple method names for {}", function.declaration).into());
         }
+
         let explicit_name = selected.is_some();
         let name = if let Some((key, value)) = selected {
             if !used_names.insert(key) {
                 return Err(format!("method selector matches multiple declarations: {key}").into());
             }
+
             value.clone()
         } else {
             name
         };
+
         validate_identifier(&name)?;
         result.push(Method {
             function,
@@ -781,6 +832,7 @@ fn methods<'a>(model: &'a Model, names: &BTreeMap<String, String>) -> Result<Vec
             explicit_name,
         });
     }
+
     let parameter_types = |method: &Method<'_>| {
         method
             .function
@@ -790,13 +842,16 @@ fn methods<'a>(model: &'a Model, names: &BTreeMap<String, String>) -> Result<Vec
             .map(|(_, ty)| suffix(ty, names))
             .collect::<Vec<_>>()
     };
+
     let mut overloads = BTreeMap::new();
+
     for (index, method) in result.iter().enumerate() {
         overloads
             .entry((method.owner.clone(), method.name.clone()))
             .or_insert_with(Vec::new)
             .push(index);
     }
+
     for group in overloads.values().filter(|group| group.len() > 1) {
         let signatures: Vec<_> = group.iter().map(|&index| parameter_types(&result[index])).collect();
         for (ordinal, &index) in group.iter().enumerate() {
@@ -804,6 +859,7 @@ fn methods<'a>(model: &'a Model, names: &BTreeMap<String, String>) -> Result<Vec
             if method.explicit_name {
                 continue;
             }
+
             let parameters = &signatures[ordinal];
             let distinctive = parameters.iter().find(|ty| {
                 signatures
@@ -826,6 +882,7 @@ fn methods<'a>(model: &'a Model, names: &BTreeMap<String, String>) -> Result<Vec
             }
         }
     }
+
     let mut seen = BTreeSet::new();
     for method in &result {
         let key = (method.owner.clone(), method.name.clone());
@@ -837,11 +894,13 @@ fn methods<'a>(model: &'a Model, names: &BTreeMap<String, String>) -> Result<Vec
             .into());
         }
     }
+
     for operation in model.ergonomic.method_names.keys() {
         if !used_names.contains(operation) {
             return Err(format!("unknown ergonomic operation {operation}").into());
         }
     }
+
     Ok(result)
 }
 
@@ -854,6 +913,7 @@ fn normalize_field_methods(model: &Model, methods: &mut [Method<'_>]) {
         if method.explicit_name || method.owner.is_none() {
             continue;
         }
+
         method.name = if method.function.name.ends_with("_set") {
             format!("set_{field}")
         } else if method.receiver && !method.is_const {
@@ -867,6 +927,7 @@ fn normalize_field_methods(model: &Model, methods: &mut [Method<'_>]) {
     loop {
         let mut names = BTreeMap::<_, Vec<usize>>::new();
         let mut conflicts = BTreeSet::new();
+
         for (index, method) in methods.iter().enumerate() {
             names.entry((method.owner.as_deref(), method.name.clone())).or_default().push(index);
             if method.receiver && model.virtual_hooks.contains_key(&method.function.name) {
@@ -879,9 +940,11 @@ fn normalize_field_methods(model: &Model, methods: &mut [Method<'_>]) {
                 conflicts.insert(method.function.declaration.as_str());
             }
         }
+
         for group in names.values().filter(|group| group.len() > 1) {
             conflicts.extend(group.iter().map(|&index| methods[index].function.declaration.as_str()));
         }
+
         let mut changed = false;
         for (method, original) in methods.iter_mut().zip(&original) {
             if conflicts.contains(method.function.declaration.as_str()) && method.name != *original {
@@ -889,6 +952,7 @@ fn normalize_field_methods(model: &Model, methods: &mut [Method<'_>]) {
                 changed = true;
             }
         }
+
         if !changed {
             break;
         }
@@ -903,6 +967,7 @@ fn destructor<'a>(model: &'a Model, raw: &str) -> Result<Option<Option<&'a Funct
     if !nothrow {
         return Ok(None);
     }
+
     let name = model
         .ergonomic
         .destructors
@@ -918,6 +983,7 @@ fn destructor<'a>(model: &'a Model, raw: &str) -> Result<Option<Option<&'a Funct
     if function.result.is_some() || function.parameters.len() != 1 || function.parameters[0].1.rust != format!("*mut types::{raw}") {
         return Err(format!("invalid in-place destructor {name}").into());
     }
+
     Ok(Some(Some(function)))
 }
 
@@ -948,6 +1014,7 @@ fn argument(name: &str, ty: &WireType) -> (String, String) {
             format!("crate::{trait_name}::{pointer}({name})"),
         );
     }
+
     (format!("{name}: {}", ty.rust), name.into())
 }
 
@@ -955,6 +1022,7 @@ fn suffix(ty: &WireType, names: &BTreeMap<String, String>) -> String {
     if ty.rust.starts_with("Option<unsafe extern") {
         return "callback".into();
     }
+
     let mut rust = ty
         .rust
         .replace("core::ffi::", "")
@@ -962,9 +1030,11 @@ fn suffix(ty: &WireType, names: &BTreeMap<String, String>) -> String {
         .replace("*mut ", "mut_");
     let mut names = names.iter().collect::<Vec<_>>();
     names.sort_by_key(|(raw, _)| std::cmp::Reverse(raw.len()));
+
     for (raw, name) in names {
         rust = rust.replace(&format!("types::{raw}"), name);
     }
+
     snake(&rust)
 }
 
@@ -979,24 +1049,28 @@ fn without_hash(value: &str) -> &str {
 pub(crate) fn snake(value: &str) -> String {
     let chars: Vec<_> = value.chars().collect();
     let mut result = String::new();
-    for (i, &c) in chars.iter().enumerate() {
-        if !c.is_ascii_alphanumeric() {
+
+    for (index, &ch) in chars.iter().enumerate() {
+        if !ch.is_ascii_alphanumeric() {
             if !result.ends_with('_') && !result.is_empty() {
                 result.push('_');
             }
             continue;
         }
-        if c.is_ascii_uppercase()
-            && i > 0
-            && !result.ends_with('_')
-            && (chars[i - 1].is_ascii_lowercase()
-                || chars[i - 1].is_ascii_digit()
-                || (chars[i - 1].is_ascii_uppercase() && chars.get(i + 1).is_some_and(char::is_ascii_lowercase)))
-        {
-            result.push('_');
+
+        if ch.is_ascii_uppercase() && index > 0 {
+            let previous = chars[index - 1];
+            let follows_word = previous.is_ascii_lowercase() || previous.is_ascii_digit();
+            let follows_acronym = previous.is_ascii_uppercase() && chars.get(index + 1).is_some_and(char::is_ascii_lowercase);
+
+            if follows_word || follows_acronym {
+                result.push('_');
+            }
         }
-        result.push(c.to_ascii_lowercase());
+
+        result.push(ch.to_ascii_lowercase());
     }
+
     result.trim_matches('_').into()
 }
 
@@ -1008,6 +1082,7 @@ fn validate_identifier(value: &str) -> Result<()> {
     {
         return Err(format!("invalid ergonomic Rust name {value:?}").into());
     }
+
     Ok(())
 }
 
