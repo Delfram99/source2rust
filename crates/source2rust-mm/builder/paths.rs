@@ -1,5 +1,5 @@
 use std::env;
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 
 use super::BuildResult;
 
@@ -29,6 +29,7 @@ impl ProjectPaths {
             .and_then(Path::parent)
             .ok_or_else(|| format!("cannot resolve workspace root from {}", crate_root.display()))?
             .to_path_buf();
+
         let crate_root = root.join("crates/source2rust-mm");
         let external = root.join("external");
         let sdk = external.join("s2sdk");
@@ -61,11 +62,13 @@ impl ProjectPaths {
                 return Err(format!("required directory is missing: {}", directory.display()).into());
             }
         }
+
         for file in [&self.manifest, &self.build_config, &self.plugin_metadata] {
             if !file.is_file() {
                 return Err(format!("required file is missing: {}", file.display()).into());
             }
         }
+
         Ok(())
     }
 
@@ -77,8 +80,9 @@ impl ProjectPaths {
 
 pub fn validate_relative(value: &str) -> BuildResult<()> {
     let path = Path::new(value);
-    if value.is_empty() || path.is_absolute() || path.components().any(|part| matches!(part, std::path::Component::ParentDir)) {
+    if value.is_empty() || path.is_absolute() || path.components().any(|part| matches!(part, Component::ParentDir)) {
         return Err(format!("configured path must be a non-empty relative path without parent traversal: {value}").into());
     }
+
     Ok(())
 }

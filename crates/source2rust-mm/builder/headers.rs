@@ -15,10 +15,18 @@ pub fn generate_version_header(output: &Path, metadata: &PluginMetadata, version
     let license = escape_cpp(&metadata.license)?;
     let log_tag = escape_cpp(metadata.log_tag())?;
     let version = escape_cpp(version)?;
+
     let contents = format!(
-        "#pragma once\n\n#define PLUGIN_NAME \"{}\"\n#define PLUGIN_AUTHOR \"{}\"\n#define PLUGIN_DESCRIPTION \"{}\"\n#define PLUGIN_URL \"{}\"\n#define PLUGIN_LICENSE \"{}\"\n#define PLUGIN_LOG_TAG \"{}\"\n#define PLUGIN_VERSION \"{}\"\n",
-        name, author, description, url, license, log_tag, version,
+        "#pragma once\n\n\
+         #define PLUGIN_NAME \"{name}\"\n\
+         #define PLUGIN_AUTHOR \"{author}\"\n\
+         #define PLUGIN_DESCRIPTION \"{description}\"\n\
+         #define PLUGIN_URL \"{url}\"\n\
+         #define PLUGIN_LICENSE \"{license}\"\n\
+         #define PLUGIN_LOG_TAG \"{log_tag}\"\n\
+         #define PLUGIN_VERSION \"{version}\"\n"
     );
+
     write_if_changed(output, contents.as_bytes())
 }
 
@@ -62,6 +70,7 @@ pub fn generate_abi_layout(output: &Path) -> BuildResult<()> {
     }
 
     contents.push_str("#endif  // RS_RUST_ABI_LAYOUT_INL\n");
+
     write_if_changed(output, contents.as_bytes())
 }
 
@@ -69,9 +78,11 @@ pub fn write_if_changed(path: &Path, contents: &[u8]) -> BuildResult<()> {
     if fs::read(path).is_ok_and(|existing| existing == contents) {
         return Ok(());
     }
+
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent).map_err(|error| format!("failed to create {}: {error}", parent.display()))?;
     }
+
     fs::write(path, contents).map_err(|error| format!("failed to write {}: {error}", path.display()).into())
 }
 
@@ -79,5 +90,6 @@ fn escape_cpp(value: &str) -> BuildResult<String> {
     if value.chars().any(char::is_control) {
         return Err("plugin metadata cannot contain control characters".into());
     }
+
     Ok(value.replace('\\', "\\\\").replace('"', "\\\""))
 }

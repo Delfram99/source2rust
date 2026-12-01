@@ -1,8 +1,9 @@
-use serde::Deserialize;
-use serde::de::DeserializeOwned;
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
+
+use serde::Deserialize;
+use serde::de::DeserializeOwned;
 
 use super::BuildResult;
 
@@ -32,6 +33,16 @@ pub struct BuildConfig {
     pub linux_exports: Vec<String>,
 }
 
+impl BuildConfig {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.cxx_standard != "c++20" {
+            return Err(format!("C++ standard must be c++20, got {}", self.cxx_standard));
+        }
+
+        validate_component(&self.sdk, "SDK name")
+    }
+}
+
 #[derive(Debug, Deserialize)]
 pub struct PluginMetadata {
     pub name: String,
@@ -45,15 +56,6 @@ pub struct PluginMetadata {
     pub license: String,
     #[serde(default)]
     pub log_tag: String,
-}
-
-impl BuildConfig {
-    pub fn validate(&self) -> Result<(), String> {
-        if self.cxx_standard != "c++20" {
-            return Err(format!("C++ standard must be c++20, got {}", self.cxx_standard));
-        }
-        validate_component(&self.sdk, "SDK name")
-    }
 }
 
 impl PluginMetadata {
@@ -110,11 +112,13 @@ impl SdkManifest {
             if path.extension().and_then(|extension| extension.to_str()) != Some("json") {
                 continue;
             }
+
             let manifest: EngineManifest = load_json(&path)?;
             if engines.insert(manifest.define_name.clone(), manifest.code).is_some() {
                 return Err(format!("duplicate engine define {} in {}", manifest.define_name, path.display()).into());
             }
         }
+
         if engines.get(&self.define_name) != Some(&self.code) {
             return Err(format!(
                 "selected SDK {} does not match the engine registry entry SE_{}={}",
@@ -128,6 +132,7 @@ impl SdkManifest {
         if self.source2 {
             defines.push("META_IS_SOURCE2".to_owned());
         }
+
         Ok(defines)
     }
 }
@@ -152,6 +157,7 @@ fn validate_component(value: &str, kind: &str) -> Result<(), String> {
     {
         return Err(format!("{kind} contains unsupported characters: {value}"));
     }
+
     Ok(())
 }
 
