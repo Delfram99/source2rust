@@ -13,18 +13,8 @@ impl Parse for EventInput {
     fn parse(input: ParseStream<'_>) -> syn::Result<Self> {
         let event = input.parse()?;
         input.parse::<Token![,]>()?;
-        let first: Path = input.parse()?;
-        let has_separator = input.parse::<Option<Token![,]>>()?.is_some();
-        let (mode, handler) = if has_separator && !input.is_empty() {
-            let mode = first
-                .get_ident()
-                .cloned()
-                .ok_or_else(|| syn::Error::new_spanned(&first, "expected pre or post"))?;
-            (mode, input.parse()?)
-        } else {
-            (syn::parse_quote!(post), first)
-        };
-        input.parse::<Option<Token![,]>>()?;
+
+        let (mode, handler) = crate::handler::mode_and_handler(input, syn::parse_quote!(post), "expected pre or post")?;
         Ok(Self { event, mode, handler })
     }
 }
@@ -32,6 +22,7 @@ impl Parse for EventInput {
 pub(crate) fn expand(input: EventInput) -> syn::Result<TokenStream> {
     let sdk = crate::sdk_path();
     let EventInput { event, mode, handler } = input;
+
     let mode = match mode.to_string().to_ascii_lowercase().as_str() {
         "pre" => quote!(Pre),
         "post" => quote!(Post),
@@ -45,12 +36,14 @@ pub(crate) fn expand(input: EventInput) -> syn::Result<TokenStream> {
             context: *mut #sdk::__abi::RSEventContext,
         ) -> i32 {
             #sdk::__runtime::panic_guard::catch_or_default("game_event", || {
-                unsafe { #sdk::__host::events::game_events::with_event(pointer, context, |event| {
-                    let event = #sdk::events::TypedGameEvent::from(event);
-                    let snapshot = <#event as #sdk::events::EventSpec>::from_event(&event);
-                    let result = #handler(snapshot, #sdk::events::TypedGameEventInfo::new(event));
-                    #sdk::events::IntoAction::into_action(result) as i32
-                }) }
+                unsafe {
+                    #sdk::__host::events::game_events::with_event(pointer, context, |event| {
+                        let event = #sdk::events::TypedGameEvent::from(event);
+                        let snapshot = <#event as #sdk::events::EventSpec>::from_event(&event);
+                        let result = #handler(snapshot, #sdk::events::TypedGameEventInfo::new(event));
+                        #sdk::events::IntoAction::into_action(result) as i32
+                    })
+                }
             })
         }
 
@@ -67,30 +60,35 @@ pub(crate) fn expand(input: EventInput) -> syn::Result<TokenStream> {
 
 pub(crate) fn attribute(attr: TokenStream, function: ItemFn) -> syn::Result<TokenStream> {
     let sdk = crate::sdk_path();
-    if function.sig.asyncness.is_some() || matches!(function.sig.safety, syn::Safety::Unsafe(_)) || !function.sig.generics.params.is_empty()
-    {
+
+    if !crate::handler::is_safe_sync_non_generic(&function.sig) {
         return Err(syn::Error::new_spanned(
             &function.sig,
             "event handlers must be synchronous, safe, and non-generic",
         ));
     }
+
     let count = function.sig.inputs.len();
     let Some(syn::FnArg::Typed(argument)) = function.sig.inputs.first() else {
         return Err(syn::Error::new_spanned(&function.sig, "expected a typed event parameter"));
     };
+
     if count != 1 && count != 2 {
         return Err(syn::Error::new_spanned(
             &function.sig,
             "expected an event and optional GameEventInfo",
         ));
     }
+
     let event = (*argument.ty).clone();
     let mode = if attr.is_empty() {
         syn::parse_quote!(post)
     } else {
         syn::parse2(attr)?
     };
+
     let name = &function.sig.ident;
+
     let event_arg = Ident::new("event", proc_macro2::Span::mixed_site());
     let info_arg = Ident::new("info", proc_macro2::Span::mixed_site());
     let call = if count == 1 {
@@ -98,16 +96,15 @@ pub(crate) fn attribute(attr: TokenStream, function: ItemFn) -> syn::Result<Toke
     } else {
         quote!(#name(#event_arg, #info_arg))
     };
+
     let registration = expand(EventInput {
         event: event.clone(),
         mode,
         handler: syn::parse_quote!(__rs_handler),
     })?;
-    let configuration = function
-        .attrs
-        .iter()
-        .filter_map(|attr| crate::listener_gen::configuration_meta(&attr.meta).transpose())
-        .collect::<syn::Result<Vec<_>>>()?;
+
+    let configuration = crate::attributes::registration_conditions(&function.attrs)?;
+
     Ok(quote! {
         #function
 

@@ -16,18 +16,8 @@ impl Parse for Registration {
         input.parse::<Token![,]>()?;
         let output = input.parse()?;
         input.parse::<Token![,]>()?;
-        let first: Path = input.parse()?;
-        let separator = input.parse::<Option<Token![,]>>()?.is_some();
-        let (mode, handler) = if separator && !input.is_empty() {
-            let mode = first
-                .get_ident()
-                .cloned()
-                .ok_or_else(|| syn::Error::new_spanned(&first, "expected pre or post"))?;
-            (mode, input.parse()?)
-        } else {
-            (syn::parse_quote!(pre), first)
-        };
-        input.parse::<Option<Token![,]>>()?;
+
+        let (mode, handler) = crate::handler::mode_and_handler(input, syn::parse_quote!(pre), "expected pre or post")?;
         Ok(Self {
             classname,
             output,
@@ -45,11 +35,13 @@ pub(crate) fn expand(input: Registration) -> syn::Result<TokenStream> {
         mode,
         handler,
     } = input;
+
     let mode = match mode.to_string().to_ascii_lowercase().as_str() {
         "pre" => quote!(Pre),
         "post" => quote!(Post),
         _ => return Err(syn::Error::new_spanned(mode, "expected pre or post")),
     };
+
     for name in [&classname, &output] {
         if name.value().is_empty() || name.value().contains('\0') {
             return Err(syn::Error::new_spanned(name, "expected a nonempty name without NUL bytes"));
@@ -60,15 +52,17 @@ pub(crate) fn expand(input: Registration) -> syn::Result<TokenStream> {
         #[allow(unsafe_code)]
         unsafe extern "C" fn __rs_output_callback(pointer: *const #sdk::__abi::RSEntityOutput) -> i32 {
             #sdk::__runtime::panic_guard::catch_or_default("entity_output", || {
-                unsafe { #sdk::__host::events::entity_outputs::with_output(pointer, |output, value| {
-                    let output = #sdk::entity_outputs::CEntityIOOutput::from(output);
-                    let name = output.name();
-                    let result = #handler(
-                        output, &name, output.activator(), output.caller(),
-                        #sdk::entity_outputs::CVariant::from(value), output.delay(),
-                    );
-                    #sdk::events::IntoAction::into_action(result) as i32
-                }) }
+                unsafe {
+                    #sdk::__host::events::entity_outputs::with_output(pointer, |output, value| {
+                        let output = #sdk::entity_outputs::CEntityIOOutput::from(output);
+                        let name = output.name();
+                        let result = #handler(
+                            output, &name, output.activator(), output.caller(),
+                            #sdk::entity_outputs::CVariant::from(value), output.delay(),
+                        );
+                        #sdk::events::IntoAction::into_action(result) as i32
+                    })
+                }
             })
         }
 
@@ -105,32 +99,33 @@ impl Parse for Attribute {
 
 pub(crate) fn attribute(attr: TokenStream, function: ItemFn) -> syn::Result<TokenStream> {
     let sdk = crate::sdk_path();
-    if function.sig.asyncness.is_some() || matches!(function.sig.safety, syn::Safety::Unsafe(_)) || !function.sig.generics.params.is_empty()
-    {
+
+    if !crate::handler::is_safe_sync_non_generic(&function.sig) {
         return Err(syn::Error::new_spanned(
             &function.sig,
             "entity output handlers must be synchronous, safe, and non-generic",
         ));
     }
+
     if function.sig.inputs.len() != 6 {
         return Err(syn::Error::new_spanned(
             &function.sig,
             "expected output, name, activator, caller, value, and delay",
         ));
     }
+
     let Attribute { classname, output, mode } = syn::parse2(attr)?;
     let name = &function.sig.ident;
+
     let registration = expand(Registration {
         classname,
         output,
         mode,
         handler: syn::parse_quote!(#name),
     })?;
-    let configuration = function
-        .attrs
-        .iter()
-        .filter_map(|attr| crate::listener_gen::configuration_meta(&attr.meta).transpose())
-        .collect::<syn::Result<Vec<_>>>()?;
+
+    let configuration = crate::attributes::registration_conditions(&function.attrs)?;
+
     Ok(quote! {
         #function
 

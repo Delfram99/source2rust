@@ -1,8 +1,9 @@
 use proc_macro2::TokenStream;
 use quote::quote;
 use syn::parse::{Parse, ParseStream};
-use syn::punctuated::Punctuated;
-use syn::{Attribute, Expr, Fields, ItemStruct, Lit, LitStr, Meta, Token, parse_quote};
+use syn::{Expr, Field, Fields, ItemStruct, Lit, LitStr, Token, parse_quote};
+
+use crate::attributes::config_conditions;
 
 struct ConfigPath {
     plugin: LitStr,
@@ -25,54 +26,31 @@ impl Parse for ConfigPath {
 pub(crate) fn expand(attr: TokenStream, mut item: ItemStruct) -> syn::Result<TokenStream> {
     let sdk = crate::sdk_path();
     let serde_path = format!("{}::serde", quote!(#sdk).to_string().replace(' ', ""));
+
     let ConfigPath { plugin, file } = syn::parse2(attr)?;
+
     let Fields::Named(fields) = &mut item.fields else {
         return Err(syn::Error::new_spanned(item, "plugin_config requires a struct with named fields"));
     };
-    let mut defaults = Vec::new();
+
+    let defaults = fields.named.iter_mut().map(field_default).collect::<syn::Result<Vec<_>>>()?;
+
     let mut default_generics = item.generics.clone();
+
     for parameter in default_generics.type_params_mut() {
         parameter.bounds.push(parse_quote!(::core::default::Default));
-    }
-    for field in &mut fields.named {
-        let mut value: Option<Expr> = None;
-        let mut attributes = Vec::new();
-        for attribute in std::mem::take(&mut field.attrs) {
-            if attribute.path().is_ident("config") {
-                attribute.parse_nested_meta(|meta| {
-                    if !meta.path.is_ident("default") {
-                        return Err(meta.error("expected default = expression"));
-                    }
-                    if value.is_some() {
-                        return Err(meta.error("duplicate default"));
-                    }
-                    value = Some(meta.value()?.parse()?);
-                    Ok(())
-                })?;
-            } else {
-                attributes.push(attribute);
-            }
-        }
-        field.attrs = attributes;
-        let initializer = match value {
-            // A string literal can initialize String without an explicit .into().
-            Some(Expr::Lit(ref literal)) if matches!(literal.lit, Lit::Str(_)) => quote!(::core::convert::Into::into(#literal)),
-            Some(value) => quote!(#value),
-            None => quote!(::core::default::Default::default()),
-        };
-        let name = &field.ident;
-        let conditions = conditions(&field.attrs)?;
-        defaults.push(quote!(#(#[#conditions])* #name: #initializer));
     }
 
     let name = &item.ident;
     let (default_impl, type_generics, default_where) = default_generics.split_for_impl();
+
     let mut load_generics = item.generics.clone();
     load_generics.make_where_clause().predicates.push(parse_quote!(
         Self: #sdk::serde::Serialize + #sdk::serde::de::DeserializeOwned + ::core::default::Default
     ));
+
     let (load_impl, _, load_where) = load_generics.split_for_impl();
-    let conditions = conditions(&item.attrs)?;
+    let conditions = config_conditions(&item.attrs)?;
 
     Ok(quote! {
         #[derive(#sdk::serde::Serialize, #sdk::serde::Deserialize)]
@@ -97,40 +75,42 @@ pub(crate) fn expand(attr: TokenStream, mut item: ItemStruct) -> syn::Result<Tok
     })
 }
 
-// Generated initializers and impls must follow the same cfg gates as the item.
-// Other cfg_attr payloads (for example serde or derive) only belong to the struct.
-fn conditions(attributes: &[Attribute]) -> syn::Result<Vec<TokenStream>> {
-    fn select(meta: &Meta) -> syn::Result<Option<TokenStream>> {
-        if meta.path().is_ident("cfg") {
-            return Ok(Some(quote!(#meta)));
+fn field_default(field: &mut Field) -> syn::Result<TokenStream> {
+    let mut value: Option<Expr> = None;
+
+    let mut attributes = Vec::new();
+
+    for attribute in std::mem::take(&mut field.attrs) {
+        if attribute.path().is_ident("config") {
+            attribute.parse_nested_meta(|meta| {
+                if !meta.path.is_ident("default") {
+                    return Err(meta.error("expected default = expression"));
+                }
+
+                if value.is_some() {
+                    return Err(meta.error("duplicate default"));
+                }
+                value = Some(meta.value()?.parse()?);
+                Ok(())
+            })?;
+        } else {
+            attributes.push(attribute);
         }
-        if let Meta::List(list) = meta
-            && list.path.is_ident("cfg_attr")
-        {
-            let arguments = list.parse_args_with(Punctuated::<Meta, Token![,]>::parse_terminated)?;
-            let mut arguments = arguments.iter();
-            let predicate = arguments
-                .next()
-                .ok_or_else(|| syn::Error::new_spanned(list, "cfg_attr requires a condition"))?;
-            let nested: Vec<_> = arguments
-                .map(select)
-                .collect::<syn::Result<Vec<_>>>()?
-                .into_iter()
-                .flatten()
-                .collect();
-            if !nested.is_empty() {
-                return Ok(Some(quote!(cfg_attr(#predicate, #(#nested),*))));
-            }
-        }
-        Ok(None)
     }
-    Ok(attributes
-        .iter()
-        .map(|attribute| select(&attribute.meta))
-        .collect::<syn::Result<Vec<_>>>()?
-        .into_iter()
-        .flatten()
-        .collect())
+
+    field.attrs = attributes;
+
+    let initializer = match value {
+        // A string literal can initialize String without an explicit .into().
+        Some(Expr::Lit(ref literal)) if matches!(literal.lit, Lit::Str(_)) => quote!(::core::convert::Into::into(#literal)),
+        Some(value) => quote!(#value),
+        None => quote!(::core::default::Default::default()),
+    };
+
+    let name = &field.ident;
+    let conditions = config_conditions(&field.attrs)?;
+
+    Ok(quote!(#(#[#conditions])* #name: #initializer))
 }
 
 #[cfg(test)]

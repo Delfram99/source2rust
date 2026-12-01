@@ -1,105 +1,9 @@
+mod input;
+
 use proc_macro2::TokenStream;
 use quote::quote;
-use syn::parse::{Parse, ParseStream};
-use syn::{Expr, Ident, ItemFn, Token};
 
-pub(crate) struct PluginInput {
-    name: Expr,
-    version: Expr,
-    author: Expr,
-    description: Expr,
-    dependencies: Vec<syn::LitStr>,
-    on_load: Option<ItemFn>,
-    on_unload: Option<ItemFn>,
-    on_map_start: Option<ItemFn>,
-    on_tick: Option<ItemFn>,
-}
-
-fn set_once<T>(slot: &mut Option<T>, value: T, name: &Ident) -> syn::Result<()> {
-    if slot.replace(value).is_some() {
-        return Err(syn::Error::new_spanned(name, format!("duplicate '{name}'")));
-    }
-    Ok(())
-}
-
-impl Parse for PluginInput {
-    fn parse(input: ParseStream<'_>) -> syn::Result<Self> {
-        let mut name = None;
-        let mut version = None;
-        let mut author = None;
-        let mut description = None;
-        let mut dependencies = None;
-        let mut on_load = None;
-        let mut on_unload = None;
-        let mut on_map_start = None;
-        let mut on_tick = None;
-
-        while !input.is_empty() {
-            if input.peek(Ident) && input.peek2(Token![:]) {
-                let key: Ident = input.parse()?;
-                input.parse::<Token![:]>()?;
-                let value = input.parse::<Expr>()?;
-                let slot = match key.to_string().as_str() {
-                    "name" => &mut name,
-                    "version" => &mut version,
-                    "author" => &mut author,
-                    "description" => &mut description,
-                    "dependencies" => &mut dependencies,
-                    _ => {
-                        return Err(syn::Error::new_spanned(
-                            key,
-                            "expected name, version, author, description or dependencies",
-                        ));
-                    }
-                };
-                set_once(slot, value, &key)?;
-            } else {
-                let function: ItemFn = input.parse()?;
-                let key = function.sig.ident.clone();
-                let slot = match key.to_string().as_str() {
-                    "on_load" => &mut on_load,
-                    "on_unload" => &mut on_unload,
-                    "on_map_start" => &mut on_map_start,
-                    "on_tick" => &mut on_tick,
-                    _ => return Err(syn::Error::new_spanned(key, "expected on_load, on_unload, on_map_start or on_tick")),
-                };
-                set_once(slot, function, &key)?;
-            }
-
-            input.parse::<Option<Token![,]>>()?;
-        }
-
-        let mut dependency_names = Vec::new();
-        if let Some(dependencies) = dependencies {
-            let Expr::Array(array) = dependencies else {
-                return Err(syn::Error::new_spanned(dependencies, "expected dependencies: [\"Plugin Name\"]"));
-            };
-            for entry in array.elems {
-                let Expr::Lit(syn::ExprLit {
-                    lit: syn::Lit::Str(name), ..
-                }) = entry
-                else {
-                    return Err(syn::Error::new_spanned(entry, "dependency names must be string literals"));
-                };
-                if name.value().trim().is_empty() || name.value().contains('\0') {
-                    return Err(syn::Error::new_spanned(name, "dependency name must be nonempty without null bytes"));
-                }
-                dependency_names.push(name);
-            }
-        }
-        Ok(Self {
-            name: name.ok_or_else(|| input.error("missing name"))?,
-            version: version.ok_or_else(|| input.error("missing version"))?,
-            author: author.ok_or_else(|| input.error("missing author"))?,
-            description: description.ok_or_else(|| input.error("missing description"))?,
-            dependencies: dependency_names,
-            on_load,
-            on_unload,
-            on_map_start,
-            on_tick,
-        })
-    }
-}
+pub(crate) use input::PluginInput;
 
 pub(crate) fn expand(input: PluginInput) -> TokenStream {
     let sdk = crate::sdk_path();
@@ -179,6 +83,7 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
                         0,
                     )?
                 };
+
                 let world = unsafe {
                     #sdk::__host::events::listeners::register(
                         #sdk::__abi::LISTENER_ON_PRE_WORLD_UPDATE,
@@ -186,10 +91,12 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
                         0,
                     )
                 };
+
                 if let Err(error) = world {
                     frame.unregister();
                     return Err(error);
                 }
+
                 Ok(())
             }
 
@@ -199,6 +106,7 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
                     let Some(host) = (unsafe { host.as_ref() }) else {
                         return false;
                     };
+
                     if !unsafe { #sdk::__host::init_host(host) } {
                         return false;
                     }
@@ -246,6 +154,7 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
                 #sdk::__runtime::panic_guard::catch_or_ignore("on_unload", || {
                     #unload
                 });
+
                 #sdk::__runtime::tasks::shutdown();
                 #sdk::__runtime::panic_guard::catch_or_ignore("SDK shutdown", || {
                     #sdk::__shutdown();
