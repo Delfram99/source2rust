@@ -33,6 +33,7 @@ pub trait AsEventKey {
 fn intern(name: &CStr) -> Result<u32, ApiError> {
     let function = event_api()?.event_intern_key.ok_or(ApiError::FunctionNotAvailable)?;
     let id = unsafe { function(name.as_ptr()) };
+
     if id == u32::MAX { Err(ApiError::InvalidString) } else { Ok(id) }
 }
 
@@ -41,6 +42,7 @@ impl AsEventKey for EventKey {
         if let Some(id) = self.id.get() {
             return Ok(*id);
         }
+
         let id = intern(self.name)?;
         let _ = self.id.set(id);
         Ok(id)
@@ -63,11 +65,7 @@ pub struct GameEvent<'event> {
 
 /// # Safety
 /// The event and optional writable context must remain valid until `call` returns.
-pub unsafe fn with_event<R>(
-    handle: *mut c_void,
-    context: *mut RSEventContext,
-    call: impl for<'event> FnOnce(GameEvent<'event>) -> R,
-) -> R {
+pub unsafe fn with_event<R>(handle: *mut c_void, context: *mut RSEventContext, call: impl for<'event> FnOnce(GameEvent<'event>) -> R) -> R {
     call(GameEvent {
         handle: NonNull::new(handle).expect("event callback received null"),
         context,
@@ -134,6 +132,7 @@ impl GameEvent<'_> {
 
     pub fn set_string(&self, key: &(impl AsEventKey + ?Sized), value: &str) -> Result<(), ApiError> {
         let function = event_api()?.event_set_string_by_key.ok_or(ApiError::FunctionNotAvailable)?;
+
         with_c_str(value, |value| {
             success(unsafe { function(self.handle.as_ptr(), key.intern()?, value.as_ptr()) })
         })
@@ -274,6 +273,7 @@ pub fn register_all() -> Result<(), ApiError> {
     for registration in inventory::iter::<EventRegistration> {
         (registration.register)()?;
     }
+
     Ok(())
 }
 
@@ -291,10 +291,12 @@ impl EventHook {
     pub fn unregister(self) {
         let result = event_api().and_then(|api| {
             let function = api.unhook_event.ok_or(ApiError::FunctionNotAvailable)?;
+
             with_c_str(&self.name, |name| {
                 success(unsafe { function(name.as_ptr(), self.mode, self.callback) })
             })
         });
+
         crate::expect_api(result, "event.unregister");
     }
 }
@@ -304,6 +306,7 @@ impl EventHook {
 pub unsafe fn register(name: &str, mode: i32, callback: RSEventCallback) -> Result<EventHook, ApiError> {
     let function = event_api()?.hook_event.ok_or(ApiError::FunctionNotAvailable)?;
     with_c_str(name, |name| success(unsafe { function(name.as_ptr(), mode, callback) }))?;
+
     Ok(EventHook {
         name: name.to_owned(),
         mode,

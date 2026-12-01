@@ -16,6 +16,7 @@ pub fn register_all() -> Result<(), ApiError> {
     for listener in inventory::iter::<ListenerRegistration> {
         (listener.register)()?;
     }
+
     Ok(())
 }
 
@@ -67,6 +68,7 @@ pub unsafe fn register(id: i32, callback: *const c_void, priority: i32) -> Resul
     if !unsafe { register_listener_with_priority(id, callback, priority) }? {
         return Err(ApiError::ListenerRegistrationFailed);
     }
+
     Ok(ListenerHandle {
         id,
         callback,

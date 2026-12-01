@@ -1,80 +1,17 @@
 //! Schema access through re-resolvable paths rooted at entity handles.
 
-use std::{
-    ffi::{CStr, c_char},
-    fmt,
-    hash::{Hash, Hasher},
-};
+mod path;
 
-use crate::{ApiError, host};
+use std::ffi::{CStr, c_char};
+
 use smallvec::SmallVec;
-use source2rust_abi::{INVALID_ENTITY_HANDLE, RSSchemaField, RSSchemaObject, SCHEMA_PATH_SKELETON_INSTANCE, SCHEMA_PATH_VDATA};
+use source2rust_abi::{INVALID_ENTITY_HANDLE, RSSchemaObject, SCHEMA_PATH_SKELETON_INSTANCE, SCHEMA_PATH_VDATA};
 pub use source2rust_abi::{RSSchemaCollectionAction as CollectionAction, RSSchemaValueType as ValueType};
 
+use self::path::PathStep;
+use crate::{ApiError, host};
+
 const INLINE_PATH_CAPACITY: usize = 4;
-
-/// ABI-ready storage. Non-null names always come from immutable static C strings.
-#[repr(transparent)]
-#[derive(Clone, Copy)]
-struct PathStep(RSSchemaField);
-
-impl PathStep {
-    fn field(class: &'static CStr, field: &'static CStr) -> Self {
-        Self(RSSchemaField {
-            class_name: class.as_ptr(),
-            field_name: field.as_ptr(),
-            index: -1,
-        })
-    }
-
-    fn index(index: i32) -> Self {
-        Self(RSSchemaField {
-            class_name: std::ptr::null(),
-            field_name: std::ptr::null(),
-            index,
-        })
-    }
-
-    fn names(&self) -> Option<(&'static CStr, &'static CStr)> {
-        if self.0.index != -1 {
-            return None;
-        }
-        // Field steps can only be constructed from &'static CStr; index steps
-        // never use -1. The stored pointers therefore remain valid for this view.
-        Some(unsafe { (CStr::from_ptr(self.0.class_name), CStr::from_ptr(self.0.field_name)) })
-    }
-}
-
-// SAFETY: These pointers refer only to immutable static names, never to engine objects.
-// Engine access still goes through the host's game-thread and validity checks.
-unsafe impl Send for PathStep {}
-// SAFETY: Sharing the static names cannot mutate them or access engine memory.
-unsafe impl Sync for PathStep {}
-
-impl PartialEq for PathStep {
-    fn eq(&self, other: &Self) -> bool {
-        self.0.index == other.0.index && self.names() == other.names()
-    }
-}
-
-impl Eq for PathStep {}
-impl Hash for PathStep {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.0.index.hash(state);
-        self.names().hash(state);
-    }
-}
-
-impl fmt::Debug for PathStep {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self.names() {
-            Some((class, field)) => f.debug_tuple("Field").field(&class).field(&field).finish(),
-            None if self.0.index == SCHEMA_PATH_SKELETON_INSTANCE => f.write_str("SkeletonInstance"),
-            None if self.0.index == SCHEMA_PATH_VDATA => f.write_str("VData"),
-            None => f.debug_tuple("Index").field(&self.0.index).finish(),
-        }
-    }
-}
 
 /// A checked path rooted at a full entity handle, resolved on each engine access.
 ///
@@ -155,6 +92,7 @@ impl SchemaObject {
             if !unsafe { function(object, kind, output.as_mut_ptr(), size) } {
                 return Err(ApiError::SchemaAccessFailed);
             }
+
             Ok(output)
         })
     }
@@ -167,6 +105,7 @@ impl SchemaObject {
             if !unsafe { function(object, kind, input.as_ptr(), size, change_state) } {
                 return Err(ApiError::SchemaAccessFailed);
             }
+
             Ok(())
         })
     }
@@ -181,6 +120,7 @@ impl SchemaObject {
                 let bytes = buffer.get(..length as usize).ok_or(ApiError::SchemaAccessFailed)?;
                 return Ok(String::from_utf8_lossy(bytes).into_owned());
             }
+
             if length as usize <= buffer.len() {
                 return Err(ApiError::SchemaAccessFailed);
             }
@@ -189,6 +129,7 @@ impl SchemaObject {
             if !unsafe { function(object, bytes.as_mut_ptr(), length, &mut length) } || length as usize > bytes.len() {
                 return Err(ApiError::SchemaAccessFailed);
             }
+
             bytes.truncate(length as usize);
             Ok(String::from_utf8(bytes).unwrap_or_else(std::string::FromUtf8Error::into_utf8_lossy))
         })
@@ -199,9 +140,11 @@ impl SchemaObject {
         host::with_c_str(input, |input| {
             self.with_object(|object| {
                 let function = host::schema_api()?.schema_write_string.ok_or(ApiError::FunctionNotAvailable)?;
+
                 if !unsafe { function(object, input.as_ptr(), change_state) } {
                     return Err(ApiError::SchemaAccessFailed);
                 }
+
                 Ok(())
             })
         })
@@ -215,6 +158,7 @@ impl SchemaObject {
             if !unsafe { function(object, &mut count) } {
                 return Err(ApiError::SchemaAccessFailed);
             }
+
             Ok(count as usize)
         })
     }
@@ -225,9 +169,11 @@ impl SchemaObject {
         let count = u32::try_from(count).map_err(|_| ApiError::SchemaAccessFailed)?;
         self.with_object(|object| {
             let function = host::schema_api()?.schema_collection_edit.ok_or(ApiError::FunctionNotAvailable)?;
+
             if !unsafe { function(object, action, index, count, true) } {
                 return Err(ApiError::SchemaAccessFailed);
             }
+
             Ok(())
         })
     }
@@ -236,9 +182,11 @@ impl SchemaObject {
     pub fn state_changed(&self) -> Result<(), ApiError> {
         self.with_object(|object| {
             let function = host::schema_api()?.schema_state_changed.ok_or(ApiError::FunctionNotAvailable)?;
+
             if !unsafe { function(object) } {
                 return Err(ApiError::SchemaAccessFailed);
             }
+
             Ok(())
         })
     }
@@ -247,6 +195,7 @@ impl SchemaObject {
         if let Some(error) = self.error {
             return Err(error);
         }
+
         // PathStep is transparent over RSSchemaField. Borrow its contiguous
         // storage for this synchronous call instead of rebuilding the ABI path.
         call(&RSSchemaObject {
@@ -268,6 +217,7 @@ macro_rules! object_accessors {
                     if !unsafe { function(object, class.as_ptr(), field.as_ptr(), &mut value) } {
                         return Err(ApiError::SchemaAccessFailed);
                     }
+
                     Ok(($from_abi)(value))
                 })
             }
@@ -276,9 +226,11 @@ macro_rules! object_accessors {
             pub fn $set(&self, class: &CStr, field: &CStr, value: $ty, change_state: bool) -> Result<(), ApiError> {
                 self.with_object(|object| {
                     let function = host::schema_api()?.$api_set.ok_or(ApiError::FunctionNotAvailable)?;
+
                     if !unsafe { function(object, class.as_ptr(), field.as_ptr(), value as $abi_ty, change_state) } {
                         return Err(ApiError::SchemaAccessFailed);
                     }
+
                     Ok(())
                 })
             }
@@ -297,6 +249,7 @@ fn with_field_names<T>(class_name: &str, field_name: &str, call: impl FnOnce(&CS
     if class_name.is_empty() || field_name.is_empty() {
         return Err(ApiError::InvalidString);
     }
+
     host::with_c_str(class_name, |class| host::with_c_str(field_name, |field| call(class, field)))
 }
 
@@ -324,12 +277,15 @@ fn query_class<T: Default>(class_name: &str, function: Option<unsafe extern "C" 
     if class_name.is_empty() {
         return Err(ApiError::InvalidString);
     }
+
     let function = function.ok_or(ApiError::FunctionNotAvailable)?;
+
     host::with_c_str(class_name, |class| {
         let mut value = T::default();
         if !unsafe { function(class.as_ptr(), &mut value) } {
             return Err(ApiError::SchemaAccessFailed);
         }
+
         Ok(value)
     })
 }
@@ -340,11 +296,13 @@ fn query_field<T: Default>(
     function: Option<unsafe extern "C" fn(*const c_char, *const c_char, *mut T) -> bool>,
 ) -> Result<T, ApiError> {
     let function = function.ok_or(ApiError::FunctionNotAvailable)?;
+
     with_field_names(class_name, field_name, |class, field| {
         let mut value = T::default();
         if !unsafe { function(class.as_ptr(), field.as_ptr(), &mut value) } {
             return Err(ApiError::SchemaAccessFailed);
         }
+
         Ok(value)
     })
 }

@@ -34,9 +34,11 @@ fn read_buffer(mut call: impl FnMut(*mut u8, u32, *mut u32) -> bool) -> Result<V
     if call(stack.as_mut_ptr(), stack.len() as u32, &mut length) {
         return Ok(stack[..length as usize].to_vec());
     }
+
     if length == u32::MAX || length <= stack.len() as u32 {
         return Err(ApiError::UserMessageOperationFailed);
     }
+
     let mut buffer = vec![0; length as usize];
     success(call(buffer.as_mut_ptr(), length, &mut length))?;
     buffer.truncate(length as usize);
@@ -53,18 +55,22 @@ impl UserMessage<'_> {
     pub fn type_name(&self) -> Result<String, ApiError> {
         let function = user_message_api()?.umsg_get_type_name.ok_or(ApiError::FunctionNotAvailable)?;
         let pointer = unsafe { function(self.handle) };
+
         if pointer.is_null() {
             return Err(ApiError::UserMessageOperationFailed);
         }
+
         Ok(unsafe { CStr::from_ptr(pointer) }.to_string_lossy().into_owned())
     }
 
     pub fn name(&self) -> Result<String, ApiError> {
         let function = user_message_api()?.umsg_get_name.ok_or(ApiError::FunctionNotAvailable)?;
         let pointer = unsafe { function(self.handle) };
+
         if pointer.is_null() {
             return Err(ApiError::UserMessageOperationFailed);
         }
+
         Ok(unsafe { CStr::from_ptr(pointer) }.to_string_lossy().into_owned())
     }
 
@@ -121,6 +127,7 @@ impl UserMessage<'_> {
 
     pub fn read_bytes(&self, field: &str, index: i32) -> Result<Vec<u8>, ApiError> {
         let function = user_message_api()?.umsg_read_string.ok_or(ApiError::FunctionNotAvailable)?;
+
         with_c_str(field, |field| {
             read_buffer(|output, capacity, length| unsafe { function(self.handle, field.as_ptr(), index, output, capacity, length) })
         })
@@ -202,6 +209,7 @@ impl OwnedUserMessage {
         if handle == 0 {
             return Err(ApiError::UserMessageOperationFailed);
         }
+
         Ok(Self {
             handle: Some(handle),
             _local: PhantomData,
@@ -285,6 +293,7 @@ pub fn register_all() -> Result<(), ApiError> {
     for registration in inventory::iter::<UserMessageRegistration> {
         (registration.register)()?;
     }
+
     Ok(())
 }
 

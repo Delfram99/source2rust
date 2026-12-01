@@ -1,4 +1,5 @@
 //! Checked, game-thread-only subscriptions to the optional typed game hook interface.
+
 use std::{
     borrow::Cow,
     ffi::c_void,
@@ -99,6 +100,7 @@ impl HookCall<'_> {
         if self.raw.value.is_null() {
             return Err(ApiError::EntityOperationFailed);
         }
+
         unsafe { Variant::borrowed(self.raw.value.cast_mut()) }.get()
     }
 
@@ -106,6 +108,7 @@ impl HookCall<'_> {
         if self.raw.value.is_null() {
             return Err(ApiError::EntityOperationFailed);
         }
+
         unsafe { Variant::borrowed(self.raw.value.cast_mut()) }.field_type()
     }
 }
@@ -116,12 +119,14 @@ where
     F: Fn(HookCall<'_>) -> HookResult + 'static,
 {
     let register = host::typed_hook_api()?.hook.ok_or(ApiError::FunctionNotAvailable)?;
+
     let (target, entity, class) = match target {
         HookTarget::All => (HOOK_TARGET_ALL, -1, ""),
         HookTarget::Entity(handle) => (HOOK_TARGET_ENTITY, handle, ""),
         HookTarget::Class(name) => (HOOK_TARGET_CLASS, -1, name),
         HookTarget::Classname(name) => (HOOK_TARGET_CLASSNAME, -1, name),
     };
+
     host::with_c_str(class, |name| {
         let data = Box::into_raw(Box::new(callback)).cast();
         let id = unsafe {
@@ -136,10 +141,12 @@ where
                 release::<F>,
             )
         };
+
         if id == 0 {
             unsafe { release::<F>(data) };
             return Err(ApiError::NativeFunctionFailed);
         }
+
         Ok(TypedHook { id, _local: PhantomData })
     })
 }
@@ -151,11 +158,14 @@ where
     let callback = unsafe { &*data.cast::<F>() };
     let raw = unsafe { &mut *raw };
     let before = *raw;
+
     match catch_unwind(AssertUnwindSafe(|| callback(HookCall { raw, _local: PhantomData }))) {
         Ok(action) => action as i32,
         Err(error) => {
             *raw = before;
+
             let _ = host::log(LOG_ERROR, &format!("Typed hook panicked: {}", crate::panic_message(error.as_ref())));
+
             HOOK_CONTINUE
         }
     }

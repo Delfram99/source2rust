@@ -4,6 +4,7 @@ use crate::{ApiError, host, schema::SchemaObject};
 
 pub fn create(layout: &str, target_name: Option<&str>) -> Result<Option<i32>, ApiError> {
     let function = host::custom_hud_api()?.create.ok_or(ApiError::FunctionNotAvailable)?;
+
     host::with_c_str(layout, |layout| {
         host::with_c_str(target_name.unwrap_or(""), |target_name| {
             let handle = unsafe { function(layout.as_ptr(), target_name.as_ptr()) };
@@ -31,6 +32,7 @@ pub fn set_has_class(
     enabled: bool,
 ) -> Result<(), ApiError> {
     let function = host::custom_hud_api()?.set_has_class.ok_or(ApiError::FunctionNotAvailable)?;
+
     host::with_c_str(panel, |panel| {
         host::with_c_str(class, |class| {
             with_target(object, player, |object, player| {
@@ -54,6 +56,7 @@ pub fn set_dialog_variable_string(
     let function = host::custom_hud_api()?
         .set_dialog_variable_string
         .ok_or(ApiError::FunctionNotAvailable)?;
+
     host::with_c_str(panel, |panel| {
         host::with_c_str(variable, |variable| {
             host::with_c_str(value, |value| {
@@ -73,6 +76,7 @@ pub fn set_input_capture_enabled(object: &SchemaObject, player: Option<&SchemaOb
     let function = host::custom_hud_api()?
         .set_input_capture_enabled
         .ok_or(ApiError::FunctionNotAvailable)?;
+
     with_target(object, player, |object, player| {
         if unsafe { function(object, player, enabled) } {
             Ok(())
@@ -86,6 +90,7 @@ pub fn is_input_capture_enabled(object: &SchemaObject, player: Option<&SchemaObj
     let function = host::custom_hud_api()?
         .is_input_capture_enabled
         .ok_or(ApiError::FunctionNotAvailable)?;
+
     with_target(object, player, |object, player| {
         let mut value = 0;
         if unsafe { function(object, player, &mut value) } {

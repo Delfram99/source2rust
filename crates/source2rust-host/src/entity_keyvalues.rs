@@ -29,9 +29,11 @@ impl EntityKeyValues {
         let create = api.entity_kv_create.ok_or(ApiError::FunctionNotAvailable)?;
         let release = api.entity_kv_release.ok_or(ApiError::FunctionNotAvailable)?;
         let handle = unsafe { create() };
+
         if handle == 0 {
             return Err(ApiError::KeyValuesOperationFailed);
         }
+
         Ok(Self {
             handle,
             release,
@@ -50,6 +52,7 @@ impl EntityKeyValues {
 
     fn read<T: Copy>(&self, key: &str, kind: ValueType, mut value: T) -> Result<T, ApiError> {
         let function = host::keyvalues_api()?.entity_kv_get_value.ok_or(ApiError::FunctionNotAvailable)?;
+
         host::with_c_str(key, |key| {
             let success = unsafe { function(self.handle, key.as_ptr(), kind, std::ptr::from_mut(&mut value).cast()) };
             if success {
@@ -62,6 +65,7 @@ impl EntityKeyValues {
 
     fn write<T: Copy>(&mut self, key: &str, kind: ValueType, value: T) -> Result<(), ApiError> {
         let function = host::keyvalues_api()?.entity_kv_set_value.ok_or(ApiError::FunctionNotAvailable)?;
+
         host::with_c_str(key, |key| {
             let success = unsafe { function(self.handle, key.as_ptr(), kind, std::ptr::from_ref(&value).cast()) };
             if success { Ok(()) } else { Err(ApiError::KeyValuesOperationFailed) }
@@ -70,6 +74,7 @@ impl EntityKeyValues {
 
     pub fn get_string(&self, key: &str, default: &str) -> Result<String, ApiError> {
         let function = host::keyvalues_api()?.entity_kv_get_string.ok_or(ApiError::FunctionNotAvailable)?;
+
         host::with_c_str(key, |key| {
             host::with_c_str(default, |default| {
                 let value = unsafe { function(self.handle, key.as_ptr(), default.as_ptr()) };
@@ -80,6 +85,7 @@ impl EntityKeyValues {
 
     pub fn set_string(&mut self, key: &str, value: &str) -> Result<(), ApiError> {
         let function = host::keyvalues_api()?.entity_kv_set_string.ok_or(ApiError::FunctionNotAvailable)?;
+
         host::with_c_str(key, |key| {
             host::with_c_str(value, |value| {
                 unsafe { function(self.handle, key.as_ptr(), value.as_ptr()) };

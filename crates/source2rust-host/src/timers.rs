@@ -40,6 +40,7 @@ where
     let function = host::timer_api()?.create_timer.ok_or(ApiError::FunctionNotAvailable)?;
     let data = Box::into_raw(Box::new(callback)).cast::<c_void>();
     let id = unsafe { function(delay, call::<F>, data, flags, release::<F>) };
+
     if id == 0 {
         unsafe { release::<F>(data) };
         return Err(ApiError::TimerOperationFailed);

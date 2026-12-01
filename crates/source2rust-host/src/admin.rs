@@ -21,6 +21,7 @@ pub fn create_auth_method(name: &str) -> Result<bool, ApiError> {
 
 pub fn bind_identity(id: u64, method: &str, identity: &str) -> Result<bool, ApiError> {
     let function = host::admin_api()?.bind_identity.ok_or(ApiError::FunctionNotAvailable)?;
+
     host::with_c_str(method, |method| {
         host::with_c_str(identity, |identity| Ok(unsafe { function(id, method.as_ptr(), identity.as_ptr()) }))
     })
@@ -28,6 +29,7 @@ pub fn bind_identity(id: u64, method: &str, identity: &str) -> Result<bool, ApiE
 
 pub fn find_admin(method: &str, identity: &str) -> Result<u64, ApiError> {
     let function = host::admin_api()?.find_admin.ok_or(ApiError::FunctionNotAvailable)?;
+
     host::with_c_str(method, |method| {
         host::with_c_str(identity, |identity| Ok(unsafe { function(method.as_ptr(), identity.as_ptr()) }))
     })
@@ -36,6 +38,7 @@ pub fn find_admin(method: &str, identity: &str) -> Result<u64, ApiError> {
 pub fn admin_name(id: u64) -> Result<Option<String>, ApiError> {
     let function = host::admin_api()?.admin_name.ok_or(ApiError::FunctionNotAvailable)?;
     let pointer = unsafe { function(id) };
+
     if pointer.is_null() {
         Ok(None)
     } else {
@@ -46,6 +49,7 @@ pub fn admin_name(id: u64) -> Result<Option<String>, ApiError> {
 pub fn admin_password(id: u64) -> Result<Option<String>, ApiError> {
     let function = host::admin_api()?.admin_password.ok_or(ApiError::FunctionNotAvailable)?;
     let pointer = unsafe { function(id) };
+
     if pointer.is_null() {
         Ok(None)
     } else {
@@ -56,6 +60,7 @@ pub fn admin_password(id: u64) -> Result<Option<String>, ApiError> {
 pub fn set_admin_password(id: u64, password: Option<&str>) -> Result<(), ApiError> {
     let function = host::admin_api()?.set_admin_password.ok_or(ApiError::FunctionNotAvailable)?;
     let call = |password| success(unsafe { function(id, password) });
+
     match password {
         Some(value) => host::with_c_str(value, |value| call(value.as_ptr())),
         None => call(std::ptr::null()),
@@ -115,6 +120,7 @@ pub fn find_group(name: &str) -> Result<u64, ApiError> {
 pub fn group_name(id: u64) -> Result<Option<String>, ApiError> {
     let function = host::admin_api()?.group_name.ok_or(ApiError::FunctionNotAvailable)?;
     let pointer = unsafe { function(id) };
+
     if pointer.is_null() {
         Ok(None)
     } else {
@@ -164,6 +170,7 @@ pub fn set_group_override(id: u64, name: &str, kind: u32, allow: bool) -> Result
 
 pub fn group_override(id: u64, name: &str, kind: u32) -> Result<Option<bool>, ApiError> {
     let function = host::admin_api()?.group_override.ok_or(ApiError::FunctionNotAvailable)?;
+
     host::with_c_str(name, |name| {
         let mut out = Default::default();
         Ok(unsafe { function(id, name.as_ptr(), kind, &mut out) }.then_some(out))
@@ -177,6 +184,7 @@ pub fn set_override(name: &str, kind: u32, flags: u32) -> Result<(), ApiError> {
 
 pub fn get_override(name: &str, kind: u32) -> Result<Option<u32>, ApiError> {
     let function = host::admin_api()?.get_override.ok_or(ApiError::FunctionNotAvailable)?;
+
     host::with_c_str(name, |name| {
         let mut out = Default::default();
         Ok(unsafe { function(name.as_ptr(), kind, &mut out) }.then_some(out))
@@ -256,6 +264,7 @@ pub fn flag_char(flag: u32) -> Result<u8, ApiError> {
 
 pub fn read_flags(value: &str) -> Result<(u32, usize), ApiError> {
     let function = host::admin_api()?.read_flags.ok_or(ApiError::FunctionNotAvailable)?;
+
     host::with_c_str(value, |value| {
         let mut consumed = 0;
         let flags = unsafe { function(value.as_ptr(), &mut consumed) };
@@ -265,6 +274,7 @@ pub fn read_flags(value: &str) -> Result<(u32, usize), ApiError> {
 
 pub fn check_access(slot: i32, command: &str, flags: u32, override_only: bool) -> Result<bool, ApiError> {
     let function = host::admin_api()?.check_access.ok_or(ApiError::FunctionNotAvailable)?;
+
     host::with_c_str(command, |command| {
         Ok(unsafe { function(slot, command.as_ptr(), flags, override_only) })
     })

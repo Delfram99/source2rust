@@ -32,6 +32,7 @@ impl KeyValues {
         if handle == 0 {
             return Err(ApiError::KeyValuesOperationFailed);
         }
+
         Ok(Self {
             handle,
             destroy,
@@ -72,6 +73,7 @@ macro_rules! value_methods {
         $(#[$attr])*
         pub fn $set(&mut self, key: &str, value: $ty) -> Result<(), ApiError> {
             let function = keyvalues_api()?.$set_slot.ok_or(ApiError::FunctionNotAvailable)?;
+
             with_c_str(key, |key| {
                 unsafe { function(self.handle, key.as_ptr(), value) };
                 Ok(())
@@ -98,14 +100,17 @@ macro_rules! node_methods {
         pub fn name(&self) -> Result<String, ApiError> {
             let function = keyvalues_api()?.kv_get_name.ok_or(ApiError::FunctionNotAvailable)?;
             let pointer = unsafe { function(self.handle) };
+
             if pointer.is_null() {
                 return Err(ApiError::KeyValuesOperationFailed);
             }
+
             Ok(unsafe { CStr::from_ptr(pointer) }.to_string_lossy().into_owned())
         }
 
         pub fn set_name(&mut self, name: &str) -> Result<(), ApiError> {
             let function = keyvalues_api()?.kv_set_name.ok_or(ApiError::FunctionNotAvailable)?;
+
             with_c_str(name, |name| {
                 unsafe { function(self.handle, name.as_ptr()) };
                 Ok(())
@@ -170,12 +175,15 @@ macro_rules! node_methods {
 
         pub fn get_string(&self, key: &str, default: &str) -> Result<String, ApiError> {
             let function = keyvalues_api()?.kv_get_string.ok_or(ApiError::FunctionNotAvailable)?;
+
             with_c_str(key, |key| {
                 with_c_str(default, |default| {
                     let pointer = unsafe { function(self.handle, key.as_ptr(), default.as_ptr()) };
+
                     if pointer.is_null() {
                         return Err(ApiError::KeyValuesOperationFailed);
                     }
+
                     Ok(unsafe { CStr::from_ptr(pointer) }.to_string_lossy().into_owned())
                 })
             })
@@ -183,6 +191,7 @@ macro_rules! node_methods {
 
         pub fn set_string(&mut self, key: &str, value: &str) -> Result<(), ApiError> {
             let function = keyvalues_api()?.kv_set_string.ok_or(ApiError::FunctionNotAvailable)?;
+
             with_c_str(key, |key| {
                 with_c_str(value, |value| {
                     unsafe { function(self.handle, key.as_ptr(), value.as_ptr()) };

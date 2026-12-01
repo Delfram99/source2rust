@@ -7,7 +7,9 @@ pub fn set_model(object: &SchemaObject, model: &str) -> Result<(), ApiError> {
     if model.is_empty() {
         return Err(ApiError::InvalidString);
     }
+
     let function = host::entity_api()?.set_model.ok_or(ApiError::FunctionNotAvailable)?;
+
     host::with_c_str(model, |model| {
         object.with_object(|object| check_operation(unsafe { function(object, model.as_ptr()) }))
     })
@@ -20,6 +22,7 @@ pub fn set_gravity(object: &SchemaObject, scale: f32) -> Result<(), ApiError> {
 
 pub fn set_entity_name(object: &SchemaObject, name: &str) -> Result<(), ApiError> {
     let function = host::entity_api()?.set_entity_name.ok_or(ApiError::FunctionNotAvailable)?;
+
     host::with_c_str(name, |name| {
         object.with_object(|object| check_operation(unsafe { function(object, name.as_ptr()) }))
     })
@@ -27,6 +30,7 @@ pub fn set_entity_name(object: &SchemaObject, name: &str) -> Result<(), ApiError
 
 pub fn is_player_pawn(object: &SchemaObject) -> Result<bool, ApiError> {
     let function = host::entity_api()?.is_entity_player_pawn.ok_or(ApiError::FunctionNotAvailable)?;
+
     object.with_object(|object| {
         let mut value = 0;
         check_operation(unsafe { function(object, &mut value) })?;
@@ -38,6 +42,7 @@ pub fn is_player_controller(object: &SchemaObject) -> Result<bool, ApiError> {
     let function = host::entity_api()?
         .is_entity_player_controller
         .ok_or(ApiError::FunctionNotAvailable)?;
+
     object.with_object(|object| {
         let mut value = 0;
         check_operation(unsafe { function(object, &mut value) })?;
@@ -86,6 +91,7 @@ pub fn get_next_active_entity(entity_handle: i32) -> Result<Option<i32>, ApiErro
 
 pub fn find_entity_by_classname(start_handle: Option<i32>, classname: &str) -> Result<Option<i32>, ApiError> {
     let function = host::entity_api()?.find_entity_by_classname.ok_or(ApiError::FunctionNotAvailable)?;
+
     host::with_c_str(classname, |text| {
         Ok(optional_handle(unsafe {
             function(start_handle.unwrap_or(INVALID_ENTITY_HANDLE), text.as_ptr())
@@ -95,6 +101,7 @@ pub fn find_entity_by_classname(start_handle: Option<i32>, classname: &str) -> R
 
 pub fn find_entity_by_name(start_handle: Option<i32>, name: &str) -> Result<Option<i32>, ApiError> {
     let function = host::entity_api()?.find_entity_by_name.ok_or(ApiError::FunctionNotAvailable)?;
+
     host::with_c_str(name, |text| {
         Ok(optional_handle(unsafe {
             function(start_handle.unwrap_or(INVALID_ENTITY_HANDLE), text.as_ptr())
@@ -125,22 +132,28 @@ pub fn get_entity_handle(object: &SchemaObject) -> Result<i32, ApiError> {
 
 pub fn get_entity_classname(object: &SchemaObject) -> Result<String, ApiError> {
     let function = host::entity_api()?.get_entity_classname.ok_or(ApiError::FunctionNotAvailable)?;
+
     object.with_object(|object| {
         let pointer = unsafe { function(object) };
+
         if pointer.is_null() {
             return Err(ApiError::EntityOperationFailed);
         }
+
         Ok(unsafe { host::string_from_c_ptr(pointer) }.into_owned())
     })
 }
 
 pub fn get_entity_name(object: &SchemaObject) -> Result<String, ApiError> {
     let function = host::entity_api()?.get_entity_name.ok_or(ApiError::FunctionNotAvailable)?;
+
     object.with_object(|object| {
         let pointer = unsafe { function(object) };
+
         if pointer.is_null() {
             return Err(ApiError::EntityOperationFailed);
         }
+
         Ok(unsafe { host::string_from_c_ptr(pointer) }.into_owned())
     })
 }
@@ -164,6 +177,7 @@ pub fn take_damage(
     params: &RSDamageParams,
 ) -> Result<(), ApiError> {
     let function = host::entity_api()?.take_damage.ok_or(ApiError::FunctionNotAvailable)?;
+
     object.with_object(|object| {
         with_optional_object(inflictor, |inflictor| {
             with_optional_object(attacker, |attacker| {
@@ -183,6 +197,7 @@ pub fn accept_entity_input(
     value: &str,
 ) -> Result<(), ApiError> {
     let function = host::entity_api()?.accept_entity_input.ok_or(ApiError::FunctionNotAvailable)?;
+
     host::with_c_str(input_name, |input| {
         host::with_c_str(value, |value| {
             object.with_object(|object| {
@@ -205,6 +220,7 @@ pub fn queue_entity_input(
     delay: f32,
 ) -> Result<(), ApiError> {
     let function = host::entity_api()?.queue_entity_input.ok_or(ApiError::FunctionNotAvailable)?;
+
     host::with_c_str(input_name, |input| {
         host::with_c_str(value, |value| {
             object.with_object(|object| {
@@ -226,6 +242,7 @@ pub fn use_entity(
     output_id: i32,
 ) -> Result<(), ApiError> {
     let function = host::entity_api()?.use_entity.ok_or(ApiError::FunctionNotAvailable)?;
+
     host::with_c_str(value, |value| {
         object.with_object(|object| {
             with_optional_object(activator, |activator| {
@@ -254,6 +271,7 @@ pub fn end_touch_entity(object: &SchemaObject, other: &SchemaObject) -> Result<(
 
 pub fn passes_trigger_filters(object: &SchemaObject, other: &SchemaObject) -> Result<bool, ApiError> {
     let function = host::entity_api()?.passes_trigger_filters.ok_or(ApiError::FunctionNotAvailable)?;
+
     object.with_object(|object| {
         other.with_object(|other| {
             let mut value = 0;
@@ -285,6 +303,7 @@ pub fn teleport_entity(
     velocity: Option<&[f32; 3]>,
 ) -> Result<(), ApiError> {
     let function = host::entity_api()?.teleport_entity.ok_or(ApiError::FunctionNotAvailable)?;
+
     object.with_object(|object| {
         check_operation(unsafe {
             function(
@@ -299,6 +318,7 @@ pub fn teleport_entity(
 
 pub fn is_entity_weapon(object: &SchemaObject) -> Result<bool, ApiError> {
     let function = host::entity_api()?.is_entity_weapon.ok_or(ApiError::FunctionNotAvailable)?;
+
     object.with_object(|object| {
         let mut value = 0;
         check_operation(unsafe { function(object, &mut value) })?;
@@ -308,6 +328,7 @@ pub fn is_entity_weapon(object: &SchemaObject) -> Result<bool, ApiError> {
 
 pub fn entity_classname_matches(object: &SchemaObject, name: &str) -> Result<bool, ApiError> {
     let function = host::entity_api()?.entity_classname_matches.ok_or(ApiError::FunctionNotAvailable)?;
+
     host::with_c_str(name, |name| {
         object.with_object(|object| {
             let mut value = 0;
@@ -336,6 +357,7 @@ pub fn get_weapon_vdata(object: &SchemaObject) -> Result<Option<NonNull<c_void>>
 
 pub fn get_weapon_type(object: &SchemaObject) -> Result<i32, ApiError> {
     let function = host::entity_api()?.get_weapon_type.ok_or(ApiError::FunctionNotAvailable)?;
+
     object.with_object(|object| {
         let mut value = 0;
         check_operation(unsafe { function(object, &mut value) })?;
@@ -345,6 +367,7 @@ pub fn get_weapon_type(object: &SchemaObject) -> Result<i32, ApiError> {
 
 pub fn get_weapon_category(object: &SchemaObject) -> Result<i32, ApiError> {
     let function = host::entity_api()?.get_weapon_category.ok_or(ApiError::FunctionNotAvailable)?;
+
     object.with_object(|object| {
         let mut value = 0;
         check_operation(unsafe { function(object, &mut value) })?;
@@ -354,6 +377,7 @@ pub fn get_weapon_category(object: &SchemaObject) -> Result<i32, ApiError> {
 
 pub fn get_weapon_gear_slot(object: &SchemaObject) -> Result<i32, ApiError> {
     let function = host::entity_api()?.get_weapon_gear_slot.ok_or(ApiError::FunctionNotAvailable)?;
+
     object.with_object(|object| {
         let mut value = 0;
         check_operation(unsafe { function(object, &mut value) })?;

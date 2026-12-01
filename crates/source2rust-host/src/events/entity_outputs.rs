@@ -110,6 +110,7 @@ mod sealed {
 pub trait VariantValue: sealed::Sealed + Sized {
     #[doc(hidden)]
     fn read(value: &Variant<'_>) -> Result<Self, ApiError>;
+
     #[doc(hidden)]
     fn write(self, value: &mut Variant<'_>) -> Result<(), ApiError>;
 }
@@ -157,9 +158,11 @@ impl VariantValue for String {
         if unsafe { function(value.pointer, stack.as_mut_ptr(), stack.len(), &mut length) } {
             return Ok(String::from_utf8_lossy(&stack[..length]).into_owned());
         }
+
         if length <= stack.len() {
             return Err(ApiError::EntityOperationFailed);
         }
+
         let mut bytes = vec![0; length];
         success(unsafe { function(value.pointer, bytes.as_mut_ptr(), bytes.len(), &mut length) })?;
         bytes.truncate(length);
@@ -218,6 +221,7 @@ pub fn register_all() -> Result<(), ApiError> {
     for registration in inventory::iter::<EntityOutputRegistration> {
         (registration.register)()?;
     }
+
     Ok(())
 }
 

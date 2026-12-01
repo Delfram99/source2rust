@@ -28,16 +28,21 @@ impl NavArea {
 pub fn get_all_nav_areas() -> Result<Vec<NavArea>, ApiError> {
     let function = host::nav_mesh_api()?.get_all_nav_areas.ok_or(ApiError::FunctionNotAvailable)?;
     let mut count = 0;
+
     if !unsafe { function(std::ptr::null_mut(), 0, &mut count) } {
         return Err(ApiError::NavAreaUnavailable);
     }
+
     if count == 0 {
         return Ok(Vec::new());
     }
+
     let mut areas = vec![NavArea(RSNavArea::default()); count as usize];
+
     if !unsafe { function(areas.as_mut_ptr().cast(), count, &mut count) } || count as usize > areas.len() {
         return Err(ApiError::NavAreaUnavailable);
     }
+
     areas.truncate(count as usize);
     Ok(areas)
 }
@@ -46,8 +51,10 @@ pub fn get_closest_nav_area(position: [f32; 3], maximum_distance: f32) -> Result
     let function = host::nav_mesh_api()?.get_closest_nav_area.ok_or(ApiError::FunctionNotAvailable)?;
     let mut area = RSNavArea::default();
     let mut distance = f32::MAX;
+
     if !unsafe { function(position.as_ptr(), maximum_distance, &mut area, &mut distance) } {
         return Err(ApiError::NavAreaUnavailable);
     }
+
     Ok((area.generation != 0).then_some((NavArea(area), distance)))
 }

@@ -1,9 +1,12 @@
+mod tasks;
+
 use std::ffi::c_void;
-use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::ptr::NonNull;
 
 use crate::{ApiError, host, schema::SchemaObject};
-use source2rust_abi::{INVALID_ENTITY_HANDLE, LOG_ERROR};
+use source2rust_abi::INVALID_ENTITY_HANDLE;
+
+pub use tasks::{next_frame, next_world_update, run_on_tick};
 
 /// Version selection follows Metamod's `VInterfaceMatch`, not a highest-version search.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -26,6 +29,7 @@ impl Factory {
     /// Looks up a loaded module's factory. Engine/server support Metamod synthetic factories.
     pub fn get(module: &str, synthetic: bool) -> Result<Option<Self>, ApiError> {
         let factory = host::engine_api()?.get_factory.ok_or(ApiError::FunctionNotAvailable)?;
+
         host::with_c_str(module, |module| {
             Ok(unsafe { factory(module.as_ptr(), synthetic) }.map(|function| Self {
                 function,
@@ -67,6 +71,7 @@ impl Factory {
         if name.is_empty() {
             return Err(ApiError::InvalidString);
         }
+
         let minimum = match selection {
             InterfaceMatch::Exact => {
                 let mut status = 0;
@@ -77,6 +82,7 @@ impl Factory {
             InterfaceMatch::AtLeast(version) if version <= 999 => i32::from(version),
             InterfaceMatch::AtLeast(_) => return Err(ApiError::EngineOperationFailed),
         };
+
         let matching = api.match_interface.ok_or(ApiError::FunctionNotAvailable)?;
         Ok(NonNull::new(unsafe { matching(self.function, name.as_ptr(), minimum) }))
     }
@@ -151,6 +157,7 @@ pub fn is_resource_precached(resource: &str) -> Result<bool, ApiError> {
 
 pub fn server_command(command: &str) -> Result<(), ApiError> {
     let function = host::engine_api()?.server_command.ok_or(ApiError::FunctionNotAvailable)?;
+
     host::with_c_str(command, |text| {
         unsafe { function(text.as_ptr()) };
         Ok(())
@@ -206,7 +213,9 @@ pub fn emit_sound(object: &SchemaObject, sound: &str, pitch: i32, volume: f32, d
     if sound.is_empty() {
         return Err(ApiError::InvalidString);
     }
+
     let function = host::engine_api()?.emit_sound.ok_or(ApiError::FunctionNotAvailable)?;
+
     host::with_c_str(sound, |sound| {
         object.with_object(|object| check(unsafe { function(object, sound.as_ptr(), pitch, volume, delay) }))
     })
@@ -221,6 +230,7 @@ pub fn dispatch_particle(
     recipients: u64,
 ) -> Result<(), ApiError> {
     let function = host::engine_api()?.dispatch_particle.ok_or(ApiError::FunctionNotAvailable)?;
+
     host::with_c_str(name, |name| {
         host::with_c_str(attachment_name, |attachment_name| {
             object.with_object(|object| {
@@ -245,6 +255,7 @@ pub fn dispatch_particle(
 
 pub fn stop_sound(object: &SchemaObject, sound: &str) -> Result<(), ApiError> {
     let function = host::engine_api()?.stop_sound.ok_or(ApiError::FunctionNotAvailable)?;
+
     host::with_c_str(sound, |sound| {
         object.with_object(|object| check(unsafe { function(object, sound.as_ptr()) }))
     })
@@ -260,6 +271,7 @@ pub fn emit_sound_to_client(
     sound_time: f32,
 ) -> Result<(), ApiError> {
     let function = host::engine_api()?.emit_sound_to_client.ok_or(ApiError::FunctionNotAvailable)?;
+
     host::with_c_str(sound, |sound| {
         check(unsafe {
             function(
@@ -289,6 +301,7 @@ pub fn get_local_address(only_base: bool) -> Result<String, ApiError> {
 
 pub fn query_interface(module: &str, name: &str) -> Result<Option<NonNull<c_void>>, ApiError> {
     let function = host::engine_api()?.query_interface.ok_or(ApiError::FunctionNotAvailable)?;
+
     host::with_c_str(module, |module| {
         host::with_c_str(name, |name| Ok(NonNull::new(unsafe { function(module.as_ptr(), name.as_ptr()) })))
     })
@@ -307,56 +320,6 @@ pub fn get_ticked_time() -> Result<f64, ApiError> {
 pub fn is_dedicated_server() -> Result<bool, ApiError> {
     let function = host::engine_api()?.is_dedicated_server.ok_or(ApiError::FunctionNotAvailable)?;
     Ok(unsafe { function() })
-}
-
-pub fn next_frame(callback: impl FnOnce() + 'static) -> Result<(), ApiError> {
-    queue_task(false, callback)
-}
-
-pub fn next_world_update(callback: impl FnOnce() + 'static) -> Result<(), ApiError> {
-    queue_task(true, callback)
-}
-
-pub fn run_on_tick(tick: i32, callback: impl FnOnce() + 'static) -> Result<(), ApiError> {
-    let function = host::engine_api()?.run_on_tick.ok_or(ApiError::FunctionNotAvailable)?;
-    queue_closure(|call, data, release| unsafe { function(tick, call, data, release) }, callback)
-}
-
-fn queue_task(world_update: bool, callback: impl FnOnce() + 'static) -> Result<(), ApiError> {
-    let api = host::engine_api()?;
-    let function = if world_update { api.next_world_update } else { api.next_frame }.ok_or(ApiError::FunctionNotAvailable)?;
-    queue_closure(|call, data, release| unsafe { function(call, data, release) }, callback)
-}
-
-fn queue_closure<F: FnOnce() + 'static>(
-    function: impl FnOnce(source2rust_abi::RSEngineTaskFn, *mut c_void, source2rust_abi::RSEngineTaskFn) -> bool,
-    callback: F,
-) -> Result<(), ApiError> {
-    let data = Box::into_raw(Box::new(Some(callback))).cast();
-    if !function(call::<F>, data, release::<F>) {
-        unsafe { release::<F>(data) };
-        return Err(ApiError::EngineOperationFailed);
-    }
-    Ok(())
-}
-
-unsafe extern "C" fn call<F: FnOnce()>(data: *mut c_void) {
-    if let Err(payload) = catch_unwind(AssertUnwindSafe(|| {
-        let callback = unsafe { (&mut *data.cast::<Option<F>>()).take() };
-        if let Some(callback) = callback {
-            callback();
-        }
-    })) {
-        let message = crate::panic_message(payload.as_ref());
-        let _ = host::log(LOG_ERROR, &format!("Engine task panicked: {message}"));
-    }
-}
-
-unsafe extern "C" fn release<F>(data: *mut c_void) {
-    if let Err(payload) = catch_unwind(AssertUnwindSafe(|| unsafe { drop(Box::from_raw(data.cast::<Option<F>>())) })) {
-        let message = crate::panic_message(payload.as_ref());
-        let _ = host::log(LOG_ERROR, &format!("Engine task cleanup panicked: {message}"));
-    }
 }
 
 pub fn get_server_language() -> Result<String, ApiError> {

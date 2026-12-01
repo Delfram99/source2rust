@@ -127,6 +127,7 @@ pub unsafe fn with_arguments<T>(raw: *const RSCommandArgs, call: impl FnOnce(Com
     } else {
         unsafe { std::slice::from_raw_parts(raw.values, raw.count as usize) }
     };
+
     call(CommandArgs {
         values: values.iter().map(|value| unsafe { string_from_c_ptr(*value) }).collect(),
         full: unsafe { string_from_c_ptr(raw.command_line) },
@@ -168,6 +169,7 @@ pub fn register_command(name: &str, description: &str, callback: CommandCallback
 
 pub fn register_admin_command(name: &str, description: &str, callback: CommandCallback, flags: u32, group: &str) -> Result<(), ApiError> {
     let function = command_api()?.register_command.ok_or(ApiError::FunctionNotAvailable)?;
+
     with_c_str(name, |name| {
         with_c_str(description, |description| {
             with_c_str(group, |group| {
@@ -201,6 +203,7 @@ impl CommandHook {
 pub fn add_listener(name: &str, mode: i32, callback: CommandListenerCallback) -> Result<CommandHook, ApiError> {
     let function = command_api()?.add_command_listener.ok_or(ApiError::FunctionNotAvailable)?;
     with_c_str(name, |name| success(unsafe { function(name.as_ptr(), mode, callback.0) }))?;
+
     Ok(CommandHook {
         name: name.to_owned(),
         mode,
@@ -216,6 +219,7 @@ pub fn remove_listener(name: &str, mode: i32, callback: CommandListenerCallback)
 
 fn send(slot: i32, text: &str, function: Option<unsafe extern "C" fn(i32, *const c_char)>) -> Result<(), ApiError> {
     let function = function.ok_or(ApiError::FunctionNotAvailable)?;
+
     with_c_str(text, |text| {
         unsafe { function(slot, text.as_ptr()) };
         Ok(())
@@ -250,5 +254,6 @@ pub fn register_all() -> Result<(), ApiError> {
     for registration in inventory::iter::<CommandRegistration> {
         (registration.register)()?;
     }
+
     Ok(())
 }

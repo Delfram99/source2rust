@@ -23,6 +23,7 @@ pub fn truncate_text(message: &str) -> &str {
 
 pub fn print_to_server(message: &str) -> Result<(), ApiError> {
     let function = console_api()?.print_to_server.ok_or(ApiError::FunctionNotAvailable)?;
+
     with_c_str(message, |message| {
         unsafe { function(message.as_ptr()) };
         Ok(())
@@ -61,6 +62,7 @@ pub fn print_center_html_cstr(slot: i32, message: &std::ffi::CStr, duration: i32
 /// Displays HTML to all clients. Duration is in seconds.
 pub fn print_center_html_all(message: &str, duration: i32) -> Result<(), ApiError> {
     let function = console_api()?.print_center_html_all.ok_or(ApiError::FunctionNotAvailable)?;
+
     with_c_str(message, |message| {
         unsafe { function(message.as_ptr(), duration) };
         Ok(())

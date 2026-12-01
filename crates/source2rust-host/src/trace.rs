@@ -36,6 +36,7 @@ fn with_options<T>(
             interacts_exclude: options.interacts_exclude,
         })
     };
+
     match ignore {
         Some(object) => object.with_object(|object| invoke(object)),
         None => invoke(std::ptr::null()),
@@ -56,8 +57,10 @@ fn trace(
     options: TraceOptions,
 ) -> Result<RSTraceResult, ApiError> {
     let function = function.ok_or(ApiError::FunctionNotAvailable)?;
+
     with_options(ignore, options, |options| {
         let mut result = RSTraceResult::default();
+
         check(unsafe { function(start.as_ptr(), end.as_ptr(), options, &mut result) })?;
         Ok(result)
     })
@@ -89,6 +92,7 @@ pub fn trace_hull_shape(
     options: TraceOptions,
 ) -> Result<RSTraceResult, ApiError> {
     let function = host::trace_api()?.trace_hull_shape.ok_or(ApiError::FunctionNotAvailable)?;
+
     with_options(ignore, options, |options| {
         let mut result = RSTraceResult::default();
         check(unsafe {
@@ -108,6 +112,7 @@ pub fn trace_hull_shape(
 pub fn point_contents(position: [f32; 3], mask: u64) -> Result<u64, ApiError> {
     let function = host::trace_api()?.point_contents.ok_or(ApiError::FunctionNotAvailable)?;
     let mut result = 0;
+
     check(unsafe { function(position.as_ptr(), mask, &mut result) })?;
     Ok(result)
 }
@@ -116,8 +121,10 @@ pub fn check_area_overlapping_entity(area: &NavArea, entity: &SchemaObject, extr
     let function = host::trace_api()?
         .check_area_overlapping_entity
         .ok_or(ApiError::FunctionNotAvailable)?;
+
     entity.with_object(|object| {
         let mut result = 0;
+
         check(unsafe { function(area.raw(), object, extrude_hull_height, &mut result) })?;
         Ok(result != 0)
     })
@@ -127,9 +134,11 @@ pub fn get_entity_world_space_aabb(entity: &SchemaObject) -> Result<[[f32; 3]; 2
     let function = host::trace_api()?
         .get_entity_world_space_aabb
         .ok_or(ApiError::FunctionNotAvailable)?;
+
     entity.with_object(|object| {
         let mut mins = [0.0; 3];
         let mut maxs = [0.0; 3];
+
         check(unsafe { function(object, mins.as_mut_ptr(), maxs.as_mut_ptr()) })?;
         Ok([mins, maxs])
     })

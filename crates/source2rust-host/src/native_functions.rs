@@ -4,6 +4,8 @@
 //! contracts. Registration and calls run on the game thread. Engine-worker calls
 //! bypass plugin callbacks. No additional detour library is loaded by a plugin.
 
+mod values;
+
 use std::ffi::c_void;
 use std::marker::PhantomData;
 use std::panic::{AssertUnwindSafe, catch_unwind};
@@ -50,6 +52,18 @@ pub struct NativeFunction<A, R> {
     _types: PhantomData<(A, R)>,
 }
 
+struct FunctionHandle(u64);
+
+impl Drop for FunctionHandle {
+    fn drop(&mut self) {
+        if let Ok(api) = host::native_function_api()
+            && let Some(close) = api.close
+        {
+            unsafe { close(self.0) };
+        }
+    }
+}
+
 impl<A, R> Clone for NativeFunction<A, R> {
     fn clone(&self) -> Self {
         Self {
@@ -69,9 +83,11 @@ impl<A: NativeArguments, R: NativeValue> NativeFunction<A, R> {
     pub unsafe fn from_address(address: *mut c_void) -> Result<Self, ApiError> {
         let create = host::native_function_api()?.create.ok_or(ApiError::FunctionNotAvailable)?;
         let handle = unsafe { create(address, A::TYPES.as_ptr(), A::TYPES.len(), R::TYPE) };
+
         if handle == 0 {
             return Err(ApiError::NativeFunctionFailed);
         }
+
         Ok(Self {
             handle: Rc::new(FunctionHandle(handle)),
             _types: PhantomData,
@@ -100,21 +116,25 @@ impl<A: NativeArguments, R: NativeValue> NativeFunction<A, R> {
         if object.is_null() {
             return Err(ApiError::NativeFunctionFailed);
         }
+
         let vtable = unsafe { *object.cast::<*mut *mut c_void>() };
         let instance = if scope == VirtualScope::Instance {
             object
         } else {
             std::ptr::null_mut()
         };
+
         unsafe { Self::prepare_virtual(vtable, index, instance) }
     }
 
     unsafe fn prepare_virtual(vtable: *mut *mut c_void, index: usize, instance: *mut c_void) -> Result<Self, ApiError> {
         let create = host::native_function_api()?.create_virtual.ok_or(ApiError::FunctionNotAvailable)?;
         let handle = unsafe { create(vtable, index, instance, A::TYPES.as_ptr(), A::TYPES.len(), R::TYPE) };
+
         if handle == 0 {
             return Err(ApiError::NativeFunctionFailed);
         }
+
         Ok(Self {
             handle: Rc::new(FunctionHandle(handle)),
             _types: PhantomData,
@@ -152,12 +172,15 @@ impl<A: NativeArguments, R: NativeValue> NativeFunction<A, R> {
         F: Fn(&mut HookContext<'_, A, R>) -> HookResult + 'static,
     {
         let register = host::native_function_api()?.hook.ok_or(ApiError::FunctionNotAvailable)?;
+
         let data = Box::into_raw(Box::new(callback)).cast();
         let id = unsafe { register(self.handle.0, mode == HookMode::Post, data, dispatch::<A, R, F>, release::<F>) };
+
         if id == 0 {
             unsafe { release::<F>(data) };
             return Err(ApiError::NativeFunctionFailed);
         }
+
         Ok(NativeHook {
             id,
             _function: self.handle.clone(),
@@ -166,8 +189,10 @@ impl<A: NativeArguments, R: NativeValue> NativeFunction<A, R> {
 
     unsafe fn call(&self, arguments: A, bypass: bool) -> Result<R, ApiError> {
         let invoke = host::native_function_api()?.invoke.ok_or(ApiError::FunctionNotAvailable)?;
+
         let values = arguments.encode();
         let mut result = RSNativeValue::default();
+
         if unsafe { invoke(self.handle.0, values.as_ptr(), &mut result, bypass) } {
             Ok(R::decode(result))
         } else {
@@ -221,6 +246,7 @@ impl<A: NativeArguments, R: NativeValue> HookContext<'_, A, R> {
         if self.frame.post {
             return false;
         }
+
         let values = arguments.encode();
         unsafe { std::ptr::copy_nonoverlapping(values.as_ptr(), self.frame.arguments, A::TYPES.len()) };
         self.frame.arguments_changed = true;
@@ -250,6 +276,7 @@ impl<A: NativeArguments, R: NativeValue> HookContext<'_, A, R> {
 /// Resolve once during setup; this lookup scans module metadata.
 pub fn find_vtable(module: &str, name: &str) -> Result<*mut c_void, ApiError> {
     let find = host::native_function_api()?.find_vtable.ok_or(ApiError::FunctionNotAvailable)?;
+
     host::with_c_str(module, |module| {
         host::with_c_str(name, |name| {
             let table = unsafe { find(module.as_ptr(), name.as_ptr()) };
@@ -266,8 +293,10 @@ pub fn find_vtable(module: &str, name: &str) -> Result<*mut c_void, ApiError> {
 pub trait NativeValue: sealed::Value + Copy + 'static {
     /// Native ABI type.
     const TYPE: RSNativeType;
+
     #[doc(hidden)]
     fn encode(self) -> RSNativeValue;
+
     #[doc(hidden)]
     fn decode(value: RSNativeValue) -> Self;
 }
@@ -276,138 +305,19 @@ pub trait NativeValue: sealed::Value + Copy + 'static {
 pub trait NativeArguments: sealed::Arguments + Copy + 'static {
     /// Parameter types in declaration order.
     const TYPES: &'static [RSNativeType];
+
     #[doc(hidden)]
     fn encode(self) -> [RSNativeValue; NATIVE_MAX_ARGUMENTS];
+
     #[doc(hidden)]
     fn decode(values: &[RSNativeValue]) -> Self;
 }
 
 mod sealed {
     pub trait Value {}
+
     pub trait Arguments {}
 }
-
-struct FunctionHandle(u64);
-impl Drop for FunctionHandle {
-    fn drop(&mut self) {
-        if let Ok(api) = host::native_function_api()
-            && let Some(close) = api.close
-        {
-            unsafe { close(self.0) };
-        }
-    }
-}
-
-macro_rules! integer {
-    ($($ty:ty => $kind:ident),* $(,)?) => {$(
-        impl sealed::Value for $ty {}
-        impl NativeValue for $ty {
-            const TYPE: RSNativeType = RSNativeType::$kind;
-            fn encode(self) -> RSNativeValue { RSNativeValue { bits: self as u64 } }
-            fn decode(value: RSNativeValue) -> Self { value.bits as Self }
-        }
-    )*};
-}
-
-integer!(i8 => Int8, u8 => UInt8, i16 => Int16, u16 => UInt16, i32 => Int32, u32 => UInt32,
-         i64 => Int64, u64 => UInt64, isize => Int64, usize => UInt64);
-
-impl sealed::Value for bool {}
-impl NativeValue for bool {
-    const TYPE: RSNativeType = RSNativeType::Bool;
-    fn encode(self) -> RSNativeValue {
-        RSNativeValue { bits: u64::from(self) }
-    }
-
-    fn decode(value: RSNativeValue) -> Self {
-        value.bits as u8 != 0
-    }
-}
-
-impl sealed::Value for () {}
-impl NativeValue for () {
-    const TYPE: RSNativeType = RSNativeType::Void;
-    fn encode(self) -> RSNativeValue {
-        RSNativeValue::default()
-    }
-
-    fn decode(_: RSNativeValue) -> Self {}
-}
-
-macro_rules! float {
-    ($ty:ty, $bits:ty, $kind:ident) => {
-        impl sealed::Value for $ty {}
-        impl NativeValue for $ty {
-            const TYPE: RSNativeType = RSNativeType::$kind;
-            fn encode(self) -> RSNativeValue {
-                RSNativeValue {
-                    bits: self.to_bits() as u64,
-                }
-            }
-            fn decode(value: RSNativeValue) -> Self {
-                Self::from_bits(value.bits as $bits)
-            }
-        }
-    };
-}
-
-float!(f32, u32, Float32);
-float!(f64, u64, Float64);
-macro_rules! pointer {
-    ($qualifier:ident) => {
-        impl<T: 'static> sealed::Value for *$qualifier T {}
-        impl<T: 'static> NativeValue for *$qualifier T {
-            const TYPE: RSNativeType = RSNativeType::Pointer;
-            fn encode(self) -> RSNativeValue { RSNativeValue { bits: self as u64 } }
-            fn decode(value: RSNativeValue) -> Self { value.bits as Self }
-        }
-    };
-}
-
-pointer!(const);
-pointer!(mut);
-
-impl sealed::Arguments for () {}
-impl NativeArguments for () {
-    const TYPES: &'static [RSNativeType] = &[];
-    fn encode(self) -> [RSNativeValue; NATIVE_MAX_ARGUMENTS] {
-        [RSNativeValue::default(); NATIVE_MAX_ARGUMENTS]
-    }
-
-    fn decode(_: &[RSNativeValue]) -> Self {}
-}
-
-macro_rules! arguments {
-    ($($ty:ident:$index:tt),+) => {
-        impl<$($ty: NativeValue),+> sealed::Arguments for ($($ty,)+) {}
-        impl<$($ty: NativeValue),+> NativeArguments for ($($ty,)+) {
-            const TYPES: &'static [RSNativeType] = &[$($ty::TYPE,)+];
-            fn encode(self) -> [RSNativeValue; NATIVE_MAX_ARGUMENTS] {
-                let mut values = [RSNativeValue::default(); NATIVE_MAX_ARGUMENTS];
-                $(values[$index] = self.$index.encode();)+
-                values
-            }
-            fn decode(values: &[RSNativeValue]) -> Self { ($($ty::decode(values[$index]),)+) }
-        }
-    };
-}
-
-arguments!(A:0);
-arguments!(A:0,B:1);
-arguments!(A:0,B:1,C:2);
-arguments!(A:0,B:1,C:2,D:3);
-arguments!(A:0,B:1,C:2,D:3,E:4);
-arguments!(A:0,B:1,C:2,D:3,E:4,F:5);
-arguments!(A:0,B:1,C:2,D:3,E:4,F:5,G:6);
-arguments!(A:0,B:1,C:2,D:3,E:4,F:5,G:6,H:7);
-arguments!(A:0,B:1,C:2,D:3,E:4,F:5,G:6,H:7,I:8);
-arguments!(A:0,B:1,C:2,D:3,E:4,F:5,G:6,H:7,I:8,J:9);
-arguments!(A:0,B:1,C:2,D:3,E:4,F:5,G:6,H:7,I:8,J:9,K:10);
-arguments!(A:0,B:1,C:2,D:3,E:4,F:5,G:6,H:7,I:8,J:9,K:10,L:11);
-arguments!(A:0,B:1,C:2,D:3,E:4,F:5,G:6,H:7,I:8,J:9,K:10,L:11,M:12);
-arguments!(A:0,B:1,C:2,D:3,E:4,F:5,G:6,H:7,I:8,J:9,K:10,L:11,M:12,N:13);
-arguments!(A:0,B:1,C:2,D:3,E:4,F:5,G:6,H:7,I:8,J:9,K:10,L:11,M:12,N:13,O:14);
-arguments!(A:0,B:1,C:2,D:3,E:4,F:5,G:6,H:7,I:8,J:9,K:10,L:11,M:12,N:13,O:14,P:15);
 
 unsafe extern "C" fn dispatch<A, R, F>(data: *mut c_void, frame: *mut RSNativeCall) -> i32
 where
@@ -415,14 +325,15 @@ where
     R: NativeValue,
     F: Fn(&mut HookContext<'_, A, R>) -> HookResult,
 {
-    let frame = unsafe { &mut *frame };
-    let before = (
-        A::decode(unsafe { std::slice::from_raw_parts(frame.arguments, A::TYPES.len()) }),
-        frame.result,
-        frame.arguments_changed,
-        frame.return_changed,
-    );
+    // SAFETY: The host passes the registered callback and its live call frame for this invocation.
     let callback = unsafe { &*data.cast::<F>() };
+    let frame = unsafe { &mut *frame };
+
+    let original_arguments = A::decode(unsafe { std::slice::from_raw_parts(frame.arguments, A::TYPES.len()) });
+    let original_result = frame.result;
+    let arguments_changed = frame.arguments_changed;
+    let return_changed = frame.return_changed;
+
     match catch_unwind(AssertUnwindSafe(|| {
         callback(&mut HookContext {
             frame,
@@ -431,13 +342,17 @@ where
     })) {
         Ok(result) => result as i32,
         Err(error) => {
-            let values = before.0.encode();
+            let values = original_arguments.encode();
             unsafe { std::ptr::copy_nonoverlapping(values.as_ptr(), frame.arguments, A::TYPES.len()) };
-            (frame.result, frame.arguments_changed, frame.return_changed) = (before.1, before.2, before.3);
+            frame.result = original_result;
+            frame.arguments_changed = arguments_changed;
+            frame.return_changed = return_changed;
+
             let _ = host::log(
                 LOG_ERROR,
                 &format!("Native hook panicked: {}", crate::panic_message(error.as_ref())),
             );
+
             source2rust_abi::HOOK_CONTINUE
         }
     }
@@ -458,5 +373,41 @@ pub fn clear_plugin(owner: usize) {
         && let Some(clear) = api.clear_plugin
     {
         unsafe { clear(owner) };
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{HookContext, HookResult, NativeArguments, NativeValue, dispatch};
+    use source2rust_abi::{HOOK_CONTINUE, RSNativeCall};
+
+    #[test]
+    fn panicking_hook_restores_arguments_result_and_change_flags() {
+        type Callback = fn(&mut HookContext<'_, (u32,), u32>) -> HookResult;
+
+        let mut callback: Callback = |context| {
+            context.set_parameters((99,));
+            context.set_return(100);
+            panic!("discard callback edits");
+        };
+
+        for (arguments_changed, return_changed) in [(false, true), (true, false)] {
+            let mut arguments = (7_u32,).encode();
+            let mut frame = RSNativeCall {
+                arguments: arguments.as_mut_ptr(),
+                result: 8_u32.encode(),
+                post: false,
+                arguments_changed,
+                return_changed,
+            };
+
+            // SAFETY: The callback, frame and its argument storage live through this synchronous call.
+            let action = unsafe { dispatch::<(u32,), u32, Callback>((&raw mut callback).cast(), &raw mut frame) };
+
+            assert_eq!(action, HOOK_CONTINUE);
+            assert_eq!(u32::decode(arguments[0]), 7);
+            assert_eq!(u32::decode(frame.result), 8);
+            assert_eq!((frame.arguments_changed, frame.return_changed), (arguments_changed, return_changed));
+        }
     }
 }

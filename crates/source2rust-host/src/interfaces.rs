@@ -26,6 +26,7 @@ impl InterfaceHandle {
     /// pointers must stay valid until the call returns.
     pub unsafe fn invoke(self, method: u32, arguments: *const c_void, output: *mut c_void) -> Result<(), ApiError> {
         let invoke = host::interface_api()?.invoke.ok_or(ApiError::FunctionNotAvailable)?;
+
         if unsafe { invoke(self.id, method, arguments, output) } {
             Ok(())
         } else {
@@ -41,6 +42,7 @@ pub fn find(name: &str, version: u32, contract: &str) -> Option<InterfaceHandle>
     expect_api(
         (|| {
             let find = host::interface_api()?.find.ok_or(ApiError::FunctionNotAvailable)?;
+
             host::with_c_str(name, |name| {
                 host::with_c_str(contract, |contract| {
                     let id = unsafe { find(name.as_ptr(), version, contract.as_ptr()) };
@@ -65,6 +67,7 @@ pub unsafe fn register_raw(
     release: RSInterfaceDrop,
 ) -> Result<(), ApiError> {
     let register = host::interface_api()?.register_interface.ok_or(ApiError::FunctionNotAvailable)?;
+
     host::with_c_str(name, |name| {
         host::with_c_str(contract, |contract| {
             if unsafe { register(name.as_ptr(), version, contract.as_ptr(), data, call, release) } {
@@ -89,10 +92,13 @@ struct Provider<T> {
 #[doc(hidden)]
 pub unsafe fn register<T: 'static>(name: &str, version: u32, contract: &str, value: T, dispatch: Dispatch<T>) {
     let data = Box::into_raw(Box::new(Provider { value, dispatch })).cast();
+
     let result = unsafe { register_raw(name, version, contract, data, call::<T>, release::<T>) };
+
     if result.is_err() {
         unsafe { release::<T>(data) };
     }
+
     expect_api(result, "interfaces.register");
 }
 

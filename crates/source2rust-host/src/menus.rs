@@ -32,5 +32,6 @@ pub fn register_listeners(
             }
         }
     }
+
     Ok(handles)
 }

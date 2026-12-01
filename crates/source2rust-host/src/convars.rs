@@ -19,6 +19,7 @@ fn created(handle: u64) -> Result<u64, ApiError> {
 
 pub fn create_bool(name: &str, description: &str, value: bool, flags: u64) -> Result<u64, ApiError> {
     let function = convar_api()?.create_convar_bool.ok_or(ApiError::FunctionNotAvailable)?;
+
     with_c_str(name, |name| {
         with_c_str(description, |description| {
             created(unsafe { function(name.as_ptr(), description.as_ptr(), value, flags) })
@@ -37,6 +38,7 @@ macro_rules! create_number {
             max: Option<$type>,
         ) -> Result<u64, ApiError> {
             let function = convar_api()?.$field.ok_or(ApiError::FunctionNotAvailable)?;
+
             with_c_str(name, |name| {
                 with_c_str(description, |description| {
                     created(unsafe {
@@ -60,6 +62,7 @@ create_number!(create_f32, create_convar_f32, f32);
 
 pub fn create_string(name: &str, description: &str, value: &str, flags: u64) -> Result<u64, ApiError> {
     let function = convar_api()?.create_convar_string.ok_or(ApiError::FunctionNotAvailable)?;
+
     with_c_str(name, |name| {
         with_c_str(description, |description| {
             with_c_str(value, |value| {
@@ -71,6 +74,7 @@ pub fn create_string(name: &str, description: &str, value: &str, flags: u64) -> 
 
 pub fn find(name: &str) -> Result<Option<u64>, ApiError> {
     let function = convar_api()?.find_convar.ok_or(ApiError::FunctionNotAvailable)?;
+
     with_c_str(name, |name| {
         let handle = unsafe { function(name.as_ptr()) };
         Ok((handle != 0).then_some(handle))
@@ -80,9 +84,11 @@ pub fn find(name: &str) -> Result<Option<u64>, ApiError> {
 pub fn get_name(handle: u64) -> Result<String, ApiError> {
     let function = convar_api()?.get_convar_name.ok_or(ApiError::FunctionNotAvailable)?;
     let pointer = unsafe { function(handle) };
+
     if pointer.is_null() {
         return Err(ApiError::ConVarOperationFailed);
     }
+
     Ok(unsafe { string_from_c_ptr(pointer) }.into_owned())
 }
 
@@ -95,6 +101,7 @@ pub fn get_type(handle: u64) -> Result<i32, ApiError> {
 
 pub fn create_vector(name: &str, description: &str, value: [f32; 3], flags: u64) -> Result<u64, ApiError> {
     let function = convar_api()?.create_convar_vector.ok_or(ApiError::FunctionNotAvailable)?;
+
     with_c_str(name, |name| {
         with_c_str(description, |description| {
             created(unsafe { function(name.as_ptr(), description.as_ptr(), value.as_ptr(), flags) })
@@ -138,9 +145,11 @@ accessors!(get_flags, get_convar_flags, set_flags, set_convar_flags, u64);
 pub fn get_string(handle: u64) -> Result<String, ApiError> {
     let function = convar_api()?.get_convar_string.ok_or(ApiError::FunctionNotAvailable)?;
     let pointer = unsafe { function(handle) };
+
     if pointer.is_null() {
         return Err(ApiError::ConVarOperationFailed);
     }
+
     Ok(unsafe { string_from_c_ptr(pointer) }.into_owned())
 }
 
@@ -157,6 +166,7 @@ pub fn value_ptr(handle: u64) -> Result<*mut c_void, ApiError> {
 
 pub fn get_client_value(slot: i32, name: &str) -> Result<Option<String>, ApiError> {
     let function = convar_api()?.get_client_convar_value.ok_or(ApiError::FunctionNotAvailable)?;
+
     with_c_str(name, |name| {
         let pointer = unsafe { function(slot, name.as_ptr()) };
         Ok((!pointer.is_null()).then(|| unsafe { string_from_c_ptr(pointer) }.into_owned()))
@@ -165,6 +175,7 @@ pub fn get_client_value(slot: i32, name: &str) -> Result<Option<String>, ApiErro
 
 pub fn replicate_to_client(slot: i32, name: &str, value: &str) -> Result<(), ApiError> {
     let function = convar_api()?.replicate_convar_to_client.ok_or(ApiError::FunctionNotAvailable)?;
+
     with_c_str(name, |name| {
         with_c_str(value, |value| success(unsafe { function(slot, name.as_ptr(), value.as_ptr()) }))
     })
@@ -174,12 +185,14 @@ pub fn send_multiple_values(slot: i32, values: &[(&str, &str)]) -> Result<(), Ap
     if values.is_empty() {
         return Ok(());
     }
+
     let function = convar_api()?.send_multiple_convar_values.ok_or(ApiError::FunctionNotAvailable)?;
     let count = u32::try_from(values.len()).map_err(|_| ApiError::ConVarOperationFailed)?;
     let size = values.iter().try_fold(0usize, |size, (name, value)| {
         if name.as_bytes().contains(&0) || value.as_bytes().contains(&0) {
             return Err(ApiError::InvalidString);
         }
+
         size.checked_add(name.len())
             .and_then(|size| size.checked_add(value.len()))
             .and_then(|size| size.checked_add(2))
@@ -203,6 +216,7 @@ pub fn send_multiple_values(slot: i32, values: &[(&str, &str)]) -> Result<(), Ap
         pointers.push(strings.as_ptr().wrapping_add(offset).cast());
         offset += value.len() + 1;
     }
+
     success(unsafe { function(slot, names.as_ptr(), pointers.as_ptr(), count) })
 }
 
@@ -229,10 +243,12 @@ where
     let function = convar_api()?.hook_convar_change.ok_or(ApiError::FunctionNotAvailable)?;
     let data = Box::into_raw(Box::new(RefCell::new(callback))).cast();
     let id = unsafe { function(handle, on_change::<F>, data, release::<RefCell<F>>) };
+
     if id == 0 {
         unsafe { release::<RefCell<F>>(data) };
         return Err(ApiError::ConVarOperationFailed);
     }
+
     Ok(ConVarHook { id, _local: PhantomData })
 }
 
@@ -241,12 +257,14 @@ where
     F: FnOnce(i32, i32, &str, &str) + 'static,
 {
     let function = convar_api()?.query_client_convar_value.ok_or(ApiError::FunctionNotAvailable)?;
+
     with_c_str(name, |name| {
         let data = Box::into_raw(Box::new(Some(callback))).cast();
         if !unsafe { function(slot, name.as_ptr(), on_query::<F>, data, release::<Option<F>>) } {
             unsafe { release::<Option<F>>(data) };
             return Err(ApiError::ConVarOperationFailed);
         }
+
         Ok(())
     })
 }

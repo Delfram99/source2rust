@@ -6,57 +6,27 @@ mod error;
 mod host;
 
 #[allow(unsafe_code)]
-pub mod players;
-
-#[allow(unsafe_code)]
 pub mod admin;
-
-#[allow(unsafe_code)]
-pub mod schema;
-
-pub mod events;
 
 #[allow(unsafe_code)]
 pub mod console;
 
 #[allow(unsafe_code)]
-pub mod timers;
-
-#[allow(unsafe_code)]
 pub mod convars;
-
-#[allow(unsafe_code)]
-pub mod entities;
-
-#[allow(unsafe_code)]
-pub mod transmit;
-
-#[allow(unsafe_code)]
-pub mod user_messages;
-
-#[allow(unsafe_code)]
-pub mod engine;
-
-#[allow(unsafe_code)]
-pub mod keyvalues;
-
-#[allow(unsafe_code)]
-pub mod entity_keyvalues;
 
 #[allow(unsafe_code)]
 pub mod custom_hud;
 
 #[allow(unsafe_code)]
-pub mod trace;
+pub mod engine;
 
 #[allow(unsafe_code)]
-pub mod nav_mesh;
+pub mod entities;
 
 #[allow(unsafe_code)]
-pub mod translations;
+pub mod entity_keyvalues;
 
-#[allow(unsafe_code)]
-pub mod menus;
+pub mod events;
 
 #[allow(unsafe_code)]
 pub mod gamedata;
@@ -65,10 +35,40 @@ pub mod gamedata;
 pub mod interfaces;
 
 #[allow(unsafe_code)]
+pub mod keyvalues;
+
+#[allow(unsafe_code)]
+pub mod menus;
+
+#[allow(unsafe_code)]
 pub mod native_functions;
 
 #[allow(unsafe_code)]
+pub mod nav_mesh;
+
+#[allow(unsafe_code)]
+pub mod players;
+
+#[allow(unsafe_code)]
+pub mod schema;
+
+#[allow(unsafe_code)]
+pub mod timers;
+
+#[allow(unsafe_code)]
+pub mod trace;
+
+#[allow(unsafe_code)]
+pub mod translations;
+
+#[allow(unsafe_code)]
+pub mod transmit;
+
+#[allow(unsafe_code)]
 pub mod typed_hooks;
+
+#[allow(unsafe_code)]
+pub mod user_messages;
 
 pub use error::ApiError;
 #[doc(hidden)]
