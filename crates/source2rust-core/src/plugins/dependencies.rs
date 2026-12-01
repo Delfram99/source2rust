@@ -7,12 +7,14 @@ pub(super) fn load_order(plugins: &[(&str, &[String])]) -> (Vec<usize>, Vec<(usi
     let mut consumers = vec![Vec::new(); plugins.len()];
     let mut remaining = vec![0; plugins.len()];
     let mut errors = HashMap::new();
+
     for (id, (_, dependencies)) in plugins.iter().enumerate() {
         let mut seen = HashSet::new();
         for dependency in *dependencies {
             if !seen.insert(dependency) {
                 continue;
             }
+
             if let Some(&provider) = by_name.get(dependency.as_str()) {
                 consumers[provider].push(id);
                 remaining[id] += 1;
@@ -21,10 +23,12 @@ pub(super) fn load_order(plugins: &[(&str, &[String])]) -> (Vec<usize>, Vec<(usi
             }
         }
     }
+
     let mut queue: VecDeque<_> = (0..plugins.len())
         .filter(|&id| remaining[id] == 0 && !errors.contains_key(&id))
         .collect();
     let mut order = Vec::with_capacity(plugins.len());
+
     while let Some(id) = queue.pop_front() {
         order.push(id);
         for &consumer in &consumers[id] {
@@ -34,6 +38,7 @@ pub(super) fn load_order(plugins: &[(&str, &[String])]) -> (Vec<usize>, Vec<(usi
             }
         }
     }
+
     let mut failures = Vec::new();
     for (id, count) in remaining.into_iter().enumerate() {
         if let Some(error) = errors.remove(&id) {
@@ -42,6 +47,7 @@ pub(super) fn load_order(plugins: &[(&str, &[String])]) -> (Vec<usize>, Vec<(usi
             failures.push((id, "dependency cycle or an unavailable required dependency".into()));
         }
     }
+
     (order, failures)
 }
 

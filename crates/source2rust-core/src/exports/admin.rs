@@ -17,6 +17,7 @@ fn notify_rebuild(part: RSAdminCachePart) {
         if !listener_dispatch::contains(LISTENER_ON_REBUILD_ADMIN_CACHE, callback, owner) {
             continue;
         }
+
         let _active = ActivePlugin::enter(owner);
         let function: unsafe extern "C" fn(RSAdminCachePart) = unsafe { std::mem::transmute(callback) };
         unsafe { function(part) };
@@ -39,6 +40,7 @@ pub extern "C" fn rs_admin_dump_cache(part: u32, rebuild: bool) -> bool {
         if !admin::clear_cache(part) {
             return false;
         }
+
         if rebuild {
             match part {
                 0 => notify_rebuild(RSAdminCachePart::Overrides),
@@ -88,6 +90,7 @@ pub unsafe extern "C" fn rs_admin_check_access(slot: i32, command: *const c_char
             let Some(group) = (unsafe { text(group) }) else { return false };
             Some(group)
         };
+
         admin::check_access(slot, command, group, flags)
     })
 }
@@ -126,6 +129,7 @@ pub unsafe extern "C" fn rs_admin_bind_identity(id: u64, method: *const c_char, 
         let Some(identity) = (unsafe { text(identity) }) else {
             return false;
         };
+
         admin::bind_identity(id, method, identity)
     })
 }
@@ -137,6 +141,7 @@ pub unsafe extern "C" fn rs_admin_find_admin(method: *const c_char, identity: *c
     panic_guard::catch_or_default("admin.find_admin", || {
         let Some(method) = (unsafe { text(method) }) else { return 0 };
         let Some(identity) = (unsafe { text(identity) }) else { return 0 };
+
         admin::find_admin(method, identity)
     })
 }
@@ -285,6 +290,7 @@ pub unsafe extern "C" fn rs_admin_group_override(id: u64, name: *const c_char, k
         let (Some(value), Some(out)) = (admin::group_override(id, name, kind), unsafe { out.as_mut() }) else {
             return false;
         };
+
         *out = value;
         true
     })
@@ -309,6 +315,7 @@ pub unsafe extern "C" fn rs_admin_get_override(name: *const c_char, kind: u32, o
         let (Some(value), Some(out)) = (admin::get_override(name, kind), unsafe { out.as_mut() }) else {
             return false;
         };
+
         *out = value;
         true
     })

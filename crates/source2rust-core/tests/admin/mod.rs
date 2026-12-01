@@ -20,17 +20,20 @@ mod cache {
         assert!(set_admin_flags(shared, KICK, false));
         assert_eq!(player_flags(0, true), KICK);
         assert_eq!(player_flags(1, true), KICK);
+
         disconnect(0);
         assert_eq!(player_flags(1, true), KICK);
         assert!(remove_admin(shared));
         assert_eq!(get_player_admin(1), 0);
 
         assert!(set_player_flags(1, BAN));
+
         let temporary = get_player_admin(1);
         assert_ne!(temporary, 0);
         assert_eq!(player_flags(1, false), 0);
         assert!(set_player_admin(1, temporary, true)); // Same assignment must not delete the record.
         assert_eq!(player_flags(1, true), BAN);
+
         disconnect(1);
         assert!(!remove_admin(temporary));
         assert!(!set_player_admin(1, shared, false));
@@ -47,10 +50,12 @@ mod cache {
         assert_eq!(find_admin("steam", "STEAM_1:0:0"), 0);
         assert_eq!(find_admin("steam", "76561197960265975junk"), 0);
         assert_eq!(find_admin("steam", "STEAM_1:1:4294967295"), 0);
+
         connect(1, false);
         assert!(!recheck_player(1));
         authenticate(1, 76561197960265975);
         assert_eq!(get_player_admin(1), id);
+
         disconnect(1);
         connect(1, true);
         authenticate(1, 76561197960265975);
@@ -69,6 +74,7 @@ mod cache {
         let id = create_admin("protected");
         assert!(bind_identity(id, "steam", "[U:1:123]"));
         assert!(set_admin_password(id, Some("password")));
+
         connect(0, false);
         authenticate(0, 76561197960265851);
         assert_eq!(get_player_admin(0), 0);
@@ -86,6 +92,7 @@ mod cache {
         assert_eq!(find_group("Moderators"), 0);
         assert!(change_group_flags(group, KICK, true));
         assert_eq!(set_group_immunity(group, 20), 0);
+
         let id = create_admin("operator");
         assert!(set_admin_flags(id, BAN, false));
         assert_eq!(set_admin_immunity(id, 5), 0);
@@ -147,8 +154,10 @@ mod cache {
         let target = create_admin("target");
         assert!(!can_admin_target(0, target));
         assert!(can_admin_target(source, 0));
+
         for mode in 0..4 {
             assert!(set_immunity_mode(mode));
+
             for (a, b) in [(0, 0), (0, 1), (1, 0), (2, 2), (2, 3), (3, 2)] {
                 set_admin_immunity(source, a);
                 set_admin_immunity(target, b);
@@ -163,6 +172,7 @@ mod cache {
             }
         }
         assert!(!set_immunity_mode(4));
+
         let source_group = create_group("source");
         let target_group = create_group("target");
         inherit_group(source, source_group);
@@ -193,6 +203,7 @@ mod cache {
         assert_eq!(find_admin("steam", "[U:1:123]"), 0);
         assert_eq!(find_group("group"), group);
         assert_eq!(get_override("kick", 1), Some(KICK));
+
         let next = create_admin("new");
         assert_ne!(next, id);
         assert!(!set_player_admin(0, id, false));
@@ -216,6 +227,7 @@ mod cache {
         assert_eq!(read_flags("uz"), (KICK | ADMIN_FLAG_ROOT, 2));
         assert!(!set_flag_char(21, b'a'));
         assert!(!set_flag_char(2, b'A'));
+
         let id = create_admin("invalid flags");
         assert!(!set_admin_flags(id, 1 << 31, true));
     }
@@ -232,12 +244,16 @@ mod api {
     use std::ffi::{CStr, c_char};
     use std::sync::LazyLock;
 
-    thread_local! { static REBUILDS: RefCell<Vec<RSAdminCachePart>> = const { RefCell::new(Vec::new()) }; }
+    thread_local! {
+        static REBUILDS: RefCell<Vec<RSAdminCachePart>> = const { RefCell::new(Vec::new()) };
+    }
 
     unsafe extern "C" fn check_access(slot: i32, name: *const c_char, flags: u32, _: bool) -> bool {
         unsafe { rs_admin_check_access(slot, name, std::ptr::null(), flags) }
     }
+
     unsafe extern "C" fn log(_: u32, _: *const c_char) {}
+
     unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         let name = unsafe { CStr::from_ptr(name) }.to_bytes();
         if name == b"RSAdminApi" {
@@ -293,6 +309,7 @@ mod api {
             };
             return std::ptr::from_ref(&API).cast();
         }
+
         if name == b"RSListenerApi" {
             static API: RSListenerApi = RSListenerApi {
                 register_listener_with_priority: None,
@@ -300,12 +317,14 @@ mod api {
             };
             return std::ptr::from_ref(&API).cast();
         }
+
         macro_rules! tables {
             ($($api:ident),*) => { $(if name == stringify!($api).as_bytes() {
                 static API: LazyLock<$api> = LazyLock::new($api::default);
                 return std::ptr::from_ref(&*API).cast();
             })* };
         }
+
         tables!(
             RSPlayerApi,
             RSSchemaApi,
@@ -324,6 +343,7 @@ mod api {
             RSNavMeshApi,
             RSTranslationApi
         );
+
         std::ptr::null()
     }
 
@@ -356,6 +376,7 @@ mod api {
             log,
         };
         assert!(unsafe { source2rust_host::init_host(&host) });
+
         admin::connect(1, false);
         admin::authenticate(1, 76561197960265851);
         {
@@ -385,6 +406,7 @@ mod api {
         sdk::unset_override("", OverrideType::CommandGroup);
         assert!(!unsafe { rs_admin_check_access(1, c"registered".as_ptr(), c"".as_ptr(), AdminFlags::BAN.bits()) });
         assert!(admin::check_access(1, "permission", None, 0));
+
         let group = id.group(0).unwrap();
         assert_eq!(group.name().as_deref(), Some("moderators"));
         group.set_override("permission", OverrideType::Command, OverrideRule::Deny);
@@ -408,6 +430,7 @@ mod api {
         assert_eq!(GroupId::find("moderators"), None);
         REBUILDS.with_borrow(|parts| assert_eq!(parts.len(), 3));
         assert_eq!(crate::plugins::active_plugin(), 0);
+
         admin::shutdown();
         source2rust_host::clear_host();
     }

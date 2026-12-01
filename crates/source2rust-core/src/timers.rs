@@ -70,6 +70,7 @@ pub(crate) fn create(delay: f64, callback: RSTimerCallback, data: *mut c_void, f
             return 0;
         };
         system.next_id = next_id;
+
         system.timers.insert(
             id,
             Timer {
@@ -97,6 +98,7 @@ pub(crate) fn kill(id: usize) -> bool {
         if timer.owner != active_plugin() || timer.cancelled {
             return None;
         }
+
         timer.cancelled = true;
         Some(if timer.callback.is_some() {
             system.timers.remove(&id)
@@ -104,6 +106,7 @@ pub(crate) fn kill(id: usize) -> bool {
             None
         })
     });
+
     let found = removed.is_some();
     drop(removed);
     found
@@ -121,6 +124,7 @@ pub(crate) fn reschedule(id: usize, delay: f64) -> bool {
         if timer.owner != active_plugin() || timer.cancelled {
             return false;
         }
+
         timer.delay = delay;
         timer.deadline = system.time + delay;
         timer.rescheduled = true;
@@ -157,6 +161,7 @@ pub(crate) fn on_game_frame(simulating: bool, curtime: f32) {
             if timer.cancelled || timer.deadline > system.time {
                 return None;
             }
+
             timer.rescheduled = false;
             timer.callback.take()
         });
@@ -174,6 +179,7 @@ pub(crate) fn on_game_frame(simulating: bool, curtime: f32) {
             let Some(timer) = system.timers.get_mut(&id) else {
                 return;
             };
+
             if !keep || timer.cancelled || (timer.flags & TIMER_FLAG_REPEAT == 0 && !timer.rescheduled) {
                 system.timers.remove(&id);
             } else {
@@ -183,6 +189,7 @@ pub(crate) fn on_game_frame(simulating: bool, curtime: f32) {
                 timer.callback = callback.take();
             }
         });
+
         drop(callback);
     }
 }
@@ -220,6 +227,7 @@ fn clear_matching(owner: usize, matches: impl Fn(&Timer) -> bool) {
 
     CLEARING.with_borrow_mut(|owners| owners.push(owner));
     let _clearing = Clearing;
+
     let removed: Vec<_> = SYSTEM.with_borrow_mut(|system| {
         system
             .timers
@@ -227,12 +235,14 @@ fn clear_matching(owner: usize, matches: impl Fn(&Timer) -> bool) {
                 if !matches(timer) {
                     return false;
                 }
+
                 timer.cancelled = true;
                 timer.callback.is_some()
             })
             .map(|(_, timer)| timer)
             .collect()
     });
+
     // Release captures outside the borrow, before the plugin library is closed.
     drop(removed);
 }

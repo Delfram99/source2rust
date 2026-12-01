@@ -1,0 +1,226 @@
+use super::*;
+use source2rust_abi::API_VERSION;
+use std::cell::RefCell;
+use std::ffi::{CStr, c_char, c_void};
+use unicode_width::UnicodeWidthStr;
+
+unsafe extern "C" fn interface(_: *const c_char, _: i32) -> *const c_void {
+    std::ptr::null()
+}
+
+unsafe extern "C" fn log(_: u32, _: *const c_char) {}
+
+fn empty_manager(directory: &Path) -> PluginManager {
+    let host = RSHostApi {
+        version: API_VERSION as i32,
+        get_interface: interface,
+        log,
+    };
+    PluginManager::load(&host, directory, false).unwrap()
+}
+
+#[test]
+fn listing_discovers_files_without_opening_libraries() {
+    let directory = tempfile::tempdir().unwrap();
+    let directory = directory.path().canonicalize().unwrap();
+    let mut manager = empty_manager(&directory);
+    let subdirectory = directory.join("new");
+    std::fs::create_dir(&subdirectory).unwrap();
+    let path = subdirectory.join(if cfg!(windows) { "plugin.dll" } else { "plugin.so" });
+    std::fs::write(&path, b"not a library").unwrap();
+    let output = manager.command("list", "").unwrap();
+    assert!(output.contains(&path.strip_prefix(&directory).unwrap().to_string_lossy().to_string()));
+    assert_eq!(manager.slots.len(), 1);
+    assert_eq!(manager.slots[0].info.version, "-");
+    assert!(!manager.slots[0].failed);
+    assert_eq!(manager.next_owner, 1);
+    assert_eq!(std::fs::read_dir(&subdirectory).unwrap().count(), 1);
+
+    assert!(manager.command("load", "#1").is_err());
+    assert!(manager.slots[0].failed);
+
+    let next_owner = manager.next_owner;
+    std::fs::remove_file(path).unwrap();
+    manager.list().unwrap();
+    assert_eq!(manager.slots.len(), 1);
+    assert_eq!(manager.select("#1"), Ok(1));
+    assert_eq!(manager.next_owner, next_owner);
+    assert_eq!(std::fs::read_dir(&subdirectory).unwrap().count(), 0);
+}
+
+#[test]
+fn discovered_filenames_cannot_inject_console_control_sequences() {
+    let directory = Path::new("plugins");
+    let slot = Slot::discovered(directory.join("plugin\x1b[31m\n.so"), directory);
+    assert!(!slot.info.name.chars().any(char::is_control));
+}
+
+#[test]
+fn plugin_list_aligns_unicode_names_and_versions_by_display_width() {
+    fn check_columns(output: &str, expected: &[usize]) -> usize {
+        let plain: String = output
+            .split('\x1b')
+            .map(|part| {
+                if part.starts_with('[') {
+                    part.split_once('m').unwrap().1
+                } else {
+                    part
+                }
+            })
+            .collect();
+        let mut rows = 0;
+        for line in plain.lines().skip(1).filter(|line| line.contains('|')) {
+            let positions: Vec<_> = line.match_indices('|').map(|(index, _)| line[..index].width()).collect();
+            assert_eq!(positions, expected, "{line:?}");
+            rows += 1;
+        }
+        rows
+    }
+
+    let directory = tempfile::tempdir().unwrap();
+    let mut manager = empty_manager(directory.path());
+    assert_eq!(check_columns(&manager.list().unwrap(), &[5, 14, 24, 33]), 1);
+
+    let metadata = [
+        ("ASCII", "1.0.0-rc.12"),
+        (
+            "\u{63d2}\u{4ef6}\u{6d4b}\u{8bd5}",
+            "\u{7248}\u{672c}\u{ff11}\u{ff12}\u{ff13}\u{ff14}",
+        ),
+        ("Cafe\u{301}", "e\u{301}"),
+        ("\u{1f469}\u{200d}\u{1f4bb}", "\u{1f1f8}\u{1f1f0}"),
+        ("\u{420}\u{443}\u{441}\u{441}\u{43a}\u{438}\u{439}", "1.0"),
+    ];
+    for (index, (name, version)) in metadata.iter().enumerate() {
+        manager.slots.push(Slot {
+            path: directory.path().join(format!("plugin{index}.so")),
+            info: PluginInfo {
+                name: (*name).into(),
+                version: (*version).into(),
+                author: (*name).into(),
+                description: if index == 0 { "Optional description".into() } else { String::new() },
+            },
+            failed: false,
+            last_used_sys: false,
+        });
+    }
+    let output = manager.list().unwrap();
+    assert_eq!(check_columns(&output, &[5, 16, 31, 42]), metadata.len() + 1);
+    assert!(output.contains(&format!("{}Optional description", "\u{a0}".repeat(7))));
+
+    for (name, version) in metadata {
+        assert!(output.contains(name));
+        assert!(output.contains(version));
+    }
+    assert!(!output.contains("[Sys]"));
+    manager.slots[1].last_used_sys = true;
+    let output = manager.list().unwrap();
+    assert_eq!(output.matches("[Sys]").count(), 1);
+    assert_eq!(check_columns(&output, &[5, 22, 37, 48]), metadata.len() + 1);
+    manager.slots[1].failed = true;
+    assert!(!manager.list().unwrap().contains("[Sys]"));
+}
+
+#[test]
+fn selectors_reject_ambiguity_and_keep_unloaded_ids() {
+    let directory = tempfile::tempdir().unwrap();
+    let directory = directory.path().canonicalize().unwrap();
+    let mut manager = empty_manager(&directory);
+    for (file, name) in [("a/plugin.so", "My Plugin"), ("b/plugin.so", "1"), ("c/third.so", "Third")] {
+        manager.slots.push(Slot {
+            path: directory.join(file),
+            info: PluginInfo {
+                name: name.into(),
+                version: "1".into(),
+                author: "-".into(),
+                description: String::new(),
+            },
+            failed: false,
+            last_used_sys: false,
+        });
+    }
+    assert_eq!(manager.select("#1"), Ok(1));
+    assert!(manager.select("1").unwrap_err().contains("Ambiguous"));
+    assert_eq!(manager.select("my plugin"), Ok(1));
+    assert_eq!(manager.select("a/plugin.so"), Ok(1));
+    assert_eq!(manager.select("a\\plugin.so"), Ok(1));
+    assert_eq!(manager.select("third"), Ok(3));
+    assert!(manager.select("plugin.so").unwrap_err().contains("Ambiguous"));
+
+    for selector in ["0", "#0", "#4", "../plugin.so", ""] {
+        assert!(manager.select(selector).is_err());
+    }
+    assert!(manager.command("unload", "#1").unwrap_err().contains("not loaded"));
+    assert_eq!(manager.select("#3"), Ok(3));
+}
+
+#[test]
+fn failed_reload_restores_the_running_binary_and_finalizes_each_owner() {
+    thread_local! {
+        static EVENTS: RefCell<Vec<(usize, String)>> = const { RefCell::new(Vec::new()) };
+    }
+
+    unsafe extern "C" fn record(_: u32, message: *const c_char) {
+        // SAFETY: Both fixture binaries pass static NUL-terminated event names.
+        let message = unsafe { CStr::from_ptr(message) }.to_str().unwrap();
+        EVENTS.with_borrow_mut(|events| events.push((crate::plugins::active_plugin(), message.to_owned())));
+    }
+
+    let builds = tempfile::tempdir().unwrap();
+    let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/reload.cpp");
+    let good = crate::test_library::compile(builds.path(), "good", &source, &[]);
+    let bad = crate::test_library::compile(builds.path(), "bad", &source, &["REJECT_LOAD"]);
+
+    let plugins = tempfile::tempdir().unwrap();
+    let installed = plugins.path().join("fixture").with_extension(std::env::consts::DLL_EXTENSION);
+    std::fs::copy(&good, &installed).unwrap();
+    let host = RSHostApi {
+        version: API_VERSION as i32,
+        get_interface: interface,
+        log: record,
+    };
+    let mut manager = PluginManager::load(&host, plugins.path(), false).unwrap();
+    let initial_owner = manager.plugins[0].id;
+
+    std::fs::copy(bad, &installed).unwrap();
+    let error = manager.command("reload", "#1").unwrap_err();
+    assert!(error.contains("restored previous version (good)"), "{error}");
+    assert_eq!(manager.plugins.len(), 1);
+
+    let restored_owner = manager.plugins[0].id;
+    assert_ne!(restored_owner, initial_owner);
+    assert_eq!(manager.slots[0].info.version, "good");
+
+    std::fs::copy(good, &installed).unwrap();
+    assert_eq!(manager.command("reload", "#1").unwrap(), "Reloaded #1 Fixture (good)");
+
+    let final_owner = manager.plugins[0].id;
+    manager.unload();
+    assert_eq!(std::fs::read_dir(plugins.path()).unwrap().count(), 1);
+
+    let events = EVENTS.take();
+    let expected = [
+        ["cold load", "hot unload", "finalize"],
+        ["rejected load", "hot unload", "finalize"],
+        ["hot load", "hot unload", "finalize"],
+        ["hot load", "shutdown", "finalize"],
+    ];
+    let (cycles, remainder) = events.as_chunks::<3>();
+    assert!(remainder.is_empty());
+    assert_eq!(cycles.len(), expected.len());
+
+    let mut owners = HashSet::new();
+    for (cycle, expected) in cycles.iter().zip(expected) {
+        let owner = cycle[0].0;
+        assert!(owner != 0 && owners.insert(owner));
+
+        for ((actual_owner, event), expected_event) in cycle.iter().zip(expected) {
+            assert_eq!(*actual_owner, owner);
+            assert_eq!(event, expected_event);
+        }
+    }
+    assert_eq!(
+        [cycles[0][0].0, cycles[2][0].0, cycles[3][0].0],
+        [initial_owner, restored_owner, final_owner]
+    );
+}

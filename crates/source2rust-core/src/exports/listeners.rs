@@ -46,6 +46,7 @@ pub unsafe extern "C" fn rs_listener_collect(
     panic_guard::catch_or_default("listener_collect", || {
         let callbacks = unsafe { std::slice::from_raw_parts_mut(out_callbacks.cast::<MaybeUninit<*const c_void>>(), max_count) };
         let owners = unsafe { std::slice::from_raw_parts_mut(out_owners.cast::<MaybeUninit<usize>>(), max_count) };
+
         LISTENER_DISPATCHER
             .read()
             .unwrap_or_else(|error| error.into_inner())

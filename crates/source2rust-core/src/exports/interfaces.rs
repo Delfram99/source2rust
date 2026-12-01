@@ -22,6 +22,7 @@ pub unsafe extern "C" fn rs_interface_register(
         ) else {
             return false;
         };
+
         crate::interfaces::register(name, version, contract, data, call, release)
     })
 }
@@ -37,6 +38,7 @@ pub unsafe extern "C" fn rs_interface_find(name: *const c_char, version: u32, co
         ) else {
             return 0;
         };
+
         crate::interfaces::find(name, version, contract)
     })
 }

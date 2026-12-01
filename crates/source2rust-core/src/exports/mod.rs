@@ -31,9 +31,11 @@ pub unsafe extern "C" fn rs_core_start(host: *const RSHostApi, base_dir: *const 
         if host.version != API_VERSION as i32 || base_dir.is_null() {
             return false;
         }
+
         let Ok(base_dir) = (unsafe { CStr::from_ptr(base_dir) }).to_str() else {
             return false;
         };
+
         if !Path::new(base_dir).is_absolute() {
             return false;
         }
@@ -101,12 +103,14 @@ pub unsafe extern "C" fn rs_plugin_command(action: *const c_char, selector: *con
         if action.is_null() || selector.is_null() {
             return;
         }
+
         let (Ok(action), Ok(selector)) = (
             unsafe { CStr::from_ptr(action) }.to_str(),
             unsafe { CStr::from_ptr(selector) }.to_str(),
         ) else {
             return;
         };
+
         crate::plugins::command(action, selector);
     });
 }

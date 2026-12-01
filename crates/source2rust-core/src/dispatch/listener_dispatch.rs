@@ -32,6 +32,7 @@ impl ListenerDispatcher {
         let Some(index) = listener_index(listener_id) else {
             return false;
         };
+
         let listeners = &mut self.listeners[index];
         if !crate::plugins::can_register(plugin_id)
             || callback == 0
@@ -59,6 +60,7 @@ impl ListenerDispatcher {
         let Some(index) = listener_index(listener_id) else {
             return false;
         };
+
         let listeners = &mut self.listeners[index];
         let Some(position) = listeners
             .iter()
@@ -81,11 +83,13 @@ impl ListenerDispatcher {
         let Some(index) = listener_index(listener_id) else {
             return 0;
         };
+
         let listeners = &self.listeners[index];
         for ((callback, owner), entry) in callbacks.iter_mut().zip(owners).zip(listeners) {
             callback.write(entry.callback as *const c_void);
             owner.write(entry.plugin_id);
         }
+
         listeners.len()
     }
 

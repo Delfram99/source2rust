@@ -25,6 +25,7 @@ impl HostCall {
     fn begin() -> Option<Self> {
         let mut state = HOST.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
         let api = state.api?;
+
         state.active_calls += 1;
         Some(Self { api })
     }
@@ -34,6 +35,7 @@ impl Drop for HostCall {
     fn drop(&mut self) {
         let mut state = HOST.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
         state.active_calls -= 1;
+
         if state.active_calls == 0 {
             HOST_IDLE.notify_all();
         }

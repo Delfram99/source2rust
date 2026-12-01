@@ -41,10 +41,12 @@ pub(crate) fn register(
     if owner == 0 || name.is_empty() || contract.is_empty() {
         return false;
     }
+
     REGISTRY.with_borrow_mut(|registry| {
         if registry.unloading.contains(&owner) {
             return false;
         }
+
         if registry.by_name.get(name).is_some_and(|ids| {
             ids.iter()
                 .any(|&id| registry.entries[id].as_ref().is_some_and(|entry| entry.version == version))
@@ -52,6 +54,7 @@ pub(crate) fn register(
             log::error!("Interface '{name}' version {version} is already registered");
             return false;
         }
+
         let id = registry.entries.len();
         registry.entries.push(Some(Interface {
             owner,
@@ -70,6 +73,7 @@ pub(crate) fn register(
 
 pub(crate) fn find(name: &str, version: u32, contract: &str) -> usize {
     let consumer = active_plugin();
+
     REGISTRY.with_borrow_mut(|registry| {
         let id = registry.by_name.get(name).and_then(|ids| {
             ids.iter().copied().find(|&id| {
@@ -91,6 +95,7 @@ pub(crate) fn find(name: &str, version: u32, contract: &str) -> usize {
 
 pub(crate) unsafe fn invoke(handle: usize, method: u32, arguments: *const c_void, output: *mut c_void) -> bool {
     let Some(id) = handle.checked_sub(1) else { return false };
+
     let entry = REGISTRY.with_borrow_mut(|registry| {
         let entry = registry.entries.get_mut(id)?.as_mut()?;
         let consumer = active_plugin();
@@ -100,6 +105,7 @@ pub(crate) unsafe fn invoke(handle: usize, method: u32, arguments: *const c_void
         Some((entry.owner, entry.data, entry.call))
     });
     let Some((owner, data, call)) = entry else { return false };
+
     // No registry borrow or lock survives into plugin code; nested calls work.
     let _active = ActivePlugin::enter(owner);
     unsafe { call(data, method, arguments, output) }
@@ -151,6 +157,7 @@ pub(crate) fn clear_plugin(owner: usize) {
                 removed.push(slot.take().unwrap());
             }
         }
+
         for entry in &removed {
             if let Some(ids) = registry.by_name.get_mut(&entry.name) {
                 ids.retain(|&id| registry.entries[id].is_some());
@@ -161,6 +168,7 @@ pub(crate) fn clear_plugin(owner: usize) {
         }
         removed
     });
+
     let _active = ActivePlugin::enter(owner);
     for entry in removed {
         unsafe { (entry.release)(entry.data) };

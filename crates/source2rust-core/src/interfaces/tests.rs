@@ -32,14 +32,17 @@ impl Counter for Service {
         self.value.set(self.value.get() + amount);
         self.value.get()
     }
+
     fn echo(&self, text: &str) -> String {
         // A nested call must neither borrow the registry nor lose ownership.
         assert_eq!(CounterClient::get().unwrap().add(1), self.value.get());
         text.into()
     }
+
     fn bytes(&self, value: &[u8]) -> Vec<u8> {
         value.to_vec()
     }
+
     fn fail(&self) {
         panic!("provider failure");
     }
@@ -63,6 +66,7 @@ unsafe extern "C" fn host_interface(name: *const c_char, _: i32) -> *const c_voi
         };
         return (&API as *const RSListenerApi).cast();
     }
+
     if name == b"RSInterfaceApi" {
         static API: RSInterfaceApi = RSInterfaceApi {
             register_interface: Some(crate::exports::interfaces::rs_interface_register),
@@ -71,12 +75,14 @@ unsafe extern "C" fn host_interface(name: *const c_char, _: i32) -> *const c_voi
         };
         return (&API as *const RSInterfaceApi).cast();
     }
+
     macro_rules! tables {
         ($($api:ident),*) => { $(if name == stringify!($api).as_bytes() {
             static API: LazyLock<$api> = LazyLock::new($api::default);
             return std::ptr::from_ref(&*API).cast();
         })* };
     }
+
     tables!(
         RSPlayerApi,
         RSSchemaApi,
@@ -95,6 +101,7 @@ unsafe extern "C" fn host_interface(name: *const c_char, _: i32) -> *const c_voi
         RSNavMeshApi,
         RSTranslationApi
     );
+
     std::ptr::null()
 }
 
@@ -106,6 +113,7 @@ fn generated_contract_owns_data_and_rejects_mismatches_panics_and_stale_handles(
         log,
     };
     assert!(unsafe { source2rust_host::init_host(&host) });
+
     let drops = Rc::new(Cell::new(0));
     {
         let _active = ActivePlugin::enter(10);
@@ -128,6 +136,7 @@ fn generated_contract_owns_data_and_rejects_mismatches_panics_and_stale_handles(
     let client = CounterClient::get().unwrap();
     assert_eq!(consumers(10), HashSet::from([20]));
     assert!(WrongContractClient::get().is_none());
+
     let _: fn(&WrongContractClient, f32) -> i32 = WrongContract::add;
     assert_eq!(find(CounterClient::NAME, 2, CounterClient::CONTRACT), 0);
     assert_eq!(client.add(5), 5);
@@ -138,6 +147,7 @@ fn generated_contract_owns_data_and_rejects_mismatches_panics_and_stale_handles(
     assert!(std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| client.fail())).is_err());
     assert_eq!(active_plugin(), 20);
     assert_eq!(client.add(1), 7);
+
     clear_plugin(20);
     assert!(consumers(10).is_empty());
     assert_eq!(client.add(0), 7);

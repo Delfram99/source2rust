@@ -38,6 +38,7 @@ pub(crate) fn command(action: &str, selector: &str) {
     } else {
         None
     };
+
     if let Some(error) = error {
         reply(Err(error.into()));
     } else if action == "list" {
@@ -62,9 +63,11 @@ pub(crate) fn process_commands(safe: bool, hot_reload: bool) {
     if active_plugin() != 0 || MANAGING.get() || (!hot_reload && COMMANDS.with_borrow(Vec::is_empty)) {
         return;
     }
+
     MANAGING.set(true);
     let _managing = Managing;
     let commands = COMMANDS.take();
+
     if !safe {
         for (action, selector) in commands {
             reply(Err(format!(
@@ -73,11 +76,13 @@ pub(crate) fn process_commands(safe: bool, hot_reload: bool) {
         }
         return;
     }
+
     MANAGER.with_borrow_mut(|manager| {
         let Some(manager) = manager else { return };
         for (action, selector) in commands {
             reply(manager.command(&action, &selector));
         }
+
         if hot_reload {
             manager.poll_changes();
         }
@@ -113,6 +118,7 @@ pub(crate) fn load(host: &RSHostApi, base_dir: &Path, late: bool) -> std::io::Re
 
     MANAGING.set(true);
     let _managing = Managing;
+
     let directory = base_dir.join("addons/source2rust/plugins");
     let manager = manager::PluginManager::load(host, &directory, late)?;
     MANAGER.with(|state| *state.borrow_mut() = Some(manager));

@@ -13,6 +13,8 @@ mod extensions;
 #[allow(unsafe_code)]
 mod interfaces;
 #[allow(unsafe_code)]
+mod library;
+#[allow(unsafe_code)]
 mod logging;
 #[allow(unsafe_code)]
 mod menus;
@@ -69,3 +71,7 @@ mod admin_tests;
 #[allow(unsafe_code)]
 #[path = "../tests/native_functions/mod.rs"]
 mod native_function_tests;
+
+#[cfg(test)]
+#[path = "../tests/fixtures/native.rs"]
+mod test_library;

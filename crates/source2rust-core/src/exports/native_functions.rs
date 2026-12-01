@@ -56,6 +56,7 @@ pub unsafe extern "C" fn rs_native_signature_create(arguments: *const RSNativeTy
     if count > NATIVE_MAX_ARGUMENTS || (count != 0 && arguments.is_null()) {
         return ptr::null_mut();
     }
+
     let arguments = if count == 0 {
         &[]
     } else {
@@ -64,12 +65,14 @@ pub unsafe extern "C" fn rs_native_signature_create(arguments: *const RSNativeTy
     if arguments.contains(&RSNativeType::Void) {
         return ptr::null_mut();
     }
+
     let mut arguments: Box<[_]> = arguments.iter().copied().map(native_type).collect();
     let mut signature = Box::new(Signature {
         cif: ffi::ffi_cif::default(),
         _arguments: Box::default(),
         closures: Vec::new(),
     });
+
     let status = unsafe {
         ffi::ffi_prep_cif(
             &mut signature.cif,
@@ -82,6 +85,7 @@ pub unsafe extern "C" fn rs_native_signature_create(arguments: *const RSNativeTy
     if status != ffi::ffi_status_FFI_OK {
         return ptr::null_mut();
     }
+
     signature._arguments = arguments;
     Box::into_raw(signature).cast()
 }
@@ -122,17 +126,21 @@ pub unsafe extern "C" fn rs_native_signature_closure(
     if allocation.is_null() {
         return ptr::null_mut();
     }
+
     let mut closure = Box::new(Closure {
         allocation,
         callback,
         context,
         phase,
     });
+
     let userdata = (&raw mut *closure).cast();
+
     let status = unsafe { ffi::ffi_prep_closure_loc(allocation, &mut signature.cif, Some(dispatch), userdata, code) };
     if status != ffi::ffi_status_FFI_OK {
         return ptr::null_mut();
     }
+
     signature.closures.push(closure);
     code
 }

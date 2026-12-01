@@ -24,6 +24,7 @@ pub(super) fn discover(directory: &Path) -> io::Result<Vec<PathBuf>> {
                     continue;
                 }
             };
+
             let path = entry.path();
             let metadata = match fs::symlink_metadata(&path) {
                 Ok(metadata) => metadata,
@@ -46,6 +47,7 @@ pub(super) fn discover(directory: &Path) -> io::Result<Vec<PathBuf>> {
     }
 
     libraries.sort();
+
     Ok(libraries)
 }
 
@@ -56,6 +58,7 @@ fn is_library(path: &Path) -> bool {
     {
         return false;
     }
+
     let Some(extension) = path.extension().and_then(|value| value.to_str()) else {
         return false;
     };

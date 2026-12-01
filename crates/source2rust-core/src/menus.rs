@@ -24,6 +24,7 @@ pub(crate) fn acquire(slot: i32, controller: i32, close: unsafe extern "C" fn(i3
     if !crate::plugins::can_register(plugin) || slot < 0 || controller == -1 || MENUS.with_borrow(|menus| menus.clearing) {
         return false;
     }
+
     if MENUS.with_borrow(|menus| {
         menus
             .owners
@@ -32,11 +33,13 @@ pub(crate) fn acquire(slot: i32, controller: i32, close: unsafe extern "C" fn(i3
     }) {
         return true;
     }
+
     let previous = MENUS.with_borrow_mut(|menus| menus.owners.remove(&slot));
     if let Some(previous) = previous {
         let _active = ActivePlugin::enter(previous.plugin);
         unsafe { (previous.close)(slot, previous.controller) };
     }
+
     MENUS.with_borrow_mut(|menus| {
         // A close callback may have opened another menu. Keep the newer request.
         if let std::collections::btree_map::Entry::Vacant(entry) = menus.owners.entry(slot) {
@@ -62,6 +65,7 @@ pub(crate) fn release(slot: i32, controller: i32) {
 
 pub(crate) fn clear_plugin(plugin: usize) {
     MENUS.with_borrow_mut(|menus| menus.clearing = true);
+
     loop {
         let next = MENUS.with_borrow_mut(|menus| {
             let slot = *menus.owners.iter().find(|(_, owner)| owner.plugin == plugin)?.0;
@@ -71,6 +75,7 @@ pub(crate) fn clear_plugin(plugin: usize) {
         let _active = ActivePlugin::enter(plugin);
         unsafe { (owner.close)(slot, owner.controller) };
     }
+
     MENUS.with_borrow_mut(|menus| menus.clearing = false);
 }
 
@@ -78,7 +83,11 @@ pub(crate) fn clear_plugin(plugin: usize) {
 mod tests {
     use super::*;
     use std::cell::Cell;
-    thread_local! { static CLOSED: Cell<usize> = const { Cell::new(0) }; }
+
+    thread_local! {
+        static CLOSED: Cell<usize> = const { Cell::new(0) };
+    }
+
     unsafe extern "C" fn close(slot: i32, controller: i32) {
         CLOSED.set(active_plugin());
         release(slot, controller);

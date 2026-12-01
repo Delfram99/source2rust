@@ -30,7 +30,9 @@
  */
 // Admin access and immunity rules adapted for Source2Rust.
 // https://github.com/alliedmodders/sourcemod/blob/b34de51b8c7f92fc2a7242fc0195e2d64a69cefd/core/logic/AdminCache.cpp
-use super::{ADMIN_FLAG_ROOT, State};
+use source2rust_abi::ADMIN_FLAG_ROOT;
+
+use super::State;
 
 impl State {
     pub(super) fn check_access(&self, id: u64, console: bool, command: &str, group: Option<&str>, default_flags: u32) -> bool {
@@ -38,10 +40,13 @@ impl State {
         if flags == 0 || console {
             return true;
         }
+
         let Some(admin) = self.admins.get(&id) else { return false };
+
         if admin.flags & ADMIN_FLAG_ROOT != 0 {
             return true;
         }
+
         // SourceMod checks both group override kinds against the command name.
         // Inheritance order matters; an exact command rule wins within each group.
         for id in &admin.groups {
@@ -49,6 +54,7 @@ impl State {
                 return *allow;
             }
         }
+
         admin.flags & flags == flags
     }
 
@@ -56,21 +62,26 @@ impl State {
         let Some(source_data) = self.admins.get(&source) else {
             return false;
         };
+
         if target == 0 {
             return true;
         }
+
         let Some(target_data) = self.admins.get(&target) else {
             return false;
         };
+
         if source == target || source_data.flags & ADMIN_FLAG_ROOT != 0 {
             return true;
         }
+
         match self.immunity_mode {
             1 if target_data.immunity > source_data.immunity => return false,
             3 if target_data.immunity == 0 && source_data.immunity == 0 => return true,
             2 | 3 if target_data.immunity >= source_data.immunity => return false,
             _ => {}
         }
+
         !target_data.groups.iter().any(|id| {
             self.groups
                 .get(id)
