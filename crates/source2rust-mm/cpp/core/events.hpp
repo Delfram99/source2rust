@@ -1,6 +1,7 @@
 #pragma once
 
 #include <ISmmPlugin.h>
+#include "typed_hooks.hpp"
 #include <igameevents.h>
 
 #include "rust_abi.hpp"
@@ -17,7 +18,7 @@ class EventManager final : public IGameEventListener2
 {
 public:
     EventManager();
-    bool Initialize(char* error, std::size_t maxlen);
+    bool Initialize(bool late, char* error, std::size_t maxlen);
     void Shutdown();
     bool Hook(const char* name, int32_t mode, S2REventCallback callback);
     bool Unhook(const char* name, int32_t mode, S2REventCallback callback);
@@ -54,6 +55,7 @@ private:
     };
 
     bool AddListener(const char* name);
+    void BindManager(IGameEventManager2* manager);
     void RegisterListeners();
     bool TakeOwned(IGameEvent* event);
     int32_t Dispatch(IGameEvent* event, S2REventContext& context, int32_t mode);
@@ -64,7 +66,7 @@ private:
     IGameEventManager2* m_Manager = nullptr;
     IGameEventListener2* (*m_GetClientListener)(CPlayerSlot) = nullptr;
     std::unique_ptr<KHook::Function<bool, IGameEventManager2*>> m_InitHook;
-    KHook::Virtual<IGameEventManager2, bool, IGameEvent*, bool> m_FireHook;
+    PluginHook<IGameEventManager2, bool, IGameEvent*, bool> m_FireHook;
     std::map<std::string, std::vector<Subscription>, std::less<>> m_Subscriptions;
     std::map<IGameEvent*, uintptr_t> m_OwnedEvents;
     std::vector<PendingEvent> m_Pending;

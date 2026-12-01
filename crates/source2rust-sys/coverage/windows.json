@@ -12,7 +12,7 @@
     "safety-exclusions.json": "f6f914f643bf07e9f8d1d117fd216a991ea80db3043f48a4bf7ea2a81478e2c6"
   },
   "config_hash": "dd7c05e7831f6839f2833c402933faa0e69bc056e0b8954b4b39d2cefb2a5c09",
-  "contract": "ffb9e3df86165288871ea5b80588ac79cfb08dbd80c70575857a3279f345feef",
+  "contract": "10e91e7ffdc0300da9e24440ad3a9c2b62dd004cda261044104a1de56647ebda",
   "declarations": [
     {
       "declaration": "::LoggingSystem_FindChannel LoggingChannelID_t (const char *)",
@@ -8682,6 +8682,11 @@
     {
       "declaration": "::source2rust::sdk_adapters::ISource2Server_HookGameFrame_a5165a2d uint64_t (ISource2Server *, bool, bool, bool, ISource2Server_HookGameFrame_a5165a2d_Callback, void *, void (*)(void *))",
       "reason": "source2rust::sdk_adapters::ISource2Server_HookGameFrame_a5165a2d",
+      "status": "generated"
+    },
+    {
+      "declaration": "::source2rust::sdk_adapters::ISource2Server_HookGameResetStringTables_1200bece uint64_t (ISource2Server *, bool, bool, bool, ISource2Server_HookGameResetStringTables_1200bece_Callback, void *, void (*)(void *))",
+      "reason": "source2rust::sdk_adapters::ISource2Server_HookGameResetStringTables_1200bece",
       "status": "generated"
     },
     {
@@ -27670,6 +27675,11 @@
       "status": "generated"
     },
     {
+      "declaration": "ISource2Server::GameResetStringTables void ()",
+      "reason": "ISource2Server_GameResetStringTables",
+      "status": "generated"
+    },
+    {
       "declaration": "ISource2Server::GameServerSteamAPIActivated void ()",
       "reason": "ISource2Server_GameServerSteamAPIActivated",
       "status": "generated"
@@ -45762,6 +45772,8 @@
     "Source2Server::game_create_network_string_tables_function": "(VirtualScope) -> NativeFunction<(*mut types::ISource2Server,), ()>",
     "Source2Server::game_frame": "(&self, bool, bool, bool) -> ()",
     "Source2Server::game_frame_function": "(VirtualScope) -> NativeFunction<(*mut types::ISource2Server, bool, bool, bool,), ()>",
+    "Source2Server::game_reset_string_tables": "(&self) -> ()",
+    "Source2Server::game_reset_string_tables_function": "(VirtualScope) -> NativeFunction<(*mut types::ISource2Server,), ()>",
     "Source2Server::game_server_steam_api_activated": "(&self) -> ()",
     "Source2Server::game_server_steam_api_activated_function": "(VirtualScope) -> NativeFunction<(*mut types::ISource2Server,), ()>",
     "Source2Server::game_server_steam_api_deactivated": "(&self) -> ()",
@@ -45782,6 +45794,7 @@
     "Source2Server::hook_finish_async_save": "(&self, bool, bool, bool, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void, bool, *mut types::ISource2Server, *mut core::ffi::c_void) -> i32>, *mut core::ffi::c_void, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void) -> ()>) -> Option<crate::Subscription>",
     "Source2Server::hook_game_create_network_string_tables": "(&self, bool, bool, bool, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void, bool, *mut types::ISource2Server, *mut core::ffi::c_void) -> i32>, *mut core::ffi::c_void, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void) -> ()>) -> Option<crate::Subscription>",
     "Source2Server::hook_game_frame": "(&self, bool, bool, bool, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void, bool, *mut types::ISource2Server, *mut bool, *mut bool, *mut bool, *mut core::ffi::c_void) -> i32>, *mut core::ffi::c_void, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void) -> ()>) -> Option<crate::Subscription>",
+    "Source2Server::hook_game_reset_string_tables": "(&self, bool, bool, bool, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void, bool, *mut types::ISource2Server, *mut core::ffi::c_void) -> i32>, *mut core::ffi::c_void, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void) -> ()>) -> Option<crate::Subscription>",
     "Source2Server::hook_game_server_steam_api_activated": "(&self, bool, bool, bool, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void, bool, *mut types::ISource2Server, *mut core::ffi::c_void) -> i32>, *mut core::ffi::c_void, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void) -> ()>) -> Option<crate::Subscription>",
     "Source2Server::hook_game_server_steam_api_deactivated": "(&self, bool, bool, bool, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void, bool, *mut types::ISource2Server, *mut core::ffi::c_void) -> i32>, *mut core::ffi::c_void, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void) -> ()>) -> Option<crate::Subscription>",
     "Source2Server::hook_get_active_world_name": "(&self, bool, bool, bool, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void, bool, *mut types::ISource2Server, *mut *const core::ffi::c_char) -> i32>, *mut core::ffi::c_void, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void) -> ()>) -> Option<crate::Subscription>",
@@ -50980,7 +50993,7 @@
     "type WorldGroupIdT": "WorldGroupId_t",
     "type WorldReference": "IWorldReference"
   },
-  "functions": 9994,
+  "functions": 9997,
   "game": "cs2",
   "operation_contracts": {
     "AABB_t_CreatePlanesFrom": "bc5d9bdb5d4175cc685e75291fdbad839332dea6b2523974932b87d049654a32",
@@ -55961,6 +55974,8 @@
     "ISource2Server_GameCreateNetworkStringTables_virtual_index": "d4ae33abf801d33401d91ecefbbb115729dffbf3b251a212fb5a09afd36580b5",
     "ISource2Server_GameFrame": "f3c836634603281702f20406ca548b26a94e26735da59b0a2c0be041e9c430a4",
     "ISource2Server_GameFrame_virtual_index": "8b2a654742a2e0de3216051773fe67defcabf1a354620cd533a5542eb0150195",
+    "ISource2Server_GameResetStringTables": "ed23720af91a335f951f2a2ef52c88e5ff0db03fb2d8d24a804154a3281bbb02",
+    "ISource2Server_GameResetStringTables_virtual_index": "2312210e07f36f173366e8658474d0eadd1670667aa15e41d1f3a8f1effb3f43",
     "ISource2Server_GameServerSteamAPIActivated": "686219dd08db1e7304f6b922603e4c2b7eac3fe2b7a4ed504e5afea909a2cf6c",
     "ISource2Server_GameServerSteamAPIActivated_virtual_index": "0166abd50f4e898e79185af8908fd2357ce3bc5675c86acba28cd700feddc0c1",
     "ISource2Server_GameServerSteamAPIDeactivated": "90290c7cee3b57d1f471807d38268488a8de1bcf15a9a583dc8b471f96c0ae45",
@@ -60250,6 +60265,7 @@
     "source2rust::sdk_adapters::ISource2Server_HookFinishAsyncSave_e6f8e613": "f593e5587c87058ee657cc57d3acf016661becbcb34b51f4b07e6b1b13c47e25",
     "source2rust::sdk_adapters::ISource2Server_HookGameCreateNetworkStringTables_69b7bc04": "a50a1592fe772ba5725ed0dcd1d88a6e0b6d4ee27ed6149f801e8d00a2235a98",
     "source2rust::sdk_adapters::ISource2Server_HookGameFrame_a5165a2d": "7b1c28f38110852c76f9231c5f11cc6b370d3f98a528e4adf663bc2cab05f1ef",
+    "source2rust::sdk_adapters::ISource2Server_HookGameResetStringTables_1200bece": "f9868a892ec6b6e1302ab9a146a91a8a9302378061892818ec49901d64f68f88",
     "source2rust::sdk_adapters::ISource2Server_HookGameServerSteamAPIActivated_f1d5db24": "cca093952b61be71abc2d97bf42c5710537d786904cf852d207d3bf7e47437af",
     "source2rust::sdk_adapters::ISource2Server_HookGameServerSteamAPIDeactivated_7e8fcc90": "9d9d37ec25f4a5d50841e9e833d862e3457d8bc3871198654d9664430df507cb",
     "source2rust::sdk_adapters::ISource2Server_HookGetActiveWorldName_fd7cd799": "319b28f143027d5f475e8f962451ee9ee0294650ec34f8a3dca13bcd5f44b611",
@@ -70677,6 +70693,8 @@
     "fn source2_server::game_create_network_string_tables_virtual_index": "(&crate::Sdk) -> u32",
     "fn source2_server::game_frame": "(&crate::Sdk, *mut types::ISource2Server, bool, bool, bool) -> ()",
     "fn source2_server::game_frame_virtual_index": "(&crate::Sdk) -> u32",
+    "fn source2_server::game_reset_string_tables": "(&crate::Sdk, *mut types::ISource2Server) -> ()",
+    "fn source2_server::game_reset_string_tables_virtual_index": "(&crate::Sdk) -> u32",
     "fn source2_server::game_server_steam_api_activated": "(&crate::Sdk, *mut types::ISource2Server) -> ()",
     "fn source2_server::game_server_steam_api_activated_virtual_index": "(&crate::Sdk) -> u32",
     "fn source2_server::game_server_steam_api_deactivated": "(&crate::Sdk, *mut types::ISource2Server) -> ()",
@@ -70697,6 +70715,7 @@
     "fn source2_server::hook_finish_async_save": "(&crate::Sdk, *mut types::ISource2Server, bool, bool, bool, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void, bool, *mut types::ISource2Server, *mut core::ffi::c_void) -> i32>, *mut core::ffi::c_void, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void) -> ()>) -> u64",
     "fn source2_server::hook_game_create_network_string_tables": "(&crate::Sdk, *mut types::ISource2Server, bool, bool, bool, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void, bool, *mut types::ISource2Server, *mut core::ffi::c_void) -> i32>, *mut core::ffi::c_void, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void) -> ()>) -> u64",
     "fn source2_server::hook_game_frame": "(&crate::Sdk, *mut types::ISource2Server, bool, bool, bool, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void, bool, *mut types::ISource2Server, *mut bool, *mut bool, *mut bool, *mut core::ffi::c_void) -> i32>, *mut core::ffi::c_void, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void) -> ()>) -> u64",
+    "fn source2_server::hook_game_reset_string_tables": "(&crate::Sdk, *mut types::ISource2Server, bool, bool, bool, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void, bool, *mut types::ISource2Server, *mut core::ffi::c_void) -> i32>, *mut core::ffi::c_void, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void) -> ()>) -> u64",
     "fn source2_server::hook_game_server_steam_api_activated": "(&crate::Sdk, *mut types::ISource2Server, bool, bool, bool, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void, bool, *mut types::ISource2Server, *mut core::ffi::c_void) -> i32>, *mut core::ffi::c_void, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void) -> ()>) -> u64",
     "fn source2_server::hook_game_server_steam_api_deactivated": "(&crate::Sdk, *mut types::ISource2Server, bool, bool, bool, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void, bool, *mut types::ISource2Server, *mut core::ffi::c_void) -> i32>, *mut core::ffi::c_void, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void) -> ()>) -> u64",
     "fn source2_server::hook_get_active_world_name": "(&crate::Sdk, *mut types::ISource2Server, bool, bool, bool, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void, bool, *mut types::ISource2Server, *mut *const core::ffi::c_char) -> i32>, *mut core::ffi::c_void, Option<unsafe extern \"C\" fn(*mut core::ffi::c_void) -> ()>) -> u64",
@@ -73621,7 +73640,7 @@
     "public/engine2/iprerequisite_registry.h": "179ee44768dd4c6b2c2eb09ec79389a631056cb6e688a8cd99f9e02ac4e810b5",
     "public/engine2/iscreenshotcallback.h": "e1ab7c5510580c6f891ce5f062a386fdb4219528e5578f18a378919c21fac763",
     "public/engine2/isource2engine.h": "88dd9e86da212c22c2399e1a3bbc49da0e5c7a2ddff91c589ac26114beca2bd9",
-    "public/engine2/isource2server.h": "187c0cfe9a8c010628a4a749b6bed975b92b34d3a29c031bcb08c446046f4a3e",
+    "public/engine2/isource2server.h": "b457ce0b7a2a2757e59c5c366db9a2c0c30112f8ed44d8b5e0a8d7af958b6135",
     "public/engine2/isource2serverconfig.h": "13255de342a3d7f0282e744ef98418bb17194b4c2fde51c44839f1bacb4adfa5",
     "public/engine2/ivengineserver2.h": "5fd665b07f171c658f93a51d307f19bd65ada17f37653dc54fbdfbb3eca430b7",
     "public/engine2/networkgameserverbase.h": "f07b82cbe23ea5935848a195a73dee0d8e71332c69d0a0e01974bd3be1bbbeea",
@@ -73881,7 +73900,7 @@
     "thirdparty/protobuf-3.21.8/src/google/protobuf/unknown_field_set.h": "d430a0138db464ba43da9966e9b0b6730cd412959466ab680b1865c965c71f43",
     "thirdparty/protobuf-3.21.8/src/google/protobuf/wire_format_lite.h": "2403c97bf3813c5e75f48294f3a8ceee526a8a3ebe7545b23eeac8410e9c406c"
   },
-  "sdk_revision": "58bebeb6e4aa342159638a88f6e4c05bd493e246",
+  "sdk_revision": "64de8f6101e0697d935ff607b2da4e7dd3bc94c7",
   "target": "x86_64-pc-windows-msvc",
   "types": 672
 }

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <ISmmPlugin.h>
+#include "typed_hooks.hpp"
 #include <engine2/isource2server.h>
 #include <icvar.h>
 #include "rust_abi.hpp"
@@ -67,8 +68,8 @@ private:
     std::map<std::string, Command, std::less<>> m_Commands;
     std::map<std::string, std::vector<Subscription>, std::less<>> m_Listeners;
     std::vector<DispatchFrame> m_Frames;
-    KHook::Virtual<ICvar, void, ConCommandRef, const CCommandContext&, const CCommand&> m_DispatchHook;
-    KHook::Virtual<IServerGameClients, void, CPlayerSlot, const CCommand&> m_ClientHook;
+    PluginHook<ICvar, void, ConCommandRef, const CCommandContext&, const CCommand&> m_DispatchHook;
+    PluginHook<IServerGameClients, void, CPlayerSlot, const CCommand&> m_ClientHook;
 };
 
 extern CommandManager g_Commands;

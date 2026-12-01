@@ -99,8 +99,8 @@ void CommandManager::Initialize()
 
 void CommandManager::Shutdown()
 {
-    m_ClientHook.Remove(g_pSource2GameClients);
-    m_DispatchHook.Remove(g_pCVar);
+    m_ClientHook.Detach();
+    m_DispatchHook.Detach();
     m_Listeners.clear();
     m_Commands.clear();
     m_Frames.clear();
@@ -303,6 +303,9 @@ KHook::Return<void> CommandManager::Pre(const CCommandContext& context, const CC
 
 KHook::Return<void> CommandManager::Post(const CCommandContext& context, const CCommand& args)
 {
+    if (m_Frames.empty() || m_Frames.back().args != &args || m_Frames.back().slot != context.GetPlayerSlot().Get())
+        return {KHook::Action::Ignore};
+
     auto frame = std::move(m_Frames.back());
     m_Frames.pop_back();
     if (!frame.nested && args.ArgC())

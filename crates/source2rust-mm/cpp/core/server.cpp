@@ -35,9 +35,8 @@ void Source2RustPlugin::RemoveServerHooks()
 {
     if (!m_ServerTable)
         return;
-    auto* tableObject = reinterpret_cast<INetworkGameServer*>(&m_ServerTable);
-    m_SpawnServer.RemoveGlobal(tableObject);
-    m_ActivateServer.RemoveGlobal(tableObject);
+    m_SpawnServer.Detach();
+    m_ActivateServer.Detach();
     m_ServerTable = nullptr;
 }
 

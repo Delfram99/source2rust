@@ -1,6 +1,7 @@
 #pragma once
 
 #include <ISmmPlugin.h>
+#include "typed_hooks.hpp"
 #include <engine2/igameeventsystem.h>
 #include <networksystem/inetworkserializer.h>
 #include <networksystem/inetworkmessages.h>
@@ -87,8 +88,8 @@ private:
     static KHook::Return<void> Hook_PostEventPost(IGameEventSystem*, CSplitScreenSlot, bool, int clientCount, const uint64* clients, NetMessageInfo_t* type,
                                                   const CNetMessage* data, unsigned long, NetChannelBufType_t buffer);
 
-    KHook::Virtual<IGameEventSystem, void, CSplitScreenSlot, bool, int, const uint64*, NetMessageInfo_t*, const CNetMessage*, unsigned long, NetChannelBufType_t> m_PostEvent;
-    KHook::Virtual<INetChannel, void, ENetworkDisconnectionReason, const char*> m_ChannelShutdown;
+    PluginHook<IGameEventSystem, void, CSplitScreenSlot, bool, int, const uint64*, NetMessageInfo_t*, const CNetMessage*, unsigned long, NetChannelBufType_t> m_PostEvent;
+    PluginHook<INetChannel, void, ENetworkDisconnectionReason, const char*> m_ChannelShutdown;
     using SubscriptionMap = std::unordered_map<int, std::shared_ptr<const Subscriptions>>;
     std::array<SubscriptionMap, 2> m_Subscriptions;
     std::array<ClientFilter, ABSOLUTE_PLAYER_LIMIT> m_ClientFilters;

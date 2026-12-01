@@ -1,6 +1,7 @@
 #pragma once
 
 #include <ISmmPlugin.h>
+#include "core/typed_hooks.hpp"
 #include <engine2/isource2server.h>
 #include <engine2/networkgameserverbase.h>
 #include <engine2/inetworkserverservice.h>
@@ -129,27 +130,27 @@ private:
     bool InstallServerHooks(char* error, std::size_t maxlen);
     void RemoveServerHooks();
 
-    KHook::Virtual<IServerGameDLL, void, bool, bool, bool> m_GameFrame;
-    KHook::Virtual<INetworkServerService, void, const GameSessionConfiguration_t&, ISource2WorldSession*, const char*> m_StartupServer;
-    KHook::Virtual<IServerGameClients, void, CPlayerSlot, const char*, uint64, const char*, const char*, bool> m_OnClientConnected;
-    KHook::Virtual<IServerGameClients, void, CPlayerSlot, const char*, ClientPutInServerType_t, uint64> m_ClientPutInServer;
-    KHook::Virtual<IServerGameClients, void, CPlayerSlot, ENetworkDisconnectionReason, const char*, uint64, const char*> m_ClientDisconnect;
+    PluginHook<IServerGameDLL, void, bool, bool, bool> m_GameFrame;
+    PluginHook<INetworkServerService, void, const GameSessionConfiguration_t&, ISource2WorldSession*, const char*> m_StartupServer;
+    PluginHook<IServerGameClients, void, CPlayerSlot, const char*, uint64, const char*, const char*, bool> m_OnClientConnected;
+    PluginHook<IServerGameClients, void, CPlayerSlot, const char*, ClientPutInServerType_t, uint64> m_ClientPutInServer;
+    PluginHook<IServerGameClients, void, CPlayerSlot, ENetworkDisconnectionReason, const char*, uint64, const char*> m_ClientDisconnect;
 
-    KHook::Virtual<IServerGameClients, void, CPlayerSlot, bool, const char*, uint64> m_ClientActive;
-    KHook::Virtual<IServerGameClients, void, CPlayerSlot> m_ClientFullyConnect;
-    KHook::Virtual<IServerGameClients, void, CPlayerSlot> m_ClientSettingsChanged;
-    KHook::Virtual<IServerGameClients, void, CPlayerSlot> m_ClientVoice;
-    KHook::Virtual<IServerGameClients, void, CPlayerSlot, int, uint32, const void*> m_ClientSvcUserMessage;
-    KHook::Virtual<IServerGameClients, bool, CPlayerSlot, const char*, uint64, const char*, bool, CBufferString*> m_ClientConnect;
-    KHook::Virtual<IServerGameDLL, void, bool> m_PreWorldUpdate;
-    KHook::Virtual<IServerGameDLL, void, float> m_UpdateWhenNotInGame;
-    KHook::Virtual<IServerGameDLL, void, const char*> m_OnHostNameChanged;
-    KHook::Virtual<IServerGameDLL, void> m_GameServerSteamAPIActivated;
-    KHook::Virtual<IServerGameDLL, void> m_GameServerSteamAPIDeactivated;
-    KHook::Virtual<IServerGameDLL, void> m_PreFatalShutdown;
-    KHook::Virtual<IServerGameDLL, void, bool> m_ServerHibernationUpdate;
-    KHook::Virtual<INetworkGameServer, bool, const char*> m_SpawnServer;
-    KHook::Virtual<INetworkGameServer, bool> m_ActivateServer;
+    PluginHook<IServerGameClients, void, CPlayerSlot, bool, const char*, uint64> m_ClientActive;
+    PluginHook<IServerGameClients, void, CPlayerSlot> m_ClientFullyConnect;
+    PluginHook<IServerGameClients, void, CPlayerSlot> m_ClientSettingsChanged;
+    PluginHook<IServerGameClients, void, CPlayerSlot> m_ClientVoice;
+    PluginHook<IServerGameClients, void, CPlayerSlot, int, uint32, const void*> m_ClientSvcUserMessage;
+    PluginHook<IServerGameClients, bool, CPlayerSlot, const char*, uint64, const char*, bool, CBufferString*> m_ClientConnect;
+    PluginHook<IServerGameDLL, void, bool> m_PreWorldUpdate;
+    PluginHook<IServerGameDLL, void, float> m_UpdateWhenNotInGame;
+    PluginHook<IServerGameDLL, void, const char*> m_OnHostNameChanged;
+    PluginHook<IServerGameDLL, void> m_GameServerSteamAPIActivated;
+    PluginHook<IServerGameDLL, void> m_GameServerSteamAPIDeactivated;
+    PluginHook<IServerGameDLL, void> m_PreFatalShutdown;
+    PluginHook<IServerGameDLL, void, bool> m_ServerHibernationUpdate;
+    PluginHook<INetworkGameServer, bool, const char*> m_SpawnServer;
+    PluginHook<INetworkGameServer, bool> m_ActivateServer;
     void* m_ServerTable = nullptr;
     bool m_LevelInitialized = false;
     bool m_ButtonsPolling = false;

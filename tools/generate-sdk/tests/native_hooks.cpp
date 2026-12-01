@@ -1,4 +1,5 @@
 #include "hooks.hpp"
+#include "typed_hooks.hpp"
 
 #include <cassert>
 #include <chrono>
@@ -84,6 +85,8 @@ public:
     void* original = nullptr;
     void* current = nullptr;
     bool removed = false;
+    KHook::HookID_t hook_id = 1;
+    void (*notify_removed)(KHook::HookID_t) = nullptr;
     std::function<void()> on_remove;
 
     KHook::HookID_t SetupHook(void*, void*, void*, void*, void*, void*, void*, unsigned int, bool) override
@@ -91,14 +94,15 @@ public:
         std::abort();
     }
 
-    KHook::HookID_t SetupVirtualHook(void** vtable, int index, void* ctx, void*, void* before, void* after, void*, void*, unsigned int, bool) override
+    KHook::HookID_t SetupVirtualHook(void** vtable, int index, void* ctx, void* on_removed, void* before, void* after, void*, void*, unsigned int, bool) override
     {
         context = ctx;
+        notify_removed = reinterpret_cast<void (*)(KHook::HookID_t)>(on_removed);
         pre = before;
         post = after;
         original = vtable[index];
         removed = false;
-        return 1;
+        return hook_id;
     }
 
     void RemoveHook(KHook::HookID_t id, bool async, void (*)(KHook::HookID_t, void*), void*) override
@@ -388,10 +392,34 @@ void CheckFailedRegistration(HookHost& host, bool reject)
         assert(host.removed);
 }
 
+void CheckMetamodUnload(HookHost& host)
+{
+    Target<int> target;
+    {
+        source2rust::PluginHook<Target<int>, int, int> hook(&Target<int>::Read);
+        hook.Add(&target);
+        assert(hook.IsActive());
+        hook.Detach();
+        assert(!hook.IsActive() && !host.removed);
+        assert(host.notify_removed);
+
+        host.hook_id = 2;
+        hook.AddGlobal(&target);
+        host.notify_removed(1);
+        host.notify_removed = nullptr;
+        hook.AddGlobal(&target);
+        assert(hook.IsActive() && !host.notify_removed);
+        hook.Detach();
+    }
+    assert(!host.removed);
+    host.hook_id = 1;
+}
+
 int main()
 {
     HookHost host;
     KHook::__exported__khook = &host;
+    CheckMetamodUnload(host);
     for (const bool post : {false, true})
         for (const bool global : {false, true})
         {

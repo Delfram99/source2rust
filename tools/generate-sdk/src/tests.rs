@@ -281,6 +281,7 @@ fn native_hooks_preserve_dispatch_and_cleanup() -> Result<()> {
         .opt_level(0)
         .cargo_metadata(false)
         .include(root.join("crates/source2rust-sys/native"))
+        .include(root.join("crates/source2rust-mm/cpp/core"))
         .include(root.join("external/metamod-source/third_party/khook/include"))
         .get_compiler();
     let mut command = compiler.to_command();

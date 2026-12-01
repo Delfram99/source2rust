@@ -57929,7 +57929,7 @@ impl<'sdk> crate::Object<'sdk, types::CTraceFilter> {
         n_collision_group: i32,
         b_iterate_entities: bool,
     ) -> Result<crate::Owned<'sdk, types::CTraceFilter>, crate::CallError> {
-        let destroy: unsafe extern "C" fn(*mut types::CTraceFilter) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9571)?) };
+        let destroy: unsafe extern "C" fn(*mut types::CTraceFilter) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9574)?) };
 
         unsafe {
             crate::Owned::construct(sdk, Some(destroy), |output| {
@@ -57957,7 +57957,7 @@ impl<'sdk> crate::Object<'sdk, types::CTraceFilter> {
         n_collision_group: i32,
         b_iterate_entities: bool,
     ) -> Result<crate::Owned<'sdk, types::CTraceFilter>, crate::CallError> {
-        let destroy: unsafe extern "C" fn(*mut types::CTraceFilter) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9571)?) };
+        let destroy: unsafe extern "C" fn(*mut types::CTraceFilter) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9574)?) };
 
         unsafe {
             crate::Owned::construct(sdk, Some(destroy), |output| {
@@ -57991,7 +57991,7 @@ impl<'sdk> crate::Object<'sdk, types::CTraceFilter> {
         n_collision_group: i32,
         b_iterate_entities: bool,
     ) -> Result<crate::Owned<'sdk, types::CTraceFilter>, crate::CallError> {
-        let destroy: unsafe extern "C" fn(*mut types::CTraceFilter) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9571)?) };
+        let destroy: unsafe extern "C" fn(*mut types::CTraceFilter) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9574)?) };
 
         unsafe {
             crate::Owned::construct(sdk, Some(destroy), |output| {
@@ -59608,7 +59608,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlBuffer> {
         size: i32,
         n_flags: u32,
     ) -> Result<crate::Owned<'sdk, types::CUtlBuffer>, crate::CallError> {
-        let destroy: unsafe extern "C" fn(*mut types::CUtlBuffer) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9630)?) };
+        let destroy: unsafe extern "C" fn(*mut types::CUtlBuffer) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9633)?) };
 
         unsafe {
             crate::Owned::construct(sdk, Some(destroy), |output| {
@@ -59633,7 +59633,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlBuffer> {
         init_size: i32,
         n_flags: u32,
     ) -> Result<crate::Owned<'sdk, types::CUtlBuffer>, crate::CallError> {
-        let destroy: unsafe extern "C" fn(*mut types::CUtlBuffer) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9630)?) };
+        let destroy: unsafe extern "C" fn(*mut types::CUtlBuffer) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9633)?) };
 
         unsafe {
             crate::Owned::construct(sdk, Some(destroy), |output| {
@@ -59658,7 +59658,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlBuffer> {
         capacity: i32,
         flags: u32,
     ) -> Result<crate::Owned<'sdk, types::CUtlBuffer>, crate::CallError> {
-        let destroy: unsafe extern "C" fn(*mut types::CUtlBuffer) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9630)?) };
+        let destroy: unsafe extern "C" fn(*mut types::CUtlBuffer) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9633)?) };
 
         unsafe {
             crate::Owned::construct(sdk, Some(destroy), |output| {
@@ -59710,7 +59710,7 @@ impl<'sdk> crate::ConstObject<'sdk, types::CUtlString> {
         p_starting_dir: *const core::ffi::c_char,
     ) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -59731,7 +59731,7 @@ impl<'sdk> crate::ConstObject<'sdk, types::CUtlString> {
     #[inline]
     pub unsafe fn dir_name(&self) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -59752,7 +59752,7 @@ impl<'sdk> crate::ConstObject<'sdk, types::CUtlString> {
     #[inline]
     pub unsafe fn dotted_append(&self, string: *const core::ffi::c_char) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -59786,7 +59786,7 @@ impl<'sdk> crate::ConstObject<'sdk, types::CUtlString> {
     #[inline]
     pub unsafe fn base_filename(&self) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -59807,7 +59807,7 @@ impl<'sdk> crate::ConstObject<'sdk, types::CUtlString> {
     #[inline]
     pub unsafe fn extension_alloc(&self) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -59867,7 +59867,7 @@ impl<'sdk> crate::ConstObject<'sdk, types::CUtlString> {
     #[inline]
     pub unsafe fn left(&self, n_chars: i32) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -59922,7 +59922,7 @@ impl<'sdk> crate::ConstObject<'sdk, types::CUtlString> {
         b_case_sensitive: bool,
     ) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -59947,7 +59947,7 @@ impl<'sdk> crate::ConstObject<'sdk, types::CUtlString> {
         b_case_sensitive: bool,
     ) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -59972,7 +59972,7 @@ impl<'sdk> crate::ConstObject<'sdk, types::CUtlString> {
         b_case_sensitive: bool,
     ) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -59998,7 +59998,7 @@ impl<'sdk> crate::ConstObject<'sdk, types::CUtlString> {
         b_case_sensitive: bool,
     ) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -60023,7 +60023,7 @@ impl<'sdk> crate::ConstObject<'sdk, types::CUtlString> {
         psz_replacement: *const core::ffi::c_char,
     ) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -60048,7 +60048,7 @@ impl<'sdk> crate::ConstObject<'sdk, types::CUtlString> {
         c_replace: core::ffi::c_char,
     ) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -60069,7 +60069,7 @@ impl<'sdk> crate::ConstObject<'sdk, types::CUtlString> {
     #[inline]
     pub unsafe fn right(&self, n_chars: i32) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -60090,7 +60090,7 @@ impl<'sdk> crate::ConstObject<'sdk, types::CUtlString> {
     #[inline]
     pub unsafe fn slice(&self, n_start: i32, n_end: i32) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -60124,7 +60124,7 @@ impl<'sdk> crate::ConstObject<'sdk, types::CUtlString> {
     #[inline]
     pub unsafe fn strip_extension(&self) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -60145,7 +60145,7 @@ impl<'sdk> crate::ConstObject<'sdk, types::CUtlString> {
     #[inline]
     pub unsafe fn strip_filename(&self) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -60166,7 +60166,7 @@ impl<'sdk> crate::ConstObject<'sdk, types::CUtlString> {
     #[inline]
     pub unsafe fn strip_first_directory(&self) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -60187,7 +60187,7 @@ impl<'sdk> crate::ConstObject<'sdk, types::CUtlString> {
     #[inline]
     pub unsafe fn unqualified_filename_alloc(&self) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -60207,7 +60207,7 @@ impl<'sdk> crate::ConstObject<'sdk, types::CUtlString> {
     #[inline]
     pub unsafe fn add_with_i32(&self, rhs: i32) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -60230,7 +60230,7 @@ impl<'sdk> crate::ConstObject<'sdk, types::CUtlString> {
         p_other: *const core::ffi::c_char,
     ) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -60253,7 +60253,7 @@ impl<'sdk> crate::ConstObject<'sdk, types::CUtlString> {
         other: &impl crate::AsNative<types::CUtlString>,
     ) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -60371,7 +60371,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlString> {
         p_starting_dir: *const core::ffi::c_char,
     ) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -60457,7 +60457,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlString> {
     #[inline]
     pub unsafe fn dir_name(&self) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -60478,7 +60478,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlString> {
     #[inline]
     pub unsafe fn dotted_append(&self, string: *const core::ffi::c_char) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -60499,7 +60499,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlString> {
     #[inline]
     pub unsafe fn ellipsify(&self, n_chop: i32) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -60559,7 +60559,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlString> {
     #[inline]
     pub unsafe fn base_filename(&self) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -60597,7 +60597,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlString> {
     #[inline]
     pub unsafe fn extension_alloc(&self) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -60670,7 +60670,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlString> {
     #[inline]
     pub unsafe fn left(&self, n_chars: i32) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -60724,7 +60724,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlString> {
         p_str1: *const core::ffi::c_char,
         p_str2: *const core::ffi::c_char,
     ) -> Result<crate::Owned<'sdk, types::CUtlString>, crate::CallError> {
-        let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9726)?) };
+        let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(sdk, Some(destroy), |output| {
@@ -60762,7 +60762,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlString> {
         b_case_sensitive: bool,
     ) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -60800,7 +60800,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlString> {
         b_case_sensitive: bool,
     ) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -60825,7 +60825,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlString> {
         b_case_sensitive: bool,
     ) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -60851,7 +60851,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlString> {
         b_case_sensitive: bool,
     ) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -60876,7 +60876,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlString> {
         psz_replacement: *const core::ffi::c_char,
     ) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -60901,7 +60901,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlString> {
         c_replace: core::ffi::c_char,
     ) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -60922,7 +60922,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlString> {
     #[inline]
     pub unsafe fn right(&self, n_chars: i32) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -60982,7 +60982,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlString> {
     #[inline]
     pub unsafe fn slice(&self, n_start: i32, n_end: i32) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -61050,7 +61050,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlString> {
     #[inline]
     pub unsafe fn strip_extension(&self) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -61071,7 +61071,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlString> {
     #[inline]
     pub unsafe fn strip_filename(&self) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -61092,7 +61092,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlString> {
     #[inline]
     pub unsafe fn strip_first_directory(&self) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -61256,7 +61256,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlString> {
     #[inline]
     pub unsafe fn unqualified_filename_alloc(&self) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -61276,7 +61276,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlString> {
     #[inline]
     pub unsafe fn add_with_i32(&self, rhs: i32) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -61299,7 +61299,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlString> {
         p_other: *const core::ffi::c_char,
     ) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -61427,7 +61427,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlString> {
         other: &impl crate::AsNative<types::CUtlString>,
     ) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -61506,7 +61506,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlString> {
         sdk: &'sdk crate::Sdk,
         p_string: *const core::ffi::c_char,
     ) -> Result<crate::Owned<'sdk, types::CUtlString>, crate::CallError> {
-        let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9726)?) };
+        let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(sdk, Some(destroy), |output| {
@@ -61529,7 +61529,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlString> {
         sdk: &'sdk crate::Sdk,
         string: &impl crate::AsNative<types::CUtlString>,
     ) -> Result<crate::Owned<'sdk, types::CUtlString>, crate::CallError> {
-        let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9726)?) };
+        let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(sdk, Some(destroy), |output| {
@@ -61553,7 +61553,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlString> {
         p_string: *const core::ffi::c_char,
         length: i32,
     ) -> Result<crate::Owned<'sdk, types::CUtlString>, crate::CallError> {
-        let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9726)?) };
+        let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(sdk, Some(destroy), |output| {
@@ -61576,7 +61576,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlString> {
         sdk: &'sdk crate::Sdk,
         string: &impl crate::AsNative<types::CBufferString>,
     ) -> Result<crate::Owned<'sdk, types::CUtlString>, crate::CallError> {
-        let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9726)?) };
+        let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(sdk, Some(destroy), |output| {
@@ -61600,7 +61600,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlString> {
     /// valid until Drop; never pass this storage to native delete or Release.
     #[inline]
     pub unsafe fn new(sdk: &'sdk crate::Sdk) -> Result<crate::Owned<'sdk, types::CUtlString>, crate::CallError> {
-        let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9726)?) };
+        let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9729)?) };
 
         unsafe { crate::Owned::construct(sdk, Some(destroy), |output| crate::raw::utl_string::new(sdk, output)) }
     }
@@ -61698,7 +61698,7 @@ impl<'sdk> crate::Object<'sdk, types::CUtlString> {
         sdk: &'sdk crate::Sdk,
         text: *const core::ffi::c_char,
     ) -> Result<crate::Owned<'sdk, types::CUtlString>, crate::CallError> {
-        let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9726)?) };
+        let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9729)?) };
 
         unsafe { crate::Owned::construct(sdk, Some(destroy), |output| crate::raw::utl_string::from_text(sdk, text, output)) }
     }
@@ -65093,7 +65093,7 @@ impl<'sdk> crate::ConstObject<'sdk, types::ConVarRefAbstract> {
         slot: &impl crate::AsNative<types::CSplitScreenSlot>,
     ) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -65438,7 +65438,7 @@ impl<'sdk> crate::ConstObject<'sdk, types::ConVarRefAbstract> {
     #[inline]
     pub unsafe fn as_string(&self, slot: i32) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -65731,7 +65731,7 @@ impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
         slot: &impl crate::AsNative<types::CSplitScreenSlot>,
     ) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -66246,7 +66246,7 @@ impl<'sdk> crate::Object<'sdk, types::ConVarRefAbstract> {
     #[inline]
     pub unsafe fn as_string(&self, slot: i32) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -86318,7 +86318,7 @@ impl<'sdk> crate::Object<'sdk, types::IFileSystem> {
         b_strip_newline: bool,
     ) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -93641,7 +93641,7 @@ impl<'sdk> crate::Object<'sdk, types::IFlattenedSerializers> {
         b_include_class_names: bool,
     ) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -104538,7 +104538,7 @@ impl<'sdk> crate::ConstObject<'sdk, types::IGameSpawnGroupMgr> {
     #[inline]
     pub unsafe fn name(&self) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -104559,7 +104559,7 @@ impl<'sdk> crate::ConstObject<'sdk, types::IGameSpawnGroupMgr> {
     #[inline]
     pub unsafe fn save_restore_context_string(&self) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -104801,7 +104801,7 @@ impl<'sdk> crate::Object<'sdk, types::IGameSpawnGroupMgr> {
     #[inline]
     pub unsafe fn name(&self) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -104856,7 +104856,7 @@ impl<'sdk> crate::Object<'sdk, types::IGameSpawnGroupMgr> {
     #[inline]
     pub unsafe fn save_restore_context_string(&self) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -181145,6 +181145,39 @@ impl<'sdk> crate::Object<'sdk, types::ISource2Server> {
         })
     }
 
+    /// SDK: `ISource2Server::GameResetStringTables`.
+    #[doc(alias = "GameResetStringTables")]
+    /// C++: `ISource2Server::GameResetStringTables void ()`.
+    ///
+    /// # Safety
+    /// Keep the host and all native objects alive on the game thread. Follow the
+    /// original operation's threading and callback contracts.
+    /// Follow the original operation's aliasing, ownership and retained-pointer contracts.
+    #[inline]
+    pub unsafe fn game_reset_string_tables(&self) -> Result<(), crate::CallError> {
+        unsafe { crate::raw::source2_server::game_reset_string_tables(self.sdk, self.as_ptr()) }
+    }
+
+    /// Binds C++ `ISource2Server::GameResetStringTables void ()` using its compiler-derived virtual slot.
+    ///
+    /// # Safety
+    /// Keep the native object alive until all instance hooks are removed. Calls and
+    /// hooks retain the NativeFunction game-thread, signature and ownership contracts.
+    pub unsafe fn game_reset_string_tables_function(
+        &self,
+        scope: source2rust_host::native_functions::VirtualScope,
+    ) -> Result<source2rust_host::native_functions::NativeFunction<(*mut types::ISource2Server,), ()>, crate::NativeAccessError> {
+        let index = unsafe { crate::raw::source2_server::game_reset_string_tables_virtual_index(self.sdk)? };
+
+        Ok(unsafe {
+            source2rust_host::native_functions::NativeFunction::from_virtual(
+                self.as_ptr() as *mut core::ffi::c_void,
+                index as usize,
+                scope,
+            )?
+        })
+    }
+
     /// SDK: `ISource2Server::GameServerSteamAPIActivated`.
     #[doc(alias = "GameServerSteamAPIActivated")]
     /// C++: `ISource2Server::GameServerSteamAPIActivated void ()`.
@@ -184628,6 +184661,48 @@ impl<'sdk> crate::Object<'sdk, types::ISource2Server> {
 
         let token = unsafe {
             crate::raw::source2_server::hook_game_frame(self.sdk, self.as_ptr(), whole_vtable, post, any_thread, callback, data, release)?
+        };
+        Ok(crate::Subscription::new(self.sdk, token, cancel))
+    }
+
+    /// SDK: `ISource2Server::GameResetStringTables`.
+    #[doc(alias = "ISource2Server_HookGameResetStringTables_1200bece")]
+    /// Hooks this instance, or its entire vtable when `whole_vtable` is true.
+    /// Installation may finish asynchronously when the vtable is already hooked.
+    /// `post` selects after/before the original call. Return `HookAction` as `i32`;
+    /// arguments and the result pointer are borrowed only for this callback.
+    /// With `any_thread`, synchronize userdata and never call game-thread APIs or wait for the game thread.
+    /// C++: `::source2rust::sdk_adapters::ISource2Server_HookGameResetStringTables_1200bece uint64_t (ISource2Server *, bool, bool, bool, source2rust::sdk_adapters::ISource2Server_HookGameResetStringTables_1200bece_Callback, void *, void (*)(void *))`.
+    ///
+    /// # Safety
+    /// Keep the host and all native objects alive on the game thread. Follow the
+    /// original operation's threading and callback contracts.
+    /// Registration owns userdata only on success. Keep retained native owners alive until
+    /// explicit unsubscribe or plugin cleanup; cancel before its destruction or a map change.
+    /// Callbacks and release must not unwind. Use unsubscribe() to observe cancellation errors.
+    #[inline]
+    pub unsafe fn hook_game_reset_string_tables(
+        &self,
+        whole_vtable: bool,
+        post: bool,
+        any_thread: bool,
+        callback: Option<unsafe extern "C" fn(*mut core::ffi::c_void, bool, *mut types::ISource2Server, *mut core::ffi::c_void) -> i32>,
+        data: *mut core::ffi::c_void,
+        release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
+    ) -> Result<Option<crate::Subscription>, crate::CallError> {
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(self.sdk.resolve_operation(4386)?) };
+
+        let token = unsafe {
+            crate::raw::source2_server::hook_game_reset_string_tables(
+                self.sdk,
+                self.as_ptr(),
+                whole_vtable,
+                post,
+                any_thread,
+                callback,
+                data,
+                release,
+            )?
         };
         Ok(crate::Subscription::new(self.sdk, token, cancel))
     }
@@ -189765,7 +189840,7 @@ impl<'sdk> crate::ConstObject<'sdk, types::ISpawnGroup> {
     #[inline]
     pub unsafe fn describe(&self) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -190600,7 +190675,7 @@ impl<'sdk> crate::Object<'sdk, types::ISpawnGroup> {
     #[inline]
     pub unsafe fn describe(&self) -> Result<crate::Owned<'_, types::CUtlString>, crate::CallError> {
         let destroy: unsafe extern "C" fn(*mut types::CUtlString) -> bool =
-            unsafe { core::mem::transmute(self.sdk.resolve_operation(9726)?) };
+            unsafe { core::mem::transmute(self.sdk.resolve_operation(9729)?) };
 
         unsafe {
             crate::Owned::construct(self.sdk, Some(destroy), |output| {
@@ -247141,7 +247216,7 @@ impl<'sdk> crate::Object<'sdk, types::StartPlaytimeTrackingResult_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8141)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8144)?) };
 
         let token = unsafe { crate::raw::start_playtime_tracking_result_t::call_result(sdk, call, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -247164,7 +247239,7 @@ impl<'sdk> crate::Object<'sdk, types::StartPlaytimeTrackingResult_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8141)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8144)?) };
 
         let token = unsafe { crate::raw::start_playtime_tracking_result_t::subscribe(sdk, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -247313,7 +247388,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamAPICallCompleted_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8150)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8153)?) };
 
         let token = unsafe { crate::raw::steam_api_call_completed_t::call_result(sdk, call, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -247336,7 +247411,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamAPICallCompleted_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8150)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8153)?) };
 
         let token = unsafe { crate::raw::steam_api_call_completed_t::subscribe(sdk, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -247375,7 +247450,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamInventoryDefinitionUpdate_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8507)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8510)?) };
 
         let token = unsafe { crate::raw::steam_inventory_definition_update_t::call_result(sdk, call, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -247398,7 +247473,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamInventoryDefinitionUpdate_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8507)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8510)?) };
 
         let token = unsafe { crate::raw::steam_inventory_definition_update_t::subscribe(sdk, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -247597,7 +247672,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamInventoryEligiblePromoItemDefIDs_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8518)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8521)?) };
 
         let token = unsafe { crate::raw::steam_inventory_eligible_promo_item_def_i_ds_t::call_result(sdk, call, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -247620,7 +247695,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamInventoryEligiblePromoItemDefIDs_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8518)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8521)?) };
 
         let token = unsafe { crate::raw::steam_inventory_eligible_promo_item_def_i_ds_t::subscribe(sdk, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -247697,7 +247772,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamInventoryFullUpdate_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8523)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8526)?) };
 
         let token = unsafe { crate::raw::steam_inventory_full_update_t::call_result(sdk, call, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -247720,7 +247795,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamInventoryFullUpdate_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8523)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8526)?) };
 
         let token = unsafe { crate::raw::steam_inventory_full_update_t::subscribe(sdk, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -247833,7 +247908,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamInventoryRequestPricesResult_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8530)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8533)?) };
 
         let token = unsafe { crate::raw::steam_inventory_request_prices_result_t::call_result(sdk, call, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -247856,7 +247931,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamInventoryRequestPricesResult_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8530)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8533)?) };
 
         let token = unsafe { crate::raw::steam_inventory_request_prices_result_t::subscribe(sdk, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -247969,7 +248044,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamInventoryResultReady_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8537)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8540)?) };
 
         let token = unsafe { crate::raw::steam_inventory_result_ready_t::call_result(sdk, call, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -247992,7 +248067,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamInventoryResultReady_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8537)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8540)?) };
 
         let token = unsafe { crate::raw::steam_inventory_result_ready_t::subscribe(sdk, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -248141,7 +248216,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamInventoryStartPurchaseResult_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8546)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8549)?) };
 
         let token = unsafe { crate::raw::steam_inventory_start_purchase_result_t::call_result(sdk, call, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -248164,7 +248239,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamInventoryStartPurchaseResult_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8546)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8549)?) };
 
         let token = unsafe { crate::raw::steam_inventory_start_purchase_result_t::subscribe(sdk, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -248425,7 +248500,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamNetAuthenticationStatus_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8561)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8564)?) };
 
         let token = unsafe { crate::raw::steam_net_authentication_status_t::call_result(sdk, call, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -248448,7 +248523,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamNetAuthenticationStatus_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8561)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8564)?) };
 
         let token = unsafe { crate::raw::steam_net_authentication_status_t::subscribe(sdk, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -249827,7 +249902,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamNetConnectionStatusChangedCallback_t>
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8636)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8639)?) };
 
         let token = unsafe { crate::raw::steam_net_connection_status_changed_callback_t::call_result(sdk, call, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -249850,7 +249925,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamNetConnectionStatusChangedCallback_t>
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8636)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8639)?) };
 
         let token = unsafe { crate::raw::steam_net_connection_status_changed_callback_t::subscribe(sdk, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -250276,7 +250351,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamNetworkingFakeIPResult_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8660)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8663)?) };
 
         let token = unsafe { crate::raw::steam_networking_fake_ip_result_t::call_result(sdk, call, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -250299,7 +250374,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamNetworkingFakeIPResult_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8660)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8663)?) };
 
         let token = unsafe { crate::raw::steam_networking_fake_ip_result_t::subscribe(sdk, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -252278,7 +252353,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamNetworkingMessagesSessionFailed_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8787)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8790)?) };
 
         let token = unsafe { crate::raw::steam_networking_messages_session_failed_t::call_result(sdk, call, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -252301,7 +252376,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamNetworkingMessagesSessionFailed_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8787)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8790)?) };
 
         let token = unsafe { crate::raw::steam_networking_messages_session_failed_t::subscribe(sdk, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -252390,7 +252465,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamNetworkingMessagesSessionRequest_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8792)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8795)?) };
 
         let token = unsafe { crate::raw::steam_networking_messages_session_request_t::call_result(sdk, call, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -252413,7 +252488,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamNetworkingMessagesSessionRequest_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8792)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(8795)?) };
 
         let token = unsafe { crate::raw::steam_networking_messages_session_request_t::subscribe(sdk, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -252680,7 +252755,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamRelayNetworkStatus_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9038)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9041)?) };
 
         let token = unsafe { crate::raw::steam_relay_network_status_t::call_result(sdk, call, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -252703,7 +252778,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamRelayNetworkStatus_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9038)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9041)?) };
 
         let token = unsafe { crate::raw::steam_relay_network_status_t::subscribe(sdk, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -252816,7 +252891,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamServerConnectFailure_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9045)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9048)?) };
 
         let token = unsafe { crate::raw::steam_server_connect_failure_t::call_result(sdk, call, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -252839,7 +252914,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamServerConnectFailure_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9045)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9048)?) };
 
         let token = unsafe { crate::raw::steam_server_connect_failure_t::subscribe(sdk, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -252878,7 +252953,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamServersConnected_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9048)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9051)?) };
 
         let token = unsafe { crate::raw::steam_servers_connected_t::call_result(sdk, call, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -252901,7 +252976,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamServersConnected_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9048)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9051)?) };
 
         let token = unsafe { crate::raw::steam_servers_connected_t::subscribe(sdk, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -252978,7 +253053,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamServersDisconnected_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9053)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9056)?) };
 
         let token = unsafe { crate::raw::steam_servers_disconnected_t::call_result(sdk, call, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -253001,7 +253076,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamServersDisconnected_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9053)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9056)?) };
 
         let token = unsafe { crate::raw::steam_servers_disconnected_t::subscribe(sdk, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -253040,7 +253115,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamShutdown_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9056)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9059)?) };
 
         let token = unsafe { crate::raw::steam_shutdown_t::call_result(sdk, call, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -253063,7 +253138,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamShutdown_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9056)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9059)?) };
 
         let token = unsafe { crate::raw::steam_shutdown_t::subscribe(sdk, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -254296,7 +254371,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamUGCQueryCompleted_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9413)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9416)?) };
 
         let token = unsafe { crate::raw::steam_ugc_query_completed_t::call_result(sdk, call, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -254319,7 +254394,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamUGCQueryCompleted_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9413)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9416)?) };
 
         let token = unsafe { crate::raw::steam_ugc_query_completed_t::subscribe(sdk, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -254444,7 +254519,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamUGCRequestUGCDetailsResult_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9420)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9423)?) };
 
         let token = unsafe { crate::raw::steam_ugc_request_ugc_details_result_t::call_result(sdk, call, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -254467,7 +254542,7 @@ impl<'sdk> crate::Object<'sdk, types::SteamUGCRequestUGCDetailsResult_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9420)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9423)?) };
 
         let token = unsafe { crate::raw::steam_ugc_request_ugc_details_result_t::subscribe(sdk, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -254544,7 +254619,7 @@ impl<'sdk> crate::Object<'sdk, types::StopPlaytimeTrackingResult_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9534)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9537)?) };
 
         let token = unsafe { crate::raw::stop_playtime_tracking_result_t::call_result(sdk, call, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -254567,7 +254642,7 @@ impl<'sdk> crate::Object<'sdk, types::StopPlaytimeTrackingResult_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9534)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9537)?) };
 
         let token = unsafe { crate::raw::stop_playtime_tracking_result_t::subscribe(sdk, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -254726,7 +254801,7 @@ impl<'sdk> crate::Object<'sdk, types::StringList> {
         p_string: *const core::ffi::c_char,
         p_separator: *const core::ffi::c_char,
     ) -> Result<crate::Owned<'sdk, types::StringList>, crate::CallError> {
-        let destroy: unsafe extern "C" fn(*mut types::StringList) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9542)?) };
+        let destroy: unsafe extern "C" fn(*mut types::StringList) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9545)?) };
 
         unsafe {
             crate::Owned::construct(sdk, Some(destroy), |output| {
@@ -254751,7 +254826,7 @@ impl<'sdk> crate::Object<'sdk, types::StringList> {
         p_separators: *const *const core::ffi::c_char,
         n_separators: i32,
     ) -> Result<crate::Owned<'sdk, types::StringList>, crate::CallError> {
-        let destroy: unsafe extern "C" fn(*mut types::StringList) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9542)?) };
+        let destroy: unsafe extern "C" fn(*mut types::StringList) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9545)?) };
 
         unsafe {
             crate::Owned::construct(sdk, Some(destroy), |output| {
@@ -254775,7 +254850,7 @@ impl<'sdk> crate::Object<'sdk, types::StringList> {
     /// valid until Drop; never pass this storage to native delete or Release.
     #[inline]
     pub unsafe fn new(sdk: &'sdk crate::Sdk) -> Result<crate::Owned<'sdk, types::StringList>, crate::CallError> {
-        let destroy: unsafe extern "C" fn(*mut types::StringList) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9542)?) };
+        let destroy: unsafe extern "C" fn(*mut types::StringList) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9545)?) };
 
         unsafe { crate::Owned::construct(sdk, Some(destroy), |output| crate::raw::string_list::new(sdk, output)) }
     }
@@ -255180,7 +255255,7 @@ impl<'sdk> crate::Object<'sdk, types::SubmitItemUpdateResult_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9568)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9571)?) };
 
         let token = unsafe { crate::raw::submit_item_update_result_t::call_result(sdk, call, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -255203,7 +255278,7 @@ impl<'sdk> crate::Object<'sdk, types::SubmitItemUpdateResult_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9568)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9571)?) };
 
         let token = unsafe { crate::raw::submit_item_update_result_t::subscribe(sdk, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -255352,7 +255427,7 @@ impl<'sdk> crate::Object<'sdk, types::UserFavoriteItemsListChanged_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9602)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9605)?) };
 
         let token = unsafe { crate::raw::user_favorite_items_list_changed_t::call_result(sdk, call, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -255375,7 +255450,7 @@ impl<'sdk> crate::Object<'sdk, types::UserFavoriteItemsListChanged_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9602)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9605)?) };
 
         let token = unsafe { crate::raw::user_favorite_items_list_changed_t::subscribe(sdk, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -255452,7 +255527,7 @@ impl<'sdk> crate::Object<'sdk, types::UserSubscribedItemsListChanged_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9607)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9610)?) };
 
         let token = unsafe { crate::raw::user_subscribed_items_list_changed_t::call_result(sdk, call, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -255475,7 +255550,7 @@ impl<'sdk> crate::Object<'sdk, types::UserSubscribedItemsListChanged_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9607)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9610)?) };
 
         let token = unsafe { crate::raw::user_subscribed_items_list_changed_t::subscribe(sdk, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -255648,7 +255723,7 @@ impl<'sdk> crate::Object<'sdk, types::ValidateAuthTicketResponse_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9804)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9807)?) };
 
         let token = unsafe { crate::raw::validate_auth_ticket_response_t::call_result(sdk, call, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -255671,7 +255746,7 @@ impl<'sdk> crate::Object<'sdk, types::ValidateAuthTicketResponse_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9804)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9807)?) };
 
         let token = unsafe { crate::raw::validate_auth_ticket_response_t::subscribe(sdk, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -261136,7 +261211,7 @@ impl<'sdk> crate::Object<'sdk, types::WorkshopEULAStatus_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9986)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9989)?) };
 
         let token = unsafe { crate::raw::workshop_eula_status_t::call_result(sdk, call, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))
@@ -261159,7 +261234,7 @@ impl<'sdk> crate::Object<'sdk, types::WorkshopEULAStatus_t> {
         data: *mut core::ffi::c_void,
         release: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
     ) -> Result<Option<crate::Subscription>, crate::CallError> {
-        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9986)?) };
+        let cancel: unsafe extern "C" fn(u64, *mut bool) -> bool = unsafe { core::mem::transmute(sdk.resolve_operation(9989)?) };
 
         let token = unsafe { crate::raw::workshop_eula_status_t::subscribe(sdk, callback, data, release)? };
         Ok(crate::Subscription::new(sdk, token, cancel))

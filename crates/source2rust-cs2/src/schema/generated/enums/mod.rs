@@ -137,6 +137,8 @@ pub mod CNmClipDocEvent_EntityAttribute_Type_t;
 pub mod CNmClipDocumentAdditiveBaseFrame_t;
 /// Schema metadata and values for `CNmClipDocument::AdditiveType_t`.
 pub mod CNmClipDocumentAdditiveType_t;
+/// Schema metadata and values for `CNmClipDocument::SpeedScale_t`.
+pub mod CNmClipDocumentSpeedScale_t;
 /// Schema metadata and values for `CNmClothEvent::Type_t`.
 pub mod CNmClothEventType_t;
 /// Schema metadata and values for `CNmCurrentSyncEventNode::InfoType_t`.
@@ -1345,6 +1347,7 @@ pub const ALL: &[&SchemaEnum] = &[
     &CNmClipDocEvent_EntityAttribute_Type_t::ENUM,
     &CNmClipDocumentAdditiveBaseFrame_t::ENUM,
     &CNmClipDocumentAdditiveType_t::ENUM,
+    &CNmClipDocumentSpeedScale_t::ENUM,
     &CNmClothEventType_t::ENUM,
     &CNmCurrentSyncEventNodeInfoType_t::ENUM,
     &CNmEventRelevance_t::ENUM,

@@ -48,9 +48,10 @@ void UserMessageManager::Initialize()
 
 void UserMessageManager::Shutdown()
 {
-    m_PostEvent.Remove(g_pGameEventSystem);
+    m_PostEvent.Detach();
     for (int slot = 0; slot < ABSOLUTE_PLAYER_LIMIT; ++slot)
         DisconnectClient(slot);
+    m_ChannelShutdown.Detach();
     for (auto& subscriptions : m_Subscriptions)
         subscriptions.clear();
     m_Messages.clear();

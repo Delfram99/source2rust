@@ -96,24 +96,24 @@ void Source2RustPlugin::InstallHooks()
 void Source2RustPlugin::RemoveHooks()
 {
     voice::Shutdown();
-    m_GameFrame.Remove(g_pSource2Server);
-    m_StartupServer.Remove(g_pNetworkServerService);
-    m_OnClientConnected.Remove(g_pSource2GameClients);
-    m_ClientPutInServer.Remove(g_pSource2GameClients);
-    m_ClientDisconnect.Remove(g_pSource2GameClients);
-    m_ClientActive.Remove(g_pSource2GameClients);
-    m_ClientFullyConnect.Remove(g_pSource2GameClients);
-    m_ClientSettingsChanged.Remove(g_pSource2GameClients);
-    m_ClientVoice.Remove(g_pSource2GameClients);
-    m_ClientSvcUserMessage.Remove(g_pSource2GameClients);
-    m_ClientConnect.Remove(g_pSource2GameClients);
-    m_PreWorldUpdate.Remove(g_pSource2Server);
-    m_UpdateWhenNotInGame.Remove(g_pSource2Server);
-    m_OnHostNameChanged.Remove(g_pSource2Server);
-    m_GameServerSteamAPIActivated.Remove(g_pSource2Server);
-    m_GameServerSteamAPIDeactivated.Remove(g_pSource2Server);
-    m_PreFatalShutdown.Remove(g_pSource2Server);
-    m_ServerHibernationUpdate.Remove(g_pSource2Server);
+    m_GameFrame.Detach();
+    m_StartupServer.Detach();
+    m_OnClientConnected.Detach();
+    m_ClientPutInServer.Detach();
+    m_ClientDisconnect.Detach();
+    m_ClientActive.Detach();
+    m_ClientFullyConnect.Detach();
+    m_ClientSettingsChanged.Detach();
+    m_ClientVoice.Detach();
+    m_ClientSvcUserMessage.Detach();
+    m_ClientConnect.Detach();
+    m_PreWorldUpdate.Detach();
+    m_UpdateWhenNotInGame.Detach();
+    m_OnHostNameChanged.Detach();
+    m_GameServerSteamAPIActivated.Detach();
+    m_GameServerSteamAPIDeactivated.Detach();
+    m_PreFatalShutdown.Detach();
+    m_ServerHibernationUpdate.Detach();
     RemoveServerHooks();
 }
 
@@ -197,7 +197,7 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
     if (!vscript::Initialize(g_SMAPI->GetBaseDir(), error, maxlen))
         return false;
 
-    if (!g_Events.Initialize(error, maxlen))
+    if (!g_Events.Initialize(late, error, maxlen))
     {
         vscript::Shutdown();
         return false;

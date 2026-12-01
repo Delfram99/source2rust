@@ -35,6 +35,8 @@
 #include "dispatch.hpp"
 #include "gamedata.hpp"
 #include "logger.hpp"
+#include "utils/module.hpp"
+#include "utils/utils.hpp"
 #include "../natives/console.hpp"
 
 #include <algorithm>
@@ -48,7 +50,7 @@ EventManager::EventManager() : m_FireHook(&IGameEventManager2::FireEvent, this, 
 {
 }
 
-bool EventManager::Initialize(char* error, std::size_t maxlen)
+bool EventManager::Initialize(bool late, char* error, std::size_t maxlen)
 {
     auto* init = g_GameData.ResolveSignature("CGameEventManager_Init", error, maxlen);
     if (!init)
@@ -58,6 +60,17 @@ bool EventManager::Initialize(char* error, std::size_t maxlen)
     if (!listener)
         return false;
 
+    if (late)
+    {
+        auto* table = utils::CModule::FindVirtualTable(init, "CGameEventManager");
+        if (!table)
+        {
+            utils::SetError(error, maxlen, "Source2Rust could not find CGameEventManager vtable");
+            return false;
+        }
+        m_FireHook.AddGlobal(reinterpret_cast<IGameEventManager2*>(&table));
+    }
+
     m_GetClientListener = reinterpret_cast<decltype(m_GetClientListener)>(listener);
     m_InitHook = std::make_unique<KHook::Function<bool, IGameEventManager2*>>(this, nullptr, &EventManager::Hook_Init);
     m_InitHook->Configure(reinterpret_cast<bool (*)(IGameEventManager2*)>(init));
@@ -66,18 +79,22 @@ bool EventManager::Initialize(char* error, std::size_t maxlen)
 
 KHook::Return<bool> EventManager::Hook_Init(IGameEventManager2* manager)
 {
+    BindManager(manager);
+    return {KHook::Action::Ignore, true};
+}
+
+void EventManager::BindManager(IGameEventManager2* manager)
+{
     if (m_Manager != manager)
     {
         if (m_Manager)
-        {
-            m_FireHook.Remove(m_Manager);
             m_Manager->RemoveListener(this);
-        }
+
+        m_FireHook.ClearHooks();
         m_Manager = manager;
         m_FireHook.Add(manager);
     }
     RegisterListeners();
-    return {KHook::Action::Ignore, true};
 }
 
 bool EventManager::AddListener(const char* name)
@@ -150,6 +167,8 @@ int32_t EventManager::Dispatch(IGameEvent* event, S2REventContext& context, int3
 
 KHook::Return<bool> EventManager::Hook_FireEvent(IGameEventManager2* manager, IGameEvent* event, bool dontBroadcast)
 {
+    if (!m_Manager)
+        BindManager(manager);
     if (!event)
     {
         m_Pending.push_back({nullptr, {dontBroadcast}});
@@ -261,9 +280,9 @@ void EventManager::ClearPlugin(uintptr_t pluginId)
 void EventManager::Shutdown()
 {
     m_InitHook.reset();
+    m_FireHook.Detach();
     if (m_Manager)
     {
-        m_FireHook.Remove(m_Manager);
         m_Manager->RemoveListener(this);
         for (auto& [event, owner] : m_OwnedEvents)
             m_Manager->FreeEvent(event);
