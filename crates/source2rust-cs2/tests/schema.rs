@@ -607,8 +607,7 @@ unsafe extern "C" fn interface(name: *const c_char, version: i32) -> *const c_vo
             std::ptr::from_ref(&*API).cast()
         }
         b"RSTraceApi" => {
-            static TRACE: std::sync::LazyLock<source2rust_abi::RSTraceApi> =
-                std::sync::LazyLock::new(source2rust_abi::RSTraceApi::default);
+            static TRACE: std::sync::LazyLock<source2rust_abi::RSTraceApi> = std::sync::LazyLock::new(source2rust_abi::RSTraceApi::default);
             (&*TRACE as *const source2rust_abi::RSTraceApi).cast()
         }
         b"RSCustomHudApi" => {
@@ -623,12 +622,11 @@ unsafe extern "C" fn interface(name: *const c_char, version: i32) -> *const c_vo
             std::ptr::from_ref(&*CUSTOM_HUD).cast()
         }
         b"RSEngineApi" => {
-            static ENGINE: std::sync::LazyLock<source2rust_abi::RSEngineApi> =
-                std::sync::LazyLock::new(|| source2rust_abi::RSEngineApi {
-                    emit_sound: Some(emit_sound_params),
-                    dispatch_particle: Some(interaction_tests::particle),
-                    ..Default::default()
-                });
+            static ENGINE: std::sync::LazyLock<source2rust_abi::RSEngineApi> = std::sync::LazyLock::new(|| source2rust_abi::RSEngineApi {
+                emit_sound: Some(emit_sound_params),
+                dispatch_particle: Some(interaction_tests::particle),
+                ..Default::default()
+            });
             std::ptr::from_ref(&*ENGINE).cast()
         }
         b"RSUserMessageApi" => {

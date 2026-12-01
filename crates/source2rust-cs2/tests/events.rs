@@ -42,6 +42,7 @@ unsafe extern "C" fn set_string(event: *mut c_void, _: u32, value: *const c_char
 unsafe extern "C" fn get_bool(_: *mut c_void, _: u32) -> bool {
     false
 }
+
 unsafe extern "C" fn get_handle(_: *mut c_void, _: u32) -> i32 {
     -1
 }
@@ -153,8 +154,7 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
             std::ptr::from_ref(&*API).cast()
         }
         b"RSTraceApi" => {
-            static TRACE: std::sync::LazyLock<source2rust_abi::RSTraceApi> =
-                std::sync::LazyLock::new(source2rust_abi::RSTraceApi::default);
+            static TRACE: std::sync::LazyLock<source2rust_abi::RSTraceApi> = std::sync::LazyLock::new(source2rust_abi::RSTraceApi::default);
             (&*TRACE as *const source2rust_abi::RSTraceApi).cast()
         }
         b"RSCustomHudApi" => {
@@ -175,6 +175,7 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         _ => std::ptr::null(),
     }
 }
+
 unsafe extern "C" fn log(_: u32, _: *const c_char) {}
 
 #[game_event_handler(PRE)]

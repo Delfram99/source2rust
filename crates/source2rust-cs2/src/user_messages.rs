@@ -143,6 +143,7 @@ impl TryFrom<ECstrike15UserMessages> for i32 {
 
 impl TryFrom<CLC_Messages> for i32 {
     type Error = core::num::TryFromIntError;
+
     fn try_from(message: CLC_Messages) -> Result<Self, Self::Error> {
         message.0.try_into()
     }
@@ -150,6 +151,7 @@ impl TryFrom<CLC_Messages> for i32 {
 
 impl TryFrom<NET_Messages> for i32 {
     type Error = core::num::TryFromIntError;
+
     fn try_from(message: NET_Messages) -> Result<Self, Self::Error> {
         message.0.try_into()
     }
@@ -166,6 +168,7 @@ pub fn message_id(name: &str) -> i32 {
         (&crate::schema::generated::enums::CLC_Messages::ENUM, "clc_"),
         (&crate::schema::generated::enums::NET_Messages::ENUM, "net_"),
     ];
+
     for (schema, prefix) in enums {
         if let Some(item) = schema
             .items
@@ -175,5 +178,6 @@ pub fn message_id(name: &str) -> i32 {
             return i32::try_from(item.value).expect("user message ID exceeds the ABI range");
         }
     }
+
     panic!("unknown user message '{name}'");
 }

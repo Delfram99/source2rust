@@ -19,9 +19,11 @@ thread_local! {
 unsafe extern "C" fn register(id: i32, callback: *const c_void, _: i32) -> bool {
     CALLBACKS.with_borrow_mut(|callbacks| callbacks.insert(id, callback as usize).is_none())
 }
+
 unsafe extern "C" fn player_handle(_: i32) -> i32 {
     -1
 }
+
 unsafe extern "C" fn log(_: u32, _: *const c_char) {}
 
 #[repr(C)]
@@ -37,17 +39,21 @@ unsafe extern "C" fn set_transmit<const N: usize>(info: u64, entity: i32) {
     assert_eq!(entity, TRANSMIT_ENTITY);
     unsafe { (*(info as *mut TestTransmit)).sets[N][1] |= 2 };
 }
+
 unsafe extern "C" fn clear_transmit<const N: usize>(info: u64, entity: i32) {
     assert_eq!(entity, TRANSMIT_ENTITY);
     unsafe { (*(info as *mut TestTransmit)).sets[N][1] &= !2 };
 }
+
 unsafe extern "C" fn is_transmit_set<const N: usize>(info: u64, entity: i32) -> bool {
     assert_eq!(entity, TRANSMIT_ENTITY);
     unsafe { (*(info as *const TestTransmit)).sets[N][1] & 2 != 0 }
 }
+
 unsafe extern "C" fn transmit_slot(info: u64) -> i32 {
     unsafe { (*(info as *const TestTransmit)).slot }
 }
+
 unsafe extern "C" fn transmit_full_update(info: u64) -> bool {
     unsafe { (*(info as *const TestTransmit)).full_update }
 }
@@ -113,8 +119,7 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
             std::ptr::from_ref(&*API).cast()
         }
         b"RSTraceApi" => {
-            static TRACE: std::sync::LazyLock<source2rust_abi::RSTraceApi> =
-                std::sync::LazyLock::new(source2rust_abi::RSTraceApi::default);
+            static TRACE: std::sync::LazyLock<source2rust_abi::RSTraceApi> = std::sync::LazyLock::new(source2rust_abi::RSTraceApi::default);
             (&*TRACE as *const source2rust_abi::RSTraceApi).cast()
         }
         b"RSCustomHudApi" => {

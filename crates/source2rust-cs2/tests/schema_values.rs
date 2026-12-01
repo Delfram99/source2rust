@@ -173,8 +173,7 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
             std::ptr::from_ref(&*API).cast()
         }
         b"RSTraceApi" => {
-            static TRACE: std::sync::LazyLock<source2rust_abi::RSTraceApi> =
-                std::sync::LazyLock::new(source2rust_abi::RSTraceApi::default);
+            static TRACE: std::sync::LazyLock<source2rust_abi::RSTraceApi> = std::sync::LazyLock::new(source2rust_abi::RSTraceApi::default);
             (&*TRACE as *const source2rust_abi::RSTraceApi).cast()
         }
         b"RSCustomHudApi" => {
@@ -195,6 +194,7 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         _ => std::ptr::null(),
     }
 }
+
 unsafe extern "C" fn log(_: u32, _: *const c_char) {}
 
 #[test]
@@ -245,9 +245,7 @@ fn long_paths_preserve_fields_indices_and_the_parent_path() {
         .element(2)
         .unwrap();
     let field = parent.follow(c"Node", c"scale");
-    field
-        .write_value(RSSchemaValueType::Float32, &0.5f32.to_ne_bytes(), false)
-        .unwrap();
+    field.write_value(RSSchemaValueType::Float32, &0.5f32.to_ne_bytes(), false).unwrap();
     FIELDS.with_borrow(|fields| {
         assert_eq!(fields["Entity::bodyBody::nodeNode::children[2]Node::scale"].1, 0.5f32.to_ne_bytes());
     });

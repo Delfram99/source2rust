@@ -58,14 +58,17 @@ unsafe extern "C" fn register(
     COMMANDS.with_borrow_mut(|commands| commands.push((unsafe { CStr::from_ptr(name) }.to_str().unwrap().to_owned(), callback)));
     true
 }
+
 unsafe extern "C" fn listen(name: *const c_char, mode: i32, callback: RSCommandListenerCallback) -> bool {
     LISTENERS.with_borrow_mut(|listeners| listeners.push((unsafe { CStr::from_ptr(name) }.to_str().unwrap().to_owned(), mode, callback)));
     true
 }
+
 unsafe extern "C" fn print_to_client(slot: i32, destination: i32, message: *const c_char) {
     let message = unsafe { CStr::from_ptr(message) }.to_str().unwrap().to_owned();
     OUTPUT.with_borrow_mut(|output| output.push((slot, destination, message)));
 }
+
 unsafe extern "C" fn print_to_server(message: *const c_char) {
     unsafe { print_to_client(-1, 0, message) };
 }
@@ -94,12 +97,15 @@ unsafe extern "C" fn player_handle(slot: i32) -> i32 {
 unsafe extern "C" fn max_players() -> i32 {
     11
 }
+
 unsafe extern "C" fn in_game(slot: i32) -> bool {
     (7..=10).contains(&slot)
 }
+
 unsafe extern "C" fn fake_client(slot: i32) -> bool {
     slot == 10
 }
+
 unsafe extern "C" fn client_language(slot: i32) -> *const c_char {
     LANGUAGE_READS.set(LANGUAGE_READS.get() + 1);
     if slot == 7 && GERMAN.get() {
@@ -194,8 +200,7 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
             std::ptr::from_ref(&*API).cast()
         }
         b"RSTraceApi" => {
-            static TRACE: std::sync::LazyLock<source2rust_abi::RSTraceApi> =
-                std::sync::LazyLock::new(source2rust_abi::RSTraceApi::default);
+            static TRACE: std::sync::LazyLock<source2rust_abi::RSTraceApi> = std::sync::LazyLock::new(source2rust_abi::RSTraceApi::default);
             (&*TRACE as *const source2rust_abi::RSTraceApi).cast()
         }
         b"RSCustomHudApi" => {
@@ -216,6 +221,7 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         _ => std::ptr::null(),
     }
 }
+
 unsafe extern "C" fn log(level: u32, message: *const c_char) {
     if level == LOG_ERROR {
         ERRORS.with_borrow_mut(|errors| errors.push(unsafe { CStr::from_ptr(message) }.to_string_lossy().into_owned()));

@@ -22,21 +22,27 @@ thread_local! {
 unsafe extern "C" fn controller(slot: i32) -> i32 {
     CONTROLLERS.get().get(slot as usize).copied().unwrap_or(-1)
 }
+
 unsafe extern "C" fn pawn(slot: i32) -> i32 {
     PAWNS.get()[slot as usize]
 }
+
 unsafe extern "C" fn in_game(_: i32) -> bool {
     true
 }
+
 unsafe extern "C" fn fake(_: i32) -> bool {
     false
 }
+
 unsafe extern "C" fn language(_: i32) -> *const c_char {
     c"en".as_ptr()
 }
+
 unsafe extern "C" fn valid(object: *const RSSchemaObject, _: *const c_char) -> bool {
     MOVEMENT.with_borrow(|moves| moves.contains_key(&unsafe { &*object }.entity_handle))
 }
+
 unsafe extern "C" fn read(object: *const RSSchemaObject, _: RSSchemaValueType, output: *mut u8, size: u32) -> bool {
     let object = unsafe { &*object };
     let field = unsafe { &*object.path };
@@ -53,33 +59,41 @@ unsafe extern "C" fn read(object: *const RSSchemaObject, _: RSSchemaValueType, o
     }
     true
 }
+
 unsafe extern "C" fn move_type(object: *const RSSchemaObject, value: i32) -> bool {
     MOVEMENT.with_borrow_mut(|moves| moves.insert(unsafe { &*object }.entity_handle, value as u8));
     true
 }
+
 unsafe extern "C" fn register(id: i32, callback: *const c_void, _: i32) -> bool {
     HOOKS.with_borrow_mut(|hooks| hooks.push((id, callback)));
     true
 }
+
 unsafe extern "C" fn unregister(id: i32, callback: *const c_void) -> bool {
     HOOKS.with_borrow_mut(|hooks| hooks.retain(|&entry| entry != (id, callback)));
     true
 }
+
 unsafe extern "C" fn acquire(slot: i32, controller: i32, close: unsafe extern "C" fn(i32, i32)) -> bool {
     LEASES.with_borrow_mut(|leases| leases.insert(slot, (controller, close)));
     true
 }
+
 unsafe extern "C" fn release(slot: i32, _: i32) {
     LEASES.with_borrow_mut(|leases| leases.remove(&slot));
 }
+
 unsafe extern "C" fn html(slot: i32, text: *const c_char, _: i32) {
     OUTPUT.with_borrow_mut(|output| output.push((slot, text as usize)));
 }
+
 unsafe extern "C" fn enable() {}
 unsafe extern "C" fn translate(_: *const c_char, _: *const c_char, _: *const c_char) -> *const c_char {
     TRANSLATIONS.set(TRANSLATIONS.get() + 1);
     c"W/S Space=Select Ctrl=Exit".as_ptr()
 }
+
 unsafe extern "C" fn log(_: u32, text: *const c_char) {
     ERRORS.with_borrow_mut(|errors| errors.push(unsafe { CStr::from_ptr(text) }.to_string_lossy().into_owned()));
 }
@@ -172,6 +186,7 @@ fn frame() {
         unsafe { callback(true, false, false) };
     }
 }
+
 fn menu() -> Menu {
     Menu::new("Menu")
         .item("Item", |player, _| {

@@ -32,25 +32,26 @@
 //! }
 //! ```
 
-use source2rust_sdk::players::Player;
 mod input;
 mod render;
 mod state;
 mod tick;
 mod types;
 
-pub use types::{Menu, MenuBackFn, MenuBuilder, MenuCloseFn, MenuItem, MenuSelectFn};
-
 use std::cell::RefCell;
 use std::collections::BTreeMap;
 use std::ffi::CString;
 use std::rc::Rc;
 
-use crate::schema::{enums::MoveType_t, wrappers::CBasePlayerPawn};
-use crate::{CCSPlayerController, console, expect_api};
 use source2rust_host::menus as host;
 use source2rust_runtime::panic_guard;
+use source2rust_sdk::players::Player;
+
+use crate::schema::{enums::MoveType_t, wrappers::CBasePlayerPawn};
+use crate::{CCSPlayerController, console, expect_api};
 use state::MenuState;
+
+pub use types::{Menu, MenuBackFn, MenuBuilder, MenuCloseFn, MenuItem, MenuSelectFn};
 
 const ITEMS_PER_PAGE: usize = 6;
 const DEBOUNCE_TICKS: u32 = 10;
@@ -97,6 +98,7 @@ fn unregister_if_empty() {
             Vec::new()
         }
     });
+
     for handle in handles {
         handle.unregister();
     }
@@ -106,56 +108,60 @@ fn unregister_if_empty() {
 #[track_caller]
 pub fn open(player: &CCSPlayerController, menu: Menu) {
     expect_api(player.checked_slot(), "menu::open");
+
     if MENUS.with_borrow(|menus| menus.closing) || !player.is_in_game() || player.is_fake_client() {
         return;
     }
     let Some(pawn) = player.current_pawn() else { return };
+
     if !expect_api(host::acquire(player.slot(), player.handle(), on_replaced), "menu::open") {
         return;
     }
+
     let opened = panic_guard::catch_or_default("menu::open", || {
-        ensure_registered();
-        let previous = MENUS.with_borrow_mut(|menus| menus.active.remove(&player.slot()));
-        if let Some(previous) = previous {
-            restore(&previous);
-        }
-        let saved_move_type = pawn.move_type();
-        let spectator = player.team_num() == 1 || saved_move_type == MoveType_t::MOVETYPE_OBSERVER;
-        let mut state = MenuState {
-            menu,
-            page: 0,
-            cursor: 0,
-            prev_buttons: buttons(&pawn),
-            debounce: 0,
-        };
-        state.snap_cursor();
-        let language = player.client_language();
-        let html = encode(render::render_html(&state, &language, spectator));
-        MENUS.with_borrow_mut(|menus| {
-            menus.next_id = menus.next_id.wrapping_add(1);
-            menus.active.insert(
-                player.slot(),
-                ActiveMenu {
-                    id: menus.next_id,
-                    player: player.clone(),
-                    pawn: pawn.clone(),
-                    saved_move_type,
-                    spectator,
-                    state,
-                    language,
-                    html: html.clone(),
-                },
-            );
-        });
-        pawn.set_entity_move_type(MoveType_t::MOVETYPE_NONE);
-        send(player.slot(), &html);
+        show_menu(player, &pawn, menu);
         true
     });
+
     if !opened {
         finish(player.slot(), None, false);
         expect_api(host::release(player.slot(), player.handle()), "menu::open cleanup");
         unregister_if_empty();
     }
+}
+
+fn show_menu(player: &CCSPlayerController, pawn: &CBasePlayerPawn, menu: Menu) {
+    ensure_registered();
+    let previous = MENUS.with_borrow_mut(|menus| menus.active.remove(&player.slot()));
+    if let Some(previous) = previous {
+        restore(&previous);
+    }
+
+    let saved_move_type = pawn.move_type();
+    let spectator = player.team_num() == 1 || saved_move_type == MoveType_t::MOVETYPE_OBSERVER;
+    let state = MenuState::new(menu, buttons(pawn));
+    let language = player.client_language();
+    let html = encode(render::render_html(&state, &language, spectator));
+
+    MENUS.with_borrow_mut(|menus| {
+        menus.next_id = menus.next_id.wrapping_add(1);
+        menus.active.insert(
+            player.slot(),
+            ActiveMenu {
+                id: menus.next_id,
+                player: player.clone(),
+                pawn: pawn.clone(),
+                saved_move_type,
+                spectator,
+                state,
+                language,
+                html: Rc::clone(&html),
+            },
+        );
+    });
+
+    pawn.set_entity_move_type(MoveType_t::MOVETYPE_NONE);
+    send(player.slot(), &html);
 }
 
 /// Closes the active menu for this player and releases its menu state.
@@ -191,14 +197,17 @@ fn clear(shutdown: bool) {
         if menus.closing {
             return None;
         }
+
         menus.closing = true;
         Some(std::mem::take(&mut menus.active))
     });
     let Some(pending) = pending else { return };
+
     unregister_if_empty();
     for (_, menu) in pending {
         finish_menu(menu, true);
     }
+
     MENUS.with_borrow_mut(|menus| menus.closing = shutdown);
 }
 
@@ -209,6 +218,7 @@ fn finish(slot: i32, id: Option<u64>, notify: bool) {
         }
         menus.active.remove(&slot)
     });
+
     unregister_if_empty();
     if let Some(menu) = menu {
         finish_menu(menu, notify);
@@ -218,6 +228,7 @@ fn finish(slot: i32, id: Option<u64>, notify: bool) {
 fn finish_menu(menu: ActiveMenu, notify: bool) {
     expect_api(host::release(menu.player.slot(), menu.player.handle()), "menu::close");
     panic_guard::catch_or_ignore("menu restore movement", || restore(&menu));
+
     if menu.player.is_in_game() {
         panic_guard::catch_or_ignore("menu clear display", || {
             expect_api(
@@ -225,6 +236,7 @@ fn finish_menu(menu: ActiveMenu, notify: bool) {
                 "menu::close",
             );
         });
+
         if notify && let Some(callback) = menu.state.menu.on_close {
             panic_guard::catch_or_ignore("menu on_close", || callback(menu.player));
         }

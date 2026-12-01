@@ -13,9 +13,10 @@
 //! }
 //! ```
 
-use crate::{expect_api, schema::Vector};
 use source2rust_abi::RSNavAreaData;
 use source2rust_host::nav_mesh as host;
+
+use crate::{expect_api, schema::Vector};
 
 /// A map-scoped navigation area handle; invalid after the map changes.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -29,12 +30,14 @@ fn height_at(data: &RSNavAreaData, x: f32, y: f32) -> f32 {
     if data.normal[2].abs() <= 0.0001 {
         return data.center[2];
     }
+
     data.center[2] - (data.normal[0] * (x - data.center[0]) + data.normal[1] * (y - data.center[1])) / data.normal[2]
 }
 
 fn closest_point(data: &RSNavAreaData, position: &Vector) -> Vector {
     let x = position.x.clamp(data.min[0], data.max[0]);
     let y = position.y.clamp(data.min[1], data.max[1]);
+
     Vector {
         x,
         y,
@@ -120,6 +123,7 @@ impl CCSNavArea {
         let min_y = mins.y.min(maxs.y);
         let max_y = mins.y.max(maxs.y);
         let bottom_z = mins.z.min(maxs.z);
+
         min_x >= data.min[0]
             && max_x <= data.max[0]
             && min_y >= data.min[1]
@@ -139,12 +143,15 @@ impl CCSNavArea {
         let max_x = mins.x.max(maxs.x);
         let min_y = mins.y.min(maxs.y);
         let max_y = mins.y.max(maxs.y);
+
         if max_x < data.min[0] || min_x > data.max[0] || max_y < data.min[1] || min_y > data.max[1] {
             return false;
         }
+
         let x = ((min_x + max_x) * 0.5).clamp(data.min[0], data.max[0]);
         let y = ((min_y + max_y) * 0.5).clamp(data.min[1], data.max[1]);
         let z = height_at(&data, x, y);
+
         z >= mins.z.min(maxs.z) - z_tolerance && z <= mins.z.max(maxs.z) + z_tolerance
     }
 

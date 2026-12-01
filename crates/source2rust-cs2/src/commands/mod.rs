@@ -24,7 +24,9 @@
 //! `CommandArgs::get(0)` is the first argument after the command name.
 
 pub mod targeting;
+
 use crate::CCSPlayerController;
+
 pub use source2rust_sdk::commands::*;
 pub use targeting::{TargetError, TargetFlags, Targets};
 
@@ -50,12 +52,14 @@ impl<'a> CommandInfo<'a> {
             self.validate(CommandUsage::ClientAndServer, index.saturating_add(1), "");
             return None;
         };
+
         let caller = self.caller();
         let result = if self.caller_slot() != -1 && caller.is_none() {
             Err(TargetError::NotInGame)
         } else {
             targeting::process_target_string(pattern, caller.as_ref(), flags)
         };
+
         match result {
             Ok(targets) => Some(targets),
             Err(error) => {
@@ -90,6 +94,7 @@ impl<'a> CommandInfo<'a> {
 
 impl<'a> core::ops::Deref for CommandInfo<'a> {
     type Target = source2rust_sdk::commands::TypedCommandInfo<'a, CCSPlayerController>;
+
     fn deref(&self) -> &Self::Target {
         &self.0
     }

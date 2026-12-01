@@ -2,7 +2,29 @@ use super::state::MenuState;
 use super::types::{MenuBackFn, MenuSelectFn};
 use super::{DEBOUNCE_TICKS, ITEMS_PER_PAGE};
 use crate::schema::enums::InputBitMask_t;
-pub(super) fn process_input(state: &mut MenuState, pressed: u64, spectator: bool) -> Action {
+
+pub(super) enum Action {
+    None,
+    Select { callback: MenuSelectFn, index: usize },
+    Exit,
+    Back { callback: MenuBackFn },
+}
+
+impl MenuState {
+    pub(super) fn poll_buttons(&mut self, buttons: u64, spectator: bool) -> Action {
+        let pressed = buttons & !self.prev_buttons;
+        self.prev_buttons = buttons;
+
+        if self.debounce > 0 {
+            self.debounce -= 1;
+            return Action::None;
+        }
+
+        process_input(self, pressed, spectator)
+    }
+}
+
+fn process_input(state: &mut MenuState, pressed: u64, spectator: bool) -> Action {
     // Spectator pawns consume JUMP/DUCK before OnGameFrame reaches us,
     // so those buttons read as zero. Use E (+use) / R (+reload) instead.
     let select = if spectator {
@@ -54,7 +76,7 @@ fn move_up(state: &mut MenuState) {
 }
 
 fn move_down(state: &mut MenuState) {
-    let max = state.total_rows().saturating_sub(1);
+    let max = state.items_on_page().saturating_sub(1);
 
     if state.cursor < max
         && let Some(pos) = state.find_enabled_down(state.cursor + 1)
@@ -113,17 +135,29 @@ fn try_select(state: &mut MenuState) -> Action {
     }
 }
 
-pub(super) enum Action {
-    None,
-    Select { callback: MenuSelectFn, index: usize },
-    Exit,
-    Back { callback: MenuBackFn },
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::menu::Menu;
+
+    #[test]
+    fn held_select_requires_a_new_press_after_open_and_debounce() {
+        let select = InputBitMask_t::IN_JUMP.0;
+        let menu = Menu::new("Test").item("Select", |_, _| {}).build();
+        let mut state = MenuState::new(menu, select);
+
+        assert!(matches!(state.poll_buttons(select, false), Action::None));
+        state.poll_buttons(0, false);
+        assert!(matches!(state.poll_buttons(select, false), Action::Select { index: 0, .. }));
+
+        state.poll_buttons(0, false);
+        for _ in 0..DEBOUNCE_TICKS {
+            assert!(matches!(state.poll_buttons(select, false), Action::None));
+        }
+
+        state.poll_buttons(0, false);
+        assert!(matches!(state.poll_buttons(select, false), Action::Select { index: 0, .. }));
+    }
 
     #[test]
     fn navigation_handles_disabled_pages_back_and_observer_keys() {
@@ -132,14 +166,8 @@ mod tests {
             builder = builder.item_disabled("Disabled");
         }
         let menu = builder.item("Enabled", |_, _| {}).build();
-        let mut state = MenuState {
-            menu,
-            page: 0,
-            cursor: 0,
-            prev_buttons: 0,
-            debounce: 0,
-        };
-        state.snap_cursor();
+        let mut state = MenuState::new(menu, 0);
+
         assert!(matches!(process_input(&mut state, InputBitMask_t::IN_JUMP.0, false), Action::None));
         process_input(&mut state, InputBitMask_t::IN_BACK.0, false);
         assert_eq!((state.page, state.cursor), (1, 0));

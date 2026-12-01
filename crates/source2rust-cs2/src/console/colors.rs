@@ -63,9 +63,11 @@ fn tag_color(tag: &[u8]) -> Option<&'static str> {
     if tag.len() > lower.len() {
         return None;
     }
+
     for (output, byte) in lower.iter_mut().zip(tag) {
         *output = byte.to_ascii_lowercase();
     }
+
     match &lower[..tag.len()] {
         b"default" | b"white" => Some(ChatColor::DEFAULT),
         b"darkred" | b"dark_red" => Some(ChatColor::DARK_RED),
@@ -114,6 +116,7 @@ fn replace_tags(message: &str, chat: bool) -> Cow<'_, str> {
                 let Some(color) = tag_color(&message.as_bytes()[start + 1..index]) else {
                     continue;
                 };
+
                 let text = output.get_or_insert_with(|| {
                     let mut text = String::with_capacity(message.len() + usize::from(prefix));
                     if prefix {
@@ -121,6 +124,7 @@ fn replace_tags(message: &str, chat: bool) -> Cow<'_, str> {
                     }
                     text
                 });
+
                 text.push_str(&message[copied..start]);
                 text.push_str(color);
                 copied = index + 1;

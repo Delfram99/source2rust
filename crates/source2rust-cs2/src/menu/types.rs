@@ -2,8 +2,10 @@ use crate::CCSPlayerController;
 
 /// Callback when a menu item is selected: `(player, item_index)`.
 pub type MenuSelectFn = fn(CCSPlayerController, usize);
+
 /// Callback when the menu is closed.
 pub type MenuCloseFn = fn(CCSPlayerController);
+
 /// Callback when the back button is pressed.
 pub type MenuBackFn = fn(CCSPlayerController);
 

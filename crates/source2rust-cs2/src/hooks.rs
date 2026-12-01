@@ -47,6 +47,10 @@
 //!     |_: &mut AcceptInputContext<'_>| HookResult::Continue);
 //! ```
 
+use std::{borrow::Cow, marker::PhantomData};
+
+use source2rust_host::typed_hooks as host;
+
 use crate::{
     ApiError,
     schema::{
@@ -55,13 +59,12 @@ use crate::{
         wrappers::{CBasePlayerWeapon, CCSPlayerPawn, CEntityInstance},
     },
 };
+
 pub use source2rust_host::events::entity_outputs::VariantValue;
-use source2rust_host::typed_hooks as host;
 pub use source2rust_host::{
     native_functions::{HookMode, HookResult},
     typed_hooks::{HookTarget, TypedHook},
 };
-use std::{borrow::Cow, marker::PhantomData};
 
 /// A predefined game function. Its marker fixes the callback context at compile time.
 #[derive(Clone, Copy)]
@@ -72,9 +75,11 @@ pub struct HookPoint<P> {
 /// Type marker for the engine's entity input dispatcher.
 #[derive(Clone, Copy, Debug)]
 pub struct AcceptInput;
+
 /// Type marker for weapon eligibility.
 #[derive(Clone, Copy, Debug)]
 pub struct WeaponCanUse;
+
 /// Type marker for equipping a weapon.
 #[derive(Clone, Copy, Debug)]
 pub struct WeaponEquip;
@@ -84,6 +89,7 @@ macro_rules! point {
         impl HookPoint<$marker> {
             #[doc = $doc]
             pub const $constant: Self = Self { _marker: PhantomData };
+
             /// Registers a checked callback. Invalid entities/classes or unavailable functions return an error.
             pub fn hook<F>(self, target: HookTarget<'_>, mode: HookMode, callback: F) -> Result<TypedHook, ApiError>
             where
@@ -119,6 +125,7 @@ point!(
 
 /// Borrowed entity input context. Values cannot outlive the callback.
 pub struct AcceptInputContext<'a>(host::HookCall<'a>);
+
 impl AcceptInputContext<'_> {
     /// The target entity as a checked, serial-handle-backed wrapper.
     pub fn entity(&self) -> CEntityInstance {
@@ -173,6 +180,7 @@ fn entity(handle: i32) -> Option<CEntityInstance> {
 
 /// Borrowed weapon eligibility context.
 pub struct WeaponCanUseContext<'a>(host::HookCall<'a>);
+
 /// Borrowed weapon equip context.
 pub struct WeaponEquipContext<'a>(host::HookCall<'a>);
 
@@ -183,10 +191,12 @@ macro_rules! weapon_context {
             pub fn pawn(&self) -> CCSPlayerPawn {
                 CCSPlayerPawn::new(SchemaObject::from_entity(self.0.entity()))
             }
+
             /// Weapon being considered or equipped.
             pub fn weapon(&self) -> CBasePlayerWeapon {
                 CBasePlayerWeapon::new(SchemaObject::from_entity(self.0.other()))
             }
+
             /// Whether this runs before or after engine processing.
             pub fn mode(&self) -> HookMode {
                 self.0.mode()
@@ -197,6 +207,7 @@ macro_rules! weapon_context {
 
 weapon_context!(WeaponCanUseContext);
 weapon_context!(WeaponEquipContext);
+
 impl WeaponCanUseContext<'_> {
     /// Result in Post, or a result explicitly written by an earlier Pre callback.
     pub fn return_value(&self) -> Option<bool> {

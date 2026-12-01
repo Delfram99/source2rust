@@ -48,39 +48,49 @@ fn player<T>(slot: i32, read: impl FnOnce(&Player) -> T) -> T {
 unsafe extern "C" fn controller(slot: i32) -> i32 {
     PLAYERS.with_borrow(|players| players.get(slot as usize).map_or(-1, |player| player.controller))
 }
+
 unsafe extern "C" fn pawn(slot: i32) -> i32 {
     player(slot, |player| player.life.map_or(-1, |_| 1001 + slot))
 }
+
 unsafe extern "C" fn connected(slot: i32) -> bool {
     player(slot, |player| player.connected)
 }
+
 unsafe extern "C" fn in_game(slot: i32) -> bool {
     player(slot, |player| player.in_game)
 }
+
 unsafe extern "C" fn bot(slot: i32) -> bool {
     player(slot, |player| player.bot)
 }
+
 unsafe extern "C" fn userid(slot: i32) -> i32 {
     READS.with_borrow_mut(|reads| reads.userid += 1);
     player(slot, |player| player.userid)
 }
+
 unsafe extern "C" fn steam(slot: i32) -> u64 {
     READS.with_borrow_mut(|reads| reads.steam += 1);
     player(slot, |player| player.steam)
 }
+
 unsafe extern "C" fn max_players() -> i32 {
     READS.with_borrow_mut(|reads| reads.max_players += 1);
     PLAYERS.with_borrow(|players| players.len() as i32)
 }
+
 unsafe extern "C" fn can_target(source: i32, target: i32) -> bool {
     READS.with_borrow_mut(|reads| reads.immunity += 1);
     // The admin core owns the policy; exercise both allowed and denied responses here.
     source == 0 && player(target, |player| !player.immune)
 }
+
 unsafe extern "C" fn aim(_: *const RSSchemaObject) -> i32 {
     READS.with_borrow_mut(|reads| reads.aim += 1);
     AIM.with_borrow(|handle| *handle)
 }
+
 unsafe extern "C" fn entity_index(handle: i32) -> i32 {
     PLAYERS.with_borrow(|players| {
         players
@@ -89,6 +99,7 @@ unsafe extern "C" fn entity_index(handle: i32) -> i32 {
             .map_or(-1, |slot| slot as i32 + 1)
     })
 }
+
 unsafe extern "C" fn valid(object: *const RSSchemaObject, class: *const c_char) -> bool {
     let handle = unsafe { (*object).entity_handle };
     let class = unsafe { CStr::from_ptr(class) }.to_bytes();
@@ -101,18 +112,21 @@ unsafe extern "C" fn valid(object: *const RSSchemaObject, class: *const c_char) 
         _ => false,
     })
 }
+
 unsafe extern "C" fn get_handle(object: *const RSSchemaObject, _: *const c_char, field: *const c_char, output: *mut i32) -> bool {
     assert_eq!(unsafe { CStr::from_ptr(field) }, c"m_hController");
     let slot = unsafe { (*object).entity_handle } - 1001;
     unsafe { *output = controller(slot) };
     true
 }
+
 unsafe extern "C" fn get_bool(object: *const RSSchemaObject, _: *const c_char, field: *const c_char, output: *mut u8) -> bool {
     assert_eq!(unsafe { CStr::from_ptr(field) }, c"m_bIsHLTV");
     let slot = unsafe { entity_index((*object).entity_handle) } - 1;
     unsafe { *output = u8::from(player(slot, |player| player.hltv)) };
     true
 }
+
 unsafe extern "C" fn read(object: *const RSSchemaObject, _: RSSchemaValueType, output: *mut u8, size: u32) -> bool {
     assert_eq!(size, 1);
     let object = unsafe { &*object };
@@ -132,6 +146,7 @@ unsafe extern "C" fn read(object: *const RSSchemaObject, _: RSSchemaValueType, o
     unsafe { *output = value };
     true
 }
+
 unsafe extern "C" fn read_string(object: *const RSSchemaObject, output: *mut u8, capacity: u32, length: *mut u32) -> bool {
     READS.with_borrow_mut(|reads| reads.name += 1);
     let slot = unsafe { entity_index((*object).entity_handle) } - 1;
@@ -144,6 +159,7 @@ unsafe extern "C" fn read_string(object: *const RSSchemaObject, output: *mut u8,
         true
     })
 }
+
 unsafe extern "C" fn translate(_: *const c_char, slot: i32, key: *const c_char) -> *const c_char {
     let key = unsafe { CStr::from_ptr(key) };
     TRANSLATIONS.with_borrow_mut(|calls| calls.push((slot, key.to_str().unwrap().into())));
@@ -156,9 +172,11 @@ unsafe extern "C" fn translate(_: *const c_char, slot: i32, key: *const c_char) 
         c"Server target error".as_ptr()
     }
 }
+
 unsafe extern "C" fn print(slot: i32, destination: i32, message: *const c_char) {
     OUTPUT.with_borrow_mut(|messages| messages.push((slot, destination, unsafe { CStr::from_ptr(message) }.to_str().unwrap().into())));
 }
+
 unsafe extern "C" fn print_server(message: *const c_char) {
     unsafe { print(-1, 0, message) };
 }
@@ -201,6 +219,7 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         _ => std::ptr::null(),
     }
 }
+
 unsafe extern "C" fn log(_: u32, _: *const c_char) {}
 
 struct Fixture;
@@ -254,6 +273,7 @@ impl Fixture {
         Self
     }
 }
+
 impl Drop for Fixture {
     fn drop(&mut self) {
         source2rust_host::clear_host();

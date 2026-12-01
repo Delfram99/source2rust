@@ -106,6 +106,10 @@
 //! invalid objects and host failures panic in SDK wrappers. Do not retain raw pointers
 //! across callbacks or mutate unrelated entities while traversing their live list.
 
+use std::{ffi::c_void, ptr::NonNull};
+
+use source2rust_host::entities as host;
+
 use crate::{
     expect_api,
     schema::{
@@ -117,8 +121,6 @@ use crate::{
         },
     },
 };
-use source2rust_host::entities as host;
-use std::{ffi::c_void, ptr::NonNull};
 
 /// Resolves a current entity index to a full handle, or `None` if no entity exists.
 #[track_caller]
@@ -479,6 +481,7 @@ impl CBaseEntity {
         let position = position.map(|v| [v.x, v.y, v.z]);
         let angles = angles.map(|v| [v.x, v.y, v.z]);
         let velocity = velocity.map(|v| [v.x, v.y, v.z]);
+
         expect_api(
             host::teleport_entity(self.schema(), position.as_ref(), angles.as_ref(), velocity.as_ref()),
             "entity::teleport",

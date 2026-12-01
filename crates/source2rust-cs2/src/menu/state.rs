@@ -10,14 +10,21 @@ pub(super) struct MenuState {
 }
 
 impl MenuState {
+    pub fn new(menu: Menu, prev_buttons: u64) -> Self {
+        let mut state = Self {
+            menu,
+            page: 0,
+            cursor: 0,
+            prev_buttons,
+            debounce: 0,
+        };
+        state.snap_cursor();
+
+        state
+    }
+
     pub fn total_pages(&self) -> usize {
-        let count = self.menu.items.len();
-
-        if count == 0 {
-            return 1;
-        }
-
-        count.div_ceil(ITEMS_PER_PAGE)
+        self.menu.items.len().div_ceil(ITEMS_PER_PAGE).max(1)
     }
 
     pub fn page_item_range(&self) -> (usize, usize) {
@@ -27,16 +34,12 @@ impl MenuState {
     }
 
     pub fn items_on_page(&self) -> usize {
-        let (s, e) = self.page_item_range();
-        e - s
+        let (start, end) = self.page_item_range();
+        end - start
     }
 
     pub fn has_next(&self) -> bool {
         self.page + 1 < self.total_pages()
-    }
-
-    pub fn total_rows(&self) -> usize {
-        self.items_on_page()
     }
 
     pub fn find_enabled_down(&self, from: usize) -> Option<usize> {

@@ -15,21 +15,24 @@
 //! }
 //! ```
 
+#[path = "trace_contents.rs"]
+mod trace_contents;
+
+use std::ffi::c_void;
+
+use source2rust_host::trace as host;
+
 use crate::{
     expect_api,
+    nav_mesh::CCSNavArea,
     schema::{
         QAngle, SchemaObject, Vector,
         wrappers::{CBaseEntity, CEntityInstance},
     },
 };
-use source2rust_host::trace as host;
-use std::ffi::c_void;
 
-use crate::nav_mesh::CCSNavArea;
 pub use host::TraceOptions;
 pub use trace_contents::{contents, masks};
-#[path = "trace_contents.rs"]
-mod trace_contents;
 
 /// Engine trace shape discriminator, retaining unknown values.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

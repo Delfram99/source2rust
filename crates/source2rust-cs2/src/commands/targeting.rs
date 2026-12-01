@@ -63,12 +63,12 @@
 //! }
 //! ```
 
-use source2rust_sdk::players::Player;
 use std::borrow::Cow;
 use std::fmt;
 
 use smallvec::SmallVec;
 use source2rust_host::{admin, entities, players as host, schema::SchemaObject};
+use source2rust_sdk::players::Player;
 
 use crate::{CCSPlayerController, commands::CommandInfo, expect_api, players, schema::wrappers::CBasePlayerPawn};
 
@@ -153,6 +153,70 @@ impl fmt::Display for TargetError {
 
 impl std::error::Error for TargetError {}
 
+/// Resolves targets now, on the game thread. Bad input returns an error; use
+/// `CommandInfo::targets` to reply automatically. No list is cached between calls.
+pub fn process_target_string(pattern: &str, caller: Option<&CCSPlayerController>, mut flags: TargetFlags) -> Result<Targets, TargetError> {
+    let (selector, multiple) = selector(pattern, &mut flags)?;
+    let caller_slot = match caller {
+        Some(player) => {
+            let slot = player.checked_slot().map_err(|_| TargetError::NotInGame)?;
+            if !expect_api(host::is_connected(slot), "targeting::caller") {
+                return Err(TargetError::NotInGame);
+            }
+            slot
+        }
+        None => -1,
+    };
+
+    if matches!(selector, Selector::Me | Selector::Aim) {
+        let caller = caller.ok_or(TargetError::NoMatch)?;
+        let player = if matches!(selector, Selector::Me) {
+            caller.clone()
+        } else {
+            if !expect_api(host::is_in_game(caller_slot), "targeting::aim_caller") {
+                return Err(TargetError::NotInGame);
+            }
+            aim_target(caller).ok_or(TargetError::NoMatch)?
+        };
+
+        filter(&player, caller_slot, flags)?;
+        return Ok(smallvec::smallvec![player]);
+    }
+
+    let mut targets = Targets::new();
+    for player in players::iter() {
+        if !selector.matches(&player, caller_slot) {
+            continue;
+        }
+
+        if multiple {
+            if filter(&player, caller_slot, flags).is_ok() {
+                targets.push(player);
+            }
+            continue;
+        }
+
+        // Resolve name ambiguity before applying immunity and life-state filters.
+        if !targets.is_empty() {
+            return Err(TargetError::Ambiguous);
+        }
+
+        targets.push(player);
+        if matches!(selector, Selector::UserId(_) | Selector::SteamId(_)) {
+            break;
+        }
+    }
+
+    if targets.is_empty() {
+        return Err(if multiple { TargetError::EmptyFilter } else { TargetError::NoMatch });
+    }
+    if !multiple {
+        filter(&targets[0], caller_slot, flags)?;
+    }
+
+    Ok(targets)
+}
+
 enum Selector<'a> {
     Me,
     Aim,
@@ -166,30 +230,31 @@ enum Selector<'a> {
     Name(Cow<'a, str>),
 }
 
+impl Selector<'_> {
+    fn matches(&self, player: &CCSPlayerController, caller_slot: i32) -> bool {
+        match self {
+            Selector::All => true,
+            Selector::NotMe => player.slot() != caller_slot,
+            Selector::Team(team) => player.team_num() == *team,
+            Selector::Bots => expect_api(host::is_fake_client(player.slot()), "targeting::is_fake_client"),
+            Selector::UserId(id) => expect_api(host::get_userid(player.slot()), "targeting::userid") == *id,
+            Selector::SteamId(id) => expect_api(host::get_steamid(player.slot()), "targeting::steam_id") == *id,
+            Selector::ExactName(name) => player.player_name() == *name,
+            Selector::Name(name) => name_contains(&player.player_name(), name),
+            Selector::Me | Selector::Aim => unreachable!(),
+        }
+    }
+}
+
 fn selector<'a>(pattern: &'a str, flags: &mut TargetFlags) -> Result<(Selector<'a>, bool), TargetError> {
     if pattern.trim().is_empty() {
         return Err(TargetError::NoMatch);
     }
-    if let Some(value) = pattern.strip_prefix('#') {
-        if value.is_empty() {
-            return Err(TargetError::NoMatch);
-        }
-        let selected = if value.bytes().all(|byte| byte.is_ascii_digit()) {
-            let value = value.parse::<u64>().map_err(|_| TargetError::NoMatch)?;
-            if let Ok(id) = i32::try_from(value) {
-                Selector::UserId(id)
-            } else if valid_steam_id(value) {
-                Selector::SteamId(value)
-            } else {
-                return Err(TargetError::NoMatch);
-            }
-        } else if value.starts_with("STEAM_") || value.starts_with("[U:") || value.starts_with("[U_") {
-            Selector::SteamId(steam_id(value).ok_or(TargetError::NoMatch)?)
-        } else {
-            Selector::ExactName(value)
-        };
-        return Ok((selected, false));
+
+    if let Some(identity) = pattern.strip_prefix('#') {
+        return Ok((identity_selector(identity)?, false));
     }
+
     if !pattern.starts_with('@') {
         let folded = if pattern.is_ascii() && !pattern.bytes().any(|byte| byte.is_ascii_uppercase()) {
             Cow::Borrowed(pattern)
@@ -198,12 +263,14 @@ fn selector<'a>(pattern: &'a str, flags: &mut TargetFlags) -> Result<(Selector<'
         };
         return Ok((Selector::Name(folded), false));
     }
+
     if pattern.eq_ignore_ascii_case("@me") {
         return Ok((Selector::Me, false));
     }
     if pattern.eq_ignore_ascii_case("@aim") {
         return Ok((Selector::Aim, false));
     }
+
     let selected = match pattern {
         value if value.eq_ignore_ascii_case("@all") => Selector::All,
         value if value.eq_ignore_ascii_case("@!me") => Selector::NotMe,
@@ -236,10 +303,35 @@ fn selector<'a>(pattern: &'a str, flags: &mut TargetFlags) -> Result<(Selector<'
         }
         _ => return Err(TargetError::NoMatch),
     };
+
     if flags.contains(TargetFlags::NO_MULTI) {
         return Err(TargetError::NoMatch);
     }
+
     Ok((selected, true))
+}
+
+fn identity_selector(identity: &str) -> Result<Selector<'_>, TargetError> {
+    if identity.is_empty() {
+        return Err(TargetError::NoMatch);
+    }
+
+    if identity.bytes().all(|byte| byte.is_ascii_digit()) {
+        let value = identity.parse::<u64>().map_err(|_| TargetError::NoMatch)?;
+        if let Ok(userid) = i32::try_from(value) {
+            return Ok(Selector::UserId(userid));
+        }
+
+        return valid_steam_id(value)
+            .then_some(Selector::SteamId(value))
+            .ok_or(TargetError::NoMatch);
+    }
+
+    if identity.starts_with("STEAM_") || identity.starts_with("[U:") || identity.starts_with("[U_") {
+        return steam_id(identity).map(Selector::SteamId).ok_or(TargetError::NoMatch);
+    }
+
+    Ok(Selector::ExactName(identity))
 }
 
 fn valid_steam_id(value: u64) -> bool {
@@ -252,23 +344,29 @@ fn steam_id(value: &str) -> Option<u64> {
         let universe = parts.next()?.parse::<u64>().ok()?.max(1);
         let parity = parts.next()?.parse::<u32>().ok()?;
         let half = parts.next()?.parse::<u32>().ok()?;
+
         if parity > 1 || parts.next().is_some() {
             return None;
         }
+
         (universe, half.checked_mul(2)?.checked_add(parity)?)
     } else {
         let value = value.strip_prefix("[U")?.strip_suffix(']')?;
         let mut parts = value.get(1..)?.split([':', '_']);
         let universe = parts.next()?.parse::<u64>().ok()?;
         let account = parts.next()?.parse::<u32>().ok()?;
+
         if parts.next().is_some() {
             return None;
         }
+
         (universe, account)
     };
+
     if !(1..=4).contains(&universe) || account == 0 {
         return None;
     }
+
     Some((universe << 56) | (1 << 52) | (1 << 32) | u64::from(account))
 }
 
@@ -289,15 +387,18 @@ fn filter(player: &CCSPlayerController, caller_slot: i32, flags: TargetFlags) ->
     if !flags.contains(TargetFlags::CONNECTED) && !expect_api(host::is_in_game(slot), "targeting::is_in_game") {
         return Err(TargetError::NotInGame);
     }
+
     if player.is_hltv() || (flags.contains(TargetFlags::NO_BOTS) && expect_api(host::is_fake_client(slot), "targeting::is_fake_client")) {
         return Err(TargetError::NotHuman);
     }
+
     if caller_slot != -1
         && !flags.contains(TargetFlags::NO_IMMUNITY)
         && !expect_api(admin::can_target(caller_slot, slot), "targeting::can_target")
     {
         return Err(TargetError::Immune);
     }
+
     if flags.intersects(TargetFlags::ALIVE | TargetFlags::DEAD) {
         let life = expect_api(host::get_pawn_handle(slot), "targeting::pawn")
             .map(|handle| CBasePlayerPawn::new(SchemaObject::from_entity(handle)).life_state());
@@ -308,6 +409,7 @@ fn filter(player: &CCSPlayerController, caller_slot: i32, flags: TargetFlags) ->
             return Err(TargetError::NotDead);
         }
     }
+
     Ok(())
 }
 
@@ -321,76 +423,8 @@ fn aim_target(caller: &CCSPlayerController) -> Option<CCSPlayerController> {
     } else {
         return None;
     };
+
     let index = expect_api(entities::ent_handle_to_index(controller), "targeting::aim_index");
     CCSPlayerController::from_slot(index - 1)
         .filter(|player| player.handle() == controller && expect_api(host::is_connected(player.slot()), "targeting::aim_connected"))
-}
-
-/// Resolves targets now, on the game thread. Bad input returns an error; use
-/// `CommandInfo::targets` to reply automatically. No list is cached between calls.
-pub fn process_target_string(pattern: &str, caller: Option<&CCSPlayerController>, mut flags: TargetFlags) -> Result<Targets, TargetError> {
-    let (selector, multiple) = selector(pattern, &mut flags)?;
-    let caller_slot = match caller {
-        Some(player) => {
-            let slot = player.checked_slot().map_err(|_| TargetError::NotInGame)?;
-            if !expect_api(host::is_connected(slot), "targeting::caller") {
-                return Err(TargetError::NotInGame);
-            }
-            slot
-        }
-        None => -1,
-    };
-    if matches!(selector, Selector::Me | Selector::Aim) {
-        let caller = caller.ok_or(TargetError::NoMatch)?;
-        let player = if matches!(selector, Selector::Me) {
-            caller.clone()
-        } else {
-            if !expect_api(host::is_in_game(caller_slot), "targeting::aim_caller") {
-                return Err(TargetError::NotInGame);
-            }
-            aim_target(caller).ok_or(TargetError::NoMatch)?
-        };
-        filter(&player, caller_slot, flags)?;
-        return Ok(smallvec::smallvec![player]);
-    }
-
-    let mut targets = Targets::new();
-    for player in players::iter() {
-        let matches = match &selector {
-            Selector::All => true,
-            Selector::NotMe => player.slot() != caller_slot,
-            Selector::Team(team) => player.team_num() == *team,
-            Selector::Bots => expect_api(host::is_fake_client(player.slot()), "targeting::is_fake_client"),
-            Selector::UserId(id) => expect_api(host::get_userid(player.slot()), "targeting::userid") == *id,
-            Selector::SteamId(id) => expect_api(host::get_steamid(player.slot()), "targeting::steam_id") == *id,
-            Selector::ExactName(name) => player.player_name() == *name,
-            Selector::Name(name) => name_contains(&player.player_name(), name),
-            Selector::Me | Selector::Aim => unreachable!(),
-        };
-        if !matches {
-            continue;
-        }
-        if multiple {
-            if filter(&player, caller_slot, flags).is_ok() {
-                targets.push(player);
-            }
-        } else {
-            // Ambiguity is decided before immunity/alive filters, so a name never
-            // silently picks a different player when rights or life states change.
-            if !targets.is_empty() {
-                return Err(TargetError::Ambiguous);
-            }
-            targets.push(player);
-            if matches!(selector, Selector::UserId(_) | Selector::SteamId(_)) {
-                break;
-            }
-        }
-    }
-    if targets.is_empty() {
-        return Err(if multiple { TargetError::EmptyFilter } else { TargetError::NoMatch });
-    }
-    if !multiple {
-        filter(&targets[0], caller_slot, flags)?;
-    }
-    Ok(targets)
 }
