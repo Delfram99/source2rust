@@ -837,6 +837,7 @@ dependencies = [
  "serde",
  "serde_json",
  "source2rust-cs2",
+ "tempfile",
 ]
 
 [[package]]
